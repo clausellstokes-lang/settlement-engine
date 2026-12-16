@@ -3,11 +3,13 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { ActionLine, textOf } from './ActionLine.jsx';
 import { SaveToLibraryButton } from '../generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
+import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
 import ExportDraftButton from '../generate/ExportDraftButton.jsx';
 import { ForgeAgain, NewDraft } from '../generate/WizardOutputToolbar.jsx';
 import { hostDraftActions } from '../generate/draftActionsLead.js';
 import { useStore } from '../../store/index.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
+import { anonAtCap } from '../../lib/anonGenCounter.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { SHARE_ON_ARRIVAL } from '../settlementDetail/shareOnArrival.js';
 import './draftActions.css';
@@ -49,6 +51,10 @@ export const CHANGE_SETTINGS_HINT = 'Back to the form, your settings kept. The c
 /** "SHARE": its words and its explanation, the saved page's own (organic/editModeVerbs.jsx). */
 export const SHARE = 'Share';
 export const SHARE_HINT = 'List it in the Gallery, or make a link for your players.';
+/** A SIGNED-OUT VISITOR AFTER THE DAY'S FORGE (CURES LOOK 3, unit (27) a4; the owner's word of 2026-12-16, one forge a day without an
+ *  account): "Forge again" becomes this line, which opens the house's sign-in pop-up, its note the reason. */
+export const SIGN_IN_TO_FORGE = 'Sign in to forge again';
+export const SIGN_IN_TO_FORGE_HINT = 'One forge a day without an account.';
 
 const isLaunchPill = (child) => !!child && typeof child === 'object' && 'type' in child && child.type === AvailableAtLaunchPill;
 
@@ -116,6 +122,9 @@ export default function DraftActions({ draft, reveal }) {
     return !row || isSaveActive(row) ? String(s.activeSaveId) : null;
   });
   const { settlement, canSave, isMobile, saveId = null, onSignIn, onNavigate, handleGenerate, generating = false, handleNewSettlement, handleBack } = draft;
+  // The day's forge is spent (read at each render: a forge's own end re-renders this part, its `generating` turning back).
+  const anon = useStore((s) => s.auth?.tier === 'anon');
+  const daySpent = anon && !generating && anonAtCap();
   return (
     <ul className="lk-dr__verbs lk-dr__verbs--draft" ref={listRef}>
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
@@ -126,9 +135,12 @@ export default function DraftActions({ draft, reveal }) {
           <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />
         </li>
       )}
-      <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
-        <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
-      </li>
+      {/* HIDDEN FOR RELEASE (CURES LOOK B 3, unit (64); config/buyThisDossier.js): off, no line is left for it. */}
+      {BUY_THIS_DOSSIER_ON && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
+          <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
+        </li>
+      )}
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
         <ExportDraftButton as={BoxVerb} />
       </li>
@@ -136,7 +148,9 @@ export default function DraftActions({ draft, reveal }) {
         <Suspense fallback={null}><SimulationDrawer variant="toolbar" as={BoxVerb} /></Suspense>
       </li>
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="forge">
-        <ForgeAgain handleGenerate={handleGenerate} generating={generating} as={BoxVerb} />
+        {daySpent
+          ? <ActionLine words={SIGN_IN_TO_FORGE} hint={SIGN_IN_TO_FORGE_HINT} onClick={() => onSignIn?.()} />
+          : <ForgeAgain handleGenerate={handleGenerate} generating={generating} as={BoxVerb} />}
       </li>
       {handleBack && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="settings">

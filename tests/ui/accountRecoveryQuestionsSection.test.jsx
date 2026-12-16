@@ -54,7 +54,7 @@ describe('AccountRecoveryQuestionsSection — already-set status', () => {
     expect(screen.getByText(/name of your first pet/i)).toBeTruthy();
     expect(screen.getByText(/what city were you born/i)).toBeTruthy();
     // When set, the control offers to replace, not first-time set.
-    expect(screen.getByText('Replace recovery questions')).toBeTruthy();
+    expect(screen.getByText('Replace questions')).toBeTruthy();
   });
 });
 
@@ -63,9 +63,9 @@ describe('AccountRecoveryQuestionsSection: not-set status', () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
-    await screen.findByText('You have not set any recovery questions yet.');
+    await screen.findByText('No recovery questions set.');
     expect(screen.queryByText(/Set up account recovery questions/i)).toBeNull();
-    expect(screen.getByText('Set recovery questions')).toBeTruthy();
+    expect(screen.getByText('Set questions')).toBeTruthy();
   });
 });
 
@@ -74,7 +74,7 @@ describe('AccountRecoveryQuestionsSection — saving', () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
-    fireEvent.click(await screen.findByText('Set recovery questions'));
+    fireEvent.click(await screen.findByText('Set questions'));
 
     // Two question pickers appear (labelled by SecurityQuestionsFields).
     fireEvent.change(screen.getByLabelText('First question'), { target: { value: 'first_pet' } });
@@ -88,7 +88,7 @@ describe('AccountRecoveryQuestionsSection — saving', () => {
       { slot: 2, questionId: 'birth_city' },
     ]);
 
-    fireEvent.click(screen.getByText('Save recovery questions'));
+    fireEvent.click(screen.getByText('Save questions'));
 
     await waitFor(() => expect(authSetSecurityAnswers).toHaveBeenCalledTimes(1));
     expect(authSetSecurityAnswers).toHaveBeenCalledWith({

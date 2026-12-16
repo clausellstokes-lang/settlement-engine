@@ -37,14 +37,10 @@ async function waitForDossier(page) {
   await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
 }
 
-function sizeButton(hero, label) {
-  return hero.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
-}
-
 function dossierMeta(page) {
   return page
     .locator('main')
-    .getByText(/\b(thorp|hamlet|village|town|city|capital|metropolis)\b\s*·\s*pop\.?\s*\d/i)
+    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
     .first();
 }
 
@@ -59,8 +55,13 @@ async function seedAnonCapAndRerender(page) {
       localStorage.setItem('sf.anon.gens', JSON.stringify({ date, full: 99, reroll: 99 }));
     } catch { /* private mode */ }
   });
-  const hero = page.getByLabel('Make a settlement');
-  await sizeButton(hero, 'Town').click();
+  // A signed-out first screen has no size to press since CURES LOOK 3, unit (27): the hero is mounted again by the app's own
+  // navigation, away and back (a reload would run the suite's storage reset again), and reads the cap afresh.
+  await page.evaluate(() => {
+    history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate'));
+    history.pushState({}, '', '/create'); dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await waitForHero(page);
 }
 
 function primaryHeroCta(hero) {
@@ -95,28 +96,25 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     await expect(hero.getByText(/Every street, every faction|each piece explains the others/i)).toBeVisible();
   });
 
-  test('hero exposes one anonymous size, Town, and no other', async ({ page }) => {
+  // MOVED BY CURES LOOK 3, unit (27) (the owner's word of about 10:07 UTC on 2026-12-16: for a signed-out visitor "remove both
+  // buttons ... Turn that larger title ... into a larger button with gold ink button. It's still just a town with all random"):
+  // the three cases of the one Town size button become these two.
+  test('a signed-out visitor sees no size and no "Forge a town"', async ({ page }) => {
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await expect(sizeButton(hero, 'Town')).toBeVisible();
-    // anchored: the Town station is proven visible above, so these absences are real.
-    await expect(sizeButton(hero, 'Hamlet')).toHaveCount(0);
-    await expect(sizeButton(hero, 'Village')).toHaveCount(0);
-    await expect(hero.locator('button[data-settlement-size]')).toHaveCount(1);
+    await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+    // anchored: the hero's heading is proven visible above, so these absences are real.
+    await expect(hero.locator('button[data-settlement-size]')).toHaveCount(0);
+    await expect(hero.getByRole('button', { name: /^Forge a town/ })).toHaveCount(0);
   });
 
-  test('the fixed size is Town, pressed from the start (aria-pressed)', async ({ page }) => {
+  test('the title is the forge: the heading holds the one gold button, "Forge a settlement"', async ({ page }) => {
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await expect(sizeButton(hero, 'Town')).toHaveAttribute('aria-pressed', 'true');
-  });
-
-  test('clicking the Town station keeps it pressed (there is nothing else to pick)', async ({ page }) => {
-    await waitForHero(page);
-    const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
-    await expect(sizeButton(hero, 'Town')).toHaveAttribute('aria-pressed', 'true');
-    await expect(hero.locator('button[data-settlement-size]')).toHaveCount(1);
+    const title = hero.getByRole('heading', { level: 1 }).getByRole('button', { name: 'Forge a settlement', exact: true });
+    await expect(title).toBeVisible();
+    await expect(title).toHaveClass(/sf-blot/);
+    await expect(primaryHeroCta(hero)).toHaveText('Forge a settlement');
   });
 
   test('"Begin a settlement" button is enabled before generation', async ({ page }) => {
@@ -130,7 +128,6 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('generation produces a dossier with name + tier + population', async ({ page }) => {
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
 
     await waitForDossier(page);
@@ -141,7 +138,6 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('anon counter is bumped in localStorage after a generation', async ({ page }) => {
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 
@@ -217,7 +213,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('soft cap: after DEFAULT_DAILY_CAP generations, hero swaps to "Sign in to continue"', async ({ page }) => {
     await seedAnonCapAndRerender(page);
 
-    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
+    const signInCta = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(signInCta).toBeVisible();
     await expect(page.getByRole('button', { name: /Forge a|Begin a settlement/i })).toHaveCount(0);
   });
@@ -225,7 +221,6 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
   test('returning to the page preserves generated settlement (state persistence)', async ({ page }) => {
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 
@@ -252,7 +247,6 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
     await waitForHero(page);
     const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
 

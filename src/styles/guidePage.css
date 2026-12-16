@@ -19,13 +19,10 @@
 .sg .guide-roll { max-width: var(--sg-read); }
 .sg .sg-roll.guide-roll li { display: block; }
 .sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited {   /* the row is the link: the name underlined, its line plain (outranks the grammar's link rule) */
-  display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-4);
+  display: block;   /* STRICT I 1: the row is the section's name alone, across the whole measure */
   text-decoration: none;
 }
-.sg .sg-roll.guide-roll a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-@media (max-width: 600px) {
-  .sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited { grid-template-columns: 1fr; row-gap: var(--space-1); }
-}
+.sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .sg .guide-steps { margin: 0 0 var(--space-4); padding-left: var(--space-6); }
 .sg .guide-steps > li { margin: var(--space-2) 0 0; }
 .sg .guide-steps > li:first-child { margin-top: 0; }

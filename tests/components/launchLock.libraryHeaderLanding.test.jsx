@@ -236,12 +236,14 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(purchasesOpen()).toBe(false);
   });
 
-  test('SaveQuotaMeter: the free-tier Upgrade is disabled with the pill, and a click does not route', () => {
+  // RE-AIMED (CURES LOOK B 3, unit (61); the chair's order of 11:18 UTC on 2026-12-16): before launch the free meter's
+  // Upgrade is not drawn at all, so no purchase is reachable from it, locked or live, and no launch pill stands there.
+  test('SaveQuotaMeter: the free-tier Upgrade is not shown before launch (no purchase control, no pill)', () => {
     const onUpgrade = vi.fn();
     render(<SaveQuotaMeter tier="free" used={3} max={3} onUpgrade={onUpgrade} />);
-    const upgrade = screen.getByText('Upgrade', { selector: 'button' });
-    expectLocked(upgrade);
-    fireEvent.click(upgrade);
+    expect(screen.queryByText('Upgrade', { selector: 'button' })).toBeNull();
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByText(/Available at launch/i)).toBeNull();
     expect(onUpgrade).not.toHaveBeenCalled();
   });
 
@@ -249,7 +251,7 @@ describe('closed (the default build): every purchase control here is locked and 
   // true is that the anon meter carries no purchase, locked or live: it carries no control at all, and no launch pill.
   test('SaveQuotaMeter: the anon meter carries no purchase (no control at all, no launch pill)', () => {
     render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
-    expect(screen.getByTestId('quota-label').textContent).toMatch(/Sign in free/);
+    expect(screen.getByTestId('quota-label').textContent).toMatch(/a free account/);
     expect(screen.queryAllByRole('button')).toHaveLength(0);
     expect(screen.queryByText(/Available at launch/i)).toBeNull();
   });
@@ -263,13 +265,14 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
-  test('SettlementCard: the free-tier menu row "Run campaigns. Upgrade" is disabled with the pill', () => {
+  // RE-AIMED BY STRICT F 1 (row 74; T-49 point 5): the card's menu sells nothing, so the row a free tier saw is gone in
+  // both builds; the menu itself opens (Canonize stands in it), so the absence is of the row and not of the menu.
+  test('SettlementCard: the free-tier menu carries no "Run campaigns. Upgrade" row', () => {
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLocked(row);
-    fireEvent.click(row);
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
   });
 
@@ -331,17 +334,14 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onNavigate).toHaveBeenCalledWith('pricing');
   });
 
-  test('SettlementCard: the menu upgrade row is enabled, pill-free, closes the menu and routes to pricing', () => {
+  test('SettlementCard: with purchases open the menu still carries no upgrade row (RE-AIMED BY STRICT F 1, row 74)', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: draftSave, canManageCampaigns: false, onNavigate });
-    fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
-    const row = screen.getByText(MENU_UPGRADE, { selector: 'button' });
-    expectLive(row, MENU_UPGRADE);
-    expect(row.style.flexWrap).toBe('');
-    fireEvent.click(row);
-    expect(onNavigate).toHaveBeenCalledWith('pricing');
-    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    expect(screen.getByText('Canonize', { selector: 'button' })).toBeTruthy();
+    expect(screen.queryByText(MENU_UPGRADE, { selector: 'button' })).toBeNull();
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 
   test('App header: Upgrade is enabled, pill-free, and routes to pricing', async () => {

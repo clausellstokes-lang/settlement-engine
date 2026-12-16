@@ -267,7 +267,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: inherit;
 }
 .lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
-.lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: var(--_ground); }
 /* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
    2.75rem high, so the tab's own sizes are held, as an anchor's are. */
 .lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
@@ -280,21 +280,48 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   border: 1px solid transparent; border-bottom: 0;
 }
 .lk-page .lk-tabs__group { text-decoration: none; }
-/* THE CHOSEN MAIN TAB HAS NO BOX (CURES LOOK 1, unit (15); the chair's order of 01:07 UTC on 2026-12-16): it is marked as the row
-   beneath marks its chosen tab, by the same underline (2 px of the rubric), on the row's own rule; its words the page's ink. At a
-   phone the box no longer holds the word, so "SUMMARY" no longer runs out of it into the next tab. */
-.lk-tabs__group.is-on { color: var(--_ink); border-color: transparent; border-bottom: 2px solid var(--_rubric); background: transparent; }
-.lk-tabs__subs { gap: 0 1.3rem; padding: 0.15rem 0.2rem 0; }
+/* THE CHOSEN MAIN TAB STANDS IN ITS THREE-SIDED BOX (CURES LOOK 3, unit (37); the owner's word of about 04:09 UTC on
+   2026-12-16, "the three sides tab borders for the main tabs and the blotch for the sub tabs"): its box of lines on three sides,
+   joined to the row's rule, on the ground, as before unit (15); (15)'s underline on the main row is gone. */
+.lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_ink-strong); background: var(--_ground); }
+/* THE CHOSEN SUB TAB IS THE KIT'S BLACK BLOT (CURES LOOK 3, unit (37); the owner's word of about 03:56 UTC on 2026-12-16, the
+   chair's orders of 04:03, 04:08 and 04:10 UTC): no underline. Every sub tab, chosen or not, has the same room at its sides
+   (--_sub-pad), and the row's gap gives that room back, so no word moves, on choosing or against the old row. The row's own box
+   reaches past the column by the blot's side reach and the room, so the first and the last tabs' reach is not cut by its
+   sideways scroll, and the first word stands where it stood. */
+.lk-tabs { --_sub-pad: 0.65rem; --_sub-gap: 0rem; }
+.lk-tabs__subs {
+  gap: 0 var(--_sub-gap); padding: 0.15rem var(--blot-tight-rx, 0.5rem) 0;
+  margin: 0 calc(0.2rem - var(--blot-tight-rx, 0.5rem) - var(--_sub-pad));
+}
 .lk-tabs__sub {
   display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700;
-  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent;
+  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent; padding: 0 var(--_sub-pad);
 }
 .lk-page .lk-tabs__sub { text-decoration: none; }
-.lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
+/* The ink, as a plain box of the chosen ink until the blot's outline arrives (or wherever masks never do). */
+.lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    /* the blot: exactly the tab's 2.75rem press box in height, past it at the sides by the tight reach alone, the tight outline */
+    .lk-tabs__sub.is-on { position: relative; isolation: isolate; }
+    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; }
+    .lk-tabs__sub.is-on::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
+      inset: 0 calc(0px - var(--blot-tight-rx, 0px));
+      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+    }
+  }
+}
+@media (forced-colors: active) { .lk-tabs__sub.is-on { border-bottom-color: CanvasText; } }
 /* THE CRISIS TAB IS DRAWN AS ITS SIBLINGS (CURES LOOK 2, unit (27); the owner's word of about 03:03 UTC on 2026-12-16: "change
    crisis so that it is no longer a black box with red coloring but consistent with the rest"): no ground, no blot, no red word,
    their weight; chosen, it takes their underline (`.lk-tabs__sub.is-on`). Its class `is-crisis` stays on the markup and draws nothing. */
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
+/* NO HOVER SIGN ON A DARK GROUND (CURES LOOK 3, unit (37)(g); the chair's order of 05:19 UTC on 2026-12-16): a tab that keeps the
+   launch ground (War, Faith, when their switch is on) takes the link's sign in its own light ink, never the page's dark. */
+.lk-tabs__sub.is-launch { --sf-link-ink: var(--lk-launch-ink); }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */
 .lk-rating { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
@@ -358,9 +385,11 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-tabs__subs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .lk-tabs__subs > .lk-tabs__sub { flex: none; }
 @media (max-width: 40rem) {
-  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 0; }
+  /* the four main tabs share the row by their words' widths and the room left over in equal parts, so the words stand evenly
+     spaced and each stays inside its box (CURES LOOK 3, unit (37)) */
+  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 auto; }
   .lk-tabs__group { justify-content: center; box-sizing: border-box; padding: 0 0.2rem; letter-spacing: 0.02em; }
-  .lk-tabs__subs { gap: 0 1rem; }
+  .lk-tabs { --_sub-pad: 0.55rem; --_sub-gap: 0rem; }
 }
 .lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
 
@@ -396,4 +425,23 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-tabs__subs[data-more-start][data-more-end] {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+/* GALLERY VISITOR 1, unit (53): A ROW OF FIVE MAIN TABS (a listed Gallery settlement's page, its "Community" last) does not shrink
+   its tabs at a phone: it keeps their own size and spacing and scrolls sideways, fading at the edge that holds more, as the
+   sub-tabs' row does. A row of four is as it was. */
+@media (max-width: 40rem) {
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { overflow-x: auto; scrollbar-width: none; }
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 0.9rem; letter-spacing: 0.06em; }
+  .lk-tabs__groups[data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start] {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start][data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
 }

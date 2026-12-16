@@ -9,11 +9,12 @@ import Button from '../primitives/Button.jsx';
 import Pill from '../primitives/Pill.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
+import GalleryCommentNoticeList from './GalleryCommentNoticeList.jsx';
 
 function formatMessageDate(value) {
-  if (!value) return 'Date unavailable';
+  if (!value) return 'No date';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Date unavailable';
+  if (Number.isNaN(date.getTime())) return 'No date';
   return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
@@ -50,7 +51,7 @@ export default function AccountMessagesSection({ onReply }) {
         {error && (
           <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', color: BODY, fontSize: FS['14'] }}>
             <span style={{ flex: 1 }}>{error}</span>
-            <Button variant="secondary" size="sm" onClick={refresh}>Retry</Button>
+            <Button variant="secondary" size="sm" onClick={refresh}>Try again</Button>
           </div>
         )}
 
@@ -78,7 +79,7 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {selected.kind === 'direct' && (
               <Button variant="primary" size="md" onClick={() => onReply?.(selected)} style={{ alignSelf: 'flex-start' }}>
-                Reply in Customer Support
+                Reply in Support
               </Button>
             )}
           </article>
@@ -86,7 +87,7 @@ export default function AccountMessagesSection({ onReply }) {
           <div role="status" style={{ color: BODY, fontSize: FS['14'], padding: `${SP.md}px 0` }}>Opening your messages…</div>
         ) : messages.length === 0 && !error ? (
           <div style={{ color: SECOND, fontSize: FS['14'], lineHeight: 1.5 }}>
-            You have no messages from SettlementForge.
+            No messages.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
@@ -103,9 +104,10 @@ export default function AccountMessagesSection({ onReply }) {
                   onClick={() => openMessage(message)}
                   style={{
                     justifyContent: 'flex-start', textAlign: 'left', whiteSpace: 'normal',
-                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box; an unread row keeps its ground.
-                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: unread ? GOLD_SOFT : 'transparent',
-                    padding: `${SP.md}px ${unread ? SP.md : 0}px`,
+                    // ACCOUNT SHEET 1: a row on the paper under a hairline, no box. (c5) of COMMUNITY REPLIES 1 (the chair's order of
+                    // 11:24 UTC on 2026-12-16): an unread row has no ground of its own; its bold line and "Unread" mark it.
+                    border: 0, borderTop: '1px solid var(--oc-ink-hairline)', background: 'transparent',
+                    padding: `${SP.md}px 0`,
                   }}
                 >
                   <span style={{ display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column', gap: SP.xs }}>
@@ -126,11 +128,13 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {hasMore && (
               <Button variant="secondary" size="sm" disabled={loading || loadingMore} onClick={loadMore} style={{ alignSelf: 'center' }}>
-                {loadingMore ? 'Loading…' : 'Load more messages'}
+                {loadingMore ? 'Loading…' : 'Show earlier messages'}
               </Button>
             )}
           </div>
         )}
+        {/* COMMUNITY REPLIES 1, R2: the replies to your comments and your @names, under the site's messages */}
+        {!selected && <GalleryCommentNoticeList />}
       </div>
     </Section>
   );

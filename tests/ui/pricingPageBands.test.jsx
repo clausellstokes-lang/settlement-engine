@@ -60,7 +60,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import PricingPage from '../../src/components/PricingPage.jsx';
 import {
-  getActiveAiCosts, SINGLE_DOSSIER, TIERS,
+  getActiveAiCosts, getActivePacks, SINGLE_DOSSIER, TIERS,
 } from '../../src/config/pricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, getFounderBreakEvenMonths,
@@ -95,13 +95,14 @@ describe('PricingPage — the five-band drift contract', () => {
     }
   });
 
-  it('the anchor sentence carries the starter pack per-credit label', () => {
+  // The starter-rate sentence went (the strict pass, unit B, row 139): the packs' table states the price per credit.
+  // The estimate's line now names the pack its dollar figures use, the one the anchor is (row 140).
+  it('the estimate sentence names the starter pack the dollar figures use', () => {
     const { container } = renderPage();
     const anchor = getCreditAnchor();
     expect(anchor).toBeTruthy();
-    expect(container.textContent).toContain(
-      tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel }),
-    );
+    const starter = Object.values(getActivePacks()).find((p) => p.key === anchor.packKey);
+    expect(container.textContent).toContain(tp('band3.taskMenu.estimate', { credits: starter.credits }));
   });
 
   // ⛔ THE CHARTER ARITHMETIC IS GONE (ODQ §118). It priced a chair — "$99 is
@@ -115,7 +116,7 @@ describe('PricingPage — the five-band drift contract', () => {
     const text = container.textContent;
     const months = getFounderBreakEvenMonths();
     expect(months).toBe(Math.ceil(TIERS.founder.priceCents / TIERS.cartographer.priceCents));
-    expect(text).toContain(tp('band2.charter.sustainability', { seats: 30 }));
+    expect(text).toContain(tp('band2.charter.lead', { seats: 30 }));
     // ⛔ EACH FACT ONCE, INSIDE THE BAND. It stated the cap three times and the
     // invitation twice within five rendered lines, the counter's unavailable-count
     // fallback being a verbatim repeat of the lead's second clause. Scoped to the
@@ -125,7 +126,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(charter, 'the charter band did not render').toBeTruthy();
     expect(charter.textContent.match(/30 chairs/g) || [], 'the chair cap is stated more than once in the band').toHaveLength(1);
     expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
-    // anchored: the line above asserts this same rendered text CONTAINS the charter sustainability sentence, so the page is proven rendered
+    // anchored: the line above asserts this same rendered text CONTAINS the charter's lead, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
     // The failure policy renders verbatim (the verified-refund promise).
     expect(text).toContain(tp('band3.taskMenu.failurePolicy'));
@@ -136,6 +137,12 @@ describe('PricingPage — the five-band drift contract', () => {
   // cut by the chair's ruling on the pricing lane's Q1 (the sample's plan table carries no note);
   // what says where Surveyor went is now the ladder's own `surveyor-stages` row, which reads
   // 'per task' in the table, and the Surveyor's own section, which follows the table on the page.
+  // THE CONTROL OF HOME'S HIDDEN SURVEYOR (the owner's word of about 12:58 UTC on 2026-12-16; CURES LOOK 4): Home's plan strip no
+  // longer shows the Surveyor; Pricing keeps the Surveyor's own section.
+  it('the Surveyor\'s section stays on Pricing', () => {
+    const { container } = renderPage();
+    expect(container.querySelector('#tier-surveyor-name')?.closest('section'), 'the Surveyor section did not render').toBeTruthy();
+  });
   it('the comparison table says where Surveyor went', () => {
     const { container } = renderPage();
     const table = container.querySelector('#comparison-heading').closest('section');
@@ -242,6 +249,11 @@ describe('PricingPage — the five-band drift contract', () => {
     cells.forEach((td, i) => {
       const plan = heads[i].id;
       expect(plan, 'each plan\'s head carries its name\'s id').toMatch(/^tier-.+-name$/);
+      // The reader's own plan prints its state in the button's place, and no control (the strict pass, unit B, row 27).
+      if (td.children[0].matches('p.pr-terms') && td.children[0].textContent === 'Current plan') {
+        expect(td.querySelectorAll('button, a, input, select').length, `${plan}: a state is no control`).toBe(0);
+        return;
+      }
       expect(td.children[0].tagName, `${plan}: the action cell holds the CTA`).toBe('BUTTON');
       expect(td.querySelectorAll('button, a, input, select').length, `${plan}: the button is alone in its cell`).toBe(1);
       [...td.children].slice(1).forEach((el) => {
@@ -262,7 +274,12 @@ describe('PricingPage — the five-band drift contract', () => {
     const group = row.closest('tbody').querySelector('tr.sg-group th').textContent;
     expect(group, 'the row stands in the AI group').toBe(tp('band4.areas').ai);
     const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
-    expect(cells).toEqual([tp('band4.notIncluded'), String(TIERS.cartographer.monthlyCredits)]);
+    // Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): the missing cell shows a hyphen, hidden from a screen reader,
+    // and speaks "Not included" from a visually hidden span; its meaning is unchanged.
+    expect(cells).toEqual([`-${tp('band4.notIncluded')}`, String(TIERS.cartographer.monthlyCredits)]);
+    const missing = row.querySelector('td');
+    expect(missing.querySelector('.pr-none[aria-hidden="true"]').textContent).toBe('-');
+    expect(missing.querySelector('.sg-vh').textContent).toBe(tp('band4.notIncluded'));
     // anchored: the row was found and its cells read live above; no ladder row carries its figure
     expect(ENTITLEMENT_LADDER.flatMap((g) => g.rows).some((r) => r.cartographer === TIERS.cartographer.monthlyCredits),
       'the row is the page\'s, not a ladder row').toBe(false);

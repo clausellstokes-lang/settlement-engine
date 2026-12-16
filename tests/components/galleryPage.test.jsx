@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
     reportGalleryDossier: vi.fn(),
     GALLERY_SORT_OPTIONS: [
       ['relevant', 'Most relevant'],
-      ['top_voted', 'Top voted'],
+      ['top_voted', 'Most liked'],
     ],
   },
   storeState: {
@@ -102,21 +102,23 @@ describe('GalleryPage', () => {
     // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4", then "4 votes". RE-AIMED
     // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
     // is in its spoken name, unchanged.
-    expect(screen.getByRole('button', { name: 'Upvote (4 votes)' }).textContent).toBe('▴4');
+    // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
+    expect(screen.getByRole('button', { name: /^Like .+ \(4 likes\)$/ }) /* RE-AIMED (STRICT D, D82): names its settlement */.textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
       expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'bramblefen' } });
       expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen');
-      expect(screen.getByText('Back to gallery')).toBeTruthy();
+      expect(screen.getByText('Back to the Gallery')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC): was 'Back to gallery'
     });
   });
 
   // RESTORATION #10 — the shared Page frame + PageHeader identity and the
   // Segmented view switch were dropped at the composite (the tabs went
   // identity-less). This pins that the index carries the page title, the
-  // secondary "Forge your own" CTA, and the labelled 3-tab switch.
-  test('carries the shared page identity: header, forge CTA, and the tab switch', async () => {
+  // labelled 3-tab switch. RE-AIMED (GALLERY VISITOR 1, unit (45); the owner's word of 2026-12-16, "Also remove the forge
+  // your own in the gallery page"): the head carries NO "Forge your own"; was: it carried one.
+  test('carries the shared page identity: header, no forge CTA, and the tab switch', async () => {
     // A non-empty gallery so the empty-state's own forge invitation stays hidden
     // and the ONE forge CTA on screen is the shared page header's (the identity
     // under test). A duplicate here would mean GalleryList kept its old header.
@@ -130,7 +132,7 @@ describe('GalleryPage', () => {
     await screen.findByText('Xtown');
     // Exactly one page title (the shared PageHeader), not two.
     expect(screen.getByRole('heading', { name: 'Gallery' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /forge your own/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
 
     const group = screen.getByRole('group', { name: 'Gallery view' });
     expect(group).toBeTruthy();
@@ -177,7 +179,7 @@ describe('GalleryPage', () => {
     // LOOK PANELS 4, P4-1: the visible mark is the word, the first of its spoken name.
     expect(dismiss.textContent.trim()).toBe('Dismiss');
     // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
-    // Gallery's one line is the product's own "No public dossiers yet."; the sentence about what a share shows leaves.
+    // Gallery's one line is the product's own "No settlements yet."; the sentence about what a share shows leaves.
     expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
     expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
   });
@@ -193,10 +195,10 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     await screen.findByText('Bramblefen');
-    fireEvent.click(screen.getByTitle('Upvote'));
+    fireEvent.click(screen.getByTitle('Like'));
     await waitFor(() => {
       expect(mocks.galleryApi.toggleGalleryVote).toHaveBeenCalledWith('settlement-1');
-      expect(screen.getByTitle('Remove upvote')).toBeTruthy();
+      expect(screen.getByTitle('Remove like')).toBeTruthy();
     });
   });
 
@@ -226,7 +228,7 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     fireEvent.click(await screen.findByText('Bramblefen'));
-    await screen.findByText('Back to gallery');
+    await screen.findByText('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
     fireEvent.click(screen.getByTitle('Report settlement'));
     fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Needs review' } });
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));

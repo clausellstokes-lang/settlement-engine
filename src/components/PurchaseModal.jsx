@@ -16,7 +16,7 @@ import { isConfigured } from '../lib/supabase.js';
 import { purchasesOpen } from '../lib/launchGate.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
-import { getTierDisplayName, getActivePacks } from '../config/pricing.js';
+import { getTierDisplayName, getActivePacks, TIERS } from '../config/pricing.js';
 import { t } from '../copy/index.js';
 import { GOLD, INK, INK_DEEP, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, swatch } from './theme.js';
 import Button from './primitives/Button.jsx';
@@ -113,6 +113,15 @@ export default function PurchaseModal({ onClose }) {
     key: pack.key,
     tier: pack.tier,
   }));
+  // NO SAVING IS TYPED BY HAND (T-49 point 7 (b), the strict pass, unit B, row 165): a pack's saving is worked here
+  // from the two prices the dialog prints, its own and the smallest pack's, per credit, and rounded down.
+  const starterPack = PRODUCTS[creditPacks[0]?.key];
+  const savingOf = (p) => {
+    if (!starterPack || !p || p === starterPack) return null;
+    const perCredit = (x) => Number(String(x.price).replace(/[^0-9.]/g, '')) / x.credits;
+    const pct = Math.floor((1 - perCredit(p) / perCredit(starterPack)) * 100);
+    return pct > 0 ? `${pct}% off` : null;
+  };
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- backdrop click-to-close; keyboard dismissal (Escape) is handled by useDialogFocusTrap.
@@ -169,7 +178,7 @@ export default function PurchaseModal({ onClose }) {
             border: `1px solid ${GOLD}33`,
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
-            <span style={{ fontSize: FS.sm, color: SECOND, fontFamily: sans }}>Current Balance</span>
+            <span style={{ fontSize: FS.sm, color: SECOND, fontFamily: sans }}>Balance</span>
             <span style={{ fontSize: FS.xl, fontWeight: 700, color: GOLD, fontFamily: sans }}>
               {isElevated ? '\u221E Unlimited' : `${creditBalance} credits`}
             </span>
@@ -221,6 +230,7 @@ export default function PurchaseModal({ onClose }) {
             {creditPacks.map(({ key, tier }) => {
               const p = PRODUCTS[key];
               if (!p) return null;
+              const saving = savingOf(p);
               const isBest = tier === 'best';
               const isValue = tier === 'value';
               const borderColor = isBest ? '#2a7a2a' : isValue ? GOLD : BORDER;
@@ -247,14 +257,14 @@ export default function PurchaseModal({ onClose }) {
                   }}
                 >
                   {/* Discount badge */}
-                  {p.discount && (
+                  {saving && (
                     <div style={{
                       position: 'absolute', top: -10, right: -4,
                       padding: '2px 8px',
                       background: accentColor, color: swatch.white,
                       fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, letterSpacing: '0.02em',
                     }}>
-                      {p.discount}
+                      {saving}
                     </div>
                   )}
 
@@ -262,7 +272,7 @@ export default function PurchaseModal({ onClose }) {
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textTransform: 'uppercase' }}>Credits</div>
                   <div style={{ fontSize: FS.xl, fontWeight: 700, color: accentColor }}>{p.price}</div>
                   <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
-                    {loading === key ? 'Redirecting...' : p.perCredit + '/ea'}
+                    {loading === key ? 'Opening checkout…' : `${p.perCredit} a credit`}
                   </div>
                   {/* The launch pill wraps inside the tile, set compact: three tiles share
                       one row, and the canonical pill's longest word alone widened each
@@ -291,14 +301,14 @@ export default function PurchaseModal({ onClose }) {
                 disabled={!purchasesAreOpen}
                 style={{ marginTop: 2, width: 18, height: 18, flexShrink: 0 }}
                 aria-label={purchasesAreOpen
-                  ? 'Save my card for automatic credit reloads'
-                  : `Save my card for automatic credit reloads, ${AVAILABLE_AT_LAUNCH}`}
+                  ? 'Save my card for automatic reloads'
+                  : `Save my card for automatic reloads, ${AVAILABLE_AT_LAUNCH}`}
               />
               <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
                 {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginRight: 6 }} />}
-                Save my card for automatic credit reloads. When your balance runs low we'll
-                top it back up to your target and charge this card. Off by default. Manage or
-                cancel anytime from your account.
+                Save my card for automatic reloads. When your balance runs low, this card is
+                charged to bring it back to your target. Off by default. Turn it off in your
+                Account at any time.
               </span>
             </label>
           )}
@@ -337,10 +347,10 @@ export default function PurchaseModal({ onClose }) {
                   textDecoration: 'underline', fontFamily: sans, fontSize: 'inherit',
                 }}
               >
-                {loading === 'premium' ? 'Redirecting...' : `or upgrade to ${getTierDisplayName('premium')}`}
+                {loading === 'premium' ? 'Opening checkout…' : `Subscribe to ${getTierDisplayName('premium')}`}
                 {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
               </button>
-              {' '}for a monthly credit allowance.
+              {' '}for {TIERS.cartographer.monthlyCredits} credits a month.
             </div>
           )}
 
@@ -350,7 +360,7 @@ export default function PurchaseModal({ onClose }) {
           <CaptchaGate action="checkout" onToken={setCaptchaToken} className="captcha-checkout" />
 
           <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, textAlign: 'center', lineHeight: 1.5 }}>
-            Payments are processed by Stripe. Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.
+            Stripe processes payments. Pack credits do not expire; monthly Cartographer credits end with their billing period.
           </div>
 
           {/* Point-of-purchase legal links (additive only — no paid-surface

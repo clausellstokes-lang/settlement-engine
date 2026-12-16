@@ -44,7 +44,7 @@ describe('the card counts one as one', () => {
 
   it('the vote\'s count keeps its own word for one (voteCountLabel, untouched)', () => {
     const { container } = card({ netVotes: 1 });
-    expect(container.querySelector('.gx-vote').getAttribute('aria-label')).toBe('Upvote (1 vote)');
+    expect(container.querySelector('.gx-vote').getAttribute('aria-label')).toMatch(/^Like .+ \(1 like\)$/); // RE-AIMED (STRICT D, D82): the spoken name names the settlement
   });
 
   it('a hub draws this same card', () => {
@@ -54,7 +54,7 @@ describe('the card counts one as one', () => {
 
   it('the card\'s Copy link carries no hover title (the chair\'s ruling of 18:41 UTC)', () => {
     const { container } = card({});
-    const btn = [...container.querySelectorAll('.gx-foot > button')].find((b) => b.textContent === 'Copy link');
+    const btn = [...container.querySelectorAll('.gx-foot > button')].find((b) => b.textContent === 'Share'); // RE-AIMED (STRICT D, D87): was 'Copy link'
     expect(btn).toBeTruthy();
     expect(btn.hasAttribute('title')).toBe(false);
   });

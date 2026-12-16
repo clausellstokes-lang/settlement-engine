@@ -237,7 +237,7 @@ test.describe('desktop (Chromium)', () => {
     expect(seen).toEqual([
       'Skip to content', 'SettlementForge home',
       'Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About',
-      'Sign In',
+      'Sign in',
     ]);
   });
 
@@ -458,7 +458,7 @@ test.describe('phone (WebKit, iPhone 13)', () => {
     await settleHeader(page);
     const m = await page.evaluate(() => {
       const header = document.querySelector('.parchment-bg > header');
-      const plate = [...header.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Sign In');
+      const plate = [...header.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Sign in');
       const home = header.querySelector('button[aria-label="SettlementForge home"]');
       const bar = [...document.querySelectorAll('.parchment-bg > nav')].find((d) => getComputedStyle(d).position === 'fixed');
       const box = (el) => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right }; };

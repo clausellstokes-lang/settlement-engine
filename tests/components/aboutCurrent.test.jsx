@@ -44,7 +44,7 @@ describe('ABOUT-CURRENT — the Navigation list is the header', () => {
 
   it('the rendered Navigation rows carry the header labels in the header order', () => {
     const { container } = render(<HowToUse />);
-    const nav = [...container.querySelectorAll('h3')].find((h) => h.textContent === 'Navigation');
+    const nav = [...container.querySelectorAll('h3')].find((h) => h.textContent === 'Find each page'); // STRICT I 1: the group's task (G1)
     expect(nav, 'the Navigation sub-section renders').toBeTruthy();
     const labels = [...nav.parentElement.querySelectorAll('div > span:first-child')].map((s) => s.textContent);
     expect(labels.slice(0, NAV.length)).toEqual(NAV.map((n) => n.label));
@@ -58,9 +58,9 @@ describe('ABOUT-CURRENT — the Navigation list is the header', () => {
     expectAbsentWithAnchor(container.textContent, 'Settlements tab', `In the ${library}`, 'rendered Guide');
     const src = read('src/components/HowToUse.jsx');
     expectAbsentWithAnchor(src, 'Settlements tab', 'In the {LIBRARY}', 'Guide source');
-    // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2): the Guide names the Library in bold no more; a bold
-    // label it still prints keeps the source collection live.
-    expectAbsentWithAnchor(src, 'Settlements</strong> tab', '<strong>Edit Names</strong>', 'Guide source, bold');
+    // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2; STRICT I 1): the Guide names a control in quotation
+    // marks now, through its <Q> part, and no longer in bold; a control it still quotes keeps the source collection live.
+    expectAbsentWithAnchor(src, 'Settlements</Q> tab', '<Q>Edit Names</Q>', 'Guide source, quoted');
   });
 });
 

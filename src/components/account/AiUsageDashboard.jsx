@@ -100,7 +100,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.sm }}>
         <Kpi label="Tokens (30 days)" value={fmtInt(agg.totalTokens)} />
-        <Kpi label="Est. cost (30 days)" value={fmtUsd(usd)} sub="estimate" />
+        <Kpi label="Cost estimate (30 days)" value={fmtUsd(usd)} sub="estimate" />
         <Kpi label="Requests" value={fmtInt(agg.requests)} />
         <Kpi label="Active days" value={fmtInt(agg.activeDays)} />
       </div>
@@ -137,8 +137,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
       )}
 
       <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5, background: GOLD_BG, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px` }}>
-        Costs are <strong>estimates</strong> from a price table. Your provider’s console shows what you
-        were charged.
+        Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged.
       </div>
     </div>
   );

@@ -8,7 +8,7 @@
  *      surfaces as a note while checkout proceeds anyway.
  *   2. The explicit "Record referral" button lands the intent pre-checkout,
  *      and a later buy does NOT re-send it.
- *   3. The "Have a code?" disclosure hands the typed code to startCheckout
+ *   3. The "Add a code" disclosure hands the typed code to startCheckout
  *      via options.redeemCode.
  *   4. A user with a prior referral row never sees the field.
  *
@@ -133,7 +133,7 @@ describe('PurchaseModal — referral intent rider', () => {
     render(<PurchaseModal onClose={() => {}} />);
 
     // Anchor on settled content, then confirm the field stayed hidden.
-    await screen.findByText('Current Balance');
+    await screen.findByText('Balance');
     await waitFor(() => expect(screen.queryByLabelText(REFERRER_LABEL)).toBeNull());
   });
 });
@@ -141,7 +141,7 @@ describe('PurchaseModal — referral intent rider', () => {
 describe('PurchaseModal — redeem-code rider', () => {
   test('the disclosure hands the typed code to startCheckout options', async () => {
     render(<PurchaseModal onClose={() => {}} />);
-    await screen.findByText('Current Balance');
+    await screen.findByText('Balance');
 
     fireEvent.click(screen.getByRole('button', { name: t('purchase.haveCode') }));
     fireEvent.change(screen.getByLabelText(t('purchase.codeLabel')), {
@@ -159,7 +159,7 @@ describe('PurchaseModal — redeem-code rider', () => {
   test('a code stashed by the Account page pre-fills the open disclosure', async () => {
     sessionStorage.setItem('sf_pending_redeem_code', 'SFC-FROMACCOUNTX');
     render(<PurchaseModal onClose={() => {}} />);
-    await screen.findByText('Current Balance');
+    await screen.findByText('Balance');
 
     // Pre-expanded: the input is already visible with the stashed code.
     expect(screen.getByLabelText(t('purchase.codeLabel')).value).toBe('SFC-FROMACCOUNTX');

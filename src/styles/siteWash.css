@@ -233,3 +233,32 @@
 @media (min-width: 601px) {
   .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, calc(0px - var(--sf-header-h))); }
 }
+
+/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (65) THE PAPER ENDS WITH ITS TEXT (the owner's word of about 11:37 UTC on 2026-12-16, "make sure height is determined by
+   text"). The paper (2 above) spanned main, and main is held at least the window's height (index.css `.app-route-main`, the
+   route's floor against a shift while a page's chunk loads), so a short page's paper ran on to the footer. At the desk, under
+   the wash (a settlement's page apart, whose ground is the dossier's own), the paper is drawn on the page's grammar root
+   instead, by the same rule and the same seeded mask: it ends the sheet's own foot room below the last line and dissolves
+   there as at its top and sides; main keeps its floor, so on a short page the footer still stands at the window's foot and
+   the painting shows between. A page taller than the window ends exactly where it did. AT A PHONE (600 px and under) the
+   painting stands at the page's head alone and the ground below it is the paper's own tone, so the paper runs on to the
+   footer as it did (4 above): ending it there would leave only a faint seam. */
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content:has(.sg)::before { content: none; }
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg) { position: relative; }
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: var(--wash-band);
+    bottom: var(--wash-fband);
+    left: calc(50% - var(--core-half) - var(--wash-dl));
+    width: calc(2 * var(--core-half) + var(--wash-dl) + var(--wash-dr));
+    background: var(--sem-page-bg);
+    -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+            mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+    will-change: transform;
+  }
+}

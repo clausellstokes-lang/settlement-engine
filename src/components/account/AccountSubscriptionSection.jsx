@@ -15,8 +15,6 @@ import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, la
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { DOOR } from '../../lib/underDevelopment.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
@@ -93,15 +91,6 @@ export default function AccountSubscriptionSection({
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
             </div>
           </div>
-          {!isElevated && auth.tier !== 'premium' && (
-            <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
-              {/* SB3 (the seventeenth chair's ruling T-35): two sentences, the mark (W-146) ending
-                  the one that names only closed things while either of its doors is closed. */}
-              <b style={{ color: swatch['#7C3AED'] }}>Cartographer unlocks:</b> unlimited saves and unlimited
-              PDF/JSON export. It also unlocks neighbours and custom content.
-              <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} />
-            </div>
-          )}
         </div>
 
         {/* The credits' row: the free-narration note when the balance is 0 and the free narration is unused.
@@ -136,7 +125,7 @@ export default function AccountSubscriptionSection({
           {!isElevated && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <b style={{ color: AMBER }}>
-                {activeSaves >= maxSaves ? 'Saves full.' : 'One save left.'}
+                {activeSaves >= maxSaves ? 'Library full.' : 'Room for one more.'}
               </b>{' '}
               {/* "cloud sync" struck (TIER-PARITY-FIX V6's rule, routed to SW-9): free saves are server
                   rows too (migrations 014/024/033), so sync is no Cartographer difference. */}
@@ -172,7 +161,7 @@ export default function AccountSubscriptionSection({
             onClick={handleManageBilling}
             disabled={portalBusy || !isConfigured}
           >
-            {portalBusy ? 'Opening portal...' : 'Manage subscription'}
+            {portalBusy ? 'Opening billing…' : 'Manage subscription'}
           </Button>
         </div>
       )}
@@ -235,7 +224,7 @@ export default function AccountSubscriptionSection({
                   <span style={{ fontSize: FS.lg, fontWeight: 700, ...(purchasesAreOpen ? { color: INK } : launchSkin.shimmer) }}>{p.credits}</span>
                   <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>credits</span>
                   <span style={{ fontSize: FS['14'], fontWeight: 700, color: purchasesAreOpen ? accent : launchSkin.ink }}>{p.price}</span>
-                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Redirecting...' : p.perCredit + '/ea'}</span>
+                  <span style={{ fontSize: FS['14'], color: purchasesAreOpen ? MUTED : launchSkin.ink }}>{purchasing === key ? 'Opening checkout…' : p.perCredit + ' each'}</span>
                   {/* The pill wraps inside the tile with narrower side padding, so three
                       tiles still share a 375px phone row; narrower screens wrap the row. */}
                   {!purchasesAreOpen && (

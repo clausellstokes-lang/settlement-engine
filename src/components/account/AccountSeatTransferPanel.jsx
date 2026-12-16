@@ -87,11 +87,11 @@ function when(iso) {
 }
 
 const STATE_LABEL = {
-  initiated: 'Awaiting the outgoing holder’s confirmation',
-  nominee_verified: 'Verified: awaiting payment',
-  awaiting_payment: 'Awaiting the $99 payment',
-  cooling: 'In the 72-hour review period',
-  finalized: 'Completed: the seat has transferred',
+  initiated: 'Waiting for the outgoing holder’s confirmation',
+  nominee_verified: 'Verified: waiting for payment',
+  awaiting_payment: 'Waiting for the $99 payment',
+  cooling: 'In the 72-hour review',
+  finalized: 'Chair transferred.',
 };
 const PAYOUT_LABEL = {
   none: null,
@@ -99,7 +99,7 @@ const PAYOUT_LABEL = {
   releasing: 'Your payout is being released',
   released: 'Your payout has been released',
   held: 'Your payout is on hold',
-  failed: 'Your payout could not be completed. Contact support',
+  failed: 'Your payout was not completed. Write to Support.',
 };
 
 /**
@@ -160,26 +160,26 @@ function BuybackAffordance({ onDone }) {
 
   return (
     <div style={{ marginTop: SP.xl }}>
-      <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Sell your seat back</div>
+      <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Sell your chair back</div>
       <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 ${SP.sm}px` }}>
-        You can sell your Founder seat back to SettlementForge at any time. The seat returns
-        to the pool and you receive the standing buyback amount at the payout form you elect.
+        Sell your chair back to SettlementForge at any time, and receive the buyback amount in
+        the payout you choose.
       </p>
       {step === 'idle' ? (
         <div>
           <Row label="Your payout">
-            <select aria-label="Buyback payout form" value={payoutForm}
+            <select aria-label="Buyback payout" value={payoutForm}
               onChange={(e) => setPayoutForm(e.target.value)} style={{ ...textInputStyle, width: 220 }}>
-              <option value="connect_cash">Cash via Stripe (requires onboarding)</option>
+              <option value="connect_cash">Cash through Stripe (needs a payout account)</option>
               <option value="account_credits">Account credits</option>
             </select>
           </Row>
           <div style={{ marginTop: SP.md }}>
             <Button variant="secondary" size="md" disabled={busy} onClick={start}>
-              {busy ? 'Working…' : 'Sell seat back: email me a code'}
+              {busy ? 'Working…' : 'Sell chair back: email me a code'}
             </Button>
           </div>
-          <Note>You’ll confirm with an emailed code. Re-enter your password first if prompted.</Note>
+          <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
         </div>
       ) : (
         <div>
@@ -245,7 +245,7 @@ export default function AccountSeatTransferPanel({ auth }) {
       await refresh();
       return out;
     } catch (e) {
-      setError(e?.message || 'The request could not be completed.');
+      setError(e?.message || 'The request did not finish. Try again.');
       return null;
     } finally {
       setBusy(false);
@@ -276,14 +276,13 @@ export default function AccountSeatTransferPanel({ auth }) {
   if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;
 
   return (
-    <Section title="Founder seat transfer">
+    <Section title="Chair transfer">
         <div>
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (
             <div>
               <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
-                You have been offered Founder seat #{incoming.seat_id} for $99, through the
-                official transfer process.
+                You have been offered Founder chair #{incoming.seat_id} for $99.
               </p>
               {incoming.state === 'initiated' && (
                 <Button variant="primary" size="md" disabled={!purchasesAreOpen || busy}
@@ -311,7 +310,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         if (out?.url) window.location.assign(out.url);
                         return out;
                       })}>
-                      {busy ? 'Working…' : 'Verify & pay $99'}
+                      {busy ? 'Working…' : 'Verify and pay $99'}
                       {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                     </Button>
                   </div>
@@ -323,7 +322,7 @@ export default function AccountSeatTransferPanel({ auth }) {
           {/* ── Outgoing: a live or finalized case → the register timeline ── */}
           {!incoming && outgoing && (
             <div>
-              <Row label="Seat">#{outgoing.seat_id}</Row>
+              <Row label="Chair">#{outgoing.seat_id}</Row>
               <Row label="Status">{STATE_LABEL[outgoing.state] || outgoing.state}</Row>
               {outgoing.counterparty_email && <Row label="Nominee">{outgoing.counterparty_email}</Row>}
               {outgoing.state === 'cooling' && outgoing.cooling_ends_at && (
@@ -358,7 +357,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                       if (out?.url) window.location.assign(out.url);
                       return out;
                     })}>
-                    {busy ? 'Working…' : 'Set up cash payout (Stripe)'}
+                    {busy ? 'Working…' : 'Set up cash payout with Stripe'}
                   </Button>
                   {outgoing.payout_status === 'held' && (
                     <Button variant="secondary" size="md" disabled={busy}
@@ -378,9 +377,9 @@ export default function AccountSeatTransferPanel({ auth }) {
           {!incoming && !outgoing && isFounder && (
             <div>
               <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.6, margin: `0 0 ${SP.sm}px` }}>
-                Transfer your Founder seat to another person through the official process:
-                a fixed $99 price ($49.50 to you), a 72-hour review period, and verification
-                of both parties. This does not move your account, credits, or worlds.
+                Transfer your chair to another person: a fixed $99 price ($49.50 to you), a
+                72-hour review, and both of you verified. Your account, credits, and everything
+                you have made stay with you.
               </p>
               {!initiateCaseId ? (
                 <div>
@@ -389,10 +388,10 @@ export default function AccountSeatTransferPanel({ auth }) {
                       onChange={(e) => setToEmail(e.target.value)} placeholder="them@example.com" />
                   </Row>
                   <Row label="Your payout">
-                    <select aria-label="Your payout form" value={payoutForm}
+                    <select aria-label="Your payout" value={payoutForm}
                       onChange={(e) => setPayoutForm(e.target.value)}
                       style={{ ...textInputStyle, width: 220 }}>
-                      <option value="connect_cash">Cash via Stripe (requires onboarding)</option>
+                      <option value="connect_cash">Cash through Stripe (needs a payout account)</option>
                       <option value="account_credits">Account credits ($49.50)</option>
                     </select>
                   </Row>
@@ -407,7 +406,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                       {busy ? 'Working…' : 'Begin transfer: email me a code'}
                     </Button>
                   </div>
-                  <Note>You’ll confirm with an emailed code. Re-enter your password first if prompted.</Note>
+                  <Note>You confirm with a code sent by email. Enter your password again if asked.</Note>
                 </div>
               ) : (
                 <div>

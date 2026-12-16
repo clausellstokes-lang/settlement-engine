@@ -1,4 +1,4 @@
-import { FS, SP, INK, BODY, GOLD_DEEP, sans, serif_ } from '../theme.js';
+import { FS, SP, INK, BODY, sans, serif_ } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -40,7 +40,7 @@ export default function PageHeader({
           <div style={{
             fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,
             letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: GOLD_DEEP, marginBottom: SP.xs,
+            color: BODY, marginBottom: SP.xs, // the body's ink (LINK REACH 1, unit (38)(c): the gold stood at 4.18 to 1)
           }}>
             {eyebrow}
           </div>

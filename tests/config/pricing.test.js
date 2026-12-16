@@ -295,6 +295,13 @@ describe('getActivePacks()', () => {
     expect(Object.keys(packs)).toEqual(['credits_25', 'credits_60', 'credits_150']);
   });
 
+  it('the 150 pack says its true discount against the 25 pack (the chair\'s ruling of 2026-12-16, read row R17)', () => {
+    const packs = getActivePacks();
+    expect(packs.credits_150.discount).toBe('33% off');
+    const perCredit = (p) => Number(p.price.slice(1)) / p.credits;
+    expect(Math.floor((1 - perCredit(packs.credits_150) / perCredit(packs.credits_25)) * 100)).toBe(33);
+  });
+
   it('every pack has the fields the UI needs', () => {
     for (const pack of Object.values(getActivePacks())) {
       expect(pack).toEqual(expect.objectContaining({

@@ -64,33 +64,21 @@ export default function ControlsStrip({
   showLegend = true,  // shows "Click: Allow → Force → Exclude" legend
   extraStats = null,  // any extra JSX to render in stats row
 }) {
-  const ForcedPill = forcedCount > 0
-    ? <span className="cr-strip-strong">{forcedCount} forced</span>
-    : null;
-  const ExcludedPill = excludedCount > 0
-    ? <span>{excludedCount} excluded</span>
-    : null;
-
   return (
     <div className="cr-strip">
       {/* Search + action buttons */}
       <div className="cr-strip-row">
         {setSearch && <StripSearch search={search} setSearch={setSearch} placeholder={placeholder} />}
-        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Force Shown' : 'Force All'}</Button>
-        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Reset Shown' : 'Reset'}</Button>
-        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Exclude Shown' : 'Exclude All'}</Button>
-        {onExpandAll  && <Button onClick={onExpandAll}  variant="secondary" style={crChipStyle(false)}>Expand All</Button>}
-        {onCollapseAll && <Button onClick={onCollapseAll} variant="secondary" style={crChipStyle(false)}>Collapse All</Button>}
+        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Force shown' : 'Force all'}</Button>
+        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Clear shown' : 'Clear'}</Button>
+        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Exclude shown' : 'Exclude all'}</Button>
+        {onExpandAll  && <Button onClick={onExpandAll}  variant="secondary" style={crChipStyle(false)}>Expand all</Button>}
+        {onCollapseAll && <Button onClick={onCollapseAll} variant="secondary" style={crChipStyle(false)}>Collapse all</Button>}
       </div>
 
       {/* Stats + filter pills */}
       <div className="cr-strip-row">
-        <span className="cr-strip-note">
-          {forcedCount === 0 && excludedCount === 0
-            ? 'No overrides active'
-            : <>{ForcedPill}{forcedCount > 0 && excludedCount > 0 && ' · '}{ExcludedPill}</>
-          }
-        </span>
+        {/* No count of its own (STRICT C, row A29): the filters beside it print "Forced (n)" and "Excluded (n)". */}
         {setFilterMode && ['all', 'forced', 'excluded'].map(m => (
           <Button
             key={m}
@@ -110,7 +98,7 @@ export default function ControlsStrip({
         )}
         {showLegend && (
           <span className="cr-strip-note cr-strip-legend">
-            Click: <strong>○ Allow</strong> → <strong>◆ Force</strong> → <strong>✕ Exclude</strong>
+            Press: <strong>○ Allow</strong> → <strong>◆ Force</strong> → <strong>✕ Exclude</strong>
           </span>
         )}
       </div>

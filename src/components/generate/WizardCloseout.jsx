@@ -17,6 +17,18 @@ import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import { customContentMayDraw } from '../../lib/customContentDraw.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
+
+// THE RECAP SAYS EACH CHOICE IN THE FIELD'S OWN WORD (STRICT C, row A56): a size by its own name ("Thorpe", never
+// the key "thorp"), a culture by its name, a route and a threat as their choices print them.
+const ROUTE_WORD = { road: 'Road', river: 'River', port: 'Port', crossroads: 'Crossroads', isolated: 'Isolated', mountain_pass: 'Mountain pass' };
+const THREAT_WORD = { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' };
+const THEME_WORD = { heroic: 'Heroic', grounded: 'Grounded', grim: 'Grim', custom: 'Custom boundaries' };
+function wordOf(map, v) {
+  if (v == null || v === '' || /^random/i.test(String(v))) return humanize(v);
+  return map[v] || humanize(v);
+}
 
 /** Title-case a config enum value; collapse any `random*` value to "Random". */
 function humanize(v) {
@@ -127,12 +139,12 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
 
   return {
     facts: [
-      { label: 'Size',        value: humanize(config.settType) },
-      { label: 'Tradition',   value: humanize(config.culture) },
-      { label: 'Themes',      value: humanize(config.contentProfile || 'grounded') },
-      { label: 'Trade route', value: humanize(config.tradeRouteAccess) },
-      { label: 'Threat',      value: humanize(config.monsterThreat) },
-      { label: 'Magic',       value: magicOff ? 'Off' : 'On' },
+      { label: 'Size',               value: config.settType === 'custom' ? 'Custom' : wordOf(SIZE_LABEL, config.settType) },
+      { label: 'Cultural tradition', value: config.culture === 'mixed' ? 'Mixed' : (CULTURE_PROFILES[config.culture]?.label || humanize(config.culture)) },
+      { label: 'Themes',             value: wordOf(THEME_WORD, config.contentProfile || 'grounded') },
+      { label: 'Trade route',        value: wordOf(ROUTE_WORD, config.tradeRouteAccess) },
+      { label: 'Regional threat',    value: wordOf(THREAT_WORD, config.monsterThreat) },
+      { label: 'Magic in the world', value: magicOff ? 'No' : 'Yes' },
     ],
     emphasis: emphasis.length ? emphasis : null,
     forced,
@@ -183,19 +195,16 @@ export default function WizardCloseout() {
   // action. Every word and the group's name are today's.
   // @enforced-by tests/components/createFormFrame.test.jsx
   return (
-    <section role="group" aria-label="Configuration summary" className="cr-section cr-closeout">
-      <h2>Your settings</h2>
+    <section role="group" aria-label="Your choices" className="cr-section cr-closeout">
+      <h2>Your choices</h2>
 
       <div>
         {/* FOCAL line — the delta from a default roll (P3/P6). What the GM
             deliberately steered is the largest, boldest, top-most fact; the
             baseline facts below are the secondary verification row. When
             nothing deviates, the headline says so outright. */}
-        {summary.procedural ? (
-          <div className="cr-closeout-focal">
-            Nothing set
-          </div>
-        ) : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
+        {/* Nothing chosen: no focal line; the facts below say every choice (STRICT C, row A53). */}
+        {summary.procedural ? null : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
           <div className="cr-closeout-focal">
             {summary.emphasis && (
               <span>{summary.emphasis.join(' · ')}-led</span>

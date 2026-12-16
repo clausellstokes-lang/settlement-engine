@@ -1,0 +1,4 @@
+{
+  "note": "THE GUIDE'S CONTROLS REGISTER (tests/lint/guideControls.guard.test.js; STRICT I 1, 2026-12-16; T-49 point 3 (j), point 10 (g)): shrink-only and empty at the join. Each row is a word the Guide names that another lane prints and this tree does not yet, with that lane. A row leaves when its lane joins and the word stands in its file. EMPTY since the seventh merge (828f1782): every word it held is printed by its file.",
+  "rows": []
+}

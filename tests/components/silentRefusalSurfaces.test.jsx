@@ -52,6 +52,7 @@ vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ useGoodsMatchCou
 vi.mock('../../src/components/generate/PlaceInRegionCard.jsx', () => ({ default: () => null }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: () => false,
   anonFullRemaining: () => 1,
   anonRerollRemaining: () => 2,
@@ -167,7 +168,7 @@ describe('HomeHero — a gate is not a stall', () => {
 
     const said = (await screen.findByRole('alert')).textContent;
     expect(said).toContain(capWords().rubric);
-    expect(said).toContain('free settlements are spent');
+    expect(said).toContain('That’s all for today.'); // the refusal's words since CURES LOOK 3, unit (27) w11 (was 'free settlements are spent')
     // anchored: `said` is proven on the two lines above to carry the cap's own rubric
     // and sentence, so the absence below is a real absence in a real notice.
     expectAbsentWithAnchor(said, t('errors.forgeStart'), capWords().rubric,
@@ -214,7 +215,7 @@ describe('The Library fork — a null is not always a price, and a fork is not a
   async function renderPanel() {
     const SettlementsPanel = (await import('../../src/components/SettlementsPanel.jsx')).default;
     render(<SettlementsPanel onNavigate={() => {}} />);
-    return (await screen.findAllByRole('button', { name: /^Visit /i }))[0];
+    return (await screen.findAllByRole('button', { name: /^Forge your own /i }))[0];
   }
 
   test('a CAP refusal is said, and no checkout is opened', async () => {

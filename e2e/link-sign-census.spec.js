@@ -219,7 +219,7 @@ test.describe('the link\'s sign on the Gallery', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await stubGalleryBackend(page, {});
     await page.goto('/gallery');
-    await expect(page.getByText('Copy link').first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText('Share', { exact: true }).first()).toBeVisible({ timeout: 20_000 }); // RE-AIMED (STRICT D, D87): was 'Copy link'
     await page.waitForTimeout(500);
     const misses = await census(page, 'the Gallery');
     expect(misses, misses.join('\n')).toEqual([]);

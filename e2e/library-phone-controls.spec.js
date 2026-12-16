@@ -95,7 +95,7 @@ for (const [kind, name] of [['a campaign folder card', 'Hearthfell'], ['an unass
     await page.goto('/settlements');
     await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-    await expect(page.getByRole('status', { name: 'Loading saves' })).toHaveCount(0);
+    await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
     const m = await measureRow(page, name);
     expect(m.missing, `${name}'s row is on the page`).toBe(false);

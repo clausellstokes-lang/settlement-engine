@@ -49,9 +49,11 @@ import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js
 import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
 
 /** The mounts that draw the sample towns' cards and run their act. */
+// Each mount with the word its button prints: Create's cards say "Open" (STRICT C, row R4; one list (f)); the landing's
+// old component keeps "Visit" until its own unit moves it.
 const CARD_MOUNTS = [
-  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds],
-  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards],
+  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Visit'],
+  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Open'],
 ];
 
 function state({ tier, user }) {
@@ -105,17 +107,17 @@ function controlNames(root) {
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe('the census of the first screen\'s controls, by name', () => {
-  test('a visitor: the hero\'s station and its action, and the three "Visit <name>" (five: the trailing "Sign in" is cut)', () => {
+  test('a visitor: the hero\'s station and its action, and the three "Open <name>" (five: the trailing "Sign in" is cut; STRICT C, row R4)', () => {
     S.state = state(VISITOR);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
       'Town300–2,500',
       'Forge a town',
-      ...SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`),
+      ...SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`),
     ]);
   });
 
-  test('a member: the six stations, "Forge a town", the one "Designer mode" and the three "Visit <name>"', () => {
+  test('a member: the six stations, "Forge a town", the one "Designer mode" and the three "Open <name>"', () => {
     S.state = state(MEMBER);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     const names = controlNames(container);
@@ -125,18 +127,18 @@ describe('the census of the first screen\'s controls, by name', () => {
     // The owner's word of 2026-12-09 (SITE-PAGE CREATE FIRST 6): the two modes are one control that opens the form
     // in Basic; the form's own switch chooses the mode (tests/components/createFirstOneControl.test.jsx).
     expect(names.slice(7, 8)).toEqual(['Designer mode']);
-    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
+    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`));
   });
 });
 
-describe.each(CARD_MOUNTS)('the act of "Visit <name>" on %s', (_label, Cards) => {
+describe.each(CARD_MOUNTS)('the act of "<verb> <name>" on %s', (_label, Cards, VERB) => {
   for (const who of [VISITOR, MEMBER]) {
     for (const sample of SAMPLE_SETTLEMENTS) {
-      test(`${who.tier}: "Visit ${sample.name}" forks that sample's identity, configuration and seed, then navigates`, async () => {
+      test(`${who.tier}: "${VERB} ${sample.name}" forks that sample's identity, configuration and seed, then navigates`, async () => {
         S.state = state(who);
         const onNavigate = vi.fn();
         const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-        fireEvent.click(getByRole('button', { name: `Visit ${sample.name}` }));
+        fireEvent.click(getByRole('button', { name: `${VERB} ${sample.name}` }));
         await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
         expect(S.state.clearRefusal).toHaveBeenCalled();
         expect(S.state.updateConfig).toHaveBeenCalledTimes(1);
@@ -159,7 +161,7 @@ describe.each(CARD_MOUNTS)('the act of "Visit <name>" on %s', (_label, Cards) =>
     S.state.generateSettlement = vi.fn(() => Promise.resolve(null));
     const onNavigate = vi.fn();
     const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-    fireEvent.click(getByRole('button', { name: `Visit ${SAMPLE_SETTLEMENTS[0].name}` }));
+    fireEvent.click(getByRole('button', { name: `${VERB} ${SAMPLE_SETTLEMENTS[0].name}` }));
     await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
     await new Promise((r) => setTimeout(r, 0));
     expect(onNavigate).not.toHaveBeenCalled();
@@ -170,7 +172,7 @@ describe.each(CARD_MOUNTS)('the act of "Visit <name>" on %s', (_label, Cards) =>
     S.state.generateSettlement = vi.fn(() => Promise.reject(new Error('engine')));
     const onNavigate = vi.fn();
     const { getByRole } = render(<Cards onNavigate={onNavigate} />);
-    fireEvent.click(getByRole('button', { name: `Visit ${SAMPLE_SETTLEMENTS[0].name}` }));
+    fireEvent.click(getByRole('button', { name: `${VERB} ${SAMPLE_SETTLEMENTS[0].name}` }));
     await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
     await new Promise((r) => setTimeout(r, 0));
     expect(onNavigate).not.toHaveBeenCalled();
@@ -291,13 +293,13 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const root = container.firstElementChild;
       expect(root.classList.contains('sg'), 'the one child is the grammar\'s root').toBe(true);
       expect(root.querySelectorAll('.sg').length, 'no second root inside the first').toBe(0);
-      const strip = root.querySelector('section[aria-label="Founding worlds"]');
+      const strip = root.querySelector('section[aria-label="Sample settlements"]');
       expect(strip, 'the first screen draws the sample towns').toBeTruthy();
       expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
       expect(root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBeTruthy();
       const { visited, boxes } = boxesOverWords(root);
-      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Founding Worlds',
-        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
+      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Sample settlements',
+        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Open ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Designer mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);

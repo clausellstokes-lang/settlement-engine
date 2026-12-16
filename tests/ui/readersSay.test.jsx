@@ -1,0 +1,59 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/ui/readersSay.test.jsx: "READERS SAY" ON A GALLERY SETTLEMENT'S PAGE (GALLERY VISITOR 1, unit (48); the owner's words of
+ * 2026-12-16; the twenty-first chair's message of 06:36 UTC, (e) and (f)).
+ * The section's title; the one line of the top three picks with their counts, parted by the middle dot, fewer where fewer were
+ * picked, "No picks yet." where none was, ties by the vocabulary's order; "Add yours" for a signed-in reader who is not the maker,
+ * unfolding the six phrases with the reader's own pick pressed; "Sign in to add yours" signed out; nothing for the maker.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import ReadersSay, { topPicks } from '../../src/components/gallery/ReadersSay.jsx';
+
+afterEach(cleanup);
+const line = (c) => c.container.querySelector('.gv-readers__line').textContent;
+
+describe('Readers say', () => {
+  test('the title, and the top three picks with their counts, most first, parted by the middle dot', () => {
+    const c = render(<ReadersSay state={{ counts: { finely_wrought: 12, steeped_history: 7, worth_walking: 5, map_speaks: 1 } }} signedIn={false} isMaker={false} onPick={vi.fn()} onSignIn={vi.fn()} />);
+    expect(screen.getByRole('heading', { name: 'Readers say' })).toBeTruthy();
+    expect(line(c)).toBe('Well made 12 · Good history 7 · Worth exploring 5');
+  });
+
+  test('fewer where fewer were picked; "No picks yet." where none was; a tie by the vocabulary\'s order', () => {
+    let c = render(<ReadersSay state={{ counts: { map_speaks: 2 } }} signedIn isMaker={false} onPick={vi.fn()} onSignIn={vi.fn()} />);
+    expect(line(c)).toBe('Good map 2');
+    cleanup();
+    c = render(<ReadersSay state={{ counts: {} }} signedIn isMaker={false} onPick={vi.fn()} onSignIn={vi.fn()} />);
+    expect(line(c)).toBe('No picks yet.');
+    expect(topPicks({ map_speaks: 3, worth_walking: 3 }).map((r) => r.key)).toEqual(['worth_walking', 'map_speaks']);
+  });
+
+  test('signed out: "Sign in to add yours" opens the sign-in pop-up by the host\'s press; no phrase is offered', () => {
+    const onSignIn = vi.fn();
+    render(<ReadersSay state={{}} signedIn={false} isMaker={false} onPick={vi.fn()} onSignIn={onSignIn} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in to add yours' }));
+    expect(onSignIn).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Add yours' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Readers say' })).toBeNull();
+  });
+
+  test('signed in, not the maker: "Add yours" unfolds the six phrases; the reader\'s own pick is pressed; a press picks', () => {
+    const onPick = vi.fn();
+    render(<ReadersSay state={{ counts: { steeped_history: 1 }, mine: { steeped_history: true } }} signedIn isMaker={false} onPick={onPick} onSignIn={vi.fn()} />);
+    expect(screen.queryByRole('group', { name: 'Readers say' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Add yours' }));
+    const group = screen.getByRole('group', { name: 'Readers say' });
+    const presses = within(group).getAllByRole('button');
+    expect(presses.map((b) => b.textContent)).toEqual(['Worth exploring', 'Well made', 'Good history', "I'd run a campaign here", 'Good map', 'Believable']);
+    expect(presses.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false', 'false', 'false']);
+    fireEvent.click(presses[4]);
+    expect(onPick).toHaveBeenCalledWith('map_speaks');
+  });
+
+  test('the maker: no press at all, the line alone', () => {
+    render(<ReadersSay state={{ counts: { true_to_life: 4 } }} signedIn isMaker onPick={vi.fn()} onSignIn={vi.fn()} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('Believable 4')).toBeTruthy();
+  });
+});

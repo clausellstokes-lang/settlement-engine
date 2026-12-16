@@ -146,6 +146,13 @@ export const TAB_GROUPS = Object.freeze({
   notes:   { label: 'Notes',   tabs: ['dm_notes', 'ai_notes', 'chronicle', 'versions'] },
 });
 
+// COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
+// group, after Notes. Not a group of the dossier's own: its tabs are the host's pages (`rail.visit.community`), and the group
+// stands only where a host hands them; no other page hands any.
+// A SHARED PAGE'S CHRONICLE (the chair's order of 09:35 UTC on 2026-12-16): the main tab that stands in Notes' place there.
+const CHRONICLE_GROUP = Object.freeze({ label: 'Chronicle', tabs: Object.freeze(['chronicle']) });
+const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_description', 'community_comments', 'community_maker']) });
+
 const TABS = [
   { id: 'overview',   label: 'Overview' },
   { id: 'power',      label: 'Power' },
@@ -515,7 +522,19 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   // The simulation pipeline lives behind the SimulationDrawer trigger in the
   // action band, not as a reading tab, so the strip carries no meta entry.
+  // THE COMMUNITY TAB'S PAGES (GALLERY VISITOR 1, unit (53)): handed by a listed Gallery settlement's host alone.
+  const communityTabs = (rail?.visit?.community || []).filter((c) => c && COMMUNITY_GROUP.tabs.includes(c.id));
+  // A SHARED PAGE SHOWS NO "NOTES" (the chair's order of 09:35 UTC on 2026-12-16): on the Gallery's page and the private link's
+  // alike, "Chronicle" stands in Notes' place, and only while the chronicle has entries; the owner's own pages keep Notes.
+  const sharedChronicle = publicDossier && Array.isArray(chronicle) && chronicle.length > 0;
+  const tabGroups = {};
+  for (const [gid, group] of Object.entries(TAB_GROUPS)) {
+    if (publicDossier && gid === 'notes') { if (sharedChronicle) tabGroups.chronicle = CHRONICLE_GROUP; continue; }
+    tabGroups[gid] = group;
+  }
+  if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
   const baseTabs = TABS.filter(t => {
+    if (publicDossier && t.id === 'chronicle' && !sharedChronicle) return false; // a shared page's empty chronicle: no tab (09:35)
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
     // readOnly (editability is keyed on saveId inside NotesTab, not readOnly).
@@ -578,11 +597,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ...(liveSaveEntry && !playerView
       ? [{ id:'versions', label:'Versions' }] : []),
     // STRIP-1: the town-map tab registration is REMOVED (owner ruling, ODQ §725).
+    // COMMUNITY (unit (53)): the tabs a listed Gallery settlement's host hands, each with something to show.
+    ...communityTabs.map(({ id, label }) => ({ id, label })),
   ];
   const selectedTab = allTabs.some(t => t.id === activeTab)
     ? activeTab
     : (allTabs[0]?.id || activeTab);
-  const visibleGroupEntries = Object.entries(TAB_GROUPS)
+  const visibleGroupEntries = Object.entries(tabGroups)
     .filter(([, group]) => group.tabs.some(tid => allTabs.some(t => t.id === tid)));
 
   // P102 / D-1 — Thematic group tabs (Summary / Systems / World / Notes). A group
@@ -592,7 +613,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // the facade is now the only path.
   const tabToGroup = (() => {
     const m = {};
-    Object.entries(TAB_GROUPS).forEach(([gid, g]) => {
+    Object.entries(tabGroups).forEach(([gid, g]) => {
       g.tabs.forEach(tid => { m[tid] = gid; });
     });
     return m;
@@ -618,7 +639,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : (visibleGroupEntries[0]?.[0] || 'summary');
   const handleGroupClick = (gid) => {
     setActiveGroup(gid);
-    const group = TAB_GROUPS[gid];
+    const group = tabGroups[gid];
     if (group && group.tabs[0] && selectedTab !== group.tabs[0]) {
       const firstAvailable = group.tabs.find(tid => allTabs.some(t => t.id === tid));
       if (firstAvailable) setActiveTab(firstAvailable, 'group_click');
@@ -630,7 +651,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // shows NPCs before History; Systems leads with Services), not the flat TABS
   // array. Resolve each declared id to its live tab object and drop any the
   // current settlement doesn't render.
-  const tabs = (TAB_GROUPS[selectedGroup]?.tabs || [])
+  const tabs = (tabGroups[selectedGroup]?.tabs || [])
     .map(tid => allTabs.find(t => t.id === tid))
     .filter(Boolean);
 
@@ -705,6 +726,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
 
   const renderTab = () => {
     const s = activeSettlement;
+    // COMMUNITY (unit (53)): a page the listed Gallery settlement's host handed, drawn as handed; no settlement's tab
+    const community = communityTabs.find((c) => c.id === selectedTab);
+    if (community) return community.node;
     switch (selectedTab) {
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
       case 'chronicle':  return <ChronicleTab entries={chronicle} />;
@@ -766,6 +790,16 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       default:           return <div />;
     }
   };
+
+  // A LISTED GALLERY SETTLEMENT'S BAR (unit (53)): an entry of its right end that names a Community tab opens that tab and brings
+  // the tab's page into view.
+  const openCommunity = (tab) => {
+    if (!communityTabs.some((c) => c.id === tab)) return;
+    setActiveTab(tab, 'bar_link');
+    // the index of tabs at the window's head, below the site's own header (6rem, the comments' own room)
+    requestAnimationFrame(() => document.getElementById(`sf-tab-${tab}`)?.closest('.lk-tabs')?.scrollIntoView?.({ block: 'start' }));
+  };
+  const barVisitLive = barVisit && { ...barVisit, openTab: openCommunity };
 
   // Header chips read from the raw settlement — mechanical facts shouldn't
   // change between views.
@@ -855,7 +889,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
-            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisit} />
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} />
         )}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
@@ -960,7 +994,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           )}
           {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
               draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
-          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft} aiLoading={aiLoading}
+          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})}
+            {...(rail?.visit ? { visit: { ...rail.visit, few: communityTabs.some((c) => c.id === selectedTab) } } : null)} draft={draft} aiLoading={aiLoading}
             aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost}>
           <Suspense
             fallback={

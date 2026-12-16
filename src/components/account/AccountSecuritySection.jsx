@@ -24,7 +24,7 @@ import {
   INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 
-const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email & password' };
+const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email and password' };
 const LINKABLE = [
   { provider: 'google', label: 'Google' },
   { provider: 'discord', label: 'Discord' },
@@ -150,7 +150,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       setPwOpen(false);
     } catch (e) {
       // Generic by construction — the service already sanitized this.
-      setPwError(e?.message || 'Could not update your password. Please try again.');
+      setPwError(e?.message || 'Your password was not changed. Try again.');
     } finally {
       setPwBusy(false);
     }
@@ -167,7 +167,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
-      setResetError(e?.message || 'Could not send the reset email. Please try again.');
+      setResetError(e?.message || 'The reset link was not sent. Try again.');
     } finally {
       setResetBusy(false);
     }
@@ -184,7 +184,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not link this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not linked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -198,7 +198,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
       const list = await authService.getIdentities();
       setIdentities(Array.isArray(list) ? list : []);
     } catch (e) {
-      setIdentityError(e?.message || 'Could not unlink this provider.');
+      setIdentityError(e?.message || 'This sign-in method was not unlinked. Try again.');
     } finally {
       setIdentityBusy(null);
     }
@@ -218,7 +218,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   const onlyOneIdentity = (identities || []).length <= 1;
 
   return (
-    <Section title="Login and security">
+    <Section title="Security">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl }}>
 
         {/* ── Password ──────────────────────────────────────────────────── */}
@@ -226,7 +226,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Password
           </div>
-          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Your password has been updated.</OkBanner></div>}
+          {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Password changed.</OkBanner></div>}
           {resetError && <div style={{ marginTop: SP.sm }}><ErrorBanner>{resetError}</ErrorBanner></div>}
           {!pwOpen ? (
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginTop: SP.sm }}>
@@ -234,7 +234,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 Change password
               </Button>
               <Button variant="ghost" size="md" busy={resetBusy} onClick={handleResetEmail}>
-                {resetSent ? 'Reset email sent' : 'Reset via email instead'}
+                {resetSent ? 'Reset link sent' : 'Email me a reset link'}
               </Button>
             </div>
           ) : (
@@ -257,7 +257,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               />
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button variant="primary" size="md" busy={pwBusy} onClick={handleChangePassword}>
-                  Update password
+                  Save password
                 </Button>
                 <Button variant="ghost" size="md" disabled={pwBusy} onClick={() => { setPwOpen(false); setPwError(null); setCurrentPw(''); setNewPw(''); setConfirmPw(''); }}>
                   Cancel
@@ -270,10 +270,10 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         {/* ── Linked accounts ───────────────────────────────────────────── */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Linked accounts
+            Sign-in methods
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            You must keep at least one method connected.
+            Keep at least one sign-in method linked.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
@@ -290,19 +290,19 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                     {linked ? (
                       <>
                         <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
-                          Connected
+                          Linked
                         </span>
                         <Button
                           variant="ghost" size="md" busy={busy}
                           disabled={onlyOneIdentity}
                           onClick={() => handleUnlink(linked)}
                         >
-                          Unlink
+                          Unlink {label}
                         </Button>
                       </>
                     ) : (
                       <Button variant="secondary" size="md" busy={busy} onClick={() => handleLink(provider)}>
-                        Link
+                        Link {label}
                       </Button>
                     )}
                   </div>
@@ -310,7 +310,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               })}
               {connectedProviders.has('email') && (
                 <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is connected.
+                  {PROVIDER_LABELS.email} is linked.
                 </div>
               )}
             </div>
@@ -331,8 +331,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                   : null}
               </div>
               <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
-                Your account allows one active session at a time. Signing in on another device
-                signs this one out.
+                One device at a time: signing in on another signs this one out.
               </div>
             </div>
             <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>

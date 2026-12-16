@@ -42,7 +42,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   const body = (
     <>
       <div className="sg-head">
-        <h2>Founding Worlds</h2>
+        <h2>Sample settlements</h2>
       </div>
       {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
       <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />
@@ -54,7 +54,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
                 <figure className="sg-plate">
                   <div className="sg-plate-ring">
                     {/* The painting stands for the TIER, and says so: it is not a picture of this settlement. */}
-                    <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} of the kind ${sample.name} is`} loading="lazy"
+                    <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} like ${sample.name}`} loading="lazy"
                       style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover' }} />
                   </div>
                 </figure>
@@ -67,7 +67,7 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
               </ul>
               <div className="sg-fw-foot">
                 <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
-                  {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
+                  {busyId === sample.id ? 'Opening…' : `Open ${sample.name}`}
                 </Button>
               </div>
             </article>
@@ -82,9 +82,9 @@ export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   // stands in the page's one `.sg` root and its sheet), it has no sheet of paper of its own, and each town is a column
   // on the paper with no fill and no frame (`sg-fw-col`, src/styles/foundingWorldsCards.css). Any other mount keeps
   // its root, its sheet and its cards.
-  if (onPaper) return <section aria-label="Founding worlds" className="sg-fw-paper">{body}</section>;
+  if (onPaper) return <section aria-label="Sample settlements" className="sg-fw-paper">{body}</section>;
   return (
-    <section aria-label="Founding worlds" className="sg sg-fw">
+    <section aria-label="Sample settlements" className="sg sg-fw">
       <div className="sg-sheet sg-fw-sheet" style={{ background: CARD }}>
         {body}
       </div>

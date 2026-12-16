@@ -49,13 +49,15 @@ describe('a comment\'s up vote stands behind its one switch', () => {
     expect(voteCalls()).toEqual([]);
   });
 
-  test('on: one up arrow and its count on each live comment; a tombstone carries none; no down vote', async () => {
+  test('on: one thumbs-up mark and its count on each live comment; a tombstone carries none; no down vote', async () => {
     rpc.mockImplementation(async (name) => (name === 'get_gallery_comment_votes' ? { data: [{ comment_id: 'c2', vote_count: 3, voted: false }], error: null } : { data: null, error: null }));
     const c = await mount({ on: true });
     expect(rpc).toHaveBeenCalledWith('get_gallery_comment_votes', { target_settlement_id: 'd1' });
     const marks = c.container.querySelectorAll('.gv-comment__vote');
     expect(marks.length).toBe(1);
-    expect(marks[0].textContent).toBe('▴3');
+    expect(marks[0].textContent).toBe('3');
+    // the like's mark: the shared thumbs-up ink mark, unspoken
+    expect(marks[0].querySelector('.sf-ink-mark.sf-ink-mark--thumb').getAttribute('aria-hidden')).toBe('true');
     expect(c.container.textContent).not.toMatch(/▾|down/i);
   });
 
@@ -71,7 +73,7 @@ describe('a comment\'s up vote stands behind its one switch', () => {
     const press = () => c.container.querySelector('.gv-comment__vote .lk-act__press');
     await act(async () => { fireEvent.click(press()); });
     expect(press().getAttribute('aria-pressed')).toBe('true');
-    expect(c.container.querySelector('.gv-comment__vote').textContent).toBe('▴1');
+    expect(c.container.querySelector('.gv-comment__vote').textContent).toBe('1');
     await act(async () => { fireEvent.click(press()); });
     expect(press().getAttribute('aria-pressed')).toBe('false');
     expect(voteCalls().filter(([n]) => n === 'toggle_gallery_comment_vote').length).toBe(2);

@@ -54,8 +54,8 @@ const DELETE_PHRASE = 'DELETE';
 // (src/lib/underDevelopment.js), and while it is closed the import writes none
 // (src/store/accountImportBody.js). So while the door is closed the sentence names only what
 // the import takes; opened, it is the base's sentence to the character.
-const IMPORT_INTRO = 'Bring settlements, campaigns, and private custom content in from an export file.';
-const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Bring settlements and campaigns in from an export file.';
+const IMPORT_INTRO = 'Add settlements, campaigns, and private custom content from an export file.';
+const IMPORT_INTRO_CUSTOM_CONTENT_CLOSED = 'Add settlements and campaigns from an export file.';
 
 /**
  * Style for the file-input <label> so it reads as a secondary Button without
@@ -125,7 +125,7 @@ export default function AccountDataPrivacySection({
     const state = useStore.getState();
     const hydration = captureSavedSettlementsHydration(state, authUserId);
     if (!hydration) {
-      throw new Error('The signed-in account changed while its data was loading.');
+      throw new Error('The signed-in account changed while this loaded. Try again.');
     }
     if (!authUserId || state.savedSettlementsLoaded) {
       return Array.isArray(state.savedSettlements) ? state.savedSettlements : [];
@@ -139,11 +139,11 @@ export default function AccountDataPrivacySection({
       .then((loaded) => {
         const latest = useStore.getState();
         if (String(latest.auth?.user?.id || '') !== String(authUserId)) {
-          throw new Error('The signed-in account changed while its data was loading.');
+          throw new Error('The signed-in account changed while this loaded. Try again.');
         }
         const saves = Array.isArray(loaded) ? loaded : [];
         if (latest.setSavedSettlements?.(saves, hydration) === false) {
-          throw new Error('The signed-in account changed while its data was loading.');
+          throw new Error('The signed-in account changed while this loaded. Try again.');
         }
         return saves;
       })
@@ -157,7 +157,7 @@ export default function AccountDataPrivacySection({
   const ensureExportAccountStateLoaded = useCallback(async () => {
     const current = useStore.getState();
     if (String(current.auth?.user?.id || '') !== String(authUserId || '')) {
-      throw new Error('The signed-in account changed while its data was loading.');
+      throw new Error('The signed-in account changed while this loaded. Try again.');
     }
     if (exportAccountStateLoadRef.current?.ownerId === authUserId) {
       return exportAccountStateLoadRef.current.promise;
@@ -187,7 +187,7 @@ export default function AccountDataPrivacySection({
         state = useStore.getState();
         if (typeof state.exportCustomContentArchive !== 'function') {
           throw new Error(
-            'The full custom-content archive service is unavailable. Please update the app and try again.',
+            'Custom content cannot be imported right now. Reload the page and try again.',
           );
         }
         // This is an ownership/data-rights read, never an entitlement-gated
@@ -204,7 +204,7 @@ export default function AccountDataPrivacySection({
 
         const loaded = useStore.getState();
         if (String(loaded.auth?.user?.id || '') !== String(authUserId || '')) {
-          throw new Error('The signed-in account changed while its data was loading.');
+          throw new Error('The signed-in account changed while this loaded. Try again.');
         }
         return { state: loaded, customContentArchive, serviceRecords };
       })
@@ -400,7 +400,7 @@ export default function AccountDataPrivacySection({
       // Honor the banner's promise: end the session so the user is signed out.
       if (typeof onSignOut === 'function') await onSignOut();
     } catch (e) {
-      setDeleteError(e?.message || 'Your deletion request was not sent, and you are still signed in. Try again, or write to Customer Support.');
+      setDeleteError(e?.message || 'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.');
     } finally {
       setDeleteBusy(false);
     }
@@ -426,11 +426,11 @@ export default function AccountDataPrivacySection({
             result/error. Nothing is written until Import is clicked. */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Import my data
+            Import data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             {customContentOpen ? IMPORT_INTRO : IMPORT_INTRO_CUSTOM_CONTENT_CLOSED}{' '}
-            Imported records are added to this account. Nothing you have is overwritten.
+            Nothing you have is overwritten.
           </p>
 
           {importStage === 'idle' && (
@@ -446,7 +446,7 @@ export default function AccountDataPrivacySection({
                   id="account-import-file"
                   type="file"
                   accept="application/json,.json"
-                  aria-label="Choose an export file to import"
+                  aria-label="Choose export file"
                   disabled={!canSave}
                   onChange={handleImportFile}
                   style={VISUALLY_HIDDEN_INPUT}
@@ -454,7 +454,7 @@ export default function AccountDataPrivacySection({
               </label>
               {!canSave && (
                 <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 0` }}>
-                  Sign in to import settlements.
+                  This account cannot import settlements.
                 </p>
               )}
             </>
@@ -466,26 +466,26 @@ export default function AccountDataPrivacySection({
                 This file holds <strong>{importPreview.settlements}</strong> settlement{importPreview.settlements === 1 ? '' : 's'} and{' '}
                 <strong>{importPreview.campaigns}</strong> campaign{importPreview.campaigns === 1 ? '' : 's'}
                 {importPreview.customContentDefinitions
-                  ? ` and ${importPreview.customContentDefinitions} custom-content definition${importPreview.customContentDefinitions === 1 ? '' : 's'}`
+                  ? ` and ${importPreview.customContentDefinitions} custom-content item${importPreview.customContentDefinitions === 1 ? '' : 's'}`
                   : ''}.
               </div>
               {importPreview.customContentArchiveCounts && (
                 <div style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5 }}>
-                  Full ledger: {importPreview.customContentArchiveCounts.revisions} immutable revision{importPreview.customContentArchiveCounts.revisions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.archivedDefinitions} archived definition{importPreview.customContentArchiveCounts.archivedDefinitions === 1 ? '' : 's'}, {' '}
-                  {importPreview.customContentArchiveCounts.packs} pack{importPreview.customContentArchiveCounts.packs === 1 ? '' : 's'} ({importPreview.customContentArchiveCounts.packVersions} version{importPreview.customContentArchiveCounts.packVersions === 1 ? '' : 's'}), and {' '}
+                  With their history: {importPreview.customContentArchiveCounts.revisions} revision{importPreview.customContentArchiveCounts.revisions === 1 ? '' : 's'}, {' '}
+                  {importPreview.customContentArchiveCounts.archivedDefinitions} archived item{importPreview.customContentArchiveCounts.archivedDefinitions === 1 ? '' : 's'}, {' '}
+                  {importPreview.customContentArchiveCounts.packs} pack{importPreview.customContentArchiveCounts.packs === 1 ? '' : 's'} ({importPreview.customContentArchiveCounts.packVersions} version{importPreview.customContentArchiveCounts.packVersions === 1 ? '' : 's'}) and {' '}
                   {importPreview.customContentArchiveCounts.environments} environment revision{importPreview.customContentArchiveCounts.environments === 1 ? '' : 's'}.
                 </div>
               )}
               {importOverLimit && (
                 <div style={{ fontSize: FS['14'], color: swatch.info, lineHeight: 1.5 }}>
-                  Your library has {remainingSlots} free slot{remainingSlots === 1 ? '' : 's'}; the first {remainingSlots} will be
+                  Your Library has room for {remainingSlots} more; the first {remainingSlots} are
                   imported and the rest skipped. Cartographer has unlimited saves.
                 </div>
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (
                 <div style={{ fontSize: FS['14'], color: swatch.info, lineHeight: 1.5 }}>
-                  Importing campaigns needs Cartographer, so the campaigns in this file are skipped.
+                  Campaigns need Cartographer, so this file’s campaigns are skipped.
                 </div>
               )}
               <div style={{ display: 'flex', gap: SP.sm }}>
@@ -509,9 +509,9 @@ export default function AccountDataPrivacySection({
                 <div role="status" style={{ paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
                   Imported {importResult?.settlementsImported ?? 0} settlement{(importResult?.settlementsImported ?? 0) === 1 ? '' : 's'}
                   {importResult?.campaignsImported ? `, ${importResult.campaignsImported} campaign${importResult.campaignsImported === 1 ? '' : 's'}` : ''}
-                  {importResult?.customContentImported ? `, and ${importResult.customContentImported} custom-content definition${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
+                  {importResult?.customContentImported ? ` and ${importResult.customContentImported} custom-content item${importResult.customContentImported === 1 ? '' : 's'}` : ''}.
                   {importResult?.customContentImportCounts?.revisions ? (
-                    <> The restored ledger includes {importResult.customContentImportCounts.revisions} immutable revision{importResult.customContentImportCounts.revisions === 1 ? '' : 's'}, {importResult.customContentImportCounts.archivedDefinitions || 0} archived definition{importResult.customContentImportCounts.archivedDefinitions === 1 ? '' : 's'}, {importResult.customContentImportCounts.packs || 0} pack{importResult.customContentImportCounts.packs === 1 ? '' : 's'}, and {importResult.customContentImportCounts.environments || 0} environment revision{importResult.customContentImportCounts.environments === 1 ? '' : 's'}.</>
+                    <> With their history: {importResult.customContentImportCounts.revisions} revision{importResult.customContentImportCounts.revisions === 1 ? '' : 's'}, {importResult.customContentImportCounts.archivedDefinitions || 0} archived item{importResult.customContentImportCounts.archivedDefinitions === 1 ? '' : 's'}, {importResult.customContentImportCounts.packs || 0} pack{importResult.customContentImportCounts.packs === 1 ? '' : 's'} and {importResult.customContentImportCounts.environments || 0} environment revision{importResult.customContentImportCounts.environments === 1 ? '' : 's'}.</>
                   ) : null}
                   {(importResult?.settlementsSkipped?.length
                     || importResult?.campaignsSkipped?.length
@@ -571,12 +571,12 @@ export default function AccountDataPrivacySection({
         {/* ── Export ────────────────────────────────────────────────────── */}
         <div>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
-            Export my data
+            Export data
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             Download your saved settlements, campaigns, private custom content, received messages,
-            and consent history as JSON. Very large service histories arrive in a second,
-            export-only file so the account file stays safe to import.
+            and consent history as JSON. A very long history comes in a second file, which cannot
+            be imported.
           </p>
           {exportError && (
             <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, marginBottom: SP.sm }}>
@@ -608,18 +608,18 @@ export default function AccountDataPrivacySection({
             Delete content
           </div>
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Remove all your saved settlements or all your campaigns. This cannot be undone.
+            Delete every saved settlement or every campaign. This cannot be undone.
           </p>
           {confirmWipe ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
               {wipeError && <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
               <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
-                Delete all {confirmWipe}? This removes
-                {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}.
+                Delete all
+                {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}?
                 {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Yes, delete all</Button>
+                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Delete all</Button>
                 <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>
@@ -642,14 +642,14 @@ export default function AccountDataPrivacySection({
           </div>
           {deleteQueued ? (
             <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success, lineHeight: 1.5 }}>
-              Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.
+              Deletion requested. You are being signed out. Write to Support if this was a mistake.
             </div>
           ) : !deleteOpen ? (
             <>
               <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-                This asks for your account to be closed. After a short grace window your sign-in, email address
-                and display name are removed; you can ask Customer Support to stop it before then. It does not
-                delete your saved work or unpublish what you have shared: do that first. The{' '}
+                This asks for your account to be closed. After a short grace period your sign-in, email address
+                and display name are removed; Support can stop it before then. Your saved work and what you have
+                shared are not deleted: do that first. The{' '}
                 <a
                   href={viewToPath('privacy')}
                   onClick={(e) => {

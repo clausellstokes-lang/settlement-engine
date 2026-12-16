@@ -89,7 +89,8 @@ describe('the Button primitive and the launch skin', () => {
     const tile = screen.getByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) });
     expect(skinned(tile)).toBe(true);
     const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
-    expect(priceText).toBe(pack.price);
+    // The button names its act beside the price (the strict pass, unit B, row 113).
+    expect(priceText).toBe(`Buy for ${pack.price}`);
     expect(blotSkinned(tile), 'both layers, the ground under the patch').toBe(true);
     expect(tile.style.color).toBe('transparent');
     const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');

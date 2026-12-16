@@ -31,6 +31,10 @@ import { render, screen, fireEvent, cleanup, within } from '@testing-library/rea
 afterEach(() => { cleanup(); vi.clearAllMocks(); mobile.value = false; });
 
 const { storeRef, mobile } = vi.hoisted(() => ({ storeRef: { current: {} }, mobile: { value: false } }));
+// THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
+// below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
+const SW = vi.hoisted(() => ({ on: true }));
+vi.mock('../../src/config/buyThisDossier.js', () => ({ get BUY_THIS_DOSSIER_ON() { return SW.on; } }));
 vi.mock('../../src/store/index.js', () => {
   const useStore = (selector) => selector(storeRef.current);
   useStore.getState = () => storeRef.current;
@@ -307,6 +311,19 @@ describe('launch lock (dossier): SettlementDetailActions', () => {
     expect(setPurchaseModalOpen).toHaveBeenCalledTimes(0);
     // The non-entitled export branch is BuyThisDossier's unlock button.
     expectLockedWithPill(screen.getByRole('button', { name: /^unlock exports/i }));
+  });
+
+  it('SWITCH OFF (unit (64), hidden for release): a non-premium owner\'s detail actions keep no buy rung; the control draws nothing', () => {
+    SW.on = false;
+    try {
+      storeRef.current = freeOwnerStore();
+      render(<SettlementDetailActions {...baseProps} canEdit={false} setPurchaseModalOpen={vi.fn()} exportAllowed={false} />);
+      expect(screen.getByRole('button', { name: /^Edit \(Cartographer\)/ }), 'the actions are drawn').toBeTruthy();
+      expect(screen.queryByRole('button', { name: /^unlock exports/i })).toBeNull();
+      cleanup();
+      const { container } = render(<BuyThisDossier settlement={{ name: 'Dunham' }} saveId="save-1" />);
+      expect(container.innerHTML).toBe('');
+    } finally { SW.on = true; }
   });
 
   it('a premium editor: Stop Editing stays live with no pill; Export dossier is the export launch teaser', () => {

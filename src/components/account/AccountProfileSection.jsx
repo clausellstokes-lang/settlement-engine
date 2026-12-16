@@ -58,8 +58,6 @@ export default function AccountProfileSection({
   editingName, setEditingName,
   nameInput, setNameInput,
   nameSaving, handleSaveName, nameError,
-  profileError, profileSaving, profileSaved,
-  handleSaveProfilePreferences,
 }) {
   return (
     <Section title="Profile">
@@ -81,8 +79,9 @@ export default function AccountProfileSection({
           size={56}
           ring="none"
           eager
-          square
         />
+        {/* THE PICTURE IS A CIRCLE (CURES LOOK B 3, unit (62); the chair's order of 11:18 UTC on 2026-12-16): the uploaded
+            picture and the letter standing in for it take the shared avatar's own circle (the `square` tile went). */}
 
         <div style={{ flex: 1 }}>
           {/* Display name */}
@@ -140,8 +139,7 @@ export default function AccountProfileSection({
             )}
           </div>
           {/* The civility refusal (and any save failure) lands HERE, on the row
-              that caused it — not in the Save-profile error slot further down,
-              which the user is not looking at while renaming themselves. The copy
+              that caused it, where the user is looking while renaming themselves. The copy
               is non-accusatory and never echoes the matched word: checkCivility
               does not return it, so this surface could not echo it if it tried. */}
           {nameError && (
@@ -158,20 +156,12 @@ export default function AccountProfileSection({
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, marginTop: SP.lg }}>
-        {profileError && (
-          <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
-            {profileError}
-          </div>
-        )}
         {/* THE PROFILE IMAGE (DESIGN_PROFILE_IMAGE.md §3/§4).
             This REPLACES the old free-text "Avatar URL" box, deliberately and
             with a behavior change worth naming: pasting a remote URL hotlinked
             an image this product did not host, could not moderate, could not
             sweep, and whose EXIF it never touched. The upload pipeline owns all
-            four. It is also now the SINGLE WRITER of profiles.avatar_url — the
-            old box wrote the same column from the Save-profile button below, and
-            a stale draft string there would have clobbered a freshly uploaded
-            image on the next save. */}
+            four. It is also now the SINGLE WRITER of profiles.avatar_url. */}
         <AccountIdentitySection />
         {/* Founder-only: opt in to the public credits roll (170). Self-gates +
             hides itself when the migration is undeployed. */}
@@ -181,16 +171,9 @@ export default function AccountProfileSection({
             EXISTS only for an account that holds a chair (the presence law), and
             hides itself while the chair schema is undeployed. */}
         <FounderChairBio />
-        <Button
-          variant="primary"
-          size="md"
-          onClick={handleSaveProfilePreferences}
-          busy={profileSaving}
-         
-          style={{ alignSelf: 'flex-start' }}
-        >
-          {profileSaving ? 'Saving...' : profileSaved ? 'Saved' : 'Save profile'}
-        </Button>
+        {/* NO "Save profile" HERE (CURES LOOK 3, unit (49); the chair's order of 07:07 UTC on 2026-12-16): its handler saved only
+            the AI model choice (and the e-mail notice setting, shown nowhere), and that field stands on Data with its own Save
+            since unit (31) (AccountModelPreferenceField.jsx). Each block above keeps its own save. */}
       </div>
     </Section>
   );

@@ -15,6 +15,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 vi.mock('../../src/components/home/WelcomeBackCard.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({
+  DEFAULT_DAILY_FULL_CAP: 1, // the counter's own cap, read by the hero's free line since CURES LOOK 3, unit (27)
   anonAtCap: () => false,
   anonFullRemaining: () => 1,
   anonRerollRemaining: () => 2,

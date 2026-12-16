@@ -3,7 +3,7 @@
  *
  * One component serves all 15 hubs (src/lib/galleryHubs.js): a crawlable
  * landing page listing the public dossiers matching one high-value facet —
- * terrain kinds, tiers, at-war, most-alive. The listing is the ordinary
+ * terrain kinds, tiers, at-war. The listing is the ordinary
  * list_gallery_dossiers query with the hub's filters/sort LOCKED (curated
  * dossiers included — a hub is a browse surface, not the community feed).
  *
@@ -21,19 +21,25 @@
  * gallery STATE, section HUBS): the Gallery list's sheet in the site grammar (GalleryPage's sheets) without the
  * search, the switch and the folds. One plain link back above the title; the grammar's head (the title, the blurb as
  * the line under it), the count; each listing drawn by the list's own card in the list's columns; "More collections"
- * a rubric head over a ruled list of links; the loading, failed, empty and not-found lines in the notice's form, their
- * words unchanged. The fetch, the vote's handler and the routes are as they were. Tests:
+ * a rubric head over a ruled list of links; the loading, failed and empty lines in the notice's form, their words
+ * unchanged. The fetch, the vote's handler and the routes are as they were. Tests:
  * tests/design/galleryHubForm.test.jsx.
+ *
+ * AN UNKNOWN COLLECTION (NOT FOUND 1, unit (n2); the owner's word of 2026-12-16): the site's page not found
+ * (components/NotFoundPage.jsx), its one gold button "Browse the Gallery" to /gallery, and its head (the title,
+ * robots noindex, no canonical) as the page not found's.
  */
 import { useEffect, useState, useCallback } from 'react';
 import { GALLERY_HUBS, resolveHub } from '../../lib/galleryHubs.js';
 import { fetchPublicGallery, toggleGalleryVote } from '../../lib/gallery.js';
 import { setGalleryHubMeta } from '../../lib/seoDossier.js';
+import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
 import { useStore } from '../../store/index.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import Button from '../primitives/Button.jsx';
+import NotFoundPage from '../NotFoundPage.jsx';
 
 const PAGE_SIZE = 24;
 
@@ -64,6 +70,15 @@ function GalleryHubContent({ hub }) {
 
   useEffect(() => {
     if (hub) setGalleryHubMeta(hub);
+  }, [hub]);
+
+  // An unknown collection's head says what the page not found's says while it shows (lib/seo.js, the head's one
+  // writer; the chair's X-18 point 1 (g)): its title, robots noindex, no canonical. Both given back when it goes.
+  useEffect(() => {
+    if (hub) return undefined;
+    setViewStateTitle('gallery', t('notFound.title'));
+    setViewStateNotFound('gallery', true);
+    return () => { setViewStateTitle('gallery', null); setViewStateNotFound('gallery', false); };
   }, [hub]);
 
   useEffect(() => {
@@ -117,19 +132,8 @@ function GalleryHubContent({ hub }) {
   }, [auth?.user, voteBusyId]);
 
   if (!hub) {
-    // Unknown hub value (a mistyped URL): a recoverable in-place state.
-    return (
-      <div className="sg">
-        <div className="sg-sheet">
-          <div className="sg-notice">
-            <p>That gallery collection does not exist.</p>
-            <p className="sg-actions">
-              <Button variant="gold" onClick={() => navigate('gallery')}>Browse the full gallery</Button>
-            </p>
-          </div>
-        </div>
-      </div>
-    );
+    // Unknown hub value (a mistyped URL): the site's page not found, its door the Gallery (NOT FOUND 1, unit (n2)).
+    return <NotFoundPage action={t('notFound.toGallery')} to="/gallery" />;
   }
 
   return (
@@ -156,7 +160,7 @@ function GalleryHubContent({ hub }) {
         {loading && items.length === 0 && <div className="sg-notice"><p>Opening the settlement archive…</p></div>}
         {error && <div className="sg-notice"><p role="alert">{error}</p></div>}
         {!loading && !error && items.length === 0 && (
-          <div className="sg-notice"><p>No public settlements here yet. Share one to found this collection.</p></div>
+          <div className="sg-notice"><p>No settlements here yet.</p></div>
         )}
 
         {/* Mounted only when it holds something, so an empty hub's notice meets the rule below and its own hairline
@@ -189,7 +193,7 @@ function GalleryHubContent({ hub }) {
         {/* The crawl mesh: every sibling hub, so an indexer (or reader) can walk
             the whole hub set from any entry point. */}
         <hr className="sg-rule" />
-        <nav aria-label="More gallery collections">
+        <nav aria-label="More collections">
           <div className="sg-roll-group">More collections</div>
           <ul className="sg-roll">
             {GALLERY_HUBS.filter(h => h.id !== hub.id).map(h => (
@@ -203,9 +207,9 @@ function GalleryHubContent({ hub }) {
                     navigate('gallery', { params: { hub: { facet, ...(value ? { value } : {}) } } });
                   }}
                 >
-                  {/* The value alone ("Town", not "Town Settlements"): the chair's ruling of P2, SITE-PAGE GALLERY 9;
+                  {/* The value alone ("Town", not "Towns"; "Plains", the tick's word): the chair's ruling of P2, SITE-PAGE GALLERY 9;
                       the named collections and each hub's own title unchanged. */}
-                  {h.title.replace(/ Settlements$/, '')}
+                  {h.link}
                 </a>
               </li>
             ))}

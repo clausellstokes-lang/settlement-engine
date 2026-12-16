@@ -150,7 +150,7 @@ export function readPeople(T) {
   L.forEach((l, i) => {
     if (!/^How they deal\b/.test(l)) return;
     const deal = l === 'How they deal' ? (L[i + 1] || '') : l.replace(/^How they deal\s*/, '');
-    let k = i; while (k > 0 && L[k] !== '▲') k--;
+    let k = i; while (k > 0 && !/^[▲▾]$/.test(L[k])) k--; // an open card's mark, the old pair or the fold rule's (CURES LOOK B 2, (47))
     const role = L[k + 1] || '';
     const house = role.split(' · ')[0].trim();
     let cardMark = null;

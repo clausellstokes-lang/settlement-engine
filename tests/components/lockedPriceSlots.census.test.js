@@ -220,7 +220,7 @@ describe('THE TIER-CARD SLOTS UNDER THE PURCHASE LOCK', () => {
     // "the census covered the tier cards" cannot be read as "nothing else quotes money",
     // and so a chair asking the wider question has the list already measured.
     expect(en.pricing.singleDossier.priceLabel).toBe('$2.99');
-    expect(en.pricing.creditPacks.perEach).toBe('{price}/ea');
+    expect(en.pricing.creditPacks.perEach).toBe('{price}');
     // Both wear the lock where the owner's 2026-09-16 order put it — on the control.
     // (The controls themselves are pinned in tests/components/launchLock.pricing.test.jsx;
     // this arm only holds the LIST, so a third money surface appearing is visible here.)

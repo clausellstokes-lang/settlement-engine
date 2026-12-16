@@ -89,7 +89,7 @@ beforeAll(async () => {
   await served.q("update public.profiles set tier = 'premium' where id = $1", [READER]);
   H.rpc = async (fn, args) => {
     if (fn === 'get_gallery_dossier') return { data: await served.anon(() => served.q('select * from public.get_gallery_dossier($1)', [args.dossier_slug])), error: null };
-    if (fn === 'get_unlisted_dossier') return { data: (await served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug])))[0]?.d ?? null, error: null };
+    if (fn === 'get_unlisted_dossier') return { data: (await served.onLink(args.p_slug, () => served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug]))))[0]?.d ?? null, error: null };
     return { data: null, error: null };
   };
 }, PGLITE_BOOT_TIMEOUT_MS);
@@ -102,7 +102,7 @@ async function serve(rec, { eventLog = [], overrides = null } = {}) {
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = coalesce($2::jsonb, gallery_member_overrides) where public_slug = $1',
     [slug, overrides ? JSON.stringify(overrides) : null]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
-  const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+  const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const map = await served.anon(async () => (await served.q('select public.get_gallery_map($1) as out', [`${slug}-map`]))[0].out);
   await db.exec('set role authenticated'); await db.exec(`set test.uid = '${READER}'`);
   let imported;
@@ -193,7 +193,7 @@ describe('(d) two hidden powers captured in one tick', () => {
       expect(buildChronicleFeed({ worldLog: dossier.chronicle })).toBeTruthy();
       expect(collectChronicle(null, dossier.settlement, dossier.chronicle)).toBeTruthy();
       render(<PublicDossierView dossier={dossier} showHeader={false} />);
-      fireEvent.click(await screen.findByText('Notes'));
+      fireEvent.click(await screen.findByText('Chronicle'));
       fireEvent.click(await screen.findByText('World'));
       fireEvent.click((await screen.findAllByText('History'))[0]);
       expect((await screen.findAllByText(/The Capture of an unseen interest/, {}, { timeout: 20_000 })).length, 'the History tab prints both captures').toBeGreaterThan(0);

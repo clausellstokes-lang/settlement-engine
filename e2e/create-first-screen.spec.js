@@ -112,12 +112,12 @@ test.describe('Create\'s first screen: a visitor keeps the header\'s sign-in (Ch
       await page.goto('/create', { waitUntil: 'domcontentloaded' });
       await settle(page);
       await page.waitForSelector('main#main-content .sg .sg-sheet');
-      const control = page.locator('.parchment-bg > header').getByRole('button', { name: 'Sign In', exact: true });
+      const control = page.locator('.parchment-bg > header').getByRole('button', { name: 'Sign in', exact: true });
       await expect(control, 'the header carries the sign-in control').toBeVisible();
       await control.click();
       const d = page.getByRole('dialog');
       await expect(d, 'the pop-up opens').toBeVisible();
-      await expect(d.locator('#auth-modal-title')).toHaveText('Welcome back');
+      await expect(d.locator('#auth-modal-title')).toHaveText('Sign in');
     });
   }
 });

@@ -46,17 +46,20 @@ describe('the Gallery\'s collections name each size by the one reader', () => {
     expect(tierHubs.map((h) => h.path)).toEqual(Object.keys(TIER_LABELS).map((k) => `/gallery/tier/${k}`));
   });
 
+  // The size's plural, the collection's title (STRICT D, D90).
+  const PLURAL = { Thorpe: 'Thorpes', Hamlet: 'Hamlets', Village: 'Villages', Town: 'Towns', City: 'Cities', Metropolis: 'Metropolises' };
   it('each collection\'s title and line read the size\'s one word, never the cased id', () => {
     for (const hub of tierHubs) {
       const id = hub.id.slice('tier-'.length);
       const word = TIER_LABELS[id];
-      expect(hub.title, hub.id).toBe(`${word} Settlements`);
+      expect(hub.title, hub.id).toBe(PLURAL[word]); // RE-AIMED (STRICT D, D90): was `${word} Settlements`
+      expect(hub.link, hub.id).toBe(word);
       expect(hub.blurb, hub.id).toBe(
-        `Every public ${word.toLowerCase()} in the gallery: settlements of ${word.toLowerCase()} scale, shared by their DMs.`,
+        `D&D settlements of ${word.toLowerCase()} size, shared by their DMs.`, // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D93
       );
     }
     const thorpe = tierHubs.find((h) => h.id === 'tier-thorp');
-    expectAbsentWithAnchor(thorpe.title.split(' '), 'Thorp', 'Thorpe');
+    expectAbsentWithAnchor(thorpe.link.split(' '), 'Thorp', 'Thorpe'); // RE-AIMED (STRICT D, D90): the size's word stands in the link; the title is its plural
     expectAbsentWithAnchor(thorpe.blurb.split(/[ :,.]+/), 'thorp', 'thorpe');
   });
 });

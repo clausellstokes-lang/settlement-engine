@@ -59,8 +59,8 @@ describe('SB4: the credits card footer', () => {
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
     // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
-    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
-    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 
@@ -70,8 +70,8 @@ describe('SB4: the credits card footer', () => {
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
     // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
-    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Narrative credits');
-    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Narrative credits');
+    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
+    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 });
@@ -81,7 +81,7 @@ describe('AR6: the auto-reload settings that did not load', () => {
     autoReload.settings.mockRejectedValue(new Error('offline'));
     autoReload.status.mockResolvedValue({ thisMonthSpentCents: 0, openAttempt: null });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page to try again.')).toBeTruthy();
+    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page.')).toBeTruthy();
     expect(screen.queryByLabelText('Enable auto-reload')).toBeNull();
     expect(screen.queryByText('Loading…')).toBeNull();
   });

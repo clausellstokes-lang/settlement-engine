@@ -63,17 +63,17 @@ export default function ChairPlate({ chair, onOpen }) {
   // The accessible name says everything the plate says visually, in the order a
   // listener needs it: which chair, who holds it, what they are, when they sat.
   const spoken = [
-    `Seat ${numeral}`,
+    `Chair ${numeral}`,
     named ? chair.displayName : 'held',
     ringLabel,
     seated,
   ].filter(Boolean).join(' · ');
 
   return (
-    // THE RING IS A BAND OF INK, NOT A SHADOW: a staff founder's row sits inside a
-    // real 3px band of the role hue (the chair's question Q2, its default: the band
-    // stays), the row's control on the paper inside it.
-    <li style={ringTone ? { padding: 3, background: ringTone } : undefined}>
+    // THE RING IS A RULE OF INK, NOT A SHADOW: a staff founder's row carries a crisp 3px
+    // rule of the role hue at its start (CURES LOOK B 3, unit (60), the house look: no
+    // boxes; it was a band round the row), the row's control on the paper beside it.
+    <li style={ringTone ? { borderLeft: `3px solid ${ringTone}` } : undefined}>
       <Button
         variant="ghost"
         size="lg"
@@ -82,7 +82,7 @@ export default function ChairPlate({ chair, onOpen }) {
         style={ringTone ? { ...ROW_CONTROL, padding: `${SP.sm}px ${SP.md}px`, '--sf-btn-bg': 'var(--sem-page-bg)' } : ROW_CONTROL}
       >
         <span className="sg-hall-chair">
-          <span className="sg-hall-seat">Seat {numeral}</span>
+          <span className="sg-hall-seat">Chair {numeral}</span>
           <span className={named ? 'sg-hall-name' : 'sg-hall-name sg-hall-name--held'}>
             {named ? chair.displayName : 'This chair is held'}
           </span>

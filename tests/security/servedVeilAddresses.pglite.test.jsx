@@ -127,7 +127,7 @@ beforeAll(async () => {
       return { data: H.extra ? rows.map((r) => ({ ...r, gallery_member_overrides: H.extra(r.gallery_member_overrides) })) : rows, error: null };
     }
     if (fn === 'get_unlisted_dossier') {
-      const d = (await served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug])))[0]?.d ?? null;
+      const d = (await served.onLink(args.p_slug, () => served.anon(() => served.q('select public.get_unlisted_dossier($1) as d', [args.p_slug]))))[0]?.d ?? null;
       return { data: d && H.extra ? { ...d, gallery_member_overrides: H.extra(d.gallery_member_overrides) } : d, error: null };
     }
     return { data: null, error: null };
@@ -142,7 +142,7 @@ async function serve(rec, { eventLog = [], overrides = null } = {}) {
   const slug = r.gallery.public_slug;
   if (overrides) await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
-  const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+  const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   return { slug, id: gallery.id, gallery, link };
 }
 /** Every string and every key of a value. */

@@ -23,6 +23,8 @@ import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
+import { listedMakerFrom } from './avatarUpload.js';
+import { fetchGalleryCommentPage } from './galleryCommentReplies.js';
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -32,15 +34,14 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // GALLERY-2 phase 2 (migration 148): the publish-time aliveness snapshot —
   // worlds with the most lived simulation first; un-stamped shares fall back
   // to relevance order (server-side nulls-last).
-  ['most_alive', 'Most alive'],
-  ['top_voted', 'Top voted'],
+  ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
-  ['most_commented', 'Most discussed'],
+  ['most_commented', 'Most commented'],
   ['newest', 'Newest'],
   ['recently_updated', 'Recently updated'],
   ['population_desc', 'Population: high to low'],
   ['population_asc', 'Population: low to high'],
-  ['name_asc', 'A-Z'],
+  ['name_asc', 'Name: A to Z'],
 ]);
 
 // IN-list facets the public feed accepts. governmentType + stability were
@@ -571,23 +572,26 @@ async function bumpPublicView(slug) {
   }
 }
 
-export async function fetchMoreByCreator(slug, limit = 6) {
+// "FROM THE MAKER"'s FIRST PAGE (migration 224; the chair's ruling of 11:34 UTC on 2026-12-16): the paged read, 20 most liked and viewed;
+// the pages after it are galleryFromMaker.js's. The old read (list_gallery_more_by_creator) is no longer called.
+export async function fetchMoreByCreator(slug) {
   if (!isConfigured || !slug) return [];
-  const { data, error } = await supabase.rpc('list_gallery_more_by_creator', {
+  const { data, error } = await supabase.rpc('list_gallery_from_maker', {
     source_slug: slug,
-    limit_count: limit,
   });
   if (error) {
     console.error('[gallery] more-by-creator failed:', error);
     return [];
   }
-  return (data || []).map(sanitizeTile);
+  // the rows as served: the dossier's door (sanitizeDossier) cuts each tile once (GALLERY VISITOR 1, unit (53): cut twice, a tile
+  // lost its address, the second cut reading the first's `slug` as `public_slug`)
+  return data || [];
 }
 
 export async function toggleGalleryVote(settlementId) {
   if (!isConfigured) throw new Error('Supabase not configured');
   const { data, error } = await supabase.rpc('toggle_gallery_vote', { target_settlement_id: settlementId });
-  if (error) throw new Error(error.message || 'Vote failed');
+  if (error) throw new Error(error.message || 'Your like could not be saved.');
   try { track(EVENTS.GALLERY_ENGAGEMENT, { action: 'vote' }); } catch { /* never affects vote */ }
   const row = Array.isArray(data) ? data[0] : data;
   return { netVotes: Math.max(0, Number(row?.net_votes) || 0), voted: !!row?.voted };
@@ -659,23 +663,15 @@ export async function fetchGalleryReactionState(settlementId) {
   return sanitizeReactionState(Array.isArray(data) ? data : []);
 }
 
-export async function fetchGalleryComments(settlementId) {
+// One page of a settlement's comments in an order, after a cursor (221; galleryCommentReplies.js holds the page's one shape).
+export async function fetchGalleryComments(settlementId, { order = 'top', after = null } = {}) {
   if (!isConfigured || !settlementId) return [];
-  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId });
-  if (error) {
+  try {
+    return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
+  } catch (error) {
     console.error('[gallery] comments failed:', error);
     return [];
   }
-  return (data || []).map(row => ({
-    id: row.id,
-    // A moderation tombstone (172) carries no body/author — the RPC nulls them.
-    moderated: !!row.moderated,
-    body: String(row.body || ''),
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-    canDelete: !!row.can_delete,
-    authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
-  }));
 }
 
 export async function addGalleryComment(settlementId, body) {
@@ -756,7 +752,7 @@ function readGovernmentType(data) {
 // the FALLBACK), so before this seam the veil was outrun by the field beside it.
 // Veiling at the boundary rather than per-field means a new hoisted column is covered
 // on arrival. Cheap: veilDeep returns the SAME references when nothing is flagged.
-function sanitizeTile(row) {
+export function sanitizeTile(row) {
   const data = row.data || {};
   return veilPublicPayload({
     id:           row.id,
@@ -959,6 +955,10 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // null for rows shared before the score existed).
     aliveness:    sanitizeAliveness(row.aliveness),
     moreByCreator: Array.isArray(row.moreByCreator) ? row.moreByCreator.map(sanitizeTile) : [],
+    // THE MAKER (GALLERY VISITOR 1, unit (53); migration 220): a LISTED settlement's maker, by `publicIdentityOf` alone, from the
+    // one name the listed read serves (its `maker_name`, the public name of a maker who opted in; absent or null otherwise). The
+    // party link and every other road carry no maker. Nothing else of the row is read for it.
+    maker: partyLink ? null : listedMakerFrom(row.maker_name, row.maker_avatar),
   });
 }
 

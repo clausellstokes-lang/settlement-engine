@@ -23,7 +23,7 @@
  */
 import { Suspense, useEffect } from 'react';
 import { navigatePath } from './hooks/useRoute.js';
-import { SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { hasActiveRecoveryFlow } from './lib/supabase.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
 import { IconBlotContext } from './components/primitives/IconBlotContext.js';
@@ -31,7 +31,6 @@ import { MUTED, sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
 import { useStore } from './store/index.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
-import useMissedPath from './hooks/useMissedPath.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
 import {
   createRetryableCampaignLazy,
@@ -71,11 +70,10 @@ const AdminPanel       = campaignLazy(() => import('./components/AdminPanel.jsx'
 // machinery (RefusalNotice → ClerkNote → the copy registry) stays off the
 // first-paint closure.
 const StaffOnlyPage    = lazy(() => import('./components/StaffOnlyPage.jsx'));
-// What a visitor meets when the address they asked for is not a page (REVIEW-P F11).
-// Lazy for the same reason StaffOnlyPage is, and it is the same reason twice: the
-// refusal machinery must not ride the eager entry closure to say something almost
-// nobody will be told.
-const NotFoundNotice   = lazy(() => import('./components/NotFoundNotice.jsx'));
+// THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16, replacing REVIEW-P F11's notice over
+// Create): what a visitor meets when the address they asked for is not a page. Lazy, so its words and its sheet stay off
+// the first-paint closure: almost nobody is shown it.
+const NotFoundPage     = lazy(() => import('./components/NotFoundPage.jsx'));
 const PricingPage      = lazy(() => import('./components/PricingPage.jsx'));
 const GalleryPage      = campaignLazy(() => import('./components/GalleryPage.jsx'));
 const SingleDossierSuccessPage = lazy(() => import('./components/SingleDossierSuccessPage.jsx'));
@@ -119,7 +117,7 @@ export function Loading() {
   return (
     <div data-sf-route-loading="" style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>
       <HouseDevice size={40} alt="" style={{ display: 'block', margin: '0 auto 10px', opacity: 0.85 }} />
-      Loading...
+      Opening the page…
     </div>
   );
 }
@@ -129,7 +127,6 @@ export function Loading() {
  * Suspense + FeatureErrorBoundary, so this returns bare view content.
  */
 export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, isElevated, authLoading, params }) {
-  const { missedPath, dismiss } = useMissedPath();
   const isSupport = useStore(s => isSupportRole(s.auth?.role));
   // A MEMBER AT A SIGN-IN ADDRESS GOES ON (SITE-PAGE SIGNIN 12, step 3; the three pages' own effect, moved here with
   // them; /reset-password by the owner's word): to a safe `next`, or /create (navigatePath refuses an unsafe one).
@@ -143,33 +140,13 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
   }, [view, authTier, authLoading]);
   return (
     <>
-      {/* ⛔ THE FRONT DOOR SAYS WHEN IT HAD NO SUCH PAGE (REVIEW-P F11, ODQ §934.24(c)).
-          An unknown address was rewritten to /create and the router's own `notFound`
-          was discarded, so a dead link was indistinguishable from a link that worked.
-          The line renders ABOVE whatever view absorbed the visitor — never a redirect
-          and never a blank page, the same shape the Realm and the staff route take.
-          Mounted here rather than in App.jsx on a MEASURED budget: App.jsx stands at
-          575 of its 600 effective-line ceiling with no size-baseline row, and this file
-          at 113. The latch itself lives in hooks/useMissedPath.js, which records why
-          the flag cannot simply be rendered.
-          ⛔ LAZY, AND FOR THE REASON RECORDED ON StaffOnlyPage ABOVE: the refusal
-          machinery (RefusalNotice → ClerkNote → the copy registry) must stay off the
-          first-paint closure, and this file is EAGER. The hook is two effects over the
-          route store App already subscribes to, so it costs the closure nothing; the
-          notice itself is fetched only by the visitor who actually mistyped an address.
-          ⚠ NO SUSPENSE OF ITS OWN, and that is the estate's own precedent rather than an
-          omission: RealmPhoneNotice below is the same shape — a lazy refusal leaf in this
-          table — and it leans on the shell's boundary too. A local null fallback would be a
-          NEW SILENT boundary, which tests/lint/loadingNarrationRatchet.test.js pins at
-          exactly 38 across src/ (measured: it reds at 39 — and it counts the literal
-          wherever it appears, including in a sentence like this one, so the spelling here
-          is deliberately prose). The destination view is lazy as
-          well, so the shell is already showing its Loading mark while both chunks land. */}
-      {missedPath && <NotFoundNotice path={missedPath} onDismiss={dismiss} />}
+      {/* THE PAGE NOT FOUND (NOT FOUND 1, unit (n1)): App makes an unknown address this view and keeps the address. No
+          Suspense of its own: the shell's boundary shows its Loading mark while the chunk lands, as for every view here. */}
+      {view === NOT_FOUND_VIEW && <NotFoundPage />}
       {view === 'generate'    && <GenerateWizard isMobile={isMobile} onSignIn={() => setAuthModalOpen(true)} onNavigate={setView} />}
       {/* Home is the Welcome landing. A bare root visit ('/') canonicalizes here
-          for logged-out visitors (the front-door effect in App); members are sent
-          to /create instead. The page adapts its CTAs by auth state. */}
+          for everyone (the front-door effect in App; NOT FOUND 1, unit (n3)). The page
+          adapts its CTAs by auth state. */}
       {/* THE THREE SIGN-IN ADDRESSES DRAW THE LANDING (SITE-PAGE SIGNIN 12, step 3): App opens the sign-in pop-up over it
           in the address's form (lib/routes.js SIGNIN_ADDRESS_MODE). Written in the table's own row shape, so every one of
           the three still resolves a page. */}

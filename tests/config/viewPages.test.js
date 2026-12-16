@@ -176,6 +176,8 @@ const ADDRESS_OF = Object.freeze({
     settlement: '/create null/true' },
   // The Library: its shelf and a saved settlement's page (DOSSIER GROUND 1; the twentieth chair's T-30).
   settlements: { list: '/settlements null/false', settlement: '/settlements/abc null/false' },
+  // The DM screen: no settlement open, and one open (CURES LOOK B 3, unit (58)).
+  screen: { empty: '/screen null/false', settlement: '/screen null/true' },
 });
 
 describe('every entry listed by its pages names pages its view renders', () => {

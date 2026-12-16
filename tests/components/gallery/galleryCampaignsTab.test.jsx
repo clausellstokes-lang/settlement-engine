@@ -141,13 +141,15 @@ describe('the Campaigns third tab', () => {
     );
   });
 
-  test('campaign card anatomy: world age, settlement count, aliveness, at-war, author — all render for ANON', async () => {
+  // RE-AIMED (51), the owner's word of 2026-12-16: was "world age, settlement count, aliveness, at-war, author"; the living world's figure is not printed.
+  test('campaign card anatomy: world age, settlement count, at-war, author — all render for ANON; no living world figure', async () => {
     mocks.galleryApi.fetchGalleryMaps.mockResolvedValue({ items: [CAMPAIGN_TILE] });
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText('The Reach')).toBeTruthy();
     expect(screen.getByLabelText('World age: a year old')).toBeTruthy();
     expect(screen.getByLabelText('4 settlements')).toBeTruthy();
-    expect(screen.getByLabelText('Aliveness 87 out of 100')).toBeTruthy();
+    expect(screen.queryByLabelText('Aliveness 87 out of 100')).toBeNull();
+    expect(screen.queryByText(/Living world/)).toBeNull();
     expect(screen.getByLabelText('This realm is at war')).toBeTruthy();
     expect(screen.getByText('by Keeper of Maps')).toBeTruthy();
     // Anon caps bind the ACTION: the import affordance is present and pressing

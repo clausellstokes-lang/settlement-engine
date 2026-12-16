@@ -83,7 +83,8 @@ export function PlanLines({ tierKey, simulationVariant }) {
 export function PackRow({ pack, onBuy, loading }) {
   const purchasesAreOpen = purchasesOpen();
   const packLabel = t('pricing.creditPacks.pack', { credits: pack.credits });
-  const packName = `${packLabel}, ${pack.price}`;
+  // The button names its act beside the price (the strict pass, unit B, row 113).
+  const packName = `Buy ${packLabel} for ${pack.price}`;
   return (
     <tr>
       <th scope="row">{packLabel}</th>
@@ -101,7 +102,7 @@ export function PackRow({ pack, onBuy, loading }) {
           aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
           style={{ minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
         >
-          {pack.price}
+          {`Buy for ${pack.price}`}
           {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
         </Button>
       </td>

@@ -5,6 +5,7 @@ import {
   galleryFilterWithheld,
   CULTURE_OPTIONS,
   human,
+  MAGIC_LABELS,
   MAGIC_OPTIONS,
   PROSPERITY_OPTIONS,
   TERRAIN_LABELS,
@@ -26,11 +27,11 @@ import {
 
 const SURFACE = [
   ['importable', 'Importable'],
-  ['hasDeity', 'Has patron deity'],
-  ['hasImage', 'Has image'],
-  ['hasComments', 'Has comments'],
-  ['curatedOnly', 'Curated only'],
-  ['featuredOnly', 'Featured only'],
+  ['hasDeity', 'With a patron deity'],
+  ['hasImage', 'With an image'],
+  ['hasComments', 'With comments'],
+  ['curatedOnly', 'Curated'],
+  ['featuredOnly', 'Featured'],
 ];
 /**
  * The Surface rows drawn now: a row whose only road is a closed door is not drawn, and a filter that is not drawn is
@@ -39,8 +40,8 @@ const SURFACE = [
  */
 const surfaceRows = () => SURFACE.filter(([key]) => !galleryFilterWithheld(key));
 const YOURS = [
-  ['mine', 'My settlements only'],
-  ['unlistedMine', 'My unlisted only'],
+  ['mine', 'Only yours'],
+  ['unlistedMine', 'Only unlisted'],
 ];
 
 /** A fold that opens on load only when it holds an applied value; after that it is the visitor's. */
@@ -102,10 +103,10 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
       {!filters.mine && !filters.unlistedMine && (<>
         <ArrayGroup title="Size" field="tier" options={TIER_OPTIONS} {...arrays} />
         <ArrayGroup title="Terrain" field="terrain" options={TERRAIN_OPTIONS} labels={TERRAIN_LABELS} {...arrays} />
-        <ArrayGroup title="Magic" field="magicLevel" options={MAGIC_OPTIONS} {...arrays} />
+        <ArrayGroup title="Magic" field="magicLevel" options={MAGIC_OPTIONS} labels={MAGIC_LABELS} {...arrays} />
         <ArrayGroup title="Culture" field="culture" options={CULTURE_OPTIONS} labels={CULTURE_LABELS} {...arrays} />
         <ArrayGroup title="Prosperity" field="prosperity" options={PROSPERITY_OPTIONS} {...arrays} />
-        <BoolGroup title="Surface" rows={surfaceRows()} filters={filters} onToggleBool={onToggleBool} />
+        <BoolGroup title="Show only" rows={surfaceRows()} filters={filters} onToggleBool={onToggleBool} />
       </>)}
     </div>
   );
@@ -126,7 +127,7 @@ export function appliedValues(filters = {}) {
   bools(YOURS);
   arr('tier', TIER_OPTIONS);
   arr('terrain', TERRAIN_OPTIONS, TERRAIN_LABELS);
-  arr('magicLevel', MAGIC_OPTIONS);
+  arr('magicLevel', MAGIC_OPTIONS, MAGIC_LABELS);
   arr('culture', CULTURE_OPTIONS, CULTURE_LABELS);
   arr('prosperity', PROSPERITY_OPTIONS);
   bools(surfaceRows());

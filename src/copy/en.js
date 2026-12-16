@@ -72,38 +72,22 @@ export const en = Object.freeze({
     // draft is persisted device-locally while nobody is signed in, so a refresh or
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
-    ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Without an account, settlements are capped at town size.',
+    // THE SCREEN'S WORDS RULED BY THE CHAIR ON THE OWNER'S QUESTION (CURES LOOK 3, unit (27), 10:18 UTC on 2026-12-16): the fresh
+    // line names the day's allowance ({n}, the counter's own cap of full forges, never typed; the noun from v2's two town forms); the
+    // note's {signin} is drawn as a link that opens the sign-in pop-up (HomeHero splits the sentence round it).
+    ctaSubline: 'No account needed: {n} {towns} a day, kept in this browser.',
+    note:       '{signin} to choose any size.',
+    noteSignin: 'Sign in',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
-      headline:     'The town is simulated, so each piece explains the others.',
+      headline:     'Forge a settlement',
       ctaTemplate:  'Forge a {tier}',
-      // ⛔ THE ANON ALLOWANCE IS TWO BUCKETS, NOT THREE INTERCHANGEABLE RUNS.
-      // lib/anonGenCounter.js splits it into DEFAULT_DAILY_FULL_CAP (1 full
-      // generation) + DEFAULT_DAILY_REROLL_CAP (2 rerolls of it), and
-      // DEFAULT_DAILY_CAP is only their SUM, kept for legacy call sites. The one
-      // line that rendered it said '{remaining} of {cap} free today', so a
-      // first-time visitor was told '3 of 3 free today' and then hit the wall
-      // after one settlement. Three states, three sentences, each counting down
-      // from the live counter; the at-cap copy (hero.anonCap.*) takes over when
-      // both buckets are spent.
-      //
-      // ⛔ BOTH NOUNS INFLECT, AND NEITHER COUNT IS SPELLED IN THE STRING. The
-      // first cut hardcoded the singular ('{full} free settlement today') and the
-      // reroll count ('plus 1 reroll'), so raising DEFAULT_DAILY_FULL_CAP to 2
-      // would have rendered "2 free settlement today" — a cap change silently
-      // producing broken copy on the funnel's hottest line. The registry has no
-      // plural helper (copy/index.js t() does {token} interpolation and nothing
-      // else), so the two nouns are two forms each, chosen by the caller and
-      // interpolated: the words stay in the registry where a translator can reach
-      // them, and no number is written into a sentence.
-      subline:          '{full} free {settlements} today, plus {rerolls} {rerollWord}',
-      sublineNoRerolls: '{full} free {settlements} today',
-      sublineRerolls:   'Rerolls left today: {rerolls}',
-      settlementOne:    'settlement',
-      settlementMany:   'settlements',
-      rerollOne:        'reroll',
-      rerollMany:       'rerolls',
+      // ⛔ THE ALLOWANCE IS SAID BY THE COUNTER'S OWN CAP, NEVER TYPED. Since 2026-12-16 a visitor without an account forges
+      // one town a day (the owner; CURES LOOK 3, unit (27) a1 and a2): `hero.ctaSubline` names it with the counter's cap of
+      // full forges ({n}) and the town's two forms below, chosen by the caller, so a cap that moves never renders "2 town".
+      // The line that counted re-forges left (and its keys) went with the re-forges.
+      townOne:          'town',
+      townMany:         'towns',
     },
     // ── Anonymous cap framed as an unlock ───────────────────────────────
     // ⛔ THE UNLOCK NAMED SIZES THE READER ALREADY HAD, AND THEN TOO FEW. The first
@@ -127,7 +111,7 @@ export const en = Object.freeze({
     // template carries a {signin} placeholder where that bold span renders.
     anonCap: {
       signin:    'Sign in (free)',
-      spent:     'You’ve forged today’s free towns.',
+      spent:     'That’s all for today.',
       // ⛔ THE SIZES ARE INTERPOLATED, NEVER TYPED (the owner, 2026-09-19). This twin
       // said "city and metropolis" and so did the sentence that renders (HomeHero) —
       // both owed the reader a THORPE as well, since the anonymous sizes are the three
@@ -173,13 +157,13 @@ export const en = Object.freeze({
     // cluster 1). Figures come from data/constants POPULATION_RANGES at render;
     // no number is ever spelled here (the copy law).
     gauge: {
-      label:    'Settlement size',
+      label:    'Size',
       souls:    'souls',
       capMemo:  'The lighter sizes open with a free account.',
     },
     // Clerk's-note rubric heads (Deep Craft cluster 1 — the apparatus voice).
     notes: {
-      errorRubric: 'Generation failed',
+      errorRubric: 'Forging failed',
     },
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
@@ -201,8 +185,8 @@ export const en = Object.freeze({
 
   // ── Auth modal ────────────────────────────────────────────────────────────
   auth: {
-    modalTitle: 'Welcome back',
-    signupSubtitle: 'A free {tier} account saves your work and opens every size.',
+    modalTitle: 'Sign in',
+    signupSubtitle: 'A free account saves your settlements and opens every size.',
     discord: {
       label:       'Continue with Discord',
     },
@@ -224,17 +208,18 @@ export const en = Object.freeze({
       label:    'Sign in with a password',
       show:     'Show password',
       hide:     'Hide password',
-      forgot:   'Forgot password?',
+      forgot:   'Reset password',
       register: 'Create an account',
     },
     button: {
       working:        'Working...',
+      sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
       signIn:         'Sign in',
       resend:         'Resend link',
       differentEmail: 'Use a different email',
-      backToSignIn:   'Back to sign in',
+      backToSignIn:   'Sign in',
     },
     // Forgot-password challenge flow (the multi-step reset mode). Step 1 looks
     // the email up; step 2 asks ONE of the account's two security questions at
@@ -243,11 +228,11 @@ export const en = Object.freeze({
     // register, no contractions (auth/security copy).
     recovery: {
       lookupCta:     'Continue',
-      noAccount:     'We could not find an account for that email address. Check the spelling, or create a new account.',
-      noQuestion:    'This account does not have a security question set, so it cannot be recovered this way. Try an email sign-in link instead.',
+      noAccount:     'No account was found for that email. Check the spelling, or create an account.',
+      noQuestion:    'This account has no security question, so it cannot be reset this way. Sign in with an email link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
-      answerLabel:   'Your answer',
-      verifyCta:     'Verify answer',
+      answerLabel:   'Answer',
+      verifyCta:     'Check answer',
       sent:          'Check your email for a reset link.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
@@ -262,12 +247,13 @@ export const en = Object.freeze({
       requestProse: 'This reset link is missing or expired.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
-      submit:       'Set new password',
+      submit:       'Set password',
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
-      signInNotice: 'Your password is set. Sign in with your new password.',
-      failed:       'We could not set your password. The reset link may have expired. Request a new one.',
+      signInNotice: 'Password set. Sign in with the new one.',
+      failed:       'Your password was not set. The reset link may have expired: send a new one.',
       requestLink:  'Send a reset link',
+      checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
     // window is a scannable spec, so a digit is acceptable there.
@@ -279,12 +265,12 @@ export const en = Object.freeze({
     // over auth state (loading / confirmed / expired). Supabase confirms via the
     // emailed link, so there is no code field here.
     verify: {
-      title:      'Verify your email',
+      title:      'Confirm your email',
       confirming: 'Confirming your email…',
       confirmed:  'Email confirmed.',
-      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
-      continue:   'Continue',
-      goSignIn:   'Go to sign in',
+      expired:    'This link did not confirm your email. It may have expired or already been used.',
+      continue:   'Go to Create',
+      goSignIn:   'Sign in',
     },
     // Security questions, captured at sign-up (email/password accounts only).
     // The answers are hashed on the server and never reach the client; these
@@ -292,7 +278,7 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'One of these is asked if you lose your password.',
+      prose:       'One of these is asked if you forget your password.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'First answer',
@@ -309,20 +295,20 @@ export const en = Object.freeze({
       // Account-page section: a signed-in user sets or replaces their two
       // recovery questions here. Formal register, no contractions.
       account: {
-        heading:     'Account recovery questions',
-        prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
+        heading:     'Recovery questions',
+        prose:       'If you forget your password, you answer one of these two, chosen at random, to show the account is yours.',
         statusSet:    'Your recovery questions are set.',
-        statusNotSet: 'You have not set any recovery questions yet.',
+        statusNotSet: 'No recovery questions set.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
         statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
         currentLabel: 'Current questions',
-        edit:        'Set recovery questions',
-        replace:     'Replace recovery questions',
+        edit:        'Set questions',
+        replace:     'Replace questions',
         cancel:      'Cancel',
-        save:        'Save recovery questions',
+        save:        'Save questions',
         saving:      'Saving',
         saved:       'Your recovery questions are saved.',
-        saveError:   'We could not save your recovery questions. Please try again.',
+        saveError:   'Your recovery questions were not saved. Try again.',
       },
     },
     // Minimal email-confirmation landing page. The confirmation link lands here,
@@ -330,19 +316,19 @@ export const en = Object.freeze({
     // This page just confirms the click and invites the user to close the tab.
     confirm: {
       title:       'Email confirmed',
-      confirming:  'Confirming…',
+      confirming:  'Confirming your email…',
       confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
-      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
-      goSignIn:    'Go to sign in',
+      failed:      'This link did not confirm your email. It may have expired or already been used.',
+      goSignIn:    'Sign in',
     },
     placeholder: {
-      email:           'Email address',
+      email:           'Email',
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
     rememberMe: 'Remember me on this device',
-    localMode:  'Running in local mode. No backend configured.',
+    localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
       invalid:    'That email or password did not work.',
@@ -359,10 +345,10 @@ export const en = Object.freeze({
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password to continue.',
       emailRequired:    'Enter your email address to continue.',
-      signInFailed:     'Sign-in failed. Try again.',
-      signUpFailed:     'Creating the account failed. Try again.',
+      signInFailed:     'Sign-in did not complete. Try again.',
+      signUpFailed:     'The account was not created. Try again.',
       resetFailed:      'Sending the reset link failed. Try again.',
-      magicLinkFailed:  'Sending the sign-in link failed. Try again.',
+      magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'The sign-in did not complete. Try again.',
     },
     legal: 'By continuing you agree to the Terms and Privacy Policy.',
@@ -392,7 +378,7 @@ export const en = Object.freeze({
   refusals: {
     dailyCap: {
       rubric: 'Free settlements',
-      body:   'Today’s free settlements are spent. Sign in, free, to keep forging and to reach {sizes}.',
+      body:   'That’s all for today. Sign in with a free account to keep forging and to reach {sizes}.',
     },
     // ⛔ "THIS ACCOUNT" WAS SAID TO A VISITOR WITH NO ACCOUNT (REVIEW-P F13). The
     // 2026-09-20 anonymous walk forked the Black Crag sample and was told "A City is
@@ -403,7 +389,7 @@ export const en = Object.freeze({
     // (config/tierFacts.js accountHolderPhrase) so the two phrasings cannot drift.
     tier: {
       rubric: 'A bigger settlement',
-      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in (free) to reach {sizes}.',
+      body:   'A {size} is past what {holder} forges; it reaches up to a {max}. Sign in with a free account to reach {sizes}.',
     },
     // ⛔ THE FLOOR IS NOT THE CEILING, AND THE CEILING'S SENTENCE WAS FALSE ON IT
     // (§934.34). `isTierAllowed` refuses a RANGE; for a thorpe at an anonymous visitor
@@ -413,27 +399,27 @@ export const en = Object.freeze({
     // floor is named so the reader knows where the forge starts without one.
     tierTooSmall: {
       rubric: 'A smaller settlement',
-      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in (free) to reach {sizes}.',
+      body:   'A {size} takes an account. Without one the forge starts at a {min}. Sign in with a free account to reach {sizes}.',
     },
     // The SAME "this account" defect as `tier` above, reached by the other door: this
     // is the sentence an anonymous visitor meets when a 'random' roll lands over the
     // ceiling, so it is cured in the same edit rather than left as the next lane's find.
     resolvedTier: {
       rubric: 'A bigger settlement',
-      body:   'That roll came out a {size}, past what {holder} forges, so it was not kept. Pick a size yourself, or sign in (free) to reach every one.',
+      body:   'The random size came out a {size}, past what {holder} forges, so it was not kept. Pick a size, or sign in with a free account to reach every size.',
     },
     generationFailed: {
-      rubric:  'Generation failed',
+      rubric:  'Not forged',
       bodyRef: 'errors.forgeStart',
     },
     staleBuild: {
-      rubric:  'Generation failed',
+      rubric:  'Not forged',
       bodyRef: 'errors.forgeUpdated',
     },
     // The engine service answered `engine_version_retired`: this page pinned an engine the
     // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
-      rubric: 'Generation failed',
+      rubric: 'Not forged',
       body:   'This page is out of date. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
@@ -442,14 +428,14 @@ export const en = Object.freeze({
     // by address, and behind a shared address other people can spend the limit.
     engineRateLimited: {
       rubric: 'Forge limit reached',
-      body:   'The forge has made as many settlements from here as it allows for now. Nothing went wrong; wait a while, then forge again.',
+      body:   'The forge has made as many settlements from here as it allows for now. Wait a while, then forge again.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
     // (the chair, FU-4): the fork surfaces overwrite the stored dials before a forge that may fail.
     engineUnavailable: {
       rubric: 'Forge unreachable',
-      body:   'The forge could not be reached, so no settlement was made. Check your connection, then forge again.',
+      body:   'No settlement was made. Check your connection, then forge again.',
     },
     // The request carries what the engine service cannot make yet (remote-path FU-3): `{what}`
     // names it from the refusal's own inputs (lib/engineRefusal.js). No date, no "try again".
@@ -487,7 +473,7 @@ export const en = Object.freeze({
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
-      body:   'The developer admin panel is open to the team only.',
+      body:   'The admin panel is open to the team only.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -496,7 +482,7 @@ export const en = Object.freeze({
     // sentence reads, so the two halves of the offer cannot drift.
     preGenLocked: {
       rubric: 'Everything on random',
-      body:   'Without an account every settlement forges as a town with every dial rolled. Sign in (free) to set the name, the ground, the culture and the priorities yourself, and to reach {sizes}.',
+      body:   'Without an account, every settlement is a town with every dial rolled. Sign in with a free account to name the settlement, set its dials and reach {sizes}.',
     },
     // ⛔ THE REALM LEAVES THE PHONE (the owner, ODQ §934.26). The first sentence is the
     // owner's own words. The second is the DOOR — the gate law's "every gate ends in an
@@ -522,14 +508,7 @@ export const en = Object.freeze({
     // why this reason offers no second control of its own.
     authRequired: {
       rubric: 'Sign in to continue',
-      body:   'Sign in below, and the {page} page opens.',
-    },
-    // ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). The address is quoted back
-    // because it is the only fact the reader can act on: it tells them whether they
-    // mistyped it or whether the link they followed has rotted.
-    pageNotFound: {
-      rubric: 'No such page',
-      body:   'There is no page at {path}. The address may be mistyped, or the link may have gone stale.',
+      body:   'The {page} page needs an account.',
     },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
@@ -564,26 +543,20 @@ export const en = Object.freeze({
 
   // ── Pricing ───────────────────────────────────────────────────────────────
   pricing: {
-    eyebrow:      'Plans',
     pageTitle:    'Pricing',
-    pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
-    // W-DOC reconcile: "only the Narrative Layer" was a stale claim once the
-    // Surveyor workshop shipped — evolved to the schema-wall promise (every AI
-    // feature reads and proposes; only the deterministic engine writes canon).
-    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon.',
     tiers: {
-      heading:     'Subscription tiers',
+      heading:     'Plans',
       wanderer: {
         name:        'Wanderer',
         priceLabel:  'Free',
-        tagline:     'For the curious DM trying things out.',
-        cta:         'Start free',
+        tagline:     'For a DM trying it out.',
+        cta:         'Forge a settlement',
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
           'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
-          'Share your settlements to the community Gallery',
+          'Share settlements to the Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
           'Pay-per-use narrative refinement (credit packs)',
         ],
@@ -592,15 +565,15 @@ export const en = Object.freeze({
         name:        'Cartographer',
         priceLabel:  '$5.99',
         priceSub:    'per month',
-        tagline:     'For the DM running a campaign.',
+        tagline:     'For a DM running a campaign.',
         cta:         'Subscribe',
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
         features: [
           'Advance time and run the region for years',
-          'Campaigns: link settlements into one living world',
-          'The self-ending war layer + the living pantheon',
+          'Campaigns: link settlements into one Realm',
+          'Wars that resolve themselves, and a living pantheon',
           'Custom content',
           'Import settlements from the Gallery',
           'Unlimited saves',
@@ -654,9 +627,9 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs five credits, or two on a fast model. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
+      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. Larger packs cost less per credit.',
       pack:     '{credits} credits',
-      perEach:  '{price}/ea',
+      perEach:  '{price}',
       best:     'Best value',
       value:    'Most popular',
     },
@@ -669,23 +642,22 @@ export const en = Object.freeze({
     // storage/saves line stays present but as a SECONDARY bullet. The
     // Wanderer variant explicitly states full-size generation is free.
     variant: {
-      pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
-          tagline:  'Forge any size from thorpe to metropolis, free. See if a campaign takes root.',
+          tagline:  'For a DM trying it out.',
           features: [
             'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
-            'Share your settlements to the community Gallery',
+            'Share settlements to the Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
             'Pay-per-use narrative refinement (credit packs)',
           ],
         },
         cartographer: {
-          tagline:  'Generate a town in seconds, then run the region for years.',
+          tagline:  'For a DM running a region for years.',
           features: [
             'Advance time and the region runs for years',
-            'The self-ending war layer: sieges, coalitions, conquest',
+            'Wars that resolve themselves: sieges, coalitions, conquest',
             'The living pantheon: deities contest converts and rise',
             'Campaigns',
             'A chronicle that writes itself',
@@ -837,28 +809,28 @@ export const en = Object.freeze({
     // (glossaryRef) lives in the registry so the lifeline link cannot drift.
     compendium: {
       tradeRoute: {
-        title: 'Trade Route',
-        body: 'How goods, news, and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
+        title: 'Trade route',
+        body: 'Set how goods, news and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
       },
       terrain: {
         title: 'Terrain',
-        body: 'What the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone.',
+        body: 'Set what the settlement can produce, defend and rely on. A coastal settlement imports grain; a mountain hold exports stone.',
       },
       culture: {
         title: 'Cultural tradition',
-        body: 'The people’s names, the words for institutions and offices, and the look of the place.',
+        body: 'Set the people’s names, the words for institutions and offices, and the look of the place.',
       },
       monsterThreat: {
-        title: 'Regional Threat',
-        body: 'In a Safe Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most important institution and people lock their doors at dusk.',
+        title: 'Regional threat',
+        body: 'Set how near the monsters are. In a safe heartland they are rumors; on an active frontier patrols are out; in an embattled region the militia matters most and doors are locked at dusk.',
       },
       magicLevel: {
-        title: 'Magic in the World?',
+        title: 'Magic in the world?',
         body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
         title: 'Size',
-        body: 'From Thorpe to Metropolis. A larger settlement holds more institutions, more people and more districts, and meets different troubles.',
+        body: 'Set how many people live here. A larger settlement holds more institutions and districts, and meets other troubles.',
       },
     },
     // ── The Surveyor's-notes register (W-GUIDE-2, §4) ─────────────────────
@@ -958,8 +930,8 @@ export const en = Object.freeze({
     setDisplayName:        'Set display name',
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
-    cardCurrentTier:       'Current tier',
-    cardCredits:           'Narrative credits',
+    cardCurrentTier:       'Plan',
+    cardCredits:           'Credits',
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
     purchaseCreditsLabel:  'Buy credits',
@@ -967,22 +939,22 @@ export const en = Object.freeze({
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.',
-    referralBodyFounder:   'Share your account ID. When someone subscribes for the first time and names it, you get 10 credits.',
+    referralBody:          'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.',
+    referralBodyFounder:   'Give your account ID to a friend. When they first subscribe and name it, you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
     referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
-    redeemLabel:           'Redeem a code',
+    redeemLabel:           'Redeem code',
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
-    redeemChecking:        'Checking...',
+    redeemChecking:        'Checking the code…',
     redeemValid:           'Code accepted. Choose a purchase to use it.',
-    redeemAlreadyUsed:     'That code has already been redeemed on this account.',
+    redeemAlreadyUsed:     'This account has used that code.',
     redeemInvalid:         'That code is not valid.',
-    redeemCheckFailed:     'The code could not be checked. Try once more.',
-    redeemUnavailable:     'Codes cannot be checked in this environment.',
+    redeemCheckFailed:     'The code was not checked. Try again.',
+    redeemUnavailable:     'Codes cannot be checked here.',
     redeemChoosePurchase:  'Choose a purchase',
   },
 
@@ -990,23 +962,35 @@ export const en = Object.freeze({
   gallery: {
     // The tier's stock painting stands in for a settlement that has no picture of its own
     // (§934.32): the alt says so, so a reader is never told the painting IS the place.
-    stockImageAlt: 'A painting of a typical {tier}, not of {name} itself.',
+    stockImageAlt: 'A painting of a typical {tier}, not of {name}.',
     eyebrow:      'From the community',
     pageTitle:    'Gallery',
     pageSubtitle: 'Settlements other DMs have shared. Click a tile to read its dossier.',
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
-    emptyTitle:   'No public dossiers yet.',
+    emptyTitle:   'No settlements yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
-    emptyFilteredBody: 'No settlements match your filters.',
+    emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
-    loadError:    'The gallery could not be loaded. Try again.',
+    // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
+    showAll:      'Show all settlements',
+    loadError:    'The Gallery could not be loaded.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
-    backToList:   'Back to gallery',
+    backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
     hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+  },
+
+  // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
+  //    small notice over Create). Set letter for letter by the twenty-first chair; the owner's to strike.
+  //    components/NotFoundPage.jsx: the title, the line, and its gold button's words for each of its doors. ──
+  notFound: {
+    title:     'Page not found',
+    body:      'The page you’re looking for can’t be found. Check the address and try again.',
+    toHome:    'Go to Home',
+    toGallery: 'Browse the Gallery',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,
@@ -1062,30 +1046,30 @@ export const en = Object.freeze({
 
   // ── Purchase modal (credit packs + single dossier) ──────────────────────
   purchase: {
-    title:             'Buy more credits',
+    title:             'Buy credits',
     subtitle:          'Purchased credits never expire and apply to every narrative refinement feature (monthly Cartographer credits reset each cycle).',
-    packsHeading:      'Narrative Credit Packs (Volume Discounts)',
+    packsHeading:      'Credit packs',
     bestLabel:         'Best value',
     valueLabel:        'Most popular',
     perCreditTemplate: '{price}/credit',
-    failureMessage:    'Checkout could not start. Try once more.',
+    failureMessage:    'Checkout could not start. Try again.',
     // Redeem-code disclosure (107). The code is advisory input; create-checkout
     // re-validates and reserves it, and a code that does not fit comes back as
     // a non-fatal notice while the purchase proceeds at the regular price.
-    haveCode:          'Have a code?',
+    haveCode:          'Add a code',
     codeLabel:         'Redeem code',
     codePlaceholder:   'SFC-XXXXXXXXXXXX',
-    codeAttached:      'This code rides along at checkout. If it does not fit the purchase, checkout continues at the regular price.',
+    codeAttached:      'Checkout applies the code. If it does not apply, checkout charges the regular price.',
     // Referral intent field (107). A rejection is a note, never a blocker.
     referredByLabel:       'Referred by someone? Their account ID',
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
-    referredByRecording:   'Recording...',
+    referredByRecording:   'Recording…',
     referralRecorded:      'Referral recorded. The reward follows your first payment.',
-    referralSelf:          'That is your own account ID, so the referral was not recorded.',
-    referralUnknown:       'That account ID was not recognized, so the referral was not recorded.',
+    referralSelf:          'That is your own account ID. The referral was not recorded.',
+    referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
-    referralCap:           'That account has reached its referral limit, so the referral was not recorded.',
+    referralCap:           'That account has reached its referral limit. The referral was not recorded.',
     referralInactive:      'Referrals need an active account, so this one was not recorded.',
     referralFailed:        'The referral could not be recorded. Checkout is unaffected.',
   },
@@ -1094,23 +1078,23 @@ export const en = Object.freeze({
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
-    loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
-    generateFail: 'That settlement could not be made. Try again.',
-    aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
+    loadFailed:   'That dossier could not be loaded. Reload the page.',
+    generateFail: 'That settlement could not be forged. Try again.',
+    aiUnavailable: 'The Surveyor is unavailable. Wait a while, then try again.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
-    forgeStart:        'The forge stalled before your settlement took shape. Try once more.',
+    forgeStart:        'The settlement could not be forged. Try again.',
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
-    forgeUpdated:      'SettlementForge has been updated. Reload to continue.',
+    forgeUpdated:      'SettlementForge was updated. Reload the page.',
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
-    mapExport:         'The map didn’t finish exporting. Try once more.',
-    prefSave:          'That preference didn’t save. Try once more.',
-    galleryCollection: 'This gallery collection could not be shown.',
+    mapExport:         'The map could not be exported. Try again.',
+    prefSave:          'That preference was not saved. Try again.',
+    galleryCollection: 'This collection could not be shown.',
     galleryDossier:    'This gallery dossier could not be shown.',
-    galleryView:       'The gallery could not be shown.',
+    galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
     chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
@@ -1123,20 +1107,22 @@ export const en = Object.freeze({
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
-    galleryLoadFail: 'The gallery could not be loaded.',
-    signInToVote:   'Sign in to vote on public settlements.',
-    voteSaveFail:   'Vote could not be saved.',
+    galleryLoadFail: 'The Gallery could not be loaded.',
+    signInToVote:   'Sign in to like.',
+    voteSaveFail:   'Your like could not be saved.',
     pdfExportFail:  'PDF export failed: {detail}',
     // T3 (error-copy burn-down): the last raw component error literals routed
     // through the register so every failure speaks in one voice and the i18n
     // door stays open. Detail still goes to console; the user reads house voice.
     dossierSection:      'This section of the dossier could not be displayed.',
     exportFail:          '{kind} export failed: {detail}',
-    libraryLoadFail:     'Your library could not be loaded. Check your connection and reload.',
-    reactivateNeedsSlot: 'Free one of your 3 active slots, then reactivate this settlement.',
-    reactivateSlotsFull: 'Your 3 active slots are in use. Free one, then try again.',
+    libraryLoadFail:     'The Library could not be loaded. Check your connection, then reload.',
+    reactivateNeedsSlot: 'You have 3 active settlements, the limit. Delete one, then reactivate this one.',
+    reactivateSlotsFull: 'You have 3 active settlements, the limit. Delete one, then try again.',
     reactivateFail:      'That settlement could not be reactivated. Try again.',
-    persistFail:         'That change could not be saved. The Library was restored to its previous state.',
+    persistFail:         'That change could not be saved. The Library is back as it was.',
+    libraryPdfFail:      'The PDF could not be made. Try again.',
+    worldBookFail:       'The world book could not be made. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t publish yet: {count} consistency {issues} to resolve: {details}',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
@@ -1146,18 +1132,18 @@ export const en = Object.freeze({
     mapRegenFail:        'The map could not be regenerated. Try once more.',
     mapRender:           'The map could not be displayed.',
     importTooLarge:      'That file is too large to import.',
-    importUnreadable:    'That file could not be read. Try downloading a fresh export.',
-    importReconcileFail: 'This export could not be reconciled.',
-    importUnsupported:   'That file is not a supported SettlementForge export.',
-    importDecisionsOpen: 'Choose an action for every settlement before previewing.',
-    importApplyFail:     'The reconciliation could not be applied.',
-    importCommandFail:   'The reconciliation stopped before it returned a command receipt.',
-    importRecoveryFail:  'This browser could not prepare the private recovery receipt.',
+    importUnreadable:    'That file could not be read. Download a fresh export and import it.',
+    importReconcileFail: 'That file could not be compared with this campaign. Choose another file.',
+    importUnsupported:   'That file is not an export file. Choose another file.',
+    importDecisionsOpen: 'Make a choice for every settlement before previewing.',
+    importApplyFail:     'The changes could not be applied. Try again.',
+    importCommandFail:   'The changes stopped before they could be confirmed.',
+    importRecoveryFail:  'Your choices could not be saved as a file.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
     seatCodeSent:        'A confirmation code was sent to your email.',
-    seatSoldBack:        'Your seat has been sold back. Your payout will follow.',
-    buybackStartFail:    'The buyback could not be started.',
-    buybackFail:         'The buyback could not be completed.',
+    seatSoldBack:        'Your chair has been sold back. Your payout follows.',
+    buybackStartFail:    'The buyback did not start. Try again.',
+    buybackFail:         'The buyback did not finish. Try again.',
     pwEnterBoth:         'Enter your current and new password.',
     pwTooShort:          'Your new password must be at least 8 characters.',
     pwMismatch:          'The new passwords do not match.',
@@ -1180,7 +1166,7 @@ export const en = Object.freeze({
     // surface can. Each carries a mistake path in the same breath, because false
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
-    civilityName:        'That name can’t be used here. If you think this is wrong, write to Customer Support.',
+    civilityName:        'That name cannot be used. If this is wrong, write to Support.',
     civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a
@@ -1191,7 +1177,7 @@ export const en = Object.freeze({
     avatarReadFail:      'Could not read that image.',
     avatarUploadSignIn:  'You must be signed in to upload a profile image.',
     avatarSaveFail:      'Could not save your profile image.',
-    avatarUploadFail:    'Upload failed.',
+    avatarUploadFail:    'The image did not upload. Try again.',
     avatarRemoveSignIn:  'You must be signed in to change your profile image.',
     avatarRemoveFail:    'Could not remove your profile image.',
     notesSaveFail:       'Those notes could not be saved. Your text is still here. Try again.',
@@ -1247,14 +1233,13 @@ export const en = Object.freeze({
 
   // ── Command palette (V-H R-20; SB5 routed its strings off inline literals) ──
   palette: {
-    dialogLabel:  'Command palette',
-    inputLabel:   'Jump to a page, a settlement, or an NPC',
-    placeholder:  'Jump to a page, a settlement, or an NPC…',
+    dialogLabel:  'Go to',
+    inputLabel:   'Go to a page, a settlement or an NPC',
+    placeholder:  'Go to a page, a settlement or an NPC…',
     resultsLabel: 'Results',
     pageHint:     'Page',
     goTo:         'Go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
-    emptyPrompt:  'Type to search your pages, settlements, and the figures within them.',
   },
 
   // ── Verb registry (P124 / C-1) ───────────────────────────────────────────
@@ -1496,13 +1481,13 @@ export const en = Object.freeze({
   pricingPitch: {
     wanderer: {
       lineNew:          'Forge any size, free. Find out if it works for you.',
-      lineIntermediate: 'Any size, free. See if a session a week calls for more.',
-      lineWorldbuilder: 'Try the simulator, full size. Three saves is enough to see if the coherence holds.',
+      lineIntermediate: 'For a DM trying a session a week.',
+      lineWorldbuilder: 'For a worldbuilder trying it out.',
     },
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
-      lineIntermediate: 'For DMs running a town a week. Advance time, link a campaign, let the chronicle write itself.',
-      lineWorldbuilder: 'The worldbuilder’s tier: the war layer, the pantheon, campaigns, and the chronicle.',
+      lineIntermediate: 'For a DM who runs a town a week.',
+      lineWorldbuilder: 'For a worldbuilder linking settlements into campaigns.',
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',
@@ -1515,16 +1500,16 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveResources:       'reading the land…',
-    resolveStress:          'reading the pressure…',
-    resolveNeighbour:       'binding neighbours…',
-    assembleInstitutions:   'founding the institutions…',
-    generateEconomy:        'building the market…',
-    generatePower:          'naming the powers…',
-    factionCorrelationPass: 'finding alliances…',
-    generatePopulation:     'casting the people…',
-    generateNarratives:     'knotting hooks…',
-    assembleSettlement:     'assembling the dossier…',
+    resolveResources:       'Reading the land…',
+    resolveStress:          'Reading the pressure…',
+    resolveNeighbour:       'Binding neighbors…',
+    assembleInstitutions:   'Founding the institutions…',
+    generateEconomy:        'Building the market…',
+    generatePower:          'Naming the powers…',
+    factionCorrelationPass: 'Finding alliances…',
+    generatePopulation:     'Casting the people…',
+    generateNarratives:     'Knotting hooks…',
+    assembleSettlement:     'Assembling the dossier…',
   },
 
   // ── Dossier surfaces (P102 / D-1, D-3) ───────────────────────────────────
@@ -1736,28 +1721,28 @@ export const en = Object.freeze({
   // for. Edit freely; the keys are stable.
   accountFaq: {
     creditGrant: {
-      q: 'How does the free first Narrative work?',
-      a: "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
+      q: 'How does the free first narration work?',
+      a: "Every account gets one free narration of a saved settlement. After that, each Surveyor task spends credits and shows its price before you run it. Buy credits in Subscription.",
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
-      a: 'Yes. Open Account and use Manage subscription in the Subscription panel; it opens your Stripe portal. Cancellation takes effect at the end of your current billing period; you keep access until then.',
+      a: 'Yes. Press “Manage subscription” in Subscription. Cancellation takes effect at the end of the billing period; you keep your plan until then.',
     },
     refundWindow: {
-      q: 'Do you offer refunds?',
-      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
+      q: 'Can I get a refund?',
+      a: 'If you were charged twice, charged in error, or did not receive what you bought, write to Support with your receipt. Other refunds follow the Terms and the law.',
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
-      a: 'A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.',
+      a: 'A place in the credits and Cartographer’s features, with no renewal. The Founders’ Hall holds {seats} chairs, given by invitation. Ask for one by letter in the Hall.',
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes. A saved settlement is private until you share it. To share one, use Share in its header, or Export to gallery in a live dossier’s action band.',
+      a: 'Yes. A saved settlement is private until you share it: press “Share” on its page.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely.',
+      a: 'Not unless you narrate it. A settlement’s population, powers, supply chains, and hooks are worked out without AI. Narrating is optional, spends credits, and writes the prose with AI.',
     },
   },
 

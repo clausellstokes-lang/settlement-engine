@@ -5,10 +5,10 @@ import { voteCountLabel } from './galleryUtils.js';
 export default function VoteButton({ count = 0, voted = false, disabled = false, isSignedIn = true, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
   // Signed-out awareness lives ON the control: a card-deep vote whose only
-  // feedback (the page-top "Sign in to vote" banner) renders off-screen would
+  // feedback (the page-top "Sign in to like" banner) renders off-screen would
   // read as a no-op, so surface the requirement in the title/aria here.
-  const action = voted ? 'Remove upvote' : 'Upvote';
-  const label = isSignedIn ? action : 'Sign in to vote';
+  const action = voted ? 'Remove like' : 'Like';
+  const label = isSignedIn ? action : 'Sign in to like';
   return (
     <Button
       type="button"

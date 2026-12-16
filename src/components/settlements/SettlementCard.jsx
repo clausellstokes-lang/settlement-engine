@@ -10,7 +10,7 @@ const DestroySettlementControl = lazy(() => import('./DestroySettlementControl.j
 // chunk stays out of the Library first paint (mirrors CampaignFolder's export).
 const generateSettlementPDF = (...args) =>
   import('../../utils/generateSettlementPDF.js').then(m => m.generateSettlementPDF(...args));
-import { EFFECT_CATEGORIES, fmtMod } from '../../lib/relationshipGraph.js';
+import { EFFECT_CATEGORIES } from '../../lib/relationshipGraph.js';
 import { GOLD, GOLD_BG, GOLD_TXT, INK, MUTED, BODY, SECOND, BORDER, BORDER_STRONG, CARD, FS, SP, swatch, sans, serif_ } from '../theme.js';
 import { isPlanInactiveSave, isSaveActive } from '../../lib/saveAccess.js';
 import { canonPhaseOf } from './helpers.js';
@@ -30,6 +30,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
@@ -172,7 +173,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
       });
     } catch (err) {
-      setExportError(err?.message ? `PDF export failed: ${err.message}` : 'PDF export failed. Please try again.');
+      setExportError(t('errors.libraryPdfFail'));
     } finally {
       setExportBusy(false);
     }
@@ -368,7 +369,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <LivingWorldSignalRow model={signals} />
             {!active && (
               <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate, export or delete.
+                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
@@ -380,7 +381,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 scoped to the blocked state so reactivatable/active rows stay clean. */}
             {!active && planInactive && !canReactivate && (
               <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:chromeFontSize(FS.xs, mobile), color:BODY }}>
-                <span>Active-save slots are full.</span>
+                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit.</span>
                 {/* The pill wraps below the label (closed only) so the Settlement
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
@@ -417,7 +418,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   return <div style={{display:'flex',gap:SP.xs,flexWrap:'wrap'}}>
                     {badges.map(c => {
                       const v = m.totals[c.key]; const pos = v >= 0;
-                      return <span key={c.key} title={`${c.label} ${fmtMod(v)}`} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
+                      return <span key={c.key} style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:pos?swatch.success:swatch.danger, background:pos?swatch.successBg:swatch.dangerBg, padding:'1px 5px', whiteSpace:'nowrap' }}>
                         {c.label}: {pos ? 'helped' : 'hurt'}
                       </span>;
                     })}
@@ -523,7 +524,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 disabled={!canReactivate || reactivatingId === s.id}
                 busy={reactivatingId === s.id}
                 icon={<Unlock size={12}/>}
-                title={canReactivate ? 'Reactivate this retained settlement' : undefined}
               >
                 {reactivatingId === s.id ? 'Reactivating…' : 'Reactivate'}
               </Button>
@@ -569,11 +569,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   <Button
                     variant="ghost"
                     size="sm"
-                    aria-label="More actions"
+                    aria-label={`Actions for ${s.name}`}
                     aria-pressed={menuOpen}
                     onClick={() => setMenuOpen(o => !o)}
                   >
-                    More
+                    Actions
                   </Button>
                   {/* Floating chrome separates by its STRONG RULE, not a lift — the
                       MoreMenu popover's ruled treatment (WorldMapToolbar, C5-a·iii).
@@ -596,16 +596,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           are impossible, so collapse the inert stub + the path-less
                           "No campaigns yet" into ONE upgrade-preview row at the
                           moment of intent (limits → previews, no dead-end). */}
-                      {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? (
-                        <Button variant="ghost" fullWidth
-                          disabled={!purchasesAreOpen}
-                          onClick={() => { setMenuOpen(false); onNavigate?.('pricing'); }}
-                          icon={<FolderOpen size={13} color={GOLD}/>}
-                          style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:GOLD_TXT, fontWeight:500, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                          Run campaigns. Upgrade
-                          {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-                        </Button>
-                      ) : (
+                      {/* STRICT F 1, row 74: no selling inside a working menu (T-49 point 5); a Wanderer with no
+                          campaign meets campaigns on the plans' page. */}
+                      {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? null : (
                         <>
                           <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
 
@@ -616,7 +609,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                               if (result?.ok !== false) setMenuOpen(false);
                             }}
                               icon={<FolderOpen size={13} color={GOLD}/>}
-                              title={currentCampaignId ? `Move to ${realmNameOf(c)}` : `Add to ${realmNameOf(c)}`}
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                               {currentCampaignId ? 'Move to' : 'Add to'} {realmNameOf(c)}
                             </Button>
@@ -627,7 +619,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                             <Button variant="ghost" fullWidth onClick={() => { setMenuOpen(false); onCreateCampaign?.(); }}
                               icon={<ArrowRight size={13} color={GOLD}/>}
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
-                              Create a campaign
+                              New campaign
                             </Button>
                           )}
                         </>
@@ -685,9 +677,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <td colSpan={colCount} style={{ padding:0 }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={(s.settlement?.neighbourNetwork||[]).length > 0
-                ? `Deleting it removes its ${s.settlement.neighbourNetwork.length} neighbour link${s.settlement.neighbourNetwork.length === 1 ? '' : 's'}. This cannot be undone. Export a copy first if you want one.`
-                : 'This cannot be undone. Export a copy first if you want one.'}
+              details={(s.settlement?.neighbourNetwork||[]).length > 1
+                ? `Its ${s.settlement.neighbourNetwork.length} neighbor links go with it. This cannot be undone.`
+                : (s.settlement?.neighbourNetwork||[]).length === 1
+                  ? 'Its neighbor link goes with it. This cannot be undone.'
+                  : 'This cannot be undone.'}
+              confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}
             />

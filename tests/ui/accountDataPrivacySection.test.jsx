@@ -292,7 +292,7 @@ describe('AccountDataPrivacySection — full-ledger import copy', () => {
     );
 
     fireEvent.change(
-      screen.getByLabelText('Choose an export file to import'),
+      screen.getByLabelText('Choose export file'),
       {
         target: {
           files: [{
@@ -303,10 +303,10 @@ describe('AccountDataPrivacySection — full-ledger import copy', () => {
       },
     );
 
-    expect(await screen.findByText(/2 custom-content definitions/i))
+    expect(await screen.findByText(/2 custom-content items/i))
       .toBeTruthy();
     expect(screen.getByText(
-      /Full ledger: 2 immutable revisions, 1 archived definition/i,
+      /With their history: 2 revisions, 1 archived item/i,
     )).toBeTruthy();
   });
 });
@@ -333,7 +333,7 @@ describe('AccountDataPrivacySection — delete account (soft-delete request, gat
 
     await waitFor(() => expect(requestAccountDeletion).toHaveBeenCalledTimes(1));
     expect(requestAccountDeletion).toHaveBeenCalledWith(AUTH.user);
-    await screen.findByText(/your deletion request has been received, and you are being signed out/i);
+    await screen.findByText(/Deletion requested\. You are being signed out\./i);
   });
 });
 
@@ -349,7 +349,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
     expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // confirm step first
-    fireEvent.click(screen.getByText('Yes, delete all'));
+    fireEvent.click(screen.getByText('Delete all'));
     await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
   });
 
@@ -368,12 +368,12 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     );
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
-    fireEvent.click(screen.getByText('Yes, delete all'));
+    fireEvent.click(screen.getByText('Delete all'));
 
     // The rejection is surfaced as an alert instead of silently finishing…
     const alert = await screen.findByRole('alert');
     expect(alert.textContent).toMatch(/could not be deleted\./i);
     // …and the confirm panel stays open so the user can retry.
-    expect(screen.getByText('Yes, delete all')).toBeTruthy();
+    expect(screen.getByText('Delete all')).toBeTruthy();
   });
 });

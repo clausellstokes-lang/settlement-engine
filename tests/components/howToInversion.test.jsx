@@ -7,15 +7,18 @@
  * steps below the fold. HT-1 ("How-To inversion") flips that: the steps
  * lead and the essay is demoted to a "Why it works this way" coda.
  *
- * These tests pin the order: the action steps appear before the concept
- * essay in the rendered DOM, and the "Why it works this way" header is
- * present.
+ * These tests pinned the order: the action steps before the concept essay.
+ *
+ * STRICT I 1 (the strict pass, 2026-12-16): THE ESSAY LEFT THE GUIDE (the account of why the thing works is another
+ * page's work, the unit's file, item (d)). The pins moved with it: the steps lead the page's first section, and the
+ * essay and its coda heading are absent, each anchored on the steps the same render prints.
  */
 
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 
 import HowToUse from '../../src/components/HowToUse.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** Order W2-e — the standalone About page collapses the Keeper's Handbook (which
  *  holds the Quick Start tab) by default; open it so the inversion is observable. */
@@ -25,7 +28,8 @@ function expandHandbook(container) {
   if (btn && btn.getAttribute('aria-expanded') === 'false') fireEvent.click(btn);
 }
 
-const STEPS_ANCHOR = 'Your first settlement';
+const STEPS_ANCHOR = 'Forge your first settlement';
+const FIRST_STEP = 'and press'; // STRICT I 1, the chair's order of 09:30 UTC: the signed-out first step
 // The About-Pricing reconciliation hoisted the living-world thesis ("It generates
 // a town in seconds, then it runs the region for years.") into the single
 // PageHeader subtitle, so that sentence now renders ABOVE the steps. The concept
@@ -41,23 +45,20 @@ const CODA_HEADER = 'Why it works this way';
 describe('HowToUse — HT-1 Quick Start inversion', () => {
   afterEach(() => cleanup());
 
-  it('inverted: steps lead, essay is demoted under a "Why it works this way" coda', () => {
+  it('the steps lead the first section, and the essay with its coda heading has left the Guide', () => {
     const { container } = render(<HowToUse />);
-    // Both halves still render — nothing is lost in the reorder.
-    expect(screen.getByText(STEPS_ANCHOR)).toBeTruthy();
-    expect(screen.getByText(ESSAY_ANCHOR)).toBeTruthy();
-    // The coda header is the inverted-only framing for the essay.
-    expect(screen.getByText(CODA_HEADER)).toBeTruthy();
-    // Order: action steps come before the concept essay.
-    const text = container.textContent;
-    expect(text.indexOf(STEPS_ANCHOR)).toBeLessThan(text.indexOf(ESSAY_TEXT));
+    const first = container.querySelector('#quick-start');
+    expect(first.querySelector('h2').textContent).toBe(STEPS_ANCHOR);
+    expect(first.querySelector('ol.guide-steps')?.textContent).toContain(FIRST_STEP);
+    expectAbsentWithAnchor(container.textContent, ESSAY_TEXT, STEPS_ANCHOR, 'the essay has left the Guide');
+    expectAbsentWithAnchor(container.textContent, CODA_HEADER, STEPS_ANCHOR, 'its coda heading too');
+    expect(screen.queryByText(ESSAY_ANCHOR)).toBeNull();
   });
 
-  it('inversion also applies in the standalone (full-page) layout', () => {
+  it('the same in the standalone (full-page) layout', () => {
     const { container } = render(<HowToUse standalone />);
-    expandHandbook(container); // the handbook is collapsed by default (order W2-e)
-    expect(screen.getByText(CODA_HEADER)).toBeTruthy();
-    const text = container.textContent;
-    expect(text.indexOf(STEPS_ANCHOR)).toBeLessThan(text.indexOf(ESSAY_TEXT));
+    expandHandbook(container); // inert: the page has no fold (handbookVoice.test pins it)
+    expectAbsentWithAnchor(container.textContent, CODA_HEADER, STEPS_ANCHOR, 'the coda heading has left the Guide');
+    expectAbsentWithAnchor(container.textContent, ESSAY_TEXT, STEPS_ANCHOR, 'the essay has left the Guide');
   });
 });

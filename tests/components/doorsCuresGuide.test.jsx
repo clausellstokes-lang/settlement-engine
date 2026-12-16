@@ -8,10 +8,14 @@
  * you have open: the dossier at a glance and the session ledger, with a player-safe face you can
  * turn around. Open the DM Screen."; its link stands. With the Realm opened by the one helper
  * (tests/helpers/openDoors.js): today's row, to the character.
+ *
+ * RE-AIMED (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on 2026-12-16, the owner's to strike): THE DM
+ * SCREEN IS HIDDEN FOR RELEASE. The Guide carries no row for it and no link to `/screen`, with the Realm closed or
+ * opened; and the address leads to the Library (lib/routes.js redirectForView), as the site's other closed addresses
+ * lead elsewhere. The screen's code and its route entry stay.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 
@@ -29,30 +33,26 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import HowToUse from '../../src/components/HowToUse.jsx';
-
-const DM_CLOSED = 'At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. Open the DM Screen.';
-const DM_TODAY = 'At-the-table view of whatever you have open: the Chronicler’s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. Open the DM Screen.';
-
-/** The line beside the Reference's "DM Screen" label. */
-const dmRow = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'DM Screen').nextElementSibling;
+import { redirectForView, ROUTES } from '../../src/lib/routes.js';
 
 beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
-describe('(a) row 1: the Guide\'s row for the DM Screen', () => {
-  test('the Realm closed: the row names neither the letter nor the auspice; its link stands', () => {
-    const { container } = render(<HowToUse />);
-    const row = dmRow(container);
-    expect(row.textContent).toBe(DM_CLOSED);
-    expect(row.querySelector('a[href="/screen"]').textContent).toBe('Open the DM Screen');
-    for (const closed of ['letter', 'auspice']) expectAbsentWithAnchor(row.textContent.toLowerCase(), closed, 'the session ledger', 'the DM Screen row');
-  });
+describe('(a) row 1: the DM Screen is hidden for release (unit (63))', () => {
+  for (const open of [null, ['realm']]) {
+    test(`the Realm ${open ? 'opened by the helper' : 'closed'}: the Guide names no DM Screen and links nowhere to it`, () => {
+      H.open = open;
+      const { container } = render(<HowToUse />);
+      expect([...container.querySelectorAll('span')].some((s) => s.textContent === 'DM Screen')).toBe(false);
+      expect(container.querySelector('a[href="/screen"]')).toBeNull();
+      expect(container.textContent).not.toContain('Open the DM Screen');
+      // the Reference's neighbouring row stands, so the absence is not an empty Guide
+      expect(container.textContent).toContain('Send the team a note or a question, from the footer.');
+    });
+  }
 
-  test('the Realm opened by the helper: today\'s row, to the character', () => {
-    H.open = ['realm'];
-    const { container } = render(<HowToUse />);
-    const row = dmRow(container);
-    expect(row.textContent).toBe(DM_TODAY);
-    expect(row.querySelector('a[href="/screen"]').textContent).toBe('Open the DM Screen');
+  test('the address /screen leads to the Library; its route entry stays', () => {
+    expect(redirectForView('screen')).toEqual({ view: 'settlements', hash: '' });
+    expect(ROUTES.some((r) => r.view === 'screen' && r.path === '/screen')).toBe(true);
   });
 });

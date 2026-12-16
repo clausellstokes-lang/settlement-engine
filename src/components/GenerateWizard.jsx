@@ -471,7 +471,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
             disabled={generating}
             busy={generating}
           >
-            {generating ? 'Forging…' : 'Forge a draft'}
+            {generating ? 'Forging…' : 'Forge a settlement'}
           </Button>
         </p>
       </div>
@@ -538,8 +538,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           />
 
           {/* ⛔ THE FOURTH REGENERATE WAS A DEAD CLICK (REVIEW-P F3, ODQ §934.24(c)).
-              After one generation and two rerolls the toolbar's "↻ Regenerate draft"
-              left the town unchanged, recorded `dailyCap` on the store, and rendered
+              After the day's allowance (since 2026-12-16 one forge without an account, CURES LOOK 3,
+              unit (27) a5) a press of the draft's forge again left the town unchanged, recorded `dailyCap` on the store, and rendered
               NOTHING — no role=alert anywhere on the page, the button still enabled.
               The dossier branch was the one generation surface with no notice at all.
               It is mounted HERE, under the sticky bar that carries the button and
@@ -548,7 +548,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               band, where a clerk's note (ink on no wash) would not be readable. */}
           <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.GENERATE_WIZARD) ? lastRefusal : null} style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }} />
 
-          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>Laying out the settlement dossier…</div>}>
+          <Suspense fallback={<div style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>{`Laying out ${settlement.name || 'the dossier'}…`}</div>}>
             {/* P139 — cap the dossier body to the shared page width so it
                 doesn't sprawl edge-to-edge on wide screens; the sticky nav
                 toolbar above stays full-width.

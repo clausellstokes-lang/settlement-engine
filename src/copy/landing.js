@@ -73,7 +73,7 @@ export const landing = {
     // hand-off to the next stop, in the estate's caps-link idiom.
     // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
     // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
-    ceiling: 'Without an account, a town. With a free account, every size and every dial.',
+    ceiling: 'Without an account, {n} {towns} a day. With a free account, every size and every dial.',
     draftTitle: 'Instant draft',
     draftHint:  'pick a size and go',
     // Population bands mirror the engine canon (src/data/constants.js
@@ -120,7 +120,6 @@ export const landing = {
     population: 'Population {n}',
     more:    '{n} more in the dossier',
     save:     'Save to Library',
-    saveNote: 'Free account',
     // The one interactive artifact control (owner addition W-L2/5): replays the
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
@@ -153,7 +152,7 @@ export const landing = {
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'The Narrative Layer uses AI. It proposes; it does not change the town.',
+    aiNote: 'AI writes the narration. You can remove it at any time.',
     rawTag: 'As forged',
     // The left card's three facts in plain words (ruled line 19), each one of voice.receipts in the fixture, in its
     // order: the route, the timber, the blacksmith. tests/copy/landingProseGrounding.test.js walks each against it.
@@ -234,7 +233,6 @@ export const landing = {
     derivedLine:   'Every change carries its cause.',
     clockLabel: 'Realm clock',
     clockValue: 'Week {week}, Year 1',
-    clockCta:   'Advance time',
     chronicleTitle: 'The Chronicle',
   },
 
@@ -261,9 +259,10 @@ export const landing = {
     // in the strip carries its own 'Open' button (commons.open, below).
     // The row's button names its row (the strict pass, unit A, row E7: up to six would read alike).
     open: 'Open {name}',
-    // The Gallery's own vote words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5).
-    votes: '{n} votes',
-    voteOne: '1 vote',
+    // The Gallery's own like words (gallery/galleryUtils.js voteCountLabel): one word for one thing (row E5; "Like" for the
+    // vote by the owner's word of 2026-12-16, GALLERY VISITOR 1 (44)).
+    votes: '{n} likes',
+    voteOne: '1 like',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
     // fix"). Six invented towns with invented authors — a 'City' of 412 people among
     // them — backfilled every unfilled slot, each labelled ' (placeholder)' beside its
@@ -299,7 +298,9 @@ export const landing = {
       // The Cartographer line ends on the Realm, which wears the door's mark (LandingBelowFold CLOSED_TIER_SENTENCE).
       { name: 'Wanderer',     badge: 'Free', body: 'Every size, {freeSaves} saved settlements, sharing to the Gallery.' },
       { name: 'Cartographer', badge: '',     body: 'Unlimited saved settlements and exports. Copy from the Gallery. The Realm:', accent: true },
-      { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true },
+      // `onHome: false`: the tier is not shown in Home's plan strip (the owner's word of about 12:58 UTC on 2026-12-16, "Hide surveyor
+      // card from the home where it shows plans"; CURES LOOK 4, with (h1)(g)). Pricing keeps its own Surveyor section.
+      { name: 'Surveyor',     badge: '',     body: 'AI tasks, paid by the credit, with Cartographer. Bring your own key.', aiWall: true, onHome: false },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24
       // addendum). The Founders' Hall is given and never sold, so advertising it
       // to a logged-out visitor on the page whose job is to get them forging is

@@ -42,6 +42,9 @@ register only shrinks: 1 row and 1 line fewer). Pins kept: "history inside its s
 "<strong>forge</strong>" (`tests/copy/wordsBuildC.pins.test.js`). Out of scope and unchanged, as ordered: the old
 addresses' entries in `src/lib/routes.js` and `src/lib/seo.js`.
 
+7. READ AND ACCEPTED by the chair at 04:15 UTC (both pushes join in the fifth merge). The held rows ruled at 04:17
+   UTC (`TABLE.md`): C3 for the owner, D15 and F8 stay. THE UNIT IS DONE; new work comes by the chair's message.
+
 ## THE BUILD'S MOVES, OLD BESIDE NEW (for the owner's veto)
 
 | Row | Where | Old | New | File |

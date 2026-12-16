@@ -39,7 +39,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { landing } from '../../src/copy/landing.js';
 import { ANON_MAX_SIZE_LABEL } from '../../src/config/tierFacts.js';
-import LandingBelowFold from '../../src/components/home/LandingBelowFold.jsx';
+import LandingBelowFold, { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
+import { DEFAULT_DAILY_FULL_CAP } from '../../src/lib/anonGenCounter.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const has = (rel) => existsSync(join(ROOT, rel));
@@ -72,8 +73,11 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     // its identity — the hand-written size IS the enforced label — in the true phrase.
     // RE-WORDED (the strict pass, unit A, ruled line 11): "Without an account, a town. With a free account, every size
     // and every dial." The pin keeps its identity: the size it names is the enforced label, in the reader's case.
-    expect(landing.forge.ceiling).toContain(`Without an account, a ${ANON_MAX_SIZE_LABEL.toLowerCase()}.`);
-    expect(landing.forge.ceiling).not.toContain('up to'); // anchored: the enforced label matched in this same string just above
+    // RE-AIMED (CURES LOOK 4, (h1)(h), the chair's words of 12:18 UTC on 2026-12-16): "Without an account, one town a day. With a
+    // free account, every size and every dial." The line as printed names the counter's cap of full forges and the enforced size
+    // label, both read here from their sources, never typed.
+    expect(forgeCeiling()).toBe(`Without an account, ${DEFAULT_DAILY_FULL_CAP} ${ANON_MAX_SIZE_LABEL.toLowerCase()} a day. With a free account, every size and every dial.`);
+    expect(landing.forge.ceiling).not.toMatch(/\b1\b|\bone\b/); // the number is never typed in the key; the line above reads it filled
   });
 
   it('the anon size ceiling is actually RENDERED in §01 Forge, not merely stored (§363.1)', () => {
@@ -94,7 +98,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(html.replace(/<[^>]+>/g, ''), 'ANCHOR: §01 Forge did not render — the arm below would be vacuous').toContain(landing.forge.h2);
     expect(html, 'ANCHOR: §01 Forge body did not render').toContain(landing.forge.body);
     // The disclosure itself, in the bytes an anonymous visitor receives.
-    expect(html, 'the anon size ceiling is not rendered on the landing (§363.1 / §320.3)').toContain(landing.forge.ceiling);
+    expect(html, 'the anon size ceiling is not rendered on the landing (§363.1 / §320.3)').toContain(forgeCeiling());
   });
 
   it('the tier numeric facts stay CONFIG-INTERPOLATED, never hand-typed', () => {
@@ -117,7 +121,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(tierByName('Wanderer').body).toBe('Every size, {freeSaves} saved settlements, sharing to the Gallery.');
     expect(listed('wanderer')).toMatch(/forge any size/);
     expect(listed('wanderer')).toMatch(/saved settlements/);
-    expect(listed('wanderer')).toMatch(/share your settlements to the community gallery/);
+    expect(listed('wanderer')).toMatch(/share settlements to the gallery/);
     expect(tierByName('Cartographer').body).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:');
     expect(listed('cartographer')).toMatch(/unlimited saves/);
     expect(listed('cartographer')).toMatch(/unlimited pdf and json export/);
@@ -126,7 +130,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     const surveyor = Object.values(pricingPage.band2.surveyor).join(' | ');
     expect(tierByName('Surveyor').body).toBe('AI tasks, paid by the credit, with Cartographer. Bring your own key.');
     expect(surveyor).toMatch(/with Cartographer/);
-    expect(surveyor).toMatch(/Each task still costs its credits/);
+    expect(surveyor).toMatch(/each task still costs its credits/);
     expect(surveyor).toMatch(/Bring your own key/);
     expect(has('src/domain/worldPulse/warDeployment.js'), 'war layer module missing').toBe(true);
     expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing').toBe(true);
@@ -137,11 +141,12 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
   // disclosure stays, and the grounding layer it stood on is still held here.
   // RE-AIMED (the strict pass, unit A, ruled line 17): the voice's paragraph is gone; the AI note (held for the owner,
   // ruled line 20) stands, word for word. Was: the paragraph read "Three facts about Cnocby, ...".
+  // RE-AIMED (the strict pass, unit H, row 148, the chair's ruling of 2026-12-16): the AI note is the owner's line.
   it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
     // anchored: the AI note is asserted beside it, word for word
     expect(landing.voice.body).toBeUndefined();
     expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
-    expect(landing.voice.aiNote).toMatch(/It proposes; it does not change the town\./);
+    expect(landing.voice.aiNote).toBe('AI writes the narration. You can remove it at any time.');
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);

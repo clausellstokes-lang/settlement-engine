@@ -29,7 +29,7 @@ const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 
 const STATUS_LABEL = {
   new: 'New', triage: 'Triage', assigned: 'Assigned', in_progress: 'In progress',
-  waiting_on_user: 'Awaiting your reply', resolved: 'Resolved', closed: 'Closed',
+  waiting_on_user: 'Waiting for your reply', resolved: 'Resolved', closed: 'Closed',
   reopened: 'Reopened',
 };
 
@@ -39,7 +39,7 @@ async function callAccount(body) {
   // this every create/open/reply path would deref supabase.functions and surface
   // a raw "Cannot read properties of null" in the error banner. loadTickets
   // already short-circuits on !supabase; this covers the write paths too.
-  if (!supabase) throw new Error('Support tickets are unavailable in this environment.');
+  if (!supabase) throw new Error('Support tickets cannot be opened here.');
   const { data, error } = await supabase.functions.invoke('account-actions', { body });
   if (error) throw error;
   if (data?.error) throw new Error(data.error);
@@ -96,7 +96,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_my_tickets' });
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
-      setError(e?.message || 'Your tickets did not load. Press Refresh.');
+      setError(e?.message || 'Your tickets did not load.');
     } finally {
       setLoading(false);
     }
@@ -191,7 +191,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         {view === 'list' && (
           <>
             <Button variant="ghost" size="sm" onClick={loadTickets}>
-              Refresh
+              Reload
             </Button>
             {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
             <Button variant="primary" size="sm" onClick={() => {
@@ -227,7 +227,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           <div style={{ textAlign: 'center', padding: SP.lg, color: BODY, fontSize: FS['14'] }}>Loading…</div>
         ) : tickets.length === 0 ? (
           <div style={{ fontSize: FS['14'], color: SECOND, lineHeight: 1.5 }}>
-            No tickets yet.
+            No tickets.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -257,7 +257,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
             <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS['14'] }}>
-              This ticket is linked to a direct message from SettlementForge.
+              This ticket is about a message from SettlementForge.
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>
@@ -282,15 +282,15 @@ export default function AccountTickets({ operatorMessage = null }) {
             placeholder="Describe your issue or question…"
             value={message} onChange={(e) => setMessage(e.target.value)} rows={4}
             style={{ ...inputStyle, resize: 'vertical' }} />
-          <input aria-label="Related settlement id (optional)" type="text"
-            placeholder="Related settlement id (optional)"
+          <input aria-label="Related settlement ID (optional)" type="text"
+            placeholder="Related settlement ID (optional)"
             value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />
           <Button variant="primary" size="lg" fullWidth busy={creating}
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
             {creating ? 'Creating…' : 'Create ticket'}
           </Button>
           <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
-            The ticket also records which browser and system you use.
+            The ticket records your browser and system.
           </span>
         </div>
       )}

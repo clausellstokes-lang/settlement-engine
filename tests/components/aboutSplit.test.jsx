@@ -37,7 +37,6 @@ import { ANCHOR_OFFSET, ARROW_CLEAR, SP } from '../../src/components/theme.js';
 // The guide's hand-keyed nav blurb table. Imported (rather than DOM-sniffed) because
 // the pin below has to see its KEY SET, which no rendered subtitle can show: a missing
 // key renders an empty string, not a hole a DOM assertion can name.
-import { SECTION_BLURBS } from '../../src/components/HowToUse.jsx';
 
 const read = (p) => readFileSync(resolve(process.cwd(), p), 'utf-8');
 
@@ -608,44 +607,26 @@ describe('About split — §3 the in-page section nav (the MAY, ruled BUILD)', (
   });
 
   /**
-   * THE SENTENCE RUNG IS A TOTALITY — the hand-keyed-side-table hole.
-   *
-   * The nav card's second line is `SECTION_BLURBS[u.id]`, where `u` comes from the
-   * manifest but the TABLE does not: it is hand-keyed in HowToUse.jsx with nothing
-   * binding the two key sets. A missing key is therefore not a throw and not even a
-   * visible break — React renders `undefined` as nothing, so the card keeps its
-   * heading and silently loses its sentence, which is the legibility law's middle
-   * rung (glance → sentence → table) going dark on one section.
-   *
-   * This is not hypothetical: an executed negative control deleted the `ref` line and
-   * ALL 29 pins in this file stayed green while the Reference card rendered an empty
-   * subtitle. Both directions are asserted — a missing key is a dark card, an EXTRA
-   * key is a blurb written for a section this page does not render (the state a
-   * renamed or re-homed unit leaves behind).
+   * THE ROW IS THE SECTION'S NAME ALONE (STRICT I 1, the strict pass, 2026-12-16; the reader's C3 and W1). The index's
+   * second line, `SECTION_BLURBS`, is gone: each section's heading is now a task that reads alone, and the line beside
+   * it said the heading again. The two pins that held that table moved with it: the link's whole text is its section's
+   * heading, for every published unit, and the row carries no second line. navLinks() proves the rows exist first.
    */
-  it('the blurb table is keyed EXACTLY by the guide\'s manifest units (both directions)', () => {
-    const expected = unitsForView(ABOUT_GUIDE_VIEW).map((u) => u.id);
-    expect([...Object.keys(SECTION_BLURBS)].sort(), 'SECTION_BLURBS key set').toEqual([...expected].sort());
-    for (const id of expected) {
-      expect(SECTION_BLURBS[id], `blurb for "${id}" must be real prose`).toMatch(/\S/);
-    }
-  });
-
-  it('every nav card RENDERS its sentence rung, and it is the one the table holds', async () => {
-    // The DOM half of the pin above: the table can be complete and still not reach
-    // the card (a dropped prop, a re-keyed lookup). navLinks() proves the cards exist
-    // before any of this is asked of them.
+  it('each index row is its section\'s heading, exactly, for every unit of the guide\'s manifest', async () => {
     const { container } = await renderGuide();
     const byAnchor = new Map(publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => [u.anchor, u]));
     for (const a of navLinks(container)) {
-      const anchor = a.getAttribute('href').slice(1);
-      const unit = byAnchor.get(anchor);
-      expect(unit, `nav card #${anchor} is not a manifest unit`).toBeTruthy();
-      // children[1] is the card's subtitle line (children[0] is the serif label).
-      const sentence = a.children[1];
-      expect(sentence, `#${anchor} card has no second line to carry a sentence`).toBeTruthy();
-      expect(sentence.textContent, `#${anchor} renders an EMPTY sentence rung`).toMatch(/\S/);
-      expect(sentence.textContent, `#${anchor} sentence`).toBe(SECTION_BLURBS[unit.id]);
+      const unit = byAnchor.get(a.getAttribute('href').slice(1));
+      expect(unit, `index row ${a.getAttribute('href')} is not a manifest unit`).toBeTruthy();
+      expect(a.textContent, `#${unit.anchor} index row`).toBe(unit.heading);
+    }
+  });
+
+  it('no index row carries a second line (the row is the name alone)', async () => {
+    const { container } = await renderGuide();
+    for (const a of navLinks(container)) {
+      expect(a.children.length, `${a.getAttribute('href')} carries a second line`).toBe(0);
+      expect(a.parentElement.textContent, `${a.getAttribute('href')} row`).toBe(a.textContent);
     }
   });
 
@@ -752,11 +733,14 @@ describe('About split — the trust pages the About family opens', () => {
     expect(hrefs).not.toContain('/bounty');  // anchored: the registry link is asserted present in the same list just above
   });
 
-  it('the Practical Guide links the DM Screen and names canon in the living-world section', async () => {
+  // RE-AIMED (CURES LOOK B 3, unit (63); the chair's ruling of 11:18 UTC on 2026-12-16): the DM Screen is hidden for release,
+  // its address leading to the Library (lib/routes.js redirectForView), so the Guide no longer links it.
+  it('the Practical Guide links no hidden DM Screen and names canon in the living-world section', async () => {
     const { container } = await renderGuide();
     expect(container.textContent.length, 'the guide rendered almost nothing').toBeGreaterThan(400);
     const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-    expect(hrefs, 'the DM Screen has no door from the guide').toContain('/screen');
+    expect(hrefs.length, 'the guide rendered no links at all').toBeGreaterThan(0);
+    expect(hrefs, 'the guide links the hidden DM Screen').not.toContain('/screen');  // anchored: the guide's links are asserted present just above
 
     // The guide described the Realm, the chronicle and advancing time without ever
     // naming the act that puts a settlement there. The sentence lives in the

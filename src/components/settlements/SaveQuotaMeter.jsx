@@ -22,7 +22,6 @@
  */
 
 import Button from '../primitives/Button.jsx';
-import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { GOLD, GOLD_BG, INK, BODY, GOLD_TXT, FS, sans, swatch } from '../theme.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
@@ -44,12 +43,22 @@ export const PREMIUM_PITCH = 'Unlock the simulation: advance time, run campaigns
  *   onUpgrade?: () => void,
  * }} props
  */
+// THE COUNT IN WORDS (STRICT F 1, rows 14 and 16): what is left, said once, with a form of its own at the limit; the
+// bar speaks the same line word for word. `bold` wraps the figure's words.
+export function roomLine(used, max, tier, bold) {
+  const left = Math.max(0, max - used);
+  const plan = getTierDisplayName(tier);
+  return left > 0
+    ? [bold(`Room for ${left} more`), ` saved settlement${left === 1 ? '' : 's'} on ${plan}.`]
+    : [bold('No room'), ` for more saved settlements on ${plan}.`];
+}
+
 export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
   const mobile = useIsMobile();
   const isPremium = tier === 'premium' || max === Infinity;
   const isAnon = tier === 'anon';
-  // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control, so it
-  // renders disabled and wears the pill until purchases open. Sign in stays live.
+  // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control; until purchases open it is not shown
+  // (CURES LOOK B 3, unit (61)).
   const purchasesAreOpen = purchasesOpen();
   // The pitch sells the Realm (advance time) and custom content (your own gods): it is
   // WITHHELD while either door is closed. The meter, its quota words and Upgrade stay:
@@ -83,15 +92,15 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
           // hand-typed 3. `max` is this viewer's own cap and is 0 for anon, so it
           // cannot be the source of the promise being made about an account.
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>Sign in free</strong> to save up to {FREE_SAVE_LIMIT} settlements.
+            Save up to {FREE_SAVE_LIMIT} settlements with <strong style={{ color: INK }}>a free account</strong>.
           </span>
         ) : isPremium ? (
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>Unlimited saves</strong>{!livingWorldWithheld && ' · the living world is unlocked.'}
+            <strong style={{ color: INK }}>Unlimited saved settlements</strong>{!livingWorldWithheld && ' · the living world is unlocked.'}
           </span>
         ) : (
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>{Math.max(0, max - used)} of {max} saves</strong> left on {getTierDisplayName(tier)}.
+            {roomLine(used, max, tier, (w) => <strong key="room" style={{ color: INK }}>{w}</strong>)}
           </span>
         )}
       </div>
@@ -105,11 +114,11 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
         <div
           data-testid="quota-bar"
           role="progressbar"
-          aria-label="Saves used"
+          aria-label="Saved settlements used"
           aria-valuenow={used}
           aria-valuemin={0}
           aria-valuemax={max}
-          aria-valuetext={`${Math.max(0, max - used)} of ${max} saves left on ${getTierDisplayName(tier)}.`}
+          aria-valuetext={roomLine(used, max, tier, (w) => w).join('')}
           style={{ flex: '0 1 140px', minWidth: 100, height: 7, background: swatch['#E8D9B0'], overflow: 'hidden' }}
         >
           <div style={{
@@ -141,10 +150,14 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
           }}>
             {PREMIUM_PITCH}
           </span>}
-          <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => onUpgrade?.()} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
-            Upgrade
-            {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-          </Button>
+          {/* NOT SHOWN BEFORE LAUNCH (CURES LOOK B 3, unit (61); the chair's order of 11:18 UTC on 2026-12-16): while purchases
+              are closed the Upgrade wore the launch skin and its "Available at launch" mark; it is not drawn then. The room
+              line and its bar above stay. Once purchases open it stands as before. */}
+          {purchasesAreOpen && (
+            <Button variant="gold" size="sm" onClick={() => onUpgrade?.()}>
+              Upgrade
+            </Button>
+          )}
         </div>
       ) : null}
     </div>

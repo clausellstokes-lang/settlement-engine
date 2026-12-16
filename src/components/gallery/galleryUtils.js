@@ -17,19 +17,21 @@ export const TERRAIN_OPTIONS = [...TERRAINS];
 // tests/design/galleryFilterNames.census.test.jsx; its culture words are the
 // profiles' own labels, read from their one home.
 export const TERRAIN_LABELS = Object.freeze({
-  plains: 'Plains / Farmland',
-  forest: 'Forest / Woodland',
-  hills: 'Rolling Hills',
-  riverside: 'River Valley',
+  plains: 'Plains / farmland',
+  forest: 'Forest / woodland',
+  hills: 'Rolling hills',
+  riverside: 'River valley',
   coastal: 'Coastal',
   mountain: 'Mountain',
-  desert: 'Desert / Arid',
+  desert: 'Desert / arid',
 });
 export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
   CANONICAL_CULTURES.map((key) => [key, CULTURE_PROFILES[key]?.label || key]),
 ));
 // getMagicLevel emits exactly these four bands — 'wild'/'forbidden' never persist.
 export const MAGIC_OPTIONS = ['none', 'low', 'medium', 'high'];
+/** The magic levels as a tick prints and speaks them (STRICT D, D43: the spoken name is the printed word). */
+export const MAGIC_LABELS = Object.freeze({ none: 'None', low: 'Low', medium: 'Medium', high: 'High' });
 // The canonical 11-culture catalog the generator rolls from.
 export const CULTURE_OPTIONS = [...CANONICAL_CULTURES];
 // economicState.prosperity vocabulary (generateEconomicNarrative LABELS).
@@ -128,7 +130,7 @@ export function populationLabel(value) {
 
 export function voteCountLabel(value) {
   const n = Math.max(0, Number(value) || 0);
-  return `${n} ${n === 1 ? 'vote' : 'votes'}`;
+  return `${n} ${n === 1 ? 'like' : 'likes'}`;
 }
 
 export function fallbackInitial(name) {

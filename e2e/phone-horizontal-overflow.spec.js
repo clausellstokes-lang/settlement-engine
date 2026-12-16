@@ -404,7 +404,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     // this arm exists for is not on it yet. The page's own <h1> is waited for first so the
     // skeleton's absence cannot be read off a document the panel has not mounted into.
     await expect(page.getByRole('heading', { name: 'Library', exact: true })).toBeVisible();
-    await expect(page.getByRole('status', { name: 'Loading saves' })).toHaveCount(0);
+    await expect(page.getByRole('status', { name: 'Loading saved settlements' })).toHaveCount(0);
     const m = await unreachable(page);
     expect(m.barFound, 'the bottom bar carries no hook, so this measurement means nothing').toBe(true);
     expect(m.reachedEnd, reachEndReport('/settlements', m)).toBe(true);
@@ -974,7 +974,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       // 3. A gallery hub.
       await page.goto('/gallery/at-war');
       await check('a gallery hub');
-      await tapBack('a gallery hub', 'Back to gallery');
+      await tapBack('a gallery hub', 'Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D89
       // 4. A settlement just made.
       await page.goto('/create');
       await rest();

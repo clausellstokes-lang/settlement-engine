@@ -50,13 +50,13 @@ const LIST = {
 function offersClear(filters) {
   render(<GalleryList {...LIST} filters={filters} />);
   expect(screen.getByRole('complementary', { name: 'Filters' }), 'anchor: the sidebar is drawn').toBeTruthy();
-  return screen.queryByRole('button', { name: 'Clear all' }) !== null;
+  return screen.queryByRole('button', { name: 'Clear filters' }) !== null; // RE-AIMED (STRICT D, D56): was 'Clear all'
 }
 
 /** The toggles the sidebar draws, by their spoken names (the Surface group's tick boxes). */
 function toggles(filters) {
   render(<GallerySidebar filters={filters} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
-  const surface = screen.getByText('Surface', { selector: 'summary' }).closest('details');
+  const surface = screen.getByText('Show only', { selector: 'summary' }).closest('details'); // RE-AIMED (STRICT D, D48): was 'Surface'
   return within(surface).getAllByRole('checkbox').map((el) => el.getAttribute('aria-label'));
 }
 
@@ -72,7 +72,7 @@ afterEach(cleanup);
 
 describe('the Realm and custom content closed: "Has patron deity" is neither drawn nor applied', () => {
   test('the sidebar does not draw it; the other toggles stand', () => {
-    expect(toggles(NAMING)).toEqual(['Importable', 'Has image', 'Has comments', 'Curated only', 'Featured only']);
+    expect(toggles(NAMING)).toEqual(['Importable', 'With an image', 'With comments', 'Curated', 'Featured']); // RE-AIMED (STRICT D, D50 to D53)
   });
 
   test('a state naming it is not counted and narrows nothing', async () => {
@@ -89,7 +89,7 @@ describe.each([
 ])('%s by the one helper: drawn, counted and sent as today', (_label, doors) => {
   test('drawn, counted, sent', async () => {
     H.open = doors();
-    expect(toggles(NAMING)).toEqual(['Importable', 'Has patron deity', 'Has image', 'Has comments', 'Curated only', 'Featured only']);
+    expect(toggles(NAMING)).toEqual(['Importable', 'With a patron deity', 'With an image', 'With comments', 'Curated', 'Featured']); // RE-AIMED (STRICT D, D50 to D54)
     expect(activeFilterCount(NAMING)).toBe(2);
     cleanup();
     expect(offersClear(DEITY_ONLY)).toBe(true);

@@ -28,10 +28,10 @@ describe('P24: the Gallery counts in words', () => {
     const { container } = render(<GalleryCard item={ITEM} onOpen={noop} onVote={noop} voting={false} />);
     const spans = [...container.querySelectorAll('span')].map((el) => el.textContent);
     // anchored: the next line holds the same spans to contain 1 vote
-    expect(spans).not.toContain('1 votes');
-    expect(spans).toContain('1 vote');
-    const box = screen.getByRole('button', { name: /Upvote/ });
-    expect(box.textContent).toBe('1 vote');
+    expect(spans).not.toContain('1 likes');
+    expect(spans).toContain('1 like');
+    const box = screen.getByRole('button', { name: /^Like/ });
+    expect(box.textContent).toBe('1 like');
   });
 
   it('a card gives the population in the dossier’s one form', () => {
@@ -47,7 +47,7 @@ describe('P24: the Gallery counts in words', () => {
     expect(head.textContent).toContain('2,392 pop.');
     // anchored: the line above holds the head to the 2,392 pop. form
     expect(head.textContent).not.toMatch(/2\.4k|Population/);
-    const box = screen.getByRole('button', { name: /Upvote/ });
-    expect(box.textContent).toBe('0 votes');
+    const box = screen.getByRole('button', { name: /^Like/ });
+    expect(box.textContent).toBe('0 likes');
   });
 });

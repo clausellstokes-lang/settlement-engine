@@ -21,9 +21,9 @@
 }
 .lk-relationships-page .lk-relationships-press .lk-relationships-line { display: block; }
 .lk-relationships-page .lk-relationships-press::after {
-  content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em;
+  content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em;
 }
-.lk-relationships-page .lk-relationships-press[aria-expanded='true']::after { content: '▴'; }
+.lk-relationships-page .lk-relationships-press[aria-expanded='true']::after { content: '▾'; }
 .lk-relationships-page .lk-relationships-press .lk-relationships-roles { display: inline; }
 .lk-relationships-page .lk-relationships-detail { font-size: var(--lk-t4); color: var(--_ink-body); line-height: 1.5; }
 

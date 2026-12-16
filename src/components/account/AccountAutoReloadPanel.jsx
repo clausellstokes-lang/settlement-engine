@@ -102,7 +102,7 @@ export default function AccountAutoReloadPanel({ auth }) {
       const st = await (await import('../../lib/autoReloadClient.js')).fetchAutoReloadStatus();
       setStatus(st);
     } catch (e) {
-      setError(e?.message || 'Could not save auto-reload settings.');
+      setError(e?.message || 'Your auto-reload settings were not saved. Try again.');
     } finally {
       setSaving(false);
     }
@@ -111,10 +111,10 @@ export default function AccountAutoReloadPanel({ auth }) {
   if (!signedIn) return null;
 
   return (
-    <Section title="Automatic credit reload">
+    <Section title="Auto-reload">
       {loadFailed ? (
         <div role="status" style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>
-          Your auto-reload settings did not load. Reload the page to try again.
+          Your auto-reload settings did not load. Reload the page.
         </div>
       ) : form === null ? (
         <div style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
@@ -164,7 +164,7 @@ export default function AccountAutoReloadPanel({ auth }) {
             {status.openAttempt && (
               <div style={{ paddingLeft: SP.md, borderLeft: `3px solid ${status.openAttempt.state === 'requires_action' ? swatch.danger : SECOND}`, marginTop: SP.xs }}>
                 {status.openAttempt.state === 'requires_action'
-                  ? `A reload of ${status.openAttempt.creditsDelta} credits needs card verification. Buy that pack on-session to complete it.`
+                  ? `A reload of ${status.openAttempt.creditsDelta} credits needs your card confirmed. Buy that pack yourself to finish it.`
                   : `A reload of ${status.openAttempt.creditsDelta} credits is in progress.`}
               </div>
             )}

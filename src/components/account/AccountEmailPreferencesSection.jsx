@@ -61,7 +61,7 @@ export default function AccountEmailPreferencesSection() {
           ownerId,
           sessionIdentity,
           prefs: null,
-          error: 'Email preferences did not load. Press Retry.',
+          error: 'Email preferences did not load.',
         });
       }
     }
@@ -81,7 +81,7 @@ export default function AccountEmailPreferencesSection() {
             ownerId,
             sessionIdentity,
             prefs: null,
-            error: 'Email preferences did not load. Press Retry.',
+            error: 'Email preferences did not load.',
           });
         }
       });
@@ -155,7 +155,7 @@ export default function AccountEmailPreferencesSection() {
             {visibleError}
             {visiblePrefs === null && (
               <Button variant="secondary" size="sm" onClick={retryLoad} style={{ marginLeft: SP.sm }}>
-                Retry
+                Try again
               </Button>
             )}
           </div>
@@ -186,7 +186,7 @@ export default function AccountEmailPreferencesSection() {
         ) : null}
 
         <p style={{ fontSize: FS['14'], color: MUTED, margin: 0, lineHeight: 1.5 }}>
-          Other mails about your account are sent whatever these settings say.
+          Mail about your account is sent whatever these settings say.
         </p>
       </div>
     </Section>

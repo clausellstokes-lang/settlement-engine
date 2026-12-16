@@ -220,7 +220,7 @@ export default function PipelineReveal({ onComplete }) {
                 transition: 'all 0.3s',
                 display: 'flex', alignItems: 'center', gap: SP.sm,
               }}>
-                <span style={{ width: 12 }}>{done ? '✓' : active ? '▸' : ' '}</span>
+                <span style={{ width: 12 }}>{done ? '✓' : active ? '•' : ' '}</span>
                 {s.label}
               </div>
             );

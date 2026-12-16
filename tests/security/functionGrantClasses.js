@@ -50,6 +50,24 @@
  * get_gallery_comment_votes(uuid) ANYONE (granted to authenticated and anon by name: an open page reads a comment's count) and
  * toggle_gallery_comment_vote(uuid) USER (granted to authenticated by name; it refuses a caller with no sign-in itself, as
  * toggle_gallery_reaction does). ANYONE +1, USER +1.
+ * COMMUNITY REPLIES 1 (2026-12-16), by hand, by the grants migration 221 states: _gallery_comment_shown(uuid),
+ * _gallery_comment_nameable(uuid) and _gallery_comment_notify(uuid) NOBODY (each revoked from public, anon and authenticated;
+ * they run only inside the SECURITY DEFINER comment writers and readers); reply_gallery_comment(uuid,text),
+ * list_gallery_comment_mention_names(uuid), list_my_gallery_comment_notices(integer),
+ * get_my_gallery_comment_notice_unread_count(), mark_gallery_comment_notice_read(uuid) and clear_gallery_comment_notice(uuid)
+ * USER (221 revokes each from public and anon and grants it to authenticated by name; a caller with no sign-in is refused
+ * by the writers and gets nothing from the readers, as toggle_gallery_comment_vote does). NOBODY +3, USER +6.
+ * COMMUNITY REPLIES 1, R1b (2026-12-16), by hand, by the grants 221 states: list_gallery_comments takes the order and the
+ * cursor: (uuid,text,integer,timestamp with time zone,uuid) ANYONE (granted to anon and authenticated by name), and its 172
+ * row (uuid) stays ANYONE, 221 keeping that signature as the default first page; list_gallery_comment_replies(uuid,timestamp with time zone,uuid) ANYONE likewise (an open page reads
+ * a comment's further replies); pin_gallery_comment(uuid) and unpin_gallery_comment(uuid) USER (revoked from public and anon,
+ * granted to authenticated by name; the maker alone, checked inside). ANYONE +2, USER +2.
+ * SHARE MODEL 1 (2026-12-16), by hand, by the grants migration 222 states: get_private_link_target(text),
+ * get_gallery_summaries(text[]) and _settlement_is_public(uuid) ANYONE (granted to anon and authenticated by name: an open
+ * link, a Gallery card and the community's own-row rules read them); stop_sharing_settlement(uuid) USER
+ * (granted to authenticated by name, revoked from public and anon); _gallery_visible_length(text) NOBODY (revoked from
+ * public, anon and authenticated; it runs only inside the definer trigger); _gallery_text_limits(),
+ * _settlement_link_namespace() and _settlement_takedown_guard() TRIGGER. ANYONE +3, USER +1, NOBODY +1, TRIGGER +3.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -110,6 +128,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
+  "_gallery_comment_nameable(uuid)": 'NOBODY',
+  "_gallery_comment_notify(uuid)": 'NOBODY',
+  "_gallery_comment_shown(uuid)": 'NOBODY',
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
@@ -123,6 +144,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_entity_slug(text)": 'NOBODY',
   "_gallery_entity_text(jsonb,text[])": 'NOBODY',
   "_gallery_kept_entity_ids(jsonb)": 'NOBODY',
+  "_gallery_text_limits()": 'TRIGGER',
   "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
   "_gallery_stable_part(text)": 'NOBODY',
   "_gallery_unseen_capture_id(text,text[])": 'NOBODY',
@@ -150,6 +172,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
   "_gallery_sanitize_public_json(jsonb,text[])": 'NOBODY',
+  "_gallery_visible_length(text)": 'NOBODY',
   "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
   "_guard_server_owned_columns()": 'TRIGGER',
@@ -180,6 +203,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_seat_buyback_cents()": 'SERVER',
   "_seat_holder_last_active(uuid)": 'SERVER',
   "_seat_stewardship_dial(text,integer)": 'SERVER',
+  "_settlement_is_public(uuid)": 'ANYONE',
+  "_settlement_link_namespace()": 'TRIGGER',
+  "_settlement_takedown_guard()": 'TRIGGER',
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "account_is_active(uuid)": 'USER',
@@ -250,6 +276,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "cleanup_recovery_rate_limits(integer)": 'SERVER',
   "cleanup_token_buckets(integer)": 'SERVER',
   "cleanup_user_action_rate_limits(integer)": 'SERVER',
+  "clear_gallery_comment_notice(uuid)": 'USER',
   "clear_recovery_lockout(uuid)": 'SERVER',
   "clear_recovery_lockout_by_email(text)": 'SERVER',
   "compare_and_swap_campaign_content_binding(uuid,text,text,uuid,text,jsonb,jsonb)": 'USER',
@@ -297,13 +324,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_gallery_map(text)": 'ANYONE',
   "get_gallery_comment_votes(uuid)": 'ANYONE',
   "get_gallery_reaction_state(uuid)": 'ANYONE',
+  "get_gallery_summaries(text[])": 'ANYONE',
   "get_gallery_vote_state(uuid)": 'ANYONE',
   "get_my_email_preferences()": 'USER',
+  "get_my_gallery_comment_notice_unread_count()": 'USER',
   "get_my_operator_message(uuid)": 'USER',
   "get_my_operator_service_export()": 'USER',
   "get_my_operator_unread_count()": 'USER',
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
+  "get_private_link_target(text)": 'ANYONE',
   "get_unlisted_dossier(text)": 'ANYONE',
   "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
@@ -336,11 +366,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
   "list_founder_seats_public()": 'ANYONE',
+  "list_gallery_comment_mention_names(uuid)": 'USER',
+  "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',
+  "list_gallery_comments(uuid,text,integer,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_dossiers(integer,integer,text,text,jsonb,boolean)": 'ANYONE',
+  "list_gallery_from_maker(text,bigint,timestamp with time zone,uuid)": 'ANYONE', // 224: "From the maker", paged (signed at 11:34 (2)(e))
   "list_gallery_maps(integer,integer,text,text,jsonb)": 'ANYONE',
   "list_gallery_more_by_creator(text,integer)": 'ANYONE',
   "list_gallery_reports(text,integer)": 'USER',
+  "list_my_gallery_comment_notices(integer)": 'USER',
   "list_my_gallery_dossiers()": 'USER',
   "list_my_operator_messages(integer,timestamp with time zone,uuid)": 'USER',
   "list_my_tickets()": 'USER',
@@ -354,6 +389,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "load_sim_metrics(jsonb)": 'SERVER',
   "mark_account_deletion_auth_revoked(uuid,uuid)": 'SERVER',
   "mark_application_command_reconcile(uuid,text,text,text)": 'NOBODY',
+  "mark_gallery_comment_notice_read(uuid)": 'USER',
   "mark_low_balance_notified(uuid,text)": 'SERVER',
   "mark_operator_message_read(uuid)": 'USER',
   "market_k_min_campaigns()": 'SERVER',
@@ -369,6 +405,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "page_operator_message_recipients(uuid,uuid,timestamp with time zone,uuid,integer)": 'SERVER',
   "persist_world_pulse_advance(uuid,jsonb,jsonb,bigint)": 'USER',
   "pick_recovery_question(text)": 'SERVER',
+  "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',
@@ -398,6 +435,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "release_payment_refund_obligation_lease(text,uuid,text,integer)": 'SERVER',
   "release_stripe_webhook_event(text,uuid)": 'SERVER',
   "renew_operator_message_delivery_job_lease(uuid,uuid,integer)": 'SERVER',
+  "reply_gallery_comment(uuid,text)": 'USER',
   "report_ai_usage(date,date)": 'SERVER',
   "report_application_command_health(integer)": 'SERVER',
   "report_channel_funnel(date,date)": 'SERVER',
@@ -471,6 +509,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "share_map_unlisted(uuid)": 'ANYONE',
   "share_settlement_unlisted(uuid)": 'ANYONE',
   "spend_credits(text,text,text)": 'USER',
+  "stop_sharing_settlement(uuid)": 'USER',
   "support_ticket_assign_number()": 'TRIGGER',
   "support_ticket_touch()": 'TRIGGER',
   "surveyor_byok_clear(text)": 'USER',
@@ -501,6 +540,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "transfer_case_open(smallint,uuid,text,text)": 'SERVER',
   "transfer_case_regress_awaiting_payment(text)": 'SERVER',
   "transfer_case_reverse(uuid,text)": 'SERVER',
+  "unpin_gallery_comment(uuid)": 'USER',
   "unpublish_map(uuid)": 'USER',
   "unpublish_settlement(uuid)": 'ANYONE',
   "unsubscribe_via_token(uuid,text)": 'SERVER',

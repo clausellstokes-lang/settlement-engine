@@ -206,7 +206,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                     (`byWeightDescThenName`) and still samples the winner in proportion to it,
                     and `powerStrata` still carries it onto the entry. The reader gets the
                     ORDER the weight decides; they no longer get the weight. */}
-                {hasSupport && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▲' : '▼'}</span>}
+                {hasSupport && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▾' : '▴'}</span>}
               </div>
               {/* U7 (the chair's E70, item 4, the chair's wording): the holder's card names the form whose seat it holds,
                   only where the holder stands apart from the form (`seatOf`; never for a holder veiled to the reader) */}
@@ -353,7 +353,7 @@ export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggl
         )}
         <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, r.name, r.archetype, reader)] || 'Other'}</span>
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{r.power}</span>
-        {expandable && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▲' : '▼'}</span>}
+        {expandable && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▾' : '▴'}</span>}
       </div>
 
       {memberCount > 0 && (

@@ -36,7 +36,7 @@ function healthMeta(health) {
     case 'healthy':       return { label: 'Healthy', color: GREEN, bg: 'transparent' };
     case 'out_of_credit': return { label: 'Out of credit', color: AMBER, bg: 'transparent' };
     case 'invalid':       return { label: 'Invalid or expired', color: RED, bg: 'transparent' };
-    case 'rate_limited':  return { label: 'Rate-limited', color: AMBER, bg: 'transparent' };
+    case 'rate_limited':  return { label: 'Too many requests', color: AMBER, bg: 'transparent' };
     case 'down':          return { label: 'Provider unavailable', color: MUTED, bg: CARD_ALT };
     default:              return { label: 'Not verified', color: MUTED, bg: CARD_ALT };
   }
@@ -177,8 +177,8 @@ export default function AccountAiKeysSection() {
       <div className="acct-section__body">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored
-          encrypted and read only on the server. It is not shown again after you save it.
+          Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored
+          encrypted, read only on the server, and not shown again.
         </p>
 
         {error && (
@@ -199,13 +199,13 @@ export default function AccountAiKeysSection() {
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
               <input
                 type="password" autoComplete="off" spellCheck={false}
-                aria-label="Provider API key"
+                aria-label="Provider key"
                 placeholder="sk-ant-…" value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
                 style={{ ...inputStyle, flex: '1 1 260px' }}
               />
               <Button variant="primary" size="md" disabled={!keyInput.trim() || busy === 'save'} onClick={handleSaveAndVerify}>
-                {busy === 'save' ? 'Saving…' : 'Save & verify'}
+                {busy === 'save' ? 'Saving…' : 'Save and verify'}
               </Button>
             </div>
             {hint && <div style={{ fontSize: FS['14'], color: AMBER, marginTop: 4 }}>{hint}</div>}
@@ -237,7 +237,7 @@ export default function AccountAiKeysSection() {
               )}
               <div style={{ marginLeft: 'auto' }}>
                 <Button variant="ghost" size="sm" disabled={busy === 'probe' || health !== 'healthy'} onClick={handleProbe}>
-                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the capability check')}
+                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the check')}
                 </Button>
               </div>
             </div>
@@ -247,9 +247,8 @@ export default function AccountAiKeysSection() {
               <div style={{ fontSize: FS['14'], color: BODY }}>{probe.message}</div>
             )}
             <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
-              The check sends three sample requests through your key and grades the answers by the
-              rules the app enforces. It costs no credits. Your provider charges you for the three
-              requests.
+              The check sends three sample requests through your key. It costs no credits; your provider
+              charges for the three requests.
             </div>
           </div>
         )}
@@ -296,7 +295,7 @@ export default function AccountAiKeysSection() {
                 <input
                   type="number" min="0" inputMode="numeric"
                   aria-label={label}
-                  placeholder={field === 'warn_pct' ? '80' : 'uncapped'}
+                  placeholder={field === 'warn_pct' ? '80' : 'No cap'}
                   value={caps[field]} onChange={(e) => setCaps((c) => ({ ...c, [field]: e.target.value }))}
                   style={inputStyle}
                 />
@@ -308,15 +307,15 @@ export default function AccountAiKeysSection() {
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
             <label htmlFor="ai-pause-toggle" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, cursor: 'pointer' }}>
-              <input id="ai-pause-toggle" aria-label="Pause Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
+              <input id="ai-pause-toggle" aria-label="Pause the Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
               <span style={{ fontSize: FS['14'], color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
-                {paused ? 'Surveyor is paused' : 'Pause Surveyor'}
+                {paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}
               </span>
             </label>
           </div>
           <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
-            Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused
-            before it runs, and nothing is charged. Blank fields mean no cap.
+            Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A
+            blank field means no cap.
           </div>
         </div>
 
