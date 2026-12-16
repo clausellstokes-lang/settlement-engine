@@ -46,7 +46,9 @@ export default function UnassignedLedger({
           rules live on the cells (SettlementCard). overflow-x-in-container is the
           sanctioned narrow behaviour for a table. Flat rule-framed card (no radius,
           no shadow) per the deep-craft ledger idiom. */}
-      <div style={{ overflowX:'auto', background:PARCH, border:`1px solid ${BORDER}`, padding:SP.sm }}>
+      {/* `relative` (CURES LOOK 1, unit (11)): the "Actions" head's screen-reader-only word is placed absolutely and stood past this
+          scroll wrapper, widening a phone's page */}
+      <div style={{ overflowX:'auto', background:PARCH, border:`1px solid ${BORDER}`, padding:SP.sm, position:'relative' }}>
         <table style={{ width:'100%', borderCollapse:'collapse' }}>
           <caption style={SR_ONLY}>Saved settlements</caption>
           <thead>

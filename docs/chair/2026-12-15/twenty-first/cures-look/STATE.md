@@ -17,8 +17,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (6) | the phone's mark before "Actions" to the line's right end, the ruled pair | BUILT `8ccc8ffdec07764a8477a9cde445295c0a4ffce8` |
 | (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
 | (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
-| (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT (this push) |
-| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | not begun |
+| (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
+| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT (this push) |
 | (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
@@ -84,6 +84,22 @@ window too short for even that (360 px tall) the one spot's rule lifts it as bef
 `8ccc8ffde` on a second server) and here; `dossierBookmarks`, `dossierRailLive`, `dossierBookmarksSide` 42 of 42 (one pin
 re-aimed, signed below).
 
+## UNIT (11)
+
+THE SURVEY (a scratch walk, Chromium, a phone's emulation, 390 by 800 and 360 by 800, signed out and signed in by the mock):
+`/`, `/create`, a made draft, `/home`, `/settlements`, `/compendium`, `/about`, `/about/what-this-is`, `/about/guide`,
+`/how-to`, `/account`, `/pricing`, `/gallery`, `/founders`, `/first-hundred`, `/roadmap`, `/terms`, `/privacy`, `/refunds`,
+`/covenant`, `/bounty`, `/compare`, `/compare/chatgpt`, `/signin`, `/register`: NONE WIDER THAN THE WINDOW. THE LIBRARY WITH
+A LONG FOLDER NAME AND A LOOSE SETTLEMENT (the seeding of `e2e/library-folder-head.spec.js`): 443 px at 390, 440 at 360.
+CAUSE, TWO PLACES: the screen-reader-only words of the folder table's heads and caption (`settlements/CampaignFolder.jsx`)
+and of the loose ledger's "Actions" head (`settlements/UnassignedLedger.jsx`) are placed absolutely, and neither table's
+scroll wrapper was a placed box, so they stood past the wrapper and widened the page. CURE: each wrapper takes
+`position: relative`. AFTER: 390 at 390, 360 at 360. Nothing seen moves (the words are hidden; the wrapper's own place is
+unchanged). The two tables themselves still scroll sideways inside their wrappers at a phone (450 px in 316): unit (13).
+Ran by name: the twelve unit files that name either part (the two security cases among them, run, not touched): 327 of 329;
+the two red the base's own (`libraryLedgerPhone`, the row's capitalised word, X-9 point 2 (a); `playerFilesAtRest` (f), the
+census naming `src/domain/briefs/composers.js`).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -108,6 +124,9 @@ re-aimed, signed below).
    changes, pinned letter for letter as before (no looser).
 
 ## TO FIX AFTERWARDS
+
+0. (11) The two Library files will meet LIBRARY SHEET 1's sheet in the third merge: the one line of each wrapper is this
+   lane's (its `position: relative`).
 
 1. `tests/components/phoneChromeFloor.census.test.js`: three cases red on the base and on this lane alike ("the walk judged
    almost no sub-floor sizes", 1442 against 2000; the helper-or-ruling case; the registry case). Not this seat's to cure.

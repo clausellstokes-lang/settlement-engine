@@ -355,7 +355,9 @@ export function CampaignFolder({
               No settlements in this campaign yet.
             </div>
           ) : (
-          <div style={{ overflowX:'auto', maxWidth:PROSE_MAX }}>
+          // `relative` (CURES LOOK 1, unit (11)): the heads' and the caption's screen-reader-only words are placed absolutely, and
+          // without a placed box inside this scroll wrapper they stood past it and widened a phone's page (455 px at 390)
+          <div style={{ overflowX:'auto', maxWidth:PROSE_MAX, position:'relative' }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
               <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
               {/* Column heads are stated for screen readers but kept visually
