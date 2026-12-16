@@ -197,15 +197,14 @@ describe('HomeLanding — scrollable landing', () => {
     expect(screen.queryAllByText(landing.forge.ceiling)).toHaveLength(1);
   });
 
-  test('decorative chips stay spans; the forge-exact control is a real button', async () => {
+  // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
+  // so no control-shaped thing on the road does nothing; the real controls stay real buttons.
+  test('the samples carry no dummy button; the forge-exact control is a real button', async () => {
     renderLanding();
-    const save = await screen.findByText(landing.brief.save);
-    const advance = await screen.findByText(landing.realm.clockCta);
-
-    expect(save.closest('button')).toBeNull();
-    expect(save.tagName).toBe('SPAN');
-    expect(advance.closest('button')).toBeNull();
-    expect(advance.tagName).toBe('SPAN');
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    expect(screen.queryByText(landing.brief.save)).toBeNull();
+    expect(screen.queryByText('Free account')).toBeNull();
+    expect(screen.queryByText('Advance time')).toBeNull();
 
     // The commons fallback's fork controls are the OPPOSITE case and belong in
     // the same pin: they are REAL buttons, because they really forge (the Create
@@ -718,15 +717,12 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  test('desk: the three "Forge your own" buttons (was "Visit") and "Advance time" wear the plain face', async () => {
+  test('desk: the three "Forge your own" buttons (was "Visit") wear the plain face ("Advance time" left with (h1)(c))', async () => {
     renderLanding({ isMobile: false });
     const visits = await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
     for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-blotsepia)'); // THE INK BLOTS (LOOK BUTTONS 1): the plain face is the sepia ink
-    const advance = screen.getByText(landing.realm.clockCta);
-    expect(advance.tagName).toBe('SPAN');
-    expect(advance.style.background).toBe('var(--oc-btn-fill)');
-    expect(advance.style.color).toBe('var(--oc-btn-ink)');
+    expect(screen.queryByText('Advance time')).toBeNull();
   });
 });
 

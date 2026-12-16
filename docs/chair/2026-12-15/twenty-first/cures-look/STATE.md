@@ -939,6 +939,13 @@ BUILT. MiniDossierCard: a dark name bar (`--oc-ink-deepest`, #1B1408) with a tor
 no Draft label; the tabs' chosen one a three-sided box (`--oc-ink-strong`) standing on the row's rule, on the paper. The people stand
 between hairlines since (a). Rules in siteLate.css, CURES LOOK 4's section. Pictures: `h1-forge-{1440,768}-b.jpg`.
 
+## UNIT (h1)(c), THE SAMPLES' DUMMY BUTTONS GO
+
+BUILT. The sample town's "Save to Library" with its note "Free account", and the Realm clock's "Advance time", are gone; "Forge this
+exact village" and "Narrate" stay. Copy keys left unused, gone from `src/copy/landing.js`: `brief.saveNote` ('Free account') and
+`realm.clockCta` ('Advance time'). `brief.save` stays: `src/components/organic/samples/look/LookOverview.jsx` still prints it.
+Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -964,6 +971,12 @@ between hairlines since (a). Rules in siteLate.css, CURES LOOK 4's section. Pict
    same two grids and the same track.
 3. `tests/ui/lookSiteHomePopulation.test.jsx`: the population label's ink re-aimed from the secondary ink to the bar's light ink
    (`BAR_INK`, #E6DBC6), by (b); its words, no ground, no edge, capitals and weight held as before.
+4. `tests/ui/homeLanding.test.jsx`, "decorative chips stay spans": re-aimed by (c) to "the samples carry no dummy button": the
+   two dummies' words are absent; the fork controls are still real buttons (unchanged).
+5. `tests/ui/homeLanding.test.jsx`, the plain face: its "Advance time" arm re-aimed by (c) to the word's absence; the three "Forge
+   your own" arms unchanged.
+6. `tests/copy/landingProseGrounding.test.js`: the Realm line's word was read through `realm.clockCta`; re-aimed by (c) to the
+   word itself ("Advance time and it answers."), the whole sentence pinned as before.
 
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
@@ -985,7 +998,7 @@ between hairlines since (a). Rules in siteLate.css, CURES LOOK 4's section. Pict
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) and (b) BUILT; NEXT (c), then (d) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (c) BUILT; NEXT (d), then (e) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:

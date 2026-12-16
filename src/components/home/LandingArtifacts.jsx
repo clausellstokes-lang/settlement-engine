@@ -274,16 +274,7 @@ export function MiniDossierCard({ onNavigate }) {
         <div style={{ marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>
           {tl('brief.more', { n: town.hooksMore })}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md, flexWrap: 'wrap' }}>
-          {/* Decorative — non-interactive span styled like a secondary button (§3.8). */}
-          <span style={{
-            fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND,
-            background: CARD, border: `1px solid ${BORDER}`, padding: '6px 12px',
-          }}>{tl('brief.save')}</span>
-          <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>
-            {tl('brief.saveNote')}
-          </span>
-        </div>
+        {/* The sample's dummy "Save to Library" and its note left it (CURES LOOK 4, (h1)(c)): its real control stays. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <ForgeExactButton onNavigate={onNavigate} />
         </div>
@@ -471,14 +462,10 @@ export function RealmMapCard() {
           <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: NOTE_INK, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
           </div>
-          <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK, marginBottom: SP.sm }}>
+          {/* Its dummy "Advance time" left it (CURES LOOK 4, (h1)(c)). */}
+          <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK }}>
             {tl('realm.clockValue', { week: fixture.weeks })}
           </div>
-          {/* Decorative: a non-interactive span in the plain face of a button (§3.8; step 4: one gold action a screen). */}
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
-            color: 'var(--oc-btn-ink)', background: 'var(--oc-btn-fill)', border: '1px solid var(--oc-btn-border)', padding: '5px 12px',
-          }}>{tl('realm.clockCta')}</span>
         </div>
         <div style={{
           position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',

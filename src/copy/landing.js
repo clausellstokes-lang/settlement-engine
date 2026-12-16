@@ -120,7 +120,6 @@ export const landing = {
     population: 'Population {n}',
     more:    '{n} more in the dossier',
     save:     'Save to Library',
-    saveNote: 'Free account',
     // The one interactive artifact control (owner addition W-L2/5): replays the
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
@@ -234,7 +233,6 @@ export const landing = {
     derivedLine:   'Every change carries its cause.',
     clockLabel: 'Realm clock',
     clockValue: 'Week {week}, Year 1',
-    clockCta:   'Advance time',
     chronicleTitle: 'The Chronicle',
   },
 
