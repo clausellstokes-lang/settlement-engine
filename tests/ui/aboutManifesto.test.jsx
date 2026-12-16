@@ -58,13 +58,16 @@ describe('About manifesto — the trust page', () => {
     expect(text).toContain('Check every cause');
   });
 
-  it('the AI boundary is told as the read / propose / write architecture', async () => {
+  // RE-AIMED (the strict pass, unit H, rows 41 to 43, ruled by the chair at 06:33 UTC on 2026-12-16): "proposes" was
+  // untrue of a narration, which is saved with no step of approval; the band says what is true, and says no "proposes".
+  it('the AI band says what the AI does, and no more', async () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
-    const text = container.textContent.toLowerCase();
-    expect(text).toContain('reads');
-    expect(text).toContain('proposes');
-    expect(text).toContain('writes');
+    const text = container.textContent;
+    expect(text).toContain('AI writes the narration. You can remove it at any time.');
+    expect(text).toContain('The Surveyor answers from the settlement’s own facts.');
+    expect(text).toContain('The AI writes from the settlement’s own dossier.');
+    expect(text).not.toContain('proposes');  // anchored: the band's three lines are asserted present just above
     // Links to the op registry as the proof surface.
     const opLink = [...container.querySelectorAll('a')].some((a) => a.getAttribute('href') === '/compendium?tab=operations');
     expect(opLink, 'About must link to the operation registry').toBe(true);

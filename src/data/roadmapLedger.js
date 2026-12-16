@@ -59,16 +59,16 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   {
     id: 'shareable-worlds',
     date: '2026-07-20',
-    title: 'Share a world, keep your secrets',
+    title: 'Share a realm, keep your secrets',
     status: 'building',
-    summary: 'Publish a world to the gallery as a player-safe view. The party reads the public projection; the private layer stays yours alone.',
+    summary: 'Share a realm to the Gallery: your players see its public page, and your notes stay private.',
   },
   {
     id: 'the-interpreter',
     date: '2026-07-20',
-    title: 'Ask the world anything, in plain words',
+    title: 'Ask a settlement in plain words',
     status: 'building',
-    summary: 'A second way to work. Ask a question and get an answer drawn from the record, or describe a change and get a careful, labeled proposal you approve or revise. The world is never rewritten behind your back.',
+    summary: 'Ask a question and get an answer from the record.',
   },
   {
     id: 'campaign-import',

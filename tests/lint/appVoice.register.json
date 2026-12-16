@@ -4,7 +4,7 @@
     {
       "rule": "app-we",
       "file": "src/components/FeedbackWidget.jsx",
-      "text": "This note will include a reference to the settlement you are viewing, so we can find it.",
+      "text": "This note includes a reference to the settlement you are viewing, so we can find it.",
       "count": 1,
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     },

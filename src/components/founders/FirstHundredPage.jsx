@@ -64,8 +64,8 @@ export default function FirstHundredPage({ onNavigate }) {
         {/* The dedication. Plain register, no sell. Gratitude, not a leaderboard. */}
         <div className="sg-prose">
           <p>
-            A place here is a thank-you. It grants no chair and no license. Names appear only
-            when a member chooses to be named. When the roll is full, it closes.
+            A place here is a thank-you. It grants no chair and no license. When the roll is full, it
+            closes.
           </p>
           <p>
             The founder chairs are separate:{' '}
@@ -105,8 +105,8 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            A member is shown by the display name they chose, never by their account. Places
-            remaining: {remaining}.
+            Names appear only when a member chooses to be named, by the display name they chose,
+            never by their account. Places remaining: {remaining}.
           </p>
         </div>
       </div>

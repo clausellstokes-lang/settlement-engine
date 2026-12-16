@@ -16,14 +16,29 @@ record), X-7 to X-12 of the chair's file.
    the landing's AI line, built as the chair ruled. Counts after the second pen: KEPT 47, REWRITTEN 72, GONE 9, HELD 20,
    ANOTHER'S 4.
 
-## Not yet done (the order)
+4. THE FIFTH MERGE, MERGED: the chair's sha `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (its messages of 06:17 and
+   06:31 UTC reached this session at 06:34 UTC, after the build's push at `bf97502b`), merged with no conflict. It
+   touches no file of mine but `src/copy/landing.js` (other lines) and the compare section (STRICT A 1's).
+5. THE CHAIR'S RULINGS OF 06:33 UTC on the 20 HELD rows, BUILT: rows 8, 22, 41, 42 (first sentence alone), 43, 74,
+   75, 105 (with row 99's third sentence cut), 117, 118 (ending "from the record."), 128, 140, 141; rows 70 and 129
+   kept; rows 143 to 147 not built, the drafts left for the owner's lawyer. ROW 42'S SECOND SENTENCE NOT PROVED: a
+   narration is saved to the settlement with no step of approval (`src/store/aiSlice.js`, the narration's persist,
+   lines 495 to 500).
 
-4. THE FIFTH MERGE: merge it when the chair sends its sha (seating (x)); then quote each control as it prints. At
-   06:29 UTC `lane/fifth-join-2026-12-13` read `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, but no sha had come from
-   the chair and the record held no entry newer than X-12, so nothing is merged. ORDER OF WORK (N-96 (b)): the build
-   was pushed on the fourth merge first; the fifth merge touches no file of mine but `src/copy/landing.js`, on lines
-   other than row 148's.
-5. THE HELD ROWS wait for the chair's ruling, line by line.
+## THE CONTROLS AS THEY PRINT AFTER THE FIFTH MERGE (seating (x))
+
+About: "Forge this exact settlement"; links "Operations", "Compendium", "email support", "pricing page". The Hall:
+"Request a chair" (signed in), "Sign in" (signed out), "Send the letter", "Not now", a chair's row (spoken "Chair I
+... Open this founder's plate."), the drawer's "Close" and "Close this founder's plate", the link "The First Hundred".
+The First Hundred: "Forge your first settlement", the link "the Founders' Hall". The Roadmap: "Forge a settlement".
+The dialog: "Send" ("Sending..." while busy), "Send another", "Close" (spoken "Close feedback"). None changed by the
+merge: it touches none of these files.
+
+## SIGNED BY THE SEAT (N-96 (a)), with the rulings' build
+
+- `tests/lint/appVoice.register.json`: the FeedbackWidget "app-we" row's text re-aimed from "This note will include a
+  reference to the settlement you are viewing, so we can find it." to the ruled "This note includes a reference to the
+  settlement you are viewing, so we can find it."; its count 1 unchanged; no row added.
 
 ## PINS MOVED WITH THEIR STRINGS (old beside new, for the one signing)
 
@@ -44,6 +59,9 @@ record), X-7 to X-12 of the chair's file.
   dialog's name, "Send", the sent and failed lines.
 - `tests/lib/foundersHall.test.js`: "Seated MMXXVI" to "Since MMXXVI".
 - `tests/copy/landingClaimsParity.test.js`: the AI note, now held equal to the ruled line exactly.
+- WITH THE RULINGS: `tests/copy/wordsBuildC.pins.test.js` rows 3553, 3595, 3596 re-aimed to the ruled lines;
+  `tests/copy/pins/hall-words.txt` and `tests/design/foundersHallGrammar.test.jsx` the covenant's clauses 2 and 3;
+  `tests/ui/aboutManifesto.test.jsx` the AI band's case now asserts the three ruled lines and no "proposes".
 
 ## TO FIX AFTERWARDS (reds not mine, red on the base)
 

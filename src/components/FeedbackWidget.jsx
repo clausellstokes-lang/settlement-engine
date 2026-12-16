@@ -209,7 +209,7 @@ export default function FeedbackWidget({ visible = true }) {
 
           {generationRef && (
             <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              This note will include a reference to the settlement you are viewing, so we can find it.
+              This note includes a reference to the settlement you are viewing, so we can find it.
             </div>
           )}
 

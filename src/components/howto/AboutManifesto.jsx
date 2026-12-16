@@ -111,7 +111,7 @@ export default function AboutManifesto() {
           its people keep.
         </p>
       </Band>
-      <Plate bare caption="The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
+      <Plate bare caption="Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.">
         <WholeLoopSchematic />
       </Plate>
 
@@ -166,10 +166,10 @@ export default function AboutManifesto() {
           yes without checking your notes.
         </p>
         <p>
-          Hand them the town itself. A private link opens the players&rsquo; own page: the town as a
-          visitor would know it, its trade, its services, who governs, the faces worth knowing. Your
-          secrets are left out, and so is anything you choose to hide. They read it between sessions
-          and arrive with plans. The link stays the same for the life of the town.
+          Hand them the settlement itself. A private link opens the players&rsquo; page: the
+          settlement as a visitor knows it, its trade, its services, who governs, the faces worth
+          knowing. Your secrets are left out, and so is anything you choose to hide. The link stays
+          the same for the life of the settlement.
         </p>
       </Band>
 
@@ -245,22 +245,17 @@ export default function AboutManifesto() {
 
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
+        {/* The chair's rulings of 06:33 UTC on 2026-12-16 (the strict pass, unit H, rows 41 to 43). Row 42's second
+            sentence ("A change it proposes is made only when you approve it.") is NOT built: a narration is saved to the
+            settlement with no step of approval (src/store/aiSlice.js, the narration's persist). */}
         <p>
-          The optional features here use generative AI.
-        </p>
-        {/* What stood in a slate-striped, tinted box is one paragraph of the prose, in place. */}
-        <p>
-            The AI works in three stages, and each stage has exactly one job. An analyst
-            <strong> reads </strong>
-            the simulated state: the facts the simulator already derived. A compiler
-            <strong> proposes </strong>
-            table-ready prose or a plan, grounded in those facts. And only the deterministic simulator
-            <strong> writes </strong>
-            to canon, through the same named operations everything else uses.
+          AI writes the narration. You can remove it at any time.
         </p>
         <p>
-          Because the brief the AI works from is coherent, the fiction it produces stays consistent
-          across many queries. Everything it needs is in the brief.
+          The Surveyor answers from the settlement&rsquo;s own facts.
+        </p>
+        <p>
+          The AI writes from the settlement&rsquo;s own dossier.
         </p>
       </Band>
 
