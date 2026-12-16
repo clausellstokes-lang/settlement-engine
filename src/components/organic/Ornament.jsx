@@ -1,3 +1,4 @@
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { emblem, emblemForKind, cartouche, cartoucheDeviceLayout, compassRose } from '../../design/organic/ornament/compose.js';
 
 /**

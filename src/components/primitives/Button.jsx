@@ -117,7 +117,8 @@ const VARIANTS = {
 // to --oc-btn-* custom properties); the main action keeps the gold it has. Ghost draws no square and stays as it is.
 const SEPIA = { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' };
 const BLOTS = {
-  primary: { ink: GOLD, words: INK },
+  // the main action: the deeper gold on paper, today's gold on a painting or the dark (CURES LOOK B 1, unit (18))
+  primary: { ink: 'var(--oc-btn-blotgold)', words: 'var(--oc-btn-blotgoldink)' },
   secondary: SEPIA,
   gold: SEPIA, // every gold is an action here; a chosen option is drawn by its aria state (U4)
   danger: { ink: 'var(--oc-btn-blotred)', words: 'var(--oc-btn-blotredink)' },
@@ -144,10 +145,12 @@ const ownLook = (className, style) => className !== ''
 // A caller's style that draws a ground or an edge at both sides (LINK REACH 1): the control is a box, not words. A rule
 // above or below alone (a chosen view's underline) is not a box.
 const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
-const boxedBy = (style) => !!style && (Object.keys(style).some((k) => /^background/.test(k))
+const boxedBy = (style) => !!style && (Object.entries(style).some(([k, v]) => /^background/.test(k) && shown(v))
   || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
-// Words: a child that is text holding a letter (a mark such as "?" or a figure alone is not words).
-const saysWords = (children) => Children.toArray(children).some((c) => (typeof c === 'string' || typeof c === 'number') && /[A-Za-z]/.test(String(c)));
+// Words: a child that is text holding a letter, or an element whose own children are (a mark such as "?" or a figure alone
+// is not words).
+const saysWords = (children) => Children.toArray(children).some((c) => ((typeof c === 'string' || typeof c === 'number')
+  ? /[A-Za-z]/.test(String(c)) : isValidElement(c) && typeof c.type === 'string' && saysWords(/** @type {any} */ (c.props).children)));
 // THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
 // when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
 // plain box stays: the fallback, not an error.

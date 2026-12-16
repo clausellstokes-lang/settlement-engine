@@ -2,7 +2,8 @@
  * AccountProfileSection.jsx — Profile / identity section of the Account page.
  *
  * Extracted verbatim from AccountPage.jsx during decomposition. Presentational:
- * the name/model-preference state, handlers and store access stay in AccountPage
+ * the name/model-preference state, handlers and store access stay in AccountPage (the model preference's field
+ * itself stands at the head of the Data section since CURES LOOK 2, unit (31))
  * and arrive via props. The RoleBadge helper moved here with it (it was only
  * used by this section).
  *
@@ -14,7 +15,6 @@
  * AccountPage's state would spread a temporary schema condition across three
  * files for no gain.
  */
-import { AI_MODEL_OPTIONS } from '../../config/pricing.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import FounderBadge from '../primitives/FounderBadge.jsx';
@@ -22,7 +22,7 @@ import FounderCreditToggle from './FounderCreditToggle.jsx';
 import FounderChairBio from './FounderChairBio.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import AccountIdentitySection from './AccountIdentitySection.jsx';
-import { GOLD, INK, SECOND, BORDER, CARD, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, SLATE_DEEP, sans, serif_, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 
 // A role the badge does not know renders NO badge. It used to fall back to the
@@ -55,7 +55,6 @@ function RoleBadge({ role }) {
 
 export default function AccountProfileSection({
   auth,
-  modelPreference, setModelPreference,
   editingName, setEditingName,
   nameInput, setNameInput,
   nameSaving, handleSaveName, nameError,
@@ -174,19 +173,6 @@ export default function AccountProfileSection({
             a stale draft string there would have clobbered a freshly uploaded
             image on the next save. */}
         <AccountIdentitySection />
-        <label htmlFor="account-model-preference" style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-          <span>AI model preference</span>
-          <select
-            id="account-model-preference"
-            value={modelPreference}
-            onChange={e => setModelPreference(e.target.value)}
-            style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: CARD }}
-          >
-            {AI_MODEL_OPTIONS.map(option => (
-              <option key={option.key} value={option.key}>{option.label}</option>
-            ))}
-          </select>
-        </label>
         {/* Founder-only: opt in to the public credits roll (170). Self-gates +
             hides itself when the migration is undeployed. */}
         <FounderCreditToggle />

@@ -1,3 +1,4 @@
+import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GALLERY_SORT_OPTIONS } from '../../lib/gallery.js';
 import {
   BORDER, CARD, BODY, FS, INK, SP, sans } from '../theme.js';
