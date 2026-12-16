@@ -19,8 +19,8 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
 | (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
 | (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT `ef8c76362befe990bd9e56d208e740d73218acb3` |
-| (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT (this push) |
-| (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | not begun |
+| (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT `c694484b73727ab658af4ba83c2fb3e4d6d4d281` |
+| (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | BUILT (this push) |
 | (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | not begun |
 | (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
 
@@ -150,6 +150,28 @@ Ran by name: `galleryPage`, `galleryCardVote`, `galleryHubForm`, `galleryListGua
 `galleryCardCountWord`, `galleryFoldMark`: 62 of 78; the 16 red are red on the base (TO FIX AFTERWARDS 7). Not seen in
 a browser: the e2e build's local data holds no Gallery listing.
 
+## UNIT (34)
+
+MEASURED FIRST in the e2e build, the first heading of every sheet page (a `.page-wash` of sheet "working" or
+"reading"), at 1440 and at 390: the Gallery, Pricing, the Account, the Compendium, About, the Guide, the Roadmap, the
+Terms, Privacy, Refunds and the First Hundred already set Lora 32 px 700 at the desk and 28 px at the phone, by the
+sheet's own rule (`.sg h1`, `src/styles/siteGrammar.css`). Two differed, each by an inline face of its own:
+
+| page | old (desk / phone) | new (desk / phone) | where |
+|---|---|---|---|
+| the Library, "Library" | Crimson Text 28 px 700 / 28 px | Lora 32 px 700 / 28 px | `src/components/SettlementsPanel.jsx` passes `sheet` to `PageHeader` |
+| Create, signed in, "Welcome back, ..." | Crimson Text 28 px 600 / 28 px | Lora 32 px 700 / 28 px | `src/components/HomeHero.jsx`, its title on the paper (`bare`) |
+| Create, signed out, the hero's line | Crimson Text 32 px 600 / 32 px | Lora 32 px 700 / 28 px | the same |
+
+`src/components/primitives/PageHeader.jsx` gains an optional `sheet` (off by default): with it the title sets only its
+margin and the sheet's rule sets the rest. Every other caller (the Admin, the Compendium's panel, the DM screen, the
+map's dialog, Create's other branch) passes nothing and is drawn as before: the change is made at the two call sites,
+not in the shared export. Off the paper HomeHero's titles are as they were. The landing, a settlement's page and
+everything else named in the order untouched. No word moved.
+Ran by name: `guideGrammar`, `publicChromeFloor.census`, `aboutSplit`, `createFirstFloor`, `phoneChromeFloor.census`,
+`tierFacts.contract`, `wordsBuildC.pins`, and twelve that render the Library or `PageHeader`: 429 of 432; the 3 red
+are red on the base (`phoneChromeFloor.census`, TO FIX AFTERWARDS 8).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -175,6 +197,8 @@ a browser: the e2e build's local data holds no Gallery listing.
 12. (33) THE MEASURE: a settlement page's room itself (82 px under the strip's foot at 1440, its own expression handed
     as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
     top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
+14. (34) the titles take the sheet's rule whole, so with the face come its ink (`--oc-ink-deepest`), its leading
+    (1.2) and its weight (700, where Create's was 600); the signed-out hero's slight negative tracking goes with it.
 13. (32) the thumbs-up's stroke is 2.25 (a touch heavier than lucide's 2, to hold at 14 to 16 px beside a bold figure).
 
 ## SIGNED BY THE SEAT (N-96)
@@ -218,6 +242,8 @@ a browser: the e2e build's local data holds no Gallery listing.
    paper's phone slices). Not this seat's.
 7. Red on the base and on this lane alike, met in (32)'s run: `tests/design/galleryListGuards.test.jsx` (15, the
    visitor page's frames), `tests/design/galleryFoldMark.test.jsx` (1). Not this seat's.
+8. Red on the base and on this lane alike, met in (34)'s run: `tests/components/phoneChromeFloor.census.test.js` (3).
+   Not this seat's.
 
 ## RESUME PLAN (for a successor on another account)
 

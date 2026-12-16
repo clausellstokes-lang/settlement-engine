@@ -146,6 +146,11 @@ function GaugeStation({ value, label, active, onClick, onHover, lower = false })
   );
 }
 
+// THE TITLE IN THE SHEETS' ONE FACE (CURES LOOK B 1, unit (34)): on Create's paper (`bare`) the hero's title sets no face,
+// size, weight, ink or leading of its own, so the sheet's own heading rule (`.sg h1`, Lora 32 px bold, 28 px at a phone,
+// as Pricing's and the Gallery's) sets it. Off the paper the title is as it was.
+const SHEET_TITLE = Object.freeze({ margin: 0 });
+
 // `beside` (CURES LOOK B 1, unit (26), the owner's order of 2026-12-16 on Create's first screen signed in: "Move forge a
 // town and designer mode to the same level remove the set the design yourself and remove the line in between them"): a
 // control drawn on the forge's own row, after it, centred with it; when it is given the hero draws no rule at its foot
@@ -337,7 +342,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // 2026-12-08): the contrast with other generators and the italic deck were cut;
         // the line says what the town is.
         <>
-          <h1 style={{
+          <h1 style={bare ? SHEET_TITLE : {
             margin: 0, fontFamily: serif_, fontWeight: 600,
             fontSize: FS['32'], color: INK, lineHeight: 1.15,
             letterSpacing: '-0.005em',
@@ -351,7 +356,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // eyebrow here would make two stacked cards read as co-equal focal
         // points. Dropping it lets the hero H1 be the unambiguous squint winner.
         <>
-          <h1 style={{
+          <h1 style={bare ? SHEET_TITLE : {
             margin: 0, fontFamily: serif_, fontWeight: 600,
             fontSize: FS['28'], color: INK, lineHeight: 1.2,
           }}>
