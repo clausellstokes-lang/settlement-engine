@@ -45,11 +45,21 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - Every assertion is kept; no case is removed or loosened. `logMask`, `servedReadCost`, `servedVeilHelperGrants` and the
   harness's own files are green.
 
-## THE STOP OF THE THIRD PUSH
+## THE SIX CALLERS, RE-AIMED (fourth push, by the chair's leave of 11:26 UTC; old beside new)
 
-Six files that call the harness read the link road again after `roads()` returns (`servedVeilWhole`, `servedVeilAddresses`,
-`servedStaleAddresses`, `servedHeldCopies`, `servedUnmarkedShare`, `capturedHiddenPowerIds`): 48 cases red, each a link read of
-a row the harness has left in the Gallery. The cure proposed: wrap each such read in the harness's `onLink`; asked of the chair.
+Third push accepted by the chair (11:26 UTC). Six files that call the harness read the link road after `roads()` returns
+(`servedVeilWhole`, `servedVeilAddresses`, `servedStaleAddresses`, `servedHeldCopies`, `servedUnmarkedShare`,
+`capturedHiddenPowerIds`); 48 cases were red, each a link read of a row the harness had left in the Gallery.
+
+- The direct link read (five files): OLD `served.anon(() => q('select public.get_unlisted_dossier($1)', [`${slug}-link`]))`.
+  NEW the same read inside `served.onLink(`${slug}-link`, ...)`.
+- The production door's answer for `get_unlisted_dossier` (all six, in each file's stubbed client): OLD the same read by
+  `args.p_slug`. NEW the same read inside `served.onLink(args.p_slug, ...)`; every `fetchPartyLinkDossier` goes through it.
+- Every assertion as it was; no case removed, skipped, loosened or given more time; none of the six counts calls.
+- The six by name: 99 of 99 green. `shareOneWay`, the fifteen and the grants register by name: 603 of 604, the one red the
+  gap of 220 and 221.
+- The security folder once, one worker: 3 red of 2962 (`houseDescReadCensus` and `playerFilesAtRest`, the join's own two, which
+  read `src` alone; `migrationSequenceAll`, the gap of 220 and 221). Nothing else red.
 
 ## RED ELSEWHERE BECAUSE OF 222 (the first STOP, kept for the record)
 
@@ -86,7 +96,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Fetch `lane/share-model-2026-12-16` and the record; read COMMON, the seating message in `seats/`, this file and the chair's entries newer than 2026-12-16 09:56 UTC naming SHARE MODEL.
-2. Hold until the chair's word on the callers. With leave, wrap each caller's link read in `served.onLink`, run the fifteen files by name and `shareOneWay`, then the security folder (only the join's own two red, and the gap of 220 and 221), push.
-3. Then the TABLE of the share panel's words (the chair's 09:56 message, point 4), pushed beside this file; stop for the chair's word.
+2. S1 is complete at the fourth push; hold for the chair's word on it.
+3. Then the TABLE of the share panel's words (S1's words first) (the chair's 09:56 message, point 4), pushed beside this file; stop for the chair's word.
 4. Then S2 upon the merge and the Community commit the chair names: the panel (three choices, the ruled words, the look of point 3), the Actions line "Edit share", the card's four lines, the Summary read, "private link" everywhere.
 5. Scratch, never pushed: the drawing's build is reproduced by editing `ShareToGallery.jsx`, `NextActionRail.jsx`, `editModeVerbs.jsx` and `SettlementDetail.jsx` in a scratch worktree and driving `vite --mode e2e` with the mock sign-in (`settlement_mock_auth`).
