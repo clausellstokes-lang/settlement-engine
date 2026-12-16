@@ -244,14 +244,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     onView?.(s);
   };
 
-  // Crisis/war drives a red semantic rail; canon a gold rail; selection wins with
-  // gold; otherwise a transparent 3px keeps every row's text on one column edge.
-  // Two-channel encoding: the rail is a second cue alongside the pips/checkbox, so
-  // phase / crisis is readable from the row edge. Reads the SAME model the pips
-  // render (signals.war + health.severity). severity >= 2 == Vulnerable/Critical.
-  const inCrisis = !!signals?.war || (health?.severity ?? 0) >= 2;
-  const railColor = inCrisis ? swatch.danger : (isCanon ? GOLD : null);
-  const leadRail = selected ? `3px solid ${GOLD}` : railColor ? `3px solid ${railColor}` : `3px solid transparent`;
+  // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L3): a register on the paper has no coloured edge (the red rail of a crisis
+  // and the gold of the canon went); the crisis and the canon stay readable from the Health and Status words, and a
+  // chosen row keeps its gold mark beside its checked tally. A transparent 3px keeps every row's text on one edge.
+  const leadRail = selected ? `3px solid ${GOLD}` : `3px solid transparent`;
   // Row ground: inactive keeps its muted grey-tan; active rows sit on the page
   // parchment (no card fill — the ledger idiom is rows on the ground, parted by
   // rules, not boxes). Selection reads off the gold rail + the checked box, so no
@@ -328,7 +324,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <div style={{ display:'flex', alignItems:'baseline', gap:SP.sm, minWidth:0, flexWrap: mobile ? 'wrap' : 'nowrap' }}>
             <span aria-hidden="true" style={{ flexShrink:0, lineHeight:0, alignSelf:'center' }} dangerouslySetInnerHTML={{ __html: medallion }} />
             {/* The name is a real heading so screen-reader users navigate row-by-row. */}
-            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', minWidth:0 }}>{s.name}</h3>
+            {/* THE NAME OPENS IT (LIBRARY SHEET 1, L4): the settlement's name is the link, in place of the separate
+                "Open"; its spoken name is the old control's ("Open" and the name), so a reader by ear meets the same act. */}
+            <h3 style={{ margin:0, fontSize:FS.lg, fontWeight:700, color:INK, fontFamily:serif_, overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', minWidth:0 }}>
+              {active
+                ? <Button variant="ghost" size="sm" onClick={() => onView(s)} aria-label={`Open ${s.name}`}
+                    style={{ display:'inline', padding:0, minHeight:0, maxWidth:'100%', overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
+                : s.name}
+            </h3>
             {/* "name · world" — the owning campaign after the interpunct. */}
             {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}><span aria-hidden="true">· </span>{campaignName}</span>}
           </div>
@@ -531,9 +534,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   (X-53, LaunchGatedExport). */}
               <LaunchGatedExport>
                 <Button
-                  variant="info"
+                  variant="ghost"
                   size="sm"
                   onClick={handleExportFrozen}
+                  style={{ color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textUnderlineOffset:'0.2em' }}
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
@@ -545,12 +549,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             </>
           ) : (
             <>
-              {/* The whole row is the primary open target; this is the explicit,
-                  subordinate echo of that action — outline, not solid. */}
-              {/* "Open" is the kit's word, the first of the row's words the heavier (LOOK SITE 3; the chair's T-43
-                  point 6 (a)): no tinted box, the page's ink underlined in the hairline, a size above "More". */}
-              <Button variant="ghost" size="sm" disabled={!active} onClick={() => active && onView(s)} aria-label={`Open ${s.name}`}
-                style={{ color:INK, fontSize:FS.lg, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>Open</Button>
+              {/* The separate "Open" went with LIBRARY SHEET 1 (L4): the settlement's name above is the link that opens it. */}
 
               {/* Edit mode's door. It sets the editor's transient mode and opens the
                   same dossier the row already opens, so no new prop crosses the three

@@ -256,7 +256,8 @@ describe('the take-down on the Account page', () => {
     const src = readFileSync(join(ROOT, 'src/components/account/AccountShareTakeDown.jsx'), 'utf8');
     const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]).sort();
     expect(imports).toEqual([
-      '../../copy/accountShares.js', '../../design/proseScale.js', '../../hooks/useIsMobile.js',
+      // ACCOUNT SHEET 1 took out the two size helpers' imports: its small print is 14 px on every width.
+      '../../copy/accountShares.js',
       '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react',
     ]);
     // The gallery's module is taken lazily, exactly once, at the person's first confirmed removal (T-4 (a)).

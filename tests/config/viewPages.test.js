@@ -134,8 +134,9 @@ describe('a view with `pages` washes the pages it names and no other', () => {
   }
   it('a page of a `pages` entry is never taken from another view', () => {
     expect(resolveViewBackground(at('/terms'), GROUNDS).washName).toBe('terms');
-    // `/account`: a view no lane lists (Pricing stands on the wash since SITE-PAGE PRICING, the recipe's step 7).
-    expect(resolveViewBackground(at('/account'), GROUNDS).ground).toBe('today');
+    // `/admin`: a view no lane lists (Pricing stands on the wash since SITE-PAGE PRICING, the recipe's step 7; the
+    // Account since ACCOUNT SHEET 1, which re-aimed this line from `/account`).
+    expect(resolveViewBackground(at('/admin'), GROUNDS).ground).toBe('today');
   });
 });
 

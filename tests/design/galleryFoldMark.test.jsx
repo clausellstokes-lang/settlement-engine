@@ -32,8 +32,9 @@ const mark = (r) => (r.match(/content: '([^']*)'/) || [])[1];
 const KIT_SHUT = mark(rule(KIT, '.lk-secfold__summary::after'));
 const KIT_OPEN = mark(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after'));
 
-const SUMMARY = '.sg .sg-filters summary';
-const SHUT = '.sg .sg-filters summary::after';
+// RE-AIMED (SITE-PAGE GALLERY 12, unit C): the page's rules one step more particular than the kit's summary rule.
+const SUMMARY = '.sg .sg-filters details > summary';
+const SHUT = '.sg .sg-filters details > summary::after';
 const OPEN = '.sg .sg-filters details[open] > summary::after';
 
 describe('(1) the page\'s sheet draws the kit\'s pair on the list\'s folds', () => {
@@ -46,7 +47,7 @@ describe('(1) the page\'s sheet draws the kit\'s pair on the list\'s folds', () 
     expect(r).toMatch(/list-style: none/);
     expect(r).toMatch(/display: flex/);
     expect(r).toMatch(/justify-content: space-between/);
-    expect(rule(PAGE, '.sg .sg-filters summary::-webkit-details-marker')).toMatch(/display: none/);
+    expect(rule(PAGE, '.sg .sg-filters details > summary::-webkit-details-marker')).toMatch(/display: none/);
   });
   // RE-AIMED (the chair's correction of 18:41 UTC, rule 18, the owner's words): ONE PAIR FOR THE WHOLE SITE, a part
   // that is OPEN shows the DOWN triangle and a part that is FOLDED the UP one; the kit's sheet is brought to it by its own lane.

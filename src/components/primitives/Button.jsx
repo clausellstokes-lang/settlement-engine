@@ -141,6 +141,13 @@ const WASH = { ink: 'var(--oc-btn-blotwash)', words: 'var(--oc-btn-blotwashink)'
 // today's look exactly: the shared part does not draw it as a blot.
 const ownLook = (className, style) => className !== ''
   || (!!style && Object.keys(style).some((k) => /^(background|border)/.test(k)));
+// A caller's style that draws a ground or an edge at both sides (LINK REACH 1): the control is a box, not words. A rule
+// above or below alone (a chosen view's underline) is not a box.
+const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
+const boxedBy = (style) => !!style && (Object.keys(style).some((k) => /^background/.test(k))
+  || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
+// Words: a child that is text holding a letter (a mark such as "?" or a figure alone is not words).
+const saysWords = (children) => Children.toArray(children).some((c) => (typeof c === 'string' || typeof c === 'number') && /[A-Za-z]/.test(String(c)));
 // THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
 // when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
 // plain box stays: the fallback, not an error.
@@ -213,6 +220,10 @@ export default function Button({
   const iconsOn = useIconsOn();
   const Icon = busy ? <Loader2 className="sf-spin" size={s.icon} /> : (iconsOn ? icon : null);
   const ink = blot && !launch ? (inert ? WASH : (pick ? CHOSEN : BLOTS[kind])) : null;
+  // DRAWN AS WORDS ALONE (LINK REACH 1; the owner's words of 2026-12-15, every link signs under the pointer): a ghost, or
+  // an unchosen option, whose caller's style brings no ground and no visible edge, is marked so that the link's sign
+  // (styles/a11y.css) reaches it. Not on the map (icons on there), where nothing of the sign is drawn.
+  const words = !blot && !launch && !iconsOn && (kind === 'ghost' || (pick && !chosen)) && !boxedBy(style) && saysWords(children);
 
   return (
     <button
@@ -227,6 +238,7 @@ export default function Button({
       // for EVERY variant; a caller's inline `background` override still wins.
       className={`oc-m-press sf-btn${blot ? ' sf-blot' : ''}${blot && fullWidth ? ' sf-blot--full' : ''} ${className}`.trim()}
       data-skin={launch ? 'launch' : undefined}
+      data-sf-words={words ? '' : undefined}
       style={{
         display: 'inline-flex',
         alignItems: 'center',

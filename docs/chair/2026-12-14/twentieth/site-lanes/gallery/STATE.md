@@ -768,6 +768,32 @@ beside the label); (B4) the file added whole on this lane rather than the join's
 TO FIX AFTERWARDS: none found.
 
 
+### THE CHAIR'S MESSAGE OF 00:27 UTC ON 2026-12-16: THE COLUMNS RULED, AND UNIT C
+
+THE COLUMNS, RULED: two across beside the filters, as built at c9190021ad38 (the owner may strike it; until then it
+stands, unchanged). UNIT B (c9190021ad38) was pushed and named.
+UNIT C (00:28 to 00:40 UTC; look only, under the fast track), two faults the owner saw on the first merged copy:
+(a) THE FILTERS' FOLD MARKS stood against their words. CAUSE: the page's head rule and the kit's
+    `.sg .sg-filters summary { display: list-item }` weigh the same, and on the merged build the kit's sheet loaded last,
+    so the head was a list item and the mark ran on after its word. BUILT: the page's three rules written as
+    `.sg .sg-filters details > summary` (and its marker and `::after`), one step weightier than the kit's, so the head is
+    a row with the mark at its right end whatever the load order; the pair as ruled (folded '▴', open '▾').
+(b) AT 390, "Forge your own" at the head was the line's width (the grammar's phone `.sg-actions` stretches its items).
+    BUILT: on the phone the head's actions align to the start (`.sg .gx-headrow .sg-actions`), so the control takes its
+    words' width with its own padding. No button's own form touched.
+PROOF: `e2e/gallery-fold-head.spec.js` (new; configured server, stub listings): (a) at 1,440 and 390 with the kit's
+summary rule injected LAST (the merged copy's order): every visible fold head a flex row, space-between, its mark drawn,
+more than 12 px between the word and the mark, the pair by state; (b) at 390 the control under three quarters of its
+line. RED ON THE PARENT 3 of 3 ("the head is a row"; "the control is drawn the line's width"); green 3 of 3 after;
+`gallery-listing-form` 5 of 5 after.
+PIN RE-AIMED (N-96 (a)): `tests/design/galleryFoldMark.test.jsx`, its three selectors `.sg .sg-filters summary...` ->
+`.sg .sg-filters details > summary...` (the same rules, weightier). By name after (`galleryFoldMark`,
+`galleryListingForm`, `siteGrammarSheet`, `galleryListGuards`, `galleryPage`): 82 passed, 2 skipped.
+CHOICES MADE, FOR STRIKING: (C1) the cure by weight (`details > summary`), not by moving the sheets' load order;
+(C2) at 390 the head's action at the line's start (left), its words' width; (C3) the browser case injects the kit's
+rule last to stand for the merged copy, rather than building the merged tree.
+TO FIX AFTERWARDS: none found. NO WORD, HANDLER OR FIELD MOVED.
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -855,3 +881,7 @@ TO FIX AFTERWARDS: none found.
    949913f3d0dd; UNIT B (the plans' table in two columns, `src/styles/pricingPage.css` added with section G) PUSHED with
    this STATE. NOTHING MORE ORDERED: a successor reads the chair's X entries newer than 22:52 UTC and builds only what
    names this lane. Still the owner's: two columns of listings beside the filters, or three with the filters above.
+14. THE CHAIR'S MESSAGE OF 00:27 UTC ON 2026-12-16: the columns RULED two across (unchanged); UNIT C (the folds' marks
+   at the head's right end on any load order; "Forge your own" its words' width at 390) BUILT AND PUSHED with this
+   STATE. NOTHING MORE ORDERED: a successor reads the chair's X entries newer than 00:40 UTC on 2026-12-16 and builds
+   only what names this lane, from this lane's tip, merging nothing in.

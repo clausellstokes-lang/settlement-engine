@@ -1,4 +1,4 @@
-import { MUTED, SECOND, BORDER, sans, FS } from '../theme.js';
+import { MUTED, SECOND, sans, FS } from '../theme.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { SampleCard } from './SampleCard.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -15,11 +15,8 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
   const mobile = useIsMobile();
   const isAnon = tier === 'anon';
   return (
-    <div style={{
-      padding: '20px 16px',
-      background: 'rgba(255,251,245,0.96)',
-      border: `1px solid ${BORDER}`,
-    }}>
+    // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): the empty and the signed-out shelf stand on the same paper, no frame.
+    <div style={{ padding: '20px 0' }}>
       {/* THE NOTE LEFT THE EMPTY LIBRARY (the chair's N-136 point 2 (f); COMMON point 15, the
           plain surface): the empty Library is its label, its one line and its samples, and
           prints no note in a keeper's voice (tests/components/emptyLibraryNoNote.test.jsx). */}

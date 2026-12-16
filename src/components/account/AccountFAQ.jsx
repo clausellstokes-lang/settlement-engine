@@ -41,7 +41,10 @@ const Q_KEYS = [
 
 // PLAIN REST 1 (the owner's point 15): the closing line that named the Account page printed on that page's own
 // Customer Support section, so it left; its linked form for the public FAQ had no caller.
-export default function AccountFAQ() {
+// `sheet` (ACCOUNT SHEET 1; the Account's Support alone): each question folds as the grammar's fold, drawn by
+// class (primitives/Disclosure.jsx `sheet`), its mark at the right end (styles/accountSheet.css) and its answer at 14 px.
+// Unset (the Guide), today's fold exactly.
+export default function AccountFAQ({ sheet = false } = {}) {
   return (
     <div style={{
       display: 'flex', flexDirection: 'column', gap: SP.sm,
@@ -54,9 +57,9 @@ export default function AccountFAQ() {
         // own per-item open state (independent toggles), a real native button
         // with aria-expanded/aria-controls, and the shared caret/header styling.
         return (
-          <Disclosure key={key} title={question} compact>
+          <Disclosure key={key} title={question} compact sheet={sheet}>
             <div style={{
-              fontSize: FS.sm, color: BODY,
+              fontSize: sheet ? FS['14'] : FS.sm, color: BODY,
               lineHeight: 1.55, fontFamily: sans,
             }}>
               {answer}

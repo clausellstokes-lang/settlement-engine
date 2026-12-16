@@ -23,7 +23,6 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import {
   INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email & password' };
 const LINKABLE = [
@@ -45,14 +44,14 @@ function formatSignedInAt(iso) {
 function fieldStyle() {
   return {
     padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`,
-    fontSize: FS.sm, fontFamily: sans, color: INK,
+    fontSize: FS['14'], fontFamily: sans, color: INK,
     boxSizing: 'border-box', width: '100%',
   };
 }
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS.sm, color: swatch.danger }}>
+    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, border: '1px solid #e8b0b0', fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -60,7 +59,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS.sm, color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.successBg, border: '1px solid #b0d8b0', fontSize: FS['14'], color: swatch.success }}>
       {children}
     </div>
   );
@@ -71,7 +70,6 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   // everywhere) and the linked-accounts rows have no wrap fallback, so a narrow
   // phone squeezes the copy against the button. `actionRow` stacks the action
   // below the text on mobile; desktop keeps the single centred row byte-identical.
-  const mobile = useIsMobile();
   const isMobile = useIsMobile();
   const actionRow = {
     display: 'flex',
@@ -225,7 +223,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
 
         {/* ── Password ──────────────────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Password
           </div>
           {pwDone && <div style={{ marginTop: SP.sm }}><OkBanner>Your password has been updated.</OkBanner></div>}
@@ -271,16 +269,16 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
 
         {/* ── Linked accounts ───────────────────────────────────────────── */}
         <div>
-          <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>
+          <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>
             Linked accounts
           </div>
-          <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
+          <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             You must keep at least one method connected.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
           {identities === null ? (
-            <div style={{ fontSize: FS.sm, color: BODY }}>Loading…</div>
+            <div style={{ fontSize: FS['14'], color: BODY }}>Loading…</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
               {LINKABLE.map(({ provider, label }) => {
@@ -288,10 +286,10 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 const busy = identityBusy === provider;
                 return (
                   <div key={provider} style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
-                    <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS.sm, color: INK, fontWeight: 600 }}>{label}</span>
+                    <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{label}</span>
                     {linked ? (
                       <>
-                        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: swatch.success, fontWeight: 700 }}>
+                        <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>
                           Connected
                         </span>
                         <Button
@@ -311,7 +309,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 );
               })}
               {connectedProviders.has('email') && (
-                <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, marginTop: SP.xs }}>
+                <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
                   {PROVIDER_LABELS.email} is connected.
                 </div>
               )}
@@ -325,14 +323,14 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         <div>
           <div style={actionRow}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: FS.sm, fontWeight: 700, color: INK }}>Active session</div>
-              <div style={{ fontSize: FS.sm, color: INK, marginTop: 2, lineHeight: 1.45 }}>
+              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Active session</div>
+              <div style={{ fontSize: FS['14'], color: INK, marginTop: 2, lineHeight: 1.45 }}>
                 {activeSession?.deviceLabel || deviceFallback || 'This device'}
                 {formatSignedInAt(activeSession?.signedInAt)
                   ? <span style={{ color: BODY }}> · signed in {formatSignedInAt(activeSession?.signedInAt)}</span>
                   : null}
               </div>
-              <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
+              <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
                 Your account allows one active session at a time. Signing in on another device
                 signs this one out.
               </div>
@@ -343,7 +341,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
           </div>
         </div>
 
-        <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+        <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
           Signed in as <span style={{ color: SECOND, fontWeight: 700 }}>{auth.user?.email}</span>.
         </div>
       </div>

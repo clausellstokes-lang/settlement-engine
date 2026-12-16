@@ -175,7 +175,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'dossier', 'pricing', 'compendium', 'gallery', 'library', 'account']);
 
 /** The widths of a sheet: the grammar's reading 666 px box and working 1040 px box, and `dossier`, a settlement's page,
  *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */
@@ -214,8 +214,14 @@ export const VIEW_GROUNDS = Object.freeze({
   }) }),
   // A SETTLEMENT'S PAGE (DOSSIER GROUND 1, the twentieth chair's T-30): every page that shows a dossier, the made
   // settlement above, a saved one, and the public frame (a shared page and the players' link).
-  settlements: Object.freeze({ pages: Object.freeze({ settlement: DOSSIER }) }),
+  // The Library's shelf (LIBRARY SHEET 1; the twenty-first chair's X-5 point 2 (i)): one sheet at the working width.
+  settlements: Object.freeze({ pages: Object.freeze({
+    list: Object.freeze({ wash: 'library', width: 'working' }),
+    settlement: DOSSIER,
+  }) }),
   pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
+  // The Account on the paper sheet (ACCOUNT SHEET 1): its own outline at the working width, on its own painting.
+  account: Object.freeze({ wash: 'account', width: 'working' }),
   // The Compendium by its pages (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the front page, a
   // section and an entry; the custom content page (`custom`) is not named and keeps today's ground.
   compendium: Object.freeze({ pages: Object.freeze({

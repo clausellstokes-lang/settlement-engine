@@ -1,4 +1,4 @@
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch, BODY } from '../theme.js';
+import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -25,9 +25,9 @@ export function SampleCard({ sample, onFork, forking }) {
       // dropped so the card is not a triple-edged box stacked inside the dashboard's tint.
       // No coloured stripe at its left (the look's law; LOOK SITE 1, unit 2): the hairline
       // all round is its one edge.
-      background: CARD,
-      border: `1px solid ${BORDER}`,
-      padding: '14px 16px',
+      // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): a sample is a line of the register on the paper, a hairline above it.
+      borderTop: `1px solid ${BORDER}`,
+      padding: '14px 0',
       display: 'flex', flexDirection: 'column', gap: 8,
       fontFamily: sans,
     }}>
@@ -67,19 +67,12 @@ export function SampleCard({ sample, onFork, forking }) {
       }}>
         {sample.teaser}
       </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-        {sample.tags.map(tag => (
-          <span key={tag} style={{
-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
-            background: swatch['#FAF6EE'],
-            border: `1px solid ${BORDER}`,
-            padding: '1px 6px',
-            textTransform: 'uppercase', letterSpacing: '0.05em',
-          }}>
-            {tag}
-          </span>
-        ))}
-      </div>
+      {/* THE TAGS AS ONE LINE (LIBRARY SHEET 1, unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): plain words
+          parted by a dot, as the Gallery's listings draw their line of tags; no box, no capitals set by style. The
+          words and their size are as before. */}
+      <p data-testid="sample-tags" style={{ margin: 0, fontSize: chromeFontSize(FS.xs, mobile), color: SECOND }}>
+        {sample.tags.join(' · ')}
+      </p>
       <Button
         variant="gold"
         size="sm"
