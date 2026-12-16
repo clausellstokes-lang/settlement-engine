@@ -12,8 +12,8 @@ the words are not fast track: each unit's words in a commit of their own whose s
 | unit | what | state |
 |---|---|---|
 | (n1) | the page not found: the address kept as typed, a page of its own; the notice over Create, its mount and its two keys go | BUILT `c2f575509667934c3a8392a8dd4923f68b5ad5b2` (code `b61e0cd37`, WORDS `79a9faa33925043d3e45389030dc00a5416c6ae9`) |
-| (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | BUILT (code `90bf8cc2e`, WORDS `5eb0dd38170335e127de621ad682d1ac8fa32191`; tip in the chair's message) |
-| (n3) | the bare address goes to /home for everyone | not begun |
+| (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | BUILT `81c15954245c655433fcbf78c1cd368104d6340d` (code `90bf8cc2e`, WORDS `5eb0dd38170335e127de621ad682d1ac8fa32191`) |
+| (n3) | the bare address goes to /home for everyone | BUILT (code `9d8324e72b7a1c8020ec9f1b15bfd668336f52ca`; no words) |
 | (n4) | the two screens when a page fails to draw | not begun |
 | (n5) | the update notice, a strip of paper; "Dismiss" becomes "Not now" | not begun |
 
@@ -77,6 +77,28 @@ the words are not fast track: each unit's words in a commit of their own whose s
 | `GalleryHubPage.jsx`, a literal | This collection does not exist. | (gone; the page's title and line) |
 | `GalleryHubPage.jsx`, a literal | Go to the Gallery | (gone; "Browse the Gallery") |
 
+## UNIT (n3)
+
+- `src/App.jsx`, the front-door effect: `replacePath('/home')` for every tier. The comment above it states the rule
+  with the owner's words of about 12:01 UTC on 2026-12-16. KEPT WORD FOR WORD: the `checkout=` deferral and its
+  comment. The effect keeps its deps (`authLoading`, `authTier`, `view`), so it re-runs as before once the checkout
+  handler has consumed the query.
+- Gone with the member redirect: the wait for a stored session to restore and its helper `hasStoredSession` (both
+  existed to choose between /home and /create). `src/App.jsx` at 585 effective lines of its 600.
+- Comments that named the member redirect: `src/lib/routes.js` (the `home` row) and `src/AppViews.jsx` (the landing's
+  mount) now say everyone; `src/components/HomeLanding.jsx`'s header still says "members are sent to /create" and is
+  left (CURES LOOK 4's page; TO FIX AFTERWARDS).
+- TESTS THAT PINNED THE MEMBER REDIRECT, following the ruling: `tests/components/appShellResilience.test.jsx`, "a
+  returning signed-in member at '/' lands on /create, not /home", re-aimed to /home (the one such test found by a
+  search of `tests/` and `e2e/`). Added beside it: a member whose session is still restoring goes to /home with no
+  wait; a CONTROL that a checkout's return at '/' is not redirected.
+- MEASURED: signed out, `/` lands on `/home` (dev server). Signed in was not measured in a browser (no real account is
+  signed in); the unit test above holds it.
+- Tests by name, green: appShellResilience, singleDossierSuccessVerifyGate, frozenExportRightsFloor,
+  landingFooterMigration, pinnedFooter, viewPageGround, washWrapper, noNextStepsCard, realmDoorPitch,
+  launchLock.libraryHeaderLanding, navFlowArrows, routeErrorTitleContract, realmPhoneNotice, routes. Red, not this
+  lane's: phoneChromeFloor.census (below).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (n1) The page is a view of the shell (`not-found`), not a route: it has no path, so no table the sitemap or the
@@ -92,6 +114,8 @@ the words are not fast track: each unit's words in a commit of their own whose s
 6. (n2) The page stands on the Gallery's own painting and working-width paper, and the header lights Gallery: the view
    is the Gallery's; the sheet inside is the reading sheet.
 7. (n2) The tab names "Page not found" (the page's own heading), as (n1)'s does.
+8. (n3) The wait for a stored session at the bare root goes with the member redirect: a member is sent to /home at
+   once instead of after the session restores (no flash of Create first).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -109,6 +133,11 @@ the words are not fast track: each unit's words in a commit of their own whose s
 
 3. (n2) The unknown collection's head stays indexable with a canonical to its own address (the Gallery view's head);
    (n1)'s noindex and no canonical are not given to it.
+
+4. `tests/components/phoneChromeFloor.census.test.js`: three cases red ("the walk is live", "each surface matches
+   its registry row", "no line the rendered walk would call PROSE": `src/components/settlements/SampleCard.jsx:67`).
+   RED ON THE BASE `903a632d4` as well, measured in a scratch worktree; not this lane's.
+5. (n3) `src/components/HomeLanding.jsx`'s header comment still says members are sent to /create.
 
 ## NAME MEETINGS FOR THE JOINER
 
