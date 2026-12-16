@@ -16,7 +16,7 @@ design (3 red: `arrowHeader` 1, `washWrapper` 2).
 
 | file | red | unit of the seating |
 |---|---|---|
-| `tests/ui/authUiShell.test.jsx` | 1 | (1) THE SIGN-IN SHELL'S WIDTH RED: STOPPED, below |
+| `tests/ui/authUiShell.test.jsx` | 1 | (1) THE SIGN-IN SHELL'S WIDTH RED: CURED, below |
 | `tests/ui/frameFloatingPanel.test.jsx` | 3 | (2) |
 | `tests/design/galleryListGuards.test.jsx` | 15 | (3) |
 | `tests/components/lookPanelsPageHead.test.jsx` | 4 | (4) the panels' page head |
@@ -42,7 +42,12 @@ not found (the security question's "Start over", "Check your inbox", the Guide's
 sheet's lines, the two tabs' sequence), not a width. Not read further: not of unit (1). NOT YET RUN: lint, the frame's
 browser cases, the first-paint budgets, the wash generator's check.
 
-## UNIT 1: THE SIGN-IN SHELL'S WIDTH RED. STOPPED (one line to the chair)
+## UNIT 1: THE SIGN-IN SHELL'S WIDTH RED. CURED BY THE CHAIR'S RULING OF 01:30 UTC (the guard lifted for one property)
+
+BUILT: in `src/components/auth/authUI.jsx` the reveal's style object gains `minWidth: 44` (one line; nothing else of
+the file). The case is cured as it stands, not re-aimed. `authUiShell` and `signinSheet`: 22 of 22 green.
+
+THE STOP, as sent:
 
 THE RED: `tests/ui/authUiShell.test.jsx` "the show/hide toggle stands at the 44px target, not 36px":
 `expect(toggle.style.minWidth).toBe('44px')` receives ''. WHAT CHANGED ITS WIDTH: no rule of the buttons' or the
@@ -62,8 +67,7 @@ None.
 1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in `seats/` (or
    `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file.
 2. The base reds above are this lane's base figures (N-96 (d)).
-3. Unit (1) waits on the chair's ruling (a width floor in `authUI.jsx`, or another cure it names). On the ruling,
-   build it, then units (2) to (7) in the seating's order, each pushed alone by
+3. Unit (1) is BUILT and pushed. Next: units (2) to (7) in the seating's order, each pushed alone by
    `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`.
 4. Browser cases: a scratch config outside the tree importing `playwright.config.js`, `testDir` the repository's
    `e2e`, workers 1, trace off, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, the first two web
