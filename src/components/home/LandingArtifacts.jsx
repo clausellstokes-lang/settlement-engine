@@ -41,9 +41,9 @@ import { tx } from '../../copy/index.js';
 // The shared StateBadge and Badge are rounded; the landing draws their words as square labels (StateLabel, below).
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, GOLD, GOLD_DEEP, GOLD_TXT,
-  PARCH, PARCH_100, BORDER, CARD,
-  SLATE, SLATE_BG, SLATE_DEEP, RED, RED_BG, GREEN, GREEN_BG, AMBER, AMBER_BG, AMBER_DEEP,
+  INK, SECOND, BODY, GOLD, GOLD_DEEP,
+  BORDER, CARD,
+  SLATE_DEEP, RED, GREEN, AMBER, AMBER_DEEP,
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { useStore } from '../../store/index.js';
@@ -104,18 +104,6 @@ export function realmMapPreview(ext = preferredImageExt('png')) {
   return `url('${REALM_MAP_BASE}.${ext}'), url('${REALM_MAP_PLATE}')`;
 }
 
-// Status-tint chip palette — all from tokens. `faith` reuses the app's
-// faith-event convention (semantic violet), the one §9-sanctioned violet
-// outside §03; it is NOT a second violet — it is the same violet token family.
-const CHIP = {
-  neutral:  { bg: PARCH_100, fg: BODY,        border: BORDER },
-  warning:  { bg: AMBER_BG,  fg: AMBER_DEEP,  border: AMBER },
-  success:  { bg: GREEN_BG,  fg: GREEN,       border: GREEN },
-  danger:   { bg: RED_BG,    fg: RED,         border: RED },
-  war:      { bg: RED_BG,    fg: RED,         border: RED },
-  faith:    { bg: SLATE_BG, fg: SLATE_DEEP, border: SLATE },
-  economic: { bg: PARCH_100, fg: GOLD_TXT,    border: BORDER },
-};
 const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 
 // THE SCENE'S ONE SHEET (CURES LOOK 4, (h1)(a)): these artifacts stand on their scene's sheet of paper (LandingBelowFold,
@@ -132,20 +120,14 @@ const monoTag = { fontFamily: MONO, fontSize: FS['14'], color: NOTE_INK };
 /** The sample's own size word, as the size ladder spells it ("village"): ruled lines 14 and 16 name it. */
 export const SAMPLE_SIZE_WORD = String(SIZE_LABEL[fixture.town.tier] || fixture.town.tier).toLowerCase();
 
-// A small status chip (band label). Square (LOOK SITE 1, unit 4).
-export function Chip({ tone, children, style }) {
-  const c = CHIP[tone] || CHIP.neutral;
-  return (
-    <span style={{
-      display: 'inline-flex', alignItems: 'center',
-      fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.04em',
-      textTransform: 'uppercase', color: c.fg, background: c.bg,
-      border: `1px solid ${c.border}`, padding: '1px 7px',
-      whiteSpace: 'nowrap', ...style,
-    }}>
-      {children}
-    </span>
-  );
+// A band label as WORDS (CURES LOOK 4, (h1)(d)): spaced capitals at 12 px, weight 700, in the secondary ink (#6B5340), with no
+// fill and no frame. The border incident alone keeps the rubric's oxblood (#8B2E2E), its words only (`rubric`).
+export const LABEL_WORDS = {
+  fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+  color: 'var(--oc-ink-secondary)', whiteSpace: 'nowrap',
+};
+export function Chip({ rubric = false, children, style }) {
+  return <span style={{ ...LABEL_WORDS, ...(rubric ? { color: 'var(--oc-rubric)' } : null), ...style }}>{children}</span>;
 }
 
 // ── The one interactive artifact control: Forge this exact town ─────────────
@@ -415,7 +397,7 @@ export function AdvanceTimeCard() {
             {chapter.entries.map((entry) => (
               <div key={entry.week + entry.headline} style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-                  <Chip tone="neutral">{entry.week}</Chip>
+                  <Chip>{entry.week}</Chip>
                   <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>{entry.headline}</span>
                 </div>
                 <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>
@@ -459,7 +441,7 @@ export function RealmMapCard() {
         backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: 'center',
       }}>
         <div style={{ position: 'absolute', top: 14, left: 14, padding: '12px 16px' }}>
-          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: NOTE_INK, marginBottom: 2 }}>
+          <div style={{ ...LABEL_WORDS, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
           </div>
           {/* Its dummy "Advance time" left it (CURES LOOK 4, (h1)(c)). */}
@@ -493,9 +475,11 @@ export function RealmMapCard() {
                 {pin.tag && (
                   <span style={{
                     position: 'absolute', bottom: 8, ...tagAnchor,
-                    fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
-                    color: PARCH, background: pin.tagTone === 'danger' ? RED : AMBER,
-                    padding: '1px 7px', whiteSpace: 'nowrap',
+                    // Words, no fill (CURES LOOK 4, (h1)(d)): the border incident's oxblood at 14 px, weight 800, so it reads on
+                    // the map's pale ground.
+                    fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    color: pin.tagTone === 'danger' ? 'var(--oc-rubric)' : AMBER_DEEP,
+                    whiteSpace: 'nowrap',
                   }}>{pin.tag}</span>
                 )}
               </div>
@@ -521,16 +505,16 @@ export function RealmMapCard() {
           {chronicle.map((entry, i) => (
             <div key={i} style={hairRow(i === chronicle.length - 1)}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 3 }}>
-                <Chip tone={entry.tone} style={{ borderColor: 'transparent' }}>{entry.kind}</Chip>
+                <Chip>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: NOTE_INK }}>{entry.week}</span>
               </div>
               <span style={{ fontFamily: serif_, fontSize: FS.lg, lineHeight: 1.5, color: BODY }}>{entry.text}</span>
             </div>
           ))}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: SP.md, paddingTop: SP.md }}>
           {relationships.map((rel, i) => (
-            <Chip key={i} tone={rel.tone} style={{ padding: '3px 10px' }}>
+            <Chip key={i} rubric={rel.tone === 'danger'} style={{ whiteSpace: 'normal' }}>
               {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). */}
               {rel.from} and {rel.to} · {rel.type}
             </Chip>

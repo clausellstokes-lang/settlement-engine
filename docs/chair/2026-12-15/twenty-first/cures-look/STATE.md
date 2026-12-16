@@ -946,6 +946,14 @@ exact village" and "Narrate" stay. Copy keys left unused, gone from `src/copy/la
 `realm.clockCta` ('Advance time'). `brief.save` stays: `src/components/organic/samples/look/LookOverview.jsx` still prints it.
 Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
 
+## UNIT (h1)(d), CHIPS BECOME WORDS
+
+BUILT. Every chip of the lower part is words in spaced capitals (12 px, weight 700, `--oc-ink-secondary` #6B5340; `LABEL_WORDS` in
+LandingArtifacts.jsx): the weeks, the chronicle's kinds (Faith, Stressor, Crime: one ink now, the tone colours gone), the
+trade-partner and border-incident lines (now two lines, one under the other), the Realm clock's label, the waypoint's Cartographer
+pill. The border incident alone keeps oxblood (`--oc-rubric` #8B2E2E), words with no fill: its relationship line and its pin label
+on the map. Pictures: `h1-realm-{1440,768}-d.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -963,6 +971,10 @@ Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
    name at 24 px.
 8. (b) The tabs' row rule and the chosen box are `--oc-ink-strong` (#2C2210), as a settlement's page draws its main row.
 
+9. (d) The map's pin label "Border incident" stays at 14 px, weight 800 (not 12/700), oxblood with no fill, so it reads on the map's
+   pale ground without a plate or a shadow; checked in the picture.
+10. (d) The two relationship lines stand one under the other, under the chronicle's last hairline (no rule of their own).
+
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
 1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
@@ -978,10 +990,18 @@ Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
 6. `tests/copy/landingProseGrounding.test.js`: the Realm line's word was read through `realm.clockCta`; re-aimed by (c) to the
    word itself ("Advance time and it answers."), the whole sentence pinned as before.
 
+7. `tests/design/deepCraftKillList.test.js` tintedCallouts 138 -> 131: Home's chip palette (`CHIP`, five lines, and the theme
+   import's line of tinted grounds) taken out by (d); the seventh fall (137 at seating) was already there, and the pin now holds the
+   count.
+
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
-1. `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138, red on the seating tip alike (no line of this
-   lane's diff names a tinted token).
+1. (CURED by (d)'s signed pin, SIGNED 7.) `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138 at
+   seating.
+2. `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
+   The order sets the chips' words at 12 px; this test (site-page landing step 6, 2026-12-08) holds every inline size on the landing
+   at 14 or more at a desk, older than the chair's floor of X-8 (12): a label, a unit, a line of meta at 12 or more. Left red, not
+   re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -998,7 +1018,7 @@ Pictures: `h1-{forge,realm}-{1440,768}-c.jpg`.
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (c) BUILT; NEXT (d), then (e) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (d) BUILT; NEXT (e), then (f) to (h) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
