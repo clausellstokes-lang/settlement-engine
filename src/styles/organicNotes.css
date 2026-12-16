@@ -20,3 +20,14 @@
 .lk-notes-foot { padding-top: 0.6rem; }
 .lk-page .lk-notes-hint { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); max-width: var(--lk-measure); }
 .lk-page .lk-notes-error { font-size: var(--lk-t4); color: var(--_rubric); margin-top: 0.4rem; max-width: var(--lk-measure); }
+
+/* THE NOTES GROW WITH THE PAPER (CURES LOOK 3; the owner's words of 2026-12-16): the field in its grow form (organic/Devices.jsx
+   FeintField `grow`) has no scroll inside it and no drag handle; its rules run on as its text grows, and the page with it. */
+.lk-feint--grow { resize: none; overflow: hidden; }
+/* The counter, the description editor's form ("used/limit"): one small line at the field's right foot, in the page's quiet ink
+   (slate within the AI's block). */
+.lk-page .lk-notes-count {
+  margin-top: 0.2rem; max-width: var(--lk-measure); text-align: right; font-family: var(--_sans); font-size: var(--lk-t5);
+  color: var(--_ink-secondary); font-variant-numeric: tabular-nums;
+}
+.lk-slate .lk-notes-count { color: var(--lk-slate); }

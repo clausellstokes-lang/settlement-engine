@@ -36,10 +36,6 @@ async function waitForDossier(page) {
   await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
 }
 
-function sizeButton(hero, label) {
-  return hero.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
-}
-
 function dossierMeta(page) {
   return page
     .locator('main')
@@ -64,8 +60,13 @@ async function seedAnonCapAndRerender(page) {
       localStorage.setItem('sf.anon.gens', JSON.stringify({ date, full: 99, reroll: 99 }));
     } catch { /* private mode */ }
   });
-  const hero = page.getByLabel('Make a settlement');
-  await sizeButton(hero, 'Town').click();
+  // A signed-out first screen has no size to press since CURES LOOK 3, unit (27): the hero is mounted again by the app's own
+  // navigation, away and back (a reload would run the suite's storage reset again), and reads the cap afresh.
+  await page.evaluate(() => {
+    history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate'));
+    history.pushState({}, '', '/create'); dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
 }
 
 async function openAuthModal(page) {
@@ -192,7 +193,6 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
   test('after generation: anonymous Save attempt routes through auth (no silent save)', async ({ page }) => {
     // Generate a settlement first.
     const hero = page.getByLabel('Make a settlement');
-    await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
 
     await waitForDossier(page);
