@@ -73,7 +73,7 @@ export const landing = {
     // hand-off to the next stop, in the estate's caps-link idiom.
     // THE LIMIT, SAID BEFORE IT IS MET (ruled line 11): store/authSlice.js TIER_GATE.anon is a Town alone
     // (minTier and maxTier 'town') with no pre-forge options; a free account has every size and every option.
-    ceiling: 'Without an account, a town. With a free account, every size and every dial.',
+    ceiling: 'Without an account, {n} {towns} a day. With a free account, every size and every dial.',
     draftTitle: 'Instant draft',
     draftHint:  'pick a size and go',
     // Population bands mirror the engine canon (src/data/constants.js

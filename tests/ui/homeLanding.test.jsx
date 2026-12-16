@@ -38,6 +38,7 @@ import { NAV } from '../../src/lib/routes.js';
 import { landing, tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx';
+import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { BOTTOM_NAV_H, FOOTER_INSET } from '../../src/components/theme.js';
 
@@ -194,7 +195,7 @@ describe('HomeLanding — scrollable landing', () => {
   test('the anon ceiling string appears exactly once on the landing (§363.1)', async () => {
     renderLanding();
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 }); // page settled
-    expect(screen.queryAllByText(landing.forge.ceiling)).toHaveLength(1);
+    expect(screen.queryAllByText(forgeCeiling())).toHaveLength(1);
   });
 
   // RE-AIMED by CURES LOOK 4 (h1)(c): the samples' dummy buttons ("Save to Library" with "Free account", "Advance time") are gone,
@@ -920,7 +921,7 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       // anchored: the hero's first button is drawn on the same render, in the member's words (part two, row M1).
       expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.ctaMember })).toBeTruthy();
       // The visitor's limit is not drawn for a member (part two, row M3), nor the closer's "first".
-      expect(container.textContent).not.toContain(landing.forge.ceiling);
+      expect(container.textContent).not.toContain(forgeCeiling());
       expect(container.textContent).not.toContain(landing.hero.cta);
       expect(within(container.querySelector('.sf-landing-hero')).queryByText(/pricing/i)).toBeNull();
     });
@@ -928,7 +929,7 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       const { container } = renderLanding({ signedIn: false, isMobile });
       expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
       if (isMobile) return;
-      expect(await screen.findByText(landing.forge.ceiling, {}, { timeout: 10_000 })).toBeTruthy();
+      expect(await screen.findByText(forgeCeiling(), {}, { timeout: 10_000 })).toBeTruthy();
       expect(landing.forge.micro).toBeUndefined();
       expect(container.textContent.match(/No account needed/g)).toHaveLength(1);
     });

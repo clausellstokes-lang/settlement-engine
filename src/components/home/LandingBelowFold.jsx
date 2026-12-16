@@ -32,6 +32,8 @@ import {
   FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+import { t } from '../../copy/index.js';
+import { DEFAULT_DAILY_FULL_CAP } from '../../lib/anonGenCounter.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
 // the Realm and custom content, so it wears the two words while either door is closed, and its
 // "See Cartographer" control and its caption are withheld while the Realm's door is closed.
@@ -171,6 +173,18 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
       </div>
     </div>
   );
+}
+
+/**
+ * The forge stop's limit (CURES LOOK 4, (h1)(h), the chair's words of 12:18 UTC on 2026-12-16): the day's allowance by the
+ * same source as the hero's free line (`hero.ctaSubline`), its number the counter's own cap of full forges (never typed) and
+ * its noun the registry's two town forms.
+ */
+export function forgeCeiling() {
+  return tl('forge.ceiling', {
+    n: DEFAULT_DAILY_FULL_CAP,
+    towns: t(DEFAULT_DAILY_FULL_CAP === 1 ? 'hero.v2.townOne' : 'hero.v2.townMany'),
+  });
 }
 
 // Section wrappers ------------------------------------------------------------
@@ -606,7 +620,7 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
                 visitor's, said before it is met; a member never meets it, so it is not drawn for one (part two, M3). */}
             {signedIn ? null : (
               <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
-                {tl('forge.ceiling')}
+                {forgeCeiling()}
               </p>
             )}
           </div>

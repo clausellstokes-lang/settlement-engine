@@ -975,6 +975,16 @@ BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple
 (`--oc-field-entry` #D9B566) between them, Cartographer's at its left, Surveyor's at its top, keyed on the plan's own properties
 (`accent`, `aiWall`), not its name. "Forge your first settlement" stays the one gold. Pictures: `h1-closer-{1440,768}-g.jpg`.
 
+## UNIT (h1)(h), THE ONE WORD (READ WHOLE BY THE CHAIR BEFORE IT JOINS)
+
+BUILT, its own commit. `forge.ceiling` (src/copy/landing.js), the line under the forge stop's text, shown to a visitor without an
+account:
+- OLD (key and print): "Without an account, a town. With a free account, every size and every dial."
+- NEW KEY: "Without an account, {n} {towns} a day. With a free account, every size and every dial."
+- NEW PRINT: "Without an account, 1 town a day. With a free account, every size and every dial."
+The number is `DEFAULT_DAILY_FULL_CAP` (lib/anonGenCounter.js) and the noun `hero.v2.townOne`/`townMany` (src/copy/en.js), read as
+HomeHero.jsx reads them for `hero.ctaSubline` (`forgeCeiling()`, LandingBelowFold.jsx). Picture: `h1-forge-{1440,768}-h.jpg`.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1007,6 +1017,10 @@ BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple
 15. (g) The hairlines are the lighter gold at full strength, one px; the 16 px gap between the plans stays, so the two lines do not
     meet (as drawn); the "Set out" label keeps its frame (the order names none; the drawing's is a sketch).
 
+16. (h) THE NUMBER PRINTS AS A DIGIT, "1 town a day", as the hero's own line prints its {n} ("No account needed: 1 town a day,
+    kept in this browser."); the order's sentence reads "one town a day". Spelling it would need a number-word table the copy does
+    not have; the chair's to rule ("1" as the hero, or "one" by a small table beside the key).
+
 ## SIGNED BY THE SEAT (N-96) (CURES LOOK 4)
 
 1. `tests/design/deepCraftKillList.test.js` rgbaLiterals 123 -> 122: the narrated card's violet frame, `rgba(123,79,207,0.35)`, taken
@@ -1031,6 +1045,10 @@ BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple
 9. `tests/ui/homeLanding.test.jsx`, the closer's tier cards: re-aimed by (g) from a plate and frame on each plan to no plate, no
    frame, and the two hairlines (Cartographer's left, Surveyor's top); names, badge and body inks held as before.
 
+10. `tests/copy/landingClaimsParity.test.js` (the anon size ceiling) and `tests/ui/homeLanding.test.jsx` (three reads of the
+    line): re-aimed by (h) from the raw key to the printed line (`forgeCeiling()`); the parity pin now binds both the counter's cap
+    and the enforced size label in the printed sentence.
+
 ## TO FIX AFTERWARDS (CURES LOOK 4)
 
 1. (CURED by (d)'s signed pin, SIGNED 7.) `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138 at
@@ -1041,6 +1059,8 @@ BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple
    re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.
 3. `tests/components/createFirstScreen.guards.test.jsx` (14) and `tests/components/phoneChromeFloor.census.test.js` (3): red on the
    seating tip `e85f8b2` alike, the same 17 names (run on a base worktree), unchanged by (f).
+4. `tests/lint/proseNumerics.test.js` (2): red on the seating tip alike (line numbers drifted in many files); (a) to (h) move one of
+   its rows, `src/components/home/LandingArtifacts.jsx` `{town.pressure}` (its line), with the rest.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -1057,7 +1077,7 @@ BUILT. The plans stand on the dark with no plate and no frame (Surveyor's purple
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (g) BUILT; NEXT (h) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; NEXT whatever the chair rules (the floor test's red, (h)'s digit or word), else close (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
