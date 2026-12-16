@@ -264,7 +264,7 @@ export default function AboutManifesto() {
       {/* ── BAND 6 · THE CLOSE ─────────────────────────────────────────────── */}
       <Band id={anchorFor('close')} title="Check every cause">
         <p>
-          One person built SettlementForge, and built it to be checked. The{' '}
+          SettlementForge is built to be checked. The{' '}
           <A href="/compendium">Compendium</A> lists what a settlement is forged from. If a fact
           in a settlement has no cause you can follow, send what you were looking at through Feedback
           &amp; support, or <A href={supportMailto('A fact with no cause')}>email support</A>. The terms

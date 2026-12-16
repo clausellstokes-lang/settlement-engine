@@ -168,6 +168,62 @@ TO FIX AFTERWARDS (the seventh merge's additions): (12) `tests/copy/wordsBuildC.
 (`CampaignImportPanel.jsx`) red on the merged tree, outside the meeting's lines; (13) unit, design and browser batches
 not run (X-7).
 
+## THE EIGHTH MERGE (the chair's order of 09:45 UTC on 2026-12-16): made upon `828f1782537257e76503406fe31445884ffd9e7e`
+
+Each lane read by name first: every tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/strict-j-2026-12-16` (the shell's words) | `c263309d1082c4e15c6030364dee242b47e38b5a` | `762680d671` | ONE, named (1): `src/copy/en.js`, the errors block |
+| 2 | `lane/strict-g-2026-12-16` (SECURITY CLASS) | `a5a35c3b69fd9ce604acbaf7ee08d9265f5aac74` | `ab9d2faaf1` | THREE, each named: (1) `en.js` errors; (2) `PrivacySettings.jsx`, its two paragraphs: strict-g's words with the seventh's size (`NOTE_SIZE`); (3) `tests/lint/appVoice.register.json`: every row of the three sides that the merged tree still prints, at its met count: 16 rows to 11 (11 lines), its walker green 4 of 4. The sign-in folder: its three signed word lines alone (AuthPanel's local-mode notice and resend's working word; SetNewPasswordPage's checking word) |
+| 3 | `lane/strict-d-2026-12-16` (the Gallery's words) | `eef5604af2b63beb4934c549eebf706260713bf4` | `4f8c5c6d2e` | ONE: `en.js` errors (below) |
+| 4 | `lane/strict-i-2026-12-16` (the Guide) | `c7f1bca4a814328beec63d0a293a43de92fab169` | `02d74a0983` | NONE |
+| 5 | `lane/strict-l-2026-12-16` (the mails' words, part one) | `104b649c6a3c40e3e6e424bad7ba2de7b7b52dd6` | `5d9167828e5e` | NONE. Its one guarded file, `supabase/functions/send-email/index.ts`: the templates' words alone (signed) |
+
+THE ERRORS BLOCK OF `src/copy/en.js`, each clashing line from the side that changed it against its merge base; no line
+was changed by both sides. From strict-j: `loadFailed`, `aiUnavailable`, `importUnreadable`, `mapExport`. From
+strict-g: `prefSave`. From strict-d: `galleryCollection`. From the seventh: `generateFail` and the six import lines
+`importReconcileFail` to `importRecoveryFail`.
+
+The batch's diff from `828f17825372`: under `supabase` the mail function's templates alone; nothing under
+`tests/security`, no migration; under `src/components/auth` the three signed word lines alone; nothing under
+`src/components/map/`. `npm run lint` 0 errors; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at `5d9167828e5e`: `tests/security` whole, by name (236 files), `--maxWorkers=1`, 09:51 to 11:02 UTC:
+233 green, 1 skipped, 2 red; 2,933 of 2,936: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1).
+
+TO FIX AFTERWARDS (the eighth merge's additions): (14) unit, design and browser batches not run (X-7).
+
+## THE NINTH MERGE (the chair's orders of 10:46, 10:49, 10:50 and 11:09 UTC, and its ruling of 11:33 UTC, on 2026-12-16): made upon `903a632d492afbd8ad89d719c424bb52285a719e`
+
+Each lane read by name first. Tips past the named shas, NOT taken (they wait for the tenth): community-replies
+`d2ff5d68`, gallery-visitor `8df047d8`, cures-look `6c4ca7d7`, strict-h `5ead334a`. The first merge stopped at 11:08 on
+the order's meeting (1) (one line changed by two word lanes) and went on after the chair's ruling of 11:33.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/strict-l-2026-12-16` (the mails, part two; the plans' page) | `ea09eb3f3ac8fa4d3a9f1f648ea8f36dbec11547` | `fd814ff104` | RULED BY THE CHAIR (11:33): the Cartographer pitch tagline. OLD (base) "Generate a town in seconds, then run the region for years."; THE JOIN's (strict-c) "Forge a settlement, then run the region for years."; STRICT L's "For a DM running a region for years.": STRICT L's KEPT in `src/copy/en.js`, `src/components/pricing/closedLines.js` (the key; D1 unchanged) and `tests/components/sellingDoors` (the pin). The pricing page's subtitle, out on both sides: strict-l's comment and pins (`PricingPage.jsx`, `sellingDoorsPricingPage`, `pricingP9`, `pricingPageVariant`; with `sellingDoors`, 46 of 46 green). `en.js`: every other clashing line from the side that changed it. `appVoice.register.json` (2): every row still printed, at its met count: 11 rows, 11 lines (no rise); walker 4 of 4. The mail function: its templates' words alone (signed) |
+| 2 | `lane/community-replies-2026-12-16` (SECURITY CLASS) | `f7b4801365666850cdde842562df0a6f9c5d471c` | `8c5b4de51f` | NONE |
+| 3 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS) | `15e3d5aa06ef6cfb2560c10005b5c60c7bdf55a5` | `0ae186f2ab` | NONE |
+| 4 | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` | `9e960a4881` | NONE |
+| 5 | `lane/cures-look-2026-12-16` | `fa3b4845b04a561f340a39288f54065d40452319` | `747f8cfc27` | NONE |
+| 6 | `lane/strict-h-2026-12-16` | `c5c8ade06b2fb76b9c2645a707bc57996de87f5b` | `0cc0abb59494` | ONE: `src/lib/seo.js`, each line from the side that changed it: `about-guide` the join's, `howto` strict-h's |
+
+(3) `compendiumData.generated.js`, never merged by hand: `node scripts/generate-compendium-data.mjs` on the merged tree
+wrote a file EQUAL to the committed one (sha256 `af50e73d346623803e8b77f2a02c33c6eb82aa8fce0cb61800c48cc8e34e9216`
+before and after; the tree clean). (4) Migrations: 218 to 221, nothing past 221; none applied.
+
+The batch's diff from `903a632d492a` under the guarded paths: the mail function (templates), migrations 220 and 221,
+`tests/security/` the default-grants register, `galleryCommentReplies`, `galleryMakerIdentity` (new) and
+`hiddenPowerAnyCase` (signed), each of the security-class lanes read whole by the chair; nothing under
+`src/components/auth` or `src/components/map/`. `npm run lint` 0 errors; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at `0cc0abb59494`: `tests/security` whole, by name (238 files, the two new cases of the security-class
+lanes among them), `--maxWorkers=1`, 11:39 to 12:54 UTC: 235 green, 1 skipped, 2 red; 3,019 of 3,022: THE JOIN'S OWN
+TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1); the new cases green.
+
+TO FIX AFTERWARDS (the ninth merge's additions): (15) unit, design and browser batches not run (X-7).
+
 ## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
@@ -179,6 +235,9 @@ not run (X-7).
    THE SIXTH MERGE (eight lanes, above) pushed the same way.
    THE SEVENTH MERGE (ten lanes, above) pushed the same way. Migrations 218 and 219 stand in the join as files, never
    applied: the owner's hands alone.
+   THE EIGHTH MERGE (five word lanes, above) pushed the same way; the mail function's templates changed in the join, the
+   function itself deployed by the owner's hands alone.
+   THE NINTH MERGE (six lanes, above) pushed the same way; migrations 220 and 221 stand in the join as files, never applied.
    Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and

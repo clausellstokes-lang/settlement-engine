@@ -21,7 +21,7 @@ vi.mock('../../src/store/index.js', () => {
 import AccountRecoveryQuestionsSection from '../../src/components/account/AccountRecoveryQuestionsSection.jsx';
 
 const FAILED = 'Your recovery questions did not load. Reload the page to try again.';
-const NONE = 'You have not set any recovery questions yet.';
+const NONE = 'No recovery questions set.';
 
 describe('RQ2: the recovery questions read', () => {
   it('a failed read (the service answers null) says it did not load', async () => {

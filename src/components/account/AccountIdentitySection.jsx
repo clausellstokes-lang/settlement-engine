@@ -239,7 +239,7 @@ export default function AccountIdentitySection() {
 
       {!avatarUrl && (
         <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
-          Without an image you keep your initial.
+          Without an image, your initial shows.
         </span>
       )}
 

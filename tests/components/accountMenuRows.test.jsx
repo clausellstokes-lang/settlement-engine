@@ -77,8 +77,8 @@ describe('(a) and (b) the plate and its names', () => {
   test('signed out: one button named "Sign In", its text on the parchment slip', () => {
     const onSignIn = vi.fn();
     const { container } = render(<AccountMenu layout={layout} isAnon onSignIn={onSignIn} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.textContent).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.textContent).toBe('Sign in');
     expect(container.querySelectorAll('button').length).toBe(1);
     fireEvent.click(signIn);
     expect(onSignIn).toHaveBeenCalledTimes(1);
@@ -94,8 +94,8 @@ describe('(a) and (b) the plate and its names', () => {
     // it is IDENTICAL to the visible text and WCAG 2.5.3 (Label in Name) still holds —
     // a lower-cased label would have been a second spelling of the same control.
     render(<AccountMenu layout={layout} isAnon onSignIn={vi.fn()} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' });
-    expect(signIn.getAttribute('aria-label')).toBe('Sign In');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn.getAttribute('aria-label')).toBe('Sign in');
     expect(signIn.getAttribute('aria-label')).toBe(signIn.textContent);
   });
 
@@ -111,7 +111,7 @@ describe('(a) and (b) the plate and its names', () => {
     expect(Number.parseFloat(box.style.height)).toBe(44);
     // The PAINTED slip keeps the painting's own box inside that target — the control grew,
     // the painting did not.
-    const slip = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
+    const slip = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
     expect(slip.style.width).toBe(`${phone.hits.slip.w}px`);
     expect(slip.style.pointerEvents).toBe('none');
     unmount();
@@ -151,7 +151,7 @@ describe('(c) the credits row', () => {
   test('names the balance and routes to pricing', () => {
     const { plate, calls } = renderPlate({ creditBalance: 12 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 12 credits remaining' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 12 left' });
     expect(credits.textContent).toContain('12 credits');
     fireEvent.click(credits);
     expect(calls.onManageSubscription).toHaveBeenCalledTimes(1);
@@ -162,7 +162,7 @@ describe('(c) the credits row', () => {
   test('a balance of one is singular', () => {
     const { plate } = renderPlate({ creditBalance: 1 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 1 credit remaining' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 left' });
     expect(credits.textContent).toContain('1 credit');
     expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
   });
@@ -202,16 +202,16 @@ describe('(d) Upgrade: free tier only, and launch-locked', () => {
     const { plate } = renderPlate({ showUpgrade: false });
     fireEvent.click(plate);
     const names = rowNames();
-    expect(names).toEqual(['Account', 'Messages', 'Manage subscription & credits, 7 credits remaining']);
+    expect(names).toEqual(['Account', 'Messages', 'Plan & credits, 7 left']);
   });
 });
 
 describe('(e) Developer Admin Panel: staff accounts only', () => {
-  const ROW = 'Developer Admin Panel';
+  const ROW = 'Admin panel';
 
   test('shows for a staff account, last, under the old tab\'s name, and routes to admin', () => {
     const { plate, calls } = renderPlate({ isElevated: true, displayName: null });
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Developer');
+    expect(plate.getAttribute('aria-label')).toBe('Account menu'); // STRICT J 1, row 10: "Account" for both (the chair, 04:17 UTC)
     fireEvent.click(plate);
     expect(rowNames().at(-1)).toBe(ROW);
     fireEvent.click(screen.getByRole('menuitem', { name: ROW }));
@@ -274,7 +274,7 @@ describe('(f) the menu-button keys', () => {
     expect(document.activeElement.textContent).toBe('Account');
     fireEvent.keyDown(document.activeElement, { key: 'Escape' });
     fireEvent.keyDown(plate, { key: 'ArrowUp' });
-    expect(document.activeElement.textContent).toBe('Developer Admin Panel');
+    expect(document.activeElement.textContent).toBe('Admin panel');
   });
 
   test('arrows wrap, Home and End jump, and the locked Upgrade row is a stop that says it is locked', () => {
@@ -283,21 +283,21 @@ describe('(f) the menu-button keys', () => {
     const focused = () => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent;
     const menu = screen.getByRole('menu');
     fireEvent.keyDown(menu, { key: 'End' });
-    expect(focused()).toBe('Developer Admin Panel');
+    expect(focused()).toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
     // The locked Upgrade row is discoverable (WAI-ARIA APG): focus lands on it and it reads
     // its pill, and Enter on it does nothing.
     expect(focused()).toBe(`Upgrade${AVAILABLE_AT_LAUNCH}`);
     expect(document.activeElement.getAttribute('aria-disabled')).toBe('true');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused()).toBe('Manage subscription & credits, 7 credits remaining');
+    expect(focused()).toBe('Plan & credits, 7 left');
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
-    expect(focused()).toBe('Developer Admin Panel');
+    expect(focused()).toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     expect(focused(), 'ArrowDown wraps to the first row').toBe('Account');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused(), 'ArrowUp wraps to the last row').toBe('Developer Admin Panel');
+    expect(focused(), 'ArrowUp wraps to the last row').toBe('Admin panel');
     fireEvent.keyDown(menu, { key: 'Home' });
     expect(focused()).toBe('Account');
   });
@@ -369,11 +369,11 @@ describe('(g) the slip shows the signed-in name, readable', () => {
     expect(name.title).toBe('Aldric Thornby');
     expect([name.style.textTransform, name.style.letterSpacing]).toEqual(['none', 'normal']);
     expect(plate.getAttribute('aria-label')).toBe('Account menu, Aldric Thornby');
-    // Signed out keeps its capitals.
+    // Signed out takes the header's own case too (STRICT J 1, row 9: one way of capitals for a kind).
     cleanup();
     render(<AccountMenu layout={layout} isAnon onSignIn={() => {}} />);
-    const signIn = screen.getByRole('button', { name: 'Sign In' }).firstElementChild;
-    expect(signIn.style.textTransform).toBe('uppercase');
+    const signIn = screen.getByRole('button', { name: 'Sign in' }).firstElementChild;
+    expect(signIn.style.textTransform).toBe('none');
   });
 
   test('a name wider than the slip steps its type down before any ellipsis, and a name that fits keeps the full size', () => {

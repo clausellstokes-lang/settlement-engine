@@ -92,13 +92,13 @@ export default function CampaignSyncBanner() {
           icon={<RefreshCw size={12} aria-hidden="true" />}
           onClick={retry}
         >
-          Retry
+          Try again
         </Button>
       )}
       {danger && (
         <IconButton
           Icon={X}
-          label="Dismiss this warning"
+          label="Dismiss"
           onClick={clear}
           tone="danger"
           size="sm"

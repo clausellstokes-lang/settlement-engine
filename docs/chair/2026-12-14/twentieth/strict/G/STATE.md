@@ -1,4 +1,4 @@
-STRICT G 1 BUILT `053681239` (closed at its line; the held rows ruled and not built: RESUME PLAN) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT G 2 BUILT (the held rows built as ruled; the read's rows read; the chair's rulings of 08:23 built; see the tip of this lane) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`); STRICT G 2 seated at `18c2c098a858316a375543ea0b35c4b352ce56ff`.
 
 # STRICT G 1: STATE
 
@@ -72,26 +72,81 @@ recorded in the table's rows alone ("RULED 07:04 (a)" to "(n)" in each held row'
 question (o) answered by message: no helper was given any row sent by message. This seat stopped at its context line
 and built nothing of them.
 
+## STRICT G 2 (seated 07:49 UTC on 2026-12-16 at `18c2c098`, by the chair's word of 07:51 on that tip)
+
+Read at seating: COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the unit's file (sha256 `9498d8c7…dce`, matched) and
+START-STRICT-PASS at the record's `d2d384f9`; X-13 whole; this STATE and TABLE whole. The chair's three messages of
+07:52 to 07:57 UTC (its ruling of 07:04 on the held rows, resent, and the read's rows in two parts, resent) are BY
+MESSAGE ALONE; the ruling stands in the table's rows as "RULED 07:04", the read's rows in the table's part five.
+
+UNIT 1, THE HELD ROWS AS RULED (commit `0974f4a3`): 117 held rows built, words alone (TABLE part four), in 24 source
+files: `src/copy/en.js` (this surface's keys, in place; two new keys, `auth.button.sending` and `auth.setNew.checking`,
+each read by one existing call with no condition), `src/copy/accountShares.js`, `AccountPage.jsx`,
+`PrivacySettings.jsx`, `auth/AuthPanel.jsx`, `auth/SetNewPasswordPage.jsx`, files under `src/components/account/`,
+`lib/surveyorByok.js` and `lib/emailPreferences.js` (both read by the Account alone). NOT BUILT: row 149 (its removal
+takes an element, a condition, a closed-door mark and a census row: asked of the chair), row 128 (one line serves two
+saves: a word for each needs a condition), row 121's strike (one line serves the sign-up form too). Pins moved in the
+same commit, listed old beside new in part four; those of the pop-up's words marked (P). The app voice register: 20
+rows to 15, two re-aimed to ruled sentences.
+
+UNIT 2, THE READ'S ROWS (commit `560e92ae`): 42 rows (TABLE part five): BUILT 1 ("Link" and "Unlink" name their
+provider, R9); DONE 14; KEPT 7; HELD for the chair 8 (R16, R17, R24, R26, R27, R29, R35, R39), none built; FORM 12,
+listed. R2 is row 89's, GALLERY VISITOR 1's.
+
+GATES at `560e92ae`: THE NAMED TESTS, 79 files (every test naming a changed file, every test whose pin moved, the app
+voice walker): 868 passed, 13 red, and the SAME 13 are red on the base at `18c2c098` (`arrowHeader` (g),
+`contractTestAntiVacuity` rule 2, `launchPillHostWrap` WRAPS, `loadingNarrationRatchet` the 36 silent boundaries,
+`negativeAssertionAnchor`, `rawButtonBaseline` (two), `setNewPasswordPage` (six)). `tests/lint/appVoice.walker.test.js`
+green. THE SECURITY TESTS that name a changed file, by name, one worker: `profileColumnGrants`, `emailPreferences`,
+`aiSurfaceSourceScan`, `accountShareEnd`: 50 of 50. THE BROWSER CASES whose pins moved (a scratch config on the
+container's browser, traces off, never committed): `signin-escape-and-new-password` 106, 148, 185 and
+`signin-one-container` 827: 4 of 4 passed. `npm run check:tail`: stops at `validate:packets` on DA-A4 and EM-D0c, the
+base's (as unit 2 of STRICT G 1 found); ITS LATER STEPS BY NAME: the eight validators, both typechecks, lint and
+`build` exit 0; `verify:dist` exit 1 on 13 cases of the build's own families (`engineServiceStoreParity`,
+`firstPaintNonJs`, `generationWorkerLazy`, `landingFixtureFreshness`, `tableClerkLazy`, `vendorPdfLazy` and their
+like, as STRICT G 1 found on its base), none a file this unit touches; this unit's first-paint sources SHRINK
+(`src/copy/en.js` 116,289 to 115,783 bytes; `AccountPage.jsx`, `PrivacySettings.jsx`, `auth/AuthPanel.jsx` each
+smaller), so no figure rises by it. `test:ratchet`, a whole-suite run, not run (COMMON point 5: the joiner's).
+
+TO FIX AFTERWARDS, by name, none this unit's: the 13 base reds above; `validate:packets` DA-A4 and EM-D0c; STRICT G 1's
+list (its browser reds and `verify:dist`'s nine build tests).
+
+UNIT 3, THE CHAIR'S SIGNATURE AND RULINGS OF 08:23 UTC: the pop-up's three pins SIGNED; `ce9a51c3` pushed at once
+(the hook passing). Then built (TABLE part six): row 149 GONE (the element, its condition, its mark, the census row SB3:
+`tests/helpers/doorSites/selling.js` 11 rows to 10, nothing else moved); row 128 re-ruled ("Your changes could not be
+saved. Try again."); R17 "33% off" in `src/config/pricing.js` (that one label), its pin added red first; R29 built
+(`src/lib/analytics.js` lines 105 to 121 send to every consenting account). R35 not built (unit J's key). R39 STAYS: no
+call in `src/` sends a new confirmation link, so its remedy is not shown true; the same holds of row 52's line as built,
+named to the chair.
+
+UNIT 4, THE CHAIR'S READ OF 08:48 UTC: row 337 re-ruled and built, "Your public name appears in the credits on the
+About page." (`FounderCreditToggle.jsx`; no pin held it); all else stood as ruled.
+
+UNIT 5, THE CHAIR'S RE-RULING OF 08:59 UTC: rows 52 and R39 one wording (TABLE part seven). FOUR PINS THE EARLIER
+BUILDS HAD MISSED (each holding a short fragment of a moved string) found by a search of every old string's first three
+words and moved: `confirmEmailHeadingContract`, three states of `signin-one-container`'s short pages, and the
+absence check at `signin-escape-and-new-password` line 200. GATES: the 30 test files the search named beyond the 92:
+14 red, the same 14 red on the base; `signin-escape-and-new-password` 10 of 10; `signin-one-container`'s confirm,
+verify and short-page cases: 18 passed, 14 red, every red a state pinned to words an older page printed (STRICT G 1's
+base list: "Choose a new password", "This page completes", "Your email is confirmed", line 945).
+
+SIGNED BY THE SEAT (N-96): `tests/helpers/doorSites/selling.js`, 11 rows to 10, the SB3 row, its line taken out by the
+chair's ruling of 08:23.
+
+GATES of unit 3: the named tests, 92 files: 14 red, the same 14 red on the base (unit 2's 13 and `doorSites.walker`'s
+"every file that asks the registry is in a table", which names `src/lib/aboutMapping.js` and
+`src/lib/underDevelopmentOperations.js`, neither this unit's). Security tests by name, one worker
+(`feeSchedule`, `profileColumnGrants`, `emailPreferences`, `aiSurfaceSourceScan`, `accountShareEnd`): 76 of 76.
+
 ## RESUME PLAN (for a successor on another account, which holds none of this session)
 
-1. Fetch the record and this lane by name (tip `053681239` or one commit past it with this STATE); read
-   COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start files at `21f15ce1`, and the
-   chair's entries newer than X-13 that name STRICT G.
-2. ASK THE CHAIR BY MESSAGE to send again the read's rows for these pages (its messages of 06:41 and 06:46 UTC on
-   2026-12-16): they stand in no file. Each read row whose fix is words alone and not held is a row to add or move in
-   the table and build; a fix of form (a size, an ink, a label tied to its field, where a link leads, a new line where
-   no element stands) goes to the table's part two; a message stays held.
-3. BUILD THE HELD ROWS AS RULED: every row whose verdict reads "HELD, RULED: BUILD" (its draft, as amended in its
-   reason), "RULED: GONE" (row 149) or "RULED: KEPT" (no change). Words alone, exact replacements, as unit 2 did; every
-   pin moved in the same commit, listed old beside new in part three; a pin of the sign-in pop-up's words marked (P)
-   and sent to the chair for signature BEFORE the push. Row 17: list which places took a step's word. Rows 222, 223,
-   227: keep each count's own singular-or-plural code. Nothing of `AccountShareTakeDown.jsx` changes unless its row is
-   ruled to build and `tests/security/accountShareEnd.pglite.test.js` is run on it by name, one worker.
-4. Files: `src/components/account/`, `src/components/auth/`, `AccountPage.jsx`, `PrivacySettings.jsx`, this surface's
-   keys of `src/copy/en.js` in place, this surface's entries of `src/lib/routes.js`; for a held row printed by another's
-   file (`lib/surveyorByok.js`, `lib/emailPreferences.js`, `config/pricing.js`, `lib/refusalReasons.js`), ask the
-   chair first. No file under `supabase/` or `tests/security/`.
-5. Gates: the hook at each push; the named pins (the 58 files of unit 2 and any new); `tests/lint/appVoice.walker`;
-   the two security tests by name, one worker; `npm run check:tail` once (it stops on the base's `validate:packets`;
-   run its later steps by name). Push by `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16`; close with
-   `STRICT G 2 BUILT <sha>`.
+1. Fetch this lane by name; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start
+   files, and every chair entry newer than X-13 that names STRICT G.
+2. The unit is BUILT and pushed at `51dbe5d0`, ACCEPTED by the chair at 09:23 UTC for the eighth merge. The seventh
+   merge (`828f1782`) is NOT merged into this lane unless the merger names a conflict. HOLD until the chair writes.
+   Its close line is sent. What remains is the chair's: row 52's and R39's remedy (no
+   resend of the confirmation mail exists in `src/`); the FORM rows of the table's parts two and five, for the look's
+   builders; J's key for R35. A further unit reaches a successor only by the chair's message.
+3. Gates for any further unit: the hook at each push; the 92 named files by name (every test naming a changed file);
+   the app voice walker; the five security tests by name, one worker; `npm run check:tail` once (it stops on the
+   base's `validate:packets`: run its later steps by name).

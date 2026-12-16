@@ -48,7 +48,7 @@ beforeEach(() => {
 describe('CommandPalette — the jump bar', () => {
   it('opens as a combobox dialog and lists page destinations on an empty query', () => {
     render(<CommandPalette onClose={() => {}} />);
-    expect(screen.getByRole('dialog', { name: 'Command palette' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Go to' })).toBeTruthy();
     expect(screen.getByRole('combobox')).toBeTruthy();
     // A primary route surfaces as a jump target with no query typed. (SB5: the
     // rows are role=option — the option IS the interactive element now.)

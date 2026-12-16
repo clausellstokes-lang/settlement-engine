@@ -179,7 +179,7 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
  */
 const LEGITIMACY_LEVELS = Object.freeze([
   { name: 'Endorsed',          reading: 'At or above 75. The ruling power is broadly accepted; it governs at full strength and crime finds little room.' },
-  { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favour.' },
+  { name: 'Approved',          reading: 'At or above 60. Accepted, with a modest edge in the ruling power\'s favor.' },
   { name: 'Tolerated',         reading: 'At or above 45. The ruling power holds on sufferance, with no edge either way.' },
   { name: 'Contested',         reading: 'At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground.' },
   { name: 'Legitimacy Crisis', reading: 'Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum.' },

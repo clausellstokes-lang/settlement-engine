@@ -439,7 +439,7 @@ export function useGalleryPageState(routeSlug = null) {
 
   const voteOn = useCallback(async (item) => {
     if (!auth?.user) {
-      setActionError('Sign in to like public settlements.');
+      setActionError('Sign in to like.'); // the chair's ruling of 08:59 UTC on 2026-12-16 (STRICT D, D71): as errors.signInToVote
       setActionNotice(null);
       return;
     }

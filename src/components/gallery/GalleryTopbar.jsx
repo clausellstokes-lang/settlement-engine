@@ -11,7 +11,7 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * Maps and Campaigns tabs pass their own noun + the server-honored sort catalog
  * (MAP_SORT_OPTIONS) so the SAME single aria-live count region and control
  * layout serve every tab. `noun` is the singular ('settlement' | 'map' |
- * 'campaign'); `countQualifier` is the count adjective ('public' for the
+ * 'campaign'); `countQualifier` is the count adjective (none for the
  * community feed, 'shared' for the maps/campaigns feeds).
  */
 /**
@@ -19,13 +19,13 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * own line in the site grammar, `GalleryCountLine`): empty while a read has failed, "Loading <nouns>..." while one
  * runs, else "N <qualifier> <noun(s)>".
  */
-export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = 'public' }) {
-  return error ? '' : loading ? `Loading ${noun}s...` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`;
+export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = '' }) {
+  return error ? '' : loading ? `Loading ${noun}s\u2026` : [total ?? 0, countQualifier, `${noun}${total === 1 ? '' : 's'}`].filter(w => w !== '').join(' ');
 }
 
-/** The line beside a search box that "My settlements only" turns off. */
-export function searchOffWords(noun = 'settlement') {
-  return `Search is off in your ${noun}s`;
+/** The line beside a search box that "Only yours" turns off (STRICT D, D26: the tick named by the word it prints). */
+export function searchOffWords() {
+  return 'Search is off while \u201COnly yours\u201D is ticked';
 }
 
 /**
@@ -37,31 +37,39 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
   const nounPlural = `${noun}s`;
   return (
     <>
+      {/* Each field's label stays printed while it is typed in (T-49 3 (g); STRICT D, D12 and D15): the grammar's own
+          field label; the spoken names begin with the printed words. No placeholder: it would say the label again. */}
       <div className="sg-field">
-        <input
-          id="gallery-search"
-          className="gx-input"
-          type="search"
-          aria-label={`Search ${nounPlural}`}
-          aria-describedby={disabled ? 'gallery-search-off' : undefined}
-          value={search}
-          onChange={event => setSearch(event.target.value)}
-          placeholder={`Search ${nounPlural}`}
-          disabled={disabled}
-        />
-        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords(noun)}</p>}
+        <label htmlFor="gallery-search">
+          <span className="sg-field-label">Search</span>
+          <input
+            id="gallery-search"
+            className="gx-input"
+            type="search"
+            aria-label={`Search ${nounPlural}`}
+            aria-describedby={disabled ? 'gallery-search-off' : undefined}
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            disabled={disabled}
+          />
+        </label>
+        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords()}</p>}
       </div>
       <div className="sg-field">
-        <select value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural}`}>
-          {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </select>
+        <label htmlFor="gallery-sort">
+          <span className="sg-field-label">Sort by</span>
+          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural} by`}>
+            {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
       </div>
     </>
   );
 }
 
 /** The Settlements list's count line in the site grammar: the one polite live region, the focus target after Retry. */
-export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = 'public' }) {
+// The Settlements list counts with no qualifier (the chair's ruling of D58): the Gallery lists shared settlements alone.
+export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = '' }) {
   return (
     <p ref={countRef} tabIndex={-1} className="gx-count" role="status" aria-live="polite">
       {countWords({ error, loading, total, noun, countQualifier })}
@@ -73,7 +81,7 @@ export default function GalleryTopbar({
   search, setSearch, sort, setSort, total, loading, disabled = false,
   sortOptions = GALLERY_SORT_OPTIONS,
   noun = 'settlement',
-  countQualifier = 'public',
+  countQualifier = '',
   // A failed list read has NO count to report (see the strip below), and
   // countRef lets the list hand focus to this strip when the control the reader
   // pressed unmounts under them. Both default off, so the Maps and Campaigns
@@ -169,7 +177,7 @@ export default function GalleryTopbar({
           fontWeight: 750,
           justifySelf: 'start',
         }}>
-          {searchOffWords(noun)}
+          {searchOffWords()}
         </div>
       )}
     </div>

@@ -738,7 +738,7 @@ export default function SettlementDetail({
         openSessionMode={flag('sessionMode') ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
         openShare={saveId ? () => setShareOpen(v => !v) : undefined}
-        galleryPublished={!!liveSaveEntry?.is_public}
+        galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
           onRevertToRaw: handleRevertToRaw, sessionModeEnabled: flag('sessionMode'), onOpenSession: () => setSessionOpen(true),

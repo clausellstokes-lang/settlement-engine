@@ -91,8 +91,10 @@ export default function GalleryList({
                   <span key={v.key}>{i > 0 ? ', ' : ''}<span className={v.cased ? 'gx-cap' : undefined}>{v.label}</span></span>
                 ))}
               </span>
-              <Button variant="ghost" size="sm" onClick={clearFilters} aria-label={folded ? `Clear all ${active} active filters` : undefined} style={LINK}>
-                Clear all
+              {/* It clears the filters and not the search or the sort, and says so (STRICT D, D56); its spoken name is the
+                  word it prints at every width (D57). */}
+              <Button variant="ghost" size="sm" onClick={clearFilters} style={LINK}>
+                {t('gallery.clearFilters')}
               </Button>
             </p>
           )}
@@ -176,7 +178,7 @@ export default function GalleryList({
               {isFiltered && (
                 <p className="sg-actions">
                   <Button variant="secondary" onClick={() => { clearFilters(); setSearch(''); }}>
-                    {t('gallery.clearFilters')}
+                    {t('gallery.showAll')}
                   </Button>
                 </p>
               )}
@@ -195,11 +197,8 @@ export default function GalleryList({
               ))}
             </ul>
           )}
-          {listLoading && items.length > 0 && (
-            <p role="status" aria-live="polite" className="gx-line gx-more">
-              Loading more settlements...
-            </p>
-          )}
+          {/* No line of its own while more listings load (STRICT D, D68): the count line, the one live region, and the
+              button pressed both say it. */}
           {hasMore && (
             <p className="gx-more">
               <Button
@@ -208,7 +207,7 @@ export default function GalleryList({
                 busy={listLoading}
                 disabled={listLoading}
               >
-                {listLoading ? 'Loading...' : 'Load more'}
+                {listLoading ? 'Loading\u2026' : 'Load more'}
               </Button>
             </p>
           )}

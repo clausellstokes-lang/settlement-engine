@@ -177,8 +177,8 @@ export default function AccountAiKeysSection() {
       <div className="acct-section__body">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored
-          encrypted and read only on the server. It is not shown again after you save it.
+          Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored
+          encrypted, read only on the server, and not shown again.
         </p>
 
         {error && (
@@ -247,9 +247,8 @@ export default function AccountAiKeysSection() {
               <div style={{ fontSize: FS['14'], color: BODY }}>{probe.message}</div>
             )}
             <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
-              The check sends three sample requests through your key and grades the answers by the
-              rules the app enforces. It costs no credits. Your provider charges you for the three
-              requests.
+              The check sends three sample requests through your key. It costs no credits; your provider
+              charges for the three requests.
             </div>
           </div>
         )}
@@ -315,8 +314,8 @@ export default function AccountAiKeysSection() {
             </label>
           </div>
           <div style={{ fontSize: FS['14'], color: MUTED, lineHeight: 1.5 }}>
-            Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused
-            before it runs, and nothing is charged. Blank fields mean no cap.
+            Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A
+            blank field means no cap.
           </div>
         </div>
 

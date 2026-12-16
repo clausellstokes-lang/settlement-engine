@@ -42,9 +42,9 @@ import '../styles/siteWash.css';
 import '../styles/wash/wash-pricing.css';
 import '../styles/pricingPage.css';
 
-// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
-// ("…Then run the region for years.") and the service line ("…your realm keeps living…")
-// say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the service line
+// ("…your realm keeps living…", in PricingBands) says the Realm runs, so it wears the two words
+// at its end while the Realm's door is closed. The page's subtitle is gone (the owner, 2026-12-16).
 
 import Button from './primitives/Button.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
@@ -103,8 +103,8 @@ export default function PricingPage({ onNavigate }) {
     return null;
   })();
 
-  // P9 / decision 4 — simulation-led pricing copy A/B. When ON, the page
-  // subtitle + tier taglines + feature lists lead with the living simulation
+  // P9 / decision 4 — simulation-led pricing copy A/B. When ON, the
+  // tier taglines + feature lists lead with the living simulation
   // (and name NO size as premium); when OFF, the current "unlimited saves /
   // full size" copy stands. The storage/saves line stays a secondary bullet
   // either way.

@@ -59,7 +59,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const AUTH = { user: { id: 'u1', email: 'me@example.test' } };
 const INTRO_OPEN = 'Add settlements, campaigns, and private custom content from an export file.';
 const INTRO_CLOSED = 'Add settlements and campaigns from an export file.';
-const SECOND = 'Imported records are added to this account. Nothing you have is overwritten.';
+const SECOND = 'Nothing you have is overwritten.';
 
 /** The introduction: the paragraph under the heading "Import data". */
 function introduction() {

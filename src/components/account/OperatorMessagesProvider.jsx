@@ -128,7 +128,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
                 ...previous,
                 loading: false,
                 loadingMore: false,
-                error: caught?.message || 'Your messages did not load. Press Retry.',
+                error: caught?.message || 'Your messages did not load.',
               }
             : {
                 ownerId: requestOwner,
@@ -138,7 +138,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
                 loading: false,
                 loadingMore: false,
                 hasMore: false,
-                error: caught?.message || 'Your messages did not load. Press Retry.',
+                error: caught?.message || 'Your messages did not load.',
               });
         }
         return [];
@@ -210,7 +210,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
     if (!last?.createdAt || !last?.id) {
       setSnapshot(previous => previous.ownerId === requestOwner
         && previous.sessionKey === requestSessionKey
-        ? { ...previous, hasMore: false, error: 'Earlier messages did not load. Press Retry.' }
+        ? { ...previous, hasMore: false, error: 'Earlier messages did not load.' }
         : previous);
       return [];
     }
@@ -252,7 +252,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
           && current.sessionKey === requestSessionKey) {
           setSnapshot(previous => previous.ownerId === requestOwner
             && previous.sessionKey === requestSessionKey
-            ? { ...previous, loadingMore: false, error: caught?.message || 'Earlier messages did not load. Press Retry.' }
+            ? { ...previous, loadingMore: false, error: caught?.message || 'Earlier messages did not load.' }
             : previous);
         }
         return [];
@@ -307,7 +307,7 @@ export default function OperatorMessagesProvider({ children, service = operatorM
         if (currentAuth.ownerId === requestOwner && currentAuth.sessionKey === requestSessionKey) {
           setSnapshot(current => current.ownerId !== requestOwner || current.sessionKey !== requestSessionKey
             ? current
-            : ({ ...current, error: caught?.message || 'This message could not be marked read.' }));
+            : ({ ...current, error: caught?.message || 'This message was not marked read.' }));
         }
         throw caught;
       } finally {

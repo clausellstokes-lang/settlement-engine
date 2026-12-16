@@ -180,6 +180,20 @@ export function publicIdentityOf(profile) {
 }
 
 /**
+ * A LISTED GALLERY SETTLEMENT'S MAKER (GALLERY VISITOR 1, unit (53); migration 220): the identity `publicIdentityOf` gives for the
+ * one name the listed read serves (`maker_name`: the public name of a maker who opted in, else null), or null. The read serves the
+ * name only under the maker's consent, so a served name stands for that consent; no other field of any row is read for it.
+ * @param {unknown} served the listed read's `maker_name`
+ * @returns {PublicIdentity | null}
+ */
+export function listedMakerOf(served) {
+  const name = typeof served === 'string' ? served.trim() : '';
+  if (!name) return null;
+  const identity = publicIdentityOf({ external_name: name, public_identity_opt_in: true });
+  return identity.optedIn && identity.displayName ? identity : null;
+}
+
+/**
  * The letter for the PERMANENT fallback circle (§4).
  *
  * The letter-circle is not a broken state and never renders as one: no avatar is

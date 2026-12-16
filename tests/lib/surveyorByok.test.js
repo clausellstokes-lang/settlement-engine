@@ -90,7 +90,7 @@ describe('probeTierLabel + probeTierSentence — a tier reads as a sentence, nev
     expect(probeTierLabel(null)).toBeNull();
     expect(probeTierLabel('grandmaster')).toBeNull();
     const unprobed = probeTierSentence({ probe_tier: null });
-    expect(unprobed).toMatch(/has not run a capability check/i);
+    expect(unprobed).toMatch(/This key has not been checked/i);
     expect(unprobed).not.toBe(probeTierSentence({ probe_tier: 'scout' }));
     // total on absent input
     expect(probeTierSentence(null)).toBe(unprobed);

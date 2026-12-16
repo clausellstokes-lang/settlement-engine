@@ -154,7 +154,7 @@ describe('the route error box titles the tab (P30)', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     H.GenerateImpl = () => { throw new Error('chunk load failed'); };
     render(<App />);
-    const box = await screen.findByText(/couldn.t be loaded/i);
+    const box = await screen.findByText(/This page could not be shown/i);
     expect(document.title).toBe(`${box.textContent.replace(/\.$/, '')} · SettlementForge`);
   });
 
@@ -166,7 +166,7 @@ describe('the route error box titles the tab (P30)', () => {
       return <div data-testid="generate-view">create</div>;
     };
     render(<App />);
-    await screen.findByText(/couldn.t be loaded/i);
+    await screen.findByText(/This page could not be shown/i);
     broken = false;
     fireEvent.click(screen.getByRole('button', { name: /try again/i }));
     await screen.findByTestId('generate-view');

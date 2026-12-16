@@ -23,6 +23,8 @@ import { REACTION_KEYS } from '../data/galleryReactionVocab.js';
 import { AGE_BAND_IDS } from '../domain/ageBands.js';
 import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
 import { clampAliveness } from './galleryAliveness.js';
+import { listedMakerOf } from './publicIdentity.js';
+import { normalizeGalleryCommentRow } from './galleryCommentReplies.js';
 
 const LIST_PAGE_SIZE = 24;
 const DEFAULT_SORT = 'relevant';
@@ -34,12 +36,12 @@ export const GALLERY_SORT_OPTIONS = Object.freeze([
   // to relevance order (server-side nulls-last).
   ['top_voted', 'Most liked'],
   ['most_viewed', 'Most viewed'],
-  ['most_commented', 'Most discussed'],
+  ['most_commented', 'Most commented'],
   ['newest', 'Newest'],
   ['recently_updated', 'Recently updated'],
   ['population_desc', 'Population: high to low'],
   ['population_asc', 'Population: low to high'],
-  ['name_asc', 'A-Z'],
+  ['name_asc', 'Name: A to Z'],
 ]);
 
 // IN-list facets the public feed accepts. governmentType + stability were
@@ -580,7 +582,9 @@ export async function fetchMoreByCreator(slug, limit = 6) {
     console.error('[gallery] more-by-creator failed:', error);
     return [];
   }
-  return (data || []).map(sanitizeTile);
+  // the rows as served: the dossier's door (sanitizeDossier) cuts each tile once (GALLERY VISITOR 1, unit (53): cut twice, a tile
+  // lost its address, the second cut reading the first's `slug` as `public_slug`)
+  return data || [];
 }
 
 export async function toggleGalleryVote(settlementId) {
@@ -660,21 +664,13 @@ export async function fetchGalleryReactionState(settlementId) {
 
 export async function fetchGalleryComments(settlementId) {
   if (!isConfigured || !settlementId) return [];
-  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId });
+  const { data, error } = await supabase.rpc('list_gallery_comments', { target_settlement_id: settlementId, p_order: 'newest' });
   if (error) {
     console.error('[gallery] comments failed:', error);
     return [];
   }
-  return (data || []).map(row => ({
-    id: row.id,
-    // A moderation tombstone (172) carries no body/author — the RPC nulls them.
-    moderated: !!row.moderated,
-    body: String(row.body || ''),
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-    canDelete: !!row.can_delete,
-    authorLabel: row.author_label || (row.moderated ? '' : 'A DM'),
-  }));
+  // The comment row's one shape (221's reader, in galleryCommentReplies.js): a tombstone (172) carries no body or author.
+  return (data || []).map(normalizeGalleryCommentRow);
 }
 
 export async function addGalleryComment(settlementId, body) {
@@ -958,6 +954,10 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // null for rows shared before the score existed).
     aliveness:    sanitizeAliveness(row.aliveness),
     moreByCreator: Array.isArray(row.moreByCreator) ? row.moreByCreator.map(sanitizeTile) : [],
+    // THE MAKER (GALLERY VISITOR 1, unit (53); migration 220): a LISTED settlement's maker, by `publicIdentityOf` alone, from the
+    // one name the listed read serves (its `maker_name`, the public name of a maker who opted in; absent or null otherwise). The
+    // party link and every other road carry no maker. Nothing else of the row is read for it.
+    maker: partyLink ? null : listedMakerOf(row.maker_name),
   });
 }
 
