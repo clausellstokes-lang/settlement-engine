@@ -659,6 +659,14 @@ painting as every page on a painting draws it (its own commit). PICTURES old bes
 `pictures-56-new/` (a miss and a refused read at 1440 and 390, signed out).
 CHOICES MADE, FOR STRIKING: 54. "Try again" reloads the page.
 
+## THE (224) SUITE'S SETUP, CURED (the chair's message of 15:00 UTC on 2026-12-16)
+
+`tests/security/galleryMakerIdentity.pglite.test.js`, its suite "(224) From the maker, paged": two fixtures (the taken-down and the
+banned settlement) now reach their state in the product's own order: shared first, then taken down or banned by the write the
+admin's own road makes. Every case and every assertion unchanged. 224's function read against the share model's one-way share:
+it lists only settlements listed in the Gallery, never one on a private link alone, never one taken down. Proved twice: 19 of 19
+at this lane's tip, and 19 of 19 on a scratch merge of the tip with lane/share-model at `137a765b` (pushed nowhere).
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
