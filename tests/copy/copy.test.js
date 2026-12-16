@@ -151,8 +151,8 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('pricing.creditPacks.heading')).toBe('Narrative Credit Packs');
   });
 
-  it('aiUnavailable error mentions narrative refinement, not "AI features"', () => {
-    expect(t('errors.aiUnavailable')).toMatch(/narrative refinement/i);
+  it('aiUnavailable error names the Surveyor (the one list, T-49 4 (c)), not "AI features"', () => {
+    expect(t('errors.aiUnavailable')).toMatch(/The Surveyor/);
     expect(t('errors.aiUnavailable')).not.toMatch(/ai features/i);
   });
 

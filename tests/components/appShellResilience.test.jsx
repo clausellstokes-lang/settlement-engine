@@ -174,7 +174,7 @@ describe('(1) routed Suspense is wrapped in a recoverable error boundary', () =>
     // catches the throw and renders the fallback instead. The lazy view resolves
     // a microtask after the initial render, so we await the boundary's card.
     expect(() => render(<App />)).not.toThrow();
-    expect(await screen.findByText(/couldn.t be loaded/i)).toBeTruthy();
+    expect(await screen.findByText(/This page could not be shown/i)).toBeTruthy();
     expect(screen.getByRole('button', { name: /reload/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /try again/i })).toBeTruthy();
     // The broken view's content is absent — only the fallback shows.

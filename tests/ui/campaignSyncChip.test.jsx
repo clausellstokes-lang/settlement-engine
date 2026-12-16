@@ -41,7 +41,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     expect(region.getAttribute('aria-live')).toBe('polite');
     // 2 queued + 1 inflight = 3 syncing.
     expect(region.textContent).toMatch(/3 saving/);
-    expect(screen.queryByText('Retry')).toBeNull();
+    expect(screen.queryByText('Try again')).toBeNull();
   });
 
   test('on failure it is an ASSERTIVE alert with the failed count + Retry + Dismiss', () => {
@@ -54,8 +54,8 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     expect(region.getAttribute('aria-live')).toBe('assertive');
     expect(region.textContent).toMatch(/2 not saved/);
     expect(region.textContent).toMatch(/could not be saved/);
-    expect(screen.getByText('Retry')).toBeTruthy();
-    expect(screen.getByLabelText('Dismiss this warning')).toBeTruthy();
+    expect(screen.getByText('Try again')).toBeTruthy();
+    expect(screen.getByLabelText('Dismiss')).toBeTruthy();
   });
 
   test('failed count alone (no message) still raises the alert with Retry', () => {
@@ -64,7 +64,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     const region = screen.getByRole('alert');
     // RULED-9 CS3: one verb, "save", and plain commas.
     expect(region.textContent).toContain('(1 saving, 1 not saved)');
-    expect(screen.getByText('Retry')).toBeTruthy();
+    expect(screen.getByText('Try again')).toBeTruthy();
   });
 
   test('Retry and Dismiss invoke the store actions', () => {
@@ -77,8 +77,8 @@ describe('CampaignSyncBanner — outbox status chip', () => {
       clearCampaignSyncError,
     });
     render(<CampaignSyncBanner />);
-    fireEvent.click(screen.getByText('Retry'));
-    fireEvent.click(screen.getByLabelText('Dismiss this warning'));
+    fireEvent.click(screen.getByText('Try again'));
+    fireEvent.click(screen.getByLabelText('Dismiss'));
     expect(retryOutbox).toHaveBeenCalledTimes(1);
     expect(clearCampaignSyncError).toHaveBeenCalledTimes(1);
   });
@@ -90,7 +90,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
       campaignSyncError: null,
       campaignLoadError: {
         code: 'campaign_admission_unavailable',
-        message: 'Your campaigns could not be loaded. Press Retry.',
+        message: 'Your campaigns could not be loaded. Check your connection, then try again.',
       },
       outboxStatus: { queued: 0, failed: 0, inflight: 0 },
       loadCampaigns,
@@ -98,8 +98,8 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
 
     render(<CampaignSyncBanner />);
-    expect(screen.getByRole('alert').textContent).toMatch(/Your campaigns could not be loaded\. Press Retry\./);
-    fireEvent.click(screen.getByText('Retry'));
+    expect(screen.getByRole('alert').textContent).toMatch(/Your campaigns could not be loaded\. Check your connection, then try again\./);
+    fireEvent.click(screen.getByText('Try again'));
     expect(loadCampaigns).toHaveBeenCalledTimes(1);
     expect(retryOutbox).toHaveBeenCalledTimes(1);
   });

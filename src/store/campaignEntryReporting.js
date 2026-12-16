@@ -11,7 +11,7 @@ export const CAMPAIGN_REPORTING_LEASE = Symbol.for(
 );
 
 const SYNC_FAILURE_MESSAGE = 'Some changes could not be saved to your account. '
-  + 'Check your connection, then press Retry.';
+  + 'Check your connection, then try again.';
 
 /** Clear owner-scoped warning/status together at an account boundary. */
 export function clearCampaignOwnerReporting(state, nextOwnerId) {

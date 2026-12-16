@@ -106,7 +106,7 @@ describe('THE GATE — one range, one capability flag', () => {
     expect(floor, 'the floor reason renders nothing').not.toBeNull();
     expect(floor.body).toContain('A Thorpe takes an account');
     expect(floor.body).toContain('starts at a Hamlet');
-    expect(floor.body).toMatch(/sign in \(free\)/i);
+    expect(floor.body).toMatch(/sign in with a free account/i); // STRICT J 1, row 70 (T-49 4 (c))
     // floor.body is proven on the three lines above to be the real, filled sentence, so
     // anchored: what it does NOT say is a real absence rather than an empty string.
     expect(floor.body, 'the floor still wears the ceiling\'s words').not.toContain('past what this account forges');

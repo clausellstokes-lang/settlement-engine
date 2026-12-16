@@ -9,8 +9,8 @@
  * carries status. The control itself is the whole plate (a transparent components/nav/
  * ArrowControl), so the target stays as large as the brass.
  *
- *   - Signed out: the slip reads "Sign In" in capitals (the control's accessible name,
- *     unchanged) and opens the sign-in modal. The rule is GOLD_TXT.
+ *   - Signed out: the slip reads "Sign in", in the header's own case and no capitals set by style, its
+ *     spoken name the same word (STRICT J 1, the one way of capitals: T-48 2 (a)), and opens the sign-in modal. The rule is GOLD_TXT.
  *   - Signed in: the slip shows the display name (or "Developer" / "Account") as written, no
  *     capitals and no letter-spacing, and the control opens this menu. A name wider than the
  *     slip first steps its type down, half a pixel at a time, to SLIP_FLOOR; only a name
@@ -250,7 +250,7 @@ export default function AccountMenu({
     ? padTarget(layout.hits.plate, 44, layout.width)
     : { ...layout.hits.plate, h: Math.max(layout.hits.plate.h, 40) };
   const slip = layout.hits.slip;
-  const name = displayName || (isElevated ? 'Developer' : 'Account');
+  const name = displayName || 'Account';
   const nameMax = slipFont(layout.s);
   const nameRef = useRef(null);
   const [nameSize, setNameSize] = useState(nameMax);
@@ -301,10 +301,10 @@ export default function AccountMenu({
             text node — every other one (home, each painted word, the signed-in plate)
             carries an explicit label — so a slip that was ever hidden, replaced by a
             mark, or shrunk out of the accessibility tree would leave an anonymous
-            button. The label is the painting's own capitals, so it is IDENTICAL to the
+            button. The label is the slip's own word, so it is IDENTICAL to the
             visible text and WCAG 2.5.3 (Label in Name) holds exactly as before. */}
-        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign In" onClick={onSignIn}>
-          <span style={slipStyle}>Sign In</span>
+        <ArrowControl rect={control} glow={glow} paintedH={layout.bandPx} aria-label="Sign in" onClick={onSignIn}>
+          <span style={{ ...slipStyle, textTransform: 'none' }}>Sign in</span>
         </ArrowControl>
       </div>
     );
@@ -447,8 +447,8 @@ export default function AccountMenu({
           />
           <MenuRow
             icon={<CreditCard size={15} />}
-            label="Manage subscription & credits"
-            ariaLabel={`Manage subscription & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} remaining`}
+            label="Plan & credits"
+            ariaLabel={`Plan & credits, ${creditBalance} left`}
             trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
@@ -458,7 +458,7 @@ export default function AccountMenu({
             </MenuRow>
           )}
           {isElevated && (
-            <MenuRow label="Developer Admin Panel" onClick={choose(onAdmin)} />
+            <MenuRow label="Admin panel" onClick={choose(onAdmin)} />
           )}
         </div>
       )}

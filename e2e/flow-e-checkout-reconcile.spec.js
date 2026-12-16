@@ -52,7 +52,7 @@ const STORAGE_KEY = 'sb-mock-auth-token';
 // nothing. Both spellings now live on one constant each, so the next copy move
 // reds the positive pin instead of quietly hollowing the negatives.
 const CREDITS_SUCCESS = 'Credits added.';
-const PREMIUM_SUCCESS = 'Cartographer activated.';
+const PREMIUM_SUCCESS = 'You are on Cartographer.'; // STRICT J 1, the chair's ruling of 05:36 UTC
 
 const USER = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -171,7 +171,7 @@ test.describe('Tier 3.7 Flow E — post-checkout entitlement reconciliation', ()
 
     // Persistent terminal notice; never a green success. (Curly apostrophe in
     // the copy → match the apostrophe loosely.)
-    await expect(page.getByText(/We couldn.t confirm this purchase/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/This purchase could not be confirmed\. If you were charged, send your Stripe receipt through “Feedback & support”\./)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByText(CREDITS_SUCCESS)).toHaveCount(0);
     // It's dismissible (persistent amber banner carries a Dismiss control).
     await expect(page.getByRole('button', { name: /Dismiss/i })).toBeVisible();
@@ -195,7 +195,7 @@ test.describe('Tier 3.7 Flow E — post-checkout entitlement reconciliation', ()
 
     // Persistent amber processing notice, carrying the session reference
     // (sessionId.slice(0,12) === 'cs_test_prem'). Never a false green success.
-    const processing = page.getByText(/your purchase is still processing/i);
+    const processing = page.getByText(/the purchase is not confirmed yet/i);
     await expect(processing).toBeVisible({ timeout: 30_000 });
     await expect(processing).toContainText('cs_test_prem');
     await expect(page.getByText(PREMIUM_SUCCESS)).toHaveCount(0);
