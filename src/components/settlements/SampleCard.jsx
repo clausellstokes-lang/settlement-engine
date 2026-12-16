@@ -1,4 +1,4 @@
-import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch, BODY } from '../theme.js';
+import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -25,9 +25,9 @@ export function SampleCard({ sample, onFork, forking }) {
       // dropped so the card is not a triple-edged box stacked inside the dashboard's tint.
       // No coloured stripe at its left (the look's law; LOOK SITE 1, unit 2): the hairline
       // all round is its one edge.
-      background: CARD,
-      border: `1px solid ${BORDER}`,
-      padding: '14px 16px',
+      // THE LIBRARY'S SHEET (LIBRARY SHEET 1, L10): a sample is a line of the register on the paper, a hairline above it.
+      borderTop: `1px solid ${BORDER}`,
+      padding: '14px 0',
       display: 'flex', flexDirection: 'column', gap: 8,
       fontFamily: sans,
     }}>
