@@ -379,73 +379,61 @@
   },
   {
     "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 125,
+    "line": 146,
     "category": "floatInterpolation",
     "snippet": "{Math.round(minSeverity * 100)}"
   },
   {
     "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 125,
+    "line": 146,
     "category": "percentToken",
     "snippet": "{Math.round(minSeverity * 100)}"
   },
   {
     "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 148,
+    "line": 169,
     "category": "floatInterpolation",
     "snippet": "{Math.round((row.impact.severity || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 148,
+    "line": 169,
     "category": "percentToken",
     "snippet": "{Math.round((row.impact.severity || 0) * 100)}"
   },
   {
-    "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 150,
-    "category": "floatInterpolation",
-    "snippet": "` · wave ${row.impact.waveDepth}`"
-  },
-  {
-    "path": "src/components/region/RegionalCausalChainViewer.jsx",
-    "line": 150,
-    "category": "floatInterpolation",
-    "snippet": "{row.impact.waveDepth > 0 ? ` · wave ${row.impact.waveDepth}` : ''}"
-  },
-  {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 177,
+    "line": 174,
     "category": "floatInterpolation",
     "snippet": "{Math.round((channel.confidence || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 177,
+    "line": 174,
     "category": "floatInterpolation",
     "snippet": "{Math.round((channel.strength || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 177,
+    "line": 174,
     "category": "percentToken",
     "snippet": "{Math.round((channel.confidence || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 177,
+    "line": 174,
     "category": "percentToken",
     "snippet": "{Math.round((channel.strength || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 216,
+    "line": 213,
     "category": "floatInterpolation",
     "snippet": "{Math.round((impact.severity || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalGraphSummary.jsx",
-    "line": 216,
+    "line": 213,
     "category": "percentToken",
     "snippet": "{Math.round((impact.severity || 0) * 100)}"
   },
