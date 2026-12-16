@@ -43,7 +43,7 @@ before it joins, only after the eighth is merged, its pictures sent to the chair
 | (60a) | (the chair's cure of 11:25 UTC, striking CHOICE 24) the letter's two fields start at two rows and grow with their text as the house's notes field grows; no resize handle | BUILT (this push) |
 | (64) | "Buy this dossier" hidden for release, its code kept (the chair's message of 11:32 UTC, the owner's word of about 11:31 UTC); two Pricing lines ruled | BUILT (this push); its two Pricing lines to be read whole by the chair before they join |
 | (65) | THE PAPER ENDS WITH ITS TEXT on every wash page (the chair's message of 11:39 UTC, the owner's word of about 11:37 UTC); nothing of the sheet under the footer's edge (11:49 UTC) | BUILT (this push). (64) was pushed before these orders reached this seat; the chair's order of work ((65) before (64)) was not met in time |
-| (66) | no letter of the page shows through the phone's open Actions menu; its blotched edge stays (the chair's order of 12:12 UTC) | BUILT (this push); one law of the rail's sheet red, for the chair's ruling (TO FIX 20) |
+| (66) | no letter of the page shows through the phone's open Actions menu; its blotched edge stays (the chair's order of 12:12 UTC) | BUILT `f92cec23`, ACCEPTED by the chair at 12:50 UTC; its one red law RE-AIMED as the chair signed at 13:01 UTC (SIGNED 25) |
 | (61) | the Library: the purple "Upgrade" with "Available at launch" not shown; the room line and its bar stay | BUILT (this push) |
 | (62) | the Account's picture a circle (the upload and the letter standing in for it) | BUILT (this push) |
 | (63) | the DM screen hidden for release: `/screen` leads to the Library; the Guide's one line naming it goes; its code stays | BUILT (this push) |
@@ -571,6 +571,12 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
 24. (64) the test moves, each listed in UNIT (64) (ii): switch mocks added to seven files, and three SWITCH OFF cases
    added. No assertion's meaning changed.
 
+25. (66) `tests/ui/dossierRailLive.test.jsx` F2: A RE-AIM TO F2'S STATED AIM (no glyph of the box's own), SIGNED BY THE
+   TWENTY-FIRST CHAIR AT 13:01 UTC ON 2026-12-16: old `expect(rules).not.toMatch(/[\s;{]content:/)` (any content); new
+   `GLYPH_CONTENT = /[\s;{]content:(?!\s*(?:''|"")\s*[;}])/`, failing on every `content` but an empty string, with a CONTROL
+   in the same case: a quoted glyph, an escaped one ("\25BE") and attr() each fail; an empty content, spaced and unspaced,
+   passes. The glyph line beside it and the two kit lines unchanged. The whole file green.
+
 ## TO FIX AFTERWARDS
 
 1. Red on the base `eafdbfab` and on this lane alike (12): `tests/components/createFirstScreen.guards.test.jsx`, the
@@ -636,12 +642,10 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
    baseline (2), a register's only-shrinks (1), `tests/design/deepCraftKillList.test.js` tintedCallouts (137 under its
    138: the ceiling is the owner's to lower). Not this seat's.
 
-20. (66), FOR THE CHAIR'S RULING: `tests/ui/dossierRailLive.test.jsx`, the case "F2: THE MARK IS THE KIT'S, SHARED AND NOT
-   COPIED ...", reads the rail's sheet for any `content:` (its aim: the box's sheet draws no glyph of its
-   own). The menu's shadow layer is a pseudo-element with an empty `content: ''`, which draws no glyph. Two honest ways: the
-   chair signs the law's re-aim to a glyph (`content:` with a character in it), or strikes the shadow layer (the menu then
-   has no halo, its blotch unseen on the paper ground). Red on this lane only; the hook does not run it. Two other laws of the
-   same sheet (no `box-shadow`, no `translateY`) were met by building without them.
+20. (66) RULED by the chair at 13:01 UTC: (a) signed, the re-aim made (SIGNED 25). Closed.
+21. (64) (iv) RULED by the chair at 13:01 UTC: change nothing (the hidden component's own line and the lines no page prints
+   stay; the three reachable "Keep any dossier’s PDF for $2.99" lines stay, true while a free account buys through "Export
+   dossier"). (65): the sticky desk footer is left as it is, by the same ruling.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -653,8 +657,9 @@ beside the save; unchanged), `pictures/64-saved-read-free-*` (read mode: "Export
 3. DONE: every unit of the table above that reads BUILT, KEPT or DONE. (34) and (35) are LINK REACH 1's: never build
    them here.
 4. (56) IS STRUCK (the chair, 11:18 UTC): build nothing of it; the sign-in pop-up and its pages are guarded again. NEXT:
-   (60) to (64) and (60a) are BUILT and pushed. (64)'s two Pricing lines and its list (iv) wait on the chair's reading.
-   Nothing further ordered: say so in one line to the chair and wait; a NINTH merge, when its sha comes, is merged plainly. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
+   (57) to (66) and (60a) are BUILT, pushed and accepted; (56) struck. NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair,
+   13:01 UTC); merge it plainly when it comes (stop and say so if a line both sides changed meets), run the touched files,
+   push. No other unit is ordered. WHAT FOLLOWS IS STRUCK HISTORY: by CURES LOOK B 3's seating message (point 5, in `seats/` on the record): (a') THE EIGHTH MERGE is merged
    (`bb888d6c2`); a NINTH merge, when the chair sends its sha, is merged the same way. NOW (56), THE SIGN-IN FAMILY
    IN THE HOUSE LOOK, a ruled exception, not the fast track, read whole by the chair before it joins: the sign-in pop-up
    (`src/components/auth/AuthPanel.jsx`, `authUI.jsx`; opened by `/signin`, `/register`, `/reset-password` and every
