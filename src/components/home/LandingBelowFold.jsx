@@ -155,7 +155,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         </span>
         {goldPill && (
           // The Cartographer mark is words, no pill (CURES LOOK 4, (h1)(d)): spaced capitals, 12 px, weight 700, the secondary ink.
-          <span aria-hidden="true" style={{
+          <span aria-hidden="true" data-label-words="" style={{
             fontFamily: sans, fontSize: FS.sm, fontWeight: 700, letterSpacing: '0.1em',
             textTransform: 'uppercase', color: 'var(--oc-ink-secondary)',
             padding: '4px 0', whiteSpace: 'nowrap', lineHeight: 1.4,

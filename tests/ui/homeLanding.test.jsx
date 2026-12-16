@@ -40,7 +40,7 @@ import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SIZE_WORD } from '../../src/components/home/LandingArtifacts.jsx';
 import { forgeCeiling } from '../../src/components/home/LandingBelowFold.jsx';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
-import { BOTTOM_NAV_H, FOOTER_INSET } from '../../src/components/theme.js';
+import { BOTTOM_NAV_H, FOOTER_INSET, FS } from '../../src/components/theme.js';
 
 // Analytics is fire-and-forget (landing_funnel_used via the SM-5-pattern lazy
 // helper — lib/landingFunnelAnalytics.js imports track + EVENTS from this
@@ -749,13 +749,33 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
   const px = (el) => { const m = /^([\d.]+)px$/.exec(el.style.fontSize || ''); return m ? Number(m[1]) : null; };
   // A door's mark keeps the face its lane built (the doors' marks stay): its own wrapper is not the landing's type.
   const isMarkWrapper = (el) => el.matches('[data-under-development-mark]') || (el.children.length === 1 && el.firstElementChild.matches('[data-under-development-mark]'));
-  test('desk: every inline size on the landing is 14 px or more', async () => {
+  // RE-AIMED TO THE RULED FLOOR (the chair's ruling of 12:54 UTC on 2026-12-16 to CURES LOOK 4, the floor of X-8): 14 px for every
+  // inline size on the landing, EXCEPT a label drawn with the landing's label words (marked `data-label-words`, set in spaced
+  // capitals at weight 700 or more), which holds 12 px or more; nothing is under 12. A running line at 12 px still fails (the
+  // control below). Was: 14 px for every inline size.
+  const isLabel = (el) => el.matches('[data-label-words]') && el.style.textTransform === 'uppercase' && Number(el.style.fontWeight) >= 700;
+  const underFloor = (el) => px(el) !== null && !isMarkWrapper(el) && (px(el) < 12 || (px(el) < 14 && !isLabel(el)));
+  test('desk: every inline size on the landing is 14 px or more, a label 12 or more', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
-    const small = [...container.querySelectorAll('*')].filter((el) => px(el) !== null && px(el) < 14 && !isMarkWrapper(el))
+    const small = [...container.querySelectorAll('*')].filter(underFloor)
       .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
     expect(small).toEqual([]);
+    // anchored: the labels were seen, so the exception is live on this render
+    expect([...container.querySelectorAll('[data-label-words]')].filter(isLabel).length).toBeGreaterThanOrEqual(5);
+  });
+  test('desk, the control: a plain line at 12 px fails the floor; a marked label at 12 px that is not in capitals fails it too', () => {
+    const { container } = render(
+      <div>
+        <span data-probe="plain" style={{ fontSize: FS.sm, fontWeight: 700, textTransform: 'uppercase' }}>a running line</span>
+        <span data-probe="lower" data-label-words="" style={{ fontSize: FS.sm, fontWeight: 700 }}>a label in lower case</span>
+        <span data-probe="label" data-label-words="" style={{ fontSize: FS.sm, fontWeight: 700, textTransform: 'uppercase' }}>a label</span>
+        <span data-probe="tiny" data-label-words="" style={{ fontSize: FS.xs, fontWeight: 700, textTransform: 'uppercase' }}>a tiny label</span>
+      </div>,
+    );
+    const flagged = [...container.querySelectorAll('[data-probe]')].filter(underFloor).map((el) => el.dataset.probe);
+    expect(flagged).toEqual(['plain', 'lower', 'tiny']);
   });
   test('phone: the first screen keeps its sizes, none under 12', () => {
     const { container } = renderLanding({ isMobile: true });

@@ -985,6 +985,16 @@ account:
 The number is `DEFAULT_DAILY_FULL_CAP` (lib/anonGenCounter.js) and the noun `hero.v2.townOne`/`townMany` (src/copy/en.js), read as
 HomeHero.jsx reads them for `hero.ctaSubline` (`forgeCeiling()`, LandingBelowFold.jsx). Picture: `h1-forge-{1440,768}-h.jpg`.
 
+## THE FLOOR TEST RE-AIMED TO THE RULED FLOOR (the chair's ruling of 12:54 UTC on 2026-12-16)
+
+A RE-AIM TO A RULED FLOOR (X-8: 14 for words to read, 12 for a label), NOT A LOWERED CEILING. `tests/ui/homeLanding.test.jsx`, "desk:
+every inline size on the landing is 14 px or more, a label 12 or more": 14 px for every inline size on the landing except an element
+marked `data-label-words` (every element drawn with the landing's label words: the chips, the clock's label, the voice's two labels,
+the Cartographer mark, the sample settlements' heading on the landing) that is set in capitals at weight 700 or more, which holds 12
+or more; nothing under 12. Anchored on five or more such labels seen. CONTROL in the same block: a plain line at 12 px, a marked label
+at 12 px not in capitals and a marked label at 11 px all fail; a marked label at 12 px in capitals passes. Old: 14 px for every inline
+size. Green.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1053,7 +1063,7 @@ HomeHero.jsx reads them for `hero.ctaSubline` (`forgeCeiling()`, LandingBelowFol
 
 1. (CURED by (d)'s signed pin, SIGNED 7.) `tests/design/deepCraftKillList.test.js` tintedCallouts: 137 against its pin of 138 at
    seating.
-2. `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
+2. (CURED by the re-aim of the chair's ruling of 12:54 UTC, below.) `tests/ui/homeLanding.test.jsx`, "desk: every inline size on the landing is 14 px or more": RED BY (d), FOR THE CHAIR'S RULING.
    The order sets the chips' words at 12 px; this test (site-page landing step 6, 2026-12-08) holds every inline size on the landing
    at 14 or more at a desk, older than the chair's floor of X-8 (12): a label, a unit, a line of meta at 12 or more. Left red, not
    re-aimed (a floor lowered is the chair's to rule): old, 14 for every inline size; new, 12 for these labels.

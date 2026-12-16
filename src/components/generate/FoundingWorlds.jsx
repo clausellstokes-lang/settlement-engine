@@ -82,7 +82,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
         ? { borderBottom: '1px solid var(--oc-ink-hairline)', padding: `0 0 ${SP.sm}px`, marginBottom: SP.lg }
         : { background: CARD_HDR, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px`, marginBottom: SP.md }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: onLanding ? 0 : SP.xs }}>
-          <h2 style={onLanding ? LANDING_LABEL : { margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
+          <h2 data-label-words={onLanding ? '' : undefined} style={onLanding ? LANDING_LABEL : { margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>{stripName}</h2>
         </div>
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader
