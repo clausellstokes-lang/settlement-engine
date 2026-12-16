@@ -26,8 +26,10 @@ describe('the empty Library prints no note', () => {
     it(`${tier === 'anon' ? 'with no account' : 'signed in with no save'}: its label, its line and its samples, and no note`, () => {
       render(<SampleDashboard onFork={() => {}} tier={tier} />);
       // What stays: the label, the one line, the samples.
-      expect(screen.getByText('Start from a sample')).toBeTruthy();
-      expect(screen.getByText(/^Three samples you can fork into/)).toBeTruthy();
+      // RE-AIMED BY STRICT F 1 (rows 22 to 25): the empty page's title, its one line and the samples' label.
+      expect(screen.getByRole('heading', { name: 'No saved settlements' })).toBeTruthy();
+      expect(screen.getByText('Samples')).toBeTruthy();
+      expect(screen.getByText(/forge your own from a sample\.$/i)).toBeTruthy();
       expect(SAMPLE_SETTLEMENTS.length).toBeGreaterThan(0);
       // What goes: the note, its voice and the control that dismissed it.
       expect(screen.queryByText(/note from the surveyor/i)).toBeNull();

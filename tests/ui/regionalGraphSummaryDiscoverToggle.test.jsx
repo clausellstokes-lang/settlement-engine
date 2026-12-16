@@ -59,7 +59,9 @@ function campaignWithSuggestion() {
   };
 }
 
-const discoverBtn = () => screen.getByRole('button', { name: 'Discover' });
+// STRICT K 1 (2026-12-16): the control's word says its act in each state, "Suggest links" closed and "Hide suggestions"
+// open; the hover note that said the same is gone. The pins move with the words.
+const discoverBtn = () => screen.getByRole('button', { name: /^(?:Suggest links|Hide suggestions)$/ });
 
 describe('RegionalGraphSummary — Discover is a true toggle', () => {
   afterEach(cleanup);
@@ -77,13 +79,15 @@ describe('RegionalGraphSummary — Discover is a true toggle', () => {
     // OPEN by default (the graph already has a suggested channel).
     expect(screen.queryByText(/trade dependency/i)).not.toBeNull();
     expect(discoverBtn().getAttribute('aria-expanded')).toBe('true');
-    expect(discoverBtn().getAttribute('title')).toBe('Hide discovered channels');
+    expect(discoverBtn().textContent).toBe('Hide suggestions');
+    expect(discoverBtn().getAttribute('title')).toBeNull();
 
     // PRESS → the section CLOSES; discovery is NOT re-run on close.
     fireEvent.click(discoverBtn());
     expect(screen.queryByText(/trade dependency/i)).toBeNull();
     expect(discoverBtn().getAttribute('aria-expanded')).toBe('false');
-    expect(discoverBtn().getAttribute('title')).toBe('Discover regional channels');
+    expect(discoverBtn().textContent).toBe('Suggest links');
+    expect(discoverBtn().getAttribute('title')).toBeNull();
     expect(onDiscover).not.toHaveBeenCalled();
 
     // PRESS AGAIN → discovery runs and the section RE-OPENS.

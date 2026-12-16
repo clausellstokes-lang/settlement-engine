@@ -214,7 +214,7 @@ export default function AccountIdentitySection() {
             variant="ghost" size="sm"
             disabled={busy} onClick={() => inputRef.current?.click()}
           >
-            {avatarUrl ? 'Replace' : 'Upload an image'}
+            {avatarUrl ? 'Replace' : 'Upload image'}
           </Button>
           {avatarUrl && (
             <Button
@@ -247,7 +247,7 @@ export default function AccountIdentitySection() {
 
       <input
         ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp"
-        onChange={onPick} aria-label="Choose a profile image file"
+        onChange={onPick} aria-label="Choose profile image"
         style={{ display: 'none' }}
       />
 

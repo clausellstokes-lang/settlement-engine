@@ -99,7 +99,7 @@ test.describe('SIGNIN 9 unit 1: Escape closes the sign-in pop-up, focus back on 
   });
   test('from the forgot-password step', async ({ page }) => {
     await openPopUp(page);
-    await dialog(page).getByRole('button', { name: 'Forgot password?', exact: true }).click();
+    await dialog(page).getByRole('button', { name: 'Reset password', exact: true }).click();
     await expect(dialog(page).getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
     await escapeFrom(page, () => dialog(page).locator('input').first().focus());
   });
@@ -132,12 +132,12 @@ test.describe('SIGNIN 9 unit 1: Escape closes the sign-in pop-up, focus back on 
 
 // ── UNIT 2: NEW PASSWORD ─────────────────────────────────────────────────────────────────────────────────────────
 async function setPassword(page) {
-  await expect(page.locator('main#main-content').getByRole('button', { name: 'Set new password', exact: true })).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeVisible({ timeout: 10000 });
   const pw = page.locator('main#main-content input[type=password]');
   await pw.nth(0).fill(MADE_UP);
   await pw.nth(1).fill(MADE_UP);
   const t0 = Date.now();
-  await page.locator('main#main-content').getByRole('button', { name: 'Set new password', exact: true }).click();
+  await page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true }).click();
   return t0;
 }
 const hasSession = (page) => page.evaluate(() => Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)));
@@ -169,7 +169,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     }
     const line = d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' });
     await expect(line, 'the line in the sign-in pop-up, in a polite status region').toBeVisible();
-    await expect(d.locator('#auth-modal-title'), 'the pop-up in sign in').toHaveText('Welcome back');
+    await expect(d.locator('#auth-modal-title'), 'the pop-up in sign in').toHaveText('Sign in');
     await expect(d.locator('input[type=email]').first()).toBeVisible();
     await expect(page.locator('main #sf-hero-title'), 'over the landing').toHaveCount(1);
     await expect(page.getByText('Working...', { exact: false })).toHaveCount(0);
@@ -189,7 +189,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await expect(page.locator('main#main-content [role=alert]', { hasText: 'We could not set your password. The reset link may have expired. Request a new one.' })).toBeVisible({ timeout: 3000 });
     await page.waitForTimeout(2500);
     expect(new URL(page.url()).pathname).toBe('/set-new-password');
-    await expect(page.locator('main#main-content').getByRole('button', { name: 'Set new password', exact: true })).toBeEnabled();
+    await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();
     await expect(page.getByText('Working...', { exact: false })).toHaveCount(0);
   });
 

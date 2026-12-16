@@ -52,7 +52,7 @@ import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
 import { BODY, FS, SP, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { proseFontSize } from '../../design/proseScale.js';
+import { proseFontSize, chromeFontSize } from '../../design/proseScale.js';
 
 /**
  * The name the action will demand. Mirrors the helper's own resolution order so
@@ -81,7 +81,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
     setRefusal(null);
     const result = destroySavedSettlement?.(save.id, cause.trim() || 'destroyed', { confirmName: typed });
     if (!result || result.ok === false) {
-      setRefusal(result?.userMessage || 'The destruction was not recorded.');
+      setRefusal(result?.userMessage || 'The destruction was not recorded. Try again.');
       return;
     }
     onDestroyed?.();
@@ -98,25 +98,30 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
         Record the destruction of {expected}?
       </div>
       <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
-        This writes the settlement&rsquo;s destruction into its canon and cannot be undone.
-        The dossier stays in your Library, marked destroyed, so the campaign can still read
-        what was there. Type its exact name to confirm.
+        This cannot be undone. {expected} stays in your Library, marked destroyed.
       </div>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginBottom: 8 }}>
+        {/* THE FIELDS' LABELS (STRICT F 1, rows 130 to 134; T-49 point 3 (g)): each stays when typed in and is the
+            field's spoken name. */}
+        <div style={{ flex: '1 1 180px', minWidth: 140, display: 'flex', flexDirection: 'column', gap: 2, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: BODY }}>
+        <span aria-hidden="true">Type its exact name</span>
         <input
           value={typed}
           onChange={e => setTyped(e.target.value)}
-          aria-label={`Type ${expected} to confirm its destruction`}
+          aria-label="Type its exact name"
           placeholder={expected}
-          style={{ flex: '1 1 180px', minWidth: 140, padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          style={{ padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
         />
+        </div>
+        <div style={{ flex: '1 1 180px', minWidth: 140, display: 'flex', flexDirection: 'column', gap: 2, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: BODY }}>
+        <span aria-hidden="true">Cause (optional)</span>
         <input
           value={cause}
           onChange={e => setCause(e.target.value)}
-          aria-label="What destroyed it"
-          placeholder="what destroyed it"
-          style={{ flex: '1 1 180px', minWidth: 140, padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
+          aria-label="Cause (optional)"
+          style={{ padding: '6px 10px', fontFamily: sans, fontSize: FS.sm, fontWeight: 400, border: `1px solid ${swatch.danger}`, boxSizing: 'border-box' }}
         />
+        </div>
       </div>
       {refusal && (
         <div role="alert" style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.danger, lineHeight: 1.5, marginBottom: 8 }}>
@@ -128,7 +133,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
           Record the destruction
         </Button>
         <Button variant="secondary" size="sm" onClick={onCancel}>
-          Cancel
+          Keep
         </Button>
       </div>
     </div>

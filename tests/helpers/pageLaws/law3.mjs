@@ -96,7 +96,7 @@ export function law3(T, town) {
     const re = FAILED_FOOD[f] || new RegExp(`\\b${f}\\b`, 'i');
     const ag = { tab: 'Systems/Resources', i: failedIdx, line: res[failedIdx] };
     const ca = res.findIndex((l) => l === 'Commodities available');
-    if (ca >= 0) for (let i = ca + 1; i < res.length && !/▲$/.test(res[i]); i++) {
+    if (ca >= 0) for (let i = ca + 1; i < res.length && !/[▲▾]$/.test(res[i]); i++) {
       // BAR5-FOOD (tightened): read item by item (a row's cells are joined by ` · `): one marked chip does not mark the
       // row's others; a chip's `(failed)` is the failed food's own mark (`display/commoditiesShown.js`).
       if (res[i].split(' · ').some((it) => re.test(it) && !CHIP_MARK.test(it) && !FAILED_CHIP.test(it))) { push('L3.failedFood', 'Systems/Resources', i, res[i], ag, `the page says ${f} failed this year; the commodities available list it unmarked`); }

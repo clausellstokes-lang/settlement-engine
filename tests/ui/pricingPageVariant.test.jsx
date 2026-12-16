@@ -45,24 +45,25 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('PricingPage — A/B copy variant', () => {
-  it('flag OFF renders the default tier framing under the unified subtitle', async () => {
+  it('flag OFF renders the default tier framing, with no deck (STRICT B row 5, the chair 06:52 UTC 2026-12-16)', async () => {
     setFlagOverride('pricingSimulationCopy', false); // explicit — the default is now ON
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent.toLowerCase();
-    // Both flag states now lead with the one simulation-led subtitle.
-    expect(text).toContain('run the region for years');
+    // The deck is gone under both flags (STRICT B row 5).
+    expect(container.querySelector('.sg-deck')).toBeNull();
     // Flag OFF keeps the default tier feature framing. RE-CAST (SITE-PAGE PRICING 4, 2026-12-08):
     // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
     // under both flags and so tells them apart no more; the default framing is read from a default
     // feature line the Cartographer's column still prints, and the variant's line is absent.
-    expect(text).toContain('campaigns: link settlements into one living world');
+    expect(text).toContain('campaigns: link settlements into one realm');
     // anchored: the same text contains the default feature line on the line above
     expect(text).not.toContain('a chronicle that writes itself');
-    // SITE-PAGE PRICING 5: the default card's monthly-credits line left with the page's own row (ruling (a)).
-    expect(text).toContain('narrative credits every month');
+    // SITE-PAGE PRICING 5: the default card's monthly-credits line left with the page's own row (ruling (a)); the
+    // row reads "Credits every month" since the strict pass (unit B, row 70; STRICT-B ruled (e)).
+    expect(text).toContain('credits every month');
     // anchored: the row's label is in the same text on the line above; only the card line's tail is gone
-    expect(text).not.toContain('narrative credits every month, then');
+    expect(text).not.toContain('narrative credits every month');
   });
 
   it('flag ON renders the simulation-led subtitle + features', async () => {
@@ -72,7 +73,8 @@ describe('PricingPage — A/B copy variant', () => {
     const PricingPage = (await import('../../src/components/PricingPage.jsx')).default;
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent;
-    // The simulation-led subtitle.
+    // No deck (STRICT B row 5); the Cartographer's variant tagline (row 20) still names the region.
+    expect(container.querySelector('.sg-deck')).toBeNull();
     expect(text.toLowerCase()).toContain('run the region for years');
     // The Cartographer feature list names the simulation.
     expect(text.toLowerCase()).toMatch(/advance time|war layer|pantheon|self-ending/);

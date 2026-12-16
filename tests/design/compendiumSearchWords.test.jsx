@@ -16,20 +16,20 @@ import { render, cleanup } from '@testing-library/react';
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
 
 function boxes(container) {
-  return [...container.querySelectorAll('input')].map((i) => ({ placeholder: i.placeholder, label: i.getAttribute('aria-label') }));
+  return [...container.querySelectorAll('input')].map((i) => ({ placeholder: i.placeholder, label: (i.getAttribute('aria-labelledby') ? i.ownerDocument.getElementById(i.getAttribute('aria-labelledby'))?.textContent : i.getAttribute('aria-label')) }));
 }
 
 describe('P35: a Compendium search box says what it searches', () => {
   afterEach(() => cleanup());
 
-  it('the landing box reads "Search the whole Compendium", its name and its words alike', () => {
+  it('the landing box is labelled "Search the Compendium", a label that stays (no placeholder)', () => {
     const { container } = render(<CompendiumPanel standalone />);
-    expect(boxes(container)).toEqual([{ placeholder: 'Search the whole Compendium', label: 'Search the whole Compendium' }]);
+    expect(boxes(container)).toEqual([{ placeholder: '', label: 'Search the Compendium' }]);
   });
 
-  it('a section page’s box reads "Search this section", its name and its words alike', () => {
+  it('a section page’s box is labelled "Search this section", a label that stays (no placeholder)', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    expect(boxes(container)).toContainEqual({ placeholder: 'Search this section', label: 'Search this section' });
+    expect(boxes(container)).toContainEqual({ placeholder: '', label: 'Search this section' });
     expect(boxes(container).some((b) => /^Search\.\.\.$|…$/.test(b.placeholder))).toBe(false);
   });
 });

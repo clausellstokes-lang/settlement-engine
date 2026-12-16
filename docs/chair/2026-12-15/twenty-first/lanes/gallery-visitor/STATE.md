@@ -524,6 +524,12 @@ too (npcAuthoringScope, powerTabSwitch, loadingNarrationRatchet, rawColorLiteral
 CHOICES MADE, FOR STRIKING: 46. "Readers say" stands on the maker's Comments page as on the visitor's (read only); 47. no Community
 in edit mode; 48. Save's own confirmation is its word turning to "Saved" for a moment.
 
+## THE SEVENTH MERGE TAKEN IN (the chair's message of 09:25 UTC on 2026-12-16)
+
+`828f1782537257e76503406fe31445884ffd9e7e` merged into this lane on (55)'s tip. NO CONFLICT (DossierRail.jsx and organicDevices.css
+merged by git alone). On the merged tree: the visitor page, the maker's Community, the listed maker, the box, the bar, the list,
+the tab walkers and the two security files of 220: 143 of 143 green.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -534,7 +540,7 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. NEXT: merge the seventh merge `828f1782` (conflicts named here); then From the maker's order and pages (220 in place), the
+2. NEXT: From the maker's order and pages (220 in place), the
    bars' one facts line, and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
    (54), the maker's picture, waits on my STOP (the storage read rule and the standing check). It is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
    with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.

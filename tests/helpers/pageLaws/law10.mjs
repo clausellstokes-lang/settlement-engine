@@ -85,7 +85,7 @@ export function cardOf(tabs, name) {
     if (!/NPCs$/.test(tab)) continue;
     for (let i = 0; i < ls.length; i++) {
       if (ls[i].replace(/●+$/, '') !== name || !/●$/.test(ls[i])) continue;
-      for (let j = i + 1; j < ls.length && !/●$/.test(ls[j]) && !/\(\d+\)▲$/.test(ls[j]); j++) out.push({ tab, i: j, line: ls[j] });
+      for (let j = i + 1; j < ls.length && !/●$/.test(ls[j]) && !/\(\d+\)[▲▾]$/.test(ls[j]); j++) out.push({ tab, i: j, line: ls[j] });
     }
   }
   return out;
@@ -168,8 +168,8 @@ export function law10c({ record, tabs, town }) {
       if (/NPCs$/.test(tab) && /●+$/.test(L)) {
         const nm = L.replace(/●+$/, '');
         if (!byName.has(nm)) return;
-        // the card: name●, ▲, "<house> · first of …", then the title line (no "·", short)
-        for (let j = i + 1; j < Math.min(i + 4, ls.length); j++) { if (/ · | of /.test(ls[j]) || ls[j] === '▲') continue; if (ls[j].length < 40 && !/[:.]/.test(ls[j])) { judge(tab, ls[j], nm, ls[j]); } break; }
+        // the card: name●, ▲ (▾ by the fold rule), "<house> · first of …", then the title line (no "·", short)
+        for (let j = i + 1; j < Math.min(i + 4, ls.length); j++) { if (/ · | of /.test(ls[j]) || /^[▲▾]$/.test(ls[j])) continue; if (ls[j].length < 40 && !/[:.]/.test(ls[j])) { judge(tab, ls[j], nm, ls[j]); } break; }
       }
     });
   }

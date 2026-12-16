@@ -67,10 +67,10 @@ export const PROSPERITY_READINGS = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 const PRIORITY_READING_BY_KEY = Object.freeze({
-  very_low: 'At or below 15. The engine expects almost nothing of this domain; its institutions are unlikely and its mark on the settlement is faint.',
+  very_low: 'At or below 15. Almost nothing is expected of this domain; its institutions are unlikely and its mark on the settlement is faint.',
   low: 'Up to 35. A minor emphasis. A few of this domain\'s institutions may appear, but it does not steer the settlement.',
   medium: 'Up to 65. The default weight. This domain carries ordinary influence, neither driving the settlement nor absent from it.',
-  high: 'Up to 85. A strong emphasis. The engine expects this domain\'s institutions to be present and to leave a mark.',
+  high: 'Up to 85. A strong emphasis. This domain\'s institutions are expected to be present and to leave a mark.',
   very_high: 'Above 85. A dominant priority. This domain\'s institutions are expected in force and can define the settlement\'s character.',
 });
 /** @type {ReadonlyArray<BandLevel>} */
@@ -224,11 +224,11 @@ const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
     blurb: 'Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.' },
   { id: 'priority', concept: 'Priority Bands', tab: 'economy', anchor: 'economy', levels: PRIORITY_LEVELS,
-    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. The engine reads each slider on these five bands to decide how strongly that domain shapes the settlement. The magic slider also resolves to a separate magic level the world reads (see the Magic and Religion tab).' },
+    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
   { id: 'chain-status', concept: 'Chain Status', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
-    blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. Two further engine states, captured and collapsing, are defined but not yet produced by the generator.' },
+    blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.' },
   { id: 'coherence', concept: 'Coherence Check', tab: 'economy', anchor: 'economy', levels: COHERENCE_LEVELS,
-    blurb: 'Not a score. The engine checks whether the settlement makes logical sense and returns one of three verdicts. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).' },
+    blurb: 'Not a score. One of three verdicts on whether the settlement makes sense. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).' },
   { id: 'food-security', concept: 'Food Security', tab: 'economy', anchor: 'economy', levels: FOOD_SECURITY_LEVELS,
     blurb: 'How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A famine or a severe deficit caps prosperity no matter how strong the trade.' },
   { id: 'stability', concept: 'Settlement Stability', tab: 'stress', anchor: 'stress', category: 'stability-band',

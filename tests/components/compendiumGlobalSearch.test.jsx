@@ -23,7 +23,7 @@ vi.mock('../../src/lib/analytics.js', () => ({
 
 import CompendiumGlobalSearch from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 
-const LABEL = 'Search the whole Compendium';
+const LABEL = 'Search the Compendium';
 
 describe('CompendiumGlobalSearch', () => {
   beforeEach(() => {
@@ -58,6 +58,6 @@ describe('CompendiumGlobalSearch', () => {
   it('shows an empty state when nothing matches', () => {
     render(<CompendiumGlobalSearch onSelect={() => {}} />);
     fireEvent.change(screen.getByLabelText(LABEL), { target: { value: 'zzzznomatch' } });
-    expect(screen.getByText(/No matches for/)).toBeTruthy();
+    expect(screen.getByText(/No entry matches/)).toBeTruthy();
   });
 });

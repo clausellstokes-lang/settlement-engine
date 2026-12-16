@@ -40,7 +40,7 @@ beforeEach(() => {
 function waysBack() {
   return [...screen.queryAllByRole('link'), ...screen.queryAllByRole('button')]
     .map((el) => el.textContent.trim())
-    .filter((text) => /to sign in$/i.test(text));
+    .filter((text) => /(^|to )sign in$/i.test(text));
 }
 
 describe('the ways back to sign in (P23)', () => {
@@ -51,7 +51,7 @@ describe('the ways back to sign in (P23)', () => {
     const found = waysBack();
     expect(found.length).toBeGreaterThan(0);
     expect(new Set(found)).toEqual(new Set([t('auth.button.backToSignIn')]));
-    expect(t('auth.button.backToSignIn')).toBe('Back to sign in');
+    expect(t('auth.button.backToSignIn')).toBe('Sign in');
   });
 
   test('verify and confirm offer the same words on the same refusal', () => {
@@ -60,8 +60,8 @@ describe('the ways back to sign in (P23)', () => {
     cleanup();
     render(<ConfirmEmailPage />);
     const confirm = waysBack();
-    expect(verify).toEqual(['Go to sign in']);
-    expect(confirm).toEqual(['Go to sign in']);
+    expect(verify).toEqual(['Sign in']);
+    expect(confirm).toEqual(['Sign in']);
   });
 
   test('no way back in the family source or its copy is in Title Case', () => {

@@ -18,3 +18,44 @@ export function crChipStyle(pressed) {
     lineHeight: 1.2,
   };
 }
+
+/**
+ * CREATE'S CHIPS AS INK ON THE PAPER (CURES LOOK B 2, unit (36)'s add; the chair's order of 03:47 UTC on 2026-12-16,
+ * "one black for every chosen option on Create"; the style guide's LINES AND BLOTS). A chosen chip wears the kit's
+ * chosen blot (the class `sf-blot`, whose patch and mask the late sheet styles/blot.css draws, filled with
+ * `--oc-btn-blotchosen`, its words `--oc-btn-blotchosenink`), as the shared Button draws a chosen option and as the
+ * sizes on Create's first screen are drawn; an unchosen chip is the kit's plain words in the body's ink, marked
+ * `data-sf-words` so that the site's hover sign (styles/a11y.css) reaches it. No square edge in either state. The
+ * chosen one stays heavier (800 against 600 unless the caller names a weight), so a choice is never told by ink alone.
+ * Spread on the shared Button: `<Button aria-pressed={on} {...crInkChip(on)}>`; a caller adding to the face merges
+ * its own keys into `.style`. `crChipStyle` above is left as it is for its callers off Create.
+ */
+const CHOSEN_INK = 'var(--oc-btn-blotchosen)';
+const CHOSEN_WORDS = 'var(--oc-btn-blotchosenink)';
+const INK_FACE = { minHeight: 44, padding: '8px 16px', fontSize: 14, lineHeight: 1.2 };
+export function crInkChip(chosen, { weight } = {}) {
+  if (chosen) {
+    return {
+      className: 'sf-blot',
+      style: {
+        ...INK_FACE,
+        border: `1px solid var(--blot-line, ${CHOSEN_INK})`,
+        '--sf-btn-bg': CHOSEN_INK,
+        backgroundColor: 'var(--blot-fill, var(--sf-btn-bg))',
+        '--blot-ink': CHOSEN_INK,
+        color: CHOSEN_WORDS,
+        fontWeight: weight ?? 800,
+      },
+    };
+  }
+  return {
+    'data-sf-words': '',
+    style: {
+      ...INK_FACE,
+      border: '1px solid transparent',
+      '--sf-btn-bg': 'transparent',
+      color: 'var(--oc-ink-body)',
+      fontWeight: weight ?? 600,
+    },
+  };
+}

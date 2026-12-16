@@ -74,7 +74,7 @@ describe('AuthPanel — OAuth buttons', () => {
     // Section g (2026-12-06): the field was found by its placeholder, which only
     // repeated its label and is gone; it is found by that label now.
     const { getByLabelText } = await renderPanel();
-    const emailInput = getByLabelText('Email address', { selector: 'input' });
+    const emailInput = getByLabelText('Email', { selector: 'input' });
     const oauthSection = document.querySelector('[data-testid="oauth-section"]');
     expect(oauthSection).toBeTruthy();
 

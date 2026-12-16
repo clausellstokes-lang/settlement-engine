@@ -45,10 +45,10 @@ describe('compendium living-world completions', () => {
     const { container } = render(<OperationsHub />);
     const text = container.textContent || '';
     // All three klass meanings render on the default All view.
-    expect(text.includes('orchestrates a batch')).toBe(true);
-    expect(text.includes('moves store or view state')).toBe(true);
+    expect(text.includes('makes a batch of changes as one act')).toBe(true);
+    expect(text.includes('changes what is stored or shown, never canon')).toBe(true);
     // The three scopes are defined.
-    expect(text.includes('account-wide state')).toBe(true);
-    expect(text.includes('a linked campaign world')).toBe(true);
+    expect(text.includes('your whole account')).toBe(true);
+    expect(text.includes('campaign = one campaign')).toBe(true);
   });
 });

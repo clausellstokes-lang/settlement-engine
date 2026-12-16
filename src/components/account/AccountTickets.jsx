@@ -29,7 +29,7 @@ const PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 
 const STATUS_LABEL = {
   new: 'New', triage: 'Triage', assigned: 'Assigned', in_progress: 'In progress',
-  waiting_on_user: 'Awaiting your reply', resolved: 'Resolved', closed: 'Closed',
+  waiting_on_user: 'Waiting for your reply', resolved: 'Resolved', closed: 'Closed',
   reopened: 'Reopened',
 };
 
@@ -191,7 +191,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         {view === 'list' && (
           <>
             <Button variant="ghost" size="sm" onClick={loadTickets}>
-              Refresh
+              Reload
             </Button>
             {/* "New ticket" is this part's one gold blot (the shared button's main action). */}
             <Button variant="primary" size="sm" onClick={() => {
@@ -282,8 +282,8 @@ export default function AccountTickets({ operatorMessage = null }) {
             placeholder="Describe your issue or question…"
             value={message} onChange={(e) => setMessage(e.target.value)} rows={4}
             style={{ ...inputStyle, resize: 'vertical' }} />
-          <input aria-label="Related settlement id (optional)" type="text"
-            placeholder="Related settlement id (optional)"
+          <input aria-label="Related settlement ID (optional)" type="text"
+            placeholder="Related settlement ID (optional)"
             value={settlementId} onChange={(e) => setSettlementId(e.target.value)} style={inputStyle} />
           <Button variant="primary" size="lg" fullWidth busy={creating}
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>

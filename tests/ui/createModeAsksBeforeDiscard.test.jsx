@@ -24,7 +24,7 @@ vi.mock('../../src/lib/flags.js', () => ({ flag: vi.fn(() => false) }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false) }));
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
 
-vi.mock('../../src/components/HomeHero.jsx', () => ({ default: () => <div>home-hero-instant</div> }));
+vi.mock('../../src/components/HomeHero.jsx', () => ({ default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</> }));
 vi.mock('../../src/components/generate/FoundingWorlds.jsx', () => ({ default: () => null }));
 // THE WAY BACK (DRAFT ACTIONS 8, S4): the bar draws no "Back"; the bookmarks' "Change settings" calls the `draft.handleBack` Create
 // hands where a form stands to go back to. The stand-in draws that line from what it is handed, as the box does.

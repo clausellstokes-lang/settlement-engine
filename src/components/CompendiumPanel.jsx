@@ -60,18 +60,18 @@ const REMOVED_ENTRY_IDS = new Set([
 // gone: /compendium is a grid of twelve boxes, each a link to /compendium/<slug>
 // (lib/compendiumSections.js owns the slugs and their order).
 const SECTION_LOOK = {
-  tiers:        { label:'Tiers & Routes',   Icon: Layers },
+  tiers:        { label:'Size and region',   Icon: Layers },
   economy:      { label:'Economy',          Icon: Coins },
   power:        { label:'Powers',           Icon: Shield },
   institutions: { label:'Institutions',     Icon: Building2 },
   operations:   { label:'Operations',       Icon: Shield },
-  arcane:       { label:'Magic & Religion', Icon: Sparkles },
-  living:       { label:'Living World',     Icon: Globe },
-  stress:       { label:'Stress',           Icon: AlertTriangle },
+  arcane:       { label:'Magic and religion', Icon: Sparkles },
+  living:       { label:'Living world',     Icon: Globe },
+  stress:       { label:'Stress and stability',           Icon: AlertTriangle },
   calamity:     { label:'Calamity',         Icon: AlertTriangle },
-  neighbour:    { label:'Neighbour System', Icon: Link2 },
-  az:           { label:'A–Z Index',        Icon: List },
-  custom:       { label:'My Custom Content', Icon: Sparkles },
+  neighbour:    { label:'Neighbors', Icon: Link2 },
+  az:           { label:'A–Z index',        Icon: List },
+  custom:       { label:'Custom content', Icon: Sparkles },
 };
 const SECTIONS = COMPENDIUM_SECTIONS.map((s) => ({ ...s, ...SECTION_LOOK[s.tab] }));
 const SECTION_BY_TAB = Object.freeze(Object.fromEntries(SECTIONS.map((s) => [s.tab, s])));
@@ -139,8 +139,8 @@ export function legacyCompendiumTarget(search, hash) {
 // The landing's own head (the old Overview tab's). Each section page's head lives in
 // lib/seoCompendium.js (COMPENDIUM_SECTION_META), shared with the prerender.
 const LANDING_META = Object.freeze({
-  title: 'The SettlementForge Compendium',
-  desc: 'Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems.',
+  title: 'SettlementForge Compendium',
+  desc: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
 });
 
 export default function CompendiumPanel({ config, standalone=false, routeEntry, routeSection }) {
@@ -367,11 +367,15 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // the door's page) is NOT rebuilt and keeps today's frame below, as does the embedded panel.
   const grammar = standalone && activeTab !== 'custom';
   // A section's own field (the sample's rule B), with its clear control inside it.
+  // Its label stands above it and stays while the reader types (T-49 point 3 (g)).
   const searchField = (label) => (
-    <div className="cx-hubsearch cx-field">
-      <input className="cx-search" aria-label={label} value={search} onChange={e=>setSearch(e.target.value)} placeholder={label}/>
-      {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">x</Button></span>}
-    </div>
+    <>
+      <span id="cx-section-search-label" className="sg-label cx-field-label">{label}</span>
+      <div className="cx-hubsearch cx-field">
+        <input id="cx-section-search" aria-labelledby="cx-section-search-label" className="cx-search" value={search} onChange={e=>setSearch(e.target.value)}/>
+        {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">×</Button></span>}
+      </div>
+    </>
   );
 
   let body;
@@ -446,7 +450,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   const back = section && (
     <div style={{ marginBottom:12 }}>
       <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
-        Back
+        Back to the Compendium
       </Button>
     </div>
   );
@@ -468,7 +472,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
           {section && (
             <div className="cx-back">
               <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
-                Back
+                Back to the Compendium
               </Button>
             </div>
           )}
@@ -481,11 +485,9 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
                   ? <><li><a href={`/compendium/${section.slug}`} onClick={toSection}>{section.label}</a></li><li aria-current="page">{entryFromRoute.term}</li></>
                   : <li aria-current="page">{section.label}</li>}
               </ol>
-            ) : (
-              <div className="sg-kicker">Rules and data reference</div>
-            )}
+            ) : null}
             <h1>{section ? section.label : 'Compendium'}</h1>
-            {!section && <p className="sg-deck">How the simulator builds and runs a settlement.</p>}
+            {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
             {rebuilt?.deck && <p className="sg-deck">{rebuilt.deck}</p>}
           </header>
           {section ? (
@@ -510,9 +512,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         <PageHeader eyebrow="Compendium" title={section.label} />
       ) : (
         <PageHeader
-          eyebrow="Rules and data reference"
           title="Compendium"
-          subtitle="How the simulator builds and runs a settlement."
+          subtitle="How a settlement is forged, what it is made of, and how it runs."
         />
       )}
       {panel}

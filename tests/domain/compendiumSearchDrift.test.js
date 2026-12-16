@@ -22,7 +22,7 @@ describe('compendium search — no retired vocabulary drift (Wave H)', () => {
   });
 
   test('tier keywords carry the engine populations, not the old stale bands', () => {
-    const tierEntries = COMPENDIUM_INDEX.filter((e) => e.category === 'Tier');
+    const tierEntries = COMPENDIUM_INDEX.filter((e) => e.category === 'Size');
     expect(tierEntries.length).toBe(CD.tiers.length);
     for (const t of CD.tiers) {
       // Found by its own row (P19), not by the printed word: the reader sees SIZE_LABEL (P38).

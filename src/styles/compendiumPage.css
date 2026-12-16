@@ -24,6 +24,8 @@
   background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0; }
 .sg .cx-search::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 .sg .cx-hubsearch { margin: 0 0 var(--space-6); }
+/* A field's label stands above it and stays while the reader types (T-49 point 3 (g)). */
+.sg .cx-field-label { display: block; margin: 0 0 var(--space-2); }
 /* the field with its clear control and (on the front page) its drop list */
 .sg .cx-field { position: relative; max-width: 34.5rem; }
 .sg .cx-field .cx-search { padding-right: var(--space-9); }

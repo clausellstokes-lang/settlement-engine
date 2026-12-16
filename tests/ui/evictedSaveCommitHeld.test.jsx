@@ -40,7 +40,7 @@ const SESSION = { access_token: 'tok' };
 const SAVE_ID = 'save-held-a';
 const LOCAL_KEY = 'dnd_settlement_saves';
 const BAR_SAYS = 'Nothing was applied. The changes remain here for review.';
-const LEDGER_SAYS = 'Those entries could not be applied. They remain here for review.';
+const LEDGER_SAYS = 'Those entries could not be applied. Try again.';
 // Each arm records its own words (see recordOnLedger).
 const MARK = 'Committed While Signed Out';
 let world;

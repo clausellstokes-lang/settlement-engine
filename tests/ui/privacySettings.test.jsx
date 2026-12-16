@@ -181,7 +181,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     // No concentric card chrome ⇒ the title demotes from <h3> to an inline
     // keyword-row that sits level with the sibling sub-group headers.
     expect(screen.queryByRole('heading', { name: /Privacy/i })).toBeNull();
-    expect(screen.getByText(/Privacy & analytics/i)).toBeTruthy();
+    expect(screen.getByText(/Privacy and analytics/i)).toBeTruthy();
     // The toggle rows still render regardless of chrome.
     expect(screen.getByRole('switch', { name: /Generator research/i })).toBeTruthy();
   });

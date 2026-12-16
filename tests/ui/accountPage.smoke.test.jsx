@@ -96,6 +96,23 @@ describe('AccountPage — decomposition smoke', () => {
     expect(screen.getByText(/no messages from SettlementForge/i)).toBeTruthy();
   });
 
+  // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
+  // model choice, which stands on Data since unit (31)); Data's model field keeps its own Save.
+  test('Profile has no "Save profile"; Data\'s model field keeps its Save', async () => {
+    const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
+    const { unmount } = render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
+    expect(screen.getAllByText('Profile').length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'Edit name' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /save profile/i })).toBeNull();
+    expect(screen.queryByText(/save profile/i)).toBeNull();
+    unmount();
+    render(<AccountPage routeSection="data" onNavigateAdmin={() => {}} />);
+    const field = document.getElementById('account-model-preference');
+    expect(field).toBeTruthy();
+    const save = screen.getByRole('button', { name: /^Save$/ });
+    expect(save.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+  });
+
   test('mounts the durable email-category controls; the product defaults block is withheld (RULED-8 PP1 to PP6)', async () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     render(<AccountPage routeSection="preferences" onNavigateAdmin={() => {}} />);

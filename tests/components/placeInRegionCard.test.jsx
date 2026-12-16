@@ -88,7 +88,7 @@ describe('PlaceInRegionCard — while the Realm or custom content page is closed
     expect(document.getElementById('place-campaign')).toBeTruthy();
     expect(document.getElementById('place-deity')).toBeNull();
     expect(screen.queryByText(/Oru of the Ford/)).toBeNull();
-    expect(screen.getByText('No campaigns yet. Create one in the Library, then return here.')).toBeTruthy();
+    expect(screen.getByText('No campaigns yet. Create one in the Library.')).toBeTruthy();
     expect(config).toEqual({ primaryDeityRef: ref });
   });
 

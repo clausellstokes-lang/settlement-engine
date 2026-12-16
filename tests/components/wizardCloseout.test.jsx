@@ -44,8 +44,8 @@ describe('WizardCloseout — W-2 close-out card', () => {
 
   it('renders the labelled summary card with a header', () => {
     render(<WizardCloseout />);
-    expect(screen.getByRole('group', { name: 'Configuration summary' })).toBeTruthy();
-    expect(screen.getByText('Your settings')).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Your choices' })).toBeTruthy();
+    expect(screen.getByText('Your choices')).toBeTruthy();
   });
 
   it('surfaces humanized config facts as chips', () => {
@@ -56,14 +56,14 @@ describe('WizardCloseout — W-2 close-out card', () => {
     // Labels + values both render; values are humanized.
     expect(screen.getByText('Size')).toBeTruthy();
     expect(screen.getByText('City')).toBeTruthy();
-    expect(screen.getByText('Germanic')).toBeTruthy();
-    expect(screen.getByText('On')).toBeTruthy();
+    expect(screen.getByText('Germanic-inspired')).toBeTruthy();
+    expect(screen.getByText('Yes')).toBeTruthy();
   });
 
-  it('leads with "Nothing set" when config == defaults (the delta is the focal line)', () => {
-    render(<WizardCloseout />);
-    // P3: when nothing deviates from a default roll, say so outright as the headline.
-    expect(screen.getByText(/nothing set/i)).toBeTruthy();
+  it('draws no focal line when config == defaults (STRICT C, row A53: the facts say every choice)', () => {
+    const { container } = render(<WizardCloseout />);
+    expect(container.querySelector('.cr-closeout-focal')).toBeNull();
+    expect(screen.queryByText(/nothing set/i)).toBeNull();
   });
 
   it('promotes the priority emphasis into the focal delta line', () => {

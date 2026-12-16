@@ -78,16 +78,17 @@ function popFigure(size) {
 // button on it as the chosen option"). No rule through the sizes, no dots, no double rule above them: the chosen size
 // wears the kit's chosen blot (the black of `--oc-btn-blotchosen`, its words the paper's, the late sheet's patch,
 // styles/blot.css) behind its name and its figure; every other size is plain words at full ink with the link's hover
-// sign (`.sf-gauge-station`, a11y.css). `blot` is false for a visitor's one size: plain words, no blot. The size's
+// sign (`.sf-gauge-station`, a11y.css). A visitor's one size (Town) wears the same blot (the owner's word of about 05:26
+// UTC on 2026-12-16, over the chair's earlier plain words: "just have town with the black ink button around it"). The size's
 // attribute, its pressed state and its keys are as they were.
 const CHOSEN_INK = 'var(--oc-btn-blotchosen)';
 const CHOSEN_WORDS = 'var(--oc-btn-blotchosenink)';
-function GaugeStation({ value, label, active, onClick, onHover, blot = true }) {
+function GaugeStation({ value, label, active, onClick, onHover, alone = false }) {
   // Bound HERE rather than threaded from HomeHero: the station is a real component
   // and the hook fans into the one shared matchMedia store, so a sixth station costs
   // no listener.
   const mobile = useIsMobile();
-  const inked = active && blot;
+  const inked = active;
   return (
     <button
       type="button"
@@ -98,7 +99,8 @@ function GaugeStation({ value, label, active, onClick, onHover, blot = true }) {
       className={`sf-gauge-station oc-m-inkdarken oc-m-press${inked ? ' sf-btn sf-blot' : ''}`}
       style={{
         // One row of six at the desk, no figure wrapping; two rows of three on a phone (the group wraps).
-        flex: mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0', minWidth: mobile ? 0 : 'max-content',
+        // A visitor's one size stands alone, as wide as its words, so its blot never spans the row (unit (36)(g)).
+        flex: alone ? '0 0 auto' : (mobile ? '0 0 calc((100% - 2 * 8px) / 3)' : '1 1 0'), minWidth: mobile && !alone ? 0 : 'max-content',
         boxSizing: 'border-box', minHeight: 44,
         padding: `${SP.xs}px ${SP.sm}px`,
         background: 'transparent', border: '1px solid transparent',
@@ -147,7 +149,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
   const updateConfig = useStore(s => s.updateConfig);
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
-  const displayName = useStore(s => s.auth.displayName);
   // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
@@ -337,15 +338,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
         // points. Dropping it lets the hero H1 be the unambiguous squint winner.
         <>
           <h1>
-            Welcome back{displayName ? `, ${displayName}` : ''}.
+            {t('hero.v2.headline')}
           </h1>
-          <p style={{
-            margin: `${SP.sm}px auto 0`, maxWidth: 480,
-            fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS['14'], color: BODY, lineHeight: 1.55,
-          }}>
-            Pick a size and forge a settlement, from thorpe to metropolis.
-          </p>
         </>
       )}
 
@@ -412,7 +406,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
           {sizes.map((size) => (
             <GaugeStation
               key={size}
-              blot={!isAnon}
+              alone={sizes.length === 1}
               value={size}
               label={t(`generate.sizes.${size}`)}
               active={pickedSize === size}

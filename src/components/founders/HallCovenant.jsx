@@ -28,10 +28,10 @@ export default function HallCovenant() {
           not for sale. Each is held by one founder.
         </p>
         <p>
-          A founder has the paid Cartographer tier&rsquo;s features, with no renewal.
+          As a founder, you have the Cartographer plan&rsquo;s features, with no renewal.
         </p>
         <p>
-          A founder is shown only by the display name they chose.
+          You are shown only by the display name you choose.
         </p>
       </div>
     </section>

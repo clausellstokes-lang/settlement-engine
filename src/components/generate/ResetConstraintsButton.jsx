@@ -15,7 +15,7 @@
 
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 export default function ResetConstraintsButton() {
   const resetAllToggles = useStore(s => s.resetAllToggles);
@@ -33,7 +33,7 @@ export default function ResetConstraintsButton() {
     // a desk): the count in the help line's voice, Clear all as the page's square chip (crChip.js), no size under 14 px.
     <span className="cr-clear">
       <span className="sg-help-line">
-        {setCount === 0 ? 'Nothing forced or forbidden' : `${setCount} set across the three`}
+        {setCount === 0 ? 'Nothing forced or excluded' : `${setCount} forced or excluded`}
       </span>
       {/* No native title= tooltip (shrink-only census, guidanceRegistry
           walker): the count line beside the button already says what is set,
@@ -41,7 +41,7 @@ export default function ResetConstraintsButton() {
       <Button
         disabled={setCount === 0}
         onClick={() => resetAllToggles?.()}
-        style={crChipStyle(false)}
+        {...crInkChip(false)}
       >
         Clear all
       </Button>

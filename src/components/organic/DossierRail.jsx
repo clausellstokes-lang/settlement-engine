@@ -105,6 +105,41 @@ export const BM_BOX_MOST_REM = 13.5;
  * `--wash-box-dr`) stands this many rem off the window's edge, the room taken out of the box's own width, never the sheet's.
  */
 export const BM_EDGE_GAP_REM = 0.5;
+/**
+ * THE LIST HOLDS WHOLE LINES (CURES LOOK 3, unit (42); found on the chair's pictures of the fourth merge: on a visitor's page at
+ * 1440 by 900 the list's last line stood cut in half under its foot): where the list is longer than the box's room, its height ends
+ * under the last line that fits whole, by the room left below that line up to this band, and while more lies below the band fades
+ * into the paper (dossierRail.css, `[data-more]`, its length handed as `--lk-sl-fade`); the list still scrolls. Its words, order and
+ * folds unchanged; no whole line is given up for the band.
+ */
+export const BM_LIST_FADE_REM = 1;
+const markMore = (list) => list.toggleAttribute('data-more', list.scrollTop + list.clientHeight < list.scrollHeight - 1);
+function holdWholeLines(rail, rem) {
+  const list = rail?.querySelector('.lk-sl-list');
+  if (!list) return;
+  list.style.maxHeight = '';
+  list.style.removeProperty('--lk-sl-fade');
+  const room = list.clientHeight;
+  if (list.scrollHeight <= room + 0.5) { list.removeAttribute('data-more'); return; }
+  const top = list.getBoundingClientRect().top - list.scrollTop;
+  const fade = BM_LIST_FADE_REM * rem;
+  const lines = [];
+  for (const a of list.querySelectorAll('a')) {
+    const range = document.createRange();
+    range.selectNodeContents(a);
+    if (typeof range.getClientRects !== 'function') return;
+    for (const line of range.getClientRects()) lines.push([line.top - top, line.bottom - top]);
+  }
+  const held = Math.max(0, ...lines.filter(([, foot]) => foot <= room).map(([, foot]) => foot));
+  // the next line's head stays wholly out of sight: the band ends above it
+  const next = Math.min(Infinity, ...lines.filter(([, foot]) => foot > held).map(([head]) => head));
+  if (held > 0) {
+    const band = Math.max(0, Math.min(fade, room - held, next - held));
+    list.style.maxHeight = `${held + band}px`;
+    list.style.setProperty('--lk-sl-fade', `${band}px`);
+  }
+  markMore(list);
+}
 
 function placeUnderBar(frame, rail) {
   if (!frame) return;
@@ -120,7 +155,12 @@ function placeUnderBar(frame, rail) {
   // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
   // and holds no list to scroll, its body scrolls inside it.
   const column = frame.querySelector('.lk-sl-column');
-  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame.style.removeProperty(p); return; }
+  if (!column || !standsAsRail(rail)) {
+    for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame.style.removeProperty(p);
+    const list = rail?.querySelector('.lk-sl-list');
+    if (list) { list.style.maxHeight = ''; list.style.removeProperty('--lk-sl-fade'); list.removeAttribute('data-more'); }
+    return;
+  }
   const rest = column.getBoundingClientRect().top + window.scrollY;
   const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
   const cardTop = card ? card.getBoundingClientRect().top + window.scrollY : 0;
@@ -169,9 +209,10 @@ function placeUnderBar(frame, rail) {
     const spill = parseFloat(getComputedStyle(rail).getPropertyValue(right ? '--wash-box-dr' : '--wash-box-dl')) || 0;
     frame.style.setProperty('--lk-bm-w', `${Math.min(BM_BOX_MOST_REM * rem, Math.max(least, margin) - spill - BM_EDGE_GAP_REM * rem)}px`);
   }
+  const listEl = rail.querySelector('.lk-sl-list');
+  if (listEl) listEl.style.maxHeight = '';
   rail.style.maxHeight = 'none';
   const whole = rail.offsetHeight;
-  const listEl = rail.querySelector('.lk-sl-list');
   const listH = listEl ? listEl.offsetHeight : 0;
   rail.style.maxHeight = '';
   frame.style.setProperty('--lk-bm-h', `${whole}px`);
@@ -180,6 +221,7 @@ function placeUnderBar(frame, rail) {
   const least = whole - listH + Math.min(listH, 4.5 * rem);
   frame.style.setProperty('--lk-bm-least', `${least}px`);
   rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
+  holdWholeLines(rail, rem);
 }
 
 /**
@@ -331,7 +373,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', measure);
     document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame?.style.removeProperty(p); };
+    // the list's own scroll says whether more of it lies below (unit (42))
+    const scrolled = (e) => { if (e.target instanceof Element && e.target.classList.contains('lk-sl-list')) markMore(e.target); };
+    frame?.addEventListener('scroll', scrolled, { capture: true, passive: true });
+    return () => { frame?.removeEventListener('scroll', scrolled, { capture: true }); watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h', '--lk-bm-at', '--lk-bm-w', '--lk-bm-clear', '--lk-bm-least']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

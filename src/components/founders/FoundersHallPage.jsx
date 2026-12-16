@@ -55,9 +55,7 @@ import HouseDevice from '../brand/HouseDevice.jsx';
 function HallCounter({ count }) {
   return (
     <div aria-live="polite" className="sg-roll-group">
-      {count.held === 0
-        ? `${count.total} chairs stand ready`
-        : `${count.held} of ${count.total} chairs held`}
+      {`${count.held} of ${count.total} chairs held`}
     </div>
   );
 }
@@ -108,7 +106,6 @@ export default function FoundersHallPage({ onNavigate }) {
                 icon and the dossier cover carry (ODQ §934.17). Decorative: the title
                 under it already names the Hall, so it takes alt=''. */}
             <HouseDevice size={44} alt="" />
-            <div className="sg-kicker">By invitation, I&ndash;XXX</div>
             <h1>The Founders&rsquo; Hall</h1>
           </div>
 
@@ -121,8 +118,6 @@ export default function FoundersHallPage({ onNavigate }) {
                 <ChairPlate key={chair.chair} chair={chair} onOpen={setOpenChair} />
               ))}
             </ul>
-          ) : answered ? (
-            <div className="sg-prose"><p>No chair has been taken yet.</p></div>
           ) : null}
 
 
@@ -137,7 +132,7 @@ export default function FoundersHallPage({ onNavigate }) {
             <RequestChairLetter auth={auth} onSubmit={submitLetter} onLoadStanding={loadStanding} />
           ) : (
             <div className="sg-prose">
-              <p>The Hall is full: {HALL_CHAIR_COUNT} chairs, {HALL_CHAIR_COUNT} names.</p>
+              <p>The Hall is full: all {HALL_CHAIR_COUNT} chairs are held.</p>
             </div>
           )}
 
@@ -149,13 +144,13 @@ export default function FoundersHallPage({ onNavigate }) {
           <hr className="sg-rule" />
           <div className="sg-prose">
             <p>
-              The First Hundred is a separate, unpriced roll.{' '}
               <a
                 href={viewToPath('first-hundred')}
                 onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}
               >
-                Read the roll
-              </a>.
+                The First Hundred
+              </a>{' '}
+              is a separate roll, and not for sale.
             </p>
           </div>
         </div>

@@ -11,9 +11,9 @@
  * settlement" (generate.introTitle), prints over the configuration once a mode is
  * chosen, and that is the title now. The sign-in family
  * was titled in Title Case words its pages do not print ("Sign In" over "Welcome
- * back", "Create Your Account" over "Create your account", "Reset Password" over
- * "Reset your password", "Set a New Password", "Verify Your Email", and "Email
- * Confirmed" over "Verify your email" while the link was still being checked). The
+ * back", "Create Your Account" over "Create account", "Reset Password" over
+ * "Reset password", "Set a New Password", "Verify Your Email", and "Email
+ * Confirmed" over "Confirm your email" while the link was still being checked). The
  * harness mounts each page the way App does (the page's effects first, then App's
  * per-route head), so the title read here is the one a visitor's tab shows.
  */
@@ -77,14 +77,14 @@ describe('each route of the sign-in family is titled by its own heading (P30)', 
   // names the function instead (the chair's amend, 2026-12-06).
   test('sign in, whose heading is a greeting, is titled by its function', () => {
     useStore.setState((s) => ({ auth: { ...s.auth, ...SIGNED_OUT } }));
-    expect(asAppPopUp('signin')).toBe('Welcome back');
+    expect(asAppPopUp('signin')).toBe('Sign in');
     expect(document.title).toBe('Sign in · SettlementForge');
   });
 
   test('a confirmation link still being checked is not titled confirmed', () => {
     useStore.setState((s) => ({ auth: { ...s.auth, loading: true, tier: 'anon', user: null } }));
     const heading = asApp('confirm-email', ConfirmEmailPage);
-    expect(heading).toBe('Verify your email');
+    expect(heading).toBe('Confirm your email');
     expect(document.title).toBe(`${heading} · SettlementForge`);
   });
 

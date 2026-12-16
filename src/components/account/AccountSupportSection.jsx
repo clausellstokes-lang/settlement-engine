@@ -20,7 +20,7 @@ import AccountTickets from './AccountTickets.jsx';
 
 export default function AccountSupportSection({ auth: _auth, operatorMessage = null } = {}) {
   return (
-    <Section title="Customer Support">
+    <Section title="Support">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         {/* FAQ FIRST — self-resolve before opening a ticket. */}
         <div>

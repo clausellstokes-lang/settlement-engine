@@ -15,7 +15,7 @@ import { render, cleanup } from '@testing-library/react';
 import { TiersTab } from '../../src/components/compendium/CatalogTabs.jsx';
 import { COMPENDIUM_INDEX } from '../../src/domain/compendium/searchIndex.js';
 
-const TIER_ENTRIES = COMPENDIUM_INDEX.filter((e) => e.category === 'Tier');
+const TIER_ENTRIES = COMPENDIUM_INDEX.filter((e) => e.category === 'Size');
 
 describe('P19: a tier entry lands on its own row', () => {
   afterEach(() => cleanup());

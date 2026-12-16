@@ -69,7 +69,7 @@ describe('Account Messages reader', () => {
     await waitFor(() => expect(service.markOperatorMessageRead).toHaveBeenCalledWith('direct-1'));
     await waitFor(() => expect(screen.getByLabelText('Unread probe').textContent).toBe('0'));
 
-    fireEvent.click(screen.getByRole('button', { name: /^Reply in Customer Support$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Reply in Support$/i }));
     expect(onReply).toHaveBeenCalledWith(expect.objectContaining({ id: 'direct-1', kind: 'direct' }));
   });
 
@@ -147,7 +147,7 @@ describe('Account Messages reader', () => {
       </OperatorMessagesProvider>,
     );
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Load more messages' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Show earlier messages' }));
     expect(await screen.findByText('The oldest loaded message')).toBeTruthy();
     expect(service.listMyOperatorMessages).toHaveBeenNthCalledWith(2, {
       limit: 100,
@@ -180,7 +180,7 @@ describe('Account Messages reader', () => {
         <AccountMessagesSection />
       </OperatorMessagesProvider>,
     );
-    const loadMore = await screen.findByRole('button', { name: 'Load more messages' });
+    const loadMore = await screen.findByRole('button', { name: 'Show earlier messages' });
     window.dispatchEvent(new Event('focus'));
     await waitFor(() => expect(service.listMyOperatorMessages).toHaveBeenCalledTimes(2));
     expect(loadMore.disabled).toBe(true);
@@ -189,7 +189,7 @@ describe('Account Messages reader', () => {
 
     releaseRefresh(shiftedPage);
     await waitFor(() => expect(screen.getByText('Message 201')).toBeTruthy());
-    fireEvent.click(screen.getByRole('button', { name: 'Load more messages' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show earlier messages' }));
     await waitFor(() => expect(service.listMyOperatorMessages).toHaveBeenCalledTimes(3));
     expect(service.listMyOperatorMessages).toHaveBeenNthCalledWith(3, {
       limit: 100,

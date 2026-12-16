@@ -34,7 +34,7 @@ export function SampleCard({ sample, onFork, forking }) {
       {tierStockImage(sample.tier) && (
         <img
           src={tierStockImage(sample.tier)}
-          alt={`A ${sample.tier} of the kind ${sample.name} is`}
+          alt={`A ${sample.tier} like ${sample.name}`}
           loading="lazy"
           style={{ width: '100%', height: SAMPLE_CARD_IMAGE_H, objectFit: 'cover', display: 'block' }}
         />
@@ -48,12 +48,6 @@ export function SampleCard({ sample, onFork, forking }) {
         </h4>
         {/* The sample's mark is a word in the kit's capitals label (the form of .lk-entry__label:
             sans, 700, spaced capitals, the secondary ink), never a pill (LOOK SITE 1, unit 2). */}
-        <span style={{
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: SECOND,
-          letterSpacing: '0.06em', textTransform: 'uppercase',
-        }}>
-          Sample
-        </span>
         <span style={{
           marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED,
           textTransform: 'capitalize',
@@ -80,7 +74,7 @@ export function SampleCard({ sample, onFork, forking }) {
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Visiting…' : `Visit ${sample.name}`}
+        {forking ? 'Forging…' : `Forge your own ${sample.name}`}
       </Button>
     </article>
   );

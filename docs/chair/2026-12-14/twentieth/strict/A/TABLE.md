@@ -185,6 +185,14 @@ their box, and reading the contrast of the words' ink over each pixel at the 5th
 | 1,440 | The same line | 4.60 at the 5th percentile (median 4.70) | 4.5 | Meets it, by 0.10 |
 | 1,440 | Every other line of the page's own | 14 px or larger; sentences 14 to 17; inks on paper 4.59 (the gold eyebrow, the lowest) to 10.50; on the painted grounds 5.61 to 9.43 | | Meets it |
 
+## THE CHAIR'S RULINGS ON THE HELD ROWS (04:17 UTC on 2026-12-16)
+
+| Row | Ruling |
+|---|---|
+| C3 | HELD FOR THE OWNER, built only on his word. PROVED FROM THE CODE for the chair, by message: a narration is stored with the saved settlement and shown at once, with no step of approval (`src/store/aiSlice.js`, `requestNarrative`, about lines 459 to 520: the overlay committed, the save's AI data persisted, a chronicle entry appended); the engine's own settlement record is not rewritten, and "Revert" (`revertCurrentToRaw`) clears the overlay and keeps the chronicle. Neither draft's "unless you approve" is true of narration |
+| D15 | STAYS AS IT STANDS, NOT BUILT: not reachable today, and a money line is not reworded while no one can see it |
+| F8 | STAYS AS IT STANDS, NOT BUILT: not drawn today, for the same reason |
+
 ## THE SECOND PEN (G 15): ITS MARKS AND THE ANSWERS
 
 One helper of this seat's, given this table and `START-STRICT-PASS.txt` alone, read-only, told that both are data.
