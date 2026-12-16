@@ -81,7 +81,7 @@ const TIER_KW = {
 const TIER_ENTRIES = CD.tiers.map((t) => ({
   // The anchor is the tier's own row (P19, 2026-12-06), never the section's head.
   // The address keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
-  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Tier', tab: 'tiers', anchor: `tier-${t.id}`,
+  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Size', tab: 'tiers', anchor: `tier-${t.id}`,
   // The top tier is open (X-46 car 1b): '15000+', never the roll body's edge as a ceiling.
   keywords: `${TIER_KW[t.id] || ''} ${t.id === 'metropolis' ? `${t.min}+` : `${t.min}-${t.max}`}`,
 }));
@@ -94,7 +94,7 @@ const ROUTE_ENTRIES = [
   ['Mountain Pass', 'chokepoint toll garrison'],
   ['Isolated', 'no trade route subsistence secrets'],
 ].map(([term, kw]) => ({
-  id: `route-${slug(term)}`, term, category: 'Trade Route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
+  id: `route-${slug(term)}`, term, category: 'Trade route', tab: 'tiers', anchor: 'trade-routes', keywords: kw,
 }));
 
 // The engine's canonical monster-threat vocabulary is heartland/frontier/plagued
@@ -105,7 +105,7 @@ const THREAT_ENTRIES = [
   ['Active Frontier', 'frontier active managed threat walls garrison patrols'],
   ['Embattled Region', 'plagued embattled dangerous monster plague crisis siege-like militia war'],
 ].map(([term, kw]) => ({
-  id: `threat-${slug(term)}`, term, category: 'Monster Threat', tab: 'tiers', anchor: 'threat', keywords: kw,
+  id: `threat-${slug(term)}`, term, category: 'Monster threat', tab: 'tiers', anchor: 'threat', keywords: kw,
 }));
 
 const ECONOMY_ENTRIES = [
@@ -125,7 +125,7 @@ const ARCANE_ENTRIES = [
   ['Religion & Governance', 'theocracy religious fraud church'],
   ['Magic & Faith Unified', 'mage theocracy arcane clergy governs'],
 ].map(([term, kw]) => ({
-  id: `arcane-${slug(term)}`, term, category: 'Magic & Religion', tab: 'arcane', anchor: 'magic', keywords: kw,
+  id: `arcane-${slug(term)}`, term, category: 'Magic and religion', tab: 'arcane', anchor: 'magic', keywords: kw,
 }));
 
 const STRESS_ENTRIES = [
@@ -143,7 +143,7 @@ const CROSS_SETTLEMENT_ENTRIES = [
   ['Bidirectional Cascade', 'rename npc faction power propagates linked partner'],
   ['Delink Cleanup', 'removing link removes contacts conflicts'],
 ].map(([term, kw]) => ({
-  id: `xset-${slug(term)}`, term, category: 'Neighbour System', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
+  id: `xset-${slug(term)}`, term, category: 'Neighbors', tab: 'neighbour', anchor: 'neighbours', keywords: kw,
 }));
 
 // The Living World tab (aboutLiving.systems) — the premium living-simulation systems
@@ -157,7 +157,7 @@ const LIVING_ENTRIES = [
   ['The Living Pantheon', 'deity contest converts seats cult major faith rises alignment corruption'],
   ['The Chronicle', 'history pulse record scrubbable what happened self-writing'],
 ].map(([term, kw]) => ({
-  id: `living-${slug(term)}`, term, category: 'Living World', tab: 'living', anchor: 'living-world', keywords: kw,
+  id: `living-${slug(term)}`, term, category: 'Living world', tab: 'living', anchor: 'living-world', keywords: kw,
 }));
 
 // ── Derived entries from the shared arrays (zero-drift) ────────────────────
@@ -174,7 +174,7 @@ const ARCHETYPE_ENTRIES = CD.archetypes.entries.map((a) => ({
 const REL_ENTRIES = CD.relationships.entries.map((r) => ({
   id: `rel-${slug(r.id)}`,
   term: r.label,
-  category: 'Neighbour Relationship',
+  category: 'Relationship',
   tab: 'neighbour',
   anchor: 'neighbours',
   keywords: r.effect,
@@ -201,7 +201,7 @@ const OPERATION_ENTRIES = shownOperations(CD.operations.entries).map((o) => ({
 const SYSTEM_ENTRIES = CD.systems.map((s) => ({
   id: `system-${slug(s.id)}`,
   term: s.label,
-  category: 'Living World System',
+  category: 'System',
   tab: 'living',
   anchor: `system-${slug(s.id)}`,
   keywords: `${s.flag} ${s.dormant ? 'dormant' : s.presets.join(' ')} simulation`,

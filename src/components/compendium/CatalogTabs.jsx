@@ -45,7 +45,7 @@ const THREATS = [['Safe Heartland','Monsters are rumor. Civilian institutions do
 // headings `h2.cx-sec` keeping their anchors; the words as the page printed them.
 export function TiersTab({ _search='' }) {
   return <>
-    <div id="tiers" className="sg-prose cx-note"><p>Tier determines the maximum institution count, population band, and available institution categories.</p></div>
+    <div id="tiers" className="sg-prose cx-note"><p>A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.</p></div>
     <dl className="sg-fields cx-side">
       {CD.tiers.map((t)=>{
         const meta = TIER_META[t.id] || { desc:'' };
@@ -57,19 +57,19 @@ export function TiersTab({ _search='' }) {
           <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">{pop} pop.</span></dt><dd>{meta.desc}</dd></div>);
       })}
     </dl>
-    <h2 className="cx-sec" id="trade-routes">Trade Route Access</h2>
+    <h2 className="cx-sec" id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 className="cx-sec" id="threat">Monster Threat</h2>
+    <h2 className="cx-sec" id="threat">Monster threat</h2>
     <div className="sg-prose cx-note"><p>The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued).</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
     <h2 className="cx-sec" id="terrain">Terrain</h2>
-    <div className="sg-prose cx-note"><p>Terrain steers which resources are nearby, how far a settlement leans on imported food, and which calamity flavour it draws.</p></div>
+    <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
     <dl className="sg-fields cx-side">
-      {CD.terrain.map((t)=>(<div key={t.id}><dt>{t.id}</dt><dd>{t.reading}</dd></div>))}
+      {CD.terrain.map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
     </dl>
   </>;
 }
@@ -80,7 +80,7 @@ export function TiersTab({ _search='' }) {
 // words as the page printed them. UNDER A SEARCH a class is shown, whole, when the text it printed before its rebuild
 // (the concept, the blurb, each level's name and reading, joined as the browser joined them) holds the typed string,
 // as the panel's in-place filter kept or hid each ladder and the card whole; the index counts the rows it shows.
-const EXPORTS_IMPORTS = ['Exports & Imports', "Exports are a settlement's surplus production; imports are the gaps its own chains cannot cover. Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would disrupt its supply) or critical (already under stress or effectively isolated, running on stockpiles). Import capacity follows the trade route: highest for a port, then crossroads, river, and road, and lowest when isolated."];
+const EXPORTS_IMPORTS = ['Exports and imports', "Exports are what a settlement makes beyond its needs; imports fill what its own supply chains cannot. A trade dependency is vulnerable when it leans on open trade routes that a siege or blockade would cut. It is critical when it is already under stress or isolated, living on stockpiles. Import capacity follows the trade route: highest for a port, then a crossroads, a river, and a road, and lowest when isolated."];
 const ladderPrinted = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
 export function EconomyTab({ search = '' }) {
   const q = String(search || '').trim().toLowerCase();
@@ -120,7 +120,7 @@ export function EconomyTab({ search = '' }) {
 // block that held them; a list's row when its label and reading, as the browser joined them, hold the typed string.
 const POWER_LISTS = () => [
   { head: 'Kinds of power', id: 'factions', rows: CD.factionArchetypes,
-    note: "A power's category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses." },
+    note: "A power's category, not its name, decides its kind. Its kind shapes how it seizes or loses power, its people's roles, and how it answers events." },
   { head: 'Governance stability', rows: CD.governance.labels, after: CD.governance.note },
   { head: 'How power changes hands', rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note },
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
@@ -145,7 +145,7 @@ export function PowerTab_({ search='' }) {
   const lists = POWER_LISTS().map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: g.rows.filter((r) => holds(`${r.label}${r.reading}`)) }))
     .filter((g) => g.rows.length || holds(`${g.head}${g.note || ''}${g.after || ''}`));
   return <>
-    <div className="sg-prose cx-note"><p>Archetypes are never picked: no single slider names one, and an archetype appears only once several world inputs have settled far enough into the shape it needs. A power's strength starts from the institutions it holds, then rises or falls with how the public sees the ruling seat.</p></div>
+    <div className="sg-prose cx-note"><p>No single slider picks an archetype: one appears only when several settings lean far enough its way. A power's strength starts from the institutions it holds, then rises or falls with how the public sees whoever rules.</p></div>
     <SectionIndex label="Powers by class" items={[
       ...groups.map((g) => ({ id: g.id, word: g.word, count: g.rows.length })),
       ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
@@ -156,7 +156,7 @@ export function PowerTab_({ search='' }) {
     </div>
     {filtered.length === 0 ? (
       <div className="sg-notice">
-        <p>No archetypes match the current filter.</p>
+        <p>No archetype matches this filter.</p>
         <Button onClick={() => setCat('All')} variant="secondary" size="sm">Clear filter</Button>
       </div>
     ) : (
@@ -212,6 +212,7 @@ const ARCANE_CARDS = [
   ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
   ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
 ];
+const FAITH_HEAD = 'Deity axes';
 function LadderClass({ l, open }) {
   return (
     <section>
@@ -230,7 +231,7 @@ export function ArcaneTab({ search='' }) {
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const axisName = (a) => `${a.label}${a.derived ? ' (derived)' : ''}`;
   const axes = faith.axes.filter((a) => holds(`${axisName(a)}${a.lines.join('')}`));
-  const showFaith = axes.length > 0 || holds(`Deities: the four axes${faith.authorship}${faith.temperNote}`);
+  const showFaith = axes.length > 0 || holds(`${FAITH_HEAD}${faith.authorship}${faith.temperNote}`);
   const ladders = (anchor) => laddersFor('arcane').filter((l) => l.anchor === anchor && holds(ladderText(l)));
   const faithLadders = ladders('faith');
   const magicLadders = ladders('magic');
@@ -240,8 +241,8 @@ export function ArcaneTab({ search='' }) {
   const showCultures = cultures.length > 0 || holds(`Cultures${CD.cultures.note}`);
   const open = !!q;
   return <>
-    <SectionIndex label="Magic & Religion by class" items={[
-      ...(showFaith ? [{ id: 'faith', word: 'Deities: the four axes', count: axes.length }] : []),
+    <SectionIndex label="Magic and religion by class" items={[
+      ...(showFaith ? [{ id: 'faith', word: FAITH_HEAD, count: axes.length }] : []),
       ...faithLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
       ...(showMagic ? [{ id: 'magic', word: 'Magic', count: cards.length }] : []),
       ...magicLadders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
@@ -251,7 +252,7 @@ export function ArcaneTab({ search='' }) {
         deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */}
     {showFaith && (
       <section>
-        <h2 id="faith">Deities: the four axes</h2>
+        <h2 id="faith">{FAITH_HEAD}</h2>
         {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
         <p>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
         {axes.length > 0 && (
@@ -290,7 +291,9 @@ export function ArcaneTab({ search='' }) {
 // blurb and a roll of its levels. The words as the page printed them. UNDER A SEARCH the rows shown are the rows the
 // page showed before its rebuild: a stress by its own match (its name, note or table line); each ladder whole by its
 // own printed text, as the panel's in-place filter kept or hid each ladder.
-const STRESS_LINE = 'Multiple stresses compound. Famine + Political Fracture means food distribution is contested by powers.';
+const STRESS_LINE = 'Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.';
+const STRESS_HEAD = 'Stresses';
+const READING_HEAD = 'Reading a settlement';
 export function StressTab({ search='' }) {
   const stresses = Object.values(STRESS_TYPE_MAP || {});
   const list = stresses.length > 0 ? stresses : [
@@ -303,17 +306,17 @@ export function StressTab({ search='' }) {
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
   const shown = list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
-  const showStress = shown.length > 0 || holds(`Stresses Compound${STRESS_LINE}`);
+  const showStress = shown.length > 0 || holds(`${STRESS_HEAD}${STRESS_LINE}`);
   const ladders = laddersFor('stress').filter((l) => holds(ladderText(l)));
-  const showReading = ladders.length > 0 || holds('Reading a Settlement');
+  const showReading = ladders.length > 0 || holds(READING_HEAD);
   return <>
-    <SectionIndex label="Stress by class" items={[
-      ...(showStress ? [{ id: 'stress', word: 'Stresses Compound', count: shown.length }] : []),
+    <SectionIndex label="Stress and stability by class" items={[
+      ...(showStress ? [{ id: 'stress', word: STRESS_HEAD, count: shown.length }] : []),
       ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
     ]} />
     {showStress && (
       <section>
-        <h2 id="stress">Stresses Compound</h2>
+        <h2 id="stress">{STRESS_HEAD}</h2>
         <p>{STRESS_LINE}</p>
         {shown.length > 0 && (
           <ul className="cx-roll">
@@ -329,7 +332,7 @@ export function StressTab({ search='' }) {
     {/* How the resulting state reads: the settlement-stability and capacity-strain ladders. */}
     {showReading && (
       <section>
-        <h2 id={classAnchor('Reading a Settlement')}>Reading a Settlement</h2>
+        <h2 id={classAnchor(READING_HEAD)}>{READING_HEAD}</h2>
         <div>
           {ladders.map((l) => (
             <section key={l.id}>
@@ -352,8 +355,8 @@ export function StressTab({ search='' }) {
 // page showed before its rebuild: a relationship by its label or effect (the typed string as given) and by its printed
 // text (the string trimmed), as the section's own filter and the panel's in-place filter kept it; a system by its
 // printed text; a class's head and lead shown when a row shows or they hold the string.
-const NEIGHBOUR_LEAD = 'Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.';
-const CROSS_HEAD = 'Cross-Settlement Systems';
+const NEIGHBOUR_LEAD = "Before a settlement is forged, each neighbor's relationship shapes its economy, the weight of its powers, and which institutions it is likely to hold.";
+const CROSS_HEAD = 'Between linked settlements';
 const CROSS_SYSTEMS = [['NPC Contacts','Named NPCs from both settlements paired by category and relationship type.'],['Cross-Settlement Conflicts','Mechanically-derived disputes: market contests, border incursions, intelligence operations.'],['Bidirectional Cascade','Renaming an NPC or power propagates to all linked partner records.'],['Delink Cleanup','Removing a link removes all cross-settlement contacts and conflicts from both settlements.']];
 export function NeighbourTab({ search='' }) {
   const q = String(search || '').trim().toLowerCase();
@@ -484,7 +487,7 @@ export function InstitutionsTab({ _config, search }) {
   if (loadFailed && all.length === 0) {
     return (
       <div role="alert" className="sg-notice">
-        <p>The institution catalog could not load.</p>
+        <p>The institutions could not load.</p>
         <Button onClick={() => { if (typeof window !== 'undefined') window.location.reload(); }} variant="secondary" size="sm">Reload</Button>
       </div>
     );
@@ -498,11 +501,11 @@ export function InstitutionsTab({ _config, search }) {
           ? <><strong>{shown.length}</strong> results</>
           : <><strong>{all.length}</strong> institutions</>}
       </p>
-      <p>Each entry rolls a base chance shifted by the matching priority slider band; a Core entry always generates.</p>
+      <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">
-        No institutions match your search. Clear the search to see the full catalog.
+        No institution matches this search. Clear it to see them all.
       </p>
     ) : (<>
       <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
@@ -513,7 +516,7 @@ export function InstitutionsTab({ _config, search }) {
             <RollRow key={inst.name} id={institutionAnchor(inst.name)}
               name={institutionDisplayName(inst)}
               core={inst.required ? 'Core' : null}
-              coreTitle="Always present at this tier. Generated every time, never rolled by chance."
+              coreTitle="Always appears at this size."
               open={!!search}
               fact={{ label: 'Size', value: tierLabel(institutionFacts(inst).size) }}>
               {inst.desc && <p>{inst.desc}</p>}

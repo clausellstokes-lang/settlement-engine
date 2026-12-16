@@ -76,7 +76,7 @@ export const VIEW_DESCRIPTIONS = {
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
-  compendium: 'The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog.',
+  compendium: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)

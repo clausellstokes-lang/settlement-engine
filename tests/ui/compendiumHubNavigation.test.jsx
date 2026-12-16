@@ -56,7 +56,7 @@ async function mountHost(path) {
   return render(<Host />);
 }
 const grid = (c) => c.querySelector('nav[aria-label="Compendium sections"]');
-const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back');
+const backButton = (c) => [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Back to the Compendium');
 
 describe('H2 — a box opens its section page, pushed; Back returns', () => {
   it('clicking the Institutions box pushes /compendium/institutions, and Back pushes /compendium', async () => {

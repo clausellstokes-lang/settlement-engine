@@ -70,9 +70,9 @@ vi.mock('../../src/store/index.js', () => {
 function assertLandingTrimmed(container) {
   const text = container.textContent;
   expect(container.querySelector('[data-compendium-grid]')).not.toBeNull();
-  expectAbsentWithAnchor(text, 'rendered by the deterministic engine', 'Tiers & Routes', 'the landing text');
-  expectAbsentWithAnchor(text, 'It cannot drift from what the simulator actually does', 'Tiers & Routes', 'the landing text');
-  expectAbsentWithAnchor(text, 'The sample world is', 'Tiers & Routes', 'the landing text');
+  expectAbsentWithAnchor(text, 'rendered by the deterministic engine', 'Size and region', 'the landing text');
+  expectAbsentWithAnchor(text, 'It cannot drift from what the simulator actually does', 'Size and region', 'the landing text');
+  expectAbsentWithAnchor(text, 'The sample world is', 'Size and region', 'the landing text');
 }
 
 describe('CompendiumPanel — decomposition smoke', () => {
@@ -141,7 +141,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(existsSync(join(ROOT, 'public', 'backgrounds', 'compendium', `${slug}.webp`)), slug).toBe(true);
     }
     // No tile carries a description line any more (H13): the name and the count only.
-    expect(links[0].textContent).toBe('Tiers & Routes6');
+    expect(links[0].textContent).toBe('Size and region6');
     // H14, AS N-136 point 2 (c) RULES IT (ONE DOOR, ONE MARK): with purchases closed (this
     // test build) and its door shut, My Custom Content wears the door's own two words and
     // neither the launch skin nor the launch pill; no tile wears the launch pill
@@ -150,18 +150,18 @@ describe('CompendiumPanel — decomposition smoke', () => {
     expect(links[11].querySelector('[data-under-development-mark]')?.textContent).toBe('Under development');
     expect(links.filter((a) => a.querySelector('[data-launch-pill]'))).toEqual([]);
     // The twelfth box is My Custom Content (ruling H4); the mode toggle is gone.
-    expect(links[11].textContent).toContain('My Custom Content');
+    expect(links[11].textContent).toContain('Custom content');
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(screen.queryAllByRole('tab')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: /Built-in Catalog/ })).toBeNull();
     // No Back on the landing.
-    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to the Compendium' })).toBeNull();
   });
 
   test('a section page leads with Back, its title and its own search', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
-    const back = screen.getByRole('button', { name: 'Back' });
+    const back = screen.getByRole('button', { name: 'Back to the Compendium' });
     expect(screen.getByRole('heading', { level: 1, name: 'Institutions' })).toBeTruthy();
     expect(screen.getByLabelText('Search this section')).toBeTruthy();
     // Back comes first: before the heading in document order.
@@ -181,8 +181,8 @@ describe('CompendiumPanel — decomposition smoke', () => {
   test('an entry page also leads with Back', async () => {
     const CompendiumPanel = (await import('../../src/components/CompendiumPanel.jsx')).default;
     render(<CompendiumPanel standalone routeEntry="tier-thorp" />);
-    expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1, name: 'Tiers & Routes' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Back to the Compendium' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Size and region' })).toBeTruthy();
   });
 
   // H8 (the owner: "The search bar acts as a search bar that filters based on string
@@ -193,7 +193,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
     expect(container.querySelectorAll('input')).toHaveLength(1); // one box, no second search
     const root = container.querySelector('[data-compendium-filter-root]');
     const visible = () => [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-filter-hidden]')).map((el) => el.textContent).join(' ');
-    expect(visible()).toContain('Flavours');
+    expect(visible()).toContain('Kind by terrain');
     fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'FLOOD' } });
     expect(visible().toLowerCase()).toContain('flood');
     expect(root.querySelectorAll('[data-filter-hidden]').length).toBeGreaterThan(0);

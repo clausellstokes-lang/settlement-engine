@@ -32,7 +32,7 @@ describe('P38: the Compendium says "Thorpe"', () => {
   });
 
   it('the tier entry reads "Thorpe" at its unchanged address', () => {
-    const entry = COMPENDIUM_INDEX.find((e) => e.category === 'Tier' && e.anchor === 'tier-thorp');
+    const entry = COMPENDIUM_INDEX.find((e) => e.category === 'Size' && e.anchor === 'tier-thorp');
     expect(entry).toMatchObject({ id: 'tier-thorp', term: 'Thorpe' });
   });
 

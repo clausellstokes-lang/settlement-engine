@@ -119,7 +119,7 @@ function buildIndexEntries() {
   }
   for (const s of CD.systems) out.push({ term:s.label, tab:'living', anchor:`system-${slug(s.id)}`, kind:'System' });
   for (const r of CD.relationships.entries) out.push({ term:r.label, tab:'neighbour', anchor:'neighbours', kind:'Relationship' });
-  for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Tier' });
+  for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Size' });
   for (const f of CD.calamity.flavors) out.push({ term:f.title, tab:'calamity', anchor:`calamity-${slug(f.key)}`, kind:'Calamity' });
   return out;
 }
@@ -146,7 +146,7 @@ export function AtoZIndex({ onNavigate }) {
     <SectionIndex label="A to Z by letter" whole items={groups.map(([letter, list]) => ({ id: classAnchor(letter), word: letter, count: list.length }))} />
     <div id="az">
       <div className="sg-prose cx-note">
-        <p>Every named entry in the Compendium ({total} in all) in one alphabetical index.</p>
+        <p><strong>{total}</strong> entries</p>
       </div>
       {groups.map(([letter, list]) => (
         <section key={letter}>
