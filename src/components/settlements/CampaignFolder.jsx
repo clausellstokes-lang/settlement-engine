@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {ChevronDown, ChevronRight, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -299,7 +299,7 @@ export function CampaignFolder({
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
             site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
         <span style={{ marginLeft:'auto', display:'inline-flex' }}>
-          <IconButton Icon={collapsed ? ChevronRight : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
+          <IconButton Icon={collapsed ? ChevronUp : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
             word={`${collapsed ? 'Expand' : 'Collapse'} ${collapsed ? '▴' : '▾'}`} aria-expanded={!collapsed}
             onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
         </span>

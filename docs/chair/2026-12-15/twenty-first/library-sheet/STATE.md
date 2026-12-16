@@ -43,6 +43,15 @@ on the wash `library` at the working width, beside its page `settlement`), `src/
 - At 390: no sideways scroll on any of the four states (measured: scrollWidth 390); every control of the shelf reached
   by Tab inside the viewport, and Enter on a name opens the settlement (measured in Chromium on the e2e mode's server).
 
+## UNIT 2: THE CAMPAIGN FOLDER'S MARK, BUILT (the chair's message of 00:09 UTC on 2026-12-16)
+
+`src/components/settlements/CampaignFolder.jsx`: the fold's icon where the map's gate turns icons on was a sideways
+chevron when folded; it is now the site's `ChevronUp` (folded) and `ChevronDown` (open), the ruled pair, at the head's
+right end. Icons off (every Library page), the control prints "Collapse ▾" open and "Expand ▴" folded (unit 1).
+Measured in Chromium at 1440 and 390, open and folded: the control's right edge equals the head's, no glyph drawn
+sideways, no svg drawn. The label words and the spoken names are unchanged. No sign-in file and nothing under
+`components/map` changed.
+
 ## CHOICES MADE, FOR STRIKING (14)
 
 1. The sheet is the grammar's working sheet (1040 px box) on a new outline `library` seeded by its name, not the
@@ -88,7 +97,8 @@ None. No ceiling, golden or stored shape moved.
 1. `git fetch origin lane/library-sheet-2026-12-15` and stand at its tip; read this file, the seating message in the
    chair's `seats/` folder (`docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
    COMMON-TWENTY-FIRST and the chair's entries X-5 and newer.
-2. UNIT 1 is pushed. NEXT: when the chair's message names THE SECOND MERGE pushed on `lane/fifth-join-2026-12-13`,
+2. UNITS 1 AND 2 are pushed; UNIT 3 (the eleven look pins re-aimed at the sheet, the chair's message of 00:09
+   UTC) follows. NEXT: when the chair's message names THE SECOND MERGE pushed on `lane/fifth-join-2026-12-13`,
    `git merge` that sha (a merge, never a rebase). Expect meetings in `CampaignFolder.jsx` (the second merge brings the
    folder head on a phone) and in `Button.jsx`/`IconButton.jsx` users (the hand-written buttons as blots, the icon
    button's word class) and the link's hover sign: keep both sides' intent (the head's phone form from the merge; this
