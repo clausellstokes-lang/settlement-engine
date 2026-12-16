@@ -17,7 +17,7 @@ the words are not fast track: each unit's words in a commit of their own whose s
 | (n2) | an unknown Gallery collection shows (n1)'s page, "Browse the Gallery" to /gallery | BUILT `81c15954245c655433fcbf78c1cd368104d6340d` (code `90bf8cc2e`, WORDS `5eb0dd38170335e127de621ad682d1ac8fa32191`) |
 | (n3) | the bare address goes to /home for everyone | BUILT `ae2b83f22fa14c5f219a8f610bf9a7ee6fbebbec` (code `9d8324e72`; no words) |
 | (n4) | the two screens when a page fails to draw | BUILT (code `052baa43945d6c18124ac2b756b4ad420a4a9cf2`, WORDS `3b7ed7eb66dba1f6bc2682286bf31034dc569c14`) |
-| (n5) | the update notice, a strip of paper; "Dismiss" becomes "Not now" | not begun |
+| (n5) | the update notice, a strip of paper; "Dismiss" becomes "Not now" | BUILT (code `ba5bf441717db97835bd056ed3ea8f826254d0a8`, WORDS `8e7d7194a450fdc2bccccd9c5f069468b7754e1e`) |
 
 ## UNIT (n1)
 
@@ -156,6 +156,29 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
 | (i) the route's | This page could not be shown. / (no line) / Reload / Try again | This page could not be shown. / Reload the page to try again. / Reload / Try again |
 | (ii) the whole site's | This page could not be shown. / Reload the page to try again. / (no button) | This page could not be shown. / Reload the page to try again. / Reload |
 
+## UNIT (n5)
+
+- `src/components/StaleDeployNotice.jsx`: the same fixed strip at the screen's foot, now `className="sf-stale-strip"`,
+  the paper's tone `var(--sem-page-bg)` and the body's ink (was ink with cream words and a hairline); "Reload" Button
+  `secondary` (the sepia blot; was `primary`, the gold); "Not now" the ghost in the strong ink (was cream). Every
+  press, `STALE_DEPLOY_EVENT` and `isStaleDeployNoticeShown` unchanged.
+- `src/styles/staleDeployNotice.css` (new, 4,848 B, not render-blocking: asked for by a dynamic import at the module's
+  start, as Button asks for `blot.css`, so a stale tab holds it before the notice is raised): `--wash-strip-dt` and
+  `--wash-strip` copied letter for letter from the generator's output (identical in all 14 wash files) and a
+  `::before` of the paper masked by it above the strip's box: the footer strip's own torn head. Before the sheet
+  arrives the top is straight.
+- `tests/components/staleDeployNotice.test.jsx`: the strip's look; its mask held equal to
+  `outline('about')`'s `--wash-strip` from `scripts/generate-wash-outlines.mjs`; the one word.
+- MEASURED (the notice forced on over `/gallery` by serving its flag as true): at 1440 and 768 the strip's top 839,
+  height 61 (a window 900 high); at 390 top 737, height 107; the torn top 35 px over the page, masked; Reload
+  `--blot-ink` `#A08060`.
+
+### WORDS OF (n5), old beside new (commit `8e7d7194a`)
+
+| key | old | new |
+|---|---|---|
+| `STALE_DEPLOY_COPY.dismiss` | Dismiss | Not now |
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (n1) The page is a view of the shell (`not-found`), not a route: it has no path, so no table the sitemap or the
@@ -178,6 +201,8 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
    (measured: Pricing's veiled painting, no paper).
 10. (n4) (i) The heading is the page's h1 (today an unstyled div), at the grammar's 36 px.
 11. (n4) (ii) The sheet stands 15 percent of the screen's height below its top; its heading 28 to 36 px by width.
+12. (n5) The strip's torn top is the footer strip's mask (`--wash-strip`), copied from the generator's output into a
+    sheet of the notice's own, held equal by a test; "Not now" stays a ghost (plain words) in the strong ink.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -214,10 +239,10 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
 
 ## RESUME PLAN
 
-A successor ON ANOTHER ACCOUNT starts here alone. Fetch `lane/not-found-2026-12-16`; its tip must be the sha this
-lane last reported to the chair (the table above names each unit's commits). `npm ci`. Read COMMON-TWENTIETH.md and
-COMMON-TWENTY-FIRST.md on the record (`lane/chair-2026-11-08`), the chair's file from X-7, the STYLE GUIDE, and the
-seating message in `seats/` or `prompts/START-NOT-FOUND-1.txt`. Then build the first unit the table shows "not begun",
-in order, each pushed alone by `git push origin HEAD:refs/heads/lane/not-found-2026-12-16`, its words in a WORDS commit
-of their own, this file current at each push. The ninth merge's sha comes by message: merge it in (never a rebase),
-run the gates, push.
+ALL FIVE UNITS ARE BUILT. A successor ON ANOTHER ACCOUNT starts here alone. Fetch `lane/not-found-2026-12-16`; its tip
+must be the sha this lane last reported to the chair (the units' table names each commit). `npm ci`. Read
+COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on the record (`lane/chair-2026-11-08`), the chair's file from X-18,
+the STYLE GUIDE, and the seating message in `seats/SEAT-NOT-FOUND-1.txt` and `prompts/START-NOT-FOUND-1.txt`. What
+remains is the chair's: its reading of (n4) and (n5) and their WORDS commits, any ruling on the CHOICES MADE, and the
+next merge's sha by message, which is merged in (never a rebase), its gates run, and pushed by
+`git push origin HEAD:refs/heads/lane/not-found-2026-12-16`, this file current at each push.
