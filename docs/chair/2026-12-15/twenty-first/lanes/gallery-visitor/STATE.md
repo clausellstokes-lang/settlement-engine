@@ -351,6 +351,18 @@ keeping its own copy) and of about 05:21 UTC ("Also remove the forge your own in
   two reds the join's own (`houseDescReadCensus` pinned total; `playerFilesAtRest` (f)), red on the base as well. No case green on
   the base is red here.
 
+## THE FIFTH MERGE TAKEN IN; (43) MEASURED ON IT (the chair's message of 06:17 UTC on 2026-12-16)
+
+- MERGED `lane/fifth-join-2026-12-13` at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (a merge). Two meetings: `organic/dossierRail.css`
+  (a blank line); `src/copy/landing.js`, where the fifth's strict pass named the row's button ("Open {name}") and added `voteOne`
+  beside this lane's (44): kept the fifth's form with (44)'s words, `votes: '{n} likes'`, `voteOne: '1 like'`; its pin in
+  `tests/ui/homeLanding.test.jsx` moved with the word ("1 vote" to "1 like", "1 votes" to "1 likes"). This lane's cases green on
+  the merged tree (81 of 81: the guarantee, the switch, the landing, the votes' security cases).
+- (43) ON THE FIFTH: the shared Gallery page's dark bar begins at 123.8 px at 1440 by 900 and at 1280 by 720, equal to a saved
+  town's (header strip's foot 40.8 px). ONE EXPRESSION: `--sf-page-room` (App.jsx) is handed from the same expression as main's
+  padding and is read only by pages off the dossier's sheet (styles/siteWash.css); this page stands on the dossier's sheet, sets
+  no room of its own, and takes main's padding (82 px), the same figure the variable holds. Nothing to change.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
