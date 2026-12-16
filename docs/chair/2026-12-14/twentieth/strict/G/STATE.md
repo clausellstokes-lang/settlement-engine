@@ -1,4 +1,4 @@
-STRICT G 1 BUILT (the build's sha is in the close line and below) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT G 1 BUILT `053681239` (closed at its line; the held rows ruled and not built: RESUME PLAN) | lane `lane/strict-g-2026-12-16`, made at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (THE FIFTH MERGE, the tip of `lane/fifth-join-2026-12-13`).
 
 # STRICT G 1: STATE
 
@@ -63,17 +63,35 @@ than the headings taking the tabs' (the Terms, the Privacy page and the Guide na
 OPTIONAL FOLLOW-UPS, NOT BUILT: the unreached panel parts of `auth/authUI.jsx` and the ten unread keys of `auth.*`
 removed; one key per wait where one string serves two acts (rows 17, 260).
 
+## UNIT 3: AFTER THE CLOSE (07:28Z to 07:40Z)
+
+THE BUILD PUSHED at `053681239` (hook green); the close line sent. THEN THREE MESSAGES OF THE CHAIR reached this seat,
+sent at 06:41 and 06:46 UTC (the read's rows for these pages, two parts) and 07:04 UTC (the ruling on the 127 held
+rows): they had waited for the turn's end. All three are BY MESSAGE ALONE: their rows enter no file. The ruling is
+recorded in the table's rows alone ("RULED 07:04 (a)" to "(n)" in each held row's verdict and reason). The chair's
+question (o) answered by message: no helper was given any row sent by message. This seat stopped at its context line
+and built nothing of them.
+
 ## RESUME PLAN (for a successor on another account, which holds none of this session)
 
-1. Fetch the record and this lane by name; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in
-   `seats/`, the two start files at `21f15ce1`, and the chair's entries newer than X-12 that name STRICT G.
-2. DONE at the build's sha (above). If this lane's tip holds TABLE.md alone: run the second pen (START-STRICT-PASS G 15) on TABLE.md, answer each mark
-   in the table's part three, then build every REWRITTEN row (none is GONE), each string and its pins in one commit,
-   the pins listed old beside new in part three for the chair's signature. Files: the components under
-   `src/components/account/`, `src/components/auth/`, `AccountPage.jsx`, `AuthModal.jsx`, this surface's keys of
-   `src/copy/en.js` (only the keys the rows name, in place), the entries of this surface's views in `src/lib/routes.js`.
-   No file under `supabase/` or `tests/security/`; nothing of `AccountShareTakeDown.jsx` (a security test reads it).
-3. Gates: the hook at each push; the named pins; `tests/lint/appVoice.walker.test.js`;
-   `tests/security/accountShareEnd.pglite.test.js` and `tests/security/profileColumnGrants.pglite.test.js` by name
-   (they name this surface's files), one worker; `npm run check:tail` once before the build's push.
-4. Push by `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16`; close with `STRICT G 1 BUILT <sha>`.
+1. Fetch the record and this lane by name (tip `053681239` or one commit past it with this STATE); read
+   COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in `seats/`, the two start files at `21f15ce1`, and the
+   chair's entries newer than X-13 that name STRICT G.
+2. ASK THE CHAIR BY MESSAGE to send again the read's rows for these pages (its messages of 06:41 and 06:46 UTC on
+   2026-12-16): they stand in no file. Each read row whose fix is words alone and not held is a row to add or move in
+   the table and build; a fix of form (a size, an ink, a label tied to its field, where a link leads, a new line where
+   no element stands) goes to the table's part two; a message stays held.
+3. BUILD THE HELD ROWS AS RULED: every row whose verdict reads "HELD, RULED: BUILD" (its draft, as amended in its
+   reason), "RULED: GONE" (row 149) or "RULED: KEPT" (no change). Words alone, exact replacements, as unit 2 did; every
+   pin moved in the same commit, listed old beside new in part three; a pin of the sign-in pop-up's words marked (P)
+   and sent to the chair for signature BEFORE the push. Row 17: list which places took a step's word. Rows 222, 223,
+   227: keep each count's own singular-or-plural code. Nothing of `AccountShareTakeDown.jsx` changes unless its row is
+   ruled to build and `tests/security/accountShareEnd.pglite.test.js` is run on it by name, one worker.
+4. Files: `src/components/account/`, `src/components/auth/`, `AccountPage.jsx`, `PrivacySettings.jsx`, this surface's
+   keys of `src/copy/en.js` in place, this surface's entries of `src/lib/routes.js`; for a held row printed by another's
+   file (`lib/surveyorByok.js`, `lib/emailPreferences.js`, `config/pricing.js`, `lib/refusalReasons.js`), ask the
+   chair first. No file under `supabase/` or `tests/security/`.
+5. Gates: the hook at each push; the named pins (the 58 files of unit 2 and any new); `tests/lint/appVoice.walker`;
+   the two security tests by name, one worker; `npm run check:tail` once (it stops on the base's `validate:packets`;
+   run its later steps by name). Push by `git push origin HEAD:refs/heads/lane/strict-g-2026-12-16`; close with
+   `STRICT G 2 BUILT <sha>`.
