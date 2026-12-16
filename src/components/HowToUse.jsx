@@ -167,8 +167,10 @@ function Q({ children }) {
  */
 export const GUIDE_CONTROLS = Object.freeze({
   'Create': 'src/lib/routes.js',
-  'Basic': 'src/components/generate/ModeSelector.jsx',
-  'Advanced': 'src/components/generate/ModeSelector.jsx',
+  'Advanced': 'src/components/generate/ChangeModeBar.jsx',
+  // Built from a template: the hero's button for a signed-out visitor, whose one size is a town (`HomeHero.jsx`).
+  'Forge a town': { file: 'src/copy/en.js', template: 'Forge a {tier}', fill: { tier: 'town' } },
+  'Designer mode': 'src/components/generate/WizardEmptyState.jsx',
   'Size': 'src/components/ConfigurationPanel.jsx',
   'Trade route': 'src/components/ConfigurationPanel.jsx',
   'Terrain': 'src/components/ConfigurationPanel.jsx',
@@ -186,24 +188,24 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Random': 'src/components/generate/CharacterPresetCard.jsx',
   'Custom': 'src/components/generate/CharacterPresetCard.jsx',
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
-  'Settlement stress': 'src/components/ConfigurationPanel.jsx',
+  'Stress': 'src/components/ConfigurationPanel.jsx',
   'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
   'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
-  'Has neighbours': 'src/components/library/LibraryToolbar.jsx',
+  'Has neighbors': 'src/components/library/LibraryToolbar.jsx',
   'In crisis': 'src/components/library/LibraryToolbar.jsx',
-  'More': 'src/components/settlements/SettlementCard.jsx',
+  'Actions': 'src/components/settlements/SettlementCard.jsx',
   'Canonize': 'src/components/settlements/SettlementCard.jsx',
   'Books and export': 'src/components/settlements/CampaignFolder.jsx',
-  'Import': 'src/components/settlements/CampaignFolder.jsx',
+  'Import notes': 'src/components/settlements/CampaignFolder.jsx',
   'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
   'Session mode': 'src/components/settlement/NextActionRail.jsx',
   'Share': 'src/components/organic/editModeVerbs.jsx',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
-  'Save & verify': 'src/components/account/AccountAiKeysSection.jsx',
+  'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
 });
 
 function QuickStart() {
@@ -213,10 +215,11 @@ function QuickStart() {
     <>
       <p>No account is needed until you save.</p>
       <ol className="guide-steps">
-      <Step>Open <Q>Create</Q> and choose <Q>Basic</Q> or <Q>Advanced</Q>.</Step>
-      <Step>Choose a <Q>Size</Q>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
-      <Step>Choose a <Q>Trade route</Q> and a <Q>Terrain</Q>.</Step>
-      <Step>Press <Q>Forge a settlement</Q>.</Step>
+      {/* STRICT I 1, the chair's order of 09:30 UTC on 2026-12-16: each step names the controls of the state it
+          describes; signed out unless the step says otherwise (GenerateWizard.jsx, HomeHero.jsx, WizardEmptyState.jsx). */}
+      <Step>Open <Q>Create</Q> and press <Q>Forge a town</Q>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
+      <Step>Signed in, choose any size first, or press <Q>Designer mode</Q> to set the details yourself.</Step>
+      <Step>In the designer, choose a <Q>Size</Q>, a <Q>Trade route</Q> and a <Q>Terrain</Q>, then press <Q>Forge a settlement</Q>.</Step>
       <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
       <Step>At the table, press <Q>Open Tonight</Q> on the <Q>Overview</Q> tab.</Step>
       <Step>Press <Q>Save to Library</Q>.</Step>
@@ -234,7 +237,7 @@ function PowerUser() {
       <div className="guide-group">
         <SubHead>Set what the settlement cares about</SubHead>
         <p>
-          In <Q>Advanced</Q>, the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
+          Signed in, press <Q>Designer mode</Q> on <Q>Create</Q>, then <Q>Advanced</Q>. There the <Q>Priorities</Q> (Economy, Military, Magic, Religion and Criminal) make institutions of
           that kind more likely. Raising one slider does not move the others.
           High Religion with low Magic triggers heresy suppression.
           High Criminal with low Military enables shadow governance.
@@ -253,7 +256,7 @@ function PowerUser() {
         <SubHead>Force or exclude institutions, and add stresses</SubHead>
         <ol className="guide-steps">
         <Step>In <Q>Advanced</Q>, under <Q>Institutions</Q>, force or exclude an institution.</Step>
-        <Step>Under <Q>Settlement stress</Q>, choose one or more stresses.</Step>
+        <Step>Under <Q>Stress</Q>, choose one or more stresses.</Step>
         </ol>
         <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
         <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
@@ -422,9 +425,9 @@ function Reference() {
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier' } : s)),
     { heading: 'Use the Library and the Gallery', rows: [
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface stands here instead.
-      ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbours</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
-      ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>More</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
-      ['Import', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import</Q> reads notes you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
+      ['Search and filters', <>Search finds settlements, NPCs and powers by name. Under <Q>Filters</Q>, <Q>Pending edits</Q> shows settlements edited since they were canonized. <Q>Has neighbors</Q> shows linked ones, and <Q>In crisis</Q> those whose health is vulnerable or critical.</>],
+      ['Canonize', <>In the {LIBRARY}, press <Q>Canonize</Q> in a saved settlement&rsquo;s <Q>Actions</Q> menu. Canon locks its NPC and power names and starts its campaign timeline.</>],
+      ['Import', <>In a campaign folder&rsquo;s <Q>Books and export</Q> menu, <Q>Import notes</Q> reads what you paste or upload, one event a line. You confirm each event before it joins the Chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each.</>],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
@@ -446,7 +449,7 @@ function Reference() {
       ['Profile image', 'An image you upload is cropped to a circle.'],
       ['Support', 'Ask anything not answered there in a new ticket.'],
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
-      ['AI & keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save &amp; verify</Q> checks it.</>],
+      ['AI & keys', <>A key that does not start with sk-ant- can still be saved. <Q>Save and verify</Q> checks it.</>],
     ]},
     // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
     // open, by the doors' one record, and comes back with it, its rows as they were.
