@@ -850,7 +850,14 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     check('ruin', ['Settlement lifecycle', 'Relic ruin']);
     check('seat', ['The peace engine', 'Secure office']);
     check('band', ['Abandoned site']);
-    check('no preset', 2); // STRICT E row 130: the dormant line reads "Runs in no preset" check('runs in', 21); // STRICT E row 130: "Runs in" heads the 19 lit lines and the 2 dormant ones check('intensity', 7); check('the', 51); check('goal', 0); check('surplus', 0);
+    // STRICT E row 130: the dormant line reads "Runs in no preset".
+    check('no preset', 2);
+    // STRICT E row 130: "Runs in" heads the 19 lit lines and the 2 dormant ones.
+    check('runs in', 21);
+    check('intensity', 7);
+    check('the', 51);
+    check('goal', 0);
+    check('surplus', 0);
     fireEvent.change(field, { target: { value: '' } });
     fireEvent.click([...c.querySelectorAll('button')].find((b) => b.textContent === 'Show keys'));
     check('enabled', 21); check('food_security', ['Food security']); check('the', 52);

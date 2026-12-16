@@ -62,6 +62,14 @@ landing's own description, the same page) given the same line (N-96 (b), the che
 description). (2) Part 2 goes to a look seat. (3) Part 3 not changed in this pass. (4) Part 4 not built. (5) The R1
 rows and the six base reds as listed.
 
+## The chair's reading of the build (message of 05:13 UTC): ACCEPTED, two mends
+(1) MENDED: `tests/ui/compendiumGrammar.test.jsx`, the Living world search pin: six checks had been written on one
+line behind a comment, so five did not run. Each now stands on its own line, its note above it; all run and pass, no
+count moved ("intensity" 7, "the" 51, "goal" 0, "surplus" 0, as on the base). No other test line of this lane holds code
+behind a comment (checked over the lane's whole test diff). (2) Rows 2 and 72: already one line in both places at
+f44b0f45, "Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and
+calamities." (113 characters); no test pins either line. (3) SIGNED by the chair: the page-words pin, 2,149 to 2,160.
+
 ## For the chair, added at the build
 - Row 77 drafted, not built (the guard `compendiumMonsterThreat` pins the three keys in the note).
 - Row 152: the global search's "Exports & Imports" result keeps its word (its id is an address).
