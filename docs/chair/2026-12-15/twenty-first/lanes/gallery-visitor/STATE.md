@@ -669,11 +669,11 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. NEXT: From the maker's order and pages (220 in place), and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
-   (54) is BUILT (migration 223). The Chronicle item is pushed. From the maker is BUILT (224). (54) was ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
-   with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
-   Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
-3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then
+2. NEXT: HOLD (the chair's message of 13:15 UTC on 2026-12-16). Every ordered unit is built, pushed and accepted: (53), (54) with
+   migration 223, (55) the Library's Community, the seventh merge, the bar's facts line, the Chronicle tab, From the maker with
+   migration 224, the not-open outcome (its (55)) and its page (56). The branch at `b5ce6b24` is the one the eleventh merge takes,
+   after the tenth. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
+3. On the owner's list, his alone: migrations 218, 219, 220, 223 and 224 applied (223 only with 221 and 222) by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,
    the full sha COPIED from `git rev-parse HEAD`, never retyped; end the turn after each push.
