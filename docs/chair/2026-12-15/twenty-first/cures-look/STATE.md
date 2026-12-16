@@ -341,7 +341,8 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 | (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
 | (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
 | (29) | War and Faith hidden behind one switch file each, `src/config/` | STOPPED (sent 03:36 UTC): `tests/security/campaignPartsReadThePage.test.jsx`, "the maker's own page (the control): ... the War tab print as today"; built, not committed |
-| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT (this push) |
+| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
+| merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE (this push) |
 | (31) | the Account's AI model choice to the head of Data, its own Save | waits for the third merge |
 | held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | wait for the third merge |
 | (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
@@ -393,6 +394,16 @@ right), its paper's blotched edge 8 px clear of the window with the painting thr
 sheet and its column do not move (column 225 to 1215 at 1440, before and after); the box's top, its folds and its marks
 unchanged; the phone (no side rail) unchanged. Ran by name: the eight files naming the rail: 103 of 106, the three red
 `frameFloatingPanel`'s, red on the base (CURES LOOK 1, unit (6)).
+
+## THE THIRD MERGE, MERGED
+
+`git merge --no-edit eafdbfab` (the chair's message of 03:26 UTC). ONE COLLISION, as CURES LOOK 1's plan foresaw:
+`src/components/settlements/SettlementCard.jsx`: LIBRARY SHEET 1's row taken (the name is the link that opens it; "Open" gone, with
+it this lane's size for "Open"), and this lane's phone wrap carried onto the name's heading and its link (`whiteSpace: mobile ?
+'normal' : 'nowrap'`); the campaign line's phone wrap and the two wrappers' `position: relative` (units (11), (13)) merged without
+a meeting. Ran by name: the 30 unit files naming the Library's row, folder or ledger, and `organicIndexTabs`, `dossierBookmarks`,
+`dossierRailLive`: 546 of 552, the six red recorded before (`deepCraftKillList` 4, `libraryLedgerPhone`, `lookPanelsFoldMarks`'s
+faith case).
 
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
 
