@@ -40,9 +40,10 @@ never sideways (as LOOK PANELS 8 gave Create's category heads, X-7 point 4 (d)).
   heads, left the other way by LOOK PANELS 8 in this env-gated case), lines 440 and 795 (Trade's list open = ends with
   the down mark); `e2e/create-search-echo.spec.js` line 109 (Trade's open heads, the same).
 - RUN on this tree: `lookPanelsCreateFoldMark`, `sectionSearch`, `createFormFrame`, `createAdvancedCensus`: 4 files,
-  93 passed, 4 skipped (the env-gated request walks). The census's request walk is the record itself. NOT RUN before
-  the push: the env-gated request walk of `sectionSearch` (CREATE_ADVANCED_REQUESTS=1), and the browser case
-  `e2e/create-search-echo.spec.js` (fast track: no walker run).
+  93 passed, 4 skipped (the env-gated request walks). The census's request walk is the record itself. AFTER THE PUSH
+  of `0bd2d0b3878545f3b640993156ad4c8cbf7254f8`: `sectionSearch` with CREATE_ADVANCED_REQUESTS=1, 57 passed of 57
+  (the request walks under a text included). NOT RUN: the browser case `e2e/create-search-echo.spec.js` (fast track:
+  no walker run).
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -65,8 +66,8 @@ never sideways (as LOOK PANELS 8 gave Create's category heads, X-7 point 4 (d)).
 
 For a successor on another account: read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on `lane/chair-2026-11-08`,
 then X-7 and newer of the chair's file, then this STATE. Unit 1 is pushed (see the lane's tip). LEFT: (a) when the
-chair's message says THE SECOND MERGE is pushed, merge `lane/fifth-join-2026-12-13` at the sha it names into this lane
+chair's message (or the chair's file, X-8 or newer) says THE SECOND MERGE is pushed, merge `lane/fifth-join-2026-12-13` at the sha it names into this lane
 (a merge, never a rebase), settle any meeting in this unit's files keeping both sides' intent (a moved census: record
 it again through `takeAdvanced` and show the marks-only proof again), run the four test files named above, push by
-`git push origin HEAD:refs/heads/lane/create-folds-2026-12-15`, one line to the chair. (b) Optionally run the
-env-gated request walk of `sectionSearch` (CREATE_ADVANCED_REQUESTS=1, in the background, waits under ten minutes).
+`git push origin HEAD:refs/heads/lane/create-folds-2026-12-15`, one line to the chair. (b) Unit 1 is otherwise
+whole; the chair was told UNIT 1 BUILT at `0bd2d0b3878545f3b640993156ad4c8cbf7254f8`.
