@@ -15,7 +15,7 @@
 
 import { useStore } from '../../store/index.js';
 import Button from '../primitives/Button.jsx';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 export default function ResetConstraintsButton() {
   const resetAllToggles = useStore(s => s.resetAllToggles);
@@ -41,7 +41,7 @@ export default function ResetConstraintsButton() {
       <Button
         disabled={setCount === 0}
         onClick={() => resetAllToggles?.()}
-        style={crChipStyle(false)}
+        {...crInkChip(false)}
       >
         Clear all
       </Button>

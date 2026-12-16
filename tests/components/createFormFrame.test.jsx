@@ -262,8 +262,8 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     // section on both paths (the grammar's h2 and its line, the fields in the section's grid), and Fine-tune's insides
     // (the nearby resources and the stresses) draw no box, band, swatch or small type, opened at Random and by hand.
     // The Fine-tune Disclosure's OWN section and button are section (c)'s (Disclosure's opt-in prop): left out here.
-    // The four states of a resource chip stay told apart by more than colour (the chair's ruling for (b)): off by a
-    // dashed edge and a light weight, allow by a solid edge and a heavy weight, abundant and depleted by their word;
+    // The four states of a resource chip stay told apart by more than colour (the chair's ruling for (b)): off as plain
+    // words at a light weight, allow as the chosen blot at a heavy weight (unit (36)'s add), abundant and depleted by their word;
     // no chip gains a pressed or selected state the census does not list.
     test(`advanced, desk, ${tier}: Foundations is a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
       M.mobile = false;
@@ -310,8 +310,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const chips = [...section.querySelectorAll('button[title]')].filter((b) => /^(Not included|Included|Abundant|Depleted)$/.test(b.title));
       const face = (re) => chips.find((b) => re.test(b.title));
       const off = face(/^Not included$/); const allow = face(/^Included$/);
-      expect([off.style.borderStyle, off.style.fontWeight], 'off: a dashed edge, light').toEqual(['dashed', '400']);
-      expect([allow.style.borderStyle, allow.style.fontWeight], 'allow: a solid edge, heavy').toEqual(['solid', '700']);
+      // CURES LOOK B 2, unit (36)'s add: the edges give way to the kit's ink (allow the chosen blot, off plain words)
+      const inked = (b) => [b.classList.contains('sf-blot'), b.style.getPropertyValue('--blot-ink'), b.hasAttribute('data-sf-words'), b.style.fontWeight];
+      expect(inked(off), 'off: plain words, light').toEqual([false, '', true, '400']);
+      expect(inked(allow), 'allow: the chosen blot, heavy').toEqual([true, 'var(--oc-btn-blotchosen)', false, '700']);
       expect(face(/^Abundant$/).textContent.startsWith('Abundant'), 'abundant: its word').toBe(true);
       expect(face(/^Depleted$/).textContent.startsWith('Depleted'), 'depleted: its word').toBe(true);
       for (const b of chips) expect(b.hasAttribute('aria-pressed'), `"${b.textContent}" gains no pressed state`).toBe(false);

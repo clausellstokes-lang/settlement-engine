@@ -14,7 +14,7 @@ import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
-import { crChipStyle } from './generate/crChip.js';
+import { crInkChip } from './generate/crChip.js';
 
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,
@@ -82,17 +82,20 @@ function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))retur
 // Advanced at a desk, a section of Create's working sheet: the grammar's label over its help line, the page's square
 // chips (crChip.js), no tinted box, no swatch, no type under 14 px. The words, the handlers, every name and every
 // state a control carries are today's. A resource chip's four states are told apart by more than colour (the chair's
-// ruling for this section): off by a dashed edge and a light weight, allow by a solid edge and a heavy weight,
-// abundant and depleted by their printed word; no chip gains a pressed state. The chosen stress is dark and heavier,
-// told by the aria-pressed it already carries, and prints no tick (the owner's ruling (2)).
+// ruling for this section): off as plain words at a light weight, allow as the kit's chosen blot at a heavy weight
+// (CURES LOOK B 2, unit (36)'s add, in place of the dashed and the solid edge), abundant and depleted by their printed
+// word on the blot; no chip gains a pressed state. The chosen stress wears the blot and is heavier, told by the
+// aria-pressed it already carries, and prints no tick (the owner's ruling (2)).
 // @enforced-by tests/components/createFormFrame.test.jsx
 const RES_FACE={
   random:{opacity:1,cursor:'default',userSelect:'none'},
-  incompatible:{borderStyle:'dashed',color:'var(--oc-ink-secondary)',fontWeight:400,opacity:0.45},
-  off:{borderStyle:'dashed',color:'var(--oc-ink-secondary)',fontWeight:400},
-  allow:{borderStyle:'solid',borderColor:'var(--oc-ink-strong)',color:'var(--oc-ink-strong)',fontWeight:700},
+  incompatible:{color:'var(--oc-ink-secondary)',opacity:0.45},
+  off:{},
+  allow:{},
 };
-const resChipStyle=(face)=>({...crChipStyle(false),borderWidth:1,borderStyle:'solid',...RES_FACE[face==='abundant'||face==='depleted'?'allow':face]});
+// CURES LOOK B 2, unit (36)'s add: a resource included (allow, abundant, depleted) wears the kit's chosen blot at its
+// heavy weight; off, incompatible and the random pool are plain words, off and incompatible light. No edge in any state.
+const resChip=(face)=>{const chosen=face==='allow'||face==='abundant'||face==='depleted';const c=crInkChip(chosen,{weight:chosen?700:(face==='random'?600:400)});return{...c,style:{...c.style,...RES_FACE[chosen?'allow':face]}};};
 
 export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
@@ -107,12 +110,12 @@ export function StressPanel({config,updateConfig}){
         {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
       <div className="cr-fine-tools">
-        <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
-        {!isRandom&&<><Button onClick={()=>updateConfig({selectedStresses:allKeys})} style={crChipStyle(false)}>All</Button><Button onClick={()=>updateConfig({selectedStresses:[]})} style={crChipStyle(false)}>None</Button></>}
+        <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
+        {!isRandom&&<><Button onClick={()=>updateConfig({selectedStresses:allKeys})} {...crInkChip(false)}>All</Button><Button onClick={()=>updateConfig({selectedStresses:[]})} {...crInkChip(false)}>None</Button></>}
       </div>
     </div>
     {!isRandom&&<div className="cr-chips">
-      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} style={{...crChipStyle(on),justifyContent:'flex-start',gap:8,textAlign:'left',whiteSpace:'normal'}}><span aria-hidden="true">{d.icon}</span><span>{d.label}</span></Button>;})}
+      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,justifyContent:'flex-start',gap:8,textAlign:'left',whiteSpace:'normal'}}><span aria-hidden="true">{d.icon}</span><span>{d.label}</span></Button>;})}
     </div>}
   </div>;
 }
@@ -188,10 +191,10 @@ export function NearbyResourcesPanel({config,updateConfig}){
         {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>}
       </div>
       <div className="cr-fine-tools">
-        <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
+        <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
         {!isRandom&&<>
-          <Button onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})} style={crChipStyle(false)}>All</Button>
-          <Button onClick={()=>updateConfig({nearbyResources:[],nearbyResourcesState:{}})} style={crChipStyle(false)}>None</Button>
+          <Button onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})} {...crInkChip(false)}>All</Button>
+          <Button onClick={()=>updateConfig({nearbyResources:[],nearbyResourcesState:{}})} {...crInkChip(false)}>None</Button>
         </>}
       </div>
     </div>
@@ -207,7 +210,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
                 <Button key={r.key}
                   onClick={()=>cycleResourceState(r.key)}
                   title={incompatTip}
-                  style={resChipStyle('incompatible')}>
+                  {...resChip('incompatible')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
             }
@@ -217,7 +220,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               return(
                 <Button key={r.key} disabled
                   title="In the random pool"
-                  style={resChipStyle('random')}>
+                  {...resChip('random')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
             }
@@ -233,20 +236,20 @@ export function NearbyResourcesPanel({config,updateConfig}){
               ? 'Abundant'
               : 'Depleted';
             return(
-              <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} style={resChipStyle(st)}>
+              <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} {...resChip(st)}>
                 {!isOff&&st!=='allow'&&<span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>}
                 {r.name||r.key.replace(/_/g,' ')}
               </Button>);
           })}
         </div>
       </div>)}
-      {/* Legend: each state's word drawn as its chip is (a dashed or a solid line under it, its weight) */}
+      {/* Legend: each state's word drawn as its chip is (plain and light, or on the chosen blot and heavy) */}
       {!isRandom && (
         <div className="cr-key">
           <span className="cr-key-off">Off</span>
-          <span className="cr-key-on">Allow (availability resolved)</span>
-          <span className="cr-key-on">Abundant</span>
-          <span className="cr-key-on">Depleted</span>
+          <span className="cr-key-on sf-blot">Allow (availability resolved)</span>
+          <span className="cr-key-on sf-blot">Abundant</span>
+          <span className="cr-key-on sf-blot">Depleted</span>
         </div>
       )}
     </div>

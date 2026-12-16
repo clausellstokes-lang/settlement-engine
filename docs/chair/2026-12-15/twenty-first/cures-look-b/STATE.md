@@ -1,4 +1,4 @@
-# CURES LOOK B 1: STATE
+# CURES LOOK B 1 AND 2: STATE
 
 Seat: CURES LOOK B 1, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK).
 Lane: `lane/cures-look-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of
@@ -7,6 +7,8 @@ Orders: the seating message (to stand at `docs/chair/2026-12-15/twenty-first/pro
 record), its point 5: units (26), (18), (19), (20), (23), (24), (33), (32), (34), each pushed alone, in that order. Fast
 track (X-7 point 2 (c) to (i)): no red-first proof, no plant, no walker run for the look; no word changed save where (26)
 and (24) say; every press does what it does today save where (26) and (24) say.
+SUCCEEDED by CURES LOOK B 2 (seated about 05:00 UTC on 2026-12-16, its seating message in `seats/` on the record), which
+took the lane at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` and its order: (36)'s chips, then one line to the chair.
 
 ## UNITS
 
@@ -23,7 +25,7 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
 | (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
 | (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
-| (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT (this push); THE CHIPS NOT BEGUN |
+| (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT `09f4667a`; THE CHIPS BUILT by CURES LOOK B 2 (this push) |
 
 ## UNIT (26)
 
@@ -167,6 +169,27 @@ at 390 two rows of three, each 111 px. Signed out: Town alone, plain, no blot.
 Ran by name the ten files that read the gauge: the 3 cases of the old layout re-aimed (SIGNED BY THE SEAT 6); the 2
 left red are red on the base (`chartProportionCensus.walker`, TO FIX AFTERWARDS 8).
 
+## UNIT (36), THE CHIPS (CURES LOOK B 2)
+
+THE CAUSE: the shared Button already draws a chosen option (aria-pressed true) as the kit's black blot and an unchosen
+one as plain words; `crChipStyle` handed it a `border` and a fill, which the Button reads as a look of its own, so it
+drew the old square face instead. THE CURE: `crInkChip(chosen, { weight })` beside `crChipStyle` in
+`src/components/generate/crChip.js`: chosen, the class `sf-blot` with `--blot-ink` and the fill
+`var(--oc-btn-blotchosen)`, its words `var(--oc-btn-blotchosenink)` (the sizes' own way); unchosen, a transparent
+edge and ground, `var(--oc-ink-body)`, and `data-sf-words` so the site's hover sign reaches it (the stresses' children
+are spans, which the Button's own test for words would miss). Weights kept: 800 chosen, 600 unchosen. Used by every
+chip of Create's Designer mode: the modes (`ChangeModeBar.jsx`), the archetypes, Random and Custom
+(`CharacterPresetCard.jsx`), the stresses' and the resources' Random, All and None, the stresses, the resources
+(`ConfigurationPanel.jsx`, `resChip`), and Clear all (`ResetConstraintsButton.jsx`). The resources' key under them
+(`.cr-key`, `src/styles/createForms.css`) follows the chips. `crChipStyle` itself is unchanged for its callers off
+Create (the Gallery's filter, `GalleryFilterShell.jsx`; the dossier's strip, `ControlsStrip.jsx`). `aria-pressed`, the
+keys, every order, word, title and press unchanged; no chip gains a pressed state; 14 px kept at both widths.
+SEEN in the e2e build signed in (stand-in `settlement_mock_auth`), one chip chosen in each group, old beside new (left
+old at `09f4667a`, right new): `docs/chair/2026-12-15/twenty-first/cures-look-b/pictures/36-chips-1440-character-old-new.webp`,
+`36-chips-1440-finetune-old-new.webp` (a resource and a stress chosen, the key), `36-chips-390-basic-old-new.webp`,
+`36-chips-390-advanced-old-new.webp`. Ran by name the 22 files that read these components: every red red on the base
+alike (TO FIX AFTERWARDS 9), but two of (26)'s that this push cures (SIGNED 8).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -220,6 +243,14 @@ left red are red on the base (`chartProportionCensus.walker`, TO FIX AFTERWARDS 
    the row; the chosen one the kit's black blot`; its CONTROL, old `svg` margin and `minWidth 76px`, new no mark,
    `max-content`, the figure `nowrap`; `tests/ui/homeHeroGaugeOneRow.test.jsx` CONTROL, old `76 px stations`, new `as
    wide as its words` (`max-content`). Cause: the owner's word (36).
+7. (36) chips: `tests/components/createFormFrame.test.jsx` (b), the resources' faces, old `off: a dashed edge, light`
+   (`['dashed', '400']`) and `allow: a solid edge, heavy` (`['solid', '700']`), new `off: plain words, light` (no
+   `sf-blot`, no `--blot-ink`, `data-sf-words`, `400`) and `allow: the chosen blot, heavy` (`sf-blot`,
+   `var(--oc-btn-blotchosen)`, no `data-sf-words`, `700`); its comment likewise. Cause: the chair's add of 03:47 (36).
+8. (26)'s debt, met in (36) chips' run: `tests/ui/createModeAsksBeforeDiscard.test.jsx` and
+   `tests/ui/wizardBackOrigin.test.jsx`, the HomeHero stub, old `default: () => <div>home-hero-instant</div>`, new
+   `default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</>`. Cause: "Designer mode" stands inside
+   the hero's row since (26), as SIGNED 3; both were red at `09f4667a`, green now.
 
 ## TO FIX AFTERWARDS
 
@@ -246,19 +277,22 @@ left red are red on the base (`chartProportionCensus.walker`, TO FIX AFTERWARDS 
 8. Red on the base and on this lane alike, met in (36)'s run: `tests/lint/chartProportionCensus.walker.test.js` (2).
    Not this seat's. The browser case `e2e/create-first-screen.spec.js` "A MEMBER'S GAUGE ON A PHONE KEEPS EVERY WORD
    CLEAR" measured the gone drop lines: not run here, likely to need a re-aim to the two rows (the hook does not run it).
+9. Red at `09f4667a` and on this lane alike, met in (36) chips' run: `tests/components/lookSiteGallery.test.jsx` (1, the
+   Gallery filter's chosen size), `tests/lint/rawColorLiteral.test.js` (1), and the known reds of 1, 2 and 8
+   (`createFirstScreen.guards` 12, `editorHalo` 2, `deepCraftKillList` 4). Not this seat's.
+10. (36) chips, a follow-up named and not built: the Gallery's filter chips and the dossier's strip still draw
+   `crChipStyle`'s square face and near-black chosen; the same cure fits them when the chair rules those surfaces.
 
 ## RESUME PLAN (for a successor on another account)
 
 1. Read the seating message (`docs/chair/2026-12-15/twenty-first/seats/` on `lane/chair-2026-11-08`), COMMON-TWENTIETH,
    COMMON-TWENTY-FIRST, the STYLE GUIDE, and X-7 onward of `CHAIR-HANDOFF-TWENTY-FIRST.md` there.
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
-   stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
-3. DONE: (a) the revert of (34) and (35); (b) the outline ink mark `62ef6a09` (the owner's word of 04:41 UTC made it an
-   outline, the chair's 04:44 message); (c) (32) redone `89aaad90`; (d) (36)'s sizes (this push). NOT DONE AND NEXT:
-   (36)'s chips, the chair's 03:47 add: Designer mode's chips (`crChipStyle` in `src/components/generate/crChip.js`,
-   used by the mode chips in `ChangeModeBar.jsx` and the "Random" chips and chosen stresses and resources in
-   `ConfigurationPanel.jsx`) paint their chosen state in their own near-black with a square 1 px outline: the chosen one
-   takes the kit's chosen blot and black, the unchosen the kit's plain words, as the sizes; tests that pin them re-aimed,
-   never weakened. (34) and (35) are LINK REACH 1's: never build them here. Push each alone by
-   `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`; then one line to the chair
-   (session_019yED1Q88q87QZZumdG6rAK).
+   stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`); launch the
+   container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
+3. DONE: every unit of the table above that reads BUILT or KEPT, the last (36)'s chips (this push, CURES LOOK B 2).
+   (34) and (35) are LINK REACH 1's: never build them here.
+4. NEXT: nothing ordered. Say so in one line to the chair (session_019yED1Q88q87QZZumdG6rAK) and wait for its next
+   unit by message; before any new unit fetch the record and read the chair's entries newer than the seating that name
+   this seat or this lane. Push each unit alone by `git push origin HEAD:refs/heads/lane/cures-look-b-2026-12-16`;
+   then one line to the chair.
