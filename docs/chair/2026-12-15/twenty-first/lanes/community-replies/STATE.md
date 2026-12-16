@@ -18,6 +18,14 @@ UTC and the chair's ruling (a) to (g); the work R1 then R2). No pull request; th
   out) each red; 221's sha256 `46cf91cd33325fb8a726e2074ef5b257ca6344f3b15e67628858e8c2ed7fd4bc` before and after. The
   security suite stands at 52 cases. The chair's other rulings: R1 otherwise stands as built; the base's reds go TO FIX
   AFTERWARDS; the count and the waves go on the owner's checklist with 218 to 221.
+- R1 ACCEPTED by the chair at 09:25 UTC (dcca39d9, the consent cure read whole).
+- R1b, ORDERED by the chair at 09:25 UTC BEFORE R2 (the owner's words of about 09:11 UTC: top liked comments pool to the top,
+  the maker pins one comment, the comments load as the reader scrolls): the list takes an order, "top" (likes, ties newest,
+  then id) or "newest"; the maker pins one live top-level comment, first in both orders; keyset pages of 20 top comments, each
+  with its first 20 replies and its reply count; a comment's further replies 20 at a time. IN WORK: its cases PUSHED RED
+  first (21 red in the security suite, 2 in the client's: the window-of-100 case REPLACED by a paging case, the column and
+  grant cases re-aimed to the new columns and functions); the build follows in the next push. Words for R2, drafted, held to
+  the chair's ruling: "Top", "Newest", "Pinned", "Pin", "Unpin", "Show more comments", "Show more replies".
 - R2, THE PAGE HALF: NOT BEGUN. It waits on GALLERY VISITOR 1's Community tab: the chair sends the commit to merge by
   message. Its visible lines are drafted and sent to the chair BEFORE they are built.
 

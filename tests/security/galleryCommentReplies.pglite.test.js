@@ -18,6 +18,11 @@
  *   G7 an @name makes a notice only for an account that may be named on that settlement.
  *   G8 a reply or comment that is hidden or removed leaves no notice that shows its words.
  *
+ * R1b (the owner's words of about 09:11 UTC on 2026-12-16, ordered by the chair at 09:25 UTC): the list takes an order, "top"
+ *   (by likes, 218's table) or "newest"; the maker may pin one live top-level comment, shown first in both orders; the list
+ *   pages by a keyset cursor, 20 top-level comments a page each with its first 20 replies, and a comment's further replies
+ *   page 20 at a time. Every comment once across pages, in both orders, while comments arrive.
+ *
  * THE MAKER'S CONSENT (the chair's cure of 09:08 UTC on 2026-12-16): a person is shown as a settlement's maker only when their
  *   profiles.public_identity_opt_in (195) is true. Without it the maker is nameable only as any commenter is, and never marked.
  *
@@ -36,7 +41,8 @@ const MIG_221 = resolve(dir, '221_gallery_comment_replies.sql');
 const MIG_125 = resolve(dir, '125_action_velocity_guards.sql');
 const MIG_169 = resolve(dir, '169_gallery_comment_moderation.sql');
 const MIG_059 = resolve(dir, '059_enforce_account_status_rls.sql');
-const allExist = [MIG_221, MIG_125, MIG_169, MIG_059].every(existsSync);
+const MIG_218 = resolve(dir, '218_gallery_comment_votes.sql');
+const allExist = [MIG_221, MIG_125, MIG_169, MIG_059, MIG_218].every(existsSync);
 
 function extractFn(src, name) {
   const all = [...src.matchAll(new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'gim'))];
@@ -77,6 +83,23 @@ const reply = async (uid, target, body) => {
   return (await one(`select public.reply_gallery_comment('${target}', ${lit(body)}) as id`)).id;
 };
 const list = async (town = TOWN) => (await q(`select * from public.list_gallery_comments('${town}')`)).rows;
+// One page of the list in an order, after a cursor (the last top-level row of the page before).
+const page = async (order, after = null, town = TOWN) => (await q(
+  'select * from public.list_gallery_comments($1, $2, $3, $4, $5)',
+  [town, order, after ? after.like_count : null, after ? after.created_at : null, after ? after.id : null],
+)).rows;
+const replyPage = async (top, after = null) => (await q(
+  'select * from public.list_gallery_comment_replies($1, $2, $3)', [top, after ? after.created_at : null, after ? after.id : null],
+)).rows;
+const like = (cid, n) => q(`insert into public.gallery_comment_votes (comment_id, user_id)
+  select '${cid}', u.id from auth.users u order by u.id limit ${n}`);
+const pin = async (uid, cid) => { await asUser(uid); await q(`select public.pin_gallery_comment('${cid}')`); };
+const unpin = async (uid, cid) => { await asUser(uid); await q(`select public.unpin_gallery_comment('${cid}')`); };
+// Top-level comments written straight into the table (the 20-an-hour counter is not what these cases pin), oldest first.
+const seedTops = async (n, town = TOWN, uid = BEN) => (await q(`insert into public.gallery_comments (settlement_id, user_id, body, created_at)
+  select '${town}', '${uid}', 'seed ' || g, now() - interval '1 day' + g * interval '1 second' from generate_series(1, ${n}) g
+  returning id`)).rows.map((r) => r.id);
+const tops = (rows) => rows.filter((x) => x.reply_to_id === null);
 const notices = async (uid) => {
   await asUser(uid);
   return (await q('select * from public.list_my_gallery_comment_notices()')).rows;
@@ -104,6 +127,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     const src125 = readFileSync(MIG_125, 'utf-8');
     const src169 = readFileSync(MIG_169, 'utf-8');
     const src059 = readFileSync(MIG_059, 'utf-8');
+    const src218 = readFileSync(MIG_218, 'utf-8');
     db = new PGlite();
     await db.exec(`
       create role anon; create role authenticated; create role service_role;
@@ -143,6 +167,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       );
     `);
     await db.exec(extractTable(src169, 'gallery_comment_reports'));
+    await db.exec(extractTable(src218, 'gallery_comment_votes'));
     await db.exec(extractFn(src125, '_consume_action_rate_limit'));
     await db.exec(extractFn(src169, 'report_gallery_comment'));
     await db.exec(extractFn(src169, 'set_gallery_comment_hidden'));
@@ -152,7 +177,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   beforeEach(async () => {
-    await db.exec(`truncate public.gallery_comment_notices, public.gallery_comment_reports, public.gallery_comments,
+    await db.exec(`truncate public.gallery_comment_notices, public.gallery_comment_reports, public.gallery_comment_votes, public.gallery_comments,
       public.settlements, public.profiles, public.user_action_rate_limits, auth.users cascade;`);
     await db.exec(`
       insert into auth.users (id) values ('${MAKER}'), ('${ANN}'), ('${BEN}'), ('${NONAME}'), ('${STRANGER}');
@@ -338,23 +363,18 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       expect(rows.map((x) => [x.id, x.moderated])).toEqual([[top, true], [r1, false]]);
     });
 
-    it('the page\'s window of 100 comments counts top comments only, and every reply shown has its comment in the list', async () => {
-      // 101 top comments by three accounts (the 20-an-hour counter resets between accounts' windows here by a fresh counter)
-      const writers = [ANN, BEN, NONAME, MAKER, STRANGER];
-      let first;
-      for (let i = 0; i < 101; i += 1) {
-        await db.exec('truncate public.user_action_rate_limits;');
-        const id = await comment(writers[i % writers.length], `c${i}`);
-        if (i === 0) first = id;
-      }
+    it('a page holds 20 top comments, and every reply shown has the comment it answers in the list or on a page before', async () => {
+      const ids = await seedTops(25);
       await db.exec('truncate public.user_action_rate_limits;');
-      const late = await reply(BEN, first, 'A reply to the oldest comment.');
-      const rows = await list();
-      const ids = new Set(rows.map((x) => x.id));
-      expect(rows.filter((x) => x.reply_to_id === null)).toHaveLength(100);
-      expect(ids.has(first)).toBe(false);
-      expect(ids.has(late)).toBe(false);
-      for (const x of rows) if (x.reply_to_id) expect(ids.has(x.reply_to_id)).toBe(true);
+      const r1 = await reply(ANN, ids[0], 'A reply to the oldest comment.');
+      const r2 = await reply(NONAME, r1, 'And to that reply.');
+      const first = await page('newest');
+      expect(tops(first)).toHaveLength(20);
+      expect(first.map((x) => x.id)).not.toContain(r1);
+      const second = await page('newest', tops(first).at(-1));
+      expect(second.map((x) => x.id)).toEqual(expect.arrayContaining([ids[0], r1, r2]));
+      const seen = new Set([...first, ...second].map((x) => x.id));
+      for (const x of [...first, ...second]) if (x.reply_to_id) expect(seen.has(x.reply_to_id)).toBe(true);
     });
 
     it('a private settlement shows nothing, replies included', async () => {
@@ -415,7 +435,8 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
         where table_schema = 'public' and table_name = 'gallery_comment_notices' and grantee in ('anon', 'authenticated', 'PUBLIC')`)).rows;
       expect(tableGrants).toEqual([]);
       for (const fn of ['list_my_gallery_comment_notices', 'get_my_gallery_comment_notice_unread_count',
-        'mark_gallery_comment_notice_read', 'clear_gallery_comment_notice', 'list_gallery_comment_mention_names']) {
+        'mark_gallery_comment_notice_read', 'clear_gallery_comment_notice', 'list_gallery_comment_mention_names',
+        'pin_gallery_comment', 'unpin_gallery_comment']) {
         const g = (await q(`select grantee from information_schema.routine_privileges
           where routine_schema = 'public' and routine_name = '${fn}' and privilege_type = 'EXECUTE'`)).rows.map((r) => r.grantee);
         expect(g, fn).toContain('authenticated');
@@ -634,6 +655,199 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     });
   });
 
+  describe('R1b ORDER: "top" by likes (ties newest first, then id), "newest" newest first; replies under their comment, oldest first', () => {
+    it('top: most liked first; equal likes newest first', async () => {
+      const [c1, c2, c3, c4] = await seedTops(4);
+      await like(c2, 3); await like(c4, 1); await like(c1, 1);
+      expect(tops(await page('top')).map((x) => [x.id, x.like_count])).toEqual([[c2, 3], [c4, 1], [c1, 1], [c3, 0]]);
+      expect(tops(await list()).map((x) => x.id)).toEqual([c2, c4, c1, c3]);
+    });
+
+    it('newest: newest first, likes aside', async () => {
+      const [c1, c2, c3, c4] = await seedTops(4);
+      await like(c1, 3);
+      expect(tops(await page('newest')).map((x) => x.id)).toEqual([c4, c3, c2, c1]);
+    });
+
+    it('equal likes and the same moment: then by id, in both orders', async () => {
+      const ids = (await q(`insert into public.gallery_comments (id, settlement_id, user_id, body, created_at) values
+        ('30000000-0000-0000-0000-00000000000a', '${TOWN}', '${BEN}', 'a', '2026-12-01T00:00:00Z'),
+        ('30000000-0000-0000-0000-00000000000c', '${TOWN}', '${BEN}', 'c', '2026-12-01T00:00:00Z'),
+        ('30000000-0000-0000-0000-00000000000b', '${TOWN}', '${BEN}', 'b', '2026-12-01T00:00:00Z') returning id`)).rows.map((r) => r.id).sort().reverse();
+      expect(tops(await page('top')).map((x) => x.id)).toEqual(ids);
+      expect(tops(await page('newest')).map((x) => x.id)).toEqual(ids);
+    });
+
+    it('replies stay under their comment, oldest first, in both orders', async () => {
+      const [c1, c2] = await seedTops(2);
+      await like(c1, 2);
+      const r1 = await reply(ANN, c1, 'first');
+      const r2 = await reply(NONAME, c2, 'second');
+      const r3 = await reply(MAKER, c1, 'third');
+      expect((await page('top')).map((x) => x.id)).toEqual([c1, r1, r3, c2, r2]);
+      expect((await page('newest')).map((x) => x.id)).toEqual([c2, r2, c1, r1, r3]);
+    });
+
+    it('a tombstone carries no likes; an unknown order is refused', async () => {
+      const [c1] = await seedTops(1);
+      await like(c1, 2);
+      await hide(c1);
+      expect((await page('top'))[0]).toMatchObject({ id: c1, moderated: true, like_count: 0 });
+      await expect(page('loudest')).rejects.toThrow();
+    });
+  });
+
+  describe('R1b THE PIN: the maker pins one live top-level comment of their settlement, shown first in both orders', () => {
+    it('the pinned comment comes first in both orders, once, marked', async () => {
+      const [c1, c2, c3] = await seedTops(3);
+      await like(c3, 2);
+      await pin(MAKER, c1);
+      for (const order of ['top', 'newest']) {
+        const rows = tops(await page(order));
+        expect(rows[0]).toMatchObject({ id: c1, is_pinned: true });
+        expect(rows.filter((x) => x.is_pinned)).toHaveLength(1);
+        expect(rows.map((x) => x.id).sort()).toEqual([c1, c2, c3].sort());
+      }
+    });
+
+    it('only the maker pins or unpins: another reader, a visitor and a banned maker are refused', async () => {
+      const [c1] = await seedTops(1);
+      await expect(pin(ANN, c1)).rejects.toThrow();
+      await asAnon();
+      await expect(q(`select public.pin_gallery_comment('${c1}')`)).rejects.toThrow();
+      await setActive('false');
+      await expect(pin(MAKER, c1)).rejects.toThrow();
+      await setActive('true');
+      await pin(MAKER, c1);
+      await expect(unpin(ANN, c1)).rejects.toThrow();
+      expect((await page('top'))[0].is_pinned).toBe(true);
+      await unpin(MAKER, c1);
+      expect((await page('top'))[0].is_pinned).toBe(false);
+    });
+
+    it('a comment of another settlement is refused, even to a maker of their own', async () => {
+      await q(`insert into public.settlements (id, user_id, is_public, name, public_slug) values ('20000000-0000-0000-0000-0000000000b1', '${BEN}', true, 'Bens', 'bens-x9')`);
+      const [theirs] = await seedTops(1, '20000000-0000-0000-0000-0000000000b1', ANN);
+      await expect(pin(MAKER, theirs)).rejects.toThrow();
+      expect((await one(`select count(*)::int as n from public.gallery_comments where pinned_at is not null`)).n).toBe(0);
+    });
+
+    it('a reply is refused; a hidden or removed comment is refused', async () => {
+      const [c1, c2, c3] = await seedTops(3);
+      const r = await reply(ANN, c1, 'a reply');
+      await expect(pin(MAKER, r)).rejects.toThrow();
+      await hide(c2);
+      await expect(pin(MAKER, c2)).rejects.toThrow();
+      await q(`update public.gallery_comments set deleted_at = now() where id = '${c3}'`);
+      await expect(pin(MAKER, c3)).rejects.toThrow();
+      await pin(MAKER, c1); // the positive control: the live top comment pins
+      expect((await q(`select id from public.gallery_comments where pinned_at is not null`)).rows.map((x) => x.id)).toEqual([c1]);
+    });
+
+    it('one pin at a time: pinning another moves the pin', async () => {
+      const [c1, c2] = await seedTops(2);
+      await pin(MAKER, c1);
+      await pin(MAKER, c2);
+      expect((await q(`select id from public.gallery_comments where pinned_at is not null`)).rows.map((r) => r.id)).toEqual([c2]);
+      const rows = tops(await page('top'));
+      expect(rows.map((x) => [x.id, x.is_pinned])).toEqual([[c2, true], [c1, false]]);
+      await expect(q(`update public.gallery_comments set pinned_at = now() where id = '${c1}'`)).rejects.toThrow();
+    });
+
+    it('a pinned comment that is hidden is never shown pinned, nor first', async () => {
+      const [c1, c2] = await seedTops(2);
+      await pin(MAKER, c1);
+      await hide(c1);
+      for (const order of ['top', 'newest']) {
+        const rows = tops(await page(order));
+        expect(rows.map((x) => [x.id, x.is_pinned])).toEqual([[c2, false], [c1, false]]);
+      }
+    });
+
+    it('the pinned comment is not met again on a later page', async () => {
+      const ids = await seedTops(30);
+      await pin(MAKER, ids[0]);
+      const first = await page('newest');
+      const second = await page('newest', tops(first).at(-1));
+      const all = [...tops(first), ...tops(second)].map((x) => x.id);
+      expect(all.filter((id) => id === ids[0])).toHaveLength(1);
+      expect(new Set(all).size).toBe(30);
+    });
+  });
+
+  describe('R1b PAGING: 20 top comments a page by a keyset cursor, each with its first 20 replies; further replies 20 at a time', () => {
+    const walk = async (order, between) => {
+      const seen = [];
+      let after = null;
+      for (let i = 0; i < 20; i += 1) {
+        const rows = tops(await page(order, after));
+        if (!rows.length) break;
+        expect(rows.filter((x) => !x.is_pinned).length).toBeLessThanOrEqual(20);
+        seen.push(...rows.map((x) => x.id));
+        after = rows.filter((x) => !x.is_pinned).at(-1) || after;
+        if (between) await between(i);
+      }
+      return seen;
+    };
+
+    for (const order of ['top', 'newest']) {
+      it(`${order}: every comment exactly once across pages, with comments added between pages`, async () => {
+        const ids = await seedTops(47);
+        for (let i = 0; i < 47; i += 5) await like(ids[i], 1 + (i % 3));
+        const seen = await walk(order, async (i) => {
+          await db.exec('truncate public.user_action_rate_limits;');
+          await comment(ANN, `arrived after page ${i}`);
+        });
+        expect(new Set(seen).size).toBe(seen.length);
+        for (const id of ids) expect(seen.filter((x) => x === id)).toHaveLength(1);
+      });
+    }
+
+    it('a cursor given in part is refused', async () => {
+      await seedTops(2);
+      const whole = tops(await page('newest'));
+      expect(await page('newest', whole[0])).toHaveLength(1); // the positive control: a whole cursor pages
+      await expect(q(`select * from public.list_gallery_comments('${TOWN}', 'newest', null, now(), null)`)).rejects.toThrow();
+      await expect(q(`select * from public.list_gallery_comments('${TOWN}', 'top', 1, null, '${ANN}')`)).rejects.toThrow();
+    });
+
+    it('a comment comes with its first 20 replies and its reply count; the rest come 20 at a time, oldest first, once each', async () => {
+      const [top] = await seedTops(1);
+      const replies = (await q(`insert into public.gallery_comments (settlement_id, user_id, body, created_at, reply_to_id, thread_id)
+        select '${TOWN}', '${ANN}', 'r' || g, now() + g * interval '1 second', '${top}', '${top}' from generate_series(1, 45) g
+        returning id`)).rows.map((r) => r.id);
+      const first = await page('newest');
+      expect(first[0]).toMatchObject({ id: top, reply_count: 45 });
+      expect(first.slice(1).map((x) => x.id)).toEqual(replies.slice(0, 20));
+      const more1 = await replyPage(top, first.at(-1));
+      expect(more1.map((x) => x.id)).toEqual(replies.slice(20, 40));
+      const more2 = await replyPage(top, more1.at(-1));
+      expect(more2.map((x) => x.id)).toEqual(replies.slice(40));
+      expect(await replyPage(top, more2.at(-1))).toEqual([]);
+    });
+
+    it('the replies\' pages keep G3: a reply under a removed reply is neither paged nor counted', async () => {
+      const [top] = await seedTops(1);
+      const r1 = await reply(ANN, top, 'one');
+      await reply(BEN, r1, 'two');
+      const r3 = await reply(NONAME, top, 'three');
+      await remove(ANN, r1);
+      expect((await page('newest'))[0].reply_count).toBe(1);
+      expect((await replyPage(top)).map((x) => x.id)).toEqual([r3]);
+    });
+
+    it('the replies\' pages are a top comment\'s only, of a public settlement, not removed', async () => {
+      const [top] = await seedTops(1);
+      const r1 = await reply(ANN, top, 'one');
+      expect(await replyPage(r1)).toEqual([]);
+      await q(`update public.settlements set is_public = false where id = '${TOWN}'`);
+      expect(await replyPage(top)).toEqual([]);
+      await q(`update public.settlements set is_public = true where id = '${TOWN}'`);
+      await remove(BEN, top);
+      expect(await replyPage(top)).toEqual([]);
+    });
+  });
+
   describe('the MAKER mark and the count', () => {
     it('is_maker marks the maker\'s live comments and replies only, never a tombstone', async () => {
       const top = await comment(MAKER, 'Welcome.');
@@ -647,8 +861,8 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
     it('a comment\'s list keeps its columns of today beside the new ones', async () => {
       await comment(ANN, 'A fine town.');
       const [x] = await list();
-      expect(Object.keys(x).sort()).toEqual(['author_label', 'body', 'can_delete', 'created_at', 'id', 'is_maker', 'moderated',
-        'reply_to_id', 'thread_id', 'updated_at'].sort());
+      expect(Object.keys(x).sort()).toEqual(['author_label', 'body', 'can_delete', 'created_at', 'id', 'is_maker', 'is_pinned',
+        'like_count', 'moderated', 'reply_count', 'reply_to_id', 'thread_id', 'updated_at'].sort());
     });
   });
 });
