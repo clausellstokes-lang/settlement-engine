@@ -108,7 +108,8 @@ control no state prints; nothing to stop. Old beside new:
 
 ## Phase A of the latest changes (the chair's message of 10:09 UTC, on the owner's word of about 10:07 UTC)
 `TABLE-2.md` (this folder): 24 rows, 5 wrong, 4 stale, 9 missing, 5 checked, 1 no line; 6 HELD; 9 MERGED, 15 COMING.
-NO SOURCE CHANGE. Phase B is built only on the chair's word, after the merges that print the new quoted words.
+NO SOURCE CHANGE. RULED at 10:19 UTC (TABLE-2 part 4): B1 after the ninth merge, B2 after the share panel's and the
+comments' words are ruled and merged; the chair names each. Holding.
 
 ## For the chair
 - HELD rows 34, 98 and 111: ruled by message, and built as ruled (34: the price read from `SINGLE_DOSSIER_PRICE`; 98:

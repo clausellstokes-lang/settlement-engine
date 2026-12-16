@@ -80,3 +80,28 @@ prints it (the register stays empty: Phase B waits for the merges):
   mirrors (its pin reads both ways).
 - Rows 16 and 21: the words are drafts until the act (a vote; a model's choice) is read from the code.
 - Nothing in this table says how anything is protected.
+
+## Part 4: the chair's rulings (message of 10:19 UTC on 2026-12-16)
+
+Phase B builds each row only once the merged tree prints every word it quotes: B1 after the ninth merge (the
+Community tab and the signed-out Create), B2 after the share panel's words and the comments' words are ruled and
+merged. The chair names each when it lands.
+
+| row | ruling | phase |
+|---|---|---|
+| 1 | as drafted; the signed-out forge still makes a town | B1 |
+| 2, 5, 6, 17, 22, 24 | unchanged | none |
+| 3 | as drafted | B1 |
+| 4 | Use the bookmark to go to any section. "Top" goes back to the tabs. | B1 |
+| 7 | Community / On a Gallery settlement: its description, its comments and more settlements by its maker. | B1 |
+| 8 | To share a saved settlement, open "Actions" on its page and press "Share". Once it is shared, press "Edit share" to change it. | B1 |
+| 9, 23 | wait for the share panel's own words; the line names no tags. Held draft: To change a shared settlement, open "Actions" and press "Edit share". There you set its cover image, a Summary of up to 160 characters for its card and a Description of up to 4,000 for its Community tab. | B2 |
+| 10, 11 | as drafted | B1 |
+| 12 | held; the panel's sentences word for word | B2 |
+| 13 | as drafted | B1 |
+| 14 | the shape approved; its control words wait for the comments' words: Under "Community", sort comments by "Top" or "Newest". Reply to any comment, or type @ and a name to mention someone. The maker can pin one comment. Replies and mentions reach you in Messages. | B2 |
+| 15 | no line | none |
+| 16 | Readers say / On a Gallery settlement, the phrases its readers picked most. Signed in, you can pick one. (The pick proved from the code first; a difference is a stop.) | B1 |
+| 18 | held | none |
+| 19, 20, 21 | as drafted; row 21's exact words from the field at the build | B1 |
+| (w4) | "Founding settlements" to "Sample settlements": the Guide quotes neither; no row moves | none |
