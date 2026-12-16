@@ -743,6 +743,10 @@ export default function App() {
         <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
           flex: 1, outline: 'none',
           paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
+          // THE PAGE'S HEADROOM (CURES LOOK B 1, unit (33); the owner's word of 2026-12-16): the room a settlement's page
+          // keeps above its dark bar, the same expression as the padding above, handed to the sheet so that a page laying
+          // its paper on a painting starts that paper as far below the header (styles/siteWash.css, this seat's section).
+          '--sf-page-room': `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           paddingRight: `${isMobile ? SP.md : SP.xxl}px`,
           // ⭐ THE PHONE'S LAST ELEMENT IS REACHABLE (the owner, 2026-09-19: "note how the
           // See Cartographer and the button for instant generate settlements are cut off

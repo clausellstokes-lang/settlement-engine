@@ -17,8 +17,8 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (19) | the phone bottom bar's chevron after "Create": its purpose found; kept or gone | KEPT, nothing built (a chair's ruling names it; below) |
 | (20) | the phone's section tabs: a fade at an edge with tabs beyond it | BUILT `7391205464e9b0331e0771e01e899fa89ff38aa3` |
 | (23) | the phone's actions menu on a settlement's page: 44 px rhythm, the paper laid over the text | BUILT `8ddec4ba5d8d66cc047c0d090129d69883649bb7`; its rhythm measured already 44 px |
-| (24) | the cartographer card removed completely; each moment it served met | BUILT (this push) |
-| (33) | the paper's headroom on first load at the desk, by a settlement page's own room | not begun |
+| (24) | the cartographer card removed completely; each moment it served met | BUILT `e1abaa9a23db1c650801c4cd87f3303d31188017` |
+| (33) | the paper's headroom on first load at the desk, by a settlement page's own room | BUILT (this push) |
 | (32) | the like's mark a thumbs-up on the Gallery's listings | not begun |
 | (34) | the sheets' titles in Lora, as Pricing's and the Gallery's | not begun |
 | (35) | (the chair's X-10 point 1 (p), by message) the Library's "New settlement" goes in every state, its signed-out "Sign in" goes; the line and "Upgrade" stay; the browser case that pressed the Library's "Sign in" re-aimed to the header's, read by the chair before it joins | not begun |
@@ -118,6 +118,24 @@ Ran by name: `viewPageGround`, `pinnedFooter`, `landingFooterMigration`, `appShe
 `arrowHeader`, `pricingMomentRouting`, `launchLock.pricing`, `bottomAnchoredChrome.walker`, `launchPillHostWrap.walker`:
 125 of 130; the 5 red are red on the base (`washWrapper` 4, `arrowHeader` 1).
 
+## UNIT (33)
+
+MEASURED FIRST in the e2e build at 1440 by 900 (header strip's foot at 40.8 px, `--sf-arrow-hang` 66 px): a
+settlement's dark bar begins at 123 px, 82 px below the strip's foot: exactly main's own top padding on that page,
+`calc(ARROW_HANG + SP.lg)` (66 + 16) in `src/App.jsx`. (The chair's "about 74" was read on its own build; the source of
+the room is this one expression.) The Library, the Gallery, Pricing, Create, the Account and the Compendium (all
+`data-sheet` "working") began their paper at 0 (the band lay under the strip: `--wash-band` = minus the header).
+BUILT: `src/App.jsx` hands main `--sf-page-room`, the same expression as its own top padding, beside it on the same
+line's inputs, so the two cannot drift; `src/styles/siteWash.css`, this seat's section at its foot: above 600 px a
+wash page's `--wash-band` is `var(--sf-page-room)`, so its paper's top (and the whole sheet, by the band the root's
+padding already adds) starts 82 px below the strip's foot, its top dissolving by the paper's own mask as before.
+SEEN: on all six the paper now starts at 82 px under the strip's foot (its `::before` top 82 px into main), and the
+first heading moves down by the same 122.8 px (the Library's from 121 to 244); a band of each page's painting shows
+above the paper. A settlement's page (sheet "dossier"), the landing (no paper) and every width of 600 px or less are
+untouched by the rule. The visitor's page of a Gallery settlement is not in this base.
+Ran by name: `appShellResilience`, `arrowHeader`, `washWrapper`, `siteGrammarSheet`, `washOutlines`: 119 of 127 run
+pass (2 skipped by the file); the 6 red are red on the base (TO FIX AFTERWARDS 5 and 6).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -140,6 +158,9 @@ Ran by name: `viewPageGround`, `pinnedFooter`, `landingFooterMigration`, `appShe
     the moment library stay: a dozen callers hand the setter to the library as its opener and two test files render the
     card itself, so taking them out would delete tests. The field is still written and now read by nothing: a named
     follow-up (TO FIX AFTERWARDS 4), not built.
+12. (33) THE MEASURE: a settlement page's room itself (82 px under the strip's foot at 1440, its own expression handed
+    as `--sf-page-room`), not the chair's 74; the paper's top edge (where its fade begins) stands where the dark bar's
+    top stands. From 601 px to 1023 px the same expression holds (the hang there is the compact arrow's).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -174,6 +195,8 @@ Ran by name: `viewPageGround`, `pinnedFooter`, `landingFooterMigration`, `appShe
    component file and its two test files when the chair rules the card's code gone, not only unshown.
 5. Red on the base and on this lane alike, met in (24)'s run: `tests/components/washWrapper.test.jsx` (4),
    `tests/components/arrowHeader.test.jsx` (1). Not this seat's.
+6. Red on the base and on this lane alike, met in (33)'s run: `tests/build/washOutlines.test.js` (1, the dossier
+   paper's phone slices). Not this seat's.
 
 ## RESUME PLAN (for a successor on another account)
 
