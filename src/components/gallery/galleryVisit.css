@@ -42,7 +42,6 @@
   background: transparent; color: var(--oc-ink-body, #4A3B22);
   display: grid; gap: 1.25rem;
 }
-.gv-sheet__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-sheet__words { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
 .gv-sheet__quiet { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--oc-ink-secondary, #6B5340); }
 .gv-sheet__rule { border: 0; border-top: 1px solid var(--oc-ink-hairline, #C8B89A); margin: 0.5rem 0; }
@@ -84,3 +83,15 @@
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
 .gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 .gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* (52) THE SECOND DARK BAR at the lower sheet's head (the chair's order of 07:34 UTC on 2026-12-16): the dossier's own bar, its rules
+   and its dark layer reused (organic/dossierBar.css, styles/siteWash.css section 6); here only its place: across the sheet as the
+   first spans the card, the sheet's room above it its own. */
+.gv-maker-bar__name { margin: 0; }
+/* the sheet's other content starts on the bar's words' edge: the same expression as the bar's own left padding
+   (organic/dossierBar.css), of the same width (the sheet is the bar's width) */
+.gv-sheet > :not(.gv-maker-bar):not(hr) { padding-left: clamp(1rem, 4%, 2.5rem); }
+.gv-sheet > hr { margin-left: clamp(1rem, 4%, 2.5rem); }
+/* the column the sheet stands in clips sideways; on this page alone it leaves the dark's two ends their room, by the card's own
+   clip margin (styles/siteWash.css section 6, `--wash-dark-clip`), so they dissolve as the first bar's do */
+.lk-sl-column:has(> .gv-sheet > .gv-maker-bar) { overflow: clip; overflow-clip-margin: var(--wash-dark-clip, 0px); }

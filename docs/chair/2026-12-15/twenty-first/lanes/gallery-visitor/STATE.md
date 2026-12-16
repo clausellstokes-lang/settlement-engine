@@ -457,6 +457,18 @@ collection's notice and asks for no listing"; `tests/lib/galleryHubs.test.js` "+
 CHOICES MADE, FOR STRIKING: 37. the old unmounted card keeps its file without the badge (deleting it would delete two test files);
 38. the old address keeps its route so it reaches the unknown-collection notice rather than a missing settlement.
 
+## (52) THE MAKER'S BAR (the chair's order of 07:34 UTC on 2026-12-16; the owner's words of about 07:30 UTC)
+
+THE SHELL BUILT, its state (b) with no public name: the lower sheet heads with a second dark bar, the bar's own classes reused
+(`lk-db`, `data-dark-bar`, no new colour, no new outline), its name line "From the maker", no picture, no particulars line, nothing
+at its right end; the sheet's title "From the maker" gone (`gallery/GalleryDetail.jsx`, `gallery/galleryVisit.css`). The box's
+bars-over reading counts only the dark bars outside its own frame (`organic/DossierRail.jsx`), so its edge dissolves under each bar.
+The sheet's words stand in from the bar's left end as the dossier's do. The column clips the bar's wash as the top bar's frame does.
+PINS, old beside new: `tests/ui/galleryVisitorGuarantee.test.jsx` (50)(b) the column holds ".gv-sheet__title" became ".gv-maker-bar";
+NEW case "(52) the lower sheet heads with a second dark bar ..." (red on `50c57f88`, green now).
+NOT BUILT: the name half and the picture half wait on the chair's word, by message.
+CHOICES MADE, FOR STRIKING: 39. the sheet's words indent to the bar's text, not to the paper's edge.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -467,7 +479,7 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. Nothing is ordered. Build only what a chair's message orders, one unit and one push each, on this lane's tip.
+2. (52)'s name and picture halves wait on the chair's word. Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
 3. On the owner's list, his alone: migrations 218 and 219 applied by his hands before the deploy, once merged; only then
    `GALLERY_COMMENT_VOTES_ON` (src/config/galleryCommentVotes.js) turned to `true` by its one line.
 4. Push: `git push origin HEAD:refs/heads/lane/gallery-visitor-2026-12-15`, never a pull request; then one line to the chair,

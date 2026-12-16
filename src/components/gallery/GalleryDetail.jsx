@@ -226,7 +226,15 @@ export default function GalleryDetail({
   // box stays in view down to the comments' end; no other page that mounts the dossier hands it anything.
   const lowerSheet = (
     <div className="gv-sheet">
-      <h2 className="gv-sheet__title">From the maker</h2>
+      {/* (52) THE SECOND DARK BAR: the lower sheet's head in the dossier's own bar form (`.lk-db`, `data-dark-bar`, its dark layer
+          from styles/siteWash.css); where the page has no public name for the maker, its name line reads "From the maker". */}
+      <div className="lk-db gv-maker-bar" data-dark-bar="">
+        <div className="lk-db__id">
+          <div className="lk-db__nameline">
+            <h2 className="lk-db__name gv-maker-bar__name">From the maker</h2>
+          </div>
+        </div>
+      </div>
       {dossier.description ? (
         <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
       ) : (

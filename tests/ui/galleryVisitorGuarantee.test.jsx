@@ -189,10 +189,23 @@ describe('each control the ruling moves or renames', () => {
     // after the tab's page, outside it, in the same column; the box stands in the same sheet as that column
     expect(sheet.previousElementSibling.querySelector('h2.lk-sechead__text')).not.toBeNull();
     expect(column.parentElement.querySelector(':scope > .lk-dr-pin > aside.lk-dr')).toBe(box(c));
-    for (const sel of ['.gv-sheet__title', '.gv-readers', '#gallery-comments']) expect(column.querySelector(sel)).not.toBeNull();
+    for (const sel of ['.gv-maker-bar', '.gv-readers', '#gallery-comments']) expect(column.querySelector(sel)).not.toBeNull();
     // the page draws the lower sheet once, and nowhere outside the box's column
     expect(c.container.querySelectorAll('.gv-sheet').length).toBe(1);
     expect(c.container.querySelector('.gv-body > .gv-sheet')).toBeNull();
+  });
+
+  test('(52) the lower sheet heads with a second dark bar; with no public name its name line reads "From the maker", with no picture and no particulars line', async () => {
+    const c = await page(SIGNED_IN);
+    const sheet = c.container.querySelector('.gv-sheet');
+    const bar = sheet.firstElementChild;
+    expect(bar.classList.contains('lk-db')).toBe(true);
+    expect(bar.hasAttribute('data-dark-bar')).toBe(true);
+    expect(bar.querySelector('.lk-db__name').textContent).toBe('From the maker');
+    expect(bar.querySelector('img')).toBeNull();
+    expect(bar.querySelector('.lk-db__facts')).toBeNull();
+    expect(sheet.querySelector('.gv-sheet__title')).toBeNull();
+    expect(c.container.querySelectorAll('[data-dark-bar]').length).toBe(2);
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
