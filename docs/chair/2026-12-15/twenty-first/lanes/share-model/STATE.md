@@ -97,6 +97,6 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 1. Fetch `lane/share-model-2026-12-16` and the record; read COMMON, the seating message in `seats/`, this file and the chair's entries newer than 2026-12-16 09:56 UTC naming SHARE MODEL.
 2. S1 is complete at the fourth push; hold for the chair's word on it.
-3. Then the TABLE of the share panel's words (S1's words first) (the chair's 09:56 message, point 4), pushed beside this file; stop for the chair's word.
+3. The TABLE of the share panel's words stands pushed as `WORD-TABLE.md` beside this file; hold for the chair's word on it.
 4. Then S2 upon the merge and the Community commit the chair names: the panel (three choices, the ruled words, the look of point 3), the Actions line "Edit share", the card's four lines, the Summary read, "private link" everywhere.
 5. Scratch, never pushed: the drawing's build is reproduced by editing `ShareToGallery.jsx`, `NextActionRail.jsx`, `editModeVerbs.jsx` and `SettlementDetail.jsx` in a scratch worktree and driving `vite --mode e2e` with the mock sign-in (`settlement_mock_auth`).
