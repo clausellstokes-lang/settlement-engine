@@ -44,9 +44,10 @@ async function boot(hostedDefaults) {
     await db.query('insert into public.profiles (id) values ($1) on conflict do nothing', [u]);
     await db.query("update public.profiles set tier = 'premium' where id = $1", [u]);
   }
+  // 222 (one way at a time): stored shared in the Gallery; its players' link k-ashford-link is taken for the link road (onLink)
   await db.query(`insert into public.settlements (id, user_id, name, tier, data, is_public, public_slug, unlisted_slug, visibility,
       gallery_share_dm, gallery_importable, published_at)
-    values ($1, $2, 'Ashford', 'town', $3::jsonb, true, 'k-ashford', 'k-ashford-link', 'unlisted', false, true, now())`,
+    values ($1, $2, 'Ashford', 'town', $3::jsonb, true, 'k-ashford', null, 'public', false, true, now())`,
   [ROW, OWNER, JSON.stringify(RECORD)]);
   // the sharer's other work, so the creator's works have a row to serve
   await db.query(`insert into public.settlements (user_id, name, tier, data, is_public, public_slug, gallery_share_dm, published_at)
@@ -54,6 +55,14 @@ async function boot(hostedDefaults) {
   await db.query(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug, gallery_importable)
     values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'k-realm', true)`, [OWNER, JSON.stringify({ campaign: { settlementIds: [ROW] } })]);
   return chain;
+}
+
+/** The same stored row on its players' link for `fn` (222: one way at a time), then back in the Gallery. */
+async function onLink(db, fn) {
+  await db.query(`update public.settlements set is_public = false, unlisted_slug = 'k-ashford-link', visibility = 'unlisted' where id = $1`, [ROW]);
+  try { return await fn(); } finally {
+    await db.query(`update public.settlements set unlisted_slug = null, visibility = 'public', is_public = true where id = $1`, [ROW]);
+  }
 }
 
 /** One statement as `role` (the signed-in reader's id for authenticated), in its own transaction: { rows } or { error }. */
@@ -116,7 +125,9 @@ describe.each([
   for (const role of ['anon', 'authenticated']) {
     for (const [name, sql, params, rows, town] of SERVED) {
       it(`${name} still answers for ${role}, and serves the hidden power's name in no letter case`, async () => {
-        const r = await as(chains[key].db, role, sql, params);
+        const r = name === 'the party link'
+          ? await onLink(chains[key].db, () => as(chains[key].db, role, sql, params))
+          : await as(chains[key].db, role, sql, params);
         expect(r.error).toBeUndefined();
         expect(r.rows.length).toBe(rows);
         const text = JSON.stringify(r.rows);

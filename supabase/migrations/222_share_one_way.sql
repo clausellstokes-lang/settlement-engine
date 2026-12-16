@@ -19,7 +19,8 @@
 -- Public settlement whose parked link it is, and nothing else (G4). Made Private link again, the parked
 -- link comes back as the players' link, so the players' bookmarks still work. Stop sharing ends both
 -- (G3). The Gallery address is never a players' link (G2). Players' links are one namespace: a slug that
--- any row holds in either column is held by no other row, on every write path (G4, against any account).
+-- any row holds in either column is held by no other row, on every write path (G4, against any account). A
+-- settlement an admin has taken down is read through no road and shared again by no switch (G10).
 --
 -- NOTHING IS DELETED (G5). No function here deletes a comment, a reply, a like, a comment's like, a
 -- reaction, a pin, a view or the view count, and none clears a share choice other than the one switched
@@ -42,12 +43,13 @@
 -- unpublish_settlement (059's body, and the parked link ended), share_settlement_unlisted and
 -- revoke_settlement_unlisted (209's bodies, one way at a time), delete_gallery_comment (059's body, and
 -- the settlement Public). New: stop_sharing_settlement, get_private_link_target, get_gallery_summaries,
--- _gallery_visible_length, _gallery_text_limits, _settlement_is_public, _settlement_link_namespace; the
--- table settlement_link_slugs.
+-- _gallery_visible_length, _gallery_text_limits, _settlement_is_public, _settlement_link_namespace,
+-- _settlement_takedown_guard; the table settlement_link_slugs.
 --
 -- ROLLBACK (by hand, in this order): drop trigger trg_gallery_text_limits on public.settlements; drop trigger
--- trg_settlement_link_namespace on public.settlements; drop table public.settlement_link_slugs; drop the
--- seven new functions; re-run the bodies of 105, 059, 209 named above and the read rules of 019, 145 and
+-- trg_settlement_link_namespace on public.settlements; drop trigger trg_settlement_takedown_guard on
+-- public.settlements; drop table public.settlement_link_slugs; drop the eight new functions;
+-- re-run the bodies of 105, 059, 209 named above and the read rules of 019, 145 and
 -- 218; update public.settlements set unlisted_slug = parked_unlisted_slug, visibility = 'unlisted'
 -- where parked_unlisted_slug is not null; alter table public.settlements drop constraint
 -- settlements_one_way, drop column parked_unlisted_slug, drop column gallery_summary.
@@ -119,6 +121,37 @@ drop trigger if exists trg_settlement_link_namespace on public.settlements;
 create trigger trg_settlement_link_namespace
   after insert or update of unlisted_slug, parked_unlisted_slug on public.settlements
   for each row execute function public._settlement_link_namespace();
+
+-- ── 2c. a settlement an admin has taken down is shared by no way ─────────────────────────────────────
+-- An admin's soft delete (053) ends the Gallery listing alone. At the take-down the players' link is parked, where no
+-- read finds it while the settlement is not Public, and while the settlement stays taken down no write makes it Public
+-- or gives it a players' link: the owner's switches are refused. A restore lifts the refusal; the parked link stays the
+-- owner's, to come back by a later switch to Private link. (A ban, 171, already ends both and refuses both.)
+create or replace function public._settlement_takedown_guard()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  if new.admin_deleted_at is not null then
+    if tg_op = 'UPDATE' and old.admin_deleted_at is null then
+      new.parked_unlisted_slug := coalesce(new.unlisted_slug, new.parked_unlisted_slug);
+      new.unlisted_slug := null;
+      new.visibility := 'public';
+    end if;
+    if new.is_public or new.unlisted_slug is not null then
+      raise exception 'This settlement was taken down and cannot be shared' using errcode = 'check_violation';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public._settlement_takedown_guard() from public, anon, authenticated;
+
+drop trigger if exists trg_settlement_takedown_guard on public.settlements;
+create trigger trg_settlement_takedown_guard
+  before insert or update on public.settlements
+  for each row execute function public._settlement_takedown_guard();
 
 -- ── 3. the two limits, by visible count, on every write ────────────────────────────────────────────
 create or replace function public._gallery_visible_length(t text)

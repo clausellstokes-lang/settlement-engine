@@ -8,7 +8,11 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - S1, the database half: migration `supabase/migrations/222_share_one_way.sql` and `tests/security/shareOneWay.pglite.test.js` (G1 to G9).
   First push `62268e6a`, read whole by the chair: one cure ordered by message (10:35 UTC), built in the second push: players'
   links are one namespace (G4, against any account), and a publish raises a collision no new public slug cures.
-  HELD after the second push, as ordered; the four fixtures below still wait on the chair's word.
+  Third push: the chair's leave for the four fixtures (by message, 10:44 UTC) and G10, measured first: a settlement an
+  admin has taken down is read through no road and shared again by no switch. Banned was green as measured (171); soft
+  deleted was red on two cases and is cured by `_settlement_takedown_guard` (at the take-down the players' link is parked;
+  while taken down no write makes the row Public or gives it a players' link). A plant of the refusal reds both cases.
+  STOPPED: the harness's callers, named below.
 - The TABLE of the share panel's words: not begun (after S1).
 - S2, the page half: not begun (after S1 is accepted and the TABLE is ruled).
 
@@ -29,7 +33,25 @@ Seated 2026-12-16 by the twenty-first chair (security class). Base `828f17825372
 - The security folder with the cure: red only in the fifteen files of the four fixtures below, `migrationSequenceAll` (the join's
   gap) and two that read `src` alone (`houseDescReadCensus`, `playerFilesAtRest`), which 222 does not touch.
 
-## RED ELSEWHERE BECAUSE OF 222 (the STOP)
+## THE FOUR FIXTURES, RE-AIMED (third push; old beside new)
+
+- `servedRecordPglite.js :: roads()`: OLD one row inserted Public and with its link, the three roads read. NEW the row inserted
+  Public without a link; the Gallery and map roads read; the same row read on its link (`onLink`), then left in the Gallery.
+- `logMask` boot: OLD rows inserted with both. NEW rows inserted Public (or not shared); `link(slug)` and the version read run
+  inside `onLink`, which moves the same row to its link and back.
+- `servedReadCost`: OLD seed with both. NEW seed Public; each measured link read runs inside `onLink`, its moves outside the
+  read's own transaction, so no count includes them.
+- `servedVeilHelperGrants`: OLD seed with both. NEW seed Public; the party-link road's read runs inside `onLink`.
+- Every assertion is kept; no case is removed or loosened. `logMask`, `servedReadCost`, `servedVeilHelperGrants` and the
+  harness's own files are green.
+
+## THE STOP OF THE THIRD PUSH
+
+Six files that call the harness read the link road again after `roads()` returns (`servedVeilWhole`, `servedVeilAddresses`,
+`servedStaleAddresses`, `servedHeldCopies`, `servedUnmarkedShare`, `capturedHiddenPowerIds`): 48 cases red, each a link read of
+a row the harness has left in the Gallery. The cure proposed: wrap each such read in the harness's `onLink`; asked of the chair.
+
+## RED ELSEWHERE BECAUSE OF 222 (the first STOP, kept for the record)
 
 - Four fixture sites store one settlement as Public and with a players' link at once, which 222 refuses (G1): `tests/security/servedRecordPglite.js` (`roads()`), `tests/security/logMask.pglite.test.js` (its boot), `tests/security/servedReadCost.pglite.test.js` and `tests/security/servedVeilHelperGrants.pglite.test.js` (their seeds). Fifteen security files read through them and are red with 222, green on the base (528 of 528). The cure proposed, not built (not this seat's files): each fixture writes the row Public, reads the Gallery and map roads, then moves the same row to a Private link and reads the link road; the served record is computed from the same stored town, so nothing is weakened.
 - `tests/security/migrationSequenceAll.pglite.test.js` (the chain is gapless): red on this lane because 220 and 221 stand on other lanes; it closes at the join.
@@ -53,7 +75,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 
 ## SIGNED BY THE SEAT (N-96)
 
-- `tests/security/functionGrantClasses.js`: + 7 rows, each by the grants 222 states (ANYONE 3, USER 1, NOBODY 1, TRIGGER 2), and its header's line.
+- `tests/security/functionGrantClasses.js`: + 8 rows, each by the grants 222 states (ANYONE 3, USER 1, NOBODY 1, TRIGGER 3), and its header's line.
 - `tests/security/serverOwnedColumns.pglite.test.js`: + 2 rows, `parked_unlisted_slug` and `gallery_summary`, OWNER (as `unlisted_slug` and `gallery_description`).
 - `tests/lint/.migration-searchpath-baseline.json`: - 2 entries (`delete_gallery_comment`, `unpublish_settlement`): 222 re-creates both with the pinned search path; the baseline only shrinks.
 
@@ -64,7 +86,7 @@ Public is `is_public`; Private link is not Public with `unlisted_slug`; not shar
 ## RESUME PLAN (a successor on another account starts here alone)
 
 1. Fetch `lane/share-model-2026-12-16` and the record; read COMMON, the seating message in `seats/`, this file and the chair's entries newer than 2026-12-16 09:56 UTC naming SHARE MODEL.
-2. Hold until the chair's word on the second push. If the chair has given leave for the four fixtures: re-aim each as the cure above says, run the fifteen files by name and `shareOneWay` again, push.
+2. Hold until the chair's word on the callers. With leave, wrap each caller's link read in `served.onLink`, run the fifteen files by name and `shareOneWay`, then the security folder (only the join's own two red, and the gap of 220 and 221), push.
 3. Then the TABLE of the share panel's words (the chair's 09:56 message, point 4), pushed beside this file; stop for the chair's word.
 4. Then S2 upon the merge and the Community commit the chair names: the panel (three choices, the ruled words, the look of point 3), the Actions line "Edit share", the card's four lines, the Summary read, "private link" everywhere.
 5. Scratch, never pushed: the drawing's build is reproduced by editing `ShareToGallery.jsx`, `NextActionRail.jsx`, `editModeVerbs.jsx` and `SettlementDetail.jsx` in a scratch worktree and driving `vite --mode e2e` with the mock sign-in (`settlement_mock_auth`).

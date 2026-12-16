@@ -16,6 +16,8 @@
  *   G8  what the public page and the players' page each serve is unchanged field for field by 222.
  *   G9  a switch changes no share choice but the one switched; the page that opens after a switch shows the settlement
  *       under the same choices as before it.
+ *   G10 a settlement an admin has taken down (soft deleted or banned) is read through no road, its parked link included,
+ *       and its owner cannot share it again by any switch.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -29,6 +31,7 @@ const READER = '00000000-0000-0000-0000-000000002221';
 const S = '00000000-0000-0000-0000-00000000222a';
 const LEGACY = '00000000-0000-0000-0000-00000000222b';
 const THEIRS = '00000000-0000-0000-0000-00000000222d'; // another account's own settlement
+const ADMIN = '00000000-0000-0000-0000-000000002222';
 const TOWN = {
   name: 'Share Ford', tier: 'town',
   npcs: [
@@ -48,10 +51,12 @@ async function boot(through) {
   // tables a client writes here directly, none of which any migration revokes.
   await q(`grant select, insert, update, delete on public.settlements, public.gallery_comments, public.gallery_votes,
     public.gallery_reactions, public.gallery_comment_votes to anon, authenticated`);
-  for (const id of [OWNER, READER]) {
+  for (const id of [OWNER, READER, ADMIN]) {
     await q('insert into auth.users(id) values ($1) on conflict do nothing', [id]);
     await q('insert into public.profiles(id) values ($1) on conflict do nothing', [id]);
   }
+  await q(`update public.profiles set role = 'admin' where id = $1`, [ADMIN]);
+  await q(`update public.profiles set tier = 'premium' where id = $1`, [OWNER]); // more saves than the free three
   // one maker's name on both chains (a profile's public name is drawn at random)
   await q(`update public.profiles set external_name = 'FordMaker' where id = $1`, [OWNER]);
   await q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Share Ford', 'town', $3::jsonb)`,
@@ -223,6 +228,55 @@ describe('222 on the whole chain', () => {
       const out = JSON.parse(String(child.stdout).trim().split('\n').pop() || '{}');
       expect(out).toMatchObject({ ended: true, code: '23505' });
     }, 90_000);
+  });
+
+  describe('G10 a settlement an admin has taken down', () => {
+    const DOWN = {
+      'soft deleted': (id) => w.q('select public.admin_soft_delete_settlement($1, $2, true, null)', [ADMIN, id]),
+      banned: (id) => w.q("select public.admin_set_content_banned($1, 'settlement', $2, true, null)", [ADMIN, id]),
+    };
+    let n = 0;
+    const fresh = async () => {
+      n += 1;
+      const id = `00000000-0000-0000-0000-0000000222e${n}`;
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Down Ford', 'town', $3::jsonb)`, [id, OWNER, JSON.stringify(TOWN)]);
+      const up = async () => (await w.owner('select public.share_settlement_unlisted($1) as s', [id]))[0].s;
+      const pub = async () => (await w.owner('select public.publish_settlement($1) as s', [id]))[0].s;
+      return { id, up, pub };
+    };
+    const noRoad = async (pub, link) => {
+      expect(await w.galleryPage(pub)).toBeNull();
+      expect(await w.playersPage(link)).toBeNull();
+      expect(await w.target(link)).toBeNull();
+      expect(await w.version(link)).toBeNull();
+      expect(await w.anon('select * from public.get_gallery_summaries($1)', [[pub]])).toEqual([]);
+    };
+
+    for (const [kind, takeDown] of Object.entries(DOWN)) {
+      it(`${kind} while shared by its private link: no road opens it, and no switch shares it again`, async () => {
+        const t = await fresh();
+        const link = await t.up();
+        await w.q('update public.settlements set party_live = true where id = $1', [t.id]);
+        expect((await w.playersPage(link))?.id, 'positive control').toBe(t.id);
+        await takeDown(t.id);
+        await noRoad('no-public-slug', link);
+        expect(await w.tryIt(() => t.pub()), 'Public refused').not.toBeNull();
+        expect(await w.tryIt(() => t.up()), 'Private link refused').not.toBeNull();
+        await noRoad('no-public-slug', link);
+      });
+
+      it(`${kind} while Public with its link parked: no road opens it, and no switch shares it again`, async () => {
+        const t = await fresh();
+        const link = await t.up();
+        const pub = await t.pub();
+        expect(await w.target(link), 'positive control').toBe(pub);
+        await takeDown(t.id);
+        await noRoad(pub, link);
+        expect(await w.tryIt(() => t.pub()), 'Public refused').not.toBeNull();
+        expect(await w.tryIt(() => t.up()), 'Private link refused').not.toBeNull();
+        await noRoad(pub, link);
+      });
+    }
   });
 
   describe('the community of a settlement (G5, G6)', () => {
