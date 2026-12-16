@@ -29,6 +29,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
+import '../../styles/wash/wash-gallery.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -140,12 +141,16 @@ export default function GalleryDetail({
     return (
       <div className="gv-page sg gv-gone">
         <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
+        {/* the site's paper (the chair's ruling of 13:05 UTC, choice 53 struck): the Gallery's own generated outline, drawn as the
+            wash draws its paper on every page that stands on a painting */}
+        <div className="page-wash gv-gone__wash" data-wash="gallery" data-sheet="reading">
         <div className="sg-sheet gv-gone__sheet" role="alert">
           <h1 className="gv-gone__title">{words}</h1>
           <p className="gv-gone__acts">
             <Button variant="primary" onClick={onBack}>Browse the Gallery</Button>
             <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
           </p>
+        </div>
         </div>
       </div>
     );
