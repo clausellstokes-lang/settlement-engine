@@ -21,8 +21,8 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
 | (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
 | (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
-| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT (this push) |
-| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
+| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
+| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT (this push) |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
 
@@ -156,6 +156,13 @@ wanders at its ends. On a hover the patch stays the ground (the square's hover g
 pinned rule stands and still serves where no mask is). Seen at 1440 and at 390 on a crisis town. Ran by name:
 `organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40.
 
+## UNIT (15)
+
+`src/styles/organicDevices.css`: the chosen main tab (`.lk-tabs__group.is-on`) has no box (its edge and its ground laid
+aside, on hover too) and takes the sub-row's own mark of a chosen tab, a 2 px underline in the rubric, standing on the
+groups' rule; its words the page's ink. At 390 "SUMMARY" no longer runs out of a box into "SYSTEMS" (seen). No markup moved
+(the class pins hold). Ran by name: `organicIndexTabs`, `organicDevices`: 32 of 32.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -181,6 +188,7 @@ pinned rule stands and still serves where no mask is). Seen at 1440 and at 390 o
 11. (13) "Open" at 15 px, the step above "More" (14), by the pin's own rule.
 12. (14) The crisis blot takes the tight outline (the sub-tabs stand in a row, as tight blots do), the first of its family
     (`--blot-tight-2`), with no reach above or below (its row clips there).
+13. (15) The chosen main tab's underline spans the tab's whole width, as the sub-row's does.
 
 ## SIGNED BY THE SEAT (N-96)
 
