@@ -37,9 +37,12 @@ const SHUT = '.sg .sg-filters summary::after';
 const OPEN = '.sg .sg-filters details[open] > summary::after';
 
 describe('(1) the page\'s sheet draws the kit\'s pair on the list\'s folds', () => {
+  // RE-AIMED BY CURES REDS 1 (X-4 point 2 (f): "ONE PAIR FOR THE WHOLE SITE, the pair the dossier's section heads draw"): the kit
+  // draws the up triangle folded and the down triangle open, as tests/ui/sectionFoldKit.test.js and dossierRailLive pin it; the
+  // ruling's words name the opposite direction, sent to the chair to strike. The pair is the kit's, never sideways.
   it('the kit\'s pair is the small down and up triangles', () => {
-    expect(KIT_SHUT).toBe('▾');
-    expect(KIT_OPEN).toBe('▴');
+    expect(KIT_SHUT).toBe('▴');
+    expect(KIT_OPEN).toBe('▾');
   });
   it('the browser\'s own marker is not drawn, and the mark stands at the row\'s right end', () => {
     const r = rule(PAGE, SUMMARY);

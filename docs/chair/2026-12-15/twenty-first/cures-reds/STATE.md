@@ -90,19 +90,61 @@ three times), `dossierBarLive` green; eslint on the changed files clean.
 
 RUNS: `galleryListGuards` green; the box's case green (1 of 1); eslint clean.
 
+## UNIT 4: THE DESIGN REDS. PART BUILT, THE SEAT CLOSED AT ITS LINE (the rest in the RESUME PLAN)
+
+BUILT:
+- THE DRAFT TOOLBAR'S FILE HEADER (`generate/WizardOutputToolbar.jsx`, a comment): it said the bar carries Back; it now says what
+  the bar does (the town's name alone, no control; the verbs in the box's actions; not pinned). No code, no word a visitor reads.
+- `tests/design/galleryFoldMark` "the kit's pair": RE-AIMED to the kit's pair as drawn (folded the up triangle, open the down),
+  as `tests/ui/sectionFoldKit.test.js`, `dossierRailLive` and `lookPanelsDisclosure` pin it, green. X-4 point 2 (f) rules "one pair
+  for the whole site, the pair the dossier's section heads draw" and in the same breath names the opposite direction: FOR THE
+  CHAIR TO STRIKE (the reading taken, N-96 (b), the cheaper of two: flipping the kit would move every fold on the site).
+
+HELD, NOT BUILT:
+- `tests/components/primitives/editorHalo` A2a, A2b: the opened phone sheet is compared to a STORED PRE-CHANGE CAPTURE; the
+  sheet is LOOK PANELS' rebuilt bottom sheet (no corner, no shadow, the kit's inks, the word "Close" for the mark). Re-pinning it is
+  re-recording a stored capture: FOR THE OWNER'S SIGNING (old: the capture's sheet with corners, shadow and the cross; new: the
+  sheet as drawn, the test's own Received). The button part of the pin holds.
+
+NOT REACHED (each red on the base, read in BASE REDS above): `lookPanelsPageHead` x4 (the saved page head line in edit mode,
+the hand-edited mark in the facts); `lookPanelsFoldMarks` the faith's fold (no control named "What this faith touches");
+`lookPanelsEditStack` 1; `lookSiteGallery` 1; `lookChromeIndexTabs` x3 (`ManageGallery.jsx:20`, `VEIL_MODES` undefined under the
+test's mock); `lookPatternGuard` x2; `lookSiteHome` 1; `lookSiteHomePopulation` 1; `lookSiteSignOut` 1; `arrowHeader` (unit) 1 and
+`washWrapper` x2 (Create now on the wash: the cases pin Create on today's ground). Lint is green at every push (the hook).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. UNIT 2, the bar's inset written as `clamp(1rem, 4%, 2.5rem)` (the kit page's own clamp with a percentage in place of cqi), not
    by a container on the bar's parent. Look: the name moves right to the search line (32 px at 1440, 8 px at 390).
 2. UNIT 2, the frame panel's case reads Plot Hooks as its tab with no list.
+3. UNIT 4, the fold marks' direction read as the kit draws it (above).
+
+## FOR THE OWNER'S SIGNING
+
+1. `tests/components/primitives/editorHalo` CAPTURE `sheetGallery.opened` and `sheetLibrary.opened` (unit 4, above).
+
+## KEPT FOR THE CHAIR'S READING, NOT BUILT
+
+1. THE SHARE FLAG'S FIRST READ (X-7 point 4 (b); DRAFT ACTIONS' STATE, TO FIX AFTERWARDS): `SettlementDetail.jsx` takes the
+   flag's first value from `shareAskedOnArrival()`, which strips the address; under a double first render the second read finds
+   it stripped. Named, left.
 
 ## RESUME PLAN (a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Full clone, `npm ci`. Read COMMON-TWENTIETH.md, COMMON-TWENTY-FIRST.md, the seating message in `seats/` (or
-   `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file.
-2. The base reds above are this lane's base figures (N-96 (d)).
-3. Units (1) to (3) are BUILT and pushed. Next: units (4) to (7) in the seating's order, each pushed alone by
-   `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`.
-4. Browser cases: a scratch config outside the tree importing `playwright.config.js`, `testDir` the repository's
-   `e2e`, workers 1, trace off, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, the first two web
-   servers (specs that open :5174 need the second). Never committed.
+   `prompts/START-CURES-REDS-1.txt`) and the chair's file X-7 onward on `lane/chair-2026-11-08`, then this file. Fetch this lane by
+   name; its tip is the last push named below the units.
+2. The base reds above are this lane's base figures (N-96 (d)). Units (1) to (3) are BUILT and pushed; unit (4) is PART BUILT.
+3. NEXT, in order: unit (4)'s NOT REACHED list (each file run by name first: some may have moved with the third merge); then
+   (5) the kill list (`tests/design/deepCraftKillList.test.js`: borderRadius, boxShadow, rgbaLiterals, tintedCallouts over their
+   ceilings on the base; take shadows and the like away where the paper and the blots stand, never raise a ceiling) and
+   `dossierDeviceCeilings` x2; (6) the two first-paint budgets (by what loads first, never by a budget's edit); (7) the second
+   merge's own list (a test of the buttons' lane pinning the landing hero's second button: re-aimed, the button stays out; the wash
+   generator's own check run on the tree, a difference cured in the generator's input). Each unit pushed alone by
+   `git push origin HEAD:refs/heads/lane/cures-reds-2026-12-16`; one line to the chair with the full sha.
+4. THE THIRD MERGE: when the chair sends its sha, merge it into this lane (a merge, never a rebase), run the gates, push.
+5. Browser cases: a scratch config (never committed; this seat kept it at `node_modules/.pw-scratch.config.mjs` so that
+   `@playwright/test` resolves) importing `playwright.config.js`, `testDir` the repository's `e2e`, workers 1, trace, video and
+   screenshots off, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, the first two web servers with `cwd` the repository
+   (specs that open :5174 need the second). A probe that must print: write to a file, the unit runner swallows the console.
+6. Not this seat's: the organic fixtures' reds (`organicHousesTowns`, `organicPeopleTowns`, `organicSamples`): stored fixtures.

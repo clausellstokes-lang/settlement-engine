@@ -1,24 +1,13 @@
 /**
- * WizardOutputToolbar.jsx: the made draft's back-navigation bar, the head of the sheet (it scrolls with the page).
+ * WizardOutputToolbar.jsx: the made draft's dark bar, the head of the sheet (it scrolls with the page).
  *
- * ON A MADE DRAFT THE BAR CARRIES BACK AND THE TOWN'S NAME (the twentieth chair's T-37 point 2 (b), START-DRAFT-ACTIONS-2 unit 2):
- * the three quiet utilities ("How it was made", "Forge again", "New Draft") left the bar and stand among the dossier's bookmarks'
- * actions (organic/DraftActions.jsx), after the save, the purchase and the export, in the bar's order. The two verbs this file
- * owns are exported below (`ForgeAgain`, `NewDraft`) with their own words, titles and states, and drawn there with the control
- * they are handed (`as`); the drawer's trigger is the drawer's own. The history below tells how the bar came to hold them.
- *
- * Extracted byte-for-byte from GenerateWizard.jsx, then grown a right-hand
- * utility cluster: the toolbar above the generated dossier carries
- * Back, the settlement name + tier/pop summary, and the quiet utilities —
- * "How this was simulated" (SimulationDrawer trigger), Regenerate, and New.
- * Values and handlers arrive via props; the only local state is presentational
- * chrome: the mobile overflow-menu open flag.
- *
- * DESKTOP keeps the three utilities visible in a right-aligned cluster. MOBILE
- * (order W2-f) compacts to ONE row — Back + name + an "⋯" overflow menu holding
- * the same three utilities. The single `utilities` fragment feeds both layouts so
- * the two never drift. NO PINNED STATE (the owner's word of 2026-12-15; DOSSIER
- * GROUND 6): the bar no longer sticks or floats, and so no longer hides on scroll.
+ * ON A MADE DRAFT THE BAR CARRIES THE TOWN'S NAME ALONE (DRAFT ACTIONS 8, S4: it draws no control, and no "Back"): the name first
+ * on the dark, the tier and population under it. The three quiet utilities ("How it was made", "Forge again", "New Draft") left the
+ * bar (the twentieth chair's T-37 point 2 (b)) and stand among the dossier's bookmarks' actions (organic/DraftActions.jsx), after
+ * the save, the purchase and the export, in the bar's old order. The two verbs this file owns are exported below (`ForgeAgain`,
+ * `NewDraft`) with their own words, titles and states, and drawn there with the control they are handed (`as`); the drawer's
+ * trigger is the drawer's own. Values arrive via props. NO PINNED STATE (the owner's word of 2026-12-15; DOSSIER GROUND 6): the bar
+ * does not stick or float, and so does not hide on scroll.
  *
  * SimulationDrawer is lazy so the drawer (and its PipelineRail import graph)
  * stays off this toolbar's synchronous path — the wizard chunk must not
