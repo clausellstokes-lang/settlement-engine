@@ -57,7 +57,6 @@ import { createAuthSlice } from '../../src/store/authSlice.js';
 import { generateSettlementAction } from '../../src/store/settlementGenerateAction.js';
 import { REFUSAL_SURFACES } from '../../src/lib/refusalReasons.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { GOLD } from '../../src/components/theme.js';
 import Button from '../../src/components/primitives/Button.jsx';
 
 const BASE = process.env.CF6_BASE === '1';
@@ -191,7 +190,8 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
       expect(ctl.style.getPropertyValue('--sf-btn-bg').trim(), 'the plain face, not the gold')
         .toBe(plain.style.getPropertyValue('--sf-btn-bg').trim());
       const gold = [...container.querySelectorAll('button.sf-btn')]
-        .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === String(GOLD)).map((b) => b.textContent.trim());
+        // the main action's ink by its token (CURES LOOK B 1, unit (18))
+      .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === 'var(--oc-btn-blotgold)').map((b) => b.textContent.trim());
       expect(gold, 'the screen\'s one gold action stays the forge').toEqual(['Forge a town']);
       expect(ctl.hasAttribute('aria-pressed'), 'one act, not a choice between two').toBe(false);
       // The line the owner struck (2026-12-16): "Set the details yourself." is no longer printed.

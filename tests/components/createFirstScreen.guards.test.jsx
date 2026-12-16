@@ -40,7 +40,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
-import { CARD, GOLD } from '../../src/components/theme.js';
+import { CARD } from '../../src/components/theme.js';
 import { resolveViewBackground, VIEW_GROUNDS } from '../../src/config/pageBackgrounds.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
 import { forkIdentity } from '../../src/lib/anonForkSalt.js';
@@ -357,7 +357,8 @@ describe('the new cards stand on an opaque house surface, never bare on the pain
 describe('one gold action on the first screen, with and without the note of an interrupted save', () => {
   const KEY = 'sf_pending_save_draft';
   const gold = (root) => [...root.querySelectorAll('button.sf-btn')]
-    .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === String(GOLD))
+    // the main action's ink by its token (CURES LOOK B 1, unit (18)); the token resolves to the gold on the paper
+    .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === 'var(--oc-btn-blotgold)')
     .map((b) => b.textContent.replace(/\s+/g, ' ').trim());
   afterEach(() => { try { localStorage.removeItem(KEY); } catch { /* jsdom */ } });
 
