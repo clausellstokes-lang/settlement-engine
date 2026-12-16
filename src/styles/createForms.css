@@ -76,8 +76,11 @@
 .sg .cr-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin: var(--space-5) 0 0;
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 .sg .cr-key > .sg-help-line { margin: 0; }
-.sg .cr-key-off { font-weight: 400; color: var(--oc-ink-secondary); text-decoration: underline dashed; text-underline-offset: 4px; }
-.sg .cr-key-on { font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline solid; text-underline-offset: 4px; }
+/* CURES LOOK B 2, unit (36)'s add: the key follows the chips, off plain and light, an included state on the kit's chosen
+   blot (the late sheet styles/blot.css draws its patch; until it arrives, a plain box of the same ink) */
+.sg .cr-key-off { font-weight: 400; color: var(--oc-ink-body); }
+.sg .cr-key-on { display: inline-block; padding: 2px 8px; font-weight: 700; color: var(--oc-btn-blotchosenink);
+  --blot-ink: var(--oc-btn-blotchosen); background-color: var(--blot-fill, var(--oc-btn-blotchosen)); }
 
 /* THE FOLDED SECTION (SITE-PAGE CREATE H, 2026-12-09), from the sample's extra.css D: the shared Disclosure's opt-in
    `sheet` (src/components/primitives/Disclosure.jsx) draws by these classes alone. A hairline top rule (and one under

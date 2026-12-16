@@ -24,7 +24,7 @@
 import { useId } from 'react';
 import Button from '../primitives/Button.jsx';
 import { INK } from '../theme.js';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 export const MODE_OPTIONS = [
   { id: 'basic', label: 'Basic' },
@@ -56,7 +56,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
             key={o.id}
             aria-pressed={value === o.id}
             onClick={() => { if (o.id !== value) onChangeMode(o.id); }}
-            style={crChipStyle(value === o.id)}
+            {...crInkChip(value === o.id)}
           >
             {o.label}
           </Button>

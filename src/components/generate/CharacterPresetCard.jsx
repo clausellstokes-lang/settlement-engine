@@ -37,7 +37,7 @@ import { useStore } from '../../store/index.js';
 import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets.js';
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
-import { crChipStyle } from './crChip.js';
+import { crInkChip } from './crChip.js';
 
 /** The one read of an archetype's description: the chip's title, on both paths. */
 function archetypeTitle(a) { return a.desc; }
@@ -148,7 +148,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   // the five sliders under them (PrioritySliders on the sheet).
   // @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createAdvancedCensus.test.jsx
   const chip = (key, on, onClick, title, name) => (
-    <Button key={key} aria-pressed={on} onClick={onClick} title={title} style={crChipStyle(on)}>
+    <Button key={key} aria-pressed={on} onClick={onClick} title={title} {...crInkChip(on)}>
       {name}
     </Button>
   );

@@ -34,7 +34,7 @@ vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
 
 // HomeHero → a marker so the instant/Create-landing surface is identifiable.
-vi.mock('../../src/components/HomeHero.jsx', () => ({ default: () => <div>home-hero-instant</div> }));
+vi.mock('../../src/components/HomeHero.jsx', () => ({ default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</> }));
 vi.mock('../../src/components/generate/FoundingWorlds.jsx', () => ({ default: () => null }));
 
 // Post-generation dossier siblings — heavy; stub to keep the Back control (from
