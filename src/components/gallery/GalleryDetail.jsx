@@ -9,6 +9,10 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import { NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
+
+/** (56) the Gallery's own painting, under the page of a settlement that does not open */
+const GALLERY_PAINTING = backgroundImageUrl('gallery');
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
@@ -134,7 +138,8 @@ export default function GalleryDetail({
   if (error || !dossier) {
     const words = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE;
     return (
-      <div className="sg gv-gone">
+      <div className="gv-page sg gv-gone">
+        <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
         <div className="sg-sheet gv-gone__sheet" role="alert">
           <h1 className="gv-gone__title">{words}</h1>
           <p className="gv-gone__acts">

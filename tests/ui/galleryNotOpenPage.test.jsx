@@ -32,7 +32,9 @@ async function pageOf(error) {
     presses: [...(sheet?.querySelectorAll('button') || [])].map((b) => b.textContent),
     words: c.container.textContent,
     doc: document.title,
-    picture: !!c.container.querySelector('.gv-ground, [data-dark-bar]'),
+    // no settlement's picture and no dark bar: the only ground drawn is the Gallery's own painting
+    picture: !!c.container.querySelector('[data-dark-bar]') || [...c.container.querySelectorAll('.gv-ground')].some((g) => !g.classList.contains('gv-gone__ground')),
+    gallery: /gallery\./.test(c.container.querySelector('.gv-gone__ground')?.style.backgroundImage || ''),
   };
 }
 
@@ -41,7 +43,7 @@ describe('(56) one page on every road', () => {
     const pages = {};
     for (const [road, error] of Object.entries(ROADS)) { pages[road] = await pageOf(error); cleanup(); }
     for (const [road, p] of Object.entries(pages)) {
-      expect({ title: p.title, presses: p.presses, picture: p.picture }, road).toEqual({ title: TITLE, presses: PRESSES, picture: false });
+      expect({ title: p.title, presses: p.presses, picture: p.picture, gallery: p.gallery }, road).toEqual({ title: TITLE, presses: PRESSES, picture: false, gallery: true });
       expect(p.words, road).not.toContain('Zq'); // anchored: the page's title and presses are asserted whole on the line above
       expect(p.doc, road).toBe(pages['a miss'].doc);
     }

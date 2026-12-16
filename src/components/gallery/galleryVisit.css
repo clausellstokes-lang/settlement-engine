@@ -90,6 +90,8 @@
 
 /* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the
    two presses, the same on every road. */
-.sg.gv-gone .gv-gone__sheet { max-width: var(--sg-sheet-read); }
-.gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.sg.gv-gone { min-height: 0; }
+.sg.gv-gone .gv-gone__sheet { max-width: var(--sg-sheet-read); background: var(--sem-page-bg); }
+.gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
+.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
