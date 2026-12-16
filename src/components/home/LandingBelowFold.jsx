@@ -531,11 +531,10 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          // ON THE DARK WITH NO FRAMES (CURES LOOK 4, (h1)(g)): no plate and no frame (Surveyor's purple frame gone with the
-          // rest); light-gold hairlines between the plans, Cartographer's (the accent) at its left, Surveyor's (the AI channel)
-          // at its top. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
+          // ON THE DARK WITH NO FRAMES (CURES LOOK 4, (h1)(g)): no plate and no frame; a light-gold hairline between the two
+          // plans shown, Cartographer's (the accent) at its left. (The Surveyor's top hairline left with its plan, hidden from
+          // Home by the owner's word of 2026-12-16: no rule is drawn for a plan not shown.) The type keeps its rebuilt sizes.
           ...(tier.accent ? { borderLeft: '1px solid var(--oc-field-entry)' } : null),
-          ...(tier.aiWall ? { borderTop: '1px solid var(--oc-field-entry)' } : null),
           padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>

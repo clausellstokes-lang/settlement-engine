@@ -1009,6 +1009,12 @@ OTHER LINES ON HOME, FOR THE CHAIR'S WORD (nothing changed): (1) the closer's li
 LandingBelowFold.jsx), which leads to Pricing, where more plans than the two stand; (2) the voice's "5 credits" (`voice.credit`) and
 "AI writes the narration. You can remove it at any time." (`voice.aiNote`), which speak of the AI's credits, not of a plan by name.
 
+## (g)'s SURVEYOR HAIRLINE REMOVED (the chair's message of 13:15 UTC)
+
+The chair accepted (g) and (h) at 13:15 UTC and ruled CHOICE 16: THE DIGIT ("1 town a day"), no number-word table. With the Surveyor
+off Home's strip, (g)'s top hairline keyed on `aiWall` had no plan to draw on: it is removed from `TierStrip` (no rule for a plan
+not shown). The strip keeps Cartographer's left hairline alone. (g)'s test table already holds only Wanderer and Cartographer.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1101,7 +1107,7 @@ LandingBelowFold.jsx), which leads to Pricing, where more plans than the two sta
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; NEXT whatever the chair rules (the floor test's red, (h)'s digit or word), else close (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim and the Surveyor's leaving BUILT; NEXT whatever the chair rules, else close (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:
