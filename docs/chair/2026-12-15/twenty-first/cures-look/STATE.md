@@ -18,13 +18,15 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (8) | the phone's bottom bar takes the header's letter case | BUILT `47ab01491571849b875e680a40c30c05f974c2bd` |
 | (9) | at 390 the made draft's dark bar takes the blotched edge it has at 1440 | BUILT `86830e1604382de6955384ac3358c831f18977d2` |
 | (10) | the joint's one red (saved page at 1440, the right box's first line inside the dark's foot band); its checks at 1920 and of the left box | BUILT `7c251ded72da55f644c1a074b876bb7a6008a46b` |
-| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT (this push) |
-| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | not begun |
-| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | not begun |
-| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | not begun |
-| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | not begun |
-| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | not begun |
-| (17) | Pricing's plans table: both columns draw the right column's check mark | not begun |
+| (11) | the widened page of X-7 point 4 (d) wherever the joined tree still widens a phone page | BUILT `741a47f8e0a92d37ad00800c431808ab2a428186` |
+| (12) | the words' floor: pressed words and body 14 px or more, other needed words 12 px or more, at 1440 and 390 | BUILT `34141509f099c790a40243c424a6dc25fb39e079` (the Account's tabs held for the third merge) |
+| (13) | the phone-width column heads LOOK PANELS 8 named and did not cure | BUILT `98b5e2226d033ec93c3ff26d15882baf3133e3c5` |
+| (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
+| (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
+| (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended `b49ea5c8f1fc47ae76411584860c62f44d0bb4f4` (accepted and signed, 02:48 UTC); item 2 and 1b BUILT `f80dcd871fa31d118ef13e241cc93fc23f14e5ed` (accepted 02:56 UTC); the fields BUILT `6de013df5936eb832c7807888ebd88702a8309d7` |
+| (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
+| (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
 ## UNIT (5)
 
@@ -100,6 +102,138 @@ Ran by name: the twelve unit files that name either part (the two security cases
 the two red the base's own (`libraryLedgerPhone`, the row's capitalised word, X-9 point 2 (a); `playerFilesAtRest` (f), the
 census naming `src/domain/briefs/composers.js`).
 
+## UNIT (12)
+
+MEASURED FIRST (a scratch walk, Chromium, every visible word's computed size; the painted header, pictures and the words
+hidden for screen readers left out; a word inside a button, a link, a tab, a summary or a select counted as pressed): 13 pages
+(`/`, `/create`, a made draft, `/settlements`, `/compendium`, `/about`, `/about/guide`, `/account`, `/pricing`, `/gallery`,
+`/founders`, `/roadmap`, `/terms`) at 1440 and at 390, signed in by the mock: 384 words under the floor before, 53 after.
+EVERY PLACE RAISED:
+1. `src/design/proseScale.js` `chromeFontSize`: a desk floor of 12 (`DESK_CHROME_FLOOR`) beside the phone's: every size the
+   helper carries (1,152 call sites) stands at 12 or more at the desk (it was the identity there: 10 and 11 px labels on the
+   Library's samples and quota line, the Account's field notes, the launch pill, the roadmap's chips, and the rest it carries).
+   New `PRESSED_FLOOR = 14` exported beside it.
+2. `src/components/primitives/Button.jsx` SIZES: the words of `sm`, `md` and `lg` at 14 (they were 11, 12 and 13): every
+   shared button of the site, Create's small buttons among them (11 px, the chair's first named).
+3. `src/components/footer/LegalRibbonRow.jsx`: the footer's links at 14 (12).
+4. `src/App.jsx`: the phone's bottom bar seats at 14 (12 at a phone, 10 between 640 and 1024); measured at 390 and 360: no
+   seat ellipsises.
+5. The dossier kit's pressed lines at the house's UI-large step (`--oc-type-uiL`, the kit's `--lk-t4`: 14 px at a phone, 15 at
+   the desk; they stood at the label step, 12 and 12.5): `styles/organicDevices.css` `.lk-verb` and `.lk-verb--act`;
+   `organic/dossierRail.css` the box's head lines' words (`.lk-dr__label`), the phone row's "Actions" (`.lk-dr-row__ctl`),
+   the box's section links (`.lk-dr .lk-sl-list a`) and the action lines in the box and in the row's menu (`.lk-act__press`
+   there): the section list's and the action line's own sheets are unchanged, so each still draws as the other.
+6. `src/styles/siteGrammar.css`, a section of this seat's own at its foot: a filter's heading at a phone keeps 14 px (the
+   label voice set 12): the Gallery's filter heads.
+LEFT UNDER THE FLOOR, BY NAME: the launch pill's "Available at launch" inside a locked button (12: a state, not the pressed
+word); the labels "Jump to" and "AI model preference" (12: labels, at their floor); the dev-only "flags" button; THE ACCOUNT'S
+SECTION TABS AT 390 (12: held until the third merge brings ACCOUNT SHEET 1's sheet into this lane). Ran by name: every unit
+file that reads one of the changed parts (61 files, 729 cases): against the base worktree 25 cases newly red, cured since in
+two (`organicDevices`: the kit's sheet now reads only its five sizes; `sectionListLive`: the list's own sheet is unchanged,
+the box's links raised from the rail's sheet); THE 23 LEFT are listed under TO FIX AFTERWARDS.
+
+## UNIT (13)
+
+MEASURED at 390 and 360 (the Library seeded as `e2e/library-folder-head.spec.js` seeds it: a folder of a long name holding one
+settlement, and one loose settlement): after unit (11) the page no longer widened, but both ledgers stood wider than their
+scroll wrappers (456 in 316, 421 in 334): the row's last columns, "Health" cut at "Stra" and the actions with the "Actions"
+head, stood off the screen. CAUSE: the row's name and its campaign line (`settlements/SettlementCard.jsx`) were unbreakable
+(`nowrap`, the campaign line also unshrinkable), 282 px in a phone's cell. CURE: at a phone both wrap (`whiteSpace: normal`,
+the campaign line may shrink); at the desk as before. AFTER: 316 in 316 and 316 in 334 at 390; 286 in 286 and 289 in 304 at
+360; every column on the screen. WITH IT, A CONSEQUENCE OF UNIT (12) CURED HERE: the row's "Open" set its own size inline at
+12 px (below the floor, and after (12) under "More" at 14, where its pin holds it a size above): it takes the scale's next
+step, 15 (`FS.lg`). Ran by name: the 24 unit files naming `SettlementCard` and `libraryLedgerPhone`: 461 of 467, the six
+red the base's own (`deepCraftKillList` 4, its ceilings, red alike on the base; `libraryLedgerPhone`, X-9 point 2 (a);
+`lookSiteLibraryFinds` "a size above More", red after (12) and cured here).
+
+## UNIT (14)
+
+`src/styles/organicDevices.css`, the kit's crisis sub-tab: the blot the site's buttons draw (`styles/blot.css`: the ink as
+the element's own layer under its words, masked by the generated outline), drawn by the kit's sheet on `.lk-tabs__sub.is-crisis`
+in the bar's dark (`--lk-bar-ground`, the square's own colour), its tight outline (`--blot-tight-2`, `--blot-tight-rx`); its
+red word, weight, padding and place unchanged; no class added (the tab's markup is pinned letter for letter by two tests).
+Until the blot's late sheet has arrived, and wherever masks or colours do not allow it, the patch has no outline and no reach:
+today's square. The sub-tabs' row scrolls sideways, so it clips above and below: the patch keeps to the tab's height and
+wanders at its ends. On a hover the patch stays the ground (the square's hover ground is laid aside in the same block; its
+pinned rule stands and still serves where no mask is). Seen at 1440 and at 390 on a crisis town. Ran by name:
+`organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40.
+
+## UNIT (15)
+
+`src/styles/organicDevices.css`: the chosen main tab (`.lk-tabs__group.is-on`) has no box (its edge and its ground laid
+aside, on hover too) and takes the sub-row's own mark of a chosen tab, a 2 px underline in the rubric, standing on the
+groups' rule; its words the page's ink. At 390 "SUMMARY" no longer runs out of a box into "SYSTEMS" (seen). No markup moved
+(the class pins hold). Ran by name: `organicIndexTabs`, `organicDevices`: 32 of 32.
+
+## UNIT (16)
+
+`src/App.jsx`, the scroll buttons' stack at the window's lower right (up, and at the desk down): each a shared Button that
+brought its own box (a translucent dark fill, a gold edge, a rounded corner, a shadow, a blur), which kept it out of the blot.
+Those are laid aside; the button keeps its 44 by 44, its gold arrow and its place, and hands the shared blot the site's black
+(`--oc-btn-blotchosen`, the chosen reading's ink, the bar's dark) as its ink and its fallback fill, in the tight outline. Seen
+on Pricing at 1440 (both) and at 390 (up alone). No unit test reads these buttons.
+
+## UNIT (17)
+
+MEASURED at 1440 and 390: both columns draw one tick (the site grammar's `.sg-tick`, the same rule, the same size); the left
+column's leaned past its own left edge (its rotation and its nudge) and the table's scroll wrapper cut it off there, so it read
+as another mark. CURE: `src/styles/pricingPage.css`, a section of this seat's own at its foot: the plans table's ticks take a
+small room before them (0.2em), the same in both columns; each now draws whole, as the right column's did (seen at both
+widths). Ran by name: `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`: 40 of 40 run (2 skipped by the file itself).
+
+## UNIT (22), ITEM 1
+
+THE CHAIR'S MESSAGES SINCE SEATING, HELD: 01:07 (units 14 to 17), 01:18 ((16) added: at 390 the floating arrow lies over no
+words; (18), (19)), 02:05 ((20)), 02:18 ((12) accepted; (21)), 02:19 ((22)), 02:24 ((22) 1b), 02:28 ((18) to (20) GIVEN TO
+ANOTHER BUILDER, none begun here), 02:33 ((13) to (16) accepted; (22) item 1 is (16)'s phone addition). THE ORDER NOW: (22)
+item 1, item 2, 1b; then (21).
+MEASURED at 390 on Pricing, scrolled: the floating back-to-top blot stood at the right over the page's words (a phone has no
+margin). CURE (`src/App.jsx`): on a phone, while the arrow shows, it is the bottom bar's last seat, 44 px wide, its gold arrow
+on the bar's dark, its words ("Scroll to top", "Back to top") and its press the floating arrow's own; the floating stack is
+not drawn on a phone (it held the up arrow alone there). The desk is unchanged. Measured: at 390 and 360 six seats, none cut
+(the five words need 275 px with their padding at 360). App.jsx keeps under its 600-line ceiling (the seat written on one
+line). Ran by name: `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`, `publicChromeFloor.census`: 50 of
+53, the three red the ones (12) listed (for (21)).
+AMENDED BY THE CHAIR'S WORD OF 02:41 UTC (item 1 accepted in its form; (17) accepted): the seat is mounted at all times on a
+phone, so no seat moves when the arrow comes and goes; the arrow fades within its own room (opacity and visibility, 0.2s),
+hidden from sight, press and reading order while it does not show; under reduced motion the site's own rule (`a11y.css`)
+collapses the fade. Measured at 390 and 360, at rest and scrolled: every seat's place and width equal in both states, none
+cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker` green; `navFlowArrows`
+15 of 15 after its two counts were re-aimed (signed below).
+
+## UNIT (22), ITEM 2 AND 1b
+
+ITEM 2, THE WALK (a scratch walk, Chromium, the 13 pages of the (12) census at 1440 and 390, signed in by the mock): every
+button, link, tab, summary and select outside the painted header, the dialogs, the phone bar, the dossier's tabs and the
+footer, that draws a filled ground behind its words or a visible edge on four sides and no blot. FOUND, AND NOTHING REDRAWN:
+the skip link ("Skip to content", seen only under the keyboard's focus: kept); the dev-only "flags" button (not the
+product's); two select fields (the Account's model preference, the Gallery's sort: fields, not buttons: kept); THE ACCOUNT'S
+CHOSEN SECTION TAB ("Profile", a filled ground at 1440 and an edge at 390): held with the Account's tab sizes until ACCOUNT
+SHEET 1's sheet is in this lane, then drawn as its variant's blot. No other square stands on those pages on this tree.
+THE CHAIR'S LINES OF 02:52 UTC (the phone's Actions menu on a settlement's page and the upgrade cards after a save,
+`pricing/PricingMomentCard.jsx` and its locked button, are ANOTHER BUILDER'S: the walk met neither on its pages, nothing
+changed there) AND 02:54 UTC (A FIELD IS NOT A BUTTON: an underline, not a blot), HELD. THE FIELDS' WALK (inputs, selects
+and text areas on the same 13 pages, both widths): four drew a box on four sides. OLD BESIDE NEW, all in a section of this
+seat's own at the foot of `src/styles/siteGrammar.css` (a doubled class, so each page's own sheet is outranked whatever its
+order): the grammar's select (`siteGrammar.css` line 210, `.sg .sg-field select`: the Gallery's sort), the Gallery's search
+(`galleryPage.css` line 8, `.gx-input`) and the Compendium's search (`compendiumPage.css` line 21, `.cx-search`): OLD a box
+of 1 px on four sides in the boundary's ink on the page's white ground; NEW one rule beneath in the same ink, no box, no
+ground, the words at the field's left edge as the dossier's search sets them; words, 16 px size, 44 px height and focus
+outline kept (measured at 1440 and 390). HELD for the third merge: the Account's model choice (`account-model-preference`, a
+select boxed on four sides). Ran by name: the eight files that read these sheets: 148 of 165 run, the 17 red all red before
+this change (the base's or (12)'s listed pins).
+1b, THE SURVEYOR'S DOOR, OLD BESIDE NEW. OLD: at the desk, signed in (seen with the mock's admin), a pale AI-register box 44 by
+32 with a slate edge, a rounded right side and a shadow, no word at rest, its label a flag shown on hover. NEW
+(`surveyor/SurveyorDoor.jsx`, the Button's style at the desk only; `src/index.css`, a block under the phone's Form B): no box
+of the Button's (no ground, no edge, no corner, no shadow); 44 px wide and as tall as its label (150 px measured), which is
+written down the tab at rest, foot to head, in the flag's small capitals, in the AI blot's word ink; the hover flag gone (the
+words are shown); its ground the site's blot in its AI ink (`--oc-btn-blotai`), the tight outline, its window side carried
+past the edge so the bookmark stands straight there and wanders on its free side; until the blot's sheet arrives, a plain
+AI-ink tab; under forced colours no patch. Same place, same rules of showing, same label key, same press. The phone's Form B
+unchanged. Ran by name: the eight files naming the door (`surveyorDoor`, `surveyorDoorPress`, `doorsWorksSurveyor`,
+`surveyorProposalCard`, `uiA11yContract.walker`, `bottomAnchoredChrome.walker`, `surveyorPanelsLazy`, `doorRouter`): 115 of
+115 run.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -115,6 +249,29 @@ census naming `src/domain/briefs/composers.js`).
 6. (10) The box's least form under the band keeps three lines of its list (4.5rem); below that the old lift stands. On a
    window of 600 px tall the box is still lifted (its least form does not fit under the band at the right side's floor of
    11.5rem); at 900 it is not.
+7. (12) The floor for pressed words is met by 14 exactly (not the next step of the scale), except the dossier kit's lines,
+   which take the kit's own UI-large step (14 at a phone, 15 at the desk) so the kit keeps its five sizes.
+8. (12) The desk floor of 12 is laid in the one helper (`chromeFontSize`), so it reaches every size routed through it,
+   admin's pages included, not page by page.
+9. (12) A section list standing without the box, and an action line outside the box and the row's menu, keep the label size
+   (their own sheets are unchanged; both pins hold that the one is drawn as the other).
+10. (13) At a phone a long name and its campaign wrap onto more lines; nothing is cut with an ellipsis.
+11. (13) "Open" at 15 px, the step above "More" (14), by the pin's own rule.
+12. (14) The crisis blot takes the tight outline (the sub-tabs stand in a row, as tight blots do), the first of its family
+    (`--blot-tight-2`), with no reach above or below (its row clips there).
+13. (15) The chosen main tab's underline spans the tab's whole width, as the sub-row's does.
+14. (16) The black is the chosen reading's ink (`--oc-btn-blotchosen`, #1B1408); the arrow stays gold; the tight outline, so
+    the blot stays small; before the blot's sheet arrives the plain box keeps the shared button's sepia edge.
+15. (17) The ticks of both columns move 0.2em to the right (the same in each), rather than the wrapper giving up its clip.
+16. (22) item 1: "the page gives it room or it stands clear": it stands clear, as the phone bar's last seat while it shows,
+    rather than a gutter kept free down every phone page (52 px of reading width lost) or the arrow hidden while it covers text.
+17. (22) item 2: the skip link and the form's select fields are not pressable buttons in the owner's sense and keep their
+    edges; the dev-only "flags" button is not the product's.
+18. (22) 1b, OLD BESIDE NEW (as the chair asked, under this list): old, an empty pale square 44 by 32 with the label a hover
+    flag; new, a slim AI-ink blot bookmark 44 wide, the label down the tab foot to head at rest, no flag. The words' ink is the
+    AI blot's own word ink; the blot is the tight outline, straight at the window's edge.
+19. (22) fields: the underline is the boundary's 3:1 ink (`--oc-btn-border`), and a field's words start at its left edge (no
+    inset), as the dossier's search; the three rules stand in the grammar's foot, not in each page's sheet.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -122,6 +279,10 @@ census naming `src/domain/briefs/composers.js`).
    var(--lk-sl-dock)), var(--lk-bm-card, 0px)), ...)`, new the same with a third term `min(var(--lk-bm-clear, 0px),
    var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))`; the cause: the rule this unit
    changes, pinned letter for letter as before (no looser).
+2. (22) item 1 amended: `tests/components/navFlowArrows.test.jsx`, two presence controls that counted the phone bar's buttons as
+   its five seats (lines about 313 and 366): old `nav[aria-label="Primary"] button` counted 5; new the same selector less the
+   arrow (`:not([aria-label="Scroll to top"])`) still counted exactly 5, and one assertion added that the arrow's seat stands
+   last; the cause: the seat this unit keeps mounted (N-96 (a), the row the change adds). `navFlowArrows` 15 of 15.
 
 ## TO FIX AFTERWARDS
 
@@ -141,17 +302,219 @@ census naming `src/domain/briefs/composers.js`).
 5. `e2e/bookmarks-one-spot.spec.js`: "one spot at 1,440 by 900 and 1,920 by 1,080" (its locator `aside.lk-dr summary` now
    meets the box's two head lines of BOX FOLDS 1: a strict-mode red) and "a short window" (36 faults at 1440 by 360: the
    actions' foot past the box's, a second scroll inside it): both red on the base alike.
+6. (12) NEW REDS, each a pin of the old size or of the old rule, none run by the hook: `helpPopoverName` 16 (the help
+   popover's markup byte for byte, closed and open: its button's words now 14); `publicChromeFloor.census` 3 ("DESKTOP IS
+   UNTOUCHED: both helpers are the identity above the breakpoint", the roster's exact baselines, the walk's liveness);
+   `phoneChromeFloor.census` 1 (its rulings' register); `dossierPhoneProse` 1 ("keeps its own 10px step on a desktop, the
+   floors are a phone rule"); `createFormFrame` 1 (Disclosure without `sheet` byte for byte); `primitives/editorHalo` A1 (the
+   desktop popup byte-identical to its capture). Each wants its pin re-aimed to the ruled floor (the chair's (12)).
+7. (12) The Account's section tabs at 390 stand at 12: raised after the third merge is merged into this lane.
+8. `tests/ui/verbLineTarget.test.js` (4) (`src/styles/organicChrome.css`): red on the base alike.
+9. (13) `settlements/SettlementCard.jsx` will meet LIBRARY SHEET 1's sheet in the third merge (its rows: the name the link,
+   "Open" gone): this lane's lines there are the two `whiteSpace` at a phone and "Open"'s size, which goes with "Open".
+10. `tests/design/deepCraftKillList.test.js`: four ceilings red on the base alike.
 
 ## FOR THE OWNER'S SIGNING
 
 None.
 
+## CLOSE
+
+CLOSED AT THE SEAT'S LINE (its own estimate, 300,000), 2026-12-16 about 03:03 UTC, at the tip that carries this file. Every
+unit built here was pushed and reported; the chair accepted (5), (6), (8) to (17), (22) item 1 amended (its re-aim signed) and
+(22) item 2 and 1b; the fields (02:54 ruling) pushed at `6de013df` and reported. NOT BUILT: (21), and the Account's three held
+parts. Scratch tools (the vite server, the walk scripts) are lost with this session and are not needed to read anything here.
+
+# CURES LOOK 2 (the successor, seated 2026-12-16 about 03:12 UTC)
+
+Seat: CURES LOOK 2, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK), CURES LOOK 1's successor on this
+lane, seated at `0aa137fbe26ab5dcf740a12d9dd0300f2cee71e0` (read by name, equal). Its seating message stands in `seats/` on the
+record (`SEAT-CURES-LOOK-2.txt` when the chair files it); its point 5 (e) holds the owner's orders (27) to (31) of about 03:03 UTC
+on 2026-12-16. ORDER: (27), (28), (29), (30); then, with the third merge in this lane, (31) and the Account's three held parts;
+then (21). The fast track binds (X-7 point 2 (c) to (i)). Base figures taken from CURES LOOK 1 (N-96 (d)); the files a unit
+touches run on the base first (a scratch worktree at `0aa137fb`).
+
+## UNITS (CURES LOOK 2)
+
+| unit | what | state |
+|---|---|---|
+| (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
+| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | BUILT (this push), by the chair's ruling of 04:03 UTC on its STOP; the security file's diff sent for the chair's reading before it joins |
+| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
+| merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
+| (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
+| held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | STAND (measured; nothing to build): see below |
+| (37) | (the chair's order of 04:03 and 04:08 UTC, the owner's word of 04:00 UTC) the dossier's chosen sub tab marked by the kit's black blot, not an underline | not begun |
+| (21) | the 23 reds of (12), re-aimed to the ruled floor | BUILT `7eff06b97405eca0c50b6155509c246254873592`: 23 of 23 green |
+
+## UNIT (27)
+
+`src/styles/organicDevices.css`: the three crisis rules taken out whole: the square's hover ground
+(`.lk-tabs__sub.is-crisis.sf-btn:hover`), the older ground (`.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color:
+var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }`) and unit (14)'s blot block ("THE CRISIS TAB IS A BLACK INK BLOT").
+In their place one comment. The tab keeps its class `is-crisis` on the markup (pinned by three tests), which now draws nothing:
+the sub-tab's own rules give it the siblings' ink, weight (700), size and no padding; chosen, `.lk-tabs__sub.is-on` gives it their
+2 px rubric underline; the house's hover fill is kept off it by the tabs' own rule (`.lk-tabs__tab--act.sf-btn:hover`). A
+settlement's page draws its tabs by the kit's `IndexTabs` at the desk and on a phone alike, so the phone is cured by the same
+rule. When it shows is unchanged (OutputContainer's `hasCrisisTab`). The token `--lk-crisis-red` (sample sheet) is left, unread.
+The phone's shared `MobileTabStrip` still paints a crisis tone inline, but no settlement's page mounts it (the Account's tabs
+alone do, which carry no crisis): untouched. Ran by name: `organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40 (one pin
+re-aimed, signed below); `lookChromeIndexTabs`, `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `dossierWordsHold`: their
+8 red alike on the base.
+
+## UNIT (28)
+
+`src/components/OutputContainer.jsx`: the `rumors` entry of the page's tabs is registered without `launchTone(teasers.rumors)`, so
+it carries no `tone` and the kit draws no `is-launch` on it: no purple ground, no gold, no shimmer, at the desk and on a phone.
+Its presence (always registered), its label and its content (RumorsTab, its own teaser inside) unchanged. The teaser hook still
+reads the rumors' teaser (unused by the strip now); War and Faith keep their tone. Ran by name, with the change in:
+`campaignPartsReadThePage` (security, run, not touched: green), `lookChromeIndexTabs`, `dossierWordsHold`,
+`dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `tierViewerRender`: the reds those of the base alone.
+
+## UNIT (29)
+
+STOPPED at 03:36 UTC on `tests/security/campaignPartsReadThePage.test.jsx`; THE CHAIR'S WORD OF 04:03 UTC: go on, no test weakened;
+every test that needs the War or the Faith tab turns the switch on for its own run, and gains one case showing the tabs absent with
+the switch off; the security control changes only by the switch turned on. BUILT: `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN =
+false`, `FAITH_TAB_SHOWN = false`, its comment quoting the owner); `src/components/OutputContainer.jsx` imports them and registers
+War (`...(WAR_TAB_SHOWN ? [war] : [])`) and Faith (`...(FAITH_TAB_SHOWN && hasFaithTab ? [faith] : [])`) only while on. Every nav,
+Jump to, search and link of the page reads the registered tabs, so none reaches either; a link naming one falls back as an unknown
+tab does. Their files, data and the engine unchanged. THE TESTS: a sweep of the 114 files that mount a settlement's page, with the
+switches off, against the lane's tip `7eff06b9`: new reds in five files alone (`cultureTrueGrid.owner` 27, `pageCensus.walker` 1,
+`tierViewerRender` 1, `lookChromeIndexTabs` 1, the security control 1). Those five, and three whose old reds walk every routed tab
+(`dossierDeviceCeilings`, `dossierPhoneFloorAllViews`, `dossierWordsHold`), each take ONE `vi.mock` of the switches' module that turns
+both on for the file's run, from a new helper `tests/helpers/worldTabsSwitch.jsx` (the switches read from the global object, so a
+file that resets its modules reads the same values), and ONE new case, `worldTabsHiddenCase`: with the switches on the page carries
+War and Faith (its control), with them off neither, and World keeps its other tabs. Three files that mock the store hand the case
+the store their own cases give. No assertion removed, loosened or re-aimed; no time added. AFTER: the eight files' reds EQUAL the
+tip's case for case (16, all old), the eight new cases green, run alone as well. `lookChromeIndexTabs` (4) on three faces stays red
+for its own old reasons (TO FIX AFTERWARDS item 1).
+
+## UNIT (30)
+
+MEASURED at 1280, 1440 and 1920 by 900 on a made draft, the box at the left and at the right: at 1280 and 1440 the box stood 216 px
+wide from the sheet's edge (224 px of margin) and its blotched paper (`--wash-box-dl` 32 px, `--wash-box-dr` 29 px, past the box)
+ran past the window's edge: no painting between. At 1920 the margin is 360 and the box stood 144 px off the edge already. CURE
+(`src/components/organic/DossierRail.jsx`, where the part hands the box's width `--lk-bm-w`): the width is the margin (or the
+least) less the box's painted spill on its window side and a new named room `BM_EDGE_GAP_REM` (0.5 rem), capped at the most (13.5
+rem) as before. AFTER: at 1280 and 1440 the box 184 px at the left (187 at the right), its box 40 px off the left edge (37 off the
+right), its paper's blotched edge 8 px clear of the window with the painting through its wandering; at 1920 unchanged (216). The
+sheet and its column do not move (column 225 to 1215 at 1440, before and after); the box's top, its folds and its marks
+unchanged; the phone (no side rail) unchanged. Ran by name: the eight files naming the rail: 103 of 106, the three red
+`frameFloatingPanel`'s, red on the base (CURES LOOK 1, unit (6)).
+
+## THE THIRD MERGE, MERGED
+
+`git merge --no-edit eafdbfab` (the chair's message of 03:26 UTC). ONE COLLISION, as CURES LOOK 1's plan foresaw:
+`src/components/settlements/SettlementCard.jsx`: LIBRARY SHEET 1's row taken (the name is the link that opens it; "Open" gone, with
+it this lane's size for "Open"), and this lane's phone wrap carried onto the name's heading and its link (`whiteSpace: mobile ?
+'normal' : 'nowrap'`); the campaign line's phone wrap and the two wrappers' `position: relative` (units (11), (13)) merged without
+a meeting. Ran by name: the 30 unit files naming the Library's row, folder or ledger, and `organicIndexTabs`, `dossierBookmarks`,
+`dossierRailLive`: 546 of 552, the six red recorded before (`deepCraftKillList` 4, `libraryLedgerPhone`, `lookPanelsFoldMarks`'s
+faith case).
+
+## UNIT (31)
+
+THE ACCOUNT IS A SECURITY-CLASS PAGE; this unit is pushed alone. `src/components/account/AccountProfileSection.jsx`: the "AI model
+preference" label and select taken out, with its two props and its import of the options; "Save profile" stays and saves what it
+saved (the same handler, whose payload still carries the model preference from the same draft). `src/components/AccountPage.jsx`:
+the two model props no longer handed to Profile; handed to Data instead, with `profileError`, `profileSaving`, `profileSaved` and
+`handleSaveProfilePreferences`, exactly as Profile receives them. `src/components/account/AccountDataPrivacySection.jsx` mounts, at the head
+of the section's column (above Import), a NEW presentational file `src/components/account/AccountModelPreferenceField.jsx` (no state,
+no store, no call of its own; its own file because the section stands at its 600-line ceiling, which is not raised): the same label, the same select (`account-model-preference`, the same options, the same
+draft setter) drawn as an underline field (no box, one rule beneath in `--oc-btn-border`, no ground, words at the left edge), and
+beneath it a button (`secondary`, the sepia ordinary action) calling the same handler: "Save", "Saving...", "Saved" (the profile's
+states; "Save" the one new word, ruled by the chair). A failed save prints the handler's own message beneath the field, in the
+section's own error line (`role="alert"`, the danger ink, no tinted box). The field shows only where Data is handed the setter
+(the Account page alone mounts it). NOT CHANGED: the payload, the store's update, every other writer, `AccountIdentitySection.jsx`,
+Data's import, export, take-down, deletion and consent. Seen at 1440 and 390 on the mock: the field on Data, none on Profile, no
+page wider than its window. Ran by name: the 14 files naming the Account's sections and the 4 walkers that read `components/account`: 382 of 382;
+`deepCraftKillList`, `rawColorLiteral`: the four red `deepCraftKillList`'s ceilings, their counts equal to the lane's tip before this unit (45, 51, 125, 138).
+
+## THE ACCOUNT'S THREE HELD PARTS, MEASURED AFTER THE THIRD MERGE
+
+ACCOUNT SHEET 1's sheet (`src/styles/accountSheet.css`) replaced the Account's tabs with a list of links (`.acct-nav`). MEASURED at
+1440 and 390 on the mock: every entry 15 px at both widths (the floor 14 for a pressed word: met); the chosen entry ("Profile")
+has no ground and no edge, marked by its weight (700) alone: no square stands, so no blot is owed (a chosen line of a list, as the
+dossier's box marks its own). The model choice is an underline field since unit (31). NOTHING BUILT for the three.
+THE FLOOR, RE-WALKED (the (12) walk's rule) on the Account's seven sections and the Library at 1440 and 390: under the floor only
+"Available at launch" (12 px, a state, left by name in (12)) and THE DATA SECTION'S PRIVACY BLOCK (`src/components/PrivacySettings.jsx`,
+its notes and switches' lines at 11 px, body text under the floor's 14): NOT RAISED, since order (31) holds that nothing of Data's
+consent changes; sent to the chair.
+
+## UNIT (21)
+
+THE 23 PINS OF (12) (CURES LOOK 1's TO FIX AFTERWARDS item 6), each re-aimed to the ruled floor exactly (14 for a pressed word, 12
+for another needed word), each old beside new under SIGNED BY THE SEAT. A markup capture was taken again ONLY where, with every
+`font-size` masked on both sides, the render equals the old capture byte for byte (checked by a scratch test, never committed).
+RAN on the merged tree, the six files: 84 of 89; THE FIVE RED ARE NOT OF THE 23: `phoneChromeFloor.census`'s three base reds
+(CURES LOOK 1's item 1) and `editorHalo` A2a and A2b, whose opened sheet differs from its capture by MORE THAN THE FLOOR (the
+sheet's frame, its inks as the site's tokens, its close "×" now "Close": another lane's redraw), so by the order NOT re-aimed: listed.
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
+
+1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
+   it, idle or chosen.
+2. (30) The margin is the box's painted spill (32 px at the left, 29 at the right) and 0.5 rem more, so the paper's blotched edge
+   stands 8 px clear of the window and the painting shows through its wandering: a hint, not a gap. Where it is taken, the box may
+   stand under its least width (184 px against 192), its longest lines wrapping, rather than the sheet's column narrowing.
+3. (31) The Data section's Save is the sepia ordinary button (`secondary`), not the gold (the style guide: one gold per view;
+   Profile's "Save profile" keeps its own). The field stands above Import, before the section's first block.
+4. (31) A failed save is told beside the button that was pressed: the handler's message, unchanged, printed in Data in Data's own
+   plain error line (Profile's tinted box would add a callout to a ceiling); Profile still prints it in its own box.
+
+## SIGNED BY THE SEAT (N-96) (CURES LOOK 2)
+
+1. (27) `tests/ui/organicIndexTabs.test.jsx`, case (7): old `expect(css).toMatch(/\.lk-tabs__sub\.is-crisis\.sf-btn:hover...
+   background-color: var(--lk-bar-ground)/)`; new: no rule of the sheet names `.is-crisis`, and the tabs' own hover rule
+   (`.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }`) stands; the cause: the rule this unit takes
+   out by the owner's word, re-aimed to what replaces it (no looser: it pins both the absence and the hover fill kept off).
+
+2. (21) `tests/components/helpPopoverName.test.jsx` (16 cases): old, the base capture compared with one normalized token (the
+   Button's corner); new, a second named token on the base side only, the mark's `font-size: 11px; font-weight: 800; cursor:
+   pointer;` read at 14 px (the pressed floor, the shared Button's small size since (12)), and the last describe asserts positively
+   that the drawn mark carries 14 px and not 11; the stored base unchanged.
+3. (21) `tests/components/publicChromeFloor.census.test.js` (3): "DESKTOP IS UNTOUCHED": old `chromeFontSize(px, false) === px`; new
+   `=== Math.max(px, DESK_CHROME_FLOOR)` (prose's identity kept); the roster's `src/App.jsx` row: old chrome 1, new 0 (the bottom
+   bar's one site now a plain 14 px since (12)); the liveness floor: old `>= 10`, new `>= 9`, by that one site and no other.
+4. (21) `tests/components/phoneChromeFloor.census.test.js` (1): the RULINGS row `src/components/primitives/Button.jsx` (count 1)
+   deleted, its last ruling cured by (12) (a ruling deleted tightens the guard).
+5. (21) `tests/components/dossierPhoneProse.test.jsx` (1): old the desk chip `toBe(10)`; new `toBe(Math.max(10, DESK_CHROME_FLOOR))`
+   and `toBe(12)`.
+6. (21) `tests/components/createFormFrame.disclosureDefault.base.json` (1 case): the Disclosure's default render taken again, shut
+   and open; its one change the floor (the mark 11 to 12 px, the hint 10 to 12 px), every other byte equal (sizes masked).
+7. (21) `tests/components/primitives/editorHalo.test.jsx` A1 (1): the popup's capture taken again; its one change the floor (its
+   title 9 to 12 px, its body 10 to 12 px), every other byte equal (sizes masked); its note names the move.
+
+## TO FIX AFTERWARDS (CURES LOOK 2)
+
+00. `tests/components/primitives/editorHalo.test.jsx` A2a and A2b: the two sheets' opened captures differ by more than the floor
+   (the sheet redrawn in the new look); for whoever owns that redraw (CURES REDS 2), not re-aimed here. Under the floor and not of
+   the 23, seen while re-aiming: the help popover's own body (11 px) and link (10 px) in `HelpPopover.jsx`.
+
+0. The Data section's privacy block (`PrivacySettings.jsx`) at 11 px: under the floor, held by order (31)'s "nothing of consent
+   changes" until the chair rules.
+
+1. `tests/ui/lookChromeIndexTabs.test.jsx` (4) on three faces, `dossierPhoneFloorAllViews` (2), `dossierDeviceCeilings` (2),
+   `dossierWordsHold` (1): red on the base `0aa137fb` alike, unchanged by (27).
+
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file, the seating message (record,
-   `seats/` or `prompts/START-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file
-   from X-7 on.
-2. The first unit marked "not begun" above is next; each is pushed alone by
-   `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`, then one line to the chair.
-3. When the chair names THE THIRD MERGE's sha: merge it into this lane (a merge, never a rebase), run the tests the
-   units touched, push.
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
+   2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
+   start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
+   then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT: (37) (the chair's order of 04:03 UTC with its add of 04:08), then whatever the chair rules. (29) BUILT: the switch file
+   `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
+   gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
+   the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
+   bookmark's margin: BUILT; then (31) and the Account's three held parts with the
+   third merge (THE CHAIR'S MESSAGE OF 03:26 UTC: pushed at `eafdbfab9d96666a04d208396e4716a8e28afa3b` on
+   `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
+   the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
+   (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
+3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
+   `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
+   with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
+   with `executablePath: '/opt/pw-browsers/chromium'`) are not committed and must be made again.

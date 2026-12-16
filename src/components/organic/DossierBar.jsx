@@ -39,11 +39,16 @@ import './dossierBar.css';
  * narrative's state where no choice of view is drawn, and the count of hand edits where there are any; and (T-51 point 1 (i); DRAFT
  * ACTIONS 5) the phase's status chip, the chip alone, handed whole by the host as `chip`. The progress of a narration and
  * edit mode's paid verbs are the rail's, never the bar's (E-70 point 4 (b) (iii)): it draws neither.
+ * A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1; X-5 point 2 (b), point 3): its host hands `visit`, the listing's own facts the
+ * card over the dossier printed before the card went: `name` (the listing's title, printed in place of the town's name), `facts`
+ * (words after the bar's own, such as the living world's figure) and `end` (at the bar's right end, one word or several in the same
+ * letters: the day it was shared and the count of views).
+ * Every other host hands none, and the bar is as it was.
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null }) {
+  narrated = null, editedCount = 0, chip = null, visit = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -67,8 +72,13 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
     />
-  ) : settlement.name;
+  ) : (visit?.name || settlement.name);
   const named = nameEditable || hostTitle !== settlement.name;
+  // A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): a dot between every two facts (the tier carries its
+  // own after it) and between the day and the count at the bar's right end; drawn on a visitor's bar alone, never spoken.
+  const seen = { pop: settlement.population != null, threat: !!threat && !isCalmThreat(threat) };
+  const dot = (on, key = undefined) => (visit && on ? <span key={key} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null);
+  const ends = [].concat(visit?.end ?? []).filter(Boolean);
   const seal = <span className="lk-db__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(settlement.name || 'settlement', { mode: 'field', size: 38 }) }} />;
   // THE NAME FIRST ON THE DARK, THE SEAL AT ITS RIGHT (the owner's words of 2026-12-15; X-2 point 3 (a)): where no name is printed
   // the seal stands where it stood, first.
@@ -92,8 +102,11 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
         <div className="lk-db__facts">
           <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>
           {settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
+          {dot(route && seen.pop)}
           {route && <span>{displayLabel('tradeRouteAccess', route)}</span>}
-          {threat && !isCalmThreat(threat) && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
+          {dot(seen.threat && (seen.pop || route))}
+          {seen.threat && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
+          {dot(stressObj && (seen.pop || route || seen.threat))}
           {stressObj && <ClerksWord>{stressObj.label}</ClerksWord>}
           {band && !choice && narrated != null && (
             <span title={narrated ? 'Narrative added' : 'No narrative'}>{t(`state.badges.${narrated ? 'narrated' : 'raw'}`)}</span>
@@ -102,8 +115,12 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {band && editedCount > 0 && (
             <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{`Edited · ${editedCount}`}</span>
           )}
+          {visit?.facts?.map((f, i) => [dot(i > 0 || seen.pop || route || seen.threat || stressObj, `d-${f}`), <span key={f}>{f}</span>])}
         </div>
       </div>
+      {ends.length > 0 && (
+        <span className="lk-db__end">{ends.map((e, i) => [i > 0 ? <span key={`d-${e}`} className="lk-db__dot" aria-hidden="true">{'\u00B7'}</span> : null, <span key={e}>{e}</span>])}</span>
+      )}
     </div>
   );
 }

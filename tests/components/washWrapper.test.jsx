@@ -125,13 +125,16 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
   for (const [view, path, classes, params] of [
     // The calm painted example is `account` (no lane lists it): Pricing stands on the wash (SITE-PAGE PRICING, the
     // recipe's step 7: a page lane moves its view out of this table to a view no lane lists).
-    ['account', '/account', ['parchment-bg', 'page-painted', 'scrim-calm']],
+    // and moved again (CURES REDS 2, at the third merge): ACCOUNT SHEET 1 put the account on its own wash (VIEW_GROUNDS
+    // `account`); the calm painted example is now `admin`, which shares the account's painting and no lane lists.
+    ['admin', '/admin', ['parchment-bg', 'page-painted', 'scrim-calm']],
     // The Compendium is listed by its pages (SITE-PAGE COMPENDIUM 3): its custom content page is the one it does
     // not name, so it is this row's example of today's ground.
     ['compendium', '/compendium/custom', ['parchment-bg', 'page-painted', 'scrim-dark'], { section: 'custom' }],
     // was signin (SITE-PAGE SIGNIN 2 lists it, 2026-12-08); moved, as the recipe's step 7 says, to a view no lane lists:
-    // the generation flow, which never takes the wash.
-    ['generate', '/create', ['parchment-bg', 'page-bg']],
+    // the generation flow; and moved again (CURES REDS 2, unit 4), the merges having put every page of Create on the wash
+    // (VIEW_GROUNDS `generate`, its four pages): the DM Screen, which no lane lists.
+    ['screen', '/screen', ['parchment-bg', 'page-bg']],
   ]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {

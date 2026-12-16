@@ -330,7 +330,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
       'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
-      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount', 'chip']);
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative', 'narrated', 'editedCount', 'chip',
+      // a Gallery visitor's page: the listing's facts its card printed (GALLERY VISITOR 1, X-5 point 2 (b); signed by the seat, N-96)
+      'visit']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
     expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, editedCount = 0, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);

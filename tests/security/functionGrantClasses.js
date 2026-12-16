@@ -46,6 +46,10 @@
  * only inside the definer readers get_gallery_dossier, import_gallery_dossier and get_unlisted_dossier and the definer
  * trigger _party_live_stamp); _gallery_world_snapshot_is_safe(jsonb) stays USER and joins SIGNED_IN_ONLY (217 revokes it
  * from public and anon: a visitor writes no map). KEPT_OPEN 2 -> 1, ANYONE -1, NOBODY +2, SIGNED_IN_ONLY 3 -> 4.
+ * GALLERY VISITOR 1 (2026-12-16), by hand, by the grants migration 218 states, as the reaction pair beside them:
+ * get_gallery_comment_votes(uuid) ANYONE (granted to authenticated and anon by name: an open page reads a comment's count) and
+ * toggle_gallery_comment_vote(uuid) USER (granted to authenticated by name; it refuses a caller with no sign-in itself, as
+ * toggle_gallery_reaction does). ANYONE +1, USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -291,6 +295,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_credit_balance(uuid)": 'USER',
   "get_gallery_dossier(text)": 'ANYONE',
   "get_gallery_map(text)": 'ANYONE',
+  "get_gallery_comment_votes(uuid)": 'ANYONE',
   "get_gallery_reaction_state(uuid)": 'ANYONE',
   "get_gallery_vote_state(uuid)": 'ANYONE',
   "get_my_email_preferences()": 'USER',
@@ -484,6 +489,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "sync_profile_email()": 'TRIGGER',
   "system_clawback_credits(text,text)": 'SERVER',
   "system_grant_credits(uuid,integer,text,jsonb,timestamp with time zone)": 'SERVER',
+  "toggle_gallery_comment_vote(uuid)": 'USER',
   "toggle_gallery_reaction(uuid,text)": 'USER',
   "toggle_gallery_vote(uuid)": 'USER',
   "touch_custom_content_updated_at()": 'TRIGGER',

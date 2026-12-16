@@ -584,7 +584,9 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   }
 
   // (c) DISCLOSURE IS SHARED: its opt-in `sheet` leaves every other caller's render as it was, byte for byte (the
-  // default, shut and opened, against the render taken at fe06914c0 before the prop; React's ids read as one).
+  // default, shut and opened, against the render taken at fe06914c0 before the prop; React's ids read as one). Taken again once
+  // (CURES LOOK 2, unit (21), under the chair's (21)): the words' floor of the chair's (12) its one change (the mark 11 px and the
+  // hint 10 px now 12 px), every other byte equal to the old render, checked with every size masked.
   test('Disclosure without `sheet` is today\'s, byte for byte', () => {
     const { container } = render(<Disclosure title="Fine-tune" hint="Optional" count={3} actions={<b>a</b>}>body</Disclosure>);
     const ids = (html) => html.replace(/_r_[0-9a-z]+_/g, '_r_id_');

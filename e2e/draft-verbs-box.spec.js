@@ -59,14 +59,16 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     test(`(1) at ${viewport.width}, the box: open, every action reached; hidden, one press of the ribbon reaches them again`, async ({ page }) => {
       await madeDraft(page, viewport);
       const box = page.locator('aside.lk-dr');
-      const details = box.locator(':scope > details');
+      // RE-AIMED BY CURES REDS 1 (X-4 point 2 (f), BOX FOLDS 1): the box folds by its two parts, each by its own head line, and
+      // the shut ribbon left; "hidden" is the actions' part folded by its own line, "one press" that line again.
+      const details = box.locator('details[data-part="actions"]');
       await expect(details).toHaveJSProperty('open', true);
       await eachReached(page, 'aside.lk-dr .lk-dr__actions', `${viewport.width}, open`);
       await page.evaluate(() => window.scrollTo(0, 0));
-      await box.locator('summary').click();
+      await details.locator('summary').click();
       await expect(details).toHaveJSProperty('open', false);
       for (const words of ACTIONS) await expect(box.getByRole('button', { name: words, exact: true }), `${words}: hidden with the box`).toBeHidden();
-      await box.locator('summary').click();
+      await details.locator('summary').click();
       await expect(details).toHaveJSProperty('open', true);
       await eachReached(page, 'aside.lk-dr .lk-dr__actions', `${viewport.width}, after one press of the ribbon`);
     });

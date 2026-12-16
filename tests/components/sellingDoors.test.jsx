@@ -258,7 +258,10 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const realm = document.getElementById('realm');
     const closer = document.getElementById('closer');
     expect(marks(realm)).toHaveLength(1);
-    expect(marks(realm)[0].closest('[aria-hidden="true"]').textContent).toMatch(/^The RealmCartographer/);
+    // RE-AIMED (the strict pass, unit A, row D2): the mark is heard, so it stands outside the road's hidden marker;
+    // it still stands in the waypoint's label row, beside "THE REALM / CARTOGRAPHER". Was: its hidden marker's text.
+    expect(marks(realm)[0].closest('[aria-hidden="true"]')).toBeNull();
+    expect(marks(realm)[0].parentElement.parentElement.textContent).toMatch(/^The RealmCartographer/);
     expect(document.getElementById('sf-realm-title').parentElement.querySelectorAll('[data-under-development-mark]')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeNull();
     expect(screen.queryByText(tl('realm.micro'))).toBeNull();

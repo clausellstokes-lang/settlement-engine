@@ -12,6 +12,7 @@
  * guess as record.
  */
 
+import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { useState, useMemo, useCallback } from 'react';
 import { X, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { useStore } from '../store/index.js';

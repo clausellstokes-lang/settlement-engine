@@ -15,6 +15,10 @@
  * (primitives/Button.jsx). On the BASE side only, the shared Button's `border-radius: 4px;` (the one followed by its
  * own `--sf-btn-bg:`) is read as `0px`; the stored base stays byte for byte and no other byte of the comparison moves.
  * The last describe asserts POSITIVELY that the drawn mark's corner is nought, so the reading hides nothing.
+ * AND A SECOND TOKEN, THE WORDS' FLOOR (2026-12-16, CURES LOOK 2 unit (21), the twenty-first chair's (12) and (21)): a pressed word
+ * stands at 14 px or more, so the shared Button's small size is 14 (primitives/Button.jsx). On the BASE side only, the mark's own
+ * `font-size: 11px; font-weight: 800; cursor: pointer;` is read at 14 px; the popover's own sizes are not touched, and the last
+ * describe asserts POSITIVELY that the drawn mark stands at 14 px and at nothing smaller.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
@@ -40,8 +44,9 @@ function draw(props) {
 
 afterEach(() => cleanup());
 
-/** The one normalized token: the shared Button's corner, read square on the base side only. */
-const square = (html) => html.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:');
+/** The two normalized tokens: the shared Button's corner, read square, and its words' size, read at the floor, on the base side only. */
+const square = (html) => html.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:')
+  .replace(/font-size: 11px; font-weight: 800; cursor: pointer;/g, 'font-size: 14px; font-weight: 800; cursor: pointer;');
 const BASE_NOW = (topic) => ({ closed: square(BASE[topic].closed), open: square(BASE[topic].open) });
 
 describe('HelpPopover without `name`: the markup of the base, closed and open, on every topic', () => {
@@ -66,12 +71,14 @@ describe('HelpPopover with `name`: only the spoken name moves (and an unknown to
   }
 });
 
-describe('the mark is the shared Button, and its corner is nought, so the base\'s one normalized token hides nothing', () => {
+describe('the mark is the shared Button, and its corner is nought and its words 14 px, so the base\'s two normalized tokens hide nothing', () => {
   test('closed and open, the drawn mark carries no rounded corner', () => {
     const { closed, open } = draw({ topic: 'tier' });
     for (const html of [closed, open]) {
       expect(html).toContain('border-radius: 0px; --sf-btn-bg:');
       expect(html).not.toContain('border-radius: 4px; --sf-btn-bg:');
+      expect(html).toContain('font-size: 14px; font-weight: 800; cursor: pointer;');
+      expect(html).not.toContain('font-size: 11px; font-weight: 800; cursor: pointer;');
     }
   });
 });

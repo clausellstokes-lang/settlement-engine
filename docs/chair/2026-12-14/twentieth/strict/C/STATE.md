@@ -118,7 +118,13 @@ in."; `HomeHero.jsx` prints `{t('hero.note')}` as on the base, no split, no butt
 'Forge a town', 'Sign in', 'Open ...'] -> ['Town300–2,500', 'Forge a town', 'Open ...'] (the case stays red on the
 base's own fault alone, the chair's "Pricing" link, listed above). `createFirstFloor` back to the base's form (no new
 size in HomeHero).
-(c) The fifth merge `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged into this lane after (b).
+(c) The fifth merge `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged into this lane after (b). It met this lane's
+words in three files, each resolved in this lane's words with the merge's own change kept: `HomeHero.jsx` (the
+member's h1: the merge's unstyled `<h1>`, this lane's "Forge a settlement"); `createFirstScreen.guards.test.jsx` (the
+walk's words: this lane's "Founding settlements" and "Open {name}", the merge's struck "Set the details yourself.");
+`publicChromeFloor.census.test.js` (both sides lowered the walk's floor by one site each: 10 -> 8, both causes named
+in the case). Red on the fifth merge itself, not this lane's: `tests/ui/wizardBackOrigin.test.jsx` > "null origin
+renders the instant/Create-landing surface" ("Designer mode" not found under its mocked hero): TO FIX AFTERWARDS.
 
 ## RESUME PLAN (for a successor on another account)
 

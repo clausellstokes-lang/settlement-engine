@@ -36,11 +36,21 @@ const OPENED = css.match(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{
 describe('the fold\'s mark is the section heads\' pair', () => {
   test('the faith\'s fold: the folded mark while folded, the open mark while open, never sideways', () => {
     const settlement = { config: { primaryDeitySnapshot: { name: 'Sunlord Aurelian', rankAxis: 'major', lawAxis: 'lawful', domain: 'sun', alignmentAxis: 'good' } } };
-    const { getByRole } = render(<FaithSection settlement={settlement} />);
-    const head = getByRole('button', { name: /What this faith touches/ });
-    expect(head.textContent.startsWith(`${FOLDED} What this faith touches (`), head.textContent).toBe(true);
+    // RE-AIMED (CURES REDS 2, unit 4): LOOK WORLD B 1 rebuilt the Faith panel in the kit in place (the chair's ruling of its
+    // stop, joined at the one merge): "What this faith touches" is the kit's small fold, a <details> whose summary prints its
+    // words alone and whose mark the sheet draws. So the mark is read where it is drawn: the small fold's pair in the sheet is
+    // the section heads' pair, and the fold's open state follows its press.
+    const SMALL_FOLDED = css.match(/\.lk-fold__summary::after \{ content: '(.)'/)[1];
+    const SMALL_OPENED = css.match(/\.lk-fold\[open\] > \.lk-fold__summary::after \{ content: '(.)'/)[1];
+    expect([SMALL_FOLDED, SMALL_OPENED]).toEqual([FOLDED, OPENED]);
+    const { container } = render(<FaithSection settlement={settlement} />);
+    const head = [...container.querySelectorAll('summary.lk-fold__summary')].find((s) => s.textContent.startsWith('What this faith touches ('));
+    expect(head, 'the faith\'s fold is the kit\'s small fold').toBeTruthy();
+    expect(/[\u25B4\u25BE\u25B8\u25C2\u25B6\u25C0\u2192]/.test(head.textContent), 'no mark printed in its words').toBe(false);
+    const fold = head.closest('details.lk-fold');
+    expect(fold.open, 'folded at rest').toBe(false);
     fireEvent.click(head);
-    expect(head.textContent.startsWith(`${OPENED} What this faith touches (`), head.textContent).toBe(true);
+    expect(fold.open, 'open after its press').toBe(true);
   });
 
   // The two Library folds are read from their source (each one expression; a mounted read needs the Library's store):

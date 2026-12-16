@@ -8,7 +8,7 @@
  * including subscriptions are to have a pill that says available at launch."
  *
  * The controls this file holds, each rendered in the state that shows it:
- *   1. SaveQuotaMeter's free-tier Upgrade (its anon Sign in sibling stays live);
+ *   1. SaveQuotaMeter's free-tier Upgrade (the anon meter carries no control: its "Sign in" went, unit (35));
  *   2. SettlementCard's "Upgrade" recovery button on a frozen row (was "Free a slot or upgrade"
  *      until PLAIN REST 1, ruling (b): at a limit, one action whose label says where it leads);
  *   3. SettlementCard's kebab-menu row "Run campaigns. Upgrade" (was "Advance time and run
@@ -245,13 +245,13 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onUpgrade).not.toHaveBeenCalled();
   });
 
-  test('SaveQuotaMeter: the anon Sign in is not a purchase and stays live', () => {
-    const onSignIn = vi.fn();
-    render(<SaveQuotaMeter tier="anon" used={0} max={0} onSignIn={onSignIn} />);
-    const signIn = screen.getByText('Sign in', { selector: 'button' });
-    expectLive(signIn, 'Sign in');
-    fireEvent.click(signIn);
-    expect(onSignIn).toHaveBeenCalledTimes(1);
+  // RE-AIMED (LINK REACH 1, unit (35); the owner's word of 2026-12-16): the anon meter's own "Sign in" went; what stays
+  // true is that the anon meter carries no purchase, locked or live: it carries no control at all, and no launch pill.
+  test('SaveQuotaMeter: the anon meter carries no purchase (no control at all, no launch pill)', () => {
+    render(<SaveQuotaMeter tier="anon" used={0} max={0} />);
+    expect(screen.getByTestId('quota-label').textContent).toMatch(/Sign in free/);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(screen.queryByText(/Available at launch/i)).toBeNull();
   });
 
   test('SettlementCard: the recovery "Upgrade" on a frozen row is disabled with the pill', () => {

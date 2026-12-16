@@ -54,8 +54,7 @@ export default function WelcomeBackCard({ onOpen }) {
       maxWidth: 520, margin: `${SP.lg}px auto`,
       background: `linear-gradient(180deg, #FBF5E6 0%, #F4EAD0 100%)`,
       border: `1px solid ${BORDER}`,
-      borderRadius: R.lg, overflow: 'hidden',
-      boxShadow: '0 4px 16px rgba(27,20,8,0.08)',
+      borderRadius: R.lg, overflow: 'hidden', // no lift: Home draws no shadow (CURES REDS 2, unit 5; the kill list's count of shadows)
       fontFamily: sans,
     }}>
       <div style={{ padding: SP.lg, position: 'relative' }}>

@@ -107,27 +107,38 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(edited, 'the edited mark is the bar\'s in read mode').toBeUndefined();
   });
 
-  test('edit mode: the strip draws no box, closes on one hairline, and carries no icon', async () => {
-    const { strip } = await mountPage({ edit: true });
-    noBox(strip, 'the strip');
-    expect(strip.style.borderBottom, 'one hairline closes the strip').toMatch(/1px solid var\(--oc-ink-hairline\)/);
-    expect(strip.querySelectorAll('svg').length, 'no icon in the strip').toBe(0);
+  // RE-AIMED (CURES REDS 2, unit 4): the twentieth chair's T-51 point 1 (i) (DRAFT ACTIONS 6, unit 2b) draws the head strip in
+  // NEITHER mode: edit mode's verbs stand in the bookmarks' box, and the strip's words (the phase's label, the narrative's
+  // state, the count of hand edits) stand in the dark bar's line of facts (DRAFT ACTIONS 4 unit 3 and 5). The way back is the
+  // site's own "Library"; the bar is handed `onBack` and does not read it.
+  test('edit mode: the strip is not drawn either (no way back, no phase mark, no raw mark, no edited mark on the page)', async () => {
+    const { view, back, root } = await mountPage({ edit: true });
+    expect(back, 'no "Back to list" in edit mode').toBeNull();
+    expect(root.getAttribute('data-testid'), 'the page itself still stands').toBe('settlement-detail');
+    expect(view.queryByTitle('No narrative'), 'no raw mark on the page').toBeNull();
+    const edited = [...root.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
+    expect(edited, 'the edited mark is the bar\'s').toBeUndefined();
   });
 
-  test('edit mode: its words are kept, the phase mark the lifecycle\'s own label ("Saved", never "Draft")', async () => {
-    const { strip, back } = await mountPage({ edit: true });
-    expect(back.textContent.trim()).toBe('Back to list');
-    expect(strip.textContent).toContain('Stoneford');
-    const phase = strip.querySelector('span[title="In draft: changes are authorial, no timeline yet."]');
+  test('edit mode: its words are kept in the bar\'s line of facts, the phase mark the lifecycle\'s own label ("Saved", never "Draft")', async () => {
+    storeState.phase = 'draft';
+    const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
+    const PhaseBadge = (await import('../../src/components/settlement/PhaseBadge.jsx')).default;
+    const town = { name: 'Stoneford', tier: 'village', population: 120, config: {} };
+    const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly narrated={false} editedCount={2}
+      chip={<PhaseBadge chipOnly />} />);
+    const facts = v.container.querySelector('.lk-db__facts');
+    expect(v.container.textContent).toContain('Stoneford');
+    const phase = facts.querySelector('span[title="In draft: changes are authorial, no timeline yet."]');
     expect(phase.textContent).toBe('Saved');
-    expect(strip.textContent).toContain('Raw');
-    const edited = [...strip.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
+    expect(facts.textContent).toContain('Raw');
+    const edited = [...facts.querySelectorAll('span[title]')].find((s) => s.title.startsWith('This dossier contains hand-edited prose.'));
     noBox(edited, 'the edited mark');
     expect(edited.textContent.trim()).toBe('Edited · 2');
-    expect(edited.style.color).toMatch(ROOT_INK);
+    expect(facts.querySelectorAll('svg').length, 'no icon in the line of facts').toBe(0);
   });
 
-  test('edit mode: the way back still goes back', async () => {
+  test('edit mode: the page draws no way back of its own and never leaves by itself', async () => {
     const setDetail = vi.fn();
     storeState.editMode = true;
     const SettlementDetail = (await import('../../src/components/SettlementDetail.jsx')).default;
@@ -136,8 +147,8 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
         editNamesOpen={false} setEditNamesOpen={noop} handleLink={noop} removeNeighbour={noop} applyRename={noop} onLoad={noop} />,
     );
     storeState.editMode = false;
-    fireEvent.click(view.getByRole('button', { name: /Back to list/ }));
-    expect(setDetail).toHaveBeenCalledWith(null);
+    expect(view.queryByRole('button', { name: /Back to list/ })).toBeNull();
+    expect(setDetail).not.toHaveBeenCalled();
   });
 });
 
@@ -145,7 +156,7 @@ describe('the dark bar carries the mark of hand-edited prose as one word of its 
   const town = { name: 'Stoneford', tier: 'village', population: 120, config: {} };
   test('with a count, one word in the line of facts, its tip kept', async () => {
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
-    const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly edited={2} />);
+    const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly editedCount={2} />);
     const word = v.getByTitle(/^This dossier contains hand-edited prose\./);
     expect(word.textContent).toBe('Edited · 2');
     expect(word.closest('.lk-db__facts'), 'in the bar\'s line of facts').not.toBeNull();

@@ -55,7 +55,11 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { act } from 'react';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+// CURES LOOK 2, unit (29) (the chair's ruling of 04:03 UTC on 2026-12-16): this file needs the War and Faith tabs, so it turns their
+// switches on for its own run (src/config/dossierWorldTabs.js ships both off); nothing else of the file changes.
+vi.mock('../../src/config/dossierWorldTabs.js', async () => (await import('../helpers/worldTabsSwitch.jsx')).SWITCHES_MODULE);
+import { worldTabsHiddenCase } from '../helpers/worldTabsSwitch.jsx';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -312,8 +316,17 @@ describe('the dossier\'s devices (boxes, left stripes, pills, bars, sizes of wri
       ...(Object.keys(cells).length > 10 ? [] : [`${t.seed} / ${state}: only ${Object.keys(cells).length} tabs`]),
     ]));
     expect(missing).toEqual([]);
-    // THE SWITCH (2026-12-14, T-19): the switched Economics ledger draws no box, so the anchor reads a routed tab not rebuilt.
-    expect(now['look-city'].owner.relationships[0]).toBeGreaterThan(0);
+    // THE SWITCH (2026-12-14, T-19): the switched Economics ledger draws no box, so the anchor read a routed tab not rebuilt.
+    // RE-AIMED (CURES REDS 2, unit 5): the merged look rebuilt every routed tab in the kit, and every cell's boxes, stripes,
+    // pills and bars stand at nought (banked), so no live tab can show the counter sees. It is shown on a drawing of one of
+    // each device, read by the same `devicesOf`, and the city's Relationships tab is still mounted and counted.
+    expect(Array.isArray(now['look-city'].owner.relationships)).toBe(true);
+    const probe = document.createElement('div');
+    probe.innerHTML = '<div style="border:1px solid rgb(0,0,0)">a box of words, thirty characters or more</div>'
+      + '<p style="border-left:3px solid rgb(1,2,3)">x</p>'
+      + '<span style="background-color:rgb(9,9,9)">Pill</span>'
+      + '<div style="border:1px solid rgb(0,0,0)"><div style="background-color:rgb(9,9,9);width:40%"></div></div>';
+    expect(devicesOf(probe).slice(0, 5), 'one box, one stripe of one colour, one pill, one bar').toEqual([1, 1, 1, 1, 1]);
   });
   test('no cell rose above its record, and every fall is banked in the record', () => {
     expect(existsSync(PINNED), 'missing: DOSSIER_CEILINGS_RECORD=1 npx vitest run tests/design/dossierDeviceCeilings.test.jsx').toBe(true);
@@ -325,3 +338,6 @@ describe('the dossier\'s devices (boxes, left stripes, pills, bars, sizes of wri
     expect(lines).toEqual([]);
   });
 });
+
+// CURES LOOK 2, unit (29): with its two switches off, a settlement's page registers neither the War nor the Faith tab.
+test('with the War and Faith switches off, the page registers neither tab (CURES LOOK 2, unit (29))', () => worldTabsHiddenCase());

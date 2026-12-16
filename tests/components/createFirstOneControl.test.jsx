@@ -57,7 +57,6 @@ import { createAuthSlice } from '../../src/store/authSlice.js';
 import { generateSettlementAction } from '../../src/store/settlementGenerateAction.js';
 import { REFUSAL_SURFACES } from '../../src/lib/refusalReasons.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { GOLD } from '../../src/components/theme.js';
 import Button from '../../src/components/primitives/Button.jsx';
 
 const BASE = process.env.CF6_BASE === '1';
@@ -175,6 +174,13 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
       expect(forge, 'the hero\'s action is drawn').toBeGreaterThan(-1);
       expect(firstVisit, 'the sample towns are drawn').toBeGreaterThan(forge);
       expect(names.slice(forge + 1, firstVisit)).toEqual(['Designer mode']);
+      // THE SAME LEVEL (the owner's order of 2026-12-16, CURES LOOK B 1 unit (26)): the two stand on one row, side by
+      // side, with no rule drawn between them.
+      const forgeBtn = button(container, 'Forge a town');
+      const row = forgeBtn.parentElement;
+      expect(button(container, 'Designer mode').parentElement, 'the two buttons share one row').toBe(row);
+      expect(row.style.display, 'the row is a row').toBe('flex');
+      expect(container.querySelector('section[aria-label="Forge a settlement"] hr'), 'no rule between them').toBeNull();
       for (const old of ['Basic', 'Advanced']) {
         expect([...container.querySelectorAll('button')].some((b) => (b.getAttribute('aria-label') || b.textContent).trim().startsWith(old)), `a button named "${old}"`).toBe(false);
       }
@@ -184,10 +190,12 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
       expect(ctl.style.getPropertyValue('--sf-btn-bg').trim(), 'the plain face, not the gold')
         .toBe(plain.style.getPropertyValue('--sf-btn-bg').trim());
       const gold = [...container.querySelectorAll('button.sf-btn')]
-        .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === String(GOLD)).map((b) => b.textContent.trim());
+        // the main action's ink by its token (CURES LOOK B 1, unit (18))
+      .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === 'var(--oc-btn-blotgold)').map((b) => b.textContent.trim());
       expect(gold, 'the screen\'s one gold action stays the forge').toEqual(['Forge a town']);
       expect(ctl.hasAttribute('aria-pressed'), 'one act, not a choice between two').toBe(false);
-      expect(container.textContent).toContain('Set the details yourself.');
+      // The line the owner struck (2026-12-16): "Set the details yourself." is no longer printed.
+      expect(container.textContent).not.toContain('Set the details yourself.');
       // The owner's words (2026-12-09): nothing on the first screen speaks of Basic or Advanced any more.
       // anchored: the same text is asserted above to hold the line and the forge (the screen was read)
       expect(container.textContent, 'the first screen speaks of a mode').not.toMatch(/\bBasic\b|\bAdvanced\b/);
