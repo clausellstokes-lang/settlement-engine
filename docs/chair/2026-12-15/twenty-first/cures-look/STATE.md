@@ -24,7 +24,7 @@ on 2026-12-16 (`orders/ORDER-0107-CURES-LOOK-1.txt` on the record): units (14) t
 | (14) | (order of 01:07 UTC, `orders/ORDER-0107-CURES-LOOK-1.txt`) the "Crisis" sub-tab a black ink blot, its red word and place kept | BUILT `94ed8495d0dd740f8d9547d7cf05a6e928bae92c` |
 | (15) | the chosen main tab loses its box, marked by the sub-row's underline (cures "SUMMARY" out of its box at 390) | BUILT `80f4fca94fe2f4b7c606d74f366f03e26b6fd4ba` |
 | (16) | the floating arrow button a small black ink blot, its arrow kept, at 1440 and 390 | BUILT `a4111c703a919abc1b91c240d39471edf9d990eb` |
-| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended (this push); item 2 and 1b not begun |
+| (22) | (the chair's messages of 02:19, 02:24 and 02:33 UTC) item 1: at 390 the floating arrow lies over no words; item 2: the walk of the 13 pages at 1440 and 390 for any square left, each drawn as its variant's blot; 1b: the Surveyor's door as a slim AI-ink bookmark with its label down the tab | item 1 BUILT `6225ad22c11a16b8984d8a3bf609c66e3c26bc21`, amended `b49ea5c8f1fc47ae76411584860c62f44d0bb4f4` (accepted and signed, 02:48 UTC); item 2 and 1b BUILT (this push) |
 | (21) | (the chair's message of 02:18 UTC) the 23 reds of (12) re-aimed to the ruled floor exactly, each old beside new under SIGNED BY THE SEAT; a case needing more than the floor's change is listed and stopped on | not begun |
 | (17) | Pricing's plans table: both columns draw the right column's check mark | BUILT `8c5796542dc08fbc18eb47f0d572b3f70f8e4886` |
 
@@ -201,6 +201,27 @@ collapses the fade. Measured at 390 and 360, at rest and scrolled: every seat's 
 cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker` green; `navFlowArrows`
 15 of 15 after its two counts were re-aimed (signed below).
 
+## UNIT (22), ITEM 2 AND 1b
+
+ITEM 2, THE WALK (a scratch walk, Chromium, the 13 pages of the (12) census at 1440 and 390, signed in by the mock): every
+button, link, tab, summary and select outside the painted header, the dialogs, the phone bar, the dossier's tabs and the
+footer, that draws a filled ground behind its words or a visible edge on four sides and no blot. FOUND, AND NOTHING REDRAWN:
+the skip link ("Skip to content", seen only under the keyboard's focus: kept); the dev-only "flags" button (not the
+product's); two select fields (the Account's model preference, the Gallery's sort: fields, not buttons: kept); THE ACCOUNT'S
+CHOSEN SECTION TAB ("Profile", a filled ground at 1440 and an edge at 390): held with the Account's tab sizes until ACCOUNT
+SHEET 1's sheet is in this lane, then drawn as its variant's blot. No other square stands on those pages on this tree.
+1b, THE SURVEYOR'S DOOR, OLD BESIDE NEW. OLD: at the desk, signed in (seen with the mock's admin), a pale AI-register box 44 by
+32 with a slate edge, a rounded right side and a shadow, no word at rest, its label a flag shown on hover. NEW
+(`surveyor/SurveyorDoor.jsx`, the Button's style at the desk only; `src/index.css`, a block under the phone's Form B): no box
+of the Button's (no ground, no edge, no corner, no shadow); 44 px wide and as tall as its label (150 px measured), which is
+written down the tab at rest, foot to head, in the flag's small capitals, in the AI blot's word ink; the hover flag gone (the
+words are shown); its ground the site's blot in its AI ink (`--oc-btn-blotai`), the tight outline, its window side carried
+past the edge so the bookmark stands straight there and wanders on its free side; until the blot's sheet arrives, a plain
+AI-ink tab; under forced colours no patch. Same place, same rules of showing, same label key, same press. The phone's Form B
+unchanged. Ran by name: the eight files naming the door (`surveyorDoor`, `surveyorDoorPress`, `doorsWorksSurveyor`,
+`surveyorProposalCard`, `uiA11yContract.walker`, `bottomAnchoredChrome.walker`, `surveyorPanelsLazy`, `doorRouter`): 115 of
+115 run.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (5) The light letters are the soft gold `GOLD_SOFT` (gold-100), weight 600, at the pill's own size (11 px at 1440,
@@ -232,6 +253,11 @@ cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bo
 15. (17) The ticks of both columns move 0.2em to the right (the same in each), rather than the wrapper giving up its clip.
 16. (22) item 1: "the page gives it room or it stands clear": it stands clear, as the phone bar's last seat while it shows,
     rather than a gutter kept free down every phone page (52 px of reading width lost) or the arrow hidden while it covers text.
+17. (22) item 2: the skip link and the form's select fields are not pressable buttons in the owner's sense and keep their
+    edges; the dev-only "flags" button is not the product's.
+18. (22) 1b, OLD BESIDE NEW (as the chair asked, under this list): old, an empty pale square 44 by 32 with the label a hover
+    flag; new, a slim AI-ink blot bookmark 44 wide, the label down the tab foot to head at rest, no flag. The words' ink is the
+    AI blot's own word ink; the blot is the tight outline, straight at the window's edge.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -284,14 +310,12 @@ None.
    `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
    order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
    (and every entry newer than X-9 that names this seat).
-2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) item 1. NEXT, IN ORDER: (22) item 2 (walk the 13 pages of the (12)
-   census at 1440 and 390 for any pressable thing that draws a square: four visible edges or a filled rectangle behind its
-   words; draw each as its variant's blot, listed by file and line, old beside new; NOT the painted header, the sign-in pop-up,
-   the share panel, composers, components/map, (14) or (15)); then (22) 1b (`surveyor/SurveyorDoor.jsx` and `src/index.css`
-   `.sf-door-tab`: at the desk a slim bookmark at the left edge, the blot of its AI ink, 44 wide, its existing label written
-   down the tab foot to head in the flag's small capitals, the hover flag gone; the phone's Form B unchanged); then (21) (the
-   23 reds of (12), TO FIX AFTERWARDS item 6, each re-aimed to the floor exactly). (18) to (20) are another builder's. ONE PART
-   HELD: (12)'s Account section tabs at 390, until ACCOUNT SHEET 1's sheet is in this lane. End the turn after each push.
+2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b). NEXT: (21) (the 23 reds of (12),
+   TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
+   a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
+   case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
+   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, and (22) item 2's Account chosen tab (its blot). End
+   the turn after each push.
 3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
    `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
    <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`

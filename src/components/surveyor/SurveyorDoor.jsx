@@ -214,6 +214,10 @@ export default function SurveyorDoor({ visible = true }) {
         onClick={() => { setPromptOpen(true); setFolded(false); }}
         aria-label={t('surveyorDoor.label')}
         aria-expanded={promptOpen && !folded}
+        // AT THE DESK A SLIM BOOKMARK (CURES LOOK 1, unit (22) 1b; the chair's message of 02:24 UTC on 2026-12-16): no box of the
+        // Button's (no ground, no edge), its height its words', its words on the AI blot's ink; the blot is the sheet's
+        // (index.css, `.sf-door-tab:not(.sf-door-tab--phone)`). The phone's Form B is unchanged.
+        style={phone ? undefined : { minHeight: 0, padding: '14px 0', '--sf-btn-bg': 'transparent', border: '1px solid transparent', color: 'var(--oc-btn-blotaiink)' }}
       >
         <span className="sf-door-label" aria-hidden="true">{t('surveyorDoor.label')}</span>
       </Button>

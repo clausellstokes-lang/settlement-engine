@@ -610,6 +610,29 @@ button {
   visibility: hidden; /* not opacity: the Button writes its opacity inline */
 }
 
+/* AT THE DESK THE DOOR IS A SLIM BOOKMARK (CURES LOOK 1, unit (22) 1b; the chair's message of 02:24 UTC on 2026-12-16, from the
+   owner's order that every square button be an ink blot). It drew as an empty pale square (the Button's small height won over
+   the tab's, and its words stood only in the hover flag). Now: 44 px wide, as tall as its own label, which is written down the
+   tab at rest, reading from foot to head, in the flag's small capitals; the hover flag goes, the words being shown. Its ground
+   is the blot the site's buttons draw (styles/blot.css): its AI ink, the tight outline, straight at the window's edge (a
+   bookmark). Until the blot's late sheet arrives the patch has no outline and no reach: a plain AI-ink tab. The phone's form
+   (Form B, above) is unchanged. */
+.sf-door-tab:not(.sf-door-tab--phone) {
+  width: 44px; min-height: 0; border-radius: 0; box-shadow: none; isolation: isolate;
+}
+.sf-door-tab:not(.sf-door-tab--phone)::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotai);
+  top: calc(0px - var(--blot-tight-ry, 0px)); bottom: calc(0px - var(--blot-tight-ry, 0px)); left: -24px; right: calc(0px - var(--blot-tight-rx, 0px));
+  -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+  mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+}
+.sf-door-tab:not(.sf-door-tab--phone) .sf-door-label {
+  position: static; opacity: 1; transform: rotate(180deg); transition: none; writing-mode: vertical-rl;
+}
+@media (forced-colors: active) {
+  .sf-door-tab:not(.sf-door-tab--phone)::before { content: none; }
+}
+
 /* The door's prompt slip — docked at the tab's margin position. */
 .sf-door-panel {
   position: fixed;
