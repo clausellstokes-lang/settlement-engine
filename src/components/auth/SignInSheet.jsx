@@ -27,7 +27,7 @@ export default function SignInSheet({ title, subtitle, children, footer }) {
             <a
               href={viewToPath('generate')}
               onClick={(e) => { e.preventDefault(); navigate('generate'); }}
-              aria-label="SettlementForge home"
+              aria-label="SettlementForge"
             >
               <span>SettlementForge</span>
             </a>

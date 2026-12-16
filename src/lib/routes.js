@@ -151,16 +151,16 @@ export const ROUTES = Object.freeze([
   { view: 'compare-kanka',         path: '/compare/kanka',         title: 'About' },
   // Titled by its function: its heading, "Welcome back", is a greeting, not a name (P30).
   { view: 'signin',                path: '/signin',                title: 'Sign in',             feedback: false },
-  { view: 'register',              path: '/register',              title: 'Create your account', feedback: false },
-  { view: 'reset-password',        path: '/reset-password',        title: 'Reset your password', feedback: false },
+  { view: 'register',              path: '/register',              title: 'Create account', feedback: false },
+  { view: 'reset-password',        path: '/reset-password',        title: 'Reset password', feedback: false },
   // The recovery-link landing: completes a forgot-password reset. The auth-
   // recovery edge function redirects its emailed link here; the page detects the
   // recovery session and shows the set-new-password form.
   { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a new password',  feedback: false },
-  { view: 'verify-email',          path: '/verify-email',          title: 'Verify your email',   feedback: false },
+  { view: 'verify-email',          path: '/verify-email',          title: 'Confirm your email',   feedback: false },
   // Titled as it opens, while the link is checked; the page names "Email confirmed"
   // through lib/seo.js setViewStateTitle once it is (P30).
-  { view: 'confirm-email',         path: '/confirm-email',         title: 'Verify your email',   feedback: false },
+  { view: 'confirm-email',         path: '/confirm-email',         title: 'Confirm your email',   feedback: false },
   { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
 ]);
 

@@ -94,11 +94,11 @@ for (const [W, H] of WIDTHS) {
           scope = page.getByRole('dialog');
           await expect(scope).toBeVisible();
         }
-        const google = scope.getByRole('button', { name: /Continue with Google/ });
+        const google = scope.getByRole('button', { name: /Sign in with Google/ });
         await expect(google).toBeVisible();
         const ref = await boxOf(google, false);
-        const forgot = scope.getByRole('button', { name: 'Forgot password?', exact: true });
-        sameBox(await boxOf(forgot), ref, 'Forgot password?');
+        const forgot = scope.getByRole('button', { name: 'Reset password', exact: true });
+        sameBox(await boxOf(forgot), ref, 'Reset password');
 
         await scope.locator('input[type=email]').first().fill(EMAIL);
         await scope.getByRole('button', { name: /sign-in link/i }).click();
@@ -122,19 +122,19 @@ for (const [W, H] of WIDTHS) {
     await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
     const d = page.getByRole('dialog');
     await expect(d).toBeVisible();
-    const ref = await boxOf(d.getByRole('button', { name: /Continue with Google/ }), false);
-    await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+    const ref = await boxOf(d.getByRole('button', { name: /Sign in with Google/ }), false);
+    await d.getByRole('button', { name: 'Reset password', exact: true }).click();
     await d.locator('input[type=email]').first().fill(EMAIL);
     await d.getByRole('button', { name: 'Continue', exact: true }).click();
     const over = d.getByRole('button', { name: /^Start over/ });
     await expect(over).toBeVisible();
     sameBox(await boxOf(over), ref, 'Start over');
     await d.locator('input[type=text]').first().fill('made-up answer');
-    await d.getByRole('button', { name: 'Verify answer', exact: true }).click();
-    const back = d.getByRole('button', { name: 'Back to sign in', exact: true });
+    await d.getByRole('button', { name: 'Check answer', exact: true }).click();
+    const back = d.getByRole('button', { name: 'Sign in', exact: true });
     await expect(back).toBeVisible();
     await page.mouse.move(1, 1); // the pointer off the button it was pressed over (its hover face is not its face)
-    sameBox(await boxOf(back), ref, 'Back to sign in (the link sent)');
+    sameBox(await boxOf(back), ref, 'Sign in (the link sent)');
   });
 }
 
@@ -149,11 +149,11 @@ for (const [W, H] of WIDTHS) {
     await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
     const d = page.getByRole('dialog');
     await expect(d).toBeVisible();
-    const ref = await boxOf(d.getByRole('button', { name: /Continue with Google/ }), false);
-    await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+    const ref = await boxOf(d.getByRole('button', { name: /Sign in with Google/ }), false);
+    await d.getByRole('button', { name: 'Reset password', exact: true }).click();
     await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
     await page.mouse.move(1, 1); // the pointer off the button it was pressed over
-    sameBox(await boxOf(d.getByRole('button', { name: 'Back to sign in', exact: true })), ref, 'Back to sign in (the email step)');
+    sameBox(await boxOf(d.getByRole('button', { name: 'Sign in', exact: true })), ref, 'Sign in (the email step)');
   });
 }
 
@@ -184,7 +184,7 @@ test.describe('SIGNIN 12 P2: Tab is kept inside the pop-up', () => {
         await d.getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
         await expect(d.locator('input[type=password]')).toHaveCount(2);
       } else if (state === 'forgot password') {
-        await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+        await d.getByRole('button', { name: 'Reset password', exact: true }).click();
         await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
       }
       const n = await stops(page);
@@ -227,20 +227,20 @@ test.describe('SIGNIN 11 step 2: the pop-up\'s heading follows its state', () =>
       const heading = d.locator('#auth-modal-title');
       const seen = [];
       const read = async (want) => { await expect.soft(heading).toHaveText(want, { timeout: 2000 }); seen.push(await heading.textContent()); };
-      await read('Welcome back');
+      await read('Sign in');
       await d.getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
       await expect(d.locator('input[type=password]')).toHaveCount(2);
-      await read('Create your account');
+      await read('Create account');
       await d.getByRole('button', { name: 'Sign in', exact: true, pressed: false }).click();
-      await read('Welcome back');
-      await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+      await read('Sign in');
+      await d.getByRole('button', { name: 'Reset password', exact: true }).click();
       await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
-      await read('Reset your password');
-      await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
-      await read('Welcome back');
+      await read('Reset password');
+      await d.getByRole('button', { name: 'Sign in', exact: true }).click();
+      await read('Sign in');
       // the dialog is still named by its band
-      await expect(d).toHaveAccessibleName('Welcome back');
-      expect(seen).toEqual(['Welcome back', 'Create your account', 'Welcome back', 'Reset your password', 'Welcome back']);
+      await expect(d).toHaveAccessibleName('Sign in');
+      expect(seen).toEqual(['Sign in', 'Create account', 'Sign in', 'Reset password', 'Sign in']);
     });
   }
 });
@@ -332,9 +332,9 @@ async function wireSession(page, member = false) {
 }
 
 const ADDRESS = [
-  { path: '/signin', heading: 'Welcome back', title: /^Sign in/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(1); await expect(d.getByRole('button', { name: 'Forgot password?', exact: true })).toBeVisible(); } },
-  { path: '/register', heading: 'Create your account', title: /^Create your account/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(2); await expect(d.getByRole('button', { name: 'Create account', exact: true, pressed: false })).toBeVisible(); } },
-  { path: '/reset-password', heading: 'Reset your password', title: /^Reset your password/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(0); await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible(); } },
+  { path: '/signin', heading: 'Sign in', title: /^Sign in/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(1); await expect(d.getByRole('button', { name: 'Reset password', exact: true })).toBeVisible(); } },
+  { path: '/register', heading: 'Create account', title: /^Create account/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(2); await expect(d.getByRole('button', { name: 'Create account', exact: true, pressed: false })).toBeVisible(); } },
+  { path: '/reset-password', heading: 'Reset password', title: /^Reset password/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(0); await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible(); } },
 ];
 
 test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the landing', () => {
@@ -437,7 +437,7 @@ async function popUpAt(page, a) {
 }
 
 test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls reach the pop-up in its form', () => {
-  for (const [path, name] of [['/verify-email', 'Go to sign in'], ['/confirm-email', 'Go to sign in']]) {
+  for (const [path, name] of [['/verify-email', 'Sign in'], ['/confirm-email', 'Sign in']]) {
     test(`${path}: "${name}" opens the pop-up in sign in over the landing`, async ({ page }) => {
       await wireSession(page);
       await page.goto(path);
@@ -449,7 +449,7 @@ test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls re
   test('/set-new-password: its foot "Back to sign in" opens the pop-up in sign in over the landing', async ({ page }) => {
     await wireSession(page);
     await page.goto('/set-new-password');
-    await page.locator('main#main-content').getByRole('link', { name: 'Back to sign in', exact: true }).click();
+    await page.locator('main#main-content').getByRole('link', { name: 'Sign in', exact: true }).click();
     await popUpAt(page, SIGN_IN);
   });
 
@@ -484,7 +484,7 @@ test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls re
     await wireSession(page);
     await page.goto('/reset-password');
     const d = await popUpAt(page, FORGOT);
-    await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+    await d.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
     await expect(d.locator('input[type=email]')).toHaveCount(1);
     await SIGN_IN.form(d);
@@ -508,7 +508,7 @@ test('SIGNIN 14 P6: /register, the "check your inbox" step\'s "Back to sign in" 
   await d.locator('input[type=password]').nth(1).fill('not-a-password');
   await d.getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
   await expect(d.getByText('Check your inbox', { exact: false }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
-  await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+  await d.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
   await expect(d.locator('input[type=email]')).toHaveCount(1);
   await SIGN_IN.form(d);
@@ -523,10 +523,10 @@ test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows th
   await d.locator('input[type=email]').fill(EMAIL);
   await d.getByRole('button', { name: 'Continue', exact: true }).click();
   await d.locator('input[type=text]').fill('x', { timeout: 8000 });
-  await d.getByRole('button', { name: 'Verify answer', exact: true }).click();
+  await d.getByRole('button', { name: 'Check answer', exact: true }).click();
   await expect(d.locator('[role=status]').first(), 'the sent step').toBeVisible({ timeout: 8000 });
   await expect(d.locator('input'), 'no field stands in the sent step').toHaveCount(0);
-  await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+  await d.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
   await SIGN_IN.form(d);
 });
@@ -796,7 +796,7 @@ async function askedForNewPassword(page) {
   const main = page.locator('main#main-content');
   await expect(main.getByRole('heading', { name: 'Set a new password', exact: true })).toBeVisible({ timeout: 8000 });
   await expect(main.locator('input[type=password]'), 'its two fields').toHaveCount(2);
-  await expect(main.getByRole('button', { name: 'Set new password', exact: true })).toBeVisible();
+  await expect(main.getByRole('button', { name: 'Set password', exact: true })).toBeVisible();
   await expect(page.getByRole('dialog'), 'no pop-up over it').toHaveCount(0);
   return main;
 }
@@ -831,7 +831,7 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
     const main = await askedForNewPassword(page);
     await main.locator('input[type=password]').nth(0).fill('not-a-password');
     await main.locator('input[type=password]').nth(1).fill('not-a-password');
-    await main.getByRole('button', { name: 'Set new password', exact: true }).click();
+    await main.getByRole('button', { name: 'Set password', exact: true }).click();
     await expect(main.locator('[role=status]', { hasText: 'Password set.' })).toBeVisible({ timeout: 3000 });
     await expect.poll(() => pathOf(page), { timeout: 5000 }).toBe('/signin');
     const d = page.getByRole('dialog');
@@ -872,13 +872,13 @@ const shows = (page, text) => expect(shortSheet(page).getByText(text, { exact: f
 async function fillNewPassword(page) {
   const pw = shortSheet(page).locator('input[type=password]');
   await pw.nth(0).fill('not-a-password'); await pw.nth(1).fill('not-a-password');
-  await shortSheet(page).getByRole('button', { name: 'Set new password', exact: true }).click();
+  await shortSheet(page).getByRole('button', { name: 'Set password', exact: true }).click();
 }
 const SHORT_STATES = [
   ['New password', 'checking', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'Confirming'); }],
   ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); }],
   ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password');
-    await shortSheet(p).getByRole('button', { name: 'Set new password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
+    await shortSheet(p).getByRole('button', { name: 'Set password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
   ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Working'); }],
   ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This page completes'); }],

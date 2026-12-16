@@ -60,7 +60,7 @@ function serviceError(message, extra = {}) {
 async function signInRejectedWith(err) {
   storeState.authSignIn.mockRejectedValueOnce(err);
   const { getByLabelText } = await renderPanel();
-  fireEvent.change(getByLabelText('Email address', { selector: 'input' }), { target: { value: 'gm@example.com' } });
+  fireEvent.change(getByLabelText('Email', { selector: 'input' }), { target: { value: 'gm@example.com' } });
   fireEvent.change(getByLabelText('Password', { selector: 'input' }), { target: { value: 'hunter22' } });
   fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }));
 }
@@ -105,7 +105,7 @@ describe('AuthPanel: a failed sign-in prints the site\'s own line (S34)', () => 
   it('a failed email link prints the site\'s line', async () => {
     storeState.authMagicLink.mockRejectedValueOnce(serviceError('smtp relay refused'));
     const { getByLabelText } = await renderPanel();
-    fireEvent.change(getByLabelText('Email address', { selector: 'input' }), { target: { value: 'gm@example.com' } });
+    fireEvent.change(getByLabelText('Email', { selector: 'input' }), { target: { value: 'gm@example.com' } });
     fireEvent.click(screen.getByRole('button', { name: t('auth.button.emailLink') }));
     await waitFor(() => expect(screen.getByText(t('auth.error.magicLinkFailed'))).toBeTruthy());
     expect(screen.queryByText(/smtp relay refused/)).toBeNull();

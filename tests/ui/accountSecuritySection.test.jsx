@@ -7,7 +7,7 @@
  *   • Change password calls changePassword with the current + new password
  *     (re-auth + confirmation), only after the confirm field matches.
  *   • A mismatched confirmation is blocked client-side (no service call).
- *   • Linked accounts list renders the loaded identities; Link/Unlink invoke
+ *   • Sign-in methods list renders the loaded identities; Link/Unlink invoke
  *     the matching service calls.
  *   • Sign out everywhere calls signOutEverywhere (global scope) + onSignOut.
  *   • The MFA "coming soon" stub renders and its button is disabled.
@@ -49,7 +49,7 @@ describe('AccountSecuritySection — change password', () => {
     typeInto('Current password', 'old-pass');
     typeInto('New password', 'brand-new-pass');
     typeInto('Confirm new password', 'brand-new-pass');
-    fireEvent.click(screen.getByText('Update password'));
+    fireEvent.click(screen.getByText('Save password'));
 
     await waitFor(() => expect(changePassword).toHaveBeenCalledTimes(1));
     expect(changePassword).toHaveBeenCalledWith({ currentPassword: 'old-pass', newPassword: 'brand-new-pass' });
@@ -62,7 +62,7 @@ describe('AccountSecuritySection — change password', () => {
     typeInto('Current password', 'old-pass');
     typeInto('New password', 'brand-new-pass');
     typeInto('Confirm new password', 'different-pass');
-    fireEvent.click(screen.getByText('Update password'));
+    fireEvent.click(screen.getByText('Save password'));
 
     await screen.findByText(/do not match/i);
     expect(changePassword).not.toHaveBeenCalled();
@@ -74,7 +74,7 @@ describe('AccountSecuritySection — reset via email', () => {
     resetPassword.mockResolvedValueOnce(undefined);
     render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
 
-    fireEvent.click(screen.getByText('Reset via email instead'));
+    fireEvent.click(screen.getByText('Email me a reset link'));
     await waitFor(() => expect(resetPassword).toHaveBeenCalledWith('me@example.test'));
     await screen.findByText('Reset email sent');
   });
@@ -83,7 +83,7 @@ describe('AccountSecuritySection — reset via email', () => {
     resetPassword.mockRejectedValueOnce(new Error('Network down'));
     render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
 
-    fireEvent.click(screen.getByText('Reset via email instead'));
+    fireEvent.click(screen.getByText('Email me a reset link'));
     // The genuine error is shown; the button label must NOT flip to the success copy.
     await screen.findByText('Network down');
     expect(screen.queryByText('Reset email sent')).toBeNull();

@@ -111,7 +111,7 @@ export default function AccountAutoReloadPanel({ auth }) {
   if (!signedIn) return null;
 
   return (
-    <Section title="Automatic credit reload">
+    <Section title="Auto-reload">
       {loadFailed ? (
         <div role="status" style={{ fontSize: FS['14'], color: MUTED, padding: `${SP.sm}px 0` }}>
           Your auto-reload settings did not load. Reload the page to try again.

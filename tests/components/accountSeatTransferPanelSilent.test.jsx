@@ -2,7 +2,7 @@
 /**
  * accountSeatTransferPanelSilent.test.jsx — RULED-4 row T-1 (G9).
  *
- * A founder's Account page printed, under "Founder seat transfer", two lines about transfers
+ * A founder's Account page printed, under "Chair transfer", two lines about transfers
  * ("Founder seats can change hands through the official transfer process. Transfers are coming
  * under the published terms.") while the transfer switch was off. The owner's order of
  * 2026-08-02 retires the flow; the ruling cuts the two lines: the panel prints nothing while its
@@ -29,7 +29,7 @@ describe('T-1: the transfer panel prints nothing while its switch is off', () =>
     // The anchor: the same panel, its switch on, prints its heading, so the silence below is the switch's.
     mocks.transfer = true;
     const live = render(<AccountSeatTransferPanel auth={FOUNDER} />);
-    expect(await live.findByText('Founder seat transfer')).toBeTruthy();
+    expect(await live.findByText('Chair transfer')).toBeTruthy();
     const liveText = live.container.textContent;
     live.unmount();
     mocks.transfer = false;
@@ -39,7 +39,7 @@ describe('T-1: the transfer panel prints nothing while its switch is off', () =>
     await waitFor(() => expect(mocks.calls).toBeGreaterThan(0));
     await new Promise((r) => setTimeout(r, 0));
     expect(container.textContent).toBe('');
-    expectPresentThenAbsent(liveText, container.textContent, 'Founder seat transfer', 'T-1: the switch off silences the panel');
+    expectPresentThenAbsent(liveText, container.textContent, 'Chair transfer', 'T-1: the switch off silences the panel');
     // anchored: the heading read present with the switch on and absent with it off, just above
     expect(container.textContent).not.toMatch(/change hands|Transfers are coming/);
   });
@@ -47,6 +47,6 @@ describe('T-1: the transfer panel prints nothing while its switch is off', () =>
   test('transfer switch on: the panel and its heading print (anchor: the arm above reads a live panel)', async () => {
     mocks.transfer = true;
     const { findByText } = render(<AccountSeatTransferPanel auth={FOUNDER} />);
-    expect(await findByText('Founder seat transfer')).toBeTruthy();
+    expect(await findByText('Chair transfer')).toBeTruthy();
   });
 });

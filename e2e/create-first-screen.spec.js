@@ -117,7 +117,7 @@ test.describe('Create\'s first screen: a visitor keeps the header\'s sign-in (Ch
       await control.click();
       const d = page.getByRole('dialog');
       await expect(d, 'the pop-up opens').toBeVisible();
-      await expect(d.locator('#auth-modal-title')).toHaveText('Welcome back');
+      await expect(d.locator('#auth-modal-title')).toHaveText('Sign in');
     });
   }
 });

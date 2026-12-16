@@ -201,7 +201,7 @@ export const en = Object.freeze({
 
   // ── Auth modal ────────────────────────────────────────────────────────────
   auth: {
-    modalTitle: 'Welcome back',
+    modalTitle: 'Sign in',
     signupSubtitle: 'A free {tier} account saves your work and opens every size.',
     discord: {
       label:       'Continue with Discord',
@@ -224,7 +224,7 @@ export const en = Object.freeze({
       label:    'Sign in with a password',
       show:     'Show password',
       hide:     'Hide password',
-      forgot:   'Forgot password?',
+      forgot:   'Reset password',
       register: 'Create an account',
     },
     button: {
@@ -234,7 +234,7 @@ export const en = Object.freeze({
       signIn:         'Sign in',
       resend:         'Resend link',
       differentEmail: 'Use a different email',
-      backToSignIn:   'Back to sign in',
+      backToSignIn:   'Sign in',
     },
     // Forgot-password challenge flow (the multi-step reset mode). Step 1 looks
     // the email up; step 2 asks ONE of the account's two security questions at
@@ -246,8 +246,8 @@ export const en = Object.freeze({
       noAccount:     'We could not find an account for that email address. Check the spelling, or create a new account.',
       noQuestion:    'This account does not have a security question set, so it cannot be recovered this way. Try an email sign-in link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
-      answerLabel:   'Your answer',
-      verifyCta:     'Verify answer',
+      answerLabel:   'Answer',
+      verifyCta:     'Check answer',
       sent:          'Check your email for a reset link.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
@@ -262,7 +262,7 @@ export const en = Object.freeze({
       requestProse: 'This reset link is missing or expired.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
-      submit:       'Set new password',
+      submit:       'Set password',
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
       signInNotice: 'Your password is set. Sign in with your new password.',
@@ -279,12 +279,12 @@ export const en = Object.freeze({
     // over auth state (loading / confirmed / expired). Supabase confirms via the
     // emailed link, so there is no code field here.
     verify: {
-      title:      'Verify your email',
+      title:      'Confirm your email',
       confirming: 'Confirming your email…',
       confirmed:  'Email confirmed.',
       expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
-      continue:   'Continue',
-      goSignIn:   'Go to sign in',
+      continue:   'Go to Create',
+      goSignIn:   'Sign in',
     },
     // Security questions, captured at sign-up (email/password accounts only).
     // The answers are hashed on the server and never reach the client; these
@@ -309,17 +309,17 @@ export const en = Object.freeze({
       // Account-page section: a signed-in user sets or replaces their two
       // recovery questions here. Formal register, no contractions.
       account: {
-        heading:     'Account recovery questions',
+        heading:     'Recovery questions',
         prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
         statusSet:    'Your recovery questions are set.',
         statusNotSet: 'You have not set any recovery questions yet.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
         statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
         currentLabel: 'Current questions',
-        edit:        'Set recovery questions',
-        replace:     'Replace recovery questions',
+        edit:        'Set questions',
+        replace:     'Replace questions',
         cancel:      'Cancel',
-        save:        'Save recovery questions',
+        save:        'Save questions',
         saving:      'Saving',
         saved:       'Your recovery questions are saved.',
         saveError:   'We could not save your recovery questions. Please try again.',
@@ -334,10 +334,10 @@ export const en = Object.freeze({
       confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
       failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
-      goSignIn:    'Go to sign in',
+      goSignIn:    'Sign in',
     },
     placeholder: {
-      email:           'Email address',
+      email:           'Email',
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
@@ -951,8 +951,8 @@ export const en = Object.freeze({
     setDisplayName:        'Set display name',
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
-    cardCurrentTier:       'Current tier',
-    cardCredits:           'Narrative credits',
+    cardCurrentTier:       'Plan',
+    cardCredits:           'Credits',
     cardSaves:             'Saved settlements',
     fullAccess:            'Full access',
     purchaseCreditsLabel:  'Buy credits',
@@ -967,10 +967,10 @@ export const en = Object.freeze({
     referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
-    redeemLabel:           'Redeem a code',
+    redeemLabel:           'Redeem code',
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
-    redeemChecking:        'Checking...',
+    redeemChecking:        'Checking the code…',
     redeemValid:           'Code accepted. Choose a purchase to use it.',
     redeemAlreadyUsed:     'That code has already been redeemed on this account.',
     redeemInvalid:         'That code is not valid.',
