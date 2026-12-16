@@ -239,3 +239,42 @@ input[type="radio"],
  * floor at the top of this file, is a box's). */
 .sf-btn[data-sf-words]:hover:not(:disabled) { background-color: transparent; }
 
+/* ==== LINK REACH 1, THE BLOT'S HOVER WAVE (the owner, 2026-12-16: "the blotches to have a light wavy animation touch";
+ * the chair's ruling of 03:43 UTC) ==== While a blot is under the pointer, or has the keyboard's focus, its ink's edge creeps
+ * slowly, as wet ink into paper: the ink's mask (blot.css, the button's ::before) drifts and swells by 2 px at the most, one
+ * cycle in about 3 s, eased. The box, its words and its press target never move. The phase is a paused animation that runs
+ * only while the blot is hovered or focused; its reach is a number that rises to 1 on hover and falls back to 0 over 0.6 s
+ * when the pointer leaves, the phase held, so the ink settles back with no snap. Nothing moves by itself; no SVG filter.
+ * None under reduced motion, none where nothing can hover (focus alone then), none on the launch skin (its shimmer is its
+ * motion), the painted header, the sign-in sheet or the pop-up. */
+@property --sf-wave-reach { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --sf-wave-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-w { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --sf-wave-h { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes sf-blot-wave {
+  0%, 100% { --sf-wave-x: 0px; --sf-wave-y: 0px; --sf-wave-w: 0px; --sf-wave-h: 0px; }
+  25% { --sf-wave-x: -1px; --sf-wave-y: 0.5px; --sf-wave-w: 2px; --sf-wave-h: -1px; }
+  50% { --sf-wave-x: 0.5px; --sf-wave-y: -1px; --sf-wave-w: -1px; --sf-wave-h: 2px; }
+  75% { --sf-wave-x: 1px; --sf-wave-y: 0.5px; --sf-wave-w: -2px; --sf-wave-h: -1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)::before {
+    animation: sf-blot-wave 3s ease-in-out infinite paused;
+    transition: --sf-wave-reach 600ms ease-out;
+    -webkit-mask-position: calc(var(--sf-wave-x) * var(--sf-wave-reach)) calc(var(--sf-wave-y) * var(--sf-wave-reach));
+    mask-position: calc(var(--sf-wave-x) * var(--sf-wave-reach)) calc(var(--sf-wave-y) * var(--sf-wave-reach));
+    -webkit-mask-size: calc(100% + var(--sf-wave-w) * var(--sf-wave-reach)) calc(100% + var(--sf-wave-h) * var(--sf-wave-reach));
+    mask-size: calc(100% + var(--sf-wave-w) * var(--sf-wave-reach)) calc(100% + var(--sf-wave-h) * var(--sf-wave-reach));
+  }
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):focus-visible::before {
+    animation-play-state: running;
+    --sf-wave-reach: 1;
+  }
+  @media (hover: hover) {
+    :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain):not([data-skin='launch']):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover:not(:disabled)::before {
+      animation-play-state: running;
+      --sf-wave-reach: 1;
+    }
+  }
+}

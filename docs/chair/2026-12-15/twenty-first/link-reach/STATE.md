@@ -69,6 +69,22 @@ page's "Loading..." before it hovers. ONE MISS FOUND AND CURED: the Library's he
 ground. A background that is transparent or none is no ground now. The sign's underline is drawn solid on hover and focus
 (that word's rest underline is dotted). Census 5 of 5 green.
 
+### THE BLOT'S HOVER WAVE (the chair's order of 03:43 UTC, the owner's word of 2026-12-16)
+
+In a section of its own at the foot of `src/styles/a11y.css` (LINK REACH 1, THE BLOT'S HOVER WAVE); `blot.css` not changed.
+While a blot (`.sf-blot`, `.sg .sg-btn--main`, `.sg .sg-btn--plain`) is under the pointer or has the keyboard's focus, its ink
+layer's mask (the button's `::before`) drifts and swells: position by 1 px at most, size by 2 px at most, one cycle of 3 s,
+eased in and out. Four registered lengths carry the phase (`@keyframes sf-blot-wave`, bound to every blot PAUSED, running only
+while hovered or focused); a registered number, the reach, rises to 1 over 0.6 s and falls back to 0 over 0.6 s when the
+pointer leaves, the phase held, so the ink settles back with no snap. Nothing runs at rest. The box, the words and the press
+target never move (the mask is the only thing that moves). None under reduced motion (nothing bound); on hover only where a
+pointer hovers; on focus everywhere. Not the launch skin; not inside the painted header, the sign-in sheet or the pop-up. No
+SVG filter. PROOF: `e2e/blot-hover-wave.spec.js`, 3 cases (at rest paused and whole over half a second; under the pointer
+running, the edge moving, by 2 px at the most, the box still, settled 1 s after leaving; focus runs it; reduced motion binds
+nothing), 3 passed. THE CLIP: `docs/chair/2026-12-15/twenty-first/link-reach/blot-hover-wave-1440.webm` on this lane (1,440
+by 900, about 11 s: the pointer on Create's gold "Forge a town", on the sepia "Designer mode", then on the black chosen "Show
+keys" of the Compendium's operations page, pressed in the clip).
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -99,6 +115,11 @@ ground. A background that is transparent or none is no ground now. The sign's un
 13. A control's words are found through nested elements (`<span>words</span>`), not through a component's children.
 
 14. The sign's underline is solid under the pointer and on focus, whatever its rest style (a glossary term is dotted at rest).
+
+15. The wave moves the mask's position and size (not a transform of the layer): the edge's move is the same 2 px on a small
+    blot and a wide one.
+16. The settle is the reach falling over 0.6 s with the phase held; the rise on arrival 0.6 s too.
+17. The clip's black blot is the Compendium's "Show keys" pressed: the one chosen blot found on a page reached signed in.
 
 ### TO FIX AFTERWARDS
 
