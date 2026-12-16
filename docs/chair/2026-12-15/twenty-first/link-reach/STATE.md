@@ -60,6 +60,15 @@ settlement (`/gallery/dunham`, the configured server, the stub's settlement). ON
 vote control ("0 votes", `VoteButton.jsx`, an unchosen option whose words sit in a span with an inline gold): `Button.jsx`
 now reads words through an element's own children, and the ink reaches a marked control's inner span. 5 passed (1.6 min).
 
+### THE LIBRARY'S ROAD CORRECTED, AND ONE MORE MISS (after the third merge)
+
+The census had read "the Library" at `/library`, which is no route: it fell through to Create. Corrected to `/settlements`,
+signed out and signed in with one save laid down (the local saves' own record, `saveRecord`); the census now waits past a
+page's "Loading..." before it hovers. ONE MISS FOUND AND CURED: the Library's health word ("Vulnerable", a glossary term,
+`SurveyorGlossary.jsx`): its caller's style says `background: 'transparent'`, which the primitive's box test read as a
+ground. A background that is transparent or none is no ground now. The sign's underline is drawn solid on hover and focus
+(that word's rest underline is dotted). Census 5 of 5 green.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -88,6 +97,8 @@ now reads words through an element's own children, and the ink reaches a marked 
     hovered.
 
 13. A control's words are found through nested elements (`<span>words</span>`), not through a component's children.
+
+14. The sign's underline is solid under the pointer and on focus, whatever its rest style (a glossary term is dotted at rest).
 
 ### TO FIX AFTERWARDS
 

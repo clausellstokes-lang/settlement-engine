@@ -144,7 +144,7 @@ const ownLook = (className, style) => className !== ''
 // A caller's style that draws a ground or an edge at both sides (LINK REACH 1): the control is a box, not words. A rule
 // above or below alone (a chosen view's underline) is not a box.
 const shown = (v) => v !== undefined && v !== 0 && v !== '0' && !/^(none|0|0px)$|transparent/.test(String(v).trim());
-const boxedBy = (style) => !!style && (Object.keys(style).some((k) => /^background/.test(k))
+const boxedBy = (style) => !!style && (Object.entries(style).some(([k, v]) => /^background/.test(k) && shown(v))
   || shown(style.border) || (shown(style.borderLeft) && shown(style.borderRight)));
 // Words: a child that is text holding a letter, or an element whose own children are (a mark such as "?" or a figure alone
 // is not words).

@@ -220,6 +220,7 @@ input[type="radio"],
   :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), .lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act:not(.is-crisis):not(.is-launch), .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):hover {
   -webkit-text-stroke: 0.025em currentColor !important;
   text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
   text-underline-offset: 0.15em !important;
   }
 }
@@ -231,8 +232,10 @@ input[type="radio"],
 :is(:where(a[href], [role="link"], .sg-linkbtn, .lk-verb:not(.lk-verb--launch):not(:disabled), .lk-houses-verb, .lk-chrome-clear, .sf-wordlink, .sf-btn[data-sf-words]:not(:disabled), .lk-act__press:not(:disabled), .lk-secfold__summary, .sheet-fold-head, .cr-goods-head, .sg-filters summary, .gx-phonefilters > summary, .lk-ledger-filter, .lk-tabs__sub.lk-tabs__tab--act:not(.is-crisis):not(.is-launch), .sf-gauge-station):not([data-sf-arrow-header] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)):focus-visible {
   -webkit-text-stroke: 0.025em currentColor !important;
   text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
   text-underline-offset: 0.15em !important;
 }
 /* A control drawn as words takes no ground under the pointer: the sign above is its one sign (the house's hover fill, the
  * floor at the top of this file, is a box's). */
 .sf-btn[data-sf-words]:hover:not(:disabled) { background-color: transparent; }
+
