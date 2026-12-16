@@ -198,8 +198,8 @@ AMENDED BY THE CHAIR'S WORD OF 02:41 UTC (item 1 accepted in its form; (17) acce
 phone, so no seat moves when the arrow comes and goes; the arrow fades within its own room (opacity and visibility, 0.2s),
 hidden from sight, press and reading order while it does not show; under reduced motion the site's own rule (`a11y.css`)
 collapses the fade. Measured at 390 and 360, at rest and scrolled: every seat's place and width equal in both states, none
-cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker`, `navFlowArrows`
-run again.
+cut; the arrow hidden at rest, shown after a scroll. `phoneBarOrder.walker`, `bottomAnchoredChrome.walker` green; `navFlowArrows`
+15 of 15 after its two counts were re-aimed (signed below).
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -239,6 +239,10 @@ run again.
    var(--lk-sl-dock)), var(--lk-bm-card, 0px)), ...)`, new the same with a third term `min(var(--lk-bm-clear, 0px),
    var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))`; the cause: the rule this unit
    changes, pinned letter for letter as before (no looser).
+2. (22) item 1 amended: `tests/components/navFlowArrows.test.jsx`, two presence controls that counted the phone bar's buttons as
+   its five seats (lines about 313 and 366): old `nav[aria-label="Primary"] button` counted 5; new the same selector less the
+   arrow (`:not([aria-label="Scroll to top"])`) still counted exactly 5, and one assertion added that the arrow's seat stands
+   last; the cause: the seat this unit keeps mounted (N-96 (a), the row the change adds). `navFlowArrows` 15 of 15.
 
 ## TO FIX AFTERWARDS
 
