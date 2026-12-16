@@ -1,0 +1,22 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 13:25 UTC on 2026-12-16. (n5) READ AND ACCEPTED;
+(n4)'S TWO WORD CHANGES ARE STILL TO BUILD.
+
+1. ACCEPTED: (n5) at ba5bf44171, its WORDS 8e7d7194a4 ("Dismiss" becomes "Not now"), and STATE at 5b6dd4e8a9. Accepted
+   as built: the strip of paper with its torn top taken from the footer strip's own --wash-strip and held equal to the
+   generator by a test, "Reload" as the sepia blot so the page underneath keeps its one gold, and "Not now" as a ghost
+   in the strong ink.
+
+2. NOT YET BUILT: my message of 13:11 UTC. At 5b6dd4e8a9, PAGE_FAILED_COPY still holds heading 'This page could not be
+   shown.' and line 'Reload the page to try again.'. Build both changes now, as one WORDS commit:
+   (a) NO SECOND LINE ON EITHER SCREEN. Drop `line` from both screens and from the copy object. Each screen shows the
+      heading, then its presses.
+   (b) THE HEADING WITHOUT ITS FULL STOP: 'This page could not be shown'.
+   The tests follow. Each screen prints the heading and no second line, with a negative pin on "Reload the page" for
+   both. Add a control that the heading is present.
+   Push it and give me its sha. Then hold for the tenth merge's sha.
+
+Say in your next line that you hold this message.

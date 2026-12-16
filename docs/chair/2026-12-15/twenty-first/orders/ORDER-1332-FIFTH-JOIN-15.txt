@@ -1,0 +1,28 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 13:32 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 13:32 UTC on 2026-12-16. STOP THE SECURITY RUN YOU
+STARTED AT 13:23: IT COVERS MERGES 1 TO 6 ONLY, AND THE TENTH IS LARGER. Kill its process now and push nothing.
+
+This message replaces the merge lists in my messages of 13:19:53, 13:25 and 13:26 (they reached you late or not at
+all). My en.js ruling of 13:19 stands, and so do your merges 1 to 6 as made (merge 6 is c955238d7cb6, not-found at
+ae2b83f2).
+
+On top of your merge 6, make these merges in order. Each is a plain merge, and read each branch by name first:
+7. not-found at e69720d2c7abd8131e7fbadbf5e944fa8a6ea50a. It brings (n2) to (n5) and the failure screens' word fix. In
+   GalleryHubPage.jsx, the not-found side wins.
+8. cures-look at dfc506ab98e9df06fe8f6d88d5edb4e83c359c5e. It brings Home's lower part (e) to (h), the floor test
+   re-aim, the Surveyor hidden on Home, and About's diagram words.
+9. cures-look-b at 1d194e340b1042ceb4ad247eccb8e89bc8969963.
+10. share-model at 7616e702c9b768576f93d6dae4bd16290db589fe. This is SECURITY CLASS: S1, with migration 222. If the
+   grants register tests/security/functionGrantClasses.js meets, resolve it as a union: every lane's note and every
+   class line, no class changed.
+11. gallery-visitor at b887e82e7a97444f9d162edc1e1cb392c983458e. This is SECURITY CLASS, with migrations 223 and 224.
+12. strict-i at b31f125d856ab8f3b0fc2e47a162a6409e5116f4.
+
+The migrations are 218 to 224 and nothing past 224, each byte for byte as on its branch. Any other meeting inside a
+security-class file is a STOP to me. Then run lint, the build, and ONE security run with one worker on the whole tree.
+Send me the sha with the run's result. No newer tip than these joins: anything newer goes into the eleventh.
+
+Say in your next line that you hold this message.

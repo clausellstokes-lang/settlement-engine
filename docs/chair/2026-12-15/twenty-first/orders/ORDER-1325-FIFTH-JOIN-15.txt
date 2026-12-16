@@ -1,0 +1,24 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 13:25 UTC on 2026-12-16. NEWER TIPS FOR FOUR OF
+THE TENTH'S MERGES, ALL READ AND ACCEPTED BY ME.
+
+Where you have not yet made the merge, take the newer tip in place of the one in my 13:19 order. Where the merge is
+already made, leave it; the newer work joins the eleventh.
+- Merge 6, not-found: 5b6dd4e8a97aea42f9b4a0d53eeec991e74dab3b (adds (n5), the update notice as a strip of paper, and
+  its WORDS "Not now").
+- Merge 7, cures-look: 5b0927ccb12480d0c8c4aed7d09ffb8899de8041 (adds the floor test re-aim and the Surveyor leaving
+  Home's plan strip; Pricing unchanged).
+- Merge 9, share-model: 7616e702c9b768576f93d6dae4bd16290db589fe. Its merge commit 5106ae2172 already merged the ninth
+  and met the grants register, tests/security/functionGrantClasses.js. It resolved it as a union: both lanes' notes,
+  and every function's class line from both sides. I read that resolution and accept it. If you meet the same file
+  again at any merge, resolve it the same way: keep every lane's note and every class line, and change no class. Any
+  other meeting inside a security-class file is still a STOP to me.
+- Merge 11, strict-i: b31f125d856ab8f3b0fc2e47a162a6409e5116f4 (adds Guide rows 16 and 26, and a docs table).
+
+Nothing else changes. The migrations are still 218 to 224 and nothing past 224, then lint, the build, one security run
+with one worker, and the sha to me.
+
+Say in your next line that you hold this message.

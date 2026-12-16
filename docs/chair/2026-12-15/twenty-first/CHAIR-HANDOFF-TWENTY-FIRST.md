@@ -3668,3 +3668,110 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     turned on; the deploy of hosted functions; the 404 status and the makers' picture storage are hosting, his; last,
     PR 75. (6) THE STOP at the meter's line: every builder pushes what passes, says its tip and keeps its RESUME PLAN;
     the next chair, on another account, seats successors from those plans.
+
+- **X-19 THE TENTH MERGE GROWN TO TWELVE MERGES, ITS PARTIAL SECURITY RUN STOPPED; THE FAILURE SCREENS WITHOUT A
+  SECOND LINE; HOME'S PLANS WITHOUT THE SURVEYOR; THE SHARE SETTINGS' WORDS RULED AND SHARE MODEL 2 SEATED; NOT FOUND
+  1 COMPLETE (written 13:34 UTC on 2026-12-16).**
+  - 1. NO NEW WORDS OF HIS SINCE X-18. Said to him, in plain words:
+    - (a) At 13:13 UTC, THE NINTH MERGE'S PICTURES, five, faults first: Create still said "plus 2 rerolls" (cured in
+      the tenth); the village and the town share one painting (the paintings are his); replies were flat and there
+      were no likes (replies come in the tenth; likes wait for his migrations and his switch); a shared page still
+      showed a Notes tab (built on its branch); About had three words at 11 px (point 2 (h)); on a phone the Community
+      tab stands past the tab row's edge, and the dark bar's "N comments" opens it (left as it is).
+    - (b) A CORRECTION BY NAME, said with them: the chair's own brief for the failure screens had put back a second
+      line, "Reload the page to try again.", which repeats what the presses say. At 13:11 UTC both screens were ruled
+      to the heading without its full stop and the presses alone.
+    - (c) At 13:33 UTC: the tenth merge's correction (point 5), and that it lands later than first said.
+  - 2. THE ORDERS OF 13:09 TO 13:32 UTC (the security-class acceptances and the share model's rulings kept privately,
+    as ruled).
+    - (a) 13:11 UTC, NOT FOUND 1: (n4) ACCEPTED with two word changes, the chair's correction of its own brief: no
+      second line on either failure screen, and the heading "This page could not be shown" without its full stop. The
+      removed test of the old route box was accepted as a test of a look this ruling replaces; its word pins stand in
+      the new screen's test.
+    - (b) 13:15 UTC, CURES LOOK 4: (h1)(g) and (h) ACCEPTED, (h)'s word read whole; signed out, Home's ceiling line
+      prints the digit, "1 town a day".
+    - (c) 13:15 UTC, STRICT I 1: B1 ACCEPTED, its words read whole; the Guide's rows 16 and 26 ruled with the lines
+      offered, rows 25 and 27 KEPT.
+    - (d) 13:15 UTC, GALLERY VISITOR 1: (56) ACCEPTED, a security-class acceptance, by message alone; the seat holds.
+    - (e) 13:18 UTC, SHARE MODEL 1: its word table, 64 rows, ruled row by row, by message alone (the share model). The
+      same minute, STRICT I 1: the Guide's sharing entry, its rows 58 to 60, to be built in B2 once the merge that
+      carries the share panel's words is named.
+    - (f) 13:19 UTC, FIFTH JOIN 15: its stop on `src/copy/en.js` `refusals.dailyCap.body`, which two word lanes
+      changed, RULED: "That{U+2019}s all for today. Sign in with a free account to keep forging and to reach
+      {sizes}."; its resolution of the account menu's two equal changes accepted.
+    - (g) 13:19 UTC, FIFTH JOIN 15: THE TENTH MERGE GROWS, so that one security run serves all of it before the week's
+      stop; at 13:25 and 13:26 UTC, newer accepted tips for four of its merges.
+    - (h) 13:25 UTC, CURES LOOK 4: the floor test's re-aim and the Surveyor's card leaving Home's plan strip ACCEPTED
+      (Pricing keeps the Surveyor; its control test green); NEW, (i): About's three diagram words at 11 px raised to
+      14. 13:26 UTC: the Surveyor's hairline leaving with its plan ACCEPTED. 13:31 UTC: (i) ACCEPTED at the desk; its
+      pictures show the floor holds in the drawing's own units only, the drawing shrinking with a phone's screen to
+      about 6 px a word; NEW, (j): About's two schematics stacked from top to bottom on a phone, every word at 14 CSS
+      px or more at 390, measured on the screen.
+    - (i) 13:25 and 13:26 UTC, NOT FOUND 1: (n5) ACCEPTED (the update notice a strip of paper with a torn top,
+      "Reload" a sepia blot, "Not now"); (n4)'s word fix ACCEPTED as it landed, so that 13:25's point 2 was void, said
+      to it at 13:26. All five units accepted; it holds for the tenth merge's sha.
+    - (j) 13:25 UTC, STRICT I 1: rows 16 and 26 ACCEPTED, read whole; it holds for the tenth merge's sha (rows 1 and
+      25, then B2).
+    - (k) 13:27 UTC, SHARE MODEL 2 SEATED on `lane/share-model-2026-12-16` from
+      `7616e702c9b768576f93d6dae4bd16290db589fe`, by pointer and by guarantee: SHARE MODEL 1 closed at its line with
+      S1, the database half, accepted, and its STATE's RESUME PLAN whole. S2, the page half, is its order: its words
+      commit first, read whole by the chair before it joins.
+    - (l) 13:32 UTC, FIFTH JOIN 15, sent to interrupt its turn: its security run of 13:23 UTC covered merges 1 to 6
+      alone, since the grown order of 13:19 had not reached it; the run was stopped, nothing pushed, and merges 7 to
+      12 ordered upon its merge 6 (point 5).
+  - 3. READ AND ACCEPTED (13:09 to 13:32 UTC): NOT FOUND 1's (n4) at `030a806da2ad`, its word fix at `68a5e70e1d` with
+    its WORDS commit `66f06a7093`, (n2)'s head at `8d6d20ac32` with its WORDS commit `99f789b89b` (the curly
+    apostrophe), and (n5) at `ba5bf44171` with its WORDS commit `8e7d7194a4`, each word read whole; CURES LOOK 4's (g)
+    at `7dca3cf648`, (h) at `72338e1556`, the floor re-aim at `14254b9c06`, the Surveyor at `5b0927ccb1`, its hairline
+    at `f8de1cc5d1` and (i) at `dfc506ab98`; CURES LOOK B 3's re-aim of F2 at `1d194e340b` (a box's own glyph found by
+    the rule's stated aim, with controls); STRICT I 1's B1 at `1b7e966dc9` and rows 16 and 26 at `787627328b`, the
+    words whole; GALLERY VISITOR 1's (56), by its label alone; SHARE MODEL 1's merge of the ninth at `5106ae2172`,
+    where the grants register met and was resolved as a union of both lanes' notes and class lines, by its label
+    alone.
+  - 4. PICTURES SHOWN TO HIM: the ninth merge's five at 13:13 UTC, taken on the merged tree (point 1 (a)).
+  - 5. THE TENTH MERGE (X-18 point 5): FIFTH JOIN 15 made merges 1 to 6 upon the ninth as first ordered: COMMUNITY
+    REPLIES 1 at `a354de8a`, GALLERY VISITOR 1 at `bb91aad1`, STRICT L 1 at `0963022f`, CURES LOOK B 3 at `f92cec23`,
+    CURES LOOK 4 at `8e0d7919` with the ruling of point 2 (f), and NOT FOUND 1 at `ae2b83f2`. ORDERED UPON THEM at
+    13:32 UTC, each read by name first: 7, NOT FOUND 1 at `e69720d2c7ab`; 8, CURES LOOK 4 at `dfc506ab98e9`; 9, CURES
+    LOOK B 3 at `1d194e340b10`; 10, SHARE MODEL 1 at `7616e702c9b7` (security class, migration 222; the grants
+    register resolved as a union); 11, GALLERY VISITOR 1 at `b887e82e7a97` (security class, migrations 223 and 224);
+    12, STRICT I 1 at `b31f125d856a`. Migrations 218 to 224 and no other, each byte for byte as on its branch; any
+    other meeting inside a security-class file is a stop; then lint, the build and one security run with one worker on
+    the whole tree before its push. Nothing newer joins it. WORKING: FIFTH JOIN 15 (the tenth); SHARE MODEL 2 (S2, its
+    words first); CURES LOOK 4 ((j)). HOLDING for the tenth merge's sha: GALLERY VISITOR 1, COMMUNITY REPLIES 1, CURES
+    LOOK B 3, NOT FOUND 1, STRICT L 1, STRICT E 2 (a read-only check of the Compendium) and STRICT I 1 (rows 1 and 25,
+    then B2).
+  - 6. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 13:34 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the tenth merge: merges 1 to 6 made, 7 to 12 ordered at 13:32 UTC) | `lane/fifth-join-2026-12-13` | `6dcff43aab6f363d059e4f1f43eeda53231f1f86` |
+| GALLERY VISITOR 1 (security class by guarantee; (56) accepted; holds for the tenth) | `lane/gallery-visitor-2026-12-15` | `b887e82e7a97444f9d162edc1e1cb392c983458e` |
+| COMMUNITY REPLIES 1 (security class; holds for the tenth) | `lane/community-replies-2026-12-16` | `a354de8a2f7b067fd4474813abfbaedd2f93e893` |
+| SHARE MODEL 2 (security class by guarantee; seated 13:27 UTC as SHARE MODEL 1's successor, which closed at its line with S1 accepted; S2 next, its words first) | `lane/share-model-2026-12-16` | `7616e702c9b768576f93d6dae4bd16290db589fe` |
+| STRICT L 1 (the mails; holds) | `lane/strict-l-2026-12-16` | `0963022f67ec7473e706a69aaf045f798fc5a654` |
+| CURES LOOK 4 (Create and Home; (j), About's schematics on a phone) | `lane/cures-look-2026-12-16` | `dfc506ab98e9df06fe8f6d88d5edb4e83c359c5e` |
+| CURES LOOK B 3 (holds for the tenth) | `lane/cures-look-b-2026-12-16` | `1d194e340b1042ceb4ad247eccb8e89bc8969963` |
+| NOT FOUND 1 (all five units accepted; holds for the tenth) | `lane/not-found-2026-12-16` | `e69720d2c7abd8131e7fbadbf5e944fa8a6ea50a` |
+| STRICT E 2 (the Compendium; its read-only check on the tenth) | `lane/strict-e-2026-12-16` | `562e7392ca2f69c755fbda8cb8e20c9ccc53804f` |
+| STRICT I 1 (the Guide; rows 1 and 25, then B2, on the tenth) | `lane/strict-i-2026-12-16` | `b31f125d856ab8f3b0fc2e47a162a6409e5116f4` |
+
+  - 7. ORDERS FILED SINCE X-18, letter for letter: `ORDER-1140-CURES-LOOK-B-3-B.txt`, `ORDER-1311-NOT-FOUND-1.txt`,
+    `ORDER-1315-CURES-LOOK-4.txt`, `ORDER-1315-STRICT-I-1.txt`, `ORDER-1319-FIFTH-JOIN-15-B.txt`,
+    `ORDER-1319-FIFTH-JOIN-15.txt`, `ORDER-1325-CURES-LOOK-4-B.txt`, `ORDER-1325-CURES-LOOK-4.txt`,
+    `ORDER-1325-FIFTH-JOIN-15-B.txt`, `ORDER-1325-FIFTH-JOIN-15.txt`, `ORDER-1325-NOT-FOUND-1-B.txt`,
+    `ORDER-1325-NOT-FOUND-1.txt`, `ORDER-1325-STRICT-I-1.txt`, `ORDER-1331-CURES-LOOK-4.txt`,
+    `ORDER-1332-FIFTH-JOIN-15.txt`. The rulings on security-class acceptances and on the share model are by message
+    alone and stand in no pushed file. THE FILING TOOLS now add a suffix (-B, -C) rather than overwrite a message
+    filed in the same minute: two such files had overwritten each other and were filed again, each with its suffix.
+  - 8. WHAT IS OWED: (1) THE TENTH MERGE, read by name once pushed (every tip of point 5 in its history, the
+    migrations byte for byte, the security run red only on the join's own two cases, the not-found page's side in the
+    Gallery hub, the daily limit's line as ruled); its sha to every builder working; its pictures to him, faults
+    first. (2) READ WHOLE BEFORE JOINING: SHARE MODEL 2's words commit, then its panel; STRICT I 1's rows 1 and 25 and
+    B2; CURES LOOK 4's (j), its 390 picture shown to him the moment it lands. (3) THE ELEVENTH MERGE for those; then
+    ONE CURES BUILDER for the reds carried by name under TO FIX AFTERWARDS. (4) STRICT E 2's read-only check on the
+    tenth. (5) THE OWNER'S LIST, in order: the lawyer's reading; migrations 195 if not applied, 218 to 224 by his
+    hands before the deploy, then the comment likes' switch turned on; the deploy of hosted functions; the 404 status
+    and the makers' picture storage are hosting, his; last, PR 75. (6) THE STOP at the meter's line: every builder
+    pushes what passes, says its tip and keeps its RESUME PLAN; the next chair, on another account, seats successors
+    from those plans.

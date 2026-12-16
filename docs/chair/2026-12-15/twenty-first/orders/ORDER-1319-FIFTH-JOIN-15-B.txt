@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 13:19 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 13:20 UTC on 2026-12-16. THE TENTH MERGE GROWS, SO
+THAT ONE SECURITY RUN SERVES ALL OF IT BEFORE THE WEEKLY STOP. The 13:19 ruling stands. After merge 5 (cures-look at
+8e0d7919), make these instead of the old merge 6, in this order, each at the sha named and nothing past it (copy them,
+do not retype; read each branch by name first):
+
+6. lane/not-found-2026-12-16 at caacfde32d65898ab68a24ced25f395293cbd3f8 (it holds ae2b83f2, the old merge 6, and the
+   ninth merged plainly).
+7. lane/cures-look-2026-12-16 at 72338e15568d16f323228a477a6f8d8744d4d00a ((h1)(f), (g), (h) upon merge 5).
+8. lane/cures-look-b-2026-12-16 at 1d194e340b1042ceb4ad247eccb8e89bc8969963 (the F2 re-aim upon merge 4).
+9. lane/share-model-2026-12-16 at 8793914f22ce944d0b6047b08bd3c1a2c09e10e3 (SECURITY CLASS, read whole by me: S1 with
+   migration 222, and its word table, a doc).
+10. lane/gallery-visitor-2026-12-15 at b887e82e7a97444f9d162edc1e1cb392c983458e (SECURITY CLASS, read whole by me:
+   (54) with migration 223, From the maker with 224, (55), (56); upon merge 2).
+11. lane/strict-i-2026-12-16 at 1b7e966dc95eba6c2abce6705a160fdd9209a98b (the Guide's B1; it holds the ninth merged
+   plainly).
+
+MEETINGS: as named at 13:03, with (6) amended: the migrations are 218 to 224 and nothing past 224, each file byte for
+byte as on its own branch. A meeting inside a security-class file (the share panel, the visitor page,
+galleryUnlisted.js, publicSafe.js, anything under supabase/ or tests/security/) is a STOP to me with both sides;
+anything else, take each side's change against the merge base, and if two sides changed the same line, stop and send
+me both, as before.
+
+Then lint, the build, THE ONE SECURITY RUN WITH ONE WORKER on the whole tree, and the sha to me. A security case red
+on the merged tree that is green on its own branch stops the push, as ruled. If the weekly stop reaches you first,
+push nothing half made and leave this order whole in your RESUME PLAN.
+
+Say in your next line that you hold this message.

@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 13:26 UTC on 2026-12-16. A CORRECTION TO MY 13:25
+MESSAGE: its point 2 is VOID. Your 68a5e70e1d and WORDS 66f06a7093 landed as I sent it. Both are now read whole and
+accepted: the heading 'This page could not be shown' without its full stop, no second line on either screen, the
+heading's 24 px room above the presses, and the pins re-aimed with a negative pin and a control. I have told the
+merger to take e69720d2c7ab for the tenth where it can. All five units are accepted. Hold for the tenth merge's sha.
+Say in your next line that you hold this message.

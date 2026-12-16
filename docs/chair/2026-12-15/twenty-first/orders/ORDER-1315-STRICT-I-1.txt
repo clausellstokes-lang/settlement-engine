@@ -1,0 +1,19 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 13:15 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 13:15 UTC on 2026-12-16. B1 AT 1b7e966dc9 IS READ
+WHOLE AND ACCEPTED: rows 4, 7, 10, 11, 13, 19, 20 and 21 as ruled at 10:19 (row 21 in the field's own words,
+"narration uses" left out), the guard's five new words and "Actions" in its two files with its plant. Rows 3 and 8
+wait for their files, as you say.
+
+RULED:
+- Row 16: YOUR OFFERED LINE, word for word: "Readers say / On a Gallery settlement, the phrases its readers picked
+  most. Signed in, press "Add yours" to pick." You were right to stop on what you could not prove from the code.
+- Row 25: KEEP, once row 1 lands.
+- Row 26: YOUR OFFERED LINE: "Create / Forge a settlement. Signed in, choose Basic or Advanced."
+- Row 27: KEEP.
+Build rows 16 and 26 now, one commit, on your tip; rows 1 and 25 go with B2 once the tenth merge is in your lane (I
+will send its sha). Then hold.
+
+Say in your next line that you hold this message.

@@ -1,0 +1,32 @@
+ORDER BY MESSAGE TO CURES LOOK B 3, AS SENT at 11:40 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 3, 11:39 UTC on 2026-12-16. (61) AT 7427f556 AND
+(62) AT eea5a93d READ AND ACCEPTED (your choice 25 goes to the owner). A NEW UNIT, (65), on the owner's word of about
+11:37 UTC, with your (60) picture: "The bottom paper seems default stretched to the bottom. Can you look at every
+surface on the site and make sure height is determined by text". ORDER OF WORK NOW: (60a), then (65), then (64), then
+(63), each its own push.
+
+(65) THE PAPER ENDS WITH ITS TEXT, ON EVERY WASH PAGE.
+(i) The cause: the paper (`main#main-content::before`) spans the main area, and the main area grows to fill the window
+   (App.jsx: the shell is a column with min-height 100vh, and main is `flex: 1`). So a short page's paper runs on down
+   to the footer.
+(ii) The ruled outcome: the paper's foot follows the sheet's content. It ends the sheet's own foot room below the last
+   line and dissolves through its mask as its top and sides do. The painting shows between the paper and the footer,
+   and on a short page the footer still stands at the window's foot. The mechanism is yours: either main stops growing
+   under the wash and the footer is pushed down, or the paper is drawn on the sheet. A made town's page and a Gallery
+   settlement's page (the dossier's own ground) are untouched.
+(iii) The phone: there the painting stands only at the page's head. Measure what a short page shows below its text,
+   then choose the cleaner of two: the paper's tone running on to the footer as today, or the paper ending with its
+   text over the page's ground. Say which in your choices, with the pictures.
+(iv) MEASURE EVERY WASH PAGE at 1440x900 and 390x844, before and after: for each, the last line's foot, the paper's
+   foot and the gap, in px. The pages: Create's first screen; the Library, empty and with saves; the Gallery with no
+   results; Pricing; About; the Guide; the Compendium's hub; each of the Account's sections; Messages; the Founders'
+   Hall; the First Hundred; the purchase result page; the Roadmap; the legal pages; the page-not-found. Any page whose
+   paper still overruns its text is a STOP to me.
+(v) Run by name the header, footer, phone bar and wash tests (`grep -rlE
+   "siteWash|washWrapper|page-wash|main-content|BOTTOM_NAV" tests`).
+Pictures at 1440, old beside new, of the five shortest pages, named `65-*`, plus two at 390.
+
+Say in your next line that you hold this message.

@@ -1,0 +1,28 @@
+ORDER BY MESSAGE TO NOT FOUND 1, AS SENT at 13:11 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO NOT FOUND 1, 13:11 UTC on 2026-12-16. (n4) AT 030a806da2ad IS
+READ AND ACCEPTED, WITH TWO WORD CHANGES THAT CORRECT MY OWN BRIEF.
+
+1. ACCEPTED: PageFailed.jsx in its two places, App.jsx's boundary (each press and RouteErrorTitle as before, About's
+   ground while it shows), main.jsx's root boundary drawn from nothing the failed app mounted, the index.css rule
+   reduced to the dev stack. The removal of tests/components/lookSiteRouteErrorBox.test.js is accepted as a test of a
+   look that this ruling replaces; its word pins are carried by pageFailed.test.jsx.
+
+2. TWO CHANGES TO PAGE_FAILED_COPY (mine to correct; the owner's to strike):
+   (a) NO SECOND LINE ON EITHER SCREEN. Drop `line` ("Reload the page to try again.") from both screens and from the
+      copy object. STRICT J 1 row 38 already cut the route's line that said what its two buttons say; my brief put a
+      line of the same kind back, and beside "Reload" and "Try again" it blurs which press does what. On the
+      whole-site screen the line was needed only while no button stood there; the gold "Reload" now says it. Each
+      screen: the heading, then the presses.
+   (b) THE HEADING WITHOUT ITS FULL STOP: 'This page could not be shown', as "Page not found" and the Gallery's "This
+      settlement isn{U+2019}t available" stand (write that apostrophe as the character, not as these letters).
+      ROUTE_ERROR_HEADING and the tab's title are already so; no other word changes.
+   The tests follow: each screen prints the heading and no second line (a negative pin on "Reload the page" for both),
+   with a control that the heading is present.
+
+3. Then carry on as ordered: the noindex for (n2), the apostrophe WORDS, then (n5). Push each with the RESUME PLAN
+   current.
+
+Say in your next line that you hold this message.

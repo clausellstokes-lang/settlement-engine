@@ -1,0 +1,23 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 13:25 UTC on 2026-12-16. THE FLOOR RE-AIM AND THE
+SURVEYOR HIDE ARE READ AND ACCEPTED; ONE NEW UNIT.
+
+1. ACCEPTED: 14254b9c06, the floor test re-aimed to the ruled floor with its control, and the data-label-words marks.
+   Also accepted: 5b0927ccb1, where `onHome: false` on the Surveyor entry is read by the strip's filter beside
+   isInvitationOnly, no word changes, the new Home test reds without the flag, and Pricing's control test is green. No
+   picture at 390 is right, since Home's lower part does not mount on a phone. "Compare plans" and the voice's credit
+   lines stay as they are.
+
+2. THE DIGIT WAS RULED in my message of 13:15 UTC: "1 town a day", the digit, as you built it. Nothing changes.
+
+3. A NEW UNIT, (i), from the list of things to fix afterwards: ABOUT'S THREE DIAGRAM WORDS AT 11 PX. On the ninth
+   merge, About's diagram draws three SVG texts at 11 px: "play sets the next conditions", "in" and "the record". They
+   are words to read, so raise them to 14 px if the diagram can hold that without overlap or clipping at 1440 and at
+   390. Where it cannot, use 12 px. Change no word. Add a test that reds on any SVG text in that diagram under the
+   size you chose, with a control. Take pictures of the diagram at 1440 and 390. Push with the RESUME PLAN current,
+   give me the sha, then hold for the tenth merge's sha.
+
+Say in your next line that you hold this message.

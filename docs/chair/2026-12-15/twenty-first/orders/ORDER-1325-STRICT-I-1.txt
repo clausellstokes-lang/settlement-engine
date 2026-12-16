@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 13:25 UTC on 2026-12-16. ROWS 16 AND 26 AT 787627328b
+ARE READ WHOLE AND ACCEPTED: "Forge a settlement. Signed in, choose Basic or Advanced." and the "Readers say" entry
+with "Add yours" in the guard. The table at b31f125d85 is read too. I have told the merger to take b31f125d85 for the
+tenth where it can. Hold for the tenth merge's sha, as you said: rows 1 and 25, then B2. Say in your next line that
+you hold this message.

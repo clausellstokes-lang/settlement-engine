@@ -1,0 +1,11 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 13:25 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 13:26 UTC on 2026-12-16. TWO TIPS MOVED AGAIN AS I
+SENT 13:25; BOTH ARE READ AND ACCEPTED. The same rule applies: where the merge is not yet made, take these instead;
+where it is made, leave it.
+- Merge 6, not-found: e69720d2c7abd8131e7fbadbf5e944fa8a6ea50a (adds the failure screens' word fix: the heading
+  without its full stop, and no second line).
+- Merge 7, cures-look: f8de1cc5d15f69961154125fc0b5c4dbf548aa64 (adds the Surveyor's hairline leaving with its plan).
+Nothing else changes. Say in your next line that you hold this message.

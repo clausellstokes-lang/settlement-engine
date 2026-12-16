@@ -1,0 +1,27 @@
+ORDER BY MESSAGE TO CURES LOOK 4, AS SENT at 13:31 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK 4, 13:31 UTC on 2026-12-16. (i) AT dfc506ab98 IS READ
+AND ACCEPTED FOR THE DESK, WITH ONE NEW UNIT FOR THE PHONE.
+
+1. ACCEPTED: TEXT_FLOOR 14 on every word of both schematics, no word changed, and the floor test with its control.
+
+2. WHAT THE PICTURES SHOW: the floor holds in the drawing's own units, not on the screen. Each svg is width
+   100{U+0025} of a viewBox about 720 wide, so at 390 the whole drawing shrinks to about 340 px and its words render
+   at roughly 6 to 7 px (your i-about-1-390-i.jpg). The old drawing did the same. At 1440 it is right.
+
+3. A NEW UNIT, (j): ABOUT'S TWO SCHEMATICS AT A PHONE'S OWN PROPORTIONS. Below the width where the desk drawing would
+   render its words under 14 px on the screen, draw each schematic with the same pieces stacked from top to bottom: IN
+   with its three boxes, then the arrow down, then the step, then the arrow down, then THE RECORD (and the other
+   schematic in the same way). Use a viewBox narrow enough that every word renders at 14 px or more on a 390 screen.
+   Same words, same inks, same strokes; the desk drawing stays as it is. Measure it on the screen: a test that reds
+   when any word of either schematic renders under 14 CSS px at 390 (the rendered size, the viewBox scale included),
+   with a control. Take pictures at 390 old beside new, and at 1440 to show nothing changed there. This is a look cure
+   on the fast track; I will show the owner your 390 picture the moment it lands. Push with the RESUME PLAN current,
+   give me the sha, then hold for the tenth merge's sha.
+
+Say in your next line that you hold this message.
+
+(FILING NOTE: pushed text writes no percent sign after digits; the one the message carried is written above as
+{U+0025}.)
