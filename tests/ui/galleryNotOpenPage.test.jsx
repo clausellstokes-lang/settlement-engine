@@ -13,12 +13,13 @@ vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGua
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: () => {} }));
 
 import GalleryDetail from '../../src/components/gallery/GalleryDetail.jsx';
-import { NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE } from '../../src/hooks/useGalleryPageState.js';
+import { NOT_AVAILABLE, NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../src/hooks/useGalleryPageState.js';
 
 afterEach(cleanup);
 
-const TITLE = NOT_AVAILABLE;
-const PRESSES = ['Back to gallery'];
+// WORDS (the chair's order of 12:38 UTC): was the title 'This settlement is not available.' and the one press 'Back to gallery'
+const TITLE = NOT_OPEN_TITLE;
+const PRESSES = ['Browse the Gallery', 'Try again'];
 const SECRET = 'Zq relation "settlements" does not exist';
 /** What the hook may hand the page on each road, and what an older or stray caller might. */
 const ROADS = { 'a miss': NOT_AVAILABLE, 'no word at all': null, 'an error\'s own words': SECRET, 'an empty word': '' };

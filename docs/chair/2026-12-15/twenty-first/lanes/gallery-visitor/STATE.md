@@ -636,6 +636,20 @@ taken from an error; while both share doors are closed, that state's own line st
 `src/hooks/useGalleryPageState.js`. NEW `tests/hooks/galleryNotOpen.test.jsx` (each road, the doors open and closed; an error
 carrying words of its own shows none of them): red on `ddc60e02`, green now.
 
+## (56) THE PAGE OF A SETTLEMENT THAT DOES NOT OPEN (the chair's order of 12:38 UTC on 2026-12-16; the owner saw its drawing at 12:29)
+
+BUILT, on (55)'s one outcome: on every road the same page: the paper sheet on the Gallery's own painting (no settlement's picture,
+no dark bar, no name), its height by its text; the title "This settlement isn't available"; one gold "Browse the Gallery" (to the
+Gallery) and one sepia "Try again" (the same address loaded again), both on every road; the document's title the same on every
+road. While both share doors are closed (today), the shared link's line stands as (55) ruled it, on the sheet set the same way, with
+the same two presses. THE WORDS in their own commit (its subject begins WORDS): the title (was "This settlement is not available.")
+and the two presses (was the one "Back to gallery"). NEW `tests/ui/galleryNotOpenPage.test.jsx` (every road: the title, both presses,
+the document's title, the Gallery's painting and no settlement's, no word of an error; the doors-closed line on the same sheet).
+ALSO, its own commit: (55)'s fix: a players' page that opened and whose link stops resolving keeps today's line for that state
+(`tests/hooks/partyLiveRefresh.test.jsx` was red on `d39c5d12`, green now).
+PICTURES (`pictures-56/`): a miss and a refused read at 1440 and 390, signed out; both show the doors-closed line today.
+CHOICES MADE, FOR STRIKING: 53. the sheet's paper is the page's own tone, a plain sheet; 54. "Try again" reloads the page.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE

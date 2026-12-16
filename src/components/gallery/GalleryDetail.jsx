@@ -8,7 +8,7 @@ import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
-import { NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
+import { NOT_OPEN_TITLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import { backgroundImageUrl } from '../../config/pageBackgrounds.js';
 
 /** (56) the Gallery's own painting, under the page of a settlement that does not open */
@@ -136,14 +136,15 @@ export default function GalleryDetail({
   // page on every road: the paper sheet on the Gallery's own painting (no settlement's picture, no dark bar, no name), its title and
   // the same two presses. Never a word of an error: the shared link's line while both share doors are closed, else the page's own.
   if (error || !dossier) {
-    const words = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE;
+    const words = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_OPEN_TITLE;
     return (
       <div className="gv-page sg gv-gone">
         <div className="gv-ground gv-gone__ground" aria-hidden="true" style={{ backgroundImage: GALLERY_PAINTING }} />
         <div className="sg-sheet gv-gone__sheet" role="alert">
           <h1 className="gv-gone__title">{words}</h1>
           <p className="gv-gone__acts">
-            <Button variant="primary" onClick={onBack}>{t('gallery.backToList')}</Button>
+            <Button variant="primary" onClick={onBack}>Browse the Gallery</Button>
+            <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
           </p>
         </div>
       </div>
