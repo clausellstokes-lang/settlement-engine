@@ -503,6 +503,27 @@ the desk's own spacing; 43. `GalleryMoreByCreator.jsx` keeps its file, mounted n
 `tail` and `after` stay in `SectionList` and `DossierRail`, handed by no page; 45. the bar's "N comments" brings the index of tabs
 6rem under the window's head (the comments' own room).
 
+## (55) THE MAKER'S COMMUNITY IN THE LIBRARY (the chair's ruling of 08:35 UTC on 2026-12-16; the owner's words of about 08:21 UTC)
+
+BUILT. On the maker's own page of a settlement in the Library, once it is LISTED (`is_public` and a listing address) and the reader
+is signed in as its maker, "Community" is the last main tab, two pages: "Description" (the share panel's own editor,
+`GalleryDescriptionEditor`, mounted unchanged; its Save a quiet word press calling the share panel's own save,
+`updateGalleryMetadata`, with the description alone: the same sanitizer, no other column, published at once) and "Comments"
+("Readers say", where the maker picks nothing, then the comments with a signed-in reader's actions; no new power). The bookmark
+list follows the page. NEW `src/components/gallery/MakerCommunity.jsx`; `settlementDetail/SettlementDossierHero.jsx` hands its
+pages to the rail (`rail.visit.community`, outside edit mode); `SettlementDetail.jsx` hands the hero the live saved row
+(`listing`); `gallery/galleryVisit.css` the Save's row. ShareToGallery.jsx and what it mounts: untouched.
+THE HELD LINE "Readers see the change as soon as you save." is NOT built: a cache stands in front of the page (the chair has the
+particulars by message).
+RED FIRST: NEW `tests/ui/makerCommunity.test.jsx` (4): the editor and its Save only on the maker's own listed settlement (never
+another's, never signed out, never unlisted, never on the visitor's page); a Save sends the description alone through the one
+function and the one sanitizer. Red on `e147daec` (the file absent), green now.
+PICTURES (`pictures-55/`, 8 JPEG): a listed and an unlisted saved settlement at 1440 and 390, the top, and Community's two pages.
+GATES: the tests that name the Library page's files, the visitor page and the tab walkers: 25 red of 570, each red on `e147daec`
+too (npcAuthoringScope, powerTabSwitch, loadingNarrationRatchet, rawColorLiteral, phoneChromeFloor, launchPillHostWrap).
+CHOICES MADE, FOR STRIKING: 46. "Readers say" stands on the maker's Comments page as on the visitor's (read only); 47. no Community
+in edit mode; 48. Save's own confirmation is its word turning to "Saved" for a moment.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE
@@ -513,7 +534,9 @@ strike (18 to 20 went with V4).
 
 1. `git fetch origin lane/gallery-visitor-2026-12-15` and stand at its tip; read this file, COMMON-TWENTIETH.md and
    COMMON-TWENTY-FIRST.md on the chair's record (`lane/chair-2026-11-08`), and the chair's file X-4 onward.
-2. (54), the maker's picture, is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
+2. NEXT: merge the seventh merge `828f1782` (conflicts named here); then From the maker's order and pages (220 in place), the
+   bars' one facts line, and no Notes tab on a shared page (Chronicle only with entries): the chair's messages of 09:25, 09:32, 09:35.
+   (54), the maker's picture, waits on my STOP (the storage read rule and the standing check). It is ordered (the chair's 08:11 order, (3)): build it next, in migration 220 while unmerged (else 221),
    with its red-first cases in `tests/security/galleryMakerIdentity.pglite.test.js`; the Account line of (52)(e) changes in its commit.
    Otherwise build only what a chair's message orders, one unit and one push each, on this lane's tip.
 3. On the owner's list, his alone: migrations 218, 219 and 220 applied by his hands before the deploy, once merged; only then
