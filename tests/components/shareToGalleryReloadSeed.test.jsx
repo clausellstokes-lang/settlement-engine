@@ -27,6 +27,7 @@
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
+import { applyButton, choose } from '../helpers/shareChoice.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
@@ -34,7 +35,7 @@ afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 const { storeRef, galleryRef } = vi.hoisted(() => ({
   storeRef: { current: {} },
-  galleryRef: { updateCalls: [], publishCalls: [], unpublishCalls: [] },
+  galleryRef: { updateCalls: [], publishCalls: [], unpublishCalls: [], stopCalls: [] },
 }));
 
 vi.mock('../../src/store/index.js', () => ({
@@ -43,6 +44,7 @@ vi.mock('../../src/store/index.js', () => ({
 vi.mock('../../src/lib/gallery.js', () => ({
   publishSettlement: vi.fn(async (id, metadata) => { galleryRef.publishCalls.push({ id, metadata }); return 'slug'; }),
   unpublishSettlement: vi.fn(async (id) => { galleryRef.unpublishCalls.push(id); }),
+  stopSharingSettlement: vi.fn(async (id) => { galleryRef.stopCalls.push(id); }),
   updateGalleryMetadata: vi.fn(async (id, metadata) => {
     galleryRef.updateCalls.push({ id, metadata });
     return metadata;
@@ -105,10 +107,9 @@ describe('ShareToGallery — reload round-trip preserves the gallery opt-ins', (
       />
     );
 
-    // Open Manage gallery (X-24 (c): the published dossier's one door; it replaced "Gallery
-    // details") and save the details WITHOUT touching the opt-ins.
-    fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+    // SHARE MODEL, S2 (b): a Public share draws its details at once ("Manage gallery" is gone); save the
+    // details WITHOUT touching the opt-ins.
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
 
     await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
     const { metadata } = galleryRef.updateCalls[0];
@@ -175,8 +176,9 @@ describe('ShareToGallery — reload preserves UNLISTED (party-link) state', () =
     );
 
     // The active party-link bar is shown …
-    expect(screen.getByRole('button', { name: /rotate link/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /stop sharing/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Private link' }).checked).toBe(true);
+    expect(screen.getByRole('radio', { name: 'Stop sharing' })).toBeTruthy(); // SHARE MODEL: stopping is a choice
     // … and the re-mint affordance (which would rotate the slug) is absent.
     expect(screen.queryByRole('button', { name: /^unlisted link$/i })).toBeNull();
   });
@@ -224,7 +226,7 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     npcs: [{ id: 'n1', name: 'Aldric', role: 'Reeve', personality: { flaw: 'vain' } }],
   };
   async function mount(props) {
-    galleryRef.updateCalls.length = 0; galleryRef.publishCalls.length = 0; galleryRef.unpublishCalls.length = 0;
+    galleryRef.updateCalls.length = 0; galleryRef.publishCalls.length = 0; galleryRef.unpublishCalls.length = 0; galleryRef.stopCalls.length = 0;
     const { default: ShareToGallery } = await import('../../src/components/ShareToGallery.jsx');
     storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement: vi.fn(), savedSettlements: [], campaigns: [] };
     render(
@@ -236,8 +238,9 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
   test('the first export writes the veil marker with no deltas (the one default set), snapshot by default, import off', async () => {
     await mount({ isPublic: false, publicSlug: null });
     expect(screen.queryByRole('button', { name: /share to gallery/i })).toBeNull();
+    choose('Public'); // SHARE MODEL, S2 (b): the first Public share is the choice "Public" and its "Share"
     expect(screen.getByRole('button', { name: 'Snapshot' }).getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: /^export to gallery$/i }));
+    fireEvent.click(applyButton('Share'));
     await waitFor(() => expect(galleryRef.publishCalls).toHaveLength(1));
     const { metadata } = galleryRef.publishCalls[0];
     expect(metadata.importable).toBe(false);
@@ -245,16 +248,18 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     // The frozen copy is the visitor's projection: the criminal house is still in it (the veil
     // hides it at view time, so un-hiding needs no refresh).
     expect(metadata.memberOverrides.$veil.snapshot.institutions.map(i => i.name)).toContain('Parish church');
-    // Exported: the button now reads Manage gallery.
-    expect(await screen.findByRole('button', { name: /^manage gallery$/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /^export to gallery$/i })).toBeNull();
+    // Shared: Public is the way it is shared, and the apply button now reads Save.
+    expect(await screen.findByRole('button', { name: /^save$/i })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(true);
+    expect(screen.queryByRole('button', { name: /^share$/i })).toBeNull();
   });
 
   test('a live export keeps no copy and is view only: import off even when it was ticked', async () => {
     await mount({ isPublic: false, publicSlug: null, galleryImportable: true });
+    choose('Public');
     fireEvent.click(screen.getByRole('button', { name: 'Live' }));
     expect(screen.getByRole('checkbox', { name: /allow others to import/i }).disabled).toBe(true);
-    fireEvent.click(screen.getByRole('button', { name: /^export to gallery$/i }));
+    fireEvent.click(applyButton('Share'));
     await waitFor(() => expect(galleryRef.publishCalls).toHaveLength(1));
     const { metadata } = galleryRef.publishCalls[0];
     expect(metadata.importable).toBe(false);
@@ -262,15 +267,15 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     expect(metadata.memberOverrides.$veil.snapshot).toBeUndefined();
   });
 
-  test('Manage gallery lists what is hidden; curate flips an eye in place and Done saves the delta', async () => {
+  test('a Public share lists what is hidden from readers; curate flips an eye in place and Done saves the delta', async () => {
     await mount({ isPublic: true, publicSlug: 'rivermouth', galleryMemberOverrides: { $veil: { v: 1, deltas: [], mode: 'live', at: '2026-10-31T10:00:00.000Z' } } });
-    fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-    const manage = screen.getByRole('region', { name: 'Manage gallery' });
+    // SHARE MODEL, S2 (b): "Hidden from readers" is drawn at once under the way it is shared ("Manage gallery" is gone).
+    const manage = document.body;
     expect(manage.textContent).toContain('The Plot Hooks tab (by default)');
     expect(manage.textContent).toContain("Thieves' guild chapter: hidden whole (by default)");
-    const before = Number(/Hidden from visitors \((\d+)\)/.exec(manage.textContent)[1]);
-    fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i }));
-    const curate = screen.getByRole('region', { name: 'Curate for visitors' });
+    const before = Number(/Hidden from readers \((\d+)\)/.exec(manage.textContent)[1]);
+    fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
+    const curate = screen.getByRole('region', { name: 'Choose what’s hidden' });
     expect(curate.textContent).toContain(`${before} items hidden`);
     const eye = screen.getByRole('button', { name: 'Show The Plot Hooks tab' });
     expect(eye.getAttribute('data-affordance-slot')).toBe('eye');
@@ -291,15 +296,22 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     });
   });
 
-  test('Remove from gallery unpublishes, clears the veil and the mode, and reverts to Export to gallery', async () => {
+  // SHARE MODEL, S2 (b), REPLACING X-24b's "Remove from gallery" (which unpublished, then cleared the veil, the
+  // import switch and the mode): "Stop sharing" ends the share by stop_sharing_settlement and clears no other
+  // choice (migration 222, G8 and G9), so a later share starts from the choices the DM made.
+  test('Stop sharing ends the share by stop_sharing_settlement and clears neither the veil, the import switch nor the mode', async () => {
     await mount({ isPublic: true, publicSlug: 'rivermouth', galleryImportable: true,
       galleryMemberOverrides: { n1: { revealDm: false }, $veil: { v: 1, deltas: [{ address: 'tab:plot_hooks', hidden: false }], mode: 'live' } } });
-    fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /^remove from gallery$/i }));
-    await waitFor(() => expect(galleryRef.unpublishCalls).toEqual(['sb-1']));
-    await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
-    expect(galleryRef.updateCalls[0].metadata).toEqual({ memberOverrides: {}, importable: false });
-    expect(await screen.findByRole('button', { name: /^export to gallery$/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Snapshot' }).getAttribute('aria-pressed')).toBe('true');
+    choose('Stop sharing');
+    fireEvent.click(applyButton('Stop sharing'));
+    await waitFor(() => expect(galleryRef.stopCalls).toEqual(['sb-1']));
+    expect(galleryRef.unpublishCalls).toEqual([]);
+    expect(galleryRef.updateCalls).toEqual([]);
+    expect(await screen.findByRole('radio', { name: 'Public' })).toBeTruthy();
+    expect(screen.queryByRole('radio', { name: 'Stop sharing' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(false);
+    choose('Public');
+    expect(screen.getByRole('button', { name: 'Live' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('checkbox', { name: /allow others to import/i }).disabled).toBe(true);
   });
 });

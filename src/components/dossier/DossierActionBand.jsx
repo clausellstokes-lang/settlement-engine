@@ -84,6 +84,7 @@ export default function DossierActionBand({
           unlistedSlug={liveSaveEntry?.unlisted_slug}
           settlement={settlement}
           galleryDescription={liveSaveEntry?.gallery_description}
+          gallerySummary={liveSaveEntry?.gallery_summary}
           galleryTitle={liveSaveEntry?.gallery_title}
           galleryImageUrl={liveSaveEntry?.gallery_image_url}
           galleryImageAlt={liveSaveEntry?.gallery_image_alt}

@@ -316,6 +316,7 @@ export default function GalleryDetail({
                 campaignState={ownedSave.campaignState}
                 settlement={ownedSave.settlement}
                 galleryDescription={ownedSave.gallery_description}
+                gallerySummary={ownedSave.gallery_summary}
                 galleryTitle={ownedSave.gallery_title}
                 galleryImageUrl={ownedSave.gallery_image_url}
                 galleryImageAlt={ownedSave.gallery_image_alt}

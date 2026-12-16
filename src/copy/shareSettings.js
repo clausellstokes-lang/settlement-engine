@@ -1,0 +1,71 @@
+/**
+ * shareSettings.js: THE WORDS OF THE SHARE SETTINGS (SHARE MODEL, the chair's word table ruled at 13:18 UTC on
+ * 2026-12-16; the choices, notes and fields of the seating's ruling (i), built exactly). One way at a time: Public
+ * (listed in the Gallery) or a Private link (for the players), or not shared. Every displayed apostrophe is U+2019.
+ * Pinned word for word in tests/components/shareSettingsWords.test.js.
+ */
+export const SHARE_SETTINGS = Object.freeze({
+  /** A settlement not yet saved. */
+  saveFirst: 'Save first to share.',
+  /** The three choices and the line under each. "Stop sharing" is drawn only while shared. */
+  choicePublic: 'Public',
+  choicePublicNote: 'Listed in the Gallery. Anyone can find it.',
+  choiceLink: 'Private link',
+  choiceLinkNote: 'For your players. Not listed; anyone with the link can open it.',
+  choiceStop: 'Stop sharing',
+  choiceStopNote: 'Only you can open it until you share it again.',
+  /** The notes on a switch: a private link exists and Public is chosen; Public and Private link is chosen. */
+  toPublicNote: 'Your private link will open the public page.',
+  toLinkNote: 'It leaves the Gallery. Its Gallery address stops working.',
+  /** The apply button, by what it will do. */
+  applyShare: 'Share',
+  applySave: 'Save',
+  applyToPublic: 'Switch to Public',
+  applyToLink: 'Switch to private link',
+  applyStop: 'Stop sharing',
+  saved: 'Saved',
+  /** The fields, each name with its line under it. */
+  galleryTitle: 'Gallery title',
+  galleryTitleNote: 'Blank uses the settlement name.',
+  summary: 'Summary',
+  summaryNote: 'Shown whole on its Gallery card.',
+  description: 'Description',
+  descriptionNote: 'Shown in its Community tab.',
+  imageDescription: 'Image description',
+  imageDescriptionNote: 'Read aloud by screen readers.',
+  /** The private link's own controls. */
+  copyLink: 'Copy link',
+  copied: 'Copied',
+  newLink: 'New link',
+  /** The Actions line on a saved settlement shared either way. */
+  editShare: 'Edit share',
+  editShareHint: 'Change how it’s shared, or stop sharing.',
+  /** Errors, each with its remedy (never the server's own message, but the two limits and a take-down). */
+  shareFailed: 'Could not share it. Try again.',
+  saveFailed: 'Could not save. Try again.',
+  linkFailed: 'Could not make the private link. Try again.',
+  stopFailed: 'Could not stop sharing. Try again.',
+  newLinkFailed: 'Could not make a new link. Try again.',
+  summaryTooLong: 'The summary is over 160 characters.',
+  descriptionTooLong: 'The description is over 4,000 characters.',
+});
+
+/** The Summary's limit, in characters (plain text, every character counted; migration 222). */
+export const SUMMARY_LIMIT = 160;
+/** The Description's limit, in visible characters (markup not counted; migration 222). */
+export const DESCRIPTION_LIMIT = 4000;
+
+/**
+ * The words a failed share write shows. The server's two limits read as the page's own lines; a settlement taken
+ * down keeps the server's words (held); anything else shows the page's own error for that write.
+ * @param {unknown} error  what the write threw
+ * @param {string} fallback  the page's own error for that write (one of the four above)
+ * @returns {string}
+ */
+export function shareErrorWords(error, fallback) {
+  const message = String((error && /** @type {{message?: string}} */ (error).message) || '');
+  if (/summary is longer than 160/i.test(message)) return SHARE_SETTINGS.summaryTooLong;
+  if (/description is longer than 4,000/i.test(message)) return SHARE_SETTINGS.descriptionTooLong;
+  if (/taken down and cannot be shared/i.test(message)) return message;
+  return fallback;
+}

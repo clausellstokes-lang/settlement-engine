@@ -22,11 +22,19 @@ vi.mock('../../src/lib/gallery.js', () => ({
 }));
 
 import ShareToGallery from '../../src/components/ShareToGallery.jsx';
+import { choose } from '../helpers/shareChoice.js';
 
 const SETTLEMENT = { name: 'Rivermouth', tier: 'town', npcs: [] };
 
 function renderDialog(phase) {
   storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement: vi.fn(), savedSettlements: [], campaigns: [] };
+  // SHARE MODEL, S2 (b): the line of what a public page shows stands under the choice "Public".
+  const out = renderWithin(phase);
+  choose('Public');
+  return out;
+}
+
+function renderWithin(phase) {
   return render(
     <ShareToGallery
       saveId="save-1"
@@ -41,11 +49,13 @@ function renderDialog(phase) {
 }
 
 describe('the place where a DM shares a dossier to the Gallery says the page is public', () => {
-  test('canon: the dialog says public dossiers appear in the gallery and the gallery page is publicly visible', () => {
+  test('canon: the dialog says the email stays private and the gallery page is publicly visible', () => {
     const { container } = renderDialog('canon');
     const text = container.textContent;
-    expect(text).toContain('Public dossiers appear in the gallery.');
-    expect(text).toContain('publicly visible on the gallery page');
+    // SHARE MODEL, the words (row 10, ruled at 13:18 UTC on 2026-12-16): the first sentence gone, the second shortened.
+    expect(text).toContain('Your email stays private.');
+    expect(text).not.toContain('Public dossiers appear in the gallery.');
+    expect(text).toContain('publicly visible on the Gallery page');
   });
 
   test('not yet canon: the dialog says the dossier is shared publicly', () => {

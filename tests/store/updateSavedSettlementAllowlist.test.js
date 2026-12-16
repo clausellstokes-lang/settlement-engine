@@ -47,7 +47,7 @@ function makeStore() {
 const CENSUS_KEYS = [
   'settlement', 'campaignState', 'timestamp', 'aiData',
   'is_public', 'public_slug', 'visibility', 'unlisted_slug',
-  'gallery_description', 'gallery_title', 'gallery_image_url', 'gallery_image_alt',
+  'gallery_description', 'gallery_summary', 'gallery_title', 'gallery_image_url', 'gallery_image_alt',
   'gallery_tags', 'gallery_share_dm', 'gallery_share_narrated', 'gallery_importable',
   'gallery_member_overrides',
 ];

@@ -437,7 +437,7 @@ export async function setFeatured(settlementId, featured, sortOrder = null) {
 // existing consumer keeps importing from gallery.js.
 export {
   fetchFeaturedMaps, setFeaturedMap,
-  shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted,
+  shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted, stopSharingSettlement,
   fetchMyUnlistedDossiers, fetchUnlistedDossier,
   shareMapUnlisted, rotateMapUnlistedSlug, fetchMyUnlistedMaps, fetchUnlistedMap,
   adaptUnlistedCampaign, fetchUnlistedCampaign,
@@ -1048,8 +1048,16 @@ function galleryMetadataPatch(metadata = {}) {
   // it XSS-safe regardless of which consumer renders it. Cap the raw input
   // before sanitizing, then bound the sanitized result to the column budget.
   if (metadata.description !== undefined) {
-    const description = sanitizeGalleryHtml(String(metadata.description || '').slice(0, 8000)).trim().slice(0, 4000);
+    // SHARE MODEL (222): the Description holds 4,000 VISIBLE characters (markup not counted), counted by the editor
+    // and refused past it by the server; the raw bound (64,000) leaves room for its markup, so a description the
+    // editor allows is never cut.
+    const description = sanitizeGalleryHtml(String(metadata.description || '').slice(0, 64000)).trim();
     patch.gallery_description = description || null;
+  }
+  // SHARE MODEL (222): the Summary, plain text, at most 160 characters (the server refuses a longer one).
+  if (metadata.summary !== undefined) {
+    const summary = Array.from(String(metadata.summary || '').trim()).slice(0, 160).join('');
+    patch.gallery_summary = summary || null;
   }
   if (metadata.imageUrl !== undefined) {
     const imageUrl = String(metadata.imageUrl || '').trim().slice(0, 1000);

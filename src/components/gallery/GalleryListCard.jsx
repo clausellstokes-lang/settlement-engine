@@ -176,12 +176,12 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         {item.description && (
           <div className="sf-rich gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
         )}
-        {/* the marks: "Curated" and "Unlisted"; the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)) */}
+        {/* the marks: "Curated" and "Private link"; the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)) */}
         {(item.curated || item.unlisted) && (
           <p className="gx-line">
             {[
               item.curated ? <span key="c">Curated</span> : null,
-              item.unlisted ? <span key="u">Unlisted</span> : null,
+              item.unlisted ? <span key="u">Private link</span> : null,
             ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? SEP : ''}{mark}</span>)}
           </p>
         )}

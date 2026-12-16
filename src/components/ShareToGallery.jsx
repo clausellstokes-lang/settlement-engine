@@ -1,37 +1,39 @@
 /**
- * ShareToGallery.jsx — Export a saved settlement to the gallery, then manage it.
+ * ShareToGallery.jsx: the share settings of a saved settlement (SHARE MODEL, S2 (b); migration 222).
  *
- * Mounts in the dossier toolbar for owned, persisted settlements. When
- * the dossier hasn't been saved yet, the button shows a soft-disabled
- * "save first" hint. Unexported, it offers "Export to gallery" with the
- * snapshot-or-live toggle (X-24). Exported, the button reads "Manage gallery"
- * (X-24 (c)): curate for visitors (the veil's eyes, X-21), snapshot or live,
- * refresh the snapshot, import on/off with the veil warning, the gallery
- * details, and "Remove from gallery" (X-24b), which reverts the button and
- * clears the veil and the mode so a later export starts from the defaults.
+ * ONE WAY AT A TIME. A saved settlement is shared Public (listed in the Gallery), by a Private link (for the
+ * players), or not at all. The panel shows three choices ("Stop sharing" only while shared); only the chosen
+ * option's controls are drawn, and one apply button does what the choice asks: Public by `publish_settlement`
+ * (a private link it had is parked behind the public page), Private link by `share_settlement_unlisted` (which
+ * ends Public itself and brings a parked link back), Stop sharing by `stop_sharing_settlement`. No switch clears
+ * another choice (G8, G9): the old remove path, which cleared the hides, the import switch and the mode, is gone.
  *
- * THE FIRST EXPORT writes the share's veil marker with an EMPTY delta list
+ * Under Public only: the Gallery title, the Summary, the Description, the cover image and its description, the
+ * tags, "Reveal DM-private content", "Allow others to import", per-member visibility, Snapshot or Live, and the
+ * line of what a public page shows. Under Private link only: Copy link, New link, Update open pages live. Under
+ * both, once shared: the narrated switch and "Hidden from readers".
+ *
+ * THE FIRST PUBLIC SHARE writes the share's veil marker with an EMPTY delta list
  * (galleryVeil.js :: writeShareVeil): the one default set (defaultVeilFor)
  * applies from that moment, every default an eye the DM may flip.
  *
- * Visibility:
- *   - Hidden for anonymous users (they have no saved row to publish).
- *   - Hidden in readOnly mode (PublicDossierView, etc.).
- *
- * The slug + is_public state is round-tripped to the server via the
- * helpers in src/lib/gallery.js — this component owns no truth.
+ * Visibility: hidden for anonymous users and in readOnly mode. The share's state is round-tripped to the server
+ * via src/lib/gallery.js; this component owns no truth.
  */
 
 import { useMemo, useState } from 'react';
-import { Globe, Lock, Copy, Check, AlertCircle, Image as ImageIcon, Save, Link2 } from 'lucide-react';
+import { Globe, Lock, Copy, Check, AlertCircle } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import {
   publishSettlement, updateGalleryMetadata,
-  shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted,
+  shareSettlementUnlisted, rotateSettlementUnlistedSlug, stopSharingSettlement,
 } from '../lib/gallery.js';
 import UnlistedShareBar from './gallery/UnlistedShareBar.jsx';
 import usePartyLiveSwitch from '../hooks/usePartyLiveSwitch.js';
 import { t } from '../copy/index.js';
+import { SHARE_SETTINGS as W, SUMMARY_LIMIT, shareErrorWords } from '../copy/shareSettings.js';
+import { CULTURE_LABELS } from './gallery/galleryUtils.js';
+import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { validateDossier } from '../domain/validation/consistency.js';
 import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
@@ -40,7 +42,7 @@ import { computeAliveness } from '../lib/galleryAliveness.js';
 import GalleryDescriptionEditor from './GalleryDescriptionEditor.jsx';
 import CoverImageField from './gallery/CoverImageField.jsx';
 import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
-import ManageGallery, { GalleryModeToggle } from './gallery/ManageGallery.jsx';
+import HiddenFromReaders, { GalleryModeRow } from './gallery/ManageGallery.jsx';
 import Button from './primitives/Button.jsx';
 import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/display/galleryVeil.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
@@ -77,13 +79,14 @@ export function suggestedTagsFor(settlement = {}) {
     settlement.tier,
     resolveTerrain(settlement.config),
     settlement.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
-    settlement.config?.culture,
+    // The words the dossier prints, never the code names (the word table's row 32).
+    settlement.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
     settlement.powerStructure?.government || settlement.powerStructure?.governingName,
-    settlement.config?.nearbyResources?.[0],
+    settlement.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
   ].filter(Boolean).slice(0, 6);
 }
 
-function Field({ label, htmlFor, children }) {
+function Field({ label, hint = null, htmlFor, children }) {
   const mobile = useIsMobile();
   return (
     // eslint-disable-next-line jsx-a11y/label-has-for -- generic wrapper; association is via the htmlFor prop wired at each call site, which the static rule can't verify.
@@ -91,6 +94,9 @@ function Field({ label, htmlFor, children }) {
       <span style={{ color: 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
         {label}
       </span>
+      {hint && (
+        <span style={{ color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>{hint}</span>
+      )}
       {children}
     </label>
   );
@@ -108,6 +114,7 @@ export default function ShareToGallery({
   campaignState = null,
   settlement = null,
   galleryDescription = '',
+  gallerySummary = '',
   galleryTitle = '',
   galleryImageUrl = '',
   galleryImageAlt = '',
@@ -149,8 +156,10 @@ export default function ShareToGallery({
   const [unlistedCopied, setUnlistedCopied] = useState(false);
   // LIVE (migration 215): "Update open pages live" for the party link, off by default.
   const partyLive = usePartyLiveSwitch(saveId, isUnlisted && !!unlistedSlug);
-  const [detailsOpen, setDetailsOpen] = useState(!isPublicProp);
+  // SHARE MODEL: the choice the panel shows; at first the way it is shared, none when it is not.
+  const [choice, setChoice] = useState(() => ((isPublicProp && slugProp) ? 'public' : ((unlistedSlugProp || visibilityProp === 'unlisted') ? 'link' : null)));
   const [description, setDescription] = useState(galleryDescription || '');
+  const [summary, setSummary] = useState(gallerySummary || '');
   // Gallery display title (migration 147) — empty falls back to the settlement
   // name at the server chokepoint (the 148 tile-rows coalesce).
   const [title, setTitle] = useState(galleryTitle || '');
@@ -176,13 +185,17 @@ export default function ShareToGallery({
       ? galleryMemberOverrides
       : {}
   ));
-  // X-24 / X-21: snapshot or live, the Manage panel, curate, remove (the hook owns the writes).
+  // SHARE MODEL: the way it is shared now, read from the saved state.
+  const way = (isPublic && slug) ? 'public' : ((isUnlisted && unlistedSlug) ? 'link' : 'none');
+  // X-24 / X-21: snapshot or live, curate (the hook owns those writes). "Hidden from readers" is drawn under the
+  // way it is shared, once shared.
+  const watching = way !== 'none' && choice === way;
   const {
-    mode, manageOpen, setManageOpen, curating, setCurating, veil, share, visitorCopy, veilModel,
-    modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone, handleRemove,
+    mode, curating, setCurating, veil, share, visitorCopy, veilModel,
+    modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   } = useGalleryShareControls({
     saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
-    isPublic, setIsPublic, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
+    isPublic, watching, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
   });
   const canonReady = isCampaignCanonized(campaignState);
   // §S4 — derive the public-safe realm-arc digest from the owning campaign's LIVE
@@ -226,6 +239,7 @@ export default function ShareToGallery({
   }, [owningCampaign, saveId, settlement]);
   const metadata = useMemo(() => ({
     description,
+    summary,
     title,
     imageUrl,
     imageAlt,
@@ -238,7 +252,7 @@ export default function ShareToGallery({
     memberOverrides: clampHeldSnapshot(memberOverrides, shareDm),
     realmArcSummary,
     ...facets,
-  }), [description, title, imageAlt, imageUrl, tagsInput, shareNarrated, shareDm, importable, memberOverrides, realmArcSummary, facets]);
+  }), [description, summary, title, imageAlt, imageUrl, tagsInput, shareNarrated, shareDm, importable, memberOverrides, realmArcSummary, facets]);
 
   const hasNarrative = !!(liveAiData?.aiSettlement) || liveAiData?.narrativeMode === 'narrated';
   const hasDailyLife = !!(liveAiData?.aiDailyLife);
@@ -257,8 +271,11 @@ export default function ShareToGallery({
         : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-secondary)' }} />}
       <span>
         {shareNarrated && hasNarrative
-          ? <>The gallery will show your <strong>AI-narrated dossier</strong>. Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>
-          : <>The gallery shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included in the public dossier.</>}
+          // The chair, 14:05 UTC: under Public with "Reveal DM-private content" on, the last clause is not true, so it goes.
+          ? (choice === 'public' && shareDm
+            ? <>The page will show your <strong>AI-narrated dossier</strong>. Readers see the narrated prose.</>
+            : <>The page will show your <strong>AI-narrated dossier</strong>. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>)
+          : <>The page shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included.</>}
       </span>
     </div>
   ) : null;
@@ -272,7 +289,7 @@ export default function ShareToGallery({
         background: 'transparent', color: 'var(--oc-ink-secondary)',
         fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, fontStyle: 'italic',
       }}>
-        <Lock size={12} /> Save first to share publicly
+        <Lock size={12} /> {W.saveFirst}
       </div>
     );
   }
@@ -305,7 +322,10 @@ export default function ShareToGallery({
       setImportable(exportImportable);
       setSlug(newSlug);
       setIsPublic(true);
-      setDetailsOpen(false);
+      // ONE WAY AT A TIME: a private link it had is parked behind the public page (222).
+      setIsUnlisted(false);
+      setUnlistedSlug(null);
+      setChoice('public');
       // Best-effort: update the cached saved-settlement row so other
       // surfaces (Settlements panel, AccountPage) see the new state
       // without a refetch. updateSavedSettlement may not be defined
@@ -314,7 +334,10 @@ export default function ShareToGallery({
         updateSavedSettlement?.(saveId, {
           is_public: true,
           public_slug: newSlug,
+          visibility: 'public',
+          unlisted_slug: null,
           gallery_description: description,
+          gallery_summary: summary,
           gallery_title: title,
           gallery_image_url: imageUrl,
           gallery_image_alt: imageAlt,
@@ -326,7 +349,7 @@ export default function ShareToGallery({
         });
       } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Publish failed');
+      setError(shareErrorWords(e, W.shareFailed));
     } finally {
       setBusy(false);
     }
@@ -354,6 +377,7 @@ export default function ShareToGallery({
       // tests/components/shareToGalleryHeldCopy.test.jsx (R14).
       updateSavedSettlement?.(saveId, {
         gallery_description: description,
+        gallery_summary: summary,
         gallery_title: title,
         gallery_image_url: imageUrl,
         gallery_image_alt: imageAlt,
@@ -372,7 +396,7 @@ export default function ShareToGallery({
       // see GalleryDetail.) The dossier/settlement editor usages omit onSaved.
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
@@ -390,15 +414,37 @@ export default function ShareToGallery({
   }
 
   // ── V-20 UNLISTED SHARING (party link) ────────────────────────────────────
-  async function handleShareUnlisted() {
+  // PRIVATE LINK: share_settlement_unlisted ends Public itself and brings a parked link back (222). The narrated
+  // switch, drawn under both choices, is saved with it.
+  async function handleShareLink() {
     setBusy(true); setError(null);
     try {
+      if (hasNarrative) await updateGalleryMetadata(saveId, { shareNarrated });
       const newSlug = await shareSettlementUnlisted(saveId);
       setUnlistedSlug(newSlug);
-      setIsUnlisted(true); // row (g): the listing is untouched — a town may be listed and linked at once
-      try { updateSavedSettlement?.(saveId, { visibility: 'unlisted', unlisted_slug: newSlug }); } catch { /* non-fatal */ }
+      setIsUnlisted(true);
+      setIsPublic(false);
+      setChoice('link');
+      try {
+        updateSavedSettlement?.(saveId, { is_public: false, visibility: 'unlisted', unlisted_slug: newSlug, gallery_share_narrated: shareNarrated });
+      } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Could not create the unlisted link');
+      setError(shareErrorWords(e, W.linkFailed));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Shared by a private link: "Save" keeps the one choice drawn under it that is saved with the share.
+  async function handleSaveLink() {
+    setBusy(true); setError(null); setSavedDetails(false);
+    try {
+      await updateGalleryMetadata(saveId, { shareNarrated });
+      try { updateSavedSettlement?.(saveId, { gallery_share_narrated: shareNarrated }); } catch { /* non-fatal */ }
+      setSavedDetails(true);
+      setTimeout(() => setSavedDetails(false), 1600);
+    } catch (e) {
+      setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
@@ -411,21 +457,24 @@ export default function ShareToGallery({
       setUnlistedSlug(newSlug);
       try { updateSavedSettlement?.(saveId, { unlisted_slug: newSlug }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Could not rotate the link');
+      setError(shareErrorWords(e, W.newLinkFailed));
     } finally {
       setBusy(false);
     }
   }
 
-  async function handleStopUnlisted() {
+  // STOP SHARING: neither address opens it; nothing is deleted and no other choice is cleared (222, G3, G5, G8).
+  async function handleStop() {
     setBusy(true); setError(null);
     try {
-      await revokeSettlementUnlisted(saveId);
+      await stopSharingSettlement(saveId);
+      setIsPublic(false);
       setIsUnlisted(false);
       setUnlistedSlug(null);
-      try { updateSavedSettlement?.(saveId, { visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      setChoice(null);
+      try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Could not stop the unlisted share');
+      setError(shareErrorWords(e, W.stopFailed));
     } finally {
       setBusy(false);
     }
@@ -441,31 +490,120 @@ export default function ShareToGallery({
       .catch(() => { /* clipboard refused */ });
   }
 
-  const detailsBody = (
-    <div style={{
-      width: '100%',
-      display: 'grid',
-      gap: SP.sm,
-      marginTop: SP.xs,
-    }}>
-      {hasNarrative && (
-        <label htmlFor="share-to-gallery-narrated" style={{
-          display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
-          padding: `${SP.sm}px 0`,
-        }}>
+  // THE APPLY BUTTON, by what the choice asks.
+  const applyWords = choice === 'stop' ? W.applyStop
+    : way === 'none' ? W.applyShare
+      : choice === way ? W.applySave
+        : (choice === 'public' ? W.applyToPublic : W.applyToLink);
+  function handleApply() {
+    if (choice === 'stop') return handleStop();
+    if (choice === 'public') return way === 'public' ? handleSaveDetails() : handlePublish();
+    if (choice === 'link') return way === 'link' ? handleSaveLink() : handleShareLink();
+    return undefined;
+  }
+  const applyDisabled = choice === 'public' && way !== 'public' && !canonReady;
+
+  const CHOICES = [
+    { id: 'public', words: W.choicePublic, note: W.choicePublicNote },
+    { id: 'link', words: W.choiceLink, note: W.choiceLinkNote },
+    ...(way !== 'none' ? [{ id: 'stop', words: W.choiceStop, note: W.choiceStopNote }] : []),
+  ];
+  const noteStyle = { color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) };
+  const choices = (
+    <div role="radiogroup" aria-label="Share" style={{ display: 'grid', gap: SP.sm, width: '100%' }}>
+      {CHOICES.map(c => (
+        <label key={c.id} htmlFor={`share-choice-${c.id}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer' }}>
           <input
-            id="share-to-gallery-narrated"
-            type="checkbox"
-            aria-label="Publish the AI-narrated version"
-            checked={shareNarrated}
-            onChange={event => setShareNarrated(event.target.checked)}
-            style={{ marginTop: 2, flexShrink: 0 }}
+            id={`share-choice-${c.id}`}
+            aria-label={c.words}
+            type="radio"
+            name={`share-choice-${saveId}`}
+            checked={choice === c.id}
+            onChange={() => { setChoice(c.id); setError(null); }}
+            style={{ marginTop: 3, flexShrink: 0 }}
           />
-          <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Publish the AI-narrated version</strong> instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
+          <span style={{ display: 'grid', gap: 2 }}>
+            <strong style={{ color: 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: chromeFontSize(FS.sm, mobile) }}>{c.words}</strong>
+            <span style={noteStyle}>{c.note}</span>
           </span>
         </label>
+      ))}
+    </div>
+  );
+  // The notes on a switch (the seating's ruling (i)).
+  const switchNote = (way === 'link' && choice === 'public') ? W.toPublicNote
+    : (way === 'public' && choice === 'link') ? W.toLinkNote : null;
+
+  const publicControls = choice === 'public' && (
+    <div style={{ width: '100%', display: 'grid', gap: SP.sm }}>
+      {way === 'public' && (
+        <Button
+          variant="gold"
+          size="sm"
+          onClick={handleCopy}
+          icon={copied ? <Check size={12} /> : <Copy size={12} />}
+          style={{ justifySelf: 'start' }}
+        >
+          {copied ? W.copied : W.copyLink}
+        </Button>
       )}
+      <Field label={W.galleryTitle} hint={W.galleryTitleNote} htmlFor="share-to-gallery-title">
+        <input
+          id="share-to-gallery-title"
+          aria-label={W.galleryTitle}
+          value={title}
+          maxLength={120}
+          onChange={event => setTitle(event.target.value)}
+          placeholder={settlement?.name || 'Settlement name'}
+          style={textFieldStyle}
+        />
+      </Field>
+      <Field label={W.summary} hint={W.summaryNote} htmlFor="share-to-gallery-summary">
+        <textarea
+          id="share-to-gallery-summary"
+          aria-label={W.summary}
+          value={summary}
+          maxLength={SUMMARY_LIMIT}
+          rows={3}
+          onChange={event => setSummary(Array.from(event.target.value).slice(0, SUMMARY_LIMIT).join(''))}
+          style={{ ...textFieldStyle, resize: 'vertical' }}
+        />
+        <span style={{ justifySelf: 'end', color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
+          {Array.from(summary).length} / {SUMMARY_LIMIT}
+        </span>
+      </Field>
+      <Field label={W.description} hint={W.descriptionNote}>
+        <GalleryDescriptionEditor value={description} onChange={setDescription} />
+      </Field>
+      <Field label="Cover image">
+        <CoverImageField
+          value={imageUrl}
+          onChange={setImageUrl}
+          ownerId={auth?.user?.id}
+          settlementId={saveId}
+          alt={imageAlt || settlement?.name || ''}
+        />
+      </Field>
+      <Field label={W.imageDescription} hint={W.imageDescriptionNote} htmlFor="share-to-gallery-image-alt">
+        <input
+          id="share-to-gallery-image-alt"
+          aria-label={W.imageDescription}
+          value={imageAlt}
+          onChange={event => setImageAlt(event.target.value)}
+          placeholder={settlement?.name ? `Image for ${settlement.name}` : 'Image description'}
+          style={textFieldStyle}
+        />
+      </Field>
+      <Field label="Gallery tags" htmlFor="share-to-gallery-tags">
+        <input
+          id="share-to-gallery-tags"
+          aria-label="Gallery tags"
+          value={tagsInput}
+          onChange={event => setTagsInput(event.target.value)}
+          placeholder="frontier, high magic, unstable"
+          style={textFieldStyle}
+        />
+      </Field>
       {/* Owner opt-in: expose the full DM-private layer publicly. Off by default. */}
       <label htmlFor="share-to-gallery-dm" style={{
         display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
@@ -517,191 +655,74 @@ export default function ShareToGallery({
         memberOverrides={memberOverrides}
         setMemberOverrides={setMemberOverrides}
       />
-      <Field label="Gallery title (blank uses the settlement name)" htmlFor="share-to-gallery-title">
-        <input
-          id="share-to-gallery-title"
-          aria-label="Gallery title (blank uses the settlement name)"
-          value={title}
-          maxLength={120}
-          onChange={event => setTitle(event.target.value)}
-          placeholder={settlement?.name || 'Settlement name'}
-          style={textFieldStyle}
-        />
-      </Field>
-      <Field label="Public description">
-        <GalleryDescriptionEditor value={description} onChange={setDescription} />
-      </Field>
-      <Field label="Cover image">
-        <CoverImageField
-          value={imageUrl}
-          onChange={setImageUrl}
-          ownerId={auth?.user?.id}
-          settlementId={saveId}
-          alt={imageAlt || settlement?.name || ''}
-        />
-      </Field>
-      <Field label="Image alt (description for screen readers)" htmlFor="share-to-gallery-image-alt">
-        <input
-          id="share-to-gallery-image-alt"
-          aria-label="Image alt (description for screen readers)"
-          value={imageAlt}
-          onChange={event => setImageAlt(event.target.value)}
-          placeholder={settlement?.name ? `Image for ${settlement.name}` : 'Image description'}
-          style={textFieldStyle}
-        />
-      </Field>
-      <Field label="Gallery tags" htmlFor="share-to-gallery-tags">
-        <input
-          id="share-to-gallery-tags"
-          aria-label="Gallery tags"
-          value={tagsInput}
-          onChange={event => setTagsInput(event.target.value)}
-          placeholder="frontier, high magic, unstable"
-          style={textFieldStyle}
-        />
-      </Field>
-      {isPublic && (
-        <Button
-          variant="gold"
-          size="sm"
-          icon={<Save size={12} />}
-          onClick={handleSaveDetails}
-          busy={busy}
-          style={{ justifySelf: 'start' }}
-        >
-          {savedDetails ? 'Saved' : 'Save gallery details'}
-        </Button>
+      <GalleryModeRow mode={mode} onMode={handleMode} share={share} onRefresh={handleRefreshSnapshot} busy={busy} exported={way === 'public'} />
+      <span style={noteStyle}>
+        {canonReady
+          ? 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.'
+          : `${t('canon.markCanon')} before sharing the dossier publicly.`}
+      </span>
+    </div>
+  );
+
+  const linkControls = choice === 'link' && way === 'link' && (
+    <UnlistedShareBar copied={unlistedCopied} busy={busy} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted}
+      live={partyLive.live} liveBusy={partyLive.busy} liveError={partyLive.error} onLive={partyLive.toggle} />
+  );
+
+  // Under both choices: the narrated switch (with what the page will show), and, once shared that way, what is hidden.
+  const bothControls = (choice === 'public' || choice === 'link') && (
+    <div style={{ width: '100%', display: 'grid', gap: SP.sm }}>
+      {hasNarrative && (
+        <label htmlFor="share-to-gallery-narrated" style={{
+          display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer',
+          padding: `${SP.sm}px 0`,
+        }}>
+          <input
+            id="share-to-gallery-narrated"
+            type="checkbox"
+            aria-label="Share the AI-narrated version"
+            checked={shareNarrated}
+            onChange={event => setShareNarrated(event.target.checked)}
+            style={{ marginTop: 2, flexShrink: 0 }}
+          />
+          <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Share the AI-narrated version</strong> instead of the settlement as simulated. Readers see your narrated prose; DM-private content is removed{choice === 'public' ? ' unless you enable the option below' : ''}.
+          </span>
+        </label>
+      )}
+      {aiOverlayNote}
+      {watching && (
+        <HiddenFromReaders veil={veil} veilModel={veilModel} visitorCopy={visitorCopy}
+          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} />
       )}
     </div>
   );
-  const detailsForm = detailsOpen && detailsBody;
 
-  const modeToggle = <GalleryModeToggle mode={mode} onChange={handleMode} />;
-  const managePanel = manageOpen && (
-    <ManageGallery
-      mode={mode}
-      onMode={handleMode}
-      share={share}
-      veil={veil}
-      veilModel={veilModel}
-      visitorCopy={visitorCopy}
-      curating={curating}
-      setCurating={setCurating}
-      onCurateDone={handleCurateDone}
-      onRefresh={handleRefreshSnapshot}
-      onRemove={handleRemove}
-      busy={busy}
-      details={detailsBody}
-    />
-  );
-
-  // V-20 party link, independent of the listing (SW-B7 row (g)): the link's bar (copy,
-  // rotate, stop) when one exists, else the button that makes one — in BOTH states.
-  const partyControl = (isUnlisted && unlistedSlug)
-    ? <UnlistedShareBar copied={unlistedCopied} busy={busy} error={error} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted} onStop={handleStopUnlisted}
-      live={partyLive.live} liveBusy={partyLive.busy} liveError={partyLive.error} onLive={partyLive.toggle} />
-    : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} icon={<Link2 size={12} />}>Unlisted link</Button>;
-
-  // Published state — show "Public" badge + copy link + unshare.
-  if (isPublic && slug) {
-    return (
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: SP.sm,
-        flexWrap: 'wrap', fontFamily: sans, width: '100%',
-      }}>
-        <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 5,
-          padding: '4px 0',
-          color: GREEN,
-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
-          textTransform: 'uppercase', letterSpacing: '0.05em',
-        }}>
-          <Globe size={11} /> Public
-        </span>
-        <Button
-          variant="gold"
-          size="sm"
-          onClick={handleCopy}
-          title="Copy public URL"
-          icon={copied ? <Check size={12} /> : <Copy size={12} />}
-        >
-          {copied ? 'Copied' : 'Copy link'}
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          aria-expanded={manageOpen}
-          onClick={() => setManageOpen(open => !open)}
-          icon={<ImageIcon size={12} />}
-        >
-          Manage gallery
-        </Button>
-        {error && (
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4,
-            fontSize: chromeFontSize(FS.xs, mobile), color: RED,
-          }}>
-            <AlertCircle size={11} /> {error}
-          </span>
-        )}
-        {aiOverlayNote}
-        {/* Chronicle disclosure must also reach owners who published BEFORE
-            the public chronicle existed — the gallery projects it at read
-            time, so their event log is visible retroactively. */}
-        <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)' }}>
-          Your settlement's event chronicle (event titles and summaries) is publicly
-          visible on the gallery page. Remove from gallery to take it down. A settlement can be listed in the gallery and have an unlisted link at the same time.
-        </span>
-        {partyControl}
-        {managePanel}
-      </div>
-    );
-  }
-
-  // Private state — publish button.
   return (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: SP.sm,
-      flexWrap: 'wrap', fontFamily: sans, width: '100%',
-    }}>
-      <Button
-        variant="gold"
-        size="sm"
-        onClick={handlePublish}
-        busy={busy}
-        disabled={!canonReady}
-        title="Make this dossier readable to anyone with the link"
-        icon={<Globe size={12} />}
-      >
-        {busy ? 'Exporting…' : 'Export to gallery'}
-      </Button>
-      {modeToggle}
-      {partyControl}
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => setDetailsOpen(open => !open)}
-        icon={<ImageIcon size={12} />}
-      >
-        Details
-      </Button>
+    <div style={{ display: 'grid', gap: SP.sm, fontFamily: sans, width: '100%' }}>
+      {choices}
+      {switchNote && <strong style={{ color: 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>{switchNote}</strong>}
+      {linkControls}
+      {publicControls}
+      {bothControls}
       {error && (
-        <span style={{
-          display: 'inline-flex', alignItems: 'center', gap: 4,
-          fontSize: chromeFontSize(FS.xs, mobile), color: RED,
-        }}>
+        <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: chromeFontSize(FS.xs, mobile), color: RED }}>
           <AlertCircle size={11} /> {error}
         </span>
       )}
-      <span style={{
-        fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)', fontStyle: 'italic',
-      }}>
-        {canonReady
-          ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
-          : `${t('canon.markCanon')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A settlement can be listed in the gallery and have an unlisted link at the same time.
-      </span>
-      {aiOverlayNote}
-      {detailsForm}
+      {choice && (
+        <Button
+          variant="gold"
+          size="sm"
+          onClick={handleApply}
+          busy={busy}
+          disabled={applyDisabled}
+          icon={choice === 'public' ? <Globe size={12} /> : null}
+          style={{ justifySelf: 'start' }}
+        >
+          {savedDetails && choice === way ? W.saved : applyWords}
+        </Button>
+      )}
     </div>
   );
 }
