@@ -1041,6 +1041,38 @@ shown drawings are the phone's and every word renders at 14 CSS px or more (abou
 drawing forced into place at 390 renders its words under 14; at 1440 the desk drawings are shown. Pictures:
 `i-about-{0,1}-390-{i,j}.jpg` (old beside new) and `i-about-{0,1}-1440-j.jpg` (unchanged).
 
+## THE TENTH MERGE, MERGED; UNIT (k), WHAT CANNOT BE USED YET IS HIDDEN (the chair's message of 17:46 UTC on 2026-12-16)
+
+The tenth merge (`bee38c692d10f8d1583fa44f755318dc8404be5c` on `lane/fifth-join-2026-12-13`, which holds this lane at `dfc506ab`)
+merged into this lane cleanly (merge `cc63b2599`); (j) stays on top. Unit (k), by the owner's word of about 17:43 UTC ("in the actions
+of the bookmark, hide narrate with AI (5 Credits) and Export Dossier (at launch) right now its just busy noise"): BUILT in
+`src/components/organic/DossierRail.jsx` (`hideNotYetUsable`), on the maker's own page only (a Gallery visitor's lines and a made
+draft's three controls are not touched): a line that would say "At launch" ("Edit dossier" or "Export dossier": a rung locked for
+launch, edit mode's locked "Edit dossier", or the export's launch teaser while exports are not open to this viewer) and "Narrate with
+AI" (the read page's and edit mode's first narration) while purchases are not switched on are hidden. THE SWITCH: `purchasesOpen()`
+(lib/launchGate.js, `VITE_PURCHASES_OPEN`), which `exportsOpenFor` reads too (staff see the export, as today); no switch of its own;
+each line returns by itself, unchanged, when it turns on. No word changed; nothing on Pricing. NOT HIDDEN, as the order does not name
+them: "Narrate again" (a narrated page's re-narration) and a made draft's "Export PDF" (shown only to an account that can export).
+
+TESTS RE-AIMED, ROW BY ROW (old beside new), none loosened, skipped or removed:
+1. `tests/ui/dossierRailLive.test.jsx`, every kind: OLD the box's lines equal every live row (`live.rows.map(asLine)`); NEW equal the
+   live rows less those that say "At launch" and, purchases closed, "Narrate with AI" (`shownNow`). The premium draft: OLD `[folded,
+   box lines] = [true, 6]`; NEW `[folded, live rows, box lines] = [true, 6, the rows shown now]`.
+2. same file, EACH ACTS AS LIVE: OLD every enabled live press; NEW the live presses less those of the hidden rows.
+3. same file, THE PROGRESS and THE RUNNING LINE: OLD purchases closed; NEW purchases open (the first narration is drawn only then).
+4. same file, EDIT MODE: OLD purchases closed, "Narrate with AI (3 credits)" / "Narrate again (3 credits)"; NEW the same two with
+   purchases open, and a new closed arm: not narrated [] (hidden), narrated "Narrate again (3 credits)".
+5. same file, A LAUNCH LINE: OLD a launch line drawn as its siblings on the maker's page (purchases closed); NEW "NO LAUNCH LINE ON THE
+   MAKER'S PAGE": with purchases closed no line waits for launch in the rail or the row's menu and "Edit dossier", "Export dossier",
+   "Narrate with AI" are absent while the usable lines stand; with purchases open all three are back.
+6. `tests/ui/editModeVerbsInTheBox.test.jsx`: OLD ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier',
+   'Share']; NEW the same without 'Export dossier' (purchases closed), and a new arm: purchases on, the old six, unchanged.
+7. `tests/ui/sectionListLive.test.jsx` R9 and R5: OLD the rail handed Export alone; NEW handed Share (Export now hidden), the same
+   assertions.
+8. `tests/ui/dossierBookmarks.test.jsx` (the owner's page fixture): OLD handed Export and Edit; NEW Export, Edit and Share.
+Red on the tenth merge alike, unchanged: `dossierRailLive` "MOUNTED BY THE PAGE ALONE" and `sectionListLive` "R8" (a file of the
+merge imports the list or the rail besides the page).
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 4)
 
 1. (a) The outline is a new name, `home`, by the generator (not a named choice of another page's), read through `page-wash` on the
@@ -1143,7 +1175,7 @@ drawing forced into place at 390 renders its words under 14; at 1440 the desk dr
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving, unit (i) and unit (j) BUILT; NEXT: HOLD FOR THE TENTH MERGE'S SHA (the chair's order of 13:25 UTC), then whatever the chair rules (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
+2e. THE UNIT IN HAND, (h1), CURES LOOK 4's (see its section above): (a) to (h) ALL BUILT; the floor re-aim, the Surveyor's leaving, unit (i), unit (j), the tenth merge (merged) and unit (k) BUILT; NEXT: whatever the chair rules (the eleventh merge takes (j) and (k)) (its words read whole by the chair before they join) in order, one commit each. THE CHAIR'S ORDER OF 12:18 UTC ON 2026-12-16 TO CURES LOOK 3, LETTER FOR LETTER (the owner's order
    of about 12:01 UTC: "the home's cards need to have the thematic redesign as well if they don't"; the chair's drawing went to him
    at 12:17 UTC; he strikes). "Every card there is still boxed. Build at once, on your tip, one commit per point so that any point can
    be struck alone:

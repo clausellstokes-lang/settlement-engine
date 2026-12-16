@@ -111,13 +111,31 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
     const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
     // the box's actions are lines since S3 (organic/ActionLine.jsx): each line's own press, its words (a help mark is no action)
     const buttons = [...group.querySelectorAll('.lk-dr__act .lk-act__press')];
+    // RE-AIMED (CURES LOOK 4, unit (k)): "Export dossier" is hidden while it would say "At launch" (purchases closed, not staff);
+    // was ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']. It is back with purchases on (below).
     expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']);
+      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Share']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
     press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
     press('Session mode'); expect(v.onOpenSession).toHaveBeenCalledTimes(1);
     press('Share'); expect(v.onToggleShare).toHaveBeenCalledTimes(1);
+  });
+  test('(unit (k)) with purchases switched on, "Export dossier" is back in its place, unchanged', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
+    try {
+      const v = base({ narrated: true, galleryPublished: true });
+      const { useStore } = await import('../../src/store/index.js');
+      useStore.setState({ phase: 'draft', isSettlementClockBound: () => false });
+      let view;
+      await act(async () => {
+        view = render(<Rail name="Hand" settlement={{ name: 'Dunham' }} save={{ id: 'save-1', aiData: {} }} handlers={{}} editMode editVerbs={v}>
+          <div className="lk-page"><section><h2>Head</h2></section></div></Rail>);
+      });
+      const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
+      expect([...group.querySelectorAll('.lk-dr__act .lk-act__press')].map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
+        ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']);
+    } finally { vi.unstubAllEnvs(); }
   });
 });
 

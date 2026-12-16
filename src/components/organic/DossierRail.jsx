@@ -7,6 +7,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
+import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
 import { ActionLine } from './ActionLine.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
@@ -246,6 +247,29 @@ function GatedLine({ launch = false, 'aria-haspopup': haspopup, 'data-launch-gat
 /** A rung the live panel locks for launch (NextActionRail.jsx `lockForLaunch`): inert, its explanation a node carrying the pill. */
 const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'object';
 
+/** The narration's first verb, on the read page's list (`polish`) and in edit mode (`edit-generate`). */
+const NARRATE_IDS = new Set(['polish', 'edit-generate']);
+
+/**
+ * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
+ * 2026-12-16, "in the actions of the bookmark, hide narrate with AI (5 Credits) and Export Dossier (at launch) right now its just
+ * busy noise"): on a maker's page, a line that would say "At launch" ("Edit dossier" or "Export dossier": locked for launch, a
+ * launch mark, or the export's launch teaser while exports are not open to this viewer), and "Narrate with AI" while purchases are
+ * not switched on. Each returns by itself, unchanged, when the switch that gates it turns on: `purchasesOpen()`
+ * (lib/launchGate.js), which `exportsOpenFor` reads too. No switch of its own; no word changed.
+ * @param {object[]} acts
+ * @param {{ purchasesAreOpen: boolean, exportsOpen: boolean }} open
+ */
+export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
+  return acts.filter((a) => {
+    if (a.node) return true;
+    if (lockedForLaunch(a) || a.launch) return false;
+    if (a.gate && !exportsOpen) return false;
+    if (NARRATE_IDS.has(a.id) && !purchasesAreOpen) return false;
+    return true;
+  });
+}
+
 /**
  * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
  * line's own ids differ. A running action prints its progress words on its line where its price stood.
@@ -289,6 +313,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     || save?.aiData?.aiSettlement || save?.aiData?.aiDailyLife
   );
   const purchasesAreOpen = purchasesOpen();
+  const exportsOpen = exportsOpenFor({ staff: useStore(selectExportStaff) });
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
   const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
@@ -337,6 +362,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
+  // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
+  if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
 
   // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
   const drafted = !owner && !!draft;
