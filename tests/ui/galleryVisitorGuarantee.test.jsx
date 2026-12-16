@@ -18,7 +18,7 @@
  * EACH CONTROL THE RULING MOVES OR RENAMES, named: the first card is gone ("Back to gallery" with it; its name, line of facts,
  * tags, description, buttons and reactions leave the top); the picture is the page's ground (a picture of the record, the same
  * address the card drew); the bar carries the living world's figure and the day it was shared; the box's "Jump to" ends with
- * "Comments" and the count; its "Actions" hold Import (or "Forge your own" where the maker allows no copy), "Like" (was "Vote") with its
+ * "Comments" and the count; its "Actions" hold Import where the maker allows a copy (no first line where not: (45)(b)), "Like" (was "Vote") with its
  * arrow and count, "Copy link" (today's "Share", which only copies the address), "How it was made" (today's strip over the
  * dossier) and "Report"; under the dossier one sheet holds "From the maker", the description, the tags, the reactions, the views
  * and the comments, with "Sign in to comment" beside the title for a signed-out reader. A press that needs an account, signed
@@ -186,9 +186,15 @@ describe('each control the ruling moves or renames', () => {
     expect(within(box(c)).getByText('23')).toBeTruthy();
   });
 
-  test('where the maker allows no copy the first line is "Forge your own"', async () => {
-    const c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
-    expect(actionWords(c)[0]).toBe('Forge your own');
+  // RE-AIMED (45)(b), the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to the visitor page keeping its own "Forge your
+  // own"): was "where the maker allows no copy the first line is Forge your own".
+  test('where the maker allows no copy there is no first line: the actions begin with Like, and none is "Forge your own"', async () => {
+    for (const auth of [SIGNED_IN, SIGNED_OUT]) {
+      const c = await page(auth, { ...FIXTURE, importable: false });
+      expect(actionWords(c)).toEqual(['Like', 'Copy link', 'How it was made', 'Report']);
+      expect(c.container.textContent).not.toMatch(/forge your own/i);
+      cleanup();
+    }
   });
 
   test('once voted the arrow line is pressed', async () => {
@@ -229,7 +235,7 @@ describe('each control the ruling moves or renames', () => {
     expect(actionWords(c)[0]).toBe('Import');
     cleanup();
     c = await page(SIGNED_IN, { ...FIXTURE, importable: false });
-    expect(actionWords(c)[0]).toBe('Forge your own');
+    expect(actionWords(c)[0]).toBe('Like'); // (45)(b): where the maker allows no copy, no first line (was "Forge your own")
     cleanup();
     c = await page({ ...SIGNED_IN, tier: 'free' });
     expect(actionWords(c)[0]).toBe('Import (premium)');

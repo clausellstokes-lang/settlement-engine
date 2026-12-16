@@ -42,11 +42,14 @@ const baseDossier = {
 afterEach(() => { cleanup(); mobile = false; state.savedSettlements = []; });
 
 describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
-  test('offers a "forge your own" next-step when the viewer cannot import', async () => {
+  // RE-AIMED (GALLERY VISITOR 1, (45)(b); the owner's word of about 05:40 UTC on 2026-12-16, "No:" to the visitor page keeping
+  // its own "Forge your own"): was "offers a forge your own next-step when the viewer cannot import".
+  test('offers no "forge your own" when the viewer cannot import', async () => {
     mobile = false;
     const GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
-    render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'anon' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /forge your own/i })).toBeTruthy();
+    const { container } = render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'anon' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
+    expect(container.textContent).not.toMatch(/forge your own/i);
   });
 
   test('defers the owner listing editor to desktop on mobile', async () => {

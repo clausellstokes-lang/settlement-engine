@@ -184,7 +184,7 @@ export default function GalleryDetail({
   const signIn = () => setAuthModalOpen?.(true);
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
-  // copy; else "Forge your own"), Vote with its up arrow and count, Copy link, How it was made, and Report a little apart.
+  // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
   const first = importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
@@ -193,14 +193,15 @@ export default function GalleryDetail({
         hint: 'Cartographer can import settlements.' }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
-        // No import path: the highest-intent page is never a dead-end (P9).
-        : { id: 'gv-forge', words: t('gallery.forgeYourOwn'), onAction: () => onNavigate?.('generate') };
+        // No import path, NO FIRST LINE: the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to this page keeping a "Forge
+        // your own" of its own; GALLERY VISITOR 1, (45)(b)). The list begins with Like.
+        : null;
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
   const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
   const visit = {
     acts: [
-      first,
+      ...(first ? [first] : []),
       { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
       { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },

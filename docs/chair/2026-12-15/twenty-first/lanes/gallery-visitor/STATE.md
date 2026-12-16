@@ -327,6 +327,30 @@ own foot mirrored (tried first and set aside: the bookmarks box's outline on eve
 upper sheet's soft one); 29. the gap of V1 (`--wash-db`) kept, so the upper sheet's foot and this head meet with the picture
 just showing between them.
 
+## (45)(b) NO "Forge your own" ON THE VISITOR PAGE OR THE GALLERY'S EMPTY STATE (the chair's order of 05:44 UTC on 2026-12-16)
+
+(45) at `db275d6a` and (46) at `40ea6f2d` ACCEPTED. BUILT, by the owner's word of about 05:40 UTC ("No:" to the visitor page
+keeping its own copy) and of about 05:21 UTC ("Also remove the forge your own in the gallery page"):
+- (a) `GalleryDetail.jsx`: where the maker allows no copy there is NO first line; the actions begin with Like. The three Import
+  cases unchanged, words and presses. The comment cites his word in place of "never a dead-end (P9)".
+- (b) `GalleryList.jsx`: the empty state's unfiltered "Forge your own" removed; where filtered, "Clear filters" stays; with no
+  filter the action row is not drawn.
+- (c) Not touched: the key `gallery.forgeYourOwn` in `src/copy/en.js`; `PublicDossierView.jsx`; Create's samples; the cover.
+- (d) PINS, RED FIRST (each re-aimed before the cure; the two guarantee cases red on the tree before it, green after):
+  `tests/ui/galleryVisitorGuarantee.test.jsx` "where the maker allows no copy the first line is Forge your own" became "where the
+  maker allows no copy there is no first line: the actions begin with Like, and none is Forge your own" (signed in and out: Like,
+  Copy link, How it was made, Report); its struck-V4 case's no-copy line "Forge your own" became "Like"; the head comment's line.
+  `tests/ui/galleryDetailRestore.test.jsx` "offers a forge your own next-step when the viewer cannot import" became "offers no
+  forge your own when the viewer cannot import" (NOT red before the cure: its stubs draw no box, so the old button was already
+  gone there; the re-aim keeps it from asserting a removed line). `e2e/gallery-fold-head.spec.js` (b) "at 390: Forge your own at
+  the head takes its words' width, not the line's" became "at 390: the head carries no Forge your own" (the head's button went in
+  (45); this pin was missed there and is moved now; green in a browser on the configured server). The Import cases' pins
+  unchanged. `tests/components/galleryFilterParity.test.jsx` names "Forge your own" only as the label it hands the shared empty
+  state itself, not the Gallery's: unchanged.
+- (e) THE SECURITY FOLDER, one worker, on this tree before the push: 235 files, 2,916 cases: 2 red, 2,913 green, 1 skipped; the
+  two reds the join's own (`houseDescReadCensus` pinned total; `playerFilesAtRest` (f)), red on the base as well. No case green on
+  the base is red here.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 REOPENED by the chair's message of 05:17 UTC (unit (43), measured and pushed); then: merge the fifth merge when its sha comes, measure again. Before that, CLOSED by the chair's message of 05:10 UTC on 2026-12-16. Every unit of this lane is READ WHOLE

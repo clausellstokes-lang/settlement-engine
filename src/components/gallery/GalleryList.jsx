@@ -171,17 +171,15 @@ export default function GalleryList({
                   )}
                 </div>
               )}
-              <p className="sg-actions">
-                {isFiltered ? (
+              {/* The unfiltered gallery offers no "Forge your own" (the owner's word of about 05:21 UTC on 2026-12-16, "Also remove
+                  the forge your own in the gallery page"; GALLERY VISITOR 1, (45)(b)): the row stands only for "Clear filters". */}
+              {isFiltered && (
+                <p className="sg-actions">
                   <Button variant="secondary" onClick={() => { clearFilters(); setSearch(''); }}>
                     {t('gallery.clearFilters')}
                   </Button>
-                ) : (
-                  <Button variant="secondary" onClick={() => onNavigate?.('generate')}>
-                    {t('gallery.forgeYourOwn')}
-                  </Button>
-                )}
-              </p>
+                </p>
+              )}
             </div>
           )}
           {items.length > 0 && (

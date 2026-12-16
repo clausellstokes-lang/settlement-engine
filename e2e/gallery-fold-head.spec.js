@@ -60,17 +60,14 @@ for (const width of [1440, 390]) {
   });
 }
 
-test('(b) at 390: "Forge your own" at the head takes its words\' width, not the line\'s', async ({ page }) => {
+// RE-AIMED (GALLERY VISITOR 1, (45) and (45)(b); the owner's word of about 05:21 UTC on 2026-12-16, "Also remove the forge your own
+// in the gallery page"): was "(b) at 390: Forge your own at the head takes its words' width, not the line's". The head carries no
+// such control now.
+test('(b) at 390: the head carries no "Forge your own"', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await stubGalleryBackend(page, {});
   await page.goto('/gallery');
-  const control = page.locator('.gx-headrow .sg-actions > *').first();
-  await expect(control).toBeVisible({ timeout: 15_000 });
-  await expect(control).toHaveText('Forge your own');
-  const { own, line } = await control.evaluate((el) => ({
-    own: el.getBoundingClientRect().width,
-    line: el.parentElement.getBoundingClientRect().width,
-  }));
-  expect(line, 'presence: the head\'s line').toBeGreaterThan(300);
-  expect(own, 'the control is drawn the line\'s width').toBeLessThan(line * 0.75);
+  await expect(page.locator('.gx-headrow h1'), 'presence: the head\'s title').toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.gx-headrow .sg-actions')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /forge your own/i })).toHaveCount(0);
 });
