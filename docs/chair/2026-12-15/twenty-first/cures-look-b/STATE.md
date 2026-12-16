@@ -22,7 +22,7 @@ and (24) say; every press does what it does today save where (26) and (24) say.
 | (32) | the like's mark a thumbs-up on the Gallery's listings | BUILT `c694484b73727ab658af4ba83c2fb3e4d6d4d281`; TO BE REDONE upon the shared ink mark (the chair's 04:28 UTC order, not yet in hand) |
 | (34) | the sheets' titles in Lora | NOT THIS SEAT'S: moved to LINK REACH 1 by the chair's message of 04:12 UTC (which reached this seat only at 04:36). Built here at `e5e3a8e54c10a9ea57e7abde51a73347bb8997b2`, REVERTED at the tip of this push by the chair's order of 04:36 UTC |
 | (35) | the Library's "New settlement" and visitor "Sign in" | NOT THIS SEAT'S (moved to LINK REACH 1 at 04:12 UTC). Built here at `75b53f177974858fc48a558b20b47b7f492033e1`, its push stopped in the hook (never on the remote), REVERTED in this push |
-| (ink) | the shared ink mark for the like, alone (the chair's order of 04:28 UTC) | NOT BEGUN: the order's text has not reached this seat |
+| (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. The shape drawn for this site (a raised thumb over a closed hand with its cuff, 24 by 24, filled). Seen: 16 px in the body ink and in gold |
 | (36) | (X-10 point 1 (s), by message) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; one row of six at the desk, two of three on a phone; a visitor's one size plain; Designer mode's chips take the chosen blot | not begun |
 
 ## UNIT (26)
@@ -227,8 +227,7 @@ a browser: the e2e build's local data holds no Gallery listing.
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`).
 3. THE CHAIR'S ORDER OF 04:36 UTC: (a) revert (34) [done in this push]; (b) the shared ink mark for the like, alone, by
-   its order of 04:28 UTC; (c) (32) redone upon it, replacing the stroked thumb; (d) (36). The orders of 04:28 and 04:32
-   UTC never reached this seat; ask the chair for their text. (36) is half built and NOT COMMITTED: its patch was in this
+   its order of 04:28 UTC [done]; (c) (32) redone upon it, replacing the stroked thumb; (d) (36). All eight of the chair's messages from 03:43 to 04:33 UTC are now held (read at 04:39). (36) is half built and NOT COMMITTED: its patch was in this
    session's scratch only (Create's sizes: rule, dots and double rule gone; the chosen size the kit's black blot by the
    classes `sf-btn sf-blot` and `--blot-ink: var(--oc-btn-blotchosen)`; others plain words; desk one row of six, phone two
    rows of three; a visitor's one size no blot). A successor rebuilds it from X-10 point 1 (s). Push each alone by
