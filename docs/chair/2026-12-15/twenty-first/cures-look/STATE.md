@@ -506,6 +506,73 @@ PUSHED: (27), (28), (29), (30), the third merge merged, (31), the Account's held
 Sent to the chair and not yet ruled: the Data section's privacy block under the floor (held by (31)); the Crisis tab's missing link
 sign (below). Scratch (a vite server, the walk scripts, a base worktree) is lost with this session and is not needed.
 
+## CURES LOOK 3
+
+Seat: CURES LOOK 3, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK), CURES LOOK 2's successor on this
+lane, seated at `d854a3c7ca067903c95790cbea3f80e616327d82` (read by name, equal; START-SUCCESSOR.txt's sha256 matched). Its
+seating message's point 5 holds its order: (a) (37) whole as RESUME PLAN 2b states it, with its amendment (the main row keeps its
+three-sided box, (15)'s underline on the main row goes, (15)'s phone cure kept AND the four main tabs evenly spaced at 390 and 360;
+(37)(f) leaves the Account's list; the Crisis and Rumors link sign in `a11y.css` is LINK REACH 1's (39), not touched); (b) 2c, the
+privacy notes, size only; (c) (42), the bookmark's "Jump to" list cut in half at 1440 by 900 on a visitor's page: measure first.
+Fast track (X-7 point 2 (c) to (i)). Base figures taken from CURES LOOK 2 (N-96 (d)); the files a unit touches run on the base
+first (a scratch worktree at `d854a3c7`).
+
+| unit | what | state |
+|---|---|---|
+| (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT (this push) |
+| 2c | the privacy block's notes to 14 px, size only | not begun |
+| (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | not begun (measure first) |
+
+## UNIT (37)
+
+`src/styles/organicDevices.css` (the index of tabs) and `src/styles/organicEditStack.css` (the neighbour link's two tabs).
+THE MAIN ROW: `.lk-tabs__group.is-on` drawn as before (15): its box of `--_ink-strong` on three sides joined to the row's rule
+(the tab's own `margin-bottom: -1px` over it), on `--_ground`, its hover ground `--_ground`; (15)'s underline gone. AT A PHONE
+(under 40rem) the four main tabs take `flex: 1 1 auto` in place of `1 1 0`: each box is its word and its 0.2rem room, and the
+room left over is shared in equal parts, so the words stand evenly spaced. MEASURED (made draft, the e2e mode's local data): at
+390 the gaps between the four words 23.1, 23.1, 23.1 px (before: SUMMARY and SYSTEMS close, WORLD and NOTES far apart, boxes of
+80 px each); at 360 15.7, 15.6, 15.7; "SUMMARY" inside its box at both (words 38.5 to 112.6 in a box 29 to 122 at 390; 34.8 to
+108.8 in 29 to 115 at 360); no page wider than its window.
+THE SUB ROW: `.lk-tabs__sub.is-on` has no underline; it is the kit's black blot (`--oc-btn-blotchosen`, its words
+`--oc-btn-blotchosenink`), drawn as unit (14) drew its blot: the tab's own `::before` under its words, masked by the tight outline
+`--blot-tight-2`, EXACTLY the tab's 2.75rem press box in height (inset 0 above and below) and past it at the sides by
+`--blot-tight-rx` alone. Until the blot's late sheet arrives, and wherever masks never do, the chosen tab is a plain box of the
+same ink; under forced colours its underline returns in `CanvasText`. Every sub tab has the same side room, chosen or not
+(`--_sub-pad`: 0.65rem at the desk, 0.55rem at a phone), and the row's gap gives it back (1.3rem to 0 at the desk; 1rem to 0 at
+a phone, the words 1.6 px further apart there, see CHOICES); the row's own box reaches past its old place by the blot's reach and
+the room (`margin` negative, `padding` the reach), so its sideways scroll cuts neither the first nor the last tab's side reach and
+the first word stands where it stood (Overview's word at 268.2 at 1440 and 32.2 at 390, before and after). Crisis and Rumors take
+the same blot when chosen (seen); the hover sign stays where it stood (a11y.css not touched). 4.5:1 UNDER EVERY LETTER, the
+longest sub tab of each group chosen (every pixel of each letter's line box with the words hidden, the worst against the words'
+ink): 1440: Foundations 5.07, Institutions 5.07, Relationships 4.59, Chronicle 5.07; 390: Foundations 5.41, Institutions 5.81,
+Relationships 5.07, Chronicle 5.41. No letter falls on the fade.
+(37)(f): `.lk-edit-tab` (`SettlementDetailLinkNeighbourCard.jsx`'s "Link as neighbour" and "Charter a road"): its underline
+replaced by the same blot, its same side room (0.6rem) given back by the row's gap (1.2rem to 0), the first tab standing back by
+it, so no word moves. NOT SEEN in a browser: the card stands behind "Edit dossier", which is closed ("At launch"). Not changed:
+`MobileTabStrip.jsx` is mounted by nothing now (the Account's list replaced it); the Account's list as it stands. No other
+underlined chosen row met.
+PICTURES (`docs/chair/2026-12-15/twenty-first/cures-look/pictures/`): `u37-overview-1440.png`, `u37-overview-390.png`,
+`u37-overview-360.png`, `u37-plothooks-1440.png`, `u37-plothooks-390.png`, `u37-crisis-1440.png`, `u37-crisis-390.png` (a crisis
+town, `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })`, Crisis chosen).
+RAN BY NAME, the 28 files that read these sheets or the tabs' classes (`organicIndexTabs`, `organicDevices`, `lookChromeIndexTabs`,
+`crisisTab`, `lookPanelsEditStack`, `lookPanelsFoldMarks`, `galleryFoldMark`, `organicSamples`, `verbLineTarget` and 19 more):
+283 of 291; THE 8 RED are red on the base `d854a3c7` case for case (`lookChromeIndexTabs` 3, `lookPanelsEditStack` 1,
+`lookPanelsFoldMarks` 1, `galleryFoldMark` 1, `organicSamples` 1, `verbLineTarget` 1). No pin of the old underline existed: none
+re-aimed.
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 3)
+
+1. (37) The phone's main row: `flex: 1 1 auto` (each box its word plus an equal share of the room left), so the words stand evenly
+   spaced; the boxes are no longer of equal width.
+2. (37) The sub tabs' side room is 0.65rem at the desk (the old gap exactly) and 0.55rem at a phone, where the old gap's 0.5rem left
+   the last letter of "Relationships" on the blot's fading edge (3.55:1): so at a phone each pair of words stands 1.6 px further
+   apart than before.
+3. (37) The outline is `--blot-tight-2` for every chosen sub tab (one shape, not varied by place); `--blot-tight-5` was tried and
+   leaves letters on paper (1.28:1).
+4. (37) Where the blot cannot be drawn (no mask, or before its sheet arrives) the chosen sub tab is a plain box of the same ink;
+   under forced colours its underline returns.
+5. (37)(f) `.lk-edit-tab` takes the same blot, 0.6rem of side room (its old 1.2rem gap halved), the first tab drawn back by it.
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -521,7 +588,12 @@ sign (below). Scratch (a vite server, the walk scripts, a base worktree) is lost
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2b. (37), THE NEXT UNIT, WHOLE ORDER: the chair's messages of 04:03 and 04:08 UTC on 2026-12-16 to CURES LOOK 2 (filed on the
+2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT (see its section). NEXT: 2c (the privacy notes, size only), then (42) (the
+   bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
+   MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
+   say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
+   below, still scrolling; words, order, folds and the Actions list unchanged; the bookmark's own files only, nothing of the gallery's).
+2b. (37), BUILT BY CURES LOOK 3, ITS ORDER KEPT FOR THE RECORD: the chair's messages of 04:03 and 04:08 UTC on 2026-12-16 to CURES LOOK 2 (filed on the
    record under `orders/` by the minute, else ask the chair for their text). IN SHORT: the dossier's sub row (`.lk-tabs__sub`, live
    tabs and static links, `src/components/organic/Devices.jsx` IndexTabs, rules in `src/styles/organicDevices.css` about lines
    276 to 300 and 358 to 363) marks its chosen tab (`.is-on`) not by the rubric underline but by the kit's black blot (the mask and
