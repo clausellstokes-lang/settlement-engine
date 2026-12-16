@@ -26,7 +26,7 @@
  * Pure data. No React, no DOM — importable by the node-side generator.
  */
 
-import { TERRAIN_OPTIONS, TIER_OPTIONS } from '../components/gallery/galleryUtils.js';
+import { TERRAIN_LABELS, TERRAIN_OPTIONS, TIER_OPTIONS } from '../components/gallery/galleryUtils.js';
 // THE ONE READER OF A SIZE'S WORD (components/new/design.js TIER_LABELS): a size's collection is
 // named by its word, never by casing its stored id, which can only give "Thorp" (the chair's
 // N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx). The address keeps the id.
@@ -34,8 +34,20 @@ import { TIER_LABELS } from '../components/new/design.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 
+// A terrain by its filter's word, the part before " / " ("Plains / Farmland" reads "Plains"), so a collection and the
+// tick that filters for it name one terrain alike (STRICT D, D91 and D105).
+// Sentence case, as every heading and control (T-49 3 (c)): the tick itself keeps Create's capitals, which a guard holds
+// equal (tests/design/galleryFilterNames.census.test.jsx).
+const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+const terrainWord = (kind) => sentence((TERRAIN_LABELS[kind] || cap(kind)).split(' / ')[0]);
+
+// A size's collection is named by the size's own plural: "Settlements" is held by the word (STRICT D, D90).
+const TIER_PLURALS = Object.freeze({
+  thorp: 'Thorpes', hamlet: 'Hamlets', village: 'Villages', town: 'Towns', city: 'Cities', metropolis: 'Metropolises',
+});
+
 /**
- * @typedef {{ id: string, path: string, title: string, blurb: string,
+ * @typedef {{ id: string, path: string, title: string, link: string, blurb: string,
  *   query: { filters?: Record<string, unknown>, sort?: string } }} GalleryHub
  */
 
@@ -44,21 +56,24 @@ export const GALLERY_HUBS = Object.freeze([
   ...TERRAIN_OPTIONS.map(kind => Object.freeze({
     id: `terrain-${kind}`,
     path: `/gallery/terrain/${kind}`,
-    title: `${cap(kind)} Settlements`,
+    title: `${terrainWord(kind)} settlements`,
+    link: terrainWord(kind),
     blurb: `Public D&D settlements raised on ${kind.replace(/_/g, ' ')} terrain: browse, react, and import them into your own campaign.`,
     query: Object.freeze({ filters: Object.freeze({ terrain: Object.freeze([kind]) }) }),
   })),
   ...TIER_OPTIONS.map(tier => Object.freeze({
     id: `tier-${tier}`,
     path: `/gallery/tier/${tier}`,
-    title: `${TIER_LABELS[tier] || cap(tier)} Settlements`,
+    title: TIER_PLURALS[tier] || `${cap(tier)} settlements`,
+    link: TIER_LABELS[tier] || cap(tier),
     blurb: `Every public ${(TIER_LABELS[tier] || tier).toLowerCase()} in the gallery: settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} scale, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
   Object.freeze({
     id: 'at-war',
     path: '/gallery/at-war',
-    title: 'Settlements at War',
+    title: 'Settlements at war',
+    link: 'Settlements at war',
     blurb: 'Public settlements published from campaigns whose realms are at war: sieges underway, trade wars flipped.',
     query: Object.freeze({ filters: Object.freeze({ atWar: true }) }),
   }),

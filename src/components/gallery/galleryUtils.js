@@ -30,6 +30,8 @@ export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
 ));
 // getMagicLevel emits exactly these four bands — 'wild'/'forbidden' never persist.
 export const MAGIC_OPTIONS = ['none', 'low', 'medium', 'high'];
+/** The magic levels as a tick prints and speaks them (STRICT D, D43: the spoken name is the printed word). */
+export const MAGIC_LABELS = Object.freeze({ none: 'None', low: 'Low', medium: 'Medium', high: 'High' });
 // The canonical 11-culture catalog the generator rolls from.
 export const CULTURE_OPTIONS = [...CANONICAL_CULTURES];
 // economicState.prosperity vocabulary (generateEconomicNarrative LABELS).

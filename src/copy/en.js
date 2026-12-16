@@ -993,9 +993,11 @@ export const en = Object.freeze({
     untitled:     'Untitled settlement',
     emptyTitle:   'No public dossiers yet.',
     emptyBody:    'A shared dossier gets its own page that anyone can find.',
-    emptyFilteredBody: 'No settlements match your filters.',
+    emptyFilteredBody: 'No settlements match.',
     clearFilters: 'Clear filters',
-    loadError:    'The gallery could not be loaded. Try again.',
+    // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
+    showAll:      'Show all settlements',
+    loadError:    'The Gallery could not be loaded.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to gallery',
@@ -1103,9 +1105,9 @@ export const en = Object.freeze({
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map didn’t finish exporting. Try once more.',
     prefSave:          'That preference didn’t save. Try once more.',
-    galleryCollection: 'This gallery collection could not be shown.',
+    galleryCollection: 'This collection could not be shown.',
     galleryDossier:    'This gallery dossier could not be shown.',
-    galleryView:       'The gallery could not be shown.',
+    galleryView:       'The Gallery could not be shown.',
     // Fold seams (quintuple fold): literals migrated off components so the
     // error-copy ratchet (tests/lint/errorCopyBaseline.test.js) stays honest.
     chronicleFail:      'The chronicler set down the pen before this entry was ready. Try once more.',
@@ -1118,7 +1120,7 @@ export const en = Object.freeze({
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
-    galleryLoadFail: 'The gallery could not be loaded.',
+    galleryLoadFail: 'The Gallery could not be loaded.',
     signInToVote:   'Sign in to like public settlements.',
     voteSaveFail:   'Your like could not be saved.',
     pdfExportFail:  'PDF export failed: {detail}',

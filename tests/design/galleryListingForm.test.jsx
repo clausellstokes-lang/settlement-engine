@@ -101,7 +101,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     expect(vote.style.fontSize).toBe('inherit');
     expect(vote.style.minHeight).toBe('44px');
     expect(vote.style.minWidth).toBe('44px');
-    const copy = [...container.querySelectorAll('.gx-foot button')].find((b) => b.textContent === 'Copy link');
+    const copy = [...container.querySelectorAll('.gx-foot button')].find((b) => b.textContent === 'Share'); // RE-AIMED (STRICT D, D87): was 'Copy link'
     expect(copy.style.textDecoration).toMatch(/underline/);
     expect(copy.style.getPropertyValue('--sf-btn-bg')).toBe('transparent');
     expect(copy.style.fontSize).toBe('inherit');

@@ -122,9 +122,9 @@ function GalleryHubContent({ hub }) {
       <div className="sg">
         <div className="sg-sheet">
           <div className="sg-notice">
-            <p>That gallery collection does not exist.</p>
+            <p>This collection does not exist.</p>
             <p className="sg-actions">
-              <Button variant="gold" onClick={() => navigate('gallery')}>Browse the full gallery</Button>
+              <Button variant="gold" onClick={() => navigate('gallery')}>Go to the Gallery</Button>
             </p>
           </div>
         </div>
@@ -189,7 +189,7 @@ function GalleryHubContent({ hub }) {
         {/* The crawl mesh: every sibling hub, so an indexer (or reader) can walk
             the whole hub set from any entry point. */}
         <hr className="sg-rule" />
-        <nav aria-label="More gallery collections">
+        <nav aria-label="More collections">
           <div className="sg-roll-group">More collections</div>
           <ul className="sg-roll">
             {GALLERY_HUBS.filter(h => h.id !== hub.id).map(h => (
@@ -203,9 +203,9 @@ function GalleryHubContent({ hub }) {
                     navigate('gallery', { params: { hub: { facet, ...(value ? { value } : {}) } } });
                   }}
                 >
-                  {/* The value alone ("Town", not "Town Settlements"): the chair's ruling of P2, SITE-PAGE GALLERY 9;
+                  {/* The value alone ("Town", not "Towns"; "Plains", the tick's word): the chair's ruling of P2, SITE-PAGE GALLERY 9;
                       the named collections and each hub's own title unchanged. */}
-                  {h.title.replace(/ Settlements$/, '')}
+                  {h.link}
                 </a>
               </li>
             ))}

@@ -65,7 +65,7 @@ describe('GalleryHubPage', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'forest' }} />);
 
     expect(await screen.findByText('Thornwick')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Forest Settlements' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Forest settlements' })).toBeTruthy(); // RE-AIMED (STRICT D, D91): was 'Forest Settlements'
     expect(screen.getByText(/forest terrain/i)).toBeTruthy();
     // The locked query: terrain filter, curated INCLUDED.
     expect(mocks.galleryApi.fetchPublicGallery).toHaveBeenCalledWith(
@@ -76,15 +76,15 @@ describe('GalleryHubPage', () => {
       }),
     );
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
-    const mesh = screen.getByRole('navigation', { name: /more gallery collections/i });
+    const mesh = screen.getByRole('navigation', { name: /^more collections$/i });
     expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(13); // 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
     // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
-    expect(words).toContain('Settlements at War');
+    expect(words).toContain('Settlements at war'); // RE-AIMED (STRICT D, D105): was 'Settlements at War'
     expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
-    expect(words.filter(w => / Settlements$/.test(w))).toEqual([]);
+    expect(words.filter(w => / [Ss]ettlements$/.test(w) && w !== 'Settlements at war')).toEqual([]); // RE-AIMED (STRICT D, D105)
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/gallery/terrain/forest' }),
@@ -96,7 +96,7 @@ describe('GalleryHubPage', () => {
   test('the old most-alive address reaches the unknown collection\'s notice and asks for no listing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'most-alive' }} />);
-    expect(await screen.findByText('That gallery collection does not exist.')).toBeTruthy();
+    expect(await screen.findByText('This collection does not exist.')).toBeTruthy(); // RE-AIMED (STRICT D, D106)
     expect(screen.queryByRole('heading', { name: 'The Most Alive Worlds' })).toBeNull();
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
@@ -113,7 +113,7 @@ describe('GalleryHubPage', () => {
   test('an unknown hub renders the in-page not-found with a way back', () => {
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
     expect(screen.getByText(/does not exist/i)).toBeTruthy();
-    fireEvent.click(screen.getByText('Browse the full gallery'));
+    fireEvent.click(screen.getByText('Go to the Gallery')); // RE-AIMED (STRICT D, D107): was 'Browse the full gallery'
     expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery');
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalled();
   });

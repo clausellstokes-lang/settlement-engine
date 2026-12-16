@@ -19,7 +19,7 @@ the source, each row naming its file. The maps' side and the Campaigns tab stand
 
 ## Counts
 
-- ROWS: 109. KEPT 47, REWRITTEN 39, GONE 3, HELD 8, ANOTHER'S 10 (printed on this surface by a file or key another
+- ROWS: 109. KEPT 53, REWRITTEN 33, GONE 3, HELD 8, ANOTHER'S 10 (printed on this surface by a file or key another
   surface owns: listed, not changed), UNREACHED 2 (D108, D109: the maps' side behind its closed door, and two files no
   page mounts; untested, left as they stand).
 - THE APP'S OWN WORDS on the surface as a reader reaches it (the list signed out with six listings, its states, and the
@@ -80,13 +80,13 @@ unreached and untested (left as it stands, its reason in the row).
 | D32 | fold head | L | Size | K | Size | The one list's word (T-49 4 (b)). |
 | D33 | ticks under Size | L | Thorpe, Hamlet, Village, Town, City, Metropolis | X | (unchanged) | `TIER_LABELS` in `src/components/new/design.js`, Create's and the site's; already the one list's words. |
 | D34 | fold head | L | Terrain | K | Terrain | Exact. |
-| D35 | tick | L | Plains / Farmland | RW | Plains / farmland | Sentence case on every control (T-49 3 (c); the reader's W7). Create prints the same words in title case (`ConfigurationPanel.jsx`, STRICT C's): Part 4. |
-| D36 | tick | L | Rolling Hills | RW | Rolling hills | As D35. |
-| D37 | tick | L | Forest / Woodland | RW | Forest / woodland | As D35. |
-| D38 | tick | L | River Valley | RW | River valley | As D35. |
+| D35 | tick | L | Plains / Farmland | K | Plains / Farmland | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
+| D36 | tick | L | Rolling Hills | K | Rolling Hills | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
+| D37 | tick | L | Forest / Woodland | K | Forest / Woodland | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
+| D38 | tick | L | River Valley | K | River Valley | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
 | D39 | tick | L | Coastal | K | Coastal | |
 | D40 | tick | L | Mountain | K | Mountain | |
-| D41 | tick | L | Desert / Arid | RW | Desert / arid | As D35. |
+| D41 | tick | L | Desert / Arid | K | Desert / Arid | KEPT AT BUILD: `tests/design/galleryFilterNames.census.test.jsx` is a guard that holds each terrain tick equal to Create's word to the character, and a guard is never weakened (H 16). One ruling over both (Part 4). |
 | D42 | fold head | L | Magic | K | Magic | |
 | D43 | ticks under Magic: printed / spoken | L | None, Low, Medium, High printed (by a style) / none, low, medium, high spoken | RW | None, Low, Medium, High, printed and spoken | A control's spoken name is written as its printed word (T-48 2 (a)); the words become labels, not a style's capitals. |
 | D44 | fold head | L | Culture | K | Culture | |
@@ -132,7 +132,7 @@ unreached and untested (left as it stands, its reason in the row).
 | D74 | picture, alt (the size's painting) | L | A painting of a typical town, not of Dunham itself. | X | (unchanged) | `gallery.stockImageAlt`, printed on the visitor's page too ("More by", `GalleryMoreByCreator.jsx`). |
 | D75 | picture, alt (the maker's own) | L | {the maker's alt}, else {name}, else Settlement image | K | (unchanged) | The maker's words, else the name. |
 | D76 | name, a button | A | {name} (no name: Untitled settlement) | K | (unchanged) | The settlement's own; `gallery.untitled` is the site's one word for a nameless one, printed on the visitor's page too. |
-| D77 | quiet line | L | Town · River Valley · 900 pop. | RW | Town · River valley · 900 pop. | The terrain as its tick prints it (D38). "pop." KEPT: it is the settlement page's own one form, which the card and the visitor's head print alike (`tests/design/galleryCountWords.test.jsx`); "people" would make two words for one thing (C 8). |
+| D77 | quiet line | L | Town · River Valley · 900 pop. | K | Town · River Valley · 900 pop. | The terrain as its tick prints it (D38, kept by its guard); "pop." is the settlement page's own one form, which the card and the visitor's head print alike (`tests/design/galleryCountWords.test.jsx`). |
 | D78 | marks | L | Curated | K | Curated | |
 | D79 | marks | L | Unlisted | H | Unlisted | Says who can see a share: held, kept as it stands. |
 | D80 | tags line | L | {government} · {magic} magic · {stability} · {resource} · {tags} | K | (unchanged) | The settlement's own facts and the maker's tags. |
@@ -200,7 +200,8 @@ No size and no ink is changed by this seat (seating (vii)).
 - GALLERY W5 ("publish"/"share"/"dossier"/"tile"): "dossier" goes from the empty line in the held draft D63; "Be the
   first to publish one" is no longer printed (`src/lib/gallery.js` 284 names it in a comment only); "Click a tile to
   read its dossier" is no longer printed (`gallery.pageSubtitle`, no reader). Cured where not held.
-- GALLERY W7 (terrain in title case, "none" lower): D35 to D43. Cured.
+- GALLERY W7 (terrain in title case, "none" lower): the magic levels cured (D43); the terrain's words kept by their guard
+  with Create (D35 to D41), one ruling for the chair (Part 4).
 - GALLERY W9 ("Click a tile..."): no longer printed. Met.
 - GALLERY C4 (two "Forge your own"): both gone by the owner's word (X-12 (45)). Met; the reader's cure is struck by
   him (seating (xiii)).
@@ -228,8 +229,9 @@ No size and no ink is changed by this seat (seating (vii)).
 - D71, D72, D100, D101: the like's request and its error, GALLERY VISITOR 1's; "public" in them is a held word.
 - D74, D76, D89: keys the visitor's page prints too; D89's capital ("Back to the Gallery") is for one ruling over both.
 - D81: GALLERY VISITOR 1's "Readers say".
-- D35 to D41: Create prints the terrain's words in title case (`ConfigurationPanel.jsx`, STRICT C's): one ruling over
-  both makes one way of capitals.
+- D35 to D41: the terrain's words stand in title case on Create's form (`ConfigurationPanel.jsx`, STRICT C's) and in
+  the Gallery's ticks, held equal by a guard; sentence case (and the pairs' second halves, the second pen's mark) is
+  one ruling over both. The collections' titles and links already print them in sentence case (D91, D105).
 - D65: "invitation" in the dismiss's spoken name is the store's word, ruled unchanged at T-45 2 (d); a draft for the
   chair: "Dismiss".
 - D98: the collection page's failed read offers no act; a "Try again" is a control, not a word.

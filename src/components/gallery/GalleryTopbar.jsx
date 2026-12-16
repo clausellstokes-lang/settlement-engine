@@ -20,12 +20,12 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * runs, else "N <qualifier> <noun(s)>".
  */
 export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = 'public' }) {
-  return error ? '' : loading ? `Loading ${noun}s...` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`;
+  return error ? '' : loading ? `Loading ${noun}s\u2026` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`;
 }
 
-/** The line beside a search box that "My settlements only" turns off. */
-export function searchOffWords(noun = 'settlement') {
-  return `Search is off in your ${noun}s`;
+/** The line beside a search box that "Only yours" turns off (STRICT D, D26: the tick named by the word it prints). */
+export function searchOffWords() {
+  return 'Search is off while \u201COnly yours\u201D is ticked';
 }
 
 /**
@@ -37,24 +37,31 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
   const nounPlural = `${noun}s`;
   return (
     <>
+      {/* Each field's label stays printed while it is typed in (T-49 3 (g); STRICT D, D12 and D15): the grammar's own
+          field label; the spoken names begin with the printed words. No placeholder: it would say the label again. */}
       <div className="sg-field">
-        <input
-          id="gallery-search"
-          className="gx-input"
-          type="search"
-          aria-label={`Search ${nounPlural}`}
-          aria-describedby={disabled ? 'gallery-search-off' : undefined}
-          value={search}
-          onChange={event => setSearch(event.target.value)}
-          placeholder={`Search ${nounPlural}`}
-          disabled={disabled}
-        />
-        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords(noun)}</p>}
+        <label htmlFor="gallery-search">
+          <span className="sg-field-label">Search</span>
+          <input
+            id="gallery-search"
+            className="gx-input"
+            type="search"
+            aria-label={`Search ${nounPlural}`}
+            aria-describedby={disabled ? 'gallery-search-off' : undefined}
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+            disabled={disabled}
+          />
+        </label>
+        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords()}</p>}
       </div>
       <div className="sg-field">
-        <select value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural}`}>
-          {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-        </select>
+        <label htmlFor="gallery-sort">
+          <span className="sg-field-label">Sort by</span>
+          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural} by`}>
+            {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select>
+        </label>
       </div>
     </>
   );
@@ -169,7 +176,7 @@ export default function GalleryTopbar({
           fontWeight: 750,
           justifySelf: 'start',
         }}>
-          {searchOffWords(noun)}
+          {searchOffWords()}
         </div>
       )}
     </div>

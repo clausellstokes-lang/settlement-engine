@@ -65,12 +65,12 @@ describe('what the control was, it still is (the values on the parent)', () => {
 
   it('its spoken names and its title', () => {
     let { container } = card({ netVotes: 14 });
-    expect(vote(container).getAttribute('aria-label')).toBe('Like (14 likes)');
+    expect(vote(container).getAttribute('aria-label')).toBe('Like Dunham (14 likes)'); // RE-AIMED (STRICT D, D82): names its settlement
     expect(vote(container).getAttribute('title')).toBe('Like');
     expect(vote(container).getAttribute('aria-pressed')).toBe('false');
     cleanup();
     ({ container } = card({ netVotes: 1, voted: true }));
-    expect(vote(container).getAttribute('aria-label')).toBe('Remove like (1 like)');
+    expect(vote(container).getAttribute('aria-label')).toBe('Remove like from Dunham (1 like)'); // RE-AIMED (STRICT D, D82)
     expect(vote(container).getAttribute('title')).toBe('Remove like');
   });
 

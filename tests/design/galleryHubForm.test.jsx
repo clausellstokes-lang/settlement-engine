@@ -58,7 +58,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     expect(back[0].tagName, 'a plain link').toBe('A');
     expect(back[0].getAttribute('href')).toBe('/gallery');
     const h1 = sheet.querySelector('.sg-head h1');
-    expect(h1.textContent).toBe('Forest Settlements');
+    expect(h1.textContent).toBe('Forest settlements'); // RE-AIMED (STRICT D, D91)
     expect(back[0].compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING, 'the link stands above the title').toBeTruthy();
     expect(sheet.querySelectorAll('h1')).toHaveLength(1);
     expect(sheet.querySelector('.sg-head .sg-deck').textContent).toMatch(/forest terrain/i);
@@ -82,7 +82,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
   test('"More collections": a rubric head over a ruled list of links, P2\'s words standing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
-    const mesh = await screen.findByRole('navigation', { name: /more gallery collections/i });
+    const mesh = await screen.findByRole('navigation', { name: /^more collections$/i });
     expect(mesh.querySelector('.sg-roll-group').textContent).toBe('More collections');
     const links = mesh.querySelectorAll('ul.sg-roll > li > a[href^="/gallery/"]');
     expect(links).toHaveLength(13); // RE-AIMED (51), the owner's word of 2026-12-16: was 14; the most-alive collection is gone
@@ -104,9 +104,9 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     failed.unmount();
 
     render(<GalleryHubPage routeHub={{ facet: 'terrain', value: 'lava_fields' }} />);
-    const none = screen.getByText('That gallery collection does not exist.');
+    const none = screen.getByText('This collection does not exist.'); // RE-AIMED (STRICT D, D106)
     expect(none.closest('.sg > .sg-sheet .sg-notice')).toBeTruthy();
-    expect(screen.getByText('Browse the full gallery').closest('.sg-notice')).toBeTruthy();
+    expect(screen.getByText('Go to the Gallery').closest('.sg-notice')).toBeTruthy(); // RE-AIMED (STRICT D, D107)
   });
 
   test('the hub\'s own file sets no size, colour or spacing inline, and mounts no old card', () => {
