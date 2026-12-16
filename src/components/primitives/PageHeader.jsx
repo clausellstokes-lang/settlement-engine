@@ -22,11 +22,12 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * @param {React.ReactNode} [props.actions]   right-aligned controls
  * @param {'lg'|'sm'} [props.size='lg']
  * @param {keyof JSX.IntrinsicElements} [props.as='h1']  heading element
+ * @param {object} [props.titleStyle]  a caller's own face for the title (a sheet page of the new look), after the default
  * @param {string} [props.id]                 id for the heading (aria-labelledby targets)
  */
 export default function PageHeader({
   eyebrow, title, subtitle, actions,
-  size = 'lg', as: Title = 'h1', id,
+  size = 'lg', as: Title = 'h1', id, titleStyle,
 }) {
   const mobile = useIsMobile();
   return (
@@ -47,7 +48,7 @@ export default function PageHeader({
         <Title id={id} style={{
           margin: 0, fontFamily: serif_,
           fontSize: size === 'lg' ? FS['28'] : FS['22'],
-          fontWeight: 700, color: INK, lineHeight: 1.14,
+          fontWeight: 700, color: INK, lineHeight: 1.14, ...titleStyle,
         }}>
           {title}
         </Title>

@@ -223,3 +223,13 @@
   .page-wash[data-sheet="dossier"] [data-dark-bar]::before { content: none; }
   .page-wash > footer::before { content: none; }
 }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (33) THE PAPER'S HEADROOM ON FIRST LOAD (the owner's word of 2026-12-16): at the desk a page that lays its paper on a
+   painting starts that paper as far below the header strip as a settlement's page starts its dark bar, by that page's own
+   room (`--sf-page-room`, handed by App.jsx from the same expression as its padding), so the two cannot drift apart. The
+   whole sheet moves down with the paper; the paper's top dissolves into the painting by its own mask, as its sides do.
+   A settlement's page and every phone width (2 and 4 above) are as they were. */
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, calc(0px - var(--sf-header-h))); }
+}

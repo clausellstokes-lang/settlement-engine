@@ -22,7 +22,10 @@
   --_sans: 'Nunito', system-ui, sans-serif;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
-  padding-left: 0.5rem; /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)): the search row's own inset */
+  /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)): the search row's own inset, which is the kit page's side padding
+     (organicDevices.css `.lk-page`, clamp(1rem, 4cqi, 2.5rem)); the bar spans the search page's width, so 4% of it is 4cqi there
+     (CURES REDS 1: the inset moved from 0.5rem when the search became a page of the kit, LOOK CHROME 1) */
+  padding-left: clamp(1rem, 4%, 2.5rem);
   --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
@@ -35,6 +38,10 @@
 .lk-db .lk-verb { color: var(--lk-db-ink); }
 .lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
 .lk-db__id--wide { flex: 1 1 auto; }
+.lk-db__end { flex: none; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
+/* A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): its dots are marks of the bar's own (`.lk-db__dot`,
+   organic/DossierBar.jsx); at 390 the day and the count, on a line of their own, begin at the facts' own left edge (the row's gap
+   parts them from the facts at the desk; no margin of their own). */
 .lk-db__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
 .lk-db__name + .lk-db__seal { margin-left: -0.45rem; } /* the seal 0.75rem after the name (the line's gap less 0.45rem) */
 .lk-db__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }
