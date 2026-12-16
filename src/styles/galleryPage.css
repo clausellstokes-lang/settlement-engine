@@ -34,10 +34,13 @@
 .sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 .sg .gx-side .sg-filters ul { columns: 1; }
 /* each fold's mark: the site's one pair (the chair's correction of 18:41 UTC: open the down triangle, folded the up one),
-   at the row's right end; the browser's own sideways marker not drawn (SITE-PAGE GALLERY 11, unit (b)) */
-.sg .sg-filters summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); list-style: none; }
-.sg .sg-filters summary::-webkit-details-marker { display: none; }
-.sg .sg-filters summary::after { content: '▴'; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-secondary); }
+   at the row's right end; the browser's own sideways marker not drawn (SITE-PAGE GALLERY 11, unit (b)). Written one
+   step more particular than the kit's `.sg .sg-filters summary { display: list-item }` (GALLERY 12, unit C), so the head
+   stays a row whichever sheet a merged build loads last: on the first merged copy the kit's came last and the mark
+   stood against its word */
+.sg .sg-filters details > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); list-style: none; }
+.sg .sg-filters details > summary::-webkit-details-marker { display: none; }
+.sg .sg-filters details > summary::after { content: '▴'; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-secondary); }
 .sg .sg-filters details[open] > summary::after { content: '▾'; }
 .sg .gx-cap { text-transform: capitalize; }
 .sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
@@ -85,7 +88,7 @@
 }
 @media (max-width: 600px) {
   .sg .gx-headrow { display: block; }
-  .sg .gx-headrow .sg-actions { margin-top: var(--space-5); }
+  .sg .gx-headrow .sg-actions { margin-top: var(--space-5); align-items: flex-start; } /* the head's action takes its words' width, not the line's (GALLERY 12, unit C) */
   .sg .gx-tabs { gap: var(--space-5); }
   .sg .gx-find { grid-template-columns: minmax(0, 1fr) auto; }
   .sg .gx-find > .sg-field:first-child { grid-column: 1 / -1; }
