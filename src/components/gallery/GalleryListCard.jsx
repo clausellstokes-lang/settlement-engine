@@ -99,9 +99,11 @@ const NO_BOX = {
  * LOOK B 1, unit (32)); the voted state told by weight, a rule and the mark in the page's own gold
  * (`.gx-vote[aria-pressed="true"]`).
  */
-function ListVoteButton({ count = 0, voted = false, disabled = false, onClick }) {
+function ListVoteButton({ name, count = 0, voted = false, disabled = false, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
   const label = voted ? 'Remove like' : 'Like';
+  // The spoken name names the card's settlement (STRICT D, D82; the unit file's (e)): six read alike without it.
+  const spoken = voted ? `Remove like from ${name}` : `Like ${name}`;
   return (
     <Button
       type="button"
@@ -110,7 +112,7 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
       className="gx-vote"
       title={label}
       aria-pressed={voted}
-      aria-label={`${label} (${voteCountLabel(votes)})`}
+      aria-label={`${spoken} (${voteCountLabel(votes)})`}
       disabled={disabled}
       style={NO_BOX}
       onClick={event => {
@@ -128,14 +130,15 @@ function ListVoteButton({ count = 0, voted = false, disabled = false, onClick })
 }
 
 export default function GalleryListCard({ item, onOpen, onVote, voting }) {
-  const [shared, setShared] = useState(false);
+  // What the share did, said as it is (STRICT D, D88): the device's sheet shared it, or the link was copied.
+  const [shared, setShared] = useState(null);
   const descriptionHtml = useMemo(
     () => (item.description ? sanitizeGalleryHtml(item.description) : ''),
     [item.description],
   );
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: item.slug, name: item.name });
-    if (r.ok) { setShared(true); setTimeout(() => setShared(false), 1600); }
+    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); }
   };
   const name = item.name || t('gallery.untitled');
   // The facts line (RULED-1 G3): "Town · River Valley · 141 pop.", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
@@ -185,11 +188,13 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         {tags.length > 0 && <p className="gx-line gx-cap">{tags.map(tag => human(tag)).join(SEP)}</p>}
         {said && <p className="gx-line">{`Readers say \u201C${said}\u201D`}</p>}
         <div className="gx-line gx-foot">
-          <ListVoteButton count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
+          <ListVoteButton name={name} count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
           <span>{counted(item.viewCount, 'view', 'views')}</span>
           <span>{counted(item.commentCount, 'comment', 'comments')}</span>
-          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} style={AS_LINK}>
-            {shared ? 'Copied' : 'Copy link'}
+          {/* "Share", the owner's word for a press that shares (STRICT D, D87): the device's share sheet where there is one,
+              else the link copied; its spoken name names the card's settlement. */}
+          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared ? undefined : `Share ${name}`} style={AS_LINK}>
+            {shared === 'copy' ? 'Link copied' : shared ? 'Shared' : 'Share'}
           </Button>
         </div>
       </div>

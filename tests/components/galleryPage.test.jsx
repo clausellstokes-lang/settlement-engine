@@ -103,13 +103,13 @@ describe('GalleryPage', () => {
     // (SITE-PAGE GALLERY 11 unit (e), X-4 point 2 (j)): the card prints the up triangle and the figure; what it counts
     // is in its spoken name, unchanged.
     // the like's mark is the thumbs-up, drawn (CURES LOOK B 1, unit (32)): the figure alone is text
-    expect(screen.getByRole('button', { name: 'Like (4 likes)' }).textContent).toBe('4');
+    expect(screen.getByRole('button', { name: /^Like .+ \(4 likes\)$/ }) /* RE-AIMED (STRICT D, D82): names its settlement */.textContent).toBe('4');
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {
       expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'bramblefen' } });
       expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen');
-      expect(screen.getByText('Back to gallery')).toBeTruthy();
+      expect(screen.getByText('Back to the Gallery')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC): was 'Back to gallery'
     });
   });
 
@@ -179,7 +179,7 @@ describe('GalleryPage', () => {
     // LOOK PANELS 4, P4-1: the visible mark is the word, the first of its spoken name.
     expect(dismiss.textContent.trim()).toBe('Dismiss');
     // P1 (the chair's ruling, SITE-PAGE GALLERY 9, on the proof in shareToGalleryPublicWords.test.jsx): the empty
-    // Gallery's one line is the product's own "No public dossiers yet."; the sentence about what a share shows leaves.
+    // Gallery's one line is the product's own "No settlements yet."; the sentence about what a share shows leaves.
     expect(screen.getByText(en.gallery.emptyTitle)).toBeTruthy();
     expect(screen.queryByText(en.gallery.emptyBody)).toBeNull();
   });
@@ -228,7 +228,7 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     fireEvent.click(await screen.findByText('Bramblefen'));
-    await screen.findByText('Back to gallery');
+    await screen.findByText('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
     fireEvent.click(screen.getByTitle('Report settlement'));
     fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Needs review' } });
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));

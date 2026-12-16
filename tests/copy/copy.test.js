@@ -151,8 +151,8 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('pricing.creditPacks.heading')).toBe('Narrative Credit Packs');
   });
 
-  it('aiUnavailable error mentions narrative refinement, not "AI features"', () => {
-    expect(t('errors.aiUnavailable')).toMatch(/narrative refinement/i);
+  it('aiUnavailable error names the Surveyor (the one list, T-49 4 (c)), not "AI features"', () => {
+    expect(t('errors.aiUnavailable')).toMatch(/The Surveyor/);
     expect(t('errors.aiUnavailable')).not.toMatch(/ai features/i);
   });
 
@@ -196,7 +196,7 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('gallery.pageSubtitle')).toContain('Settlements other DMs have shared');
     expect(t('gallery.forgeYourOwn')).toBe('Forge your own');
     expect(t('gallery.untitled')).toBe('Untitled settlement');
-    expect(t('gallery.backToList')).toBe('Back to gallery');
+    expect(t('gallery.backToList')).toBe('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
   });
 
   it('exposes all narrative-drift modal strings', () => {
@@ -233,8 +233,8 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.placeholder.email')).toBe('Email');
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitle + checkbox (the sign-in's own subtitle left with the plain surface's S2):
-    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free Wanderer account saves your work and opens every size.');
+    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free account saves your settlements and opens every size.');
     expect(t('auth.rememberMe')).toBe('Remember me on this device');
-    expect(t('auth.localMode')).toContain('local mode');
+    expect(t('auth.localMode')).toBe('Sign-in is off here.');
   });
 });

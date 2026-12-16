@@ -142,7 +142,7 @@ export default function SetNewPasswordPage() {
       {phase === 'checking' && (
         <div className="sg-signin-form">
           <p role="status" aria-live="polite" className="sg-signin-prose">
-            {t('auth.confirm.confirming')}
+            {t('auth.setNew.checking')}
           </p>
         </div>
       )}

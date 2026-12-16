@@ -68,7 +68,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
 
   it('(4) the quiet line is parted by " · "', () => {
     const { container } = card(FULL);
-    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River Valley · 141 pop.');
+    expect(container.querySelector('.sg-card-meta').textContent).toBe('Town · River valley · 141 pop.'); // RE-AIMED (STRICT D, D35 to D41, the chair's ruling of 08:59 UTC): was 'River Valley'
   });
 
   it('(5) the description stands directly under the quiet line, before the figure\'s line, cut after three lines', () => {
@@ -101,7 +101,7 @@ describe('the listing lies on the paper, in the Founding Worlds\' form', () => {
     expect(vote.style.fontSize).toBe('inherit');
     expect(vote.style.minHeight).toBe('44px');
     expect(vote.style.minWidth).toBe('44px');
-    const copy = [...container.querySelectorAll('.gx-foot button')].find((b) => b.textContent === 'Copy link');
+    const copy = [...container.querySelectorAll('.gx-foot button')].find((b) => b.textContent === 'Share'); // RE-AIMED (STRICT D, D87): was 'Copy link'
     expect(copy.style.textDecoration).toMatch(/underline/);
     expect(copy.style.getPropertyValue('--sf-btn-bg')).toBe('transparent');
     expect(copy.style.fontSize).toBe('inherit');

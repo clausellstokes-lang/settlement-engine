@@ -37,11 +37,9 @@ function interpolate(str, vars) {
 // ── Template inventory ─────────────────────────────────────────────────────
 export const TEMPLATES = Object.freeze({
   welcome: {
-    subject: 'Welcome to SettlementForge',
+    subject: 'Your SettlementForge account is ready',
     text: [
       'Hello {displayName},',
-      '',
-      'Your SettlementForge account is live.',
       '',
       '  • The free plan holds three saves. Cartographer has unlimited saves.',
       '',
@@ -60,7 +58,7 @@ export const TEMPLATES = Object.freeze({
     text: [
       'Hello {displayName},',
       '',
-      '{settlementName} ({tier}) is saved in your Library:',
+      '{settlementName} ({tier}) is in your Library:',
       '',
       '  https://settlementforge.com/settlements',
       '',
@@ -74,7 +72,7 @@ export const TEMPLATES = Object.freeze({
     text: [
       'Hello {displayName},',
       '',
-      'Your {settlementName} ({tier}) dossier export is ready.',
+      '{settlementName} ({tier}) is exported as a dossier.',
       '',
       'SettlementForge',
     ].join('\n'),
@@ -120,14 +118,14 @@ export const TEMPLATES = Object.freeze({
   cap_warning: {
     subject: 'Daily limit reached',
     text: [
-      'Hello,',
+      'Hello there,',
       '',
-      "You have reached today's limit without an account ({capUsed} of {capTotal}).",
+      "Without an account, you have used {capUsed} of today's {capTotal} forges.",
       'The limit resets at midnight, your local time.',
       '',
       'A free account has no daily limit.',
       '',
-      'Sign in: https://settlementforge.com/?view=signin',
+      'Sign in: https://settlementforge.com/signin',
       '',
       'SettlementForge',
     ].join('\n'),

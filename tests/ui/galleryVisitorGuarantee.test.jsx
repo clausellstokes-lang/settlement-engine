@@ -140,7 +140,7 @@ describe('the visitor\'s page shows of a settlement nothing it did not show', ()
 describe('each control the ruling moves or renames', () => {
   test('the first card is gone: no "Back to gallery", no title over the dossier but the bar\'s', async () => {
     const c = await page(SIGNED_OUT);
-    expect(screen.queryByText(/back to gallery/i)).toBeNull();
+    expect(screen.queryByText(/back to (the )?gallery/i)).toBeNull(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D89: the key now reads 'Back to the Gallery'
     expect(c.container.querySelector('.gallery-detail-hero')).toBeNull();
     expect(c.container.querySelectorAll('h1').length).toBe(0);
   });

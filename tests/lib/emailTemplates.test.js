@@ -164,6 +164,24 @@ describe('Tier 8.5 — Edge function parity (client templates ↔ server templat
     }
   });
 
+  // WORD PARITY (STRICT L 1, ruled by the chair 2026-12-16): the hosted copy is the
+  // one that is sent, so each mail's subject and text there must equal the client
+  // template's, line for line, placeholders included. The edge object literal is
+  // plain JS once its type annotation is cut; the client's one interpolation
+  // (FOUNDER_SEAT_CAP) is already resolved in TEMPLATES.
+  it('the edge function sends every template word for word as the client prints it', () => {
+    const start = edgeSource.indexOf('const TEMPLATES:');
+    const end = edgeSource.indexOf('\n};', start) + 3;
+    expect(start).toBeGreaterThan(-1);
+    const literal = edgeSource.slice(start, end).replace(/^const TEMPLATES:[^=]*=/, 'return ');
+    const edgeTemplates = new Function(literal)();
+    expect(Object.keys(edgeTemplates).sort()).toEqual([...ALL_KEYS].sort());
+    for (const key of ALL_KEYS) {
+      expect({ key, subject: edgeTemplates[key].subject }).toEqual({ key, subject: TEMPLATES[key].subject });
+      expect({ key, lines: edgeTemplates[key].text.split('\n') }).toEqual({ key, lines: TEMPLATES[key].text.split('\n') });
+    }
+  });
+
   it('the edge function declares ANON_OK_TEMPLATES containing cap_warning', () => {
     if (!edgeSource) return;
     expect(edgeSource).toMatch(/ANON_OK_TEMPLATES.*=.*new Set\(\[/s);

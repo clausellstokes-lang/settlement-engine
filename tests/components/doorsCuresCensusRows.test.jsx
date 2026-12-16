@@ -6,9 +6,8 @@
  * Guaranteed while the Realm is closed, on the DM Screen with a settlement open: "Session
  * prep" over the Chronicler's Letter (D10), the Auspice (D11) and the temper picker (D12)
  * are withheld; the dossier and the ledger stand; no door is drawn inside the page. On the
- * Account's subscription section (SB3), the line of what the top tier unlocks is two
- * sentences, and the mark ends the second, which names only closed things, while either of
- * its doors is closed. With the doors opened by the one helper (tests/helpers/openDoors.js),
+ * Account's subscription section (SB3), the line of what the top tier unlocks is gone (the
+ * chair's ruling of 2026-12-16, row 149 of the word pass), so no mark stands there. With the doors opened by the one helper (tests/helpers/openDoors.js),
  * the three panels return as on the base, and no mark shows.
  *
  * WHILE THE REALM IS CLOSED, THE ARM READS EVERY WORD THE DM SCREEN PRINTS WITH A SETTLEMENT
@@ -251,29 +250,18 @@ describe('the Realm opened by the helper: the DM Screen is what it was', () => {
   });
 });
 
-describe('SB3: what the top tier unlocks, two sentences, the mark ending the one that names only closed things', () => {
-  test('both doors closed: the two sentences, the mark after the second', () => {
-    render(<AccountSubscriptionSection {...SUB_PROPS} />);
-    const line = unlocksLine();
-    expect(line.textContent).toBe(`${SB3_FIRST} ${SB3_SECOND}${MARK}`);
-    const marks = line.querySelectorAll('[data-under-development-mark]');
-    expect(marks.length).toBe(1);
-    expect(line.lastElementChild).toBe(marks[0]);
-  });
-
-  for (const open of [[DOOR.REALM], [DOOR.CUSTOM_CONTENT]]) {
-    test(`only ${open[0]} opened: the mark stands, since the other door is closed`, () => {
+describe('SB3: the line of what the top tier unlocks is gone (the chair\'s ruling of 08:23 UTC on 2026-12-16, row 149), in every state of the doors', () => {
+  for (const open of [null, [DOOR.REALM], [DOOR.CUSTOM_CONTENT], [DOOR.REALM, DOOR.CUSTOM_CONTENT]]) {
+    test(`${open ? open.join(' and ') + ' opened' : 'both doors closed'}: the plan's row stands, and no unlocks line and no mark`, () => {
       H.open = open;
-      render(<AccountSubscriptionSection {...SUB_PROPS} />);
-      expect(unlocksLine().querySelectorAll('[data-under-development-mark]').length).toBe(1);
+      const { container } = render(<AccountSubscriptionSection {...SUB_PROPS} />);
+      expect(container.textContent).toContain('Plan');
+      expect(unlocksLine()).toBeUndefined();
+      // anchored: the same container printed its plan row, asserted just above.
+      expect(container.textContent).not.toContain(SB3_FIRST);
+      // anchored: the same container printed its plan row, asserted above.
+      expect(container.textContent).not.toContain(SB3_SECOND);
+      expect(container.querySelectorAll('[data-under-development-mark]').length).toBe(0);
     });
   }
-
-  test('both opened by the helper: the two sentences and no mark', () => {
-    H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT];
-    render(<AccountSubscriptionSection {...SUB_PROPS} />);
-    const line = unlocksLine();
-    expect(line.textContent).toBe(`${SB3_FIRST} ${SB3_SECOND}`);
-    expect(line.querySelectorAll('[data-under-development-mark]').length).toBe(0);
-  });
 });

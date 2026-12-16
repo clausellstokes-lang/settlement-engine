@@ -126,7 +126,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = [];
     render(<AccountAiKeysSection />);
     // RULED-8 AK14: the line names what the caps and the pause apply to.
-    await waitFor(() => screen.getByText(/Caps and the pause apply to Surveyor/i));
+    await waitFor(() => screen.getByText(/Over a cap or paused, a Surveyor task is refused/i));
     expect(screen.getByText(/nothing is charged/i)).toBeTruthy();
   });
 
@@ -147,7 +147,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     await waitFor(() => screen.getByText(/Model capability/));
     const button = screen.getByRole('button', { name: /run the check/i });
     expect(button.disabled).toBe(false);
-    expect(screen.getByText(/has not run a capability check yet/i)).toBeTruthy();
+    expect(screen.getByText(/This key has not been checked/i)).toBeTruthy();
     // the honest boundary: no credits, but the provider does charge
     expect(screen.getByText(/costs no credits/i)).toBeTruthy();
   });
@@ -165,7 +165,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
 
     await waitFor(() => expect(api.probeByokKey).toHaveBeenCalledWith('anthropic'));
     await waitFor(() => screen.getByText('Journeyman'));
-    expect(screen.getByText(/filed two of the three sample requests correctly/i)).toBeTruthy();
+    expect(screen.getByText(/answered two of the three sample requests correctly/i)).toBeTruthy();
     expect(screen.getByText(/using claude-haiku-4-5/)).toBeTruthy();
     // and the button becomes a re-run rather than an invitation
     expect(screen.getByRole('button', { name: /check again/i })).toBeTruthy();
