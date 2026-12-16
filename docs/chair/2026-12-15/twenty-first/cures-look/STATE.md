@@ -520,8 +520,8 @@ first (a scratch worktree at `d854a3c7`).
 | unit | what | state |
 |---|---|---|
 | (37) | the chosen sub tab the kit's black blot; the main row's three-sided box back, evenly spaced at a phone; `.lk-edit-tab` the same blot | BUILT `a040fc65f1cf0d464de1488d72f2f20130866fa1` |
-| 2c | the privacy block's notes to 14 px, size only | BUILT (this push) |
-| (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | not begun (measure first) |
+| 2c | the privacy block's notes to 14 px, size only | BUILT `987784946a5bcd8dabdaf46ac6545243fdd92647` |
+| (42) | the bookmark's "Jump to" list: whole lines only, its foot fading when more lies below | BUILT (this push) |
 
 ## UNIT (37)
 
@@ -574,6 +574,33 @@ five notes 14 px, the titles 12 px as before, no page wider than its window. Pic
 of 324; the 3 red `phoneChromeFloor.census`'s, red on the base case for case, none naming this file. eslint clean.
 SEEN, NOT CHANGED: each switch's title (12 px, bold, a label at its floor) now stands smaller than its description beneath it.
 
+## UNIT (42)
+
+MEASURED FIRST ON THE LANE (`987784946`, holding (30)), with the e2e mode's local data for a made town and a saved page and the
+repository's own stand-in reader for a visitor's page (`e2e/support/pageProof.js`, `stubGalleryBackend`, a server in the
+configured e2e mode; no hosted service), at 1440 by 900 and 1280 by 720: NO LINE CUT on any face (the list overflowed on the saved
+page at 1280 and the visitor's page at both sizes, its edge falling between lines by chance). This lane's visitor page has no
+Actions part, so the case the chair saw was not on it. MEASURED AGAIN ON A SCRATCH MERGE, never committed or pushed (a worktree
+outside the repository: the fourth merge `495d06e1` with this lane merged in; one conflict, in a test file alone,
+`tests/components/primitives/editorHalo.test.jsx`, left unresolved there): on the visitor's page at 1440 by 900, signed out and
+signed in, "Settlement origin" stood 136.2 to 156.2 px in a list 151.2 px tall: CUT (`pictures/u42-visitor-1440-before.png`). So
+(30) does not cure it, and the unit is built.
+CURE, the bookmark's own two files: `src/components/organic/DossierRail.jsx`, where the part already measures the box
+(`placeUnderBar`), now, after the box's height is set, ends the list's height under the last line that fits whole (each line read
+from the entries' own text lines) with the room below it, up to `BM_LIST_FADE_REM` (1 rem) and never reaching the next line's
+head; while more lies below it marks the list `data-more` (read again on the list's own scroll), and hands the band's length as
+`--lk-sl-fade`; where the list fits, or the box does not stand, nothing is set. `src/components/organic/dossierRail.css`: under
+`data-more` the band fades into the paper (a mask on the list, in the list's own ink, no colour named), lifted while the keyboard's
+focus is within the list. No whole line is given up for the band. The list still scrolls; its words, order, folds and the Actions
+list unchanged; nothing of `GalleryDetail.jsx` or any gallery file.
+AFTER (lines hidden or whole, none astride the foot): the scratch merge, visitor's page at 1440: 4 whole lines, the list 136.2
+tall, the band 9.8 px; at 1280: 2 whole lines, the band 5.4 px; the saved page at 1280: 4 whole lines, band 0.7 px; made and saved
+at 1440, the made town at 1280: the list whole, no band. The lane: the same, the visitor's page at 1440 151 tall (band 4.4).
+Scrolled to its end the list loses `data-more` (no fade) and takes it again on the way up. Pictures: `pictures/u42-visitor-1440.png`
+(the scratch merge, after; at twice the scale) and `pictures/u42-visitor-1280.png`.
+RAN BY NAME, the 9 files naming the bookmark or its list and `organicDevices`: 130 of 136; THE 6 RED are red on the base
+`d854a3c7` case for case (`frameFloatingPanel` 3, `powerTabSwitch` 3). eslint clean.
+
 ## CHOICES MADE, FOR STRIKING (CURES LOOK 3)
 
 1. (37) The phone's main row: `flex: 1 1 auto` (each box its word plus an equal share of the room left), so the words stand evenly
@@ -586,6 +613,10 @@ SEEN, NOT CHANGED: each switch's title (12 px, bold, a label at its floor) now s
 4. (37) Where the blot cannot be drawn (no mask, or before its sheet arrives) the chosen sub tab is a plain box of the same ink;
    under forced colours its underline returns.
 5. (37)(f) `.lk-edit-tab` takes the same blot, 0.6rem of side room (its old 1.2rem gap halved), the first tab drawn back by it.
+
+6. (42) The band under the last whole line is the room left there, up to 1rem, ending above the next line's head: a whole line
+   is never given up for the fade, so where the room is short the fade is short (0.7 px on the saved page at 1280).
+7. (42) The fade is lifted while the keyboard's focus is within the list, so a focused entry at the foot is never faded.
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -602,7 +633,7 @@ SEEN, NOT CHANGED: each switch's title (12 px, bold, a label at its floor) now s
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT, 2c BUILT (see their sections). NEXT: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`): (37) BUILT, 2c BUILT, (42) BUILT (see their sections). NEXT: whatever the chair rules; nothing else is ordered. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
