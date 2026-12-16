@@ -705,7 +705,7 @@ async function afterGeneration(page) {
   await wireSession(page);
   await page.goto(CREATE_PAGE);
   const hero = page.getByLabel('Make a settlement');
-  await hero.locator('[data-settlement-size="town"]').click();
+  // signed out, the title is the forge (CURES LOOK 3, unit (27)): no size to press first
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   // THE SAVE IS A LINE IN THE BOX'S ACTIONS since DRAFT ACTIONS 7's S3 (X-4 point 2 (c)): signed out it reads "Save to Library", as
   // the signed-in save reads; at a phone the box is the docked row's "Actions" menu

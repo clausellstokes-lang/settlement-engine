@@ -526,6 +526,7 @@ first (a scratch worktree at `d854a3c7`).
 | (49) | (the chair's order of 07:07 UTC) the Account's Profile without its "Save profile" | BUILT `79c78429218aa3b659d84ac55198a86d2ed262c5` (accepted 07:17 UTC) |
 | merge | THE SEVENTH MERGE `828f1782537257e76503406fe31445884ffd9e7e` into the lane | a fast-forward: no conflict |
 | notes | (the chair's order of 09:33 UTC) the notes grow with the paper; their limits and counters | BUILT `2636744d60a283b0bf5f832ec7a49d5b99896228` (accepted 09:57 UTC for the ninth merge, both choices standing) |
+| (27) | (the chair's orders of 10:09 and 10:10 UTC, BUILD) Create's first screen signed out: the title the one gold button; no size, no "Forge a town" | BUILT (this push) |
 | (37)(g) | (the chair's order of 05:19 UTC) after (37) no sub tab shows the hover sign on a dark ground; a launch-ground tab shows it in its own light ink | BUILT `904b1d8753284e87c12fd54fd900d4e30c3a10ee` |
 
 ## UNIT (37)
@@ -695,6 +696,44 @@ files naming `Devices.jsx`, the notes' sheet or the tab, with `presumptionClasse
 for case (`organicSamples` 1, `errorCopyBaseline` 2 with the same failure, `chartProportionCensus.walker` 2,
 `presumptionClasses.walker` 2), and `lookChromeIndexTabs` (5) red once under the load of a wide run, green alone and on the base.
 
+## UNIT (27), CREATE'S FIRST SCREEN SIGNED OUT
+
+THE ORDER (the chair's messages of 10:09 and 10:10 UTC on 2026-12-16; the owner's words of about 10:07 UTC: "Actually for anonymous
+users, remove both buttons if town and forge a town. Turn that larger title with its font "Forge a settlement"into a larger button
+with gold ink button. It's still just a town with all random but it simplifies everything for that state"; the chair's drawing seen
+by the owner). BUILT in `src/components/HomeHero.jsx` alone, for a visitor not signed in and not at the day's cap: the page's one
+heading (`h1`) holds the shared Button (variant primary: the forge's gold blot, no class of its own so the blot stays; no icon), its
+words the title's key (`hero.v2.headline`, "Forge a settlement"), in the title's face and weight (inherited: Lora, bold) at the
+title's size (`FS['32']` at the desk, `FS['28']` at a phone, as `.sg h1`), its room 0.55em by 1.2em, allowed to wrap; its press is
+`handleBegin`, the removed button's own act (a town, everything random, the same cap and counter; busy while forging). The size
+button ("Town", its blot) with the stage still that hung on it, and the gold "Forge a town", are not drawn for that visitor; the
+error and refusal notice, "No account needed..." with its Pricing link and "Every size opens when you sign in." stay, at the
+distance they stood from the forge (8 px and 16 px, measured before and after). At the cap the title is plain words and the cap's
+block stands as before. Signed in: unchanged (the sizes, "Forge a {tier}" and "Designer mode" on one row).
+MEASURED in the e2e mode at 1440 and 390: before, the title 32 / 28 px words, the Town size, the "Forge a town" button (Nunito 14 px);
+after, the title button Lora 32 px (364 by 76) at 1440 and 28 px (319 by 66, one line) at 390, the subline 8 px under it and the note
+16 px under that, no page wider than its window; its press made a draft town and counted one free settlement
+(`sf.anon.gens` full 1). Pictures: `pictures/u27-before-1440.png`, `pictures/u27-before-390.png`, `pictures/u27-after-1440.png`,
+`pictures/u27-after-390.png`.
+THE TESTS THAT MOVE (red first on the base `52acdb4c`, 2 of 11): `tests/ui/homeHeroAnonGauge.test.jsx` case 1 (one Town size pressed, the
+"Forge a town" button) now: no size and no "Forge a town"; the heading holds the one gold button "Forge a settlement", no icon, and
+its press asks for a town; `tests/ui/homeHeroStageBackdrop.test.jsx`: the still after a pick proven signed in; one case added, a
+signed-out first screen has no size and no still. E2E, signed out: `flow-a-generate-save-export` (its three cases of the one Town
+size become two: no size and no "Forge a town"; the heading holds the gold "Forge a settlement"; four presses of the Town size
+before the forge dropped; the cap's re-render by the app's own navigation away and back, a reload running the suite's storage reset),
+`flow-b-auth-credits-ai` (the same re-render; one press of the Town size dropped; its signed-in live forge unchanged),
+`signin-one-container` (after a generation: no size pressed first), `blot-hover-wave` (the gold blot it hovers is now the title,
+"Forge a settlement"), `performance/generator-performance` (its three samples of a press, once on the Town size, now on the hero's
+own words "Every size opens when you sign in.", which changes nothing; the count of sizes now 0). RAN in the container's browser
+(a scratch config, never committed): `flow-a` and `blot-hover-wave` 13 of 15, the 2 red the base's alike ("eyebrow / title /
+subtitle", a line cut on 2026-12-08) or cured here (the cap's re-render); `signin-one-container`'s three forge cases 3 of 3 (on the
+configured server); `flow-b` and the rest of `signin-one-container` red alike on the base in this container (108 for 108, they need
+services it lacks); `generator-performance` NOT RUN (it needs the production build's server). UNIT, by name: the 26 files rendering
+the hero with the census guards: every red red on the base case for case (`phoneChromeFloor.census` 3, `deepCraftKillList` 1,
+`presumptionClasses.walker` 2, `rawButtonBaseline` 2); `createFirstFloor` (the sizes must be FS tokens) green after the title's size
+was named by token; the copy guards (`localeParity`, `landingClaimsParity`) green. LEFT: the copy key `hero.v2.ctaTemplate` ("Forge a
+{tier}") is read by nothing now; it stays (words are the word pass's).
+
 ## TO FIX AFTERWARDS (CURES LOOK 3)
 
 1. `tests/ui/lookChromeIndexTabs.test.jsx` (3), `organicSamples` (1), `lookPanelsEditStack` (1), `lookPanelsFoldMarks` (1),
@@ -717,6 +756,13 @@ worktrees outside the repository, the measuring scripts) is not committed and no
 9. (notes) The field grows by script (its height set to its text's), not by the newer style rule that sizes a field to its content,
    which not every browser of the house draws; it fits again when the window's width changes.
 
+10. (27) At the day's cap the title is plain words (the forge refuses there), not a button that does nothing.
+11. (27) While forging the title keeps its words and shows the house's busy mark; it does not read "Forging...".
+12. (27) The heading holds the button (one heading, its name the button's words), rather than a hidden heading beside it.
+13. (27) The title's size follows the house's phone flag (under 640 px), where the site grammar's `.sg h1` turns at 600 px: between
+    600 and 640 px wide the button's words stand at 28 px, where a plain title would stand at 32.
+14. (27) The performance guard's three presses fall on the hero's own words beneath the title (no control there now changes nothing).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -732,7 +778,7 @@ worktrees outside the repository, the measuring scripts) is not committed and no
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49) and the notes' unit BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
+2a. CURES LOOK 3 (seated at `d854a3c7`, CLOSED, HOLDING by the chair's word of 09:57 UTC; change nothing until the chair writes): (37), 2c, (42), (37)(g), 2d, (49), the notes' unit and (27) BUILT, the seventh merge merged (see their sections). A SUCCESSOR STARTS AT: whatever the chair rules (read the record's `orders/` for files naming this lane's next seat, and the chair's file after X-12); nothing else is ordered. HOW THIS SEAT MEASURED, to make again: `npx vite --mode e2e --port 5173` (local data; a made town by Create's "Forge a town", a crisis town by `generateSettlementPipeline({ settType: 'town', stressTypes: ['famine', 'under_siege'] })` swapped into a saved record), and for a visitor's page a second server with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false` and `e2e/support/pageProof.js` (`prepare` with `server: 'configured'`, then `/gallery/dunham`); Playwright from `require('playwright')`. WAS: (42) (the
    bookmark's "Jump to" list cut in half at 1440 by 900 on a Gallery visitor's page, drawn by `src/components/gallery/GalleryDetail.jsx`:
    MEASURE FIRST at 1440 by 900 and 1280 by 720 on a made town's page and a visitor's page with a stand-in reader; if no line is cut,
    say so and build nothing; else the list's visible height holds whole lines only and its foot fades into the paper when more lies
