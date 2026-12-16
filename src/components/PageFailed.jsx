@@ -28,7 +28,8 @@ const SHEET = {
   margin: '0 auto', maxWidth: 666, boxSizing: 'border-box',
   padding: 'var(--space-8, 40px) clamp(20px, 5vw, 56px) var(--space-9, 48px)',
   color: 'var(--oc-ink-body, #4A3B22)', fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.5,
-  textAlign: 'left',
+  // ONE MOMENT, ONE THING TO DO: centred, as the page not found (CURES LOOK B 3, the consistency pass, rule (B))
+  textAlign: 'center',
 };
 const HEAD = {
   margin: '0 0 var(--space-6, 24px)', color: 'var(--oc-ink-deepest, #1B1408)',
@@ -83,7 +84,7 @@ export default function PageFailed({ onRetry, onShown, ground = false, reload, c
     >
       <div style={SHEET}>
         <h1 style={HEAD}>{PAGE_FAILED_COPY.heading}</h1>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-4, 16px)' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-4, 16px)' }}>
           <Presses reload={reload} />
         </div>
         {children}

@@ -298,3 +298,23 @@
    page on the wash does at a phone (styles/siteWash.css, section 4), the side bands beyond the screen are clipped; the
    head and foot bands, and every word, are untouched. */
 .sg.gv-gone { overflow-x: clip; }
+
+/* ------------------------------------------------------------------ CURES LOOK B 3 --- */
+/* ALIGNMENT BY KIND (the consistency pass; the owner's word of 18:10 UTC on 2026-12-16, "its fine as long as there is some
+   consistency on which ones are which"; the chair's rule of 18:10 UTC). (A) A PAGE THAT IS READ starts its words and buttons at
+   the sheet's left, and a button is its own width, never stretched across the sheet: at a phone the action row no longer
+   stretches its buttons (its column keeps them at the row's start, each its own width, the blot's reach its own). (B) A PAGE
+   THAT IS ONE MOMENT WITH ONE THING TO DO sets its words and buttons centred together, each button its own width: the page not
+   found and the Gallery's (`[data-not-found]`), a settlement of the Gallery that does not open (`.gv-gone`), and a page that
+   failed (`[data-page-failed]`). Style only: no word, order or press moves. */
+@media (max-width: 600px) {
+  .sg.sg .sg-actions { align-items: flex-start; }
+  .sg.sg .sg-actions > .sg-btn { --blot-rx: var(--blot-tight-rx); }
+}
+.sg[data-not-found] .sg-sheet, .sg[data-page-failed] .sg-sheet, .sg.gv-gone .gv-gone__sheet { text-align: center; }
+.sg[data-not-found] .sg-head, .sg[data-not-found] .sg-prose,
+.sg[data-page-failed] .sg-head, .sg[data-page-failed] .sg-prose { margin-left: auto; margin-right: auto; }
+.sg.sg[data-not-found] .sg-actions, .sg.sg[data-page-failed] .sg-actions, .sg.sg.gv-gone .gv-gone__acts { justify-content: center; }
+@media (max-width: 600px) {
+  .sg.sg[data-not-found] .sg-actions, .sg.sg[data-page-failed] .sg-actions { align-items: center; }
+}
