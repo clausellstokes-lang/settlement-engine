@@ -1,0 +1,7 @@
+ORDER BY MESSAGE TO STRICT B 1, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT B 1, 06:17 UTC on 2026-12-16. Your build
+`fdeac8dbdf54eb5400b4fcbc3fd3211869bdac0a` goes into the sixth merge as it stands. Close now: merge nothing; push your
+STATE's close and RESUME PLAN; send one line `STRICT B 1 CLOSED <sha>`; end your turn.

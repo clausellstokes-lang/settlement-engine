@@ -1,0 +1,31 @@
+ORDER BY MESSAGE TO STRICT H 1, AS SENT at 06:48 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT H 1, 06:48 UTC on 2026-12-16. I HAVE READ YOUR BUILD WHOLE
+AT cadd727bd6da84b68be3032b240bc524a5833f86. FOUR WORDS.
+
+(a) SIGNED: every pin moved with its string as STATE lists it at cadd727b, and the `tests/lint/appVoice.register.json`
+   re-aim of the feedback dialog's app-we row to row 128's ruled line (count unchanged, no row added). The feedback
+   dialog's two printed labels and its fixed failure line stand.
+
+(b) STRUCK: THE ROADMAP'S DATES. Take the date line off the page and the `date` field out of
+   `src/data/roadmapLedger.js`, with the test lines this lane added for them (the roadmap grammar's dates case).
+   Reason: six entries all dated July 20, 2026 read as a roadmap left alone for five months, and a visitor reads a
+   date on a roadmap as when the thing ships. The status already says what is true. Row 110 becomes KEPT-AS-WAS for
+   its date (say so in the row).
+
+(c) NOTHING OF A HELD LINE'S MATTER IN A SOURCE FILE: in `src/components/howto/AboutManifesto.jsx` the comment over
+   the AI band quotes row 42's unbuilt sentence and says why; in `tests/ui/aboutManifesto.test.jsx` the RE-AIMED
+   comment gives the same reason. Cite the rows by number alone ("the strict pass, unit H, rows 41 to 43, ruled by the
+   chair"), with no quote of an unbuilt draft and no reason about how a narration is kept. The reason stands in your
+   table's row, where it belongs.
+
+(d) THE REALM'S MARK ON TWO MORE ABOUT PARAGRAPHS: "As time passes, economies, institutions and who holds power
+   change. ..." (the mechanism band's second paragraph) and "Every change has its reason" both speak of time moving
+   on, as "What changes as time passes" does, which already ends in `<UnderDevelopmentMark doors={DOOR.REALM} />`. Put
+   the same mark at the end of each. IF on your base a lone settlement can move forward in time outside the Realm, the
+   two lines are true as they stand: leave them, and say so in one line with the file and line that shows it.
+
+Then push, with the hook, and send ONE line: the sha and the rows touched. Your build then goes into the seventh
+merge. Say in your next line that you hold this message.

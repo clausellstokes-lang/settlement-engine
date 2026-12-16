@@ -1,0 +1,17 @@
+ORDER BY MESSAGE TO STRICT C 1, AS SENT at 06:52 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT C 1, 06:52 UTC on 2026-12-16. ONE MORE WORD, (d), after
+(b) and before (c)'s push, in the same build: STRICT B 1's table rows 5 and 20, ruled by me now (shown to the owner
+old beside new; he may strike them).
+- Row 5, the deck: `pricing.pageSubtitle` and `pricing.variant.pageSubtitle` in `src/copy/en.js` ("Generate a town in
+  seconds. Then run the region for years.") are GONE: the Pricing page prints no deck. Reason: "run the region for
+  years" promises the closed Realm without its mark, "in seconds" cannot be checked, and the plans below say the rest.
+- Row 20, Cartographer's line with the variant on: `pricing.variant.tiers.cartographer.tagline` becomes "Forge a
+  settlement, then run the region for years." and keeps its mark: move its key in
+  `src/components/pricing/closedLines.js` with it.
+Move their pins with them, red first: `tests/components/sellingDoors.test.jsx`, and
+`tests/lint/appVoice.register.json`, whose rows for these lines go or re-aim (the register only shrinks; say its count
+old beside new for my signature). Record the two rows in your STATE as built on my ruling of this hour, by row number
+of B's table. Say in your next line that you hold this message with the last one.

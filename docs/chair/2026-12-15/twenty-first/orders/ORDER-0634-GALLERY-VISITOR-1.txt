@@ -1,0 +1,51 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 06:34 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 06:36 UTC on 2026-12-16. ONE MORE UNIT, (48)
+READERS SAY, to build after (45)(b) and (43). It is the owner's proposal with my refinements. I drew it on the fifth
+merge and showed it to him at about 06:27 UTC.
+
+HIS WORDS, about 06:00 UTC: "Last thing, you know how we have the tags for the gallery settlements such as "well
+designed" etc. Those should not come from the user, but rather they should come from voters. So I propose next or near
+or in the comment section, commenters can choose amongst several options which of those tags they think best fits with
+the dossier, the top one gets on that view in the gallery all views, the top three show above the comment section."
+Then, about 06:24 UTC, of my refinement that a pick needs a free account: "So this requires them having an account
+then? I'm lay with that."
+
+(48)(a) THE PHRASES are the six of `src/data/galleryReactionVocab.js`. Their words stay as they are; the word pass
+owns them.
+
+(b) ONE PICK PER ACCOUNT PER SETTLEMENT. A signed-in reader picks the one phrase that fits best. Picking another moves
+   the pick, and pressing your own pick again takes it off. The maker cannot pick on their own settlement: no press is
+   offered to them, and the server refuses it. A signed-out visitor picks nothing; "Sign in to add yours" opens the
+   sign-in pop-up, the same way "Sign in to comment" does.
+
+(c) THE DATABASE is a NEW migration, 219 or the next free number. You never apply it and you run no `supabase`
+   command. The reactions table holds one row per settlement and account: the key changes, and where an account holds
+   more than one row today, the same migration keeps its newest and removes the rest. The toggle RPC (or a successor
+   with the same grants) sets, moves or clears that one pick. It refuses the settlement's own maker, and it keeps
+   every check it has today. The state RPC keeps its shape. Pin each guarantee in the repository's PGlite security
+   tests, red first: one row per account; the maker refused; a signed-out caller refused; today's checks kept. A
+   change to any file under `tests/security` is listed old beside new for my signature before your push. The migration
+   joins the owner's checklist; he applies it before the deploy.
+
+(d) THE GALLERY'S FACE. A listing card's line of reactions becomes one line: Readers say "<phrase>", in the site's own
+   quotation marks, naming the phrase most readers picked. It shows only once at least three readers have picked that
+   phrase, and it shows no count. Below three there is no line. A tie goes to the phrase that comes first in the
+   vocabulary.
+
+(e) A VISITOR'S PAGE. The row of six phrases under "From the maker" goes. Above Comments goes a section in the
+   comments' own head form. Its title is "Readers say". On the title's right: "Add yours" for a signed-in reader who
+   is not the maker, "Sign in to add yours" for a visitor signed out, and nothing for the maker. Under it is one line
+   of the top three phrases with their counts, joined by the middle dot the listing card uses today, for example: Well
+   made 12, Good history 7, Worth exploring 5. Show fewer if fewer were picked. With no pick yet, the line reads "No
+   picks yet." "Add yours" unfolds the six phrases as buttons under the line, and the reader's own pick wears the
+   black ink blot of a chosen option.
+
+(f) As drawn: the section's spacing is the comments' head's spacing; every word keeps the 14 px floor; every press
+   shows the hover sign.
+
+(g) SECURITY CLASS BY GUARANTEE, as your lane is, so I read the unit whole before it joins. Push it as its own commits
+   and report `GALLERY VISITOR 1 (48) BUILT <sha>`, with CHOICES MADE, FOR STRIKING, and the migration's file name.
+   Say in your next line that you hold this message.

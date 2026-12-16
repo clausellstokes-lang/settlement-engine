@@ -1,0 +1,16 @@
+ORDER BY MESSAGE TO CURES REDS 2, AS SENT at 05:45 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES REDS 2, 05:45 UTC on 2026-12-16. CLOSE NOW.
+
+By the owner's speed word ("Fast track it all and then we can fix it afterwards"), the reds are fixed after the word
+pass, and your place goes to the word pass now.
+(a) Push at once, by the explicit refspec, what passes the hook: the fourth merge's commit in your lane, and any unit
+   finished whole. A unit half made is not pushed: it stays in your RESUME PLAN.
+(b) In your STATE: each red still standing, by its test file and case name; for units (3) and (4), where each stands
+   and its next step; your RESUME PLAN current, for a successor on another account.
+(c) One line to the chair: `CURES REDS 2 CLOSED <full sha>`. Then end your turn. Nothing else follows from this
+   message.
+
+Say in your next line that you hold this message.

@@ -1,0 +1,8 @@
+ORDER BY MESSAGE TO STRICT J 1, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT J 1, 06:17 UTC on 2026-12-16. THE FIFTH MERGE IS PUSHED at
+`e2410d99dbb0910b61603e7bc9a3ba617e631f51`. Merge it into your lane before your build's push, and quote each control
+as it prints after it. A control another word unit renames on its own lane stays in your register with that lane until
+the join. Say in your next line that you hold this message.

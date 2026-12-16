@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO STRICT I 1, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT I 1, 06:17 UTC on 2026-12-16. THE FIFTH MERGE IS PUSHED at
+`e2410d99dbb0910b61603e7bc9a3ba617e631f51` (your (x)). Your build `01c1f840bd116daaff6e8f6927a0d1c77f1a63ea` goes into
+the sixth merge as it stands. Now merge the fifth into your lane and check every control your rows quote against how
+it prints after it. Where one differs, move your quote with its pin, red first, push, and send one line with the sha
+and the rows moved, old beside new. Where none differs, push the merge and say "none moved". Then close as your seat
+says. Say in your next line that you hold this message.

@@ -1,0 +1,8 @@
+ORDER BY MESSAGE TO CURES LOOK B 2, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 2, 06:17 UTC on 2026-12-16. THE FIFTH MERGE IS
+PUSHED at `e2410d99dbb0910b61603e7bc9a3ba617e631f51`. Your `44e0c2f54a8fe4251dfde4277f2c12b66d54124d` goes into the
+sixth merge as it stands. Merge the fifth into your lane before you build (47), so the fold rule is drawn on the
+joined pages. Say in your next line that you hold this message.

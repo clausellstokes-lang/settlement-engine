@@ -1,0 +1,32 @@
+ORDER BY MESSAGE TO FIFTH JOIN 15, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO FIFTH JOIN 15, 06:17 UTC on 2026-12-16. THE FIFTH MERGE ACCEPTED
+at `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, read by name: its history holds the fourth merge and your tips a to f;
+no commit of the visitor lane's own past fe4ebcf4 is inside (the six I found are cures-look-b's, which the visitor
+lane had merged); under tests/security/ campaignPartsReadThePage alone; nothing under supabase/; the commit after
+c5880f6b5aa8 is your STATE alone.
+
+THE SIXTH MERGE, upon `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, in this order, each at the exact sha and nothing
+past it, all read and accepted:
+- a. gallery-visitor-2026-12-15 at `40ea6f2d0fde47fba707d5d796df73c78cae0693` (SECURITY CLASS BY GUARANTEE; its (43)
+  to (46) read whole and accepted; it holds cures-look-b's 09f4667a). Nothing past it.
+- b. cures-look-2026-12-16 at `473fe109e960dcbf060964af358fb7a6eb62391d` (CURES LOOK 3, closed: (37), 2c, (42),
+  (37)(g), 2d). Its builder's note: a scratch merge of the fourth with this lane met in
+  tests/components/primitives/editorHalo.test.jsx alone.
+- c. cures-look-b-2026-12-16 at `44e0c2f54a8fe4251dfde4277f2c12b66d54124d` (its (36)(g)).
+- d. link-reach-2026-12-16 at `d5e5b4fb913289cfa70bf598101c31568563254e` (its (38), (38)(c), (39); closed).
+- e. strict-a-2026-12-16 at `84fa35f27fae85f25d90ae9e5ad5d5aa43eb9858` (past the fifth's 636dd96f, its table and STATE
+  alone).
+- f. strict-b-2026-12-16 at `fdeac8dbdf54eb5400b4fcbc3fd3211869bdac0a` (the plans' words, read whole and accepted).
+- g. strict-e-2026-12-16 at `f05ea5622f35603cdb28b71e22584395acf596c2` (the Compendium's words, accepted).
+- h. strict-i-2026-12-16 at `01c1f840bd116daaff6e8f6927a0d1c77f1a63ea` (the Guide's words, read whole and accepted).
+NOT IN IT: cures-reds past 673c2bfa (its later commits are its STATE and its own merge of the fourth); strict-c,
+strict-f, strict-h, strict-j (not yet read whole); every newer tip of the lanes above.
+WHERE A WORD LANE AND A LOOK LANE MEET IN ONE LINE: keep the word lane's words and the look lane's drawing; where you
+cannot tell which is which, stop and say the file and the line.
+Then lint, the build, the one security run with one worker on the merged tree before the push, the push by the
+explicit refspec, STATE with each meeting, and one line to me with the sha. Reds outside tests/security are listed TO
+FIX AFTERWARDS as before; a security case green in the join and red on the merged tree stops the merge.
+Say in your next line that you hold this message.

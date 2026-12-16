@@ -1,0 +1,9 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 06:17 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 06:17 UTC on 2026-12-16. THE FIFTH MERGE IS
+PUSHED at `e2410d99dbb0910b61603e7bc9a3ba617e631f51`. Your tip `40ea6f2d0fde47fba707d5d796df73c78cae0693` goes into
+the sixth merge as it stands. Build (45)(b) as ordered at 05:44 if it is not yet pushed; then merge the fifth into
+your lane and measure (43) on it, as my message of 05:29 said; push; one line with the sha and the measure. Say in
+your next line that you hold this message.

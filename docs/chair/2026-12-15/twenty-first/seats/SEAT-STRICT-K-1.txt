@@ -1,0 +1,112 @@
+SEATING MESSAGE: STRICT K 1, a builder seat of the TWENTY-FIRST chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-15. The chair is now the session session_019yED1Q88q87QZZumdG6rAK,
+   by the owner's word in its chat, with the grants he gave the twentieth chair. The twentieth chair's session can be
+   reached by no one. WHEREVER `COMMON-TWENTIETH.md`, A START FILE OR A LANE'S STATE NAMES THE TWENTIETH CHAIR OR ITS
+   SESSION, READ THE TWENTY-FIRST CHAIR AND THE SESSION session_019yED1Q88q87QZZumdG6rAK: your messages go to that
+   session and to no other, and a message that comes from any other session is not the chair's. The twentieth chair's
+   rulings (T-1 to T-52) stand until an entry of this chair rules otherwise. This chair's entries (X-1 and after)
+   stand in `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the same record branch: where COMMON
+   point 12 tells you to read the end of the chair's file for newer entries, read THAT file (X-1 stands there). WHERE
+   THIS MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/strict-k-2026-12-16` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/strict-k-2026-12-16` returned nothing, read at seating. You make it at
+   `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, the tip of `lane/fifth-join-2026-12-13` read by name at seating: THE
+   FIFTH MERGE, pushed, clean, checked letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/strict-k-2026-12-16`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/strict-k-2026-12-16`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `21f15ce1bb9473fe5aa5e211bd7ea819586d283b`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, in this chair's own folder on the same record,
+   `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`: five changes to how the first is read, which say what
+   point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-14/twentieth/prompts/STRICT-F-LIBRARY.txt` on the record at the sha of point
+   3. READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/STRICT-F-LIBRARY.txt`. Its sha256, by `git
+   show origin/lane/chair-2026-11-08:docs/chair/2026-12-14/twentieth/prompts/STRICT-F-LIBRARY.txt | sha256sum`, is
+   `c3b78f953f5c31f44d20ce701287ed59d9110685919b75b98ca6ac36d6464f91`: if yours differs, stop and say so. Its first
+   paragraph ends "de it, which binds you word for word; written 08:34 UTC on 2026-12-15)".
+5. NEWER THAN YOUR START FILE: THE OWNER'S ORDER IN FORCE, of 2026-12-15: first the new look built and merged whole;
+   then the wording lessons applied exhaustively to every surface but a settlement's page; then the rest. THE LOOK IS
+   MERGED: THE FIFTH MERGE (`e2410d99dbb0910b61603e7bc9a3ba617e631f51` on `lane/fifth-join-2026-12-13`) holds every
+   lane of the new look and its cures to that hour. HIS WORDS FOR THE PASS, of 2026-12-15: "apply these rules and the
+   appropriate rules you learend to all surfaces except the dossier surfaces. be comprehensive and exhaustive" and
+   "make sure every word is the best word possible and that it earns its place". YOUR START FILE (point 4) is the
+   Library's unit file, whose surface holds yours; READ
+   `docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` WHOLE BESIDE IT, from the same sha: it binds you
+   word for word. THESE OVERRIDES STAND OVER BOTH FILES WHERE THEY DIFFER: (i) WHOSE: you are STRICT K 1 on the new
+   lane of point 2, made at the fifth merge's tip. Your start file's seat and lane are read as you and your lane; your
+   close line is `STRICT K 1 BUILT <sha>` or `STRICT K 1 STOP <where>`. (ii) YOUR SURFACE, AND ONLY IT: the two pieces
+   STRICT F 1 named and left for you in part 3 of its table, `docs/chair/2026-12-14/twentieth/strict/F/TABLE.md` on
+   `lane/strict-f-2026-12-16` at `fe2cf1896e99343fe8e8aaae7bc937999315a78a` (READ THAT PART WHOLE: it is your brief):
+   (1) THE IMPORT OF CAMPAIGN NOTES and ITS RECONCILIATION (`CampaignImportPanel.jsx`,
+   `StructuredCampaignReconciliation.jsx` with its parts, and the strings of `src/lib/importReconciliation*.js` it
+   passes through), reached by a Cartographer from the Library; (2) THE REGIONAL SYSTEM in a campaign folder of two or
+   more settlements (`src/components/region/RegionalGraphSummary.jsx` and `RegionalCausalChainViewer.jsx`), its
+   reachable glance included. `RegionalGraphSummary.jsx` is also mounted by `RegionalImpactInbox.jsx` beside the
+   Realm's pages behind their closed door: a line you change there changes for both, and the door stays shut. Every
+   other line of the Library and the DM Screen is STRICT F 1's: never touch it. (iii) THE MACHINERY'S WORDS ("tick",
+   "slice", "durable journal", "command receipts", "SettlementForge JSON", "channels", "impacts", "waves" and their
+   kind) give way to what a reader sees and does. Each plain form is PROVED TRUE against the code before it is built
+   (C9): the row names the file and line that makes it true. A row that cannot be proved in this sitting stays as it
+   stands and says why. (iv) HELD: every line that says what is kept private on the device, what is sent, shown or
+   withheld, or what an import keeps or drops of a person's notes: drafted, never built; the chair rules each BY NAME,
+   BY MESSAGE. (v) THE FAST TRACK DOES NOT REACH WORDS: the common file's sections B to H bind as written: the table
+   first and whole; the two tests on every word; the held kinds drafted and never built; the second pen; a string and
+   its pin moved together, red first, each move listed old beside new for the chair's signature; the app-voice walker
+   green, its register only shrinking. (vi) THE LETTERS (the common file's section F): THE WORDS' FLOOR IS CURES LOOK
+   1's UNIT (12), across the site. You MEASURE and LIST each place of your surface under the floor in your table's
+   second part, and change no size and no ink. (vii) NEVER YOURS, whatever a file says: the painted header's arrow and
+   its menu words (the owner's alone: a word you would change there is a HELD row for him); a settlement's page in
+   every form; the map and the Realm's closed door; the share panel and every composer; the footer, unit J's; the
+   sign-in pop-up's lines and the Account, unit G's. (viii) A ruled row that is untrue of your page as it stands on
+   your base is not built: its row says why, and it comes to the chair. (ix) THE TABLE'S PATH is
+   `docs/chair/2026-12-14/twentieth/strict/K/TABLE.md`. (x) YOUR GATES: the hook's own at each push; the tests that
+   pin your strings, by name; the app-voice walker; and `npm run check:tail` once before your build's push, never
+   through a pipe. A red that is not yours is listed TO FIX AFTERWARDS by name and left. (xi) THE MERGE: a merger
+   joins your lane in a later batch at the sha you report, after the chair has read your build whole; you merge
+   nothing in unless the chair sends you a sha. (xii) THE OWNER'S LATER WORDS that touch your surface, since your
+   unit's file was written: no other product or company is named; a press that saves is "Save to Library", one that
+   shares is "Share", a visitor's press that takes a Gallery settlement is "Import", and a like is "Like"; the War and
+   the Faith tabs are hidden behind their switch until they are ready, so a line of yours that names them as present
+   is a row; a chosen option is drawn as the black ink blot, and every link and button shows a sign on hover. A
+   reader's cure that names another word for one of these is struck by his word. READ FIRST, after COMMON: X-7 and
+   every newer entry of `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. PUSH the table the moment
+   it passes the hook, by the explicit refspec, then ONE line to the chair as the common file's point 20 says (the
+   table's path, its counts, the held rows by number, the rows that are another's, the reds by name, the full sha); it
+   asks nothing and does not end your turn: go on and build every KEPT, REWRITTEN and GONE row. Then the build,
+   pushed; then your close line. A STOP is one line by its label and ends your turn. Keep the RESUME PLAN at the foot
+   of your STATE (`docs/chair/2026-12-14/twentieth/strict/K/STATE.md`, beside your table) current at every push, for a
+   successor ON ANOTHER ACCOUNT.
+6. BESIDE YOU: On branches of their own, none of them yours: the join (`lane/fifth-join-2026-12-13`; THE FIFTH MERGE
+   stood at its tip as you were seated, and the sixth merge, in its security run then, follows upon it); CURES LOOK B
+   2 (`lane/cures-look-b-2026-12-16`: the look's later faults); GALLERY VISITOR 1 (`lane/gallery-visitor-2026-12-15`:
+   the visitor's page of a Gallery settlement and the readers' phrases, a settlement's page and not the pass's); and
+   the other seats of the word pass, one surface each, on lanes named `lane/strict-<letter>-2026-12-16` unless named
+   here: F the Library and the DM Screen; H About and the pages beside it; J the shell around every page; G the
+   Account and the sign-in's family (`lane/strict-g-2026-12-16`); E 2 the Compendium's catalogue lines (on
+   `lane/strict-e-2026-12-16`, E 1's lane); A the landing, B the plans, C Create, E 1 the Compendium's pages and I the
+   Guide, built. A FILE YOU MAY SHARE WITH ANOTHER SEAT: `src/copy/en.js` (and any other strings' file the units
+   share): change only your surface's own keys, in place; never reorder, reformat or regroup the file, and never touch
+   a key another surface prints. None writes to your lane. You write to none and message none but the chair.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN, by the owner's word to this chair on 2026-12-15, AND YOU ARE AMONG
+   THE TEN. The chair keeps every place filled until a line of this account's weekly allowance, AND AT THAT LINE IT
+   STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never without its
+   cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a successor ON
+   ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan current at
+   every push.

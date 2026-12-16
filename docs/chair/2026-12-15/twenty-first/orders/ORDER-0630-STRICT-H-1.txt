@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO STRICT H 1, AS SENT at 06:30 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT H 1, 06:31 UTC on 2026-12-16. A REPEAT, IN CASE MY 06:17
+MESSAGE DID NOT REACH YOU: THE FIFTH MERGE IS PUSHED at `e2410d99dbb0910b61603e7bc9a3ba617e631f51` on
+`lane/fifth-join-2026-12-13`. Merge it into your lane now, before your build's push, and quote every control after
+that merge. Your TABLE at `f8c2850d33105fbac54b0697852154329b9fa999` is received; my rulings on its 20 HELD rows and
+its 4 ANOTHER'S rows follow by message. Until then, build every KEPT, REWRITTEN and GONE row; build no HELD row. Say
+in your next line that you hold this message.

@@ -1,0 +1,24 @@
+ORDER BY MESSAGE TO STRICT C 1, AS SENT at 06:51 UTC on 2026-12-16 (the hour written inside the message is the chair's
+own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is the
+message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO STRICT C 1, 06:51 UTC on 2026-12-16. I HAVE READ YOUR BUILD WHOLE
+(3a2a288059 and 651de820cb upon eafdbfab). THREE WORDS.
+
+(a) SIGNED: the three stored renders (`helpPopoverName.base.json`, `createBasicCensus.expected.json`,
+   `createAdvancedCensus.expected.json`): I compared their shapes and they differ by words alone, apart from the Age
+   "?" rows (2 and 4) that N9 takes out. Signed too: the census 37 -> 36, 43 -> 42 and seven "?" -> six; the floor 10
+   -> 9 with the welcome-back card's head (M8); and every pin moved with its string as your STATE lists them.
+
+(b) F15's CONTROL IS STRUCK (and K7's with it). The owner's later word governs: a sign-in on a page is redundant with
+   the sign-in at the top of the arrow (his order of about 03:33 UTC today, on the Library). The visitor's foot prints
+   plain words, no control: `hero.note` reads "Every size opens when you sign in." and HomeHero prints it as before
+   your build, `{t('hero.note')}`, with no split and no button. Move the visitor's census and the first screen's pins
+   back with it, red first, old beside new in STATE. F15 and K7 become REWRITTEN to that line; say the strike in the
+   rows.
+
+(c) THEN MERGE THE FIFTH MERGE `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (on `lane/fifth-join-2026-12-13`) INTO YOUR
+   LANE, resolving any meeting in your own words as the table says, and quote Create's first screen's controls after
+   it, as the others did. Push with the hook, then ONE line: the sha, and any file where the merge met yours.
+
+Your build then goes into the seventh merge. Say in your next line that you hold this message.

@@ -1,0 +1,29 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 05:44 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 05:44 UTC on 2026-12-16. (45) AND (46)
+ACCEPTED; ONE MORE UNIT, (45)(b).
+
+(45) at `db275d6a` read whole and ACCEPTED. (46) at `40ea6f2d` ACCEPTED on the fast track; the chair looks at it in
+   the merge.
+
+(45)(b), THE OWNER'S WORD of about 05:40 UTC on 2026-12-16: he struck the chair's line "visitor's page keeps its own
+copy of that line" with "No:". So:
+(a) THE VISITOR PAGE'S ACTIONS CARRY NO "Forge your own". Where the maker allows no copy (today the `gv-forge` line in
+   `GalleryDetail.jsx`), there is NO first line: the list begins with Like. The three Import cases stand exactly as
+   they are, words and presses. Its comment cites his word in place of "never a dead-end (P9)".
+(b) THE GALLERY'S EMPTY STATE: its "Forge your own" (`GalleryList.jsx`, the unfiltered branch of `.sg-actions`) goes
+   too, by his word of about 05:21 UTC, "Also remove the forge your own in the gallery page" (the chair's reading, for
+   striking). Where the list is filtered, "Clear filters" stays. If the row then holds nothing, it is not drawn.
+(c) NOT YOURS: the key `gallery.forgeYourOwn` stays in `src/copy/en.js`; `PublicDossierView.jsx` is unchanged (no
+   caller passes it `onForge`); Create's samples and the printed cover are not the Gallery.
+(d) PINS: each test that pins the forge line is re-aimed to its absence, red first, and none is loosened: the Import
+   cases stay pinned as they are. List each move old beside new in your STATE.
+(e) SECURITY CLASS BY GUARANTEE: the security folder's own run once before the push; a case green on your base and red
+   on your tree is a STOP by its label alone.
+
+Push by the explicit refspec; one line to the chair with the full sha; then end your turn. The fifth merge's sha
+follows when it is pushed, for (43)'s measure on it.
+
+Say in your next line that you hold this order.

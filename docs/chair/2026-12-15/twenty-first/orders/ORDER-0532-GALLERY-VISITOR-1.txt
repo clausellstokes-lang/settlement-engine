@@ -1,0 +1,10 @@
+ORDER BY MESSAGE TO GALLERY VISITOR 1, AS SENT at 05:32 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO GALLERY VISITOR 1, 05:32 UTC on 2026-12-16. READ WHOLE AND
+ACCEPTED: the merge at `b7e2a22e88` (the one meeting in dossierRail.css, both sides kept) and (44) at `594462abd0`:
+every changed line of the nine source files and the seven tests. Only words moved; keys, function names, data fields
+and server calls unchanged; nothing under `supabase/` or `tests/security/`; the guarantee test moves "Vote" to "Like"
+in four places and loosens nothing. Your table of words stands as built. Go on: (45), then (46). Say in your next line
+that you hold this message.

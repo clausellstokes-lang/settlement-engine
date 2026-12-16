@@ -2585,3 +2585,218 @@ an entry here rules otherwise. Entries are short; a ruling a seat waits on goes 
     the presumed-things walker's case 4; the packets' check, which stops at its third step; the chrome's index tabs
     (4); STRICT E 1's six and STRICT B 1's 22 reds found on their base; and the unit, design and browser batches not
     run on the merged trees.
+
+- **X-13 THE FIFTH MERGE ACCEPTED; THE SIXTH IN ITS SECURITY RUN; READERS SAY ORDERED ON THE OWNER'S PROPOSAL; THE
+  WORD BUILDS OF ABOUT AND CREATE READ WHOLE, THE ROADMAP'S DATES AND CREATE'S SECOND SIGN-IN STRUCK; STRICT H 1,
+  STRICT G 1, STRICT E 2 AND STRICT K 1 SEATED (written 06:55 UTC on 2026-12-16).**
+  - 1. HIS WORDS SINCE X-12, each answered at once and in plain words.
+    - (a) At about 05:38 UTC, on the chair's picture of the fourth merge's visitor page of a Gallery settlement at a
+      phone, he typed: "In this image the jump to has the triangle down though it's collapsed". The chair answered: he
+      is right; the "Jump to" list is folded at rest and its mark says open. The chair's census of the fourth merge
+      found more: four folds whose marks are reversed, folds still drawn with the filled pair, and small triangles
+      that mark no fold. RULED AS (47) at 05:39 UTC, to CURES LOOK B 2, after its (36)(g): every triangle on the site
+      follows the fold rule of the style guide (a triangle marks a fold and nothing else; folded is the small up
+      triangle, open the small down one), measured first by a census of every triangle the site draws, each cure
+      listed and pictured old beside new.
+    - (b) At about 05:40 UTC he typed: "And when are you going to do the exhaustive [the maker] pass?!" and, quoting
+      the chair's line "visitor's page keeps its own copy of that line.", struck it with "No:". The chair answered:
+      the pass is the word pass, built one builder to a surface: the landing and the Compendium built; Pricing,
+      Create, the Guide and the site's frame being built; the Library, About, the Gallery and the Account with the
+      sign-in not yet begun. The Library's builder was seated at once upon the fourth merge, without waiting for the
+      fifth, and the builder fixing reds was closed to free a place for About; all built by about 08:30 UTC and merged
+      by about 09:30 UTC, the chair's guess from the pages already done. On "No:", RULED AS HIS ORDER at 05:44 UTC, to
+      GALLERY VISITOR 1, (45)(b): the visitor page's actions carry no "Forge your own" (where the maker allows no copy
+      there is no first line, and the three Import cases stand as they are); and the Gallery's empty state loses its
+      own "Forge your own" too, the chair's reading of his word of about 05:21 UTC ("Also remove the forge your own in
+      the gallery page"), his to strike.
+    - (c) At about 05:58 UTC he asked whether the line under each settlement on the Gallery's first screen is the
+      maker's own. The chair answered: yes, each is the maker's own words, written when the settlement is shared; the
+      short phrases beside it are picked by the maker from a fixed list.
+    - (d) At about 06:00 UTC he proposed that those phrases come from readers and not from the maker: readers choose
+      among several, the top one shows on the listing, the top three above the comments; and asked how to refine it.
+      The chair answered with its refinements: a phrase is any signed-in reader's pick, not tied to commenting; one
+      pick for each reader and settlement; none from the maker; a phrase shows on a listing only once three readers
+      chose it, with no count; the six-phrase row under the maker's words goes. The chair drew it on the fifth merge,
+      at the desk and on a phone, and sent it at about 06:27 UTC with four faults numbered for striking.
+    - (e) At about 06:06 UTC, quoting the chair's line "Don't tie it to commenting. Any signed-in reader can pick. Far
+      more people will tap a phrase than write a comment.", he wrote: "Limited to one vote per settlement per ip". The
+      chair took one pick per settlement and pushed back on counting by a reader's network address: many readers share
+      one address, it is easy to change, and the Privacy text would have to say so. It drew one pick per account.
+    - (f) At about 06:12 UTC, stopping the chair's work, he wrote: "Go back to the check". The chair went back to
+      reading the fifth merge by name.
+    - (g) At about 06:24 UTC he wrote: "So this requires them having an account then? I'm lay with that. The
+      alternative is no safeguard and a single user can use multiple votes, or per ip address which you disagree
+      with." The chair answered: yes, a free account, as a Like and a comment need; a second pick then costs a second
+      sign-up with its own address; three brakes stand (one pick for each account and settlement, none from the maker,
+      three readers before a phrase shows on a listing); if picks are stuffed later, the next step is to count only
+      accounts whose address is confirmed. RULED AS HIS ORDER at 06:34 UTC: (48) READERS SAY to GALLERY VISITOR 1,
+      after (45)(b) and (43), with a new migration and its security cases written red first, the migration added to
+      his own list (point 7).
+    - (h) THE CHAIR'S OWN CORRECTION: among the fifth merge's faults the chair named Create's double rule under its
+      headline; a probe of the page found it deliberate (its file says the desk header closes there and the form
+      begins). The chair said so to him at once; nothing is ordered on it; his to strike.
+  - 2. WHAT THE CHAIR READ AND RULED SINCE X-12, each by message; the orders that may stand in this record are in
+    `orders/` (point 6).
+    - (a) GALLERY VISITOR 1: its merge at `b7e2a22e88` (the one meeting in the bookmark's stylesheet, both sides kept)
+      and (44) at `594462abd0`, READ WHOLE AND ACCEPTED at 05:32 UTC: only words moved, the vote's word to Like across
+      nine source files and seven tests; keys, function names, data fields and server calls unchanged; nothing under
+      `supabase/` or `tests/security/`; the guarantee test moves "Vote" to "Like" in four places and loosens nothing.
+      (45) at `db275d6a` READ WHOLE AND ACCEPTED at 05:44 UTC: the Gallery's head is its title and its tabs, its test
+      re-aimed to the absence. (46) at `40ea6f2d` ACCEPTED at 05:44 UTC on the fast track, its pictures seen: the
+      lower sheet's head dissolves as its foot does, drawn by the card's own paper turned over, with no shape of its
+      own. (45)(b) ordered, point 1 (b).
+    - (b) CURES LOOK 3: (37) at `a040fc65f1` ACCEPTED at 05:32 UTC on the fast track, its rules read and its pictures
+      seen: the main row's chosen tab in its three-sided box; the chosen sub tab and the editor's chosen tab in the
+      kit's black blot; the four main tabs evenly spaced at 390 and 360; nothing moves on choosing. Its resume plan's
+      2c at `98778494` ACCEPTED on the fast track, read whole: the privacy block's notes on the Account at 14 px at
+      the desk as on a phone, size only, no word, control or behaviour changed. It goes on with (37)(g) and (42).
+    - (c) CURES LOOK B 2: the chips at `36baf30531` ACCEPTED at 05:32 UTC on the fast track: Create's chosen chips and
+      included resources in the kit's black blot, the rest plain words with the hover sign, no square edge, no word
+      changed, the old chip style left for its callers off Create. (36)(g) at `44e0c2f5` ACCEPTED on the fast track,
+      read whole and its pictures seen: a signed-out visitor's one size, Town, in the black blot, standing alone as
+      wide as its words. It goes on with (47), point 1 (a).
+    - (d) THE WORD PASS'S HELD ROWS: STRICT B 1's 76 held rows, and STRICT C 1's and STRICT J 1's rows on the plans'
+      keys and the purchase's return notices, ruled line by line at 05:35 UTC; STRICT I 1's table of the Guide at
+      `8db2d512` (120 rows: 14 kept, 90 rewritten, 13 gone, 3 held) read, its three held rows ruled at 05:49 UTC, and
+      its second pen's mark 20 settled from the plans' gate. All BY MESSAGE ALONE: they touch held kinds, and this
+      record holds that they were ruled and none of their words.
+    - (d2) THE WORD BUILDS READ WHOLE AND ACCEPTED for the word merge: STRICT B 1's held rows at `fdeac8db` (05:46
+      UTC; 43 drafts as they stood, four rows in the chair's words, the AI line gone whole with its key, the rows of
+      others left; its pins moved with their strings, old beside new in its STATE; nothing under `supabase/` or
+      `tests/security/`); STRICT I 1's build at `45910ed0` and its ruled rows at `01c1f840` (05:51 UTC; every
+      rewritten and gone row of its table; the essay left the Guide by its unit's file, its pins re-aimed to the
+      essay's absence with anchors the same render prints, none deleted; a guard that every control the Guide quotes
+      is printed by the file it names, with a register that only shrinks, holding the controls other word units rename
+      on their own lanes until the join).
+    - (e) CURES REDS 2 CLOSED by the chair at 05:45 UTC, by the owner's speed word of 22:34 UTC on 2026-12-15 ("Fast
+      track it all and then we can fix it afterwards"): the reds are fixed after the word pass, and its place went to
+      the word pass. It pushes what passes the hook, lists each red standing by file and case, and leaves its RESUME
+      PLAN; its units (3) and (4) wait on its lane, and the fourth merge's commit in it.
+    - (f) SLIPS: two of the chair's messages of 05:35 UTC were labelled 05:36 (the label ahead of the sending; the
+      hour of each order's first line is the sending's).
+    - (g) THE FIFTH MERGE ACCEPTED at 06:17 UTC, read by name: its history holds the fourth merge and the six tips
+      ordered; no commit of the visitor lane's own past `fe4ebcf40463ceeaf38ff42bb245b81ec67660ad` is inside (the six
+      found there are CURES LOOK B 2's, which that lane had merged); under `tests/security/` one case alone, read
+      whole before; nothing under `supabase/`; the commit after its last merge is its STATE alone.
+    - (h) THE SIXTH MERGE ORDERED at 06:17 UTC to FIFTH JOIN 15, upon the fifth, each at its exact sha and nothing
+      past it: (a) GALLERY VISITOR 1 at `40ea6f2d0fde47fba707d5d796df73c78cae0693`; (b) CURES LOOK 3 at
+      `473fe109e960dcbf060964af358fb7a6eb62391d`, closed; (c) CURES LOOK B 2 at
+      `44e0c2f54a8fe4251dfde4277f2c12b66d54124d`; (d) LINK REACH 1 at `d5e5b4fb913289cfa70bf598101c31568563254e`,
+      closed; (e) STRICT A 1 at `84fa35f27fae85f25d90ae9e5ad5d5aa43eb9858`; (f) STRICT B 1 at
+      `fdeac8dbdf54eb5400b4fcbc3fd3211869bdac0a`; (g) STRICT E 1 at `f05ea5622f35603cdb28b71e22584395acf596c2`; (h)
+      STRICT I 1 at `01c1f840bd116daaff6e8f6927a0d1c77f1a63ea`. Where a word lane and a look lane meet in one line,
+      the word lane's words and the look lane's drawing are kept. The fifth's sha went the same minute to every
+      builder working.
+    - (i) CLOSES: STRICT B 1 closed at `713398a030bec2410e7fd1809d5bf1de9f45be82` (its STATE alone); STRICT I 1 merged
+      the fifth at `ef02e6f3ee204cfc7be7e9f11849f194f0106054`, none of its quoted controls moved, and closed; CURES
+      REDS 2's last commit is `3d1c5acda3f04cab23d4e62d151418c6c71bea5d`, its STATE alone, naming each of the 170 red
+      cases by file and case; CURES LOOK 3 closed at `473fe109`; STRICT C 1 built the chair's five plan lines of 05:36
+      UTC at `651de820cbbf04d3eb39915262765115be8c85ab` and waited.
+    - (j) STRICT H 1's table at `f8c2850d33105fbac54b0697852154329b9fa999` (About, the Hall, the First Hundred, the
+      Roadmap, the feedback dialog: 152 rows) and STRICT F 1's table at `fe2cf1896e99343fe8e8aaae7bc937999315a78a`
+      (the Library) read; their held rows ruled line by line at 06:34 UTC, BY MESSAGE ALONE, and the legal pages' rows
+      left unbuilt for the owner's lawyer. The two pieces STRICT F 1 named and did not build went to a new builder,
+      STRICT K 1 (point 4).
+    - (k) STRICT H 1's build at `cadd727bd6da84b68be3032b240bc524a5833f86` (the fifth merged in, the held rows built
+      as ruled) READ WHOLE at 06:48 UTC: its pins moved with their strings and the app voice register's one row
+      re-aimed (its count unchanged) SIGNED; THE ROADMAP'S DATES STRUCK, shown to the owner for striking: all six
+      entries read July 20, 2026, which reads as a roadmap left alone, and a reader takes a roadmap's date for when a
+      thing ships, while the status already says what is true; nothing of a held line's matter in a source or test
+      comment, the rows cited by number alone; the Realm's mark at the end of two more About paragraphs on time
+      passing, as the third such paragraph has it, unless a lone settlement moves forward in time outside the Realm.
+      It then joins the seventh merge.
+    - (l) STRICT C 1's build at `3a2a288059ad25541f4d3285ee50416710963fb2` and `651de820` upon the third merge READ
+      WHOLE at 06:51 UTC: its three stored renders SIGNED after the chair compared their shapes (words alone, apart
+      from the rows of the Age field's help mark, which its row N9 takes out, the mark having no note of its own); the
+      census of Create's controls 37 to 36 and 43 to 42; the floor 10 to 9 with the welcome-back card's head; its
+      pins. F15's and K7's control STRUCK, shown to the owner for striking: the owner's later word holds that a
+      sign-in on a page is redundant with the one at the top of the arrow, so the visitor's foot reads "Every size
+      opens when you sign in." with no control. At 06:52 UTC the chair ruled STRICT B 1's rows 5 and 20, the owner's
+      own lines, and showed him both for striking: the Pricing page's deck goes (it promised the closed Realm without
+      its mark, and "in seconds" cannot be shown); Cartographer's line with the plans' variant on reads "Forge a
+      settlement, then run the region for years." and keeps its mark. STRICT C 1 builds them, merges the fifth, then
+      joins the seventh.
+    - (m) CURES LOOK B 2's (47) at `b7c1eeee4f1fa218cb699d2dafd08006ee1c0f22` read: every triangle the site draws
+      counted, 63 lines, each with its verdict; the "Jump to" list folded at rest with its mark at rest; four reversed
+      folds turned; every filled pair of fold marks made the small pair. Its moves 9 to 13 SIGNED at 06:35 UTC, 13
+      being Create's stored census, whose folded mark changed by one substitution of one glyph. The sha that signing
+      quotes, `e4af71c0a25b4c5fb0c78ad62aa4c0dfda61bcfe`, was the builder's own mistyping: its tip after merging the
+      fifth is `e4af71c0a5824323acea36dfdaedc926c702d377`, then `462dffc4236fbbe1ac3f372524ce92fc53517cb9` (its STATE
+      alone), which joins the seventh merge. The visitor page's two old vote marks it named are GALLERY VISITOR 1's.
+    - (n) STRICT G 1's rows for its pages sent BY MESSAGE ALONE in two parts at 06:41 and 06:46 UTC; every message its
+      pages show a visitor is drafted and not built, for the chair's ruling by message.
+    - (o) SLIPS: the order of (48) sent at 06:34 UTC is labelled 06:36; the signing sent to CURES LOOK B 2 at 06:35
+      UTC is labelled 06:41; one message by message alone was labelled a minute before its sending. The first line of
+      each filed order gives the sending's hour.
+  - 3. THE FIFTH MERGE: PUSHED by FIFTH JOIN 15 at about 06:10 UTC on 2026-12-16 at
+    `e2410d99dbb0910b61603e7bc9a3ba617e631f51`, read by name and ACCEPTED at 06:17 UTC (point 2 (g)): its one security
+    run had the join's own two cases red and no other; its lint and build passed. The chair built it, looked at every
+    page at the desk, and sent the owner five pictures with seven faults numbered for striking: the Gallery's gold
+    Forge your own and the old vote marks, gone in the sixth merge; the visitor's Actions line, GALLERY VISITOR 1's
+    (45)(b); Create's size line and its dot, gone in the sixth; the Library's signed-out line, STRICT F 1's row; the
+    visitor's straight-edged strip, gone in the sixth; and the paper's soft edge, which looks lower than a made
+    town's, left as it is. THE SIXTH MERGE (point 2 (h)) is in its one security run at this entry's writing, begun at
+    about 06:23 UTC; once pushed it is read by name first, its history holding the eight tips ordered and nothing past
+    them, then its sha goes to every builder working.
+  - 4. SEATED SINCE X-12: STRICT F 1 at 05:43 UTC on `lane/strict-f-2026-12-16`, new, upon the fourth merge
+    `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd`, the Library's words, security class by guarantee, told to merge the
+    fifth merge before it builds; STRICT H 1 at 06:08 UTC on `lane/strict-h-2026-12-16`, new, upon the fourth merge,
+    About and its pages, in CURES REDS 2's place; STRICT G 1 at 06:38 UTC on `lane/strict-g-2026-12-16`, new, upon the
+    fifth merge, the Account and the sign-in's family, SECURITY CLASS BY GUARANTEE, words alone, its rows by message;
+    STRICT E 2 at 06:39 UTC on `lane/strict-e-2026-12-16` at `f05ea562`, STRICT E 1's successor: the fifth merged
+    first, then the catalogue's machinery lines at their source and E 1's row 77, its part 4 not built; STRICT K 1 at
+    06:40 UTC on `lane/strict-k-2026-12-16`, new, upon the fifth merge, the two pieces STRICT F 1 named (point 2 (j)),
+    its held lines by message. WORKING: FIFTH JOIN 15 (the sixth merge), GALLERY VISITOR 1, STRICT C 1, STRICT E 2,
+    STRICT F 1, STRICT G 1, STRICT H 1, STRICT J 1 and STRICT K 1: nine. CURES LOOK B 2 holds. STRICT D 1, the
+    Gallery's words, is seated once the sixth merge lands, in the tenth place.
+  - 5. THE TIPS, each read by name:
+
+| seat | lane | tip read by name at 06:55 UTC |
+|---|---|---|
+| FIFTH JOIN 15 (the sixth merge, in its security run) | `lane/fifth-join-2026-12-13` | `e2410d99dbb0910b61603e7bc9a3ba617e631f51` |
+| GALLERY VISITOR 1 (security class; (45)(b), (43), then (48) Readers say) | `lane/gallery-visitor-2026-12-15` | `d66586b70e904337878090916aef8c3f82622fe7` |
+| CURES LOOK B 2 ((47) built and signed; holds; joins the seventh at 462dffc4) | `lane/cures-look-b-2026-12-16` | `462dffc4236fbbe1ac3f372524ce92fc53517cb9` |
+| CURES LOOK 3 (closed; in the sixth at 473fe109) | `lane/cures-look-2026-12-16` | `473fe109e960dcbf060964af358fb7a6eb62391d` |
+| CURES REDS 2 (closed) | `lane/cures-reds-2026-12-16` | `3d1c5acda3f04cab23d4e62d151418c6c71bea5d` |
+| LINK REACH 1 (closed; in the sixth at d5e5b4fb) | `lane/link-reach-2026-12-16` | `d5e5b4fb913289cfa70bf598101c31568563254e` |
+| STRICT A 1 (done; in the sixth at 84fa35f2) | `lane/strict-a-2026-12-16` | `84fa35f27fae85f25d90ae9e5ad5d5aa43eb9858` |
+| STRICT B 1 (closed; in the sixth at fdeac8db) | `lane/strict-b-2026-12-16` | `713398a030bec2410e7fd1809d5bf1de9f45be82` |
+| STRICT C 1 (Create; read whole; F15 struck; rows 5 and 20 of B; merges the fifth) | `lane/strict-c-2026-12-16` | `651de820cbbf04d3eb39915262765115be8c85ab` |
+| STRICT E 2 (the Compendium; E 1 closed, in the sixth at f05ea562) | `lane/strict-e-2026-12-16` | `d26a4c334aa3a89e68420c4d2edf8040944943fe` |
+| STRICT F 1 (the Library; held rows ruled) | `lane/strict-f-2026-12-16` | `fe2cf1896e99343fe8e8aaae7bc937999315a78a` |
+| STRICT G 1 (the Account and the sign-in; security class; seated 06:38 UTC) | `lane/strict-g-2026-12-16` | `46c494cd8ef8d4b329a52512cfbeae1563faed5f` |
+| STRICT H 1 (About; read whole at cadd727b; three fixes ordered) | `lane/strict-h-2026-12-16` | `677813e99475b3fc69af426cb2ab93461797d1f4` |
+| STRICT I 1 (the Guide; closed; in the sixth at 01c1f840) | `lane/strict-i-2026-12-16` | `ef02e6f3ee204cfc7be7e9f11849f194f0106054` |
+| STRICT J 1 (the shell) | `lane/strict-j-2026-12-16` | `194489e0c966184331a4f771e60195faade6320b` |
+| STRICT K 1 (notes brought in, and the regional system; seated 06:40 UTC) | `lane/strict-k-2026-12-16` | not yet made |
+
+  - 6. ORDERS FILED SINCE X-12, letter for letter: `ORDER-0532-CURES-LOOK-3.txt`, `ORDER-0532-CURES-LOOK-B-2.txt`,
+    `ORDER-0532-GALLERY-VISITOR-1.txt`, `ORDER-0539-CURES-LOOK-B-2.txt`, `ORDER-0544-GALLERY-VISITOR-1.txt`,
+    `ORDER-0545-CURES-REDS-2.txt`, `ORDER-0551-CURES-LOOK-3.txt`, `ORDER-0617-CURES-LOOK-B-2.txt`,
+    `ORDER-0617-FIFTH-JOIN-15.txt`, `ORDER-0617-GALLERY-VISITOR-1.txt`, `ORDER-0617-STRICT-B-1.txt`,
+    `ORDER-0617-STRICT-F-1.txt`, `ORDER-0617-STRICT-H-1.txt`, `ORDER-0617-STRICT-I-1.txt`,
+    `ORDER-0617-STRICT-J-1.txt`, `ORDER-0630-STRICT-H-1.txt`, `ORDER-0634-GALLERY-VISITOR-1.txt`,
+    `ORDER-0635-CURES-LOOK-B-2.txt`, `ORDER-0648-STRICT-H-1.txt`, `ORDER-0651-STRICT-C-1.txt`,
+    `ORDER-0652-STRICT-C-1.txt`. The rulings on the Account, on the sign-in's family and on the purchase are by
+    message alone and stand in no pushed file.
+  - 7. WHAT IS OWED: (1) THE SIXTH MERGE, once pushed: read by name; its sha to every builder working; the chair
+    builds it and sends the owner its pages, faults first, numbered, the visitor's comment mark among them. (2) STRICT
+    D 1 seated upon the sixth. (3) THE SEVENTH MERGE ordered once the sixth lands, each tip read whole first where it
+    holds words: STRICT C 1 after its strike, B's two rows and its merge of the fifth; STRICT H 1 after its three
+    fixes; STRICT F 1, STRICT J 1, STRICT G 1, STRICT E 2 and STRICT K 1 as they build; STRICT I 1's merge of the
+    fifth at `ef02e6f3`; GALLERY VISITOR 1's (45)(b), (43) and (48); CURES LOOK B 2 at `462dffc4`. ONE MEETING
+    FORESEEN: Create's stored census of the advanced form is changed by both STRICT C 1 (words) and CURES LOOK B 2
+    (its folded mark, one glyph); it is made from STRICT C 1's file with that one glyph substituted as CURES LOOK B 2
+    substituted it, then its case is run. (4) Then the rest of N-145, in the owner's order. (5) From the chair's own
+    hand: the sign-in pop-up after the pass, old beside new; the walk of every page at the desk and the phone; the
+    phone's first-load measure. (6) On the owner's own list, his alone: migration 218 and Readers say's migration (219
+    or the next free number) applied by his hands before the deploy, once merged, and only then the comment votes'
+    switch turned on by its one line. TO FIX AFTERWARDS, carried to his list: the script's size over its budget;
+    Create's first-screen guards; the arrow header's case; the voice's mechanics (2); the join's own two security
+    reds; the editor halo's A2a and A2b; the Gallery's listing guards (15) and fold mark (1); the landing closer's
+    corner case and the landing's pin of the old vote count's word; the presumed-things walker's case 4; the packets'
+    check, which stops at its third step; the chrome's index tabs (4); the word builders' base reds (STRICT E 1's six,
+    STRICT B 1's 22, STRICT I 1's four, STRICT C 1's 26); the Gallery page's two and its count words' one; CURES REDS
+    2's standing reds, each named in its STATE; the phone chrome's floor census (3); About's operations count case;
+    Create and the Compendium disagreeing on the threat of two archetypes; a sample page's own copy of two old plan
+    lines; and the unit, design and browser batches not run on the merged trees.

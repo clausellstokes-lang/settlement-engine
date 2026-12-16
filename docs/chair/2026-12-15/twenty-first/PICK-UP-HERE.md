@@ -1,4 +1,4 @@
-# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 05:31 UTC on 2026-12-15)
+# Pick up here: the twenty-first chair (first written 15:19 UTC on 2026-12-15; last written 06:55 UTC on 2026-12-15)
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
@@ -21,29 +21,32 @@ by itself; the next chair rules on each step.
    skin's buttons are blots too; THE TWO VOICES STAND (the header and the paintings are not toned down, the sheets not
    stripped further); the Gallery's first screen draws its listings as Create's Founding Worlds entries are drawn,
    with no boxes.
-6. WHERE THE WORK STANDS IS X-12, READ WITH X-11, X-10, X-9, X-8 AND X-7. X-7's points 2 (c) to (i) are THE FAST
-   TRACK, the owner's word of 22:34 UTC on 2026-12-15 for look-only work: it binds the next chair and every seat. THE
-   JOIN: THE ONE MERGE at `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at
-   `bb487ca572c72aee94e1f5663254fab17a45013c` (X-9 point 3), THE THIRD MERGE at
-   `eafdbfab9d96666a04d208396e4716a8e28afa3b` (X-10 point 3), THE FOURTH MERGE at
-   `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd` (X-12 point 2 (a)), THE FIFTH MERGE (X-12 point 3), THE SIXTH MERGE once
-   the fifth lands (X-12 point 7 (2)). FIRST read `lane/fifth-join-2026-12-13` by name. A tip whose history holds
-   `fe4ebcf40463ceeaf38ff42bb245b81ec67660ad` and `673c2bfad960356bb1790eca7330089dd6f3e563` is the fifth merge or
-   later. Send each newly pushed merge's sha to every seat working. X-12's point 5 is the table of tips, its point 2
-   what each seat built and what the chair read and ordered, its point 7 what is owed, in order. Each lane's STATE
-   holds its RESUME PLAN at its foot.
-7. BEFORE A SEAT BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. BUILT SINCE X-7, each from its drawing: the link's
+6. WHERE THE WORK STANDS IS X-13, READ WITH X-12, X-11, X-10, X-9, X-8 AND X-7. X-7's points 2 (c) to (i) are THE FAST
+   TRACK, the owner's word of 22:34 UTC on 2026-12-15 for look-only work: it binds the next chair and every builder;
+   words are not on it, and each word build is read whole before it joins. THE JOIN: THE ONE MERGE at
+   `485cf28e978ad089b517fd3aa19ac9a6a4096063` (X-8), THE SECOND MERGE at `bb487ca572c72aee94e1f5663254fab17a45013c`
+   (X-9 point 3), THE THIRD MERGE at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (X-10 point 3), THE FOURTH MERGE at
+   `495d06e12fc2e5ebfe31d9e8d95f475a71c91dfd` (X-12 point 2 (a)), THE FIFTH MERGE at
+   `e2410d99dbb0910b61603e7bc9a3ba617e631f51` (X-13 point 3), THE SIXTH MERGE (X-13 point 2 (h)), THE SEVENTH once the
+   sixth lands (X-13 point 7 (3)). FIRST read `lane/fifth-join-2026-12-13` by name: a tip whose history holds
+   `e2410d99dbb0910b61603e7bc9a3ba617e631f51` and `01c1f840bd116daaff6e8f6927a0d1c77f1a63ea` is the sixth merge or
+   later. Send each newly pushed merge's sha to every builder working. X-13's point 5 is the table of tips, its point
+   2 what each builder built and what the chair read and ordered, its point 7 what is owed, in order. Each lane's
+   STATE holds its RESUME PLAN at its foot.
+7. BEFORE A BUILDER BUILDS A NEW FORM THE OWNER SEES ITS DRAWING. BUILT SINCE X-7, each from its drawing: the link's
    sign; the prices' table in two columns; the Library's sheet; the visitor's page of a Gallery settlement with its
    comments on the paper and their up vote behind a switch that ships off; the Account's look; Create's two kinds of
-   fold head; THE WORDS' FLOOR; the blot's hover wave. ORDERED FROM THE CHAIR'S PICTURES, his to strike: the cures of
-   X-9 point 2 (g), X-10 point 2 (h) and (j), and X-12 point 2 (a); FROM HIS OWN WORDS, X-10 point 1, X-11 point 1 and
-   X-12 point 1: (24) widened and (26) to (37), the compare section without names, the dossier's chosen sub tab as the
-   black blot with the main row's three-sided box kept, the like's mark as the OUTLINE of a thumbs-up and its word
-   Like, the Gallery's face without its Forge your own, and a signed-out visitor's one size in the black blot. THE
-   RULE OF LINES AND BLOTS, his word (X-11 point 1 (c)): lines stay crisp ink rules; only filled things are blots. THE
-   STYLE GUIDE in the twenty-first chair's folder is the measure of every look choice. Owed to him from the chair's
-   own hand: pages from the joined tree after each merge; the sign-in pop-up after the pass; the landing's AI line for
-   his word. He strikes by number; what he does not strike is built.
+   fold head; THE WORDS' FLOOR; the blot's hover wave. DRAWN AND ORDERED: READERS SAY (X-13 point 1 (d) to (g)), shown
+   to him at about 06:27 UTC. ORDERED FROM THE CHAIR'S PICTURES, his to strike: the cures of X-9 point 2 (g), X-10
+   point 2 (h) and (j), X-12 point 2 (a) and X-13 point 3; FROM HIS OWN WORDS, X-10 to X-13 point 1: (24) widened and
+   (26) to (37), the compare section without names, the dossier's chosen sub tab as the black blot with the main row's
+   three-sided box kept, the like's mark as the OUTLINE of a thumbs-up and its word Like, the Gallery's face without
+   its Forge your own, a signed-out visitor's one size in the black blot, every triangle a fold mark and nothing else.
+   STRUCK BY THE CHAIR in word builds and shown to him: the roadmap's dates, Create's second sign-in, the Pricing deck
+   (X-13 point 2 (k) and (l)). THE RULE OF LINES AND BLOTS, his word (X-11 point 1 (c)): lines stay crisp ink rules;
+   only filled things are blots. THE STYLE GUIDE in the twenty-first chair's folder is the measure of every look
+   choice. Owed to him from the chair's own hand: pages from the joined tree after each merge; the sign-in pop-up
+   after the pass. He strikes by number; what he does not strike is built.
 8. THE CHAIR READS FIRST ONLY A SECURITY-CLASS LANE AND ANY LINE THAT OPENS THE SHARE PANEL (X-7 point 2 (e)); every
    other look-only tip is named to the joiner unread and read afterwards. ONE security run on each merged tree before
    its push stands (X-7 point 2 (h)). THE JOINED TREE CARRIES ITS REDS BY NAME UNDER 'TO FIX AFTERWARDS' (X-7 point 9

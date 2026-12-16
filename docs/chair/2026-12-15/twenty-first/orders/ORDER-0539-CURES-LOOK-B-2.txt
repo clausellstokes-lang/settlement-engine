@@ -1,0 +1,35 @@
+ORDER BY MESSAGE TO CURES LOOK B 2, AS SENT at 05:39 UTC on 2026-12-16 (the hour written inside the message is the
+chair's own label and may differ from this by a few minutes; this line's hour is the sending's). The text beneath is
+the message, letter for letter, save that its triangle glyphs are written by their names and code points, the record
+holding ASCII alone.
+
+FROM THE CHAIR (session_019yED1Q88q87QZZumdG6rAK) TO CURES LOOK B 2, 05:39 UTC on 2026-12-16. ONE MORE UNIT, (47),
+AFTER (36)(g). Fast track: look only, no word changes, CHOICES MADE for striking.
+
+(47) EVERY TRIANGLE ON THE SITE FOLLOWS THE FOLD RULE. The owner, on my picture of a visitor's page of a Gallery
+   settlement at a phone, at about 05:38 UTC: "In this image the jump to has the triangle down though it's collapsed".
+   THE RULE (the style guide, his word of 2026-12-15): a triangle marks a fold and nothing else; FOLDED is [the small
+   up triangle, U+25B4] and OPEN is [the small down triangle, U+25BE], in that one pair of glyphs.
+MEASURE FIRST, on your lane's tip: a census of every triangle the site draws (components, stylesheets, strings), each
+listed in your STATE with where it stands, what it marks, its glyph folded and open, and your verdict. Then cure each
+that breaks the rule. Found on the fourth merge, at the least:
+(a) the "Jump to" select of a settlement's page at a phone (`src/components/organic/sectionList.css`, the select's
+   mark, always [the small down triangle, U+25BE]): it is folded at rest, so it shows [the small up triangle, U+25B4],
+   as "Actions" beside it does.
+(b) folds whose marks are reversed ([the small down triangle, U+25BE] folded, [the small up triangle, U+25B4] open):
+   the People roll (`src/styles/organicPeopleRoll.css`), the Relationships press (`organicRelationships.css`), the
+   History annal (`organicHistory.css`), the editor's fold toggle (`organicEditStack.css`). Turn them.
+(c) folds drawn with the filled pair [the filled up triangle, U+25B2] [the filled down triangle, U+25BC] (under
+   `src/components/new/`, and `InstitutionalGrid.jsx`, `ServicesTogglePanel.jsx`, `TradeDynamicsPanel.jsx`), wherever
+   they still print on the new look: the site's pair, by the rule; where one marks open with [the filled up triangle,
+   U+25B2] it is turned.
+(d) a triangle that marks no fold (a bullet, a pointer, the step under way: the [the small right triangle, U+25B8]
+   bullets in `neighbourComponents.jsx`, the [the small right triangle, U+25B8] in `InstitutionalGrid.jsx`, the [the
+   small right triangle, U+25B8] of the step under way in `PipelineReveal.jsx`): a mark that is not a triangle, the
+   page's own bullet or the ink dot, your choice, listed.
+NOT TOUCHED: `src/components/map/` (closed to every seat); the admin page's rise and fall marks (not folds); the look
+samples under `src/components/organic/samples/`, which no page prints; a glyph inside data (a tradition's sign, a
+verdict's warning mark); the Gallery like's old mark, which the outline replaces in the sixth merge. A test that pins
+a reversed or filled mark is re-aimed to the rule, never deleted, skipped or weakened. Pictures old beside new: (a) at
+390, and one of each kind in (b) and (c) at 1440. One push, one line to me with the sha. Say in your next line that
+you hold this message.
