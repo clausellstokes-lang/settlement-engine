@@ -1137,7 +1137,7 @@ export const en = Object.freeze({
     libraryPdfFail:      'The PDF could not be made. Try again.',
     worldBookFail:       'The world book could not be made. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
-    publishBlocked:      'Can’t publish yet: {count} consistency {issues} to resolve: {details}',
+    publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
     mapLoadFail:         'The map could not be loaded. Try once more.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',

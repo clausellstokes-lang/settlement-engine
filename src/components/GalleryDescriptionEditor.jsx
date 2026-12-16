@@ -217,7 +217,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
           </span>
         )}
         <span style={{ color: used >= maxLength ? AMBER_DEEP : MUTED, fontWeight: 700 }}>
-          {used}/{maxLength}
+          {used.toLocaleString('en-US')} / {maxLength.toLocaleString('en-US')}
         </span>
       </div>
     </div>

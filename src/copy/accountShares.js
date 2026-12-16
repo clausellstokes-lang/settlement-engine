@@ -9,9 +9,9 @@ export const ACCOUNT_SHARES = Object.freeze({
   /** The kinds: a campaign is a map shared with its campaign. */
   kindMap: 'Map',
   kindCampaign: 'Campaign',
-  /** The states: listed in the gallery, or shared by a party link. */
+  /** The states: listed in the gallery, or shared by a private link. */
   stateListed: 'In the Gallery',
-  stateLinked: 'Party link',
+  stateLinked: 'Private link',
   /** A map with no title. */
   untitled: 'Untitled map',
   /** The controls, one per share. */
@@ -41,9 +41,9 @@ export function removeQuestion(name) {
   return `Remove ${name} from the Gallery?`;
 }
 
-/** The confirm question for ending a party link. */
+/** The confirm question for ending a private link. */
 export function endQuestion(name) {
-  return `End the party link to ${name}?`;
+  return `End the private link to ${name}?`;
 }
 
 /** A control's accessible name: its own words, then the title it acts on. */

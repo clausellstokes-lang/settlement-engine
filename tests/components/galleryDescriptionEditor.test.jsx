@@ -107,13 +107,13 @@ describe('GalleryDescriptionEditor — length cap counts visible text, not marku
       <GalleryDescriptionEditor value="<p>Hello</p>" onChange={onChange} maxLength={maxLength} />,
     );
     // Seeded value is 5 visible chars.
-    expect(getByText(`5/${maxLength}`)).toBeTruthy();
+    expect(getByText(`5 / ${maxLength.toLocaleString('en-US')}`)).toBeTruthy();
 
     const editable = container.querySelector('[contenteditable]');
     editable.innerHTML = '<p>Hello there</p>'; // 11 visible chars
     fireEvent.input(editable);
 
-    expect(getByText(`11/${maxLength}`)).toBeTruthy();
+    expect(getByText(`11 / ${maxLength.toLocaleString('en-US')}`)).toBeTruthy();
   });
 
   test('surfaces a soft warning when the content hits the cap', () => {

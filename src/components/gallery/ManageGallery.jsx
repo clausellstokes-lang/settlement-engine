@@ -42,8 +42,8 @@ export default function ManageGallery({
         <GalleryModeToggle mode={mode} onChange={onMode} />
         <span style={lineStyle}>
           {mode === 'live'
-            ? 'Live: the gallery page follows every save.'
-            : (share.snapshot && snapshotWhen ? `Snapshot taken ${snapshotWhen}.` : 'Snapshot: the gallery page shows the copy taken at export.')}
+            ? 'Live: the Gallery page follows every save.'
+            : (share.snapshot && snapshotWhen ? `Snapshot taken ${snapshotWhen}.` : 'Snapshot: the Gallery page shows the last copy taken.')}
         </span>
         {mode !== 'live' && (
           <Button variant="secondary" size="sm" onClick={onRefresh} busy={busy}>Refresh snapshot now</Button>
@@ -52,10 +52,10 @@ export default function ManageGallery({
       <div style={{ display: 'grid', gap: 4 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
           <strong style={lineStyle}>
-            {veilModel ? `Hidden from visitors (${veilModel.count})` : 'Hidden from visitors'}
+            {veilModel ? `Hidden from readers (${veilModel.count})` : 'Hidden from readers'}
           </strong>
           <Button variant="secondary" size="sm" aria-expanded={curating} onClick={() => setCurating(v => !v)}>
-            Curate for visitors
+            Choose what’s hidden
           </Button>
         </div>
         {veil.marked

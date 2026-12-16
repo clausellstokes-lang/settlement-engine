@@ -146,7 +146,7 @@ describe('the gallery visibility editor, FREE account, before launch', () => {
     expect(manage.disabled).toBe(false);
     fireEvent.click(manage);
     const region = screen.getByRole('region', { name: 'Manage gallery' });
-    const curate = within(region).getByRole('button', { name: /Curate for visitors/ });
+    const curate = within(region).getByRole('button', { name: /Choose what’s hidden/ });
     expect(curate.disabled).toBe(false);
     expect(within(region).getByText('Snapshot')).toBeTruthy();
     expect(within(region).getByText('Live')).toBeTruthy();

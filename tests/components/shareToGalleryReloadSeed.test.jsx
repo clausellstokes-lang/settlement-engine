@@ -108,7 +108,7 @@ describe('ShareToGallery — reload round-trip preserves the gallery opt-ins', (
     // Open Manage gallery (X-24 (c): the published dossier's one door; it replaced "Gallery
     // details") and save the details WITHOUT touching the opt-ins.
     fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
 
     await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
     const { metadata } = galleryRef.updateCalls[0];
@@ -175,7 +175,7 @@ describe('ShareToGallery — reload preserves UNLISTED (party-link) state', () =
     );
 
     // The active party-link bar is shown …
-    expect(screen.getByRole('button', { name: /rotate link/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /stop sharing/i })).toBeTruthy();
     // … and the re-mint affordance (which would rotate the slug) is absent.
     expect(screen.queryByRole('button', { name: /^unlisted link$/i })).toBeNull();
@@ -268,8 +268,8 @@ describe('ShareToGallery — Export to gallery, then Manage gallery (W2-VEIL-B)'
     const manage = screen.getByRole('region', { name: 'Manage gallery' });
     expect(manage.textContent).toContain('The Plot Hooks tab (by default)');
     expect(manage.textContent).toContain("Thieves' guild chapter: hidden whole (by default)");
-    const before = Number(/Hidden from visitors \((\d+)\)/.exec(manage.textContent)[1]);
-    fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i }));
+    const before = Number(/Hidden from readers \((\d+)\)/.exec(manage.textContent)[1]);
+    fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
     const curate = screen.getByRole('region', { name: 'Curate for visitors' });
     expect(curate.textContent).toContain(`${before} items hidden`);
     const eye = screen.getByRole('button', { name: 'Show The Plot Hooks tab' });

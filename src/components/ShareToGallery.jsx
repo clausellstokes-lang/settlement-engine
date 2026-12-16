@@ -32,6 +32,9 @@ import {
 import UnlistedShareBar from './gallery/UnlistedShareBar.jsx';
 import usePartyLiveSwitch from '../hooks/usePartyLiveSwitch.js';
 import { t } from '../copy/index.js';
+import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
+import { CULTURE_LABELS } from './gallery/galleryUtils.js';
+import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { validateDossier } from '../domain/validation/consistency.js';
 import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
@@ -77,13 +80,14 @@ export function suggestedTagsFor(settlement = {}) {
     settlement.tier,
     resolveTerrain(settlement.config),
     settlement.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
-    settlement.config?.culture,
+    // The words the dossier prints, never the code names (the word table's row 32).
+    settlement.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
     settlement.powerStructure?.government || settlement.powerStructure?.governingName,
-    settlement.config?.nearbyResources?.[0],
+    settlement.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
   ].filter(Boolean).slice(0, 6);
 }
 
-function Field({ label, htmlFor, children }) {
+function Field({ label, hint = null, htmlFor, children }) {
   const mobile = useIsMobile();
   return (
     // eslint-disable-next-line jsx-a11y/label-has-for -- generic wrapper; association is via the htmlFor prop wired at each call site, which the static rule can't verify.
@@ -91,6 +95,9 @@ function Field({ label, htmlFor, children }) {
       <span style={{ color: 'var(--oc-ink-deepest)', fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
         {label}
       </span>
+      {hint && (
+        <span style={{ color: 'var(--oc-ink-secondary)', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>{hint}</span>
+      )}
       {children}
     </label>
   );
@@ -257,8 +264,8 @@ export default function ShareToGallery({
         : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: 'var(--oc-ink-secondary)' }} />}
       <span>
         {shareNarrated && hasNarrative
-          ? <>The gallery will show your <strong>AI-narrated dossier</strong>. Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>
-          : <>The gallery shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included in the public dossier.</>}
+          ? <>The page will show your <strong>AI-narrated dossier</strong>. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>
+          : <>The page shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included.</>}
       </span>
     </div>
   ) : null;
@@ -272,7 +279,7 @@ export default function ShareToGallery({
         background: 'transparent', color: 'var(--oc-ink-secondary)',
         fontSize: chromeFontSize(FS.xs, mobile), fontFamily: sans, fontStyle: 'italic',
       }}>
-        <Lock size={12} /> Save first to share publicly
+        <Lock size={12} /> {W.saveFirst}
       </div>
     );
   }
@@ -326,7 +333,7 @@ export default function ShareToGallery({
         });
       } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Publish failed');
+      setError(shareErrorWords(e, W.shareFailed));
     } finally {
       setBusy(false);
     }
@@ -372,7 +379,7 @@ export default function ShareToGallery({
       // see GalleryDetail.) The dossier/settlement editor usages omit onSaved.
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }
@@ -398,7 +405,7 @@ export default function ShareToGallery({
       setIsUnlisted(true); // row (g): the listing is untouched — a town may be listed and linked at once
       try { updateSavedSettlement?.(saveId, { visibility: 'unlisted', unlisted_slug: newSlug }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Could not create the unlisted link');
+      setError(shareErrorWords(e, W.linkFailed));
     } finally {
       setBusy(false);
     }
@@ -425,7 +432,7 @@ export default function ShareToGallery({
       setUnlistedSlug(null);
       try { updateSavedSettlement?.(saveId, { visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Could not stop the unlisted share');
+      setError(shareErrorWords(e, W.stopFailed));
     } finally {
       setBusy(false);
     }
@@ -456,13 +463,13 @@ export default function ShareToGallery({
           <input
             id="share-to-gallery-narrated"
             type="checkbox"
-            aria-label="Publish the AI-narrated version"
+            aria-label="Share the AI-narrated version"
             checked={shareNarrated}
             onChange={event => setShareNarrated(event.target.checked)}
             style={{ marginTop: 2, flexShrink: 0 }}
           />
           <span style={{ color: 'var(--oc-ink-body)', fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Publish the AI-narrated version</strong> instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
+            <strong style={{ color: 'var(--oc-ink-deepest)' }}>Share the AI-narrated version</strong> instead of the settlement as simulated. Readers see your narrated prose; DM-private content is removed unless you enable the option below.
           </span>
         </label>
       )}
@@ -517,10 +524,10 @@ export default function ShareToGallery({
         memberOverrides={memberOverrides}
         setMemberOverrides={setMemberOverrides}
       />
-      <Field label="Gallery title (blank uses the settlement name)" htmlFor="share-to-gallery-title">
+      <Field label={W.galleryTitle} hint={W.galleryTitleNote} htmlFor="share-to-gallery-title">
         <input
           id="share-to-gallery-title"
-          aria-label="Gallery title (blank uses the settlement name)"
+          aria-label={W.galleryTitle}
           value={title}
           maxLength={120}
           onChange={event => setTitle(event.target.value)}
@@ -528,7 +535,7 @@ export default function ShareToGallery({
           style={textFieldStyle}
         />
       </Field>
-      <Field label="Public description">
+      <Field label={W.description} hint={W.descriptionNote}>
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
       <Field label="Cover image">
@@ -540,10 +547,10 @@ export default function ShareToGallery({
           alt={imageAlt || settlement?.name || ''}
         />
       </Field>
-      <Field label="Image alt (description for screen readers)" htmlFor="share-to-gallery-image-alt">
+      <Field label={W.imageDescription} hint={W.imageDescriptionNote} htmlFor="share-to-gallery-image-alt">
         <input
           id="share-to-gallery-image-alt"
-          aria-label="Image alt (description for screen readers)"
+          aria-label={W.imageDescription}
           value={imageAlt}
           onChange={event => setImageAlt(event.target.value)}
           placeholder={settlement?.name ? `Image for ${settlement.name}` : 'Image description'}
@@ -569,7 +576,7 @@ export default function ShareToGallery({
           busy={busy}
           style={{ justifySelf: 'start' }}
         >
-          {savedDetails ? 'Saved' : 'Save gallery details'}
+          {savedDetails ? W.saved : W.applySave}
         </Button>
       )}
     </div>
@@ -622,10 +629,9 @@ export default function ShareToGallery({
           variant="gold"
           size="sm"
           onClick={handleCopy}
-          title="Copy public URL"
           icon={copied ? <Check size={12} /> : <Copy size={12} />}
         >
-          {copied ? 'Copied' : 'Copy link'}
+          {copied ? W.copied : W.copyLink}
         </Button>
         <Button
           variant="ghost"
@@ -649,8 +655,8 @@ export default function ShareToGallery({
             the public chronicle existed — the gallery projects it at read
             time, so their event log is visible retroactively. */}
         <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)' }}>
-          Your settlement's event chronicle (event titles and summaries) is publicly
-          visible on the gallery page. Remove from gallery to take it down. A settlement can be listed in the gallery and have an unlisted link at the same time.
+          Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly
+          visible on the gallery page.
         </span>
         {partyControl}
         {managePanel}
@@ -670,7 +676,6 @@ export default function ShareToGallery({
         onClick={handlePublish}
         busy={busy}
         disabled={!canonReady}
-        title="Make this dossier readable to anyone with the link"
         icon={<Globe size={12} />}
       >
         {busy ? 'Exporting…' : 'Export to gallery'}
@@ -697,8 +702,8 @@ export default function ShareToGallery({
         fontSize: chromeFontSize(FS.xs, mobile), color: 'var(--oc-ink-secondary)', fontStyle: 'italic',
       }}>
         {canonReady
-          ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
-          : `${t('canon.markCanon')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A settlement can be listed in the gallery and have an unlisted link at the same time.
+          ? 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the gallery page.'
+          : `${t('canon.markCanon')} before sharing the dossier publicly.`}
       </span>
       {aiOverlayNote}
       {detailsForm}

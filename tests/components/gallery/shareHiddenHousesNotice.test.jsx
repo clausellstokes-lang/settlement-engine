@@ -53,7 +53,7 @@ async function share(props) {
 describe('the party link bar', () => {
   test('the unlisted state says the houses hidden by default are not shown', async () => {
     await share({ isPublic: false, visibility: 'unlisted', unlistedSlug: 'party-slug' });
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy();
     expect(has(PARTY)).toBe(true);
   });
 

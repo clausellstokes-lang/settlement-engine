@@ -37,14 +37,14 @@ async function renderDialog(props) {
 }
 
 describe('the share dialog — the party link (row (e))', () => {
-  test('the unlisted button says the link lasts the settlement\'s life, shows its changes, and Rotate makes a new one', async () => {
+  test('the unlisted button carries no tooltip, and the old lines about the link are gone (the word table, rows 11 to 14)', async () => {
     await renderDialog({ isPublic: false });
-    // PLAIN REST 1: the button's tooltip went (it instructed); the copy below says who the link is for.
+    // PLAIN REST 1: the button's tooltip went (it instructed).
     expect(screen.getByRole('button', { name: /unlisted link/i }).getAttribute('title')).toBeNull();
-    const copy = screen.getByText(/An unlisted link is for your players/);
-    expect(copy.textContent).toMatch(/stays the same for as long as this settlement exists/);
-    expect(copy.textContent).toMatch(/always shows your latest changes/);
-    expect(copy.textContent).toMatch(/Rotate it to get a new link/);
+    // SHARE MODEL, the words: the promise line stands; the lines about the unlisted link are gone (ruled at 13:18 UTC).
+    const copy = screen.getByText(/Your email stays private\./);
+    expect(copy.textContent).toBe('Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the gallery page.');
+    expect(document.body.textContent).not.toMatch(/An unlisted link is for your players|Rotate it to get a new link|at the same time/);
   });
 });
 
@@ -52,10 +52,9 @@ describe('the share dialog — listed and linked at once (row (g))', () => {
   test('share unlisted keeps the listing: the Public controls stand beside the party link', async () => {
     await renderDialog({ isPublic: true, publicSlug: 'highkeep01' });
     fireEvent.click(screen.getByRole('button', { name: /unlisted link/i }));
-    await waitFor(() => expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy());
+    await waitFor(() => expect(screen.getAllByRole('button', { name: /^copy link$/i })).toHaveLength(2));
     expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
     expect(screen.getByText('Public')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy();
     const patch = storeState.updateSavedSettlement.mock.calls.at(-1)[1];
     expect(patch).toEqual({ visibility: 'unlisted', unlisted_slug: 'u'.repeat(42) });
     expect('is_public' in patch).toBe(false);
@@ -64,23 +63,24 @@ describe('the share dialog — listed and linked at once (row (g))', () => {
   test('a listed-and-linked town shows both controls on mount; a private linked town keeps Export', async () => {
     await renderDialog({ isPublic: true, publicSlug: 'highkeep01', visibility: 'unlisted', unlistedSlug: 'u'.repeat(42) });
     expect(screen.getByText('Public')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
-    expect(screen.getByText(/listed in the gallery and have an unlisted link at the same time/)).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /^copy link$/i })).toHaveLength(2);
+    // SHARE MODEL, the words: no page says a settlement can be both (ruling (b); the word table, row 14).
+    expect(screen.getByText(/Your email stays private\./)).toBeTruthy();
+    expect(screen.queryByText(/at the same time/)).toBeNull();
     cleanup();
     await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
     expect(screen.getByRole('button', { name: /export to gallery/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /copy party link/i })).toBeTruthy();
-    expect(screen.getByText(/listed in the gallery and have an unlisted link at the same time/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^copy link$/i })).toBeTruthy();
+    expect(screen.getByText(/Your email stays private\./)).toBeTruthy();
+    expect(screen.queryByText(/at the same time/)).toBeNull();
   });
 });
 
 describe("the party link's bar caption (row (g), the chair's ruling)", () => {
-  test('says what the link does now: exact link, lasts the settlement, listing leaves it alone, Rotate and Stop', async () => {
+  test('says what the link does now: it lasts until a new link is made, it shows the changes, and what players do not see (row 35)', async () => {
     await renderDialog({ isPublic: true, publicSlug: 'highkeep01', unlistedSlug: 'u'.repeat(42) });
-    const caption = screen.getByText(/Only people with this exact link can open it/);
-    expect(caption.textContent).toMatch(/stays the same for as long as this\s+settlement exists/);
-    expect(caption.textContent).toMatch(/Listing it in the gallery\s+neither ends nor changes it/);
-    expect(caption.textContent).toMatch(/Rotate it for a new link; Stop sharing ends it/);
-    expect(caption.textContent).not.toMatch(/never appears in the public gallery/); // anchored: the caption is asserted above to carry the new copy's three clauses
+    const caption = screen.getByText(/It stays the same until you make a new link/);
+    expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('It stays the same until you make a new link, and it shows the settlement as it changes. Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
+    expect(caption.textContent).not.toMatch(/exact link|neither ends|Rotate|never appears in the public gallery/); // anchored: the caption is asserted whole above
   });
 });

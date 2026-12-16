@@ -8,6 +8,7 @@
 
 import { useMemo, useState } from 'react';
 import { unpublishSettlement, updateGalleryMetadata } from '../lib/gallery.js';
+import { SHARE_SETTINGS as W, shareErrorWords } from '../copy/shareSettings.js';
 import {
   readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
@@ -48,7 +49,7 @@ export default function useGalleryShareControls({
         updateSavedSettlement?.(saveId, { is_public: false, gallery_member_overrides: {}, gallery_importable: false });
       } catch { /* non-fatal */ }
     } catch (e) {
-      setError(e.message || 'Remove from gallery failed');
+      setError(shareErrorWords(e, W.stopFailed));
     } finally {
       setBusy(false);
     }
@@ -82,7 +83,7 @@ export default function useGalleryShareControls({
       } catch { /* non-fatal */ }
       onSaved?.();
     } catch (e) {
-      setError(e.message || 'Gallery details could not be saved');
+      setError(shareErrorWords(e, W.saveFailed));
     } finally {
       setBusy(false);
     }

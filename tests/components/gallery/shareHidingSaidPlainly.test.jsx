@@ -60,7 +60,7 @@ describe('the dossier\'s share screen: Curate for visitors', () => {
     render(<ShareToGallery saveId="sb-1" isPublic publicSlug="rivermouth" campaignState={{ phase: 'canon', eventLog: [], locks: {} }}
       settlement={town} galleryTags={['town']} galleryMemberOverrides={writeShareVeil({}, [])} />);
     fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-    fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
     const region = screen.getByRole('region', { name: 'Curate for visitors' });
     expect(timesPrinted()).toBe(1);
     const holder = [...region.querySelectorAll('p, span, div')].find((el) => el.textContent === SENTENCE);

@@ -6,7 +6,8 @@
  * parent.
  */
 import Button from '../primitives/Button.jsx';
-import { BODY, BORDER2, INK, MUTED, RED, sans, SP, FS } from '../theme.js';
+import { SHARE_SETTINGS as W } from '../../copy/shareSettings.js';
+import { BODY, INK, MUTED, RED, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -28,22 +29,12 @@ export default function UnlistedShareBar({
       display: 'flex', alignItems: 'center', gap: SP.sm,
       flexWrap: 'wrap', fontFamily: sans, width: '100%',
     }}>
-      <span style={{
-        display: 'inline-flex', alignItems: 'center', gap: 5,
-        padding: '4px 9px',
-        background: 'transparent', color: BODY,
-        border: `1px solid ${BORDER2}`,
-        fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
-        textTransform: 'uppercase', letterSpacing: '0.05em',
-      }}>
-        Unlisted
-      </span>
       <Button
         variant="gold"
         size="sm"
         onClick={onCopy}
       >
-        {copied ? 'Copied' : 'Copy party link'}
+        {copied ? W.copied : W.copyLink}
       </Button>
       <Button
         variant="ghost"
@@ -51,7 +42,7 @@ export default function UnlistedShareBar({
         onClick={onRotate}
         busy={busy}
       >
-        Rotate link
+        {W.newLink}
       </Button>
       <Button variant="ghost" size="sm" onClick={onStop} busy={busy}>
         {busy ? 'Working…' : 'Stop sharing'}
@@ -62,9 +53,7 @@ export default function UnlistedShareBar({
         </span>
       )}
       <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic' }}>
-        Only people with this exact link can open it. It stays the same for as long as this
-        settlement exists and shows the settlement as it changes. Listing it in the gallery
-        neither ends nor changes it. Rotate it for a new link; Stop sharing ends it.
+        It stays the same until you make a new link, and it shows the settlement as it changes.
         Players who open this link do not see what the settlement hides by default, such as criminal institutions.
       </span>
       {onLive && (

@@ -41,10 +41,12 @@ function renderDialog(phase) {
 }
 
 describe('the place where a DM shares a dossier to the Gallery says the page is public', () => {
-  test('canon: the dialog says public dossiers appear in the gallery and the gallery page is publicly visible', () => {
+  test('canon: the dialog says the email stays private and the gallery page is publicly visible', () => {
     const { container } = renderDialog('canon');
     const text = container.textContent;
-    expect(text).toContain('Public dossiers appear in the gallery.');
+    // SHARE MODEL, the words (row 10, ruled at 13:18 UTC on 2026-12-16): the first sentence gone, the second shortened.
+    expect(text).toContain('Your email stays private.');
+    expect(text).not.toContain('Public dossiers appear in the gallery.');
     expect(text).toContain('publicly visible on the gallery page');
   });
 

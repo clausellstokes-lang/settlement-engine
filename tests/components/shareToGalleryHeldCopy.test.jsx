@@ -59,7 +59,7 @@ async function saveDetails({ shareDm, overrides }) {
     />,
   );
   fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
-  fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
   await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
   return galleryRef.updateCalls[0].metadata.memberOverrides;
 }
@@ -169,7 +169,7 @@ async function curateDoneAfterTick({ savedShareDm, held, tick }) {
   fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
   const box = screen.getByRole('checkbox', { name: /reveal dm-private content/i });
   if (tick !== undefined && box.checked !== tick) fireEvent.click(box);
-  fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^choose what’s hidden$/i }));
   const region = await screen.findByRole('region', { name: /curate for visitors/i });
   fireEvent.click(within(region).getByRole('button', { name: /^done$/i }));
   await waitFor(() => expect(galleryRef.updateCalls).toHaveLength(1));
@@ -226,7 +226,7 @@ describe('ShareToGallery — 6m (m1): the details save tells the saved entry its
     ({ rerender } = render(<ShareToGallery {...props} />));
     fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i }));
     fireEvent.click(screen.getByRole('checkbox', { name: /reveal dm-private content/i }));
-    fireEvent.click(screen.getByRole('button', { name: /save gallery details/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }));
     await waitFor(() => expect(updateSavedSettlement).toHaveBeenCalled());
     expect(updateSavedSettlement.mock.calls[0][1]).toMatchObject({ gallery_share_dm: false });
     fireEvent.click(screen.getByRole('button', { name: /refresh snapshot now/i }));

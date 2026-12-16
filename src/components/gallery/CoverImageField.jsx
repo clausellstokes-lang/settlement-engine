@@ -80,7 +80,7 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
     } catch (e) {
-      setError(e.message || 'Upload failed.');
+      setError(e.message || 'Upload failed. Try again.');
     } finally {
       setBusy(false);
     }
