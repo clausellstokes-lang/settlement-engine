@@ -77,13 +77,13 @@ describe('GalleryHubPage', () => {
     );
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
     const mesh = screen.getByRole('navigation', { name: /more gallery collections/i });
-    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(14); // 15 − self
+    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(13); // 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
     // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
     expect(words).toContain('Settlements at War');
-    expect(words).toContain('The Most Alive Worlds');
+    expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
     expect(words.filter(w => / Settlements$/.test(w))).toEqual([]);
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
@@ -91,13 +91,14 @@ describe('GalleryHubPage', () => {
     );
   });
 
-  test('the most-alive hub locks the most_alive sort', async () => {
+  // RE-AIMED (51), the owner's word of 2026-12-16: was "the most-alive hub locks the most_alive sort". The collection ranked by the living world's
+  // figure, which no Gallery view prints; its address reaches the Gallery's own handling of an unknown collection.
+  test('the old most-alive address reaches the unknown collection\'s notice and asks for no listing', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [], total: 0, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'most-alive' }} />);
-    expect(await screen.findByRole('heading', { name: 'The Most Alive Worlds' })).toBeTruthy();
-    expect(mocks.galleryApi.fetchPublicGallery).toHaveBeenCalledWith(
-      expect.objectContaining({ sort: 'most_alive', filters: {} }),
-    );
+    expect(await screen.findByText('That gallery collection does not exist.')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'The Most Alive Worlds' })).toBeNull();
+    expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
 
   test('anon caps bind ACTIONS: a vote press yields the sign-in notice, never a hidden page', async () => {

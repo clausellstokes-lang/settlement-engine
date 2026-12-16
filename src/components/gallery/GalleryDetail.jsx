@@ -9,7 +9,6 @@ import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
@@ -18,8 +17,11 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import ShareToGallery from '../ShareToGallery.jsx';
 import GalleryComments from './GalleryComments.jsx';
-import GalleryMoreByCreator from './GalleryMoreByCreator.jsx';
-import GalleryReactionChips from './GalleryReactionChips.jsx';
+import GalleryListCard from './GalleryListCard.jsx';
+import PublicAvatar from '../primitives/PublicAvatar.jsx';
+import { SectionHead } from '../organic/Devices.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
+import ReadersSay from './ReadersSay.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import './galleryVisit.css';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
@@ -33,7 +35,7 @@ const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
 const SimulationDrawer = React.lazy(() => import('../dossier/SimulationDrawer.jsx'));
 /** The drawer's own press, drawn as an action line (the drawer hands its press `onClick` and its words). */
 function SimLine({ onClick, children }) { return <ActionLine words={children} onClick={onClick} />; }
-/** The comments' address: the box's last "Jump to" entry points at it. */
+/** The comments' address (in the Community tab's "Comments" page). */
 const COMMENTS_ID = 'gallery-comments';
 
 function StatusMessage({ tone = 'info', children }) {
@@ -155,15 +157,22 @@ export default function GalleryDetail({
   }
 
   // THE BAR'S VISITOR FACTS (X-5 point 2 (b), point 3): what the card over the dossier printed of the listing, now on the dark bar:
-  // the listing's title, the terrain, the living world's figure, and at its right end the day it was shared and the count of views. THE ONE terrain read
+  // the listing's title, the terrain, and at its right end the day it was shared and the count of views. THE ONE terrain read
   // (domain/resolveTerrain.js), as the card's line read it.
-  const living = clampAliveness(dossier.aliveness);
+  const commentCount = Math.max(0, Number(dossier.commentCount) || 0);
   const barVisit = {
     name: dossier.name || dossier.settlement?.name || t('gallery.untitled'),
-    facts: [resolveSettlementTerrain(dossier.settlement), living === null ? null : `Living world ${living}`].filter(Boolean),
+    // the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51))
+    facts: [resolveSettlementTerrain(dossier.settlement)].filter(Boolean),
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views stands beside the day it was shared, in its letters:
     // the count the lower sheet printed, from the same field, in the same words.
-    end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`].filter(Boolean),
+    // (53): and the count of comments, which opens the Community tab at its comments
+    end: [dossier.publishedAt ? `shared ${formatDate(dossier.publishedAt)}` : null, `${formatNumber(dossier.viewCount)} views`,
+      { key: 'comments', words: commentCount === 1 ? '1 comment' : `${formatNumber(commentCount)} comments`, tab: 'community_comments' }].filter(Boolean),
+    // (53) THE MAKER: "by", the public name and the picture, where the listed read serves a name the maker chose to show (lib/gallery.js,
+    // by publicIdentityOf alone); else nothing, and the day, the views and the comments stand alone
+    maker: dossier.maker?.displayName ? { name: dossier.maker.displayName,
+      mark: <PublicAvatar identity={dossier.maker} rung="micro" size={32} ring="gold" eager /> } : null,
   };
 
   // Importing another DM's settlement is a premium feature (parity with map
@@ -184,7 +193,7 @@ export default function GalleryDetail({
   const signIn = () => setAuthModalOpen?.(true);
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
-  // copy; else "Forge your own"), Vote with its up arrow and count, Copy link, How it was made, and Report a little apart.
+  // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
   const first = importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
@@ -193,14 +202,15 @@ export default function GalleryDetail({
         hint: 'Cartographer can import settlements.' }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
-        // No import path: the highest-intent page is never a dead-end (P9).
-        : { id: 'gv-forge', words: t('gallery.forgeYourOwn'), onAction: () => onNavigate?.('generate') };
+        // No import path, NO FIRST LINE: the owner's word of about 05:40 UTC on 2026-12-16 ("No:" to this page keeping a "Forge
+        // your own" of its own; GALLERY VISITOR 1, (45)(b)). The list begins with Like.
+        : null;
   const votes = Math.max(0, Number(dossier.netVotes) || 0);
   const voted = !!dossier.voteState?.voted;
   const voteName = signedIn ? (voted ? 'Remove like' : 'Like') : 'Sign in to like';
   const visit = {
     acts: [
-      first,
+      ...(first ? [first] : []),
       { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
       { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
@@ -214,10 +224,49 @@ export default function GalleryDetail({
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
       ) : <ActionLine words="Report" onClick={signIn} /> },
     ],
-    tail: { href: `#${COMMENTS_ID}`, words: `Comments (${Math.max(0, Number(dossier.commentCount) || 0)})` },
   };
   // THE GROUND (X-5 point 2 (b), point 2): the picture the card drew, by the same precedence (the maker's own, else the tier's).
   const ground = settlementCardImage(dossier.imageUrl, dossier.tier);
+
+  // THE COMMUNITY TAB (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): the lower sheet's matter as the dossier's
+  // last tab, on a listed settlement's page alone, in three pages, each shown only with something to show: "Description" (the
+  // maker's description and its quiet tags line), "Comments" ("Readers say" at its head, then the comments) and "From the maker"
+  // (the maker's other listed settlements, drawn as the Gallery's own cards; they print no maker's name).
+  const description = dossier.description ? (
+    <Surface as="article" className="lk-page gv-community">
+      <SectionHead id="gv-description">Description</SectionHead>
+      <div className="sf-rich gv-community__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
+      {dossier.tags?.length > 0 && <p className="gv-community__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
+    </Surface>
+  ) : null;
+  const comments = (
+    <Surface as="article" className="lk-page gv-community">
+      {/* (48) READERS SAY at the comments' head: the six phrases picked by readers, one pick an account; the maker picks nothing */}
+      <div id="gv-readers-part" data-lk-mark="Readers say">
+        <ReadersSay state={dossier.reactionState} signedIn={signedIn} isMaker={!!ownedSave} itemId={dossier.id} busyKey={reactionBusyKey}
+          onPick={(key) => onReact?.(dossier, key)} onSignIn={signIn} />
+      </div>
+      <div id="gv-comments-part" data-lk-mark="Comments">
+        <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
+      </div>
+    </Surface>
+  );
+  const others = (dossier.moreByCreator || []).filter((item) => item?.slug);
+  const fromMaker = others.length > 0 ? (
+    <Surface as="article" className="lk-page gv-community">
+      <SectionHead id="gv-from-maker">From the maker</SectionHead>
+      <div className="sg gv-cards">
+        <ul className="sg-cards">
+          {others.map((item) => <GalleryListCard key={item.slug} item={item} onOpen={onOpen} onVote={() => onOpen?.(item.slug)} voting={false} />)}
+        </ul>
+      </div>
+    </Surface>
+  ) : null;
+  visit.community = [
+    description && { id: 'community_description', label: 'Description', node: description },
+    { id: 'community_comments', label: 'Comments', node: comments },
+    fromMaker && { id: 'community_maker', label: 'From the maker', node: fromMaker },
+  ].filter(Boolean);
 
   return (
     <div className="gv-page">
@@ -272,32 +321,8 @@ export default function GalleryDetail({
             <PublicDossierView dossier={dossier} showHeader={false} rail={{ visit }} barVisit={barVisit} />
           </React.Suspense>
         </section>
-        {/* THE LOWER SHEET (X-5 point 2 (b), point 8): after a gap of the ground, "From the maker" with the description, the tags,
-            the reactions and the views, then the comments (X-5 point 2 (a)). */}
-        <div className="gv-sheet">
-          <h2 className="gv-sheet__title">From the maker</h2>
-          {dossier.description ? (
-            <div className="sf-rich gv-sheet__words" dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(dossier.description) }} />
-          ) : (
-            <p className="gv-sheet__words" style={{ color: MUTED, fontStyle: 'italic' }}>
-              No public creator description was added.
-            </p>
-          )}
-          {dossier.tags?.length > 0 && <p className="gv-sheet__quiet" style={{ textTransform: 'capitalize' }}>{dossier.tags.map(human).join(' \u00B7 ')}</p>}
-          {/* Structured reactions (GALLERY-2 phase 2) — the six fixed phrases.
-              Rendered for everyone (anon included, counts visible); the press
-              itself routes through the hook's sign-in guard — caps bind
-              actions, never rendering. */}
-          <GalleryReactionChips
-            state={dossier.reactionState}
-            itemId={dossier.id}
-            busyKey={reactionBusyKey}
-            onReact={key => onReact?.(dossier, key)}
-          />
-          <hr className="gv-sheet__rule" />
-          <GalleryComments id={COMMENTS_ID} dossier={dossier} auth={auth} onCountChange={onCommentCountChange} onSignIn={signIn} />
-          <GalleryMoreByCreator items={dossier.moreByCreator || []} onOpen={onOpen} />
-        </div>
+        {/* Where the dossier cannot draw (no settlement), the Community tab's pages stand under it, so the comments are never lost. */}
+        {!dossier.settlement && <>{description}{comments}{fromMaker}</>}
       </div>
     </div>
   );
