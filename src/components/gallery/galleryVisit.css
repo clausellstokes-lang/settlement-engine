@@ -41,6 +41,9 @@
 .gv-community [data-lk-mark] { scroll-margin-top: 6rem; }
 /* the bar's "N comments" brings the index of tabs to the window's head, below the site's header */
 .gv-page .lk-tabs { scroll-margin-top: 6rem; }
+/* (55) THE MAKER'S DESCRIPTION IN THE LIBRARY: the share panel's own editor, its Save a quiet word press under it */
+.gv-maker-desc__save { display: flex; justify-content: flex-end; }
+
 /* "From the maker": the Gallery's own cards, two across at the desk, one at a phone */
 .gv-community .sg.gv-cards { padding: 0; background: transparent; }
 .gv-community .gv-cards .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
