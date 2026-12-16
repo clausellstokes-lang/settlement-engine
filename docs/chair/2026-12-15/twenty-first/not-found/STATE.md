@@ -156,6 +156,22 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
 | (i) the route's | This page could not be shown. / (no line) / Reload / Try again | This page could not be shown. / Reload the page to try again. / Reload / Try again |
 | (ii) the whole site's | This page could not be shown. / Reload the page to try again. / (no button) | This page could not be shown. / Reload the page to try again. / Reload |
 
+### (n4) AMENDED, by the chair's ruling of 13:11 UTC (code `68a5e70e1d0310cb2115fa1accfb4de44d01fe7f`, WORDS `66f06a7093098a6c94e474c500ad0f06bf18bf5f`)
+
+- (n4) at `030a806da2ad` accepted. NO SECOND LINE on either screen: each is the heading, then the presses. The
+  heading without its full stop: 'This page could not be shown'.
+- Pins that follow: `tests/components/pageFailed.test.jsx` (the heading as control, no "Reload the page" on either
+  screen); `tests/copy/wordsBuildC.pins.test.js` rows RULED-9 RT1 and RT3, re-aimed to `src/components/pageFailedCopy.js`
+  (RT3 a cut row; both were red since (n4) moved the literals out of `src/main.jsx`, missed at the time);
+  `tests/ui/rootCardProduction.test.jsx`.
+- Red, not this lane's: `wordsBuildC.pins` RULED-4 DS4 (`CampaignImportPanel.jsx`), the string absent on the base and
+  on the ninth merge.
+
+| screen | old | new |
+|---|---|---|
+| both | This page could not be shown. | This page could not be shown |
+| both | Reload the page to try again. | (cut) |
+
 ## UNIT (n5)
 
 - `src/components/StaleDeployNotice.jsx`: the same fixed strip at the screen's foot, now `className="sf-stale-strip"`,
@@ -224,6 +240,8 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
    its registry row", "no line the rendered walk would call PROSE": `src/components/settlements/SampleCard.jsx:67`).
    RED ON THE BASE `903a632d4` as well, measured in a scratch worktree; not this lane's.
 5. (n3) `src/components/HomeLanding.jsx`'s header comment still says members are sent to /create.
+7. `tests/copy/wordsBuildC.pins.test.js` RULED-4 DS4 (`src/components/settlements/CampaignImportPanel.jsx`): red on the
+   base `903a632d4` and on the ninth merge; not this lane's.
 
 6. (n4) (i) If the grammar's or the wash's style sheet cannot load (a stale deploy whose chunks are gone), the sheet
    stands unstyled on the veiled painting: the words and the presses still stand, the paper does not.
