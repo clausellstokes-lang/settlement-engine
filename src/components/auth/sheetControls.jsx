@@ -19,9 +19,14 @@ import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
 const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
+const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 
-/** A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). */
-export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label }) {
+/**
+ * A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). `quiet` (CURES LOOK 5,
+ * unit (l)): the reveal's word in the secondary ink at the body's weight, for the three pages a mail leads to; the pop-up
+ * never passes it and draws as before.
+ */
+export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label, quiet = false }) {
   const [reveal, setReveal] = useState(false);
   const isPassword = type === 'password';
   const effectiveType = isPassword && reveal ? 'text' : type;
@@ -53,7 +58,7 @@ export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyD
           onClick={() => setReveal(r => !r)}
           // On the field's own ground in every state (LOOK SITE 3, the seating's find TWO): the shared button's hover
           // rule reads this ground first, so no tile is laid under the word, under the pointer or after a tap.
-          style={{ minHeight: 44, '--sf-btn-hover-bg': 'transparent' }}
+          style={{ minHeight: 44, '--sf-btn-hover-bg': 'transparent', ...(quiet ? QUIET_REVEAL : null) }}
         >
           {reveal ? 'Hide' : 'Show'}
         </DSButton>

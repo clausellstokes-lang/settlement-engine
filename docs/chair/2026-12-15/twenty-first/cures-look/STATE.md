@@ -1169,6 +1169,69 @@ scripts) is lost with this session and not needed.
 5. `tests/components/lookSiteFiveSteps.test.jsx` (2): it finds the plates by captions the word pass has since changed ("The simulator
    derives the dossier; ..."), so it reds on the seating tip alike; unchanged by (j).
 
+# CURES LOOK 5 (the successor, seated 2026-12-16 about 18:15 UTC at `8a7114d88c8fa9255db0855cadfd35a7455e2a4e`)
+
+Fast-forwarded at once to `9a8dc6aa058260d80a509c84c955e88ea8dddc6d`, CURES LOOK 4's last commit, which changes this file alone
+(the centring rule of 18:10 UTC carried in the RESUME PLAN): the seating message's one exception.
+
+## UNIT (l), THE THREE PAGES A MAIL LEADS TO IN THE NEW LOOK (the owner's word at 18:03 UTC on 2026-12-16; the brief is NOT FOUND 1's (n6))
+
+BUILT, look only, no word changed. `src/components/auth/SetNewPasswordPage.jsx` (/set-new-password), `VerifyEmailPage.jsx`
+(/verify-email) and `ConfirmEmailPage.jsx` (/confirm-email), at a phone and at the desk, as the page not found has them:
+1. THE SHEET: the paper and its headroom were already the not-found family's (the same wash machinery, the paper's height by its
+   text). At the desk the sheet now takes the reading sheet's own top room (48 px above the name line, as the page not found
+   has above its title), where the pop-up's first-screen rule had set none. At a phone the wash's own first line, unchanged.
+2. THE TITLE: in Lora already (the grammar's `h1`, 32 px at the desk, 28 at a phone), unchanged.
+3. THE FIELDS ARE UNDERLINES: one rule beneath in the boundary ink (`--oc-btn-border`), no box and no ground, the words at the
+   field's left edge, 16 px and 44 px to press kept (the grammar's rule of unit (22) item 2, as the share settings draw it).
+4. "SHOW" (and "Hide") A QUIET WORD: the secondary ink at weight 600, no tile.
+5. THE BUTTONS: the house Button as the page not found has it, never stretched: the gold blot for the main action ("Set
+   password", "Go to Create", "Close this tab"; "Working..." takes the wash while busy, as every busy blot does), the sepia blot
+   for the second ("Send a reset link", and "Sign in" where a link did not confirm). The foot's "Sign in" stays the quiet link.
+6. THE ALIGNMENT RULE (the owner's word at 18:10 UTC): the words and the buttons stand together in the centre, each button at
+   its own width, at 320, 390 and 1440.
+THE POP-UP DOES NOT MOVE: every rule is under `.sg-signin-sheet`, which SignInSheet alone draws (the pop-up imports the style
+sheet and the controls, never SignInSheet); the reveal's quiet word is an optional prop of SheetInput (`quiet`) that the three
+pages pass and the pop-up never does. PICTURED BEFORE AND AFTER, BYTE FOR BYTE THE SAME: the pop-up in sign in, create account,
+forgot password and a refused sign-in, at 320, 390 and 1440 (12 pictures, compared by `cmp`).
+NOTHING THAT READS the link, the recovery session, the password, the confirmation or a redirect changed: each press keeps its
+handler, `disabled` and words; only the element that draws it moved from SheetButton to the house Button (as NotFoundPage).
+FILES: the three pages; `src/components/auth/sheetControls.jsx` (the `quiet` prop, default off); `src/styles/signinSheet.css` (a
+section of this seat's own at its foot).
+PICTURES (before beside after, `pictures/l-<state>-<width>.jpg`, the desk cropped to the sheet), 13 states at 320, 390 and 1440:
+newpw-checking, newpw-empty, newpw-show (the first field shown), newpw-mismatch (its error), newpw-working, newpw-done (its
+success), newpw-nosession; verify-confirming, verify-confirmed, verify-expired; confirm-checking, confirm-confirmed,
+confirm-failed. Made against a dev server in `--mode e2e` with the configured stand-in service (VITE_SUPABASE_URL
+https://mock.supabase.co), every request answered from fixed data as `e2e/signin-one-container.spec.js` wires it.
+TESTS (by name, after as before): `tests/design/signinSheet.test.jsx`, `tests/design/siteGrammarSheet.test.js`,
+`tests/ui/confirmEmailHeadingContract.test.jsx`, `tests/ui/routeTitleContract.test.jsx`, `tests/ui/authLinkBackSpellingContract.test.jsx`,
+`tests/store/campaignRuntimeRouteGate.test.js`, `tests/components/lookSiteIconWords.test.jsx`, `tests/components/lookSiteRevealGround.test.jsx`
+green; `tests/ui/setNewPasswordPage.test.jsx` 6 red on the seating tip alike and unchanged (below).
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 5)
+
+1. (l) The sheet keeps the sign-in family's 572 px box (a 460 px column) inside the reading paper (666 px), not the page not
+   found's 666 px box: the fields keep the form's column; the paper drawn is the same either way.
+2. (l) At the desk the sheet's top room is the reading sheet's own 48 px, as the page not found's, so its name line stands 48 px
+   lower than before.
+3. (l) The underline's ink is the boundary's (`--oc-btn-border`, about 3:1), the grammar's field rule, not the hairline.
+4. (l) "Show" and "Hide": the secondary ink (`--oc-ink-secondary`) at weight 600 (it was 800 in the darker `SECOND`), 14 px kept.
+5. (l) "Send a reset link" and the failed links' "Sign in" are sepia blots (they were the plain face, SheetButton's ghost), not
+   gold: the page's one gold stays for a main action, and these are the way out of a state that failed.
+6. (l) The actions stand 8 px below the last field or notice (the column's own gap plus 8), so a blot's ragged edge clears the rule
+   above it.
+7. (l) The fields' own words stay at their left edge (as SIGNIN 17 held), under a centred title.
+
+## TO FIX AFTERWARDS (CURES LOOK 5)
+
+1. `tests/ui/setNewPasswordPage.test.jsx` (6): red on the seating tip alike, unchanged by (l): they look for a button named "set new
+   password" (the word pass made it "Set password").
+2. `e2e/signin-one-container.spec.js`, SIGNIN 17 unit 2 ("on a short page the lines stand in the middle"): its clause "a button
+   keeps the full column" now contradicts the owner's alignment rule of 18:10 UTC (each button at its own width) and will read
+   red on every state that draws a button; for the chair to re-aim, not loosened here. Its state reaches already wait for words
+   the word pass changed ("Choose a new password", "This page completes", "Your email is confirmed"), so it reds on the seating
+   tip alike. Not run here (the browser batch is not run before a push, X-7 (f)).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
@@ -1184,7 +1247,10 @@ scripts) is lost with this session and not needed.
    `lane/fifth-join-2026-12-13`; merge it, never rebase, when the order reaches (31) or a unit needs it; this lane at `0aa137fb` joins
    the fourth merge, its own units the next); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6). (31) BUILT and the held parts measured as standing:
    (21) BUILT. NEXT: whatever the chair rules ((29)'s STOP; the privacy block's floor), else close.
-2f. THE NEXT UNIT, (l), NOT BEGUN (the chair's message of 18:11 UTC on 2026-12-16 to CURES LOOK 4, by the owner's word at 18:03 UTC,
+2g. CURES LOOK 5: (l) BUILT (its section above, pushed with this file); NEXT: whatever the chair rules (its reading of (l), the owner's
+   seeing it, the CHOICES MADE), else close. Scratch (the picture script, a vite server on 5174 in `--mode e2e` with the configured
+   stand-in, before/after pictures) is lost with the session; the committed composites stand in `pictures/l-*`.
+2f. THE UNIT (l), BUILT BY CURES LOOK 5, ITS ORDER KEPT FOR THE RECORD; WAS NOT BEGUN (the chair's message of 18:11 UTC on 2026-12-16 to CURES LOOK 4, by the owner's word at 18:03 UTC,
    "the phone set your password also needs to be redesigned" / "and confirm email"). THE BRIEF IS NOT FOUND 1's, WORD FOR WORD: fetch
    `lane/not-found-2026-12-16` at `0ba7bbceec068` and read the section "UNIT (n6), ORDERED AND NOT BEGUN" of
    `docs/chair/2026-12-15/twenty-first/not-found/STATE.md`; build it on THIS lane on top of `4d9c168f85650a29a41efa28563c9317a6c2b888`

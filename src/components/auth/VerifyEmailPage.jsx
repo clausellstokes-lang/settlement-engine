@@ -17,7 +17,8 @@
 import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
-import { SheetButton as Button, SheetAlert as Alert } from './sheetControls.jsx';
+import { SheetAlert as Alert } from './sheetControls.jsx';
+import Button from '../primitives/Button.jsx';
 import SignInSheet from './SignInSheet.jsx';
 import { t } from '../../copy/index.js';
 
@@ -37,8 +38,9 @@ export default function VerifyEmailPage() {
 
   return (
     // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 6, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
-    // place; the page is no one else's, so each control is its twin in sheetControls.jsx (the notice SheetAlert, the gold
-    // "Continue" SheetButton, the ghost "Go to sign in" SheetButton's ghost). Words, order and presses as before.
+    // place; the notice is SheetAlert. THE NEW LOOK (CURES LOOK 5, unit (l), 2026-12-16): the actions are the house Button
+    // as the page not found has it, each at its own width in the centre (`.sg-actions`): the gold blot for "Continue", the
+    // sepia blot for "Go to sign in". Words, order and presses as before.
     <SignInSheet title={t('auth.verify.title')}>
       <div className="sg-signin-form">
         {authLoading ? (
@@ -52,18 +54,22 @@ export default function VerifyEmailPage() {
             <Alert type="success">
               {t('auth.verify.confirmed')}
             </Alert>
-            <Button onClick={() => navigatePath('/create', { replace: true })}>
-              {t('auth.verify.continue')}
-            </Button>
+            <p className="sg-actions">
+              <Button variant="primary" size="lg" onClick={() => navigatePath('/create', { replace: true })}>
+                {t('auth.verify.continue')}
+              </Button>
+            </p>
           </>
         ) : (
           <>
             <Alert type="error">
               {t('auth.verify.expired')}
             </Alert>
-            <Button variant="ghost" onClick={() => navigate('signin')}>
-              {t('auth.verify.goSignIn')}
-            </Button>
+            <p className="sg-actions">
+              <Button variant="secondary" size="lg" onClick={() => navigate('signin')}>
+                {t('auth.verify.goSignIn')}
+              </Button>
+            </p>
           </>
         )}
       </div>

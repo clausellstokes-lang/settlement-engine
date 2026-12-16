@@ -22,7 +22,8 @@
 import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
-import { SheetButton as Button, SheetAlert as Alert } from './sheetControls.jsx';
+import { SheetAlert as Alert } from './sheetControls.jsx';
+import Button from '../primitives/Button.jsx';
 import SignInSheet from './SignInSheet.jsx';
 import { t } from '../../copy/index.js';
 import { setViewStateTitle } from '../../lib/seo.js';
@@ -54,9 +55,10 @@ export default function ConfirmEmailPage() {
   // tests/ui/confirmEmailHeadingContract.test.jsx.
   return (
     // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 6, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
-    // place, the heading by the phase as before; the page is no one else's, so each control is its twin in
-    // sheetControls.jsx (the notice SheetAlert, the gold "Close this tab" SheetButton, the ghost "Go to sign in"
-    // SheetButton's ghost). Order and presses as before; the note under the close button left with the plain surface's S22.
+    // place, the heading by the phase as before; the notice is SheetAlert. THE NEW LOOK (CURES LOOK 5, unit (l),
+    // 2026-12-16): the actions are the house Button as the page not found has it, each at its own width in the centre
+    // (`.sg-actions`): the gold blot for "Close this tab", the sepia blot for "Go to sign in". Order and presses as
+    // before; the note under the close button left with the plain surface's S22.
     <SignInSheet title={confirmed ? t('auth.confirm.title') : t('auth.verify.title')}>
       <div className="sg-signin-form">
         {authLoading ? (
@@ -70,18 +72,22 @@ export default function ConfirmEmailPage() {
             <Alert type="success">
               {t('auth.confirm.confirmed')}
             </Alert>
-            <Button onClick={closeTab}>
-              {t('auth.confirm.closeTab')}
-            </Button>
+            <p className="sg-actions">
+              <Button variant="primary" size="lg" onClick={closeTab}>
+                {t('auth.confirm.closeTab')}
+              </Button>
+            </p>
           </>
         ) : (
           <>
             <Alert type="error">
               {t('auth.confirm.failed')}
             </Alert>
-            <Button variant="ghost" onClick={() => navigate('signin')}>
-              {t('auth.confirm.goSignIn')}
-            </Button>
+            <p className="sg-actions">
+              <Button variant="secondary" size="lg" onClick={() => navigate('signin')}>
+                {t('auth.confirm.goSignIn')}
+              </Button>
+            </p>
           </>
         )}
       </div>
