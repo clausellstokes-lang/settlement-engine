@@ -1,0 +1,54 @@
+/** @vitest-environment jsdom */
+/**
+ * galleryNotOpenPage.test.jsx: THE PAGE OF A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55) and (56); the twenty-first
+ * chair's orders of 12:21 and 12:38 UTC on 2026-12-16). Whatever road the page was handed (a miss, a refusal, a thrown error, a
+ * wait that never ended), it draws one and the same page: the same title, the same two presses, the same document title, and no
+ * word of an error; while both share doors are closed, the shared link's line on a sheet set the same way.
+ */
+import React, { act } from 'react';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: () => {} }));
+
+import GalleryDetail from '../../src/components/gallery/GalleryDetail.jsx';
+import { NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE } from '../../src/hooks/useGalleryPageState.js';
+
+afterEach(cleanup);
+
+const TITLE = NOT_AVAILABLE;
+const PRESSES = ['Back to gallery'];
+const SECRET = 'Zq relation "settlements" does not exist';
+/** What the hook may hand the page on each road, and what an older or stray caller might. */
+const ROADS = { 'a miss': NOT_AVAILABLE, 'no word at all': null, 'an error\'s own words': SECRET, 'an empty word': '' };
+
+async function pageOf(error) {
+  let c;
+  await act(async () => { c = render(<GalleryDetail dossier={null} loading={false} error={error} auth={{ user: null }} onBack={vi.fn()} />); });
+  const sheet = c.container.querySelector('.gv-gone .gv-gone__sheet');
+  return {
+    title: sheet?.querySelector('h1')?.textContent,
+    presses: [...(sheet?.querySelectorAll('button') || [])].map((b) => b.textContent),
+    words: c.container.textContent,
+    doc: document.title,
+    picture: !!c.container.querySelector('.gv-ground, [data-dark-bar]'),
+  };
+}
+
+describe('(56) one page on every road', () => {
+  test('the same title, the same presses, the same document title, no picture or bar, no word of an error', async () => {
+    const pages = {};
+    for (const [road, error] of Object.entries(ROADS)) { pages[road] = await pageOf(error); cleanup(); }
+    for (const [road, p] of Object.entries(pages)) {
+      expect({ title: p.title, presses: p.presses, picture: p.picture }, road).toEqual({ title: TITLE, presses: PRESSES, picture: false });
+      expect(p.words, road).not.toContain('Zq'); // anchored: the page's title and presses are asserted whole on the line above
+      expect(p.doc, road).toBe(pages['a miss'].doc);
+    }
+  });
+
+  test('while both share doors are closed: the shared link\'s line, on a sheet set the same way', async () => {
+    const p = await pageOf(SHARE_LINK_NOT_AVAILABLE);
+    expect({ title: p.title, presses: p.presses, picture: p.picture }).toEqual({ title: SHARE_LINK_NOT_AVAILABLE, presses: PRESSES, picture: false });
+  });
+});

@@ -2,12 +2,13 @@ import React from 'react';
 
 import { t } from '../../copy/index.js';
 import {
-  BLUE, BLUE_BG, BODY, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
+  BLUE, BLUE_BG, BORDER, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SP, sans } from '../theme.js';
 import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
 import { setSharedDossierMeta } from '../../lib/seoDossier.js';
+import { NOT_AVAILABLE, SHARE_LINK_NOT_AVAILABLE } from '../../hooks/useGalleryPageState.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { settlementCardImage } from '../../domain/display/tierStockImage.js';
 import { ActionLine } from '../organic/ActionLine.jsx';
@@ -127,14 +128,18 @@ export default function GalleryDetail({
     );
   }
 
+  // A SETTLEMENT THAT DOES NOT OPEN (GALLERY VISITOR 1, (55) and (56); the chair's orders of 12:21 and 12:38 UTC on 2026-12-16): one
+  // page on every road: the paper sheet on the Gallery's own painting (no settlement's picture, no dark bar, no name), its title and
+  // the same two presses. Never a word of an error: the shared link's line while both share doors are closed, else the page's own.
   if (error || !dossier) {
+    const words = error === SHARE_LINK_NOT_AVAILABLE ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE;
     return (
-      <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', padding: SP.xl, display: 'grid', gap: SP.md }}>
-        <Button variant="ghost" onClick={onBack} style={{ justifySelf: 'start' }}>
-          {t('gallery.backToList')}
-        </Button>
-        <div style={{ border: `1px solid ${BORDER}`, background: CARD, color: BODY, padding: SP.xl, textAlign: 'center' }}>
-          {error || 'This settlement is not available.'}
+      <div className="sg gv-gone">
+        <div className="sg-sheet gv-gone__sheet" role="alert">
+          <h1 className="gv-gone__title">{words}</h1>
+          <p className="gv-gone__acts">
+            <Button variant="primary" onClick={onBack}>{t('gallery.backToList')}</Button>
+          </p>
         </div>
       </div>
     );

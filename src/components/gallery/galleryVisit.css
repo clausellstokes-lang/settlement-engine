@@ -87,3 +87,9 @@
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
 .gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 .gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the
+   two presses, the same on every road. */
+.sg.gv-gone .gv-gone__sheet { max-width: var(--sg-sheet-read); }
+.gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
