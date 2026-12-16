@@ -255,6 +255,25 @@ routeErrorTitleContract, copy, seo, routes, viewGrounds, staleDeployNotice. The 
 - `src/components/gallery/GalleryHubPage.jsx` (unit (n2)): GALLERY VISITOR 1.
 - `src/main.jsx`, `src/index.css` (unit (n4)): the root boundary's screen and its old rule.
 
+## THE TENTH MERGE, MERGED; THE PHONE'S SIDEWAYS SCROLL CURED (the chair's order of 17:57 UTC)
+
+- All five units accepted (the chair, 13:26 UTC). THE TENTH MERGE `bee38c692d10f8d1583fa44f755318dc8404be5c`, which
+  holds this lane's `e69720d2c`, merged into the lane (a merge, no conflict) at `bee38c692d10f8d1583fa44f755318dc8404be5c`.
+- THE CURE (commit `69f5d5aca692d2db1adb52c551cd0eb23fb44260`): `/gallery/no-such-town` ("This settlement isn’t available", GALLERY VISITOR 1's page)
+  scrolled sideways at 390 (scroll width 467). Found by hiding elements in turn: `div.page-wash.gv-gone__wash`, whose
+  paper `::before` reaches the outline's side bands past a sheet that runs edge to edge at a phone, on a page whose
+  `main` keeps the dossier's ground and does not clip. Cured in `src/styles/siteGrammar.css`, a section headed NOT
+  FOUND 1 at its foot: `.sg.gv-gone { overflow-x: clip; }` (as siteWash.css's section 4 clips the side bands at a
+  phone). `components/gallery/galleryVisit.css` untouched; no word changed.
+- Also: the whole-site failure screen scrolled to 491 at 390 in a dev build, by its dev stack alone (a production build
+  prints none); `src/index.css` `.root-error-boundary pre` wraps long addresses (`overflow-wrap: anywhere`).
+- MEASURED after, scroll width equal to the screen's: `/gallery/no-such-town` at 390, 320, 768 and 1440; the page not
+  found and the Gallery's unknown collection at 390 and 320; the route's failure screen and the whole-site screen at
+  390 and 320.
+- Tests by name on the merged tree, green (45): galleryNotOpenPage, notFoundPage, pageFailed, appShellResilience,
+  galleryHubPage, galleryHubForm, staleDeployNotice, rootCardProduction.
+- NAME MEETING: `src/styles/siteGrammar.css`, this lane's section at the foot (no other section's line changed).
+
 ## RESUME PLAN
 
 ALL FIVE UNITS ARE BUILT. A successor ON ANOTHER ACCOUNT starts here alone. Fetch `lane/not-found-2026-12-16`; its tip
