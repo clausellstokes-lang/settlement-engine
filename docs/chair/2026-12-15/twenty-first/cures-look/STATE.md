@@ -325,30 +325,73 @@ unit built here was pushed and reported; the chair accepted (5), (6), (8) to (17
 (22) item 2 and 1b; the fields (02:54 ruling) pushed at `6de013df` and reported. NOT BUILT: (21), and the Account's three held
 parts. Scratch tools (the vite server, the walk scripts) are lost with this session and are not needed to read anything here.
 
+# CURES LOOK 2 (the successor, seated 2026-12-16 about 03:12 UTC)
+
+Seat: CURES LOOK 2, a builder seat of the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK), CURES LOOK 1's successor on this
+lane, seated at `0aa137fbe26ab5dcf740a12d9dd0300f2cee71e0` (read by name, equal). Its seating message stands in `seats/` on the
+record (`SEAT-CURES-LOOK-2.txt` when the chair files it); its point 5 (e) holds the owner's orders (27) to (31) of about 03:03 UTC
+on 2026-12-16. ORDER: (27), (28), (29), (30); then, with the third merge in this lane, (31) and the Account's three held parts;
+then (21). The fast track binds (X-7 point 2 (c) to (i)). Base figures taken from CURES LOOK 1 (N-96 (d)); the files a unit
+touches run on the base first (a scratch worktree at `0aa137fb`).
+
+## UNITS (CURES LOOK 2)
+
+| unit | what | state |
+|---|---|---|
+| (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT (this push) |
+| (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | not begun |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | not begun |
+| (30) | the dossier's bookmark off the window's edge, a margin out of its own width | not begun |
+| (31) | the Account's AI model choice to the head of Data, its own Save | waits for the third merge |
+| held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | wait for the third merge |
+| (21) | the 23 reds of (12), re-aimed to the ruled floor | not begun |
+
+## UNIT (27)
+
+`src/styles/organicDevices.css`: the three crisis rules taken out whole: the square's hover ground
+(`.lk-tabs__sub.is-crisis.sf-btn:hover`), the older ground (`.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color:
+var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }`) and unit (14)'s blot block ("THE CRISIS TAB IS A BLACK INK BLOT").
+In their place one comment. The tab keeps its class `is-crisis` on the markup (pinned by three tests), which now draws nothing:
+the sub-tab's own rules give it the siblings' ink, weight (700), size and no padding; chosen, `.lk-tabs__sub.is-on` gives it their
+2 px rubric underline; the house's hover fill is kept off it by the tabs' own rule (`.lk-tabs__tab--act.sf-btn:hover`). A
+settlement's page draws its tabs by the kit's `IndexTabs` at the desk and on a phone alike, so the phone is cured by the same
+rule. When it shows is unchanged (OutputContainer's `hasCrisisTab`). The token `--lk-crisis-red` (sample sheet) is left, unread.
+The phone's shared `MobileTabStrip` still paints a crisis tone inline, but no settlement's page mounts it (the Account's tabs
+alone do, which carry no crisis): untouched. Ran by name: `organicIndexTabs`, `organicDevices`, `crisisTab`: 40 of 40 (one pin
+re-aimed, signed below); `lookChromeIndexTabs`, `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `dossierWordsHold`: their
+8 red alike on the base.
+
+## CHOICES MADE, FOR STRIKING (CURES LOOK 2)
+
+1. (27) The crisis tab, chosen, is underlined as its siblings are, and its words take the siblings' ink; nothing of red remains on
+   it, idle or chosen.
+
+## SIGNED BY THE SEAT (N-96) (CURES LOOK 2)
+
+1. (27) `tests/ui/organicIndexTabs.test.jsx`, case (7): old `expect(css).toMatch(/\.lk-tabs__sub\.is-crisis\.sf-btn:hover...
+   background-color: var(--lk-bar-ground)/)`; new: no rule of the sheet names `.is-crisis`, and the tabs' own hover rule
+   (`.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }`) stands; the cause: the rule this unit takes
+   out by the owner's word, re-aimed to what replaces it (no looser: it pins both the absence and the hover fill kept off).
+
+## TO FIX AFTERWARDS (CURES LOOK 2)
+
+1. `tests/ui/lookChromeIndexTabs.test.jsx` (4) on three faces, `dossierPhoneFloorAllViews` (2), `dossierDeviceCeilings` (2),
+   `dossierWordsHold` (1): red on the base `0aa137fb` alike, unchanged by (27).
+
 ## RESUME PLAN (for a successor on another account)
 
-1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole, the seating message (record:
-   `seats/` or `prompts/START-CURES-LOOK-1.txt` under `docs/chair/2026-12-15/twenty-first/` on `lane/chair-2026-11-08`), the
-   order `orders/ORDER-0107-CURES-LOOK-1.txt`, COMMON-TWENTIETH and COMMON-TWENTY-FIRST, then the chair's file from X-7 on
-   (and every entry newer than X-9 that names this seat).
-2. BUILT AND PUSHED: (5), (6), (8) to (17), and (22) whole (item 1 amended, item 2, 1b, the fields). THE CHAIR'S ORDER OF
-   02:56 UTC: the fields (done), then (21), then the Account's parts after the third merge. NEXT: (21) (the 23 reds of (12),
-   TO FIX AFTERWARDS item 6, each re-aimed to the ruled floor exactly, 14 for a pressed word and 12 for another needed word;
-   a markup capture retaken only where the floor's size is its one change; each old beside new under SIGNED BY THE SEAT; a
-   case needing more than the floor's change is listed and stopped on). (18) to (20) are another builder's. HELD until ACCOUNT
-   SHEET 1's sheet is in this lane: (12)'s Account section tabs at 390, (22) item 2's Account chosen tab (its blot) and the
-   Account's model choice (an underline field). End
-   the turn after each push.
-3. WHEN THE CHAIR NAMES THE THIRD MERGE'S SHA (by message; the join `lane/fifth-join-2026-12-13` stood at the second merge
-   `bb487ca5` at 02:23 UTC): `git fetch origin lane/fifth-join-2026-12-13`, check its tip is that sha, then `git merge --no-edit
-   <sha>` (a merge, never a rebase). EXPECTED MEETINGS: `settlements/CampaignFolder.jsx` and `settlements/UnassignedLedger.jsx`
-   (this lane: each scroll wrapper's `position: relative`, unit (11)); `settlements/SettlementCard.jsx` (this lane: the name's
-   and the campaign line's `whiteSpace` at a phone, "Open"'s size, unit (13); LIBRARY SHEET 1 removes "Open": take its row and
-   carry the two phone `whiteSpace` lines onto whatever holds the name and the campaign); `src/styles/galleryPage.css` is not
-   touched here; the pricing sheet and the site grammar have this seat's section at their foot. Then re-run the Library walk
-   (no phone page wider than its window; both tables inside their wrappers at 390 and 360) and the floor census on the
-   Library, the Account and the visitor's page of a Gallery settlement, raise the Account's tabs (and any new place under the
-   floor) as unit (12) did, run the tests the units touched, push, one line to the chair.
-4. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
-   `--no-verify`. The scratch tools (a vite server in `--mode e2e` on 5173; Playwright scripts against it; a scratch config with
-   `executablePath: '/opt/pw-browsers/chromium'`, traces off, for a spec) are not committed and must be made again.
+1. `git fetch origin lane/cures-look-2026-12-16` and stand at its tip; read this file whole (CURES LOOK 1's part, then CURES LOOK
+   2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
+   start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
+   then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT, IN ORDER: (28) the Rumors tab's
+   launch tone dropped in `src/components/OutputContainer.jsx` (the `rumors` entry without `launchTone`); (29) the switch file
+   `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
+   gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
+   the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
+   bookmark's margin (`organic/dossierRail.css`, the side rail at the desk); then (31) and the Account's three held parts with the
+   third merge (its sha by the chair's message; merge, never rebase); then (21) (CURES LOOK 1's TO FIX AFTERWARDS item 6).
+3. Push only by `git push origin HEAD:refs/heads/lane/cures-look-2026-12-16`; never a pull request, never forced, never
+   `--no-verify`. After each push one line to the chair (session_019yED1Q88q87QZZumdG6rAK): CURES LOOK 2 UNIT <n> BUILT <sha>,
+   with the count of CHOICES MADE; or CURES LOOK 2 STOP and the label. Scratch tools (a vite server in `--mode e2e`, Playwright
+   with `executablePath: '/opt/pw-browsers/chromium'`) are not committed and must be made again.
