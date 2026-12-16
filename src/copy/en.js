@@ -73,7 +73,7 @@ export const en = Object.freeze({
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
     ctaSubline: 'No account needed. Your draft stays in this browser.',
-    note:       '{signin} to forge every size.',
+    note:       'Every size opens when you sign in.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'Forge a settlement',

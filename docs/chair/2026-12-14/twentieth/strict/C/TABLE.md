@@ -53,7 +53,7 @@ not reachable on the running build and was read in the code.
 | F12 | The same, at no reroll left | PROMISE (money) | "(1 free settlement today)" (SOURCE) | HELD | DRAFT: (the same) | Section D; no word to strike |
 | F13 | The same, the full forging spent | STATE | "(Rerolls left today: 2)" (SOURCE) | REWRITTEN | "(Forge again: 2 left today)" | C 8: the control's word ("Forge again"); a state says what is so |
 | F14 | Beside it, a link | ACTION | "Pricing" | KEPT | (the same) | The chair's ruling of 2026-12-15 (the money row), the site's name for the page |
-| F15 | The foot | REASON | "Without an account, settlements are capped at town size." | REWRITTEN | "[Sign in] to forge every size." ("Sign in" a control that opens the sign-in) | Ruled (d): the limit said once, beside the choice it limits, its one reason and the control that lifts it. Proven: a visitor forges a town alone (`config/tierFacts.js` ANON_SIZES); an account reaches every size (`signInUnlocksSizes`). Reader W1 (the allowance twice) cured with F11 |
+| F15 | The foot | REASON | "Without an account, settlements are capped at town size." | REWRITTEN | "Every size opens when you sign in." (plain words, no control) | RULED by the chair at 06:51 UTC: the control this row first built is STRUCK, by the owner's word of about 03:33 UTC (a sign-in on a page repeats the one at the top of the arrow). The limit is said once, beside the choice, with its reason; the header's "Sign in" lifts it |
 
 ### M. THE FIRST SCREEN, A MEMBER (only what differs)
 
@@ -84,7 +84,7 @@ not reachable on the running build and was read in the code.
 | K4 | The plans' head (`AnonTierTeaser.jsx`) | LABEL (money) | "What a free account unlocks" | HELD | DRAFT: "Plans" | Section D. Its cards print `pricing.tiers.*` (the plans' page's keys: ANOTHER'S) |
 | K5 | The plans' cards: names, prices, taglines, three features each, "Under development" | PROMISE (money) | (the plans' page's own lines) | ANOTHER'S | five lines RULED by the chair at 05:36 UTC and BUILT here (STATE): two taglines and three features | Section D and A: the keys are the plans' page's; the chair's order from STRICT B 1's rows 18, 22, 34, 40, 41 |
 | K6 | Each card's button | ACTION | "Sign in (free)" | HELD | DRAFT: "Sign in" | Section D; one list (d) |
-| K7 | The foot (as F15) | REASON | (F15) | REWRITTEN | (F15) | As F15 |
+| K7 | The foot (as F15) | REASON | (F15) | REWRITTEN | "Every size opens when you sign in." | As F15: its control struck by the chair's ruling of 06:51 UTC |
 
 ### B. THE BASIC FORM (`ChangeModeBar.jsx`, `GenerateWizard.jsx`, `CharacterPresetCard.jsx`, `characterPresets.js`, `LayeredConfigurationPanel.jsx`, `ConfigurationPanel.jsx`)
 
@@ -331,8 +331,8 @@ force now, a state); N8 (two sentences, each a choice's meaning; a third would p
 THE BUILD'S OWN FINDS: the Guide (`HowToUse.jsx`, its unit's) names three controls by their old words: "Trade
 Route", "Forge a draft", "Character" (now "Trade route", "Forge a settlement", "Archetype"); the landing's strip
 (`copy/landing.js`, unit A) says "Founding Worlds" twice beside Create's "Founding settlements"; the terrains' capitals
-(B21) move with the Gallery's filters. F15 puts back a "Sign in" on the visitor's first screen that an earlier unit cut
-(the census case said so): ruled (d) asks for the control that lifts the limit; the chair may strike it.
+(B21) move with the Gallery's filters. F15's "Sign in" control was STRUCK by the chair at 06:51 UTC (the owner's word: the header's sign-in is the one);
+the foot is plain words.
 F4 (the e2e cases' selector), K5 (the plans' page's keys), A4 (the priority bands, also the Compendium's), X3 and
 X5 (the generation refusals and `errors.forgeStart`, printed on a settlement's page too), V1 (the shared notice's
 head and its capitals), R4's twin on the landing ("Visit {name}", unit A's). RULED by the chair at 04:12 UTC: N11

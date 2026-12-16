@@ -107,13 +107,12 @@ function controlNames(root) {
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe('the census of the first screen\'s controls, by name', () => {
-  test('a visitor: the hero\'s station and its action, the limit\'s "Sign in" and the three "Open <name>" (STRICT C, rows F15 and R4)', () => {
+  test('a visitor: the hero\'s station and its action, and the three "Open <name>" (five: the trailing "Sign in" is cut; STRICT C, row R4)', () => {
     S.state = state(VISITOR);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
       'Town300–2,500',
       'Forge a town',
-      'Sign in',
       ...SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`),
     ]);
   });

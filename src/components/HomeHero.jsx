@@ -565,21 +565,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           margin: `${SP.lg}px auto 0`, maxWidth: 480,
           fontSize: FS['14'], color: BODY, lineHeight: 1.5,
         }}>
-          {/* THE LIMIT, SAID ONCE, WITH ITS REASON AND THE CONTROL THAT LIFTS IT (STRICT C, row F15; the unit's ruling (d)):
-              a visitor forges a town alone (config/tierFacts.js ANON_SIZES) and an account reaches every size. */}
-          {(() => {
-            const [before, after] = t('hero.note').split('{signin}');
-            return (
-              <>
-                {before}
-                <Button type="button" variant="ghost" size="sm" onClick={() => onSignIn?.()}
-                  style={{ padding: 0, minHeight: mobile ? 44 : undefined, fontSize: FS['14'], textDecoration: 'underline' }}>
-                  {t('auth.button.signIn')}
-                </Button>
-                {after}
-              </>
-            );
-          })()}
+          {t('hero.note')}
         </p>
       )}
 

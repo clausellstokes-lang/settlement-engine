@@ -109,6 +109,17 @@ line -> the new); `tests/ui/pricingPageVariant.test.jsx` ("one living world" -> 
 the gallery"). The 36 files that draw these keys or the teaser run green.
 Not moved: `src/components/organic/samples/fixtures.js` (a sample page's own copy of the old words, not these keys).
 
+## THE CHAIR'S RULING OF 06:51 UTC
+
+(a) SIGNED by the chair: the three stored renders, the census 37/43/7 -> 36/42/6, the floor 10 -> 9, every pin listed.
+(b) F15's control STRUCK (K7 with it): `hero.note` "{signin} to forge every size." -> "Every size opens when you sign
+in."; `HomeHero.jsx` prints `{t('hero.note')}` as on the base, no split, no button. Red first: the visitor's census in
+`tests/components/createFirstScreen.guards.test.jsx` red on the struck control; its row moved back: ['Town300–2,500',
+'Forge a town', 'Sign in', 'Open ...'] -> ['Town300–2,500', 'Forge a town', 'Open ...'] (the case stays red on the
+base's own fault alone, the chair's "Pricing" link, listed above). `createFirstFloor` back to the base's form (no new
+size in HomeHero).
+(c) The fifth merge `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged into this lane after (b).
+
 ## RESUME PLAN (for a successor on another account)
 
 1. `git fetch origin lane/strict-c-2026-12-16` and stand at its tip; read the seating message, COMMON, the two
