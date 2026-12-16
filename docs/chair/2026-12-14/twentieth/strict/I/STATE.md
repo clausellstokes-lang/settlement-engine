@@ -8,13 +8,48 @@ Seat: STRICT I 1, seated 2026-12-16 at 05:19 UTC by the twenty-first chair (sess
 ## Done
 1. TABLE.md (this folder): every line of `/about/guide` measured on the running page at 1,440 and 390 (120 rows: 14
    kept, 90 rewritten, 13 gone, 3 held); the letters measured (nothing under the floor, part 2); the second pen read and
-   answered (part 6). Pushed with this STATE, before the build.
+   answered (part 6). Pushed at 8db2d5126dd68d396c892915bc90ed4e17c25494 before the build; sent to the chair 05:41 UTC.
 
-## Next
-2. THE BUILD, pushed upon the table: `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx`, the
-   Guide's four headings in `src/lib/aboutMapping.js`, the Guide's key in `src/lib/seo.js`; the guard
-   `tests/lint/guideControls.guard.test.js` with its register `tests/lint/guideControls.register.json` (10 rows); X-12 2 (j): the custom content link reads "Custom content"; the
-   pins moved with their strings (listed below once pushed).
+2. THE BUILD: every REWRITTEN and GONE row built, in `src/components/HowToUse.jsx`,
+   `src/components/howto/HandbookVoiced.jsx` (the essay gone; the header alone), the Guide's four headings in
+   `src/lib/aboutMapping.js` and its key in `src/lib/seo.js`; X-12 2 (j) built (the custom content link reads "Custom
+   content", behind its door). No style changed. THE GUARD: `tests/lint/guideControls.guard.test.js` (8 cases) with its
+   register `tests/lint/guideControls.register.json` (10 rows, ceiling 10, each a lane: STRICT C's four Create words,
+   STRICT E's six Compendium words); its plant (the "Export PDF" row aimed at the wrong file) red 1 of 8, taken out,
+   the file's sha256 equal. Run by name: the 32 Guide test files and the guard, 545 cases, every red one of the four
+   base reds with its base message; the app-voice walker green; eslint clean on every changed file.
+   `npm run check:tail` (once, 05:45 UTC): exit 1 at its third step, `validate:packets`, on files this lane never
+   touched (`DA-A4` symbols missing from `src/components/settlement/VersionsTab.jsx`; `EM-D0c` from
+   `src/components/primitives/BottomSheet.jsx`), the red STRICT E 1 met: TO FIX AFTERWARDS, not mine; the gate stops
+   there, so its later steps were not reached by this run.
+
+## Pins moved with their strings (old beside new; for the one signing, N-96 (c): words, no plant owed)
+- `tests/lib/doorsCuresSearchLines.test.js`: the Guide's description, both door states: "How to use SettlementForge
+  from a first town on, with a reference and the common questions." to "How to forge, keep and share settlements in
+  SettlementForge."; the open form "..., from a first town to the living world, with a reference and the common
+  questions." to "How to forge, keep and share settlements in SettlementForge, from a first settlement to the living
+  world."
+- `tests/components/handbookVoice.test.jsx`: each arm that proved a register's essay present now proves it absent,
+  anchored on a line the same render prints; the steps' anchor "Your first settlement" to "Forge your first
+  settlement"; the first-paint arm reads the steps' section where it read the essay.
+- `tests/components/howToInversion.test.jsx`: "steps lead, essay under 'Why it works this way'" to "the steps lead the
+  first section; the essay and its coda heading are absent".
+- `tests/components/aboutSplit.test.jsx`: the two `SECTION_BLURBS` pins (the index's second line, keyed and rendered)
+  to "each index row is its section's heading, exactly" and "no index row carries a second line".
+- `tests/components/aboutCurrent.test.jsx`: the h3 "Navigation" to "Find each page"; the source anchor
+  `<strong>Edit Names</strong>` to `<Q>Edit Names</Q>`.
+- `tests/components/guideGrammar.test.jsx`: arm 3, the index link's first child to the link's text; arm 4, "the Guide's
+  questions equal the Account FAQ's" to "the Guide prints none of them, points to Pricing, and the Account still prints
+  each".
+- `tests/components/doorsCuresGuide.test.jsx`: the DM Screen row (Realm shut) to row 71's line; its anchor "the session
+  ledger" to "session ledger".
+- `tests/components/doorsGuideHowToUse.test.jsx`: anchors "Every catalog the simulator uses is in the Compendium." to
+  "Look it up in the Compendium", "On the Account page" to "Manage your account", "Power user" to "Shape a settlement";
+  the opened door's link "My Custom Content" to "Custom content".
+- `tests/components/forcedHouseHelp.test.jsx`: the forced institution's line to row 42's three sentences.
+- `tests/ui/howToUseLivingWorld.test.jsx`: "Power user" to "Shape a settlement"; "Dossier tabs" to "Read a dossier";
+  "the five sliders compete for institutional probability" to "make institutions of that kind more likely"; "suit the
+  relationship type" to "suit the relationship".
 
 ## Reds on the base, before any change of mine (TO FIX AFTERWARDS, not mine)
 Of the 32 test files that read the Guide or its manifest, four were red on the base, and are red with the same messages
@@ -47,7 +82,7 @@ my tree.
 ## RESUME PLAN (for a successor on another account)
 1. `git fetch origin lane/strict-i-2026-12-16` and stand at its tip; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the
    seating message in the chair's `seats/`, the start file, START-STRICT-PASS, and the chair's file X-11 and newer.
-2. If the build's commit is not on the lane: the table is the order. Build every REWRITTEN and GONE row in the files of
+2. The build is on the lane if the tip's log holds "STRICT I 1: the Guide built". If not: the table is the order. Build every REWRITTEN and GONE row in the files of
    "Next", move each red pin with its string (never delete one), run the 32 Guide test files and the guard by name
    (`grep -rlE "HowToUse|howto/|about/guide|aboutMapping" tests`), the app-voice walker, then `npm run check:tail` once.
 3. Push by `git push origin HEAD:refs/heads/lane/strict-i-2026-12-16`, the hook's gates; then the close line

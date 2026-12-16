@@ -79,20 +79,20 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
 
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
-    anchor: 'quick-start', heading: 'Quick start' },
+    anchor: 'quick-start', heading: 'Forge your first settlement' },
   { id: 'power', source: 'handbook', legacyTab: 'power', view: ABOUT_GUIDE_VIEW,
-    anchor: 'power-user', heading: 'Power user' },
+    anchor: 'power-user', heading: 'Shape a settlement' },
   { id: 'living', source: 'handbook', legacyTab: 'living', view: ABOUT_GUIDE_VIEW,
     anchor: 'the-living-world', heading: 'The living world', door: DOOR.REALM },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
-    anchor: 'reference', heading: 'Reference' },
+    anchor: 'reference', heading: 'Find your way around' },
   // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,
   // which design §1 names explicitly as conceptual — so it leaves the handbook
   // and lands on What this Is. Every /compare* redirect follows it there.
   { id: 'compare', source: 'handbook', legacyTab: 'compare', view: ABOUT_WHAT_VIEW,
     anchor: 'how-we-compare', heading: 'How SettlementForge compares' },
   { id: 'faq', source: 'handbook', legacyTab: 'faq', view: ABOUT_GUIDE_VIEW,
-    anchor: 'faq', heading: 'Frequently asked questions' },
+    anchor: 'faq', heading: 'Look up plans and billing' },
 ]));
 
 /** Units belonging to a destination page, in reading order (design §3). */

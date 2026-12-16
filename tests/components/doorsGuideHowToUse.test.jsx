@@ -55,8 +55,8 @@ describe('the Guide, the doors closed', () => {
     // STEP THROUGH IT. The paragraph that sends a reader to My Custom Content is drawn only while that door is open.
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeNull();
-    expectAbsentWithAnchor(container.textContent, 'My Custom Content', 'Every catalog the simulator uses is in the Compendium.', 'the Guide, custom content shut');
-    expectAbsentWithAnchor(container.textContent, 'Custom items appear', 'Every catalog the simulator uses is in the Compendium.', 'the Guide, custom content shut');
+    expectAbsentWithAnchor(container.textContent, 'My Custom Content', 'Look it up in the Compendium', 'the Guide, custom content shut');
+    expectAbsentWithAnchor(container.textContent, 'Custom items appear', 'Look it up in the Compendium', 'the Guide, custom content shut');
   });
 
   test('the Realm\'s sentences carry the mark at their end, the two headings carry it as a line', () => {
@@ -76,7 +76,7 @@ describe('the Guide, the doors closed', () => {
     // Realm is shut (a group whole behind a shut door). Row 46 RULED AGAIN (section 3, the seating message's (iii)):
     // the living world is not drawn at all while the Realm is shut (the next case).
     const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
-    expectAbsentWithAnchor(h3s, 'The Realm\'s map', 'On the Account page', 'the Reference, the Realm shut');
+    expectAbsentWithAnchor(h3s, 'The Realm\'s map', 'Manage your account', 'the Reference, the Realm shut');
     // one of the Realm: the Navigation line on the world map
     expect(marks(container).length).toBe(1);
   });
@@ -88,7 +88,7 @@ describe('the Guide, the doors closed', () => {
     expect(container.querySelector('#the-living-world')).toBeNull();
     expect(container.querySelector('#power-user')).toBeTruthy();
     const h2s = [...container.querySelectorAll('h2')].map((h) => h.textContent);
-    expectAbsentWithAnchor(h2s, 'The living world', 'Power user', 'the Guide, the Realm shut');
+    expectAbsentWithAnchor(h2s, 'The living world', 'Shape a settlement', 'the Guide, the Realm shut');
     const index = [...container.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
     expectAbsentWithAnchor(index, '#the-living-world', '#power-user', 'the Guide\'s index, the Realm shut');
     expect(aboutMapping.isPublished?.('living')).toBe(false);
@@ -103,10 +103,10 @@ describe('the Guide, the doors opened by the double', () => {
     H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(marks(container).length).toBe(0);
-    expectAbsentWithAnchor(container.textContent, M, 'My Custom Content', 'the opened Guide');
+    expectAbsentWithAnchor(container.textContent, M, 'Custom content', 'the opened Guide');
     const a = container.querySelector('a[href="/compendium?mode=custom"]');
-    expect(a?.textContent).toBe('My Custom Content');
-    expect(a.parentElement.textContent).toContain('presets under My Custom Content. Custom items appear');
+    expect(a?.textContent).toBe('Custom content'); // STRICT I 1: the section's word (the chair's X-12 2 (j))
+    expect(a.parentElement.textContent).toContain('presets under Custom content. Custom items appear');
     expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
     // The World Map's step returns with the Realm's door, its words as they were.
     expect(container.textContent).toContain('Drag any saved settlement onto the embedded fantasy map to place it geographically.');

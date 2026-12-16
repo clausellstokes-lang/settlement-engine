@@ -1,30 +1,23 @@
 /** @vitest-environment jsdom */
 /**
- * handbookVoice.test.jsx — V-26b contract: the Keeper's Handbook house-voice rewrite is
- * ⭐ LIT BY DEFAULT (lighting wave POSITION 4 / L-UI, owner row O-13, ODQ §882.1; lane
- * L-UI-MAT, 2026-09-06). It was STAGED DARK until that flip.
+ * handbookVoice.test.jsx — V-26b contract: the Guide's house-voice header is LIT BY DEFAULT (lighting wave POSITION 4
+ * / L-UI, owner row O-13, ODQ §882.1; lane L-UI-MAT, 2026-09-06).
  *
- * ⛔ THE POLARITY OF THIS FILE'S DEFAULT ARM IS THE THING THAT CHANGED, AND IT IS THE ONLY
- * THING. `handbookVoice` now ships `true`, so the arm that previously rendered with NO
- * override to observe the DARK copy would silently have become a second ON test — a pin
- * that still passes while proving nothing. Both states are still pinned; which one is
- * reached by the default is now spelled EXPLICITLY on every arm, so a future flip in
- * either direction reds here instead of quietly re-labelling what these tests cover.
+ * STRICT I 1 (the strict pass, 2026-12-16): THE ESSAY LEFT THE GUIDE. The unit's file rules that the account of why
+ * the thing works is another page's work and leaves the Guide (its item (d)), so "Why it works this way" is printed in
+ * NEITHER register now, and the header's two registers read alike. The pins below were moved with their strings, never
+ * deleted: each arm that proved a register's essay now proves that essay ABSENT, anchored on a sentence the same
+ * render prints; the clarity clause and the first-paint law stand as they were.
  *
  * The pins:
- *   • flag OFF (explicit override) ⇒ the exact original handbook copy still renders and the
- *     voiced draft is absent — the plain register is preserved, not deleted, so the flip
- *     stays a one-line revert (both versions coexist; the existing howToInversion pin
- *     proves the order/anchors still hold with the flag off);
- *   • flag ON (THE SHIPPED DEFAULT — asserted with no override, so this arm is what a real
- *     reader gets) ⇒ the voiced narrative renders and the plain essay copy is gone;
- *   • THE CLARITY CLAUSE: the clarity-mandated surfaces — the numbered how-to steps and
- *     the Compendium reference lifeline — stay plain in BOTH states.
+ *   • flag OFF (explicit override) and flag ON (the shipped default, no override) ⇒ neither essay renders;
+ *   • THE CLARITY CLAUSE: the numbered steps and the Compendium link stay in BOTH states;
+ *   • §906: the voiced header is read on first paint, with no interaction, as AppViews mounts it.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 import { setFlagOverride } from '../../src/lib/flags.js';
-import { VOICED_ANCHOR, VOICED_HEADER } from '../../src/components/howto/HandbookVoiced.jsx';
+import { VOICED_HEADER } from '../../src/components/howto/HandbookVoiced.jsx';
 import HowToUse from '../../src/components/HowToUse.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -37,40 +30,40 @@ function expandHandbook(container) {
   if (btn && btn.getAttribute('aria-expanded') === 'false') fireEvent.click(btn);
 }
 
-// Register-exclusive anchors (each phrase appears in exactly one voice).
-// WORDS-BUILD B (RULED-2 V3, F7): both essays now open the paragraph on "Coherence follows
-// from constraint", so each register is anchored on its own example town.
+// The two essays' register-exclusive anchors, each now ABSENT from the Guide in both states (STRICT I 1).
 const PLAIN_ONLY = 'A struggling frontier town';
 const VOICED_ONLY = 'A hungry frontier town';
-// Clarity-mandated surfaces that must survive the flip untouched.
-const STEPS = 'Your first settlement';
+const VOICED_ANCHOR = 'Every institution, every guarded secret';
+const CODA = 'Why it works this way';
+// Clarity-mandated surfaces that must survive the flip untouched: the steps' section, and the Compendium link.
+const STEPS = 'Forge your first settlement';
 const LIFELINE = 'Compendium';
 
 describe('HowToUse — V-26b handbook voice (staged dark)', () => {
   afterEach(() => { setFlagOverride('handbookVoice', null); cleanup(); });
 
-  it('flag OFF (explicit override): the original handbook copy renders; the voiced draft is absent', () => {
+  it('flag OFF (explicit override): the plain essay is gone with the voiced one (STRICT I 1)', () => {
     // EXPLICIT, because OFF is no longer the default (O-13). Rendering bare here would
     // observe the lit copy and this arm would assert the opposite of its own name.
     setFlagOverride('handbookVoice', false);
     const { container } = render(<HowToUse standalone />);
     expandHandbook(container);
-    expect(container.textContent).toContain(PLAIN_ONLY);
-    // RULED-2 F1: the plain eyebrow is cut; the plain essay's own sentence stands in its place.
-    expect(container.textContent).toContain('Every institution, NPC secret');
-    expect(container.textContent).not.toContain('The practical guide');  // anchored: the plain essay's own sentence is asserted present just above
+    // STRICT I 1: the plain essay left the Guide; the steps' section is the anchor the same render prints.
+    expectAbsentWithAnchor(container.textContent, PLAIN_ONLY, STEPS, 'flag OFF: the plain essay has left the Guide');
+    expectAbsentWithAnchor(container.textContent, 'Every institution, NPC secret', STEPS, 'flag OFF: the plain essay has left the Guide');
+    expectAbsentWithAnchor(container.textContent, CODA, STEPS, 'flag OFF: its heading too');
     expect(container.textContent).not.toContain(VOICED_ONLY);
   });
 
-  it('flag ON (the shipped default): the voiced narrative renders and the plain essay copy is gone', () => {
+  it('flag ON (the shipped default): the voiced essay is gone with the plain one (STRICT I 1)', () => {
     // NO override on purpose — this arm now pins the SHIPPED DEFAULT, so it reds if the
     // flag is ever darkened without this contract being revisited.
     const { container } = render(<HowToUse standalone />);
     expandHandbook(container);
-    expect(container.textContent).toContain(VOICED_ONLY);
-    // RULED-2 G3: the voiced eyebrow is cut; the voiced essay's own anchor stands in its place.
-    expect(container.textContent).toContain(VOICED_ANCHOR);
-    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the voiced anchor is asserted present just above
+    // STRICT I 1: the voiced essay left the Guide; the voiced header's lead is the anchor the same render prints.
+    expectAbsentWithAnchor(container.textContent, VOICED_ONLY, VOICED_HEADER.subtitleLead, 'flag ON: the voiced essay has left the Guide');
+    expectAbsentWithAnchor(container.textContent, VOICED_ANCHOR, VOICED_HEADER.subtitleLead, 'flag ON: the voiced essay has left the Guide');
+    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the voiced header's lead is asserted present just above
     expect(container.textContent).not.toContain(PLAIN_ONLY);
   });
 
@@ -80,9 +73,8 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expandHandbook(off.container);
     expect(off.container.textContent).toContain(STEPS);
     expect(off.container.textContent).toContain(LIFELINE);
-    // The plain register really is the one being observed here, not the lit one by another
-    // name — without this the clause would pass vacuously on two identical ON renders.
-    expect(off.container.textContent).toContain(PLAIN_ONLY);
+    // STRICT I 1: the essay left the Guide in both registers, so nothing tells the two renders apart but the flag.
+    expect(off.container.textContent).not.toContain(PLAIN_ONLY);
     off.unmount();
 
     setFlagOverride('handbookVoice', null); // back to the shipped default, which is now ON
@@ -90,7 +82,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expandHandbook(on.container);
     expect(on.container.textContent).toContain(STEPS);   // action steps unchanged
     expect(on.container.textContent).toContain(LIFELINE); // findability preserved
-    expect(on.container.textContent).toContain(VOICED_ONLY); // and it IS the voiced register
+    expect(on.container.textContent).not.toContain(VOICED_ONLY); // the voiced essay left too
   });
 });
 
@@ -146,7 +138,7 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     }
   }
 
-  it('the voiced header and essay are in the accessible DOM with NO interaction, exactly as AppViews mounts it', () => {
+  it('the voiced header is in the accessible DOM with NO interaction, exactly as AppViews mounts it; the essay is gone', () => {
     // No override: the SHIPPED default (handbookVoice: true, flagRegistry.js:117).
     // No prop: AppViews.jsx:46 renders `<HowToUse />`, and so does this.
     const { container } = render(<HowToUse />);
@@ -158,16 +150,17 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     // RULED-2 G3: the eyebrow is cut, so no eyebrow is read here; the cut is asserted.
     expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the h1's title is asserted present just above
     expect(container.textContent).toContain(VOICED_HEADER.subtitleLead);
-    // …and one sentence of the voiced essay itself, five sections down the page.
-    expect(container.textContent).toContain(VOICED_ANCHOR);
+    // STRICT I 1: the voiced essay left the Guide (the unit's file, item (d)).
+    expectAbsentWithAnchor(container.textContent, VOICED_ANCHOR, VOICED_HEADER.subtitleLead, 'the voiced essay has left the Guide');
 
     // (c) THE DOM HALF of the law, for the header and for the essay separately —
     // they sit at different depths (PageHeader is a child of Page; the essay is
     // inside QuickStart inside a GuideSection), so one chain does not cover both.
     expectNoHiddenAncestor(h1, container, 'guide → voiced header');
-    const essay = [...container.querySelectorAll('p')].find(p => p.textContent.includes(VOICED_ANCHOR));
-    expect(essay, 'the voiced essay paragraph did not render at all').toBeTruthy();
-    expectNoHiddenAncestor(essay, container, 'guide → voiced essay');
+    // The first steps' section stands where the essay stood, read with no interaction too.
+    const steps = container.querySelector('#quick-start');
+    expect(steps, 'the steps\' section did not render at all').toBeTruthy();
+    expectNoHiddenAncestor(steps, container, 'guide → the first steps');
 
     // (c) THE FOLD HALF, at the DOM level this time, because this page's primitives
     // expose no fold to source-read: there is no collapsed control over the handbook
@@ -191,28 +184,24 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     withProp.unmount();
     const bare = render(<HowToUse />);
     expect(bare.container.textContent).toBe(propText);
-    // Non-vacuous: both really rendered the voiced page.
-    expect(propText).toContain(VOICED_ANCHOR);
+    // Non-vacuous: both really rendered the voiced page (its header's lead).
+    expect(propText).toContain(VOICED_HEADER.subtitleLead);
   });
 
-  it('NEGATIVE CONTROL: with the flag forced OFF the same first paint carries none of the voiced register', () => {
+  it('NEGATIVE CONTROL: with the flag forced OFF the same first paint carries none of either essay', () => {
     setFlagOverride('handbookVoice', false);
     const { container } = render(<HowToUse />);
-    // The anchor is the PLAIN copy at the very same fork (HowToUse.jsx:263 and the
-    // header object at :441-447), so it proves the page is live and the register is
-    // simply the other one — not that the page failed to render.
-    // RULED-2 G3, F1: both eyebrows are cut and the two headers now read alike, so the
-    // header is no register anchor; the voiced essay's example town is, beside the plain one's.
+    // STRICT I 1: both essays left the Guide; the steps' section is the anchor the same render prints.
     expectAbsentWithAnchor(
       container.textContent,
       VOICED_ONLY,
-      PLAIN_ONLY,
+      STEPS,
       'handbookVoice OFF ⇒ the voiced example town is dark on first paint of the guide',
     );
     expectAbsentWithAnchor(
       container.textContent,
       VOICED_ANCHOR,
-      'Every institution, NPC secret',
+      STEPS,
       'handbookVoice OFF ⇒ the voiced essay is dark on first paint of the guide',
     );
   });

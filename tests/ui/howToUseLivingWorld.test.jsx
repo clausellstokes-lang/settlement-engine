@@ -57,7 +57,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // The guide keeps The Living World, now as a section rather than a tab, drawn while the Realm's door is open
     // (PLAIN LAST 3, the chair's ruling (iii): not drawn while it is shut).
     if (isPublished('living')) expect(headings).toContain('The living world');
-    else expectAbsentWithAnchor(headings, 'The living world', 'Power user', 'the Guide, the Realm shut');
+    else expectAbsentWithAnchor(headings, 'The living world', 'Shape a settlement', 'the Guide, the Realm shut');
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.
@@ -81,7 +81,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
     const { container } = render(<HowToUse />);
     const text = container.textContent;
-    expect(text).toContain('Dossier tabs'); // RULED-3 RF13
+    expect(text).toContain('Read a dossier'); // RULED-3 RF13; STRICT I 1: the tabs' one task (G1), the groups beneath it
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
     const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
@@ -108,10 +108,11 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const text = container.textContent.toLowerCase();
     // The Power User section's slider + neighbour claims (the ones
     // handbookClaimsParity holds to the live engine) stayed on the guide.
-    expect(text).toContain('the five sliders compete for institutional probability');
+    // STRICT I 1 (its table, row 32): the machinery's "compete for institutional probability" became the plain claim.
+    expect(text).toContain('make institutions of that kind more likely');
     // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
-    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'gives both npc contacts and conflicts that suit the relationship type', 'the Tip cut, what a link makes stands');
-    expect(text).toContain('gives both npc contacts and conflicts that suit the relationship type');
+    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'gives both npc contacts and conflicts that suit the relationship', 'the Tip cut, what a link makes stands');
+    expect(text).toContain('gives both npc contacts and conflicts that suit the relationship.'); // STRICT I 1: "type" struck (row 47)
   });
 });
 
