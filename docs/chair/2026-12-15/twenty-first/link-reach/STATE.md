@@ -103,6 +103,20 @@ the Gallery, the Account, the Compendium, About, the Guide, the Roadmap, Terms, 
 The Realm draws no `main h1` (not a sheet page; not touched). The landing, a settlement's page, the visitor's page, the header,
 the pop-up, the share panel and the map: not touched.
 
+### UNIT (35), THE LIBRARY'S HEAD LOSES ITS TWO BUTTONS (the owner's order; moved to this seat by the chair, 04:12 UTC)
+
+(a) `SettlementsPanel.jsx`: the head's "New settlement" (the `PageHeader`'s `actions`) gone, signed in and out; the title
+stays. (b) `SaveQuotaMeter.jsx`: the signed-out "Sign in" button gone; the line "Sign in free to save up to 3 settlements."
+word for word, plain text, no link; the free tier's "Upgrade" and the rest of the meter as they were. The meter's
+`onSignIn` prop and the Library's call of it went with the button (no reader left). No word changed. (d) RE-AIMED, none
+deleted, skipped or weakened: `tests/components/saveQuotaMeter.test.jsx` (the anon case: the line as before, and now no
+button and no link in the meter); `tests/components/launchLock.libraryHeaderLanding.test.jsx` (the anon meter carries no
+purchase: no control at all, no launch pill); `e2e/signin-one-container.spec.js` "SIGNIN 15 P7 G3", its three cases, now
+press the header's SIGN IN while on the Library (the file's own `headerSignIn`), each keeping its own assertions; THE CHAIR
+READS THIS RE-AIM BEFORE IT JOINS (sent whole by message). `src/components/auth/` untouched. RUN: the 52 unit files that
+name the meter or the Library, 844 passed; the three browser cases, 3 passed at 1,440 and 390; the census's Library cases,
+2 passed.
+
 ### CHOICES MADE, FOR STRIKING
 
 1. Inline colour outweighed by `!important` on the hover and focus lines alone (the rest state untouched).
@@ -143,6 +157,9 @@ the pop-up, the share panel and the map: not touched.
     signed in and out); its phone size then turns at the grammar's 600 px, as Pricing's does.
 19. (34) The Library's title is set through a new optional `titleStyle` on the shared `PageHeader` (default unchanged for its
     nine other callers, a map dialog among them); its phone size turns at the house's 640 px phone flag.
+
+20. (35) The meter's `onSignIn` prop is taken out with the button (and the Library's one call of it), not left unread.
+21. (35) The browser case's title now names the header's "Sign in" (its cases' names unchanged).
 
 ### TO FIX AFTERWARDS
 
