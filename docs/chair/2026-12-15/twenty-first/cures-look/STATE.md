@@ -340,12 +340,13 @@ touches run on the base first (a scratch worktree at `0aa137fb`).
 |---|---|---|
 | (27) | the Crisis sub-tab drawn exactly as its siblings: no ground, no blot, no red word, their weight, their underline when chosen | BUILT `e871c611b762fd2561b88c69e21bd7c15ddd2b0a` |
 | (28) | "Rumors & News" loses its purple launch tone, drawn as every other tab | BUILT `1b6693c7fb33c07f62a603533baa0e4a6f19d34c` |
-| (29) | War and Faith hidden behind one switch file each, `src/config/` | STOPPED (sent 03:36 UTC): `tests/security/campaignPartsReadThePage.test.jsx`, "the maker's own page (the control): ... the War tab print as today"; built, not committed |
+| (29) | War and Faith hidden behind one switch file each, `src/config/` | BUILT (this push), by the chair's ruling of 04:03 UTC on its STOP; the security file's diff sent for the chair's reading before it joins |
 | (30) | the dossier's bookmark off the window's edge, a margin out of its own width | BUILT `0d31ea1a3de08219e5b3f8c377f5203ce586063e` |
 | merge | THE THIRD MERGE `eafdbfab9d96666a04d208396e4716a8e28afa3b` merged into the lane (a merge) | MADE `5ebb8e4f3` (pushed) |
 | (31) | the Account's AI model choice to the head of Data, its own Save (SECURITY-CLASS PAGE: the chair reads it whole before it joins) | BUILT `e13dd0b1b8bb57e3a1c064b66e5fb45a3262a591` |
 | held | the Account's tabs at 390 to 14 px, its chosen tab a blot, its model choice an underline field | STAND (measured; nothing to build): see below |
-| (21) | the 23 reds of (12), re-aimed to the ruled floor | BUILT (this push): 23 of 23 green |
+| (37) | (the chair's order of 04:03 and 04:08 UTC, the owner's word of 04:00 UTC) the dossier's chosen sub tab marked by the kit's black blot, not an underline | not begun |
+| (21) | the 23 reds of (12), re-aimed to the ruled floor | BUILT `7eff06b97405eca0c50b6155509c246254873592`: 23 of 23 green |
 
 ## UNIT (27)
 
@@ -371,16 +372,24 @@ reads the rumors' teaser (unused by the strip now); War and Faith keep their ton
 `campaignPartsReadThePage` (security, run, not touched: green), `lookChromeIndexTabs`, `dossierWordsHold`,
 `dossierPhoneFloorAllViews`, `dossierDeviceCeilings`, `tierViewerRender`: the reds those of the base alone.
 
-## UNIT (29), STOPPED
+## UNIT (29)
 
-Built in the tree and NOT committed: a new `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN = false`, `FAITH_TAB_SHOWN = false`, its
-comment quoting the owner's word), and in `src/components/OutputContainer.jsx` the import and the two registrations gated
-(`...(WAR_TAB_SHOWN ? [war] : [])`, `...(FAITH_TAB_SHOWN && hasFaithTab ? [faith] : [])`). Every nav, Jump to, search and link of the
-page reads `allTabs`, so nothing else changes. RED UNDER IT: `tests/security/campaignPartsReadThePage.test.jsx` (the maker's control
-prints the War tab's "fully mobilized"): A STOP BY ITS LABEL, sent to the chair; and, re-aimable if the chair lets it go on,
-`tests/components/tierViewerRender.test.jsx` ("twelve towns: sf-tab-faith registers for both owners") and
-`tests/ui/lookChromeIndexTabs.test.jsx` (4) (it opens the War tab; red on three faces on the base already). To rebuild: the two
-edits above, as written in this paragraph.
+STOPPED at 03:36 UTC on `tests/security/campaignPartsReadThePage.test.jsx`; THE CHAIR'S WORD OF 04:03 UTC: go on, no test weakened;
+every test that needs the War or the Faith tab turns the switch on for its own run, and gains one case showing the tabs absent with
+the switch off; the security control changes only by the switch turned on. BUILT: `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN =
+false`, `FAITH_TAB_SHOWN = false`, its comment quoting the owner); `src/components/OutputContainer.jsx` imports them and registers
+War (`...(WAR_TAB_SHOWN ? [war] : [])`) and Faith (`...(FAITH_TAB_SHOWN && hasFaithTab ? [faith] : [])`) only while on. Every nav,
+Jump to, search and link of the page reads the registered tabs, so none reaches either; a link naming one falls back as an unknown
+tab does. Their files, data and the engine unchanged. THE TESTS: a sweep of the 114 files that mount a settlement's page, with the
+switches off, against the lane's tip `7eff06b9`: new reds in five files alone (`cultureTrueGrid.owner` 27, `pageCensus.walker` 1,
+`tierViewerRender` 1, `lookChromeIndexTabs` 1, the security control 1). Those five, and three whose old reds walk every routed tab
+(`dossierDeviceCeilings`, `dossierPhoneFloorAllViews`, `dossierWordsHold`), each take ONE `vi.mock` of the switches' module that turns
+both on for the file's run, from a new helper `tests/helpers/worldTabsSwitch.jsx` (the switches read from the global object, so a
+file that resets its modules reads the same values), and ONE new case, `worldTabsHiddenCase`: with the switches on the page carries
+War and Faith (its control), with them off neither, and World keeps its other tabs. Three files that mock the store hand the case
+the store their own cases give. No assertion removed, loosened or re-aimed; no time added. AFTER: the eight files' reds EQUAL the
+tip's case for case (16, all old), the eight new cases green, run alone as well. `lookChromeIndexTabs` (4) on three faces stays red
+for its own old reasons (TO FIX AFTERWARDS item 1).
 
 ## UNIT (30)
 
@@ -496,7 +505,7 @@ sheet's frame, its inks as the site's tokens, its close "×" now "Close": anothe
    2's), the seating message of CURES LOOK 2 (record `lane/chair-2026-11-08`, `docs/chair/2026-12-15/twenty-first/seats/`), its
    start chain (`prompts/START-CURES-LOOK-1.txt`, `orders/ORDER-0107-CURES-LOOK-1.txt`), COMMON-TWENTIETH and COMMON-TWENTY-FIRST,
    then the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` from X-7 on, and every entry newer than X-9 naming this lane.
-2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT: (29) waits on the chair's word on its STOP; (30) is BUILT. The (29) the switch file
+2. BUILT: CURES LOOK 1's units (see its table) and CURES LOOK 2's units marked BUILT above. NEXT: (37) (the chair's order of 04:03 UTC with its add of 04:08), then whatever the chair rules. (29) BUILT: the switch file
    `src/config/dossierWorldTabs.js` (`WAR_TAB_SHOWN`, `FAITH_TAB_SHOWN`, false) and the two registrations in OutputContainer
    gated on them; KNOWN: it reds `tests/security/campaignPartsReadThePage.test.jsx` ("the maker's own page (the control): ...
    the War tab print as today"), a pin under `tests/security/`: a STOP by its label, sent to the chair, not re-aimed; (30) the
