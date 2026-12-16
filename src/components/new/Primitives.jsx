@@ -65,7 +65,7 @@ export const Ti = (v) => {
   return String(v);
 };
 
-// Collapsible section with Crimson header + ▲/▼ (Sn in original)
+// Collapsible section with Crimson header + ▴/▾, folded/open (Sn in original)
 export function Collapsible({ title, defaultOpen = true, children }) {
   const [open, setOpen] = useState(defaultOpen);
   const mobile = useIsMobile();
@@ -86,7 +86,7 @@ export function Collapsible({ title, defaultOpen = true, children }) {
         }}
       >
         <span style={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS.lg, fontWeight: 600, color: swatch.inkMag }}>{title}</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontWeight: 600 }}>{open ? '\u25b2' : '\u25bc'}</span>
+        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontWeight: 600 }}>{open ? '▾' : '▴'}</span>
       </Button>
       {open && <div style={{ padding: '12px 13px', background: swatch['#FAF8F4'] }}>{children}</div>}
     </div>
@@ -125,7 +125,7 @@ export function Section({ title, collapsible = false, defaultOpen = true, accent
             }}
           >
             <span style={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS.lg, fontWeight: 600, color: titleColor }}>{title}</span>
-            <span style={{ fontSize: FS.sm, color: MUTED }}>{open ? '\u25b2' : '\u25bc'}</span>
+            <span style={{ fontSize: FS.sm, color: MUTED }}>{open ? '▾' : '▴'}</span>
           </Button>
           {help && <span style={{ display: 'inline-flex', alignItems: 'center', paddingRight: 10 }}><InfoPill text={help} /></span>}
         </span>

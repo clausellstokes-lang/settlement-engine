@@ -406,7 +406,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand all'));
       const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services, (collapse|expand)$/.test(b.getAttribute('aria-label') || ''));
       expect(heads.length, 'every house a head').toBeGreaterThan(5);
-      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('\u25bc')).length, 'open: aria-expanded and its mark').toBe(0);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▾')).length, 'open: aria-expanded and its mark').toBe(0);
       const rows = [...body.querySelectorAll('[role="button"].svc-card-row')];
       expect(rows.length, 'every service of every house').toBeGreaterThan(10);
       fireEvent.click(rows[0]); fireEvent.click(rows[0]); // allow > force > exclude
@@ -436,11 +436,11 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const strip = body.querySelector('.cr-strip');
       const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
       // each category opened by its own head (the grid's Expand All opens them only after a Collapse All: named, not cured)
-      const headsNow = () => [...body.querySelectorAll('button[aria-expanded]')].filter((b) => /[▲▼]$/.test(b.textContent));
+      const headsNow = () => [...body.querySelectorAll('button[aria-expanded]')].filter((b) => /[▴▾]$/.test(b.textContent));
       for (const h of headsNow()) if (h.getAttribute('aria-expanded') !== 'true') fireEvent.click(h);
       const heads = headsNow();
       expect(heads.length, 'every category a head').toBeGreaterThan(3);
-      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▼')).length, 'open: aria-expanded and its mark').toBe(0);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('▾')).length, 'open: aria-expanded and its mark').toBe(0);
       expect(heads.every((b) => b.querySelector('.cr-group-name')), 'each head names its category as a house head does').toBe(true);
       const rows = () => [...body.querySelectorAll('[role="button"].cr-good')];
       expect(rows().length, 'every house of every category').toBeGreaterThan(10);

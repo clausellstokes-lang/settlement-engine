@@ -75,7 +75,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
           textAlign: 'left', fontWeight: 400, marginBottom: open ? 4 : 0,
         }}
       >
-        <span style={{ fontSize: FS.xxs, color: MUTED }}>▸</span>
+        <span style={{ fontSize: FS.xxs, color: MUTED }}>•</span>
         <span style={{ fontSize: FS.xxs, fontWeight: 700, color: MUTED, flex: 1,
           textTransform: 'uppercase', letterSpacing: '0.05em' }}>
           Other-tier options ({instCount})
@@ -88,7 +88,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
           </span>
         )}
         <span style={{ fontSize: FS.micro, color: MUTED, fontStyle: 'italic' }}>
-          {open ? '▲ hide' : '▼ show'}
+          {open ? '▾ hide' : '▴ show'}
         </span>
       </Button>
 
@@ -316,7 +316,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
         {excludeCount > 0 && <span className="cr-goods-strong">{excludeCount} excluded</span>}
         {overrideCount > 0 && <span className="cr-goods-strong">{overrideCount} required but excluded</span>}
         <span>{Object.keys(institutions).length - forceCount - excludeCount} allowed</span>
-        <span>{isCollapsed ? '▲' : '▼'}</span>
+        <span>{isCollapsed ? '▴' : '▾'}</span>
       </Button>
 
       {!isCollapsed && (

@@ -27,6 +27,7 @@ took the lane at `09f4667ae5ee3210599b6e21025d4be7cb5388b8` and its order: (36)'
 | (ink) | the shared ink mark for the like, alone (the chair's orders of 04:03 point (3) and 04:28 UTC) | BUILT (this push): `src/styles/inkMark.css` (the thumb's shape on :root as `--ink-mark-thumb`, a mask; `.sf-ink-mark` 1em, filled with currentColor; `.sf-ink-mark--thumb`) and `src/components/primitives/InkMark.jsx` (one empty span, aria-hidden, importing the sheet); used nowhere yet. First pushed filled at `e4577edff1a8de6cbc2a322866248aa3602e9f63`; THE OWNER'S WORD OF ABOUT 04:41 UTC (the chair's 04:44 message) makes it an OUTLINE: in this push the mask is lucide's thumbs-up path (ISC, kept as the mask's data, not imported), stroked 2.25 on 24, round ends and joins, inside empty. Seen at 16 px in the body ink and in gold |
 | (36) | (X-10 point 1 (s); the chair's 03:43 and 03:47 messages) Create's sizes: the rule, its dots and the double rule go; the chosen size the kit's black blot; others plain words; desk one row of six, phone two rows of three; a visitor's one size plain. ADD (03:47): Designer mode's chips (`crChipStyle`, `src/components/generate/crChip.js`; `ChangeModeBar.jsx`, `ConfigurationPanel.jsx`) take the kit's chosen blot and plain words | THE SIZES BUILT `09f4667a`; THE CHIPS BUILT by CURES LOOK B 2 (this push) |
 | (36)(g) | (the chair's 05:27 UTC message, the owner's word of about 05:26 UTC over (36)(d)) a signed-out visitor's one size, Town, wears the same black blot as a member's chosen size | BUILT by CURES LOOK B 2 (this push) |
+| (47) | (the chair's 05:39 UTC message; the owner's word of about 05:38 UTC) every triangle on the site follows the fold rule: folded ▴, open ▾, and a triangle marks a fold and nothing else | BUILT by CURES LOOK B 2 (this push) |
 
 ## UNIT (26)
 
@@ -202,6 +203,41 @@ blot: `#FBF5E6` on `#1B1408`, 16.8 to 1, measured in the e2e build. No pin held 
 re-aimed. SEEN signed out, old (`36baf305`) beside new: `pictures/36g-visitor-size-1440-old-new.webp` and
 `pictures/36g-visitor-size-390-old-new.webp`, the blot whole at both. The 5 gauge files by name green.
 
+## UNIT (47), THE FOLD RULE FOR EVERY TRIANGLE (CURES LOOK B 2)
+
+THE RULE (the style guide, the owner's word of 2026-12-15): a triangle marks a fold and nothing else; folded ▴, open ▾.
+THE CENSUS, measured on the lane's tip `44e0c2f5` by every glyph from U+25B2 to U+25C5 and its CSS and JS escapes under
+`src/` (the map and the look samples left out, as ordered): 63 lines. Each with where, what it marks, folded / open
+before, and the verdict.
+
+| where | marks | folded / open before | verdict |
+|---|---|---|---|
+| `src/components/organic/sectionList.css` (the "Jump to" select at a phone) | a fold (the select's list) | ▾ always | (a) CURED: ▴ (it is folded at rest; the select opens a native list, so no open mark is drawn) |
+| `src/styles/organicPeopleRoll.css` (the People roll's line) | a fold | ▾ / ▴, reversed | (b) CURED: ▴ / ▾ |
+| `src/styles/organicRelationships.css` (the Relationships press) | a fold | ▾ / ▴, reversed | (b) CURED |
+| `src/styles/organicHistory.css` (the History annal's entry) | a fold | ▾ / ▴, reversed | (b) CURED |
+| `src/styles/organicEditStack.css` (the editor's fold toggle) | a fold | ▾ / ▴, reversed | (b) CURED |
+| `src/components/new/Primitives.jsx` (2, the old sections and sub-sections) | a fold | ▼ / ▲, filled and reversed | (c) CURED: ▴ / ▾ |
+| `src/components/ChroniclePanel.jsx`, `new/NarrativeNote.jsx`, `new/npcComponents.jsx` (3), `new/neighbourComponents.jsx`, `new/tabs/power/PowerStrata.jsx` (2), `new/SummaryTab.jsx` (3) | a fold | ▼ / ▲, filled and reversed | (c) CURED: ▴ / ▾ |
+| `src/components/InstitutionalGrid.jsx` (the "show / hide" toggle) | a fold | "▼ show" / "▲ hide", filled and reversed | (c) CURED: "▴ show" / "▾ hide" (words unchanged) |
+| `src/components/InstitutionalGrid.jsx` (Create's category heads), `ServicesTogglePanel.jsx`, `TradeDynamicsPanel.jsx` | a fold | ▲ / ▼, filled | (c) CURED: ▴ / ▾ (the 19:11 UTC ruling of 2026-12-15 for the large pair yields to (47)) |
+| `src/components/InstitutionalGrid.jsx` (a row's bullet), `new/neighbourComponents.jsx` (2, the tensions and the opportunities) | no fold: a bullet | ▸ | (d) CURED: the ink dot • |
+| `src/components/generate/PipelineReveal.jsx` | no fold: the step under way | ▸ | (d) CURED: the ink dot • |
+| `src/components/primitives/Disclosure.jsx`, `galleryPage.css` (the filter), `organicDevices.css` (2, the section and the fold), `settlements/CampaignFolder.jsx` (2), `library/LibraryToolbar.jsx` (Filters) | a fold | ▴ / ▾ | KEPT: by the rule already |
+| `src/components/admin/AdminTrendsCharts.jsx` | a rise or a fall, not a fold | ▲ / ▼ | NOT TOUCHED (the order: the admin page's marks) |
+| `src/data/traditionCorpus.js` (the Hearth's sign), `src/domain/viabilitySummary.js` (△, a verdict's mark) and the two readers of it (`display/viabilityFilter.js`, `pdf/lib/headlines.js`) | data | | NOT TOUCHED (the order: a glyph inside data) |
+| `src/domain/coherence/pageCensusFindings.js` (2) | a reader of the page's printed marks | reads ▲ / ▼ | RE-AIMED: reads either pair |
+| comments only: `AccountMenu.jsx`, `SettlementsPanel.jsx`, `organic/Devices.jsx`, `organic/DossierRail.jsx`, `library/LibraryToolbar.jsx` (5), `account/AccountIdentitySection.jsx`, `arcaneInstitutionVocabulary.js`, three world-pulse kernels | nothing drawn | | NOT TOUCHED |
+
+No triangle is drawn as an SVG or a CSS shape off the map (lucide chevrons are icons, shown on the map alone). The
+readers of the page's printed text in the page laws (`tests/helpers/pageLaws/law3, law8, law8H, law10, law14K, pageK`)
+and the soak review (`scripts/audit/soak-review/checks.mjs`) now read either pair, an open card's ▲ as ▾. The browser
+case `e2e/create-search-echo.spec.js` re-aimed to the pair (not run here; the hook does not run it). SEEN in the e2e
+build, old (`44e0c2f5`) beside new: `pictures/47a-jumpto-390-old-new.webp` (a settlement's page at 390, signed out),
+`pictures/47b-peopleroll-1440-old-new.webp` (the People roll, a folded line), `pictures/47c-create-heads-1440-old-new.webp`
+(Create's open category head, signed in). Ran by name the 180 files that touch these glyphs or these components: four
+went red by the change and are re-aimed (SIGNED 9 to 13); every other red is red on the base alike (TO FIX AFTERWARDS 11).
+
 ## CHOICES MADE, FOR STRIKING
 
 1. (26) the gap between the two buttons is `SP.md` (12 px); the row wraps if it ever must, with nothing between the rows.
@@ -263,6 +299,20 @@ re-aimed. SEEN signed out, old (`36baf305`) beside new: `pictures/36g-visitor-si
    `tests/ui/wizardBackOrigin.test.jsx`, the HomeHero stub, old `default: () => <div>home-hero-instant</div>`, new
    `default: ({ beside = null }) => <><div>home-hero-instant</div>{beside}</>`. Cause: "Designer mode" stands inside
    the hero's row since (26), as SIGNED 3; both were red at `09f4667a`, green now.
+9. (47) `tests/components/lookPanelsCreateFoldMark.test.jsx`: old `FOLDED = '▲'`, `OPENED = '▼'` (the large pair), new
+   `'▴'`, `'▾'`; its describe's name "the large pair" to "the site's pair". Cause: the chair's order (47) (c).
+10. (47) `tests/components/sectionSearch.test.jsx`: the heads' marks read, old `[▼▲]$` and `endsWith('▼')` (3) and the
+   census name's `'▲ pressed'`, new `[▾▴]$`, `endsWith('▾')` and `'▴ pressed'`. Cause: (47) (c).
+11. (47) `tests/components/createFormFrame.test.jsx`: old `[▲▼]$`, `endsWith('▼')` and `endsWith('\u25bc')`, new
+   `[▴▾]$` and `endsWith('▾')` (2). Cause: (47) (c).
+12. (47) `tests/components/pipelineRevealSteps.test.jsx`: the step under way, old `'▸'`, new `'•'`. Cause: (47) (d).
+13. (47) `tests/components/createAdvancedCensus.expected.json`: the folded mark of Create's heads, old `▲` (1374
+   places), new `▴`, by one substitution of that glyph alone, not by a new recording; `createAdvancedCensus.test.jsx`
+   green on it, which shows the substitution exact. Named to the chair, who may rule it the owner's instead.
+   SIGNED BY THE CHAIR, 9 to 13, by its message of 06:41 UTC on 2026-12-16 (13 included); the two vote marks of TO FIX
+   13 left to GALLERY VISITOR 1. Nothing more ordered then: hold for faults from the sixth merge's pictures. The tip
+   for the seventh merge is `e4af71c0a5824323acea36dfdaedc926c702d377` (the chair's message quoted a mistyped sha of
+   this seat's, corrected by message).
 
 ## TO FIX AFTERWARDS
 
@@ -294,6 +344,20 @@ re-aimed. SEEN signed out, old (`36baf305`) beside new: `pictures/36g-visitor-si
    (`createFirstScreen.guards` 12, `editorHalo` 2, `deepCraftKillList` 4). Not this seat's.
 10. (36) chips, a follow-up named and not built: the Gallery's filter chips and the dossier's strip still draw
    `crChipStyle`'s square face and near-black chosen; the same cure fits them when the chair rules those surfaces.
+11. Red at `44e0c2f5` and on this lane alike, met in (47)'s run of 180 files (27 files): among them
+   `createFirstScreen.guards` (12), `writerReach.walker` (9), `pageCensus.walker` (8), `tuningRegister.walker` (6),
+   `presumedThings.walker` (4), `deepCraftKillList` (4), `frameFloatingPanel` (3), `phoneChromeFloor.census` (3), the
+   generators' digests (`x46NpcBand`, `seatKeeperContender`, `institutionBudgetPromise`, `generationForkCensus`) and
+   `createFormFrame`'s timed-out walk of every fold. Not this seat's.
+12. (47), FOR THE OWNER'S SIGNING, not touched: the sameness census's stored register and classes
+   (`scripts/census/sameness-census.register.json`, 9 sentences ending ▲; `sameness-census.classes.json`, 1 key) hold
+   the dossier's old open mark; their next recording will read ▾ there.
+13. (47), NOT THIS SEAT'S, met when THE FIFTH MERGE joined (`e2410d99`, merged into this lane after (47) by the chair's
+   06:17 UTC message, which reached this seat only after (47)'s push): two up-pointing marks of a vote, not a fold, on
+   the visitor's page of a Gallery settlement, `src/components/gallery/GalleryComments.jsx` (a comment's vote) and
+   `GalleryDetail.jsx` (the settlement's vote, `.gv-vote`): GALLERY VISITOR 1's page, and the like's old mark the
+   outline replaces in the sixth merge. Named to the chair, untouched. The census re-run on the joined tree finds nothing
+   else new; (47)'s re-aimed tests and (36)'s gauge and chips tests green on it but the known timeout (TO FIX 11).
 
 ## RESUME PLAN (for a successor on another account)
 
@@ -302,8 +366,10 @@ re-aimed. SEEN signed out, old (`36baf305`) beside new: `pictures/36g-visitor-si
 2. Fast-forward to this branch's remote tip; `npm ci`. For a look in a browser: `npx vite --mode e2e --port 5173`, a
    stand-in member by `localStorage.settlement_mock_auth` (see `e2e/create-search-echo.spec.js`); launch the
    container's browser by `executablePath` (`/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` here).
-3. DONE: every unit of the table above that reads BUILT or KEPT, the last (36)(g), the visitor's size (this push,
-   CURES LOOK B 2), after (36)'s chips at `36baf3053157edc4ce5ea7eec251a0f1068f2396`.
+3. DONE: every unit of the table above that reads BUILT or KEPT, the last (47), the fold rule (this push, CURES LOOK
+   B 2), after (36)'s chips at `36baf3053157edc4ce5ea7eec251a0f1068f2396` (accepted) and (36)(g) at
+   `44e0c2f54a8fe4251dfde4277f2c12b66d54124d`; then THE FIFTH MERGE `e2410d99dbb0910b61603e7bc9a3ba617e631f51` merged in
+   (a merge, clean), at the chair's 06:17 UTC order.
    (34) and (35) are LINK REACH 1's: never build them here.
 4. NEXT: nothing ordered. Say so in one line to the chair (session_019yED1Q88q87QZZumdG6rAK) and wait for its next
    unit by message; before any new unit fetch the record and read the chair's entries newer than the seating that name

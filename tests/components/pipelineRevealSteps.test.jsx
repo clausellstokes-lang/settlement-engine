@@ -106,7 +106,7 @@ describe('the wait (P21)', () => {
       const rows = stepRows();
       const mark = (r) => r.firstElementChild.textContent.trim();
       const done = rows.filter(r => mark(r) === '✓');
-      const current = rows.filter(r => mark(r) === '▸');
+      const current = rows.filter(r => mark(r) === '•'); // the step under way: the ink dot, no triangle (CURES LOOK B 2, (47))
       const toCome = rows.filter(r => mark(r) === '');
       expect([done.length, current.length, toCome.length], 'anchor: the three states are on screen').toEqual([2, 1, 1]);
       const ratio = (r) => contrastOver(r.style.color, Number(r.style.opacity || 1), LIGHTEST_GROUND);

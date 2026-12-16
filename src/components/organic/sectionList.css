@@ -45,7 +45,7 @@
 .lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
 .lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
 .lk-sl-jump__field::after {
-  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  content: '▴'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
 }
 .lk-sl-select {

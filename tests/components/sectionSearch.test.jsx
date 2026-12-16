@@ -227,7 +227,7 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // every request the walk makes with a text standing is one the census makes for that act, and an act that only a text
 // shows ("Clear search", Services' group heads standing open) makes none. Run by name with CREATE_ADVANCED_REQUESTS=1, as the census's walk is.
 // Commit 4 (SITE-PAGE CREATE O): with a text the Institutions categories that hold a match stand open too, so their heads
-// read as the census's shut heads (the mark ▲ taken out like the path), and their cards are walked; SITE-PAGE CREATE S,
+// read as the census's shut heads (the mark ▴ taken out like the path), and their cards are walked; SITE-PAGE CREATE S,
 // cure (b): Trade's two lists the same. SITE-PAGE CREATE S, cure (m) (the chair's ruling of 01:11 UTC on 2026-12-12, E-71):
 // every head that opens a list now says whether it is open, so the census itself walks into every category and both of
 // Trade's lists and presses every card and good. So: (i) under a text EVERY CARD'S ACT IS MATCHED TO ITS CENSUS ROW BY
@@ -235,7 +235,7 @@ describe('commit 2b, points (5) and (6): one search, not four; nothing stored', 
 // standing open (each a head the census opens shut, which the walk under a text presses open), EACH PROVED, on the form
 // as the walk draws it, TO BE A HEAD THAT SAYS IT IS OPEN, AND EACH SENDING NOTHING.
 const actName = (act) => act.split(' > ').pop().replace(/(No matches|\d+ match(es)?) pressed$/, ' pressed')
-  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▴').replace(/▼ pressed$/, '▲ pressed');
+  .replace(/\d+/g, '').replace(/, collapse pressed$/, ', expand pressed').replace(/▾/g, '▴').replace(/▼ pressed$/, '▴ pressed');
 const CARD = /^div\[role=button\] /;
 // the control an act of the walk names (its kind and name, as the walk keys it), on a form drawn as the walk draws it
 const controlNamed = (c, act) => controlsOf(c, { advanced: true })
@@ -310,8 +310,8 @@ function groupsOf(c, id) {
     return [...fold.querySelectorAll('button[aria-label]')].filter((b) => SVC_HEAD.test(b.getAttribute('aria-label')))
       .map((b) => ({ name: b.getAttribute('aria-label').replace(SVC_HEAD, ''), open: b.getAttribute('aria-expanded') === 'true', head: b }));
   }
-  return [...fold.querySelectorAll('button')].filter((b) => /[▼▲]$/.test(b.textContent))
-    .map((b) => ({ name: [...b.querySelectorAll('span')].find((s) => s.children.length === 0).textContent, open: b.textContent.endsWith('▼'), head: b }));
+  return [...fold.querySelectorAll('button')].filter((b) => /[▾▴]$/.test(b.textContent))
+    .map((b) => ({ name: [...b.querySelectorAll('span')].find((s) => s.children.length === 0).textContent, open: b.textContent.endsWith('▾'), head: b }));
 }
 const openMap = (c, id) => Object.fromEntries(groupsOf(c, id).map((g) => [g.name, g.open]));
 const headNamed = (c, id, name) => groupsOf(c, id).find((g) => g.name === name).head;
@@ -437,7 +437,7 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
 // text is emptied: whether the text shut the fold, a hand shut it while a text stood, or a text with no match in it only
 // passed through. For each of the three panels: a group opened, a row forced, the filter "Forced (1)" pressed.
 const pressedFilter = (c, id) => [...foldOf(c, id).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
-const tradeLists = (c) => [...foldOf(c, 'trade').querySelectorAll('.cr-goods-head')].map((b) => b.textContent.endsWith('▼'));
+const tradeLists = (c) => [...foldOf(c, 'trade').querySelectorAll('.cr-goods-head')].map((b) => b.textContent.endsWith('▾'));
 function insideOf(c, id) {
   if (!isOpen(c, id)) return { open: false };
   return { open: true, filter: pressedFilter(c, id), groups: id === 'trade' ? tradeLists(c) : openOnes(c, id) };
@@ -792,7 +792,7 @@ const regionOf = (c) => c.querySelector('section[aria-labelledby="cr-constraints
 const heads = (c) => ({
   institutions: groupsOf(c, 'institutions').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
   services: groupsOf(c, 'services').map((g) => [g.name, g.head.getAttribute('aria-expanded'), String(g.open)]),
-  trade: [0, 1].map((k) => listHead(c, k)).map((h) => [h.textContent, h.getAttribute('aria-expanded'), String(h.textContent.endsWith('▼'))]),
+  trade: [0, 1].map((k) => listHead(c, k)).map((h) => [h.textContent, h.getAttribute('aria-expanded'), String(h.textContent.endsWith('▾'))]),
 });
 const misstated = (c) => Object.values(heads(c)).flat().filter(([, state, open]) => state !== open).map(([name, state]) => `${name}: ${state}`);
 describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is shown', () => {
