@@ -15,9 +15,9 @@ such row marked "source". Kinds: COMMON point 15 with T-48 point 2 (b): LABEL, A
 or NONE (selling, whose homes are the landing and this page). Reasons cite START-STRICT-PASS by section (C 7 the first
 test, C 8 the second, C 9, D, E 12) and the chair's file by entry (T-48 3 (a) to (l); T-49 3 to 7; one list = T-49 4).
 
-THE COUNT (part one), AS BUILT: 217 rows, 216 lines and one pointer (row 179). KEPT 93 (of which 5 are another's
+THE COUNT (part one), AS BUILT: 217 rows, 216 lines and one pointer (row 179). KEPT 92 (of which 5 are another's
 keys, drafted for their owner and not built: rows 18, 22, 34, 40, 41; 5 are unreached: rows 47 to 51; 2 are another's
-file: rows 178, 217); REWRITTEN 34; GONE 4; HELD 85 (each drafted and built only on the chair's ruling of that line by
+file: rows 178, 217); REWRITTEN 35 (row 61 by the chair's ruling of 04:12 UTC); GONE 4; HELD 85 (each drafted and built only on the chair's ruling of that line by
 name; row 165 is RULED ALREADY (T-49 7 (b)) and built; rows 5 and 20 are LEFT TO THE OWNER by N-96 point 6 and N-105
 point 6 (d); rows 209 to 216 are another's file). AS PUSHED FIRST at `99025a55d`: kept 91, rewritten 35, gone 7, held
 83; the moves since are the second pen's (part five) and rows 5, 20 (found held while moving their pins).
@@ -98,7 +98,7 @@ full-page capture).
 | 58 | Row | LABEL | "Library saves" | REWRITTEN | "Saved settlements" | One list (b): "saved settlement"; "saves" as a name is out |
 | 59 | Row 58's cells | STATE | "3" / "Unlimited" | KEPT | (the same) | A figure as a figure |
 | 60 | Row | LABEL | "Custom gods, guilds, and goods" | KEPT | (the same) | Tested; the mark stays |
-| 61 | The cells of a plan that lacks a row | STATE | "Not included" | KEPT | (the same) | E 12 and the reader's M2 ask no grid of lacks; the two columns are the owner's look (X-7). Left with this reason; to the chair |
+| 61 | The cells of a plan that lacks a row | STATE | "Not included" | REWRITTEN, RULED | "-" in the secondary ink, hidden from a screen reader, which hears "Not included" from a visually hidden span | RULED by the chair at 04:12 UTC on 2026-12-16 (`orders/ORDER-0412-STRICT-B-1.txt`): the owner's two columns stand; the site's own missing mark is a long dash (`EMPTY_VALUE`), which the ruling forbids, so a hyphen. E 12 and the reader's M2 |
 | 62 | Row | LABEL | "Gallery viewing" | KEPT | (the same) | Second pen: "The Gallery" would claim all of it for Wanderer, though copying is Cartographer's (C 9). "viewing" is the exact limit |
 | 63 | Row under "Realm" | NONE (selling) | "Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written." | REWRITTEN | "Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written." | T-48 3 (a): 27 words; the reader's W11 cure; "the time" refers to nothing once the span goes (second pen). Still the claim `livingWorldClaim` pins: no server |
 | 64 | Row 63's mark | STATE | "Under development" | KEPT | (the same) | The doors |
@@ -355,7 +355,7 @@ lanes'), and CURES LOOK 2 holds THE WORDS' FLOOR across the site (seating (iii))
 | O1 leads with the thing | PARTLY | CURED: row 3. HELD: rows 5, 7 |
 | O5 reads alone | PARTLY | CURED: rows 91, 117. "Request a chair" (97) reads alone as the act the Hall takes |
 | O7 one point | PARTLY | LEFT: the Realm's row 63 stays as the one sentence that says what "living" means, shortened |
-| M2 the plan's difference | NOT MET | CURED: rows 17, 43 to 46 (who each plan is for); row 20 HELD for the owner. LEFT: row 61, the "Not included" cells, the owner's look |
+| M2 the plan's difference | NOT MET | CURED: rows 17, 43 to 46 (who each plan is for); row 20 HELD for the owner. CURED by the chair's ruling: row 61 |
 | M5 the terms at hand | PARTLY | LEFT: the dialog links the Terms, the Refunds and the Privacy; the plans' page's footer holds Terms and Privacy; a refunds link beside the buy buttons is a new line on a money control: HELD for the chair |
 | R1 small text | PARTLY | MEASURED, part two; no size changed (seating (iii)) |
 | R2 pressable looks | PARTLY / NOT MET | CURED: row 27. The closed Subscribe's skin is the launch skin (the look's), not this pass's |
@@ -366,7 +366,7 @@ lanes'), and CURES LOOK 2 holds THE WORDS' FLOOR across the site (seating (iii))
 TAKEN: row 62 ("The Gallery" claimed all of it for Wanderer: kept "Gallery viewing"); 43 ("trying" keeps "see if");
 46 (no new claim); 63 ("time has passed"); 56 ("Every size"); 124 ("Dollars"); 117 (one form with row 72).
 KEPT, each with its reason:
-- 61 "Not included": the owner's two-column look; to the chair (as the row says).
+- 61 "Not included": RULED by the chair since (the row says how).
 - 76 "Redeem code" for "Code": "Code" alone reads as the referral's too, which stands under it.
 - 97 "Request a chair": the Hall's own word for its letter; row 151's draft follows it on the ruling.
 - 36 "deities", "and rise": the pantheon's line names the gods' contest as the Realm's door's sentence does; closed.

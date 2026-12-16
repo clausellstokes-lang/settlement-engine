@@ -1,4 +1,4 @@
-STRICT B 1 <the build pushed; the close line sent> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
+STRICT B 1 <the build and row 61 pushed; the close line sent> | lane `lane/strict-b-2026-12-16`, made at `eafdbfab9d96666a04d208396e4716a8e28afa3b` (THE THIRD MERGE, the tip of `lane/fifth-join-2026-12-13`).
 
 # STRICT B 1: STATE
 
@@ -62,6 +62,16 @@ build` exit 0; `npm run verify:dist` exit 1 with EXACTLY the base's reds (the sa
 run and not restarted (COMMON point 5: whole-directory runs are the joiner's). THE FIRST PAINT, base beside build:
 raw 1,312,043 equal; gzip 412,705 to 412,685; Brotli 345,574 to 345,614. Every file of the entry's closure is byte
 for byte the base's once hashed names are masked: the moves are the names of lazy chunks whose content changed.
+
+## UNIT 3: ROW 61, RULED (the chair's order of 04:12 UTC on 2026-12-16, `orders/ORDER-0412-STRICT-B-1.txt`)
+
+A plan's missing cell prints a hyphen in the secondary ink (`.pr-none`, `--oc-ink-secondary`; it takes the place of the
+dead `.pr-ai` rule, whose label went in unit 2), hidden from a screen reader, which hears "Not included" from a
+visually hidden span. The site's own missing mark (`EMPTY_VALUE`) is a long dash, which the ruling forbids. Pin moved:
+`tests/ui/pricingPageBands.test.jsx`, the credits row's cells, old `["Not included", "30"]`, new `["-Not included",
+"30"]` with the hyphen hidden and the words spoken (red on the cure, green with the move). The 22 files that name the
+cell or the page's styles: green but the kill list's four ceilings, the base's own figures (45, 51, 125, 138).
+Rows 5 and 20 HELD: agreed by the same order.
 
 ## SIGNED BY THE SEAT (N-96)
 
