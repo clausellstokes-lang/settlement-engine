@@ -119,6 +119,9 @@ saved. Try again."); R17 "33% off" in `src/config/pricing.js` (that one label), 
 call in `src/` sends a new confirmation link, so its remedy is not shown true; the same holds of row 52's line as built,
 named to the chair.
 
+UNIT 4, THE CHAIR'S READ OF 08:48 UTC: row 337 re-ruled and built, "Your public name appears in the credits on the
+About page." (`FounderCreditToggle.jsx`; no pin held it); all else stood as ruled.
+
 SIGNED BY THE SEAT (N-96): `tests/helpers/doorSites/selling.js`, 11 rows to 10, the SB3 row, its line taken out by the
 chair's ruling of 08:23.
 

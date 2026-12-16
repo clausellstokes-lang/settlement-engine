@@ -480,7 +480,7 @@ THE CHAIR'S RULING OF 07:04 UTC ON THE HELD ROWS (by message, after the build's 
 | 334 | Bio save | ACTION / STATE | "Save your line" / "Saved" | KEPT | (the same) | Tested |
 | 335 | Bio errors | ERROR | "Write at least {min} characters." / "Keep this under {max} characters." / "That wording can’t be used here. If you think this is wrong, write to Customer Support." | HELD, RULED: BUILT (G 2) | DRAFT (with the second pen): "That wording cannot be used. If this is wrong, write to Support." | D; one list (d); RULED 07:04 (a): the draft stands; built with the other rows |
 | 336 | Credits switch + spoken name | CONSENT | "List my name in the founders credits" | HELD, RULED: BUILT (G 2) | DRAFT: "List my name in the Founders’ credits" | D: a consent; RULED 07:04 (a): the draft stands; built with the other rows |
-| 337 | Credits hint | CONSENT | "Your public gallery name appears in the credits on the About page." | HELD, RULED: BUILT (G 2) | DRAFT (with the second pen): "Your display name appears in the credits on the About page." | D; RULED 07:04 (a): the draft stands; built with the other rows |
+| 337 | Credits hint | CONSENT | "Your public gallery name appears in the credits on the About page." | HELD, RULED: BUILT (G 2) | DRAFT (with the second pen): "Your display name appears in the credits on the About page." | D; RULED 07:04 (a): the draft stands; built with the other rows; RE-RULED 08:48 UTC: "Your public name appears in the credits on the About page." (the Founders' roll prints the account's public name, migration 170), BUILT (G 2) |
 
 ### Operator messages' errors (`OperatorMessagesProvider.jsx`)
 
@@ -695,6 +695,7 @@ none built. HELD FOR THE CHAIR: R16, R17, R24, R26, R27, R29, R35, R39 (drafts a
 - R17: the 150 pack's label "33% off" (`src/config/pricing.js`, that one label); a pin added, red first:
   `tests/config/pricing.test.js`, the label and the discount it states.
 - R29: "…where people get stuck." (`PrivacySettings.jsx`).
+- ROW 337, RE-RULED 08:48: "Your public name appears in the credits on the About page." (no pin held the line).
 - R35 not built (unit J's key); R39 stays (no remedy shown true); R16, R24, R26, R27 kept.
 
 | Test | Old | New |

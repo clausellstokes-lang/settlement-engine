@@ -66,7 +66,7 @@ export default function FounderCreditToggle() {
         List my name in the Founders’ credits
       </label>
       <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
-        Your display name appears in the credits on the About page.
+        Your public name appears in the credits on the About page.
       </span>
     </div>
   );
