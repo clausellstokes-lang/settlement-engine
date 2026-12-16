@@ -23,7 +23,7 @@ import './galleryVisit.css';
  * report"); for a signed-out reader its press opens the sign-in pop-up that exists (the owner's rule for an action that needs an
  * account). E-I keyboard rules hold: each is a real button with its name; Escape closes the form.
  */
-function CommentActions({ comment, canReport, onDelete, onReport, onSignIn, vote = null }) {
+function CommentActions({ comment, canReport, onDelete, onReport, onSignIn }) {
   const mobile = useIsMobile();
   const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
@@ -40,7 +40,7 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn, vote
     return () => document.removeEventListener('keydown', onKey);
   }, [reporting]);
 
-  if (!vote && !canReport && !onSignIn && !comment.canDelete) return null;
+  if (!canReport && !onSignIn && !comment.canDelete) return null;
   const field = { border: `1px solid ${BORDER}`, background: CARD_ALT, color: INK, fontFamily: sans, fontSize: FS.sm, padding: '6px 8px' };
 
   const submitReport = async (e) => {
@@ -54,7 +54,6 @@ function CommentActions({ comment, canReport, onDelete, onReport, onSignIn, vote
 
   return (
     <div ref={rootRef} className="gv-comment__acts">
-      {vote}
       {(canReport || onSignIn) && <ActionLine words="Report" onClick={() => (canReport ? setReporting((r) => !r) : onSignIn())} aria-expanded={canReport ? reporting : undefined} />}
       {comment.canDelete && <ActionLine words="Delete" className="gv-comment__delete" onClick={() => { setReporting(false); onDelete(comment.id); }} />}
       {reporting && (
@@ -306,20 +305,22 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
                   <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
                     {formatDate(comment.createdAt)}
                   </span>
+                  {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink */}
+                  {confirmingId !== comment.id && (
+                    <CommentActions
+                      comment={comment}
+                      canReport={!!auth?.user}
+                      onDelete={setConfirmingId}
+                      onReport={reportComment}
+                      onSignIn={signIn}
+                    />
+                  )}
                 </div>
-                <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+                {/* (40) the comment's own words at the floor for pressed words (14 px), so no press beside them is larger */}
+                <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
                   {comment.body}
                 </p>
-                {confirmingId !== comment.id && (
-                  <CommentActions
-                    comment={comment}
-                    canReport={!!auth?.user}
-                    onDelete={setConfirmingId}
-                    onReport={reportComment}
-                    onSignIn={signIn}
-                    vote={voteOf(comment)}
-                  />
-                )}
+                {voteOf(comment) && <div className="gv-comment__foot">{voteOf(comment)}</div>}
                 {comment.canDelete && confirmingId === comment.id && (
                   <DeleteConfirmation
                     entityName="this comment"

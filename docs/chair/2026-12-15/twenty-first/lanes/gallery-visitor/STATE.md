@@ -235,6 +235,15 @@ in all four cases" (nothing between the two sheets; Import, Forge your own, Impo
 sign-in pop-up). TO FIX AFTERWARDS again: `tests/lint/launchPillHostWrap.walker.test.js` (this file's count of launch-pill hosts
 goes back to 0). The fourth merge takes this lane at `eccc917a` with V4 in it; this removal joins the merge after.
 
+## TWO LOOK UNITS (the chair's message of 05:00 UTC on 2026-12-16), fast track, each its own commit and push
+
+- (40) THE COMMENT'S "Report": BUILT. "Report" and the author's "Delete" leave their own line and stand at the right end of the
+  comment's name-and-date line, in the date's ink (`--oc-ink-body`, the date's `BODY`, #4A3B22), at 14 px; at a phone their press
+  is 44 px tall by its padding. The comment's up vote (behind its switch, off) keeps its own foot line. CHOICES MADE, FOR STRIKING:
+  23. the comment's own words raised from 12 px to 14 px, the floor for pressed words, so the press beside them is never larger
+  (the order's "never larger than the comment's own words"); 24. at a phone the press's height by equal padding above and below.
+- (41) THE SIX REACTIONS: NOT STARTED.
+
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
 STANDING, by the chair's message of 01:41 UTC on 2026-12-16: units 1 and 2 and the look cures V1 to V4 are READ AND ACCEPTED
