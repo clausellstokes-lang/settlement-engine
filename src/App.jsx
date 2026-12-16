@@ -29,7 +29,7 @@ import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
   GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
@@ -129,9 +129,13 @@ export default function App() {
   // Path-based routing. `useRoute` resolves window.location → { view, … } and
   // re-renders on Back/Forward + programmatic navigation. `setView` aliases the
   // imperative navigator so existing setView(viewId) call sites keep working —
-  // they just push a path now. `legacy`/`notFound` drive the URL-upgrade effect
-  // below; `params` carries route segments (e.g. /settlements/:id).
-  const { view, params, legacy, notFound } = useRoute();
+  // they just push a path now. `legacy` drives the URL-upgrade effect below;
+  // `params` carries route segments (e.g. /settlements/:id).
+  // THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16): an address the router has no page for
+  // keeps its address and is the view NOT_FOUND_VIEW to the whole shell (its page, its head, its painting; no place lit).
+  const route = useRoute();
+  const { params, legacy, notFound } = route;
+  const view = notFound ? NOT_FOUND_VIEW : route.view;
   const setView = navigate;
   // A11y: move focus to <main> on every view change so keyboard / screen-reader
   // users aren't stranded at the top of the DOM after navigating (WCAG 2.4.3).
@@ -443,14 +447,14 @@ export default function App() {
   }, [view]);
 
   // ── Canonical-URL upgrade ──────────────────────────────────────────────────
-  // Silently rewrite legacy ?view= links and unknown paths to their canonical
-  // path (replaceState, no scroll). Non-view query params (gallery slug, flag
+  // Silently rewrite legacy ?view= links to their canonical path (replaceState,
+  // no scroll); an unknown path keeps its address as typed (NOT FOUND 1, unit (n1)). Non-view query params (gallery slug, flag
   // overrides) are preserved. The bare root ('/') is DELIBERATELY left to the
   // front-door effect above, which owns it — so which rewrite wins is not a
   // function of effect declaration order.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!legacy && !notFound) return;
+    if (!legacy) return;
     const sp = new URLSearchParams(window.location.search);
     sp.delete('view');
     const preserved = sp.toString();
@@ -458,7 +462,7 @@ export default function App() {
     if (canonical !== window.location.pathname + window.location.search) {
       replacePath(canonical);
     }
-  }, [view, legacy, notFound]);
+  }, [view, legacy]);
 
   // ── Document head (title + description + canonical + OG + robots) ───────────
   // Per-route refinement over the static index.html defaults. Compendium keeps
@@ -477,7 +481,7 @@ export default function App() {
   // `viewToPath` is the router's own mapping, so no second notion of routing is
   // invented here; a directly-loaded route agrees from its very first render and
   // is never delayed.
-  const routeSettled = typeof location === 'undefined' || location.pathname.startsWith(viewToPath(view));
+  const routeSettled = typeof location === 'undefined' || notFound || location.pathname.startsWith(viewToPath(view));
 
   // ── Active-view background preload ─────────────────────────────────────────
   // The .page-bg painting is a fixed CSS background, so the browser only

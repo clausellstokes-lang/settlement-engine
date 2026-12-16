@@ -163,15 +163,6 @@ export const REFUSAL_REASONS = Object.freeze({
    */
   AUTH_REQUIRED: 'authRequired',
   /**
-   * ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). lib/routes.js has always
-   * returned `notFound: true` for an unknown path, and the canonical-URL upgrade
-   * rewrote the address to /create and discarded it — so a mistyped or rotted link
-   * landed a visitor on the Create page with the door closed behind them and
-   * nothing said. Raised by the ROUTE, like the Realm's; its `{path}` var is the
-   * address the reader actually asked for, which is the only fact they can use.
-   */
-  PAGE_NOT_FOUND: 'pageNotFound',
-  /**
    * THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2): the engine service refused the
    * caller's account with its own marker (the transport's typed `engine_refused` whose
    * `serverError` is that marker). A retry meets the same refusal, so "try once more" is false.

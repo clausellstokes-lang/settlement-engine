@@ -220,7 +220,7 @@ describe('(2) bare root is owned by the front door, order-independent', () => {
     expect(targets).not.toContain('/home');
   });
 
-  test('legacy / notFound paths still upgrade to their canonical path', () => {
+  test('legacy paths still upgrade to their canonical path (an unknown path keeps its own: block (5))', () => {
     // The canonical-upgrade effect must still fire for non-root legacy URLs.
     window.history.replaceState(null, '', '/settlements?view=settlements');
     H.route = { view: 'settlements', params: {}, legacy: true, notFound: false };
@@ -277,5 +277,32 @@ describe('(4) the route reserve keeps the page floor and the in-flow footer belo
     // The retired per-layout reserve is gone from the sheet, anchored on the live floor.
     const selectors = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/[.#]?[\w-]+(?=\s*\{)/g) ?? [];
     expectAbsentWithAnchor(selectors, '.app-route-main--mobile', '.app-route-main', 'the mobile reserve class retired');
+  });
+});
+
+describe('(5) the page not found keeps its address and is a page of its own (NOT FOUND 1, unit (n1))', () => {
+  test('an unknown address is not rewritten to /create, shows the page, and lights no place', async () => {
+    window.history.replaceState(null, '', '/this-page-does-not-exist');
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: true };
+
+    const { container } = render(<App />);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeTruthy();
+    expect(replacePath.mock.calls.map((c) => c[0])).not.toContain('/create');
+    expect(window.location.pathname).toBe('/this-page-does-not-exist');
+    // Create is not drawn under it, and neither the header nor the bar lights a place.
+    expect(screen.queryByTestId('generate-view')).toBeNull();
+    expect(container.querySelector('[aria-current="page"]')).toBeNull();
+    // About's painting and paper outline at the reading width; the site's own title.
+    const wrapper = container.querySelector('.parchment-bg');
+    expect([wrapper.getAttribute('data-wash'), wrapper.getAttribute('data-sheet')]).toEqual(['about', 'reading']);
+    expect(document.title).toBe('Page not found · SettlementForge');
+  });
+
+  test('CONTROL: a known address draws its own view', async () => {
+    H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
+    render(<App />);
+    expect(await screen.findByTestId('generate-view')).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Page not found' })).toBeNull();
   });
 });

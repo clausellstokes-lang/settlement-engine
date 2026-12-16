@@ -18,7 +18,8 @@
  *   2. Exact path match (/create, /settlements, …).
  *   3. Param path match (/settlements/:id).
  *   4. Root "/" → default view (/create).
- *   5. Unknown path → default view, notFound:true (hook rewrites to /create).
+ *   5. Unknown path → default view, notFound:true. App keeps the address as typed and shows the page not found
+ *      (NOT_FOUND_VIEW below; NOT FOUND 1, unit (n1), the owner's word of 2026-12-16).
  */
 
 import {
@@ -28,6 +29,14 @@ import { COMPENDIUM_SECTION_SLUGS } from './compendiumSections.js';
 
 const SITE_NAME = 'SettlementForge';
 const DEFAULT_VIEW = 'generate';
+
+/**
+ * THE PAGE NOT FOUND (NOT FOUND 1, unit (n1); the owner's word of 2026-12-16). Not a route: no address names it, so it is
+ * in no table the sitemap or the prerender reads. App shows it in place of the default view whenever resolveLocation
+ * says `notFound`, and keeps the address as typed. Its title is the page's own heading, "Page not found".
+ */
+export const NOT_FOUND_VIEW = 'not-found';
+const NOT_FOUND_TITLE = 'Page not found';
 
 // ── The canonical table ─────────────────────────────────────────────────────
 // `view`  — internal id used by App's render switch + nav arrays.
@@ -396,6 +405,7 @@ export function resolveLocation(location) {
  * does the landing, whose title is the site's name alone (X-3 4 (a) (iii), 2026-12-15).
  */
 export function titleForView(view) {
+  if (view === NOT_FOUND_VIEW) return `${NOT_FOUND_TITLE} · ${SITE_NAME}`;
   const r = VIEW_TO_ROUTE[view];
   if (!r || r.title === SITE_NAME) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;

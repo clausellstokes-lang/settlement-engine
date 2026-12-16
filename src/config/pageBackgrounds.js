@@ -99,6 +99,7 @@ export const PAGE_BACKGROUNDS = Object.freeze({
   'about-what-this-is': 'about',
   'about-guide':      'about',
   howto:              'about',      // retired pre-split About page (redirects)
+  'not-found':        'about',      // the page not found stands on About's painting (NOT FOUND 1, unit (n1))
   gallery:            'gallery',
   pricing:            'pricing',
   account:            'account',
@@ -135,6 +136,7 @@ export const CLEAN_VIEWS = Object.freeze(new Set([
   'about-what-this-is',  // About — What this Is
   'about-guide',         // About — Practical Guide
   'howto',        // retired pre-split About page (one pre-redirect frame)
+  'not-found',    // the page not found, on About's painting (NOT FOUND 1, unit (n1))
   'terms',        // legal — flat reading surfaces
   'privacy',
   'refunds',
@@ -159,6 +161,7 @@ export const SCRIM_PROFILES = Object.freeze({
   'about-what-this-is': 'calm',   // about.jpg — light calm region
   'about-guide':        'calm',
   howto:       'calm',   // about.jpg       — light calm region
+  'not-found': 'calm',   // about.jpg, as About (NOT FOUND 1, unit (n1))
   terms:       'calm',   // legal pages share the About painting family
   privacy:     'calm',
   refunds:     'calm',
@@ -200,6 +203,8 @@ export const VIEW_GROUNDS = Object.freeze({
   'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
+  // The page not found (NOT FOUND 1, unit (n1)): About's paper outline at the reading width.
+  'not-found': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
   // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`
