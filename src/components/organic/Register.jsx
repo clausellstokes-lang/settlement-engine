@@ -7,6 +7,7 @@
  * reflows in-flow beneath its anchor (also the screen-reader order). Boxes are the
  * residue of failed typesetting — this replaces a card with position + alignment.
  */
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 
 /** The register frame — wraps a main block and an optional gloss channel. */
 export function Register({ children, gloss }) {

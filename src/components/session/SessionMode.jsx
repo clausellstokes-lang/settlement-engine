@@ -28,6 +28,7 @@
  * first-paint bytes. Esc closes.
  */
 
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { useMemo } from 'react';
 import CardVoice, { VoicesAudience } from '../primitives/CardVoice.jsx';
 import { personCardId } from '../../domain/voices/cardIds.js';

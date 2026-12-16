@@ -1,3 +1,4 @@
+import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (CURES REDS 2, unit 6)
 import { ruleSvg, RULE_FALLBACK_SPACE } from '../../design/organic/rules.js';
 
 /**
