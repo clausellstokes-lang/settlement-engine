@@ -114,6 +114,30 @@ THE ONE SECURITY RUN at `c5880f6b5aa8`: `tests/security` whole, by name (235 fil
 TO FIX AFTERWARDS (the fifth merge's additions): (8) `editorHalo` A2a and A2b (the phone sheet's captures) red on the
 merged tree; (9) unit, design and browser batches not run on the merged tree (X-7).
 
+## THE SIXTH MERGE (the chair's order of 06:17 UTC on 2026-12-16): made upon `e2410d99dbb0910b61603e7bc9a3ba617e631f51`
+
+Each lane read by name first: every tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/gallery-visitor-2026-12-15` (SECURITY CLASS) | `40ea6f2d0fde47fba707d5d796df73c78cae0693` | `25eca60b8f88` | TWO. (1) `src/copy/landing.js`, `commons`, two WORD lanes: the strict pass A (E7 `'Open {name}'`; E5 the Gallery's own vote word, singular and plural) and the visitor's (44) ("Like" for the vote everywhere). Both kept: `'Open {name}'`, `'{n} likes'`, `'1 like'` (the Gallery's own `voteCountLabel` reads like/likes on the merged tree). OLD beside NEW for the owner: "12 votes" / "1 vote" (the join) and "12 likes" with no singular (the visitor's) become "12 likes" / "1 like". (2) `dossierRail.css`, a blank line |
+| 2 | `lane/cures-look-2026-12-16` | `473fe109e960dcbf060964af358fb7a6eb62391d` | `aea3a9a9ac25` | NONE (git merged `editorHalo.test.jsx` without a meeting on this base) |
+| 3 | `lane/cures-look-b-2026-12-16` | `44e0c2f54a8fe4251dfde4277f2c12b66d54124d` | `98afe0999df1` | NONE |
+| 4 | `lane/link-reach-2026-12-16` | `d5e5b4fb913289cfa70bf598101c31568563254e` | `e063b8f7c0a0` | NONE |
+| 5 | `lane/strict-a-2026-12-16` | `84fa35f27fae85f25d90ae9e5ad5d5aa43eb9858` | `840a203d1297` | NONE |
+| 6 | `lane/strict-b-2026-12-16` (the plans' words) | `fdeac8dbdf54eb5400b4fcbc3fd3211869bdac0a` | `0ce59db335a6` | ONE: `tests/lint/appVoice.register.json` (shrink-only): each side took one row out (the join: CompareSection's Kanka line; the plans': PurchaseModal's auto-reload promise); both out, 21 to 19 rows; its walker green, 4 of 4 |
+| 7 | `lane/strict-e-2026-12-16` (the Compendium's words) | `f05ea5622f35603cdb28b71e22584395acf596c2` | `a99de2a0856a` | NONE |
+| 8 | `lane/strict-i-2026-12-16` (the Guide's words) | `01c1f840bd116daaff6e8f6927a0d1c77f1a63ea` | `28cf5749c23b` | NONE |
+
+The batch's diff from `e2410d99dbb0`: nothing under `supabase` or `tests/security`; nothing of the sign-in pop-up, the
+share panel or its composers, or `src/components/map/`. `npm run lint` exit 0; `npm run build` exit 0.
+
+THE ONE SECURITY RUN at `28cf5749c23b`: `tests/security` whole, by name (235 files), `--maxWorkers=1`, 06:23 to 07:35 UTC:
+232 green, 1 skipped, 2 red; 2,914 of 2,917: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest` 1).
+
+TO FIX AFTERWARDS (the sixth merge's additions): (10) `tests/ui/homeLanding.test.jsx` pins the literal "1 vote" (one
+case red at merge 1's meeting; the word is "1 like" now); (11) unit, design and browser batches not run (X-7).
+
 ## RESUME PLAN (FIFTH JOIN 15; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md, the start file and the chair's file
@@ -122,6 +146,7 @@ merged tree; (9) unit, design and browser batches not run on the merged tree (X-
    FOURTH MERGE (three lanes, above: the Gallery's visitor at its cured sha `eccc917abbe4`, the two cures lanes), each
    with its security run read (the join's own two alone). The visitor's first tree `305530ec1b2d` is pushed nowhere.
    THE FIFTH MERGE (seven merges, above) pushed with lint and the build green and its security run read.
+   THE SIXTH MERGE (eight lanes, above) pushed the same way.
    Migration 218 stands in the join and is applied by the owner's hands alone.
 3. NEXT: only what the chair names by message, by the same method: each lane read by name, merged at the sha named;
    the batch's diff checked for `supabase`, `tests/security`, the sign-in pop-up, the share panel and its composers and
