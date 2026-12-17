@@ -25,8 +25,16 @@ A successor on another account starts here alone.
    cures (1), (2), (3) pushed (push 2); L12 and L27 (push 3); Y-8 point 7 both parts (push 4). CURES AFTER 2, push 7:
    L1, L2, L5 closed by measure; L4 cured; L6 named FOR THE OWNER'S SIGNING (to the chair by message, never
    re-recorded); L8 re-aimed as the chair ruled. Push 8: L14 (12 re-aimed; 2 fixtures to the owner). Push 9: L16's
-   component cases; its asset reds WAIT ON THE CHAIR'S RULING (NAMED TO THE CHAIR below). NEXT: L17 onward (L15 is
-   `tests/security`, not this seat's); the browser spec `arrow-header` (3) with L16 once ruled in the list's order (the items between are settled: see THE LIST'S
+   component cases. THE CHAIR'S RULING OF 07:34 UTC on L16's asset reds: BUILD (b) (re-measure `NAV_WORD`, the wood
+   runs and the glow boxes to the owner's repainted strip; the painting's bytes untouched; STATE to say which painted
+   run belongs to which word, and to STOP before building if they do not map cleanly; pictures of the header old beside
+   new from the built site at desktop and phone width; re-run `e2e/arrow-header.spec.js`); HOLD (a) and (c) for the
+   owner (the credit, the bytes and the sha256 cases stay red, named FOR THE OWNER'S SIGNING). Push 10: (b) MEASURED AND
+   STOPPED (see L16 (b) under NAMED TO THE CHAIR): the repaint re-encoded the whole strip. NEXT, IN ORDER: (i) the chair's
+   word on L16 (b) after that stop, read from the chair's file (an entry newer than Y-13) or a message; (ii) L17 onward
+   (L15 is `tests/security`, not this seat's); (iii) the reds of the three tables not on the list, by name, each re-run
+   alone first (the browser table's `look-buttons-guarantees` "/pricing at 1440: G3", "Forge a settlement cut by
+   div.sg-table-wrap", is one, met in L1's run) in the list's order (the items between are settled: see THE LIST'S
    STATUS), then the reds of the three tables not
    on the list, by name: each re-run by name first (the unit run had single files beside it, so a timed case may be
    load), then cured where its cause lies or named. A base worktree of the lane's tip, outside the repository, with
@@ -45,7 +53,8 @@ A successor on another account starts here alone.
 | 6 | `91aa8a2a5509` | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
 | 7 | `da9c52415f97` | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
 | 8 | `9823e068e` | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
-| 9 | (this commit) | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
+| 9 | `835748ac4` | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
+| 10 | (this commit) | STATE alone: L16 (b) measured and STOPPED by the chair's condition; CURES AFTER 2 closed at its line |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -300,6 +309,32 @@ server centres them on the base too (its style order differs), so no browser cas
   credit back with the committed injector, (2) re-measure `NAV_WORD` and the wood runs on the repainted strip, (3) re-pin
   the sha256 and bytes: (3) is the owner's to sign, and (1) and (2) change a shipped file and the header's geometry. For
   the chair's word before any is built. The browser spec `arrow-header` (3) waits with it.
+  CORRECTED: the message of push 9 said the detector finds "5 lettering runs where `NAV_WORD` holds 4". Wrong reading:
+  the five runs are the LOGO PLATE's lettering in case (f2) ([81, 118], [369, 374], [375, ...] where the table holds
+  [79, 118], [368, 407] and two more), not the nav words. The nav words' case names one word alone: "generate:
+  lettering spans 576..640, table says 569..646".
+- L16 (b), THE CHAIR'S RULING OF 07:34 UTC, MEASURED AND STOPPED BY ITS OWN CONDITION ("if the runs do not map cleanly
+  onto the words, stop and tell me before you build"). THE MEASURE: the strip before the repaint (`56e99bbcc^`) and
+  after, decoded by `sharp` (the test's own decoder), every channel compared pixel by pixel, by region (pixels changed /
+  changed by more than 16 levels / the largest change): logo plate [128, 505) 57,797 / 27 / 32; [505, 548) 7,102 / 2 /
+  19; FORGE'S REGION [548, 668) 19,720 / 1,818 / 189; Library 27,516 / 2 / 18; Realm 24,915 / 3 / 17; Compendium
+  36,509 / 5 / 19; Gallery 28,714 / 2 / 20; About 27,301 / 1 / 17; the blank plate 51,511 / 3 / 20; the head 37,290 /
+  70 / 36. READING: the repaint is in Forge's region alone (the only region with large changes), and the file was
+  re-encoded lossily whole, so every pixel of the strip moved by a few levels. The reds that are NOT the new word come
+  from that noise: the wood runs "646..668", "1397..1431" and "1503: column 1528" (About's side, untouched by the
+  repaint) and the logo plate's lettering split in two ([368, 407] now [369, 374] and [375, ...]). So the runs do not
+  map cleanly onto the words: re-measuring would write the encoder's noise into the geometry of words the owner did not
+  repaint. NOTHING BUILT. Only Forge's own readings follow the repaint: the word "lettering spans 576..640, table says
+  569..646", and the runs beside it ("548..569 is not maximal" at least in part). The chair's word is owed: re-measure
+  only Forge's word and its two runs, or take the noise too, or wait for the owner's own file (a lossless export of
+  the repaint would leave every other region byte-equal in pixels).
+
+## CURES AFTER 2 CLOSED
+
+At its context line, after push 10. Built: L4, L8, L14 (12 of 14), L16 (component, 2). Closed by measure: L1, L2, L5.
+Named for the owner: L6, L14 (d), L16 (a) and (c). Stopped for the chair: L16 (b). Not reached: L17 to L43 (but
+L27, L37, L38 done by CURES AFTER 1) and the reds of the three tables not on the list. Scratch kept nowhere: the
+browser config and the probes are described in the RESUME PLAN (point 3) and in each row, so a successor remakes them.
 
 ## CHOICES MADE, FOR STRIKING
 
