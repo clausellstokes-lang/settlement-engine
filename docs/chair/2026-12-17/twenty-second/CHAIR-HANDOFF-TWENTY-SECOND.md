@@ -671,3 +671,30 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 4. Y-20 POINT 3 STANDS: it joins the look's work before the thirteenth merge, taken by the fix-list builder of
     Y-19 point 4 (b) or a builder of its own, and is shown to the owner built, old beside new. Y-19 POINT 4 STANDS
     with it. TIPS, read by name again at 21:16 UTC, unchanged but for the record's own: as Y-21 gives them.
+
+- **Y-23 THE OWNER'S WORD ON THE FORGING SCREEN: A TIGHTER ORGANIC EDGE, AND THE BUTTONS' INK BLOT ON EVERY STEP
+  REACHED (written 21:46 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-22's mockup: "But adjust it so that the organic border / fade is tighter but still
+    organic and not looking like a straight line. Also rather than boldinf or different fonts as the words get reached
+    to, do an ink stroke (as in place of a highlight) when they get reached you choose the color. What are your
+    thoughts?"; then, on the chair's stroke: "But think ink blot rather then stroke" and "Abd the blots persists";
+    then, on blots the chair had drawn for this screen alone: "No I mean look at our buttons on other pages that's
+    what I meant". ORDERED, as part of the look.
+  - 2. THE CHAIR SHOWED THE OWNER, on the combined copy of the site: at about 21:33 UTC the tighter edge with an ochre
+    stroke on the step under way (four pictures), and at about 21:36 UTC a clip of it; at about 21:45 UTC the screen
+    as it is beside the steps on the buttons' own blot, midway and at the end, a close look, and a clip. RULED, the
+    owner's to strike: (D) is built as Y-23 refines it. `drawings/FORGING-BOX.md` holds it, in what a builder needs.
+  - 3. THE EDGE: the paper's outline dissolves in about half the distance it did and still wanders. Three tightnesses
+    were tried in pictures; the narrowest read as a straight edge with rough bits, so the middle one is ruled. The
+    site's own note that about 95 px was the shortest band that did not read straight holds for the pages' one
+    profile; a steeper slope and a third octave keep this outline wandering inside a shorter band.
+  - 4. THE BLOT: each step, as it is reached, stands on the same ink blot as the site's buttons, drawn by the buttons'
+    own rules and outlines, not a copy; the blots stay, so at the end every step stands on one. The steps keep their
+    face and weight; the ticks and the bullet go, the blot being the mark. THE INK, the chair's choice as the owner
+    asked: the buttons' sepia, the ink of an ordinary action such as opening a sample, which reads as ink and stays
+    calmer over ten lines than the main action's gold; the words take the sepia's own word ink, as on a button. Told
+    the owner: the gold, or each blot drying to a paler wash when the next is reached, are the other choices.
+  - 5. FOUND IN THE CLIP: until the film's first frame paints, the screen's dark ground showed through the wash as
+    grey for about half a second. The screen's own ground becomes the paper's tone. Built, the clip is taken again.
+  - 6. Y-20 POINT 3 STANDS, and Y-19 point 4 with it. TIPS, read by name at 21:37 UTC, unchanged but for the record's
+    own: as Y-21 gives them.
