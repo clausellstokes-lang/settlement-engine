@@ -1,4 +1,4 @@
-# The forging screen's box (Y-20 to Y-26)
+# The forging screen's box (Y-20 to Y-27)
 
 Ordered by the owner after the twenty-second chair's stop: the box that lists the forging steps fits the theme, is
 less opaque so the scene behind it shows, and has no straight edges (Y-20). The owner then said in full what was meant
@@ -7,9 +7,10 @@ the same paper as the rest for the actual text and the fade matching seamlessly 
 (Y-23) that the paper's edge is tighter but still organic, never a straight line, and that the step reached is marked
 by the ink blot of the site's buttons, in place of bold or another face, and that the blots stay, in black ink; then
 the title in black too, no progress line, and the title's dots cycling (Y-24); and then that each blot brushes onto
-its words from left to right (Y-25), smoothly (Y-26). Ruled by the chair, the owner's to strike: D, as Y-23 to Y-26
-refine it, is built. A, B and C, shown before the owner's full word, are dropped; one line each below records what was
-shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy.
+its words from left to right (Y-25), smoothly (Y-26); and that the film behind moves smoothly too (Y-27). Ruled by the
+chair, the owner's to strike: D, as Y-23 to Y-27 refine it, is built. A, B and C, shown before the owner's full word,
+are dropped; one line each below records what was shown. The box is drawn in
+`src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy.
 
 ## D: the pages' wash over the film, the pages' paper under the words (built)
 
@@ -31,6 +32,15 @@ shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`; its wor
   distance the pages' paper does and still wanders. Of three tightnesses tried in pictures, the narrowest (side bands
   about 37 px) read as a straight edge with rough bits. At a phone, the generator's own phone outline of the same
   name.
+- THE FILM'S MOTION (Y-27). The film glides at one steady pace from the screen's opening until the settlement opens,
+  never standing still on the way. Today the overlay's progress is the share of steps played, so the realm journey
+  film jumps about 1.5 s at each step (a hard seek, a hair over the chase rule's snap) and stands still between: ten
+  jumps in under 3 s. Built: the progress `PipelineReveal.jsx` hands the overlay is the screen's own time over the
+  window it already rolls for its hold (stamped in its effect, as its start is), so it reaches 1 as the settlement
+  arrives; the chase rule's feedforward then plays the film forward at a steady rate, between about one and a half and
+  five times its own speed by the settlement's size, with no hard seek once it runs. `progressChase.js` is unchanged,
+  and the realm map's loading screen, which shares the overlay, keeps its real progress. Phones, tablets and reduced
+  motion keep the still, as now.
 - THE SEAM. Paper and wash are one tone, so the paper fades into the wash with no line: no border, no shadow, nothing
   rounded, no colour but a token, as `siteWash.css` keeps.
 - THE BOX. Today's dark fill and gold border go. The box keeps about today's width (420px in the mockup, padding 36px
@@ -90,8 +100,9 @@ the steps on the buttons' own blot in sepia, midway and at the end, a close look
 black, at the end, a close look and a clip at about 21:50 UTC; the black title with no progress line, at the end, a
 close look and a clip with the dots cycling at about 21:51 UTC; the brush, stopped halfway through one step, beside
 the screen as it is, with a close look and a clip, at about 22:04 UTC; the brush smoothed beside Y-25's, and the
-smoothed screen whole, both recorded frame by frame at 60 frames a second, at about 22:10 UTC. Once built, show the
-owner old beside new the same way, the clip included. In a still, stop the rows' colour change from easing, and show
-each brush either whole or stopped on purpose at a point the caption names: a frame otherwise catches a line half lit
-or a blot half brushed. Record a clip frame by frame, the page's clock held and stepped and every animation pinned to
-it, so a recorder's dropped frames are not taken for a rough animation.
+smoothed screen whole, both recorded frame by frame at 60 frames a second, at about 22:10 UTC; today's film beside the
+steady glide, and the glide whole, at about 22:28 UTC. Once built, show the owner old beside new the same way, the
+clip included. In a still, stop the rows' colour change from easing, and show each brush either whole or stopped on
+purpose at a point the caption names: a frame otherwise catches a line half lit or a blot half brushed. Record a clip
+frame by frame, the page's clock held and stepped, every animation pinned to it, and the videos' own clock held too (a
+playing video moved on by its rate at each frame), so a recorder's dropped frames are not taken for a rough animation.

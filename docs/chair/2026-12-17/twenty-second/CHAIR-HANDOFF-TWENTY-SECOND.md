@@ -760,3 +760,27 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     centring the list as a block would mend it. (c) The sheet covers the middle of the film, as Y-22 point 3 says.
   - 4. Y-25 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:11 UTC, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-27 THE OWNER'S WORD ON THE FORGING SCREEN: THE FILM BEHIND IT GLIDES (written 22:29 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-26's clips: "Is the background animation smoothed out as well?" Answered no, the
+    film being untouched; taken under the fast track as an order to smooth it, the owner's to strike.
+  - 2. FOUND, measured on the combined copy of the site: the film behind the forging screen is the realm journey film
+    (`public/videos/realm-journey.mp4`, about 15 s, with only two key frames), driven by the overlay's chase rule
+    (`src/components/loadingJourney/progressChase.js`) from the share of steps played. Each step moves its target on
+    by about 1.5 s of film, a hair over the rule's snap, so every step is a hard seek and the film stands still
+    between steps: ten jumps in under 3 s. After the last step it plays on at a falling rate through the hold. On a
+    real computer each jump must decode from a key frame, so it also comes late.
+  - 3. THE CHAIR SHOWED THE OWNER, at about 22:28 UTC, on the combined copy of the site: today's film beside a steady
+    glide, and the glide whole, both with Y-26's brush, recorded frame by frame with the page's clock and the videos'
+    own clock both held. RULED, the owner's to strike: on the forging screen the film glides at one steady pace from
+    the screen's opening until the settlement opens. Its progress is the screen's own time over the window it already
+    rolls for its hold (`src/components/generate/PipelineReveal.jsx`), not the share of steps played, so it reaches
+    its last frame as the settlement arrives and never stands still on the way. Under the chase rule's feedforward it
+    then plays forward at a steady rate, between about one and a half and five times its own speed by the settlement's
+    size, with no hard seek once it is running. The chase rule itself is unchanged; the realm map's loading screen,
+    which shares the overlay, keeps its real progress. Phones, tablets and reduced motion keep the still, as now.
+    `drawings/FORGING-BOX.md` says so.
+  - 4. CORRECTED: Y-26's clips held the page's clock but not the videos', so the film's slow creep after the last step
+    showed too fast and then still; its jumps showed truly. Y-27's clips hold both.
+  - 5. Y-26 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:29 UTC, unchanged but for the
+    record's own: as Y-21 gives them.
