@@ -20,13 +20,13 @@
 -- sanitizer and the veil then run on the copy exactly as they ran on the row. A row with no copy serves nothing and is
 -- listed nowhere. The copy keeps the maker's hides as stored, the retiring frozen page of X-24 ($veil.snapshot, its time and
 -- its mode) included: a row in that mode is served as it was served before 225 until the maker's Sharing writes the mode away.
--- PROTECTIVE CHANGES ACT AT ONCE (section 3): what the copy hides or the maker hides now is not sent.
+-- WHAT ACTS AT ONCE (section 3): a thing is sent only if the last press sent it and its eye is open now.
 -- An edit is served only where the thing it replaces is served, unchanged, by the same read (_served_edits): a part
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._shared_veil_now, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public._served_edits, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -123,7 +123,7 @@ create trigger trg_dossier_edits_guard
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
 -- WHAT ACTS AT ONCE (the chair's Y-4 point 2, as the owner's word of Y-5 amends it): a thing is sent only if the last
--- press sent it and its own eye has not been closed since. Between presses exactly two things act at once: "Stop sharing"
+-- press sent it and its eye is open now. Between presses exactly two things act at once: "Stop sharing"
 -- and the eye of one single thing closed. An edit, an opening and the secrets switch, either way, wait for the press. So
 -- the row laid over carries the copy's record, words and switch, and the maker's hides as _shared_overrides joins them;
 -- _shared_veil_now then cuts the served record by the copy's own hides once more, so that no order of the hides written
@@ -282,6 +282,30 @@ begin
 end;
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
+
+-- The retiring frozen page a laid row's hides carry (X-24), cut once more by the copy's own hides as the served record is,
+-- read at the addresses the page draws. `record` and `served` are what the listed read passes the hides it draws.
+create or replace function public._shared_veil_frozen(frozen jsonb, record jsonb, served jsonb, s public.settlements)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+begin
+  if jsonb_typeof(frozen) is distinct from 'object'
+     or (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(s.shared_copy -> 'gallery_member_overrides') is distinct from 'object'
+     or (s.gallery_member_overrides #> '{$veil,deltas}') is not distinct from (s.shared_copy #> '{gallery_member_overrides,$veil,deltas}')
+     or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
+                                                            then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
+                     where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
+    return frozen;
+  end if;
+  return public._gallery_veil_fields(frozen, null,
+           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, served, frozen), true);
+end;
+$$;
+revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
 -- An edit is served only where the read serves the part it replaces, a word or a number, unchanged, and never within a
 -- person the maker hid whole.

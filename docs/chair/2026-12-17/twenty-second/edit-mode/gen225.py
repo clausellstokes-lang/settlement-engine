@@ -28,6 +28,10 @@ gd = swap(gd, "    select public._gallery_veil_fields(srv.data, base.j, hides.o,
           "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
           "    select public._shared_veil_now(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j,\n"
           "             case when s.gallery_share_dm then null else base.j end, s) as data,")
+gd = swap(gd, "then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true))",
+          "then jsonb_set(srv.ov, '{$veil,snapshot}', public._shared_veil_frozen(\n"
+          "                       public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true),\n"
+          "                       case when s.gallery_share_dm then null else base.j end, srv.data, s)) -- 225: the copy's own hides once more")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
           "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")

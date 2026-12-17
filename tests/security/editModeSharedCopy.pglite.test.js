@@ -259,3 +259,76 @@ describe('Y-4 point 2 and Y-5: a closed eye acts at once; an opening and the swi
     await press();
   });
 });
+
+describe("the chair's word of 05:50 UTC: an eye reopened before the press; the frozen page; the stamp at a hide", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000225c';
+  const DESC = 'FACTION DESC NOVEMBER';
+  const TOWN3 = {
+    name: 'Lid Ford', tier: 'town',
+    npcs: [{ id: 'p1', name: 'Fen', role: 'Reeve', personality: 'PERSONA OSCAR' }, { id: 'p2', name: 'Gil', role: 'Smith', personality: 'PERSONA PAPA' }],
+    powerStructure: { factions: [{ name: 'Lid Guild', category: 'trade', power: 2, description: DESC }] },
+  };
+  const FEN = `card:npc:${galleryMemberKey(TOWN3.npcs[0])}`;
+  const GUILD = CARD_KINDS.faction.idOf(TOWN3.powerStructure.factions[0]);
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
+  const veil = (deltas, mode = {}) => set('gallery_member_overrides = $2::jsonb', [JSON.stringify(writeShareVeil({}, deltas, mode))]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  let pub;
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Lid Ford', 'town', $3::jsonb)`, [T, OWNER, JSON.stringify(TOWN3)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('an eye closed and opened again before the press shows the thing again at once, as pressed; an edit made meanwhile waits', async () => {
+    await veil([]);
+    await press();
+    expect(said(await w.gallery(pub), ['PERSONA OSCAR']), 'positive control').toEqual(['PERSONA OSCAR']);
+    await veil([{ address: FEN, hidden: true }]);
+    expect(said(await w.gallery(pub), ['PERSONA OSCAR']), 'closed').toEqual([]);
+    await w.edit([{ path: ['npcs', 1, 'personality'], html: 'EDITED QUEBEC' }]);
+    await veil([]);
+    const g = await w.gallery(pub);
+    expect(said(g, ['PERSONA OSCAR']), 'opened again, no press: as pressed').toEqual(['PERSONA OSCAR']);
+    expect(said(g, ['EDITED QUEBEC']), 'the edit made meanwhile waits').toEqual([]);
+    await w.edit([]);
+    await press();
+  });
+
+  it('a frozen page is cut by the copy\'s own hides as the record is: what the press hid stays off it until the next press', async () => {
+    const card = { address: `card:faction:${GUILD}`, hidden: true };
+    const field = { address: `field:faction:${GUILD}:description`, hidden: false };
+    const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN3)) };
+    await veil([card, field], frozen);
+    await press();
+    expect(said((await w.gallery(pub))?.gallery_member_overrides, [DESC]), 'positive control: the frozen page serves the description').toEqual([DESC]);
+    await veil([field, card], frozen);
+    await press();
+    await veil([card, field], frozen);
+    const g = await w.gallery(pub);
+    expect(said(g?.data, [DESC]), 'the record').toEqual([]);
+    expect(said(g?.gallery_member_overrides, [DESC]), 'the frozen page').toEqual([]);
+    await veil([]);
+    await press();
+  });
+
+  it('the players\' stamp moves when a hide changes what the link serves from the copy, though the row as stored does not show it', async () => {
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const link = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    await set('party_live = true');
+    await veil([]);
+    await press();
+    expect(said(await w.players(link), ['PERSONA PAPA']), 'positive control').toEqual(['PERSONA PAPA']);
+    // the row since the press withholds Gil from the link (a covert person), the copy still serves him
+    await set(`data = jsonb_set(data, '{npcs,1,covert}', 'true')`);
+    const version = async () => (await w.anon('select public.get_unlisted_dossier_version($1) as v', [link]))[0].v;
+    const v0 = await version();
+    await veil([{ address: `card:npc:${galleryMemberKey(TOWN3.npcs[1])}`, hidden: true }]);
+    expect(said(await w.players(link), ['PERSONA PAPA']), 'the eye closed').toEqual([]);
+    expect(await version(), 'the stamp moves').not.toBe(v0);
+    await set('party_live = false');
+    await w.owner('select public.publish_settlement($1)', [T]);
+  });
+});

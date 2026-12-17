@@ -39,7 +39,8 @@ THE READS: the Gallery's page, the players' page, the import read and the Galler
 function, `_shared_row`, which lays the copy over the row. A row with no copy serves nothing and is listed nowhere.
 
 WHAT ACTS AT ONCE (Y-4 point 2 as the owner's word of Y-5 amends it), in the same one place: a thing is sent only if the
-last press sent it and its own eye has not been closed since. The laid row's secrets switch is the copy's; its hides are
+last press sent it and its eye is open now (the chair's ruling of 05:50 UTC: an eye closed and opened again between
+presses shows the thing again at once, as the last press sent it). The laid row's secrets switch is the copy's; its hides are
 the copy's and today's joined, so that an eye closed since the press counts and an opening waits; and every served record
 is cut once more by the copy's own hides, so that no order of hides written since the press opens what the press hid.
 "Stop sharing" acts at once, as the reads key on the way of sharing itself. An edit, an opening and the switch, either
@@ -48,7 +49,7 @@ way, wait for the press.
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 8 of 8
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 11 of 11
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
@@ -60,6 +61,14 @@ hide (a hide is a save that changes what the link serves).
 | Y-4 (2) a closed eye | acts at once on the three reads with no press; opening it waits for the press | red on `c4476540` | a closed eye of today not joined: red; sha256 equal after |
 | Y-5 the switch | either way, waits for the press, on the listed and import reads | "Yes waits" red on `6fea09f2` | the switch read as the copy's and today's together (`6fea09f2`'s line): red; sha256 equal after |
 | Y-4 (2) the order | however the hides were ordered since the press, what the press hid stays hidden until the next | red on `c4476540` | the second cut by the copy's own hides taken out: red; sha256 equal after |
+| the chair's word, 05:50: an eye reopened | closed and opened again with no press: shown again as pressed; an edit made meanwhile waits | a pin (the code already did so, as ruled) | - |
+| the chair's word, 05:50: the frozen page | a row still in the frozen page's mode: what the press hid stays off the frozen page as off the record | red with the cure out (`33a357c0`'s line) | the same: red; sha256 equal after |
+| the chair's word, 05:50: the stamp (the check) | a hide that changes what the link serves from the copy, the row as stored withholding the thing, moves the stamp | a pin: it holds without a cure (the hide changes the row's own answer too) | - |
+
+## THE CHRONICLE (the chair's ruling (b) of 05:50 UTC), A GUARANTEE
+
+The chronicle is its own record: a card's eye does not reach its lines. A line is withheld only by the chronicle's own
+eyes, where the page gives it eyes.
 
 ## THE 62 RED CASES (Y-4 point 4), each file run by name on this tree
 
@@ -105,9 +114,12 @@ their red cases had stopped early at the base, so the base times were short. One
 - "Hide all secrets" and a person's own eye share one stored mark today (a person's entry closed hides the whole card):
   U4 and E3b must keep a secret's eye apart from the person's card eye. Not built.
 - Y-2 condition (c) is not yet built for the Sharing fields (title, summary, description, picture): they are still read
-  from the row, not the copy. To build in U1.
-- E1 FIELD BY FIELD (Y-4 point 6): MEASURED on every read path (05:50 UTC); the measure and two questions went to the
-  chair BY MESSAGE ONLY. No case pushed yet; built on the chair's word.
+  from the row, not the copy. RULED (05:50 UTC, (c)): move them into the copy; the list, the summaries read and the tiles
+  read them from there; "Stop sharing" still acts at once. NOT BUILT.
+- E1 FIELD BY FIELD (Y-4 point 6): measured on every read path; RULED by message at 05:50 UTC, (a): under a closed eye
+  every server read sends a card's name and nothing else of it, for every kind; the floor stays for open cards; a case
+  for each read path, red first; "Preview as reader" follows the same rule. NOT BUILT. The ruling's two limits were given
+  by message only: a successor asks the chair for them.
 - A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1 (security class); E1 is not claimed whole until the chair rules.
 
 ## SIGNED BY THE SEAT (N-96)
@@ -160,10 +172,10 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
    than Y-6 naming EDIT MODE; the chair's word on `6fea09f2` and `18294bcc` was owed by message.
-2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 8 of 8.
+2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 11 of 11.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
-4. The chair's word on the two E1 questions sent by message at about 05:50 UTC (if it never reached you, ask the chair
-   again: the measure itself is not on the record); then E1 field by field (Y-4 point 6: a case for each read path, the
+4. E1 field by field by the chair's ruling (a) of 05:50 UTC (its limits by message: ask the chair); the Sharing fields
+   into the copy (ruling (c)) (Y-4 point 6: a case for each read path, the
    Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map, red first, the
    cure in the server); then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 Sharing in the Community tab; U3
    Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the
