@@ -25,8 +25,8 @@
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
--- and _gallery_public_tile_rows, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_cards_cut, public._closed_cards, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- and _gallery_public_tile_rows and get_gallery_map, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
+-- public._served_edits, public._closed_addresses_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -256,8 +256,39 @@ as $$
 $$;
 revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
 
+-- A house the veil may hide whole (galleryVeil.js X-21e; cardVeil.js :: isHideableHouse): criminal by its category, clandestine
+-- by a declared facet, or an illegal brokerage. A house the reads keep whole while its eye is open; closed, nothing of it is
+-- sent, its name included (the chair's ruling by message, E1 card by card).
+create or replace function public._hideable_house(j jsonb)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select jsonb_typeof(j) = 'object' and (
+    coalesce(lower(case when jsonb_typeof(j -> 'category') = 'string' then j ->> 'category' end), '') = 'criminal'
+    or coalesce(lower(case when jsonb_typeof(j -> 'priorityCategory') = 'string' then j ->> 'priorityCategory' end), '') = 'criminal'
+    or exists (select 1 from (values ('clandestine', 'clandestine'), ('institutionFunction', 'clandestine'), ('subterranean', 'subterranean')) as f(k, v)
+                where coalesce(case when jsonb_typeof(j #> array['facets', f.k]) = 'string' and (j #>> array['facets', f.k]) <> ''
+                                    then j #>> array['facets', f.k]
+                                    else (select substr(t.v #>> '{}', char_length('facet:' || f.k || ':') + 1)
+                                            from jsonb_array_elements(case when jsonb_typeof(j -> 'tags') = 'array' then j -> 'tags' else '[]'::jsonb end)
+                                                 with ordinality as t(v, n)
+                                           where jsonb_typeof(t.v) = 'string' and starts_with(t.v #>> '{}', 'facet:' || f.k || ':')
+                                             and char_length(t.v #>> '{}') > char_length('facet:' || f.k || ':')
+                                           order by t.n limit 1) end, '') = f.v)
+    or (exists (select 1 from jsonb_array_elements(case when jsonb_typeof(j -> 'serviceKeys') = 'array' then j -> 'serviceKeys' else '[]'::jsonb end) as k(v)
+                 where (case when jsonb_typeof(k.v) = 'string' then k.v #>> '{}' else coalesce(k.v::text, '') end)
+                       in ('info_calibration', 'info_query', 'info_feed', 'info_plant'))
+        and jsonb_typeof(j -> 'tags') = 'array'
+        and exists (select 1 from jsonb_array_elements(j -> 'tags') as t(v) where jsonb_typeof(t.v) = 'string' and (t.v #>> '{}') = 'brokerage')
+        and exists (select 1 from jsonb_array_elements(j -> 'tags') as t(v) where jsonb_typeof(t.v) = 'string' and (t.v #>> '{}') = 'criminal')));
+$$;
+revoke all on function public._hideable_house(jsonb) from public, anon, authenticated;
+
 -- E1 CARD BY CARD (Y-7 point 4): the cards whose eye is closed, now or at the last press, as 'kind:id'. A card's eye is a
--- card address whose last writing hides it, or a person's entry that reveals nothing.
+-- card address whose last writing hides it, or a person's entry that reveals nothing. Beside them, as 'whole:institution:id',
+-- every house of the record or the copy that the veil may hide whole: closed, it is not sent at all.
 create or replace function public._closed_cards(s public.settlements)
 returns text[]
 language sql
@@ -278,12 +309,22 @@ as $$
     select 'npc:' || e.key
       from unnest(array[s.gallery_member_overrides, s.shared_copy -> 'gallery_member_overrides']) as o(v)
      cross join lateral jsonb_each(case when jsonb_typeof(o.v) = 'object' then o.v else '{}'::jsonb end) as e
-     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as c;
+     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb
+    union all
+    select 'whole:institution:' || public._gallery_veil_card_id('institution', i.v)
+      from unnest(array[s.data, s.shared_copy -> 'data']) as r(j)
+     cross join lateral (select r.j -> 'institutions' as l
+                         union all
+                         select b.value from jsonb_each(case when jsonb_typeof(r.j #> '{defenseProfile,institutions}') = 'object'
+                                                             then r.j #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b) as h
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(h.l) = 'array' then h.l else '[]'::jsonb end) as i(v)
+     where public._hideable_house(i.v) and public._gallery_veil_card_id('institution', i.v) is not null) as c;
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
 
 -- A served record with every closed card cut to its name, in every home of its kind: the card's own id is kept, and
--- nothing else of it. A card with no name is not sent at all.
+-- nothing else of it. A card with no name is not sent at all; nor is a house the veil may hide whole. A person's id is
+-- not kept: the generator mints it from words the cut withholds (the chair's ruling by message, D.3).
 create or replace function public._closed_cards_cut(served jsonb, closed text[])
 returns jsonb
 language plpgsql
@@ -338,9 +379,10 @@ begin
                         where jsonb_typeof(c -> n.k) = 'string' and btrim(c ->> n.k) <> ''
                           and (kind = 'faction' or n.o = (select min(m.o) from unnest(names) with ordinality as m(k, o)
                                                             where jsonb_typeof(c -> m.k) = 'string' and btrim(c ->> m.k) <> '')));
-        continue when cardinality(names) = 0;
+        continue when cardinality(names) = 0
+          or (kind = 'institution' and ('whole:institution:' || coalesce(public._gallery_veil_card_id(kind, c), '')) = any(closed));
         c := (select jsonb_object_agg(e.key, e.value) from jsonb_each(c) as e
-               where e.key = any(names) or (e.key = 'id' and jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') <> ''));
+               where e.key = any(names) or (kind <> 'npc' and e.key = 'id' and jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') <> ''));
       end if;
       keep := keep || jsonb_build_array(c);
     end loop;
@@ -351,8 +393,8 @@ end;
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
 
--- The served list of hides, with every address that names a closed card the served record does not hold taken out:
--- no address that reaches readers names a card that is not sent.
+-- The served list of hides, with every address that names a closed card the served record does not hold taken out, and
+-- every person's entry keyed so: no address or key that reaches readers names a card that is not sent.
 create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb)
 returns jsonb
 language plpgsql
@@ -366,7 +408,7 @@ declare
   lst jsonb;
   i integer;
 begin
-  if cardinality(closed) = 0 or jsonb_typeof(ov) is distinct from 'object' or jsonb_typeof(ov #> '{$veil,deltas}') is distinct from 'array' then
+  if cardinality(closed) = 0 or jsonb_typeof(ov) is distinct from 'object' then
     return ov;
   end if;
   for kind, p in
@@ -395,6 +437,12 @@ begin
       held := held || (kind || ':' || coalesce(public._gallery_veil_card_id(kind, lst -> i), ''));
     end loop;
   end loop;
+  -- (D.3) a person's entry keyed by a closed person the served record does not hold
+  ov := ov - array(select e.key from jsonb_object_keys(ov) as e(key)
+                    where e.key <> '$veil' and ('npc:' || e.key) = any(closed) and not ('npc:' || e.key) = any(held));
+  if jsonb_typeof(ov #> '{$veil,deltas}') is distinct from 'array' then
+    return ov;
+  end if;
   return jsonb_set(ov, '{$veil,deltas}', (
     select coalesce(jsonb_agg(d.v order by d.n), '[]'::jsonb)
       from jsonb_array_elements(ov #> '{$veil,deltas}') with ordinality as d(v, n)
@@ -790,10 +838,11 @@ begin
       end;
     end if;
   end if;
-  -- 225: what the link serves is the copy, which a press writes; a hide made since acts at once, which the comparison
-  -- above already sees. Outside the bounds, on what the link serves from OLD or NEW, nothing is compared.
+  -- 225: what the link serves is the copy, which a press writes, cut by the hides as they stand, which act at once: at a
+  -- press or a hide, the copy laid over OLD and over NEW is compared. Outside the bounds, on what the link serves from OLD
+  -- or NEW, nothing is compared.
   if not v_move and tg_op = 'UPDATE' and old.party_live and old.unlisted_slug is not distinct from new.unlisted_slug
-     and old.shared_copy is distinct from new.shared_copy
+     and (old.shared_copy is distinct from new.shared_copy or old.gallery_member_overrides is distinct from new.gallery_member_overrides)
      and public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
      and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
     begin
@@ -1036,6 +1085,96 @@ as $$
     and s0.shared_copy is not null; -- 225: nothing is listed before the first press
 $$;
 revoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;
+
+-- ── 9b. the shared campaign map's member read: 217's body, its closed cards cut ────────────────────────────────
+create or replace function public.get_gallery_map(p_slug text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  row      public.saved_maps;
+  v_camp   jsonb;
+  v_members jsonb;
+begin
+  select * into row from public.saved_maps where public_slug = p_slug and is_public = true;
+  if not found then return null; end if;
+  update public.saved_maps set view_count = view_count + 1 where id = row.id;
+
+  if row.share_kind = 'map_with_campaign' and row.gallery_share_campaign then
+    v_camp := coalesce(row.map_data->'campaign', row.map_data);
+    -- Member dossiers: public-safe via the SAME sanitizers as the settlement
+    -- gallery. settlementIds that aren't cloud rows (local-only) simply drop out.
+    -- 088: also project each member's public_slug so the client can cross-link a
+    -- member to its public gallery dossier (null when that member isn't published).
+    select jsonb_agg(jsonb_build_object(
+      'old_id',      s.id::text,
+      'name',        s.name,
+      'tier',        s.tier,
+      'public_slug', case when s.is_public then s.public_slug else null end,
+      -- 217 (17; SERVER-VEIL 21, C17): the share's hides read and applied as the page reads them
+      -- (18; SERVER-VEIL 24, D2): at the addresses the page reads them by
+      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read
+      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false), public._closed_cards(s))
+                        from (select public._gallery_sanitize_public_json(s.data) as j offset 0) as p),
+      'chronicle',   case when not (state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = '')
+                     then public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data) else '[]'::jsonb end
+    )) into v_members
+    from public.settlements s
+    cross join lateral (select s.campaign_state as state) as member_state
+    where s.id::text in (
+      select jsonb_array_elements_text(coalesce(v_camp->'settlementIds', '[]'::jsonb))
+    )
+      -- CRITICAL (IDOR guard, 046): the owner may only ever expose their OWN
+      -- settlements. settlementIds is owner-controlled free-form jsonb and this
+      -- fn is SECURITY DEFINER (bypasses settlements RLS), so without this an
+      -- owner could list another user's settlement UUIDs and leak their dossiers.
+      and s.user_id = row.user_id
+      and s.access_state = 'active';
+
+    return jsonb_build_object(
+      'slug', row.public_slug, 'name', row.name, 'kind', row.share_kind,
+      'description', row.gallery_description, 'tags', to_jsonb(row.gallery_tags),
+      -- 088: cover image + realm-arc summary projected for the detail header.
+      'imageUrl', row.gallery_image_url, 'imageAlt', row.gallery_image_alt,
+      'realmArcSummary', row.gallery_realm_arc_summary,
+      -- ALLOWLIST the mapState fields the importer actually consumes (backdrop +
+      -- placements + the sharer's published annotations). layers/viewport (which
+      -- include GM display filters) are deliberately dropped; worldState /
+      -- regionalGraph are siblings under v_camp and NEVER included.
+      'mapState', (
+        select jsonb_strip_nulls(jsonb_build_object(
+          'fmgSnapshot',    ms->'fmgSnapshot',
+          'seed',           ms->'seed',
+          'customBackdrop', ms->'customBackdrop',
+          'placements',     ms->'placements',
+          'labels',         ms->'labels',
+          'markers',        ms->'markers',
+          'forests',        ms->'forests'
+        )) from (select v_camp->'mapState' as ms) x
+      ),
+      -- 088: the shared-world panel is the STORED, pre-sanitized publish-time
+      -- artifact (gallery_world_snapshot / _sections): projected ONLY on the
+      -- owner's gallery_share_world opt-in, and NEVER a live read of
+      -- v_camp->'worldState' / 'regionalGraph' (those stay un-projected, per 046).
+      'world', case when row.gallery_share_world then jsonb_strip_nulls(jsonb_build_object(
+        'snapshot', row.gallery_world_snapshot,
+        'sections', coalesce(row.gallery_world_sections, '[]'::jsonb)
+      )) else null end,
+      'members', coalesce(v_members, '[]'::jsonb)
+    );
+  end if;
+
+  -- Default / kind='map' = blank-canvas backdrop only (Phase 1). 088: still carry
+  -- the cover image + rich description so a plain map share has a header too.
+  return jsonb_build_object(
+    'slug', row.public_slug, 'name', row.name, 'kind', row.share_kind,
+    'description', row.gallery_description, 'tags', to_jsonb(row.gallery_tags),
+    'imageUrl', row.gallery_image_url, 'imageAlt', row.gallery_image_alt,
+    'realmArcSummary', row.gallery_realm_arc_summary,
+    'backdrop', public._gallery_map_backdrop(row.map_data)
+  );
+end $$;
 
 -- ── 10. a row shared before 225 keeps its page: its copy is taken once, from the row as it stands ────────────
 update public.settlements s

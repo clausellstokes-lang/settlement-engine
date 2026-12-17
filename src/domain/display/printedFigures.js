@@ -57,11 +57,26 @@ function rowsWithShares(list, key, bornFigures) {
  */
 function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
-  const rows = rowsWithShares(list, 'power', BORN_POWER_FIGURES);
+  // E1 (the chair's ruling of 08:29 UTC on 2026-12-17, point 2): a closed power is sent by its name alone; it prints by its
+  // name alone, and every figure is taken over the open powers only. With nothing closed, this is the roster as before.
+  /** @type {unknown[]} */
+  const all = Array.isArray(list) ? list : [];
+  const closed = all.filter(isClosedPower);
+  const rows = rowsWithShares(closed.length ? all.filter((row) => !closed.includes(row)) : list, 'power', BORN_POWER_FIGURES);
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
   keepOneDominant(/** @type {never} */ (rows));
-  return rows;
+  if (!closed.length || !rows.length) return rows; // a family the page cannot compute stays silent, as before
+  let open = 0;
+  return all.map((row) => (closed.includes(row) ? { .../** @type {Record<string, unknown>} */ (row) } : rows[open++]));
+}
+
+/** The keys a closed power is sent with: its name and its own id, nothing else (E1 card by card). */
+const CLOSED_POWER_KEYS = new Set(['id', 'faction', 'name']);
+/** @param {unknown} row @returns {boolean} a power the reads sent by its name alone */
+function isClosedPower(row) {
+  return isRec(row) && !('power' in row) && Object.keys(row).every((k) => CLOSED_POWER_KEYS.has(k))
+    && (typeof row.faction === 'string' || typeof row.name === 'string');
 }
 
 /**

@@ -244,7 +244,8 @@ describe('(r) a key is an address: an entry whose key names no person the served
         const s = await serve(after, ov);
         for (const [road, o, rec] of [['gallery', s.gallery.gallery_member_overrides, s.gallery.data], ['link', s.link.gallery_member_overrides, s.link.dossier]]) {
           expect(strayKeys(o, rec), `${label} ${marked ? 'marked' : 'unmarked'} ${road}`).toEqual([]);
-          if (label.startsWith('unchanged')) expect(Object.keys(o).filter((k) => k !== '$veil').sort(), `${label} ${road}: the control keeps its keys`).toEqual(['npc.tob_lark', 'npc_1']);
+          // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): a closed person's own id is not sent, so its key leaves
+          if (label.startsWith('unchanged')) expect(Object.keys(o).filter((k) => k !== '$veil').sort(), `${label} ${road}: the control keeps its keys`).toEqual(['npc.tob_lark']);
         }
         const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [s.slug]))[0];
         expect(row.o, `${label}: the maker's overrides`).toEqual(ov);

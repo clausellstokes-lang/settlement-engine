@@ -127,7 +127,11 @@ describe('R1: a key is an address, by the one rule', () => {
         const drawn = drawnKeys(rec);
         expect(keysOf(o).filter((k) => !drawn.has(k)), `${label}: every key names a person the page draws`).toEqual([]);
         // each person the page draws under a key the maker did not write carries the entry the maker wrote for it
+        // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): but a closed person sent without its own id, whose
+        // entry is no longer sent
+        const unkeyed = TOWN(true).npcs.filter((n) => n.id).map((n) => galleryMemberKey({ name: n.name }));
         for (const k of [...drawn].filter((d) => !(d in ov))) {
+          if (unkeyed.includes(k)) { expect(o[k], `${label}: ${k} is sent without its entry`).toBeUndefined(); continue; }
           expect(o[k], `${label}: ${k} takes its entry`).toEqual({ revealDm: false });
           taken += 1;
         }
@@ -137,12 +141,17 @@ describe('R1: a key is an address, by the one rule', () => {
     expect(taken, 'the case set holds a key taken').toBeGreaterThan(0);
   }, 600_000);
 
+  // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): as written, less the key of each closed person no read
+  // holds: one sent without its own id, and one never sent (covert)
   it('the control: a town that hides no power serves its keys as the maker wrote them, on both roads', async () => {
+    const gone = TOWN(false).npcs.filter((n) => n.id || n.covert).map((n) => galleryMemberKey(n));
+    expect(gone.sort(), 'the closed people no read holds').toEqual(['npc.hob_tanner', 'npc_1']);
     for (const marked of [true, false]) {
       const ov = ENTRIES(marked);
+      const want = Object.fromEntries(Object.entries(ov).filter(([k]) => !gone.includes(k)));
       const s = await serve(TOWN(false), ov);
-      expect(s.gallery.gallery_member_overrides, 'gallery').toEqual(ov);
-      expect(keysOf(s.link.gallery_member_overrides).sort(), 'link').toEqual(keysOf(ov).sort());
+      expect(s.gallery.gallery_member_overrides, 'gallery').toEqual(want);
+      expect(keysOf(s.link.gallery_member_overrides).sort(), 'link').toEqual(keysOf(want).sort());
     }
   }, 600_000);
 
@@ -238,6 +247,17 @@ const REVEALED = (hidden, p = POWER) => {
   return t;
 };
 const REVEAL = (snapshot) => writeShareVeil({ npc_1: { revealDm: true } }, [], snapshot ? { mode: 'snapshot', at: AT, snapshot } : undefined);
+/** A served record less what the closed people (by key) no longer send (E1 card by card): a closed person is sent by its
+ * name alone in every home, and not at all where it has no name. */
+const lessClosed = (rec, keys) => {
+  if (!keys.length) return rec;
+  const cut = (l) => (Array.isArray(l) ? l.flatMap((c) => (c && typeof c === 'object' && keys.includes(galleryMemberKey(c))
+    ? (typeof c.name === 'string' && c.name.trim() ? [{ name: c.name }] : []) : [c])) : l);
+  const out = clone(rec);
+  if (Array.isArray(out.npcs)) out.npcs = cut(out.npcs);
+  for (const f of out.powerStructure?.factions || []) if (f && Array.isArray(f.members)) f.members = cut(f.members);
+  return out;
+};
 
 describe('R13: a name the town hides is hidden in a revealed person\'s fields as in every other text of the served copy, on every road', () => {
   it('the gallery read, the import and both pages carry no form of the hidden name; the link and the map\'s member reveal nothing; the control carries none', async () => {
@@ -321,11 +341,12 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       expect(imp, 'Reveal DM: the import').toEqual(await veiled(await asBuilt(true, ov, true)));
     }
     // (e) no person revealed: an entry that reveals nobody, and none
-    for (const ov of [writeShareVeil({ npc_1: { revealDm: false } }, []), writeShareVeil({}, []), {}]) {
+    // RE-AIMED by the chair's ruling by message (E1 card by card): read as before, less what a closed card no longer sends
+    for (const [ov, closed] of [[writeShareVeil({ npc_1: { revealDm: false } }, []), ['npc_1']], [writeShareVeil({}, []), []], [{}, []]]) {
       const s = await serve(rec, ov);
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
-      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(await veiled(await asBuilt(false, ov, false)));
-      expect(s.imported.data, 'no person revealed: the import').toEqual(await veiled(await asBuilt(false, ov, true)));
+      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(lessClosed(await veiled(await asBuilt(false, ov, false)), closed));
+      expect(s.imported.data, 'no person revealed: the import').toEqual(lessClosed(await veiled(await asBuilt(false, ov, true)), closed));
     }
   }, 600_000);
 
@@ -1693,12 +1714,14 @@ describe('UNIT 2: a tie of debt or of leverage, and every tie\'s line of tension
     expect(await expectServed(UTOWN('u3'), lifts, { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true })).toEqual([]);
   }, 600_000);
 
-  it('a hide stored before on such a tie withholds more, never less: the tie leaves whole; on any other tie a card hide reads as its depth', async () => {
+  // RE-AIMED by the chair's ruling by message (E1 card by card): a card's hide wins over any opening inside it, and a tie
+  // has no name, so a closed tie is not sent; every other tie reads as before
+  it('a hide stored before on such a tie withholds more, never less: the tie leaves whole; on any other tie a card hide wins over the opening inside it', async () => {
     const found = [
       ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u1', hidden: true }],
         { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
       ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u4', hidden: true }],
-        { ties: ['u3+tension', 'u4'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
+        { ties: ['u3+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
     ];
     expect(found).toEqual([]);
   }, 600_000);

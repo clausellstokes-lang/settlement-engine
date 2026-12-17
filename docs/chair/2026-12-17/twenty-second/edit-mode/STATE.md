@@ -1,13 +1,13 @@
-# EDIT MODE: STATE (EDIT MODE 3, succeeding EDIT MODE 2 and EDIT MODE 1)
+# EDIT MODE: STATE (EDIT MODE 4, succeeding EDIT MODE 3, 2 and 1)
 
-Seat: EDIT MODE 3, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W), seated
-2026-12-17 by pointer at `d29ed0affe7090e7171c12fca272ea25348f030a`, where EDIT MODE 2 closed. EDIT MODE 1 closed at
-`c4476540de31f3d81972d66fa213e99128aed78b`.
+Seat: EDIT MODE 4, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W), seated
+2026-12-17 at 08:42 UTC by pointer at `91264af46ed2a388bb315b3f998ddce62661e9db`, where EDIT MODE 3 closed. EDIT MODE 2
+closed at `d29ed0affe70` (its late push `0138212bccf8`); EDIT MODE 1 at `c4476540de31f3d81972d66fa213e99128aed78b`.
 Branch: `lane/edit-mode-2026-12-17`, made at THE TWELFTH MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`.
 Start files: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched at seating),
 which binds EDIT MODE 1's `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt`; newer and binding: Y-2
-point 2 and Y-4 to Y-7 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the chair's record,
-and the rulings repeated in EDIT MODE 3's seating message, point 5.
+point 2, Y-4 to Y-12 and Y-15 point 1 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the
+chair's record, and the rulings the chair gave by message (never pushed; a successor asks the chair for them).
 
 ## Where the lane stands
 
@@ -20,14 +20,19 @@ and the rulings repeated in EDIT MODE 3's seating message, point 5.
      (the frozen page, built at `605c87fd`), one check (holds, pinned) and one ruling (pinned).
   3. A SHARE THAT BEGINS IS A PRESS (the chair's word of 05:53 UTC, by EDIT MODE 3's seating message): built (EDIT MODE
      3), with its case, red first with a plant (below).
-  3b. E1 CARD BY CARD (Y-7 point 4; the chair ruled the rest by message at 08:24 UTC): BUILT ON THE SERVER, NOT FINISHED
-      (EDIT MODE 3, `60f79ada`). Guarantee: while a card's eye is closed (now, or at the last press), every read (the
-      listed read, the import read, the players' read, the frozen page) sends its name and its own id and nothing else
-      of it; a card with no name is not sent; no hide address that reaches readers names a card that is not sent. Three
-      functions in 225 (`_closed_cards`, `_closed_cards_cut`, `_closed_addresses_cut`), called where the reads finish
-      (`_shared_veil_now`, `_shared_veil_frozen`, and the served list of hides on the listed and players' reads). Its case
-      in 225's case file is red on the base and green now; plant NOT YET RUN. Six older cases go red, as the chair's
-      ruling foresaw; see the RESUME PLAN for each and its state. Two of them are STOPS put to the chair (see below).
+  3b. E1 CARD BY CARD (Y-7 point 4; ruled by the chair by message): BUILT, every red case re-aimed or cured as ruled,
+      each new case red first, each plant taken out with the file's sha256 equal (EDIT MODE 3 `60f79ada`, EDIT MODE 4).
+      THE GUARANTEE: while a card's eye is closed (now, or at the last press), every read (the listed read, the import
+      read, the players' read, the frozen page, the shared campaign map's member) sends its name and its own id and
+      nothing else of it; a card with no name is not sent; a closed house of crime or hidden house is not sent, name
+      included; a field taken back inside a closed card is not sent; an id made from words the cut withholds is not sent
+      (a person's id); no hide address or key that reaches readers names a card that is not sent. On a players' page a
+      closed power prints by its name alone, and every figure follows the open powers only; with nothing closed, every
+      figure is as before. The cut only takes away. Its functions in 225: `_hideable_house`, `_closed_cards`,
+      `_closed_cards_cut`, `_closed_addresses_cut`, called where the reads finish, and on the map's member read. The
+      players' stamp moves at a hide by the copy laid over the row before and after. The page's figures:
+      `src/domain/display/printedFigures.js`. A FINDING WAS SENT TO THE CHAIR BY MESSAGE (security class); its ruling is
+      awaited.
   4. The Sharing fields into the copy: ruled (05:50 UTC, (c)), NOT BUILT.
   5. Not begun: E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -68,7 +73,7 @@ way, wait for the press.
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 14 of 14
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 19 of 19
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
@@ -85,7 +90,41 @@ hide (a hide is a save that changes what the link serves).
 | the chair's ruling of 05:53 (EDIT MODE 2, `0138212b`) | pressed with "No", stopped, set to "Yes", shared again either way: no secret is sent | red on `d29ed0af`'s guard (the Gallery way) | - |
 | the chair's word, 05:53: a share that begins, by the Gallery | "No" pressed, Stop sharing, the switch set to "Yes", shared again: no secret on the listed or the import read | red (the copy from before the stop) | the beginning clause taken out of the guard: red; sha256 equal after |
 | the chair's word, 05:53: a share that begins, by the private link | the same, shared again by the private link: what the row withholds at that share is not on the players' read | red | the same plant: red |
-| the chair's word, 05:50: the stamp (the check) | a hide that changes what the link serves from the copy, the row as stored withholding the thing, moves the stamp | a pin: it holds without a cure (the hide changes the row's own answer too) | - |
+| the chair's word, 05:50: the stamp (the check) | a hide that changes what the link serves from the copy, the row as stored withholding the thing, moves the stamp | a pin at first; red once the served key of a closed person left (EDIT MODE 4), cured: at a hide the copy laid over the row before and after is compared | the laid comparison at a hide taken out: red; sha256 equal after |
+| E1 card by card, the reads | each kind closed alone: its name alone, or nothing; on the listed, import and players' reads and the map's member; a person's minted id not sent | red on `6d5699d8a` | the cut's call out of `_shared_veil_now`: red; the map's cut out: red; a person's id kept: red; a person's key kept: red; sha256 equal after each |
+| E1 card by card, the frozen page | the same on the frozen page, pressed or not | red on `6d5699d8a` | a person's id kept: red; sha256 equal after |
+| a field taken back inside a closed card, the reads | not sent, in either order, pressed or not; the name is | red on `6d5699d8a` | the cut's call out of `_shared_veil_now`: red; sha256 equal after |
+| a field taken back inside a closed card, the frozen page | the same on the frozen page | red on `6d5699d8a` | (the frozen page's own cut, which the base lacks) |
+| a closed house of crime, a closed hidden house | nothing of either, name included, on the four roads, pressed or not; an open house served | red on `6d5699d8a` and on `91264af4` | the whole-house clause out: red; sha256 equal after |
+
+The two cases "however the hides were ordered" and "the frozen page", re-aimed to a field taken back in an OPEN card (the
+class its cover), hold by two defenses, the join of hides and the second cut by the copy's own hides: either taken out
+alone they stay green; both taken out, both red; sha256 equal after.
+
+## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
+
+| case | holds | red first on the base | plant |
+|---|---|---|---|
+| C1 | the figures follow the open powers only, as though the closed power were absent | red | the cure out of `printedFigures.js`: red; sha256 equal after |
+| C2 | a closed power prints by its name alone, on the page's own road | red | the same: red |
+| C3 | with nothing closed, every figure is as before; a row with no figure that is not a closed power keeps the family silent | a pin, green | - |
+
+The figures' guards by name stay green: `printedFiguresOnPlayersPage`, `playersRowsCarryOnlyPrintedShare`,
+`fractionalRosterPrints`.
+
+## E1's re-aims (ruled by the chair by message), by file and name, old beside new, in labels
+
+| file | case | old expectation | new expectation |
+|---|---|---|---|
+| editModeSharedCopy | however the hides were ordered, what the copy hid is not sent until the next press | a card hidden, its field taken back: served | ruled by the chair by message: a field taken back in an open card, its class the cover; every assertion kept |
+| editModeSharedCopy | a frozen page is cut by the copy's own hides as the record is | the same, on the frozen page | ruled by the chair by message: the same re-aim; every assertion kept |
+| servedVeilWhole | (c), (e): a Reveal DM share, and every share that reveals no person | (e) equal to the read as built | ruled by the chair by message: equal to the read as built less what a closed card no longer sends |
+| servedVeilWhole | a hide stored before on such a tie withholds more, never less (renamed: "...on any other tie a card hide wins over the opening inside it") | the other tie served, its tension withheld | ruled by the chair by message: the other tie not sent (a tie has no name) |
+| servedVeilWhole | F1, every kind: no road serves the hidden words | (unchanged) | ruled by the chair by message: green by the figures' cure, no assertion changed |
+| capturedHiddenPowerIds | every other served string is what the chain serves without the cure | (unchanged) | ruled by the chair by message (EDIT MODE 3, `91264af4`) |
+| servedVeilWhole | R1: no served key spells a hidden name; ... a key drawn under another takes it | each person drawn under a key not written carries its entry | by the chair's rule for re-aims (by message): less a closed person sent without its own id, whose entry is no longer sent |
+| servedVeilWhole | R1: the control: a town that hides no power serves its keys as the maker wrote them | the keys as written | by the same rule: as written, less the keys of the closed people no read holds (one without its own id, one covert), listed from the fixture's own data |
+| servedStaleAddresses | (r): ... the control keeps its keys | two keys | by the same rule: one key, the other's person sent without its own id |
 
 ## THE CHRONICLE (the chair's ruling (b) of 05:50 UTC), A GUARANTEE
 
@@ -121,11 +160,15 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## Open, named, not built
 
-- The shared campaign map's members are read from the live row, not the copy (the Realm map is tabled and closed).
+- The shared campaign map's members are read from the live row, not the copy (the Realm map is tabled and closed); E1's
+  cut reaches that read (the chair's ruling by message), nothing else of 225 does.
 - The Gallery's facet columns are written by the page at share time; E10 (only generated, visible facts) is not yet
   checked.
-- On the Gallery's page, a person whose eye is closed is not sent at all, name included (more than the veil withholds;
-  noted for E1 field by field).
+- On the Gallery's page, a person whose eye is closed is not drawn at all, name included: it keeps sending less (the cut
+  only takes away; ruled by the chair by message).
+- On a shared page and in "Preview as reader", a closed card is drawn by its name alone, with no empty box, no mark and no
+  word (Y-7 point 4; Y-6): the page's draw of a card sent by its name alone is NOT BUILT (U3); "Preview as reader" cuts the
+  maker's own record the same way: NOT BUILT (U3).
 - A hide made since the press and then taken back in a card whose own hide came after it in the copy can, at the joined
   hides alone, read as hidden where both the copy and today show it: the page then withholds a little more until the next
   press. Never less.
@@ -137,13 +180,19 @@ their red cases had stopped early at the base, so the base times were short. One
 - Y-2 condition (c) is not yet built for the Sharing fields (title, summary, description, picture): they are still read
   from the row, not the copy. RULED (05:50 UTC, (c)): move them into the copy; the list, the summaries read and the tiles
   read them from there; "Stop sharing" still acts at once. NOT BUILT.
-- E1 FIELD BY FIELD (Y-4 point 6): measured on every read path; RULED by message at 05:50 UTC, (a): under a closed eye
-  every server read sends a card's name and nothing else of it, for every kind; the floor stays for open cards; a case
-  for each read path, red first; "Preview as reader" follows the same rule. NOT BUILT. The ruling's two limits were given
-  by message only: a successor asks the chair for them.
-- A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1 (security class); E1 is not claimed whole until the chair rules.
+- E1 on the server and the players' figures: BUILT (above). A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1, and
+  one by EDIT MODE 4 (security class); E1 is not claimed whole until the chair rules on the last.
+- The second cut by the copy's own hides now has no case that reds it alone: under E1 a card's eye wins, and a field's cover
+  inside an open card is the same address, which the join of hides already holds. Kept as a second defense; told the chair.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- `docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`: `body()` takes the end of a function's text as an argument,
+  as 217's map read ends `end $$;`. Cause: the map's member read joins 225 (the chair's ruling by message).
+- `tests/security/editModeSharedCopy.pglite.test.js`: E1's cards gain a third person with a minted id, and the reads a fourth
+  and fifth road (the frozen page, the map's member). Cause: the chair's ruling by message.
+- `tests/security/galleryMapMemberCount.pglite.test.js`: two stubs, `_closed_cards` and `_closed_cards_cut`, as the file
+  stubs every helper the map's read calls, each pointing at its own test. Cause: 225's map read calls them.
 
 - `tests/security/capturedHiddenPowerIds.pglite.test.jsx`: its chain "without the cure" also neuters 225's
   `_closed_addresses_cut`. Cause: the chair's ruling of 08:29 UTC by message.
@@ -157,6 +206,13 @@ their red cases had stopped early at the base, so the base times were short. One
   servedStaleAddresses, servedVeilAddresses, capturedHiddenPowerIds, servedUnmarkedShare. Cause: Y-4 point 4.
 
 ## CHOICES MADE, FOR STRIKING
+
+- (EDIT MODE 4) A closed power is known on a players' page by its shape: a row with no figure that holds its name and own
+  id alone. Any other row with no figure keeps the whole family silent, as before.
+- (EDIT MODE 4) A person's id is kept off a closed person by kind, not by reading which words made it: every generated
+  person's id is either positional or minted from its house's name.
+- (EDIT MODE 4) A house the veil may hide whole is read from the record and the copy alike (the cut sees neither its tags
+  nor its facets, which its closed eye already took off), and by declared facets only, as the client reads them.
 
 - Edits are kept in their own column, not inside the saved record, so the server checks every write of them (EDIT MODE 1).
 - The press writes the copy; publishing and the private link do not. The page's Share press calls both (EDIT MODE 1).
@@ -193,36 +249,17 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 3 closes at its context line. Pushed tip: `6d5699d8a` (unit (3) built and accepted). Committed after it: the E1 cut
-(`60f79ada`) and STATE; whether they were pushed is in the last commit's message and in the chair's file.
+EDIT MODE 4 works on. The last pushed tip is named in the newest commit's message on the lane; read the lane by name.
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
-   than Y-13 naming EDIT MODE. The chair ruled E1's re-aims by message at 08:24 UTC: ask the chair for that ruling (its
-   nine points) and for E1's two limits; both are given by message only.
-2. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 15 cases; at `60f79ada` 13 pass, and the two
-   older cases "the order of hides" and "the frozen page" are red (step 4).
+   than Y-16 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them, and for its
+   ruling on EDIT MODE 4's finding (sent by message).
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 19 of 19, `tests/security/closedPowerFigures.test.js`
+   3 of 3; the whole-chain files as listed in the newest commit's message.
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook runs.
-4. E1, TO FINISH. THE RED CASES at `60f79ada`, each RULED BY THE CHAIR BY MESSAGE (ask the chair for the rulings):
-   - `tests/security/editModeSharedCopy.pglite.test.js`, "however the hides were ordered, what the copy hid is not sent
-     until the next press": ruled by the chair by message.
-   - the same file, "a frozen page is cut by the copy's own hides as the record is": ruled by the chair by message.
-   - `tests/security/servedVeilWhole.pglite.test.jsx`, "(c), (e): a Reveal DM share, and every share that reveals no
-     person, ...": ruled by the chair by message.
-   - the same file, "a hide stored before on such a tie withholds more, never less: ...": ruled by the chair by message.
-   - the same file, "F1, every kind: no road serves the hidden words, ...": ruled by the chair by message.
-   - `tests/security/capturedHiddenPowerIds.pglite.test.jsx`, "every other served string is what the chain serves
-     without the cure, ...": ruled by the chair by message; BUILT (its chain "without the cure" also stands without the
-     cut of closed cards' addresses; no assertion changed): 8 of 8.
-   IN ORDER: (i) the re-aims of 08:24 UTC: the order of hides, the frozen page, (c) and (e), the tie case; (ii) the chair's
-   ruling of 08:29 UTC, point 1 (the `capturedHiddenPowerIds` fixture): BUILT; (iii) the same ruling, point 2 (F1 and the page's
-   printed figures, with its cases red first); (iv) the plant: take out the cut's call in `_shared_veil_now`, E1's case
-   and every re-aimed case red, sha256 equal after; then the whole-chain files by name (servedVeilWhole,
-   servedVeilAddresses, servedStaleAddresses, servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds,
-   servedUnmarkedShare, ledgerLeakSql, partyLiveVersion, shareOneWay); push; send the chair the sha. Each re-aim is listed
-   in STATE by file and name, old beside new, in labels. NOT YET MEASURED: the shared campaign map's member read (the map
-   is tabled) is not cut.
+4. E1: built as ruled. Owed only what the chair rules on EDIT MODE 4's finding.
 5. THE SHARING FIELDS INTO THE COPY, by Y-7 point 6: `gallery_title`, `gallery_summary`, `gallery_description`,
    `gallery_image_url`, `gallery_image_alt`, `gallery_tags` taken into the copy at every copy's making (the guard's share
    that begins, the press, the backfill) and laid by `_shared_row`; the list, the summaries read (`get_gallery_summaries`)
@@ -231,8 +268,9 @@ EDIT MODE 3 closes at its context line. Pushed tip: `6d5699d8a` (unit (3) built 
 6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
    (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share
    calls the press, `update_shared_page`, after the share itself); U3 Edit mode on the dossier (Y-6: no eye and no quill
-   on a shared page or in "Preview as reader"; Y-9 the rewind, a case for its points 3 (b) to (e); Y-10 leads fixed,
-   cases for its point 3 (d) and (e), red first; Y-11 the foundations not editable, no quill and no rewind on them, the
-   server refusing such an edit on every write, a case each, red first; read Y-9 to Y-11 whole first); U4 the switch in
-   step with the eyes; U5 Import hidden on a Gallery settlement's page, and the ruled words; U6 pictures. Send the chair
-   each security unit's sha the moment it is pushed.
+   on a shared page or in "Preview as reader"; a closed card drawn by its name alone, no empty box, on a shared page and
+   in "Preview as reader", which cuts the maker's own record as the reads do; Y-9 the rewind, a case for its points 3 (b)
+   to (e); Y-10 leads fixed, cases for its point 3 (d) and (e), red first; Y-11 the foundations not editable, no quill and
+   no rewind on them, the server refusing such an edit on every write, a case each, red first; read Y-9 to Y-11 whole
+   first); U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the ruled words; U6
+   pictures. Send the chair each security unit's sha the moment it is pushed.

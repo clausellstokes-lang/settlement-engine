@@ -2,12 +2,12 @@
 import re, sys
 M = 'supabase/migrations/'
 
-def body(fname, head):
+def body(fname, head, end='\n$$;'):
     txt = open(M + fname).read()
     starts = [m.start() for m in re.finditer(re.escape(head), txt)]
     assert starts, (fname, head)
     s = starts[-1]
-    e = txt.index('\n$$;', s) + len('\n$$;')
+    e = txt.index(end, s) + len(end)
     return txt[s:e]
 
 def swap(text, old, new, n=1):
@@ -61,10 +61,11 @@ st = swap(st, """    end if;
   end if;
   if v_move then""", """    end if;
   end if;
-  -- 225: what the link serves is the copy, which a press writes; a hide made since acts at once, which the comparison
-  -- above already sees. Outside the bounds, on what the link serves from OLD or NEW, nothing is compared.
+  -- 225: what the link serves is the copy, which a press writes, cut by the hides as they stand, which act at once: at a
+  -- press or a hide, the copy laid over OLD and over NEW is compared. Outside the bounds, on what the link serves from OLD
+  -- or NEW, nothing is compared.
   if not v_move and tg_op = 'UPDATE' and old.party_live and old.unlisted_slug is not distinct from new.unlisted_slug
-     and old.shared_copy is distinct from new.shared_copy
+     and (old.shared_copy is distinct from new.shared_copy or old.gallery_member_overrides is distinct from new.gallery_member_overrides)
      and public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
      and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
     begin
@@ -87,6 +88,13 @@ tr = body('217_hidden_power_any_case.sql', 'create or replace function public._g
 tr = swap(tr, "  from public.settlements s\n  -- the columns cut", "  " + SHARED.replace("_shared_row(s0)", "_shared_row(s0, false)") + " -- the tiles read no hide\n  -- the columns cut")
 tr = swap(tr, "  where s.is_public = true;", "  where s.is_public = true\n    and s0.shared_copy is not null; -- 225: nothing is listed before the first press")
 
+# the shared campaign map's member read (217): E1 card by card reaches it, though the map's own work is tabled (the chair's
+# ruling by message, D.4): a closed card of a member is sent as on every other read
+mp = body('217_hidden_power_any_case.sql', 'create or replace function public.get_gallery_map(p_slug text)', end='\nend $$;')
+mp = swap(mp, "      'settlement',  (select public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false)\n",
+          "      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read\n"
+          "      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false), public._closed_cards(s))\n")
+
 head = open('docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql').read()
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
@@ -102,6 +110,8 @@ out += "\n-- ── 8. the import read: 217's body, through the copy ───�
 out += im + "\n"
 out += "\n-- ── 9. the tiles: 217's body, through the copy ────────────────────────────────────────────────────────────────\n"
 out += tr + "\nrevoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;\n"
+out += "\n-- ── 9b. the shared campaign map's member read: 217's body, its closed cards cut ────────────────────────────────\n"
+out += mp + "\n"
 out += tail
 out = out.replace(' \u2014 ', ': ')  # the copied comments' long dashes, as the record's rule asks
 assert '\u2014' not in out

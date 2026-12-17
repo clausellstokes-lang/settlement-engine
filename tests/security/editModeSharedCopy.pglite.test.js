@@ -240,16 +240,18 @@ describe('Y-4 point 2 and Y-5: a closed eye acts at once; an opening and the swi
     await press();
   });
 
+  // RE-AIMED by the chair's ruling by message (E1 card by card): a field taken back in an OPEN card, the class its cover
   it('however the hides were ordered, what the copy hid is not sent until the next press', async () => {
-    const card = { address: `card:faction:${GUILD}`, hidden: true };
+    const cover = { address: 'class:faction:description', hidden: true };
     const field = { address: `field:faction:${GUILD}:description`, hidden: false };
-    await veil([card, field]);
+    const hid = { ...field, hidden: true };
+    await veil([cover, field]);
     await press();
-    expect(said(await w.gallery(pub), [DESC]), 'positive control: the card hidden, its description taken back').toEqual([DESC]);
-    await veil([field, card]);
+    expect(said(await w.gallery(pub), [DESC]), 'positive control: the card open, its description taken back').toEqual([DESC]);
+    await veil([cover, hid]);
     expect(said(await w.gallery(pub), [DESC]), 'the description hidden again acts at once').toEqual([]);
     await press();
-    await veil([card, field]);
+    await veil([cover, field]);
     const now = await roads();
     for (const [road, v] of Object.entries(now)) expect(said(v, [DESC]), `${road}: the description taken back waits for the press`).toEqual([]);
     await press();
@@ -296,16 +298,18 @@ describe("the chair's word of 05:50 UTC: an eye reopened before the press; the f
     await press();
   });
 
+  // RE-AIMED by the chair's ruling by message (E1 card by card): a field taken back in an OPEN card, the class its cover
   it('a frozen page is cut by the copy\'s own hides as the record is: what the press hid stays off it until the next press', async () => {
-    const card = { address: `card:faction:${GUILD}`, hidden: true };
+    const cover = { address: 'class:faction:description', hidden: true };
     const field = { address: `field:faction:${GUILD}:description`, hidden: false };
+    const hid = { ...field, hidden: true };
     const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN3)) };
-    await veil([card, field], frozen);
+    await veil([cover, field], frozen);
     await press();
     expect(said((await w.gallery(pub))?.gallery_member_overrides, [DESC]), 'positive control: the frozen page serves the description').toEqual([DESC]);
-    await veil([field, card], frozen);
+    await veil([cover, hid], frozen);
     await press();
-    await veil([card, field], frozen);
+    await veil([cover, field], frozen);
     const g = await w.gallery(pub);
     expect(said(g?.data, [DESC]), 'the record').toEqual([]);
     expect(said(g?.gallery_member_overrides, [DESC]), 'the frozen page').toEqual([]);
@@ -421,6 +425,8 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
   const CARDS = {
     npc: { id: 'e1p1', name: 'Ada Vell', role: 'MKNPCROLE', title: 'MKNPCTITLE', category: 'MKNPCCAT', presentation: 'MKNPCPRES', influence: 'MKNPCINFL', personality: 'MKNPCPERS', physical: 'MKNPCPHYS' },
     npc2: { name: 'Bo Nidless', role: 'MKNPCBROLE', personality: 'MKNPCBPERS' },
+    // the chair's ruling by message (D.3): a person's id as the generator mints it, from the house the person fronts
+    npc3: { id: 'npc_mkhouse', name: 'Cy Holt', role: 'MKNPCCROLE', institution: { kind: 'house', key: 'MKHOUSE', veiled: false } },
     institution: { name: 'Vell Mill', category: 'MKINSTCAT', priorityCategory: 'MKINSTPRIO', tier: 'MKINSTTIER', desc: 'MKINSTDESC' },
     faction: { name: 'Vell Guild', category: 'MKFACCAT', power: 3, powerLabel: 'MKFACPL', description: 'MKFACDESC', goals: ['MKFACGOAL'] },
     event: { name: 'Vell Flood', type: 'MKEVTYPE', era: 'MKEVERA', severity: 'MKEVSEV', description: 'MKEVDESC' },
@@ -429,30 +435,32 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
     conflict: { parties: ['MKCONPARTYA', 'MKCONPARTYB'], issue: 'MKCONISSUE', intensity: 'MKCONINT', stakes: 'MKCONSTAKES' },
     relationship: { from: 'Ada Vell', to: 'Bo Nidless', type: 'mkreltype', typeName: 'MKRELTYPENAME', strength: 'MKRELSTR', description: 'MKRELDESC' },
   };
-  const NAMED = { npc: 'Ada Vell', npc2: 'Bo Nidless', institution: 'Vell Mill', faction: 'Vell Guild', event: 'Vell Flood', tension: 'Vell Feud' };
+  const NAMED = { npc: 'Ada Vell', npc2: 'Bo Nidless', npc3: 'Cy Holt', institution: 'Vell Mill', faction: 'Vell Guild', event: 'Vell Flood', tension: 'Vell Feud' };
   const TOWN5 = {
     name: 'Card Ford', tier: 'town',
-    npcs: [CARDS.npc, CARDS.npc2],
+    npcs: [CARDS.npc, CARDS.npc2, CARDS.npc3],
     institutions: [CARDS.institution],
     powerStructure: { factions: [CARDS.faction] },
     history: { historicalEvents: [CARDS.event], currentTensions: [CARDS.tension, CARDS.tension2] },
     conflicts: [CARDS.conflict],
     relationships: [CARDS.relationship],
   };
-  const kindOf = (k) => k.replace(/2$/, '');
+  const kindOf = (k) => k.replace(/\d$/, '');
   const address = (k) => `card:${kindOf(k)}:${kindOf(k) === 'npc' ? galleryMemberKey(CARDS[k]) : CARD_KINDS[kindOf(k)].idOf(CARDS[k])}`;
   /** Every word of the card but its name, as it stands and as any id or address would spell it. */
   const wordsOf = (k) => JSON.stringify(CARDS[k]).match(/MK[A-Z]+|mkreltype/g);
   const seen = (v, words) => { const s = JSON.stringify(v ?? null).toLowerCase(); return words.filter((x) => s.includes(x.toLowerCase())); };
   let pub;
-  /** The three reads: the listed read, the import read, the players' read (the row shared throughout). */
+  /** The reads: the listed read, the import read, the players' read (the row shared throughout), and the shared campaign
+   * map's member (the chair's ruling by message, D.4: E1 reaches it, though the map's own work is tabled). */
   const reads = async () => {
     const g = await w.gallery(pub);
     const i = await w.imported(pub);
     await w.owner('select public.share_settlement_unlisted($1)', [T]);
     const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
     await w.owner('select public.publish_settlement($1)', [T]);
-    return { listed: g, import: i, players: p };
+    const m = (await w.anon("select public.get_gallery_map('e1-realm') as out"))[0].out;
+    return { listed: g, import: i, players: p, "the map's member": (m?.members || [])[0]?.settlement };
   };
   beforeAll(async () => {
     w = await boot();
@@ -460,6 +468,8 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
       [T, OWNER, JSON.stringify(TOWN5)]);
     await w.owner('select public.publish_settlement($1)', [T]);
     pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    await w.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+      values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'e1-realm')`, [OWNER, JSON.stringify({ campaign: { settlementIds: [T] } })]);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   it('each kind, its eye closed alone, on every read: its name alone, or nothing where it has no name', async () => {
@@ -476,6 +486,162 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
       }
       await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [T]);
       await w.owner('select public.update_shared_page($1)', [T]);
+    }
+  });
+
+  // the chair's ruling by message (E1 card by card, D.1): the frozen page is a fourth road
+  it('each kind, its eye closed alone, on the frozen page: its name alone, or nothing where it has no name', async () => {
+    const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN5)) };
+    const veil = (deltas) => w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+      [T, JSON.stringify(writeShareVeil({}, deltas, frozen))]);
+    const page = async () => (await w.gallery(pub))?.gallery_member_overrides?.$veil?.snapshot;
+    await veil([]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+    const open = await page();
+    for (const k of Object.keys(CARDS)) expect(seen(open, wordsOf(k)), `positive control: the frozen page, ${k} open`).toEqual(wordsOf(k));
+    for (const k of Object.keys(CARDS)) {
+      for (const pressed of [false, true]) {
+        await veil([{ address: address(k), hidden: true }]);
+        if (pressed) await w.owner('select public.update_shared_page($1)', [T]);
+        const v = await page();
+        expect(v, `the frozen page is served: ${k}`).toBeTruthy();
+        expect(seen(v, wordsOf(k)), `the frozen page: ${k} closed, ${pressed ? 'pressed' : 'not pressed'}`).toEqual([]);
+        if (NAMED[k]) expect(seen(v, [NAMED[k]]), `the frozen page: ${k} closed keeps its name`).toEqual([NAMED[k]]);
+      }
+      await veil([]);
+      await w.owner('select public.update_shared_page($1)', [T]);
+    }
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  });
+});
+
+describe("the chair's ruling by message (E1 card by card): a field taken back inside a CLOSED card is not sent; the card's eye wins", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002260';
+  const DESC = 'FACTION DESC SIERRA';
+  const TOWN6 = {
+    name: 'Wins Ford', tier: 'town',
+    npcs: [{ id: 'r1', name: 'Jo', role: 'Reeve' }],
+    powerStructure: { factions: [{ name: 'Wins Guild', category: 'trade', power: 2, description: DESC }] },
+  };
+  const GUILD = CARD_KINDS.faction.idOf(TOWN6.powerStructure.factions[0]);
+  const card = { address: `card:faction:${GUILD}`, hidden: true };
+  const field = { address: `field:faction:${GUILD}:description`, hidden: false };
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
+  const veil = (deltas, mode = {}) => set('gallery_member_overrides = $2::jsonb', [JSON.stringify(writeShareVeil({}, deltas, mode))]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  let pub;
+  const reads = async () => {
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return { listed: g, import: i, players: p };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Wins Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN6)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('on every read, in either order, pressed or not: the description is not sent, the card\'s name is', async () => {
+    await veil([]);
+    await press();
+    for (const [road, v] of Object.entries(await reads())) expect(said(v, [DESC]), `positive control: ${road}, the card open`).toEqual([DESC]);
+    for (const order of [[card, field], [field, card]]) {
+      await veil(order);
+      for (const pressed of [false, true]) {
+        if (pressed) await press();
+        for (const [road, v] of Object.entries(await reads())) {
+          const at = `${road}, ${order[0] === card ? 'card then field' : 'field then card'}, ${pressed ? 'pressed' : 'not pressed'}`;
+          expect(said(v, [DESC]), at).toEqual([]);
+          expect(said(v, ['Wins Guild']), `${at}: the name`).toEqual(['Wins Guild']);
+        }
+      }
+    }
+    await veil([]);
+    await press();
+  });
+
+  it('on the frozen page, in either order: the description is not sent, the card\'s name is', async () => {
+    const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN6)) };
+    await veil([], frozen);
+    await press();
+    expect(said((await w.gallery(pub))?.gallery_member_overrides, [DESC]), 'positive control: the frozen page, the card open').toEqual([DESC]);
+    for (const order of [[card, field], [field, card]]) {
+      await veil(order, frozen);
+      for (const pressed of [false, true]) {
+        if (pressed) await press();
+        const page = (await w.gallery(pub))?.gallery_member_overrides;
+        expect(said(page, [DESC]), `the frozen page, ${pressed ? 'pressed' : 'not pressed'}`).toEqual([]);
+        expect(said(page, ['Wins Guild']), 'the frozen page keeps the name').toEqual(['Wins Guild']);
+      }
+    }
+    await veil([]);
+    await press();
+  });
+});
+
+describe("the chair's ruling by message (E1 card by card, D.2): a closed house of crime and a closed hidden house send nothing, name included", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002261';
+  const HOUSES = {
+    crime: { name: 'Nightjar Market', category: 'criminal', description: 'MKCRIMEDESC' },
+    hidden: { name: 'Underreed Vault', category: 'economic', facets: { institutionFunction: 'clandestine' }, description: 'MKHIDDENDESC' },
+  };
+  const TOWN7 = {
+    name: 'House Ford', tier: 'town',
+    npcs: [{ id: 's1', name: 'Kit', role: 'Reeve' }],
+    institutions: [{ name: 'Reed Mill', category: 'economic', description: 'MKOPENMILL' }, HOUSES.crime, HOUSES.hidden],
+  };
+  const address = (k) => `card:institution:${CARD_KINDS.institution.idOf(HOUSES[k])}`;
+  const words = (k) => [HOUSES[k].name, HOUSES[k].description];
+  const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN7)) };
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
+  const veil = (deltas, mode = {}) => set('gallery_member_overrides = $2::jsonb', [JSON.stringify(writeShareVeil({}, deltas, mode))]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  let pub;
+  /** The four roads: the listed read, the import read, the players' read, the frozen page. */
+  const roads = async (deltas) => {
+    await veil(deltas, frozen);
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return { listed: g?.data, import: i, players: p, 'the frozen page': g?.gallery_member_overrides?.$veil?.snapshot };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'House Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN7)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each house, its eye opened then closed, on every road: nothing of it, name included; the open house is served', async () => {
+    const opened = Object.keys(HOUSES).map((k) => ({ address: address(k), hidden: false }));
+    await veil(opened, frozen);
+    await press();
+    for (const [road, v] of Object.entries(await roads(opened))) {
+      for (const k of Object.keys(HOUSES)) expect(said(v, words(k)), `positive control: ${road}, the ${k} house opened`).toEqual(words(k));
+    }
+    for (const k of Object.keys(HOUSES)) {
+      const closed = opened.map((d) => (d.address === address(k) ? { ...d, hidden: true } : d));
+      for (const pressed of [false, true]) {
+        if (pressed) { await veil(closed, frozen); await press(); }
+        for (const [road, v] of Object.entries(await roads(closed))) {
+          expect(v, `${road} is served`).toBeTruthy();
+          expect(said(v, words(k)), `${road}: the ${k} house closed, ${pressed ? 'pressed' : 'not pressed'}`).toEqual([]);
+          expect(said(v, ['MKOPENMILL']), `${road}: the open house`).toEqual(['MKOPENMILL']);
+        }
+      }
+      await veil(opened, frozen);
+      await press();
     }
   });
 });
