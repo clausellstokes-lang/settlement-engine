@@ -24,7 +24,8 @@ A successor on another account starts here alone.
 5. Job (B): THE LIST is gathered (L1 to L43); the design, unit and browser suites are measured on the base (below);
    cures (1), (2), (3) pushed (push 2); L12 and L27 (push 3); Y-8 point 7 both parts (push 4). CURES AFTER 2, push 7:
    L1, L2, L5 closed by measure; L4 cured; L6 named FOR THE OWNER'S SIGNING (to the chair by message, never
-   re-recorded); L8 re-aimed as the chair ruled. NEXT: L14 onward in the list's order (the items between are settled: see THE LIST'S
+   re-recorded); L8 re-aimed as the chair ruled. Push 8: L14 (12 re-aimed; 2 fixtures to the owner). NEXT: L16 onward
+   (L15 is `tests/security`, not this seat's) in the list's order (the items between are settled: see THE LIST'S
    STATUS), then the reds of the three tables not
    on the list, by name: each re-run by name first (the unit run had single files beside it, so a timed case may be
    load), then cured where its cause lies or named. A base worktree of the lane's tip, outside the repository, with
@@ -41,7 +42,8 @@ A successor on another account starts here alone.
 | 4 | `304b344f0` | the chair's Y-8 point 7, both parts |
 | 5 | `d680b70544f7` | STATE: the pop-up case's plant and three cold runs of the security file |
 | 6 | `91aa8a2a5509` | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
-| 7 | (this commit) | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
+| 7 | `da9c52415f97` | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
+| 8 | (this commit) | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -248,6 +250,8 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L4 | `e2e/library-folder-head.spec.js` (5: all) | (a) the spec took the fold's parent for the head; since LIBRARY SHEET 1's row (L9) the fold stands in a span of its own, so every case threw ("reading 'firstChild'"); (b) then, measured: at 360 px the head stood on THREE lines: the actions (257 px) and the fold (71 px) with their gap outran the 320 px row, and the fold fell to a third line | (a) the anchor re-aimed: the head is the nearest div above the fold (`closest('div')`), every assertion kept; (b) THE PRODUCT MENDED, `CampaignFolder.jsx`: on a phone the actions take `order: 1`, so the fold keeps the first line's right end after the count and the actions stand alone on the second, as the spec's own pin reads (desktop unchanged: the prop is undefined there). Red first: after (a) the two 360 cases red ("the head's lines", received 3), the rest green. Chromium: 5 of 5. PLANT: the `order` taken out reds both 360 cases (received 3); restored, sha256 equal (`5c16a1e6f1243571`). The unit files naming the folder 13 of 13 (348); the two security files naming it: one red, `playerFilesAtRest` (f), red alike on a clean worktree of the tip (L15), not touched. Pictures: `pictures/library-folder-head-{360,390}-{before,after}.png` | push 7 |
 | L8 | `tests/copy/wordsBuildC.pins.test.js` RULED-4 DS4 (1) | STRICT K 1 built the line as ruled (row 25 of the strict K table); the pin's present-check read the older line | THE CHAIR'S RULING FOR CURES AFTER 2: the present-check reads "Kept as written and shown in the chronicle; they change nothing in play."; the absent-check unchanged; no word on the page changed. 240 of 240 | push 7 |
 
+| L14 | `tests/components/createFirstScreen.guards.test.jsx` (14 red of 28; 12 on X-10's count) | four accepted changes the file never followed: (a) the strict pass's unit A, row 33 (`371316b30`): the old component's button reads "Forge your own <name>", the file still pressed "Visit <name>" (8 cases); (b) CURES LOOK 3 unit (27), look and words, accepted for the ninth merge: a visitor's title is the one gold button ("Forge a settlement"), the station and "Forge a town" left, the note's "Sign in" a link (the visitor's census, its boxes walk and its gold action: 3 cases); (c) the owner's word of 2026-12-14 (T-30 point 3 (a)): a made settlement stands on the dossier's wash, so the table lists `settlement` (1 case); (d) the two stored fixtures of the old component's markup (2 cases) | RE-AIMED, each to its ruling, every other assertion kept: (a) the mount's verb "Forge your own"; (b) the visitor's census reads "Forge a settlement", "Sign in", the three "Open <name>"; the boxes walk and the gold action read the visitor's forge by who forges ("Forge a town" for a member, unchanged); (c) `pages.settlement` equals the dossier's row `{ wash: 'dossier', width: 'dossier' }` where it read "not listed". (d) NOT RE-RECORDED: FOR THE OWNER'S SIGNING. 26 of 28 | push 8 |
+
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
 `confirm-email`. After: 113 / 113 px and 135 / 135 px; at 1280 px unchanged (168 / 168, 190 / 190) in both. A dev
@@ -293,6 +297,12 @@ server centres them on the base too (its style order differs), so no browser cas
   win 16 px, a word is not the look's to change, and the spec's own pin names the first line as mark, name, count and
   fold. At 390 the fold moves from the second line's right end to the first's (pictured).
 
+- (L14) The visitor's boxes walk and gold action read the forge's word by who forges, not two cases written apart:
+  the cheaper form, every assertion kept for both.
+
+OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 still say `settlement` "keeps today's
+ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - `src/components/HowToUse.jsx` `GUIDE_CONTROLS`: rows 'Open Tonight' and 'Session mode' removed, old: both mapped to
@@ -302,6 +312,9 @@ server centres them on the base too (its style order differs), so no browser cas
 - `tests/copy/wordsBuildC.pins.test.js` DS4: old present-check "shown in the chronicle, does not change the
   mechanics)"; new "Kept as written and shown in the chronicle; they change nothing in play."; cause: a sentence the
   chair ruled (L8).
+- `tests/components/createFirstScreen.guards.test.jsx`: the old component's verb "Visit" to "Forge your own" (row 33);
+  the visitor's census, boxes walk and gold action to unit (27)'s ruled screen; `pages.settlement` "not listed" to the
+  dossier's row (T-30 point 3 (a)). Cause: rulings accepted before the twelfth merge (L14).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -312,3 +325,12 @@ server centres them on the base too (its style order differs), so no browser cas
   px, other needed words at 12 px), accepted and merged. The test holds it: A2a and A2b. Picture, old beside new:
   `pictures/editor-halo-sheet-trigger-old-new.png`. The owner signs a fifth move of the two sheets' captures (these two
   sizes alone) or strikes it.
+- L14 (d), `tests/components/__fixtures__/foundingWorlds.idle.html` and `foundingWorlds.refused.html`, held by
+  `tests/components/createFirstScreen.guards.test.jsx` "the old component's markup (the landing's commons fallback)
+  does not move" (idle; with a refusal raised): NOT RE-RECORDED. Measured, every difference is an accepted change: the
+  intro line "Fork one of these curated settlements into your own draft, all deterministic from their seed." gone (struck
+  by the owner); the words' floor (10 to 12 px, 11 to 14 px; cures look 1 unit (12)); the three buttons as gold ink
+  blots with square corners (the buttons' lane and LOOK SITE 1); "Visit <name>" to "Forge your own <name>" (row 33);
+  Mossgate's teaser "harbour" to "harbor" (twice); in the refused form, "Sign in (free) to reach" to "Sign in with a
+  free account to reach". Picture, old above new: `pictures/founding-worlds-idle-old-new.png`. The owner signs the two
+  fixtures taken again from today's render, or strikes it.
