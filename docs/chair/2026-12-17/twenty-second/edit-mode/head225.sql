@@ -26,7 +26,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public._served_edits, public._closed_addresses_cut, public._closed_cards_cut, public._closed_cards, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -256,6 +256,161 @@ as $$
 $$;
 revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
 
+-- E1 CARD BY CARD (Y-7 point 4): the cards whose eye is closed, now or at the last press, as 'kind:id'. A card's eye is a
+-- card address whose last writing hides it, or a person's entry that reveals nothing.
+create or replace function public._closed_cards(s public.settlements)
+returns text[]
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(distinct c.x), '{}'::text[]) from (
+    select substr(l.a, 6) as x
+      from unnest(array[s.gallery_member_overrides, s.shared_copy -> 'gallery_member_overrides']) as o(v)
+     cross join lateral (
+       select distinct on (x.d ->> 'address') x.d ->> 'address' as a, (x.d -> 'hidden') = 'true'::jsonb as h
+         from jsonb_array_elements(case when jsonb_typeof(o.v #> '{$veil,deltas}') = 'array' then o.v #> '{$veil,deltas}' else '[]'::jsonb end)
+              with ordinality as x(d, n)
+        where jsonb_typeof(x.d) = 'object' and jsonb_typeof(x.d -> 'address') = 'string' and jsonb_typeof(x.d -> 'hidden') = 'boolean'
+        order by x.d ->> 'address', x.n desc) as l
+     where l.h and l.a ~ '^card:(npc|institution|faction|event|tension|conflict|relationship):.'
+    union all
+    select 'npc:' || e.key
+      from unnest(array[s.gallery_member_overrides, s.shared_copy -> 'gallery_member_overrides']) as o(v)
+     cross join lateral jsonb_each(case when jsonb_typeof(o.v) = 'object' then o.v else '{}'::jsonb end) as e
+     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as c;
+$$;
+revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
+
+-- A served record with every closed card cut to its name, in every home of its kind: the card's own id is kept, and
+-- nothing else of it. A card with no name is not sent at all.
+create or replace function public._closed_cards_cut(served jsonb, closed text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := served;
+  kind text;
+  p text[];
+  lst jsonb;
+  c jsonb;
+  keep jsonb;
+  names text[];
+  k text;
+  i integer;
+begin
+  if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
+    return served;
+  end if;
+  for kind, p in
+    select h.kind, h.path from (
+      select 1 as o, 0 as o2, 'npc' as kind, array['npcs'] as path
+      union all select 2, f.ord::integer, 'npc', array['powerStructure', 'factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 3, f.ord::integer, 'npc', array['factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 4, 0, 'institution', array['institutions']
+      union all select 5, 0, 'institution', array['defenseProfile', 'institutions', b.key]
+        from jsonb_object_keys(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object' then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b(key)
+      union all select 6, 0, 'faction', array['powerStructure', 'factions']
+      union all select 7, 0, 'faction', array['factions']
+      union all select 8, 0, 'event', array['history', 'historicalEvents']
+      union all select 9, 0, 'event', array['history', 'eventsTimeline']
+      union all select 10, 0, 'tension', array['history', 'currentTensions']
+      union all select 11, 0, 'conflict', array['conflicts']
+      union all select 12, 0, 'conflict', array['powerStructure', 'conflicts']
+      union all select 13, 0, 'relationship', array['relationships']) as h
+     order by h.o, h.o2
+  loop
+    lst := out #> p;
+    continue when jsonb_typeof(lst) is distinct from 'array';
+    keep := '[]'::jsonb;
+    for i in 0 .. jsonb_array_length(lst) - 1 loop
+      c := lst -> i;
+      if jsonb_typeof(c) = 'object' and (kind || ':' || coalesce(public._gallery_veil_card_id(kind, c), '')) = any(closed) then
+        names := case kind when 'npc' then array['name'] when 'institution' then array['name', 'label']
+                           when 'faction' then array['faction', 'name'] when 'event' then array['name', 'title', 'label']
+                           when 'tension' then array['name'] else array[]::text[] end;
+        -- the card's name: the first of its kind's name keys it holds (a power keeps both of its two)
+        names := array(select n.k from unnest(names) with ordinality as n(k, o)
+                        where jsonb_typeof(c -> n.k) = 'string' and btrim(c ->> n.k) <> ''
+                          and (kind = 'faction' or n.o = (select min(m.o) from unnest(names) with ordinality as m(k, o)
+                                                            where jsonb_typeof(c -> m.k) = 'string' and btrim(c ->> m.k) <> '')));
+        continue when cardinality(names) = 0;
+        c := (select jsonb_object_agg(e.key, e.value) from jsonb_each(c) as e
+               where e.key = any(names) or (e.key = 'id' and jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') <> ''));
+      end if;
+      keep := keep || jsonb_build_array(c);
+    end loop;
+    out := jsonb_set(out, p, keep);
+  end loop;
+  return out;
+end;
+$$;
+revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
+
+-- The served list of hides, with every address that names a closed card the served record does not hold taken out:
+-- no address that reaches readers names a card that is not sent.
+create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  held text[] := '{}';
+  kind text;
+  p text[];
+  lst jsonb;
+  i integer;
+begin
+  if cardinality(closed) = 0 or jsonb_typeof(ov) is distinct from 'object' or jsonb_typeof(ov #> '{$veil,deltas}') is distinct from 'array' then
+    return ov;
+  end if;
+  for kind, p in
+    select h.kind, h.path from (
+      select 'npc' as kind, array['npcs'] as path
+      union all select 'npc', array['powerStructure', 'factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 'npc', array['factions', (f.ord - 1)::text, 'members']
+        from jsonb_array_elements(case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) with ordinality as f(v, ord)
+      union all select 'institution', array['institutions']
+      union all select 'institution', array['defenseProfile', 'institutions', b.key]
+        from jsonb_object_keys(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object' then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b(key)
+      union all select 'faction', array['powerStructure', 'factions']
+      union all select 'faction', array['factions']
+      union all select 'event', array['history', 'historicalEvents']
+      union all select 'event', array['history', 'eventsTimeline']
+      union all select 'tension', array['history', 'currentTensions']
+      union all select 'conflict', array['conflicts']
+      union all select 'conflict', array['powerStructure', 'conflicts']
+      union all select 'relationship', array['relationships']) as h
+  loop
+    lst := served #> p;
+    continue when jsonb_typeof(lst) is distinct from 'array';
+    for i in 0 .. jsonb_array_length(lst) - 1 loop
+      continue when jsonb_typeof(lst -> i) is distinct from 'object';
+      held := held || (kind || ':' || coalesce(public._gallery_veil_card_id(kind, lst -> i), ''));
+    end loop;
+  end loop;
+  return jsonb_set(ov, '{$veil,deltas}', (
+    select coalesce(jsonb_agg(d.v order by d.n), '[]'::jsonb)
+      from jsonb_array_elements(ov #> '{$veil,deltas}') with ordinality as d(v, n)
+     cross join lateral (
+       select split_part(d.v ->> 'address', ':', 2) as kind,
+              case when (d.v ->> 'address') like 'card:%'
+                   then substr(d.v ->> 'address', char_length('card:' || split_part(d.v ->> 'address', ':', 2) || ':') + 1)
+                   when (d.v ->> 'address') like 'field:%'
+                   then regexp_replace(substr(d.v ->> 'address', char_length('field:' || split_part(d.v ->> 'address', ':', 2) || ':') + 1), ':[^:]*$', '')
+              end as id) as a
+     where not (jsonb_typeof(d.v) = 'object' and jsonb_typeof(d.v -> 'address') = 'string' and a.id is not null
+                and (a.kind || ':' || a.id) = any(closed) and not (a.kind || ':' || a.id) = any(held))));
+end;
+$$;
+revoke all on function public._closed_addresses_cut(jsonb, text[], jsonb) from public, anon, authenticated;
+
 -- The served record of a laid row, cut once more by the copy's own hides, read at the addresses the page draws: what the
 -- press hid is not sent, whatever the joined hides above resolve to (they hold every hide made since, now's after the
 -- copy's). `record` is the record the hides are read against (null under the switch's "No", as the reads pass it).
@@ -277,11 +432,11 @@ begin
      or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
                                                             then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
                      where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
-    return out;
+    return public._closed_cards_cut(out, public._closed_cards(s));
   end if;
   out := public._gallery_veil_fields(out, stored,
            public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, out, null), false);
-  return out;
+  return public._closed_cards_cut(out, public._closed_cards(s));
 end;
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
@@ -302,10 +457,11 @@ begin
      or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
                                                             then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
                      where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
-    return frozen;
+    return public._closed_cards_cut(frozen, public._closed_cards(s));
   end if;
-  return public._gallery_veil_fields(frozen, null,
-           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, served, frozen), true);
+  return public._closed_cards_cut(public._gallery_veil_fields(frozen, null,
+           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, served, frozen), true),
+           public._closed_cards(s));
 end;
 $$;
 revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;

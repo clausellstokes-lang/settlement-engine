@@ -32,6 +32,10 @@ gd = swap(gd, "then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_f
           "then jsonb_set(srv.ov, '{$veil,snapshot}', public._shared_veil_frozen(\n"
           "                       public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true),\n"
           "                       case when s.gallery_share_dm then null else base.j end, srv.data, s)) -- 225: the copy's own hides once more")
+gd = swap(gd, "    public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),\n",
+          "    -- 225 (E1 card by card): no address that reaches readers names a closed card that is not sent\n"
+          "    public._closed_addresses_cut(public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),\n"
+          "      public._closed_cards(s), fin.data),\n")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
           "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
@@ -42,6 +46,10 @@ pls = swap(pls, "    'dossier', fin.j\n  )", "    'dossier', fin.j,\n    -- 225:
 pls = swap(pls, "  cross join lateral (select public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j\n",
            "  -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
            "  cross join lateral (select public._shared_veil_now(public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false), base.j, base.j, s) as j\n")
+pls = swap(pls, "    'gallery_member_overrides', public._gallery_unseen_veil_addresses(\n      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, fin.j),\n",
+           "    -- 225 (E1 card by card): no address that reaches readers names a closed card that is not sent\n"
+           "    'gallery_member_overrides', public._closed_addresses_cut(public._gallery_unseen_veil_addresses(\n"
+           "      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, fin.j), public._closed_cards(s), fin.j),\n")
 gu = body('215_party_link_live_stamp.sql', 'create or replace function public.get_unlisted_dossier(p_slug text)')
 gu = swap(gu, "  ) || public._party_link_served(s)\n  from public.settlements s\n",
           "  ) || public._party_link_served(s)\n  " + SHARED + "\n")

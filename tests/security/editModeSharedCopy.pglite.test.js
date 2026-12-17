@@ -414,3 +414,68 @@ describe("the chair's word of 05:53 UTC: a share that begins is a press, on ever
     await set(`data = data #- '{npcs,1,covert}'`);
   });
 });
+
+describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every read sends its name and nothing else of it', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000225f';
+  const CARDS = {
+    npc: { id: 'e1p1', name: 'Ada Vell', role: 'MKNPCROLE', title: 'MKNPCTITLE', category: 'MKNPCCAT', presentation: 'MKNPCPRES', influence: 'MKNPCINFL', personality: 'MKNPCPERS', physical: 'MKNPCPHYS' },
+    npc2: { name: 'Bo Nidless', role: 'MKNPCBROLE', personality: 'MKNPCBPERS' },
+    institution: { name: 'Vell Mill', category: 'MKINSTCAT', priorityCategory: 'MKINSTPRIO', tier: 'MKINSTTIER', desc: 'MKINSTDESC' },
+    faction: { name: 'Vell Guild', category: 'MKFACCAT', power: 3, powerLabel: 'MKFACPL', description: 'MKFACDESC', goals: ['MKFACGOAL'] },
+    event: { name: 'Vell Flood', type: 'MKEVTYPE', era: 'MKEVERA', severity: 'MKEVSEV', description: 'MKEVDESC' },
+    tension: { name: 'Vell Feud', type: 'MKTENTYPE', title: 'MKTENTITLE', severity: 'MKTENSEV', description: 'MKTENDESC' },
+    tension2: { title: 'MKTENBTITLE', type: 'MKTENBTYPE', severity: 'MKTENBSEV', description: 'MKTENBDESC' },
+    conflict: { parties: ['MKCONPARTYA', 'MKCONPARTYB'], issue: 'MKCONISSUE', intensity: 'MKCONINT', stakes: 'MKCONSTAKES' },
+    relationship: { from: 'Ada Vell', to: 'Bo Nidless', type: 'mkreltype', typeName: 'MKRELTYPENAME', strength: 'MKRELSTR', description: 'MKRELDESC' },
+  };
+  const NAMED = { npc: 'Ada Vell', npc2: 'Bo Nidless', institution: 'Vell Mill', faction: 'Vell Guild', event: 'Vell Flood', tension: 'Vell Feud' };
+  const TOWN5 = {
+    name: 'Card Ford', tier: 'town',
+    npcs: [CARDS.npc, CARDS.npc2],
+    institutions: [CARDS.institution],
+    powerStructure: { factions: [CARDS.faction] },
+    history: { historicalEvents: [CARDS.event], currentTensions: [CARDS.tension, CARDS.tension2] },
+    conflicts: [CARDS.conflict],
+    relationships: [CARDS.relationship],
+  };
+  const kindOf = (k) => k.replace(/2$/, '');
+  const address = (k) => `card:${kindOf(k)}:${kindOf(k) === 'npc' ? galleryMemberKey(CARDS[k]) : CARD_KINDS[kindOf(k)].idOf(CARDS[k])}`;
+  /** Every word of the card but its name, as it stands and as any id or address would spell it. */
+  const wordsOf = (k) => JSON.stringify(CARDS[k]).match(/MK[A-Z]+|mkreltype/g);
+  const seen = (v, words) => { const s = JSON.stringify(v ?? null).toLowerCase(); return words.filter((x) => s.includes(x.toLowerCase())); };
+  let pub;
+  /** The three reads: the listed read, the import read, the players' read (the row shared throughout). */
+  const reads = async () => {
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return { listed: g, import: i, players: p };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Card Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN5)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each kind, its eye closed alone, on every read: its name alone, or nothing where it has no name', async () => {
+    const open = await reads();
+    for (const [road, v] of Object.entries(open)) {
+      for (const k of Object.keys(CARDS)) expect(seen(v, wordsOf(k)), `positive control: ${road}, ${k} open`).toEqual(wordsOf(k));
+    }
+    for (const k of Object.keys(CARDS)) {
+      await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+        [T, JSON.stringify(writeShareVeil({}, [{ address: address(k), hidden: true }]))]);
+      for (const [road, v] of Object.entries(await reads())) {
+        expect(seen(v, wordsOf(k)), `${road}: ${k} closed`).toEqual([]);
+        if (NAMED[k]) expect(seen(v, [NAMED[k]]), `${road}: ${k} closed keeps its name`).toEqual([NAMED[k]]);
+      }
+      await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [T]);
+      await w.owner('select public.update_shared_page($1)', [T]);
+    }
+  });
+});
