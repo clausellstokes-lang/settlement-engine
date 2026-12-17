@@ -261,7 +261,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
 
 - **Y-9 THE OWNER'S WORD: A REWIND BESIDE THE QUILL (written 06:35 UTC on 2026-12-17).**
-  - 1. HIS WORD, at about 06:35 UTC, letter for letter: "Actually I want to go back on to something I said. Next to
+  - 1. HIS WORD, at about 06:34 UTC, letter for letter: "Actually I want to go back on to something I said. Next to
     the quil on edit mode and only after quil is pressed and the user makes ANY edit, I want to have a circle arrow
     (for rewind) that puts back the original generated text as though that segment was never edited. In this case, the
     quill if it was shown before on that segment to mark an edit disappears. The rewind icon only shows after an edit
@@ -270,7 +270,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 2. OLD (EDIT MODE 1's start file, point (2)): "A pressed quill leaves a GOLD QUILL MARK that stays. There is NO
     "Restore original": once a quill is pressed that section is free form, its original words are not kept, and only
     the mark of which sections were edited is saved."
-  - 3. WHAT STANDS, RULED by the chair on his word and shown to him at about 06:37 UTC, his to strike: (a) In Edit
+  - 3. WHAT STANDS, RULED by the chair on his word and shown to him at about 06:35 UTC, his to strike: (a) In Edit
     mode only, a circle arrow, drawn as the eye and the quill are, stands beside the quill of every section, card or
     item that holds an edit, whether the edit was made now or before. (b) Pressing the quill alone shows no arrow and
     leaves no mark. Anything typed or deleted, and any change of font, size or ink, is an edit. (c) The arrow puts
@@ -285,3 +285,24 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     stood, and puts the edit back.
   - 4. EDIT MODE 3 builds it with U3 (Edit mode on the dossier), with a case for (b) to (e) and the pictures of U6; no
     change on the server is needed.
+
+- **Y-10 THE OWNER'S WORD: THE PAGE'S HEADINGS AND LEADS ARE NOT EDITABLE (written 06:39 UTC on 2026-12-17).**
+  - 1. HIS WORD, at about 06:38 UTC, letter for letter: "And the things that can't be edited are things like headers
+    or leads such as "Secret:" anything after secret can be edited but the actual one word descriptor of what it is
+    can't be edited. This also helps so that we can still make sure that edited secrets abd the likes are still hidden
+    because it's clear to us and the user this is a secret. Your thoughts?"
+  - 2. OLD (EDIT MODE 1's start file, point (2)): "EVERYTHING IS EDITABLE, names, numbers and ties included." and
+    "once a quill is pressed that section is free form".
+  - 3. WHAT STANDS, RULED on his word and shown to him at about 06:39 UTC, his to strike: (a) NOT EDITABLE, the page's
+    own words: section headings, tab names, and the one-word lead before a field ("Secret:", "Goal:", "Fears:" and the
+    like). (b) EDITABLE, the town's own words: names, numbers, ties, descriptions, and the words after each lead. (c)
+    An open quill makes each field's words a writing area of its own, its lead fixed before it; each edit is kept
+    against its one field, as 225 keeps it. (d) THE GUARANTEE: the maker's words after a secret's lead are withheld
+    exactly when that secret is withheld, by "Hide all secrets" or by its eye, before and after any edit; readers are
+    never sent the original beneath (E11). (e) Deleting every word after a lead leaves that line out, lead and all, on
+    the maker's page and on the shared page; the rewind puts it back. (f) The rewind beside a card's or a section's
+    quill puts back every field within it (Y-9 point 3 (c)). (g) Words typed into an open field are open words; the
+    fixed leads show which field is which.
+  - 4. CORRECTED: Y-9 point 1 read "about 06:35" and its point 3 "about 06:37"; his word came at about 06:34 UTC and
+    was answered at about 06:35 UTC. The raw text is corrected in place.
+  - 5. EDIT MODE 3 builds it with U3, with a case for (d) and one for (e), each red first. Told by message.
