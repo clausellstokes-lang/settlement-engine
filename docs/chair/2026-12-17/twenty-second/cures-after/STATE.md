@@ -34,7 +34,8 @@ A successor on another account starts here alone.
 | 1 | `22b62d3abd68` | job (A): the session view hidden behind `src/config/sessionView.js` |
 | 2 | `f264b24a5` | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
 | 3 | `f0bf4b54a` | L12 and L27 cured; the browser measure |
-| 4 | (this commit) | the chair's Y-8 point 7, both parts |
+| 4 | `304b344f0` | the chair's Y-8 point 7, both parts |
+| 5 | (this commit) | STATE: the pop-up case's plant and three cold runs of the security file |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -232,7 +233,9 @@ server centres them on the base too (its style order differs), so no browser cas
   set left" (2): RE-AIMED IN ITS ANTI-VACUITY ALONE. Old: "the form prints lines", more than one. New: "the form prints
   a line shorter than its column" (a text line of a read element narrower than the pop-up's content column by more
   than 1 px), at least one. Every alignment assertion kept; the pop-up's code untouched. Chromium: 2 passed (both red
-  before, on the base alike). No plant run (the seat's line).
+  before, on the base alike). PLANT (the chair's 06:03 message): a centred heading and foot on the pop-up's forms
+  (one rule appended to `signinSheet.css`) reds it ("/signin: set left as today", received "H2: center"); taken out,
+  the file's sha256 equal (`fe4751019e3483ad`).
 - THE COLD-RUN RED OF `tests/security/openingPanelsReadThePage.test.jsx` ("a shared page, the full face: what stands
   open when the page opens is what an empty store opens"): CAUSE TRACED. Dumped, the first (empty store) page was 4,218
   characters, the second (store held) 12,520: on a cold run the first page a case drew still stood on its lazy parts'
@@ -240,7 +243,7 @@ server centres them on the base too (its style order differs), so no browser cas
   loaded. The file warmed the Table View's chunk only. CURED WHERE IT LIES, in the file's warm-up: a second
   `beforeAll` draws each face and the maker's page once, until its Overview's head stands and no "Opening..." line
   shows, and takes it down. No case waits longer, no assertion changed. Cold, alone: 8 of 8 (red before, alike on the
-  base). A first attempt that loaded the band's chunk alone left it red and was taken out.
+  base). THREE COLD RUNS after push 4 (the vite and vitest caches cleared before each): 8 of 8 each. A first attempt that loaded the band's chunk alone left it red and was taken out.
 
 ### NAMED TO THE CHAIR, NOT CURED HERE
 
