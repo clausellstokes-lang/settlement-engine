@@ -77,6 +77,12 @@ export async function servedRoads(db) {
     if (narrated !== undefined) {
       await q('update public.settlements set ai_data = $2::jsonb, gallery_share_narrated = true where id = $1', [id, JSON.stringify({ aiSettlement: narrated })]);
     }
+    // 225 (EDIT MODE 1): a shared page serves the copy the maker's press took, so the row is pressed once it stands
+    if ((await q("select to_regprocedure('public.update_shared_page(uuid)') is not null as on"))[0].on) {
+      await db.exec(`set test.uid = '${SERVED_OWNER}'`);
+      await db.exec('set role authenticated');
+      try { await q('select public.update_shared_page($1)', [id]); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
+    }
     await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
       values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), `${slug}-map`]);
     const gallery = await anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);

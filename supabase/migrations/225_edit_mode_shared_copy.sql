@@ -1,0 +1,710 @@
+-- ════════════════════════════════════════════════════════════════════════════
+-- 225: EDIT MODE: the maker's edited words, and the SHARED COPY a press writes
+-- ════════════════════════════════════════════════════════════════════════════
+-- EDIT MODE 1 (the twenty-second chair's seating of 2026-12-17, on the owner's order of 2026-12-16: free accounts get Edit
+-- mode, and nothing reaches a shared page until "Update shared page"). WRITTEN, NOT APPLIED: the owner applies it after 224.
+--
+-- THE STORED SHAPES (granted by the owner's order), all on public.settlements:
+--   dossier_edits  jsonb, a list: the maker's own words for an edited part of the dossier. Each entry names the
+--                  part by its path in the saved record and carries the words (the Description's markup alone),
+--                  and a font, a size and an ink from fixed sets. The list is also the mark of which parts were
+--                  edited. The saved record itself is not changed by an edit. Checked on every write (section 2).
+--   shared_copy    jsonb: what the shared pages serve, written ONLY by update_shared_page (section 4): the saved
+--                  record, the narrated copy and its switch, the maker's hides, the secrets switch, the chronicle and
+--                  the edits, as they stood at the press. No client write reaches it (section 2).
+--   shared_at      timestamptz: the time of the last press.
+-- The maker's hides keep the store they have (gallery_member_overrides); no column is added for them.
+--
+-- THE READS. The listed read (get_gallery_dossier), the players' read (get_unlisted_dossier), the import read and the
+-- Gallery's tiles read the row THROUGH ONE FUNCTION, _shared_row, which lays the copy over the row: every projection, the
+-- sanitizer and the veil then run on the copy exactly as they ran on the row. A row with no copy serves nothing and is
+-- listed nowhere. The copy's frozen page of X-24 ($veil.snapshot) is never laid over: the copy is the page.
+-- An edit is served only where the thing it replaces is served, unchanged, by the same read (_served_edits): a part
+-- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
+--
+-- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
+-- and _gallery_public_tile_rows, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
+-- public._served_edits, public._shared_row, public._dossier_edits_guard; drop trigger trg_dossier_edits_guard on
+-- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
+-- dossier_edits.
+
+set local lock_timeout = '5s';
+
+-- ── 1. the columns ─────────────────────────────────────────────────────────────────────────────────
+alter table public.settlements add column if not exists dossier_edits jsonb not null default '[]'::jsonb;
+alter table public.settlements add column if not exists shared_copy jsonb;
+alter table public.settlements add column if not exists shared_at timestamptz;
+
+-- ── 2. every write: the edits' shape and words checked; the copy written by the press alone ───────────────
+-- An entry: {"path": [1 to 12 keys or positions], "html": the words, "font": null|"lora"|"nunito",
+-- "size": null|"small"|"body"|"large", "ink": null|"ink"|"sepia"|"red"|"slate"}, nothing else. The words hold the
+-- Description's tags alone (b strong i em u p br ul ol li h3 h4 span, a with an http, https or mailto address and no other
+-- attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an entry, 500 entries.
+create or replace function public._dossier_edits_guard()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  e jsonb;
+  k text;
+  rest text;
+begin
+  if current_user in ('anon', 'authenticated')
+     and (tg_op = 'INSERT' and (new.shared_copy is not null or new.shared_at is not null)
+          or tg_op = 'UPDATE' and (new.shared_copy is distinct from old.shared_copy or new.shared_at is distinct from old.shared_at)) then
+    raise exception 'The shared copy is written by Update shared page alone' using errcode = '42501';
+  end if;
+  -- the first share is a press: a row that comes to be shared with no copy takes it in the same write, on every path
+  if (new.is_public or new.unlisted_slug is not null) and new.shared_copy is null then
+    new.shared_copy := jsonb_build_object(
+      'data', new.data,
+      'ai_data', new.ai_data,
+      'gallery_share_narrated', coalesce(new.gallery_share_narrated, false),
+      'gallery_share_dm', coalesce(new.gallery_share_dm, false),
+      'gallery_member_overrides', coalesce(new.gallery_member_overrides, '{}'::jsonb)
+                                    #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+      'campaign_state', case when new.campaign_state ? 'eventLog'
+                             then jsonb_build_object('eventLog', new.campaign_state -> 'eventLog') end,
+      'dossier_edits', coalesce(new.dossier_edits, '[]'::jsonb));
+    new.shared_at := now();
+  end if;
+  if tg_op = 'UPDATE' and new.dossier_edits is not distinct from old.dossier_edits then return new; end if;
+  if jsonb_typeof(new.dossier_edits) is distinct from 'array' or jsonb_array_length(new.dossier_edits) > 500 then
+    raise exception 'The edits are not a list of at most 500' using errcode = '22023';
+  end if;
+  for e in select x from jsonb_array_elements(new.dossier_edits) x loop
+    if jsonb_typeof(e) <> 'object' then raise exception 'An edit is not an object' using errcode = '22023'; end if;
+    for k in select jsonb_object_keys(e) loop
+      if k not in ('path', 'html', 'font', 'size', 'ink') then
+        raise exception 'An edit carries an unknown field' using errcode = '22023';
+      end if;
+    end loop;
+    if jsonb_typeof(e -> 'path') is distinct from 'array'
+       or jsonb_array_length(e -> 'path') not between 1 and 12
+       or exists (select 1 from jsonb_array_elements(e -> 'path') p
+                   where not (jsonb_typeof(p) = 'string' and char_length(p #>> '{}') between 1 and 80
+                              or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
+      raise exception 'An edit names no part' using errcode = '22023';
+    end if;
+    if jsonb_typeof(e -> 'html') is distinct from 'string' then
+      raise exception 'An edit carries no words' using errcode = '22023';
+    end if;
+    if coalesce(e ->> 'font', 'lora') not in ('lora', 'nunito')
+       or coalesce(e ->> 'size', 'body') not in ('small', 'body', 'large')
+       or coalesce(e ->> 'ink', 'ink') not in ('ink', 'sepia', 'red', 'slate')
+       or jsonb_typeof(coalesce(e -> 'font', '"lora"')) <> 'string'
+       or jsonb_typeof(coalesce(e -> 'size', '"body"')) <> 'string'
+       or jsonb_typeof(coalesce(e -> 'ink', '"ink"')) <> 'string' then
+      raise exception 'An edit carries a font, a size or an ink outside the set' using errcode = '22023';
+    end if;
+    rest := regexp_replace(e ->> 'html',
+      '</?(b|strong|i|em|u|p|ul|ol|li|h3|h4|span)>|<br ?/?>|</a>|<a href="(https?://|mailto:)[^"<>[:space:]]*">', '', 'gi');
+    if position('<' in rest) > 0 then
+      raise exception 'An edit carries markup the Description does not allow' using errcode = '22023';
+    end if;
+    -- 222's visible count, inline: the guard runs as the writer, who may not call 222's helper
+    if char_length(regexp_replace(regexp_replace(e ->> 'html', '<[^>]*>', '', 'g'),
+         '&(#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);', '_', 'g')) > 4000 then
+      raise exception 'An edit is longer than 4,000 characters' using errcode = '22001';
+    end if;
+  end loop;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
+
+drop trigger if exists trg_dossier_edits_guard on public.settlements;
+create trigger trg_dossier_edits_guard
+  before insert or update on public.settlements
+  for each row execute function public._dossier_edits_guard();
+
+-- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
+create or replace function public._shared_row(s public.settlements)
+returns public.settlements
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select jsonb_populate_record(s, jsonb_build_object(
+    'data', s.shared_copy -> 'data',
+    'ai_data', s.shared_copy -> 'ai_data',
+    'gallery_share_narrated', coalesce(s.shared_copy -> 'gallery_share_narrated', 'false'::jsonb),
+    'gallery_share_dm', coalesce(s.shared_copy -> 'gallery_share_dm', 'false'::jsonb),
+    'gallery_member_overrides', coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb),
+    'campaign_state', s.shared_copy -> 'campaign_state',
+    'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb)));
+$$;
+revoke all on function public._shared_row(public.settlements) from public, anon, authenticated;
+
+-- An edit is served only where the read serves the part it replaces, a word or a number, unchanged, and never within a
+-- person the maker hid whole.
+create or replace function public._served_edits(edits jsonb, raw jsonb, served jsonb, overrides jsonb)
+returns jsonb
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
+    from jsonb_array_elements(case when jsonb_typeof(edits) = 'array' then edits else '[]'::jsonb end)
+         with ordinality as e(v, n)
+   cross join lateral (select array(select jsonb_array_elements_text(e.v -> 'path')) as p) at
+   where jsonb_typeof(e.v -> 'path') = 'array'
+     and jsonb_typeof(served #> at.p) in ('string', 'number')
+     and (served #> at.p) = (raw #> at.p)
+     -- nor within a person the maker hid whole (a person's eye closed is kept as revealDm false, 092)
+     and not (at.p[1] = 'npcs' and at.p[2] ~ '^[0-9]{1,5}$'
+              and coalesce(overrides -> public._gallery_npc_key(raw -> 'npcs' -> (at.p[2]::int)) ->> 'revealDm', '') = 'false');
+$$;
+revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- ── 4. the press: Update shared page (and the first Share) ───────────────────────────────────────────
+create or replace function public.update_shared_page(target_id uuid)
+returns timestamptz
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  stamp timestamptz := now();
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  update public.settlements s
+     set shared_copy = jsonb_build_object(
+           'data', s.data,
+           'ai_data', s.ai_data,
+           'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
+           'gallery_share_dm', coalesce(s.gallery_share_dm, false),
+           -- the frozen page and its mode of X-24 retire: the copy is the page
+           'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb)
+                                         #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+           'campaign_state', case when s.campaign_state ? 'eventLog'
+                                  then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
+           'dossier_edits', s.dossier_edits),
+         shared_at = stamp
+   where s.id = target_id and s.user_id = auth.uid()
+     and (s.is_public or s.unlisted_slug is not null)
+     and s.admin_deleted_at is null;
+  if not found then raise exception 'Not found, not shared or not owned by caller'; end if;
+  return stamp;
+end;
+$$;
+revoke all on function public.update_shared_page(uuid) from public, anon;
+grant execute on function public.update_shared_page(uuid) to authenticated;
+
+-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────
+drop function if exists public.get_gallery_dossier(text);
+
+create function public.get_gallery_dossier(dossier_slug text)
+returns table (
+  id uuid,
+  public_slug text,
+  name text,
+  tier text,
+  data jsonb,
+  published_at timestamptz,
+  updated_at timestamptz,
+  view_count integer,
+  is_curated boolean,
+  gallery_description text,
+  gallery_image_url text,
+  gallery_image_alt text,
+  gallery_tags text[],
+  gallery_share_dm boolean,
+  gallery_importable boolean,
+  gallery_member_overrides jsonb,
+  population integer,
+  terrain text,
+  government_type text,
+  magic_level text,
+  stability text,
+  primary_resource text,
+  threat_level text,
+  net_votes integer,
+  comment_count integer,
+  chronicle jsonb,
+  author_name text,
+  aliveness integer,
+  maker_name text,
+  maker_avatar text,
+  dossier_edits jsonb
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    r.id,
+    r.public_slug,
+    r.name,
+    r.tier,
+    fin.data,
+    r.published_at,
+    r.updated_at,
+    r.view_count,
+    r.is_curated,
+    r.gallery_description,
+    r.gallery_image_url,
+    r.gallery_image_alt,
+    r.gallery_tags,
+    s.gallery_share_dm,
+    s.gallery_importable,
+    -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
+    public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),
+    r.population,
+    r.terrain,
+    r.government_type,
+    r.magic_level,
+    r.stability,
+    r.primary_resource,
+    r.threat_level,
+    r.net_votes,
+    r.comment_count,
+    public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end) as chronicle,
+    ap.external_name as author_name,
+    r.aliveness,
+    -- 220: the maker's public name, only when the maker has opted in to a public identity; only the public name
+    case when ap.public_identity_opt_in is true then nullif(btrim(ap.external_name), '') end as maker_name,
+    -- 223: the maker's picture, only when the maker opted in and the stored address is a picture the maker uploaded on the
+    -- Account page: a Supabase storage address of the avatars bucket, under the maker's OWN key, a content-named master. Only
+    -- the object's name is served (the key and the file); a visitor's page builds the address from its own project.
+    case when ap.public_identity_opt_in is true
+          and ap.avatar_url ~ ('^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatars/'
+                               || ap.avatar_key::text || '/[0-9a-f]{16}\.webp$')
+         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\.webp)$') end as maker_avatar,
+    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged
+    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits
+  from public.settlements s0
+  cross join lateral public._shared_row(s0) s
+  join public._gallery_public_tile_rows() r on r.id = s.id
+  left join public.profiles ap on ap.id = s.user_id
+  cross join lateral (
+    select case
+      when s.gallery_share_narrated
+        and s.ai_data is not null
+        and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+      -- 217 (12): a narrated copy taken before the hide is read with the stored town's hidden powers marked
+      then case when s.gallery_share_dm then s.ai_data -> 'aiSettlement'
+                else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
+      else s.data
+    end as j
+    -- 217 (15): the share is not Reveal DM and an entry of the maker's carries a reveal
+    , (s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides) = 'object'
+       and exists (select 1 from jsonb_each(s.gallery_member_overrides) as e(k, v)
+                    where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
+                      and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
+  ) base
+  -- 217 (11): the served record and the served overrides, each read once (the record as 216 serves it)
+  cross join lateral (
+    select public._gallery_apply_member_overrides(
+             case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+             -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+             case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
+             s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, false
+           ) as data,
+           -- 217 (12): a share's frozen copy is read with the town's hidden powers marked (not under Reveal DM)
+           case when base.reveals and jsonb_typeof(s.gallery_member_overrides #> '{$veil,snapshot}') = 'object'
+                -- 217 (15): 204's public read of the frozen copy, its revealed person's source masked
+                then (select jsonb_set(m.o, '{$veil,snapshot}', public._gallery_apply_member_overrides(
+                               public._gallery_sanitize_public_json(m.o #> '{$veil,snapshot}'),
+                               public._gallery_dm_full_unseen(m.o #> '{$veil,snapshot}'),
+                               m.o, false, false, false))
+                        from (select jsonb_set(s.gallery_member_overrides, '{$veil,snapshot}',
+                                       public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j)) as o
+                               offset 0) as m) -- a fence: the marked copy read once
+                else public._gallery_public_member_overrides(
+             case when s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides #> '{$veil,snapshot}') = 'object'
+                  then jsonb_set(s.gallery_member_overrides, '{$veil,snapshot}',
+                         public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j))
+                  else s.gallery_member_overrides end,
+             s.gallery_share_dm) end as ov
+    -- 217 (L, SERVER-VEIL 16): a fence, so the served record is computed once per read though two columns read it
+    offset 0
+  ) srv
+  -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by, read once
+  cross join lateral (
+    select public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end,
+             srv.data, srv.ov #> '{$veil,snapshot}') as o
+    offset 0
+  ) hides
+  -- 217 (17; SERVER-VEIL 21, C17): a field the maker hid leaves the served record and a share's frozen copy, on every card
+  -- kind, as the page withholds it
+  cross join lateral (
+    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,
+           case when jsonb_typeof(srv.ov #> '{$veil,snapshot}') = 'object'
+                -- a frozen copy is read by its own keys, never by a list's position
+                then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true))
+                else srv.ov end as ov
+    offset 0
+  ) fin
+  where s.public_slug = dossier_slug
+    and s.is_public = true
+    and s0.shared_copy is not null -- 225: nothing is served before the first press
+  limit 1;
+$$;
+
+revoke execute on function public.get_gallery_dossier(text) from public;
+grant execute on function public.get_gallery_dossier(text) to authenticated, anon;
+
+-- ── 6. the players' read: 217's served record and 215's read, through the copy, and the served edits ──────────────
+create or replace function public._party_link_served(s public.settlements)
+returns jsonb
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+    -- R8 (the re-review of 2026-11-10): nothing but what HIDES travels. A gallery export in
+    -- snapshot mode stores its frozen public copy at $veil.snapshot, and with Reveal DM (or a
+    -- revealDm member) that copy is the DM projection; it never leaves on the link. 215: nor do the
+    -- copy's time and the gallery page's mode ($veil.at, $veil.mode): the link always serves the
+    -- saved row, and its page reads neither.
+    -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
+    'gallery_member_overrides', public._gallery_unseen_veil_addresses(
+      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, fin.j),
+    'dossier', fin.j,
+    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged
+    'dossier_edits', public._served_edits(s.dossier_edits, base.j, fin.j, s.gallery_member_overrides)
+  )
+  from (
+    select case
+      when s.gallery_share_narrated
+        and s.ai_data is not null
+        and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+      -- 217 (12): a narrated copy taken before the hide is read with the stored town's hidden powers marked
+      then public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data)
+      else s.data
+    end as j
+  ) base
+  -- R12 (the re-review of 2026-11-10): the sanitizer runs ONCE per read on the whole document;
+  -- its result is both the splice's base and its only source.
+  cross join lateral (select public._gallery_sanitize_public_json(base.j) as j) pub
+  -- 217 (11): the dossier served, read once
+  cross join lateral (select public._gallery_apply_member_overrides(
+      pub.j, pub.j,
+      s.gallery_member_overrides, false, s.gallery_importable, false
+    ) as j offset 0) page -- (SERVER-VEIL 25, F8) a fence: the served record computed once a read, though read twice below
+  -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
+  cross join lateral (select public._gallery_veil_fields(page.j, base.j,
+      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j
+    offset 0) fin; -- (17); (18; SERVER-VEIL 24, D2); (SERVER-VEIL 26, G3) a fence: the veil's work done once a read, though read twice above
+$$;
+revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;
+
+create or replace function public.get_unlisted_dossier(p_slug text)
+returns jsonb
+language sql stable security definer set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+    'id', s.id,
+    'name', s.name,
+    'tier', s.tier,
+    'slug', s.unlisted_slug,
+    'unlisted', true,
+    'author_name', ap.external_name,
+    'is_owner', coalesce(s.user_id = auth.uid(), false),
+    'gallery_share_dm', false,
+    -- 215: whether the game master has turned "Update open pages live" on (the page polls only then).
+    'live', s.party_live
+  ) || public._party_link_served(s)
+  from public.settlements s0
+  cross join lateral public._shared_row(s0) s
+  left join public.profiles ap on ap.id = s.user_id
+  where s.unlisted_slug = p_slug
+    and s0.shared_copy is not null -- 225: nothing is served before the first press
+  limit 1;
+$$;
+
+-- ── 7. the players' stamp: 215's writer, moved by a press and not by a save ──────────────────────────────────────
+create or replace function public._party_live_stamp()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_move boolean := false;
+begin
+  if not new.party_live or new.unlisted_slug is null then
+    delete from public.settlement_party_live where settlement_id = new.id;
+    return null;
+  end if;
+  if tg_op = 'INSERT'
+     or not old.party_live
+     or old.unlisted_slug is distinct from new.unlisted_slug
+     or old.name is distinct from new.name
+     or old.tier is distinct from new.tier
+     or old.user_id is distinct from new.user_id
+     or not exists (select 1 from public.settlement_party_live where settlement_id = new.id) then
+    v_move := true;
+  elsif old.shared_copy is distinct from new.shared_copy -- 225: the link serves the copy, which only a press writes
+     or old.gallery_importable is distinct from new.gallery_importable then
+    -- outside the bounds (6), on what the link would serve from OLD or NEW, nothing is compared and the stamp stays
+    if public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
+       and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
+      begin
+        -- both by the chain as it stands, in this statement: nothing stored to go stale
+        v_move := public._party_link_served(public._shared_row(old)) is distinct from public._party_link_served(public._shared_row(new));
+      exception when others then
+        v_move := false; -- a caught error leaves the stamp; the save goes on
+      end;
+    end if;
+  end if;
+  if v_move then
+    insert into public.settlement_party_live as pl (settlement_id, version)
+      values (new.id, gen_random_uuid())
+    on conflict (settlement_id) do update set version = excluded.version;
+  end if;
+  return null;
+end;
+$$;
+revoke all on function public._party_live_stamp() from public, anon, authenticated;
+
+-- ── 8. the import read: 217's body, through the copy ──────────────────────────────────────────────────────────
+create or replace function public.import_gallery_dossier(dossier_slug text)
+returns table (
+  id uuid,
+  name text,
+  tier text,
+  data jsonb
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    s.id,
+    s.name,
+    s.tier,
+    public._gallery_veil_fields(imp.j, base.j,
+      -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by
+      public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end, imp.j, null),
+      false) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
+  from public.settlements s0
+  cross join lateral public._shared_row(s0) s
+  cross join lateral (
+    select case
+      when s.gallery_share_narrated
+        and s.ai_data is not null
+        and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+      -- 217 (14): a narrated copy taken before the hide is read with the stored town's hidden powers marked (12)
+      then case when s.gallery_share_dm then s.ai_data -> 'aiSettlement'
+                else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
+      else s.data
+    end as j
+    -- 217 (15): the share is not Reveal DM and an entry of the maker's carries a reveal
+    , (s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides) = 'object'
+       and exists (select 1 from jsonb_each(s.gallery_member_overrides) as e(k, v)
+                    where jsonb_typeof(e.v) = 'object' and e.v -> 'revealDm' is not null
+                      and e.v -> 'revealDm' <> 'false'::jsonb)) as reveals
+  ) base
+  -- the copy the import serves, read once (131's, with 217 (15))
+  cross join lateral (
+    select public._gallery_apply_member_overrides(
+      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+      -- 217 (15): a revealed person's source masked (not under Reveal DM, and only where an entry carries a reveal)
+      case when base.reveals then public._gallery_dm_full_unseen(base.j) else public._gallery_dm_full_json(base.j) end,
+      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, true
+    ) as j
+    offset 0
+  ) imp
+  where s.public_slug = dossier_slug
+    and s.is_public = true
+    and s.gallery_importable = true
+    and s0.shared_copy is not null -- 225: nothing is served before the first press
+    and auth.uid() is not null
+    -- ── mig 120: IMPORT is premium (server-authoritative). Free/anon → 0 rows. ──
+    and public.current_user_has_premium_access()
+  limit 1;
+$$;
+
+-- ── 9. the tiles: 217's body, through the copy ────────────────────────────────────────────────────────────────
+create or replace function public._gallery_public_tile_rows()
+returns table (
+  id uuid,
+  public_slug text,
+  name text,
+  tier text,
+  published_at timestamptz,
+  updated_at timestamptz,
+  view_count integer,
+  is_curated boolean,
+  gallery_description text,
+  gallery_image_url text,
+  gallery_image_alt text,
+  gallery_tags text[],
+  population integer,
+  terrain text,
+  government_type text,
+  magic_level text,
+  stability text,
+  primary_resource text,
+  threat_level text,
+  culture text,
+  prosperity text,
+  primary_deity text,
+  at_war boolean,
+  net_votes integer,
+  comment_count integer,
+  owner_id uuid,
+  importable boolean,
+  aliveness integer,
+  reactions jsonb
+)
+-- SERVER-VEIL 6 (L): it runs with its caller's rights and carries no SET clause, so the planner inlines this body into the
+-- reader's own query: a reader that reads one row (the dossier) computes and masks that row alone, and a reader that keeps a
+-- page computes the rows its own plan keeps. Every name it reads is schema-qualified or built in; no client role executes it
+-- (the revoke below): it runs only inside the gallery's readers that run with their owner's rights, as their owner, as before.
+language sql
+stable
+as $$
+  select
+    s.id,
+    s.public_slug,
+    -- 148: the sharer's display title (147), falling back to the settlement
+    -- name: the ONE fallback chokepoint for every gallery surface.
+    coalesce(nullif(btrim(s.gallery_title), ''), s.name) as name,
+    s.tier,
+    s.published_at,
+    coalesce(s.gallery_updated_at, s.updated_at, s.published_at) as updated_at,
+    s.view_count,
+    s.is_curated,
+    s.gallery_description,
+    s.gallery_image_url,
+    s.gallery_image_alt,
+    s.gallery_tags,
+    case
+      when (s.data->>'population') ~ '^[0-9]+$' then (s.data->>'population')::integer
+      else null
+    end as population,
+    case when cardinality(hn.names) = 0 then col.terrain else public._gallery_mask_text(col.terrain, hn.names) end as terrain,
+    case when cardinality(hn.names) = 0 then col.government_type else public._gallery_mask_text(col.government_type, hn.names) end as government_type,
+    case when cardinality(hn.names) = 0 then col.magic_level else public._gallery_mask_text(col.magic_level, hn.names) end as magic_level,
+    case when cardinality(hn.names) = 0 then col.stability else public._gallery_mask_text(col.stability, hn.names) end as stability,
+    case when cardinality(hn.names) = 0 then col.primary_resource else public._gallery_mask_text(col.primary_resource, hn.names) end as primary_resource,
+    case when cardinality(hn.names) = 0 then col.threat_level else public._gallery_mask_text(col.threat_level, hn.names) end as threat_level,
+    case when cardinality(hn.names) = 0 then col.culture else public._gallery_mask_text(col.culture, hn.names) end as culture,
+    case when cardinality(hn.names) = 0 then col.prosperity else public._gallery_mask_text(col.prosperity, hn.names) end as prosperity,
+    case when cardinality(hn.names) = 0 then col.primary_deity else public._gallery_mask_text(col.primary_deity, hn.names) end as primary_deity,
+    coalesce(s.gallery_facet_at_war, false) as at_war,
+    coalesce(v.vote_count, 0)::integer as net_votes,
+    coalesce(c.comment_count, 0)::integer as comment_count,
+    s.user_id as owner_id,
+    coalesce(s.gallery_importable, false) as importable,
+    -- 148: the publish-time aliveness snapshot (147). RAW + nullable: null is
+    -- "never stamped" (pre-phase-2 share / no owning campaign), which sorts
+    -- nulls-last under most_alive instead of masquerading as a zero score.
+    s.gallery_facet_aliveness as aliveness,
+    -- 148: per-key reaction counts (146), '{}' when none: the card digest
+    -- rides the tile row instead of N+1 state RPCs.
+    coalesce(rx.reactions, '{}'::jsonb) as reactions
+  from public.settlements s0
+  cross join lateral public._shared_row(s0) s
+  -- the columns cut from the record, as 147 cuts them
+  cross join lateral (
+      select
+        coalesce(
+          nullif(s.data #>> '{config,terrainType}', ''),
+          nullif(s.data #>> '{config,terrainOverride}', ''),
+          nullif(s.data #>> '{geography,terrain}', ''),
+          nullif(s.data->>'terrain', '')
+        ) as terrain,
+        coalesce(
+          nullif(s.data #>> '{powerStructure,government}', ''),
+          nullif(s.data #>> '{powerStructure,governingName}', ''),
+          nullif(s.data #>> '{powerStructure,governmentType}', ''),
+          nullif(s.data #>> '{government,type}', ''),
+          nullif(s.data->>'governmentType', '')
+        ) as government_type,
+        coalesce(
+          nullif(s.data #>> '{config,magicLevel}', ''),
+          nullif(s.data->>'magicLevel', '')
+        ) as magic_level,
+        coalesce(
+          nullif(s.data #>> '{powerStructure,stability}', ''),
+          nullif(s.data #>> '{viability,stability}', ''),
+          nullif(s.data #>> '{systemState,stability}', ''),
+          nullif(s.data->>'stability', '')
+        ) as stability,
+        coalesce(
+          nullif(s.data #>> '{config,nearbyResources,0}', ''),
+          nullif(s.data #>> '{nearbyResources,0}', '')
+        ) as primary_resource,
+        coalesce(
+          nullif(s.data #>> '{threatProfile,level}', ''),
+          nullif(s.data #>> '{defense,threatLevel}', ''),
+          nullif(s.data->>'threatLevel', '')
+        ) as threat_level,
+        coalesce(
+          nullif(s.gallery_facet_culture, ''),
+          nullif(s.data #>> '{config,culture}', '')
+        ) as culture,
+        coalesce(
+          nullif(s.gallery_facet_prosperity, ''),
+          nullif(s.data #>> '{economicState,prosperity}', '')
+        ) as prosperity,
+        coalesce(
+          nullif(s.gallery_facet_deity, ''),
+          nullif(s.data #>> '{config,primaryDeitySnapshot,name}', '')
+        ) as primary_deity
+  ) as col
+  -- 217 (SERVER-VEIL 3, B1): the record's hidden powers' names, read once per row by the one helper the record's and the
+  -- log's masks read (each hidden row's name by _gallery_power_name). SERVER-VEIL 6 (L): a record none of whose powers is
+  -- stamped hidden (the helper's own test, as a containment) has no names and pays for no helper and no mask; `offset 0`
+  -- keeps the names one evaluation per row.
+  cross join lateral (
+      select case when (s.data -> 'powerStructure' -> 'factions') @> '[{"hidden": true}]'::pg_catalog.jsonb
+                  then public._gallery_hidden_power_names(s.data)
+                  else '{}'::pg_catalog.text[] end as names
+      offset 0
+  ) as hn
+  left join (
+    select settlement_id, count(*)::integer as vote_count
+    from public.gallery_votes
+    group by settlement_id
+  ) v on v.settlement_id = s.id
+  left join (
+    select settlement_id, count(*)::integer as comment_count
+    from public.gallery_comments
+    where deleted_at is null
+    group by settlement_id
+  ) c on c.settlement_id = s.id
+  left join (
+    select settlement_id, jsonb_object_agg(reaction_key, cnt) as reactions
+    from (
+      select settlement_id, reaction_key, count(*)::integer as cnt
+      from public.gallery_reactions
+      group by settlement_id, reaction_key
+    ) rk
+    group by settlement_id
+  ) rx on rx.settlement_id = s.id
+  where s.is_public = true
+    and s0.shared_copy is not null; -- 225: nothing is listed before the first press
+$$;
+revoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;
+
+-- ── 10. a row shared before 225 keeps its page: its copy is taken once, from the row as it stands ────────────
+update public.settlements s
+   set shared_copy = jsonb_build_object(
+         'data', s.data,
+         'ai_data', s.ai_data,
+         'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
+         'gallery_share_dm', coalesce(s.gallery_share_dm, false),
+         'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb)
+                                       #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+         'campaign_state', case when s.campaign_state ? 'eventLog'
+                                then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
+         'dossier_edits', s.dossier_edits),
+       shared_at = now()
+ where (s.is_public or s.unlisted_slug is not null)
+   and s.shared_copy is null;
+
+comment on column public.settlements.dossier_edits is
+  '225: the maker''s edited words, a list of {path, html, font, size, ink}; checked on every write by _dossier_edits_guard. Also the mark of which parts were edited.';
+comment on column public.settlements.shared_copy is
+  '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
+comment on function public.update_shared_page(uuid) is
+  '225: the press (Share, then Update shared page): the maker of a shared settlement copies the record, the narrated copy, the hides, the secrets switch, the chronicle and the edits into shared_copy.';
