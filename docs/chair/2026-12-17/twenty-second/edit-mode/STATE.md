@@ -13,10 +13,12 @@ point 2 and Y-4 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SEC
 - U1 THE DATA HALF, in order of the seating message:
   1. THE 62 RED CASES AND THE STAMP (Y-4 points 4 and 5): 62 of 62 green, each file run by name (below); the nine of
      partyLiveVersion re-aimed by the chair's word of 05:36 UTC (the STOP answered).
-  2. Y-4 POINT 2 AS Y-5 AMENDS IT (a closed eye and Stop sharing act at once; the switch, either way, at the press):
-     built, with its cases (below). Pushed first at `6fea09f2` with "Yes" acting at once (built before Y-5 was read);
-     amended in the next push.
-  3. Not begun: E1 field by field (Y-4 point 6); E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
+  2. WHAT ACTS AT ONCE (Y-4 point 2 as Y-5 amends it, and the chair's word of 05:50 UTC): built, with its cases (below):
+     `6fea09f2`, `18294bcc`, `605c87fd`. The chair read `6fea09f2` and `18294bcc` whole and accepted them with one cure
+     (the frozen page, built at `605c87fd`), one check (holds, pinned) and one ruling (pinned).
+  3. E1 FIELD BY FIELD: measured, ruled by message (05:50 UTC, (a)), NOT BUILT.
+  4. The Sharing fields into the copy: ruled (05:50 UTC, (c)), NOT BUILT.
+  5. Not begun: E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
 - U2 to U6: not begun.
 
 ## The stored shapes (migration 225, `supabase/migrations/225_edit_mode_shared_copy.sql`), in plain words
@@ -170,13 +172,30 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT MODE 2 closed at its context line after `605c87fd` and this STATE.
+
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
-   than Y-6 naming EDIT MODE; the chair's word on `6fea09f2` and `18294bcc` was owed by message.
+   than Y-6 naming EDIT MODE. Ask the chair by message for the two limits of its ruling (a) of 05:50 UTC on E1 (given by
+   message only, never pushed).
 2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 11 of 11.
-3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
-4. E1 field by field by the chair's ruling (a) of 05:50 UTC (its limits by message: ask the chair); the Sharing fields
-   into the copy (ruling (c)) (Y-4 point 6: a case for each read path, the
-   Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map, red first, the
-   cure in the server); then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 Sharing in the Community tab; U3
-   Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the
-   ruled words; U6 pictures. Send the chair each security unit's sha the moment it is pushed.
+3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole. Never
+   write a file in the tree while a push's hook runs (its lint reads the tree).
+4. E1 FIELD BY FIELD, by ruling (a): under a closed eye every server read sends a card's name and nothing else of it, for
+   every kind (`CARD_KINDS` in `src/domain/display/galleryVeil.js`, each of its list homes); the floor stays for open
+   cards. MEASURE FIRST, as EDIT MODE 2 did: one card of each kind with its own marker in every field, each card's eye
+   closed alone (a card address hidden, or a person's entry closed), every read path scanned (the Gallery's page and
+   list, the players' page, the import read, the map member, the chronicle). Then a case per read path, red first, the
+   cure in the server reads (one place, after the veil), a plant that reds it, sha256 equal after; then the whole-chain
+   veil files by name (servedVeilWhole, servedVeilAddresses, servedStaleAddresses, servedHeldCopies, hiddenPowerAnyCase,
+   capturedHiddenPowerIds, servedUnmarkedShare, ledgerLeakSql, partyLiveVersion), since the floor of a closed card moves.
+   A pushed file states the guarantee only.
+5. THE SHARING FIELDS INTO THE COPY, by ruling (c): `gallery_title`, `gallery_summary`, `gallery_description`,
+   `gallery_image_url`, `gallery_image_alt`, `gallery_tags` taken into the copy at every copy's making (the guard's first
+   share, the press, the backfill) and laid by `_shared_row`; the list, the summaries read (`get_gallery_summaries`) and
+   the tiles read them from the copy; measure first every current reader of each column (its latest definer), and every
+   test fixture that writes them after a share (each presses after, by Y-4 point 4). "Stop sharing" acts at once.
+6. Then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11 (E11 also takes the served list of edits off every read, by
+   Y-6); then U2 Sharing in the Community tab; U3 Edit mode on the dossier (Y-6: no eye and no quill on a shared page or
+   in "Preview as reader"); U4 the switch in step with the eyes (a secret's eye kept apart from the person's card eye);
+   U5 Import hidden on a Gallery settlement's page, and the ruled words; U6 pictures. Send the chair each security unit's
+   sha the moment it is pushed.
