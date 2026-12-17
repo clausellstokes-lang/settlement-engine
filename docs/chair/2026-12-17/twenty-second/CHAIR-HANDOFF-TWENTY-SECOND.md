@@ -573,3 +573,38 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `359fd2279d94` | EDIT MODE 5: E1's owed points, then the grants guard, then on in order |
 | `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-19 THE CHAIR'S STOP, JUST SHORT OF THE ALLOWANCE'S LINE: EDIT MODE 5 CLOSED AT ITS OWN LINE, ITS WORK PUSHED AND
+  ACCEPTED; NO TENTH SEAT (written 12:52 UTC on 2026-12-17).**
+  - 1. THE STOP. The owner's order at this chair's seating: at the line of this account's weekly allowance the chair
+    stops every seat, pushes the record, and prepares everything for another account. EDIT MODE 5, the only seat at
+    work, closed at its own context line at 12:49 UTC with every commit pushed. The line was near, and a new seat
+    would have spent what was left reading in before it could finish a unit; so the chair seated no tenth builder and
+    stopped here, by its own choice, which the owner may strike. No seat is at work.
+  - 2. EDIT MODE 5 (security class), seated at 10:13 UTC, pushed `671213a9e04b` (E1's owed points, as ruled by the
+    chair by message), `d9f38aadf5f9` (its find, ruled by the chair by message at 11:35 UTC), `3d6c1c61e6aa` (STATE
+    alone: pushed words say what only) and `05ab163e558e` (the sweep pins the chair's ruling of 12:37 UTC (3),
+    measured holding; STATE whole at its line). The chair read each whole and accepted it. OWED ON THE LANE, in its
+    RESUME PLAN's order: the plant for that pin; the chair's ruling of 12:37 UTC (4 (a)), by message; the hosted
+    default grants guard, its classes sent to the chair before the push; then the page itself. One LIMIT stands, named
+    in its STATE in what words. E1 is not claimed whole.
+  - 3. A LESSON, ADDING TO Y-18 POINT 3: two messages sent to join a builder's running turn met it only at its turn
+    end, as every other did. Plan every ruling to arrive at a turn's end.
+  - 4. WHAT THE NEXT CHAIR DOES FIRST, in this order, each ruled by it: (a) seat EDIT MODE 6 from the Edit mode lane's
+    tip by pointer (`seats/SEAT-EDIT-MODE-5.txt` is the form; its point 5 holds the order and the rule on turns); the
+    E1 rulings that went by message reach the next chair in the owner's private hand-over and go to the successor BY
+    MESSAGE ONLY, by guarantee; (b) seat a fix-list builder on `lane/cures-after-2026-12-17` from its tip, with Y-17
+    point 2 as its first work, its (b) built; (c) when Edit mode is built whole and read whole, the thirteenth merge
+    onto the combined copy, by a merger, the hosted grants guard green first; (d) pictures of every changed page from
+    the combined copy for the owner, old beside new; (e) the owner's five signings (Y-15 point 5, Y-17 point 2 (g))
+    wait for the owner's word; the fifth was told to the owner at 09:47 UTC.
+  - 5. THE OWNER WAS GIVEN, in chat, a private hand-over for the next chair and a short note in plain words. Nothing
+    of either is on this record.
+  - 6. TIPS, read by name at 12:52 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `05ab163e558e` | EDIT MODE 5 closed at its line; its RESUME PLAN names what is owed, in order |
+| `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+| `lane/chair-2026-11-08` | this entry's commit | the record |
