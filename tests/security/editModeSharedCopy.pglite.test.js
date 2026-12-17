@@ -16,6 +16,9 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -423,7 +426,8 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
   let w;
   const T = '00000000-0000-0000-0000-00000000225f';
   const CARDS = {
-    npc: { id: 'e1p1', name: 'Ada Vell', role: 'MKNPCROLE', title: 'MKNPCTITLE', category: 'MKNPCCAT', presentation: 'MKNPCPRES', influence: 'MKNPCINFL', personality: 'MKNPCPERS', physical: 'MKNPCPHYS' },
+    // the chair's ruling by message (E): a person's own id planted, so that every home that copies it is read
+    npc: { id: 'MKNPCID', name: 'Ada Vell', role: 'MKNPCROLE', title: 'MKNPCTITLE', category: 'MKNPCCAT', presentation: 'MKNPCPRES', influence: 'MKNPCINFL', personality: 'MKNPCPERS', physical: 'MKNPCPHYS' },
     npc2: { name: 'Bo Nidless', role: 'MKNPCBROLE', personality: 'MKNPCBPERS' },
     // the chair's ruling by message (D.3): a person's id as the generator mints it, from the house the person fronts
     npc3: { id: 'npc_mkhouse', name: 'Cy Holt', role: 'MKNPCCROLE', institution: { kind: 'house', key: 'MKHOUSE', veiled: false } },
@@ -434,7 +438,13 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
     tension2: { title: 'MKTENBTITLE', type: 'MKTENBTYPE', severity: 'MKTENBSEV', description: 'MKTENBDESC' },
     conflict: { parties: ['MKCONPARTYA', 'MKCONPARTYB'], issue: 'MKCONISSUE', intensity: 'MKCONINT', stakes: 'MKCONSTAKES' },
     relationship: { from: 'Ada Vell', to: 'Bo Nidless', type: 'mkreltype', typeName: 'MKRELTYPENAME', strength: 'MKRELSTR', description: 'MKRELDESC' },
+    // the chair's ruling by message (E): ties as a generated town's are, their ends carrying each person's id and role
+    relationship2: { id: 'tie_MKNPCID', from: 'MKNPCID', to: 'npc_mkhouse', type: 'mkbondtype', typeName: 'MKRELBTYPENAME', strength: 'MKRELBSTR', description: 'MKRELBDESC',
+      npc1Name: 'Ada Vell', npc1Role: 'MKNPCROLE', npc2Name: 'Cy Holt', npc2Role: 'MKNPCCROLE' },
   };
+  /** (E) the homes beyond the ties that copy a person's id: a cast's role and a lever's holder. */
+  const STRESS = { cast: { roles: [{ role: 'treater', kind: 'npc', id: 'MKNPCID', name: 'Ada Vell', reason: 'holds the seat' }],
+    levers: [{ institution: 'Vell Mill', holderId: 'MKNPCID', holderName: 'Ada Vell' }] } };
   const NAMED = { npc: 'Ada Vell', npc2: 'Bo Nidless', npc3: 'Cy Holt', institution: 'Vell Mill', faction: 'Vell Guild', event: 'Vell Flood', tension: 'Vell Feud' };
   const TOWN5 = {
     name: 'Card Ford', tier: 'town',
@@ -443,12 +453,16 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
     powerStructure: { factions: [CARDS.faction] },
     history: { historicalEvents: [CARDS.event], currentTensions: [CARDS.tension, CARDS.tension2] },
     conflicts: [CARDS.conflict],
-    relationships: [CARDS.relationship],
+    relationships: [CARDS.relationship, CARDS.relationship2],
+    stress: STRESS,
+    stressors: STRESS,
   };
   const kindOf = (k) => k.replace(/\d$/, '');
   const address = (k) => `card:${kindOf(k)}:${kindOf(k) === 'npc' ? galleryMemberKey(CARDS[k]) : CARD_KINDS[kindOf(k)].idOf(CARDS[k])}`;
-  /** Every word of the card but its name, as it stands and as any id or address would spell it. */
-  const wordsOf = (k) => JSON.stringify(CARDS[k]).match(/MK[A-Z]+|mkreltype/g);
+  const PEOPLE_WORDS = new Set(['npc', 'npc2', 'npc3'].flatMap((k) => JSON.stringify(CARDS[k]).match(/MK[A-Z]+/g)));
+  /** Every word of the card but its name, as it stands and as any id or address would spell it; a tie's own words are those
+   * not copied from its people (E). */
+  const wordsOf = (k) => JSON.stringify(CARDS[k]).match(/MK[A-Z]+|mkreltype|mkbondtype/g).filter((x) => kindOf(k) !== 'relationship' || !PEOPLE_WORDS.has(x));
   const seen = (v, words) => { const s = JSON.stringify(v ?? null).toLowerCase(); return words.filter((x) => s.includes(x.toLowerCase())); };
   let pub;
   /** The reads: the listed read, the import read, the players' read (the row shared throughout), and the shared campaign
@@ -483,6 +497,8 @@ describe('E1 card by card (Y-7 point 4): while a card\'s eye is closed, every re
       for (const [road, v] of Object.entries(await reads())) {
         expect(seen(v, wordsOf(k)), `${road}: ${k} closed`).toEqual([]);
         if (NAMED[k]) expect(seen(v, [NAMED[k]]), `${road}: ${k} closed keeps its name`).toEqual([NAMED[k]]);
+        // (E) an open tie keeps itself when one of its people is closed
+        if (kindOf(k) === 'npc') expect(seen(v, wordsOf('relationship2')), `${road}: ${k} closed, the open tie stays`).toEqual(wordsOf('relationship2'));
       }
       await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [T]);
       await w.owner('select public.update_shared_page($1)', [T]);
@@ -646,6 +662,155 @@ describe("the chair's ruling by message (E1 card by card, D.2): a closed house o
   });
 });
 
+describe("the chair's ruling by message (G (c)): an open card that carries a closed house of crime or hidden house sends none of it", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002263';
+  const HOUSES = {
+    crime: { name: 'Nightjar Market', category: 'criminal', description: 'MKCRIMEDESC' },
+    hidden: { name: 'Underreed Vault', category: 'economic', facets: { institutionFunction: 'clandestine' }, description: 'MKHIDDENDESC' },
+  };
+  /** Each house's planted spelling. */
+  const SPELT = { crime: 'nightjar', hidden: 'underreed' };
+  // each house carried by open cards: a person who fronts it, a tie, a power's members
+  const TOWN8 = {
+    name: 'Front Ford', tier: 'town',
+    npcs: [
+      { id: 's1', name: 'Kit', role: 'Reeve' },
+      { id: 'npc_nightjar_market', name: 'Fen', role: 'Fence', title: 'the fence', institution: { kind: 'house', key: 'Nightjar Market', family: 'Nightjar Market', title: 'the fence', veiled: false } },
+      { id: 'npc_underreed_vault', name: 'Wren', role: 'Keeper', institution: { kind: 'house', key: 'Underreed Vault', family: 'Underreed Vault', veiled: false } },
+    ],
+    institutions: [{ name: 'Reed Mill', category: 'economic', description: 'MKOPENMILL' }, HOUSES.crime, HOUSES.hidden],
+    relationships: [
+      { id: 'tie_npc_nightjar_market', from: 'npc_nightjar_market', to: 's1', npc1Name: 'Fen', npc1Role: 'the fence', npc2Name: 'Kit', npc2Role: 'Reeve', type: 'rivals', typeName: 'Rivals', description: 'MKFENTIE' },
+      { id: 'tie_npc_underreed_vault', from: 's1', to: 'npc_underreed_vault', npc1Name: 'Kit', npc1Role: 'Reeve', npc2Name: 'Wren', npc2Role: 'Keeper', type: 'allies', typeName: 'Allies', description: 'MKWRENTIE' },
+    ],
+    powerStructure: { factions: [{ faction: 'Low Hands', power: 2, category: 'criminal', members: [
+      { id: 'npc_nightjar_market', name: 'Fen', institution: 'Nightjar Market' }, { id: 'npc_underreed_vault', name: 'Wren', institution: 'Underreed Vault' }] }] },
+  };
+  const ENTRIES = { npc_nightjar_market: { allowImport: false }, npc_underreed_vault: { allowImport: false } };
+  const address = (k) => `card:institution:${CARD_KINDS.institution.idOf(HOUSES[k])}`;
+  const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN8)) };
+  const veil = (deltas) => w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+    [T, JSON.stringify(writeShareVeil(JSON.parse(JSON.stringify(ENTRIES)), deltas, frozen))]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  const seen = (v, words) => { const s = JSON.stringify(v ?? null).toLowerCase(); return words.filter((x) => s.includes(x.toLowerCase())); };
+  let pub;
+  /** Every road whole: the listed read (its record, its hides, its frozen page), the import read, the players' read. */
+  const roads = async () => {
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return { listed: g?.data, 'the listed hides': { ...g?.gallery_member_overrides, $veil: { ...g?.gallery_member_overrides?.$veil, snapshot: null } },
+      'the frozen page': g?.gallery_member_overrides?.$veil?.snapshot, import: i, players: p };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Front Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN8)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each house closed, pressed or not, on every road: nothing spells it; the people who front it and their ties stay, by name', async () => {
+    const opened = Object.keys(HOUSES).map((k) => ({ address: address(k), hidden: false }));
+    await veil(opened);
+    await press();
+    const open = await roads();
+    for (const road of ['listed', 'the frozen page', 'import', 'players']) {
+      for (const k of Object.keys(HOUSES)) expect(seen(open[road], [SPELT[k]]), `positive control: ${road}, the ${k} house opened`).toEqual([SPELT[k]]);
+    }
+    expect(seen(open['the listed hides'], Object.values(SPELT)), 'positive control: the listed hides, each front\'s entry').toEqual(Object.values(SPELT));
+    for (const k of Object.keys(HOUSES)) {
+      const closed = opened.map((d) => (d.address === address(k) ? { ...d, hidden: true } : d));
+      for (const pressed of [false, true]) {
+        await veil(closed);
+        if (pressed) await press();
+        for (const [road, v] of Object.entries(await roads())) {
+          expect(seen(v, [SPELT[k]]), `${road}: the ${k} house closed, ${pressed ? 'pressed' : 'not pressed'}`).toEqual([]);
+          if (road === 'the listed hides') continue;
+          expect(seen(v, ['Fen', 'Wren', 'MKFENTIE', 'MKWRENTIE']), `${road}: the fronts and their ties stay`).toEqual(['Fen', 'Wren', 'MKFENTIE', 'MKWRENTIE']);
+        }
+      }
+      await veil(opened);
+      await press();
+    }
+  });
+});
+
+describe("the chair's ruling by message (F): no served key names a person the same read does not send, closed or not", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002264';
+  const PEOPLE = [
+    { id: 'c1', name: 'Ana', role: 'Reeve' },
+    { name: 'Bo Plain', role: 'Carter' },
+    { id: 'npc_mkcovertid', name: 'Mkcovert Hale', role: 'Spy', covert: true },
+    { name: 'Mknameonly Covert', role: 'Spy', covert: true },
+    { id: 'npc_mkclosedid', name: 'Dee Shut', role: 'Clerk' },
+  ];
+  const TOWN9 = { name: 'Key Ford', tier: 'town', npcs: PEOPLE, powerStructure: { factions: [{ faction: 'Key Guild', power: 1, members: [{ id: 'npc_mkmemberid', name: 'Mkmember Covert', covert: true }] }] } };
+  const key = (n) => galleryMemberKey(n);
+  // an import setting (not closed) for every person, and the last open person's eye closed by its entry
+  const ENTRIES = Object.fromEntries([...PEOPLE, TOWN9.powerStructure.factions[0].members[0]].map((n) => [key(n), { allowImport: false }]));
+  ENTRIES[key(PEOPLE[4])] = { revealDm: false, allowImport: false };
+  const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: JSON.parse(JSON.stringify(TOWN9)) };
+  let pub;
+  /** Each road: the record it sends and the hides it sends beside it. */
+  const roads = async () => {
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return {
+      listed: { records: [g?.data, g?.gallery_member_overrides?.$veil?.snapshot], hides: g?.gallery_member_overrides, whole: g },
+      import: { records: [i?.data], hides: {}, whole: i },
+      players: { records: [p?.dossier], hides: p?.gallery_member_overrides, whole: p },
+    };
+  };
+  /** The people a record sends, with every key that names them (their own id, or their name). */
+  const namesOf = (rec) => {
+    const people = [...(rec?.npcs || []), ...(rec?.powerStructure?.factions || []).flatMap((f) => f?.members || [])].filter((n) => n && typeof n === 'object');
+    return new Set(people.flatMap((n) => [galleryMemberKey(n), galleryMemberKey({ ...n, id: undefined })]));
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides)
+      values ($1, $2, 'Key Ford', 'town', $3::jsonb, true, $4::jsonb)`, [T, OWNER, JSON.stringify(TOWN9), JSON.stringify(ENTRIES)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('a covert person with an entry that is not closed rides no key, on any road, live or frozen; an open person\'s entry still rides', async () => {
+    for (const mode of [{}, frozen]) {
+      await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+        [T, JSON.stringify(writeShareVeil(JSON.parse(JSON.stringify(ENTRIES)), [], mode))]);
+      await w.owner('select public.update_shared_page($1)', [T]);
+      const r = await roads();
+      expect(Object.keys(r.listed.hides || {}), `positive control: an open person's entry rides (${mode.mode || 'live'})`).toContain('c1');
+      for (const [road, v] of Object.entries(r)) {
+        expect(said(JSON.stringify(v.whole ?? null).toLowerCase(), ['mkcovert', 'mknameonly', 'mkmember']), `${road} (${mode.mode || 'live'}): a covert person`).toEqual([]);
+      }
+    }
+  });
+
+  it('the sweep: every person of the fixture, each road: a served key names a person that road sends', async () => {
+    for (const mode of [{}, frozen]) {
+      await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+        [T, JSON.stringify(writeShareVeil(JSON.parse(JSON.stringify(ENTRIES)), [], mode))]);
+      await w.owner('select public.update_shared_page($1)', [T]);
+      for (const [road, v] of Object.entries(await roads())) {
+        const sent = new Set(v.records.flatMap((rec) => [...namesOf(rec)]));
+        for (const n of [...PEOPLE, TOWN9.powerStructure.factions[0].members[0]]) {
+          const k = key(n);
+          if (Object.keys(v.hides || {}).includes(k)) expect(sent.has(k), `${road} (${mode.mode || 'live'}): the key of ${n.name} names a person the road sends`).toBe(true);
+        }
+      }
+    }
+  });
+});
+
 describe('Y-7 point 6: the Sharing fields reach readers only at the press; Stop sharing acts at once', () => {
   let w;
   const T = '00000000-0000-0000-0000-000000002262';
@@ -690,5 +855,39 @@ describe('Y-7 point 6: the Sharing fields reach readers only at the press; Stop 
     await w.owner('select public.stop_sharing_settlement($1)', [T]);
     const stopped = await served();
     expect(stopped, 'Stop sharing acts at once').toEqual({ listed: null, tiles: null, summaries: null });
+  });
+});
+
+describe("the chair's ruling by message (G (d)): the server's test of a house the veil may hide whole equals the client's", () => {
+  let w;
+  beforeAll(async () => { w = await boot(); }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('over every house the catalogue makes, every house a town is born with, and every declared spelling', async () => {
+    const rows = Object.entries(institutionalCatalog).flatMap(([tier, shelves]) => Object.values(shelves)
+      .flatMap((g) => Object.entries(g).map(([name, row]) => ({ name, tier, ...row }))));
+    const born = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((settType) => [1, 2]
+      .flatMap((n) => generateSettlementPipeline({ settType }, null, { seed: `g-d-${settType}-${n}`, customContent: {} }).institutions || []));
+    const INFO = ['info_calibration', 'info_query', 'info_feed', 'info_plant'];
+    const spellings = [
+      ...['criminal', 'Criminal', 'CRIMINAL', 'economic', '', 7, null].flatMap((c) => [{ category: c }, { priorityCategory: c }]),
+      ...[['clandestine', 'clandestine'], ['institutionFunction', 'clandestine'], ['subterranean', 'subterranean'],
+        ['clandestine', 'open'], ['institutionFunction', 'heals'], ['subterranean', 'none'], ['clandestine', ''], ['institutionFunction', 5]]
+        .flatMap(([k, v]) => [{ facets: { [k]: v } }, { tags: [`facet:${k}:${v}`] }, { facets: { [k]: '' }, tags: [`facet:${k}:${v}`] },
+          { facets: { [k]: v }, tags: [`facet:${k}:other`] }, { tags: [`facet:${k}:`] }, { facets: [v] }, { tags: [`facet:${k}:${v}`, `facet:${k}:x`] }]),
+      ...INFO.flatMap((key) => [
+        { serviceKeys: [key], tags: ['brokerage', 'criminal'] }, { serviceKeys: [key], tags: ['brokerage'] }, { serviceKeys: [key], tags: ['criminal'] },
+        { serviceKeys: [key] }, { serviceKeys: key, tags: ['brokerage', 'criminal'] }, { serviceKeys: [key, null, 3], tags: ['brokerage', 'criminal', 4] }]),
+      { serviceKeys: ['info_other'], tags: ['brokerage', 'criminal'] }, { serviceKeys: [null], tags: ['brokerage', 'criminal'] },
+      { tags: 'criminal' }, { facets: 'clandestine' }, {},
+    ].map((x, i) => ({ name: `Spelled ${i}`, ...x }));
+    const houses = [...rows, ...born, ...spellings];
+    const client = houses.map((h) => isHideableHouse(h));
+    expect(client.filter(Boolean).length, 'positive control: some houses may be hidden whole').toBeGreaterThan(10);
+    expect(client.filter((x) => !x).length, 'positive control: some may not').toBeGreaterThan(10);
+    expect(born.some((h) => isHideableHouse(h)), 'positive control: a town is born with such a house').toBe(true);
+    const server = (await w.q('select public._hideable_house(h) as v from jsonb_array_elements($1::jsonb) with ordinality as t(h, n) order by n',
+      [JSON.stringify(houses)])).map((r) => r.v === true);
+    const differ = houses.filter((h, i) => client[i] !== server[i]).map((h) => JSON.stringify(h).slice(0, 160));
+    expect(differ).toEqual([]);
   });
 });
