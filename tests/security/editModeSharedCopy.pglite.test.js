@@ -905,8 +905,19 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
   const strings = (v, out = []) => { if (v && typeof v === 'object') { for (const x of Object.values(v)) strings(x, out); } else if (typeof v === 'string') out.push(v); return out; };
   /** What a served document still tells of the closed houses: a string that is a house's name or catalogue id, a kind flag no
    * served name gives, a crime its kind alone gives. */
-  const tells = (doc, houses) => {
+  const tells = (doc, houses, town) => {
     const out = [];
+    // the chair's ruling by message (12:37 UTC): a service a closed house offers leaves whole; one an open house offers stays
+    const shut = new Set(houses.map((h) => String(h.name).toLowerCase()));
+    for (const [cat, list] of Object.entries(town?.availableServices || {})) {
+      if (!Array.isArray(list)) continue;
+      const key = (s) => `${s?.name}|${s?.desc}`;
+      const kept = list.filter((s) => s && !shut.has(String(s.institution).toLowerCase()));
+      const gone = list.filter((s) => s && shut.has(String(s.institution).toLowerCase()) && !kept.some((k) => k.name === s.name));
+      for (const s of doc?.availableServices?.[cat] || []) {
+        if (s && gone.some((g) => key(g) === key(s) || (s.desc != null && g.desc === s.desc && !kept.some((k) => k.desc === s.desc)))) out.push(`service: ${cat}`);
+      }
+    }
     const words = new Set(houses.flatMap((h) => [String(h.name).toLowerCase(), h.catalogId].filter(Boolean)));
     for (const s of strings(doc)) if (words.has(s.toLowerCase())) out.push(`string: ${s}`);
     const es = doc?.economicState;
@@ -927,6 +938,7 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
   it('each town, every such house closed, on every road and the frozen page; then each house closed alone: nothing tells it', async () => {
     expect(TOWNS.length, 'positive control: generated towns hold such houses').toBeGreaterThan(4);
     let opened = 0;
+    let services = 0;
     for (const [n, town] of TOWNS.entries()) {
       const T = `00000000-0000-0000-0000-0000000027${String(n).padStart(2, '0')}`;
       const houses = town.institutions.filter(isHouse);
@@ -939,7 +951,9 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
       const pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
       await veil([]);
       await w.owner('select public.update_shared_page($1)', [T]);
-      if (tells((await w.gallery(pub))?.data, houses).length) opened += 1;
+      const told = tells((await w.gallery(pub))?.data, houses, town);
+      if (told.length) opened += 1;
+      if (told.some((x) => x.startsWith('service:'))) services += 1;
       await veil(houses);
       const g = await w.gallery(pub);
       const i = await w.imported(pub);
@@ -949,16 +963,17 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
       const roads = { listed: g?.data, 'the frozen page': g?.gallery_member_overrides?.$veil?.snapshot, import: i?.data, players: p?.dossier };
       for (const [road, doc] of Object.entries(roads)) {
         expect(doc, `${town.name}: ${road} is served`).toBeTruthy();
-        expect(tells(doc, houses), `${town.name}: ${road}, every such house closed`).toEqual([]);
+        expect(tells(doc, houses, town), `${town.name}: ${road}, every such house closed`).toEqual([]);
       }
       for (const h of houses) {
         await veil([h]);
         const one = await w.gallery(pub);
         for (const [road, doc] of Object.entries({ listed: one?.data, 'the frozen page': one?.gallery_member_overrides?.$veil?.snapshot })) {
-          expect(tells(doc, [h]), `${town.name}: ${road}, ${h.name} closed alone`).toEqual([]);
+          expect(tells(doc, [h], town), `${town.name}: ${road}, ${h.name} closed alone`).toEqual([]);
         }
       }
     }
     expect(opened, 'positive control: an open house is told on the listed read').toBeGreaterThan(2);
+    expect(services, 'positive control: an open house\'s services are served').toBeGreaterThan(0);
   }, 900_000);
 });
