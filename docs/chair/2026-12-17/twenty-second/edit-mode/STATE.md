@@ -33,7 +33,11 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       players' stamp moves at a hide by the copy laid over the row before and after. The page's figures:
       `src/domain/display/printedFigures.js`. A FINDING WAS SENT TO THE CHAIR BY MESSAGE (security class); its ruling is
       awaited.
-  4. The Sharing fields into the copy: ruled (05:50 UTC, (c)), NOT BUILT.
+  4. The Sharing fields into the copy (Y-7 point 6): BUILT (EDIT MODE 4). The title, the summary, the description, the
+     picture and its words, and the tags are taken into the copy at the press, at a share that begins and in the
+     backfill, and laid by `_shared_row`; the listed read, the tiles (the list, the maker's other towns, From the maker)
+     and the summaries read serve them as they stood at the press. "Stop sharing" acts at once. The maker's own lists
+     (their towns, their comment notices) and the moderators' list read the row, as before.
   5. Not begun: E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
   editable) all land in U3; Y-11's refusal of an edit to a part that cannot be edited lands also in 225's edits guard.
@@ -46,7 +50,8 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    The list is also the mark of which parts were edited. The saved record itself is not changed by an edit. Every write is
    checked by the server.
 2. `shared_copy`: what the shared pages serve, as it stood at the last press: the record, the narrated copy and its
-   switch, the secrets switch, the maker's hides as stored, the chronicle and the edits. Written only by the new server
+   switch, the secrets switch, the maker's hides as stored, the chronicle, the edits, and the Sharing fields (title, summary,
+   description, picture and its words, tags). Written only by the new server
    function `update_shared_page`; no client write reaches it.
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
@@ -73,7 +78,7 @@ way, wait for the press.
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 19 of 19
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 20 of 20
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
@@ -100,6 +105,10 @@ hide (a hide is a save that changes what the link serves).
 The two cases "however the hides were ordered" and "the frozen page", re-aimed to a field taken back in an OPEN card (the
 class its cover), hold by two defenses, the join of hides and the second cut by the copy's own hides: either taken out
 alone they stay green; both taken out, both red; sha256 equal after.
+
+| Y-7 point 6: the Sharing fields | each field, on the listed read, the tiles and the summaries read: as at the press until the next; nothing once sharing stops | red on `06e58de8c` | the fields' laying in `_shared_row` out: red; the summaries read from the row: red; sha256 equal after each |
+
+The case file now holds 20 of 20.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -177,9 +186,10 @@ their red cases had stopped early at the base, so the base times were short. One
   generated words, server side) is to take the list off every read, and a case to pin it.
 - "Hide all secrets" and a person's own eye share one stored mark today (a person's entry closed hides the whole card):
   U4 and E3b must keep a secret's eye apart from the person's card eye. Not built.
-- Y-2 condition (c) is not yet built for the Sharing fields (title, summary, description, picture): they are still read
-  from the row, not the copy. RULED (05:50 UTC, (c)): move them into the copy; the list, the summaries read and the tiles
-  read them from there; "Stop sharing" still acts at once. NOT BUILT.
+- FOUND RED AT THE SEATING TIP, NOT BUILT: `tests/security/hostedDefaultGrants.pglite.test.js`, 31 of 53 red at
+  `91264af4` (and at this tip; one more helper since): 225's functions are not in the grant-class register
+  (`tests/security/functionGrantClasses.js`). Owed before the lane joins: each of 225's functions classed by its grants
+  (the press granted to signed-in accounts; every helper revoked from everyone), told to the chair first (security).
 - E1 on the server and the players' figures: BUILT (above). A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1, and
   one by EDIT MODE 4 (security class); E1 is not claimed whole until the chair rules on the last.
 - The second cut by the copy's own hides now has no case that reds it alone: under E1 a card's eye wins, and a field's cover
@@ -249,22 +259,20 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 4 works on. The last pushed tip is named in the newest commit's message on the lane; read the lane by name.
+EDIT MODE 4 closed at its context line. Its last push is the lane's tip; read the lane by name.
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
    than Y-16 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them, and for its
    ruling on EDIT MODE 4's finding (sent by message).
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 19 of 19, `tests/security/closedPowerFigures.test.js`
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 20 of 20, `tests/security/closedPowerFigures.test.js`
    3 of 3; the whole-chain files as listed in the newest commit's message.
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook runs.
-4. E1: built as ruled. Owed only what the chair rules on EDIT MODE 4's finding.
-5. THE SHARING FIELDS INTO THE COPY, by Y-7 point 6: `gallery_title`, `gallery_summary`, `gallery_description`,
-   `gallery_image_url`, `gallery_image_alt`, `gallery_tags` taken into the copy at every copy's making (the guard's share
-   that begins, the press, the backfill) and laid by `_shared_row`; the list, the summaries read (`get_gallery_summaries`)
-   and the tiles read them from the copy; measure first every current reader of each column (its latest definer), and
-   every test fixture that writes them after a share (each presses after, by Y-4 point 4). "Stop sharing" acts at once.
+4. E1: built as ruled. Owed only what the chair rules on EDIT MODE 4's two findings (sent by message).
+5. The Sharing fields into the copy: built. NEXT: `tests/security/hostedDefaultGrants.pglite.test.js` (31 red, found at
+   the seating tip): class 225's functions in `tests/security/functionGrantClasses.js` by their grants, the chair told
+   first; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name.
 6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
    (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share
    calls the press, `update_shared_page`, after the share itself); U3 Edit mode on the dossier (Y-6: no eye and no quill

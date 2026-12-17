@@ -9,7 +9,13 @@ update public.settlements s
          'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
          'campaign_state', case when s.campaign_state ? 'eventLog'
                                 then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
-         'dossier_edits', s.dossier_edits),
+         'dossier_edits', s.dossier_edits,
+         'gallery_title', s.gallery_title,
+         'gallery_summary', s.gallery_summary,
+         'gallery_description', s.gallery_description,
+         'gallery_image_url', s.gallery_image_url,
+         'gallery_image_alt', s.gallery_image_alt,
+         'gallery_tags', to_jsonb(s.gallery_tags)),
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;
@@ -19,4 +25,4 @@ comment on column public.settlements.dossier_edits is
 comment on column public.settlements.shared_copy is
   '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
 comment on function public.update_shared_page(uuid) is
-  '225: the press (Share, then Update shared page): the maker of a shared settlement copies the record, the narrated copy, the hides, the secrets switch, the chronicle and the edits into shared_copy.';
+  '225: the press (Share, then Update shared page): the maker of a shared settlement copies the record, the narrated copy, the hides, the secrets switch, the chronicle, the edits and the Sharing fields into shared_copy.';

@@ -95,6 +95,12 @@ mp = swap(mp, "      'settlement',  (select public._gallery_veil_fields(p.j, s.d
           "      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read\n"
           "      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false), public._closed_cards(s))\n")
 
+# the summaries read (222): the Sharing fields come from the copy (Y-7 point 6)
+gs = body('222_share_one_way.sql', 'create or replace function public.get_gallery_summaries(p_slugs text[])')
+gs = swap(gs, "    from public.settlements s\n   where s.public_slug = any (p_slugs[1:200])\n     and s.is_public = true;",
+          "    " + SHARED.replace("_shared_row(s0)", "_shared_row(s0, false)") + "\n   where s.public_slug = any (p_slugs[1:200])\n"
+          "     and s.is_public = true\n     and s0.shared_copy is not null; -- 225: the summary as it stood at the press")
+
 head = open('docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql').read()
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
@@ -110,6 +116,8 @@ out += "\n-- ── 8. the import read: 217's body, through the copy ───�
 out += im + "\n"
 out += "\n-- ── 9. the tiles: 217's body, through the copy ────────────────────────────────────────────────────────────────\n"
 out += tr + "\nrevoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;\n"
+out += "\n-- ── 9a. the summaries read: 222's body, through the copy ──────────────────────────────────────────────────────\n"
+out += gs + "\n"
 out += "\n-- ── 9b. the shared campaign map's member read: 217's body, its closed cards cut ────────────────────────────────\n"
 out += mp + "\n"
 out += tail

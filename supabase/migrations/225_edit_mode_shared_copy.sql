@@ -25,7 +25,7 @@
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
--- and _gallery_public_tile_rows and get_gallery_map, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
+-- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
 -- public._served_edits, public._closed_addresses_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
@@ -71,7 +71,14 @@ begin
       'gallery_member_overrides', coalesce(new.gallery_member_overrides, '{}'::jsonb),
       'campaign_state', case when new.campaign_state ? 'eventLog'
                              then jsonb_build_object('eventLog', new.campaign_state -> 'eventLog') end,
-      'dossier_edits', coalesce(new.dossier_edits, '[]'::jsonb));
+      'dossier_edits', coalesce(new.dossier_edits, '[]'::jsonb),
+      -- the Sharing fields (Y-7 point 6): readers see them as they stood at the press
+      'gallery_title', new.gallery_title,
+      'gallery_summary', new.gallery_summary,
+      'gallery_description', new.gallery_description,
+      'gallery_image_url', new.gallery_image_url,
+      'gallery_image_alt', new.gallery_image_alt,
+      'gallery_tags', to_jsonb(new.gallery_tags));
     new.shared_at := now();
   end if;
   if tg_op = 'UPDATE' and new.dossier_edits is not distinct from old.dossier_edits then return new; end if;
@@ -251,6 +258,13 @@ as $$
                                   else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end,
     'campaign_state', s.shared_copy -> 'campaign_state',
     'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb),
+    -- the Sharing fields (Y-7 point 6), as they stood at the press
+    'gallery_title', s.shared_copy -> 'gallery_title',
+    'gallery_summary', s.shared_copy -> 'gallery_summary',
+    'gallery_description', s.shared_copy -> 'gallery_description',
+    'gallery_image_url', s.shared_copy -> 'gallery_image_url',
+    'gallery_image_alt', s.shared_copy -> 'gallery_image_alt',
+    'gallery_tags', s.shared_copy -> 'gallery_tags',
     -- the mark of a laid row, which _shared_veil_now alone reads (a row read as stored is not cut again)
     'shared_copy', s.shared_copy || '{"$laid": true}'::jsonb));
 $$;
@@ -556,7 +570,14 @@ begin
            'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
            'campaign_state', case when s.campaign_state ? 'eventLog'
                                   then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
-           'dossier_edits', s.dossier_edits),
+           'dossier_edits', s.dossier_edits,
+           -- the Sharing fields (Y-7 point 6): readers see them as they stood at the press
+           'gallery_title', s.gallery_title,
+           'gallery_summary', s.gallery_summary,
+           'gallery_description', s.gallery_description,
+           'gallery_image_url', s.gallery_image_url,
+           'gallery_image_alt', s.gallery_image_alt,
+           'gallery_tags', to_jsonb(s.gallery_tags)),
          shared_at = stamp
    where s.id = target_id and s.user_id = auth.uid()
      and (s.is_public or s.unlisted_slug is not null)
@@ -1086,6 +1107,19 @@ as $$
 $$;
 revoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;
 
+-- ── 9a. the summaries read: 222's body, through the copy ──────────────────────────────────────────────────────
+create or replace function public.get_gallery_summaries(p_slugs text[])
+returns table (public_slug text, gallery_summary text)
+language sql stable security definer set search_path = public, pg_temp
+as $$
+  select s.public_slug, s.gallery_summary
+    from public.settlements s0
+  cross join lateral public._shared_row(s0, false) s
+   where s.public_slug = any (p_slugs[1:200])
+     and s.is_public = true
+     and s0.shared_copy is not null; -- 225: the summary as it stood at the press
+$$;
+
 -- ── 9b. the shared campaign map's member read: 217's body, its closed cards cut ────────────────────────────────
 create or replace function public.get_gallery_map(p_slug text)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
@@ -1186,7 +1220,13 @@ update public.settlements s
          'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
          'campaign_state', case when s.campaign_state ? 'eventLog'
                                 then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
-         'dossier_edits', s.dossier_edits),
+         'dossier_edits', s.dossier_edits,
+         'gallery_title', s.gallery_title,
+         'gallery_summary', s.gallery_summary,
+         'gallery_description', s.gallery_description,
+         'gallery_image_url', s.gallery_image_url,
+         'gallery_image_alt', s.gallery_image_alt,
+         'gallery_tags', to_jsonb(s.gallery_tags)),
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;
@@ -1196,4 +1236,4 @@ comment on column public.settlements.dossier_edits is
 comment on column public.settlements.shared_copy is
   '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
 comment on function public.update_shared_page(uuid) is
-  '225: the press (Share, then Update shared page): the maker of a shared settlement copies the record, the narrated copy, the hides, the secrets switch, the chronicle and the edits into shared_copy.';
+  '225: the press (Share, then Update shared page): the maker of a shared settlement copies the record, the narrated copy, the hides, the secrets switch, the chronicle, the edits and the Sharing fields into shared_copy.';

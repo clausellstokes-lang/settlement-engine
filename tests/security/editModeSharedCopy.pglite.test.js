@@ -645,3 +645,50 @@ describe("the chair's ruling by message (E1 card by card, D.2): a closed house o
     }
   });
 });
+
+describe('Y-7 point 6: the Sharing fields reach readers only at the press; Stop sharing acts at once', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002262';
+  const FIELDS = (n) => ({ gallery_title: `TITLE ${n}`, gallery_summary: `SUMMARY ${n}`, gallery_description: `<p>DESCRIPTION ${n}</p>`,
+    gallery_image_url: `https://example.com/cover-${n}.webp`, gallery_image_alt: `ALT ${n}`, gallery_tags: [`tag${n}`] });
+  const write = (f) => w.owner(`update public.settlements set gallery_title = $2, gallery_summary = $3, gallery_description = $4,
+    gallery_image_url = $5, gallery_image_alt = $6, gallery_tags = $7 where id = $1`,
+  [T, f.gallery_title, f.gallery_summary, f.gallery_description, f.gallery_image_url, f.gallery_image_alt, f.gallery_tags]);
+  let pub;
+  /** What each reader serves of the Sharing fields: the listed read, the tiles (the list and the maker's other towns), the summaries read. */
+  const served = async () => {
+    const g = await w.gallery(pub);
+    const tile = (await w.q('select name, gallery_description, gallery_image_url, gallery_image_alt, gallery_tags from public._gallery_public_tile_rows() where id = $1', [T]))[0] ?? null;
+    const sum = (await w.anon('select * from public.get_gallery_summaries($1)', [[pub]]))[0] ?? null;
+    return { listed: g && [g.gallery_description, g.gallery_image_url, g.gallery_image_alt, g.gallery_tags], tiles: tile, summaries: sum };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Field Ford', 'town', $3::jsonb)`,
+      [T, OWNER, JSON.stringify({ name: 'Field Ford', tier: 'town', npcs: [] })]);
+    await write(FIELDS('ONE'));
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each field, on every reader: as at the press until the next press; then the new; nothing once sharing stops', async () => {
+    const said1 = (v, n) => said(v, Object.values(FIELDS(n)).flat());
+    const first = await served();
+    for (const [road, v] of Object.entries(first)) expect(said1(v, 'ONE').length, `positive control: ${road} serves the fields at the share`).toBeGreaterThan(0);
+    expect(said1(first.tiles, 'ONE'), 'the tiles: every field').toEqual(['TITLE ONE', '<p>DESCRIPTION ONE</p>', 'https://example.com/cover-ONE.webp', 'ALT ONE', 'tagONE']);
+    expect(said1(first.summaries, 'ONE'), 'the summaries read').toEqual(['SUMMARY ONE']);
+    await write(FIELDS('TWO'));
+    for (const [road, v] of Object.entries(await served())) {
+      expect(said1(v, 'TWO'), `${road}: a change waits for the press`).toEqual([]);
+      expect(said1(v, 'ONE'), `${road}: as at the press`).toEqual(said1(first[road], 'ONE'));
+    }
+    await w.owner('select public.update_shared_page($1)', [T]);
+    for (const [road, v] of Object.entries(await served())) {
+      expect(said1(v, 'TWO').length, `${road}: at the press`).toBeGreaterThan(0);
+      expect(said1(v, 'ONE'), `${road}: the old fields leave at the press`).toEqual([]);
+    }
+    await w.owner('select public.stop_sharing_settlement($1)', [T]);
+    const stopped = await served();
+    expect(stopped, 'Stop sharing acts at once').toEqual({ listed: null, tiles: null, summaries: null });
+  });
+});
