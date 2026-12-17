@@ -16,10 +16,13 @@ A successor on another account starts here alone.
 3. `npm ci`. Browser cases run through a scratch config outside the repository that points the runner at
    `/opt/pw-browsers/chromium`, traces off, and sets each `webServer` entry's `cwd` to the checkout.
 4. Job (A) is DONE, pushed and accepted (Y-3); its security file cured by the chair's word (push 2).
-5. Job (B): THE LIST is gathered (L1 to L43); the design and unit suites are measured on the base (tables below);
-   cures (1), (2) and (3) are pushed (push 2). NEXT: the browser suite once on the base (`npx playwright test` with
-   the scratch config, Chromium, traces off, in the background, its log read through a file); then (4), the rest in
-   the list's order: each red of the unit, design and browser tables re-run by name first (a timed case may have been
+5. Job (B): THE LIST is gathered (L1 to L43); the design, unit and browser suites are measured on the base (below);
+   cures (1), (2), (3) pushed (push 2); L12 and L27 pushed (push 3). NEXT, (4), the rest in the list's order: L1
+   (any test pinning the hero's sepia blot: none red in the unit run; read the browser reds of `look-buttons-*`),
+   L2 (`node scripts/generate-wash-outlines.mjs --check`), L4 (`e2e/library-folder-head.spec.js`, 5 red), L5, L6
+   (`editorHalo` A2a and A2b: a byte-identical capture, likely FOR THE OWNER'S SIGNING, never re-recorded), L8
+   (`wordsBuildC` DS4: the ruled line gone from `CampaignImportPanel.jsx`: a ruling of words, to the chair), L14
+   onward; then the reds of the three tables not on the list, by name: each red of the unit, design and browser tables re-run by name first (a timed case may have been
    load), then cured where its cause lies or named. Not this seat's: the engine (births, goldens), `supabase/`,
    `tests/security/` (name to the chair), the sign-in pop-up, the map, EDIT MODE 1's files.
 
@@ -28,7 +31,8 @@ A successor on another account starts here alone.
 | # | commit | what |
 |---|---|---|
 | 1 | `22b62d3abd68` | job (A): the session view hidden behind `src/config/sessionView.js` |
-| 2 | (this commit) | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
+| 2 | `f264b24a5` | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
+| 3 | (this commit) | L12 and L27 cured; the browser measure |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -188,7 +192,17 @@ AFTERWARDS; the lanes' own lists those lines point to)
   two that read the ledger branch `review-fixes-2026-07-08` a fresh clone does not hold (`ledgerCitationIntegrity`,
   `provenanceMap`). NOTE: while it ran, this seat ran single files beside it, so a timed case among the 384 may be load
   alone; each is re-run by name before it is cured or called a red.
-- BROWSER (the whole e2e suite, the Chromium project): next, after push 2.
+- BROWSER (the whole e2e suite, 463 tests in 60 files, the Chromium project, the container's Chromium through the
+  scratch config, traces off), 05:56 to 06:40 UTC (37 min): 313 passed, 142 failed, 8 skipped. Red by spec:
+  arrow-header 3; bookmarks-one-spot 1; box-action-lines 5; change-settings-line 2; create-first-screen 2;
+  create-search-echo 4; create-search-held 4; dossier-bookmarks-box 1; dossier-bookmarks 1; dossier-ground 3;
+  draft-actions-box 5; draft-bar-name-first 2; draft-bar-name 2; edit-mode-verbs-in-the-box 2 (EDIT MODE 1's, Y-3
+  point 5); engine-remote-flagged 4; flow-a-generate-save-export 1; flow-b-auth-credits-ai 10; flow-c-save-journey 1;
+  flow-d-export 2; flow-f-single-dossier 1; footer-strip-fade 3; frame-floating-panel 1; gallery-card-foot 4;
+  library-folder-head 5 (L4); library-phone-controls 2; link-sign-census 2; look-buttons-guarantees 1;
+  notes-tab-column 1; phone-horizontal-overflow 7; pinned-footer 4; regional-causality 2; saved-head-strip 2;
+  signin-one-container 48 (24 of them SIGNIN 17 unit 2's states, cured by (2); 2 named; the rest unread);
+  visual-polish 3; war-tab-column 1 (the War tab hidden by the owner's word: to re-aim to its switch).
 
 ### THE UNIT RED TABLE (the base, 219 files; path under `tests/` unless it starts `docs/`; the count of red cases, "load" where the file failed to load)
 
@@ -202,6 +216,8 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | (2) | `e2e/signin-one-container.spec.js`, SIGNIN 17 unit 2 (L38): "a button keeps the full column" | the owner's alignment rule of 18:10 UTC on 2026-12-16 (each button its own width) overrules the clause; three state reaches waited for words the word pass changed | RE-AIMED to the rule, not loosened: each button narrower than the column and each row of buttons centred on the column's middle within a pixel; the reaches wait for the pages' own words now ("Choose a new password" to "Set password", "This page completes" to "This reset link is missing or expired.", "Your email is confirmed" to "Email confirmed."). Chromium: the 24 state cases pass | push 2 |
 | (3) | `tests/ui/setNewPasswordPage.test.jsx` (6, L37) | the cases look for a button named "set new password"; the word pass made it "Set password" (`src/copy/en.js` `auth.setNew.submit`, at the twelfth merge) | re-aimed: `{ name: /^set password$/i }` in all nine lookups (two of them, the absent button in the failure states, now read the live word instead of a word no page prints); 8 of 8 | push 2 |
 | A7 | `tests/security/openingPanelsReadThePage.test.jsx` (4, job (A)) | the hidden Table View | the chair's word Y-3 point 3: see JOB (A) point 7 | push 2 |
+| L12 | `tests/components/libraryLedgerPhone.test.jsx` "the row keeps its Open control, and the ledger drops to two data columns" (1) | the case looked for the stored key "town"; the cell prints the tier by its label (`TIER_LABELS`, "Town", capitalised) | re-aimed to `TIER_LABELS.town`, the product's own label, imported from `src/components/new/design.js` | push 3 |
+| L27 | `tests/lint/errorCopyBaseline.test.js` (2: the baseline and the budget of zero) | two raw error lines arrived in components since the ratchet closed at zero: `FeedbackWidget.jsx` "Message not sent. Try again." and `SingleDossierSuccessPage.jsx` "The PDF could not be made. Try again." | the product mended, NO WORD CHANGED: the success page's line reads `t('errors.libraryPdfFail')`, whose words are the same letter for letter; the feedback line reads a new key `errors.feedbackSendFail` holding its own words; the budget stays 0 | push 3 |
 
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,

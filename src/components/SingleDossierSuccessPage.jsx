@@ -32,7 +32,7 @@ import { verifySingleDossierPurchase } from '../lib/stripe.js';
 import { useStore } from '../store/index.js';
 import { SINGLE_DOSSIER } from '../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
-import { supportMailto } from '../copy/support.js';
+import { supportMailto } from '../copy/support.js'; import { t } from '../copy/index.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js';
@@ -208,7 +208,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       await generateSettlementPDF(settlement, { isAnonymous: false });
     } catch (e) {
       console.error('[SingleDossierSuccess] PDF generation failed:', e);
-      setDownloadError('The PDF could not be made. Try again.');
+      setDownloadError(t('errors.libraryPdfFail'));
     } finally {
       setDownloading(false);
     }

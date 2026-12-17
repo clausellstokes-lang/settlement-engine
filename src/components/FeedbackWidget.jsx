@@ -22,6 +22,7 @@
  * open/submit state) so that mount is a one-liner. Styling uses this tree's
  * theme vocabulary only — no new raw colors.
  */
+import { t } from '../copy/index.js';
 import { useState, useEffect } from 'react';
 import { Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
@@ -100,7 +101,7 @@ export default function FeedbackWidget({ visible = true }) {
       setSent(true);
       setMessage('');
     } catch {
-      setError('Message not sent. Try again.');
+      setError(t('errors.feedbackSendFail'));
     } finally {
       setSending(false);
     }
