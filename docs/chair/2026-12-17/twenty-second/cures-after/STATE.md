@@ -35,7 +35,8 @@ A successor on another account starts here alone.
 | 2 | `f264b24a5` | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
 | 3 | `f0bf4b54a` | L12 and L27 cured; the browser measure |
 | 4 | `304b344f0` | the chair's Y-8 point 7, both parts |
-| 5 | (this commit) | STATE: the pop-up case's plant and three cold runs of the security file |
+| 5 | `d680b70544f7` | STATE: the pop-up case's plant and three cold runs of the security file |
+| 6 | (this commit) | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
