@@ -58,8 +58,11 @@ begin
           or tg_op = 'UPDATE' and (new.shared_copy is distinct from old.shared_copy or new.shared_at is distinct from old.shared_at)) then
     raise exception 'The shared copy is written by Update shared page alone' using errcode = '42501';
   end if;
-  -- the first share is a press: a row that comes to be shared with no copy takes it in the same write, on every path
-  if (new.is_public or new.unlisted_slug is not null) and new.shared_copy is null then
+  -- a share that begins is a press: a row that comes to be shared (with no copy, or not shared before this write) takes a
+  -- fresh copy in the same write, on every path
+  if (new.is_public or new.unlisted_slug is not null)
+     and (new.shared_copy is null
+          or tg_op = 'UPDATE' and not coalesce(old.is_public, false) and old.unlisted_slug is null) then
     new.shared_copy := jsonb_build_object(
       'data', new.data,
       'ai_data', new.ai_data,

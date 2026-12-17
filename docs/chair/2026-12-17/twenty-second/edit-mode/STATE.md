@@ -34,7 +34,8 @@ All on the saved settlements table. Written, not applied: the owner applies it a
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
 
-THE FIRST SHARE IS A PRESS: a row that comes to be shared with no copy takes its copy in that same write, on every path.
+A SHARE THAT BEGINS IS A PRESS (the chair's ruling of 05:53 UTC): a row that comes to be shared, the first time or again
+after a stop, takes a fresh copy in that same write, on every path.
 225 fills the copy for every town shared before it, from the row as it stands.
 
 THE READS: the Gallery's page, the players' page, the import read and the Gallery's list read a shared row through one
@@ -51,7 +52,7 @@ way, wait for the press.
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 11 of 11
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 12 of 12
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
@@ -69,8 +70,7 @@ hide (a hide is a save that changes what the link serves).
 
 ## THE CHRONICLE (the chair's ruling (b) of 05:50 UTC), A GUARANTEE
 
-The chronicle is its own record: a card's eye does not reach its lines. A line is withheld only by the chronicle's own
-eyes, where the page gives it eyes.
+The chronicle is its own record, withheld by its own eyes.
 
 ## THE 62 RED CASES (Y-4 point 4), each file run by name on this tree
 
@@ -177,7 +177,7 @@ EDIT MODE 2 closed at its context line after `605c87fd` and this STATE.
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
    than Y-6 naming EDIT MODE. Ask the chair by message for the two limits of its ruling (a) of 05:50 UTC on E1 (given by
    message only, never pushed).
-2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 11 of 11.
+2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 12 of 12.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole. Never
    write a file in the tree while a push's hook runs (its lint reads the tree).
 4. E1 FIELD BY FIELD, by ruling (a): under a closed eye every server read sends a card's name and nothing else of it, for

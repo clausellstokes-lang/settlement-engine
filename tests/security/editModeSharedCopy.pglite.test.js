@@ -193,8 +193,7 @@ describe('Y-4 point 2 and Y-5: a closed eye acts at once; an opening and the swi
     await w.owner('select public.share_settlement_unlisted($1)', [T]);
     link = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
     const p = await w.players(link);
-    await w.owner('select public.revoke_settlement_unlisted($1)', [T]);
-    await w.owner('select public.publish_settlement($1)', [T]); // one way at a time (222): back in the Gallery
+    await w.owner('select public.publish_settlement($1)', [T]); // one way at a time (222): back in the Gallery, shared throughout
     return { g, i, p };
   };
   beforeAll(async () => {
@@ -330,5 +329,39 @@ describe("the chair's word of 05:50 UTC: an eye reopened before the press; the f
     expect(await version(), 'the stamp moves').not.toBe(v0);
     await set('party_live = false');
     await w.owner('select public.publish_settlement($1)', [T]);
+  });
+});
+
+describe("the chair's ruling of 05:53 UTC: a share that begins is a press", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000225d';
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Again Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify({ ...TOWN, name: 'Again Ford' })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('pressed with "No", stopped, set to "Yes", shared again either way: no secret is sent', async () => {
+    const set = (sql) => w.owner(`update public.settlements set ${sql} where id = $1`, [T]);
+    const slugs = async () => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [T]))[0];
+    for (const way of ['gallery', 'link']) {
+      await w.owner('select public.publish_settlement($1)', [T]);
+      await set('gallery_share_dm = true');
+      await w.owner('select public.update_shared_page($1)', [T]);
+      expect(said(await w.gallery((await slugs()).public_slug), [SECRET]), `${way}: positive control, "No" pressed`).toEqual([SECRET]);
+      await w.owner('select public.unpublish_settlement($1)', [T]);
+      await set('gallery_share_dm = false');
+      if (way === 'gallery') {
+        await w.owner('select public.publish_settlement($1)', [T]);
+        const s = await slugs();
+        expect(said(await w.gallery(s.public_slug), [SECRET]), 'the listed read').toEqual([]);
+        expect(said(await w.imported(s.public_slug), [SECRET]), 'the import read').toEqual([]);
+        await w.owner('select public.unpublish_settlement($1)', [T]);
+      } else {
+        await w.owner('select public.share_settlement_unlisted($1)', [T]);
+        expect(said(await w.players((await slugs()).unlisted_slug), [SECRET]), "the players' read").toEqual([]);
+        await w.owner('select public.revoke_settlement_unlisted($1)', [T]);
+      }
+    }
   });
 });
