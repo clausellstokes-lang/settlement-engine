@@ -25,10 +25,19 @@ section CURES AFTER 4 below.
 
 A successor on another account starts here alone.
 
-CURES AFTER 4'S PLACE (read first; it supersedes the "NEXT, IN ORDER" of point 5 where they differ): Y-15 point 4 (d) BUILT
-(push 16), (a) BUILT (push 17), (b) BUILT but for ARM 3's one new strip site (push 18; `ActionLine.jsx :: node` NAMED TO THE
-CHAIR); (c) and (e) HELD by Y-15. NEXT: the chair's 08:26 message (1) L23's sentinel (a DRAFT to the chair before any
-push), (2) L25, (3) L28's census, (4) `rawButtonBaseline`'s count; then (ii) and (iii) of point 5.
+CURES AFTER 4'S PLACE (read first; it supersedes the "NEXT, IN ORDER" of point 5 where they differ). BUILT: Y-15 point 4
+(d) (push 16), (a) (push 17), (b) but for ARM 3's one new strip site (push 18). HELD by Y-15: (c) and (e). THE CHAIR'S
+08:26 MESSAGE: (1) L23's runbook lines DRAFTED (`L23-DEPLOY-DRAFT.md` beside this file; sent to the chair; NOTHING of
+`docs/DEPLOY.md` is changed until the chair's word: then put the head line and the seven entries in, exactly as ruled,
+and run `tests/lint/testRatchet.test.js` and `tests/docs/deployRunbookFreshness.test.js`); (2) L25 MEASURED, (b) and (c)
+DONE BY MEASURE, (a) PART-MEASURED (figures and the budgets' dates; the module attribution NOT made: see CURES AFTER 4);
+(3) L28's census: (a) MEASURED in part (see CURES AFTER 4), (b) and (c) NOT STARTED; (4) MEASURED and named. NEXT, IN
+ORDER: the chair's word on the four rows NAMED below (ActionLine's strip, the DEPLOY draft, the raw button, the census
+fall); (2)(a)'s attribution (two instrumented builds: the budgets' signing `319d75ac1d` (2026-11-19, in reach after `git
+fetch --deepen=1500 origin lane/cures-after-2026-12-17`) and the tip, each by a scratch vite config whose plugin writes
+every chunk's modules and rendered sizes; diff by module; name the units by `git log` of the largest growers; send the
+table; build nothing); (3) (b) the `/settlements` bare rise 0 to 3, then (c) the banking down; then (ii) and (iii) of
+point 5.
 
 1. Read the seating message (the chair's `seats/` folder on the record), COMMON-TWENTIETH, COMMON-TWENTY-FIRST,
    COMMON-TWENTY-SECOND, the start file above and this file whole. Fetch the record and read Y-entries newer than
@@ -118,7 +127,8 @@ push), (2) L25, (3) L28's census, (4) `rawButtonBaseline`'s count; then (ii) and
 | 15 | `4c2279761aa9` | STATE alone: the chair's message of 08:26 UTC (after the close) set in the RESUME PLAN |
 | 16 | `38fe29e07900` | CURES AFTER 4: L20 `proseNumerics` (Y-15 (d)): two words exempted by exact row; the npcComponents row out; the ceilings down to the census, 165 |
 | 17 | `ffa291329658` | CURES AFTER 4: L17 `voiceMechanics` (Y-15 (a)): a doctype's `!` is not a word; the inline script passes by one declared row |
-| 18 | (this commit) | CURES AFTER 4: L19 `presumedThings.walker` (Y-15 (b)): the rows follow the words; ARM 3's new strip named |
+| 18 | `5ef950fca` | CURES AFTER 4: L19 `presumedThings.walker` (Y-15 (b)): the rows follow the words; ARM 3's new strip named |
+| 19 | (this commit) | CURES AFTER 4: STATE; the L23 runbook draft (a record, not the runbook); L25 and L28 measures; CURES AFTER 4 closed |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -487,6 +497,45 @@ server centres them on the base too (its style order differs), so no browser cas
   `node.map(textOf).join('')` reads a React node's children, not a declared pool). Banking it needs a ruled after-base
   reason (the strip reasons are `strip-before-draw`, `not-a-draw`); rewriting working code to suit the guard is not done.
 
+- (2026-12-17 08:26 message, item 1) L23's sentinel: the head line and seven entries DRAFTED in `L23-DEPLOY-DRAFT.md` (each
+  only what its file's header guarantees) and sent to the chair. `docs/DEPLOY.md` untouched; the sentinel stays red until the
+  chair's word.
+- (item 2) L25, `npm run build` then `npm run verify:dist` on `5ef950fca` (exit 1): 12 red files. Beyond CURES AFTER 3's six:
+  `arrowHeaderAssets`, `brandDerivatives` and `aiMediaProvenance` (the strip's repaint: L16, FOR THE OWNER'S SIGNING);
+  `engineBundleReplay` and `engineServiceCore` (the edge bundle, the same cause as the parity's); `accountGalleryLazy`
+  ("galleryVeil is in the build: expected false to be true": a lazy guard's presence anchor that no longer ships, L25 (c)'s
+  kind, NOT YET READ). (a) SIZES, OVER BUDGET, NO BUDGET RAISED: first paint raw 1,322,749 (budget 1,175,492, signed
+  2026-11-19 LASTCLOSE-SIGN), gzip 415,727 (373,999), Brotli 348,281 (313,994); the engine chunk 950,002 (909,928, the same
+  signing); the generation worker 2,937,578 (2,579,708, the chair's ruling B3, 2026-11-15); render-blocking CSS 22,729
+  (19,800). The module attribution is NOT made (the RESUME PLAN says how). (b) WHICH COMMIT MOVED THEM, BY BISECT (first
+  parent), TOUCHED NOTHING: the landing fixture (last emitted `64fcebd4dc`, 2026-12-05) first fails its own `--check` at
+  `430b203cbf` (2026-12-13, "fifth join 1: the trunk at c96026e7cf8e": the engine-step and supply lanes); the edge bundle
+  (last built `319d75ac1d`, 2026-11-19) first differs from the local engine at `60075eaf5b` (2026-11-20, landing point 77,
+  NAMES: a power takes its article, a second mention a pronoun), and every engine change since adds to it. Re-emitting either
+  is a stored fixture's re-record or an edge bundle rebuilt: not this seat's. (c) THE TWO SENTINELS: NEITHER CHUNK SHIPS, so
+  nothing is re-anchored and nothing touched: the table clerk's module is in no chunk (its only importer reaches it by a
+  dynamic import behind `TABLE_CLERK_OFFERED = false`, `src/lib/tableClerkOffered.js`; none of its strings is in `dist/`);
+  the guidance notes leaf is imported only by `SurveyorNote.jsx`, which no file imports (its mount left `SampleDashboard`).
+- (item 3) L28 `phoneChromeFloor.census`, (a) MEASURED IN PART: the walk derives its routes (35 and more), parses 514 and more
+  files and 10 sub-floor keys, all as before; what fell is the count of JUDGED SUB-FLOOR SIZES: 1,345 on the tip; 1,442 just
+  before CURES LOOK 1 unit (12) (`34141509f^`) and 1,441 after it, so that unit is not the cause; at or above 2,000 at
+  `64fcebd4dc` (2026-12-05). BY BISECT (first parent, the anti-vacuity line alone): first under the floor at `57174a757e`
+  (2026-12-13, "fifth join 5: lane/site-page-create-2026-12-08 at 2e0f5f70491c"), 1,942; it fell further by later merges
+  (1,442 before the words' floor unit, 1,345 on the tip), not bisected below 1,942. The cause by file is NOT measured:
+  next, a per-file diff of the judged sites between `57174a757e^` and `57174a757e`, then between `34141509f` and the tip. So the walk reaches its pages; the sizes it judges are fewer.
+- (item 4) `rawButtonBaseline`'s count, 33 over 32: the new raw button is `src/App.jsx` line 731, the phone bar's back-to-top
+  seat (CURES LOOK 1 unit (22) item 1, `6225ad22c1`, a ruled look; the bar's other seats are raw buttons in the same file).
+  `Button` and `IconButton` add their own press motion and classes (`oc-m-press sf-btn`), so drawing the seat with either
+  changes the ruled look: NAMED TO THE CHAIR, nothing changed, the ceiling not raised.
+
+## CURES AFTER 4 CLOSED
+
+At its context line, after push 19. Built: L20, L17, L19 (but ARM 3's strip). Measured and named: L23's draft, L25 (b) and
+(c), L25 (a)'s figures, L28's census (a) in part, the raw button. Not reached: L25 (a)'s attribution, L28 (b) and (c), (ii)
+and (iii). Scratch kept nowhere: the vitest config (point 3's), the bisect scripts (a worktree, `git bisect run --first-parent`
+on the fixture's `--check`, the parity test, and the census's anti-vacuity line) are described here so a successor remakes
+them.
+
 ## CURES AFTER 3 CLOSED
 
 At its context line, after push 14 (STATE alone). Y-15 (08:15 UTC) accepted push 11 and ruled L17, L19 and L20 for
@@ -548,6 +597,15 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
   dossier's row (T-30 point 3 (a)). Cause: rulings accepted before the twelfth merge (L14).
 - `tests/components/arrowHeader.test.jsx`: (f) the example view `screen` to `compare`; (g) the phone bar's five buttons
   to six, five destinations and the arrow last. Cause: CURES LOOK B 3 unit (58) and CURES LOOK 1 unit (22) item 1 (L16).
+
+CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
+
+- (L20, CURES AFTER 4) THE CEILINGS' FIGURE: the ruling named 180; the census measured 166 banked and 167 live, so the +1 arm
+  is green only at the exact count: the ceilings came down to 165. Only down.
+- (L19, CURES AFTER 4) the Forge page's name ("Back to Forge", "Chosen in Forge") banked under `after-base: site-verb-2026-12`
+  (the site's verb, its page named by it) rather than a new reason; one new reason, `after-base: strict-pass-2026-12`, for the
+  two catalogue lines that are not the app's names.
+- (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
 
