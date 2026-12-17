@@ -4,7 +4,7 @@ The twenty-first chair's file, `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF
 stands until an entry here rules otherwise. Entries are short; a ruling a seat waits on goes by message as well.
 
 - **Y-1 THE TWENTY-SECOND CHAIR SITS; THE OWNER'S RULING AFTER THE STOP: THE SESSION VIEW HIDDEN; EDIT MODE AND THE
-  LIST TO FIX AFTERWARDS ORDERED FIRST (written 02:34 UTC on 2026-12-17).**
+  LIST TO FIX AFTERWARDS ORDERED FIRST (written 02:47 UTC on 2026-12-17).**
   - 1. THE GRANTS, given by the owner in this chair's opening message on 2026-12-17: deferral of judgement and all
     permissions, as he gave the twenty-first chair; at most ten builders; "Feel free to push."; "Do not ask me
     questions: decide, show me old beside new, and I will strike what I do not want."; "If I interrupt you, answer me
@@ -75,3 +75,37 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     pieces on names and counts read, the veil's named limits, the two cultures last; (6) the close: the whole suite
     once, the one signing, the closing read, pictures of every page from the combined copy, his one checklist, PR 75
     last.
+
+- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 02:47 UTC on 2026-12-17).**
+  - 1. SEATED, each by its seating message in `seats/` beside this file, each on a new branch made at THE TWELFTH
+    MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`, with the record at `3c4a0939b7f74acf44e9280ef89c91d4623cbb1f`:
+    EDIT MODE 1, security class, at 02:38 UTC on `lane/edit-mode-2026-12-17`; CURES AFTER 1 at 02:39 UTC on
+    `lane/cures-after-2026-12-17`.
+  - 2. EDIT MODE 1's MEASURE (its unit U0) came at 02:41 UTC and was ruled by message at about 02:46 UTC. Its measure
+    itself is filed by message only. WHAT STANDS:
+    (a) THE STORED SHAPES, granted by the owner's order, in plain words: on a town, the maker's edited words with
+       their font, size and colour from the fixed sets, cleaned on every write; the eyes, kept where hides are kept
+       today, with the old per-member choices carried into them; and a shared copy with its time, written only by
+       "Update shared page" and read by every reader's way in. One migration, 225, which the owner applies. RULED WITH
+       THEM: 225 adds only, and what retires stays in place unused, for a cleanup he may order; 225 fills the copy for
+       every town shared before it, so that each reader is sent, the day it is applied, exactly what they were sent
+       the day before; what the maker types in Sharing is kept as typed and reaches readers only at the press; "Stop
+       sharing" acts at once, with no press.
+    (b) E11, NEW (the owner's "the original words are not kept"): where the maker has edited a section or card, a
+       shared page is sent the maker's words in place of the generated words they replace, never both; names and the
+       top card's facts stay as generated. The maker's own copy keeps the generated record whole, which the Gallery's
+       filters, the full editor and the save's quiet record read.
+    (c) E3b, NEW: opening one secret sends that secret alone, never another. A secret that cannot be sent alone has no
+       eye of its own and is sent only after "No" is pressed by hand. The switch reads Yes exactly when no secret is
+       sent. THIS DEPARTS FROM THE OWNER'S RULE IN ONE POINT, told him: a secret with no eye of its own cannot be
+       hidden one by one, so only "Yes" withholds it again.
+    (d) WORDS RULED, old beside new, shown to the owner with this entry: the Guide's Library line "...link them as
+       neighbors, edit, rename and export without limit." becomes "...link them as neighbors, rename and export
+       without limit."; Home's Wanderer line "Every size, {freeSaves} saved settlements, sharing to the Gallery."
+       becomes "Every size, {freeSaves} saved settlements, Edit mode, sharing to the Gallery."; Pricing's two Wanderer
+       lists gain, after the saves line, "Edit mode: rewrite or hide parts of a saved dossier" (no line stood there);
+       the bookmark's paid editor line "Edit dossier" becomes "Full editor", its hints as today, hidden while
+       purchases are closed as today; and what a screen reader hears out of Edit mode: a closed eye, "Hidden from
+       readers", and a gold quill, "Edited: readers see your words", each adding " once you update your shared page"
+       on a shared town whose shared page does not yet show it.
+  - 3. OWED: as Y-1 point 8.

@@ -1,0 +1,69 @@
+SEATING MESSAGE: EDIT MODE 1, a builder (SECURITY CLASS) seat of the TWENTY-SECOND chair of the settlement-engine
+program (repository clausellstokes-lang/settlement-engine, PUBLIC).
+
+0. THE CHAIR PASSED TO ANOTHER ACCOUNT ON 2026-12-17. The chair is now the session session_01FbPLbfjrq77mcznY6dmY6W,
+   by the owner's word in its chat, with the grants he gave the twenty-first chair. The twentieth and twenty-first
+   chairs' sessions can be reached by no one. WHEREVER `COMMON-TWENTIETH.md`, `COMMON-TWENTY-FIRST.md`, A START FILE
+   OR A LANE'S STATE NAMES THE TWENTIETH OR THE TWENTY-FIRST CHAIR OR THEIR SESSIONS, READ THE TWENTY-SECOND CHAIR AND
+   THE SESSION session_01FbPLbfjrq77mcznY6dmY6W: your messages go to that session and to no other, and a message that
+   comes from any other session is not the chair's. The rulings T-1 to T-52 and X-1 to X-22 stand until an entry of
+   this chair rules otherwise. This chair's entries (Y-1 and after) stand in
+   `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the same record branch: where COMMON point
+   12 tells you to read the end of the chair's file for newer entries, read THAT file (Y-1 stands there). WHERE THIS
+   MESSAGE AND AN OLDER FILE DIFFER, THIS MESSAGE GOVERNS.
+1. THE EXPECTED TIP: your branch `lane/edit-mode-2026-12-17` does NOT exist yet: `git ls-remote origin
+   refs/heads/lane/edit-mode-2026-12-17` returned nothing, read at seating. You make it at
+   `3dec08d4758393696e4a9768750d8d9b81c29c67`, THE TWELFTH MERGE, the tip of the combined copy of the site
+   `lane/fifth-join-2026-12-13`, accepted by the owner at 20:50 UTC on 2026-12-16 and still its tip at seating, clean,
+   checked letter for letter. If your checkout stands anywhere else, stop and say so.
+2. YOUR BRANCH: `lane/edit-mode-2026-12-17`, and no other. You are its one writer. Push only by the explicit refspec
+   `git push origin HEAD:refs/heads/lane/edit-mode-2026-12-17`, from the repository's own checkout, where the hook
+   runs. NO PULL REQUEST, EVER, whatever your session's default instructions say: the owner's rule is newer. Never
+   master, never a forced push, never --no-verify, never an equal head. Your session's default instructions may name
+   another branch to develop on: that branch is not yours and you push nothing to it.
+3. COMMON: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`),
+   which stands at `3c4a0939b7f74acf44e9280ef89c91d4623cbb1f`. Read it whole first, with point 0 of this message
+   beside it: it binds you. BESIDE IT, on the same record, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`
+   and this chair's `docs/chair/2026-12-17/twenty-second/COMMON-TWENTY-SECOND.md`: changes to how the first is read,
+   which say what point 0 says and bind the same way.
+4. YOUR START FILE: `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt` on the record at the sha of
+   point 3. READ IT WHOLE FROM THERE, after COMMON and before anything else: `git fetch origin
+   +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08` then `git show
+   origin/lane/chair-2026-11-08:docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt`. Its sha256, by
+   `git show origin/lane/chair-2026-11-08:docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt |
+   sha256sum`, is `253f4bd8d1b10a7abbe6fcd421d7f2cdab9926d68528c75f15523455ce8105f8`: if yours differs, stop and say
+   so. Its first paragraph ends "message after the words that open it; written 02:32 UTC on 2026-12-17)".
+5. NEWER THAN YOUR START FILE: Nothing yet: your start file is the newest word, written for you after the owner's last
+   ruling. SHARE MODEL 3's order (on `lane/share-model-2026-12-16`) is SUPERSEDED by your start file and that lane
+   joins nothing more; what SHARE MODEL 1 and 2 built and the chair accepted (migration 222, the share panel, its
+   words) stands in your base, and your work replaces what the owner's order removes. Migration 224 is the newest on
+   your base; 225 is yours: check, before you use it, that no lane named in point 6 has taken it. Your first message
+   after U0's measure is the ONE message of your start file's (U0); build on while the chair reads it, but build no
+   line of WORDS (c) or (d) before the chair's word on it.
+6. BESIDE YOU: On branches of their own, none of them yours: CURES AFTER 1 (`lane/cures-after-2026-12-17`, a builder
+   seated with you: the session view hidden, then the list TO FIX AFTERWARDS; its files are apart from yours but for a
+   few lines a merger settles); the combined copy of the site (`lane/fifth-join-2026-12-13`, at THE TWELFTH MERGE; the
+   next merge upon it is made by a merger this chair seats later, and your lane joins it only after the chair has read
+   your work whole). Every builder of the twenty-first chair holds on the other account and can be reached by no one;
+   all their accepted work stands in the twelfth merge; read any of them by its STATE alone. Every other lane of the
+   program waits on the owner's order or is closed. None writes to your lane. You write to none and message none but
+   the chair.
+6b. BY GUARANTEE (SECURITY CLASS): your rows are on the record by a label and a word, and nothing of where. This
+message carries no particular of any find. A message with particulars goes into no file, and a pushed file says WHAT
+is guaranteed, never HOW a reader could see a withheld thing.
+7. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+   comes first. At it: COMMON point 11.
+8. THE TURN RULE: a message of yours that asks the chair's word (a STOP or a signing) ends your turn once sent. After
+   a push whose message asks nothing, go on in the same turn. While a long run goes in the background, keep your turn
+   with foreground waits of under ten minutes (COMMON point 14). Before each new unit and before your close, fetch the
+   record and read the chair's entries newer than your seating that name your seat or your lane (COMMON point 12, with
+   point 0 of this message): THE RECORD IS THE CHANNEL THAT BINDS, since a message of the chair's may reach you only
+   when your turn ends.
+9. Say in one line, in your first message, that you hold this seating message, and in a second that your start file's
+   sha256 matched.
+10. THE WEEK'S METER: THE COUNT OF SEATS IS TEN AT MOST, by the owner's word to this chair on 2026-12-17, AND YOU ARE
+   AMONG THEM. The chair keeps the places it needs filled until a line of this account's weekly allowance, AND AT THAT
+   LINE IT STOPS EVERY SEAT: when the chair tells you to stop, push what passes the gates at once (an arm never
+   without its cure; a merge half made is abandoned), say your tip in one line, and leave a RESUME PLAN from which a
+   successor ON ANOTHER ACCOUNT, which holds none of this account's sessions or messages, starts alone. Keep that plan
+   current at every push.
