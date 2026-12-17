@@ -78,6 +78,31 @@ A FINDING WAS SENT TO THE CHAIR BY MESSAGE (security class); E1 is not claimed w
 
 Nothing yet.
 
+## THE CHAIR'S RULINGS ON U0 (received by message at the seat's close, 02:55 and 03:08 UTC; build them)
+
+1. The stored shape ACCEPTED, on five conditions: (a) 225 adds only; what retires (the Live and Snapshot field, the
+   players' live stamp) stays in place unused, named here for a cleanup the owner may order: `$veil.mode`, `$veil.at`,
+   `$veil.snapshot` in gallery_member_overrides, and `party_live` with `settlement_party_live`. (b) 225 fills the copy for
+   every town shared before it (done, section 10). (c) What the maker types in Sharing is kept on the row as typed and
+   reaches readers only at the press. (d) Stop sharing acts at once, with no press (true today: the reads key on the way
+   itself). (e) PREFERRED: the copy holds only what readers may be sent, made at the press by the reads' own code, the
+   reads still applying it; if the whole record stays in the copy, say why in one line. NOT YET WEIGHED.
+2. E11, NEW: where a part is edited, a shared page is sent the maker's words IN PLACE OF the generated words, never both;
+   the generated words leave as a closed eye's would (names and the top card's facts stay). NOT BUILT: today 225 serves
+   the edits beside the record.
+3. THE SWITCH: Yes is today's player projection; No is today's reveal less the closed eyes. Opening one secret sends that
+   secret alone; a secret has its own eye only where the server can send it alone (a person's); others go only with No
+   pressed by hand. The switch reads Yes exactly when no secret is sent. Add case E3b: one secret opened, sent alone,
+   every other withheld, each kind by name.
+4. WORDS (c) RULED: the Guide and Home drafts as sent (see the U0 message); add to BOTH Wanderer feature lists in
+   `src/copy/en.js`, right after the saves line: 'Edit mode: rewrite or hide parts of a saved dossier'; the bookmark's
+   paid line "Edit dossier" reads "Full editor", hints and hiding as today, "Stop Editing" stays.
+5. WORDS (d) RULED: closed eye "Hidden from readers", gold quill "Edited: readers see your words"; on a shared town whose
+   page does not yet show that hide or edit, each adds " once you update your shared page"; a tooltip says the same.
+6. Send the chair each security unit's sha the moment it is pushed; nothing joins until the chair has read it whole.
+7. YOURS (03:08): `e2e/edit-mode-verbs-in-the-box.spec.js` is red at its positive control at both widths, on the base
+   too; cure it where its cause lies when the bookmark is rebuilt, re-aimed to the owner's ruled form; none loosened.
+
 ## THE GENERATOR
 
 `gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 from the current bodies (run from the repository
@@ -85,8 +110,8 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-1. Fetch the chair's record and read `CHAIR-HANDOFF-TWENTY-SECOND.md` for entries naming EDIT MODE: the rulings on the U0
-   message (the secrets switch, WORDS (c) and (d), the "Full editor" line) and on the finding come there.
+1. Read THE CHAIR'S RULINGS ON U0 above, then fetch the chair's record and read `CHAIR-HANDOFF-TWENTY-SECOND.md` for
+   newer entries naming EDIT MODE (the stamp's guarantee in partyLiveVersion and the finding sent by message are open).
 2. Check out this branch at its tip. `npm ci`. Run `sh scripts/gate-tail.sh npx vitest run
    tests/security/editModeSharedCopy.pglite.test.js`: 5 of 5 green.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
