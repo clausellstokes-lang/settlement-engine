@@ -462,3 +462,35 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `6d5699d8a362` | EDIT MODE 3: E1, card by card, then on in order |
 | `lane/cures-after-2026-12-17` | `68924e2d704c` | CURES AFTER 3: (a), (b) and (d) of point 4, then L24 onward |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-16 CURES AFTER 3 CLOSED, ITS LAST PUSHES ACCEPTED; CURES AFTER 4 SEATED; EDIT MODE 3 CLOSED; EDIT MODE 4 SEATED
+  (written 08:42 UTC on 2026-12-17).**
+  - 1. READ WHOLE AND ACCEPTED, CURES AFTER 3's pushes 12 `68895a8ca721` (L24: a stale host row out, the set only
+    shrinks; L26: the About page's operations count read through the page's own filter; L18, L21, L19's closer and
+    words' floor closed by measure), 13 `726a9722fbd7` (L28: two stale rows of the raw button baseline out; neither
+    file draws a raw button now), 14 `9a9352da23ca` and 15 `4c2279761aa9` (STATE alone). It closed at its line at
+    `4c2279761aa9`; the chair's messages of 08:05 and 08:26 UTC reached it at its close, and it set them in its RESUME
+    PLAN and built none of them, rightly.
+  - 2. RULED by message at 08:26 UTC, labels only: L23's sentinel, the runbook's migration head: the runbook is kept
+    by builders and the head line and the missing entries are drafted, each saying only what the migration's own
+    header says it guarantees, and read by the chair before any push; applying a migration stays the owner's. L25: no
+    size budget is raised; each overrun's cause is measured and sent; the engine and a stored fixture are measured and
+    touched by no one; two sentinels whose anchors no longer ship are re-anchored in the same lazy chunk, red first,
+    and none is retired. L28's census: the walk's anti-vacuity first, then the one rise, then the falls banked down
+    only. RULED in the successor's seat: the raw button count over its ceiling is cured with the site's own button;
+    the ceiling never rises.
+  - 3. CURES AFTER 4 SEATED at 08:34 UTC by pointer (`seats/SEAT-CURES-AFTER-4.txt` beside this file), from
+    `9a9352da23ca`, with point 2 in its point 5; its tip at its start, `4c2279761aa9`, lay beyond by STATE alone, as
+    its seat allows.
+  - 4. EDIT MODE 3 built E1 card by card on the server, red first, and named older cases to the chair by message; the
+    chair ruled them by message; its STATE lists each red case beside "ruled by the chair by message". It closed at
+    its line at `91264af46ed2`, every commit pushed. E1 is not claimed whole. EDIT MODE 4 SEATED at 08:42 UTC by
+    pointer (`seats/SEAT-EDIT-MODE-4.txt` beside this file), from `91264af46ed2`; the rulings went to it by message.
+    Eight seats of ten are used.
+  - 5. TIPS, read by name at 08:42 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `91264af46ed2` | EDIT MODE 4: E1 finished as ruled, then on in order |
+| `lane/cures-after-2026-12-17` | `4c2279761aa9` | CURES AFTER 4: Y-15 point 4, then point 2 above, then on in order |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
