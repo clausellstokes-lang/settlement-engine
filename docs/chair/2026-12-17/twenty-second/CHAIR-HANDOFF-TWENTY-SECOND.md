@@ -608,3 +608,26 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
 | `lane/chair-2026-11-08` | this entry's commit | the record |
+
+- **Y-20 THE OWNER'S ORDER AFTER THE STOP: THE FORGING SCREEN'S BOX IS REDESIGNED TO FIT THE THEME (written 21:00 UTC
+  on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, on a picture of the forging screen: "Also needs a redesign to fit with the theme, less
+    opaque to see behind it but the straight edges are bothering me." ORDERED, as part of the look.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 21:00 UTC, on the combined copy of the site, the screen as it is beside
+    two mockups taken at the same moment of the forging: (A) a torn parchment note; (B) a soft wash with no edge at
+    all. Both carry the same text: ink on parchment in place of light on dark, the book's serif in place of the
+    typewriter face, oxblood for the title and the step under way, and an oxblood ink line over a dotted trail for the
+    progress. RULED, the owner's to strike: (B) is built. `drawings/FORGING-BOX.md` beside this file holds both, in
+    what a builder needs.
+  - 3. WHERE IT GOES: it is the look's, so it joins the look's work before the thirteenth merge. The fix-list builder
+    of Y-19 point 4 (b) takes it, or a builder of its own. Built, it is shown to the owner on the combined site, old
+    beside new, at the same moment of the forging.
+  - 4. Y-19 POINT 4 STANDS, with point 3 above added to it. TIPS, read by name at 21:00 UTC, unchanged but for the
+    record's own:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `05ab163e558e` | EDIT MODE 5 closed at its line; its RESUME PLAN names what is owed, in order |
+| `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built; Y-20 adds the forging box |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+| `lane/chair-2026-11-08` | this entry's commit | the record |
