@@ -422,3 +422,43 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `6d5699d8a362` | EDIT MODE 3: its work on `0138212bccf8`, pushed; the chair reads it |
 | `lane/cures-after-2026-12-17` | `077a52acae27` | CURES AFTER 3: the header strip as ruled, then L17 onward |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-15 EDIT MODE 3'S REBASED PUSH AND CURES AFTER 3'S FIRST PUSH, ACCEPTED; FIVE REDS RULED; THE OWNER TOLD OF WHAT
+  WAITS FOR HIS SIGNING (written 08:15 UTC on 2026-12-17).**
+  - 1. READ WHOLE AND ACCEPTED, EDIT MODE 3's push `6d5699d8a362`: its work put on `0138212bccf8` by rebase, as Y-12
+    point 2 ruled, the guard unchanged; two cases added, each red first on the old guard and with a plant, hold Y-5 on
+    both ways a share begins again. It goes on with E1, card by card, then the rest in its order; Y-9, Y-10 and Y-11
+    are built in U3.
+  - 2. READ WHOLE AND ACCEPTED, CURES AFTER 3's push 11 `68924e2d704c` (L16 (b), as ruled in Y-14 point 3): Forge's
+    word and the two wood runs beside it measured again on the repaint, so that the header's glow and press areas
+    follow the new word; the arrow header's browser case re-aimed to "Forge" and "Back to the Compendium"; red first
+    with a plant; the glow's picture checked, old beside new. Six of the strip's checks stay red for the owner, each
+    from the repaint's encode: its bytes, its sha256, its credit, its round trip, About's two runs and the logo seal's
+    cord.
+  - 3. CLOSED BY MEASURE, sent by message and accepted at 08:05 UTC: L18 (the Gallery's listing guards and fold mark),
+    L21 (the wizard's back origin) and L19's corner case of the landing's closer, each green on the base.
+  - 4. RULED by message at 08:05 UTC, on five reds that CURES AFTER 3 named:
+    - (a) L17, `voiceMechanics`: working code is not rewritten to suit a guard of words. A doctype is never a word;
+      the inline script's source passes by one exact row naming its file and its string, with its reason; no file is
+      let off the guard; where the exemptions count against a ceiling, it rises by exactly those rows.
+    - (b) L19, the presumed-things walker: the rows follow the words. A stale row is re-keyed to the re-worded line it
+      stands for; a line new from a ruled pass is banked under the register's own named reason, citing the pass and
+      the row that made it; the app's own names "Forge" and "Library" are not things of a town. No ruled word changes.
+      STATE gives the net change in rows, each new row with its citation.
+    - (c) L19 and L23, the packets' check: HELD. Measured first and sent to the chair, packet by packet. One of the
+      five stands on a page about money: nothing for it is pushed before the chair reads it.
+    - (d) L20, `proseNumerics`: the two new hits are words the scanner reads as numbers; exactly those two are
+      exempted, with their reason, and the ceiling is ratcheted down to the new count, 180, never up.
+    - (e) L22, the sovereignty lighting contract's walker: HELD. CURES AFTER 3 sends which files pushed its count over
+      the frozen ceiling, and what bringing each into the contract would take; the estate's census waits with it.
+  - 5. TOLD THE OWNER at 07:47 UTC, in plain words, the four things that wait for his signing: the Filters trigger's
+    sizes (L6); the old sample cards' two fixtures (L14 (d)); the strip's credit and bytes (L16 (a) and (c)); and the
+    choice of Y-14 point 3, a measure to the strip as shipped or a cleaner encode of the repaint. The chair advised
+    him to sign all four. Nothing is re-recorded before his word "sign".
+  - 6. TIPS, read by name at 08:15 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `6d5699d8a362` | EDIT MODE 3: E1, card by card, then on in order |
+| `lane/cures-after-2026-12-17` | `68924e2d704c` | CURES AFTER 3: (a), (b) and (d) of point 4, then L24 onward |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
