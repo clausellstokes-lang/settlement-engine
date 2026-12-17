@@ -30,7 +30,8 @@
   "after-base: site-library-2026-12": "a line written or reworded after the instrument's base that names the site's own Library page (where a person's saved settlements are kept), not a house of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
   "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
   "after-base: guide-label-forge": "the Guide's Quick start names the printed label of the app's own control, \"Forge a draft\", letter for letter where the Guide must name it: to forge is the app's own verb for making a settlement (N-105 point 6), and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
-  "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone)."
+  "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
+  "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -65,24 +66,16 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Forge a draft",
-    "476fc65f72a0e16b"
-   ]
-  ],
-  "src/components/HomeHero.jsx": [
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Pick a size and forge a settlement, from thorpe to metropolis.",
-    "5d42d9f4d60843c4"
+    "Forge a settlement",
+    "4b089af875d12f18"
    ]
   ],
   "src/components/HowToUse.jsx": [
    [
     "smith",
     "after-base: guide-label-forge",
-    "Forge a draft",
-    "476fc65f72a0e16b"
+    "Forge a settlement",
+    "4b089af875d12f18"
    ],
    [
     "house: library",
@@ -93,8 +86,8 @@
    [
     "garrison",
     "root",
-    "Walls, garrison, threat response, fortification profile.",
-    "d96bffe21fb8c51c"
+    "Walls, garrison, fortifications, and how threats are met.",
+    "2b870707ffa0997e"
    ],
    [
     "smith",
@@ -105,14 +98,14 @@
    [
     "house: library",
     "after-base: site-library-2026-12",
-    "In the Library",
-    "55c9c6bf72db67ce"
+    "Use the Library and the Gallery",
+    "0289b595f5811535"
    ],
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Where you forge a settlement, in Basic or Advanced mode.",
-    "8c8ef0fc1907794c"
+    "Forge a settlement. Signed in, choose Basic or Advanced.",
+    "82150c4f0bb17218"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -139,12 +132,32 @@
     "c263d1d156d4c2bc"
    ]
   ],
+  "src/components/SingleDossierSuccessPage.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Save the settlements you forge",
+    "c655dec2109ad064"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Go to Library",
+    "fdfa9195b2903d57"
+   ]
+  ],
   "src/components/account/AccountDataPrivacySection.jsx": [
    [
     "house: library",
     "family",
-    "Your library has",
-    "d9e748dcf52cbab4"
+    "Your Library has room for",
+    "4215a741e4f7787f"
    ],
    [
     "house: library",
@@ -205,14 +218,14 @@
    [
     "market",
     "root",
-    "Mechanically-derived disputes: market contests, border incursions, intelligence operations.",
-    "b469199bff37ffcf"
+    "Disputes drawn from the two settlements and their relationship: market contests, border incursions, intelligence operati",
+    "1516313058dd61df"
    ],
    [
     "famine",
     "word",
-    "Multiple stresses compound. Famine + Political Fracture means food distribution is contested by powers.",
-    "5a479f37a48602ab"
+    "Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.",
+    "94ce9072b2bb8b1c"
    ],
    [
     "house: fishing",
@@ -231,6 +244,12 @@
     "family",
     "Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.",
     "c18118a0a1b436cc"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Chosen in Forge under Regional threat, or rolled when a settlement is forged.",
+    "be0c2a5111cd318e"
    ]
   ],
   "src/components/compendium/CustomContentCommitControls.jsx": [
@@ -387,12 +406,6 @@
    [
     "house: library",
     "family",
-    "Imported to your library",
-    "5392af7b7ccdc2d5"
-   ],
-   [
-    "house: library",
-    "family",
     "Clone the public-safe version into your library",
     "d648fdfb4431425e"
    ]
@@ -411,12 +424,28 @@
     "e4de3c96aa8b0bfc"
    ]
   ],
+  "src/components/generate/ChangeModeBar.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Back to Forge",
+    "a6206e97f2cc9b55"
+   ]
+  ],
+  "src/components/generate/FoundingWorlds.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
+   ]
+  ],
   "src/components/generate/PlaceInRegionCard.jsx": [
    [
     "house: library",
     "after-base: site-library-2026-12",
-    "No campaigns yet. Create one in the Library, then return here.",
-    "22832a6b59d97ed1"
+    "No campaigns yet. Create one in the Library.",
+    "52602f32dd0b6360"
    ]
   ],
   "src/components/generate/SaveToLibraryButton.jsx": [
@@ -441,6 +470,14 @@
     "4b089af875d12f18"
    ]
   ],
+  "src/components/generate/WizardOutputToolbar.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Back to the start of Forge. The current draft is discarded.",
+    "3162d49eb171b104"
+   ]
+  ],
   "src/components/generate/characterPresets.js": [
    [
     "garrison",
@@ -451,8 +488,8 @@
    [
     "house: hunter's lodge",
     "family",
-    "Monster Hunters' Lodge",
-    "5b92ba2cefa187e6"
+    "Monster hunters' lodge",
+    "aeb3b505f247ef99"
    ]
   ],
   "src/components/home/LandingArtifacts.jsx": [
@@ -461,14 +498,6 @@
     "family",
     "[LandingArtifacts] fixture forge failed:",
     "d67052b9aaa7be42"
-   ]
-  ],
-  "src/components/home/WelcomeBackCard.jsx": [
-   [
-    "smith",
-    "family",
-    "Forge a follow-up",
-    "c39e3543f12d9786"
    ]
   ],
   "src/components/home/landingFixture.js": [
@@ -519,80 +548,92 @@
    [
     "granary",
     "root",
-    "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "9014c8c9849cc31a"
+    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
+    "67edab5429542585"
    ],
    [
     "garrison",
     "root",
-    "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "9014c8c9849cc31a"
+    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
+    "67edab5429542585"
    ],
    [
     "mill",
     "root",
-    "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "9014c8c9849cc31a"
+    "Ask a table what happened after they burned the granary. In most games, nothing: the fire was a scene, and the scene is ",
+    "67edab5429542585"
    ],
    [
     "watch",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
-    "0e30b95f37b5c937"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
+    "cf8da4420e955acd"
    ],
    [
     "mill",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
-    "0e30b95f37b5c937"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
+    "cf8da4420e955acd"
    ],
    [
     "temple",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
-    "0e30b95f37b5c937"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
+    "cf8da4420e955acd"
    ],
    [
     "smith",
     "family",
-    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
-    "0e30b95f37b5c937"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions: the mill, the forge, the churc",
+    "cf8da4420e955acd"
    ],
    [
     "temple",
     "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
-    "524191da721f92ab"
+    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
+    "0726b42036f82a47"
    ],
    [
     "garrison",
     "after-base: words-2026-12",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
-    "524191da721f92ab"
+    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; your conditions gave you a garrison an",
+    "0726b42036f82a47"
    ],
    [
     "house: tannery",
     "after-base: words-2026-12",
-    "The five priority sliders don&rsquo;t guarantee institutions. They shift their probability and interact, so a high-Relig",
-    "c8f7f95d39251cf7"
+    "The five priorities make an institution more or less likely; they guarantee none. They also interact, so high Religion w",
+    "25f617334c24ffac"
    ],
    [
     "famine",
     "after-base: words-2026-12",
-    "Two stresses together make a third, named thing. Famine in a politically fractured settlement becomes food distribution ",
-    "ac2a0333ed2d2c2d"
+    "Famine in a divided settlement becomes a fight among its powers over food, which changes who hoards, who controls the gr",
+    "b2989283de40dc9d"
    ],
    [
     "famine",
     "after-base: words-2026-12",
-    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
-    "3bfbfa7eb437493b"
+    "pressures, each with its reasons, so &ldquo;high external threat&rdquo; always names the army or the famine behind it. A",
+    "574c97df14b04e4f"
    ],
    [
-    "war",
-    "after-base: words-2026-12",
-    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
-    "3bfbfa7eb437493b"
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next condi",
+    "115b36e803b22940"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Homebrew rarely dies for want of ideas. It dies of bookkeeping. Thirty settlements need an economy, people with reasons ",
+    "b70a9bb87f55e8a4"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Your conditions and what came before go in; the same start always forges the same settlement.",
+    "ed8c30e5fa884228"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -635,6 +676,20 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
+   ]
+  ],
+  "src/components/howto/aboutSchematics.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "The loop: your conditions forge the dossier, the dossier draws the maps, AI writes the narration from the dossier, and p",
+    "14dcc80028b14cc1"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "One step: your conditions go in, and the same start always forges the same settlement.",
+    "8c51d32881ea4977"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -965,6 +1020,20 @@
     "00b8c0b243849636"
    ]
   ],
+  "src/components/organic/DraftActions.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Sign in to forge again",
+    "ec7de5eda9e2cd9a"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "One forge a day without an account.",
+    "905819e40cadf194"
+   ]
+  ],
   "src/components/organic/samples/PricingSample.jsx": [
    [
     "smith",
@@ -1217,8 +1286,8 @@
    [
     "house: library",
     "after-base: site-library-2026-12",
-    "This writes the settlement&rsquo;s destruction into its canon and cannot be undone. The dossier stays in your Library, m",
-    "78021194a1fc27e8"
+    "stays in your Library, marked destroyed.",
+    "7868c9ed2bf0df25"
    ]
   ],
   "src/components/settlements/LivingWorldSignalRow.jsx": [
@@ -1245,6 +1314,28 @@
     "family",
     "At war, besieging ",
     "6b4ce28d875f880f"
+   ]
+  ],
+  "src/components/settlements/SampleCard.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own ",
+    "5ef882a0f111c47f"
+   ]
+  ],
+  "src/components/settlements/SampleDashboard.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge your own from a sample.",
+    "73fc2ef36e1ab6f7"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Save a settlement you forge, or forge your own from a sample.",
+    "70a1cb6456e5c3de"
    ]
   ],
   "src/components/surveyor/AutonomyPanel.jsx": [
@@ -8776,14 +8867,14 @@
    [
     "plague",
     "word",
-    "The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz",
-    "0eed353b9d78474b"
+    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
+    "ef92a1ec955b5a5a"
    ],
    [
     "quarters",
     "word",
-    "The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz",
-    "0eed353b9d78474b"
+    "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague",
+    "ef92a1ec955b5a5a"
    ]
   ],
   "src/data/roadsProse.js": [
@@ -8816,8 +8907,8 @@
    [
     "docks",
     "implied",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
+    "A harbor town with docks and a harbor master, where the merchant guilds and the religious authorities both hold power.",
+    "fc62ae5e4b99161a"
    ],
    [
     "house: common grazing",
@@ -8828,8 +8919,8 @@
    [
     "house: merchant guild",
     "family",
-    "A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.",
-    "be53beba542ee95b"
+    "A harbor town with docks and a harbor master, where the merchant guilds and the religious authorities both hold power.",
+    "fc62ae5e4b99161a"
    ],
    [
     "house: mine",
@@ -10874,6 +10965,12 @@
     "family",
     "Merchant Hunters Lodge",
     "8317f176423f6514"
+   ],
+   [
+    "market",
+    "after-base: strict-pass-2026-12",
+    "Leaves the settlement's scores, defense, and market as they are; a power echoing or opposing the neighbor's may rarely a",
+    "ad7a609de226a78d"
    ]
   ],
   "src/domain/compendium/generated/compendiumData.generated.js": [
@@ -11114,8 +11211,8 @@
    [
     "house: library",
     "family",
-    "Captures the correct owner's resolved custom definitions for legacy campaigns so future simulation cannot drift with lat",
-    "2e6d27ac7e5d04d0"
+    "Saves into an older campaign the custom content its owner had, so later edits to the library do not change how its world",
+    "32a39d84b55bd832"
    ],
    [
     "house: fishing",
@@ -11206,6 +11303,18 @@
     "after-base: site-library-2026-12",
     "Saves one imported campaign whole, and adds it to the library only after the save is confirmed.",
     "1cbd0c030a268c49"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Update the forge's settings",
+    "d32b6277875799c7"
+   ],
+   [
+    "market",
+    "after-base: strict-pass-2026-12",
+    "Leaves the settlement's scores, defense, and market as they are; a power echoing or opposing the neighbor's may rarely a",
+    "ad7a609de226a78d"
    ]
   ],
   "src/domain/compendium/searchIndex.js": [
@@ -28674,11 +28783,6 @@
   [
    "src/components/home/LandingArtifacts.jsx",
    "chronicle",
-   "not-a-draw"
-  ],
-  [
-   "src/components/home/LandingArtifacts.jsx",
-   "receipts",
    "not-a-draw"
   ],
   [
