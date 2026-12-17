@@ -194,8 +194,9 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze([
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const WOOD_RUNS = /* @__PURE__ */ Object.freeze([
-  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 569 }),
-  /* @__PURE__ */ Object.freeze({ x0: 646, x1: 668 }),
+  // Forge's two runs, re-measured on the owner's repaint of 2026-12-16 (Create painted as Forge).
+  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 574 }),
+  /* @__PURE__ */ Object.freeze({ x0: 641, x1: 668 }),
   /* @__PURE__ */ Object.freeze({ x0: 702, x1: 726 }),
   /* @__PURE__ */ Object.freeze({ x0: 813, x1: 836 }),
   /* @__PURE__ */ Object.freeze({ x0: 870, x1: 895 }),
@@ -412,12 +413,13 @@ export function fullSlots(part, s) {
 }
 
 /**
- * NAV_WORD: the painted lettering inside each region (Create, Library, Realm, Compendium,
- * Gallery, About), measured as the columns carrying three or more ink pixels.
+ * NAV_WORD: the painted lettering inside each region (Forge, Library, Realm, Compendium,
+ * Gallery, About), measured as the columns carrying three or more ink pixels. Forge's was
+ * re-measured on the owner's repaint of 2026-12-16; the other five stand as first measured.
  * @type {Readonly<Record<string, Readonly<Span>>>}
  */
 export const NAV_WORD = /* @__PURE__ */ Object.freeze({
-  generate: /* @__PURE__ */ Object.freeze({ x0: 569, x1: 646 }),
+  generate: /* @__PURE__ */ Object.freeze({ x0: 576, x1: 640 }),
   settlements: /* @__PURE__ */ Object.freeze({ x0: 727, x1: 812 }),
   realm: /* @__PURE__ */ Object.freeze({ x0: 896, x1: 968 }),
   compendium: /* @__PURE__ */ Object.freeze({ x0: 1037, x1: 1176 }),

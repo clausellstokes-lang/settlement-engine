@@ -10,6 +10,11 @@ CURES AFTER 2 (successor, seated 2026-12-17 by the same chair; seating message i
 matched) took the lane at `91aa8a2a5509876cc67049286f5a322c5b1aabec` (read by name; checkout equal). It holds CURES
 AFTER 1's start file, chain and plan. Its pushes continue the table below from 7.
 
+CURES AFTER 3 (successor, seated 2026-12-17 by the same chair; seating message in the chair's `seats/` folder; the same
+start file, sha256 `53f5e946...6647f2`, matched) took the lane at `077a52acae2762522dbe65da5f1c610c99016bf1` (read by
+name; checkout equal). It holds the same chain and the chair's ruling on L16 (b) after push 10. Its pushes continue
+the table below from 11.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
@@ -30,8 +35,9 @@ A successor on another account starts here alone.
    run belongs to which word, and to STOP before building if they do not map cleanly; pictures of the header old beside
    new from the built site at desktop and phone width; re-run `e2e/arrow-header.spec.js`); HOLD (a) and (c) for the
    owner (the credit, the bytes and the sha256 cases stay red, named FOR THE OWNER'S SIGNING). Push 10: (b) MEASURED AND
-   STOPPED (see L16 (b) under NAMED TO THE CHAIR): the repaint re-encoded the whole strip. NEXT, IN ORDER: (i) the chair's
-   word on L16 (b) after that stop, read from the chair's file (an entry newer than Y-13) or a message; (ii) L17 onward
+   STOPPED (see L16 (b) under NAMED TO THE CHAIR): the repaint re-encoded the whole strip. THE CHAIR'S WORD AFTER THAT
+   STOP (in CURES AFTER 3's seating message): re-measure only Forge's word and the runs beside it; every other region's
+   reds stay red, FOR THE OWNER'S SIGNING. Push 11 (CURES AFTER 3): BUILT (CURES row L16 (b)). NEXT, IN ORDER: (ii) L17 onward
    (L15 is `tests/security`, not this seat's); (iii) the reds of the three tables not on the list, by name, each re-run
    alone first (the browser table's `look-buttons-guarantees` "/pricing at 1440: G3", "Forge a settlement cut by
    div.sg-table-wrap", is one, met in L1's run) in the list's order (the items between are settled: see THE LIST'S
@@ -54,7 +60,8 @@ A successor on another account starts here alone.
 | 7 | `da9c52415f97` | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
 | 8 | `9823e068e` | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
 | 9 | `835748ac4` | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
-| 10 | (this commit) | STATE alone: L16 (b) measured and STOPPED by the chair's condition; CURES AFTER 2 closed at its line |
+| 10 | `077a52acae27` | STATE alone: L16 (b) measured and STOPPED by the chair's condition; CURES AFTER 2 closed at its line |
+| 11 | (this commit) | CURES AFTER 3: L16 (b) as the chair ruled: Forge's word and its two wood runs re-measured; the arrow header's browser spec (3) re-aimed to ruled words |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -263,6 +270,8 @@ AFTERWARDS; the lanes' own lists those lines point to)
 
 | L14 | `tests/components/createFirstScreen.guards.test.jsx` (14 red of 28; 12 on X-10's count) | four accepted changes the file never followed: (a) the strict pass's unit A, row 33 (`371316b30`): the old component's button reads "Forge your own <name>", the file still pressed "Visit <name>" (8 cases); (b) CURES LOOK 3 unit (27), look and words, accepted for the ninth merge: a visitor's title is the one gold button ("Forge a settlement"), the station and "Forge a town" left, the note's "Sign in" a link (the visitor's census, its boxes walk and its gold action: 3 cases); (c) the owner's word of 2026-12-14 (T-30 point 3 (a)): a made settlement stands on the dossier's wash, so the table lists `settlement` (1 case); (d) the two stored fixtures of the old component's markup (2 cases) | RE-AIMED, each to its ruling, every other assertion kept: (a) the mount's verb "Forge your own"; (b) the visitor's census reads "Forge a settlement", "Sign in", the three "Open <name>"; the boxes walk and the gold action read the visitor's forge by who forges ("Forge a town" for a member, unchanged); (c) `pages.settlement` equals the dossier's row `{ wash: 'dossier', width: 'dossier' }` where it read "not listed". (d) NOT RE-RECORDED: FOR THE OWNER'S SIGNING. 26 of 28 | push 8 |
 
+| L16 (b) | `tests/build/arrowHeaderAssets.test.js` (3 of its 8: Forge's lettering "generate: lettering spans 576..640, table says 569..646"; the runs beside it "548..569" and "646..668" not maximal; the CONTROL's column 600, now between two letters) and `e2e/arrow-header.spec.js` (3) | the owner's repaint of 2026-12-16 (`56e99bbcc`, Create painted as Forge); the spec: the nav word "Create" became "Forge" at `/forge` (STRICT L 1 unit (F), the owner's word of 2026-12-16) and the Compendium's "Back" became "Back to the Compendium" (STRICT E 1) | THE CHAIR'S RULING AFTER PUSH 10, BUILT: by the test's own detectors (no committed measuring tool for the strip exists in `scripts/`), on the shipped strip: `NAV_WORD.generate` 569..646 to 576..640 (ink rows 21 to 48, inside `WORD_ROWS`); `WOOD_RUNS` 548..569 to 548..574 and 646..668 to 641..668 (columns 574, 575 and 640 are neither ink nor plain wood, faint strokes of the new letters); the control's column 600 to 604, the new word's middle (13 dark pixels). The glow follows the word through `glowSpan`: strip 559..656 to 566..650; built site at 1440, the focused glow box OLD x 351.4 w 58.2, NEW x 355.6 w 50.4 CSS px. The press area is binding to binding and does not move (both 328.2, w 104.6). Cuts 558 and 657 keep their 10 plain columns each side; `SLOT_TONE` at both and the filler's colour and contrast riders over the widened `WOOD_COLUMNS` stay green. Red first: the base reds above. PLANT: Forge's first run one column wider (548..575) reds "run 548: column 574"; taken out, sha256 equal. The spec RE-AIMED to the ruled words, every assertion kept: the tab order and the click's route read "Forge" and `/forge`; the sub-page's control `/^Back to the Compendium$/` (present, then gone at the landing). Results: the asset file 25 of 31 (the 6 left are below, FOR THE OWNER'S SIGNING), `arrowGeometry` and `arrowHeader` whole green, the spec 15 of 15 in Chromium. Pictures, old above new, from the built site (`vite build --mode e2e`, `vite preview`): `pictures/l16b-header-1440-old-new.png`, `l16b-header-390-old-new.png` (the phone's compact arrow draws no Forge region: equal), `l16b-forge-glow-1440-old-new.png` (Forge focused, its glow) | push 11 |
+
 | L16 | `tests/components/arrowHeader.test.jsx` (2 of 28) | (f) the example view, the DM Screen with no settlement open, went onto the wash (CURES LOOK B 3 unit (58), `screen.empty`), so it no longer stands on today's ground; (g) the back-to-top arrow is the phone bar's last seat (CURES LOOK 1 unit (22) item 1, the chair's order of 01:18 UTC on 2026-12-16), a sixth button | RE-AIMED: (f) the example is the comparison page (`compare`, a view no row lists), every assertion kept; (g) six buttons, five of them destinations, the arrow ("Scroll to top") the last. 28 of 28 | push 9 |
 
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
@@ -329,6 +338,8 @@ server centres them on the base too (its style order differs), so no browser cas
   only Forge's word and its two runs, or take the noise too, or wait for the owner's own file (a lossless export of
   the repaint would leave every other region byte-equal in pixels).
 
+  BUILT BY CURES AFTER 3 on the chair's word (push 11, CURES row L16 (b)); the rest went to FOR THE OWNER'S SIGNING.
+
 ## CURES AFTER 2 CLOSED
 
 At its context line, after push 10. Built: L4, L8, L14 (12 of 14), L16 (component, 2). Closed by measure: L1, L2, L5.
@@ -355,6 +366,12 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- `e2e/arrow-header.spec.js` (CURES AFTER 3): the tab order's and the click's word "Create" to "Forge", its route
+  `/create` to `/forge`; the Compendium sub-page's control `/^Back$/` to `/^Back to the Compendium$/`. Cause: words
+  ruled and accepted (STRICT L 1 unit (F); STRICT E 1) (L16).
+- `tests/build/arrowHeaderAssets.test.js` CONTROL (CURES AFTER 3): the lettering column 600 to 604. Cause: the column
+  600 read the middle of the painted Create; 604 reads the middle of the painted Forge (L16 (b)).
+
 - `src/components/HowToUse.jsx` `GUIDE_CONTROLS`: rows 'Open Tonight' and 'Session mode' removed, old: both mapped to
   their files; new: absent; cause: the Guide no longer quotes either word.
 - `e2e/library-folder-head.spec.js` `measureHead`: old, the head is the fold's `parentElement`; new, the fold's
@@ -369,6 +386,17 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
   to six, five destinations and the arrow last. Cause: CURES LOOK B 3 unit (58) and CURES LOOK 1 unit (22) item 1 (L16).
 
 ## FOR THE OWNER'S SIGNING
+
+- L16 (a) and (c), `tests/build/arrowHeaderAssets.test.js` (a), 4 cases, HELD FOR THE OWNER by the chair's ruling of
+  07:34 UTC: the strip's bytes (OLD 70,230, NEW 69,618) and sha256, its credit chunk (the injector's XMP, gone in the
+  repaint) and the round trip with its control. Red, not touched.
+- L16, THE OTHER REGIONS' READINGS, `tests/build/arrowHeaderAssets.test.js`, 2 cases left red by the chair's ruling after
+  push 10: "every wood run is plain and maximal" (OLD green; NEW "run 1397..1431 is not maximal", "run 1503: column
+  1528", both About's, which the owner did not repaint) and (f2) the cord runs (OLD `[79, 118], [368, 407], ...`; NEW
+  the logo plate's red seal read as `[369, 374]` and `[375, 404]`, so the case stops before its glow lines). CAUSE: the
+  repaint re-encoded the whole strip lossily, so every region moved by a few levels (the measure under NAMED TO THE
+  CHAIR, L16 (b)). The owner chooses: a measure to the shipped file, or a cleaner encode of the repaint (a lossless
+  export would leave every other region equal in pixels). No pixel of the painting changed here.
 
 - L6, `tests/components/primitives/editorHalo.test.jsx` A2a and A2b (the phone sheet's byte captures, the Gallery's and
   the Library's consumers, closed and opened): NOT RE-RECORDED. Measured, the one difference in all four renders is two
