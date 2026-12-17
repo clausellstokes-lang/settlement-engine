@@ -5,6 +5,11 @@ Seated by the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W) on 2026-12-
 `fd2d0ce08e8cd82b3e2b2c34e21f50c24d38b75a14f0beaaa95508c372225305` (matched at seating). Base: THE TWELFTH MERGE
 `3dec08d4758393696e4a9768750d8d9b81c29c67` (the branch was made there; checked letter for letter at 02:37 UTC).
 
+CURES AFTER 2 (successor, seated 2026-12-17 by the same chair; seating message in the chair's `seats/` folder; start file
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` at the record's `5f7d175e590d`, sha256 `53f5e946...6647f2`,
+matched) took the lane at `91aa8a2a5509876cc67049286f5a322c5b1aabec` (read by name; checkout equal). It holds CURES
+AFTER 1's start file, chain and plan. Its pushes continue the table below from 7.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
@@ -17,15 +22,14 @@ A successor on another account starts here alone.
    `/opt/pw-browsers/chromium`, traces off, and sets each `webServer` entry's `cwd` to the checkout.
 4. Job (A) is DONE, pushed and accepted (Y-3); its security file cured by the chair's word (push 2).
 5. Job (B): THE LIST is gathered (L1 to L43); the design, unit and browser suites are measured on the base (below);
-   cures (1), (2), (3) pushed (push 2); L12 and L27 pushed (push 3); Y-8 point 7 both parts (push 4). NEXT, (4), the
-   rest in the list's order: L1
-   (any test pinning the hero's sepia blot: none red in the unit run; read the browser reds of `look-buttons-*`),
-   L2 (`node scripts/generate-wash-outlines.mjs --check`), L4 (`e2e/library-folder-head.spec.js`, 5 red), L5, L6
-   (`editorHalo` A2a and A2b: a byte-identical capture, likely FOR THE OWNER'S SIGNING, never re-recorded), L8
-   (`wordsBuildC` DS4: the ruled line gone from `CampaignImportPanel.jsx`: a ruling of words, to the chair), L14
-   onward; then the reds of the three tables not on the list, by name: each red of the unit, design and browser tables re-run by name first (a timed case may have been
-   load), then cured where its cause lies or named. Not this seat's: the engine (births, goldens), `supabase/`,
-   `tests/security/` (name to the chair), the sign-in pop-up, the map, EDIT MODE 1's files.
+   cures (1), (2), (3) pushed (push 2); L12 and L27 (push 3); Y-8 point 7 both parts (push 4). CURES AFTER 2, push 7:
+   L1, L2, L5 closed by measure; L4 cured; L6 named FOR THE OWNER'S SIGNING (to the chair by message, never
+   re-recorded); L8 re-aimed as the chair ruled. NEXT: L14 onward in the list's order (the items between are settled: see THE LIST'S
+   STATUS), then the reds of the three tables not
+   on the list, by name: each re-run by name first (the unit run had single files beside it, so a timed case may be
+   load), then cured where its cause lies or named. A base worktree of the lane's tip, outside the repository, with
+   `node_modules` linked, answers "red on the base too?" in one run. Not this seat's: the engine (births, goldens),
+   `supabase/`, `tests/security/` (name to the chair), the sign-in pop-up, the map, EDIT MODE 3's files.
 
 ## PUSHES
 
@@ -36,7 +40,8 @@ A successor on another account starts here alone.
 | 3 | `f0bf4b54a` | L12 and L27 cured; the browser measure |
 | 4 | `304b344f0` | the chair's Y-8 point 7, both parts |
 | 5 | `d680b70544f7` | STATE: the pop-up case's plant and three cold runs of the security file |
-| 6 | (this commit) | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
+| 6 | `91aa8a2a5509` | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
+| 7 | (this commit) | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -183,6 +188,23 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L42 | X-9 (CURES REDS 2) | two of one look case, named in its STATE |
 | L43 | CURES LOOK B 1 items 2 to 14 | the further reds it met on its base, each by file (e.g. `landingFixtureFreshness` 2, `washWrapper` 4, `washOutlines` 1, `chartProportionCensus.walker` 2, `lookSiteGallery` 1, `rawColorLiteral` 1, `writerReach.walker` 9, `pageCensus.walker` 8, `tuningRegister.walker` 6, `presumedThings.walker` 4, `frameFloatingPanel` 3, `lookChromeIndexTabs` 3, `lookSiteFiveSteps` 2); item 4 (`activePricingMoment` retired with its card when the chair rules) and item 12 (the sameness census's stored register, FOR THE OWNER'S SIGNING) are not reds |
 
+### THE LIST'S STATUS (CURES AFTER 2; the items before L14)
+
+| id | status |
+|---|---|
+| L1 | CLOSED BY MEASURE: the hero's second button left no code (a comment marks where it stood); no test pins its blot. `homeLanding`, `buttonInkBlot`, `buttonPickList` 80 of 80; the browser's `look-buttons-guarantees` and `look-buttons-swap` 20 of 21 on `/` and `/create` whole, the one red on `/pricing` (G3, "Forge a settlement cut by div.sg-table-wrap"), a red of the browser table, not L1's: taken with those |
+| L2 | CLOSED GREEN: `node scripts/generate-wash-outlines.mjs --check` exit 0, 15 of 15 outlines the generator's own |
+| L3 | the measures of the base (below) |
+| L4 | CURED, push 7 (CURES row L4) |
+| L5 | CLOSED BY MEASURE: the cures' unit (13) (`98b5e2226`) added no test; the "Open" it sized is gone with the Library's name-as-link; the Library row files `lookSiteLibraryFinds`, `libraryRowDateAndDelete`, `lookSiteLibraryList`, `libraryLedgerPhone` 22 of 22 |
+| L6 | NAMED FOR THE OWNER'S SIGNING (below), never re-recorded |
+| L7, L9 | GREEN: `tests/ui/homeLanding.test.jsx` whole, in L1's run |
+| L8 | RE-AIMED AS THE CHAIR RULED, push 7 (CURES row L8) |
+| L10 | CURED, push 2 |
+| L11 | GREEN on the base's unit table (`createFormFrame` not among its reds) |
+| L12 | CURED, push 3 |
+| L13 | the owner's (no ceiling raised, no engine cut) |
+
 ### THE MEASURE ON THE BASE (each suite once, in the background, each to its own log; the clean base worktree at
 `3dec08d47583`)
 
@@ -222,6 +244,9 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | A7 | `tests/security/openingPanelsReadThePage.test.jsx` (4, job (A)) | the hidden Table View | the chair's word Y-3 point 3: see JOB (A) point 7 | push 2 |
 | L12 | `tests/components/libraryLedgerPhone.test.jsx` "the row keeps its Open control, and the ledger drops to two data columns" (1) | the case looked for the stored key "town"; the cell prints the tier by its label (`TIER_LABELS`, "Town", capitalised) | re-aimed to `TIER_LABELS.town`, the product's own label, imported from `src/components/new/design.js` | push 3 |
 | L27 | `tests/lint/errorCopyBaseline.test.js` (2: the baseline and the budget of zero) | two raw error lines arrived in components since the ratchet closed at zero: `FeedbackWidget.jsx` "Message not sent. Try again." and `SingleDossierSuccessPage.jsx` "The PDF could not be made. Try again." | the product mended, NO WORD CHANGED: the success page's line reads `t('errors.libraryPdfFail')`, whose words are the same letter for letter; the feedback line reads a new key `errors.feedbackSendFail` holding its own words; the budget stays 0 | push 3 |
+
+| L4 | `e2e/library-folder-head.spec.js` (5: all) | (a) the spec took the fold's parent for the head; since LIBRARY SHEET 1's row (L9) the fold stands in a span of its own, so every case threw ("reading 'firstChild'"); (b) then, measured: at 360 px the head stood on THREE lines: the actions (257 px) and the fold (71 px) with their gap outran the 320 px row, and the fold fell to a third line | (a) the anchor re-aimed: the head is the nearest div above the fold (`closest('div')`), every assertion kept; (b) THE PRODUCT MENDED, `CampaignFolder.jsx`: on a phone the actions take `order: 1`, so the fold keeps the first line's right end after the count and the actions stand alone on the second, as the spec's own pin reads (desktop unchanged: the prop is undefined there). Red first: after (a) the two 360 cases red ("the head's lines", received 3), the rest green. Chromium: 5 of 5. PLANT: the `order` taken out reds both 360 cases (received 3); restored, sha256 equal (`5c16a1e6f1243571`). The unit files naming the folder 13 of 13 (348); the two security files naming it: one red, `playerFilesAtRest` (f), red alike on a clean worktree of the tip (L15), not touched. Pictures: `pictures/library-folder-head-{360,390}-{before,after}.png` | push 7 |
+| L8 | `tests/copy/wordsBuildC.pins.test.js` RULED-4 DS4 (1) | STRICT K 1 built the line as ruled (row 25 of the strict K table); the pin's present-check read the older line | THE CHAIR'S RULING FOR CURES AFTER 2: the present-check reads "Kept as written and shown in the chronicle; they change nothing in play."; the absent-check unchanged; no word on the page changed. 240 of 240 | push 7 |
 
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
@@ -264,11 +289,26 @@ server centres them on the base too (its style order differs), so no browser cas
 - (A) The Guide's quick start step removed, not rewritten to name "Jump to" and search: the cheaper reading of
   "removed or made true" (N-96 (b)); a new step would be a new instruction the owner has not seen.
 
+- (L4) The cure orders the actions after the fold on a phone, not a smaller gap or a shorter word: the gap could not
+  win 16 px, a word is not the look's to change, and the spec's own pin names the first line as mark, name, count and
+  fold. At 390 the fold moves from the second line's right end to the first's (pictured).
+
 ## SIGNED BY THE SEAT (N-96)
 
 - `src/components/HowToUse.jsx` `GUIDE_CONTROLS`: rows 'Open Tonight' and 'Session mode' removed, old: both mapped to
   their files; new: absent; cause: the Guide no longer quotes either word.
+- `e2e/library-folder-head.spec.js` `measureHead`: old, the head is the fold's `parentElement`; new, the fold's
+  `closest('div')`; cause: the fold stands in a span of its own since L9, the head's row unchanged.
+- `tests/copy/wordsBuildC.pins.test.js` DS4: old present-check "shown in the chronicle, does not change the
+  mechanics)"; new "Kept as written and shown in the chronicle; they change nothing in play."; cause: a sentence the
+  chair ruled (L8).
 
 ## FOR THE OWNER'S SIGNING
 
-Nothing at push 1.
+- L6, `tests/components/primitives/editorHalo.test.jsx` A2a and A2b (the phone sheet's byte captures, the Gallery's and
+  the Library's consumers, closed and opened): NOT RE-RECORDED. Measured, the one difference in all four renders is two
+  sizes on the sheet's trigger: the shared Button's word OLD 12 px, NEW 14 px; its count (the shared badge) OLD 10 px,
+  NEW 12 px; every other byte equal. CAUSE: cures look 1, unit (12) (`34141509f`), the words' floor (pressed words at 14
+  px, other needed words at 12 px), accepted and merged. The test holds it: A2a and A2b. Picture, old beside new:
+  `pictures/editor-halo-sheet-trigger-old-new.png`. The owner signs a fifth move of the two sheets' captures (these two
+  sizes alone) or strikes it.

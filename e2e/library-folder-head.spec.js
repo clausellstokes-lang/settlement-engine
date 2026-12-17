@@ -58,7 +58,9 @@ async function seat(page, name) {
 /** The head's lines (its drawn children grouped by vertical overlap), its controls' boxes, the name's broken words. */
 async function measureHead(page, name) {
   return page.evaluate((folderName) => {
-    const head = document.querySelector('button[aria-label="Collapse campaign"]').parentElement;
+    // The head is the row that holds the fold: since LIBRARY SHEET 1's row (L9) the fold stands in a span of its own at
+    // the head's right end, so the head is the nearest div above the fold, not the fold's own parent.
+    const head = document.querySelector('button[aria-label="Collapse campaign"]').closest('div');
     const kids = [...head.children].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 0)
       .sort((a, b) => a.top - b.top);
     const lines = [];
