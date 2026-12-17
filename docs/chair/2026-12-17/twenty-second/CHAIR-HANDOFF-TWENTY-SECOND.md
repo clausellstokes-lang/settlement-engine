@@ -259,3 +259,29 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `d29ed0affe70` | EDIT MODE 3: point 4 first, then E1, then the Sharing fields |
 | `lane/cures-after-2026-12-17` | `f264b24a55d1` | CURES AFTER 1: the browser suite on the base, then (4) in order |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-9 THE OWNER'S WORD: A REWIND BESIDE THE QUILL (written 06:35 UTC on 2026-12-17).**
+  - 1. HIS WORD, at about 06:35 UTC, letter for letter: "Actually I want to go back on to something I said. Next to
+    the quil on edit mode and only after quil is pressed and the user makes ANY edit, I want to have a circle arrow
+    (for rewind) that puts back the original generated text as though that segment was never edited. In this case, the
+    quill if it was shown before on that segment to mark an edit disappears. The rewind icon only shows after an edit
+    has been made (something is deleted or typed not just the quill being pressed) abd disappears after use. Your
+    thoughts?"
+  - 2. OLD (EDIT MODE 1's start file, point (2)): "A pressed quill leaves a GOLD QUILL MARK that stays. There is NO
+    "Restore original": once a quill is pressed that section is free form, its original words are not kept, and only
+    the mark of which sections were edited is saved."
+  - 3. WHAT STANDS, RULED by the chair on his word and shown to him at about 06:37 UTC, his to strike: (a) In Edit
+    mode only, a circle arrow, drawn as the eye and the quill are, stands beside the quill of every section, card or
+    item that holds an edit, whether the edit was made now or before. (b) Pressing the quill alone shows no arrow and
+    leaves no mark. Anything typed or deleted, and any change of font, size or ink, is an edit. (c) The arrow puts
+    back the original words and their look, as though the part was never edited: the maker's edit of that part is
+    dropped whole. The gold quill and the arrow then disappear. (d) A part whose words and look end equal to the
+    original holds no edit: no gold quill, no arrow. (e) The gold quill shows only where a part holds an edit (this
+    replaces "a pressed quill leaves a gold quill mark"). (f) The original words are always kept beside the maker's
+    edit, as 225 already keeps them; E11 stands: readers are sent the maker's words in place of the original, never
+    both. (g) Never on a shared page or in "Preview as reader" (Y-6). (h) A rewind is a change like any other: readers
+    keep the maker's words until "Update shared page". (i) Its accessible name and tooltip: "Put back the original
+    words". (j) PROPOSED by the chair, his to strike: for a few seconds after a rewind, "Undo" stands where the arrow
+    stood, and puts the edit back.
+  - 4. EDIT MODE 3 builds it with U3 (Edit mode on the dossier), with a case for (b) to (e) and the pictures of U6; no
+    change on the server is needed.
