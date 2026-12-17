@@ -460,8 +460,10 @@ describe('(f) THE ONE WRITER: the painted lengths', () => {
     // The example view is the DM Screen, a view no lane lists, on today's ground (RE-AIMED by CURES REDS 2, unit 4: it was
     // the made settlement, until DOSSIER GROUND put every page that shows a dossier on the dossier's wash, VIEW_GROUNDS
     // `generate.settlement`); a page on the wash owns the room around it (styles/siteWash.css), so main has no padding there.
-    H.route = { view: 'screen', params: {}, legacy: false, notFound: false };
-    window.history.replaceState(null, '', '/screen');
+    // RE-AIMED AGAIN (CURES AFTER 2, L16): the DM Screen with no settlement open went onto the wash (CURES LOOK B 3, unit
+    // (58), VIEW_GROUNDS `screen.empty`), so the example is the comparison page, a view no row lists.
+    H.route = { view: 'compare', params: {}, legacy: false, notFound: false };
+    window.history.replaceState(null, '', '/compare');
     const view = render(<App />);
     expect(view.container.querySelector('.parchment-bg').classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false);
     const main = view.container.querySelector('main#main-content');
@@ -491,7 +493,12 @@ describe('(g) the breakpoint arms', () => {
     const h = header(container);
     expect(h.getAttribute('data-sf-arrow-header')).toBe('compact');
     expect(h.querySelector('nav')).toBeNull();
-    expect(bottomBar(container).querySelectorAll('button').length).toBe(5);
+    // RE-AIMED (CURES AFTER 2, L16): the back-to-top arrow is the bar's last seat on a phone (CURES LOOK 1, unit (22) item
+    // 1, the chair's order of 01:18 UTC on 2026-12-16): five destinations, then the arrow. Was: five buttons in all.
+    const seats = [...bottomBar(container).querySelectorAll('button')];
+    expect(seats.length).toBe(6);
+    expect(seats.filter((b) => b.getAttribute('aria-label') !== 'Scroll to top').length, 'the five destinations').toBe(5);
+    expect(seats.at(-1).getAttribute('aria-label'), 'the arrow is the last seat').toBe('Scroll to top');
     expect(bottomBar(container).getAttribute('aria-label')).toBe('Primary');
     const home = within(h).getByRole('button', { name: 'SettlementForge home' });
     const plate = within(h).getByRole('button', { name: 'Sign in' });

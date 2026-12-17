@@ -24,8 +24,9 @@ A successor on another account starts here alone.
 5. Job (B): THE LIST is gathered (L1 to L43); the design, unit and browser suites are measured on the base (below);
    cures (1), (2), (3) pushed (push 2); L12 and L27 (push 3); Y-8 point 7 both parts (push 4). CURES AFTER 2, push 7:
    L1, L2, L5 closed by measure; L4 cured; L6 named FOR THE OWNER'S SIGNING (to the chair by message, never
-   re-recorded); L8 re-aimed as the chair ruled. Push 8: L14 (12 re-aimed; 2 fixtures to the owner). NEXT: L16 onward
-   (L15 is `tests/security`, not this seat's) in the list's order (the items between are settled: see THE LIST'S
+   re-recorded); L8 re-aimed as the chair ruled. Push 8: L14 (12 re-aimed; 2 fixtures to the owner). Push 9: L16's
+   component cases; its asset reds WAIT ON THE CHAIR'S RULING (NAMED TO THE CHAIR below). NEXT: L17 onward (L15 is
+   `tests/security`, not this seat's); the browser spec `arrow-header` (3) with L16 once ruled in the list's order (the items between are settled: see THE LIST'S
    STATUS), then the reds of the three tables not
    on the list, by name: each re-run by name first (the unit run had single files beside it, so a timed case may be
    load), then cured where its cause lies or named. A base worktree of the lane's tip, outside the repository, with
@@ -43,7 +44,8 @@ A successor on another account starts here alone.
 | 5 | `d680b70544f7` | STATE: the pop-up case's plant and three cold runs of the security file |
 | 6 | `91aa8a2a5509` | the chair's 06:53 point 2: `SingleDossierSuccessPage.jsx`'s two imports on line 35 put on two lines (no pin cites the file by line; the three tests that read its source and its own test green, lint clean) |
 | 7 | `da9c52415f97` | CURES AFTER 2: L1, L2, L5 by measure; L4 cured (the spec's anchor, and the folder head's actions after the fold on a phone); L6 named; L8 re-aimed as ruled |
-| 8 | (this commit) | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
+| 8 | `9823e068e` | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
+| 9 | (this commit) | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -252,6 +254,8 @@ AFTERWARDS; the lanes' own lists those lines point to)
 
 | L14 | `tests/components/createFirstScreen.guards.test.jsx` (14 red of 28; 12 on X-10's count) | four accepted changes the file never followed: (a) the strict pass's unit A, row 33 (`371316b30`): the old component's button reads "Forge your own <name>", the file still pressed "Visit <name>" (8 cases); (b) CURES LOOK 3 unit (27), look and words, accepted for the ninth merge: a visitor's title is the one gold button ("Forge a settlement"), the station and "Forge a town" left, the note's "Sign in" a link (the visitor's census, its boxes walk and its gold action: 3 cases); (c) the owner's word of 2026-12-14 (T-30 point 3 (a)): a made settlement stands on the dossier's wash, so the table lists `settlement` (1 case); (d) the two stored fixtures of the old component's markup (2 cases) | RE-AIMED, each to its ruling, every other assertion kept: (a) the mount's verb "Forge your own"; (b) the visitor's census reads "Forge a settlement", "Sign in", the three "Open <name>"; the boxes walk and the gold action read the visitor's forge by who forges ("Forge a town" for a member, unchanged); (c) `pages.settlement` equals the dossier's row `{ wash: 'dossier', width: 'dossier' }` where it read "not listed". (d) NOT RE-RECORDED: FOR THE OWNER'S SIGNING. 26 of 28 | push 8 |
 
+| L16 | `tests/components/arrowHeader.test.jsx` (2 of 28) | (f) the example view, the DM Screen with no settlement open, went onto the wash (CURES LOOK B 3 unit (58), `screen.empty`), so it no longer stands on today's ground; (g) the back-to-top arrow is the phone bar's last seat (CURES LOOK 1 unit (22) item 1, the chair's order of 01:18 UTC on 2026-12-16), a sixth button | RE-AIMED: (f) the example is the comparison page (`compare`, a view no row lists), every assertion kept; (g) six buttons, five of them destinations, the arrow ("Scroll to top") the last. 28 of 28 | push 9 |
+
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
 `confirm-email`. After: 113 / 113 px and 135 / 135 px; at 1280 px unchanged (168 / 168, 190 / 190) in both. A dev
@@ -286,6 +290,17 @@ server centres them on the base too (its style order differs), so no browser cas
   still shows the lazy "Opening..." line where the held render shows the page). A security file: named, untouched.
 - `e2e/edit-mode-verbs-in-the-box.spec.js` (2): given to EDIT MODE 1 by Y-3 point 5.
 
+- L16, `tests/build/arrowHeaderAssets.test.js` (8 of its cases), NAMED FOR A RULING, NOT TOUCHED: the owner's repaint of
+  2026-12-16 (`56e99bbcc`, the strip's "Create" painted as "Forge" from the painting's own letters) changed
+  `public/brand/arrow/arrow-strip.webp` (70,230 to 69,618 bytes) and dropped its credit chunk (chunks VP8X ALPH VP8, the
+  XMP the committed injector adds is gone). Red by that alone: the byte and sha256 pins (an exact pin: the owner's), "the
+  cut kit's WebPs byte for byte plus the injector's credit" and its round-trip control; and in the geometry, the painted
+  words' extents (the lettering detector finds 5 runs where `NAV_WORD` holds 4, the first [81, 118] for [79, 118]), the
+  wood runs ("run 548..569 is not maximal" and three more) and the hover glow boxes (f2). A cure would (1) put the
+  credit back with the committed injector, (2) re-measure `NAV_WORD` and the wood runs on the repainted strip, (3) re-pin
+  the sha256 and bytes: (3) is the owner's to sign, and (1) and (2) change a shipped file and the header's geometry. For
+  the chair's word before any is built. The browser spec `arrow-header` (3) waits with it.
+
 ## CHOICES MADE, FOR STRIKING
 
 - (A) One switch for both ways in, not two: the owner ruled one screen hidden, and the two ways open the same session
@@ -315,6 +330,8 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 - `tests/components/createFirstScreen.guards.test.jsx`: the old component's verb "Visit" to "Forge your own" (row 33);
   the visitor's census, boxes walk and gold action to unit (27)'s ruled screen; `pages.settlement` "not listed" to the
   dossier's row (T-30 point 3 (a)). Cause: rulings accepted before the twelfth merge (L14).
+- `tests/components/arrowHeader.test.jsx`: (f) the example view `screen` to `compare`; (g) the phone bar's five buttons
+  to six, five destinations and the arrow last. Cause: CURES LOOK B 3 unit (58) and CURES LOOK 1 unit (22) item 1 (L16).
 
 ## FOR THE OWNER'S SIGNING
 
