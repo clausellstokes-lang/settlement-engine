@@ -44,7 +44,7 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       RULED BY THE CHAIR BY MESSAGE at 11:35 UTC: BUILT (EDIT MODE 5): a closed house of crime or hidden house is withheld
       wherever the served record copies it, and a kind of crime it alone gives is not told; a sweep over generated towns of
       every tier is its case, red first with plants. Figures computed with a closed house: measured and told the chair; NOTHING
-      BUILT there before its word.
+      BUILT there before its word. `671213a9` ACCEPTED by the chair (11:38 UTC).
   4. The Sharing fields into the copy (Y-7 point 6): BUILT (EDIT MODE 4). The title, the summary, the description, the
      picture and its words, and the tags are taken into the copy at the press, at a share that begins and in the
      backfill, and laid by `_shared_row`; the listed read, the tiles (the list, the maker's other towns, From the maker)
@@ -241,10 +241,8 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## CHOICES MADE, FOR STRIKING
 
-- (EDIT MODE 5) A kind of crime that only closed houses give reads false, as in a town without it (taking the flag away
-  would itself tell that a closed house gave it).
-- (EDIT MODE 5) A closed house's name leaves wherever a string in the served record is exactly its name, any case (a service
-  it offers, a list entry); a chain named for it, or worked by closed houses alone, leaves whole.
+- (EDIT MODE 5) A closed house's name leaves the served record wherever it is copied, in any case.
+- (EDIT MODE 5) A kind of crime that only closed houses give reads as in a town without it.
 - (EDIT MODE 5) A tie's end is matched to a closed person by the person's own id or name; a tie to a namesake also loses
   that end's copied fields (the cut only takes away).
 - (EDIT MODE 5) A served key is held when it is the own id or the name key of a person the same read sends; on the listed
@@ -274,7 +272,8 @@ Nothing yet.
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
-fact (EDIT MODE 4's STATE commit, to be built on); 11:35 UTC, EDIT MODE 5's find ruled, its four points. Never pushed; a
+fact (EDIT MODE 4's STATE commit, to be built on); 11:35 UTC, EDIT MODE 5's find ruled, its four points; 11:38 UTC,
+`671213a9` accepted, and a count asked (reported by message, nothing changed); 12:23 UTC, pushed words say what only. Never pushed; a
 successor asks the chair for them.
 
 On U0 (EDIT MODE 1, by message): the stored shape accepted, on five conditions (225 adds only; it fills the copy for
