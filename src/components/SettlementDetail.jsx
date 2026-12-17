@@ -17,7 +17,7 @@ const generateFoundryModule = (settlement, ...rest) =>
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
-import { flag } from '../lib/flags.js';
+import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
 import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival } from './settlementDetail/shareOnArrival.js';
@@ -190,6 +190,7 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
+  const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
   const [shareOpen, setShareOpen] = useState(shareAskedOnArrival); // the share panel; asked by the address (a made draft's "Share"), one press of the page's own control: settlementDetail/shareOnArrival.js
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
@@ -488,7 +489,7 @@ export default function SettlementDetail({
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
           the chunk loads only while open. */}
-      {sessionOpen && flag('sessionMode') && (
+      {sessionOpen && sessionModeShown && (
         <Suspense fallback={null}>
           <SessionMode
             settlement={currentSettlement}
@@ -736,13 +737,13 @@ export default function SettlementDetail({
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={handleRenameSettlement}
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
-        openSessionMode={flag('sessionMode') ? () => setSessionOpen(true) : undefined}
+        openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
         openShare={saveId ? () => setShareOpen(v => !v) : undefined}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
-          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: flag('sessionMode'), onOpenSession: () => setSessionOpen(true),
+          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
           shareOpen, onToggleShare: () => setShareOpen(v => !v), galleryPublished: liveSaveEntry?.is_public }}
       />
