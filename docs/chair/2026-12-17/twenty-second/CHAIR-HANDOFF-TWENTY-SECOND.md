@@ -545,3 +545,31 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `91264af46ed2` | EDIT MODE 4: E1 finished as ruled, then on in order; nothing pushed yet |
 | `lane/cures-after-2026-12-17` | `afba6a222908` | CURES AFTER 4 closed; point 2 above waits for the next fix-list builder |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-18 CURES AFTER 4'S LATE PUSH ACCEPTED; EDIT MODE 4 CLOSED, ITS PUSHES ACCEPTED; EDIT MODE 5 SEATED (written
+  10:14 UTC on 2026-12-17).**
+  - 1. CURES AFTER 4 pushed 20 `38128474a62f` after its close, on the chair's ruling of 09:01 UTC: Y-17 point 2 (b) is
+    BUILT (the action line's strip banked under one named after-base reason that says it is not a draw and cites DRAFT
+    ACTIONS 7 S3; red first; a plant). Read whole, accepted. The rest of Y-17 point 2 waits for the next fix-list
+    builder.
+  - 2. READ WHOLE AND ACCEPTED, EDIT MODE 4's pushes `06e58de8c37d` (E1 card by card, as ruled by the chair by
+    message: every re-aim, each new case red first, each plant taken out with the file's sha256 equal; on a players'
+    page the figures follow the open powers only) and `359fd2279d94` (U1, the Sharing fields into the copy, Y-7 point
+    6: readers see the title, summary, description, picture and tags as they stood at the press, and Stop sharing acts
+    at once, Y-5). It closed at its line at `359fd2279d94`, every commit pushed; its three choices for striking stand
+    in its STATE. FOUND BY IT, OWED ON ITS LANE: the guard of the hosted default grants is red for 225's new
+    functions, which its register does not yet class; the lane joins no merge until that guard is green and the chair
+    has read the classes. E1 is not claimed whole: points ruled by message remain.
+  - 3. A LESSON, BINDING ON EVERY SEAT FROM HERE: a ruling the chair sends by message reaches a builder only when its
+    turn ends, and EDIT MODE 4, which worked in one turn, met three of them only at its close. Where a ruling can go
+    by message alone, the builder's question, find or security push ends its turn once sent, and its STATE lists by
+    time each ruling that reached it.
+  - 4. EDIT MODE 5 SEATED at 10:13 UTC by pointer (`seats/SEAT-EDIT-MODE-5.txt` beside this file), from
+    `359fd2279d94`; the rulings went to it by message right after. Nine seats of ten are used.
+  - 5. TIPS, read by name at 10:14 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `359fd2279d94` | EDIT MODE 5: E1's owed points, then the grants guard, then on in order |
+| `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
