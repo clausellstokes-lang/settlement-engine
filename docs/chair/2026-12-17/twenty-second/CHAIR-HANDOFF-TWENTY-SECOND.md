@@ -328,3 +328,37 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     RULED by the chair, his to strike: the server refuses an edit of a part that cannot be edited, on every write, as
     it refuses any other edit outside its shape; a case, red first.
   - 5. EDIT MODE 3 builds it with U3. Told by message.
+
+- **Y-12 EDIT MODE 2'S LATE PUSH, ACCEPTED; THE LANE'S ONE WRITER; CURES AFTER 1'S PUSHES 3 AND 4, ACCEPTED (written
+  06:54 UTC on 2026-12-17).**
+  - 1. EDIT MODE 2, after its close, built the chair's ruling of 05:53 UTC (Y-8 point 4) and the chronicle's line, and
+    pushed `0138212bccf8` at 06:34 UTC; its note reached the chair at 06:49 UTC. READ WHOLE AND ACCEPTED: a share that
+    begins is a press, the first time or again after a stop, on every path, in the guard, its case red first with a
+    plant. STATE's line reads "The chronicle is its own record, withheld by its own eyes." 225's own case helper now
+    moves a share straight from the players' link to the Gallery, shared throughout, so that no case begins a share
+    where it meant none; no assertion changed. EDIT MODE 2 is closed at `0138212bccf8`.
+  - 2. EDIT MODE 3 was seated from `d29ed0affe70` and had not pushed. RULED by message at 06:50 UTC: EDIT MODE 3 is
+    the lane's one writer. It puts its unpushed work on top of `0138212bccf8` by rebase, never a force push and never
+    another branch. Where both build the same thing it keeps one change and every case of both, no assertion dropped;
+    if the two disagree on what is sent, it stops and tells the chair before pushing. Y-8 point 4 is done by
+    `0138212bccf8`. One more point went to it by message at 06:52 UTC; its STATE says only that both ways of the new
+    case are red first.
+  - 3. LEARNED: rulings sent to a builder near its close can reach it after the close, and it may build them. Before a
+    successor's first push, the chair reads the lane's tip by name again and tells the successor of any commit it does
+    not hold.
+  - 4. READ WHOLE AND ACCEPTED: CURES AFTER 1's push 3 `f0bf4b54ad6d` (L12: the ledger's tier case reads the label the
+    cell prints; L27: two raw error lines read the copy, no word changed) and push 4 `304b344f0b25` (Y-8 point 7, both
+    parts: the pop-up's alignment case re-aimed in its anti-vacuity alone, every alignment assertion kept; the
+    cold-run red of `openingPanelsReadThePage` traced to a cold first page that stood on its lazy parts' fallbacks,
+    and cured in the file's warm-up, no case waiting longer and no assertion changed). OWED, by message at 06:53 UTC:
+    three cold runs green, as ruled at 06:03 UTC, and a nit of layout in one file. Its browser measure on the base:
+    313 passed, 142 failed in 35 specs, 8 skipped.
+  - 5. CORRECTED: Y-7 point 1 says a ruling went to EDIT MODE 2 by message at 05:36 UTC. It went at 05:34 UTC; the
+    message was stamped 05:36.
+  - 6. TIPS, read by name at 06:54 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `0138212bccf8` | EDIT MODE 3: its work rebased on this tip, then on in order |
+| `lane/cures-after-2026-12-17` | `304b344f0b25` | CURES AFTER 1: (4) in the list's order |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
