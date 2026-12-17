@@ -494,3 +494,54 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `91264af46ed2` | EDIT MODE 4: E1 finished as ruled, then on in order |
 | `lane/cures-after-2026-12-17` | `4c2279761aa9` | CURES AFTER 4: Y-15 point 4, then point 2 above, then on in order |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-17 CURES AFTER 4 CLOSED, ITS PUSHES ACCEPTED, ITS QUESTIONS RULED; NO FIX-LIST BUILDER AFTER IT, BY CHOICE
+  (written 09:43 UTC on 2026-12-17).**
+  - 1. READ WHOLE AND ACCEPTED, CURES AFTER 4's pushes 16 `38fe29e07900` (L20: two exact rows with their reasons, a
+    stale-exemption case, the ceilings down to the exact live count), 17 `ffa291329658` (L17: a doctype is never a
+    word; one exact row for the inline script, with its reason; an honesty case), 18 `5ef950fca016` (L19: the
+    presumed-things register follows the words; stale rows re-keyed, rows out where their lines are gone, each new row
+    under its reason, one new reason named in the register's table) and 19 `afba6a222908` (STATE, and the runbook
+    draft, a record and not the runbook). Its three choices for striking, listed in its STATE, are accepted. It closed
+    at its line at `afba6a222908`, every commit pushed. The chair's message of 09:01 UTC reached it at or after its
+    close; that ruling is point 2 (b).
+  - 2. RULED for the next fix-list builder, built first, in this order:
+    - (a) L23, the runbook's migration head: the draft is accepted as drafted. Its head line and seven entries go into
+      the runbook exactly as drafted, and the two cases its STATE names run green. Applying a migration stays the
+      owner's.
+    - (b) L19, ARM 3's one strip site in the action line: banked as not a draw by one after-base row citing DRAFT
+      ACTIONS 7 S3 `2573d6ee15`. No code is rewritten.
+    - (c) L28, the raw button over its ceiling: the back-to-top seat is drawn as its siblings in the phone bar are, a
+      ruled look, and the site's own button would change that look. The cure: the phone bar's seats, the back-to-top
+      seat with them, are drawn by one small component of their own; the bar's markup is the same before and after,
+      shown by a case; the count falls. The ceiling never rises. If the markup cannot stay the same, the builder names
+      it to the chair and changes nothing.
+    - (d) L28, the census: measured by file first, as its RESUME PLAN says. Each fallen site is gone, or judged at or
+      above the floor; a site that moved into a form the walk does not judge is taught to the walk first, red first,
+      and the count is taken again. Then a case pins the walk's reach: its routes, files and keys. Then the floor and
+      the count are banked to the exact live count, only down. The one rise, on the settlements page, is cured, not
+      banked.
+    - (e) L25: no size budget is raised; the attribution by module is made as its RESUME PLAN says and sent to the
+      chair. `accountGalleryLazy`, read by the chair on the combined copy's build: its guarantee holds, and the
+      Account page's first load carries none of the gallery's reading code. The red is the check's presence anchor,
+      which looks for one module by a chunk's name after the build placed that module in a shared chunk that only the
+      gallery loads. The anchor learns to find the module by what the chunk holds, red first. No guarantee changes.
+    - (f) L25, the two sentinels whose chunks do not ship: each case states its world. While the thing is not offered,
+      or not mounted, the case asserts that it is absent from the build; once it ships, the old check applies. Never a
+      bare "if present".
+    - (g) L25, the landing fixture and the edge bundle: no builder touches either. Re-emitting the landing fixture is
+      a stored fixture's re-record: it waits for the owner's word "sign", and the chair first shows the owner the
+      landing's sample old beside new on the combined site. The edge bundle is rebuilt only at the owner's deploy, as
+      the runbook says.
+  - 3. BY THE CHAIR'S CHOICE, FOR THE OWNER TO STRIKE: no fix-list builder is seated after CURES AFTER 4. The chair's
+    stop is near, and what remains goes to Edit mode. Point 2 waits here for the fix-list builder the next chair
+    seats.
+  - 4. EDIT MODE 4 builds E1 as ruled, red first, and has pushed nothing yet. It named cases to the chair by message,
+    and the chair ruled each by message. Eight seats of ten stay used.
+  - 5. TIPS, read by name at 09:42 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `91264af46ed2` | EDIT MODE 4: E1 finished as ruled, then on in order; nothing pushed yet |
+| `lane/cures-after-2026-12-17` | `afba6a222908` | CURES AFTER 4 closed; point 2 above waits for the next fix-list builder |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
