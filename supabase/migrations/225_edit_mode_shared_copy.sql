@@ -122,12 +122,13 @@ create trigger trg_dossier_edits_guard
   for each row execute function public._dossier_edits_guard();
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
--- PROTECTIVE CHANGES ACT AT ONCE (the chair's Y-4 point 2): a thing is sent only if it was open at the last press AND is
--- open now. An edit, an opening and the secrets switch's "No" wait for the press; a closed eye, the switch's "Yes" and
--- "Stop sharing" act at once. So the row laid over carries the copy's record and words, the switch on only where it is on
--- in the copy and now, and the maker's hides as _shared_overrides joins them; _shared_veil_now then cuts the served record
--- by the copy's own hides once more, so that no order of the hides written since the press opens what the press hid.
-create or replace function public._shared_overrides(c jsonb, l jsonb, c_dm boolean, l_dm boolean)
+-- WHAT ACTS AT ONCE (the chair's Y-4 point 2, as the owner's word of Y-5 amends it): a thing is sent only if the last
+-- press sent it and its own eye has not been closed since. Between presses exactly two things act at once: "Stop sharing"
+-- and the eye of one single thing closed. An edit, an opening and the secrets switch, either way, wait for the press. So
+-- the row laid over carries the copy's record, words and switch, and the maker's hides as _shared_overrides joins them;
+-- _shared_veil_now then cuts the served record by the copy's own hides once more, so that no order of the hides written
+-- since the press opens what the press hid.
+create or replace function public._shared_overrides(c jsonb, l jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -154,10 +155,8 @@ declare
 begin
   c := case when jsonb_typeof(c) = 'object' then c else '{}'::jsonb end;
   l := case when jsonb_typeof(l) = 'object' then l else '{}'::jsonb end;
-  c_dm := coalesce(c_dm, false);
-  l_dm := coalesce(l_dm, false);
-  -- a person's entry: closed (revealDm false) where it is closed in the copy or now; revealed only where the person is
-  -- revealed both in the copy and now; withheld from import where it is withheld in either
+  -- a person's entry: closed (revealDm false) where it is closed in the copy or now; otherwise as the copy holds it (an
+  -- opening waits for the press); withheld from import where it is withheld in either
   for k in select x from jsonb_object_keys(c) as x union select x from jsonb_object_keys(l) as x loop
     continue when k = '$veil';
     ce := c -> k;
@@ -172,8 +171,8 @@ begin
     e := e - 'revealDm';
     if rc = 'false'::jsonb or rl = 'false'::jsonb then
       e := e || '{"revealDm": false}'::jsonb;
-    elsif (rc is not null or rl is not null) and (rc is not null or c_dm) and (rl is not null or l_dm) then
-      e := e || jsonb_build_object('revealDm', coalesce(rl, rc));
+    elsif rc is not null then
+      e := e || jsonb_build_object('revealDm', rc);
     end if;
     if jsonb_typeof(ce) = 'object' and (ce -> 'allowImport') = 'false'::jsonb then
       e := e || '{"allowImport": false}'::jsonb;
@@ -230,7 +229,7 @@ begin
   return out || jsonb_build_object('$veil', veil);
 end;
 $$;
-revoke all on function public._shared_overrides(jsonb, jsonb, boolean, boolean) from public, anon, authenticated;
+revoke all on function public._shared_overrides(jsonb, jsonb) from public, anon, authenticated;
 
 -- `hides` false: the hides are laid as the copy holds them, unjoined, for a read that reads no hide (the Gallery's tiles).
 create or replace function public._shared_row(s public.settlements, hides boolean default true)
@@ -243,10 +242,9 @@ as $$
     'data', s.shared_copy -> 'data',
     'ai_data', s.shared_copy -> 'ai_data',
     'gallery_share_narrated', coalesce(s.shared_copy -> 'gallery_share_narrated', 'false'::jsonb),
-    'gallery_share_dm', to_jsonb(coalesce((s.shared_copy ->> 'gallery_share_dm')::boolean, false) and coalesce(s.gallery_share_dm, false)),
+    'gallery_share_dm', coalesce(s.shared_copy -> 'gallery_share_dm', 'false'::jsonb),
     'gallery_member_overrides', case when hides
-                                  then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides,
-                                         coalesce((s.shared_copy ->> 'gallery_share_dm')::boolean, false), coalesce(s.gallery_share_dm, false))
+                                  then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
                                   else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end,
     'campaign_state', s.shared_copy -> 'campaign_state',
     'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb),

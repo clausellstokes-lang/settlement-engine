@@ -8,9 +8,9 @@
  *   E4  edited words hold the Description's markup alone, and a font, a size and an ink from fixed sets, on every write.
  *   E5  only the maker presses, and no client writes the copy.
  *   E7  notes are never sent.
- *   Y-4 point 2 (the chair's ruling): PROTECTIVE CHANGES ACT AT ONCE. A thing is sent only if it was open at the last press
- *       AND is open now: a closed eye and the secrets switch's "Yes" act with no press, on every read; an opening and "No"
- *       wait for the press; however the hides were ordered, what the copy hid stays hidden until the next press.
+ *   Y-4 point 2, as the owner's word of Y-5 amends it: a thing is sent only if the last press sent it and its own eye has
+ *       not been closed since. A closed eye acts with no press, on every read; an opening and the secrets switch, either
+ *       way, wait for the press; however the hides were ordered, what the copy hid stays hidden until the next press.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
@@ -166,7 +166,7 @@ describe('225 on the whole chain', () => {
   });
 });
 
-describe('Y-4 point 2: protective changes act at once; openings wait for the press', () => {
+describe('Y-4 point 2 and Y-5: a closed eye acts at once; an opening and the switch wait for the press', () => {
   let w;
   const T = '00000000-0000-0000-0000-00000000225b';
   const GOAL = 'GOAL ONLY KILO';
@@ -222,16 +222,18 @@ describe('Y-4 point 2: protective changes act at once; openings wait for the pre
     for (const [road, v] of Object.entries(await roads())) expect(said(v, ['PERSONA MIKE']), `${road}: after the press`).toEqual(['PERSONA MIKE']);
   });
 
-  it('the switch: "Yes" acts at once on every read; "No" waits for the press', async () => {
+  it('the switch, either way, waits for the press (Y-5)', async () => {
     await veil([]);
     await set('gallery_share_dm = true');
     await press();
     const g0 = await w.gallery(pub);
     expect(said(g0, [SECRET]), 'positive control: "No" pressed sends the secret').toEqual([SECRET]);
     await set('gallery_share_dm = false');
-    expect(said(await w.gallery(pub), [SECRET, GOAL]), 'the listed read: "Yes" since the press').toEqual([]);
-    expect(said(await w.imported(pub), [SECRET, GOAL]), 'the import read: "Yes" since the press').toEqual([]);
+    expect(said(await w.gallery(pub), [SECRET]), 'the listed read: "Yes" waits for the press').toEqual([SECRET]);
+    expect(said(await w.imported(pub), [SECRET]), 'the import read: "Yes" waits for the press').toEqual([SECRET]);
     await press();
+    expect(said(await w.gallery(pub), [SECRET, GOAL]), 'the listed read: "Yes" at the press').toEqual([]);
+    expect(said(await w.imported(pub), [SECRET, GOAL]), 'the import read: "Yes" at the press').toEqual([]);
     await set('gallery_share_dm = true');
     expect(said(await w.gallery(pub), [SECRET, GOAL]), 'the listed read: "No" waits for the press').toEqual([]);
     expect(said(await w.imported(pub), [SECRET, GOAL]), 'the import read: "No" waits for the press').toEqual([]);

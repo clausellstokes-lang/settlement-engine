@@ -13,7 +13,9 @@ point 2 and Y-4 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SEC
 - U1 THE DATA HALF, in order of the seating message:
   1. THE 62 RED CASES AND THE STAMP (Y-4 points 4 and 5): 53 of 62 green, each file run by name (below). The 9 left are
      all in `partyLiveVersion.pglite.test.js` and cannot go green as written while E2 holds: PUT TO THE CHAIR, A STOP.
-  2. Y-4 POINT 2, PROTECTIVE CHANGES ACT AT ONCE: built, with its cases (below).
+  2. Y-4 POINT 2 AS Y-5 AMENDS IT (a closed eye and Stop sharing act at once; the switch, either way, at the press):
+     built, with its cases (below). Pushed first at `6fea09f2` with "Yes" acting at once (built before Y-5 was read);
+     amended in the next push.
   3. Not begun: E1 field by field (Y-4 point 6); E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
 - U2 to U6: not begun.
 
@@ -36,11 +38,12 @@ THE FIRST SHARE IS A PRESS: a row that comes to be shared with no copy takes its
 THE READS: the Gallery's page, the players' page, the import read and the Gallery's list read a shared row through one
 function, `_shared_row`, which lays the copy over the row. A row with no copy serves nothing and is listed nowhere.
 
-PROTECTIVE CHANGES ACT AT ONCE (Y-4 point 2), in the same one place: a thing is sent only if it was open at the last press
-AND is open now. The laid row's secrets switch is on only where it is on both in the copy and now; its hides are the
-copy's and today's joined, so that a hide made since the press counts and an opening waits; and every served record is
-cut once more by the copy's own hides, so that no order of hides written since the press opens what the press hid.
-"Stop sharing" acts at once, as the reads key on the way of sharing itself. An edit, an opening and "No" wait.
+WHAT ACTS AT ONCE (Y-4 point 2 as the owner's word of Y-5 amends it), in the same one place: a thing is sent only if the
+last press sent it and its own eye has not been closed since. The laid row's secrets switch is the copy's; its hides are
+the copy's and today's joined, so that an eye closed since the press counts and an opening waits; and every served record
+is cut once more by the copy's own hides, so that no order of hides written since the press opens what the press hid.
+"Stop sharing" acts at once, as the reads key on the way of sharing itself. An edit, an opening and the switch, either
+way, wait for the press.
 
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
@@ -55,7 +58,7 @@ hide (a hide is a save that changes what the link serves).
 | E1 E3 E7 | a secret, the notes, an edit of either, and an edit within a closed eye are never sent, on the three reads | red | (EDIT MODE 1) the closed-eye clause of the served edits taken out: red |
 | E4 | markup outside the Description's, any attribute or style, a value outside the sets, an empty place, an over-long text: refused on every write | red | - |
 | Y-4 (2) a closed eye | acts at once on the three reads with no press; opening it waits for the press | red on `c4476540` | a closed eye of today not joined: red; sha256 equal after |
-| Y-4 (2) the switch | "Yes" acts at once on the listed and import reads; "No" waits | red on `c4476540` | the switch read from the copy alone: red; sha256 equal after |
+| Y-5 the switch | either way, waits for the press, on the listed and import reads | "Yes waits" red on `6fea09f2` | the switch read as the copy's and today's together (`6fea09f2`'s line): red; sha256 equal after |
 | Y-4 (2) the order | however the hides were ordered since the press, what the press hid stays hidden until the next | red on `c4476540` | the second cut by the copy's own hides taken out: red; sha256 equal after |
 
 ## THE 62 RED CASES (Y-4 point 4), each file run by name on this tree
@@ -94,6 +97,11 @@ their red cases had stopped early at the base, so the base times were short. One
 - A hide made since the press and then taken back in a card whose own hide came after it in the copy can, at the joined
   hides alone, read as hidden where both the copy and today show it: the page then withholds a little more until the next
   press. Never less.
+- Y-6 reaches the served record: the reads still send the maker's edits as a list beside the record, each naming the
+  part it replaces, so a reader's copy of the record says which parts were edited. E11 (the maker's words in place of the
+  generated words, server side) is to take the list off every read, and a case to pin it.
+- "Hide all secrets" and a person's own eye share one stored mark today (a person's entry closed hides the whole card):
+  U4 and E3b must keep a secret's eye apart from the person's card eye. Not built.
 - A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1 (security class); E1 is not claimed whole until the chair rules.
 
 ## SIGNED BY THE SEAT (N-96)
@@ -102,6 +110,8 @@ their red cases had stopped early at the base, so the base times were short. One
   press is now `served.press(slug)`, with `opensAny(overrides)`. Cause: under 225 a shared page serves the pressed copy.
 - `tests/security/hiddenPowerAnyCase.pglite.test.js`: the byte-equal comparison with 216 sets aside the one key 225 adds,
   `dossier_edits`, as it sets aside 220's and 223's; and presses after Reveal DM. Cause: 225's new column; Y-4 point 4.
+- `tests/security/editModeSharedCopy.pglite.test.js`: the switch's case re-aimed from "Yes acts at once" to "either way at
+  the press". Cause: Y-5 point 2.
 - Fixtures that open press after their change: servedVeilWhole (`serve`, and Reveal DM in R13), servedHeldCopies,
   servedStaleAddresses, servedVeilAddresses, capturedHiddenPowerIds, servedUnmarkedShare. Cause: Y-4 point 4.
 
@@ -127,7 +137,12 @@ Stop sharing acts at once; PREFERRED: the copy holds only what readers may be se
 of the generated words, never both; names and the top card's facts stay. E3b: opening one secret sends that secret alone;
 a secret with no eye of its own goes only with "No" pressed by hand; the switch reads Yes exactly when no secret is sent.
 WORDS (c) and (d) ruled (Y-2 point 2 (d)); the closed eye's screen-reader name is "Hidden from readers" in every case
-(Y-4 point 3). `e2e/edit-mode-verbs-in-the-box.spec.js` is red at its positive control on the base too: cure it where
+(Y-4 point 3, WITHDRAWN by Y-5 point 3: Y-2 point 2 (d) stands for both marks, short form where the shared page already
+shows the hide or edit or the town was never shared, long form where it does not yet). Y-5: between presses only "Stop
+sharing" and one single eye closed act at once; "Hide all secrets", either way, at the press; a fixture that sets the
+switch presses after. Y-6: on a shared page and in "Preview as reader" no eye and no quill shows in any form, and no word,
+mark, tooltip or screen-reader name says which parts were edited or hidden; a case pins it on both pages and the preview.
+`e2e/edit-mode-verbs-in-the-box.spec.js` is red at its positive control on the base too: cure it where
 its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 and 6 as above.
 
 ## THE GENERATOR
