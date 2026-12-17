@@ -631,3 +631,27 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built; Y-20 adds the forging box |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
 | `lane/chair-2026-11-08` | this entry's commit | the record |
+
+- **Y-21 THE OWNER'S WORD ON THE FORGING SCREEN: A SLIGHT FADE, NOT A NEW CARD (written 21:10 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-20's mockups: "I meant a slight fade on the background". READ: the scene behind the
+    steps is faded only slightly and stays in sight; Y-20's (A) and (B) each laid too much over it.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 21:08 UTC, on the combined copy of the site: the screen as it is beside
+    (C), a slight fade, at the same moment of the forging, and (C) again earlier, over the desk painting. RULED, the
+    owner's to strike: (C) is built, in place of (B); (A) and (B) are dropped. `drawings/FORGING-BOX.md` now leads
+    with (C), in what a builder needs.
+  - 3. LIGHT, NOT DARK: the film behind the steps is light parchment from its first frame to its last, so a dark fade
+    would have to be thick before light words could read on it. A light fade under dark ink words reads while it stays
+    slight.
+  - 4. WHAT CARRIES THE WORDS where the film's red road and its scroll pass behind the steps: a soft paper glow around
+    each line, as a map's names are haloed over its drawing. The fade alone did not carry them there in the chair's
+    first try.
+  - 5. Y-20 POINT 3 STANDS: it joins the look's work before the thirteenth merge, taken by the fix-list builder of
+    Y-19 point 4 (b) or a builder of its own, and is shown to the owner built, old beside new. Y-19 POINT 4 STANDS
+    with it. TIPS, read by name at 21:09 UTC, unchanged but for the record's own:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `05ab163e558e` | EDIT MODE 5 closed at its line; its RESUME PLAN names what is owed, in order |
+| `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built; Y-20 and Y-21 add the forging box |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+| `lane/chair-2026-11-08` | this entry's commit | the record |
