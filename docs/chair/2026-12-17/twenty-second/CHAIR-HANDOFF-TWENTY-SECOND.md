@@ -716,3 +716,24 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     `drawings/FORGING-BOX.md` says so.
   - 3. Y-23 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 21:50 UTC, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-25 THE OWNER'S WORD ON THE FORGING SCREEN: EACH BLOT BRUSHED ON FROM LEFT TO RIGHT (written 22:04 UTC on
+  2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-24's black blots: "And the ink blots brush onto their text from left to right".
+    ORDERED.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 22:04 UTC, on the combined copy of the site: the screen as it is beside
+    the new one, stopped halfway through one step's brush; a close look at that step; and a clip of about five seconds
+    of the brush in motion. RULED, the owner's to strike: (a) as each step is reached its blot is brushed on from its
+    left end to its right over about a third of a second, quick at first and settling at the end, and then stays; (b)
+    the brush's leading edge is soft and uneven, about 24 px across, never a straight line; (c) the words take the
+    paper's tone exactly where the ink has passed, at one sharp line moving with the middle of the brush's edge, so
+    every letter reads at every moment, dark on the paper ahead of the brush and light on the ink behind it; (d) one
+    brush position drives both the ink and the words, so the two cannot drift apart; (e) under reduced motion the blot
+    and its light words appear at once, whole. Y-23's bloom of about a quarter of a second is dropped.
+    `drawings/FORGING-BOX.md` says so, in what a builder needs.
+  - 3. FOUND IN THE MOCKUP, for the builder: the site's hover wave for blots (`src/styles/a11y.css`, LINK REACH 1)
+    sets the size and place of every blot's ink mask, and its rule outweighs a plain rule for the screen's steps; in
+    the chair's first try it cut each brushed blot to half its length. The steps are not controls and take no wave:
+    they are left out of that rule, or the brush is overridden.
+  - 4. Y-24 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:03 UTC, unchanged but for the
+    record's own: as Y-21 gives them.

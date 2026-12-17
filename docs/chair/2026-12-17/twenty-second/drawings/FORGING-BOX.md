@@ -1,4 +1,4 @@
-# The forging screen's box (Y-20 to Y-24)
+# The forging screen's box (Y-20 to Y-25)
 
 Ordered by the owner after the twenty-second chair's stop: the box that lists the forging steps fits the theme, is
 less opaque so the scene behind it shows, and has no straight edges (Y-20). The owner then said in full what was meant
@@ -6,10 +6,10 @@ less opaque so the scene behind it shows, and has no straight edges (Y-20). The 
 the same paper as the rest for the actual text and the fade matching seamlessly between paper and filter"; and then
 (Y-23) that the paper's edge is tighter but still organic, never a straight line, and that the step reached is marked
 by the ink blot of the site's buttons, in place of bold or another face, and that the blots stay, in black ink; then
-the title in black too, no progress line, and the title's dots cycling (Y-24). Ruled by the chair, the owner's to
-strike: D, as Y-23 and Y-24 refine it, is built. A, B and C, shown before the owner's full word, are dropped; one line
-each below records what was shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as
-they are in the copy.
+the title in black too, no progress line, and the title's dots cycling (Y-24); and then that each blot brushes onto
+its words from left to right (Y-25). Ruled by the chair, the owner's to strike: D, as Y-23 to Y-25 refine it, is
+built. A, B and C, shown before the owner's full word, are dropped; one line each below records what was shown. The
+box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy.
 
 ## D: the pages' wash over the film, the pages' paper under the words (built)
 
@@ -50,8 +50,17 @@ they are in the copy.
   stands on one. The ink is the buttons' black, the ink a chosen option wears (`--oc-btn-blotchosen`), and the words
   on it take the paper's tone (`--oc-btn-blotchosenink`), as on a chosen button, about sixteen to one (Y-24; the
   buttons' sepia was shown first). The screen asks for the buttons' late sheet itself, as the shared Button does, and
-  keeps the buttons' own fallback where it never arrives. A blot blooms in over about a quarter of a second as its
-  step is reached; under reduced motion it appears at once.
+  keeps the buttons' own fallback where it never arrives. THE BRUSH (Y-25): as its step is reached, the blot is
+  brushed on from its left end to its right over about a third of a second, quick at first and settling at the end,
+  and then stays. Its leading edge is soft and uneven, about 24 px across, never a straight line: in the mockup, a
+  band of full ink and a narrow drawn edge that wanders a few px either way, the two together cut by the blot's own
+  outline. The words take the paper's tone exactly where the ink has passed, at one sharp line that moves with the
+  middle of the brush's edge, so every letter reads at every moment: dark on the paper ahead, light on the ink behind.
+  One brush position, run once as each step is reached, drives both the ink's mask and the words' colour, so the two
+  cannot drift apart. Under reduced motion the blot and its light words appear at once, whole. The site's hover wave
+  for blots (`src/styles/a11y.css`, LINK REACH 1) sets the size and place of every blot's mask and outweighs a plain
+  rule for the steps: the steps are not controls, take no wave, and are left out of that rule, or the brush is cut
+  short.
 - The ticks and the bullet go: the blot is the mark of a step reached; a step to come carries none. The lines stand a
   little further apart (11px between them in the mockup), so each blot stands on its own and the ten do not run into
   one column. The contrast rule this screen already keeps stands.
@@ -66,6 +75,7 @@ they are in the copy.
   Y-23).
 - For the step reached (Y-23): an ochre brush stroke that lifted when the next step was reached, and blots drawn for
   this screen alone; the owner asked for the buttons' own blot, and for the blots to stay.
+- The blot's bloom (Y-23): each blot grew in over about a quarter of a second; the brush of Y-25 takes its place.
 
 ## Pictures
 
@@ -75,6 +85,7 @@ screen as it is: A and B at about 21:00 UTC on 2026-12-17; C, and C again earlie
 stroke at about 21:33 UTC; and a clip of about five seconds of it in motion at about 21:36 UTC (the stroke, dropped);
 the steps on the buttons' own blot in sepia, midway and at the end, a close look and a clip at about 21:45 UTC; and in
 black, at the end, a close look and a clip at about 21:50 UTC; the black title with no progress line, at the end, a
-close look and a clip with the dots cycling at about 21:51 UTC. Once built, show the owner old beside new the same
-way, the clip included. In a still, stop the rows' colour change and the blot's bloom from easing: a frame otherwise
-catches a line half lit or a blot half grown.
+close look and a clip with the dots cycling at about 21:51 UTC; the brush, stopped halfway through one step, beside
+the screen as it is, with a close look and a clip, at about 22:04 UTC. Once built, show the owner old beside new the
+same way, the clip included. In a still, stop the rows' colour change from easing, and show each brush either whole or
+stopped on purpose at a point the caption names: a frame otherwise catches a line half lit or a blot half brushed.
