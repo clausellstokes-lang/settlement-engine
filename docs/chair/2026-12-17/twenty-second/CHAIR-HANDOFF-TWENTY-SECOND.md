@@ -4,7 +4,7 @@ The twenty-first chair's file, `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF
 stands until an entry here rules otherwise. Entries are short; a ruling a seat waits on goes by message as well.
 
 - **Y-1 THE TWENTY-SECOND CHAIR SITS; THE OWNER'S RULING AFTER THE STOP: THE SESSION VIEW HIDDEN; EDIT MODE AND THE
-  LIST TO FIX AFTERWARDS ORDERED FIRST (written 03:15 UTC on 2026-12-17).**
+  LIST TO FIX AFTERWARDS ORDERED FIRST (written 03:40 UTC on 2026-12-17).**
   - 1. THE GRANTS, given by the owner in this chair's opening message on 2026-12-17: deferral of judgement and all
     permissions, as he gave the twenty-first chair; at most ten builders; "Feel free to push."; "Do not ask me
     questions: decide, show me old beside new, and I will strike what I do not want."; "If I interrupt you, answer me
@@ -76,7 +76,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     once, the one signing, the closing read, pictures of every page from the combined copy, his one checklist, PR 75
     last.
 
-- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 03:15 UTC on 2026-12-17).**
+- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 03:40 UTC on 2026-12-17).**
   - 1. SEATED, each by its seating message in `seats/` beside this file, each on a new branch made at THE TWELFTH
     MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`, with the record at `3c4a0939b7f74acf44e9280ef89c91d4623cbb1f`:
     EDIT MODE 1, security class, at 02:38 UTC on `lane/edit-mode-2026-12-17`; CURES AFTER 1 at 02:39 UTC on
@@ -110,7 +110,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
        on a shared town whose shared page does not yet show it.
   - 3. OWED: as Y-1 point 8.
 
-- **Y-3 THE SESSION VIEW HIDDEN ON CURES AFTER 1's LANE, READ WHOLE AND ACCEPTED (written 03:15 UTC on 2026-12-17).**
+- **Y-3 THE SESSION VIEW HIDDEN ON CURES AFTER 1's LANE, READ WHOLE AND ACCEPTED (written 03:40 UTC on 2026-12-17).**
   - 1. CURES AFTER 1's job (A) at `22b62d3abd68` (03:04 UTC): one constant, `src/config/sessionView.js`, on the form
     of the War and Faith tabs' switch, holds both ways into the session view off; files, data, the printed dossier's
     tonight chapter and the journal page unchanged; tests pin it with a control; the browser spec that opened the
@@ -128,7 +128,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 5. A browser spec of the bookmark's edit verbs, red at its positive control on the twelfth merge itself, is given
     to EDIT MODE 1, whose lane rebuilds those verbs.
 
-- **Y-4 EDIT MODE 1 CLOSED AT ITS LINE; RULINGS FOR ITS SUCCESSOR (written 03:15 UTC on 2026-12-17).**
+- **Y-4 EDIT MODE 1 CLOSED AT ITS LINE; RULINGS FOR ITS SUCCESSOR (written 03:40 UTC on 2026-12-17).**
   - 1. EDIT MODE 1 pushed its unit U1, begun, at `e0dfad907c2c` (03:10 UTC): migration 225 written, not applied; the
     maker's edits in a column of their own, checked by the server on every write; the shared copy written only by
     "Update shared page"; the first share itself a press; every reader's way in reading the copy through one function.
@@ -156,3 +156,17 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     path, red first. Where it does not hold, the cure is in the server, on this lane.
   - 7. EDIT MODE 2, its successor, is seated by pointer once EDIT MODE 1's last push is read by name, with Y-2 point 2
     and this entry as the newer word.
+
+- **Y-5 THE OWNER'S WORD ON WHAT ACTS AT ONCE (written 03:40 UTC on 2026-12-17).**
+  - 1. HIS WORD, about 03:40 UTC, letter for letter, to the chair's report of Y-4 point 2: "Stop sharing takes effect
+    at once but hide all secrets should only apply after update".
+  - 2. WHAT STANDS, amending Y-4 point 2: between presses, exactly two things act at once: "Stop sharing", and the eye
+    of one single thing closed on the dossier. "Hide all secrets", either way, applies only at the press, as edits,
+    openings and the Sharing fields do. So: a thing is sent only if the last press sent it and its own eye has not
+    been closed since. The owner did not speak to a single eye: it stays at once, as Y-4 ruled, told him, his to
+    strike.
+  - 3. WITHDRAWN: Y-4 point 3. Y-2 point 2 (d) stands for both marks: the short form where the shared page already
+    shows the hide or the edit, or the town was never shared; the long form, adding " once you update your shared
+    page", where it does not yet (so a secret closed by "Hide all secrets" before the press reads the long form).
+  - 4. Y-4 point 4 follows: a fixture that sets the switch and then reads presses after its change. Y-4 points 5 and 6
+    stand.
