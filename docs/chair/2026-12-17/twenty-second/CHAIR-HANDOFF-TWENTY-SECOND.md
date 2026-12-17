@@ -4,7 +4,7 @@ The twenty-first chair's file, `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF
 stands until an entry here rules otherwise. Entries are short; a ruling a seat waits on goes by message as well.
 
 - **Y-1 THE TWENTY-SECOND CHAIR SITS; THE OWNER'S RULING AFTER THE STOP: THE SESSION VIEW HIDDEN; EDIT MODE AND THE
-  LIST TO FIX AFTERWARDS ORDERED FIRST (written 04:16 UTC on 2026-12-17).**
+  LIST TO FIX AFTERWARDS ORDERED FIRST (written 02:34 UTC on 2026-12-17).**
   - 1. THE GRANTS, given by the owner in this chair's opening message on 2026-12-17: deferral of judgement and all
     permissions, as he gave the twenty-first chair; at most ten builders; "Feel free to push."; "Do not ask me
     questions: decide, show me old beside new, and I will strike what I do not want."; "If I interrupt you, answer me
@@ -76,7 +76,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     once, the one signing, the closing read, pictures of every page from the combined copy, his one checklist, PR 75
     last.
 
-- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 04:16 UTC on 2026-12-17).**
+- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 02:47 UTC on 2026-12-17).**
   - 1. SEATED, each by its seating message in `seats/` beside this file, each on a new branch made at THE TWELFTH
     MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`, with the record at `3c4a0939b7f74acf44e9280ef89c91d4623cbb1f`:
     EDIT MODE 1, security class, at 02:38 UTC on `lane/edit-mode-2026-12-17`; CURES AFTER 1 at 02:39 UTC on
@@ -110,7 +110,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
        on a shared town whose shared page does not yet show it.
   - 3. OWED: as Y-1 point 8.
 
-- **Y-3 THE SESSION VIEW HIDDEN ON CURES AFTER 1's LANE, READ WHOLE AND ACCEPTED (written 04:16 UTC on 2026-12-17).**
+- **Y-3 THE SESSION VIEW HIDDEN ON CURES AFTER 1's LANE, READ WHOLE AND ACCEPTED (written 03:15 UTC on 2026-12-17).**
   - 1. CURES AFTER 1's job (A) at `22b62d3abd68` (03:04 UTC): one constant, `src/config/sessionView.js`, on the form
     of the War and Faith tabs' switch, holds both ways into the session view off; files, data, the printed dossier's
     tonight chapter and the journal page unchanged; tests pin it with a control; the browser spec that opened the
@@ -128,7 +128,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 5. A browser spec of the bookmark's edit verbs, red at its positive control on the twelfth merge itself, is given
     to EDIT MODE 1, whose lane rebuilds those verbs.
 
-- **Y-4 EDIT MODE 1 CLOSED AT ITS LINE; RULINGS FOR ITS SUCCESSOR (written 04:16 UTC on 2026-12-17).**
+- **Y-4 EDIT MODE 1 CLOSED AT ITS LINE; RULINGS FOR ITS SUCCESSOR (written 03:15 UTC on 2026-12-17).**
   - 1. EDIT MODE 1 pushed its unit U1, begun, at `e0dfad907c2c` (03:10 UTC): migration 225 written, not applied; the
     maker's edits in a column of their own, checked by the server on every write; the shared copy written only by
     "Update shared page"; the first share itself a press; every reader's way in reading the copy through one function.
@@ -157,7 +157,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 7. EDIT MODE 2, its successor, is seated by pointer once EDIT MODE 1's last push is read by name, with Y-2 point 2
     and this entry as the newer word.
 
-- **Y-5 THE OWNER'S WORD ON WHAT ACTS AT ONCE (written 04:16 UTC on 2026-12-17).**
+- **Y-5 THE OWNER'S WORD ON WHAT ACTS AT ONCE (written 03:40 UTC on 2026-12-17).**
   - 1. HIS WORD, about 03:40 UTC, letter for letter, to the chair's report of Y-4 point 2: "Stop sharing takes effect
     at once but hide all secrets should only apply after update".
   - 2. WHAT STANDS, amending Y-4 point 2: between presses, exactly two things act at once: "Stop sharing", and the eye
@@ -178,3 +178,47 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     screen-reader name say which parts were edited or hidden. The maker's words show as the page's own words. The eyes
     and the quills, with their screen-reader names, show only on the maker's own page. A case pins it on both shared
     pages and in the preview. Sent to EDIT MODE 2 by message at 04:17 UTC.
+
+- **Y-7 EDIT MODE 2's FIRST UNITS READ AND ACCEPTED; THE PLAYERS' STAMP FILE RE-AIMED; E1 RULED CARD BY CARD; THE
+  TIMES OF THIS FILE CORRECTED (written 05:48 UTC on 2026-12-17).**
+  - 1. CORRECTED, Y-4 POINT 5: it said the players' stamp file stands unchanged and its cases go green as written. Its
+    builder found nine that cannot while E2 stands: PRESENCE pinned 215 and 217 as the last writers of the players'
+    read, which 225 must write to serve the copy; and eight cases ended "a reload serves the change" after a save with
+    no press. RULED by message at 05:36 UTC, as the builder proposed: PRESENCE pins 225 as the players' read's last
+    writer, and 215 still for the version read; a case that said "a reload serves the change" after a save presses
+    first ("a press, then a reload, serves the change"). Every stamp assertion kept. Built at `5160f21e2416` (lane tip
+    `33a357c063bd`): the file holds 35 of 35, and all 62 red cases of Y-4 point 4 are green. Read by the chair and
+    accepted.
+  - 2. READ WHOLE AND ACCEPTED: `6fea09f252e1` (protective changes act at once) and `18294bcc8873` (Y-5 built: the
+    secrets switch, either way, waits for the press; only "Stop sharing" and one closed eye act at once). Read: the
+    older security files' re-aims (a press added after each opening, no assertion changed), 225's changes, its case
+    file (8 of 8, each red first with a plant), STATE and the generator. One cure, on the retiring frozen page, and
+    one check, on the players' stamp, went to the builder by message.
+  - 3. RULED, AN EYE CLOSED AND OPENED AGAIN BETWEEN PRESSES: the thing shows again at once, as the last press sent
+    it; nothing the last press did not send is sent. OLD (Y-5 point 2): "a thing is sent only if the last press sent
+    it and its own eye has not been closed since". NEW: "a thing is sent only if the last press sent it and its eye is
+    open now". WHY: undoing a mistaken hide must not force the maker to publish every other change that waits for the
+    press, and nothing reaches readers beyond the last press. Shown to the owner, his to strike.
+  - 4. RULED, E1 CARD BY CARD (Y-4 point 6 made exact): while a card's eye is closed, every server read sends its name
+    and nothing else of it, for every kind of card; the identity floor stays as it is for open cards. On a shared page
+    a closed card shows as its name alone, with no empty box, no mark and no word (Y-6); a card with no name is not
+    shown while its eye is closed. "Preview as reader" follows the same rule. A case for each read path, red first.
+  - 5. RULED: the chronicle is its own record, withheld by its own eyes.
+  - 6. RULED: the Sharing fields (title, summary, description, picture) move into the copy, so that they reach readers
+    only at the press, as Y-2 point 2 ruled; the list, the summaries read and the tiles read them from the copy. "Stop
+    sharing" still acts at once.
+  - 7. CORRECTED, THE TIMES OF THIS FILE: each rewrap stamped every entry with the time of that rewrap, so Y-1 to Y-5
+    read 04:16. Each entry now carries the time of its own push: Y-1 02:34, Y-2 02:47, Y-3 and Y-4 03:15, Y-5 03:40,
+    Y-6 04:16. PICK-UP-HERE.md carries its first time again, 02:34. The chair's message to EDIT MODE 2 that gave
+    points 3 to 6 was stamped 05:50 UTC and went at about 05:45 UTC; a second, stamped 05:55, went at about 05:47.
+  - 8. TIPS, read by name at 05:46 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `33a357c063bd` | EDIT MODE 2: E1 by point 4 next; then E3 to E11; then U2 to U6 |
+| `lane/cures-after-2026-12-17` | `22b62d3abd68` | CURES AFTER 1: the whole unit suite, then the fix list (B) |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+  - 9. OWED: the chair reads every security unit of EDIT MODE 2 whole as it is pushed, and 225 whole before the lane
+    joins; the thirteenth merge is seated once both lanes are read; the owner is shown old beside new for the words of
+    Y-1 point 7 and Y-2 point 2, and for points 3 to 6 above.
