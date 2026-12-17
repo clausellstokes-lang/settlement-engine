@@ -11,8 +11,8 @@ point 2 and Y-4 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SEC
 
 - U0 MEASURE: done (EDIT MODE 1), ruled (Y-2 point 2, Y-4).
 - U1 THE DATA HALF, in order of the seating message:
-  1. THE 62 RED CASES AND THE STAMP (Y-4 points 4 and 5): 53 of 62 green, each file run by name (below). The 9 left are
-     all in `partyLiveVersion.pglite.test.js` and cannot go green as written while E2 holds: PUT TO THE CHAIR, A STOP.
+  1. THE 62 RED CASES AND THE STAMP (Y-4 points 4 and 5): 62 of 62 green, each file run by name (below); the nine of
+     partyLiveVersion re-aimed by the chair's word of 05:36 UTC (the STOP answered).
   2. Y-4 POINT 2 AS Y-5 AMENDS IT (a closed eye and Stop sharing act at once; the switch, either way, at the press):
      built, with its cases (below). Pushed first at `6fea09f2` with "Yes" acting at once (built before Y-5 was read);
      amended in the next push.
@@ -73,16 +73,18 @@ hide (a hide is a save that changes what the link serves).
 | hiddenPowerAnyCase | 1 | 18 of 18 |
 | capturedHiddenPowerIds | 1 | 8 of 8 |
 | servedUnmarkedShare | 1 | 1 of 1 |
-| partyLiveVersion | 12 | 26 of 35: THE STOP below |
+| partyLiveVersion | 12 | 35 of 35, nine re-aimed by the chair's word (below) |
 
 What turned them: the copy keeps the maker's hides whole, the retiring frozen page included (a row in that mode is served
 as before 225); a hide acts at once; and where a fixture opens something (a hide taken back, a person revealed, Reveal
 DM, a frozen page, a change of the record), it presses after its change (`served.press(slug)` and `opensAny` in
 `tests/security/servedRecordPglite.js`). Every assertion kept; nothing removed, loosened, skipped or given more time.
 
-THE STOP (partyLiveVersion): every stamp assertion is green. Nine cases stay red, as a guarantee of the file and E2
-disagree: PRESENCE pins 215 and 217 as the last writers of the players' read, which 225 must write to serve the copy; and
-eight cases end "a reload serves the change" after a save with no press, which E2 forbids. Put to the chair.
+THE STOP (partyLiveVersion), ANSWERED by the chair at 05:36 UTC: "RE-AIM AS YOU PROPOSE". Every stamp assertion stands as
+written. RE-AIMED: PRESENCE pins 225 as the last writer of `get_unlisted_dossier` and `_party_link_served` (was 215 and
+217), 215 for the version read as before; and in the bound cases (npcs, relationships, institutions, factions, chains,
+the base's values, the base's bytes) and "a narration the link serves is the base", the line "a reload serves the change"
+after a save becomes "a press, then a reload, serves the change".
 
 The whole-chain files are slow when all their cases run (servedVeilAddresses about 12 minutes, servedVeilWhole about 5);
 their red cases had stopped early at the base, so the base times were short. One read costs the same before and after.
@@ -153,10 +155,10 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
-   than Y-4 naming EDIT MODE: the ruling on THE STOP (partyLiveVersion) above all.
+   than Y-6 naming EDIT MODE; the chair's word on `6fea09f2` and `18294bcc` was owed by message.
 2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 8 of 8.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
-4. Build the chair's ruling on partyLiveVersion; then E1 field by field (Y-4 point 6: a case for each read path, the
+4. E1 field by field (Y-4 point 6: a case for each read path, the
    Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map, red first, the
    cure in the server); then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 Sharing in the Community tab; U3
    Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the
