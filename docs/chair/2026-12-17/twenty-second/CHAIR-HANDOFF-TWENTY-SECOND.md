@@ -655,3 +655,19 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/cures-after-2026-12-17` | `38128474a62f` | closed; Y-17 point 2 waits for the next fix-list builder, its (b) built; Y-20 and Y-21 add the forging box |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
 | `lane/chair-2026-11-08` | this entry's commit | the record |
+
+- **Y-22 THE OWNER'S WORD ON THE FORGING SCREEN, IN FULL: THE PAGES' WASH OVER THE FILM, THE PAGES' PAPER UNDER THE
+  WORDS (written 21:16 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-21's mockup: "Sorry. What I meant was a filter in the background video similar to
+    our other pages only slightly less opaque to see the motion. With the same paper as the rest for the actual text
+    and the fade matching seamlessly between paper and filter". ORDERED, as part of the look.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 21:15 UTC, on the combined copy of the site: the screen as it is beside
+    (D) at about the same moment of the forging, and (D) again earlier, over the desk painting. (D): the film under
+    the rebuilt pages' own wash, a little thinner than theirs; the words on the pages' own paper, which dissolves into
+    the wash along a seeded outline as theirs does. RULED, the owner's to strike: (D) is built, in place of Y-21's
+    (C); (A), (B) and (C) are dropped. `drawings/FORGING-BOX.md` now leads with (D), in what a builder needs.
+  - 3. TOLD THE OWNER, the owner's to take or leave: the paper now covers the middle of the film, where its scroll and
+    its red road move; the sheet could stand to one side. Nothing is ordered on it until the owner says so.
+  - 4. Y-20 POINT 3 STANDS: it joins the look's work before the thirteenth merge, taken by the fix-list builder of
+    Y-19 point 4 (b) or a builder of its own, and is shown to the owner built, old beside new. Y-19 POINT 4 STANDS
+    with it. TIPS, read by name again at 21:16 UTC, unchanged but for the record's own: as Y-21 gives them.
