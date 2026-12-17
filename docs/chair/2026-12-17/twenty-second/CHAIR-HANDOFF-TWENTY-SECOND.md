@@ -222,3 +222,40 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 9. OWED: the chair reads every security unit of EDIT MODE 2 whole as it is pushed, and 225 whole before the lane
     joins; the thirteenth merge is seated once both lanes are read; the owner is shown old beside new for the words of
     Y-1 point 7 and Y-2 point 2, and for points 3 to 6 above.
+
+- **Y-8 EDIT MODE 2 CLOSED, ITS LAST UNIT ACCEPTED; A SHARE THAT BEGINS IS A PRESS; CURES AFTER 1's SECOND PUSH
+  ACCEPTED; EDIT MODE 3 SEATED (written 06:06 UTC on 2026-12-17).**
+  - 1. READ WHOLE AND ACCEPTED: EDIT MODE 2's `605c87fdd08f`. The cure of Y-7 point 2: the retiring frozen page is now
+    cut by the copy's own hides, as the record is, red first with a plant. Y-7 point 3 is pinned by a case. The check
+    of Y-7 point 2 holds without a cure and is pinned by a case. 225's case file holds 11 of 11.
+  - 2. EDIT MODE 2 CLOSED at its line at `d29ed0affe70`, its STATE whole and its RESUME PLAN current. Built: the 62
+    red cases and the players' stamp; what acts at once; the frozen page. Not built: E1 by Y-7 point 4; the Sharing
+    fields into the copy; E3 and E3b, E6, E8, E9, E10, E11; U2 to U6.
+  - 3. READ WHOLE AND ACCEPTED: sections 1 to 4 of 225: the columns; the edits' guard, which checks their shape,
+    markup, sets and length on every write; the press.
+  - 4. RULED by message at 05:53 UTC: WHEN A SHARE BEGINS (the row was not shared, and now is), THAT IS A PRESS, on
+    every path, on the server, as the first share already is. The page's Share still calls the press. A case, red
+    first; its particulars went by message.
+  - 5. RULED: the paragraph on the chronicle in EDIT MODE's STATE reads only "The chronicle is its own record,
+    withheld by its own eyes."
+  - 6. READ WHOLE AND ACCEPTED: CURES AFTER 1's second push `f264b24a55d1` (job (B), cures (1) to (3), and the
+    security file of Y-3 point 3). The buttons of the three pages a mail leads to are centred on a phone (the sign-in
+    sheet's rule made one class stronger; the pop-up untouched). Two tests are re-aimed to the ruled words and to the
+    alignment rule, every other assertion kept. The session view's switch is turned on for that security file's own
+    run, with one case for the switch off, red first with plants. Its measure of the base: the design folder, 8 red
+    cases in 5 files; the unit files, 384 red cases in 219 files of 4,199, some of them the run's own reach.
+  - 7. RULED by message at 06:03 UTC to CURES AFTER 1: the sign-in pop-up's alignment test is re-aimed in its
+    anti-vacuity alone (a line shorter than the column, not more than one line), every alignment assertion kept and
+    the pop-up's code untouched. The case of `openingPanelsReadThePage` that is red on a cold run is traced to its
+    cause and cured where it lies, never with more time and with no assertion changed, before the thirteenth merge; it
+    was green in the twelfth merge's whole-folder run.
+  - 8. EDIT MODE 3 SEATED at 06:05 UTC by pointer (`seats/SEAT-EDIT-MODE-3.txt` beside this file), from
+    `d29ed0affe70`, with point 4 above and Y-7 points 3 to 6 repeated in its point 5. E1's two limits and the case for
+    point 4 went to it by message at 06:06 UTC. Four seats of ten are used.
+  - 9. TIPS, read by name at 06:06 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `d29ed0affe70` | EDIT MODE 3: point 4 first, then E1, then the Sharing fields |
+| `lane/cures-after-2026-12-17` | `f264b24a55d1` | CURES AFTER 1: the browser suite on the base, then (4) in order |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
