@@ -698,3 +698,21 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     grey for about half a second. The screen's own ground becomes the paper's tone. Built, the clip is taken again.
   - 6. Y-20 POINT 3 STANDS, and Y-19 point 4 with it. TIPS, read by name at 21:37 UTC, unchanged but for the record's
     own: as Y-21 gives them.
+
+- **Y-24 THE OWNER'S WORD ON THE FORGING SCREEN: BLACK INK, A BLACK TITLE WITH CYCLING DOTS, NO PROGRESS LINE (written
+  21:52 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-23's sepia blots: "Do black ink"; then, on the black blots: "Change the 'forging
+    Cnocby' to black as well and remove the red progress bar at the bottom" and "The '...' begins cnocby should be
+    cycling '.', '..', and '...'". ORDERED.
+  - 2. THE CHAIR SHOWED THE OWNER, on the combined copy of the site: at about 21:50 UTC every step on the buttons'
+    black blot (the end, a close look, a clip); at about 21:51 UTC the screen as it is beside the black title with no
+    progress line (the end, a close look) and a clip with the dots cycling. RULED, the owner's to strike: (a) the
+    blot's ink is the buttons' black, the ink a chosen option wears (`--oc-btn-blotchosen`), and the words on it take
+    the paper's tone (`--oc-btn-blotchosenink`), as on a chosen button, about sixteen to one; (b) the title is in the
+    same black, still in italic; (c) no progress line: the dotted trail and its oxblood line go, and the blots show
+    how far the forging has come; (d) the title's dots cycle ".", "..", "..." about every two fifths of a second, in a
+    box as wide as three dots so the name never moves. The screen is a live region, so the cycling dots are hidden
+    from screen readers and the title is spoken once as it stands; under reduced motion the three dots stand still.
+    `drawings/FORGING-BOX.md` says so.
+  - 3. Y-23 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 21:50 UTC, unchanged but for the
+    record's own: as Y-21 gives them.

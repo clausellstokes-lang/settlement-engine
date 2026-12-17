@@ -1,14 +1,15 @@
-# The forging screen's box (Y-20 to Y-23)
+# The forging screen's box (Y-20 to Y-24)
 
 Ordered by the owner after the twenty-second chair's stop: the box that lists the forging steps fits the theme, is
 less opaque so the scene behind it shows, and has no straight edges (Y-20). The owner then said in full what was meant
 (Y-22): "a filter in the background video similar to our other pages only slightly less opaque to see the motion. With
 the same paper as the rest for the actual text and the fade matching seamlessly between paper and filter"; and then
 (Y-23) that the paper's edge is tighter but still organic, never a straight line, and that the step reached is marked
-by the ink blot of the site's buttons, in place of bold or another face, its colour the chair's choice, and that the
-blots stay. Ruled by the chair, the owner's to strike: D, as Y-23 refines it, is built. A, B and C, shown before the
-owner's full word, are dropped; one line each below records what was shown. The box is drawn in
-`src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy.
+by the ink blot of the site's buttons, in place of bold or another face, and that the blots stay, in black ink; then
+the title in black too, no progress line, and the title's dots cycling (Y-24). Ruled by the chair, the owner's to
+strike: D, as Y-23 and Y-24 refine it, is built. A, B and C, shown before the owner's full word, are dropped; one line
+each below records what was shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as
+they are in the copy.
 
 ## D: the pages' wash over the film, the pages' paper under the words (built)
 
@@ -38,26 +39,31 @@ owner's full word, are dropped; one line each below records what was shown. The 
 ## The words
 
 - Every step in full-strength ink `#2E2112`, in the book serif the title uses, not the typewriter face, at the size of
-  body text (17px in the mockup); the title ("Forging <name>...") in the rubric oxblood `#8B2E2E`, in italic.
+  body text (17px in the mockup); the title ("Forging <name>...") in the black ink `#1B1408`, in italic (Y-24). Its
+  dots cycle ".", "..", "..." about every two fifths of a second, in a box as wide as three dots so the name never
+  moves. The screen is a live region, so the cycling dots are hidden from screen readers and the title is spoken once
+  as it stands; under reduced motion the three dots stand still.
 - THE STEP REACHED (Y-23): no bold, no other face, no other ink of its own. As each step is reached it stands on the
   same ink blot as the site's buttons, drawn by the buttons' own rules and outlines (`src/styles/blot.css`,
   `src/styles/blot/blot-outlines.css`: full ink behind the words, fading to the paper at an uneven edge, its outline
   by its place among its siblings, tight beside a blot), not a copy of them. THE BLOTS STAY: at the end every step
-  stands on one. The ink is the buttons' sepia (`--oc-btn-blotsepia`) and the words on it take the sepia's own word
-  ink (`--oc-btn-blotsepiaink`), as on a button, about five to one. The screen asks for the buttons' late sheet
-  itself, as the shared Button does, and keeps the buttons' own fallback where it never arrives. A blot blooms in over
-  about a quarter of a second as its step is reached; under reduced motion it appears at once.
+  stands on one. The ink is the buttons' black, the ink a chosen option wears (`--oc-btn-blotchosen`), and the words
+  on it take the paper's tone (`--oc-btn-blotchosenink`), as on a chosen button, about sixteen to one (Y-24; the
+  buttons' sepia was shown first). The screen asks for the buttons' late sheet itself, as the shared Button does, and
+  keeps the buttons' own fallback where it never arrives. A blot blooms in over about a quarter of a second as its
+  step is reached; under reduced motion it appears at once.
 - The ticks and the bullet go: the blot is the mark of a step reached; a step to come carries none. The lines stand a
   little further apart (11px between them in the mockup), so each blot stands on its own and the ten do not run into
   one column. The contrast rule this screen already keeps stands.
-- Progress: no bar. A dotted ink trail (2px dots, the ink at about two fifths strength) with an oxblood line drawn
-  along it (3px, rounded ends, its edge roughened by a fine noise displacement of a pixel or two).
+- NO PROGRESS LINE (Y-24): today's bar goes and nothing takes its place; the blots show how far the forging has come.
 
 ## Dropped (shown before the owner's full word)
 
 - A, a torn parchment note: a cream fill with torn edges and a drop shadow (alpha `C7` at the centre).
 - B, a soft wash: a heavy cream oval with no edge (alpha `DB` at the centre, `B8` about half way).
 - C, a slight fade: B's shape, far thinner (alpha `8C` at the centre), with a paper glow around each line of text.
+- The title in the rubric oxblood, and a progress line of dotted ink with an oxblood line drawn along it (Y-20 to
+  Y-23).
 - For the step reached (Y-23): an ochre brush stroke that lifted when the next step was reached, and blots drawn for
   this screen alone; the owner asked for the buttons' own blot, and for the blots to stay.
 
@@ -67,6 +73,8 @@ Shown to the owner in chat on the combined copy of the site, each still at about
 screen as it is: A and B at about 21:00 UTC on 2026-12-17; C, and C again earlier over the desk painting, at about
 21:08 UTC; D at about 21:15 UTC; D as Y-23 refines it, again earlier over the desk painting, and a close look at the
 stroke at about 21:33 UTC; and a clip of about five seconds of it in motion at about 21:36 UTC (the stroke, dropped);
-the steps on the buttons' own blot, midway and at the end, a close look and a clip at about 21:45 UTC. Once built,
-show the owner old beside new the same way, the clip included. In a still, stop the rows' colour change and the blot's
-bloom from easing: a frame otherwise catches a line half lit or a blot half grown.
+the steps on the buttons' own blot in sepia, midway and at the end, a close look and a clip at about 21:45 UTC; and in
+black, at the end, a close look and a clip at about 21:50 UTC; the black title with no progress line, at the end, a
+close look and a clip with the dots cycling at about 21:51 UTC. Once built, show the owner old beside new the same
+way, the clip included. In a still, stop the rows' colour change and the blot's bloom from easing: a frame otherwise
+catches a line half lit or a blot half grown.
