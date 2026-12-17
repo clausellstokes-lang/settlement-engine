@@ -202,28 +202,24 @@ EDIT MODE 3 closes at its context line. Pushed tip: `6d5699d8a` (unit (3) built 
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook runs.
-4. E1, TO FINISH, by the chair's ruling of 08:24 UTC (each re-aim keeps its strength: an equality stays an equality
-   against the old expectation less what closed cards no longer send; a positive control on a closed card moves to an open
-   card of the same kind; every other assertion kept; STATE lists each by file and name, old beside new, in labels):
-   - `editModeSharedCopy`: "the order of hides" and "the frozen page": keep their point with a field taken back in an
-     OPEN card; add the pair for a field taken back inside a CLOSED card (not sent), red on the base.
-   - `servedVeilWhole`, "(c), (e)": the expected read less the closed card (`_closed_cards_cut` on the expectation).
-   - `servedVeilWhole`, "the tie case": a card's hide wins over any opening inside it; every other tie as before.
-   - `servedVeilWhole`, "F1, every kind": STOP PUT TO THE CHAIR. The reads are right; the two rendered pages lose every
-     power when one power is closed, because the page's figures pass (`src/domain/display/printedFigures.js`,
-     `rowsWithShares`) silences a family it cannot compute, and a closed power carries no number. Curing it is a choice
-     of the printed figures: the owner's, through the chair. Also the page must show a closed card as its name alone
-     (Y-7 point 4, and "Preview as reader": the chair's point 9).
-   - `capturedHiddenPowerIds`, "the same keys": STOP PUT TO THE CHAIR. Traced: the cured read serves exactly what it
-     served before the cut; the comparison side (its chain "without the cure", which neuters 217's functions) now runs the
-     cut too and drops one hide address that 217's cure would have rewritten. Proposed: that fixture also neuters
-     `_closed_addresses_cut`. Await the chair's word.
-   - Then the plant: take out the cut's call in `_shared_veil_now`; E1's case and every re-aimed case go red; sha256
-     equal after. Then the whole-chain files by name (servedVeilWhole, servedVeilAddresses, servedStaleAddresses,
-     servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds, servedUnmarkedShare, ledgerLeakSql, partyLiveVersion,
-     shareOneWay). At `60f79ada` all but servedVeilWhole (3 red) and capturedHiddenPowerIds (1 red) are green. Push;
-     send the chair the sha.
-   - NOT YET MEASURED: the shared campaign map's member read (the map is tabled) is not cut.
+4. E1, TO FINISH. THE RED CASES at `60f79ada`, each RULED BY THE CHAIR BY MESSAGE (ask the chair for the rulings):
+   - `tests/security/editModeSharedCopy.pglite.test.js`, "however the hides were ordered, what the copy hid is not sent
+     until the next press": ruled by the chair by message.
+   - the same file, "a frozen page is cut by the copy's own hides as the record is": ruled by the chair by message.
+   - `tests/security/servedVeilWhole.pglite.test.jsx`, "(c), (e): a Reveal DM share, and every share that reveals no
+     person, ...": ruled by the chair by message.
+   - the same file, "a hide stored before on such a tie withholds more, never less: ...": ruled by the chair by message.
+   - the same file, "F1, every kind: no road serves the hidden words, ...": ruled by the chair by message.
+   - `tests/security/capturedHiddenPowerIds.pglite.test.jsx`, "every other served string is what the chain serves
+     without the cure, ...": ruled by the chair by message.
+   IN ORDER: (i) the re-aims of 08:24 UTC: the order of hides, the frozen page, (c) and (e), the tie case; (ii) the chair's
+   ruling of 08:29 UTC, point 1 (the `capturedHiddenPowerIds` fixture); (iii) the same ruling, point 2 (F1 and the page's
+   printed figures, with its cases red first); (iv) the plant: take out the cut's call in `_shared_veil_now`, E1's case
+   and every re-aimed case red, sha256 equal after; then the whole-chain files by name (servedVeilWhole,
+   servedVeilAddresses, servedStaleAddresses, servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds,
+   servedUnmarkedShare, ledgerLeakSql, partyLiveVersion, shareOneWay); push; send the chair the sha. Each re-aim is listed
+   in STATE by file and name, old beside new, in labels. NOT YET MEASURED: the shared campaign map's member read (the map
+   is tabled) is not cut.
 5. THE SHARING FIELDS INTO THE COPY, by Y-7 point 6: `gallery_title`, `gallery_summary`, `gallery_description`,
    `gallery_image_url`, `gallery_image_alt`, `gallery_tags` taken into the copy at every copy's making (the guard's share
    that begins, the press, the backfill) and laid by `_shared_row`; the list, the summaries read (`get_gallery_summaries`)
