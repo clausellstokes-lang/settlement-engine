@@ -1,0 +1,56 @@
+CURES AFTER 1's START FILE (a builder of the twenty-second chair; the text of point 5 of its seating message after the
+words that open it; written 02:32 UTC on 2026-12-17)
+
+YOU START FROM THE TWELFTH MERGE, the newest accepted copy of the whole site, on a branch of your own. Two jobs, in
+this order.
+
+(A) THE SESSION VIEW IS HIDDEN. The owner's words, about 23:25 UTC on 2026-12-16, letter for letter: "I think you
+should remove the session view because here me out. That focuses o. A singular event for one session. But the good
+note about the full dossier is that it can support several sessions over weeks. So the session view narrows immediate
+utility and gives the dm reason not to explore a single town" and, at about 23:33 UTC, to the chair's answer: "I agree
+with you." WHAT STANDS: (1) BOTH WAYS INTO IT on a town's page are hidden: "Session mode" in the bookmark's Actions,
+with its "?" (`src/components/session/SessionMode.jsx`, opened from `src/components/SettlementDetail.jsx`) and the
+tonight press at the head of the Overview tab, which opens the phone's table view
+(`src/components/OutputContainer.jsx`, `src/components/new/tabs/OverviewTab.jsx`, its words `TONIGHT_COPY.open`). (2)
+HIDDEN, NOT DELETED, by a constant of the code, as the War and Faith tabs are hidden (`src/config/dossierWorldTabs.js`
+is the model and its head comment the form), so that no address, no flag and no stored setting turns it on. Files,
+data and the screens' own tests are kept; a test that asserts a visitor can reach a hidden way in is re-aimed to the
+constant, never deleted, skipped or weakened; turning the constant true brings both back exactly as they stood. (3)
+NOT TOUCHED: the tonight chapter of the printed dossier and the journal page. (4) EVERY MENTION of Session mode, of
+the table view or of "tonight" as a screen, in the Guide, the Compendium, Home, Pricing and any other page but a
+settlement's own, is removed or made true. Each removed or changed line goes old beside new into STATE and to the
+chair in your report: words are read whole by the chair before your lane joins. (5) The list's item "SESSION MODE
+SHOWS WAR AND FAITH" needs no cure while the screen is hidden: carry it in STATE for the day the screen returns, with
+the seven faults the twenty-first chair found on it: its Faith section shows; its jump list and its headings use
+different words; its hook titles are internal labels and repeat; "PWR 10" stands beside each name; the tonight sheet
+reads at 15 px and its names at 13 px; "Resilience / Vulnerable" breaks onto two lines; one person's card repeats the
+name and role under the quote. (6) A MEASURE, NOTHING BUILT: say in your report whether faults three and four (hook
+titles that are internal labels and repeat; "PWR 10" beside a name) also show on a town's Hooks and People tabs, which
+print the same record. Push (A) as its own commit, then go on.
+
+(B) THE LIST TO FIX AFTERWARDS. Under the owner's fast track (X-7 of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`) every red outside the security folder met at a
+merge was listed by name and left. THE LIST stands in the merger's STATE
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on `lane/fifth-join-2026-12-13` at the twelfth merge, every
+section headed TO FIX AFTERWARDS, items (1) to (20) and FIFTH JOIN 15's additions) and in every line of X-5 to X-22 of
+the twenty-first chair's file that names TO FIX AFTERWARDS (STRICT I 1's classing of the Guide's twelve reds at
+`396833d26ebc`, CURES LOOK 5's two, CURES LOOK B 3's stale comment and the rest). Gather it into one table in your
+STATE first. THEN MEASURE: the unit, design and browser suites have not been run whole since the eighth merge. Run
+each once on your base, one at a time, in the background, each read through its own file, as a joiner does: that is
+your list's truth, and a red not on the list joins it by name. THEN CURE EACH RED BY NAME, in this order: (1) the
+three pages a mail leads to put their button at the row's left at 600 px and under, where the owner's alignment rule
+centres it (one class more on the sheet's own rule), pictured at 390 px before and after; (2) the browser clause of
+the sign-in's one-container spec that the alignment rule overrules, RE-AIMED to the rule (each button its own width on
+those three pages), never loosened; (3) the page tests looking for words the word pass changed, re-aimed to the words
+the chair ruled; (4) the rest in the list's order. Each cure where its cause lies: a test re-aimed to the owner's
+ruled form where the page changed by his word; the product mended where the product is wrong. NONE LOOSENED. NO
+CEILING RAISED. Nothing deleted, skipped, weakened or given more time; a test of a thing the owner's ruling removed
+goes with that thing, named. No golden, stored figure or picture baseline re-recorded: list each under FOR THE OWNER'S
+SIGNING, old beside new. A red whose cure needs a ruling: one line to the chair, then the next red. Push a cure at a
+time or a few that share a cause, STATE current: each red with its name, its cause, its cure and its commit.
+
+NOT YOURS: Edit mode and the Sharing sub tab (EDIT MODE 1's lane); any file under supabase/ or tests/security/ (a red
+there is named to the chair at once and cured by no one but on its word); the sign-in pop-up (its look and words stay
+as they are: the three pages a mail leads to are not the pop-up); the engine; the map. THE FAST TRACK binds look-only
+cures: decide, list under CHOICES MADE, FOR STRIKING. Words are not fast track. Report each push with its commits, its
+files, and each red cured or named.

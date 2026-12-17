@@ -1,0 +1,145 @@
+EDIT MODE 1's START FILE (a builder of the twenty-second chair, SECURITY CLASS; the text of point 5 of its seating
+message after the words that open it; written 02:32 UTC on 2026-12-17)
+
+THE OWNER'S ORDER. From 19:42 UTC on 2026-12-16 the owner rethought sharing: free accounts get EDIT MODE, the share
+controls move into the Community tab's "Sharing" sub tab, and nothing reaches a shared page until "Update shared
+page". His words, letter for letter, stand in X-22 point 1 of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the chair's record, the chair's answers and his
+corrections in X-22 point 2 (a) to (t). READ X-22 WHOLE FIRST: it is your design. Where X-22 and this file differ,
+this file is newer. THE DRAWINGS he saw at desk and on a phone stand in
+`docs/chair/2026-12-17/twenty-second/drawings/edit-mode/` on the record, with a README naming each picture and each
+place where a drawing is wrong. BUILD TO THEM; where a drawing and his later words differ, his words win, as the
+README lists. On a matter of look you decide (the fast track) and list the choice under CHOICES MADE, FOR STRIKING.
+
+WHAT STANDS (his words, with the twenty-first chair's choices he did not strike):
+
+(1) EDIT MODE IS FREE for a signed-in free account; everything else stays paid (the full editor that changes the town
+   itself, the simulator, import, custom content). Signed out, the bookmark's "Edit" opens the sign-in pop-up as Save
+   does today. The bookmark's "Edit" line turns Edit mode on and off and is the black blot while on; leaving the page
+   leaves it. It carries no "At launch". There is NO "Share" line and no "Edit share" line in the bookmark.
+
+(2) IN EDIT MODE each section, card and list item that can be hidden shows an outline open eye, and each section and
+   card with words shows an outline quill. ONE QUILL OPEN AT A TIME. An open quill (the black blot) turns its section
+   or card into a writing area drawn as an underline, with the Description's toolbar above it and, in the toolbar
+   itself, Font, Size and Color as presses: Font "Lora" and "Nunito" (two "Aa", each in its own face), Size "Small",
+   "Body" and "Large" (three "A": the dossier's own fluid sizes, never under 14 px; the town name's size stays out),
+   Color "Ink", "Sepia", "Red" and "Slate" (four ink dots: the dossier's own inks; gold stays out, being under the
+   words' contrast floor on the paper). The chosen font and size wear the black blot; the chosen dot an ink ring. Each
+   press keeps its name as its accessible name and its tooltip. At desk the toolbar is ONE LINE, running its natural
+   length past the text's measure; choices sit 8 px apart inside a group (the dots 6 px), icons and groups 10 px
+   apart; a pressed blot is never wider than its box; the toolbar's underline ends where the text's does. On a phone
+   the eight icons fill the first row and Font, Size and Color the second. A change saves at once on the maker's own
+   page. A pressed quill leaves a GOLD QUILL MARK that stays. There is NO "Restore original": once a quill is pressed
+   that section is free form, its original words are not kept, and only the mark of which sections were edited is
+   saved. EVERYTHING IS EDITABLE, names, numbers and ties included. NOTHING ON ANY PAGE SAYS ANYTHING ABOUT THE
+   SIMULATOR; the save quietly records which sections were edited.
+
+(3) HIS CHOICES LEFT STANDING: no eye on the top card (a town's name and facts always show), though the top card has a
+   quill; no quill on score bars, charts or the map, and where a changed word sits beside a bar, that row's bar hides,
+   so the page never contradicts itself; no eye on single sentences inside written prose; names are never hidden, save
+   the whole card of a house of crime or a hidden house; Notes and Community carry no eye; "Preview as reader" stays.
+
+(4) WHERE THE MARKS SIT. In Edit mode the eye and the quill stand in a right-hand column, every heading's and every
+   card's lined up with each other. On a phone a card's eye and quill float at the right of its first line and its
+   words wrap around them. In Edit mode the sections' fold marks hide; the heading still folds its section; a press on
+   an eye or a quill never folds it. Out of Edit mode only hidden or edited things keep a mark (a closed eye, a gold
+   quill), set right after their words like a footnote mark, wrapping with the text on a phone, with room before a
+   fold mark.
+
+(5) THE CLOSED EYE is a closed lid drawn in the icon set's own line beside its open eye; it replaces the slashed eye
+   everywhere but the Realm map's switches (tabled with the map). THE QUILL is the owner's choice B, "a nib over the
+   line it writes", one custom outline mark on the 24 grid at the site's stroke, its five paths: `M21 2.5C15 3 9.6 7.2
+   8.6 14.6`, `M21 2.5c-.4 5.6-4.6 10.3-12.4 12.1`, `M18.4 5.1 5.4 18.1`, `M5.4 18.1 3.6 20.6l2.6-1.6`, `M10 21h10`.
+   Tell the icon roster test of both new marks.
+
+(6) SHARING. On the maker's own page the Community tab shows from the first save, with two sub tabs, "Sharing" and
+   "Comments"; "From the maker" shows only on the town's page in the Gallery, and readers see "Description" where the
+   maker sees "Sharing". Sharing, top to bottom: the label "Who can see this" over "Public" and "Private", close
+   together, the chosen one the black blot, PUBLIC CHOSEN when Sharing opens on a town never shared (a shared town
+   opens on its current way); under them only the chosen one's hint, its words as they stand; then, once shared, the
+   chosen link's address with a copy mark (two boxes): the public address on Public, the private link's own and
+   different address on Private, none before the first share, shortened with an ellipsis where it does not fit so that
+   the copy mark always shows; the two pages never open at once. Then "Hide all secrets" with "Yes" and "No" side by
+   side, the chosen one the black blot, starting on Yes, and under the label its line "Keeps every secret off the
+   shared page. To show one, open its eye." Then, under Public only: the title field ("Gallery title"), the Summary
+   (two lines that grow), the Description (a real writing area; its toolbar shows its icons, each keeping its word as
+   its name and tooltip, a pressed one on a short black blot, all eight on one row at 390 px) and the cover image (its
+   dashed box kept). With Private chosen those three fold away, nothing typed is lost, and the title field reads
+   "Title". Then a status line, "Your shared page is up to date." or "You have changes your shared page doesn't show
+   yet."; then the gold press, "Share" until the first share, then "Update shared page" with "Stop sharing" beside it.
+
+(7) WHAT GOES. The share panel as a panel of its own, and the bookmark's "Share" and "Edit share" lines. The Live and
+   Snapshot switch (the shared page shows the last update). The "Per-member visibility" row (each person's eye does
+   its job, and what it hid stays hidden, carried into the eyes). "Choose what's hidden" (the eyes in place replace
+   it) with its "Hidden from readers (N)" count: no count stands beside the switch or anywhere for it. The "Allow
+   others to import" row. The image description field and the Gallery tags field (the Gallery's filters come from the
+   generated facts, only from what readers can see; the quality phrases only from readers' votes). The "Reveal
+   DM-private content" checkbox (the switch replaces it). NO CANON BEFORE SHARING, FOR NOW: a public share no longer
+   waits for Canon, the line "Mark Canon before sharing the dossier publicly." goes, and the check stays in the code,
+   unused, so that it can return; a private link never needed it. IMPORT IS HIDDEN UNTIL LAUNCH on a Gallery
+   settlement's page: its Import line in Actions, in every form, hidden while purchases are closed and back by itself
+   when they open, as the bookmark's Narrate and Export are; the Gallery's Maps tab keeps its own.
+
+(8) THE SESSION VIEW IS HIDDEN, by the owner's word after these drawings (another builder hides it on its own lane):
+   build nothing of it, and draw no "Session mode" line and no "Open Tonight" press, though the drawings show both.
+
+THE GUARANTEES (SECURITY CLASS). Each is a case under tests/security, red first on your base, pglite where the server
+decides, with a plant that reds it, taken out and the file's sha256 shown equal.
+E1. A thing whose eye is closed is never sent to a shared page, public or private, by any read path.
+E2. An edit, a hide or an opening made since the last "Update shared page", or before the first share, is never sent;
+   after the press the shared page shows the maker's page as it stood at the press, less what is closed.
+E3. With "Hide all secrets" on Yes, every kind of secret the switch covers is never sent, each kind checked by name.
+   Its line ships only when this is true.
+E4. Edited words pass the same cleaner as the Description on every write path; fonts, sizes and colours are a fixed
+   set of classes, never free styles; links follow the Description's rules; edited words stay reportable as comments
+   are.
+E5. Only the maker edits, hides, opens, shares, updates or stops sharing: every write path refuses anyone else.
+E6. A shared page serves nothing it does not serve today, field for field, apart from the maker's edited words and
+   with closed things removed. The players' page keeps what it holds back today.
+E7. Notes are never sent.
+E8. What the "Per-member visibility" overrides hid stays hidden once they become eyes.
+E9. The share model's G1 to G8 (`docs/chair/2026-12-15/twenty-first/prompts/START-SHARE-MODEL-1.txt`) stay true; G8 is
+   widened by E6 alone.
+E10. The Gallery's filters read only generated facts that readers can see: never an edited word and never a closed
+   thing.
+THE VEIL'S OWN GUARANTEES (its start files in `docs/chair/2026-11-19/veil/prompts/`, its cases under tests/security)
+stay whole. You work by pointer and by guarantee and find the mechanism yourself. A find of yours about what a page
+could give away goes to the chair BY MESSAGE ONLY; your pushed notes say only that a finding was sent.
+
+STORED SHAPES. The edits, the marks of which sections were edited, the eyes and the published copy need storage: THE
+OWNER'S ORDER GRANTS THE STORED SHAPES IT NEEDS. Name each new column, table or stored field in plain words in STATE
+and in your report. One migration file numbered 225 (and 226 only if you must); the owner applies it; you apply
+nothing to any hosted database and never run the supabase command. Keep the shared page's read in one place. No new
+browser storage key is granted.
+
+WORDS. The lines above are ruled, letter for letter. Two more, ruled by the chair: (a) the private link's line in
+`UnlistedShareBar.jsx`, "It stays the same until you make a new link, and it shows the settlement as it changes."
+becomes "It stays the same until you make a new link, and it shows the settlement as of your last update." (b)
+`src/copy/en.js`, the upgrade moment first_canonize, "Cartographer adds editing after generation, the living realm,
+and unlimited export. Everything else works the same on the free tier." becomes "Cartographer adds the full editor,
+the living realm, and unlimited export. Everything else works the same on the free tier." (c) EVERY OTHER LINE that
+says editing is paid (Pricing, Home's plans, the Guide, the Compendium, anywhere): a promise about money. Draft each
+old beside new and send them to the chair BEFORE you build them. (d) The names a screen reader hears for a closed eye
+and a gold quill out of Edit mode say what readers cannot see: held words. Draft them and send them before you build
+them. Every other new or changed visible line: draft it, send it with your next report, and build on; the chair reads
+every word before your lane joins.
+
+THE ORDER OF YOUR WORK, each step pushed with STATE current and its RESUME PLAN. (U0) MEASURE: read whole
+`ShareToGallery.jsx` and what it mounts, `CurateMode.jsx`, `GalleryMemberVisibility.jsx`, the share's snapshot and its
+switch, `PartyLinkView`, the shared page's read and what composes it, the Community tab, the bookmark's Actions and
+the section fold; then send the chair ONE message: your stored shape in plain words, your list of cases for E1 to E10,
+and the drafts of WORDS (c) and (d). Build on while the chair reads. (U1) THE DATA HALF, red first: the migration, the
+server's reads and writes, the cases. (U2) SHARING in the Community tab, as (6) and (7). (U3) EDIT MODE on the
+dossier, as (1) to (5). (U4) "HIDE ALL SECRETS" IN STEP WITH THE EYES, by the owner's rule: Yes hides every secret,
+goal and other private item; opening any one turns it to No; hiding them all one by one turns it to Yes; Yes while
+only some are hidden hides them all again; No pressed by hand opens them all; it starts on Yes. (U5) Import hidden on
+a Gallery settlement's page; the words of WORDS. (U6) PICTURES at 1440 and 390 px on your own build: Edit mode on, one
+quill open, the page after Edit mode, and Sharing never shared, on Public and on Private; push them under your lane's
+own folder with a README in plain words; the owner sees them. Your lane joins the combined copy of the site only after
+the chair has read it whole.
+
+NOT YOURS: the session view; the sign-in pop-up; the comments and From the maker (beyond where they show on the
+maker's own page); the map; the engine; any file under supabase/ but your migration; the Guide's sharing entry (a word
+builder writes it after you). THE FAST TRACK (the owner's words of 22:34 UTC on 2026-12-15, X-7 of the twenty-first
+chair's file) binds your look alone; it does not reach your guarantees, your migration or your words. Report each push
+with its commits, its files, its red-first proofs, and CHOICES MADE, FOR STRIKING.
