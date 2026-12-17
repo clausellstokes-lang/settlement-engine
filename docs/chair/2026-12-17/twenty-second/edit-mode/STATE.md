@@ -145,6 +145,8 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- `tests/security/capturedHiddenPowerIds.pglite.test.jsx`: its chain "without the cure" also neuters 225's
+  `_closed_addresses_cut`. Cause: the chair's ruling of 08:29 UTC by message.
 - `tests/security/servedRecordPglite.js`: after it shares a row, it presses when the chain holds 225 (EDIT MODE 1); the
   press is now `served.press(slug)`, with `opensAny(overrides)`. Cause: under 225 a shared page serves the pressed copy.
 - `tests/security/hiddenPowerAnyCase.pglite.test.js`: the byte-equal comparison with 216 sets aside the one key 225 adds,
@@ -211,9 +213,10 @@ EDIT MODE 3 closes at its context line. Pushed tip: `6d5699d8a` (unit (3) built 
    - the same file, "a hide stored before on such a tie withholds more, never less: ...": ruled by the chair by message.
    - the same file, "F1, every kind: no road serves the hidden words, ...": ruled by the chair by message.
    - `tests/security/capturedHiddenPowerIds.pglite.test.jsx`, "every other served string is what the chain serves
-     without the cure, ...": ruled by the chair by message.
+     without the cure, ...": ruled by the chair by message; BUILT (its chain "without the cure" also stands without the
+     cut of closed cards' addresses; no assertion changed): 8 of 8.
    IN ORDER: (i) the re-aims of 08:24 UTC: the order of hides, the frozen page, (c) and (e), the tie case; (ii) the chair's
-   ruling of 08:29 UTC, point 1 (the `capturedHiddenPowerIds` fixture); (iii) the same ruling, point 2 (F1 and the page's
+   ruling of 08:29 UTC, point 1 (the `capturedHiddenPowerIds` fixture): BUILT; (iii) the same ruling, point 2 (F1 and the page's
    printed figures, with its cases red first); (iv) the plant: take out the cut's call in `_shared_veil_now`, E1's case
    and every re-aimed case red, sha256 equal after; then the whole-chain files by name (servedVeilWhole,
    servedVeilAddresses, servedStaleAddresses, servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds,

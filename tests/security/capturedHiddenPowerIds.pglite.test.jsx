@@ -116,6 +116,10 @@ async function serveWithoutCure(rec, opts) {
   try {
     await db.exec(`create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[], before jsonb default null) returns jsonb language sql immutable as $$ select value $$;
       create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb) returns jsonb language sql immutable as $$ select overrides $$;`);
+    // 225 (E1 card by card, the chair's ruling of 08:29 UTC): the base also stands without the cut of closed cards' addresses
+    if ((await served.q("select to_regprocedure('public._closed_addresses_cut(jsonb, text[], jsonb)') is not null as on"))[0].on) {
+      await db.exec('create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb) returns jsonb language sql immutable as $$ select ov $$;');
+    }
     return await serve(rec, opts);
   } finally { await db.exec('rollback'); }
 }
