@@ -849,8 +849,12 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
 // SHORT PAGE THE LINES STAND IN THE MIDDLE. The short pages are the three a person reaches from a mail (New password,
 // Verify email, Email confirmed), each drawn by SignInSheet. In each of their states, at 1440 x 900 and at 390 x 844: the
 // middle of every line of the head (the name line, the heading, the line under it), of every line of words, of a
-// notice's words and of the closing link equals the middle of the column to within a pixel; a field and a button keep
-// the full column; a field's own words stay at its left; a label (none prints today) stands over its field's left edge.
+// notice's words and of the closing link equals the middle of the column to within a pixel; a field keeps the full
+// column; each button stands at its own width, the buttons of one row centred together on the column's middle (RE-AIMED
+// by CURES AFTER 1 to the owner's alignment rule of 18:10 UTC on 2026-12-16, CURES LOOK 5's (l); it read "a button keeps the
+// full column"); a field's own words stay at its left; a label (none prints today) stands over its field's left edge.
+// The words each state waits for are the pages' own since the word pass (`src/copy/en.js` auth.setNew, auth.verify,
+// auth.confirm), re-aimed by CURES AFTER 1.
 // Nowhere else: every line of the pop-up's forms stays set left. The service is answered from fixed data. Red at the
 // base (every line set left). Plants (source, restored by sha256): `onepage` (the rule taken off New password) and
 // `popup` (the rule let onto a form of the pop-up), each red.
@@ -876,17 +880,17 @@ async function fillNewPassword(page) {
 }
 const SHORT_STATES = [
   ['New password', 'checking', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'Checking the reset link'); }],
-  ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); }],
-  ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password');
+  ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password'); }],
+  ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password');
     await shortSheet(p).getByRole('button', { name: 'Set password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
-  ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Working'); }],
+  ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password'); await fillNewPassword(p); await shows(p, 'Working'); }],
   ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
-  ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This page completes'); }],
+  ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This reset link is missing or expired.'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
-  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Your email is confirmed'); }],
+  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Email confirmed.'); }],
   ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'It may have expired or already been used'); }],
   ['Email confirmed', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/confirm-email'); await shows(p, 'Confirming'); }],
-  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Your email is confirmed'); }],
+  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Email confirmed.'); }],
   ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'did not confirm your email'); }],
 ];
 
@@ -908,7 +912,7 @@ const readSheet = (page) => page.evaluate(() => {
     return out;
   };
   const seen = (sel) => [...sheetEl.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
-  const box = (e) => { const b = e.getBoundingClientRect(); return { left: b.left, width: b.width }; };
+  const box = (e) => { const b = e.getBoundingClientRect(); return { left: b.left, width: b.width, top: b.top }; };
   return {
     colL, colR, mid: (colL + colR) / 2,
     centred: seen('.sg-signin-name, h1, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-signin-foot')
@@ -935,7 +939,11 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
           expect.soft(Math.abs(f.left - s.colL) < 1 && Math.abs(f.width - (s.colR - s.colL)) < 1, `a field keeps the full column (${JSON.stringify(f)})`).toBe(true);
           expect.soft(f.align, 'a field\'s own words stay at its left').toBe('start');
         }
-        for (const b of s.buttons) expect.soft(Math.abs(b.left - s.colL) < 1 && Math.abs(b.width - (s.colR - s.colL)) < 1, `"${b.what}" keeps the full column (${JSON.stringify(b)})`).toBe(true);
+        // each button at its own width (never the column's), and each row of buttons centred on the column's middle
+        for (const b of s.buttons) expect.soft(b.width < (s.colR - s.colL) - 1, `"${b.what}" stands at its own width, not the column's (${JSON.stringify(b)})`).toBe(true);
+        const rows = [];
+        for (const b of s.buttons) { const r = rows.find((x) => Math.abs(x.top - b.top) < 2); if (r) { r.left = Math.min(r.left, b.left); r.right = Math.max(r.right, b.left + b.width); r.what.push(b.what); } else rows.push({ top: b.top, left: b.left, right: b.left + b.width, what: [b.what] }); }
+        for (const r of rows) expect.soft(Math.abs((r.left + r.right) / 2 - s.mid), `the row of ${JSON.stringify(r.what)} stands centred (${((r.left + r.right) / 2).toFixed(1)} vs ${s.mid.toFixed(1)})`).toBeLessThan(1);
         for (const l of s.labels) expect.soft(Math.abs(l.left - l.field), 'a label stands over its field\'s left edge').toBeLessThan(1);
       });
     }

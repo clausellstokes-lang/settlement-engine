@@ -4,10 +4,16 @@
  * APP'S OWN STORE HOLDS (N-75 point 1). The Table View: on both faces of a shared page and on the players' link, what stands
  * mounted when the page opens in every state of the app's own store this file makes is what stands mounted with an empty
  * store; a reader's own press on the page's own button still opens it; the maker's own page is the control.
+ *
+ * THE SESSION VIEW'S SWITCH (CURES AFTER 1, job (A); the twenty-second chair's word, Y-3 point 3): the owner's word of
+ * 2026-12-16 hides the Table View behind `src/config/sessionView.js`. This file turns the switch on for its own run, so every
+ * case above stands exactly as before, and gains one case: with the switch off no face draws the press and no Table View
+ * stands open, whatever the store holds.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/config/sessionView.js', async () => (await import('../helpers/sessionViewSwitch.js')).SWITCH_MODULE);
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import TOWNS from '../fixtures/surveyFinalTowns.json';
@@ -16,6 +22,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { TONIGHT_COPY } from '../../src/domain/summary/tonightSheet.js';
 import { useStore } from '../../src/store/index.js';
+import { setSessionViewShown } from '../helpers/sessionViewSwitch.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import PartyLinkView from '../../src/components/PartyLinkView.jsx';
@@ -47,6 +54,7 @@ afterEach(() => { cleanup(); pref(false); act(() => { useStore.setState(EMPTY); 
 describe("what stands open when a reader's page opens is the page's own choice and the reader's, whatever the app's own store holds", () => {
   /** @type {any} */ let town;
   beforeAll(async () => {
+    setSessionViewShown(true); // the switch on for this file's run: every case stands as before the session view was hidden
     await loadGenerationLawPayloads();
     await preloadCampaignRuntimeForStore(useStore);
     await import('../../src/components/TableView.jsx'); // the lazy chunk loaded, so a page that mounts it shows it at once
@@ -94,4 +102,25 @@ describe("what stands open when a reader's page opens is the page's own choice a
     await opened(<OutputContainer settlement={town} readOnly saveId={SID} />, true);
     await waitFor(() => expect(overlay()).toBeTruthy(), { timeout: 20000 });
   }, 300000);
+
+  test('the switch off (as shipped): no face draws the press, and no Table View stands open whatever the store holds', async () => {
+    const pages = /** @type {Array<[string, () => React.ReactElement]>} */ ([...FACES, ['the maker\'s own page', () => <OutputContainer settlement={town} readOnly saveId={SID} />]]);
+    setSessionViewShown(false);
+    try {
+      for (const [face, make] of pages) {
+        for (const held of [false, true]) {
+          const { container, unmount } = await opened(make(), held);
+          expect(container.textContent, `anti-vacuity: ${face} prints its own town (${held})`).toContain(String(town.name));
+          await waitFor(() => expect(container.querySelector('.lk-head'), `anti-vacuity: ${face} draws the Overview's head, where the press stood (${held})`).toBeTruthy(), { timeout: 20000 });
+          const press = [...container.querySelectorAll('button')].find((b) => b.textContent === TONIGHT_COPY.open);
+          expect(press, `${face}: no press opens the hidden view (${held})`).toBeUndefined();
+          expect(overlay(), `${face}: no Table View, whatever the store holds (${held})`).toBeNull();
+          unmount();
+          pref(false);
+        }
+      }
+    } finally {
+      setSessionViewShown(true);
+    }
+  }, 600000);
 });

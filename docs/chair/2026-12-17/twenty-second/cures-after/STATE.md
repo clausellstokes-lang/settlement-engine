@@ -15,15 +15,20 @@ A successor on another account starts here alone.
 2. `git fetch origin lane/cures-after-2026-12-17` and check the tip equals the last commit named under PUSHES below.
 3. `npm ci`. Browser cases run through a scratch config outside the repository that points the runner at
    `/opt/pw-browsers/chromium`, traces off, and sets each `webServer` entry's `cwd` to the checkout.
-4. Job (A) is DONE and pushed (see JOB (A)). Waiting on the chair: the security test named under JOB (A), point 7.
-5. Job (B): gather THE LIST into the table under JOB (B); then run the unit, design and browser suites once each on
-   the base, in the background, each to its own log; then cure red by red in the start file's order.
+4. Job (A) is DONE, pushed and accepted (Y-3); its security file cured by the chair's word (push 2).
+5. Job (B): THE LIST is gathered (L1 to L43); the design and unit suites are measured on the base (tables below);
+   cures (1), (2) and (3) are pushed (push 2). NEXT: the browser suite once on the base (`npx playwright test` with
+   the scratch config, Chromium, traces off, in the background, its log read through a file); then (4), the rest in
+   the list's order: each red of the unit, design and browser tables re-run by name first (a timed case may have been
+   load), then cured where its cause lies or named. Not this seat's: the engine (births, goldens), `supabase/`,
+   `tests/security/` (name to the chair), the sign-in pop-up, the map, EDIT MODE 1's files.
 
 ## PUSHES
 
 | # | commit | what |
 |---|---|---|
-| 1 | (this commit) | job (A): the session view hidden behind `src/config/sessionView.js` |
+| 1 | `22b62d3abd68` | job (A): the session view hidden behind `src/config/sessionView.js` |
+| 2 | (this commit) | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -88,7 +93,18 @@ A successor on another account starts here alone.
    the hidden way in. The cure proposed, on the War and Faith precedent: the file turns the switch on for its own run
    with the one line of `tests/helpers/sessionViewSwitch.js`, so it stands exactly as today, and gains one case showing
    that with the switch off neither face draws the press and no Table View stands open whatever the store holds.
-   Waiting on the chair's word.
+   THE CHAIR'S WORD, Y-3 point 3 (03:40 UTC): given, as proposed. BUILT (push 2): the file mocks the switch's module with
+   the helper's line and turns it on in its `beforeAll`, so its seven cases stand as written; it gains one case, "the
+   switch off (as shipped)": the three reader faces and the maker's own page, each with the store empty and holding the
+   view open, anchored on the town's name and on the Overview's head being drawn (waited for), print no "Open Tonight"
+   and no Table View. Red first: on the base the press stands (the plant below is that state). PLANTS, OutputContainer
+   restored by sha256 (`1b8eca0b01887700`, its committed form after the hook's eslint): the press ungated reds "a shared
+   page, the full face: no press opens the hidden view"; the mount ungated reds "the maker's own page: no Table View,
+   whatever the store holds (true)". Nothing removed or loosened.
+   A TIMING RED MET UNDER LOAD, NOT THE SWITCH: while the unit suite ran in the background, the file's first case ("a
+   shared page, the full face: what stands open when the page opens is what an empty store opens") read red: its first,
+   cold render still showed the lazy "Opening..." line where the second showed the page. The untouched base reads the
+   same case red under the same load. To be run whole again on a quiet machine before push 2.
 8. CARRIED FOR THE DAY THE SCREEN RETURNS (start file (A) point 5; the list's item "SESSION MODE SHOWS WAR AND
    FAITH", no cure while hidden). The seven faults the twenty-first chair found on the session view: (1) its Faith
    section shows; (2) its jump list and its headings use different words; (3) its hook titles are internal labels and
@@ -109,7 +125,99 @@ A successor on another account starts here alone.
 
 ## JOB (B): THE LIST TO FIX AFTERWARDS
 
-Not begun at push 1.
+### THE LIST, GATHERED (one table; sources: the merger's STATE `docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` at
+the twelfth merge, every section headed TO FIX AFTERWARDS; the twenty-first chair's X-5 to X-22, every line naming TO FIX
+AFTERWARDS; the lanes' own lists those lines point to)
+
+| id | source | item |
+|---|---|---|
+| L1 | FJ15 add. 1 | `HomeLanding.jsx`: the buttons' lane's blot form of the hero's second button stands on nothing (the button is out by the strict pass); a test pinning the hero's sepia blot reads against a gone button |
+| L2 | FJ15 add. 2 | `scripts/generate-wash-outlines.mjs`'s own check not run on the merged tree |
+| L3 | FJ15 add. 3; (5), (7), (9), (11), (13), (14), (15), (17), (20) | lint, design, unit and browser batches not run on the merged tree |
+| L4 | (4) | `e2e/library-folder-head.spec.js`, LOOK PANELS 8's phone case, reads against the Library's head now |
+| L5 | (6) | the cures' "Open" size (unit for `SettlementCard.jsx`) has no control to apply to since L4 |
+| L6 | (8); X-12 | `tests/components/primitives/editorHalo.test.jsx` A2a and A2b (the phone sheet's captures) |
+| L7 | (10) | `tests/ui/homeLanding.test.jsx` pins the literal "1 vote" (the word is "1 like") |
+| L8 | (12); X-14, X-15; STRICT I 1 | `tests/copy/wordsBuildC.pins.test.js` RULED-4 DS4 (`CampaignImportPanel.jsx` no longer holds the ruled line) |
+| L9 | (16) | `tests/ui/homeLanding.test.jsx` "every inline size on the landing is 14 px or more" |
+| L10 | (18); X-22; start file (B) 1 | the three pages a mail leads to: at 600 px and under the button stands at the row's left, not centred |
+| L11 | (19) | `tests/components/createFormFrame`'s two "advanced, desk" cases |
+| L12 | X-9 (a) | the Library's phone ledger case expects a lower-case word the row prints capitalised |
+| L13 | X-10, X-12 | the script's size over its budget (met by no ceiling raised and no engine cut; on the owner's list) |
+| L14 | X-10, X-12, X-14, X-16; CURES LOOK B 1 item 1 | `tests/components/createFirstScreen.guards.test.jsx` (12) |
+| L15 | X-10, X-12 | the join's own two security reds (`houseDescReadCensus` 1, `playerFilesAtRest` 1): under `tests/security`, NOT MINE |
+| L16 | X-12; X-14 (STRICT J) | the arrow header's case (`arrowHeader`; STRICT J's (f) and (g)) |
+| L17 | X-12; X-14 | the voice's mechanics (`voiceMechanics`, 2) |
+| L18 | X-12; CURES LOOK B 1 item 7 | the Gallery's listing guards (`galleryListGuards`, 15) and fold mark (`galleryFoldMark`, 1) |
+| L19 | X-12 (STRICT A 1) | the landing closer's corner case; the presumed-things walker's case 4; the packets' check stopping at its third step; THE WORDS' FLOOR: the hero's button at 13 px at 390, the hero's free line at 4.31 to 1 |
+| L20 | X-14 (i) | `proseNumerics`, two over its ceiling by others' moves |
+| L21 | X-14 (i) | `wizardBackOrigin`'s null origin |
+| L22 | X-14 (i) | the sovereignty lighting contract's walker (two) |
+| L23 | X-14 (i); STRICT J | `validate:packets` (two packets); the ratchet's sentinel |
+| L24 | X-14 (i) | the launch pill's host wrap on the visitor page |
+| L25 | X-14 (i); STRICT J | STRICT G's build tests under `verify:dist`; `verify:dist`'s first-paint budgets and outlines |
+| L26 | X-14 (i) | `aboutManifesto` |
+| L27 | X-15 (h) | `errorCopyBaseline` (the single dossier's success page) |
+| L28 | X-15 (h); STRICT I 1 at `396833d26ebc` | the Guide's twelve reds on the tenth, none the Guide's own: `phoneChromeFloor.census` (3), `rawButtonBaseline` (2), `sourceCitationIntegrity.walker` (2), `doorsCuresAboutCausal` (2), `doorsGuideAboutManifesto` (2), `wordsBuildC.pins` DS4 (1, L8) |
+| L29 | X-15 (h) | `deepCraftKillList` |
+| L30 | X-15 (h) | when the low-credits mail's sender is built, it passes the live catalogue's costs (nothing to cure until built) |
+| L31 | X-16 (i) | the doorSites walker on `aboutMapping.js` and `underDevelopmentOperations.js` |
+| L32 | X-16 (i) | `negativeAssertionAnchor`'s NEW list |
+| L33 | X-16 (i) | anti-vacuity Rule 2 on `simulationRailReadsThePage` |
+| L34 | X-16 (i) | `surveyorInterpretApplyPanel` (1), `createModeAsksBeforeDiscard` (1) |
+| L35 | X-21 (x); CURES LOOK B 3 | one stale comment line (alignment and the plate, accepted for the twelfth) |
+| L36 | X-21; STRICT L 1 | two timing cases of the Forge form |
+| L37 | X-21; CURES LOOK 5 item 1; start file (B) 3 | `tests/ui/setNewPasswordPage.test.jsx` (6): looks for "set new password"; the word pass made it "Set password" |
+| L38 | X-21; CURES LOOK 5 item 2; start file (B) 2 | `e2e/signin-one-container.spec.js` SIGNIN 17 unit 2: its clause "a button keeps the full column" against the alignment rule; its state reaches wait for words the pass changed |
+| L39 | X-22 | SESSION MODE SHOWS WAR AND FAITH: no cure while the screen is hidden; carried (JOB (A) point 8) |
+| L40 | X-8 | the chair's find on the share flag's first read |
+| L41 | X-9 (CURES REDS 1) | the short window's case and three of the dossier ground's |
+| L42 | X-9 (CURES REDS 2) | two of one look case, named in its STATE |
+| L43 | CURES LOOK B 1 items 2 to 14 | the further reds it met on its base, each by file (e.g. `landingFixtureFreshness` 2, `washWrapper` 4, `washOutlines` 1, `chartProportionCensus.walker` 2, `lookSiteGallery` 1, `rawColorLiteral` 1, `writerReach.walker` 9, `pageCensus.walker` 8, `tuningRegister.walker` 6, `presumedThings.walker` 4, `frameFloatingPanel` 3, `lookChromeIndexTabs` 3, `lookSiteFiveSteps` 2); item 4 (`activePricingMoment` retired with its card when the chair rules) and item 12 (the sameness census's stored register, FOR THE OWNER'S SIGNING) are not reds |
+
+### THE MEASURE ON THE BASE (each suite once, in the background, each to its own log; the clean base worktree at
+`3dec08d47583`)
+
+- DESIGN (`tests/design`, 52 files), 03:04 UTC, 77 s: 47 files green, 5 red; 503 passed, 8 failed, 2 skipped.
+  `deepCraftKillList` (2: borderRadius count over 44, boxShadow over 48), `galleryCountWords` (1),
+  `organicHousesTowns` (2), `organicPeopleTowns` (2), `organicSamples` (1, a committed fixture against a fresh render).
+- UNIT (every vitest file but `tests/design` and `tests/security`), 03:06 to 05:40 UTC (9,215 s): 4,199 files, 219
+  red; 47,497 cases, 384 red, 160 skipped. Log and JSON kept in the seat's scratch (not pushed); the red files by name
+  and count are THE UNIT RED TABLE below. Three of the 219 are the run's own reach, not the product: two scratch files
+  under `docs/chair/2026-12-08/seventeenth/` the runner's default glob picked up (a missing module, a moved path), and
+  two that read the ledger branch `review-fixes-2026-07-08` a fresh clone does not hold (`ledgerCitationIntegrity`,
+  `provenanceMap`). NOTE: while it ran, this seat ran single files beside it, so a timed case among the 384 may be load
+  alone; each is re-run by name before it is cured or called a red.
+- BROWSER (the whole e2e suite, the Chromium project): next, after push 2.
+
+### THE UNIT RED TABLE (the base, 219 files; path under `tests/` unless it starts `docs/`; the count of red cases, "load" where the file failed to load)
+
+`architecture/layerBoundaries.test.js` 1; `architecture/powerKindNameReads.test.js` 1; `build/aiMediaProvenance.test.js` 1; `build/arrowHeaderAssets.test.js` 8; `build/brandDerivatives.test.js` 4; `build/engineBundleReplay.test.js` 3; `build/engineServiceCore.test.js` 1; `build/engineServiceStoreParity.test.js` 4; `build/landingFixtureFreshness.test.js` 2; `components/aboutCurrent.test.jsx` 1; `components/arrowHeader.test.jsx` 2; `components/bar2ServicesRows.test.jsx` 1; `components/createFirstOneControl.test.jsx` 1; `components/createFirstScreen.guards.test.jsx` 14; `components/crisisStoppedRows.test.jsx` 2; `components/defenseForceCardNoProvenance.test.jsx` 1; `components/displayEconShortWords.test.jsx` 1; `components/doorSites.walker.test.js` 1; `components/doorsCuresAboutCausal.test.jsx` 2; `components/doorsGuideAboutManifesto.test.jsx` 2; `components/dossierPhoneFloorAllViews.test.jsx` 2; `components/forcedHouseNotes.test.jsx` 1; `components/galleryPage.test.jsx` 2; `components/gatheredAdjudication.test.jsx` 1; `components/governmentNameTwinPage127.test.jsx` 1; `components/handlerNotCrossed.test.jsx` 2; `components/institutionsFabricGroup.test.jsx` 1; `components/launchLock.upsells.test.jsx` 1; `components/libraryLedgerPhone.test.jsx` 1; `components/lookSiteFiveSteps.test.jsx` 2; `components/magicMeasuresApart.test.jsx` 1; `components/npcAuthoringScope.test.jsx` 16; `components/pageCensus.walker.test.jsx` 8; `components/pdfCureIncomeMixServed.test.jsx` 2; `components/pdfCureLeadingExportRoutes.test.jsx` 1; `components/pdfCureRoutes3.test.jsx` 1; `components/phoneChromeFloor.census.test.js` 3; `components/primitives/editorHalo.test.jsx` 2; `components/sectionRerollBoundary.test.jsx` 1; `components/silentFamilyRenders.test.jsx` 1; `components/staffOnlyRoute.test.jsx` 1; `components/surveyorInterpretApplyPanel.test.jsx` 1; `components/tailDisplayCivicBatch2.test.jsx` 1; `components/versionDiffView.test.jsx` 1; `config/viewPages.test.js` 1; `copy/authMailedLinkNames.test.js` 1; `copy/voiceMechanics.test.js` 2; `copy/wordsBuildC.pins.test.js` 1; `data/dossierStateProseProjection.contract.test.js` 4; `data/faceHonorificsHolder.test.js` 1; `data/tailHouses3DefenceDeposit.test.js` 1; `data/tailHouses5ExportsTerrain.test.js` 1; `data/w2FixData3Mine.test.js` 1; `docs/architectureFreshness.test.js` 3; `docs/chair/2026-12-08/seventeenth/rebuild-guard/part2-draft/page-words.spec.js` load; `docs/chair/2026-12-08/seventeenth/words-build/tools/guideWords.scratch.test.jsx` load; `docs/deployRunbookFreshness.test.js` 1; `docs/docCounts.test.js` 1; `docs/enforcedByExists.test.js` 1; `docs/enforcement-claims.test.js` 2; `domain/bar3Defecon2Lines.test.js` 1; `domain/bar4PeopleKinds.test.js` 1; `domain/birthKindsLaw.test.js` 1; `domain/close7Mirror.test.js` 2; `domain/compendiumSearch.test.js` 1; `domain/crimeDeniedBesideBackgroundCrime.test.js` 2; `domain/crimeDeniedBesidePatterns.test.js` 1; `domain/crisisRenameCascade.test.js` 1; `domain/dailyLifeDawn.test.js` 1; `domain/display/tensionCause.test.js` 1; `domain/editWorldFactResources.test.js` 2; `domain/faultsBirth.test.js` 1; `domain/governmentNameClassifiers127.test.js` 1; `domain/intentAtlasSoakDistiller.test.js` 1; `domain/mergeLadderHeldKeys.test.js` 4; `domain/powerRenameTensionKeyed.test.js` 1; `domain/recordMerge.test.js` 2; `domain/settlementQuickGuide.test.js` 1; `domain/storedTitleHonorific127.test.js` 1; `domain/summary/inlandScopePhrases.test.js` 1; `domain/supplyLineWord.test.js` 1; `domain/tailCrisisBatch2.test.js` 1; `domain/threatRowsTrueUnderBand.test.js` 1; `domain/tonightOwnGoal.test.js` 1; `domain/townCartographyCalibration.test.js` 2; `domain/voices/voicePlan.test.js` 1; `domain/worldFactRederive.test.js` 1; `edgeFunctions/aiCharterBundle.freshness.test.js` 1; `edgeFunctions/aiGroundingBundle.freshness.test.js` 2; `edgeFunctions/aiOutputSchemaBundle.freshness.test.js` 1; `edgeFunctions/edgeSharedBundleReproducibility.test.js` 5; `edgeFunctions/intentAtlasBundle.freshness.test.js` 2; `foundry/foundryWorldModule.test.js` 1; `foundry/journalMarksCrisisRows.test.js` 1; `generation.test.js` 1; `generators/bar2People2Trade.test.js` 2; `generators/bar3People2Rows.test.js` 1; `generators/bar3PeopleTies.test.js` 2; `generators/bar4RecordHouseInput.test.js` 2; `generators/bar4ScenePresumption.test.js` 1; `generators/bar8People.test.js` 1; `generators/bar8Scenes.test.js` 1; `generators/blocLineSharedPower.test.js` 1; `generators/conflictRelationsTwin.test.js` 1; `generators/faultsNeed.test.js` 1; `generators/fenceWordOfMouthTavern.test.js` 1; `generators/gapSaysWhichKind.test.js` 1; `generators/generationForkCensus.test.js` 2; `generators/hookSecretStarving.test.js` 1; `generators/hookThemeDraws.test.js` 1; `generators/institutionBudgetPromise.test.js` 1; `generators/nameHeldThroughAssembly.test.js` 1; `generators/people/boundCardLines.test.js` 1; `generators/people/goalSentencesOnceInTown.test.js` 7; `generators/people/handlerPoolAdmits.test.js` 1; `generators/people/holderTitleForms.test.js` 1; `generators/people/mintedLordKeepsLines.test.js` 1; `generators/people/npcConstraintPools.test.js` 1; `generators/people/representatives.test.js` 1; `generators/people/seatKeeperContender.test.js` 1; `generators/people/titleLinesClaimTheTrade.test.js` 1; `generators/pipelinePinnedChoosers.test.js` 2; `generators/pipelinePinnedMode.test.js` 3; `generators/power/bar2PeoplePowers.test.js` 3; `generators/powerEconomyFreshness.test.js` 2; `generators/powersReadTheRosterP31.test.js` 2; `generators/rosterFinalUnderHeldRoster.test.js` 1; `generators/tailDefeconCatalogueCommodities.test.js` 1; `generators/tailDefeconExportSide.test.js` 1; `generators/tailDefeconMadeListWhole.test.js` 1; `generators/tailNarrativeRows.test.js` 1; `generators/tailTies2Batch1.test.js` 2; `generators/tailTies4Batch2.test.js` 1; `generators/tailTiesBatch1.test.js` 1; `generators/tensionTemplateDeclaration.test.js` 1; `generators/upkeepVocation.test.jsx` 1; `generators/x46NpcBand.test.js` 1; `joins/crisisTripleSync.test.js` 1; `joins/supplyGoods.test.js` 1; `lib/instantWorld/mundaneRealmAcceptance.test.js` 1; `lib/terrainReaderRouting.test.jsx` 2; `lint/chartProportionCensus.walker.test.js` 2; `lint/contractTestAntiVacuity.walker.test.js` 1; `lint/domainAnyCastBaseline.test.js` 4; `lint/errorCopyBaseline.test.js` 2; `lint/factLayers.walker.test.js` 1; `lint/guideControls.guard.test.js` 1; `lint/launchPillHostWrap.walker.test.js` 1; `lint/ledgerCitationIntegrity.test.js` load; `lint/loadingNarrationRatchet.test.js` 1; `lint/mutationCoverageManifest.test.js` 1; `lint/negativeAssertionAnchor.walker.test.js` 1; `lint/netCurrentExtractorAnchor.walker.test.js` 1; `lint/newsHeadlineContract.walker.test.js` load; `lint/newsVoiceContract.walker.test.js` load; `lint/noClampOnDossierText.walker.test.js` 1; `lint/observedShapeReaders.walker.test.js` 6; `lint/oneList.walker.test.js` 1; `lint/partyPlacingLines.walker.test.js` 3; `lint/presumedThings.walker.test.js` 4; `lint/presumptionClasses.walker.test.js` 2; `lint/proseComposed.walker.test.js` 1; `lint/proseCorpusBytes.test.js` 2; `lint/proseDrawnAnchors.walker.test.js` 1; `lint/proseFamilyContract.walker.test.js` 3; `lint/proseNumerics.test.js` 2; `lint/proseWiringCensus.walker.test.js` 9; `lint/publicIdentitySingleRender.walker.test.js` 1; `lint/rawButtonBaseline.test.js` 2; `lint/rawColorLiteral.test.js` 1; `lint/samenessHideable.walker.test.js` 1; `lint/seedLoopTotality.walker.test.js` 1; `lint/siteCoherenceRatchet.test.js` 1; `lint/sourceCitationIntegrity.walker.test.js` 2; `lint/sovereigntyLightingContract.walker.test.js` 2; `lint/styleLaw.walker.test.js` 1; `lint/styleShorthandLonghand.walker.test.js` 1; `lint/terrainReadSingleSource.test.js` 1; `lint/testRatchet.test.js` 1; `lint/tuningRegister.walker.test.js` 6; `lint/writerReach.walker.test.js` 9; `ops/migrationRehearsal.test.js` load; `pdf/journalForceNoProvenance.test.js` 1; `pdf/pdfCureChainVenture.test.jsx` 1; `pdf/restoredSubsections.test.js` 1; `pdf/tailExportsPdf2Batch2.test.jsx` 1; `property/dmLayerGoldenIsolation.test.js` 1; `property/dossierProseManifest.test.js` 3; `property/editCorpusRatchet.test.js` 4; `property/espionageDormancyFence.test.js` 1; `property/generatorGoldenMaster.test.js` 1; `property/generatorGoldenMasterLit.test.js` 3; `property/habitNeutralIdentity.test.js` 1; `property/heraldKnowledgeDeskGolden.test.js` 1; `scripts/implementationPackets.test.js` 1; `scripts/provenanceMap.test.js` load; `scripts/soakProseRepetition.test.js` 1; `store/lifecycleRoundTrip.test.js` 2; `store/personRenameAiCopyBar.test.js` 1; `store/personRenameAiCopyServerBar.test.js` 2; `store/personRenameHeldForms.test.js` 1; `ui/SteadingsSection.test.jsx` 1; `ui/aboutManifesto.test.jsx` 1; `ui/authUiShell.test.jsx` 1; `ui/dossierRailLive.test.jsx` 1; `ui/dossierWordsHold.test.jsx` 1; `ui/evictedSaveRenewalOrder.test.jsx` 5; `ui/forgotPasswordFlow.test.jsx` 5; `ui/galleryCommentNotices.test.jsx` 1; `ui/galleryCommentsTombstone.test.jsx` 1; `ui/lookPatternGuard.test.jsx` 2; `ui/partyLinkView.test.jsx` 1; `ui/peopleRollProves.test.jsx` 1; `ui/powerTabSwitch.test.jsx` 3; `ui/safetyReaderBytes.test.jsx` 1; `ui/sectionListLive.test.jsx` 1; `ui/setNewPasswordPage.test.jsx` 6; `ui/staffRefusalOnwardContract.test.jsx` 1; `ui/verbLineTarget.test.js` 1.
+
+### CURES (each red by name, its cause, its cure, its commit)
+
+| # | red | cause | cure | commit |
+|---|---|---|---|---|
+| (1) | the three pages a mail leads to (L10): at 390 px the button stands at the row's left on the BUILT site (base build: `/set-new-password` 0 / 226 px, `/verify-email` and `/confirm-email` 0 / 270 px); centred in dev | `siteGrammar.css` `.sg.sg .sg-actions { align-items: flex-start }` (alignment by kind, at 600 px and under) outweighs `signinSheet.css` `.sg .sg-signin-sheet .sg-actions { align-items: center }` (three classes each, equal weight); the build's order lets the grammar win | one class more on the sheet's own rule: `.sg.sg .sg-signin-sheet .sg-actions { align-items: center }` (the pop-up does not draw `.sg-signin-sheet` and does not move); its comment, which said the grammar "stretches" the buttons, made true | push 2 |
+| (2) | `e2e/signin-one-container.spec.js`, SIGNIN 17 unit 2 (L38): "a button keeps the full column" | the owner's alignment rule of 18:10 UTC on 2026-12-16 (each button its own width) overrules the clause; three state reaches waited for words the word pass changed | RE-AIMED to the rule, not loosened: each button narrower than the column and each row of buttons centred on the column's middle within a pixel; the reaches wait for the pages' own words now ("Choose a new password" to "Set password", "This page completes" to "This reset link is missing or expired.", "Your email is confirmed" to "Email confirmed."). Chromium: the 24 state cases pass | push 2 |
+| (3) | `tests/ui/setNewPasswordPage.test.jsx` (6, L37) | the cases look for a button named "set new password"; the word pass made it "Set password" (`src/copy/en.js` `auth.setNew.submit`, at the twelfth merge) | re-aimed: `{ name: /^set password$/i }` in all nine lookups (two of them, the absent button in the failure states, now read the live word instead of a word no page prints); 8 of 8 | push 2 |
+| A7 | `tests/security/openingPanelsReadThePage.test.jsx` (4, job (A)) | the hidden Table View | the chair's word Y-3 point 3: see JOB (A) point 7 | push 2 |
+
+THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
+`pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
+`confirm-email`. After: 113 / 113 px and 135 / 135 px; at 1280 px unchanged (168 / 168, 190 / 190) in both. A dev
+server centres them on the base too (its style order differs), so no browser case run on dev can see this fault.
+
+### NAMED TO THE CHAIR, NOT CURED HERE
+
+- `e2e/signin-one-container.spec.js`, SIGNIN 17 unit 2, "nowhere else: every line of the pop-up's forms stays set
+  left" (2, at 1440 and 390): red on the base alike: "/reset-password: the form prints lines", expected more than 1,
+  received 1. The pop-up's forgot-password form prints one such line since the word pass. The pop-up is not this
+  seat's: for the chair (re-aim the count to the pop-up's ruled form, or another reading).
+- `tests/security/openingPanelsReadThePage.test.jsx`, "a shared page, the full face: what stands open when the page
+  opens is what an empty store opens": red on the untouched base too, alone on a quiet machine (its cold first render
+  still shows the lazy "Opening..." line where the held render shows the page). A security file: named, untouched.
+- `e2e/edit-mode-verbs-in-the-box.spec.js` (2): given to EDIT MODE 1 by Y-3 point 5.
 
 ## CHOICES MADE, FOR STRIKING
 
