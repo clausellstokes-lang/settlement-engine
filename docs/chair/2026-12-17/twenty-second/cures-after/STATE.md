@@ -17,7 +17,8 @@ A successor on another account starts here alone.
    `/opt/pw-browsers/chromium`, traces off, and sets each `webServer` entry's `cwd` to the checkout.
 4. Job (A) is DONE, pushed and accepted (Y-3); its security file cured by the chair's word (push 2).
 5. Job (B): THE LIST is gathered (L1 to L43); the design, unit and browser suites are measured on the base (below);
-   cures (1), (2), (3) pushed (push 2); L12 and L27 pushed (push 3). NEXT, (4), the rest in the list's order: L1
+   cures (1), (2), (3) pushed (push 2); L12 and L27 pushed (push 3); Y-8 point 7 both parts (push 4). NEXT, (4), the
+   rest in the list's order: L1
    (any test pinning the hero's sepia blot: none red in the unit run; read the browser reds of `look-buttons-*`),
    L2 (`node scripts/generate-wash-outlines.mjs --check`), L4 (`e2e/library-folder-head.spec.js`, 5 red), L5, L6
    (`editorHalo` A2a and A2b: a byte-identical capture, likely FOR THE OWNER'S SIGNING, never re-recorded), L8
@@ -32,7 +33,8 @@ A successor on another account starts here alone.
 |---|---|---|
 | 1 | `22b62d3abd68` | job (A): the session view hidden behind `src/config/sessionView.js` |
 | 2 | `f264b24a5` | the security file by the chair's word; cures (1), (2), (3); the list; the design and unit measures |
-| 3 | (this commit) | L12 and L27 cured; the browser measure |
+| 3 | `f0bf4b54a` | L12 and L27 cured; the browser measure |
+| 4 | (this commit) | the chair's Y-8 point 7, both parts |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -223,6 +225,22 @@ THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, 
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
 `confirm-email`. After: 113 / 113 px and 135 / 135 px; at 1280 px unchanged (168 / 168, 190 / 190) in both. A dev
 server centres them on the base too (its style order differs), so no browser case run on dev can see this fault.
+
+### THE CHAIR'S Y-8 POINT 7 (ruled by message at 06:03 UTC), BUILT IN PUSH 4
+
+- THE POP-UP'S ALIGNMENT CASE, `e2e/signin-one-container.spec.js` "nowhere else: every line of the pop-up's forms stays
+  set left" (2): RE-AIMED IN ITS ANTI-VACUITY ALONE. Old: "the form prints lines", more than one. New: "the form prints
+  a line shorter than its column" (a text line of a read element narrower than the pop-up's content column by more
+  than 1 px), at least one. Every alignment assertion kept; the pop-up's code untouched. Chromium: 2 passed (both red
+  before, on the base alike). No plant run (the seat's line).
+- THE COLD-RUN RED OF `tests/security/openingPanelsReadThePage.test.jsx` ("a shared page, the full face: what stands
+  open when the page opens is what an empty store opens"): CAUSE TRACED. Dumped, the first (empty store) page was 4,218
+  characters, the second (store held) 12,520: on a cold run the first page a case drew still stood on its lazy parts'
+  fallbacks (the shared page's `PublicSimulationBand` "Opening..." line and the tabs' chunks), the second held them
+  loaded. The file warmed the Table View's chunk only. CURED WHERE IT LIES, in the file's warm-up: a second
+  `beforeAll` draws each face and the maker's page once, until its Overview's head stands and no "Opening..." line
+  shows, and takes it down. No case waits longer, no assertion changed. Cold, alone: 8 of 8 (red before, alike on the
+  base). A first attempt that loaded the band's chunk alone left it red and was taken out.
 
 ### NAMED TO THE CHAIR, NOT CURED HERE
 

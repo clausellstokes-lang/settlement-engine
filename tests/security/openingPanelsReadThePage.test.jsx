@@ -70,6 +70,21 @@ describe("what stands open when a reader's page opens is the page's own choice a
     ['the players\' link', () => <PartyLinkView dossier={{ ...dossierOf(false), unlisted: true }} auth={{ tier: 'anon' }} onReport={vi.fn()} reportBusy={false} />],
   ]);
 
+  // THE PAGES' LAZY PARTS LOADED BEFORE ANY CASE READS A PAGE (CURES AFTER 1, the chair's Y-8 point 7). On a cold run the
+  // first page a case drew still stood on its lazy parts' fallbacks (the shared page's "Opening..." band and the tabs'
+  // chunks) where the second, drawn after, held them loaded, so "the same page" differed by module loading alone. Each face
+  // and the maker's page is drawn once here, until its Overview's head stands, and taken down; no case waits longer and no
+  // assertion changes.
+  beforeAll(async () => {
+    for (const make of [...FACES.map(([, m]) => m), () => <OutputContainer settlement={town} readOnly saveId={SID} />]) {
+      const view = render(make());
+      await waitFor(() => expect(view.container.querySelector('.lk-head')).toBeTruthy(), { timeout: 60000 });
+      await waitFor(() => expect(view.container.querySelector('[role="status"]')?.textContent || '').not.toMatch(/^Opening/), { timeout: 60000 });
+      view.unmount();
+    }
+    cleanup();
+  }, 300000);
+
   for (const [face, make] of FACES) {
     test(`${face}: what stands open when the page opens is what an empty store opens`, async () => {
       const empty = await opened(make(), false);

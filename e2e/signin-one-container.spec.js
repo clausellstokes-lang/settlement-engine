@@ -955,9 +955,18 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
       for (const a of ADDRESS) {
         await page.goto(a.path);
         const d = await popUpAt(page, a);
-        const aligns = await d.evaluate((el) => [...el.querySelectorAll('h2, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-field-label, .sg-signin-check, .sg-signin-foot')]
-          .filter((e) => e.getClientRects().length).map((e) => `${e.className || e.tagName}: ${getComputedStyle(e).textAlign}`));
-        expect(aligns.length, `${a.path}: the form prints lines`).toBeGreaterThan(1);
+        const read = await d.evaluate((el) => {
+          const seen = [...el.querySelectorAll('h2, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-field-label, .sg-signin-check, .sg-signin-foot')]
+            .filter((e) => e.getClientRects().length);
+          // a line shorter than its column: where a line's words fill less than its box, its alignment can be seen
+          const cs = getComputedStyle(el); const column = el.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          const shorter = seen.filter((e) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].some((rc) => rc.width >= 1 && rc.width < column - 1); }).length;
+          return { aligns: seen.map((e) => `${e.className || e.tagName}: ${getComputedStyle(e).textAlign}`), shorter };
+        });
+        const aligns = read.aligns;
+        // RE-AIMED in its anti-vacuity alone (the chair's Y-8 point 7, CURES AFTER 1): since the word pass a form may print one
+        // such line; what proves the reading is a line shorter than its column. Every alignment assertion below is kept.
+        expect(read.shorter, `${a.path}: the form prints a line shorter than its column`).toBeGreaterThan(0);
         for (const x of aligns) expect.soft(x, `${a.path}: set left as today`).toMatch(/: start$/);
       }
     });
