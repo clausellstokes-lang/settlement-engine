@@ -365,3 +365,52 @@ describe("the chair's ruling of 05:53 UTC: a share that begins is a press", () =
     }
   });
 });
+
+describe("the chair's word of 05:53 UTC: a share that begins is a press, on every path", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000225e';
+  const TOWN4 = {
+    name: 'Bell Ford', tier: 'town',
+    npcs: [{ id: 'q1', name: 'Hal', role: 'Reeve', secret: SECRET }, { id: 'q2', name: 'Ivo', role: 'Bell ringer', personality: 'PERSONA ROMEO' }],
+  };
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  const slugs = async () => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [T]))[0];
+  /** "No" pressed and the secret sent; then Stop sharing; then the switch set to "Yes" while nothing is shared. */
+  const pressedThenStopped = async () => {
+    await w.owner('select public.publish_settlement($1)', [T]);
+    await set('gallery_share_dm = true');
+    await press();
+    expect(said(await w.gallery((await slugs()).public_slug), [SECRET]), 'positive control: "No" pressed sends the secret').toEqual([SECRET]);
+    await w.owner('select public.stop_sharing_settlement($1)', [T]);
+    await set('gallery_share_dm = false');
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Bell Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN4)]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('shared again by the Gallery after Stop sharing: the copy is the row at that share, not the last press before the stop', async () => {
+    await pressedThenStopped();
+    await w.owner('select public.publish_settlement($1)', [T]);
+    const pub = (await slugs()).public_slug;
+    const g = await w.gallery(pub);
+    expect(g?.data?.npcs?.[0]?.role, 'positive control: the page is served').toBe('Reeve');
+    expect(said(g, [SECRET]), 'the listed read').toEqual([]);
+    expect(said(await w.imported(pub), [SECRET]), 'the import read').toEqual([]);
+    await w.owner('select public.stop_sharing_settlement($1)', [T]);
+  });
+
+  it('shared again by the private link after Stop sharing: the copy is the row at that share, not the last press before the stop', async () => {
+    await pressedThenStopped();
+    // the players' page never sends a secret: what it does withhold is a person made covert while nothing was shared
+    await set(`data = jsonb_set(data, '{npcs,1,covert}', 'true')`);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await slugs()).unlisted_slug);
+    expect(said(p, ['Reeve']), "positive control: the players' page is served").toEqual(['Reeve']);
+    expect(said(p, [SECRET, 'PERSONA ROMEO']), "the players' read").toEqual([]);
+    await w.owner('select public.stop_sharing_settlement($1)', [T]);
+    await set(`data = data #- '{npcs,1,covert}'`);
+  });
+});
