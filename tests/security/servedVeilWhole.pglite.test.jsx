@@ -25,7 +25,7 @@
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads, SERVED_OWNER } from './servedRecordPglite.js';
+import { servedRoads, SERVED_OWNER, opensAny } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, isHideableTie, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -100,6 +100,8 @@ async function serve(rec, overrides, { narrated, raw, dm } = {}) {
   if (raw !== undefined) await served.q('update public.settlements set data = $2::jsonb where public_slug = $1', [slug, raw]);
   if (dm) await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [slug]); // the maker's Reveal DM switch
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  // 225 (Y-4 point 4): a change of the record, Reveal DM and an opening reach readers at the press; a hide acts at once
+  if (raw !== undefined || dm || opensAny(overrides)) await served.press(slug);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [slug]))[0].o;
@@ -310,6 +312,7 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       // 217 (17), part B: the default set's rows leave every share, a Reveal DM share included, as the page withholds them
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
       await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
+      await served.press(s.slug); // 225 (Y-4 point 4): Reveal DM reaches readers at the press
       const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
       expect(g, 'Reveal DM: the gallery read').toEqual(await veiled(await asBuilt(true, ov, false)));
       await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);

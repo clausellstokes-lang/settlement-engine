@@ -1,18 +1,20 @@
-# EDIT MODE 1: STATE
+# EDIT MODE: STATE (EDIT MODE 2, succeeding EDIT MODE 1)
 
-Seat: EDIT MODE 1, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W).
+Seat: EDIT MODE 2, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W), seated
+2026-12-17 by pointer. EDIT MODE 1 closed at `c4476540de31f3d81972d66fa213e99128aed78b`.
 Branch: `lane/edit-mode-2026-12-17`, made at THE TWELFTH MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`.
-Start file: `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt` on the chair's record (sha256
-`253f4bd8d1b10a7abbe6fcd421d7f2cdab9926d68528c75f15523455ce8105f8`, matched at seating).
+Start files: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched at seating),
+which binds EDIT MODE 1's `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt`; newer and binding: Y-2
+point 2 and Y-4 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the chair's record.
 
 ## Where the lane stands
 
-- U0 MEASURE: done. The one U0 message went to the chair at about 02:40 UTC on 2026-12-17: the stored shape, the cases for
-  E1 to E10, the drafts of WORDS (c) and (d), and my reading of the secrets switch. NO RULING HAS COME BACK YET. Nothing of
-  WORDS (c) or (d) is built.
-- U1 THE DATA HALF: begun, AND THE LANE IS RED: migration 225 and its own case are green (below), but 62 cases in 9 other
-  security files that read a shared page are red at 225 (the list below). Not yet done: those, then E3 by each secret
-  kind by name, E6, E8, E9 at 225, E10.
+- U0 MEASURE: done (EDIT MODE 1), ruled (Y-2 point 2, Y-4).
+- U1 THE DATA HALF, in order of the seating message:
+  1. THE 62 RED CASES AND THE STAMP (Y-4 points 4 and 5): 53 of 62 green, each file run by name (below). The 9 left are
+     all in `partyLiveVersion.pglite.test.js` and cannot go green as written while E2 holds: PUT TO THE CHAIR, A STOP.
+  2. Y-4 POINT 2, PROTECTIVE CHANGES ACT AT ONCE: built, with its cases (below).
+  3. Not begun: E1 field by field (Y-4 point 6); E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
 - U2 to U6: not begun.
 
 ## The stored shapes (migration 225, `supabase/migrations/225_edit_mode_shared_copy.sql`), in plain words
@@ -22,86 +24,111 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    the saved record, and carries the words (the Description's markup alone) and a font, a size and an ink from fixed sets.
    The list is also the mark of which parts were edited. The saved record itself is not changed by an edit. Every write is
    checked by the server.
-2. `shared_copy`: what the shared pages serve, as it stood at the last press. Written only by the new server function
-   `update_shared_page`; no client write reaches it.
+2. `shared_copy`: what the shared pages serve, as it stood at the last press: the record, the narrated copy and its
+   switch, the secrets switch, the maker's hides as stored, the chronicle and the edits. Written only by the new server
+   function `update_shared_page`; no client write reaches it.
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
 
 THE FIRST SHARE IS A PRESS: a row that comes to be shared with no copy takes its copy in that same write, on every path.
+225 fills the copy for every town shared before it, from the row as it stands.
 
 THE READS: the Gallery's page, the players' page, the import read and the Gallery's list read a shared row through one
-function, `_shared_row`, which lays the copy over the row; every projection, the sanitizer and the veil then run on the
-copy as they ran on the row. A row with no copy serves nothing and is listed nowhere. An edit is served only where the
-same read serves the part it replaces, unchanged, and never within a person the maker hid whole. The players' live stamp
-now moves at a press, not at a save.
+function, `_shared_row`, which lays the copy over the row. A row with no copy serves nothing and is listed nowhere.
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225)
+PROTECTIVE CHANGES ACT AT ONCE (Y-4 point 2), in the same one place: a thing is sent only if it was open at the last press
+AND is open now. The laid row's secrets switch is on only where it is on both in the copy and now; its hides are the
+copy's and today's joined, so that a hide made since the press counts and an opening waits; and every served record is
+cut once more by the copy's own hides, so that no order of hides written since the press opens what the press hid.
+"Stop sharing" acts at once, as the reads key on the way of sharing itself. An edit, an opening and "No" wait.
+
+THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
+hide (a hide is a save that changes what the link serves).
+
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 8 of 8
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
 | PRESENCE | the chain applied 225 | red (225 absent) | - |
 | E5 | only the maker presses; no client writes the copy; another account writes no edit | red | - |
-| E2 | the first share is a press; a save and an edit after a press are not served until the next; on both pages | red | `_shared_row` made to lay the live record instead of the copy: red ("a save and an edit after the press"); sha256 equal after |
-| E1 E3 E7 | a secret, the notes, an edit of either, and an edit within a closed eye are never sent, on the Gallery page, the players' page and the import read | red | the closed-eye clause of `_served_edits` taken out: red ("the listed read"); sha256 equal after |
-| E4 | markup outside the Description's, any attribute or style, a font, size or ink outside the sets, an empty place, an over-long text: refused on the maker's write and the server's own | red | - |
+| E2 | the first share is a press; a save and an edit after a press are not served until the next; on both pages | red | (EDIT MODE 1) the read laying the row as stored: red |
+| E1 E3 E7 | a secret, the notes, an edit of either, and an edit within a closed eye are never sent, on the three reads | red | (EDIT MODE 1) the closed-eye clause of the served edits taken out: red |
+| E4 | markup outside the Description's, any attribute or style, a value outside the sets, an empty place, an over-long text: refused on every write | red | - |
+| Y-4 (2) a closed eye | acts at once on the three reads with no press; opening it waits for the press | red on `c4476540` | a closed eye of today not joined: red; sha256 equal after |
+| Y-4 (2) the switch | "Yes" acts at once on the listed and import reads; "No" waits | red on `c4476540` | the switch read from the copy alone: red; sha256 equal after |
+| Y-4 (2) the order | however the hides were ordered since the press, what the press hid stays hidden until the next | red on `c4476540` | the second cut by the copy's own hides taken out: red; sha256 equal after |
 
-The reads' own "no copy, nothing served" conditions are fences behind the first-share rule and cannot be reached by a
-shared row; a plant on them alone stays green. Named, not hardened.
+## THE 62 RED CASES (Y-4 point 4), each file run by name on this tree
 
-A FINDING WAS SENT TO THE CHAIR BY MESSAGE (security class); E1 is not claimed whole until the chair rules on it.
+| file | red at `c4476540` | now |
+|---|---|---|
+| servedVeilWhole | 35 | 73 of 73 |
+| servedVeilAddresses | 4 | 8 of 8 |
+| servedStaleAddresses | 3 | 5 of 5 |
+| ledgerLeakSql | 3 | 8 of 8 |
+| servedHeldCopies | 2 | 4 of 4 |
+| hiddenPowerAnyCase | 1 | 18 of 18 |
+| capturedHiddenPowerIds | 1 | 8 of 8 |
+| servedUnmarkedShare | 1 | 1 of 1 |
+| partyLiveVersion | 12 | 26 of 35: THE STOP below |
+
+What turned them: the copy keeps the maker's hides whole, the retiring frozen page included (a row in that mode is served
+as before 225); a hide acts at once; and where a fixture opens something (a hide taken back, a person revealed, Reveal
+DM, a frozen page, a change of the record), it presses after its change (`served.press(slug)` and `opensAny` in
+`tests/security/servedRecordPglite.js`). Every assertion kept; nothing removed, loosened, skipped or given more time.
+
+THE STOP (partyLiveVersion): every stamp assertion is green. Nine cases stay red, as a guarantee of the file and E2
+disagree: PRESENCE pins 215 and 217 as the last writers of the players' read, which 225 must write to serve the copy; and
+eight cases end "a reload serves the change" after a save with no press, which E2 forbids. Put to the chair.
+
+The whole-chain files are slow when all their cases run (servedVeilAddresses about 12 minutes, servedVeilWhole about 5);
+their red cases had stopped early at the base, so the base times were short. One read costs the same before and after.
 
 ## Open, named, not built
 
 - The shared campaign map's members are read from the live row, not the copy (the Realm map is tabled and closed).
 - The Gallery's facet columns are written by the page at share time; E10 (only generated, visible facts) is not yet
   checked.
-- THE WHOLE CHAIN RUN (the 16 security files that boot the whole chain, one worker, 02:48 to 03:04 UTC): with the
-  helper's press and the first-share rule, 62 cases red in 9 files, all caused by 225 (the twelfth merge's run was red
-  on two other files only): servedVeilWhole 35, partyLiveVersion 12, servedVeilAddresses 4, servedStaleAddresses 3,
-  ledgerLeakSql 3, servedHeldCopies 2, hiddenPowerAnyCase 1, capturedHiddenPowerIds 1, servedUnmarkedShare 1.
-  galleryMakerIdentity and closeCarryLikeWithLike went green with the first-share rule. The red ones change a shared
-  row and read it again at once; under the owner's order a change shows only after a press. THE CURE FOR ALL BUT
-  partyLiveVersion is a press in each fixture after its change (the guarantees they check unchanged). partyLiveVersion
-  pins that a save moves the players' stamp; under 225 a press moves it: a change of guarantee, put to the chair.
+- On the Gallery's page, a person whose eye is closed is not sent at all, name included (more than the veil withholds;
+  noted for E1 field by field).
+- A hide made since the press and then taken back in a card whose own hide came after it in the copy can, at the joined
+  hides alone, read as hidden where both the copy and today show it: the page then withholds a little more until the next
+  press. Never less.
+- A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1 (security class); E1 is not claimed whole until the chair rules.
 
 ## SIGNED BY THE SEAT (N-96)
 
-- `tests/security/servedRecordPglite.js`: after it shares a row, it presses (`update_shared_page`) when the chain holds
-  225. Cause: under 225 a shared page serves only a pressed copy; the guarantees its readers check are unchanged.
+- `tests/security/servedRecordPglite.js`: after it shares a row, it presses when the chain holds 225 (EDIT MODE 1); the
+  press is now `served.press(slug)`, with `opensAny(overrides)`. Cause: under 225 a shared page serves the pressed copy.
+- `tests/security/hiddenPowerAnyCase.pglite.test.js`: the byte-equal comparison with 216 sets aside the one key 225 adds,
+  `dossier_edits`, as it sets aside 220's and 223's; and presses after Reveal DM. Cause: 225's new column; Y-4 point 4.
+- Fixtures that open press after their change: servedVeilWhole (`serve`, and Reveal DM in R13), servedHeldCopies,
+  servedStaleAddresses, servedVeilAddresses, capturedHiddenPowerIds, servedUnmarkedShare. Cause: Y-4 point 4.
 
 ## CHOICES MADE, FOR STRIKING
 
-- Edits are kept in their own column, not inside the saved record, so the server checks every write of them.
-- The press writes the copy; publishing and the private link do not. The page's Share press calls both.
+- Edits are kept in their own column, not inside the saved record, so the server checks every write of them (EDIT MODE 1).
+- The press writes the copy; publishing and the private link do not. The page's Share press calls both (EDIT MODE 1).
+- The copy keeps the maker's hides as stored, the retiring frozen page, its time and its mode included, so that 225 adds
+  only and each reader is sent, the day it is applied, what they were sent the day before. The new Sharing (U2) writes the
+  frozen page's mode away before its press, so no new copy holds one.
+- Y-2 point 2 (e), PREFERRED, NOT TAKEN YET: the copy holds the whole record, as the reads must cut it afresh at every
+  read for a hide to act at once (Y-4 point 2); a copy cut at the press could not be cut again by a hide made after it.
 
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
 
-## THE CHAIR'S RULINGS ON U0 (received by message at the seat's close, 02:55 and 03:08 UTC; build them)
+## THE CHAIR'S RULINGS (kept here for a successor)
 
-1. The stored shape ACCEPTED, on five conditions: (a) 225 adds only; what retires (the Live and Snapshot field, the
-   players' live stamp) stays in place unused, named here for a cleanup the owner may order: `$veil.mode`, `$veil.at`,
-   `$veil.snapshot` in gallery_member_overrides, and `party_live` with `settlement_party_live`. (b) 225 fills the copy for
-   every town shared before it (done, section 10). (c) What the maker types in Sharing is kept on the row as typed and
-   reaches readers only at the press. (d) Stop sharing acts at once, with no press (true today: the reads key on the way
-   itself). (e) PREFERRED: the copy holds only what readers may be sent, made at the press by the reads' own code, the
-   reads still applying it; if the whole record stays in the copy, say why in one line. NOT YET WEIGHED.
-2. E11, NEW: where a part is edited, a shared page is sent the maker's words IN PLACE OF the generated words, never both;
-   the generated words leave as a closed eye's would (names and the top card's facts stay). NOT BUILT: today 225 serves
-   the edits beside the record.
-3. THE SWITCH: Yes is today's player projection; No is today's reveal less the closed eyes. Opening one secret sends that
-   secret alone; a secret has its own eye only where the server can send it alone (a person's); others go only with No
-   pressed by hand. The switch reads Yes exactly when no secret is sent. Add case E3b: one secret opened, sent alone,
-   every other withheld, each kind by name.
-4. WORDS (c) RULED: the Guide and Home drafts as sent (see the U0 message); add to BOTH Wanderer feature lists in
-   `src/copy/en.js`, right after the saves line: 'Edit mode: rewrite or hide parts of a saved dossier'; the bookmark's
-   paid line "Edit dossier" reads "Full editor", hints and hiding as today, "Stop Editing" stays.
-5. WORDS (d) RULED: closed eye "Hidden from readers", gold quill "Edited: readers see your words"; on a shared town whose
-   page does not yet show that hide or edit, each adds " once you update your shared page"; a tooltip says the same.
-6. Send the chair each security unit's sha the moment it is pushed; nothing joins until the chair has read it whole.
-7. YOURS (03:08): `e2e/edit-mode-verbs-in-the-box.spec.js` is red at its positive control at both widths, on the base
-   too; cure it where its cause lies when the bookmark is rebuilt, re-aimed to the owner's ruled form; none loosened.
+On U0 (EDIT MODE 1, by message): the stored shape accepted, on five conditions (225 adds only; it fills the copy for
+every town shared before it; what the maker types in Sharing is kept as typed and reaches readers only at the press;
+Stop sharing acts at once; PREFERRED: the copy holds only what readers may be sent). E11: an edited part is sent in place
+of the generated words, never both; names and the top card's facts stay. E3b: opening one secret sends that secret alone;
+a secret with no eye of its own goes only with "No" pressed by hand; the switch reads Yes exactly when no secret is sent.
+WORDS (c) and (d) ruled (Y-2 point 2 (d)); the closed eye's screen-reader name is "Hidden from readers" in every case
+(Y-4 point 3). `e2e/edit-mode-verbs-in-the-box.spec.js` is red at its positive control on the base too: cure it where
+its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 and 6 as above.
 
 ## THE GENERATOR
 
@@ -110,12 +137,12 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-1. Read THE CHAIR'S RULINGS ON U0 above, then fetch the chair's record and read `CHAIR-HANDOFF-TWENTY-SECOND.md` for
-   newer entries naming EDIT MODE (the stamp's guarantee in partyLiveVersion and the finding sent by message are open).
-2. Check out this branch at its tip. `npm ci`. Run `sh scripts/gate-tail.sh npx vitest run
-   tests/security/editModeSharedCopy.pglite.test.js`: 5 of 5 green.
+1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
+   than Y-4 naming EDIT MODE: the ruling on THE STOP (partyLiveVersion) above all.
+2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 8 of 8.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
-4. FIRST: the 62 red cases (the list above): a press after each fixture's change, one file at a time, run by name;
-   partyLiveVersion only as the chair rules. Then the rest of U1 (E3 by kind, E6, E8, E9 at 225, E10);
-   U2 Sharing in the Community tab; U3 Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on
-   a Gallery settlement's page, and the ruled words; U6 pictures.
+4. Build the chair's ruling on partyLiveVersion; then E1 field by field (Y-4 point 6: a case for each read path, the
+   Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map, red first, the
+   cure in the server); then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 Sharing in the Community tab; U3
+   Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the
+   ruled words; U6 pictures. Send the chair each security unit's sha the moment it is pushed.

@@ -24,6 +24,10 @@ gd = swap(gd, "         then ap.avatar_key::text || '/' || substring(ap.avatar_u
           "         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\\.webp)$') end as maker_avatar,\n"
           "    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged\n"
           "    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits\n")
+gd = swap(gd, "    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,",
+          "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
+          "    select public._shared_veil_now(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j,\n"
+          "             case when s.gallery_share_dm then null else base.j end, s) as data,")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
           "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
@@ -31,28 +35,44 @@ gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\
 # the players' read (217's _party_link_served, 215's get_unlisted_dossier)
 pls = body('217_hidden_power_any_case.sql', 'create or replace function public._party_link_served(s public.settlements)')
 pls = swap(pls, "    'dossier', fin.j\n  )", "    'dossier', fin.j,\n    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged\n    'dossier_edits', public._served_edits(s.dossier_edits, base.j, fin.j, s.gallery_member_overrides)\n  )")
+pls = swap(pls, "  cross join lateral (select public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j\n",
+           "  -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
+           "  cross join lateral (select public._shared_veil_now(public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false), base.j, base.j, s) as j\n")
 gu = body('215_party_link_live_stamp.sql', 'create or replace function public.get_unlisted_dossier(p_slug text)')
 gu = swap(gu, "  ) || public._party_link_served(s)\n  from public.settlements s\n",
           "  ) || public._party_link_served(s)\n  " + SHARED + "\n")
 gu = swap(gu, "  where s.unlisted_slug = p_slug\n", "  where s.unlisted_slug = p_slug\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 
-# the players' stamp (215): it moves at a press, never at a save
+# the players' stamp (215): it moves at a save as before (Y-4 point 5), at a press, and when a hide acts at once
 st = body('215_party_link_live_stamp.sql', 'create or replace function public._party_live_stamp()')
-st = swap(st, "  elsif old.data is distinct from new.data\n     or old.ai_data is distinct from new.ai_data\n     or old.gallery_member_overrides is distinct from new.gallery_member_overrides\n     or old.gallery_share_narrated is distinct from new.gallery_share_narrated\n     or old.gallery_importable is distinct from new.gallery_importable then",
-          "  elsif old.shared_copy is distinct from new.shared_copy -- 225: the link serves the copy, which only a press writes\n     or old.gallery_importable is distinct from new.gallery_importable then")
-st = swap(st, "    if public._party_live_within_bounds(public._party_live_base(old))\n       and public._party_live_within_bounds(public._party_live_base(new)) then",
-          "    if public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))\n       and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then")
-st = swap(st, "v_move := public._party_link_served(old) is distinct from public._party_link_served(new);",
-          "v_move := public._party_link_served(public._shared_row(old)) is distinct from public._party_link_served(public._shared_row(new));")
+st = swap(st, """    end if;
+  end if;
+  if v_move then""", """    end if;
+  end if;
+  -- 225: what the link serves is the copy, which a press writes; a hide made since acts at once, which the comparison
+  -- above already sees. Outside the bounds, on what the link serves from OLD or NEW, nothing is compared.
+  if not v_move and tg_op = 'UPDATE' and old.party_live and old.unlisted_slug is not distinct from new.unlisted_slug
+     and old.shared_copy is distinct from new.shared_copy
+     and public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
+     and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
+    begin
+      v_move := public._party_link_served(public._shared_row(old)) is distinct from public._party_link_served(public._shared_row(new));
+    exception when others then
+      v_move := false; -- a caught error leaves the stamp; the press goes on
+    end;
+  end if;
+  if v_move then""")
 
 # the import read (217)
 im = body('217_hidden_power_any_case.sql', 'create or replace function public.import_gallery_dossier(dossier_slug text)')
+im = swap(im, "    public._gallery_veil_fields(imp.j, base.j,\n", "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n    public._shared_veil_now(public._gallery_veil_fields(imp.j, base.j,\n")
+im = swap(im, "      false) as data", "      false), base.j, case when s.gallery_share_dm then null else base.j end, s) as data")
 im = swap(im, "  from public.settlements s\n  cross join lateral (", "  " + SHARED + "\n  cross join lateral (")
 im = swap(im, "    and s.gallery_importable = true\n", "    and s.gallery_importable = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 
 # the tiles (217): the list and its filters read the copy
 tr = body('217_hidden_power_any_case.sql', 'create or replace function public._gallery_public_tile_rows(')
-tr = swap(tr, "  from public.settlements s\n  -- the columns cut", "  " + SHARED + "\n  -- the columns cut")
+tr = swap(tr, "  from public.settlements s\n  -- the columns cut", "  " + SHARED.replace("_shared_row(s0)", "_shared_row(s0, false)") + " -- the tiles read no hide\n  -- the columns cut")
 tr = swap(tr, "  where s.is_public = true;", "  where s.is_public = true\n    and s0.shared_copy is not null; -- 225: nothing is listed before the first press")
 
 head = open('docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql').read()
@@ -64,7 +84,7 @@ out += "revoke execute on function public.get_gallery_dossier(text) from public;
 out += "\n-- ── 6. the players' read: 217's served record and 215's read, through the copy, and the served edits ──────────────\n"
 out += pls + "\nrevoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;\n\n"
 out += gu + "\n\n"
-out += "-- ── 7. the players' stamp: 215's writer, moved by a press and not by a save ──────────────────────────────────────\n"
+out += "-- ── 7. the players' stamp: 215's writer, moved by a save as before, by a press and by a hide ──────────────────────────────────────\n"
 out += st + "\nrevoke all on function public._party_live_stamp() from public, anon, authenticated;\n"
 out += "\n-- ── 8. the import read: 217's body, through the copy ──────────────────────────────────────────────────────────\n"
 out += im + "\n"

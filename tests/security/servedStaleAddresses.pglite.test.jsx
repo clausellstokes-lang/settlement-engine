@@ -17,7 +17,7 @@ import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { unseenVeilAddresses, veilCardsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -158,6 +158,7 @@ async function serve(rec, overrides) {
   const r = await served.roads(rec, []);
   const slug = r.gallery.public_slug;
   await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  if (opensAny(overrides)) await served.press(slug); // 225 (Y-4 point 4): an opening reaches readers at the press; a hide acts at once
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   return { slug, gallery, link };

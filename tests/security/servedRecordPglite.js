@@ -17,8 +17,23 @@
  *   beforeAll(async () => { served = await servedRoads((await chainDb()).db); }, PGLITE_BOOT_TIMEOUT_MS);
  *   const page = await served.atRest(owner, eventLog);     // the gallery share at rest, as anon
  *   const roads = await served.roads(owner, eventLog);     // { gallery, member, link }: the three served rows
+ *   await served.press(slug);                              // 225: the maker's press, after a change that opens
  */
 import { atRestDossier } from '../../src/lib/gallery.js';
+
+/**
+ * 225 (the chair's Y-4 point 4): does writing these overrides open anything, or otherwise change what is sent beyond a
+ * hide? An opening (a hide taken back, a person revealed) and a share's frozen page reach readers only at a press; a hide
+ * acts at once. A fixture that writes such overrides presses after its write.
+ * @param {any} overrides
+ */
+export function opensAny(overrides) {
+  if (!overrides || typeof overrides !== 'object') return false;
+  const veil = overrides.$veil;
+  if (veil && typeof veil === 'object' && (veil.snapshot !== undefined || veil.mode !== undefined
+    || (Array.isArray(veil.deltas) && veil.deltas.some((/** @type {any} */ d) => d && d.hidden === false)))) return true;
+  return Object.entries(overrides).some(([k, v]) => k !== '$veil' && v && typeof v === 'object' && v.revealDm !== undefined && v.revealDm !== false);
+}
 
 /** The owner every served row belongs to (premium: no save limit). */
 export const SERVED_OWNER = '00000000-0000-0000-0000-0000000217a0';
@@ -41,6 +56,22 @@ export async function servedRoads(db) {
     try { return await fn(); } finally { await db.exec('reset role'); }
   };
   let n = 0;
+
+  /**
+   * 225 (EDIT MODE 1; the chair's Y-4 points 2 and 4): the maker's press, "Update shared page", of the row `slug` (its
+   * Gallery slug). A shared page serves the copy the last press took: a hide acts at once, but an opening, an edit or a
+   * save reaches readers only at a press, so a fixture that opens or otherwise changes what is sent presses after its
+   * change. A chain without 225 has no press, and serves the row as it stands.
+   * @param {string} slug
+   */
+  async function press(slug) {
+    if (!(await q("select to_regprocedure('public.update_shared_page(uuid)') is not null as on"))[0].on) return;
+    const id = (await q('select id from public.settlements where public_slug = $1', [slug]))[0]?.id;
+    if (!id) throw new Error(`no row for ${slug}`);
+    await db.exec(`set test.uid = '${SERVED_OWNER}'`);
+    await db.exec('set role authenticated');
+    try { await q('select public.update_shared_page($1)', [id]); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
+  }
 
   /**
    * 222 (one way at a time): the row of `served-N` on its players' link `served-N-link` for `fn`, then back in the Gallery,
@@ -78,11 +109,7 @@ export async function servedRoads(db) {
       await q('update public.settlements set ai_data = $2::jsonb, gallery_share_narrated = true where id = $1', [id, JSON.stringify({ aiSettlement: narrated })]);
     }
     // 225 (EDIT MODE 1): a shared page serves the copy the maker's press took, so the row is pressed once it stands
-    if ((await q("select to_regprocedure('public.update_shared_page(uuid)') is not null as on"))[0].on) {
-      await db.exec(`set test.uid = '${SERVED_OWNER}'`);
-      await db.exec('set role authenticated');
-      try { await q('select public.update_shared_page($1)', [id]); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
-    }
+    await press(slug);
     await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
       values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), `${slug}-map`]);
     const gallery = await anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
@@ -101,7 +128,7 @@ export async function servedRoads(db) {
     return atRestDossier(gallery);
   }
 
-  return { db, q, anon, roads, atRest, onLink };
+  return { db, q, anon, roads, atRest, onLink, press };
 }
 
 /**

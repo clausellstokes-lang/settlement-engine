@@ -8,10 +8,13 @@
  *   E4  edited words hold the Description's markup alone, and a font, a size and an ink from fixed sets, on every write.
  *   E5  only the maker presses, and no client writes the copy.
  *   E7  notes are never sent.
+ *   Y-4 point 2 (the chair's ruling): PROTECTIVE CHANGES ACT AT ONCE. A thing is sent only if it was open at the last press
+ *       AND is open now: a closed eye and the secrets switch's "Yes" act with no press, on every read; an opening and "No"
+ *       wait for the press; however the hides were ordered, what the copy hid stays hidden until the next press.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -160,5 +163,97 @@ describe('225 on the whole chain', () => {
     }
     const kept = { path: ['name'], html: '<p><b>Quill</b> <i>Ford</i> <a href="https://example.com/x">x</a><br></p>', font: 'nunito', size: 'large', ink: 'sepia' };
     expect(await w.tryIt(() => w.edit([kept]))).toBeNull();
+  });
+});
+
+describe('Y-4 point 2: protective changes act at once; openings wait for the press', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000225b';
+  const GOAL = 'GOAL ONLY KILO';
+  const DESC = 'FACTION DESC LIMA';
+  const TOWN2 = {
+    name: 'Eye Ford', tier: 'town',
+    npcs: [
+      { id: 'm1', name: 'Dee', role: 'Reeve', personality: 'PERSONA JULIET', secret: SECRET },
+      { id: 'm2', name: 'Eli', role: 'Miller', personality: 'PERSONA MIKE', goal: GOAL },
+    ],
+    powerStructure: { factions: [{ name: 'Ferrymen Guild', category: 'trade', power: 3, description: DESC }] },
+  };
+  const ELI = `card:npc:${galleryMemberKey(TOWN2.npcs[1])}`;
+  const GUILD = CARD_KINDS.faction.idOf(TOWN2.powerStructure.factions[0]);
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
+  const veil = (deltas) => set('gallery_member_overrides = $2::jsonb', [JSON.stringify(writeShareVeil({}, deltas))]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  let pub;
+  let link;
+  /** Every road a reader takes: the listed read, the import read, the players' read. */
+  const roads = async () => {
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    link = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    const p = await w.players(link);
+    await w.owner('select public.revoke_settlement_unlisted($1)', [T]);
+    await w.owner('select public.publish_settlement($1)', [T]); // one way at a time (222): back in the Gallery
+    return { g, i, p };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Eye Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN2)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('a closed eye acts at once on every read, with no press; it opens again only at a press', async () => {
+    await veil([]);
+    await press();
+    const open = await roads();
+    for (const [road, v] of Object.entries(open)) expect(said(v, ['PERSONA MIKE']), `positive control: ${road}`).toEqual(['PERSONA MIKE']);
+    await veil([{ address: ELI, hidden: true }]);
+    const closed = await roads();
+    for (const [road, v] of Object.entries(closed)) {
+      expect(said(v, ['PERSONA MIKE']), `${road}: the eye closed since the press`).toEqual([]);
+    }
+    await press();
+    await veil([]);
+    for (const [road, v] of Object.entries(await roads())) expect(said(v, ['PERSONA MIKE']), `${road}: the opening waits for the press`).toEqual([]);
+    await press();
+    for (const [road, v] of Object.entries(await roads())) expect(said(v, ['PERSONA MIKE']), `${road}: after the press`).toEqual(['PERSONA MIKE']);
+  });
+
+  it('the switch: "Yes" acts at once on every read; "No" waits for the press', async () => {
+    await veil([]);
+    await set('gallery_share_dm = true');
+    await press();
+    const g0 = await w.gallery(pub);
+    expect(said(g0, [SECRET]), 'positive control: "No" pressed sends the secret').toEqual([SECRET]);
+    await set('gallery_share_dm = false');
+    expect(said(await w.gallery(pub), [SECRET, GOAL]), 'the listed read: "Yes" since the press').toEqual([]);
+    expect(said(await w.imported(pub), [SECRET, GOAL]), 'the import read: "Yes" since the press').toEqual([]);
+    await press();
+    await set('gallery_share_dm = true');
+    expect(said(await w.gallery(pub), [SECRET, GOAL]), 'the listed read: "No" waits for the press').toEqual([]);
+    expect(said(await w.imported(pub), [SECRET, GOAL]), 'the import read: "No" waits for the press').toEqual([]);
+    await set('gallery_share_dm = false');
+    await press();
+  });
+
+  it('however the hides were ordered, what the copy hid is not sent until the next press', async () => {
+    const card = { address: `card:faction:${GUILD}`, hidden: true };
+    const field = { address: `field:faction:${GUILD}:description`, hidden: false };
+    await veil([card, field]);
+    await press();
+    expect(said(await w.gallery(pub), [DESC]), 'positive control: the card hidden, its description taken back').toEqual([DESC]);
+    await veil([field, card]);
+    expect(said(await w.gallery(pub), [DESC]), 'the description hidden again acts at once').toEqual([]);
+    await press();
+    await veil([card, field]);
+    const now = await roads();
+    for (const [road, v] of Object.entries(now)) expect(said(v, [DESC]), `${road}: the description taken back waits for the press`).toEqual([]);
+    await press();
+    expect(said(await w.gallery(pub), [DESC]), 'after the press').toEqual([DESC]);
+    await veil([]);
+    await press();
   });
 });

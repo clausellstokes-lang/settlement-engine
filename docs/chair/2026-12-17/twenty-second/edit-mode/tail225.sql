@@ -6,8 +6,7 @@ update public.settlements s
          'ai_data', s.ai_data,
          'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
          'gallery_share_dm', coalesce(s.gallery_share_dm, false),
-         'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb)
-                                       #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+         'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
          'campaign_state', case when s.campaign_state ? 'eventLog'
                                 then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
          'dossier_edits', s.dossier_edits),

@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { defaultVeilFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -46,6 +46,7 @@ async function pages(rec, overrides) {
   const r = await served.roads(rec, []);
   const slug = r.gallery.public_slug;
   if (overrides) await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  if (opensAny(overrides)) await served.press(slug); // 225 (Y-4 point 4): an opening reaches readers at the press; a hide acts at once
   const page = (p) => JSON.stringify({ settlement: p.settlement, chronicle: p.chronicle, galleryMode: p.galleryMode, shareDm: p.shareDm });
   return { gallery: page(await fetchPublicDossier(slug)), link: page(await fetchPartyLinkDossier(`${slug}-link`)) };
 }

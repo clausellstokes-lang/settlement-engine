@@ -18,13 +18,16 @@
 -- THE READS. The listed read (get_gallery_dossier), the players' read (get_unlisted_dossier), the import read and the
 -- Gallery's tiles read the row THROUGH ONE FUNCTION, _shared_row, which lays the copy over the row: every projection, the
 -- sanitizer and the veil then run on the copy exactly as they ran on the row. A row with no copy serves nothing and is
--- listed nowhere. The copy's frozen page of X-24 ($veil.snapshot) is never laid over: the copy is the page.
+-- listed nowhere. The copy keeps the maker's hides as stored, the retiring frozen page of X-24 ($veil.snapshot, its time and
+-- its mode) included: a row in that mode is served as it was served before 225 until the maker's Sharing writes the mode away.
+-- PROTECTIVE CHANGES ACT AT ONCE (section 3): what the copy hides or the maker hides now is not sent.
 -- An edit is served only where the thing it replaces is served, unchanged, by the same read (_served_edits): a part
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._shared_row, public._dossier_edits_guard; drop trigger trg_dossier_edits_guard on
+-- public._served_edits, public._shared_veil_now, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
 
@@ -62,8 +65,7 @@ begin
       'ai_data', new.ai_data,
       'gallery_share_narrated', coalesce(new.gallery_share_narrated, false),
       'gallery_share_dm', coalesce(new.gallery_share_dm, false),
-      'gallery_member_overrides', coalesce(new.gallery_member_overrides, '{}'::jsonb)
-                                    #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+      'gallery_member_overrides', coalesce(new.gallery_member_overrides, '{}'::jsonb),
       'campaign_state', case when new.campaign_state ? 'eventLog'
                              then jsonb_build_object('eventLog', new.campaign_state -> 'eventLog') end,
       'dossier_edits', coalesce(new.dossier_edits, '[]'::jsonb));
@@ -120,7 +122,118 @@ create trigger trg_dossier_edits_guard
   for each row execute function public._dossier_edits_guard();
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
-create or replace function public._shared_row(s public.settlements)
+-- PROTECTIVE CHANGES ACT AT ONCE (the chair's Y-4 point 2): a thing is sent only if it was open at the last press AND is
+-- open now. An edit, an opening and the secrets switch's "No" wait for the press; a closed eye, the switch's "Yes" and
+-- "Stop sharing" act at once. So the row laid over carries the copy's record and words, the switch on only where it is on
+-- in the copy and now, and the maker's hides as _shared_overrides joins them; _shared_veil_now then cuts the served record
+-- by the copy's own hides once more, so that no order of the hides written since the press opens what the press hid.
+create or replace function public._shared_overrides(c jsonb, l jsonb, c_dm boolean, l_dm boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := '{}'::jsonb;
+  k text;
+  ce jsonb;
+  le jsonb;
+  e jsonb;
+  rc jsonb;
+  rl jsonb;
+  cv jsonb;
+  lv jsonb;
+  cd jsonb;
+  ld jsonb;
+  c_last jsonb;
+  l_last jsonb;
+  l_kept jsonb;
+  l_drop text[];
+  c_drop text[];
+  veil jsonb;
+begin
+  c := case when jsonb_typeof(c) = 'object' then c else '{}'::jsonb end;
+  l := case when jsonb_typeof(l) = 'object' then l else '{}'::jsonb end;
+  c_dm := coalesce(c_dm, false);
+  l_dm := coalesce(l_dm, false);
+  -- a person's entry: closed (revealDm false) where it is closed in the copy or now; revealed only where the person is
+  -- revealed both in the copy and now; withheld from import where it is withheld in either
+  for k in select x from jsonb_object_keys(c) as x union select x from jsonb_object_keys(l) as x loop
+    continue when k = '$veil';
+    ce := c -> k;
+    le := l -> k;
+    if jsonb_typeof(ce) is distinct from 'object' and jsonb_typeof(le) is distinct from 'object' then
+      if le is not null then out := out || jsonb_build_object(k, le); end if;
+      continue;
+    end if;
+    e := case when jsonb_typeof(le) = 'object' then le else '{}'::jsonb end;
+    rc := case when jsonb_typeof(ce) = 'object' then ce -> 'revealDm' end;
+    rl := case when jsonb_typeof(le) = 'object' then le -> 'revealDm' end;
+    e := e - 'revealDm';
+    if rc = 'false'::jsonb or rl = 'false'::jsonb then
+      e := e || '{"revealDm": false}'::jsonb;
+    elsif (rc is not null or rl is not null) and (rc is not null or c_dm) and (rl is not null or l_dm) then
+      e := e || jsonb_build_object('revealDm', coalesce(rl, rc));
+    end if;
+    if jsonb_typeof(ce) = 'object' and (ce -> 'allowImport') = 'false'::jsonb then
+      e := e || '{"allowImport": false}'::jsonb;
+    end if;
+    if le is not null or e <> '{}'::jsonb then
+      out := out || jsonb_build_object(k, e);
+    end if;
+  end loop;
+  -- the hides of the share veil: each address's last word in the copy and now. An opening the copy holds and that does not
+  -- hold now leaves; an opening made since the press of a thing the copy hid leaves, and so does one of a tab or a block
+  -- the copy did not open (the page reads those alone); every other hide stands, now's after the copy's
+  cv := c -> '$veil';
+  lv := l -> '$veil';
+  if cv is null and lv is null then
+    return out;
+  end if;
+  cd := case when jsonb_typeof(cv -> 'deltas') = 'array' then cv -> 'deltas' else '[]'::jsonb end;
+  ld := case when jsonb_typeof(lv -> 'deltas') = 'array' then lv -> 'deltas' else '[]'::jsonb end;
+  select coalesce(jsonb_object_agg(z.a, z.h), '{}'::jsonb) into c_last
+    from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+            from jsonb_array_elements(cd) with ordinality as t(d, o)
+           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string' and jsonb_typeof(d -> 'hidden') = 'boolean'
+           order by d ->> 'address', o desc) as z;
+  select coalesce(jsonb_object_agg(z.a, z.h), '{}'::jsonb) into l_last
+    from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+            from jsonb_array_elements(ld) with ordinality as t(d, o)
+           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string' and jsonb_typeof(d -> 'hidden') = 'boolean'
+           order by d ->> 'address', o desc) as z;
+  select coalesce(array_agg(x.key), '{}') into l_drop
+    from jsonb_each(l_last) as x
+   where x.value = 'false'::jsonb
+     and ((c_last -> x.key) = 'true'::jsonb or (x.key ~ '^(tab|block):' and (c_last -> x.key) is null));
+  select coalesce(jsonb_agg(d order by o), '[]'::jsonb) into l_kept
+    from jsonb_array_elements(ld) with ordinality as t(d, o)
+   where not (jsonb_typeof(d) = 'object' and (d ->> 'address') = any(l_drop));
+  select coalesce(array_agg(x.key), '{}') into c_drop
+    from jsonb_each(c_last) as x
+   where (x.value = 'false'::jsonb and (l_last -> x.key) is distinct from 'false'::jsonb)
+      or (l_last ? x.key and not (x.key = any(l_drop)));
+  veil := case when jsonb_typeof(lv) = 'object' then lv when jsonb_typeof(cv) = 'object' then cv else '{}'::jsonb end
+          - 'snapshot' - 'at' - 'mode';
+  if jsonb_typeof(cv) = 'object' then
+    veil := veil || (cv - array(select x from jsonb_object_keys(cv) as x where x not in ('snapshot', 'at', 'mode')));
+  end if;
+  if jsonb_typeof(cv -> 'deltas') = 'array' or jsonb_typeof(lv -> 'deltas') = 'array' then
+    veil := veil || jsonb_build_object('deltas', (
+      select coalesce(jsonb_agg(d order by g, o), '[]'::jsonb)
+        from (select 0 as g, o, d from jsonb_array_elements(cd) with ordinality as t(d, o)
+               where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string' and jsonb_typeof(d -> 'hidden') = 'boolean'
+                 and not ((d ->> 'address') = any(c_drop))
+              union all
+              select 1, o, d from jsonb_array_elements(l_kept) with ordinality as t(d, o)) as z));
+  end if;
+  return out || jsonb_build_object('$veil', veil);
+end;
+$$;
+revoke all on function public._shared_overrides(jsonb, jsonb, boolean, boolean) from public, anon, authenticated;
+
+-- `hides` false: the hides are laid as the copy holds them, unjoined, for a read that reads no hide (the Gallery's tiles).
+create or replace function public._shared_row(s public.settlements, hides boolean default true)
 returns public.settlements
 language sql
 stable
@@ -130,12 +243,47 @@ as $$
     'data', s.shared_copy -> 'data',
     'ai_data', s.shared_copy -> 'ai_data',
     'gallery_share_narrated', coalesce(s.shared_copy -> 'gallery_share_narrated', 'false'::jsonb),
-    'gallery_share_dm', coalesce(s.shared_copy -> 'gallery_share_dm', 'false'::jsonb),
-    'gallery_member_overrides', coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb),
+    'gallery_share_dm', to_jsonb(coalesce((s.shared_copy ->> 'gallery_share_dm')::boolean, false) and coalesce(s.gallery_share_dm, false)),
+    'gallery_member_overrides', case when hides
+                                  then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides,
+                                         coalesce((s.shared_copy ->> 'gallery_share_dm')::boolean, false), coalesce(s.gallery_share_dm, false))
+                                  else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end,
     'campaign_state', s.shared_copy -> 'campaign_state',
-    'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb)));
+    'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb),
+    -- the mark of a laid row, which _shared_veil_now alone reads (a row read as stored is not cut again)
+    'shared_copy', s.shared_copy || '{"$laid": true}'::jsonb));
 $$;
-revoke all on function public._shared_row(public.settlements) from public, anon, authenticated;
+revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
+
+-- The served record of a laid row, cut once more by the copy's own hides, read at the addresses the page draws: what the
+-- press hid is not sent, whatever the joined hides above resolve to (they hold every hide made since, now's after the
+-- copy's). `record` is the record the hides are read against (null under the switch's "No", as the reads pass it).
+create or replace function public._shared_veil_now(served jsonb, stored jsonb, record jsonb, s public.settlements)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := served;
+begin
+  -- a row read as stored is not cut again; nor one whose joined hides are the copy's own, word for word (no hide written
+  -- since the press, or none at all), nor one whose joined hides take nothing back (each hide of the copy is then one of
+  -- theirs, by the joining above), which the reads have already applied
+  if (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(s.shared_copy -> 'gallery_member_overrides') is distinct from 'object' or jsonb_typeof(out) is distinct from 'object'
+     or (s.gallery_member_overrides #> '{$veil,deltas}') is not distinct from (s.shared_copy #> '{gallery_member_overrides,$veil,deltas}')
+     or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
+                                                            then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
+                     where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
+    return out;
+  end if;
+  out := public._gallery_veil_fields(out, stored,
+           public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, out, null), false);
+  return out;
+end;
+$$;
+revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
 -- An edit is served only where the read serves the part it replaces, a word or a number, unchanged, and never within a
 -- person the maker hid whole.
@@ -176,9 +324,7 @@ begin
            'ai_data', s.ai_data,
            'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
            'gallery_share_dm', coalesce(s.gallery_share_dm, false),
-           -- the frozen page and its mode of X-24 retire: the copy is the page
-           'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb)
-                                         #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+           'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
            'campaign_state', case when s.campaign_state ? 'eventLog'
                                   then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
            'dossier_edits', s.dossier_edits),
@@ -332,7 +478,9 @@ as $$
   -- 217 (17; SERVER-VEIL 21, C17): a field the maker hid leaves the served record and a share's frozen copy, on every card
   -- kind, as the page withholds it
   cross join lateral (
-    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,
+    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
+    select public._shared_veil_now(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j,
+             case when s.gallery_share_dm then null else base.j end, s) as data,
            case when jsonb_typeof(srv.ov #> '{$veil,snapshot}') = 'object'
                 -- a frozen copy is read by its own keys, never by a list's position
                 then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true))
@@ -387,8 +535,9 @@ as $$
       s.gallery_member_overrides, false, s.gallery_importable, false
     ) as j offset 0) page -- (SERVER-VEIL 25, F8) a fence: the served record computed once a read, though read twice below
   -- 217 (16; SERVER-VEIL 20, R4): a hide of an event without an id or a name leaves the served record as absent
-  cross join lateral (select public._gallery_veil_fields(page.j, base.j,
-      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j
+  -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
+  cross join lateral (select public._shared_veil_now(public._gallery_veil_fields(page.j, base.j,
+      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false), base.j, base.j, s) as j
     offset 0) fin; -- (17); (18; SERVER-VEIL 24, D2); (SERVER-VEIL 26, G3) a fence: the veil's work done once a read, though read twice above
 $$;
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;
@@ -417,7 +566,7 @@ as $$
   limit 1;
 $$;
 
--- ── 7. the players' stamp: 215's writer, moved by a press and not by a save ──────────────────────────────────────
+-- ── 7. the players' stamp: 215's writer, moved by a save as before, by a press and by a hide ──────────────────────────────────────
 create or replace function public._party_live_stamp()
 returns trigger
 language plpgsql
@@ -439,18 +588,33 @@ begin
      or old.user_id is distinct from new.user_id
      or not exists (select 1 from public.settlement_party_live where settlement_id = new.id) then
     v_move := true;
-  elsif old.shared_copy is distinct from new.shared_copy -- 225: the link serves the copy, which only a press writes
+  elsif old.data is distinct from new.data
+     or old.ai_data is distinct from new.ai_data
+     or old.gallery_member_overrides is distinct from new.gallery_member_overrides
+     or old.gallery_share_narrated is distinct from new.gallery_share_narrated
      or old.gallery_importable is distinct from new.gallery_importable then
     -- outside the bounds (6), on what the link would serve from OLD or NEW, nothing is compared and the stamp stays
-    if public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
-       and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
+    if public._party_live_within_bounds(public._party_live_base(old))
+       and public._party_live_within_bounds(public._party_live_base(new)) then
       begin
         -- both by the chain as it stands, in this statement: nothing stored to go stale
-        v_move := public._party_link_served(public._shared_row(old)) is distinct from public._party_link_served(public._shared_row(new));
+        v_move := public._party_link_served(old) is distinct from public._party_link_served(new);
       exception when others then
         v_move := false; -- a caught error leaves the stamp; the save goes on
       end;
     end if;
+  end if;
+  -- 225: what the link serves is the copy, which a press writes; a hide made since acts at once, which the comparison
+  -- above already sees. Outside the bounds, on what the link serves from OLD or NEW, nothing is compared.
+  if not v_move and tg_op = 'UPDATE' and old.party_live and old.unlisted_slug is not distinct from new.unlisted_slug
+     and old.shared_copy is distinct from new.shared_copy
+     and public._party_live_within_bounds(public._party_live_base(public._shared_row(old)))
+     and public._party_live_within_bounds(public._party_live_base(public._shared_row(new))) then
+    begin
+      v_move := public._party_link_served(public._shared_row(old)) is distinct from public._party_link_served(public._shared_row(new));
+    exception when others then
+      v_move := false; -- a caught error leaves the stamp; the press goes on
+    end;
   end if;
   if v_move then
     insert into public.settlement_party_live as pl (settlement_id, version)
@@ -479,10 +643,11 @@ as $$
     s.id,
     s.name,
     s.tier,
-    public._gallery_veil_fields(imp.j, base.j,
+    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
+    public._shared_veil_now(public._gallery_veil_fields(imp.j, base.j,
       -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by
       public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end, imp.j, null),
-      false) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
+      false), base.j, case when s.gallery_share_dm then null else base.j end, s) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
   from public.settlements s0
   cross join lateral public._shared_row(s0) s
   cross join lateral (
@@ -602,7 +767,7 @@ as $$
     -- rides the tile row instead of N+1 state RPCs.
     coalesce(rx.reactions, '{}'::jsonb) as reactions
   from public.settlements s0
-  cross join lateral public._shared_row(s0) s
+  cross join lateral public._shared_row(s0, false) s -- the tiles read no hide
   -- the columns cut from the record, as 147 cuts them
   cross join lateral (
       select
@@ -693,8 +858,7 @@ update public.settlements s
          'ai_data', s.ai_data,
          'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
          'gallery_share_dm', coalesce(s.gallery_share_dm, false),
-         'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb)
-                                       #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
+         'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
          'campaign_state', case when s.campaign_state ? 'eventLog'
                                 then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
          'dossier_edits', s.dossier_edits),
