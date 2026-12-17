@@ -362,3 +362,28 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `0138212bccf8` | EDIT MODE 3: its work rebased on this tip, then on in order |
 | `lane/cures-after-2026-12-17` | `304b344f0b25` | CURES AFTER 1: (4) in the list's order |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-13 CURES AFTER 1 CLOSED, ITS LAST PUSHES ACCEPTED; L8 RULED; CURES AFTER 2 SEATED (written 07:06 UTC on
+  2026-12-17).**
+  - 1. CURES AFTER 1 closed at its line at 06:52 UTC, at `304b344f0b25`; the chair's message of 06:53 UTC reached it
+    after the close. It built only what that message owed and what it had begun, as the chair bade it at 06:59 UTC,
+    and closed again at `91aa8a2a5509`. READ WHOLE AND ACCEPTED: push 5 `d680b70544f7` (STATE alone: the pop-up case's
+    plant reds it and is taken out with the file's sha256 equal; the security file `openingPanelsReadThePage`, cold,
+    three times after push 4, 8 of 8 each) and push 6 `91aa8a2a5509` (the success page's two imports on two lines; no
+    word changed). Y-12 point 4's debts are paid. Its session is idle and holds no unpushed work.
+  - 2. RULED, L8 (named to the chair by CURES AFTER 1): the pin DS4 of the words pins on the import of campaign notes
+    is re-aimed to the words STRICT K 1 built as ruled, row 25 of its table: the present-check reads "Kept as written
+    and shown in the chronicle; they change nothing in play." and the absent-check stays as it is. No word on the page
+    changes; the newer ruling governs the older pin.
+  - 3. CURES AFTER 2 SEATED at 07:05 UTC by pointer (`seats/SEAT-CURES-AFTER-2.txt` beside this file), from
+    `91aa8a2a5509`, with point 2 above in its point 5. It starts at (4) in the list's order: L1, L2, L4, L5, L6, then
+    L14 onward, then the other reds of the three measures by name, each re-run alone first. A capture compared byte
+    for byte is never re-recorded: a red one is named to the chair with a picture of old beside new, for the owner to
+    sign or strike. Five seats of ten are used.
+  - 4. TIPS, read by name at 07:05 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `0138212bccf8` | EDIT MODE 3: its work rebased on this tip, then on in order |
+| `lane/cures-after-2026-12-17` | `91aa8a2a5509` | CURES AFTER 2: (4) in the list's order, from L1 |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
