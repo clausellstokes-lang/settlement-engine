@@ -806,3 +806,22 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     the still, as now. `drawings/FORGING-BOX.md` says so.
   - 3. Y-27 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:43 UTC, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-29 THE CHAIR'S VIEW OF THE FORGING SCREEN AS Y-28 LEAVES IT, ASKED FOR (written 22:59 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-28's clips: "So what are your thoughts on this forging scene now?" Nothing is
+    ordered; what follows is the owner's to take or leave.
+  - 2. WHAT WORKS: the screen now moves as one from its opening to the settlement's: the film travels, the lines are
+    written, and both arrive together, with no early finish and no frozen wait, so the screen is busy for exactly as
+    long as the reader waits. It is drawn in the site's own paper, wash and ink, and every word reads at every moment.
+    Y-26 point 3 (a) is smaller now: the whole black stack shows only for the last moment.
+  - 3. WHAT THE CHAIR WOULD LOOK AT NEXT, in order. (a) THE HAND-OFF, seen in Y-28's clip on the combined copy of the
+    site: when the screen ends its paper goes at once, the settlement's page shows its painting with "Laying out
+    Cnocby..." for about a third of a second, and then draws its own paper; it is now the one place the motion breaks,
+    and carrying the forging screen's paper into the settlement's would mend it. (b) THE SMALLEST SETTLEMENTS: their
+    hold of 3 to 5 s, less Y-28's rest, runs the film at up to about six times its own speed, which may look rushed;
+    if it does when built, a small settlement could play only part of the journey, as the site's older film plays
+    fewer legs for a smaller place. (c) Y-26 point 3 (b) and (c) stand.
+  - 4. CORRECTED: with Y-28's rest the film runs at between about one and a half and six times its own speed, not five
+    at the most as Y-27 gives it. `drawings/FORGING-BOX.md` says so.
+  - 5. Y-28 STANDS, and Y-20 point 3 with it. TIPS, read by name at 22:59 UTC, unchanged but for the record's own: as
+    Y-21 gives them.

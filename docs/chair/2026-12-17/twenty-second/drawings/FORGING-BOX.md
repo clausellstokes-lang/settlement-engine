@@ -38,7 +38,7 @@ box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as 
   jumps in under 3 s. Built: the progress `PipelineReveal.jsx` hands the overlay is the screen's own time over the
   window it already rolls for its hold, less the rest of Y-28 (stamped in its effect, as its start is), so it reaches
   1 as the last line's brush ends; the chase rule's feedforward then plays the film forward at a steady rate, between
-  about one and a half and five times its own speed by the settlement's size, with no hard seek once it runs.
+  about one and a half and six times its own speed by the settlement's size (Y-29), with no hard seek once it runs.
   `progressChase.js` is unchanged, and the realm map's loading screen, which shares the overlay, keeps its real
   progress. Phones, tablets and reduced motion keep the still, as now.
 - THE SEAM. Paper and wash are one tone, so the paper fades into the wash with no line: no border, no shadow, nothing
