@@ -26,7 +26,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -358,6 +358,7 @@ declare
   pid text[];
   pname text[];
   hslug text[];
+  hname text[];
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return served;
@@ -376,10 +377,13 @@ begin
            where jsonb_typeof(h.c) = 'object' and ('npc:' || coalesce(public._gallery_veil_card_id('npc', h.c), '')) = any(closed)) as x;
   -- (G, the chair's ruling by message) the ids withheld with a closed house of crime or hidden house leave as a closed
   -- person's do
-  select coalesce(array_agg(distinct s.slug), '{}'::text[]) into hslug
+  select coalesce(array_agg(distinct s.slug) filter (where char_length(s.slug) >= 3), '{}'::text[]),
+         coalesce(array_agg(distinct s.lname) filter (where s.lname <> ''), '{}'::text[])
+    into hslug, hname
     from (select lower(btrim(regexp_replace(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end,
                                                      case when jsonb_typeof(i.v -> 'label') = 'string' then i.v ->> 'label' end, ''),
-                                            '[^a-zA-Z0-9]+', '_', 'g'), '_')) as slug
+                                            '[^a-zA-Z0-9]+', '_', 'g'), '_')) as slug,
+                 lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, ''))) as lname
             from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
                                       || coalesce((select jsonb_agg(b.value) from jsonb_each(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object'
                                                                                                  then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
@@ -387,8 +391,7 @@ begin
            cross join lateral (select x.v from jsonb_array_elements(case when jsonb_typeof(i0.v) = 'array' then i0.v else jsonb_build_array(i0.v) end) as x(v)) as i
            where jsonb_typeof(i.v) = 'object'
              and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-             and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)) as s
-   where char_length(s.slug) >= 3;
+             and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)) as s;
   if cardinality(hslug) > 0 then
     select pid || coalesce(array_agg(distinct x.id), '{}'::text[]) into pid
       from (select h.c ->> 'id' as id
@@ -443,6 +446,11 @@ begin
     end loop;
     out := jsonb_set(out, p, keep);
   end loop;
+  -- (the chair's ruling by message on EDIT MODE 5's find) a closed house of crime or hidden house is withheld wherever the
+  -- served record's economy copies it, and a kind it alone gives is not told
+  if cardinality(hname) > 0 then
+    out := public._closed_houses_cut(out, hname);
+  end if;
   if cardinality(pid) = 0 and cardinality(pname) = 0 then
     return out;
   end if;
@@ -468,6 +476,100 @@ begin
 end;
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
+
+-- A served record with the closed houses (`names`, each lower case) taken out of its economy and its copies: a chain named
+-- for one, or worked by them alone, leaves; every entry and every field anywhere whose words are one's name leaves; each kind of crime that only they give
+-- reads as absent, and the crime it alone gives leaves with it. Figures stand as served (the chair's word awaited).
+create or replace function public._closed_houses_cut(served jsonb, names text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  es jsonb := served -> 'economicState';
+  p text[];
+  inst jsonb;
+  f record;
+  gone text[] := '{}';
+begin
+  if cardinality(names) = 0 then
+    return served;
+  end if;
+  if jsonb_typeof(es) is distinct from 'object' then
+    return public._closed_names_cut(served, names);
+  end if;
+  if jsonb_typeof(es -> 'activeChains') = 'array' then
+    es := jsonb_set(es, '{activeChains}', (
+      select coalesce(jsonb_agg(c.v order by c.n), '[]'::jsonb)
+        from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)
+       where not (jsonb_typeof(c.v) = 'object'
+                  and (lower(coalesce(case when jsonb_typeof(c.v -> 'label') = 'string' then c.v ->> 'label' end, '')) = any(names)
+                       or (jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
+                           and exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v) where jsonb_typeof(x.v) = 'string')
+                           and not exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
+                                            where jsonb_typeof(x.v) = 'string' and not lower(x.v #>> '{}') = any(names)))))));
+  end if;
+  es := public._closed_names_cut(es, names);
+  -- the kinds of crime the institutions' names give (priorityHelpers.js :: getInstitutionNames), read again over the names
+  -- left: a kind the closed houses alone gave reads false, as in a town without it
+  for p in select array['compound', 'inst'] union all select array['safetyProfile', 'compound', 'inst'] loop
+    inst := es #> p;
+    continue when jsonb_typeof(inst) is distinct from 'object';
+    for f in select * from (values
+        ('hasCriminalInst', array['thieves'' guild', 'black market', 'smuggling', 'assassins', 'street gang', 'front business', 'gambling den', 'underground city', 'multiple criminal']),
+        ('hasThievesGuild', array['thieves'' guild chapter', 'thieves'' guild (powerful)']),
+        ('hasBlackMarket', array['black market', 'black market bazaar']),
+        ('hasSmuggling', array['smuggling network', 'smuggling operation']),
+        ('hasGangInfra', array['multiple criminal', 'street gang'])) as v(flag, pats) loop
+      if (inst -> f.flag) = 'true'::jsonb
+         and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(inst -> 'names') = 'array' then inst -> 'names' else '[]'::jsonb end) as nm(v)
+                          cross join unnest(f.pats) as pt(x)
+                          where jsonb_typeof(nm.v) = 'string' and position(pt.x in (nm.v #>> '{}')) > 0) then
+        inst := jsonb_set(inst, array[f.flag], 'false'::jsonb);
+        gone := gone || f.flag;
+      end if;
+    end loop;
+    es := jsonb_set(es, p, inst);
+  end loop;
+  -- the crime a kind alone gives (safetyProfile.js): smuggling, and a gang's activity
+  if jsonb_typeof(es #> '{safetyProfile,crimeTypes}') = 'array' and cardinality(gone) > 0 then
+    es := jsonb_set(es, '{safetyProfile,crimeTypes}', (
+      select coalesce(jsonb_agg(c.v order by c.n), '[]'::jsonb)
+        from jsonb_array_elements(es #> '{safetyProfile,crimeTypes}') with ordinality as c(v, n)
+       where not (jsonb_typeof(c.v) = 'object'
+                  and ((c.v ->> 'type') = 'Smuggling' and 'hasSmuggling' = any(gone)
+                       or (c.v ->> 'type') = 'Street gang activity' and 'hasGangInfra' = any(gone)))));
+  end if;
+  -- and every other copy of a closed house's name in the record (a service it offers, a field that names it)
+  return public._closed_names_cut(jsonb_set(served, '{economicState}', es), names);
+end;
+$$;
+revoke all on function public._closed_houses_cut(jsonb, text[]) from public, anon, authenticated;
+
+-- Every entry of a list, and every field, whose words are one of the given names (any case) leaves, wherever it sits.
+create or replace function public._closed_names_cut(j jsonb, names text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+begin
+  if cardinality(names) = 0 or jsonb_typeof(j) not in ('object', 'array')
+     or not exists (select 1 from unnest(names) as i where position(i in lower(j::text)) > 0) then
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'object' then
+    return (select coalesce(jsonb_object_agg(e.key, public._closed_names_cut(e.value, names)), '{}'::jsonb)
+              from jsonb_each(j) as e
+             where not (jsonb_typeof(e.value) = 'string' and lower(e.value #>> '{}') = any(names)));
+  end if;
+  return (select coalesce(jsonb_agg(public._closed_names_cut(x.v, names) order by x.n), '[]'::jsonb)
+            from jsonb_array_elements(j) with ordinality as x(v, n)
+           where not (jsonb_typeof(x.v) = 'string' and lower(x.v #>> '{}') = any(names)));
+end;
+$$;
+revoke all on function public._closed_names_cut(jsonb, text[]) from public, anon, authenticated;
 
 -- (E) Every field whose value is one of the given ids leaves its object, and every such entry its list, wherever it sits.
 -- Only a part whose text holds one of the ids is walked.

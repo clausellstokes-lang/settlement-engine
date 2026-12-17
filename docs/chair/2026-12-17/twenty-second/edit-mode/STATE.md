@@ -40,7 +40,11 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       withheld fields are withheld wherever the served record copies them; an open tie keeps itself and the person's name);
       G (c) (an open card that carries a closed house of crime or hidden house sends none of it); G (d) (the server's test of
       a house the veil may hide whole equals the client's, a pin with a plant); G (e) (the note below). The second cut by the
-      copy's own hides stays as a second defense. A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 5 (security class).
+      copy's own hides stays as a second defense. A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 5 (security class),
+      RULED BY THE CHAIR BY MESSAGE at 11:35 UTC: BUILT (EDIT MODE 5): a closed house of crime or hidden house is withheld
+      wherever the served record copies it, and a kind of crime it alone gives is not told; a sweep over generated towns of
+      every tier is its case, red first with plants. Figures computed with a closed house: measured and told the chair; NOTHING
+      BUILT there before its word.
   4. The Sharing fields into the copy (Y-7 point 6): BUILT (EDIT MODE 4). The title, the summary, the description, the
      picture and its words, and the tags are taken into the copy at the press, at a share that begins and in the
      backfill, and laid by `_shared_row`; the listed read, the tiles (the list, the maker's other towns, From the maker)
@@ -86,7 +90,7 @@ way, wait for the press.
 THE PLAYERS' STAMP (Y-4 point 5): it moves at a save as before (the comparison of 215, unchanged), at a press, and at a
 hide (a hide is a save that changes what the link serves).
 
-## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 24 of 24
+## Cases (`tests/security/editModeSharedCopy.pglite.test.js`, the whole chain through 225): 25 of 25
 
 | case | holds | red first on the base | plant |
 |---|---|---|---|
@@ -121,8 +125,9 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | E1's owed points (F): the sweep | every person of the fixture, each road: a served key names a person that road sends | red on `359fd227` | the same plant: red |
 | E1's owed points (G (c)): an open card that carries a closed house | nothing spells the house on any road, pressed or not; the people and their ties stay, by name | red on `359fd227` | the house's ids kept: red; the copies' cut out: red; the keys' cut out: red; sha256 equal after each |
 | E1's owed points (G (d)): parity | the server's test of a house the veil may hide whole equals the client's over the catalogue, born houses and declared spellings | a pin (they agreed) | one declared spelling taken out of the server's test: red; sha256 equal after |
+| the find, ruled at 11:35 UTC: the sweep | generated towns of every tier, two seeds; every such house closed, on the four roads, then each alone: no string is its name or catalogue id, no kind of crime it alone gives is told | red on `671213a9` | the name cut out: red; the kinds read again out: red; sha256 equal after each |
 
-The case file now holds 24 of 24.
+The case file now holds 25 of 25.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -236,6 +241,10 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT MODE 5) A kind of crime that only closed houses give reads false, as in a town without it (taking the flag away
+  would itself tell that a closed house gave it).
+- (EDIT MODE 5) A closed house's name leaves wherever a string in the served record is exactly its name, any case (a service
+  it offers, a list entry); a chain named for it, or worked by closed houses alone, leaves whole.
 - (EDIT MODE 5) A tie's end is matched to a closed person by the person's own id or name; a tie to a namesake also loses
   that end's copied fields (the cut only takes away).
 - (EDIT MODE 5) A served key is held when it is the own id or the name key of a person the same read sends; on the listed
@@ -264,7 +273,8 @@ Nothing yet.
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
-rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)). Never pushed; a
+rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
+fact (EDIT MODE 4's STATE commit, to be built on); 11:35 UTC, EDIT MODE 5's find ruled, its four points. Never pushed; a
 successor asks the chair for them.
 
 On U0 (EDIT MODE 1, by message): the stored shape accepted, on five conditions (225 adds only; it fills the copy for
@@ -298,10 +308,12 @@ EDIT MODE 5 holds the lane. Its last push is the lane's tip; read the lane by na
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook or a test that boots the chain runs.
-4. E1: built as ruled, the owed points of 10:13 UTC included. Owed only what the chair rules on EDIT MODE 5's finding.
+4. E1: built as ruled, the owed points of 10:13 UTC and the find ruled at 11:35 UTC included. Owed: the chair's word on the
+   figures computed with a closed house (told by message), and on the open things named to it.
 5. NEXT: `tests/security/hostedDefaultGrants.pglite.test.js` (red at the seating tip): class 225's functions (now with
    `_closed_ids_cut`) in `tests/security/functionGrantClasses.js` by their grants (the press granted to signed-in
-   accounts; every helper revoked from everyone), the classes SENT TO THE CHAIR BEFORE THE PUSH; run it and
+   accounts; every helper revoked from everyone; `_closed_houses_cut` and `_closed_names_cut` too), the classes SENT TO
+   THE CHAIR BEFORE THE PUSH; run it and
    `migration213AccessClosures`, `galleryMakerIdentity` by name.
 6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
    (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share

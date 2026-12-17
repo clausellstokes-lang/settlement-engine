@@ -891,3 +891,74 @@ describe("the chair's ruling by message (G (d)): the server's test of a house th
     expect(differ).toEqual([]);
   });
 });
+
+describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of crime or hidden house, swept over generated towns", () => {
+  let w;
+  const isHouse = (h) => h && typeof h === 'object' && isHideableHouse(h);
+  /** Generated towns of every tier, two seeds each, that hold a house the veil may hide whole. */
+  const TOWNS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((settType) => [0, 1]
+    .map((n) => generateSettlementPipeline({ settType }, null, { seed: `sweep-${settType}-${n}`, customContent: {} })))
+    .filter((t) => (t.institutions || []).some(isHouse));
+  const KINDS = { hasCriminalInst: ["thieves' guild", 'black market', 'smuggling', 'assassins', 'street gang', 'front business', 'gambling den', 'underground city', 'multiple criminal'],
+    hasThievesGuild: ["thieves' guild chapter", "thieves' guild (powerful)"], hasBlackMarket: ['black market', 'black market bazaar'],
+    hasSmuggling: ['smuggling network', 'smuggling operation'], hasGangInfra: ['multiple criminal', 'street gang'] };
+  const strings = (v, out = []) => { if (v && typeof v === 'object') { for (const x of Object.values(v)) strings(x, out); } else if (typeof v === 'string') out.push(v); return out; };
+  /** What a served document still tells of the closed houses: a string that is a house's name or catalogue id, a kind flag no
+   * served name gives, a crime its kind alone gives. */
+  const tells = (doc, houses) => {
+    const out = [];
+    const words = new Set(houses.flatMap((h) => [String(h.name).toLowerCase(), h.catalogId].filter(Boolean)));
+    for (const s of strings(doc)) if (words.has(s.toLowerCase())) out.push(`string: ${s}`);
+    const es = doc?.economicState;
+    for (const inst of [es?.compound?.inst, es?.safetyProfile?.compound?.inst]) {
+      if (!inst || typeof inst !== 'object') continue;
+      const names = (inst.names || []).filter((x) => typeof x === 'string');
+      for (const [flag, pats] of Object.entries(KINDS)) if (inst[flag] === true && !names.some((n) => pats.some((p) => n.includes(p)))) out.push(`kind: ${flag}`);
+    }
+    const sp = es?.safetyProfile?.compound?.inst;
+    for (const c of es?.safetyProfile?.crimeTypes || []) {
+      if (c?.type === 'Smuggling' && sp?.hasSmuggling !== true) out.push('crime: Smuggling');
+      if (c?.type === 'Street gang activity' && sp?.hasGangInfra !== true) out.push('crime: Street gang activity');
+    }
+    return out;
+  };
+  beforeAll(async () => { w = await boot(); }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each town, every such house closed, on every road and the frozen page; then each house closed alone: nothing tells it', async () => {
+    expect(TOWNS.length, 'positive control: generated towns hold such houses').toBeGreaterThan(4);
+    let opened = 0;
+    for (const [n, town] of TOWNS.entries()) {
+      const T = `00000000-0000-0000-0000-0000000027${String(n).padStart(2, '0')}`;
+      const houses = town.institutions.filter(isHouse);
+      const frozen = { mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: town };
+      const veil = (closed) => w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
+        JSON.stringify(writeShareVeil({}, houses.map((h) => ({ address: `card:institution:${CARD_KINDS.institution.idOf(h)}`, hidden: closed.includes(h) })), frozen))]);
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, 'town', $4::jsonb, true)`,
+        [T, OWNER, town.name, JSON.stringify(town)]);
+      await w.owner('select public.publish_settlement($1)', [T]);
+      const pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+      await veil([]);
+      await w.owner('select public.update_shared_page($1)', [T]);
+      if (tells((await w.gallery(pub))?.data, houses).length) opened += 1;
+      await veil(houses);
+      const g = await w.gallery(pub);
+      const i = await w.imported(pub);
+      await w.owner('select public.share_settlement_unlisted($1)', [T]);
+      const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+      await w.owner('select public.publish_settlement($1)', [T]);
+      const roads = { listed: g?.data, 'the frozen page': g?.gallery_member_overrides?.$veil?.snapshot, import: i?.data, players: p?.dossier };
+      for (const [road, doc] of Object.entries(roads)) {
+        expect(doc, `${town.name}: ${road} is served`).toBeTruthy();
+        expect(tells(doc, houses), `${town.name}: ${road}, every such house closed`).toEqual([]);
+      }
+      for (const h of houses) {
+        await veil([h]);
+        const one = await w.gallery(pub);
+        for (const [road, doc] of Object.entries({ listed: one?.data, 'the frozen page': one?.gallery_member_overrides?.$veil?.snapshot })) {
+          expect(tells(doc, [h]), `${town.name}: ${road}, ${h.name} closed alone`).toEqual([]);
+        }
+      }
+    }
+    expect(opened, 'positive control: an open house is told on the listed read').toBeGreaterThan(2);
+  }, 900_000);
+});
