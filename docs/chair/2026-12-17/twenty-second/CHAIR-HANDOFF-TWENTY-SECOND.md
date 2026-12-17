@@ -784,3 +784,25 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     showed too fast and then still; its jumps showed truly. Y-27's clips hold both.
   - 5. Y-26 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:29 UTC, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-28 THE OWNER'S WORD ON THE FORGING SCREEN: THE LINES' BRUSHING ENDS WITH THE FILM (written 22:43 UTC on
+  2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-27's clips: "Last thing the rate at which all the lines are brushed and the end of
+    the background animation has to match". ORDERED.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 22:43 UTC, on the combined copy of the site: Y-27's screen beside the
+    lines paced to the film, and the paced screen whole through to the settlement opening, both recorded frame by
+    frame with the same hold read from the page (5.38 s, the random roll seeded for both). RULED, the owner's to
+    strike: (a) the lines are brushed one after another across the screen's whole time, each brush lasting one step
+    and each step beginning as the one before ends, so the brush never pauses; a step is the window the screen already
+    rolls for its hold, less a rest of about 400 ms, over the number of steps: about 260 ms a line at the smallest
+    tier's 3 s, about 960 ms at the largest tier's 10 s. (b) The last line's brush ends at the moment the film reaches
+    its last frame: the film's progress (Y-27) is the screen's time over the same window less the rest. Measured in
+    the clip, the two end within a frame of each other. (c) The finished page then rests about 400 ms, the chair's
+    addition so the last line is seen whole, and the settlement opens at the window's end, as today. (d) The steps'
+    fixed interval of 280 ms and the dwell after them go, and with them Y-26's 450 ms and its limit; the brush keeps
+    Y-26's easing in and out and Y-25's edge, words and one brush position. The code's own note that steps spread
+    across the window would crawl at its 10 s end is answered by the brush, which moves for the whole of every step.
+    (e) Under reduced motion each line's blot appears whole as its step is reached, on the same pace, and the film is
+    the still, as now. `drawings/FORGING-BOX.md` says so.
+  - 3. Y-27 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:43 UTC, unchanged but for the
+    record's own: as Y-21 gives them.
