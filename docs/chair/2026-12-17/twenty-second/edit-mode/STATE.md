@@ -43,8 +43,7 @@ copy in that same write, on every path, so a copy kept from before "Stop sharing
 shared (one way to the other) keeps its copy. BUILT TWICE AND JOINED (the chair's word of 06:50 UTC): EDIT MODE 2's
 `0138212b` and EDIT MODE 3's own commit built the same guard clause; 0138212b's clause is kept (the generator reproduces
 225 byte for byte), and every case of both is kept: 0138212b's one case (either way, no secret) and EDIT MODE 3's two
-(the Gallery way with a secret; the private-link way with a person made covert while not shared, since the players' page
-never sends a secret and that assertion alone holds on the old guard too).
+(the Gallery way and the private-link way). Both ways are red first on the old guard.
 225 fills the copy for every town shared before it, from the row as it stands.
 
 THE READS: the Gallery's page, the players' page, the import read and the Gallery's list read a shared row through one
@@ -77,7 +76,7 @@ hide (a hide is a save that changes what the link serves).
 | the chair's word, 05:50: the frozen page | a row still in the frozen page's mode: what the press hid stays off the frozen page as off the record | red with the cure out (`33a357c0`'s line) | the same: red; sha256 equal after |
 | the chair's ruling of 05:53 (EDIT MODE 2, `0138212b`) | pressed with "No", stopped, set to "Yes", shared again either way: no secret is sent | red on `d29ed0af`'s guard (the Gallery way) | - |
 | the chair's word, 05:53: a share that begins, by the Gallery | "No" pressed, Stop sharing, the switch set to "Yes", shared again: no secret on the listed or the import read | red (the copy from before the stop) | the beginning clause taken out of the guard: red; sha256 equal after |
-| the chair's word, 05:53: a share that begins, by the private link | the same, shared again by the private link, with a person made covert while not shared: neither the secret nor the person on the players' read | red | the same plant: red |
+| the chair's word, 05:53: a share that begins, by the private link | the same, shared again by the private link: what the row withholds at that share is not on the players' read | red | the same plant: red |
 | the chair's word, 05:50: the stamp (the check) | a hide that changes what the link serves from the copy, the row as stored withholding the thing, moves the stamp | a pin: it holds without a cure (the hide changes the row's own answer too) | - |
 
 ## THE CHRONICLE (the chair's ruling (b) of 05:50 UTC), A GUARANTEE
