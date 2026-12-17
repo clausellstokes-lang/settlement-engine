@@ -39,7 +39,15 @@ A successor on another account starts here alone.
    STOP (in CURES AFTER 3's seating message): re-measure only Forge's word and the runs beside it; every other region's
    reds stay red, FOR THE OWNER'S SIGNING. Push 11 (CURES AFTER 3): BUILT (CURES row L16 (b)). Push 12: L17 to L26 as THE
    LIST'S STATUS says (L25 measured with it). NEXT, IN ORDER: (i) the chair's word on the rows named after push 11 (an entry
-   newer than Y-14, or a message); (ii) L27 onward (L27, L37, L38 done; L28 `phoneChromeFloor.census` 3 first)
+   newer than Y-14, or a message); (ii) L28's three files measured red and not yet read (`sourceCitationIntegrity.walker`,
+   `doorsCuresAboutCausal`, `doorsGuideAboutManifesto`: each re-run alone first; a test pinning a sentence the strict
+   pass re-worded is re-aimed only to words the chair ruled), then L29 (`deepCraftKillList`), L31 to L36, L40 to L43 in
+   order (L27, L37, L38 done; L30 nothing until built; L39 carried); (iii) the reds of the three tables not on the list.
+   TOOLS A SUCCESSOR REMAKES (scratch, never committed): a vitest config outside the repository that merges
+   `vite.config.js` with `test.chaiConfig.truncateThreshold: 0` and `root` the checkout, so a long red list prints
+   whole; the browser config of point 3 (it may import `playwright.config.js` and override `use.launchOptions` and each
+   `webServer.cwd`); a base worktree (`git worktree add --detach <scratch>/base <sha>`, `node_modules` linked) for
+   built-site pictures by `vite build --mode e2e --outDir <scratch>` and `vite preview --outDir`
    (L15 is `tests/security`, not this seat's); (iii) the reds of the three tables not on the list, by name, each re-run
    alone first (the browser table's `look-buttons-guarantees` "/pricing at 1440: G3", "Forge a settlement cut by
    div.sg-table-wrap", is one, met in L1's run) in the list's order (the items between are settled: see THE LIST'S
@@ -64,7 +72,8 @@ A successor on another account starts here alone.
 | 9 | `835748ac4` | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
 | 10 | `077a52acae27` | STATE alone: L16 (b) measured and STOPPED by the chair's condition; CURES AFTER 2 closed at its line |
 | 11 | `68924e2d704c` | CURES AFTER 3: L16 (b) as the chair ruled: Forge's word and its two wood runs re-measured; the arrow header's browser spec (3) re-aimed to ruled words |
-| 12 | (this commit) | CURES AFTER 3: L24 (a stale host row) and L26 (the About page's operations count) re-aimed to accepted rulings; L18, L21 and L19's closer and floor closed by measure; L17, L19's walker and packets, L20, L22, L23 named to the chair |
+| 12 | `68895a8ca721` | CURES AFTER 3: L24 (a stale host row) and L26 (the About page's operations count) re-aimed to accepted rulings; L18, L21 and L19's closer and floor closed by measure; L17, L19's walker and packets, L20, L22, L23 named to the chair |
+| 13 | (this commit) | CURES AFTER 3: L28 `rawButtonBaseline`'s exact set (two stale rows out); its count, `phoneChromeFloor.census` and L25 named; CURES AFTER 3 closed at its line |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -240,6 +249,7 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L24 | CURED, push 12 (CURES row L24) |
 | L25 | MEASURED (`npm run build` then `npm run verify:dist`, 08:01 to 08:10 UTC, exit 1): 13 red cases in 6 files, NAMED (below) |
 | L26 | CURED, push 12 (CURES row L26) |
+| L28 | `rawButtonBaseline` exact set CURED, push 13 (CURES row L28); its count (33 of 32) and `phoneChromeFloor.census` (3) NAMED TO THE CHAIR; `sourceCitationIntegrity.walker` (2), `doorsCuresAboutCausal` (2: its anchor paragraph "live causal variables sit under every" is no longer drawn), `doorsGuideAboutManifesto` (2: `expected false to be true`) MEASURED RED ALONE, NOT YET READ |
 
 ### THE MEASURE ON THE BASE (each suite once, in the background, each to its own log; the clean base worktree at
 `3dec08d47583`)
@@ -291,6 +301,7 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L16 | `tests/components/arrowHeader.test.jsx` (2 of 28) | (f) the example view, the DM Screen with no settlement open, went onto the wash (CURES LOOK B 3 unit (58), `screen.empty`), so it no longer stands on today's ground; (g) the back-to-top arrow is the phone bar's last seat (CURES LOOK 1 unit (22) item 1, the chair's order of 01:18 UTC on 2026-12-16), a sixth button | RE-AIMED: (f) the example is the comparison page (`compare`, a view no row lists), every assertion kept; (g) six buttons, five of them destinations, the arrow ("Scroll to top") the last. 28 of 28 | push 9 |
 
 | L24 | `tests/lint/launchPillHostWrap.walker.test.js` "WRAPS is exact" (1) | `src/components/gallery/GalleryDetail.jsx` hosts no pill since the box of actions (X-5 point 2 (b)): its "Import (premium)" is an action line that prints "At launch" with no mark (X-2 point 3 (c) (iv)); the file no longer names the pill | the stale row out of `WRAPS` (the walker's own rule: "a cured or removed row also reds"); nothing loosened, the set only shrinks. 9 of 9 | push 12 |
+| L28 | `tests/lint/rawButtonBaseline.test.js` "baseline exactly matches the files that still use a raw <button>" (1) | `SettlementDetail.jsx` and `new/tabs/ServicesTab.jsx` draw no raw button now (their stale rows in `scripts/.raw-button-baseline.json`) | the two rows out (the set only shrinks; `jsx-hygiene/no-raw-button` now covers both files, eslint on both exit 0). The second case, the count 33 over its budget of 32, stays red and named: this shallow clone cannot tell which file grew | push 13 |
 | L26 | `tests/ui/aboutManifesto.test.jsx` "renders engine counts FROM the drift-contract artifact" (1) | the page prints the operations that print, 79 (`shownOperations`), not the artifact's raw 159: while a door is shut its operations do not print in the counts that name them (N-122 point 5 (b), PLAIN LAST 1, `src/lib/underDevelopmentOperations.js`) | RE-AIMED: the count read from the same artifact through the same filter the page uses; the other assertions kept. 6 of 6 | push 12 |
 
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
@@ -387,6 +398,19 @@ server centres them on the base too (its style order differs), so no browser cas
     `tableClerkLazy` (the clerk's fingerprint in no chunk) and `vendorPdfLazy`'s guidance notes sentinel (`SurveyorNote` is
     imported by no file). Re-anchoring a sentinel changes what its guard proves: for the chair.
 
+- CURES AFTER 3, NAMED BY ITS MESSAGE AFTER PUSH 12: L23's sentinel; L25; L28 `phoneChromeFloor.census` (3), a stored
+  register: most rows fell (for example `/forge` floored 624 to 292), which only a re-record banks; ONE ROSE, `/settlements`
+  bare 0 to 3; the walk's anti-vacuity 1,345 under its floor of 2,000. AFTER PUSH 13: `rawButtonBaseline`'s count, 33 over
+  32.
+
+## CURES AFTER 3 CLOSED
+
+At its context line, after push 13. Built: L16 (b) (push 11: Forge's word and runs; the arrow header's spec re-aimed);
+L24, L26 (push 12); L28's exact set (push 13). Closed by measure: L18, L19's closer and words' floor, L21. Named to
+the chair for its word: L17, L19's walker and the packets' check (and L23's), L20, L22, L23's sentinel, L25, L28's
+census and count. Not reached: L28's three unread files, L29 and after, the three tables' other reds. Scratch kept
+nowhere; the tools are described in the RESUME PLAN.
+
 ## CURES AFTER 2 CLOSED
 
 At its context line, after push 10. Built: L4, L8, L14 (12 of 14), L16 (component, 2). Closed by measure: L1, L2, L5.
@@ -412,6 +436,9 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- `scripts/.raw-button-baseline.json` (CURES AFTER 3): rows `src/components/SettlementDetail.jsx` and
+  `src/components/new/tabs/ServicesTab.jsx` out. Cause: neither file draws a raw button now (L28).
 
 - `tests/lint/launchPillHostWrap.walker.test.js` `WRAPS` (CURES AFTER 3): the row `GalleryDetail.jsx: 1` out. Cause:
   the page hosts no pill since the box of actions (L24).
