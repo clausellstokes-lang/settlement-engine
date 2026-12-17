@@ -51,7 +51,24 @@ A successor on another account starts here alone.
    a line new from a ruled pass banked under the register's own named reason citing the pass and its row; the app's
    "Forge" and "Library" are not things of a town; no ruled word changes; STATE gives the net change in rows, each new row
    with its citation. HELD by Y-15: (c) the packets (measure packet by packet, send to the chair; the pricing row reads
-   first) and (e) L22 (send which files pushed the `each` count over and what each would take). THEN (ii) L28's three files measured red and not yet read (`sourceCitationIntegrity.walker`,
+   first; for each of the five: its id, the code it pins, the commit and ruling that changed it, the narrowest true
+   discharge) and (e) L22 (send which files pushed the `each` count over and what each would take; the census waits).
+   THE CHAIR'S MESSAGE OF 08:26 UTC, received after the close (push 12 accepted), THEN IN THIS ORDER: (1) L23's sentinel:
+   DRAFT AND SEND TO THE CHAIR BEFORE ANY PUSH the head line of `docs/DEPLOY.md` naming `224_gallery_from_the_maker.sql`
+   and one entry for each of 218 to 224 in the runbook's own form, each saying only what the file's own header says it
+   guarantees, never how anything could be read or what was open before; nothing else in DEPLOY.md changes. (2) L25
+   `verify:dist`: (a) no budget raised; measure each over-budget item's cause (which merged units grew it, by how much,
+   the largest modules in the growth), send the table, name any plainly surface cure (something the look made eager that
+   can be lazy, nothing in the engine), build nothing; (b) `landingFixtureFreshness` and `engineServiceStoreParity`:
+   measure which commit moved them and send it, touch nothing, never re-record; (c) the two sentinels (`tableClerkLazy`
+   fingerprint, `vendorPdfLazy` guidance notes): re-anchor each to a fingerprint that ships today in the SAME lazy chunk,
+   so the guard still proves that chunk stays out of first paint, red first with a plant (the fingerprint out); if the
+   chunk itself no longer ships, name it to the chair and touch nothing; no sentinel retired. (3) L28
+   `phoneChromeFloor.census`, in order: (a) FIRST the anti-vacuity (1,345 under 2,000): find why the walk counts fewer;
+   if pages fail to render or fewer are reached, the falls are not real: name it; if an accepted unit took the chrome
+   away, send the count and cause; the floor not lowered without the chair's word; (b) the rise on `/settlements`, bare 0
+   to 3: find the three, cure them at the words' floor where no word changes, a changed word to the chair; (c) only then
+   bank the fallen rows down, each row's old and new in STATE, no row rising. THEN (ii) L28's three files measured red and not yet read (`sourceCitationIntegrity.walker`,
    `doorsCuresAboutCausal`, `doorsGuideAboutManifesto`: each re-run alone first; a test pinning a sentence the strict
    pass re-worded is re-aimed only to words the chair ruled), then L29 (`deepCraftKillList`), L31 to L36, L40 to L43 in
    order (L27, L37, L38 done; L30 nothing until built; L39 carried); (iii) the reds of the three tables not on the list.
@@ -86,7 +103,8 @@ A successor on another account starts here alone.
 | 11 | `68924e2d704c` | CURES AFTER 3: L16 (b) as the chair ruled: Forge's word and its two wood runs re-measured; the arrow header's browser spec (3) re-aimed to ruled words |
 | 12 | `68895a8ca721` | CURES AFTER 3: L24 (a stale host row) and L26 (the About page's operations count) re-aimed to accepted rulings; L18, L21 and L19's closer and floor closed by measure; L17, L19's walker and packets, L20, L22, L23 named to the chair |
 | 13 | `726a9722fbd7` | CURES AFTER 3: L28 `rawButtonBaseline`'s exact set (two stale rows out); its count, `phoneChromeFloor.census` and L25 named; CURES AFTER 3 closed at its line |
-| 14 | (this commit) | STATE alone: Y-15's rulings set first in the RESUME PLAN |
+| 14 | `9a9352da23ca` | STATE alone: Y-15's rulings set first in the RESUME PLAN |
+| 15 | (this commit) | STATE alone: the chair's message of 08:26 UTC (after the close) set in the RESUME PLAN |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
