@@ -306,3 +306,25 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 4. CORRECTED: Y-9 point 1 read "about 06:35" and its point 3 "about 06:37"; his word came at about 06:34 UTC and
     was answered at about 06:35 UTC. The raw text is corrected in place.
   - 5. EDIT MODE 3 builds it with U3, with a case for (d) and one for (e), each red first. Told by message.
+
+- **Y-11 THE OWNER'S WORD: THE COMPENDIUM'S FOUNDATIONS ARE NOT EDITABLE; THE TOWN'S CONTEXT IS (written 06:47 UTC on
+  2026-12-17).**
+  - 1. HIS WORD, at about 06:41 UTC, letter for letter: "They can't edit institutions cards or descriptions or
+    anything that exists from compendium. They can edit context not the foundations. What do you think? Ask me
+    clarifying questions if your confused." and "Regarding they can't edit leads, also ask me clarifying question"
+  - 2. THE CHAIR ASKED FOUR QUESTIONS, AS HE BADE IT; HIS ANSWERS, at about 06:45 UTC, letter for letter as chosen: on
+    an institution's card, "Nothing (Recommended)": the whole card stays as generated, its name, description, services
+    and prices, and its eye still hides it. Of the further foundations offered, he chose "Kinds of power" and "Faith,
+    magic, culture, calamity", and not "Economy" nor "Top card facts". On a lead whose words are all deleted: "The
+    line drops out (Recommended)". On a person's role or title: "Editable".
+  - 3. OLD (EDIT MODE 1's start file, point (2)): "EVERYTHING IS EDITABLE, names, numbers and ties included."
+  - 4. WHAT STANDS: (a) NOT EDITABLE, THE COMPENDIUM'S FOUNDATIONS: an institution's card, whole (its name,
+    description, services and prices); the text describing a power's kind (the power's own name and goals stay
+    editable); the Compendium's descriptions of the town's faith, magic, culture and calamities. (b) EDITABLE, THE
+    TOWN'S CONTEXT: everything else the town says, with Y-10's leads fixed: the economy, the top card's facts, a
+    person's name, role and title among it. (c) An eye still hides a part that cannot be edited: hiding is not
+    editing. (d) In Edit mode a part that cannot be edited shows no quill and no rewind. (e) Y-10 point 3 (e) stands
+    by his answer: deleting every word after a lead leaves the line out, lead and all; the rewind puts it back. (f)
+    RULED by the chair, his to strike: the server refuses an edit of a part that cannot be edited, on every write, as
+    it refuses any other edit outside its shape; a case, red first.
+  - 5. EDIT MODE 3 builds it with U3. Told by message.
