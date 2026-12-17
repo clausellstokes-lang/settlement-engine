@@ -737,3 +737,26 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     they are left out of that rule, or the brush is overridden.
   - 4. Y-24 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:03 UTC, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-26 THE OWNER'S WORD ON THE FORGING SCREEN: THE BRUSH SMOOTHED; AND THE CHAIR'S VIEW OF THE SCREEN, ASKED FOR
+  (written 22:11 UTC on 2026-12-17).**
+  - 1. THE OWNER'S WORDS, after Y-25's brush: "What do you think this design? Also smooth out the brushstroke
+    animation." The second is ORDERED.
+  - 2. THE CHAIR SHOWED THE OWNER, at about 22:10 UTC, on the combined copy of the site: a clip of Y-25's brush beside
+    the smoothed one, and a clip of the smoothed screen whole, both recorded frame by frame at 60 frames a second.
+    Y-25's own clip came from a recorder that drops frames, which makes any motion in it look rougher than a screen
+    shows it; the owner was told so. RULED, the owner's to strike: (a) each brush takes about 450 ms, easing in and
+    out, a gentle start and a gentle finish (`cubic-bezier(.37, 0, .63, 1)` in the mockup), in place of a quick start
+    over about a third of a second; (b) its leading edge is softer, about 32 px across, still uneven; (c) 450 ms is
+    the longest that always finishes: the shortest hold (the smallest tier's 3 s) leaves about 480 ms after the last
+    step is reached, ten steps 280 ms apart; (d) Y-25 stands in all else: the words still turn at the middle of the
+    brush's edge, one brush position drives both, and under reduced motion the blot shows whole at once.
+    `drawings/FORGING-BOX.md` says so.
+  - 3. THE CHAIR'S VIEW, as the owner asked, the owner's to take or leave; nothing is ordered on it until the owner
+    says so. The screen now reads as a page of the same book as the rest of the site, and the blots do the progress
+    line's work. (a) Ten black bars at the end can read as a page with its lines blacked out; the chair would let each
+    finished blot dry to the buttons' sepia as the next step is reached, the step under way staying black. (b) The
+    list sits to the left of the sheet with its right third empty, so the centred title looks off to the list's right;
+    centring the list as a block would mend it. (c) The sheet covers the middle of the film, as Y-22 point 3 says.
+  - 4. Y-25 STANDS in all else, and Y-20 point 3 with it. TIPS, read by name at 22:11 UTC, unchanged but for the
+    record's own: as Y-21 gives them.
