@@ -104,6 +104,10 @@ their red cases had stopped early at the base, so the base times were short. One
   generated words, server side) is to take the list off every read, and a case to pin it.
 - "Hide all secrets" and a person's own eye share one stored mark today (a person's entry closed hides the whole card):
   U4 and E3b must keep a secret's eye apart from the person's card eye. Not built.
+- Y-2 condition (c) is not yet built for the Sharing fields (title, summary, description, picture): they are still read
+  from the row, not the copy. To build in U1.
+- E1 FIELD BY FIELD (Y-4 point 6): MEASURED on every read path (05:50 UTC); the measure and two questions went to the
+  chair BY MESSAGE ONLY. No case pushed yet; built on the chair's word.
 - A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1 (security class); E1 is not claimed whole until the chair rules.
 
 ## SIGNED BY THE SEAT (N-96)
@@ -158,7 +162,8 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
    than Y-6 naming EDIT MODE; the chair's word on `6fea09f2` and `18294bcc` was owed by message.
 2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 8 of 8.
 3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole.
-4. E1 field by field (Y-4 point 6: a case for each read path, the
+4. The chair's word on the two E1 questions sent by message at about 05:50 UTC (if it never reached you, ask the chair
+   again: the measure itself is not on the record); then E1 field by field (Y-4 point 6: a case for each read path, the
    Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map, red first, the
    cure in the server); then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 Sharing in the Community tab; U3
    Edit mode on the dossier; U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the
