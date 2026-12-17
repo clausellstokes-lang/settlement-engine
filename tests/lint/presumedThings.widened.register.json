@@ -31,7 +31,8 @@
   "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
   "after-base: guide-label-forge": "the Guide's Quick start names the printed label of the app's own control, \"Forge a draft\", letter for letter where the Guide must name it: to forge is the app's own verb for making a settlement (N-105 point 6), and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
   "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
-  "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink"
+  "after-base: strict-pass-2026-12": "a line the strict pass wrote or reworded after the instrument's base by a row of its ruled table (2026-12-16; the pass, the row and its commit are cited in the lane's STATE, `docs/chair/2026-12-17/twenty-second/cures-after/STATE.md`), naming a thing of the catalogue where no declaration answers it; banked BY HAND under the twenty-second chair's ruling Y-15 point 4 (b) (2026-12-17: the rows follow the words; no ruled word changes), against the letter of the door's base rule, as record 405's seven; owed after the release: the line declares its thing through a draw door, or is cured at its print site, and the row leaves by --shrink",
+  "after-base: action-line-text": "a strip site written after the instrument's base by DRAFT ACTIONS 7, S3 (`2573d6ee15`): `textOf` in src/components/organic/ActionLine.jsx flattens a React node's own children to text (for a spoken name and a hover title) and draws from no pool, so no declared line is unwrapped (not a draw); banked BY HAND under the twenty-second chair's ruling of 09:01 UTC on 2026-12-17, against the letter of the door's base rule, as record 405's row; no code rewritten"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -29280,6 +29281,11 @@
    "src/utils/generateWorldBook.js",
    "collectPlotHooks(st_)",
    "not-a-draw"
+  ],
+  [
+   "src/components/organic/ActionLine.jsx",
+   "node",
+   "after-base: action-line-text"
   ]
  ]
 }

@@ -26,13 +26,13 @@ section CURES AFTER 4 below.
 A successor on another account starts here alone.
 
 CURES AFTER 4'S PLACE (read first; it supersedes the "NEXT, IN ORDER" of point 5 where they differ). BUILT: Y-15 point 4
-(d) (push 16), (a) (push 17), (b) but for ARM 3's one new strip site (push 18). HELD by Y-15: (c) and (e). THE CHAIR'S
+(d) (push 16), (a) (push 17), (b) whole (push 18; ARM 3's strip by the chair's 09:01 ruling, push 20). HELD by Y-15: (c) and (e). THE CHAIR'S
 08:26 MESSAGE: (1) L23's runbook lines DRAFTED (`L23-DEPLOY-DRAFT.md` beside this file; sent to the chair; NOTHING of
 `docs/DEPLOY.md` is changed until the chair's word: then put the head line and the seven entries in, exactly as ruled,
 and run `tests/lint/testRatchet.test.js` and `tests/docs/deployRunbookFreshness.test.js`); (2) L25 MEASURED, (b) and (c)
 DONE BY MEASURE, (a) PART-MEASURED (figures and the budgets' dates; the module attribution NOT made: see CURES AFTER 4);
 (3) L28's census: (a) MEASURED in part (see CURES AFTER 4), (b) and (c) NOT STARTED; (4) MEASURED and named. NEXT, IN
-ORDER: the chair's word on the four rows NAMED below (ActionLine's strip, the DEPLOY draft, the raw button, the census
+ORDER: the chair's word on the three rows NAMED below (the DEPLOY draft, the raw button, the census
 fall); (2)(a)'s attribution (two instrumented builds: the budgets' signing `319d75ac1d` (2026-11-19, in reach after `git
 fetch --deepen=1500 origin lane/cures-after-2026-12-17`) and the tip, each by a scratch vite config whose plugin writes
 every chunk's modules and rendered sizes; diff by module; name the units by `git log` of the largest growers; send the
@@ -128,7 +128,8 @@ point 5.
 | 16 | `38fe29e07900` | CURES AFTER 4: L20 `proseNumerics` (Y-15 (d)): two words exempted by exact row; the npcComponents row out; the ceilings down to the census, 165 |
 | 17 | `ffa291329658` | CURES AFTER 4: L17 `voiceMechanics` (Y-15 (a)): a doctype's `!` is not a word; the inline script passes by one declared row |
 | 18 | `5ef950fca` | CURES AFTER 4: L19 `presumedThings.walker` (Y-15 (b)): the rows follow the words; ARM 3's new strip named |
-| 19 | (this commit) | CURES AFTER 4: STATE; the L23 runbook draft (a record, not the runbook); L25 and L28 measures; CURES AFTER 4 closed |
+| 19 | `afba6a222908` | CURES AFTER 4: STATE; the L23 runbook draft (a record, not the runbook); L25 and L28 measures; CURES AFTER 4 closed |
+| 20 | (this commit) | CURES AFTER 4, after its close, on the chair's ruling of 09:01 UTC: ARM 3's `ActionLine.jsx :: node` banked under one ruled after-base reason; L19 whole |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -493,7 +494,10 @@ server centres them on the base too (its style order differs), so no browser cas
   strict-pass-2026-12` (banked by hand under Y-15 (b), as the register's earlier after-base reasons): `catalogData.js` and
   its generated mirror, the neutral relation's "Leaves the settlement's scores, defense, and market as they are; ..."
   (STRICT E 2 build part 6, `da5048685`). 46 of 47.
-  NAMED TO THE CHAIR, NOT BUILT: ARM 3's new strip site `src/components/organic/ActionLine.jsx :: node` (`textOf(node)`:
+  BUILT AFTER THE CLOSE (push 20), by the chair's ruling of 09:01 UTC: the strip row `ActionLine.jsx :: node` under ONE
+  new ruled reason, `after-base: action-line-text` (the function flattens a node's own children to text and draws from no
+  pool; written by DRAFT ACTIONS 7, S3, `2573d6ee15`); strips 107 to 108; 47 of 47; the plant (an unruled reason on the
+  row) reds 1, restored with the file's sha256 equal. WAS NAMED TO THE CHAIR: ARM 3's new strip site `src/components/organic/ActionLine.jsx :: node` (`textOf(node)`:
   `node.map(textOf).join('')` reads a React node's children, not a declared pool). Banking it needs a ruled after-base
   reason (the strip reasons are `strip-before-draw`, `not-a-draw`); rewriting working code to suit the guard is not done.
 
