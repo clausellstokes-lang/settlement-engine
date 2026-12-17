@@ -192,8 +192,8 @@ their red cases had stopped early at the base, so the base times were short. One
   (the press granted to signed-in accounts; every helper revoked from everyone), told to the chair first (security).
 - E1 on the server and the players' figures: BUILT (above). A FINDING WAS SENT TO THE CHAIR BY MESSAGE by EDIT MODE 1, and
   one by EDIT MODE 4 (security class); E1 is not claimed whole until the chair rules on the last.
-- The second cut by the copy's own hides now has no case that reds it alone: under E1 a card's eye wins, and a field's cover
-  inside an open card is the same address, which the join of hides already holds. Kept as a second defense; told the chair.
+- The second cut by the copy's own hides stays as a second defense (ruled by the chair by message): two defenses, each alone
+  sufficient for the two re-aimed cases.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -219,8 +219,7 @@ their red cases had stopped early at the base, so the base times were short. One
 
 - (EDIT MODE 4) A closed power is known on a players' page by its shape: a row with no figure that holds its name and own
   id alone. Any other row with no figure keeps the whole family silent, as before.
-- (EDIT MODE 4) A person's id is kept off a closed person by kind, not by reading which words made it: every generated
-  person's id is either positional or minted from its house's name.
+- (EDIT MODE 4) A person's id is kept off a closed person by kind, as ruled.
 - (EDIT MODE 4) A house the veil may hide whole is read from the record and the copy alike (the cut sees neither its tags
   nor its facets, which its closed eye already took off), and by declared facets only, as the client reads them.
 
@@ -269,10 +268,19 @@ EDIT MODE 4 closed at its context line. Its last push is the lane's tip; read th
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook runs.
-4. E1: built as ruled. Owed only what the chair rules on EDIT MODE 4's two findings (sent by message).
-5. The Sharing fields into the copy: built. NEXT: `tests/security/hostedDefaultGrants.pglite.test.js` (31 red, found at
-   the seating tip): class 225's functions in `tests/security/functionGrantClasses.js` by their grants, the chair told
-   first; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name.
+4. E1: built as ruled at `06e58de8c` (accepted by the chair). OWED FIRST, each RULED BY THE CHAIR BY MESSAGE (09:01, 09:25
+   and 10:04 UTC on 2026-12-17; a successor asks the chair for the rulings' words), each red first on the base with a
+   plant, sha256 equal after:
+   (a) open cards' copies of a closed card's fields: ruled by the chair by message; fixture as a generated town's; NOT BUILT.
+   (b) served entry keys: ruled by the chair by message; a case and a sweep over every person, each road; NOT BUILT.
+   (c) open cards that carry a closed house: measure on the base and on the tip, send the chair what each read sends, then
+       cut as ruled by the chair by message; NOT BUILT.
+   (d) a parity case: the server's test of a house the veil may hide whole equals the client's, over every house the
+       catalogue makes and the declared spellings; NOT BUILT.
+   Push each, send the chair each sha.
+5. The Sharing fields into the copy: built (`359fd2279`). Then `tests/security/hostedDefaultGrants.pglite.test.js` (31
+   red, found at the seating tip): class 225's functions in `tests/security/functionGrantClasses.js` by their grants, the
+   chair told first; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name.
 6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
    (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share
    calls the press, `update_shared_page`, after the share itself); U3 Edit mode on the dossier (Y-6: no eye and no quill
