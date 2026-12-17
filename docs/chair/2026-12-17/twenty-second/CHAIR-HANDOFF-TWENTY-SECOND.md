@@ -387,3 +387,38 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
 | `lane/edit-mode-2026-12-17` | `0138212bccf8` | EDIT MODE 3: its work rebased on this tip, then on in order |
 | `lane/cures-after-2026-12-17` | `91aa8a2a5509` | CURES AFTER 2: (4) in the list's order, from L1 |
 | `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
+
+- **Y-14 CURES AFTER 2'S FOUR PUSHES ACCEPTED; WHAT WAITS FOR THE OWNER'S SIGNING; THE HEADER STRIP; CURES AFTER 3
+  SEATED (written 07:41 UTC on 2026-12-17).**
+  - 1. READ WHOLE AND ACCEPTED, CURES AFTER 2's pushes: 7 `da9c52415f97` (L1, L2 and L5 closed by measure; L4 cured:
+    the browser spec's anchor re-aimed, and on a phone the Library folder head's actions stand alone on the second
+    line after the fold, desktop unchanged, red first with a plant and pictures; L8 re-aimed as ruled in Y-13), 8
+    `9823e068e54e` (L14: twelve cases of the first screen's file re-aimed, each to an accepted ruling, every other
+    assertion kept), 9 `835748ac47b9` (L16: the arrow header's two component cases re-aimed, the bar's count now
+    stronger: five destinations, then the arrow) and 10 `077a52acae27` (STATE alone).
+  - 2. FOR THE OWNER'S SIGNING, never re-recorded; the chair shows each to the owner with pictures taken on the
+    combined site after the next merge: L6, the editor halo's sheet captures (the sheet trigger's words moved from 12
+    to 14 px and its count from 10 to 12 px, by the words' floor of an accepted unit); L14 (d), two stored fixtures of
+    the old landing component (every difference an accepted change); L16 (a), the header strip's credit, lost in the
+    repaint, and (c), the strip's bytes and sha256.
+  - 3. THE HEADER STRIP. The repaint of "Create" as "Forge" (kept by the owner on 2026-12-16) re-encoded the whole
+    strip with loss: the new word's region changed, and every other region moved by a few levels. RULED at 07:34 UTC:
+    the geometry follows the owner's painting and the painting's bytes are not touched. CURES AFTER 2 measured and
+    stopped by that ruling's own condition. RULED after the stop: only Forge's word and the runs beside it that the
+    repaint changed are measured again, so that the header's glow and press areas follow the new word; the other
+    regions' reds stay red, named for the owner with their cause, and the owner chooses between a measure to the
+    shipped file and a cleaner encode of the repaint.
+  - 4. A CHOICE THE OWNER MAY STRIKE: on a phone, the Library folder head's actions stand alone on the second line,
+    after the fold, where they had pushed the fold to a third line; a smaller gap could not make room, and a word is
+    not the look's to change.
+  - 5. CURES AFTER 2 closed at its line at `077a52acae27`; its session is idle and holds no unpushed work. CURES AFTER
+    3 SEATED at 07:40 UTC by pointer (`seats/SEAT-CURES-AFTER-3.txt` beside this file), from `077a52acae27`, with
+    point 3 above in its point 5. It starts with the header strip as ruled, then L17 onward. Six seats of ten are
+    used.
+  - 6. TIPS, read by name at 07:41 UTC:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `6d5699d8a362` | EDIT MODE 3: its work on `0138212bccf8`, pushed; the chair reads it |
+| `lane/cures-after-2026-12-17` | `077a52acae27` | CURES AFTER 3: the header strip as ruled, then L17 onward |
+| `lane/fifth-join-2026-12-13` | `3dec08d47583` | the combined copy of the site at the twelfth merge, accepted |
