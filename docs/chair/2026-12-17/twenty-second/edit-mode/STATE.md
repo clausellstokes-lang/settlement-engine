@@ -20,10 +20,18 @@ and the rulings repeated in EDIT MODE 3's seating message, point 5.
      (the frozen page, built at `605c87fd`), one check (holds, pinned) and one ruling (pinned).
   3. A SHARE THAT BEGINS IS A PRESS (the chair's word of 05:53 UTC, by EDIT MODE 3's seating message): built (EDIT MODE
      3), with its case, red first with a plant (below).
-  3b. E1 CARD BY CARD (Y-7 point 4, with two limits given by message only): measured by EDIT MODE 2, NOT BUILT.
+  3b. E1 CARD BY CARD (Y-7 point 4; the chair ruled the rest by message at 08:24 UTC): BUILT ON THE SERVER, NOT FINISHED
+      (EDIT MODE 3, `60f79ada`). Guarantee: while a card's eye is closed (now, or at the last press), every read (the
+      listed read, the import read, the players' read, the frozen page) sends its name and its own id and nothing else
+      of it; a card with no name is not sent; no hide address that reaches readers names a card that is not sent. Three
+      functions in 225 (`_closed_cards`, `_closed_cards_cut`, `_closed_addresses_cut`), called where the reads finish
+      (`_shared_veil_now`, `_shared_veil_frozen`, and the served list of hides on the listed and players' reads). Its case
+      in 225's case file is red on the base and green now; plant NOT YET RUN. Six older cases go red, as the chair's
+      ruling foresaw; see the RESUME PLAN for each and its state. Two of them are STOPS put to the chair (see below).
   4. The Sharing fields into the copy: ruled (05:50 UTC, (c)), NOT BUILT.
   5. Not begun: E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
-- U2 to U6: not begun.
+- U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
+  editable) all land in U3; Y-11's refusal of an edit to a part that cannot be edited lands also in 225's edits guard.
 
 ## The stored shapes (migration 225, `supabase/migrations/225_edit_mode_shared_copy.sql`), in plain words
 
@@ -183,36 +191,49 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 3 holds the lane. Its order (seating message, point 5): (3) a share that begins is a press: BUILT; then E1 card
-by card; then the Sharing fields into the copy; then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11; then U2 to U6.
+EDIT MODE 3 closes at its context line. Pushed tip: `6d5699d8a` (unit (3) built and accepted). Committed after it: the E1 cut
+(`60f79ada`) and STATE; whether they were pushed is in the last commit's message and in the chair's file.
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
-   than Y-7 naming EDIT MODE. Ask the chair by message for the two limits of E1 card by card (Y-7 point 4), given by
-   message only, never pushed.
-2. Check out this branch at its tip. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 14 of 14.
-3. 225 is built by the generator above: change `head225.sql`, `tail225.sql` or `gen225.py`, run it, read 225 whole. Never
-   write a file in the tree while a push's hook runs (its lint reads the tree).
-4. E1 CARD BY CARD (Y-7 point 4 and its two limits): MEASURE FIRST, as EDIT MODE 2 did: one card of each kind
-   (`CARD_KINDS` in `src/domain/display/galleryVeil.js`, each of its list homes) with its own marker in every field, each
-   card's eye closed alone (a card address hidden, or a person's entry closed), every read path scanned (the Gallery's
-   page and list, the players' page, the import read, the map member). The chronicle is its own record (above). Then a
-   case per read path, red first, the cure in the server reads (one place, after the veil), a plant that reds it, sha256
-   equal after; then the whole-chain veil files by name (servedVeilWhole, servedVeilAddresses, servedStaleAddresses,
-   servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds, servedUnmarkedShare, ledgerLeakSql, partyLiveVersion),
-   since the floor of a closed card moves. "Preview as reader" follows the same rule (U3). A pushed file states the
-   guarantee only.
+   than Y-13 naming EDIT MODE. The chair ruled E1's re-aims by message at 08:24 UTC: ask the chair for that ruling (its
+   nine points) and for E1's two limits; both are given by message only.
+2. `npm ci`. Run by name `tests/security/editModeSharedCopy.pglite.test.js`: 15 cases; at `60f79ada` 13 pass, and the two
+   older cases "the order of hides" and "the frozen page" are red (step 4).
+3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
+   `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
+   push's hook runs.
+4. E1, TO FINISH, by the chair's ruling of 08:24 UTC (each re-aim keeps its strength: an equality stays an equality
+   against the old expectation less what closed cards no longer send; a positive control on a closed card moves to an open
+   card of the same kind; every other assertion kept; STATE lists each by file and name, old beside new, in labels):
+   - `editModeSharedCopy`: "the order of hides" and "the frozen page": keep their point with a field taken back in an
+     OPEN card; add the pair for a field taken back inside a CLOSED card (not sent), red on the base.
+   - `servedVeilWhole`, "(c), (e)": the expected read less the closed card (`_closed_cards_cut` on the expectation).
+   - `servedVeilWhole`, "the tie case": a card's hide wins over any opening inside it; every other tie as before.
+   - `servedVeilWhole`, "F1, every kind": STOP PUT TO THE CHAIR. The reads are right; the two rendered pages lose every
+     power when one power is closed, because the page's figures pass (`src/domain/display/printedFigures.js`,
+     `rowsWithShares`) silences a family it cannot compute, and a closed power carries no number. Curing it is a choice
+     of the printed figures: the owner's, through the chair. Also the page must show a closed card as its name alone
+     (Y-7 point 4, and "Preview as reader": the chair's point 9).
+   - `capturedHiddenPowerIds`, "the same keys": STOP PUT TO THE CHAIR. Traced: the cured read serves exactly what it
+     served before the cut; the comparison side (its chain "without the cure", which neuters 217's functions) now runs the
+     cut too and drops one hide address that 217's cure would have rewritten. Proposed: that fixture also neuters
+     `_closed_addresses_cut`. Await the chair's word.
+   - Then the plant: take out the cut's call in `_shared_veil_now`; E1's case and every re-aimed case go red; sha256
+     equal after. Then the whole-chain files by name (servedVeilWhole, servedVeilAddresses, servedStaleAddresses,
+     servedHeldCopies, hiddenPowerAnyCase, capturedHiddenPowerIds, servedUnmarkedShare, ledgerLeakSql, partyLiveVersion,
+     shareOneWay). At `60f79ada` all but servedVeilWhole (3 red) and capturedHiddenPowerIds (1 red) are green. Push;
+     send the chair the sha.
+   - NOT YET MEASURED: the shared campaign map's member read (the map is tabled) is not cut.
 5. THE SHARING FIELDS INTO THE COPY, by Y-7 point 6: `gallery_title`, `gallery_summary`, `gallery_description`,
    `gallery_image_url`, `gallery_image_alt`, `gallery_tags` taken into the copy at every copy's making (the guard's share
    that begins, the press, the backfill) and laid by `_shared_row`; the list, the summaries read (`get_gallery_summaries`)
    and the tiles read them from the copy; measure first every current reader of each column (its latest definer), and
    every test fixture that writes them after a share (each presses after, by Y-4 point 4). "Stop sharing" acts at once.
-6. Then E3 by kind and E3b, E6, E8, E9 at 225, E10, E11 (E11 also takes the served list of edits off every read, by
-   Y-6); then U2 Sharing in the Community tab (its Share calls the press, `update_shared_page`, after the share itself,
-   though the server already presses at a share that begins: no client calls the press yet); U3 Edit mode on the dossier
-   (Y-6: no eye and no quill on a shared page or in "Preview as reader"; Y-9 the rewind beside the quill, replacing "no
-   Restore original" and the gold quill mark, with a case for its points 3 (b) to (e); Y-10 headings and one-word leads
-   fixed, the words after each lead editable, with cases for its point 3 (d) and (e), red first; Y-11 the Compendium's
-   foundations not editable, no quill and no rewind on them, the server refusing such an edit on every write, a case
-   each, red first: the server half lands in 225's edits guard, the rest in U3's page; read Y-9 to Y-11 whole first); U4 the switch in step with the eyes (a secret's
-   eye kept apart from the person's card eye); U5 Import hidden on a Gallery settlement's page, and the ruled words; U6
-   pictures. Send the chair each security unit's sha the moment it is pushed.
+6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
+   (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share
+   calls the press, `update_shared_page`, after the share itself); U3 Edit mode on the dossier (Y-6: no eye and no quill
+   on a shared page or in "Preview as reader"; Y-9 the rewind, a case for its points 3 (b) to (e); Y-10 leads fixed,
+   cases for its point 3 (d) and (e), red first; Y-11 the foundations not editable, no quill and no rewind on them, the
+   server refusing such an edit on every write, a case each, red first; read Y-9 to Y-11 whole first); U4 the switch in
+   step with the eyes; U5 Import hidden on a Gallery settlement's page, and the ruled words; U6 pictures. Send the chair
+   each security unit's sha the moment it is pushed.
