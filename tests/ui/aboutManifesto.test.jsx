@@ -23,6 +23,7 @@ import { fixture as landingFixture } from '../../src/components/home/landingFixt
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
+import { shownOperations } from '../../src/lib/underDevelopmentOperations.js';
 
 afterEach(cleanup);
 
@@ -78,9 +79,11 @@ describe('About manifesto — the trust page', () => {
     const text = container.textContent;
     // The causal-variable count (16), the pressure count (9), and the op count (164)
     // must each match the generated artifact — proving they came from source.
+    // The op count is the operations that print: while a door is shut its operations do not print in the counts that
+    // name them (N-122 point 5 (b), lib/underDevelopmentOperations.js), so it is read through the same filter.
     expect(text).toContain(String(CD.causal.variableCount));
     expect(text).toContain(String(CD.pressures.count));
-    expect(text).toContain(String(CD.operations.count));
+    expect(text).toContain(String(shownOperations(CD.operations.entries).length));
     // The demo world is the frozen landing fixture's town, by construction.
     expect(text).toContain(CD.meta.demoWorld.name);
     // Point 129: the seed is shown to no one, the product's own fixture seed included.

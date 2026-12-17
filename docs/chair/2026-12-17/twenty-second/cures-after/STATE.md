@@ -37,7 +37,9 @@ A successor on another account starts here alone.
    owner (the credit, the bytes and the sha256 cases stay red, named FOR THE OWNER'S SIGNING). Push 10: (b) MEASURED AND
    STOPPED (see L16 (b) under NAMED TO THE CHAIR): the repaint re-encoded the whole strip. THE CHAIR'S WORD AFTER THAT
    STOP (in CURES AFTER 3's seating message): re-measure only Forge's word and the runs beside it; every other region's
-   reds stay red, FOR THE OWNER'S SIGNING. Push 11 (CURES AFTER 3): BUILT (CURES row L16 (b)). NEXT, IN ORDER: (ii) L17 onward
+   reds stay red, FOR THE OWNER'S SIGNING. Push 11 (CURES AFTER 3): BUILT (CURES row L16 (b)). Push 12: L17 to L26 as THE
+   LIST'S STATUS says (L25 measured with it). NEXT, IN ORDER: (i) the chair's word on the rows named after push 11 (an entry
+   newer than Y-14, or a message); (ii) L27 onward (L27, L37, L38 done; L28 `phoneChromeFloor.census` 3 first)
    (L15 is `tests/security`, not this seat's); (iii) the reds of the three tables not on the list, by name, each re-run
    alone first (the browser table's `look-buttons-guarantees` "/pricing at 1440: G3", "Forge a settlement cut by
    div.sg-table-wrap", is one, met in L1's run) in the list's order (the items between are settled: see THE LIST'S
@@ -61,7 +63,8 @@ A successor on another account starts here alone.
 | 8 | `9823e068e` | L14: 12 of 14 re-aimed to accepted rulings; its two stored fixtures named FOR THE OWNER'S SIGNING |
 | 9 | `835748ac4` | L16: the arrow header's two component cases re-aimed; its asset file's 8 named to the chair for a ruling |
 | 10 | `077a52acae27` | STATE alone: L16 (b) measured and STOPPED by the chair's condition; CURES AFTER 2 closed at its line |
-| 11 | (this commit) | CURES AFTER 3: L16 (b) as the chair ruled: Forge's word and its two wood runs re-measured; the arrow header's browser spec (3) re-aimed to ruled words |
+| 11 | `68924e2d704c` | CURES AFTER 3: L16 (b) as the chair ruled: Forge's word and its two wood runs re-measured; the arrow header's browser spec (3) re-aimed to ruled words |
+| 12 | (this commit) | CURES AFTER 3: L24 (a stale host row) and L26 (the About page's operations count) re-aimed to accepted rulings; L18, L21 and L19's closer and floor closed by measure; L17, L19's walker and packets, L20, L22, L23 named to the chair |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -224,6 +227,19 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L11 | GREEN on the base's unit table (`createFormFrame` not among its reds) |
 | L12 | CURED, push 3 |
 | L13 | the owner's (no ceiling raised, no engine cut) |
+| L14 | 12 RE-AIMED, push 8; (d) FOR THE OWNER'S SIGNING |
+| L15 | `tests/security`: not this seat's |
+| L16 | component cases push 9; (b) push 11; (a), (c) and the other regions FOR THE OWNER'S SIGNING |
+| L17 | NAMED TO THE CHAIR (below), CURES AFTER 3 |
+| L18 | CLOSED BY MEASURE (CURES AFTER 3): `galleryListGuards` 43 of 43, `galleryFoldMark` 6 of 6, alone |
+| L19 | the closer's corner case CLOSED BY MEASURE (`homeLanding`, `lookSiteHome` green alone); THE WORDS' FLOOR CLOSED BY MEASURE on the built site at 390: the hero's button 14 px, "Free. No account needed." 14 px bold at 7.4 to 1 against its worst background pixel (about 6.7 to 1 with its 0.88 opacity); the walker's case and the packets' check NAMED TO THE CHAIR (below) |
+| L20 | NAMED TO THE CHAIR (below) |
+| L21 | CLOSED BY MEASURE: `wizardBackOrigin` 4 of 4 alone |
+| L22 | NAMED TO THE CHAIR (below) |
+| L23 | the packets as L19; the ratchet's sentinel NAMED TO THE CHAIR (below) |
+| L24 | CURED, push 12 (CURES row L24) |
+| L25 | MEASURED (`npm run build` then `npm run verify:dist`, 08:01 to 08:10 UTC, exit 1): 13 red cases in 6 files, NAMED (below) |
+| L26 | CURED, push 12 (CURES row L26) |
 
 ### THE MEASURE ON THE BASE (each suite once, in the background, each to its own log; the clean base worktree at
 `3dec08d47583`)
@@ -273,6 +289,9 @@ AFTERWARDS; the lanes' own lists those lines point to)
 | L16 (b) | `tests/build/arrowHeaderAssets.test.js` (3 of its 8: Forge's lettering "generate: lettering spans 576..640, table says 569..646"; the runs beside it "548..569" and "646..668" not maximal; the CONTROL's column 600, now between two letters) and `e2e/arrow-header.spec.js` (3) | the owner's repaint of 2026-12-16 (`56e99bbcc`, Create painted as Forge); the spec: the nav word "Create" became "Forge" at `/forge` (STRICT L 1 unit (F), the owner's word of 2026-12-16) and the Compendium's "Back" became "Back to the Compendium" (STRICT E 1) | THE CHAIR'S RULING AFTER PUSH 10, BUILT: by the test's own detectors (no committed measuring tool for the strip exists in `scripts/`), on the shipped strip: `NAV_WORD.generate` 569..646 to 576..640 (ink rows 21 to 48, inside `WORD_ROWS`); `WOOD_RUNS` 548..569 to 548..574 and 646..668 to 641..668 (columns 574, 575 and 640 are neither ink nor plain wood, faint strokes of the new letters); the control's column 600 to 604, the new word's middle (13 dark pixels). The glow follows the word through `glowSpan`: strip 559..656 to 566..650; built site at 1440, the focused glow box OLD x 351.4 w 58.2, NEW x 355.6 w 50.4 CSS px. The press area is binding to binding and does not move (both 328.2, w 104.6). Cuts 558 and 657 keep their 10 plain columns each side; `SLOT_TONE` at both and the filler's colour and contrast riders over the widened `WOOD_COLUMNS` stay green. Red first: the base reds above. PLANT: Forge's first run one column wider (548..575) reds "run 548: column 574"; taken out, sha256 equal. The spec RE-AIMED to the ruled words, every assertion kept: the tab order and the click's route read "Forge" and `/forge`; the sub-page's control `/^Back to the Compendium$/` (present, then gone at the landing). Results: the asset file 25 of 31 (the 6 left are below, FOR THE OWNER'S SIGNING), `arrowGeometry` and `arrowHeader` whole green, the spec 15 of 15 in Chromium. Pictures, old above new, from the built site (`vite build --mode e2e`, `vite preview`): `pictures/l16b-header-1440-old-new.png`, `l16b-header-390-old-new.png` (the phone's compact arrow draws no Forge region: equal), `l16b-forge-glow-1440-old-new.png` (Forge focused, its glow) | push 11 |
 
 | L16 | `tests/components/arrowHeader.test.jsx` (2 of 28) | (f) the example view, the DM Screen with no settlement open, went onto the wash (CURES LOOK B 3 unit (58), `screen.empty`), so it no longer stands on today's ground; (g) the back-to-top arrow is the phone bar's last seat (CURES LOOK 1 unit (22) item 1, the chair's order of 01:18 UTC on 2026-12-16), a sixth button | RE-AIMED: (f) the example is the comparison page (`compare`, a view no row lists), every assertion kept; (g) six buttons, five of them destinations, the arrow ("Scroll to top") the last. 28 of 28 | push 9 |
+
+| L24 | `tests/lint/launchPillHostWrap.walker.test.js` "WRAPS is exact" (1) | `src/components/gallery/GalleryDetail.jsx` hosts no pill since the box of actions (X-5 point 2 (b)): its "Import (premium)" is an action line that prints "At launch" with no mark (X-2 point 3 (c) (iv)); the file no longer names the pill | the stale row out of `WRAPS` (the walker's own rule: "a cured or removed row also reds"); nothing loosened, the set only shrinks. 9 of 9 | push 12 |
+| L26 | `tests/ui/aboutManifesto.test.jsx` "renders engine counts FROM the drift-contract artifact" (1) | the page prints the operations that print, 79 (`shownOperations`), not the artifact's raw 159: while a door is shut its operations do not print in the counts that name them (N-122 point 5 (b), PLAIN LAST 1, `src/lib/underDevelopmentOperations.js`) | RE-AIMED: the count read from the same artifact through the same filter the page uses; the other assertions kept. 6 of 6 | push 12 |
 
 THE PICTURES of (1), from the built site at 390 x 844 (`vite build --mode e2e`, `vite preview`), base and this tree:
 `pictures/<page>-390-before.png` and `-after.png` beside this file, for `set-new-password`, `verify-email`,
@@ -340,6 +359,34 @@ server centres them on the base too (its style order differs), so no browser cas
 
   BUILT BY CURES AFTER 3 on the chair's word (push 11, CURES row L16 (b)); the rest went to FOR THE OWNER'S SIGNING.
 
+- CURES AFTER 3, NAMED TO THE CHAIR BY MESSAGE (about 08:10 UTC), each re-run alone on `68924e2d704c`, nothing touched:
+  - L17, `tests/copy/voiceMechanics.test.js` (2): six "!" in CODE, not words: a JSDOM doctype string in
+    `organic/samples/look/LookRailMount.jsx` and an inline script's source in `organic/samples/look/LookSectionList.jsx`. Each
+    cure needs a ruling (working code bent to a word guard, a code class added to the walker, or a ceiling raised).
+  - L19, `tests/lint/presumedThings.walker.test.js` (4): ARM 1, 33 banked rows stale and 49 lines fresh, most of them
+    the strict pass's re-worded lines (the app's "Forge" and "Library", the About page); ARM 3, a strip in
+    `organic/ActionLine.jsx` (node) and a stale strip row (`home/LandingArtifacts.jsx`, receipts). The walker forbids a
+    row added; re-keying is 16 rows more; declaring on the lines touches ruled words.
+  - L19 and L23, `npm run validate:packets` and `tests/scripts/implementationPackets.test.js` (1): five rows name code
+    later units changed (DA-A4 two in `VersionsTab.jsx`; DOM-3, `pricingPage.js` capNote; EM-D0c, `BottomSheet.jsx`;
+    WEB-6, `LandingBelowFold.jsx`). The script discharges by `retiredBy` citing a ledger section; the units are chair
+    entries, and one row is on the pricing page.
+  - L20, `tests/lint/proseNumerics.test.js` (2): net one over the ceiling (182 of 181): two new rows that are WORDS the
+    scanner reads as numbers (`organic/Devices.jsx` `{margin}`, `samples/look/LookPeople.jsx` `{p.standing}`), one gone
+    (`new/npcComponents.jsx`); the rest moved lines alone.
+  - L22, `tests/lint/sovereigntyLightingContract.walker.test.js` (2): the files that park on `each` alone over their frozen
+    ceiling; the estate's file count 4,489 where the census reads 3,996. A ceiling and a census figure.
+  - L23's sentinel, `tests/lint/testRatchet.test.js` (1): `docs/DEPLOY.md` no longer names the current migration head
+    (`224_gallery_from_the_maker.sql`). The deploy runbook and the migrations are the owner's hand; the head is moving on
+    EDIT MODE 3's lane. Named only (in the next message).
+  - L25, `npm run verify:dist` (13 red in 6 files), named in the next message, nothing touched: SIZES AND BUDGETS, the
+    owner's (L13's kind): `generationWorkerLazy` (the worker 2,937,578 B over 2,579,708), `vendorPdfLazy` 3 (first paint
+    raw 1,322,749 over 1,175,492; gzip 415,727 over 373,999; Brotli 348,281 over 313,994) and its engine chunk 950,002 over
+    909,928, `firstPaintNonJs` (render-blocking CSS over 19,800 B); THE ENGINE AND A STORED FIXTURE: `landingFixtureFreshness`
+    2, `engineServiceStoreParity` 3; TWO SENTINELS whose anchors no longer ship, unreachable on the base already:
+    `tableClerkLazy` (the clerk's fingerprint in no chunk) and `vendorPdfLazy`'s guidance notes sentinel (`SurveyorNote` is
+    imported by no file). Re-anchoring a sentinel changes what its guard proves: for the chair.
+
 ## CURES AFTER 2 CLOSED
 
 At its context line, after push 10. Built: L4, L8, L14 (12 of 14), L16 (component, 2). Closed by measure: L1, L2, L5.
@@ -365,6 +412,11 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- `tests/lint/launchPillHostWrap.walker.test.js` `WRAPS` (CURES AFTER 3): the row `GalleryDetail.jsx: 1` out. Cause:
+  the page hosts no pill since the box of actions (L24).
+- `tests/ui/aboutManifesto.test.jsx` (CURES AFTER 3): the operations count read through `shownOperations`. Cause: the
+  doors' ruling N-122 point 5 (b) (L26).
 
 - `e2e/arrow-header.spec.js` (CURES AFTER 3): the tab order's and the click's word "Create" to "Forge", its route
   `/create` to `/forge`; the Compendium sub-page's control `/^Back$/` to `/^Back to the Compendium$/`. Cause: words

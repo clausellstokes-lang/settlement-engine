@@ -63,7 +63,6 @@ const WRAPS = Object.freeze({
   // closed-only wrap idiom.
   'src/components/compendium/CustomContentGate.jsx': 2,
   'src/components/dossier/DossierSessionNotices.jsx': 1,
-  'src/components/gallery/GalleryDetail.jsx': 1,
   'src/components/generate/PlaceInRegionCard.jsx': 1,
   'src/components/home/LandingBelowFold.jsx': 1,
   'src/components/instant/InstantWorldEntry.jsx': 1,
