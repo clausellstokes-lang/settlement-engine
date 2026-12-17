@@ -4,7 +4,7 @@ The twenty-first chair's file, `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF
 stands until an entry here rules otherwise. Entries are short; a ruling a seat waits on goes by message as well.
 
 - **Y-1 THE TWENTY-SECOND CHAIR SITS; THE OWNER'S RULING AFTER THE STOP: THE SESSION VIEW HIDDEN; EDIT MODE AND THE
-  LIST TO FIX AFTERWARDS ORDERED FIRST (written 02:47 UTC on 2026-12-17).**
+  LIST TO FIX AFTERWARDS ORDERED FIRST (written 03:15 UTC on 2026-12-17).**
   - 1. THE GRANTS, given by the owner in this chair's opening message on 2026-12-17: deferral of judgement and all
     permissions, as he gave the twenty-first chair; at most ten builders; "Feel free to push."; "Do not ask me
     questions: decide, show me old beside new, and I will strike what I do not want."; "If I interrupt you, answer me
@@ -76,7 +76,7 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     once, the one signing, the closing read, pictures of every page from the combined copy, his one checklist, PR 75
     last.
 
-- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 02:47 UTC on 2026-12-17).**
+- **Y-2 BOTH BUILDERS SEATED; EDIT MODE 1's FIRST MEASURE RULED (written 03:15 UTC on 2026-12-17).**
   - 1. SEATED, each by its seating message in `seats/` beside this file, each on a new branch made at THE TWELFTH
     MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`, with the record at `3c4a0939b7f74acf44e9280ef89c91d4623cbb1f`:
     EDIT MODE 1, security class, at 02:38 UTC on `lane/edit-mode-2026-12-17`; CURES AFTER 1 at 02:39 UTC on
@@ -109,3 +109,50 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
        readers", and a gold quill, "Edited: readers see your words", each adding " once you update your shared page"
        on a shared town whose shared page does not yet show it.
   - 3. OWED: as Y-1 point 8.
+
+- **Y-3 THE SESSION VIEW HIDDEN ON CURES AFTER 1's LANE, READ WHOLE AND ACCEPTED (written 03:15 UTC on 2026-12-17).**
+  - 1. CURES AFTER 1's job (A) at `22b62d3abd68` (03:04 UTC): one constant, `src/config/sessionView.js`, on the form
+    of the War and Faith tabs' switch, holds both ways into the session view off; files, data, the printed dossier's
+    tonight chapter and the journal page unchanged; tests pin it with a control; the browser spec that opened the
+    tonight sheet re-aimed to the switch. READ WHOLE AND ACCEPTED by the chair at about 03:05 UTC.
+  - 2. WORDS, RULED, old beside new to the owner: the Guide's quick start step "At the table, press "Open Tonight" on
+    the "Overview" tab." is removed; the Guide's Reference row "Session mode: Among a saved settlement's actions,
+    "Session mode" shows its dossier for play. Esc leaves it." is removed. Home, Pricing, the Compendium and the rest
+    of the copy never named it.
+  - 3. A SECURITY FILE that pressed the hidden view's way in goes red with the switch off: its cure is given the
+    chair's word (the file turns the switch on for its own run, every case standing as today, plus one new case with
+    the switch off), red first, nothing removed or loosened.
+  - 4. THE MEASURE OWED (Y-1 point 3): of the session view's faults, the hook titles that are internal labels also
+    show on a town's Hooks tab (no repeats there); "PWR 10" shows nowhere else. A settlement's page is outside the
+    word pass: a find for the owner, built by no one now.
+  - 5. A browser spec of the bookmark's edit verbs, red at its positive control on the twelfth merge itself, is given
+    to EDIT MODE 1, whose lane rebuilds those verbs.
+
+- **Y-4 EDIT MODE 1 CLOSED AT ITS LINE; RULINGS FOR ITS SUCCESSOR (written 03:15 UTC on 2026-12-17).**
+  - 1. EDIT MODE 1 pushed its unit U1, begun, at `e0dfad907c2c` (03:10 UTC): migration 225 written, not applied; the
+    maker's edits in a column of their own, checked by the server on every write; the shared copy written only by
+    "Update shared page"; the first share itself a press; every reader's way in reading the copy through one function.
+    Its own security case holds 5 of 5, red first, with two plants. It closed at its line. Its lane is red in 62 cases
+    of 9 older security files, by the cause its STATE names; its RESUME PLAN stands. A finding of its went to the
+    chair by message only.
+  - 2. RULED, PROTECTIVE CHANGES ACT AT ONCE: a thing is sent only if it was open at the last press AND is open now. A
+    closed eye, "Yes" on the switch and "Stop sharing" act at once, with no press; an edit, an opening and "No" wait
+    for the press. E1 reads as written: a thing whose eye is closed is never sent, from the moment it is closed. WHY:
+    E2 as the start file wrote it read a hide as waiting for the press, which would leave a thing the maker has just
+    hidden on the shared page until the next press; a weakening of what is withheld is the owner's choice alone, never
+    a default. Shown to him, his to strike.
+  - 3. RULED: the closed eye's screen-reader name is "Hidden from readers" in every case, since a hide acts at once;
+    the gold quill keeps both forms of Y-2 point 2 (d).
+  - 4. RULED, THE 62 RED CASES, each re-aimed by point 2: a fixture that hides and then reads stands as it is and must
+    go green with the hide acting at once; a fixture that opens, edits or otherwise changes what is sent presses after
+    its change. Every assertion kept; nothing removed, loosened, skipped or given more time; each file run by name and
+    named in STATE.
+  - 5. RULED, THE PLAYERS' STAMP: its file stands unchanged. The stamp moves at a save as today, at a press, and when
+    a protective change acts at once; its twelve cases go green as written. A stamp that moves when nothing changed
+    costs one fresh read; one that did not move when something was hidden would keep an open players' page showing it.
+  - 6. RULED, E1 FIELD BY FIELD: for a card whose eye is closed, no field of it is sent by any read path (the
+    Gallery's page and list, the players' page, the import read, the chronicle, the shared campaign map), save a
+    person's name, which the veil never hides, and the house exception as the veil rules it. A case for each read
+    path, red first. Where it does not hold, the cure is in the server, on this lane.
+  - 7. EDIT MODE 2, its successor, is seated by pointer once EDIT MODE 1's last push is read by name, with Y-2 point 2
+    and this entry as the newer word.
