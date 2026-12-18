@@ -14,7 +14,8 @@ screen.
    stands with A1 to A4; the removal ruled (R-1 to R-10); the door's two changes D-1 and D-2 first.
 4. D-1 AND D-2, the door's two changes: `8093fd6356009c2da51f7ef6d8a0bc82bd659006`, alone, sent to the chair.
 5. A2 and R-7's measure, with a STOP on R-7 (below): `8168816ea0cbde427ac439171b543b2fd4a6f53f`.
-6. A4, as the chair ruled at 21:32 UTC (the site held no bound): this push.
+6. A4, as the chair ruled at 21:32 UTC (the site held no bound): `f277fca8d5093adca8c5928bb650969489e50457`.
+7. The close: the chair's rulings of 21:36 UTC written into the RESUME PLAN: this push. A successor is seated on it.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -186,7 +187,7 @@ ranks it finds; the Institutions tab carries a house with no face as `face: null
 9. The tie's words are drawn without the town's other ties' words held (the tie writer holds only the words of the
    ties it draws in one call): a newcomer's tie may repeat another tie's sentence.
 10. An added person's power band reads the record's stored config, not the regeneration's seat law.
-11. A2 BUILT: the add hands the town's people's "How they deal" lines as `heldDealing`, as the forge's reroll does
+11. A2 BUILT (its find RULED at 21:36 UTC: build the settle's hold, see RESUME PLAN 5c): the add hands the town's people's "How they deal" lines as `heldDealing`, as the forge's reroll does
     (`regenerationPreservation.js :: keptDealingOf`). FOUND: that option reaches only a titled face's first draw
     (`presentationOnce`); the title's draw-free settle step that follows (`poolMap.js :: settleTitleLines`) takes the
     next ADMITTED line without holding the town's lines, so a held line can still come back. On `amend-m2-7` (a city)
@@ -250,6 +251,23 @@ A successor on another account starts here alone.
    receipt calls it) finds nothing new after an add and after a removal; render cases of the People, Power,
    Institutions, Crisis, Overview and Summary tabs after each kind of removal, no throw and no hole; a page that
    prints a hole NAMED for the pages' builder. The measure `scripts/m-remove.mjs` lists what names a person.
+5a. R-7 RULED BY THE CHAIR AT 21:36 UTC: option (ii). The seat is left with NO HOLDER AND NO MODIFIER (never the
+   `vacant` mark: it is the succession crisis's, and its one writer moves figures and prints a crisis that did not
+   happen), and the door lists it: `left` `seat_empty`. The seat's own reader already knows that state
+   (`seatHolder.js`: nobody qualifies, null). Where the seat passes to the governing power's next first (12 of the
+   fourteen towns, `scripts/m-seat.mjs`), `left` `seat_passed` with both names. STILL TO MEASURE, AS CASES, on the two
+   towns where it stands empty (thorp `amend-m2-0`, hamlet `amend-m2-1`) and on two where it passes: the lines the
+   Overview, the Power tab and the Summary print for the seat, quoted in the message to the chair, and the record's
+   own battery. STOP only if a printed line says something that did not happen (a succession, a crisis, a keeper who
+   is not there) or the battery goes red by the removal; then name the line and its writer. WHO FILLS AN EMPTY SEAT:
+   an add into the governing power takes rank 1 there (A3), so the seat is held again by the people's own rule; one
+   case.
+5c. A2's FIND RULED: BUILD IT. `src/generators/people/poolMap.js :: settleTitleLines` takes one more OPTIONAL
+   argument, the lines it must hold off (the town's "How they deal" lines), used by the add alone; with it absent
+   every forged town is byte for byte as before, proved by the forge's own stored copies and gates, run by name and
+   read with the gate reader (T9). The forge's reroll is NOT changed: name it under CHOICES for the list of things to
+   fix. Then the T1 assertion in `addPerson.test.js`: an added person repeats no line the town holds (the "How they
+   deal" line included).
 5b. R-9's PIN (the chair, 21:32 UTC): a case that after a removal and a later add, no person answers to the removed
    person's key (an added id is never reused, a born id never reissued by a removal); the share's hides and the
    secret's own writing on the removed person left as they are and listed (`hide_on_removed`).
