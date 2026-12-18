@@ -206,7 +206,9 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
     S.api = makeStore('anon');
     S.api.setState((s) => { s.auth.user = null; s.auth.displayName = undefined; });
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
-    expect(controlNames(container)).toContain('Forge a town');
+    // RE-AIMED (CURES AFTER 7): signed out, the first screen's one gold button is "Forge a settlement" (CURES LOOK 1 unit (27),
+    // accepted: no size and no "Forge a town" for a visitor); was 'Forge a town'.
+    expect(controlNames(container)).toContain('Forge a settlement');
     expect(button(container, 'Designer mode')).toBeUndefined();
   });
 });
