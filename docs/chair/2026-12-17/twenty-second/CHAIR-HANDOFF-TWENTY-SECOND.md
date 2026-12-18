@@ -910,3 +910,63 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     screen, not the clip.
   - 4. Y-31 STANDS, and Y-20 point 3 with it. TIPS, read by name at 02:59 UTC on 2026-12-18, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-33 THE OWNER'S WORD ON THE FORGING SCREEN'S ENDING: THE SEALED SHEET IN FULL VIEW FOR 0.8 S, THE PAPER GONE AS
+  THE FILM REACHES ITS DESTINATION, THE WASH LIFTING AS THE SCROLL STANDS UP (written 03:32 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-32, in four messages: "And then at the last split second the paper disappears to
+    reveal the scroll in the background."; then "Actually it goes from the paper being faded out of existence to the
+    full final background (with filter) to a slow lift of the fade of the entire background. I would also adjust the
+    speed of the brushstroke and seal and paper completion and fade off so that it fades out as soon as the
+    destination is reached. Abd coinciding with the destination being reached, the scroll coming into existence and
+    turning sideways. That correspondes with the background picture losing its entire filter."; then "Still give the
+    paper and seal the .8 time after completion for the full view adjust everything else"; and, of the chair's test
+    pictures (each marked with the screen's own time in ms on the mockup's village), "When does it start to fade out
+    the filter the filter? I would like the start to be at t= 4800 and it reaches the halfway point at t = 5300". The
+    scroll is in the realm journey film: rolled, lying on its side at a compass mark where the red road ends, which
+    the film reaches about 12.25 s into its 15 s; there the scroll turns upright, in about three quarters of a second
+    of the film, and stands, tied with a cord, to the film's last frame. The sheet has covered it until now.
+  - 2. RULED by the chair, the owner's to strike, and drawn in `drawings/FORGING-BOX.md` (THE PACE, THE SEAL, THE
+    ENDING): (a) THE FULL VIEW: when the seal's drips have run, the finished sheet and its seal stand still, in full
+    view, for 0.8 s at every size: the owner's ".8 time", read as Y-31's 0.8 s (the time the seal added to the screen)
+    given to the finished sheet. (b) THE PAPER FADES: then the paper, with its words, blots and seal, fades out in
+    about 400 ms, easing in and out, and is gone exactly as the film reaches its destination. (c) THE WASH LIFTS: the
+    wash over the film stays whole as the paper goes, so the scene first shows as the pages show their paintings;
+    then, starting just before the destination, as the paper's last trace goes, the wash over the whole film lifts,
+    easing in and out, while the scroll turns upright and stands: on the mockup's village it starts at 4.8 s and is
+    half gone at 5.3 s, as the owner set them, and is gone at 5.8 s, the curve's own end; at other sizes it keeps its
+    place against the destination and its length of about 1 s, scaled as the seal's moment is. The film plays on,
+    clear, to its last frame, which holds about 250 ms, and the settlement opens. (d) THE TIME: the screen keeps
+    Y-31's length, the window it already rolls for its hold and 0.8 s. The film glides at one steady pace over all of
+    it but the last 250 ms, so its destination comes about four fifths of the way through. Everything else is fitted
+    before the destination, counted back from it: the fade, the full view, the seal's moment, and the lines' brushing
+    in what is left, one step each. The seal's moment and the fade keep their Y-31 lengths where the destination comes
+    at about 4.8 s (as on the mockup's village: a 5.38 s window, a 6.18 s screen, the destination at about 4.85 s) and
+    scale with it, from three quarters of those lengths on the smallest screens to one and a quarter times on the
+    largest. The lines brush faster than in Y-28: about 257 ms a line on the mockup's village, in place of about 498
+    ms; about 600 ms at the largest tier's 10 s. No line is brushed in less than about 180 ms: where one would be, the
+    screen is made longer until it is not, so the shortest screens take about 4.8 s in place of 3.8 s; the largest
+    stay at about 10.8 s. (e) Where the film does not play (phones, tablets and reduced motion keep the still, as now)
+    there is no scroll and no wash to lift: the screen keeps Y-31's pace exactly, and the sealed sheet stays until the
+    settlement opens. (f) The chair's first reading of the first message (the paper gone in about 200 ms after the
+    film's last frame, the scroll alone for about 150 ms, the screen about 1.15 s longer than Y-28's) was built in the
+    mockup and not shown: the owner's fuller word came first.
+  - 3. PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records them.
+  - 4. Y-31 STANDS as this amends it, and Y-32 with it. TIPS, read by name at 03:32 UTC on 2026-12-18, unchanged but
+    for the record's own: as Y-21 gives them.
+
+- **Y-34 THE CHAIR'S VIEW OF THE FORGING SCREEN'S NEW ENDING, ASKED FOR (written 03:32 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, with Y-33's last message: "What do you think of all of this?" Nothing is ordered; what
+    follows is the owner's to take or leave.
+  - 2. WHAT WORKS: the ending turns the cut into an arrival. The sheet is written, sealed and shown whole; it fades as
+    the journey reaches the road's end; the scroll stands up as the scene comes into full colour. The sheet the
+    visitor watched being written becomes the scroll at the road's end, so the film and the forge tell one story. The
+    0.8 s is right: the seal is the payoff, and without the pause the eye barely finds it before the paper fades.
+  - 3. WHAT THE CHAIR WOULD WATCH. (a) The smallest settlements are tight: everything before the destination must fit
+    in about four fifths of the screen, hence the floor Y-33 point 2 (d) sets. (b) The scroll turns quickly: in about
+    a third of a second on the mockup's village, slower on the largest screens, as the film runs there at about two
+    and a half times its own speed. The film easing down as it arrives would slow the turn, at the cost of Y-27's
+    steady glide; not done unless the owner orders it. (c) Phones, tablets and reduced motion see none of it (Y-33
+    point 2 (e)). (d) The cut from the scroll to the settlement's page stays (Y-32 point 3 (a)); it is much softer
+    now, coming after an ending rather than interrupting one.
+  - 4. Y-33 STANDS. TIPS, read by name at 03:32 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
+    them.
