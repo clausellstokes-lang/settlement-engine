@@ -337,6 +337,48 @@
       "band": null,
       "note": "S-G1 VOICES-ENGINE (the eleventh chair's rulings E28 point 2 and G1-1, 2026-11-28): the townspeople's quotes, view time only (no birth reads it). odds: the chance a card of each weight speaks (weighty 0.75, lesser 0.25); sizeFactor: small places quieter (thorp 0.5, hamlet 0.5, village 0.75; larger 1); tabBudget: a tab expects at most this many quotes of each weight (weighty 2, lesser 1); tabCap: at most 3 quotes a tab; personCap: one quote a person a page. VOICES-CARDS' proposals as ruled; registered DRAFT, signed by none, the owner's to sign."
     },
+    "src/domain/voices/bonds.js#BONDS_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "bands.0": "mixed",
+        "bands.1": "mixed",
+        "bands.2": "mixed",
+        "bands.3": "mixed",
+        "named": "share",
+        "sameGender": "share"
+      },
+      "band": null,
+      "note": "PEOPLE VOICES 2, unit 4 (commit 1f7b8deb7, 2026-12-14: \"the bonds, one door, and the bond as one line of a card\"; the owner's words of 2026-12-14, ruled N-107 point 2 and N-108 point 1): the bonds of the heart, view time only (no birth reads it). The table's own stated purpose: \"THE BONDS' TUNING, THE OWNER'S TO SIGN\": bands, by the stored age band's lower year, the chance of a present bond and the share of it that is courting, the chance of a past bond and the share of it that is a late spouse (the young court, the old are widowed); named, the share of present bonds and former spouses that are with a person of the roster; sameGender, the share of named pairs of one gender. Banked by CURES AFTER 8 (L43, the chair's word of 22:09 UTC on 2026-12-18), no value changed; registered DRAFT, signed by none, the owner's to sign."
+    },
+    "src/domain/voices/roots.js#ROOTS_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "cameByTier.thorp": "share",
+        "cameByTier.hamlet": "share",
+        "cameByTier.village": "share",
+        "cameByTier.town": "share",
+        "cameByTier.city": "share",
+        "cameByTier.metropolis": "share",
+        "routeFactor.isolated": "multiplier",
+        "routeFactor.road": "multiplier",
+        "routeFactor.crossroads": "multiplier",
+        "routeFactor.river": "multiplier",
+        "routeFactor.port": "multiplier",
+        "oldOfStayed": "share",
+        "oldOfNoble": "share",
+        "why.work": "probability",
+        "why.fresh-start": "probability",
+        "why.after-someone": "probability",
+        "why.posted": "probability",
+        "why.trouble": "probability"
+      },
+      "band": null,
+      "note": "PEOPLE VOICES 1, unit 1 (commit e2bdda29d, 2026-12-13: \"the measure; a person's roots by way (A)\"; the owner's words of 2026-12-13, ruled N-95 point 2 and N-96 point 2): a person's roots, drawn at view time (nothing stored, no birth moved). The table's own stated purpose: \"THE MIX'S TUNING, the owner's to sign: the share of FAMILIES that came, by tier, and the route's factor on it\": cameByTier, the share of families that came, by tier; routeFactor, the route's factor on it; oldOfStayed, of the families that did not come, the share of old families where the town is old enough; oldOfNoble, of a bearer of a noble power, the share of old family; why, of the families that came, the weights of why. Banked by CURES AFTER 8 (L43, the chair's word of 22:09 UTC on 2026-12-18), no value changed; registered DRAFT, signed by none, the owner's to sign."
+    },
     "src/data/informationBrokerageTuning.js#INFORMATION_BROKERAGE_TUNING": {
       "role": null,
       "status": "draft",
