@@ -28,8 +28,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | `e7a744a24` |
 | (F7) (d) RULED at 23:11 UTC as built; the import's words as ruled and the import's warning, with its one key on the allow row | built, cases green, plants shown | this push |
 | THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | `148f2aa41` |
-| UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | NOT BEGUN | |
-| UNIT F, the folds' triangle (the chair's order of 23:41 UTC) | NOT BEGUN | |
+| UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | BUILT (TOWN FIT 3): cases green, red first on the base, a plant shown; pictures under `pictures/bookmark/`; NOT YET READ BY THE CHAIR | this push |
+| UNIT F, the folds' triangle (the chair's order of 23:41 UTC) | NOT BEGUN: the successor's first unit | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -600,11 +600,55 @@ Red on the base as well (run in a scratch worktree at `6cfc7a8a1`, before (F4)),
 the record); in the lint, `errorCopyBaseline`, `oneList.walker`, `sourceCitationIntegrity.walker` and the styleLaw
 case "the allow-list holds no dead key". Each with the same count of failures with and without this unit.
 
+## UNIT B, THE COMPENDIUM'S BOOKMARK (TOWN FIT 3), IN PLAIN WORDS
+
+- NEW FILE `src/components/compendium/CompendiumBookmark.jsx`. The panel wraps a section page's filter root in it
+  (`CompendiumPanel.jsx`, the grammar's section frame). It draws, in the sheet, a pin of no size and in it the box:
+  the head line "Jump to" (`SectionList.jsx :: JUMP_LABEL`, imported; no new word) over the list
+  (`nav.cx-bm__list`, named by the label `SectionIndex` is handed). It also draws the row "Jump to": a select, docked
+  under the site's header. From 70rem the box stands and the row is hidden. Narrower, the row stands and the box is
+  hidden (`compendiumPage.css`, section D). The entry on show takes `aria-current="location"`, in the names' ink, bold.
+  A press is the link's own; the class heads take a scroll margin below the header, and below the row where it shows.
+- `SectionIndex` (`CompendiumRoll.jsx`) draws nothing. It hands its items, words and addresses, through the
+  bookmark's context (`useBookmarkItems`); no count is printed. Its four call sites are unchanged.
+- WHAT IS LISTED: the items in their order, but only a class that holds a row now. Its heading is not hidden. Where
+  its class draws a roll (`ul.cx-roll`), one row of that roll is not hidden. A class of words alone, with no roll, stands
+  with its heading. The list is read again after each run of the panel's in-place filter (`filterTick`).
+- `data-filter-keep` AFTER: no element carries it any more. The panel's check
+  (`CompendiumPanel.jsx`, in `narrow`) stays and reads nothing. The bookmark stands outside the filter's root, so the
+  filter never hides it.
+- THE SHEET DID NOT MOVE (measured on the built site, before and after): left 387 and width 666 at 1440; 0 and 390 at
+  390, on Institutions, A to Z and Economy. The box at 1440 spans x 195 to 387, its right side on the sheet's left edge.
+- A LOOK POINT FOR THE CHAIR: the box's links are underlined by the site's own rule for links. The dossier's list draws
+  them plain. Not changed.
+- CASES. New: `tests/ui/compendiumGrammar.test.jsx`, "the row of classes goes; the bookmark lists them (TOWN FIT 3,
+  unit B)", covering the nine pages. RED ON THE BASE: "economy: no index row: expected <nav class="sg-index">... to be
+  null". PLANT: `SectionIndex` drawing the old row again reds it; `CompendiumRoll.jsx` sha256 `e8113cc951ec` is equal
+  after. Both case files are green: 52 of 52.
+- RE-POINTED, FOR THE CHAIR'S READING (none deleted, skipped or weakened in what still stands; each marked "was:"
+  in the file):
+  - `nav.sg-index` read as `nav.cx-bm__list`, by the helper `bmOf`, in 17 places.
+  - `countsHold`. Was: each displayed count equals the displayed rows under its class, and the counts add to the
+    count line. Now: each listed class holds a displayed row, and the displayed rows under the listed classes add to
+    the count line.
+  - Every "count beside a class equals the rows under its head" (heads and targets loops, and the per-link loops under
+    a search). Now: the class holds a row, or it is a class of words alone with no roll.
+  - Economy's ladder counts. Was: the index's counts. Now: the rows under each ladder's heading equal its levels.
+  - Operations' class counts. Now: the rows under the class equal the class's operations.
+  - The A to Z's "the index stands before #az". Now: no index row stands before #az.
+  - The index under a search, "wherever rows show, the index shows". Now: the same for the bookmark, and where no rows
+    show, every entry left is a class of words alone (was: the index hidden by the filter).
+  - `tests/ui/compendiumSizeFilter.test.jsx :: indexSum`. Was: the sum of the index's counts. Now: the displayed rows
+    under the classes the bookmark lists. Its two renders are wrapped in the bookmark.
+- STORED PICTURES OR SIZES THAT WOULD MOVE: none known; no browser spec was run.
+
 ## RESUME PLAN
 
 TOWN FIT 3 MEASURED THE KINDS TO COME (`MEASURE-KINDS.md`, at `148f2aa41`) and sent the chair its answers; THE CHAIR'S
-RULING ON THE KINDS COMES LATER, AND NOTHING OF THEM IS BUILT BEFORE IT. TOWN FIT 3 PASSED TWO THIRDS OF ITS CONTEXT at
-about 23:50 UTC on 2026-12-18 and wrote this plan first. A SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
+RULING ON THE KINDS COMES LATER, AND NOTHING OF THEM IS BUILT BEFORE IT. TOWN FIT 3 BUILT UNIT B (this push) AND CLOSED
+AT ITS LINE; UNIT F IS NOT BEGUN AND IS THE SUCCESSOR'S FIRST UNIT (point 2 below, its UNIT F), and its push's message,
+with the pictures' paths of both units and the census, ends the turn. Unit B's pictures stand under
+`pictures/bookmark/`; the phone's opened row is not pictured (a browser select). A SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
    TOWN FIT 1's start file, Z-1 and after on the chair's record (`lane/chair-2026-11-08`,

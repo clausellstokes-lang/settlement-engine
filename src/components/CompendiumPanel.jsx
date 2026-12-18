@@ -14,6 +14,7 @@ import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
 import { REBUILT_SECTIONS, revealFold } from './compendium/CompendiumRoll.jsx';
+import CompendiumBookmark from './compendium/CompendiumBookmark.jsx';
 import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
@@ -226,10 +227,13 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // case-insensitive, plain substring — is hidden; clearing the box shows everything again.
   // The sections that already filtered by their own search prop keep doing so underneath.
   const filterRoot = useRef(null);
+  // The page's bookmark reads again which classes hold a row once the filter has run (CompendiumBookmark.jsx).
+  const [filterTick, setFilterTick] = useState(0);
   useEffect(() => {
     const root = filterRoot.current;
     if (!root || activeTab === 'custom') return undefined;
     const apply = () => {
+      setFilterTick((n) => n + 1);
       for (const el of root.querySelectorAll('[data-filter-hidden]')) {
         el.style.display = el.getAttribute('data-filter-hidden');
         el.removeAttribute('data-filter-hidden');
@@ -254,6 +258,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         }
       };
       narrow(root);
+      setFilterTick((n) => n + 1);
     };
     apply();
     const t = setTimeout(apply, 60);
@@ -493,9 +498,11 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
           {section ? (
             <>
               {searchField('Search this section')}
-              <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
-                {renderTab()}
-              </div>
+              <CompendiumBookmark tick={filterTick}>
+                <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
+                  {renderTab()}
+                </div>
+              </CompendiumBookmark>
             </>
           ) : body}
         </div>
