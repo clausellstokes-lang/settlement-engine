@@ -210,7 +210,7 @@ begin
        or jsonb_array_length(e -> 'field') not between 1 and 8
        or jsonb_typeof(e -> 'field' -> 0) is distinct from 'string'
        or exists (select 1 from jsonb_array_elements(e -> 'field') p
-                   where not (jsonb_typeof(p) = 'string' and char_length(p #>> '{}') between 1 and 80
+                   where not (jsonb_typeof(p) = 'string' and (p #>> '{}') ~ '^[A-Za-z_][A-Za-z0-9_]{0,79}$'
                               or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
       raise exception 'An edit names no field' using errcode = '22023';
     end if;
@@ -286,6 +286,7 @@ begin
                          || coalesce((select jsonb_agg(jsonb_build_object('part', part) || x.v order by x.n)
                                         from jsonb_array_elements(entries) with ordinality as x(v, n)), '[]'::jsonb)
    where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
   returning s.dossier_edits into out;
   if not found then raise exception 'Not found or not owned by caller'; end if;
   return out;
@@ -454,6 +455,7 @@ begin
   update public.settlements s
      set gallery_member_overrides = public._eye_after(s.gallery_member_overrides, address, closed)
    where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
   returning s.gallery_member_overrides into out;
   if not found then raise exception 'Not found or not owned by caller'; end if;
   return out;
@@ -1297,7 +1299,8 @@ begin
          shared_at = stamp
    where s.id = target_id and s.user_id = auth.uid()
      and (s.is_public or s.unlisted_slug is not null)
-     and s.admin_deleted_at is null;
+     and s.admin_deleted_at is null
+     and s.access_state = 'active'; -- a locked town is read-only until it is active again (102)
   if not found then raise exception 'Not found, not shared or not owned by caller'; end if;
   return stamp;
 end;
@@ -1332,7 +1335,8 @@ begin
              public_slug = coalesce(public_slug, 'preview-' || replace(id::text, '-', '')),
              parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
              unlisted_slug = null,
-             visibility = 'public'
+             visibility = 'public',
+             access_state = 'active' -- a locked town still previews (it is read-only, not hidden from its maker); undone below
        where id = target_id
       returning public_slug into slug;
       perform public.update_shared_page(target_id);
@@ -1342,7 +1346,8 @@ begin
          set is_public = false,
              visibility = 'unlisted',
              unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug, 'preview-' || replace(id::text, '-', '')),
-             parked_unlisted_slug = null
+             parked_unlisted_slug = null,
+             access_state = 'active' -- as above; undone below
        where id = target_id
       returning unlisted_slug into slug;
       perform public.update_shared_page(target_id);

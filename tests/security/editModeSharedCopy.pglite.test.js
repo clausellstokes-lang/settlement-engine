@@ -1325,6 +1325,11 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
     name: 'Part Reach', tier: 'town',
     institutions: [{ id: 'ml', name: 'Grist mill', category: 'economy', desc: 'MILL DESC' }],
     history: { founding: { reason: 'FOUNDING WORDS' }, historicalEvents: EV, currentTensions: [{ name: 'Dues', description: 'DUES WORDS' }] },
+    // (N1, N2) the Compendium's foundations and a power's description, stored on the record, of no kind
+    culturalIdentity: { key: 'latin', label: 'Latin-inspired', scope: 'CULTURE SCOPE', foodways: 'CULTURE FOOD' },
+    stress: { type: 'plague', label: 'Plague', description: 'CALAMITY WORDS' },
+    config: { magicLevel: 'medium' },
+    powerStructure: { factions: [{ faction: 'Reach Council', category: 'government', power: 3, desc: 'POWER KIND WORDS' }] },
   };
   const MILL = `card:institution:${CARD_KINDS.institution.idOf(TOWNR.institutions[0])}`;
   const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [R, ...args]);
@@ -1370,6 +1375,61 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
     expect(await w.tryIt(() => edits([{ part: RAID, field: ['description'], html: 'a' }, { part: RAID, field: ['description'], html: 'b' }])),
       'a field named twice').not.toBeNull();
     await edits([]);
+  });
+
+  it("L2 of 19:37 UTC: one field, one name: a key after the first is a name or a JSON number, never a text that reads as a position", async () => {
+    for (const k of ['0', '+0', ' 0', '00', '-1', '1e0', 'a-b', '9x']) {
+      expect(await w.tryIt(() => edits([{ part: RAID, field: ['lastingEffects', k], html: 'x' }])), JSON.stringify(k)).not.toBeNull();
+    }
+    expect(await w.tryIt(() => edits([{ part: RAID, field: ['lastingEffects', 0], html: 'x' }])), 'the number kept').toBeNull();
+    await edits([]);
+  });
+
+  it('N1, N2 of 19:37 UTC: a part of no kind (the culture, the calamity, the magic, a power\'s description) is kept and never sent, by any read', async () => {
+    const council = `card:faction:${CARD_KINDS.faction.idOf(TOWNR.powerStructure.factions[0])}`;
+    const mine = [
+      { part: 'part:culturalIdentity', field: ['scope'], html: 'MAKER CULTURE ONE' },
+      { part: 'part:culturalIdentity', field: ['foodways'], html: 'MAKER CULTURE TWO' },
+      { part: 'part:stress', field: ['description'], html: 'MAKER CALAMITY' },
+      { part: 'part:config', field: ['magicLevel'], html: 'MAKER MAGIC' },
+      { part: council, field: ['desc'], html: 'MAKER POWER KIND' },
+      { part: FAIR, field: ['description'], html: 'MAKER FAIR' },
+    ];
+    await edits(mine);
+    expect(await column(), 'kept').toEqual(mine);
+    const g = await served();
+    await w.owner('select public.share_settlement_unlisted($1)', [R]);
+    await w.owner('select public.update_shared_page($1)', [R]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [R]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [R]);
+    for (const [road, v] of [['listed', g], ["players'", p]]) {
+      expect(said(v, ['MAKER FAIR']), `positive control, ${road}: an edit of a kind is sent`).toEqual(['MAKER FAIR']);
+      expect(said(v, mine.slice(0, 5).map((e) => e.html)), road).toEqual([]);
+    }
+    await edits([]);
+  });
+
+  it('L1 of 19:37 UTC: a locked town is read-only: the three writes refused and the row unchanged; the two reads answer; Stop sharing works', async () => {
+    await w.owner('select public.update_shared_page($1)', [R]);
+    for (const state of ['inactive_plan', 'pending_delete']) {
+      await w.q('update public.settlements set access_state = $2 where id = $1', [R, state]);
+      const row = async () => (await w.q('select to_jsonb(s) - \'updated_at\' as r from public.settlements s where id = $1', [R]))[0].r;
+      const r0 = await row();
+      for (const [why, sql, args] of [
+        ['the save of one part', 'select public.save_dossier_part($1, $2, $3::jsonb)', [R, FAIR, '[{"field":["description"],"html":"LOCKED"}]']],
+        ['the eye', 'select public.set_dossier_eye($1, $2, true)', [R, FAIR]],
+        ['the press', 'select public.update_shared_page($1)', [R]]]) {
+        expect(String((await w.tryIt(() => w.owner(sql, args)))?.message), `${state}: ${why}`).toMatch(/[Nn]ot found/);
+      }
+      expect(await row(), `${state}: the row is unchanged`).toEqual(r0);
+      expect((await w.owner('select public.preview_shared_page($1, $2) as v', [R, 'gallery']))[0].v, `${state}: the preview answers`).toBeTruthy();
+      expect((await w.owner('select public.shared_page_status($1) as v', [R]))[0].v, `${state}: the status answers`).toMatchObject({ shared: true });
+      expect(await row(), `${state}: the reads wrote nothing`).toEqual(r0);
+    }
+    expect(await w.tryIt(() => w.owner('select public.stop_sharing_settlement($1)', [R])), 'Stop sharing works on a locked town (a pin)').toBeNull();
+    expect((await w.q('select is_public, unlisted_slug from public.settlements where id = $1', [R]))[0]).toMatchObject({ is_public: false, unlisted_slug: null });
+    await w.q("update public.settlements set access_state = 'active' where id = $1", [R]);
+    await w.owner('select public.publish_settlement($1)', [R]);
   });
 
   it('D (f): a list reordered, then a list that loses an item: every entry lands on its own part or on none', async () => {

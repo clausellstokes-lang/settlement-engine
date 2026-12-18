@@ -85,6 +85,10 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      (EDIT MODE 7), red first, with plants (below).
   6. (iii) ONE EYE MOVED (G-P11's first half), AND A SECRET'S OWN EYE (E3b, (m)): BUILT (EDIT MODE 7), red first, with plants
      (below). Measured, nothing closed: the client's direct write of the two columns (the chair's word awaited).
+  6b. THE CHAIR'S CURES OF 19:37 UTC ON (ii): BUILT (EDIT MODE 7), red first, with plants: L1 A LOCKED TOWN IS READ-ONLY (the
+     press, the save of one part and the eye refuse a town that is not active, as a town not found, and write nothing; the
+     preview and the status still answer; means (B), the test added to each, as 102 did); L2 ONE FIELD, ONE NAME (a key that is
+     text is a name, a position a JSON number alone); N1 a part of no kind is never sent (a pin). L3 and L4 are carried below.
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -98,8 +102,9 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    - `part`, the part's own address: a card by the address the veil gives it, `card:<kind>:<id>`; a single part by a fixed name,
      `part:<keys>` (today `part:history.founding`); an item of a list with no id of its own, `item:<keys of the list>:<mark>`,
      the mark being eight hex figures of FNV-1a over the item's words (the page's `fnv1a32`, `src/kernel/proseHash.js`).
-   - `field`, the keys from the part to its words (one to eight); a position may stand only after the first key (one line of
-     the part's own list).
+   - `field`, the keys from the part to its words (one to eight): each key a name (a letter or an underscore, then letters,
+     figures and underscores, 80 at most), and a position, a JSON number alone, only after the first (one line of the part's
+     own list).
    - `html`, the words (the Description's markup alone); `font`, `size`, `ink` from the fixed sets, or absent.
    The parts the server finds in the record are the kit's (`PART_KINDS`): the founding (its fields reason, foundedBy,
    initialChallenge, overcoming, stressNote), an event (name, description, lastingEffects) in the History's list of events, a
@@ -107,7 +112,11 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    institution's card takes no entry; where the part is in the record, a field its kind does not list, or that holds no words
    there, takes none. An entry whose part is not in the record is kept: it applies nowhere and is sent to no one. The list is
    also the mark of which parts were edited. The saved record itself is not changed by an edit. Every write is checked by the
-   server.
+   server. NO LIST OF REFUSED FIELDS (the chair's word of 19:37 UTC, N1): the server's own table of kinds is the refusal, and a
+   part of no kind (the Compendium's culture, faith, magic and calamity) applies nowhere and is sent to no one. A POWER'S
+   DESCRIPTION (N2) is listed by no kind, on the server or in the kit: it takes an eye and never a quill.
+   A LOCKED TOWN IS READ-ONLY (L1): the press, the save of one part and the eye refuse a town whose access is not active,
+   answering as for a town not found, and write nothing; the preview and the status still answer the maker.
 2. `shared_copy`: what the shared pages serve, as it stood at the last press: the record, the narrated copy and its
    switch, the secrets switch, the maker's hides as stored, the chronicle, the edits, and the Sharing fields (title, summary,
    description, picture and its words, tags). Written only by the new server
@@ -231,9 +240,12 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | C 1 (a) the maker alone; never a toggle (EDIT MODE 7) | another account and signed out refused; a class, a tab, a field that is no secret, a bad card, no way: refused; the same call twice changes nothing; it returns the row's hides | red on `18de27cf` | - |
 | C 1 (a) THE TWO WRITERS (EDIT MODE 7) | two pages from one old state each move a different eye: both end as pressed (the whole hides written twice lose one: the positive control) | red on `18de27cf` | the eye moved on an empty row, not the row as it stands: red; sha256 equal after |
 | E3b, (m) a secret's own eye (EDIT MODE 7) | its mark is its own, the person's entry untouched; closed, that secret alone is not sent, at once, on the listed and import reads, the other secret and the person sent; opened again before a press, sent as pressed; opened after a press that did not send it, it waits | red on `18de27cf` | the secret's eye written through the person's entry: red; sha256 equal after |
+| L1 of 19:37 UTC: a locked town (EDIT MODE 7) | set to each locked state: the save of one part, the eye and the press refused as not found, the row unchanged; the preview and the status answer and write nothing; Stop sharing works (a pin) | red on `2756b911` | the save's test taken out: red; sha256 equal after |
+| L2 of 19:37 UTC: one field, one name (EDIT MODE 7) | '0', '+0', ' 0', '00', '-1' and other texts as a key after the first: refused; the number kept | red on `2756b911` | the old rule of any text: red; sha256 equal after |
+| N1, N2 of 19:37 UTC: a part of no kind (EDIT MODE 7) | entries on the culture, the calamity, the magic and a power's description are kept and never sent on the listed and players' reads; an edit of a kind is (the positive control) | a pin | the edits served unfiltered: red; sha256 equal after |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 50 of 50.
+The case file now holds 53 of 53.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -322,6 +334,12 @@ their red cases had stopped early at the base, so the base times were short. One
 - (EDIT MODE 7) MEASURED, NOTHING CLOSED (C 1 (c)): no client writes `dossier_edits` on any lane (the kit only reads it), so its
   direct write could be refused, leaving `save_dossier_part` the one writer; `gallery_member_overrides` is still written directly by
   the Gallery's forms, the rename's carry of the hides and the kit's eye, so it cannot be closed now. Told the chair.
+- (EDIT MODE 7) L3, FOR WHOEVER ADDS A PERSON'S KIND TO `_edit_part_at` AND `_edit_part_fields` (the chair's word of 19:37 UTC): in
+  the same push, a case of its own pins that no edit within a person whose eye is closed is sent by any read, whatever the
+  served record still holds of that person.
+- (EDIT MODE 7) L4, FOR THE MERGER: one case to be written in the merged tree: the server's kinds and fields (`_edit_part_at`,
+  `_edit_part_fields`) equal the kit's `PART_KINDS`, name for name, read from the two files. A unit "the server's kinds brought
+  to the kit's" follows the other tabs' kinds (lane/edit-tabs-2026-12-18).
 - (EDIT MODE 7) FOR THE MERGER: the case file holds a letter-for-letter copy of the kit's `closedCardAddresses` and
   `overridesAfterEye` (kit lane at `20e09e08c533`); once the lanes join, the parity case imports the kit's own.
 - (EDIT MODE 7) THE PARTS THE SERVER FINDS are the kit's three kinds today (the founding, an event, a tension). A part of any
@@ -416,7 +434,9 @@ Nothing yet.
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
 RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 18:57 UTC, E1 whole as handed on; 9b3eab28 read and ruled; G-P11,
-E11's served form and the maker's words by the part, with their particulars; two small cures placed. Never pushed; a successor
+E11's served form and the maker's words by the part, with their particulars; two small cures placed. 19:37 UTC, (ii) read and
+standing, with three cures (L1 the locked town, L2 one field one name, L3 a person's closed eye when the kind comes), one thing to
+carry for the merger (L4), and the word on N1 (no list of refused fields) and N2 (a power's description takes no quill). Never pushed; a successor
 asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
@@ -470,7 +490,8 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal.
 4. DONE BY EDIT MODE 7: the pin of B (4) (`197ab8da`); (ii) D1 with the refusal and `save_dossier_part` (`18de27cf`); (iii)
    `set_dossier_eye` and a secret's own eye (`2756b911`). WAITING FOR THE CHAIR'S WORD on (ii) and (iii) before E11 is built upon
-   them, and on: the Compendium's refusal rows, the client's direct write of `dossier_edits`, two edges of B (4) sent by message.
+   them, and on: the client's direct write of `dossier_edits`, two edges of B (4) sent by message. (ii) STANDS (19:37 UTC); its
+   cures L1, L2 and N1 are built (see 6b); L3 and L4 are carried.
 5. (iv) E11 as PLACE, THEN CUT, with the look by place, as the chair's message of 18:57 UTC (E) rules it, its cases named there;
    `_served_edits` gives way to it, and the stored list of edits is served to no one. One message with what the reads then send;
    go on.
