@@ -44,8 +44,13 @@ A successor on another account starts here alone.
    `flow-a-generate-save-export` (1). EVERY ROW OF THE TABLE NOW HAS A STATUS.
    THE CHAIR'S RULING OF 22:06 UTC ON THE FIVE (by message; its order: 1, 2 and 4 in one push; 5 alone; 3's row with either;
    then close). Push 17: (1) `create-first-screen` 2 of 2, (2) `flow-a` 12 of 12, (4) `notes-tab-column` 1 of 1, and (3)
-   `bookmarks-one-spot`'s row FOR THE LIST'S BUILDER (below, TO FIX AFTERWARDS). NEXT: push 18, (5) the table wrap's room for a
-   blot's reach (`src/styles/siteGrammar.css`), alone, with its proofs; then the close.
+   `bookmarks-one-spot`'s row FOR THE LIST'S BUILDER (below, TO FIX AFTERWARDS). Push 18: (5) the table wrap's room for a blot's
+   reach (`src/styles/siteGrammar.css`), alone, with its proofs: `look-buttons-guarantees` 15 of 15.
+   CURES BROWSER 3 CLOSED after push 18 (`CURES BROWSER 3 CLOSED` in the chair's message carries the sha). EVERY ROW OF THE TABLE HAS
+   ITS STATUS: cured, green alone, NAMED and left (not this lane's: `engine-remote-flagged`, `edit-mode-verbs-in-the-box`,
+   `pinned-footer`'s reveal case), FOR THE OWNER'S SIGNING (`create-search-held`'s capture), or TO FIX AFTERWARDS
+   (`bookmarks-one-spot`'s short window). A SUCCESSOR, IF ONE IS SEATED: nothing on this lane is ordered; read the record's Z
+   entries after 22:06 UTC on 2026-12-18 naming CURES BROWSER and build only what they rule, red first, a plant each.
    (CURES BROWSER 2's leads, all now taken, kept for the record:) `frame-floating-panel` and `dossier-bookmarks` press "Forge a town" as a visitor
    (signed out the title is "Forge a settlement", CURES LOOK 3 unit (27), as cured in `draft-actions-box`);
    `change-settings-line` reads a tip "Back to the start of Create" where the page prints "... of Forge" (STRICT L 1 unit
@@ -82,7 +87,9 @@ A successor on another account starts here alone.
 
 | 15 | `3f1563d4d` | six specs re-aimed; one green alone; five named to the chair |
 | 16 | `63cda6460` | push 15's STATE |
-| 17 | this commit | the chair's ruling of 22:06 UTC, items 1, 2 and 4; item 3's row |
+| 17 | `62c723ede` | the chair's ruling of 22:06 UTC, items 1, 2 and 4; item 3's row |
+
+| 18 | this commit | the chair's ruling of 22:06 UTC, item 5: the table wrap's room for a blot's reach; the close |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -123,7 +130,7 @@ New: `saved-bar-name-first` 1.
 | war-tab-column | 1 | the War tab hidden by the owner's word: to re-aim to its switch | CURED 1 (push 15), to its switch |
 | saved-bar-name-first | 1 | the search line | GREEN WHEN RE-RUN ALONE (3 of 3, push 14's tree): falls out |
 | notes-tab-column | 1 | | NAMED (push 15); RULED 22:06 UTC; CURED 1 (push 17), two arms |
-| look-buttons-guarantees | 1 | `/pricing` G3, a blot cut by `div.sg-table-wrap` | NAMED TO THE CHAIR (push 15): a real cut, on the pricing page |
+| look-buttons-guarantees | 1 | `/pricing` G3, a blot cut by `div.sg-table-wrap` | NAMED (push 15); RULED 22:06 UTC; CURED 1 (push 18), A PRODUCT MEND, look only |
 | frame-floating-panel | 1 | "Forge a town" | CURED 1 (push 15) |
 | flow-f-single-dossier | 1 | "Still confirming your purchase" | CURED 1 (push 15) |
 | flow-c-save-journey | 1 | "Export dossier" | CURED 1 (push 15), to the switch |
@@ -167,6 +174,7 @@ New: `saved-bar-name-first` 1.
 | `e2e/create-first-screen.spec.js` | 2 | the drop lines, their dots, the leaders and the double rule went with CURES LOOK B 1, unit (36) (X-10 point 1 (s)) | THE CHAIR'S RULING OF 22:06 UTC, (1): RE-AIMED TO WHAT THE RULED UNIT LEFT. The presence control is six stations in two rows of three (`[3, 3]`); ABSENT by name: any drop line, leader or dot (a mark inside a station that is no word), any rule on the stations' row or above it, any double rule in the hero. Kept: every station's words 4 px clear of each other; none under 14 px; no sideways scroll. PLANTS: a 10 px leader put back under each station's name (`HomeHero.jsx`) reds "no drop line, no leader, no dot" (six stations named); a double rule on the stations' row (`siteWash.css`) reds "no rule ..., no double rule" ("the stations' row: a double rule on its top"); restored, sha256 equal (`4b7905fd27dec774`, `78ed3737bbc40b5a`). 6 of 6 (the file) | push 17 |
 | `e2e/flow-a-generate-save-export.spec.js` | 1 | the hero's subtitle went with PLAIN BUILD 1, unit 4 (`84757e85e4`) | THE CHAIR'S RULING OF 22:06 UTC, (2): the subtitle asserted ABSENT where it stood (as `pinned-footer`'s cue), the heading proven visible above it; the rest kept. Words: red first released. 12 of 12 | push 17 |
 | `e2e/notes-tab-column.spec.js` | 1 | at 1280 the notes tabs begin their text 33.2 px in: the kit page's own inset; the box stands open in the margin, outside the sheet (the ribbon is gone, BOX FOLDS 1) | THE CHAIR'S RULING OF 22:06 UTC, (4): THE CASE ASSERTS ITS OWN REASON IN TWO ARMS. Where the bookmarks' box reaches over the sheet's left edge: the text at least 36 px in. Where it stands open in the margin: the text begins at the kit page's own inset (within 1 px), and that inset equals the Overview's at the same width (within 0.5 px). Presence control: the box is drawn. At 1280 and 1440 the box stands in the margin (arm 2): 33.2 and 39.6, each the Overview's. ARM 1 IS NOT REACHED AT EITHER WIDTH THE CASE RUNS (no width puts the box over the sheet today), so it is not red at any width run. PLANTS: the box moved 120 px over the sheet (`siteWash.css`) reds arm 1 ("begins 33 px in (36 owed)" at 1280); the notes page's inset set to 50 px reds arm 2 ("50.0 is not the Overview's 33.2 / 39.6"); restored, sha256 equal (`78ed3737bbc40b5a`). 1 of 1 | push 17 |
+| `e2e/look-buttons-guarantees.spec.js` `/pricing` at 1440, G3 | 1 | THE PRODUCT: "Forge a settlement" in the plans' table is a blot whose reach (17 px by 10) passes the table's scroll box (`.sg .sg-table-wrap`, `overflow-x: auto`), so its left end was cut flat | THE CHAIR'S RULING OF 22:06 UTC, (5) (the leave-unchanged word on the pricing page lifted for this one rule): `src/styles/siteGrammar.css`, every `.sg .sg-table-wrap` on the site takes the blot's own reach as padding and gives it back by a like negative margin: `--blot-calm-rx` / `--blot-calm-ry` at the desk, `--blot-tight-rx` / `--blot-tight-ry` at 600 px and under (as blot.css gives a button there; read from `blot/blot-outlines.css`, the fallbacks the same figures). RED FIRST: the base, as named. PROOFS on the built site (`vite build --mode e2e`, `vite preview`), before and after, `/pricing` (the one page that draws a table wrap; three wraps): no sideways scroll at 1440, 390 or 360 (0 before and after); every table at the same place and width to the pixel (1440: 248 at 383, 2640, 3408, 704 wide; 390: 20, 350 wide; 360: 20, 320 and 334), the page's height equal (4953, 5392, 5592); the table's own scroll still works (the third wrap at 360 scrolls 14 px, before and after); none other scrolls. PICTURES: `pictures/wrap-plans-{1440,390}-{before,after}.png`, `pictures/wrap-tasks-{1440,390}-{before,after}.png` (the plans' table and the task menu's table). PLANT: the reach set to nought on a scratch copy (`--sg-wrap-rx: 0px`) reds G3 ("cut by div.sg-table-wrap"); restored, sha256 equal (`491a765cfbb66173`). Beside it: `look-buttons-swap`, `visual-polish` green; `pinned-footer` green but its named reveal case. No word of the pricing page changed. 15 of 15 | push 18 |
 | `e2e/dossier-ground.spec.js` "made at 390" | 1 | the presence control asked more than 150 px of bare ground under the Outlook's last line; the Outlook's own page (`article.lk-outlook-page`, which paints) ends 32 px under the line and the box 40 px under that: 123 px read | THE CHAIR'S WORD OF 20:22 UTC: the control is a figure measured in the page, at 390 and 1440 alike: (a) the stretch read equals the ground the page has under that line (below the last line and the read's 6 px, below the foot of the tab's own painted page, down to the box's foot or the window's clear foot; three columns), within a pixel a column; (b) it is longer than RUN * 2. PLANT: the read cut to half reds (a) at both widths ("135 ... 267", "61 ... 123"); restored, sha256 equal (`5eece98ea87eaa52`). 11 of 11 | push 11 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
@@ -292,11 +300,16 @@ New: `saved-bar-name-first` 1.
   two comment lines above them (push 8).
 - `src/components/organic/actionLine.css`: three lines at its end, the `data-wrap` rule (push 8).
 
+- `src/styles/siteGrammar.css`, section 5 (THE RULED TABLE): the table wrap's room for a blot's reach, one rule of three declarations,
+  its phone rule and its comment (push 18), standing BESIDE BLOT 1's sheet (`src/styles/blot.css`, `blot/blot-outlines.css`): it
+  reads that sheet's four reach properties; if BLOT 1 renames them, this rule follows.
 - `src/components/generate/WizardOutputToolbar.jsx`: one line, the bar's `paddingLeft`, and the two comment lines above it
   (push 14).
 
 ## CHOICES MADE, FOR STRIKING
 
+- (push 18) The wrap's room is the calm reach (17 by 10) at the desk and the tight (8 by 9) at 600 px and under, the largest each
+  width's blots take there, on every side of every table wrap (not on the side a blot stands alone).
 - (push 14) The made draft's bar takes the saved bar's left inset at every width (the phone's included: 8 px to 17 px), not
   only where the search line stands: one rule for both bars. The card's one-pixel edge added, so the name stands on the
   search line within half a pixel at 1440 and on it at 1920.
