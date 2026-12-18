@@ -14,8 +14,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
 | (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
 | (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
-| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:24 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | this push |
-| (F5) the list a maker picks from | next | |
+| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:24 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | `1372cef3e` |
+| (F5) the list a maker picks from | built, cases green, plants shown | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -84,6 +84,21 @@ and the category switches of the town's settings; the density factor, which only
   from the one ladder question both absorbing steps answer (`institutionLadders.js :: institutionLadderEvicts`: the
   upgrade chains and the subsumption rules).
 
+### `institutionChoices.js` (F5)
+
+- `institutionChoices(town, { size, search })` gives `{ count, groups }`: every catalogue institution the town does not
+  hold, NOTHING LEFT OUT FOR NOT FITTING, grouped as the Compendium groups them (`groups[]` of `{ category, rows }`, the
+  classes and the rows in the page's order). Each row: `{ name, category, required, desc, facts, sizes, fit, absorbs }`:
+  `facts` as the page prints them (`domain/compendium/institutionFacts.js`), `sizes` from `institutionSizes`, `fit` from
+  `institutionFit`, `absorbs` from `institutionAbsorbs`. `size` is the page's size filter (absent or null: all sizes);
+  `search` the page's search. The words of a row come from `src/copy/townFit.js` (above).
+- THE PAGE'S RULE FOLLOWED: what the Compendium's page does not show is not offered: the page shows every distinct
+  catalogue name, the first placement winning (`src/components/compendium/CatalogTabs.jsx` lines 440 to 445, the
+  `all` memo of `InstitutionsTab`); so does this list, nothing more filtered out.
+- THE SEARCH is the page's FIRST match (the name, the printed name, the text, the class, a tag; CatalogTabs.jsx, the
+  `filtered` memo). The page then narrows by the card's printed text (`printedCardText`), which lives in the
+  component; that second narrowing is not repeated here (CHOICES, below).
+
 ## THE CASES, EACH RED FIRST, EACH WITH A PLANT
 
 Red first on the base: both test files run in a scratch worktree at `6a69553748aa` fail to load ("Cannot find module
@@ -118,6 +133,13 @@ PLANTS, each taken out with the file's sha256 shown equal (`plant.sh`, scratch):
 | (F4) the column back to the smallest size | CatalogTabs.jsx | 1 red | equal |
 | (F4) the people line gone | CatalogTabs.jsx | 1 red | equal |
 | (F4) a doubled space in the span | copy/townFit.js | 1 red | `1f0fdb37...` equal |
+| (F5) a misfit left out (H3) | institutionChoices.js | 4 red | `dcdbb0ef...` equal |
+| (F5) the list asks `Math.random` (H1) | institutionChoices.js | 1 red | equal |
+| (F5) the size filter ignored | institutionChoices.js | 2 red | equal |
+
+(F5)'s cases: `tests/domain/townEdit/institutionChoices.test.js` (7), red on `1372cef3e` (the module absent): H3 on a
+forged village and a forged city; the rows equal to the separate functions; the page's classes and order; the size
+filter; the search with the size; H1 on a deep-frozen forged town.
 
 (F4)'s cases: `tests/copy/townFit.test.js` (30, a case for every code, the guarantee over every name and code) and
 `tests/ui/compendiumSizeFilter.test.jsx` (10), both red on `6cfc7a8a1` (the modules absent); the page's existing cases
@@ -209,6 +231,9 @@ form are NOT in `src/copy/townFit.js`; the press "Add anyway" is. Sent to the ch
 4. `never-offered` asks the simulator's own `getBaseChance` with the town's settings and names its cause by asking it
    again with a port and with full magic, rather than copying its lists.
 
+5. (F5)'s search repeats the page's first match and not its second narrowing by the card's printed text, which lives
+   in the component; moving `printedCardText` to a domain file both read would make them one.
+
 ## FOR THE MERGER
 
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
@@ -248,8 +273,5 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 2. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
 3. (F4) is pushed (its sha in the chair's message). The warning waits for the chair's word on the style law's stop;
    when ruled, add `forceWarning(townName, forgeRefuses)` to `src/copy/townFit.js` with its case.
-4. Then (F5): the list a maker picks from, as data only, in a new file `src/domain/townEdit/institutionChoices.js`:
-   every catalogue name the town does not hold, grouped as the Compendium groups them (by class, the page's own read of
-   `getFullCatalogWithTierMeta`, first name wins, nothing filtered out: CatalogTabs.jsx 440 to 445), each with its facts
-   (`institutionFacts`), its sizes, its fit and what it would take in; with the size filter and the search of the page.
-   H3: nothing is left out for not fitting. End the turn after its push.
+4. (F5) is pushed (its sha in the chair's message). ALL FIVE UNITS STAND. What is open: the warning (the stop above),
+   then whatever the chair rules at its reading. Read the chair's file for Z entries naming TOWN FIT 1 before anything.
