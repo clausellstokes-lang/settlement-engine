@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
 import {Share2} from 'lucide-react';
@@ -82,6 +82,9 @@ import EditVerb from './settlement/EditVerb.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
+import { EditKitContext } from './editKit/EditKitContext.jsx';
+import { useEditKitState } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
 // `vassal` and `criminal_network` entirely, so those two live edge types fell to
@@ -280,6 +283,15 @@ export default function SettlementDetail({
       : null
   ));
   const currentSettlement = liveSettlement || detail.settlement;
+  // EDIT MODE (the design's point (1)): free for any signed-in maker of this saved row, by the same owner scope as the editors
+  // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
+  const editKitOwner = saveId != null && liveSaveEntry != null && authenticatedOwnerId != null && savedLibraryOwnerId != null
+    && String(authenticatedOwnerId) === String(savedLibraryOwnerId);
+  const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
+  const editKitState = useEditKitState({ owner: editKitOwner, saveId, overrides: liveSaveEntry?.gallery_member_overrides,
+    edits: liveSaveEntry?.dossier_edits, updateSavedSettlement });
+  // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
+  const editKit = React.useMemo(() => (editMode && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, editKitState]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -478,7 +490,7 @@ export default function SettlementDetail({
     }
   };
 
-    return<div data-testid="settlement-detail">
+    return<EditKitContext.Provider value={editKit}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
@@ -757,5 +769,5 @@ export default function SettlementDetail({
         onCancel={() => setConfirmRevertRaw(false)}
       />
 
-    </div>;
+    </div></EditKitContext.Provider>;
 }

@@ -17,6 +17,15 @@ import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { entityAnchor, eventIdFor } from '../../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { eventOf, paragraphOf, tensionOf, timelineOf } from './historyView.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K4, the pattern): each part's marks and each field's words through the kit;
+// inert on every other page (editKit/EditKitContext.jsx).
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
+import { CARD_KINDS } from '../../../domain/display/galleryVeil.js';
+import { partPath } from '../../../domain/editKit/partFields.js';
+import { headIn, DEVICE_CHOICES } from '../../../design/organic/deviceChoices.js';
+
+/** A card's eye address, the veil's own grammar and the card's veil id (galleryVeil.js :: CARD_KINDS); none for a card with no record of its own. */
+const cardAddress = (kind, card) => (card && typeof card === 'object' ? `card:${kind}:${CARD_KINDS[kind].idOf(card)}` : null);
 
 // Recency label (the event's era word; read here by the desk's and the arrival scene's own contracts)
 const recencyLabel = yrs => yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'Last century':yrs<=200?'Ancient':'Deep history';
@@ -90,12 +99,16 @@ function TensionVoice({ id }) {
  * One current-tension row (BUILD-W2-SEARCH U2: the dossier search mounts a tension through its own row), an entry.
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
-export function TensionRow({t, settlement}) {
+export function TensionRow({t, settlement, index = null}) {
   const v = tensionOf(t, settlement);
+  const at = Number.isInteger(index) ? partPath('tension', index) : null;
+  const wordsAt = at && (typeof t === 'string' ? at : (typeof t?.description === 'string' ? [...at, 'description'] : null));
+  const address = cardAddress('tension', t);
   return (
     <Entry className="lk-history-tension" name={v.label}
       particulars={v.sevOne && <span className="lk-history-scale">{v.sevOne}</span>}>
-      <p><HistoryMentions text={v.text}/></p>
+      <p>{wordsAt ? <FieldWords path={wordsAt}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}
+        {(address || wordsAt) && <PartMarks address={address || `part:tension:${index}`} label={v.label} eye={!!address} quill={!!wordsAt} path={at} />}</p>
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
       {t.factions?.length>0&&<CommaLine items={t.factions.map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
@@ -109,8 +122,13 @@ export function TensionRow({t, settlement}) {
  * lasting effects folds them in the kit's small fold: a press on its line opens or shuts it through `onToggle`, as the
  * live card's press did, and a link inside it follows its own address.
  */
-export function HistoryEventCard({evt, h, isExp, onToggle}) {
+export function HistoryEventCard({evt, h, isExp, onToggle, index = null}) {
   const v = eventOf(evt, h);
+  const at = Number.isInteger(index) ? partPath('event', index) : null;
+  const stands = useFieldStands();
+  const descAt = at && typeof evt?.description === 'string' ? [...at, 'description'] : null;
+  const nameAt = at && typeof evt?.name === 'string' ? [...at, 'name'] : null;
+  const address = cardAddress('event', evt);
   // X-20 (c): a link to this event opens its detail and scrolls the card to the top. The tab
   // owns which card is open, so focus asks it through `onToggle`, and only when closed.
   const evtId = eventIdFor(evt);
@@ -118,11 +136,14 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
   const lead = (
     <>
       <p className="lk-entry__lead">
-        <span className="lk-entry__name">{v.name}</span>
+        <span className="lk-entry__name">{nameAt ? <FieldWords path={nameAt}>{v.name}</FieldWords> : v.name}</span>
         {v.typeLabel && <> <ClerksWord>{v.typeLabel}</ClerksWord></>}
         {v.sev && <span className="lk-entry__parts"><span className="lk-history-scale">{v.sev}</span></span>}
       </p>
-      <div className="lk-entry__desc"><p><HistoryMentions text={v.sentence} selfId={evtId}/></p></div>
+      {(!descAt || stands(descAt)) && <div className="lk-entry__desc"><p>{descAt
+        ? <FieldWords path={descAt}><HistoryMentions text={v.sentence} selfId={evtId}/></FieldWords>
+        : <HistoryMentions text={v.sentence} selfId={evtId}/>}
+        {address && <PartMarks address={address} label={v.name || 'event'} eye quill={!!at} path={at} />}</p></div>}
     </>
   );
   // The fold's line is the card's own control: its press goes to the tab (one card open at a time), never to the
@@ -149,7 +170,9 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
           <Fold summary={lead} open={!!isExp}>
             {/* The event's plot hooks live on the Plot Hooks tab (X-2). Printed while the card is open, as before. */}
             {isExp&&<p className="lk-entry__line">
-              <span className="lk-entry__label">{labelWords('Lasting Effects')}</span> <HistoryMentions text={v.effects.join(' · ')} selfId={evtId}/>
+              <span className="lk-entry__label">{labelWords('Lasting Effects')}</span> {at
+                ? v.effects.map((x, j) => <React.Fragment key={j}>{j > 0 && ' · '}<FieldWords path={[...at, 'lastingEffects', j]}><HistoryMentions text={x} selfId={evtId}/></FieldWords></React.Fragment>)
+                : <HistoryMentions text={v.effects.join(' · ')} selfId={evtId}/>}
             </p>}
           </Fold>
         ) : lead}
@@ -163,6 +186,7 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
 // is the feed's one home. The router may still pass `recentEvents`; nothing reads it.
 export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier = false, playerView = false}) {
   const [expandedEvent, setExpandedEvent] = useState(null);
+  const stands = useFieldStands();
   // DS-GEN-9 (who this town is, and the one event it is still explained by), DS-GEN-14
   // (founded once, grown since) and DS-GEN-16 (what the record still carries forward).
   // ⭐ MEMOISED, AND ABOVE THE EARLY RETURN (ARCH §4.1, X-F9, SEAM car 3g): from car 3 this
@@ -186,14 +210,17 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
   const {founding, historicalEvents=[], currentTensions=[], historicalCharacter, age} = h;
 
   // Sort events most recent first
-  const sortedEvents = [...historicalEvents].sort((a,b) => (a.yearsAgo||0)-(b.yearsAgo||0));
+  // each event keeps its place in the record (the gated record keeps every event in its order), for its fields' paths
+  const sortedEvents = historicalEvents.map((evt, at) => ({ evt, at })).sort((a,b) => (a.evt.yearsAgo||0)-(b.evt.yearsAgo||0));
   const strip = timelineOf(h);
+  const foundingAt = partPath('founding');
   const foundingRows = founding ? [
-    {label:'Origin',     value:founding.reason},
-    {label:'Founded by', value:founding.foundedBy},
-    {label:'Early trial',value:founding.initialChallenge},
-    {label:'How survived',value:founding.overcoming},
-  ].filter(f=>f.value).map(({label,value})=>({label, value:<HistoryMentions text={value}/>})) : [];
+    {label:'Origin',     key:'reason'},
+    {label:'Founded by', key:'foundedBy'},
+    {label:'Early trial',key:'initialChallenge'},
+    {label:'How survived',key:'overcoming'},
+  ].map(f=>({...f, value:founding[f.key]})).filter(f=>f.value && stands([...foundingAt, f.key]))
+    .map(({label,key,value})=>({label, value:<FieldWords path={[...foundingAt, key]}><HistoryMentions text={value}/></FieldWords>})) : [];
 
   return (
     <Surface as="article" className="lk-page lk-history-page">
@@ -207,13 +234,13 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
-        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
+        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r} index={i}/>)}
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&<SectionFold id="history-founding" head="Founding">
+      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address="part:history.founding" label="Founding" quill path={foundingAt} /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
-        {founding.stressNote&&<p className="lk-i lk-history-prose">{founding.stressNote}</p>}
+        {founding.stressNote&&stands([...foundingAt, 'stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords path={[...foundingAt, 'stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains
             (chair ruling H3), UNDER them (the block law, X-16: prose never above the fact it explains). */}
         {foundedLine&&<HistoryProse lines={[foundedLine]} settlementName={r.name} tier={r.tier}/>}
@@ -228,7 +255,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           }))} />
         </div>}
         <div className="lk-history-annals">
-          {sortedEvents.map((evt,i)=><HistoryEventCard key={i} evt={evt} h={h} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
+          {sortedEvents.map(({evt, at},i)=><HistoryEventCard key={i} evt={evt} h={h} index={at} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
         </div>
         {/* ── DS-GEN-16 (history.legacy): the recent blow in living memory and the record's
             past-to-present link, UNDER the events they name (X-16). W5 construction 2026-11-07. */}

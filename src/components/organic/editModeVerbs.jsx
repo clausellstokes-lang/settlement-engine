@@ -20,7 +20,7 @@ export function editModeActs(v, narrative) {
   const locked = !v.canEdit && !v.purchasesAreOpen;
   const acts = [{
     id: 'edit-stop', main: true, launch: locked, disabled: locked,
-    words: !v.canEdit ? 'Edit dossier' : 'Stop Editing',
+    words: !v.canEdit ? 'Full editor' : 'Stop Editing',
     hint: v.canEdit ? 'Stop editing. Fields return to read-only display.' : 'Cartographer',
     onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
   }, ...narrative];

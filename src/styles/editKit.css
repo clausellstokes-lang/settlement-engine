@@ -1,0 +1,49 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   editKit.css: EDIT MODE'S MARKS ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 to K3; the design's point (4)).
+   No blot is drawn here: a pressed mark's ink is the house Button's own (styles/blot.css, not this sheet's).
+   [data-edit-kit="on"] stands on the maker's saved page alone while Edit mode is on (SettlementDetail.jsx).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.ek-marks { display: inline-flex; align-items: center; gap: 10px; vertical-align: baseline; white-space: nowrap; }
+.ek-mark {
+  display: inline-grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; margin: 0;
+  border: 0; background: none; color: var(--_ink-secondary, currentColor); cursor: pointer;
+}
+.ek-mark svg { width: 1.25rem; height: 1.25rem; }
+.ek-mark--gold { color: #8A6414; }
+
+/* OUT OF EDIT MODE: right after the part's words, like a footnote mark, wrapping with the text. */
+.ek-marks--after { margin-left: 0.3em; gap: 0.25em; vertical-align: -0.1em; }
+.ek-marks--after .ek-mark { inline-size: auto; block-size: auto; cursor: default; }
+.ek-marks--after .ek-mark svg { width: 0.95em; height: 0.95em; }
+/* room before a section's fold mark */
+.lk-secfold__summary .ek-marks--after { margin-right: 0.6rem; }
+
+/* IN EDIT MODE: the fold marks hide (the heading still folds its section); every heading's and every card's marks stand in
+   one column at the page's right, lined up with each other. */
+[data-edit-kit="on"] .lk-secfold__summary::after { content: none; }
+[data-edit-kit="on"] .lk-secfold__summary,
+[data-edit-kit="on"] .lk-entry,
+[data-edit-kit="on"] .ek-part { position: relative; padding-right: 6.5rem; }
+.ek-marks--edit { position: absolute; right: 0; top: 0; }
+
+/* ON A PHONE: a part's marks float at the right of its first line and the words wrap round them. */
+@container lkpage (max-width: 40rem) {
+  [data-edit-kit="on"] .lk-secfold__summary,
+  [data-edit-kit="on"] .lk-entry,
+  [data-edit-kit="on"] .ek-part { padding-right: 0; }
+  .ek-marks--edit { position: static; float: right; margin: 0 0 0 0.5rem; }
+}
+
+/* THE MAKER'S WORDS in their fixed classes (the design's point (2)): the dossier's two faces, its own sizes, its own inks. */
+.ek-words { display: inline; }
+.ek-words p { display: inline; margin: 0; }
+.ek-font-lora { font-family: var(--_serif, 'Lora', serif); }
+.ek-font-nunito { font-family: var(--_sans, 'Nunito', sans-serif); }
+.ek-size-small { font-size: var(--lk-t4, 0.875rem); }
+.ek-size-body { font-size: var(--lk-t3, 1rem); }
+.ek-size-large { font-size: var(--lk-t2, 1.25rem); }
+.ek-ink-ink { color: var(--_ink-body, currentColor); }
+.ek-ink-sepia { color: #6B4A2B; }
+.ek-ink-red { color: var(--_rubric, #8B2A1E); }
+.ek-ink-slate { color: var(--lk-slate, #435463); }
