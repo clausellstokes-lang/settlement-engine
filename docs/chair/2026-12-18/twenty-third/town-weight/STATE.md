@@ -9,32 +9,110 @@ sha256 `53c0eb74...2a01`, matched.
 
 | Unit | State |
 |---|---|
-| (W0) measure | DONE: `MEASURE-W0.md` beside this file; sent to the chair |
-| (W1) the rule as one function | next |
-| (W2) the tables | after W1 |
+| (W0) measure | DONE, pushed `052b5e181`: `MEASURE-W0.md` beside this file; sent to the chair at 19:34 UTC |
+| (W1) the rule as one function | DONE (this push) |
+| (W2) the tables | next |
 | (W3) | only after the chair's word |
+
+## The rule and the function, in plain words
+
+`src/domain/townEdit/townWeight.js :: weighTown(town, settings?)` takes a town record and gives back, without drawing
+and without changing what it is handed:
+- for each institution (each name once): how many sizes it stands above and below the town, its size weight (25, 75,
+  150 at one, two, three or more sizes above; ceiling 150; 0 when it fits or is too small), how far it works (1, the
+  half, 0) and why, its weight (size weight times working), and whether it is counted apart (a larger form of its
+  ladder stands; a name the catalogue does not hold);
+- the powers after, to 100 by the largest remainder (ties to the larger exact share, then the name by codepoint):
+  one size too big, the weight goes to the power it backs (the backing catalogue's shares; the governing power for
+  "government"; else the largest power of that kind; a share whose kind is lacking goes to the row's fallback kind,
+  and where that is lacking too, to a power of the institution's own); two sizes or more, a power of its own, named
+  for the institution, with its person (the person whose house it is);
+- the incomes after, to 100: a line of the institution's own with its weight;
+- the prosperity before and after: one step up when any institution weighs, once, whatever the number.
+Working: under siege 0; needing a traded good (the simulator's own 65 marks) that the town does not supply, on a road
+the simulator reads as disconnected, the half; else 1. `passersNeedRoad` (off) applies the half to W0's proposed list
+of houses that live on people passing through. Sizes: `weightSizes.js :: sizesFromTown` (the catalogue's smallest and
+largest size for the name). Working: `weightWorking.js`.
 
 ## What is measured, with the command for each figure
 
-All of (W0): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-measure.mjs <out.json>` then
-`node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-summary.cjs <out.json>`. The roster held under a
-siege (0 in, 0 out in six towns) and forged again under isolation was read by a scratch run of the same entry.
+- (W0): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-measure.mjs <out.json>` then
+  `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-summary.cjs <out.json>`. The roster held under a
+  siege (0 in, 0 out in six towns) and forged again under isolation was read by a scratch run of the same entry.
+- (W1): `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js`: 19 passed.
+  `npx tsc --noEmit -p tsconfig.domain-strict.json`: no error in `src/domain/townEdit/`. `npx eslint
+  src/domain/townEdit tests/domain/townEdit`: clean.
+
+## Cases, red first, each with a plant
+
+Red first: the 19 cases ran red on the base (the module absent), 19:38 UTC. Plants (each put in, the file run, taken
+out, the file's sha256 shown equal), 19:40 UTC:
+
+| Plant | Reds |
+|---|---|
+| P1 weight at three sizes 150 to 140 | the five worked examples at three sizes, the income line |
+| P2 ladder's smaller form keeps its weight | the ladder case |
+| P3 a name counted twice | "no institution weighs twice" |
+| P4 ties not broken by the exact share and name | "two of them: 38, 38, 11, 7, 6" |
+| P12 no codepoint order anywhere | "the order never matters" |
+| P5 prosperity one step per institution | the prosperity case |
+| P6 the town's list sorted in place | 18 cases (the frozen town throws), Q2 among them |
+| P7 siege works in full | the siege example, the income factor |
+| P11 a poor road works in full | "cut off from trade" |
+| P8 no largest remainder | Q4 and four examples |
+| P9 too small weighs 25 | "too small" and "nothing too big" |
+| P10 a hidden count across calls | "taking one out", Q2, Q4, order and others (11) |
 
 ## Guarantees
 
-Q1: no file under `src/generators/` or `src/data/` changes through (W0) to (W2). So far no file under `src/` changes.
+- Q1: no file under `src/generators/` or `src/data/` changes through (W0) to (W2):
+  `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh` holds (exit 0); planted by a
+  line added to `src/data/economicData.js`, it went red (exit 1); taken out, sha256 equal.
+- Q2: the cases run on a deep-frozen town; two calls equal; the JSON of the town unchanged (P6, P10).
+- Q3: (f), each stop, one case each (P2, P3, P5, P12, P10).
+- Q4: shares and incomes sum to 100, none negative, for 0 to 5 institutions under two settings (P8).
+
+## Words drafted (old beside new; there is no old)
+
+| Where | New |
+|---|---|
+| the warning where several institutions do not fit | "3 institutions do not fit Kabahcoatl's size." (the chair's draft, kept) |
+| where institutions larger than the town hold most of its power | "Institutions larger than Kabahcoatl hold most of its power." (the chair's draft, kept) |
 
 ## CHOICES MADE, FOR STRIKING
 
 - (W0) "road closed" measured as `tradeRouteAccess: 'isolated'`; the simulator forges such a town again, so the
   figure is a different town's, named so in the table.
+- (W1) one size too big: the weight is SPLIT by the backing catalogue's shares (a gambling district one size too big
+  gives 0.6 to the criminal power and 0.4 to the merchants), not given whole to the largest share.
+- (W1) where the town holds no power of the backing's kind nor of the fallback's: the share becomes a power of the
+  institution's own (W2 shows the other setting).
+- (W1) income: every weighing institution takes a line OF ITS OWN, named for it; the simulator's own fixed line for
+  the same house (W0: a banking district's "Financial Services" 22) stays beside it. W2 measures whether that reads
+  as counting twice.
+- (W1) prosperity: one step UP when any institution weighs and works.
+- (W1) a siege is read from the town's crises (`config.stressTypes` or the record's `stress`); a poor or closed road
+  is a route the simulator reads as disconnected (`isolated`); teleportation trade is not read.
+- (W1) Q1 is held by a script beside this file, not a case in the suite: a case that reads git would hang on the
+  checkout's history.
 
 ## FOR THE MERGER
 
-- `src/domain/townEdit/` will be shared with TOWN PEOPLE 1 and TOWN FIT 1 (file names of this lane say "weight").
+- `src/domain/townEdit/` is shared with TOWN PEOPLE 1 and TOWN FIT 1; this lane adds `townWeight.js`,
+  `weightSizes.js`, `weightWorking.js` and `tests/domain/townEdit/townWeight.test.js`.
+- `weightSizes.js :: sizesFromTown` reads the count of sizes from the catalogue; it is TOWN FIT 1's to answer, and
+  gives way to TOWN FIT 1's answer where the two meet.
+
+## SIGNED BY THE SEAT (N-96)
+
+None.
 
 ## RESUME PLAN
 
 A successor on another account starts from this file alone. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND,
 -TWENTY-THIRD and the start file on the record, then the chair's file's Z entries newer than Z-9 naming TOWN WEIGHT.
-Next: (W1) per the start file; then (W2); (W2)'s push ends the turn.
+Run the W1 cases by name (above). Next: (W2) per the start file: a script under `scripts/` that forges two towns of
+each size, forces one, two and five institutions too big at one, two and three sizes and some too small, runs
+`weighTown` on each, again under siege and cut off from trade, and writes plain tables under `tables/` with a README
+(faults first, numbered; the other settings beside; the rule for an institution of the town's own size that is not
+working; the other crises that stop work in the simulator's data). (W2)'s push ends the turn.
