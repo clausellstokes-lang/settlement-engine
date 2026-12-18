@@ -215,6 +215,7 @@ export const swatch = Object.freeze({
   // Forked-color burndown (A+ design-a11y.2) — exact-value hex KEYS for consts
   // the codemod routed through swatch; zero rendered change, consolidation deferred.
   '#1A3A6A': '#1a3a6a',
+  '#FFFDF8': '#fffdf8', // About's schematics: the paper inside their discs and boxes (CURES AFTER 7, L43)
   '#1A5A28': '#1a5a28',
   '#1B1408': '#1b1408',
   '#1C1409': '#1c1409',

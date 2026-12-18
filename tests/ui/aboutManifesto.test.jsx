@@ -50,6 +50,7 @@ describe('About manifesto — the trust page', () => {
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
     // RULED-6 (C6 narrowed); RE-AIMED (the strict pass, unit H, row 30): the map's fact said once, by the loop.
     expect(text).toContain('the dossier draws the maps');
+    // anchored: the map's fact in its narrowed words is asserted present on the line above
     expect(text).not.toContain('The town map is drawn from the same settlement as the dossier.');
     expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
     expect(text).toContain('How a settlement is forged');

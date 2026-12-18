@@ -81,7 +81,10 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
   it('hides the support list until the power card is expanded', () => {
     render_();
     // The support heading is not present while every power card is collapsed.
+    expect(document.body.textContent, 'positive control: the folded body is in the page').toContain('Grand Market');
+    // anchored: the line above proves the institution is in the page, only folded away from the shown text
     expect(shownText()).not.toMatch(/Institutions behind this power/i);
+    // anchored: the institution's name is asserted in the page two lines above
     expect(shownText()).not.toContain('Grand Market');
   });
 
@@ -110,8 +113,10 @@ describe('PowerTab — the institution-support web (on THE POWERS card)', () => 
     const card = toggleOf('Merchant Guild power details');
     fireEvent.click(card);
     expect(isOpen(card)).toBe(true);
+    expect(shownText(), 'positive control: the open fold shows its institution').toContain('Grand Market');
     fireEvent.click(card);
     expect(isOpen(card)).toBe(false);
+    // anchored: the same shown text held 'Grand Market' while the fold stood open above
     expect(shownText()).not.toContain('Grand Market');
   });
 

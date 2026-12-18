@@ -83,7 +83,7 @@ import {
 import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill from './primitives/AvailableAtLaunchPill.jsx';
 import ArrowControl from './nav/ArrowControl.jsx';
-import PublicAvatar from './primitives/PublicAvatar.jsx';
+import PublicAvatar, { CIRCLE, ringOf } from './primitives/PublicAvatar.jsx';
 import InkMark from './primitives/InkMark.jsx';
 import { padTarget, slipFont } from './nav/arrowGeometry.js';
 import { PHONE_CHROME_FLOOR } from '../design/proseScale.js';
@@ -327,7 +327,7 @@ export default function AccountMenu({
             <span aria-hidden="true" data-sf-plate-circle="" style={{
               position: 'absolute', pointerEvents: 'none', boxSizing: 'border-box',
               left: px(slip.x - plate.x + slip.w / 2 - circleSize / 2), top: px(slip.y - plate.y + slip.h / 2 - circleSize / 2),
-              width: px(circleSize), height: px(circleSize), borderRadius: '50%', boxShadow: `0 0 0 1px ${GOLD}`,
+              width: px(circleSize), height: px(circleSize), ...CIRCLE, ...ringOf('gold'),
               background: PARCH_100, color: INK, display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: px(Math.round(circleSize * 0.62)),
             }}>

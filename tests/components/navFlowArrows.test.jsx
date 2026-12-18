@@ -46,6 +46,9 @@ import { cleanup, render, screen } from '@testing-library/react';
 
 import { NAV, NAV_FLOW } from '../../src/lib/routes.js';
 import NavFlowArrow from '../../src/components/nav/NavFlowArrow.jsx';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { commentsOnly } from '../helpers/codeOnlySource.js';
 
 const H = vi.hoisted(() => ({
   route: { view: 'generate', params: {}, legacy: false, notFound: false },
@@ -433,5 +436,46 @@ describe('every chrome button speaks its name (§767.3(i) prevention)', () => {
 
   test('desktop chrome renders no anonymous button', () => {
     assertNoAnonymousButton(false);
+  });
+});
+
+/**
+ * THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28, Y-17 point 2 (c)). The back-to-top seat (CURES LOOK 1, unit (22)
+ * item 1) wrote a second raw button beside the five destinations and pushed the raw-button debt over its ceiling
+ * (tests/lint/rawButtonBaseline.test.js). The cure draws every seat through App.jsx's PhoneBarSeat, one raw button,
+ * and leaves the bar's markup as it was: measured, the phone and tablet bars' rendered markup is byte-equal before
+ * and after. These arms hold the two halves: the one component, and each seat's element and attributes in order.
+ */
+describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
+  test('App.jsx writes one raw button, and it is PhoneBarSeat\'s', () => {
+    const code = commentsOnly(readFileSync(join(process.cwd(), 'src/App.jsx'), 'utf8'));
+    const hits = code.match(/<button[\s/>]/g) || [];
+    expect(hits, 'raw buttons in App.jsx').toHaveLength(1);
+    const seat = code.match(/function PhoneBarSeat\([^)]*\)\s*\{[^}]*\}/);
+    expect(seat, 'the seat component is declared').not.toBeNull();
+    expect(seat[0]).toMatch(/<button[\s/>]/);
+  });
+
+  test('each seat is a bare button with its attributes in the order it always had', () => {
+    const attrs = (b) => [...b.attributes].map((a) => a.name);
+    H.isMobile = true;
+    const phone = render(<App />);
+    const seats = [...phone.container.querySelectorAll('nav[aria-label="Primary"] > *')];
+    expect(seats.map((b) => b.tagName), 'six seats, each a button').toEqual(Array(6).fill('BUTTON'));
+    // the route is /forge: the first seat is the page's own, so it alone carries aria-current
+    expect(seats.slice(0, 5).map(attrs)).toEqual([
+      ['type', 'aria-current', 'style'],
+      ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
+    ]);
+    expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'title', 'aria-label', 'style']);
+    expect(seats.every((b) => b.getAttribute('type') === 'button')).toBe(true);
+    phone.unmount();
+
+    H.isMobile = false;
+    H.narrow = true;
+    const tablet = render(<App />);
+    const tabletSeats = [...tablet.container.querySelectorAll('nav[aria-label="Primary"] > *')];
+    expect(tabletSeats.map((b) => b.tagName), 'six destinations and no arrow on the tablet').toEqual(Array(6).fill('BUTTON'));
+    expect(tabletSeats.map(attrs).slice(1)).toEqual(Array(5).fill(['type', 'style']));
   });
 });

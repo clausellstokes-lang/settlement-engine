@@ -135,6 +135,7 @@ describe('the kit\'s tabs (unit K2)', () => {
     expect(at('.lk-tabs__tab--act'), 'before the group\'s drawing').toBeLessThan(at('.lk-tabs__group'));
     // CURES LOOK 2, unit (27) (the owner, 2026-12-16): the crisis tab is drawn as its siblings, so no rule of the sheet names it
     // (no ground, no blot, no red word, no hover ground of its own); the house's hover fill is kept off it by the rule above.
+    // anchored: the same css is asserted on the next line to hold the act tab's hover rule
     expect(css).not.toMatch(/\.is-crisis\b[^{]*\{/);
     expect(css).toMatch(/\.lk-tabs__tab--act\.sf-btn:hover:not\(:disabled\) \{ background-color: transparent; \}/);
   });

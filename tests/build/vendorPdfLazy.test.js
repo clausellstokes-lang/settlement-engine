@@ -67,6 +67,16 @@ const distExists = existsSync(distDir) && existsSync(assetsDir);
 //     HARD failure, so the gated halves can never count green having measured nothing.
 const requireDistRead = process.env.VERIFY_DIST === '1';
 
+/** Every `.js`/`.jsx` file under `dir` (the guidance notes sentinel's world, read from the tree). */
+function walkSourceFiles(dir, out = []) {
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    if (statSync(p).isDirectory()) walkSourceFiles(p, out);
+    else if (/\.(js|jsx)$/.test(entry)) out.push(p);
+  }
+  return out;
+}
+
 // ── First-paint static-closure byte budget ──────────────────────────────────
 // The entry's transitive static import closure is everything the browser is
 // forced to download before it can paint. Measured after the KERNEL + ENGINE-
@@ -1273,13 +1283,41 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     ).toHaveLength(0);
   });
 
-  it.skipIf(!requireDistRead)('the guidance notes sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
+  // THE WORLD THIS SENTINEL STANDS IN (L25, the chair's ruling Y-17 point 2 (f)). The sidecar ships only while a page
+  // mounts SurveyorNote.jsx, and no src file imports it today (its mount left SampleDashboard). So the presence check is
+  // split by that world, read live from the tree, never a bare "if present": while SurveyorNote is mounted by no file,
+  // the sentinel is in NO chunk of the build (it does not ship); once a file mounts it, the presence check applies as
+  // it always stood.
+  const surveyorNoteImporters = () => walkSourceFiles(resolve(process.cwd(), 'src'))
+    .filter((f) => !f.endsWith('SurveyorNote.jsx'))
+    .filter((f) => /(?:\bfrom\s*|\bimport\s*\(\s*|(?:^|[;{}])\s*import\s*)['"][^'"]*\/SurveyorNote(?:\.jsx)?['"]/m
+      .test(readFileSync(f, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
+  const SURVEYOR_NOTE_MOUNTED = surveyorNoteImporters().length > 0;
+
+  it('the world is read live: the importer scan finds a mounted component\'s importers, and SurveyorNote.jsx exists', () => {
+    expect(existsSync(resolve(process.cwd(), 'src/components/guidance/SurveyorNote.jsx'))).toBe(true);
+    const helpPopoverImporters = walkSourceFiles(resolve(process.cwd(), 'src'))
+      .filter((f) => /['"][^'"]*\/HelpPopover(?:\.jsx)?['"]/.test(readFileSync(f, 'utf-8')));
+    expect(helpPopoverImporters.length, 'the scan finds no importer of a mounted component: its reading of the world is vacuous').toBeGreaterThan(0);
+  });
+
+  it.skipIf(!requireDistRead || SURVEYOR_NOTE_MOUNTED)('while SurveyorNote is mounted by no file: the guidance notes sentinel is in NO chunk (the sidecar does not ship)', () => {
+    const carriers = readdirSync(assetsDir)
+      .filter(f => f.endsWith('.js'))
+      .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_NOTES_LAZY_SENTINEL'));
+    expect(
+      carriers,
+      'the guidance notes sidecar ships while no file mounts SurveyorNote: something else reaches guidanceNotes.js, so its lazy-leaf guard must be re-read',
+    ).toEqual([]);
+  });
+
+  it.skipIf(!requireDistRead || !SURVEYOR_NOTE_MOUNTED)('once SurveyorNote is mounted: the guidance notes sentinel is PRESENT in some lazy chunk (non-vacuity)', () => {
     const carriers = readdirSync(assetsDir)
       .filter(f => f.endsWith('.js'))
       .filter(f => readFileSync(join(assetsDir, f), 'utf-8').includes('GUIDANCE_NOTES_LAZY_SENTINEL'));
     expect(
       carriers.length,
-      'the guidance notes sentinel was tree-shaken out of every chunk — the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_NOTES object (SurveyorNote → SampleDashboard does).',
+      'the guidance notes sentinel was tree-shaken out of every chunk — the lazy-leaf guard above would be vacuous. Ensure a lazy consumer reads the retained GUIDANCE_NOTES object (SurveyorNote does).',
     ).toBeGreaterThan(0);
   });
 

@@ -39,6 +39,7 @@ describe('AccountSection: a section stands on the paper sheet', () => {
     const drawn = rule('.sg.acct .acct-section');
     expect(drawn, 'the sheet draws the section').toBeTruthy();
     expect(drawn).toContain('border-top: 1px solid var(--oc-ink-hairline)');
+    // anchored: the same rule is asserted above to be drawn and to carry its hairline (the sheet was read)
     expect(drawn).not.toMatch(/background|border-radius|box-shadow/);
     // the page that draws it stands on the wash's opaque paper (the surface the card stood in for)
     const page = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'components', 'AccountPage.jsx'), 'utf8');

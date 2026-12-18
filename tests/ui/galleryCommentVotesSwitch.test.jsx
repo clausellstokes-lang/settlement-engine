@@ -58,6 +58,7 @@ describe('a comment\'s up vote stands behind its one switch', () => {
     expect(marks[0].textContent).toBe('3');
     // the like's mark: the shared thumbs-up ink mark, unspoken
     expect(marks[0].querySelector('.sf-ink-mark.sf-ink-mark--thumb').getAttribute('aria-hidden')).toBe('true');
+    // anchored: the like's mark is asserted in this container above, its count '3'
     expect(c.container.textContent).not.toMatch(/▾|down/i);
   });
 

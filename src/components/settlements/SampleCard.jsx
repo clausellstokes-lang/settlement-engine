@@ -64,8 +64,8 @@ export function SampleCard({ sample, onFork, forking }) {
       </p>
       {/* THE TAGS AS ONE LINE (LIBRARY SHEET 1, unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): plain words
           parted by a dot, as the Gallery's listings draw their line of tags; no box, no capitals set by style. The
-          words and their size are as before. */}
-      <p data-testid="sample-tags" style={{ margin: 0, fontSize: chromeFontSize(FS.xs, mobile), color: SECOND }}>
+          words are as before. THE OWNER'S FLOORS (the chair, 17:03 UTC on 2026-12-18): a plain line, at 14 px at every width. */}
+      <p data-testid="sample-tags" style={{ margin: 0, fontSize: FS['14'], color: SECOND }}>
         {sample.tags.join(' · ')}
       </p>
       <Button

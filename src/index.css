@@ -199,6 +199,8 @@ button {
   font-family: monospace;
   font-size: 12px;
 }
+/* The owner's floors (Z-7 point 5 (c)): 14 px on a desk, from the house's line where the chrome's sizes turn. */
+@media (min-width: 640px) { .root-error-boundary pre { font-size: 14px; } }
 
 .parchment-bg {
   min-height: 100vh;

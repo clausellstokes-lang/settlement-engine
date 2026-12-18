@@ -81,6 +81,7 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
   test('with an empty answer from the server: the count prints, and no second line says it again', async () => {
     await renderHall([]);
     expect(screen.getByText(`0 of ${HALL_CHAIR_COUNT} chairs held`)).toBeTruthy();
+    // anchored: the count line is asserted on the line above on this same page (the page was drawn)
     expect(document.body.textContent).not.toContain('No chair has been taken yet');
   });
 
