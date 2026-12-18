@@ -921,7 +921,12 @@ begin
                          where jsonb_typeof(i.v) = 'object'
                            and (lower(coalesce(case when jsonb_typeof(i.v -> 'category') = 'string' then i.v ->> 'category' end, '')) = 'criminal'
                                 or lower(coalesce(case when jsonb_typeof(i.v -> 'priorityCategory') = 'string' then i.v ->> 'priorityCategory' end, '')) = 'criminal'
-                                or (jsonb_typeof(i.v -> 'tags') = 'array' and (i.v -> 'tags') @> '["criminal"]'::jsonb)));
+                                or (jsonb_typeof(i.v -> 'tags') = 'array' and (i.v -> 'tags') @> '["criminal"]'::jsonb)))
+  -- (the chair's ruling S5 (2) of 19:47 UTC) THE LINE STANDS ON WHAT READERS ARE SENT: a criminal power the same read sends counts,
+  -- as the engine's signal reads a seat (crimeSignal.js :: crimeSignalOf); a closed power is sent by its name alone and counts not
+               or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end
+                                                            || case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) as pw(v)
+                           where jsonb_typeof(pw.v) = 'object' and (pw.v -> 'category') = '"criminal"'::jsonb);
   quarter := lower(coalesce(case when jsonb_typeof(served -> 'tier') = 'string' then served ->> 'tier' end,
                             served #>> '{config,tier}', served #>> '{config,settType}', '')) in ('town', 'city', 'metropolis');
   -- and every other copy of a closed house's name in the record (a service it offers, a field that names it)

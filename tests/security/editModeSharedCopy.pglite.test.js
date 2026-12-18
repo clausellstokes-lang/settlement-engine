@@ -26,6 +26,7 @@ import { readFileSync } from 'node:fs';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
 import { smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
 import { isCriminalInstitution } from '../../src/domain/corruption.js';
+import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 import { fnv1a32 } from '../../src/kernel/proseHash.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -1312,6 +1313,70 @@ describe("the chair's message of 18:57 UTC (B (4)): the server's test of a house
     expect(server.filter((x) => !x).length, 'positive control: the line reads as without a network where no house of crime is open').toBeGreaterThan(100);
     const differ = houses.filter((h, i) => server[i] !== engine[i]).map((h) => `${h.category}/${h.name} ${JSON.stringify(h.tags)}`);
     expect(differ).toEqual([]);
+  });
+
+  it("S5 (2) of 19:47 UTC, the powers: an open criminal power the read sends keeps the network line, as the engine's own signal counts it", async () => {
+    // the powers of generated towns of every tier, and each with its category changed, as a seat the engine reads
+    const born = ['village', 'town', 'city', 'metropolis'].flatMap((settType) => (generateSettlementPipeline({ settType }, null,
+      { seed: `powers-${settType}`, customContent: {} }).powerStructure?.factions || []).filter((f) => f && typeof f === 'object'));
+    const seats = born.flatMap((f) => [f, { ...f, category: 'criminal' }, { ...f, category: 'Criminal' }, { ...f, category: 'government' },
+      { ...f, category: undefined }, { ...f, category: 7 }, { ...f, faction: 'The Quiet Ring' }]);
+    const engine = seats.map((f) => crimeSignalOf({ seats: [f], estate: [] }).present);
+    expect(engine.filter(Boolean).length, 'positive control: some powers are criminal').toBeGreaterThan(5);
+    expect(engine.filter((x) => !x).length, 'positive control: some are not').toBeGreaterThan(5);
+    // each power alone in what a read sends, in either home of the powers, a house not in the record closed, the network line served
+    for (const home of ['powerStructure', 'factions']) {
+      const served = seats.map((f) => ({ ...(home === 'powerStructure' ? { powerStructure: { factions: [f] } } : { factions: [f] }),
+        economicState: { safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc: NETWORK_THEFT }] } } }));
+      const server = (await w.q(`select public._closed_houses_cut(t.r, array['a house not in this record']) #>> '{economicState,safetyProfile,crimeTypes,0,desc}' as v
+        from jsonb_array_elements($1::jsonb) with ordinality as t(r, n) order by n`, [JSON.stringify(served)])).map((r) => r.v === NETWORK_THEFT);
+      const differ = seats.filter((f, i) => server[i] !== engine[i]).map((f) => `${home}: ${f.faction ?? f.name} ${JSON.stringify(f.category)}`);
+      expect(differ, home).toEqual([]);
+    }
+  });
+});
+
+describe("S5 (2) of 19:47 UTC: the survival line stands on what readers are sent: an open criminal power keeps the network line, a closed one does not", () => {
+  let w;
+  const GUILD = { id: 'tg', name: 'The Velvet Hand', catalogId: 'thieves_guild_powerful', category: 'criminal' };
+  const RING = { faction: 'The Black Circle', category: 'criminal', power: 30 };
+  const HALL = { faction: 'Town Council', category: 'government', power: 60 };
+  const TOWN = { name: 'Ring Ford', tier: 'town', config: { tier: 'town' }, institutions: [GUILD, { id: 'ml', name: 'Grist mill', category: 'economy' }],
+    powerStructure: { factions: [RING, HALL] },
+    economicState: { safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc: NETWORK_THEFT }] } } };
+  const T = '00000000-0000-0000-0000-000000002905';
+  const HOUSE = `card:institution:${CARD_KINDS.institution.idOf(GUILD)}`;
+  const POWER = `card:faction:${CARD_KINDS.faction.idOf(RING)}`;
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Ring Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const set = async (hides) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
+      JSON.stringify(writeShareVeil({}, [HOUSE, POWER].map((address) => ({ address, hidden: hides.includes(address) }))))]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  };
+  const lines = async () => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    const g = (await w.gallery(pub))?.data;
+    const i = (await w.imported(pub))?.data;
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [T]);
+    const of = (doc) => (doc?.economicState?.safetyProfile?.crimeTypes || []).find((c) => c?.type === 'Survival crime')?.desc;
+    return { listed: of(g), import: of(i), players: of(p) };
+  };
+
+  it('the house closed, the power open: the network line stays on every road (the power is sent, criminal)', async () => {
+    await set([HOUSE]);
+    expect(await lines()).toEqual({ listed: NETWORK_THEFT, import: NETWORK_THEFT, players: NETWORK_THEFT });
+  });
+
+  it('the house and the power closed: the line has no network on every road (a closed power is not counted)', async () => {
+    await set([HOUSE, POWER]);
+    expect(await lines()).toEqual({ listed: NO_NETWORK_THEFT, import: NO_NETWORK_THEFT, players: NO_NETWORK_THEFT });
   });
 });
 

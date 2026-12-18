@@ -1,4 +1,8 @@
-# EDIT MODE: STATE (EDIT MODE 7, closed at its line; succeeding EDIT MODE 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 8; succeeding EDIT MODE 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 8, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
+2026-12-18 at about 20:20 UTC by pointer at `c1f86296884c4db2a5a001dcc2e538e08fea0ec5`, where EDIT MODE 7 closed; its start
+file's sha256 matched. It builds the server half alone, in the order of the chair's message that reached it at 20:24 UTC.
 
 Seat: EDIT MODE 7, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 18:55 UTC by pointer at `0130dbfd65f44a196b74342dc1abd7fb0105a5bd`, where EDIT MODE 6 closed; its start
@@ -93,7 +97,11 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
   6c. THE CHAIR'S RULINGS OF 19:47 UTC ON (iii): (iii) STANDS. BUILT (EDIT MODE 7), red first, with plants: S4 THE EDITS HAVE ONE
      WRITER (a client's direct write of `dossier_edits`, on an insert that carries any or an update that changes them, is refused;
      `save_dossier_part` writes them); S2 (a) A SECRET'S EYE HAS THREE STATES (written shown, written hidden, not written: it
-     follows the switch). NOT BUILT, next in order: S5 (2), S2 (b) with S3's measure (see the RESUME PLAN).
+     follows the switch).
+  6d. S5 (2), THE POWERS (EDIT MODE 8): BUILT, red first, with two plants: THE SURVIVAL LINE STANDS ON WHAT READERS ARE SENT: an
+     open criminal power the same read sends keeps the network line, as an open house of crime does; a closed power does not count.
+     Measured and told the chair by message: the engine's other counts behind the line are sent by the reads; nothing built for them.
+     NEXT, in order: L5 (a locked town begins no share), then S2 (b) with S3's measure (see the RESUME PLAN).
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -254,9 +262,11 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | N1, N2 of 19:37 UTC: a part of no kind (EDIT MODE 7) | entries on the culture, the calamity, the magic and a power's description are kept and never sent on the listed and players' reads; an edit of a kind is (the positive control) | a pin | the edits served unfiltered: red; sha256 equal after |
 | S4 of 19:47 UTC: one writer of the edits (EDIT MODE 7) | the maker's direct update and an insert carrying edits refused; an insert with none and the save of one part land | red on `c7130406` | the guard's clause out: red; sha256 equal after |
 | S2 (a) of 19:47 UTC: three states (EDIT MODE 7) | a secret's eye with no writing, opened, is written shown; each way twice changes nothing | red on `c7130406` | the two-state reading: red; sha256 equal after |
+| S5 (2) of 19:47 UTC: the powers, parity (EDIT MODE 8) | over the powers of generated towns of every tier, each with its category changed and renamed, in either home of the powers: the server keeps the network line exactly where the engine's signal counts the seat | red on `c1f86296` | the powers' clause made false: red; sha256 equal after |
+| S5 (2) of 19:47 UTC: the roads (EDIT MODE 8) | a closed house of crime and an open criminal power: the network line on the listed, import and players' reads; the power closed too: no network | red on `c1f86296` (the first) | the powers' clause made false: red; every power counted, closed or not: red; sha256 equal after each |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 55 of 55. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 58 of 58. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -446,6 +456,9 @@ Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
+RULINGS THAT REACHED EDIT MODE 8 BY MESSAGE, in labels, by time: 20:24 UTC, E1 whole as handed on; G-P11, D1, E11's served form,
+L1 to L5, N1, N2, S1 to S6 with their particulars; the two small cures placed. Never pushed; a successor asks the chair for them.
+
 RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 19:47 UTC, (iii) read and standing; S1 the secret's mark stands;
 S2 what the secret's eye does (three states, and a secret served by its own eye while the switch says Yes); S3 the old per-person
 switch to be measured; S4 the edits' direct write closed; S5 the two edges of B (4) (leave the custom one; cure the powers: the
@@ -507,11 +520,18 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    as the server's own write (`w.q`), never as the maker's direct write, which S4 refuses.
 4. DONE BY EDIT MODE 7: the pin of B (4) (`197ab8da`); (ii) (`18de27cf`, standing); (iii) (`2756b911`, standing); L1, L2, N1
    (`c7130406`); S4 and S2 (a) (the last push).
-5. S5 (2), THE POWERS, one rule: THE LINE STANDS ON WHAT READERS ARE SENT. In `_closed_houses_cut` the open-crime test counts a
+5. DONE BY EDIT MODE 8 (its first push). S5 (2), THE POWERS, one rule: THE LINE STANDS ON WHAT READERS ARE SENT. In `_closed_houses_cut` the open-crime test counts a
    house of crime left open AND a criminal power left open (by what the same read sends), never a closed thing nor a thing no read
    sends; measure whether the engine's other counts (running criminal chains, covert crime) are sent by any read: if one is, name it
    to the chair and build nothing for it. Extend the parity pin of `197ab8da` over the powers (the engine's `crimeSignalOf` seats:
    a power whose category is criminal), with a plant. One message with the sha; go on.
+5b. L5, A LOCKED TOWN BEGINS NO SHARE (money class; the chair's message of 20:24 UTC): "a locked town begins no share and changes no
+   way of sharing; a share can always be ended." MEASURE FIRST and send the chair the share family's functions by name, each "begins
+   or changes" or "ends", and whether it holds the test today (more than the two named lacking it ends the turn). Then re-create in 225,
+   through the generator, the ones that begin or change, as 222 has them, changed by the test alone, with the refusal a town not found
+   gives; never the ones that end. Cases red first, a plant each: 'inactive_plan' and 'pending_delete' each refused, the row unchanged;
+   Stop sharing works; an active town as today; a parity case that each re-created function equals 222's text but for the test. Its
+   own commit, push, sha to the chair; go on.
 6. S2 (b) WITH S3's MEASURE, PUSHED ALONE, THEN END THE TURN: a person's secret served by its own eye while the switch says Yes
    (on the listed way and the import read; never on the private link): that person's secret and nothing else the switch withholds,
    from the same masked source 217's point (15) reads for a revealed person; the card's eye wins; every other cut holds. A secret is
