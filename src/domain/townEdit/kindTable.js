@@ -11,4 +11,4 @@
  *
  * Nothing else goes in this file.
  */
-export {};
+export { default as addPerson } from './addPerson.js';

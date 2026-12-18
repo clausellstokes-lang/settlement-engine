@@ -802,7 +802,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
   });
 
-  test('`createPRNG(` sites: 35 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
+  test('`createPRNG(` sites: 36 in src/domain, 48 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -831,7 +831,12 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // and 47 → 46 whole-src, ONE site and nothing else, the two halves together because the site is inside src/domain.
     // A FALL: src/domain/traditions/customFounding.js's createPRNG(`${id}::custom:window`) is gone, because a DM's rite
     // no longer gets an invented week (its window is null: the DM wrote no season). Re-read from this file's own red run.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(35);
+    // RE-RECORDED 2026-12-18 BY TOWN PEOPLE 1 (signed by the seat under N-96 (a)): 35 -> 36 in src/domain and 47 -> 48
+    // whole-src, ONE site and nothing else, the two halves together because the site is inside src/domain:
+    // src/domain/townEdit/addPerson.js, the root of an added person's own streams, createPRNG of the town's seed, forked
+    // 'town-edit', 'person' and the new id. Not one draw of the world's sequence is consumed; the same town and the same
+    // change always draw the same. Re-read from this file's own red run.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(36);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -846,7 +851,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // stream of its own, keyed by a seed the caller hands in. Not one draw of the world's sequence is consumed; the same seed
     // and house always draw the same (STAPLE BUILD 6 under N-21 point 4; in the join by merge 15). Proven one site: the count
     // file by file at the join before merge 15 (b595eb48f1) beside this tree differs in that one file alone, 0 → 1.
-    expect(count(() => true, /createPRNG\(/)).toBe(47);
+    // 47 -> 48 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 1).
+    expect(count(() => true, /createPRNG\(/)).toBe(48);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

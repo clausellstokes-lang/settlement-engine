@@ -38,7 +38,7 @@ import * as KIND_TABLE from './kindTable.js';
 
 /**
  * What a kind returns.
- * @typedef {{ok: true, settlement: Record<string, any>, delta: DeltaLine[]} | {ok: false, code: string}} KindResult
+ * @typedef {{ok: true, settlement: Record<string, unknown>, delta: DeltaLine[]} | {ok: false, code: string}} KindResult
  */
 
 /**
@@ -46,12 +46,12 @@ import * as KIND_TABLE from './kindTable.js';
  * COPY of the record and a copy of the change, and may change the copy it was handed.
  * @typedef {Object} TownChangeKind
  * @property {string} kind the change's word, as `change.kind` names it
- * @property {(settlement: Record<string, any>, change: TownChange) => KindResult} apply
+ * @property {(settlement: Record<string, unknown>, change: TownChange) => KindResult} apply
  */
 
 /**
  * What the door returns.
- * @typedef {{ok: true, town: Record<string, any>, delta: DeltaLine[]} | {ok: false, code: string, detail?: unknown}} DoorResult
+ * @typedef {{ok: true, town: Record<string, unknown>, delta: DeltaLine[]} | {ok: false, code: string, detail?: unknown}} DoorResult
  */
 
 /**
@@ -82,7 +82,7 @@ export function kindsByWord(table) {
  */
 export function runTownChange(kinds, save, change) {
   if (!save || typeof save !== 'object') return { ok: false, code: 'no_settlement' };
-  const row = /** @type {Record<string, any>} */ (save);
+  const row = /** @type {Record<string, unknown>} */ (save);
   const settlement = row.settlement;
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) {
     return { ok: false, code: 'no_settlement' };

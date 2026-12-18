@@ -1,0 +1,219 @@
+/**
+ * domain/townEdit/addPerson.js: ADD A PERSON to a saved town (TOWN PEOPLE 1, unit P1), a kind of the one door.
+ *
+ * THE CHANGE: `{ kind: 'add-person', role, institution, name? }`.
+ *   - `role`: a face the simulator knows (a key of people/poolMap.js :: POOL_BY_TITLE, "the miller"), or the face of
+ *     the chosen institution. `addablePersonRoles()` lists them.
+ *   - `institution`: the name of an institution of this town, or null for none.
+ *   - `name`: the maker's typed name, or absent for one the simulator draws from the town's culture. A typed name
+ *     passes the site's civility guard (src/lib/civility.js :: checkCivility) here, before anything is stored.
+ *
+ * WHAT IT DOES, each step as the forge does it for a born face, on streams of the newcomer's own:
+ *   1. THE ID (D2): `npc_added_<n>` from the counter the town's record keeps (`townEditCounters.person`), never used
+ *      twice in that town; a person's id is never made again from a house's name.
+ *   2. THE BODY: people/representatives.js's birth of one face (`generateSingleNPC`, the title's lines settled, the one
+ *      hook, the holder's form of the title), reading the lines the town's people already hold (their tells, speech,
+ *      hooks, goals and secrets) so that none is used twice. A drawn name another person carries is drawn again.
+ *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js), with no rank:
+ *      the ranks the town's people hold are not dealt again.
+ *   4. THE STANDING: the structural pass (npcStructure.js) over the town's people with the newcomer; only the
+ *      newcomer's card is kept.
+ *   5. THE TIE: people/ties.js :: drawTies with the newcomer alone as its source, every other person a target.
+ *   6. THE GOAL: people/goals.js :: dealGoals with every other person kept, so only the newcomer is dealt.
+ * THE STREAMS: the town's seed, forked `town-edit`, `person`, then the new id, then one label per step. None of the
+ * town's own streams is drawn from.
+ *
+ * THE DELTA: the person added, the tie added, and the counter's change. No other person's card changes: the tie is
+ * stored in the town's list of ties, not on the card at its other end.
+ *
+ * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
+ * another person of the town carries), `no_seed`.
+ */
+import { createPRNG } from '../../kernel/prng.js';
+import { checkCivility } from '../../lib/civility.js';
+import { faceOfInstitution, familyOfInstitution, isNoPowerInstitution } from '../../data/institutionalCatalog.js';
+import { titleForHolder } from '../../data/holderTitleForms.js';
+import { FACES_127 } from '../../data/officeHolderForms.js';
+import { themeOfText } from '../hookThemes.js';
+import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
+import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+import { dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
+import { birthFactsOf } from '../facts/factsOf.js';
+import { resolveGenerationContentProfile } from '../generationContentProfile.js';
+import { generateSingleNPC } from '../../generators/npcGenerator.js';
+import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
+import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
+import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
+import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
+import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
+import { drawTies } from '../../generators/people/ties.js';
+import { dealGoals } from '../../generators/people/goals.js';
+
+/** @typedef {Record<string, unknown>} Rec */
+/** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+
+export const ADD_PERSON = 'add-person';
+/** The prefix of an added person's id; the number after it comes from the town's counter. */
+export const ADDED_PERSON_PREFIX = 'npc_added_';
+/** The record's key that keeps the town editor's counters. */
+export const COUNTERS_KEY = 'townEditCounters';
+/** How many times a drawn name another person carries is drawn again before the change is refused. */
+const NAME_TRIES = 8;
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {Rec[]} */
+const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
+/** @param {unknown} v @returns {string} */
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/** The faces the simulator knows, for the list a maker picks a role from. @returns {string[]} */
+export function addablePersonRoles() {
+  return Object.keys(POOL_BY_TITLE);
+}
+
+/**
+ * The town-wide lines already taken, as the forge's registry holds them (npcGenerator.js :: generateSingleNPC).
+ * @param {Rec[]} people
+ */
+export function heldLinesOf(people) {
+  const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), goals: new Set(), secrets: new Set() };
+  for (const p of people) {
+    const personality = rec(p.personality);
+    if (text(personality.tell)) reg.tells.add(text(personality.tell));
+    if (text(personality.speech)) reg.speech.add(text(personality.speech));
+    const secret = text(rec(p.secret).what);
+    if (secret) reg.secrets.add(secret);
+    const goal = rec(p.goal);
+    for (const g of [goal.short, goal.long]) if (text(g)) reg.goals.add(text(g));
+    for (const hook of Array.isArray(p.plotHooks) ? p.plotHooks : []) {
+      if (!text(hook)) continue;
+      reg.titles.add(text(hook));
+      const theme = themeOfText(text(hook));
+      if (theme) reg.themes.add(theme);
+    }
+  }
+  return reg;
+}
+
+/**
+ * The next added person's id and the counter after it.
+ * @param {Rec} settlement @param {Rec[]} people
+ * @returns {{ id: string, next: number }}
+ */
+export function nextAddedPersonId(settlement, people) {
+  const taken = new Set(people.map((p) => String(p.id)));
+  const counter = Number(rec(settlement[COUNTERS_KEY]).person);
+  let n = Number.isInteger(counter) && counter > 0 ? counter : 1;
+  while (taken.has(`${ADDED_PERSON_PREFIX}${n}`)) n += 1;
+  return { id: `${ADDED_PERSON_PREFIX}${n}`, next: n + 1 };
+}
+
+/**
+ * @param {Rec} settlement @param {Rec} change
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[] } | { ok: false, code: string }}
+ */
+function apply(settlement, change) {
+  const seed = settlement._seed ?? settlement.id;
+  if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
+  const people = list(settlement.npcs);
+  const institutions = list(settlement.institutions);
+  const tier = String(settlement.tier || 'town');
+  const config = rec(settlement.config);
+  const culture = String(config.culture || 'germanic');
+
+  const houseName = change.institution == null ? null : String(change.institution);
+  const house = houseName === null ? null : institutions.find((i) => String(i.name || '') === houseName) || null;
+  if (houseName !== null && !house) return { ok: false, code: 'unknown_institution' };
+  const role = text(change.role);
+  const face = house ? faceOfInstitution(house) : null;
+  if (!role || !(Object.hasOwn(POOL_BY_TITLE, role) || role === face)) return { ok: false, code: 'unknown_role' };
+
+  const typed = text(change.name);
+  if (typed && checkCivility(typed).blocked) return { ok: false, code: 'name_refused' };
+  const names = new Set(people.map((p) => text(p.name)));
+  if (typed && names.has(typed)) return { ok: false, code: 'name_taken' };
+
+  const { id, next } = nextAddedPersonId(settlement, people);
+  const stream = createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
+
+  // 2. THE BODY (representatives.js :: generateRepresentatives' `birth`, for one face)
+  const family = house ? familyOfInstitution(house) : null;
+  const pool = poolFor(role, family?.shelf ?? null);
+  const powerStructure = rec(settlement.powerStructure);
+  const economicState = rec(settlement.economicState);
+  const worldLaw = resolveGenerationWorldLaw(null, config);
+  const magicFunctions = typeof worldLaw?.magicFunctions === 'function' ? worldLaw.magicFunctions() : true;
+  const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
+  const npcConfig = {
+    ...config,
+    _tradeCommodity: deriveTradeCommodity(economicState, { firstWordFallback: true }),
+    _dominantFaction: rec(list(powerStructure.factions)[0]).faction || null,
+    _government: powerStructure.government ?? null,
+    _prosperity: economicState.prosperity || null,
+  };
+  /** @returns {Rec} */
+  const birth = (/** @type {number} */ attempt) => {
+    const registry = heldLinesOf(people);
+    const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
+    const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: null },
+    )));
+    settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)));
+    card.id = id;
+    card.title = role;
+    card.role = role;
+    card.institution = house
+      ? { kind: 'house', key: houseName, family: family?.key ?? null, title: role, veiled: isHideableHouse(house) }
+      : null;
+    card.memberships = [];
+    const hookPool = category !== pool.category ? hookPoolFor(role, null, { category }).pool : hookPoolFor(role, family?.shelf ?? null).pool;
+    drawCardHooks([card], () => hookPool, stream.fork(`hooks-${attempt}`), npcConfig, registry, { worldLaw, institutions, tier });
+    const held = titleForHolder(card.title, card.gender);
+    if (held !== card.title) { card.title = held; if (!Object.hasOwn(FACES_127, role)) card.role = held; }
+    return card;
+  };
+  let card = birth(0);
+  if (typed) card.name = typed;
+  for (let attempt = 1; !typed && names.has(text(card.name)); attempt += 1) {
+    if (attempt >= NAME_TRIES) return { ok: false, code: 'name_taken' };
+    card = birth(attempt);
+  }
+
+  // 3. THE MEMBERSHIPS (castPowers.js :: landMemberships, one face, rank not dealt)
+  if (house && !isNoPowerInstitution(house)) {
+    const factions = list(powerStructure.factions);
+    const powers = new Set(factions.map((f) => String(f.faction || '')));
+    // the veil bit of each power, as the forge stamps it (castPowers.js :: landMemberships)
+    const veiled = new Set(factions.filter((f) => isVeiledPower(f) || rec(stressPowerRowOf(settlement, f)).veiled === true).map((f) => String(f.faction || '')));
+    const backs = list(dealDoubledNiches(settlement, houseBacksOf(settlement)).get(String(houseName)) || []);
+    card.memberships = backs
+      .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
+      .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
+  }
+
+  // 4. THE STANDING (npcStructure.js), only the newcomer's card kept
+  const standing = list(enrichNPCsWithStructure([...people, card], settlement)).find((c) => c.id === id) || card;
+  card = standing;
+
+  // 5. THE TIE, the newcomer its one source
+  const cast = [...people, card];
+  const ties = list(drawTies(cast, { config, institutions, tier, government: powerStructure.government ?? null }, stream.fork('ties'), { sources: new Set([id]) }));
+  const relationships = [...list(settlement.relationships), ...ties];
+
+  // 6. THE GOAL, every other person kept
+  const kept = new Set(people.map((p) => String(p.id)));
+  const dealt = list(dealGoals(settlement, cast, relationships, stream.fork('goals'), { keep: kept })).find((c) => c.id === id);
+  if (dealt) card = dealt;
+
+  settlement.npcs = [...people, card];
+  settlement.relationships = relationships;
+  settlement[COUNTERS_KEY] = { ...rec(settlement[COUNTERS_KEY]), person: next };
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
+  for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
+  delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
+  return { ok: true, settlement, delta };
+}
+
+export default { kind: ADD_PERSON, apply };

@@ -1,0 +1,119 @@
+/**
+ * ADD A PERSON through the one door (TOWN PEOPLE 1, unit P1): src/domain/townEdit/addPerson.js.
+ * T1 (R1) and T8 on the fourteen towns (every size): nothing changes that the delta does not list.
+ * T2: the input is never changed and the same change gives the same town. T5: a new person's id is never one the town
+ * has used. T6: no hide and no maker's word is written. T7: the change cannot set how a person looks, talks or fidgets.
+ */
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+
+vi.mock('../../../src/lib/civility.js', async (load) => {
+  const real = await load();
+  return { ...real, checkCivility: (t) => (String(t).includes('REFUSED-WORD') ? { blocked: true, version: 'test' } : real.checkCivility(t)) };
+});
+
+const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
+const { addablePersonRoles } = await import('../../../src/domain/townEdit/addPerson.js');
+const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
+const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { MANNERISMS, SPEECH_PATTERNS } = await import('../../../src/data/npcData.js');
+
+let towns;
+beforeAll(() => { towns = forgeTowns(); }, 120_000);
+
+const faced = (s) => s.institutions.find((i) => s.npcs.some((n) => n.institution?.kind === 'house' && n.institution.key === i.name));
+
+describe('town editor: add a person', () => {
+  test('T1, T8: on every town, adding a person with an institution and one with none changes only what the delta lists', () => {
+    for (const town of towns) {
+      const s = town.settlement;
+      const house = faced(s);
+      const face = s.npcs.find((n) => n.institution?.key === house.name).institution.title;
+      for (const change of [
+        { kind: 'add-person', role: face, institution: house.name },
+        { kind: 'add-person', role: 'the fishmonger', institution: null, name: 'Hilde Brook' },
+      ]) {
+        const result = applyTownChange(frozenSave(s), change);
+        expect(result.ok, `${town.label}: ${result.code}`).toBe(true);
+        expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
+        const added = result.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person');
+        expect(added).toHaveLength(1);
+        const card = result.town.settlement.npcs.find((n) => n.id === added[0].thing.id);
+        expect(card.goal?.short, town.label).toBeTruthy();
+        expect(card.plotHooks).toHaveLength(1);
+        // its one tie, with it as the source
+        expect(result.town.settlement.relationships.filter((t) => t.from === card.id)).toHaveLength(1);
+        // none of its lines is one another person of the town already holds
+        const others = s.npcs;
+        // a tell or speech repeats only where the town already holds every line of its pool (as the forge does)
+        const tells = new Set(others.map((n) => n.personality?.tell));
+        const speech = new Set(others.map((n) => n.personality?.speech));
+        if (MANNERISMS.some((l) => !tells.has(l))) expect(tells.has(card.personality.tell), town.label).toBe(false);
+        if (SPEECH_PATTERNS.some((l) => !speech.has(l))) expect(speech.has(card.personality.speech), town.label).toBe(false);
+        expect(others.map((n) => n.plotHooks?.[0])).not.toContain(card.plotHooks[0]);
+        if (card.secret) expect(others.map((n) => n.secret?.what)).not.toContain(card.secret.what);
+        expect(others.map((n) => n.goal?.short)).not.toContain(card.goal.short);
+        expect(others.map((n) => n.name)).not.toContain(card.name);
+      }
+    }
+  });
+
+  test('T2: a deep-frozen town is never changed, and the same change gives the same town twice', () => {
+    const s = towns[4].settlement;
+    const save = frozenSave(s);
+    const before = JSON.stringify(save);
+    const change = { kind: 'add-person', role: 'the fishmonger', institution: null };
+    const one = applyTownChange(save, change);
+    const two = applyTownChange(save, change);
+    expect(JSON.stringify(save)).toBe(before);
+    expect(JSON.stringify(two)).toBe(JSON.stringify(one));
+  });
+
+  test('T5: an added person takes a new id from the counter, never one the town has used, even after a removal', () => {
+    const s = towns[2].settlement;
+    const first = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
+    const id1 = first.delta[0].thing.id;
+    expect(id1).toBe('npc_added_1');
+    expect(s.npcs.map((n) => n.id)).not.toContain(id1);
+    // the person taken out again by hand: the counter is kept, so the next one never takes that id
+    const without = structuredClone(first.town.settlement);
+    without.npcs = without.npcs.filter((n) => n.id !== id1);
+    without.relationships = without.relationships.filter((t) => t.from !== id1 && t.to !== id1);
+    const second = applyTownChange(frozenSave(without), { kind: 'add-person', role: 'the fishmonger', institution: null });
+    expect(second.delta[0].thing.id).toBe('npc_added_2');
+    // an id already on the roster is stepped over
+    const squat = structuredClone(s);
+    squat.npcs.push({ ...squat.npcs[0], id: 'npc_added_1', name: 'Squatter' });
+    expect(applyTownChange(frozenSave(squat), { kind: 'add-person', role: 'the fishmonger', institution: null }).delta[0].thing.id).toBe('npc_added_2');
+  });
+
+  test('T6: the maker\'s hides and words are not written: the parts that hold them are the same after', () => {
+    const s = structuredClone(towns[3].settlement);
+    s._userEdits = { npc: { 0: { secret: { value: 'maker words' } } } };
+    const result = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
+    expect(result.town.settlement._userEdits).toEqual(s._userEdits);
+    expect(result.town.settlement.userCanon).toEqual(s.userCanon);
+    expect(result.delta.map((l) => l.thing.name).filter(Boolean)).not.toContain('_userEdits');
+  });
+
+  test('T7: a change that carries looks, a tell or speech sets none of them; the simulator draws its own', () => {
+    const s = towns[5].settlement;
+    const plain = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
+    const pushed = applyTownChange(frozenSave(s), {
+      kind: 'add-person', role: 'the fishmonger', institution: null,
+      physical: { age: 'MAKER AGE' }, personality: { tell: 'MAKER TELL', speech: 'MAKER SPEECH' }, tell: 'MAKER TELL', speech: 'MAKER SPEECH',
+    });
+    expect(JSON.stringify(pushed.town.settlement)).not.toMatch(/MAKER/);
+    expect(pushed.town.settlement.npcs.at(-1)).toEqual(plain.town.settlement.npcs.at(-1));
+  });
+
+  test('refusals: an unknown role or institution, a name the guard refuses, a typed name the town carries', () => {
+    const s = towns[6].settlement;
+    const save = frozenSave(s);
+    expect(applyTownChange(save, { kind: 'add-person', role: 'the emperor of nowhere', institution: null }).code).toBe('unknown_role');
+    expect(applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: 'No Such House' }).code).toBe('unknown_institution');
+    expect(applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null, name: 'Ada REFUSED-WORD' }).code).toBe('name_refused');
+    expect(applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null, name: s.npcs[0].name }).code).toBe('name_taken');
+    expect(applyTownChange(frozenSave(s, { phase: 'canon' }), { kind: 'add-person', role: 'the fishmonger', institution: null }).code).toBe('canon_locked');
+    expect(addablePersonRoles()).toContain('the fishmonger');
+  });
+});

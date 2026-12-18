@@ -8,7 +8,9 @@ screen.
 
 ## Pushes
 
-1. (P0) THE ONE DOOR: this push. Its full sha is sent to the chair the moment it lands (another builder is seated on it).
+1. (P0) THE ONE DOOR: `d21a268f1ff7062e42d137421792aea62271eee1`, sent to the chair (another builder is seated on it).
+2. (P1), first half, ADD A PERSON: this push. The removal waits on the measure of the pages that assume a person
+   (the start file's (P1)), which is sent to the chair and ends the turn.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -55,7 +57,22 @@ thing.
 
 ## WHAT IS BUILT
 
-(P0) the door, the delta, the table (empty: no kind yet), the proof.
+(P0) the door, the delta, the table, the proof.
+
+(P1) ADD A PERSON, `src/domain/townEdit/addPerson.js`, the kind `add-person`, one line in `kindTable.js`. THE CHANGE:
+`{ kind: 'add-person', role, institution, name? }`. `role` is a face the simulator knows (a key of
+`src/generators/people/poolMap.js :: POOL_BY_TITLE`; `addablePersonRoles()` lists them for the page) or the face of
+the chosen institution; `institution` is the name of one of the town's institutions or null; `name` is the maker's
+typed name, or absent for one drawn from the town's culture. THE CIVILITY GUARD IS ASKED HERE, in `addPerson.js`,
+before anything is stored (`src/lib/civility.js :: checkCivility`; refusal `name_refused`). WHAT IT DOES, as the
+forge does it for a born face: the id `npc_added_<n>` from the record's counter `townEditCounters.person` (D2); the
+body by the forge's own birth of one face (`generateSingleNPC`, the title's lines settled, the one hook, the
+holder's form of the title), reading the lines the town's people hold so none is used twice, a drawn name another
+person carries drawn again; the memberships from the institution's backing, rank not dealt; the standing by the
+structural pass, the newcomer's card alone kept; the one tie by `drawTies` with the newcomer alone as source; the
+goal by `dealGoals` with every other person kept. Streams: the town's seed forked `town-edit`, `person`, the new id,
+then one label per step. THE DELTA: the person added, their tie added, the counter changed. Refusals:
+`unknown_role`, `unknown_institution`, `name_refused`, `name_taken`, `no_seed`. About 12 ms a change on a village.
 
 ## THE CASES
 
@@ -67,7 +84,20 @@ thing.
 | the door's refusals; a malformed delta refused (seven shapes) | same | as above | the delta check taken out: 7 red; sha equal |
 | the proof finds each unlisted difference by its thing (person, tie, institution, power, part, order) and passes a listed one | `tests/domain/townEdit/proof.test.js` (on a forged village, seed `amend-m2-2`) | the helper does not load on the base | every op covered alike: 1 red; the order check taken out: 1 red; sha `af9e298a90b556f8` before and after |
 
-T1 and T4 to T9 come with the kinds of (P1) and after.
+| T1, T8: on the fourteen towns of AMEND 1's scripts (every size from a thorp to a metropolis), adding a person with an institution and one with none changes only what the delta lists; the newcomer has a goal, one hook, one tie as source, and no line another person holds (a tell or speech only where the town holds every line of its pool, as the forge) | `tests/domain/townEdit/addPerson.test.js` (towns in `tests/domain/townEdit/townEditTowns.js`) | the file does not load on the base (no kind) | `sources` taken out of the tie draw: red; the held lines emptied: red; every other card touched on the way out: red; sha `7e316afc8c6f09e6` before and after (taken before the one type cast added after; the cast changes no behaviour) |
+| T2: the town deep-frozen and unchanged; the same change gives the same town twice | same | as above | (the door's plants hold it) |
+| T5: the id from the counter, never one the town has used, after a removal too, an id on the roster stepped over | same | as above | the counter not stored: red; sha equal |
+| T6: the maker's words and hides (`_userEdits`, `userCanon`) the same after; no line names them | same | as above | (held by T1: any write there is an unlisted difference) |
+| T7: a change carrying looks, a tell or speech sets none of them | same | as above | (the kind reads no such field) |
+| refusals, canon included | same | as above | |
+
+T9, THE FORGE UNTOUCHED: no file under `src/generators/`, `src/data/` or `src/kernel/` changes on this lane
+(`git diff --stat 6a69553748aa -- src/generators src/data src/kernel` is empty); the kind calls the forge's own
+functions and changes none. T4 comes with the removal.
+
+GATES BY NAME, red on the base and not this lane's (COMMON: no repair of unrelated gate failures):
+`tests/lint/domainAnyCastBaseline.test.js` and `tests/lint/domainStrictBaseline.test.js`, 4 red on
+`6a69553748aa` and the same 4 here; no file of this lane is named in them.
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -75,16 +105,36 @@ T1 and T4 to T9 come with the kinds of (P1) and after.
 2. The proof of R1 lives under `tests/helpers/` (only cases use it), not under `src/`.
 3. A kind that throws is not caught by the door: the throw reaches the caller (no refusal code hides a fault).
 4. The order of a list is a change of its own (`field: 'order'`); a person added at the end moves no order.
+5. An added person's memberships carry no rank: the ranks the town's people hold are not dealt again (dealing them
+   would move other people's cards).
+6. An added person is dealt no hidden allegiance, no very rare secret, and no political overlay of the forge's
+   whole-cast enrichment; the "How they deal" pass of the pairs is not run for them. Each could be added as its own
+   step on the newcomer's stream.
+7. A person with no institution carries `institution: null` and no memberships.
+8. A drawn name another person carries is drawn again (up to eight times, then `name_taken`), never disambiguated:
+   the forge's display-name pass would rename the other person too.
+9. The tie's words are drawn without the town's other ties' words held (the tie writer holds only the words of the
+   ties it draws in one call): a newcomer's tie may repeat another tie's sentence.
+10. An added person's power band reads the record's stored config, not the regeneration's seat law.
 
 ## FOR THE MERGER
 
 - `src/domain/townEdit/kindTable.js`: each kind's builder adds ONE line; the lines join one by one, in any order.
+  This lane's line: `export { default as addPerson } from './addPerson.js';`.
+- `tests/lint/entropyRootCensus.walker.test.js`, the `createPRNG(` counts (lines near 830 and 850): every lane that
+  adds a root moves them; the merger adds the moves.
 - `src/domain/townEdit/delta.js :: THING_KINDS` and `tests/helpers/townEditProof.js :: COLLECTIONS`: a builder whose
   change touches a new list adds one row to each.
 
 ## SIGNED BY THE SEAT (N-96)
 
-None.
+- `tests/lint/entropyRootCensus.walker.test.js`: the `createPRNG(` count 35 -> 36 in src/domain and 47 -> 48
+  whole-src, one site: `src/domain/townEdit/addPerson.js`, the root of an added person's own streams.
+
+## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
+
+- `townEditCounters` on the town's record: `{ person: <the next number> }`, the counter of D2. Nothing else is
+  added to the record's shape.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -98,7 +148,10 @@ A successor on another account starts here alone.
    tests/domain/townEdit/proof.test.js`.
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
    `lane/chair-2026-11-08`) for entries newer than 19:20 UTC on 2026-12-18 that name TOWN PEOPLE.
-4. Next unit: (P1) add and remove a person, per the start file: the new person on their own stream keyed by a new id
-   from a counter in the town's record (D2); their tie by `drawTies` with them alone as source; memberships; goal on
-   their own stream. Before building a removal that would leave a page printing an empty line, measure which pages
-   assume the person and send the chair the list (that ends the turn). Then (P2) the working copy, then (P3).
+4. Next unit: the REMOVAL of (P1), after the chair's word on the list of pages that assume a person (sent at this
+   push; read the chair's file for it). What a removal cleans: ties from and to the person, the handler that pointed
+   at them (`npcs[].allegiance.handler`), their role in a crisis's cast (`stress.cast.roles`, also `stressors`),
+   goal intents that target them (`npcs[].goal.intent.*.target {kind:'npc', id}`) and goal and secret lines that name
+   them (written again by the simulator's writer on a stream keyed by the person and the removal), the prose that
+   names them (`prominentRelationship`, `pressureSentence`); and what is left without a person LISTED in the delta.
+   Then (P2) the working copy, then (P3).
