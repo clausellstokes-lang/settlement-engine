@@ -389,6 +389,30 @@ Before each unit: fetch the chair's record and read the Z entries newer than Z-7
 lane/edit-mode-2026-12-17` and read its STATE's section on the stored shapes (225's shape of an edit: when it names part and field
 by its own key names, change `ENTRY_KEYS` in `src/domain/editKit/editEntry.js` alone).
 
+H. DONE: the tool marks (`56ba8fb4`), a secret's own eye (`50972d73`), K6.0's measure (by message, no file). All stand by the
+   chair's message of 21:31 UTC.
+I. NEXT, K6.1 AND K7 (the chair's ruling of 21:31 UTC; security by guarantee, its particulars by message only; a pushed file says
+   only: "when a town's people or history are regenerated, what the maker hid stays hidden, and what the maker showed or wrote
+   passes to no other thing"). In this order, each pushed alone, every case under `tests/security/` red first with plants:
+   1. THE CARRY: a pure function `src/domain/display/veilRegeneration.js` beside `veilRename.js`, through the veil's own reader,
+      clamp and writer: the overrides after a regeneration of people, from the overrides, the record before, the record after
+      and the pipeline's report (`_preservation.preserved`, fromId to id). A kept person's hide and secret's writing: the new key
+      added, the old kept. A secret written shown at a key whose person is now another person: taken out. Nothing else moves;
+      nothing to carry hands back the same reference.
+   2. K7: the failure line takes a line of its own under the row (never in a head; the NPCs tab's picture, the other tabs'
+      builder's `edit-tabs/pictures` README fault 2); a case at 1440 and 390; the picture retaken.
+   3. THE FOLD'S FIFTH HOME: `foldRegeneratedRoster` (`src/store/settlementSliceHelpers.js`) calls the carry where it lands the
+      roster, and the save writes it; MEASURE FIRST whether roster and overrides ride one row write of `persistSaveUpdate`.
+      Granted: settlementSliceHelpers.js (the fold and one helper), settlementRegenAction.js (the history branch reads the report).
+      Read first: `docs/GENERATION_REMEDIATION_HANDOFF.md` and `docs/GENERATION_CONTRACTS.md`.
+   4. THE REPORT: one pure function of what the maker's hand stands on after a regeneration (hides on a new thing; showings taken
+      back; the maker's words on regenerated history; words whose part is gone), drawn as one more block of
+      `src/components/primitives/RegenerationDeltaCard.jsx` (granted for that block alone), each line with the thing's own name.
+      Its lines DRAFTED, HELD for the owner, sent to the chair old beside new. AND a count of hidden things counts only things that
+      are there (`kitHiddenAddresses` keeps a gone address stored; no number on the page counts it).
+   The push of 4 ends the turn, with the drafted lines and ONE MEASURE BY MESSAGE ONLY (on the base without Edit mode: a person
+   hidden on a share, made a keeper, then people regenerated: who is hidden after; whether a keeper can still be made today).
+
 EDIT KIT 1's plan, as it left it:
 1. Read the chair's record for Z entries newer than Z-5 naming EDIT KIT; the chair reads K1 to K4 whole and divides the tabs.
    Z-5 point 2: THE EDITING PAGE is this lane's (K5), after K1 to K4 is read, by `drawings/EDITING-PAGE.md` beside the chair's
