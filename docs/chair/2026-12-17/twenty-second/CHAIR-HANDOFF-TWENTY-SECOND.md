@@ -1076,3 +1076,35 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 4. Y-37 STANDS as this amends it. The private hand-over the owner holds is not given again: the next chair reads
     this record first. TIPS, read by name at 04:24 UTC on 2026-12-18, unchanged but for the record's own: as Y-21
     gives them.
+
+- **Y-39 THE CHAIR'S VIEW OF THE SITE'S VISUAL LANGUAGE AS DESIGNED, ASKED FOR (written 04:38 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-38: "So now as designed, what are your holistic thoughts to the visual language of
+    settlementforge?" Nothing is ordered; what follows is the owner's to take or leave. Read from the main pages on
+    the combined copy of the site, at a desktop's width and a phone's, at about 04:33 UTC, with the forging screen as
+    `drawings/FORGING-BOX.md` draws it.
+  - 2. AS A WHOLE, as told to the owner: a visual language now, not a theme, each material with one job, and the
+    forging screen where that is clearest. THE GRAMMAR as the chair reads it: the painting is the world, each page its
+    own; the wash quiets the world so the words lead; the paper is the record, and words sit on paper, never on paint;
+    ink is action, gold for the main thing to do, black for what is chosen or done; wax is the house's word, the
+    owner's seal; purple with gold letters means at launch (X-36, the owner's rule); and motion means making, almost
+    nothing moving but the forge. WHY IT WORKS: it matches what the product makes, a forged settlement being a
+    document, and the site looks like the desk where such documents are written and sealed; it looks like a book, not
+    a dashboard; it is restrained, one warm palette, black ink and one red; and the paper rule keeps every word
+    readable on every page.
+  - 3. WHERE IT DOES NOT YET SPEAK ONE LANGUAGE, biggest first, offers only: (a) THE ARROW BAR: on every page, and the
+    one thing rendered as glossy 3D, wood, steel and feather, where all else is painted or inked; painted by the same
+    hand as the pages it would be the strongest piece on the site; it is art, so the owner's. (b) THE LABEL TYPE: the
+    words are in the book face, while tabs, menus, most buttons and the footer are in a plain rounded sans, which is
+    what makes parts of the dossier and the menus feel like an app; small capitals in the book face would keep one
+    voice. (c) THE EDGES: the forging screen's paper has the tight, organic edge the owner asked for (Y-23), while the
+    pages' paper still fades out like fog; every page given the forging screen's edge would make one paper; and the
+    blots' soft, almost airbrushed edges would look made by hand if drier. (d) THE HOME PAGE: the one page without
+    paper, its words on a darkened painting; it works as a night-time cover, but it is the least like the site it
+    opens onto, and it is the first page a visitor sees.
+  - 4. CORRECTED: the chair called the purple Subscribe button an outsider in chat on 2026-12-17; it is the launch
+    register the owner chose (X-36), and it does its job, marking what comes at launch.
+  - 5. ONE THREAD THE CHAIR WOULD ADD, an offer, not built: the house seal, which is in the wordmark, on the Founders'
+    Hall and on the printed dossier's cover, and now closes the forging screen, at the head of the dossier on screen
+    too, so the forge's last beat carries into the page it opens while the dossier stays its own page (Y-38).
+  - 6. Y-38 STANDS. TIPS, read by name at 04:37 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
+    them.
