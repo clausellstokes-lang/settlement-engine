@@ -30,7 +30,14 @@ for (const width of [1440, 390]) {
         const kids = [...foot.children].map((k) => k.getBoundingClientRect());
         const vote = kids[0];
         const last = foot.children[foot.children.length - 1];
-        const lines = (el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+        // RE-AIMED (CURES BROWSER 1): the lines of a control's WORDS, read from its text alone; the vote carries the shared
+        // thumbs-up mark since GALLERY VISITOR 1, (c), a picture shorter than the words, whose box the whole-contents range read
+        // as a second line
+        const lines = (el) => {
+          const tops = new Set(); const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const r = document.createRange();
+          for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent.trim()) continue; r.selectNodeContents(n); for (const x of r.getClientRects()) if (x.width > 0) tops.add(Math.round(x.top)); }
+          return tops.size;
+        };
         return {
           words: last.textContent,
           broken: [...foot.children].filter((k) => lines(k) > 1).map((k) => k.textContent),
