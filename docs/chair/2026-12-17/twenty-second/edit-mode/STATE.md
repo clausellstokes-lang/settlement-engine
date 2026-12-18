@@ -1,9 +1,11 @@
-# EDIT MODE: STATE (EDIT MODE 6, at work; succeeding EDIT MODE 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 6, closed at its line; succeeding EDIT MODE 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 6, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at 15:58 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
 `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` this lane builds THE SERVER HALF alone: 225 through its
 generator, the reads, and the cases under `tests/security/`. The page (U2 to U6) is EDIT PAGE 1's, on `lane/edit-page-2026-12-18`.
+EDIT MODE 6 closed at its context line (330,000 by the harness's count, past its own 300,000) at 18:28 UTC on 2026-12-18, every
+commit pushed; its last push is the lane's tip.
 
 Seat: EDIT MODE 5, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W), seated
 2026-12-17 at about 10:10 UTC by pointer at `359fd2279d9428c83d9f10809de7e4fb1ce972ea`, where EDIT MODE 4 closed. EDIT MODE 4
@@ -92,6 +94,14 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    function `update_shared_page`; no client write reaches it.
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
+
+RULED, NOT YET BUILT (the chair's message of 17:39 UTC, item 3; Z-8 on the record): an edit's entry becomes {part, field, html,
+font, size, ink}. `part` is the part's own address: for a card, the address the veil gives it (`card:<kind>:<id>`), found on the
+generated record by the rule that finds a closed card; for a single part that is no card (the founding, the top card), a fixed
+name with no position in it. `field` is the keys from the part to its words; a position may stand in `field` only inside the
+part (one line of a card's own list). A list item with no id of its own is named by a short hash of its own generated words,
+computed alike by the page and the server. An entry whose part is not in the record applies nowhere and is sent to no one, and is
+kept. Until it is built, the entry is the `path` shape above.
 
 THE READS AND WRITES THE PAGE CALLS (each for the signed-in maker of the town alone; anyone else, signed out included, is
 refused with an error):
@@ -346,7 +356,12 @@ Nothing yet.
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
 is built and what is owed; 16:16 UTC, two new reads for the maker alone (the preview read and the status) and the order after
 (r); 16:19 UTC, the plant accepted, pushed words say what only; 16:30 UTC, (r)'s measure ruled (A, E, B to D, the find, the
-limit), a date corrected; 17:12 UTC, `893cdfd4` accepted, SENTENCE PARITY ordered, the press opens nothing, the status's shape. Never pushed; a successor asks the chair for them.
+limit), a date corrected; 17:12 UTC, `893cdfd4` accepted, SENTENCE PARITY ordered, the press opens nothing, the status's shape;
+17:15 UTC (stamped; clock 17:13), `19db6e16` accepted, the 17:12 asks repeated; 17:28 UTC, two rulings: G-P11 ("a press on one
+eye changes that eye alone; a part's Save changes that part's words alone") and E11's served form, PLACE, THEN CUT, with the look
+by place (particulars by message only); 17:39 UTC, the maker's words named by the part, never by a number in a list (item 3,
+with the refusal), E10 placed with the page, and the order of all three. All three reached EDIT MODE 6 at 18:27 UTC, after its
+last push; none is built. A successor asks the chair for their particulars. Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
@@ -376,25 +391,37 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 6 is at work; its last push is the lane's tip; read the lane by name. Its order is the chair's of 16:16 UTC.
+EDIT MODE 6 closed at its line; its last push is the lane's tip; read the lane by name. The order is the chair's of 17:39 UTC.
+E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1), by the chair's message of 17:39 UTC.
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
-   for entries newer than Z-1 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them.
+   for entries newer than Z-7 naming EDIT MODE (Z-8 records item 3). E1's rulings and the particulars of the 17:28 and 17:39
+   rulings were given by message only; a successor asks the chair for them.
 2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 40 of 40, `tests/security/closedPowerFigures.test.js`
-   3 of 3; the whole-chain files as listed in the newest commit's message.
+   3 of 3; the whole-chain files as listed in the newest commit's message. `tests/security/hostedDefaultGrants.pglite.test.js`
+   is red since 225 (step 6).
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
-   push's hook or a test that boots the chain runs.
-4. (r) (the ruling of 12:37 UTC, 4 (a)): BUILT as ruled at 16:30 UTC.
-5. THE TWO READS, THE SENTENCE PARITY, THE PRESS THAT OPENS NOTHING: BUILT (EDIT MODE 6); see the stored shapes.
-6. E3b: the mark a secret's own eye writes, stated under the stored shapes in plain words the moment it is ruled.
-7. The server's refusal of an edit of a part that cannot be edited (Y-11 point 4 (f)) and what Y-10 point 3 (d) needs, a case
-   each, red first; then say under the stored shapes which parts the server accepts an edit of.
-8. E11 (an edited part sent in place of the generated words, never both), which also takes the served list of edits off every
-   read (Y-6).
-9. `tests/security/hostedDefaultGrants.pglite.test.js` (red since 225): class every function of 225 in
-   `tests/security/functionGrantClasses.js` by its grants (the press and the two new reads granted to signed-in accounts;
-   every helper revoked from everyone), THE CLASSES SENT TO THE CHAIR BEFORE THE PUSH; run it and
-   `migration213AccessClosures`, `galleryMakerIdentity` by name.
-10. E3 by kind, E6, E8, E9 at 225, E10.
-Each security unit's push is sent to the chair with its sha, and the turn ends.
+   push's hook or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal.
+4. (ii) ITEM 3 WITH THE REFUSAL: the entry's shape {part, field, html, font, size, ink}, as ruled above; the guard judges the
+   new shape (the part's grammar, the field's keys, the fixed sets, the tags); THE REFUSAL (Y-11 point 4 (f)) reads the part's
+   kind: an institution's card, the text of a power's kind and the Compendium's descriptions take no entry, and a field that is
+   not words in the generated record takes none; the short hash of an item with no id, held equal with the page's by a parity
+   case; cases red first with plants: a record whose list is reordered, and one whose list loses an item: every entry lands on
+   its own part or on none. THEN 1 (b), G-P11's second half: one function saves one part's words (the row's id, the part, that
+   part's edits; none is the rewind), replacing exactly that part's edits on the row as it stands, in one statement, the guard
+   judging the result; the two-writers case, red first. Then one message to the chair: each name, what it takes, what it
+   returns; state each under the stored shapes in plain words; go on in the same turn.
+5. (iii) 1 (a), G-P11's first half: one function moves one eye (the row's id, one address in the veil's grammar, close or open),
+   maker checked inside, changing the row as it stands in one statement, writing exactly what the kit's `overridesAfterEye`
+   writes (`src/components/editKit/editKitState.js` on `lane/edit-kit-2026-12-18` at `2817de5f1d78`); parity with it over a table
+   of rows and addresses, with a plant; the two-writers case, red first. E3b's eye goes through it: the mark a secret's own eye
+   writes, stated under the stored shapes in plain words the moment it is ruled. Measure whether the client's direct write of the
+   two columns can then be closed, closing nothing a form of the Gallery still writes, and name it to the chair. One message
+   with the names; go on.
+6. (iv) item 2, E11 as PLACE, THEN CUT, with the look by place, as ruled at 17:28 UTC (its cases are in that message). One
+   message with what the reads then send; go on.
+7. (v) `tests/security/hostedDefaultGrants.pglite.test.js`: class every function of 225 in `tests/security/functionGrantClasses.js`
+   by its grants (the press, `preview_shared_page`, `shared_page_status` and the new writers granted to signed-in accounts; every
+   helper revoked from everyone), THE CLASSES SENT TO THE CHAIR BEFORE THE PUSH; run it and `migration213AccessClosures`,
+   `galleryMakerIdentity` by name. Then E3 by kind, E6, E8, E9 at 225.
