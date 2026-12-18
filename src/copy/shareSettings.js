@@ -23,6 +23,9 @@ export const SHARE_SETTINGS = Object.freeze({
   applyToPublic: 'Switch to Public',
   applyToLink: 'Switch to private link',
   applyStop: 'Stop sharing',
+  /** "Stop sharing" asks first, in place (EDIT PAGE 2, U2i; the chair's ruling): the question; under it `choiceStopNote`;
+   *  the act's press `applyStop`. HELD FOR THE OWNER. */
+  stopQuestion: 'Stop sharing this settlement?',
   saved: 'Saved',
   /** The fields, each name with its line under it. */
   galleryTitle: 'Gallery title',
@@ -37,6 +40,11 @@ export const SHARE_SETTINGS = Object.freeze({
   copyLink: 'Copy link',
   copied: 'Copied',
   newLink: 'New link',
+  /** "New link" asks first, in place (U2i): the question and the line under it; the act's press `newLink`. HELD FOR THE OWNER. */
+  newLinkQuestion: 'Make a new link?',
+  newLinkNote: 'The old link stops working for everyone who has it.',
+  /** The safe press beside the act's press of either question. */
+  cancel: 'Cancel',
   /** The Actions line on a saved settlement shared either way. */
   editShare: 'Edit share',
   editShareHint: 'Change how it’s shared, or stop sharing.',

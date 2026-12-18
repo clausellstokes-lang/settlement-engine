@@ -49,6 +49,12 @@ export const SHARING = Object.freeze({
   share: 'Share',
   update: 'Update shared page',
   stop: 'Stop sharing',
+  /** "Stop sharing" and "New link" each ask first, in place (EDIT PAGE 2, U2i; the chair's words, HELD FOR THE OWNER). */
+  stopQuestion: SHARE_SETTINGS.stopQuestion,
+  stopNote: SHARE_SETTINGS.choiceStopNote,
+  newLinkQuestion: SHARE_SETTINGS.newLinkQuestion,
+  newLinkNote: SHARE_SETTINGS.newLinkNote,
+  cancel: SHARE_SETTINGS.cancel,
   /** DRAFTED (EDIT PAGE 1), sent to the chair old beside new: the press's own error, with its remedy. */
   updateFailed: 'Could not update the shared page. Try again.',
 });

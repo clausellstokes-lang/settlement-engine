@@ -81,6 +81,23 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   (`tests/ui/makerSharingLive.test.jsx`, 20 of 20): four red first on `3a1914b1` (the three notes and the count; the fifth,
   no other old line returns, a pin); four plants each red (the count frozen at the kept value; each note taken out), taken
   out with the file's sha256 equal.
+- U2i "STOP SHARING" AND "NEW LINK" EACH ASK THEIR OWN QUESTION, IN PLACE, BUILT (EDIT PAGE 2, its seating's work (2): the
+  chair's word of 19:42 UTC on "Stop sharing", 'to the drawing', WITHDRAWN by the chair; a page ends a share no more lightly
+  than the page it replaces). At rest each press stays as built (plain words, the shared Button's ghost kind), in its place.
+  Pressed, the question stands where the press stood, after the Account page's take-down
+  (`src/components/account/AccountShareTakeDown.jsx`, read whole): the question (in the alert lines' ink, bold), one line under
+  it, the act's press as the shared Button's `danger` kind and "Cancel" as a ghost beside it; a rule at its left as that
+  pattern draws (the house name `--oc-rubric`, never a literal), no box round it. No call before the act's press; Cancel and
+  Escape make none, put the at-rest press back and return the focus to it; one question at a time (opening one closes the
+  other; choosing another way closes it); while a call runs both presses are inert and Escape with them; a failure keeps the
+  question open with that act's own line (`stopFailed`, `newLinkFailed`) inside it. Opened, the focus goes to "Cancel" (the
+  Account page's pattern), inside a group named by the question and described by its line, so a screen reader says both.
+  No guard of the look forbade a line of the pattern; the one line of the pattern not built is its "Working..." press words
+  (a word the chair did not rule here): the act's press keeps its words and shows the shared Button's busy mark.
+  Cases in MSL (30 of 30): ten new, red first on `07bb8193`; twelve plants each red (either press calling at rest; the act
+  calling twice; Cancel calling; two questions at once; the focus not to Cancel; the focus not back; the words; Cancel live
+  while the call runs; a failure closing the question; no Escape; the act's press not the danger kind), taken out with the
+  file's sha256 equal.
 - NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
@@ -139,7 +156,8 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | Share, Public | the Sharing fields by a row update (`updateGalleryMetadata`), then `publish_settlement`, then `update_shared_page` |
 | Share, Private | the same, with `share_settlement_unlisted` |
 | Update shared page | the typed Sharing fields and the listing's facts, by a row update (G-P10, E10); the share where the chosen way differs; then `update_shared_page` |
-| Stop sharing | `stop_sharing_settlement`, at once, no press |
+| Stop sharing | asks first, in place (U2i); its question's act: `stop_sharing_settlement`, no press |
+| New link | asks first, in place (U2i); its question's act: `rotate_settlement_unlisted_slug`, no press |
 | a field typed | a row update of that Sharing field (kept as typed; readers see it at the press) |
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | `shared_page_status` (U2f), read as `shared` and `up_to_date` alone; asked on opening and after each write |
@@ -217,6 +235,11 @@ DRAFTED, for the chair:
 
 ## FOR THE MERGER
 
+- `e2e/edit-mode-verbs-in-the-box.spec.js`: re-aimed here (SIGNED above); `lane/cures-browser-2026-12-18` names it not its own.
+- `src/components/GalleryDescriptionEditor.jsx`: THE DESCRIPTION'S TOOLBAR IS NOT THIS LANE'S (the chair's word in EDIT PAGE 2's
+  seating). The owner ordered its tools drawn as marks; the kit's builder draws the marks in one module on
+  `lane/edit-kit-2026-12-18`, and after the merge the toolbar reads them from there. Nothing of the toolbar is changed here.
+
 - `src/components/OutputContainer.jsx`: two lines (the community group's ids; the first tab on arrival).
 - `src/components/organic/editModeVerbs.jsx`: the "Share" line out (the block after the export lines, and one clause of the
   head comment); its first line, the paid editor's, untouched: the "Edit" and "Full editor" lines are EDIT KIT 1's.
@@ -226,6 +249,22 @@ DRAFTED, for the chair:
 - `tests/lint/lucideTotality.test.js`: one row out (below).
 
 ## SIGNED BY THE SEAT (N-96)
+
+- EDIT PAGE 2, U2i, re-aimed where a case pressed "Stop sharing" or "New link" once and expected the call (every other assertion
+  kept): `tests/ui/makerSharingLive.test.jsx` "Stop sharing writes no row and clears no other choice" and "\"New link\" on Private
+  once shared by link", and `tests/security/editPageSharing.test.jsx` "\"Update shared page\" presses; ...; \"Stop sharing\"
+  stops with no press": old, one press makes the call; new, the at-rest press and then the question's act. Cause: the chair's
+  ruling of U2i.
+- EDIT PAGE 2, `e2e/edit-mode-verbs-in-the-box.spec.js` (this lane's by Y-3 point 5; named red by the browser builder): RED ON
+  THE BASE `05ab163e` too, at its positive control. Re-run alone, the cause in the spec: the box in edit mode, in a closed build,
+  holds Stop Editing, Mark Canon and Session mode. Old beside new: the positive control "Narrate with AI" in the box -> "Stop
+  Editing" in the box; the ruled order [Stop Editing, Narrate with AI, Mark Canon, (Session mode), Export dossier, Share] ->
+  [Stop Editing, Mark Canon, (Session mode)], with "Narrate with AI", "Export dossier" and "Share" each asserted absent from the
+  box; "the Gallery's verb keeps its own state" (Share pressed, then aria-pressed) -> no "Share" in the box. Causes: the owner's
+  word of 2026-12-16 (CURES LOOK 4 unit (k), `DossierRail.jsx :: hideNotYetUsable`: the narration and the export hidden while
+  purchases are closed) and U2 (the Gallery's verb gone, the owner's design point (7)). Every other assertion kept (the strip
+  not drawn; no verb outside the box; Export Image withheld; Mark Canon in the box with the chip once; Stop Editing leaves edit
+  mode). 2 of 2 at 1440 and 390, through a scratch config on the container's browser.
 
 - `tests/lint/lucideTotality.test.js`: `src/components/SettlementDetail.jsx` out of FROZEN_DIRECT_IMPORTERS. Cause: its one
   lucide import (the share panel's mark) left with the panel.
@@ -288,7 +327,13 @@ THE GATE'S LIMITS: a first public share with no record handed to the form FAILS 
 
 ## THE OWNER'S TO STRIKE (the chair's choices, named at 19:42 UTC)
 
-- (a) "New link" acts at once, as the old panel's did, though it ends every copy of the old link.
+- (a) "New link" acts at once, as the old panel's did, though it ends every copy of the old link. CURED BY U2i (EDIT PAGE 2):
+  "New link" and "Stop sharing" each ask their own question first.
+- THE WORDS OF U2i, HELD FOR THE OWNER (the chair's words, built exactly in `src/copy/shareSettings.js`, pinned word for word by
+  `tests/components/shareSettingsWords.test.js`), old beside new: (none) -> "Stop sharing this settlement?" with under it "Only
+  you can open it until you share it again." (`choiceStopNote`, the old panel's, unchanged) and the act's press "Stop sharing"
+  (`applyStop`); (none) -> "Make a new link?" with under it "The old link stops working for everyone who has it." and the act's
+  press "New link"; (none) -> "Cancel".
 - (b) On Private the secrets pair is drawn fixed on Yes rather than left out.
 
 ## FOR THE OWNER'S SIGNING

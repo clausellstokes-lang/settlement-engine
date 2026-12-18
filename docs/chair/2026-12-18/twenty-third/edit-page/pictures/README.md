@@ -12,6 +12,8 @@ show how the form draws each state. No server was written to.
 | `*-shared-by-link.jpg` | A town shared by a private link: the link's address with the copy mark and "New link", the link's caption under it, the fixed pair, "Update shared page" and "Stop sharing". |
 | `*-listed-private-chosen.jpg` | A listed town with Private chosen: the note under the hint that it leaves the Gallery. |
 | `*-narrated-switch.jpg` | A town with a narration: "Share the AI-narrated version", Yes and No, with its line. |
+| `*-stop-question.jpg` | EDIT PAGE 2, U2i: a town shared by link, "Stop sharing" pressed: its question stands where the press stood: "Stop sharing this settlement?", its line, the act's press "Stop sharing" and "Cancel". A window's capture. |
+| `*-new-link-question.jpg` | EDIT PAGE 2, U2i: the same town, "New link" pressed: "Make a new link?", its line, the act's press "New link" and "Cancel", under the address. A window's capture. |
 
 Where the pictures are not the product:
 1. The phone pictures are taken whole; the site's fixed bars (the header and the page's tab bar) sit where the window stood

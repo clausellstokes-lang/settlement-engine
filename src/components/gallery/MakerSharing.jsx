@@ -14,8 +14,11 @@
  * the row as they are set and reach readers only at the press (225 serves the shared copy, which only the press writes). The press
  * writes the typed Sharing fields alone (G-P10: THE PRESS OPENS NOTHING: it writes no eye, no hide and no switch; the frozen
  * page's mode is the server's to write away inside its press), makes the share where the chosen way is not yet the way it is shared
- * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" acts at once
- * (`stop_sharing_settlement`), with no press.
+ * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" and "New link" each
+ * ask their own question first, in place (U2i, the chair's ruling: a page ends a share no more lightly than the pages it
+ * replaces): pressed, the question stands where the press stood, after the Account page's take-down
+ * (account/AccountShareTakeDown.jsx): the question, its line, the act's press in the danger kind and "Cancel". No call is made
+ * before the act's press (`stop_sharing_settlement`, `rotate_settlement_unlisted_slug`); Cancel and Escape make none.
  *
  * THE STATUS (G-P5; the chair's Z-3 point 3; U2f): the server's answer alone (`shared_page_status`), "up to date" exactly
  * when a press now would change nothing readers are sent. While the answer is not known, or the read fails, neither sentence
@@ -102,8 +105,30 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // "Preview as reader": the server's answer for the way chosen, drawn by that way's own page (U2g); null while not asked
   const [preview, setPreview] = useState(/** @type {{ way: 'gallery'|'link', dossier: any } | null} */ (null));
   const [previewing, setPreviewing] = useState(false);
+  // the question "Stop sharing" or "New link" asks (one at a time), its failure line, and where the focus goes back (U2i)
+  const [asking, setAsking] = useState(/** @type {'stop'|'newLink'|null} */ (null));
+  const [askFailed, setAskFailed] = useState(/** @type {string | null} */ (null));
+  const cancelRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const stopRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const newLinkRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const backTo = useRef(/** @type {'stop'|'newLink'|null} */ (null));
   const live = useRef(true);
   useEffect(() => () => { live.current = false; }, []);
+  // opened, the focus goes to the question's safe press (the Account page's pattern); closed by Cancel or Escape, back to the
+  // press it stood in place of
+  useEffect(() => {
+    if (asking) { cancelRef.current?.focus(); return; }
+    const back = backTo.current;
+    backTo.current = null;
+    if (back === 'stop') stopRef.current?.focus();
+    else if (back === 'newLink') newLinkRef.current?.focus();
+  }, [asking]);
+  const openAsk = (/** @type {'stop'|'newLink'} */ kind) => { setAsking(kind); setAskFailed(null); setError(null); };
+  const closeAsk = () => {
+    if (busy) return; // while a call runs both presses of the question are inert, and Escape with them
+    backTo.current = asking;
+    setAsking(null); setAskFailed(null);
+  };
 
   const ask = useCallback(async () => {
     const a = await fetchSharedPageStatus(saveId);
@@ -164,16 +189,19 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
-  /** "New link": a new private address; every old copy stops working. It does not press and writes nothing else. */
+  /** "New link", its question's act: a new private address; every old copy stops working. It does not press and writes
+   *  nothing else. A failure keeps the question open with its own line. */
   const rotate = async () => {
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setAskFailed(null);
     try {
       const fresh = await rotateSettlementUnlistedSlug(saveId);
       setNewSlug(fresh);
       try { updateSavedSettlement?.(saveId, { unlisted_slug: fresh }); } catch { /* non-fatal */ }
+      backTo.current = 'newLink';
+      setAsking(null);
       await refresh();
     } catch (e) {
-      setError(shareErrorWords(e, W.newLinkFailed));
+      setAskFailed(shareErrorWords(e, W.newLinkFailed));
     } finally {
       if (live.current) setBusy(false);
     }
@@ -224,14 +252,16 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
+  /** "Stop sharing", its question's act. A failure keeps the question open with its own line. */
   const stop = async () => {
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setAskFailed(null);
     try {
       await stopSharingSettlement(saveId);
       try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      setAsking(null);
       await refresh();
     } catch (e) {
-      setError(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
+      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
     } finally {
       if (live.current) setBusy(false);
     }
@@ -278,6 +308,12 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   const typedNotKept = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl;
   const current = way === 'none' || answer === null ? null : ((typedNotKept || choice !== way) ? false : answer);
+  // another way chosen closes an open question (its press may no longer stand); nothing is called
+  const pickWay = (/** @type {'public'|'private'} */ c) => {
+    if (c !== choice && !busy) { setAsking(null); setAskFailed(null); }
+    setChoice(c);
+  };
+  const askProps = { busy, failed: askFailed, onCancel: closeAsk, cancelRef };
   const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
 
   return (
@@ -285,8 +321,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       <div className="ms-group" role="group" aria-labelledby="ms-who">
         <span id="ms-who" className="ms-label">{W.whoCanSee}</span>
         <div className="ms-picks">
-          <Button variant="secondary" size="sm" aria-pressed={choice === 'public'} onClick={() => setChoice('public')}>{W.public}</Button>
-          <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => setChoice('private')}>{W.private}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={choice === 'public'} onClick={() => pickWay('public')}>{W.public}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => pickWay('private')}>{W.private}</Button>
         </div>
         <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
         {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
@@ -299,7 +335,12 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
             <Button variant="ghost" size="sm" className="ms-copy" onClick={copy} aria-label={copied ? W.copied : W.copyLink} title={copied ? W.copied : W.copyLink}>
               <CopyMark />
             </Button>
-            {onPrivate && <Button variant="ghost" size="sm" onClick={rotate} disabled={busy}>{W.newLink}</Button>}
+            {onPrivate && asking !== 'newLink' && (
+              <Button ref={newLinkRef} variant="ghost" size="sm" onClick={() => openAsk('newLink')} disabled={busy}>{W.newLink}</Button>
+            )}
+            {onPrivate && asking === 'newLink' && (
+              <Ask kind="newLink" question={W.newLinkQuestion} note={W.newLinkNote} actWords={W.newLink} onAct={rotate} {...askProps} />
+            )}
           </div>
         )}
         {address && onPrivate && <p className="ms-hint" data-sharing-link-caption="">{W.linkCaption}</p>}
@@ -360,10 +401,39 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
       <div className="ms-presses">
         <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || (!onPrivate && hideAll === null)}>{way === 'none' ? W.share : W.update}</Button>
-        {way !== 'none' && <Button variant="ghost" size="sm" onClick={stop} disabled={busy}>{W.stop}</Button>}
+        {way !== 'none' && asking !== 'stop' && (
+          <Button ref={stopRef} variant="ghost" size="sm" onClick={() => openAsk('stop')} disabled={busy}>{W.stop}</Button>
+        )}
+        {way !== 'none' && asking === 'stop' && (
+          <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+        )}
         <Button variant="ghost" size="sm" aria-pressed={previewing} onClick={togglePreview}>{W.preview}</Button>
       </div>
       {previewing && preview && <SharingPreview way={preview.way} dossier={preview.dossier} auth={auth} />}
+    </div>
+  );
+}
+
+/**
+ * A question asked in place of the press that opened it (U2i), after the Account page's take-down: the question, the line
+ * under it, a failure's own line, the act's press (the shared Button's danger kind) and "Cancel" (a ghost). No box round it.
+ * The group is named by the question and described by its line, so a screen reader says both as the focus enters it.
+ * @param {{ kind: 'stop'|'newLink', question: string, note: string, actWords: string, onAct: () => void, onCancel: () => void,
+ *   busy: boolean, failed: string | null, cancelRef: import('react').RefObject<HTMLButtonElement | null> }} props
+ */
+function Ask({ kind, question, note, actWords, onAct, onCancel, busy, failed, cancelRef }) {
+  const q = `ms-ask-${kind}`;
+  return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape closes the question, as Cancel does
+    <div className="ms-ask" role="group" aria-labelledby={`${q}-q`} aria-describedby={`${q}-n`} data-sharing-ask={kind}
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onCancel(); } }}>
+      <p id={`${q}-q`} className="ms-ask__q" data-sharing-ask-question="">{question}</p>
+      <p id={`${q}-n`} className="ms-hint" data-sharing-ask-note="">{note}</p>
+      {failed && <p className="ms-error" role="alert">{failed}</p>}
+      <div className="ms-picks">
+        <Button variant="danger" size="sm" busy={busy} onClick={onAct}>{actWords}</Button>
+        <Button ref={cancelRef} variant="ghost" size="sm" disabled={busy} onClick={onCancel}>{W.cancel}</Button>
+      </div>
     </div>
   );
 }

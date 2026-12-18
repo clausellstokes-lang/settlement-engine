@@ -223,6 +223,8 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
     cleanup(); sent.length = 0;
     await mount(sharedRow(), sharedRow());
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.stop })); });
+    // RE-AIMED (EDIT PAGE 2, U2i, the chair's ruling): at rest "Stop sharing" asks first; its question's act stops, with no press
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.stop })); });
     expect(sent.filter((c) => c.rpc).map((c) => c.rpc)).toEqual(['stop_sharing_settlement']);
   });
 

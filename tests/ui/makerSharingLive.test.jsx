@@ -23,6 +23,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent, screen } from '@testing-library/react';
 
 const sent = [];
+// U2i: an answer held for the next call (a promise the case settles), or null for the plain answer
+const held = vi.hoisted(() => ({ next: null }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (table) => {
     const b = { table };
@@ -36,7 +38,7 @@ vi.mock('../../src/lib/supabase.js', () => {
     supabase: {
       from: (t) => builder(t),
       // the status read is a read, asked apart (U2f; its own cases stand in editPageSharing): it answers nothing here
-      rpc: (name) => { if (name === 'shared_page_status') return Promise.resolve({ data: null, error: null }); sent.push({ rpc: name }); return Promise.resolve({ data: 'zq-slug', error: null }); },
+      rpc: (name) => { if (name === 'shared_page_status') return Promise.resolve({ data: null, error: null }); sent.push({ rpc: name }); if (held.next) { const p = held.next; held.next = null; return p; } return Promise.resolve({ data: 'zq-slug', error: null }); },
       auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
     },
   };
@@ -61,7 +63,7 @@ const NEW = { id: 'zq-save', gallery_share_dm: false };
 const LINKED = { id: 'zq-save', gallery_share_dm: false, is_public: false, unlisted_slug: 'zq-link' };
 const PUBLIC = { id: 'zq-save', gallery_share_dm: false, is_public: true, public_slug: 'zq-slug' };
 
-beforeEach(() => { sent.length = 0; gate.blocking = []; });
+beforeEach(() => { sent.length = 0; gate.blocking = []; held.next = null; });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.clearAllMocks(); });
 
 async function mount(save, auth = { user: { id: 'zq-maker' }, tier: 'premium' }) {
@@ -147,6 +149,7 @@ describe('the private link and Stop sharing', () => {
     for (const save of [PUBLIC, LINKED]) {
       await mount(save);
       await press(SHARING.stop);
+      await press(SHARING.stop); // RE-AIMED (U2i): the question's act; at rest the press asks first
       expect(sent).toEqual([{ rpc: 'stop_sharing_settlement' }]);
       cleanup(); sent.length = 0;
     }
@@ -169,6 +172,7 @@ describe('U2e: the lines and controls returned', () => {
     expect(document.querySelector('.ms-address__text').textContent).toContain('zq-link');
     expect(screen.getByText(SHARING.linkCaption)).toBeTruthy();
     await press(SHARING.newLink);
+    await press(SHARING.newLink); // RE-AIMED (U2i): the question's act; at rest the press asks first
     expect(sent).toEqual([{ rpc: 'rotate_settlement_unlisted_slug' }]);
     expect(document.querySelector('.ms-address__text').textContent).toContain('zq-slug');
     await press(SHARING.public);
@@ -293,5 +297,105 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
     for (const line of [SHARE_SETTINGS.imageDescriptionNote, SHARE_SETTINGS.choiceStopNote, SHARE_SETTINGS.editShareHint, SHARE_SETTINGS.saveFirst]) {
       expect(text).not.toContain(line);
     }
+  });
+});
+
+describe('U2i: "Stop sharing" and "New link" each ask their own question, in place (the chair\'s ruling in EDIT PAGE 2\'s seating)', () => {
+  const ask = () => document.querySelectorAll('[data-sharing-ask]');
+  const button = (name) => screen.getByRole('button', { name });
+  const rpcs = () => sent.filter((c) => c.rpc).map((c) => c.rpc);
+  const QUESTIONS = [
+    { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
+      note: 'Only you can open it until you share it again.', act: 'Stop sharing', failed: 'Could not stop sharing. Try again.' },
+    { at: SHARING.newLink, kind: 'newLink', call: 'rotate_settlement_unlisted_slug', question: 'Make a new link?',
+      note: 'The old link stops working for everyone who has it.', act: 'New link', failed: 'Could not make a new link. Try again.' },
+  ];
+
+  test('the words, built exactly and read from the share settings\' words', () => {
+    expect([SHARE_SETTINGS.stopQuestion, SHARE_SETTINGS.choiceStopNote, SHARE_SETTINGS.applyStop])
+      .toEqual(['Stop sharing this settlement?', 'Only you can open it until you share it again.', 'Stop sharing']);
+    expect([SHARE_SETTINGS.newLinkQuestion, SHARE_SETTINGS.newLinkNote, SHARE_SETTINGS.newLink])
+      .toEqual(['Make a new link?', 'The old link stops working for everyone who has it.', 'New link']);
+    expect(SHARE_SETTINGS.cancel).toBe('Cancel');
+  });
+
+  for (const q of QUESTIONS) {
+    test(`${q.kind}: one press at rest makes no call; the question stands where the press stood, its words, said when it opens, the focus on Cancel`, async () => {
+      await mount(LINKED);
+      const atRest = button(q.at);
+      const place = atRest.parentElement;
+      await act(async () => { fireEvent.click(atRest); });
+      expect(sent, 'no call before the act\'s press').toEqual([]);
+      expect(ask()).toHaveLength(1);
+      const box = ask()[0];
+      expect(box.getAttribute('data-sharing-ask')).toBe(q.kind);
+      expect(place.contains(box), 'in place: where the at-rest press stood').toBe(true);
+      expect(box.querySelector('[data-sharing-ask-question]').textContent).toBe(q.question);
+      expect(box.querySelector('[data-sharing-ask-note]').textContent).toBe(q.note);
+      const presses = [...box.querySelectorAll('button')].map((b) => b.textContent);
+      expect(presses).toEqual([q.act, SHARE_SETTINGS.cancel]);
+      // the act's press is the shared Button's danger kind; Cancel a ghost (no blot)
+      const [actPress, cancelPress] = box.querySelectorAll('button');
+      expect(actPress.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotred)');
+      expect(cancelPress.className).not.toContain('sf-blot');
+      // said to a screen reader: the focus enters a group named by the question and described by its line
+      expect(document.activeElement).toBe(cancelPress);
+      const group = cancelPress.closest('[role="group"]');
+      expect(group).toBe(box);
+      expect(document.getElementById(group.getAttribute('aria-labelledby')).textContent).toBe(q.question);
+      expect(document.getElementById(group.getAttribute('aria-describedby')).textContent).toBe(q.note);
+      // the at-rest press is not drawn while its question stands
+      expect(screen.queryAllByRole('button', { name: q.at })).toHaveLength(1);
+    });
+
+    test(`${q.kind}: the act's press makes exactly one call`, async () => {
+      await mount(LINKED);
+      await press(q.at);
+      await press(q.act);
+      expect(rpcs()).toEqual([q.call]);
+      expect(sent.filter((c) => c.write)).toEqual([]);
+    });
+
+    test(`${q.kind}: Cancel and Escape make none, put the at-rest press back and return the focus to it`, async () => {
+      await mount(LINKED);
+      await press(q.at);
+      await press(SHARE_SETTINGS.cancel);
+      expect(sent).toEqual([]);
+      expect(ask()).toHaveLength(0);
+      expect(document.activeElement).toBe(button(q.at));
+      await press(q.at);
+      await act(async () => { fireEvent.keyDown(ask()[0].querySelector('button'), { key: 'Escape' }); });
+      expect(sent).toEqual([]);
+      expect(ask()).toHaveLength(0);
+      expect(document.activeElement).toBe(button(q.at));
+    });
+
+    test(`${q.kind}: while the call runs both presses of the question are inert; a failure keeps the question open with the act's own line`, async () => {
+      await mount(LINKED);
+      await press(q.at);
+      let settle;
+      held.next = new Promise((r) => { settle = r; });
+      await act(async () => { fireEvent.click(button(q.act)); });
+      const [actPress, cancelPress] = ask()[0].querySelectorAll('button');
+      expect(actPress.disabled && cancelPress.disabled, 'both inert').toBe(true);
+      await act(async () => { fireEvent.keyDown(cancelPress, { key: 'Escape' }); });
+      expect(ask(), 'Escape inert while the call runs').toHaveLength(1);
+      await act(async () => { settle({ data: null, error: { message: 'zq refused' } }); });
+      expect(ask(), 'the question stays open').toHaveLength(1);
+      expect(ask()[0].querySelector('[role="alert"]').textContent).toBe(q.failed);
+      expect(rpcs()).toEqual([q.call]);
+    });
+  }
+
+  test('one question stands at a time: opening one closes the other', async () => {
+    await mount(LINKED);
+    await press(SHARING.stop);
+    expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['stop']);
+    await press(SHARING.newLink);
+    expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['newLink']);
+    expect(screen.getAllByRole('button', { name: SHARING.stop }), 'Stop sharing back at rest').toHaveLength(1);
+    await press(SHARING.stop);
+    expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['stop']);
+    expect(sent).toEqual([]);
   });
 });

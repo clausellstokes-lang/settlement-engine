@@ -7,7 +7,8 @@
 .ms-picks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .ms-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
 .ms-address { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-.ms-address__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
+.ms-address { flex-wrap: wrap; }
+.ms-address__text { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
   color: var(--oc-ink-body); }
 .ms-copy { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
   padding: 0; border: 0; background: transparent; color: var(--oc-ink-deepest); cursor: pointer; }
@@ -21,3 +22,7 @@
 .ms-error { margin: 0; font-size: 14px; color: var(--oc-rubric); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
 .ms-presses { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
 .ms-preview { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--oc-ink-hairline); }
+/* U2i: a question asked in place of its press, after the Account page's take-down (a rule at its left, the question in the
+   alert lines' ink; no box round it); it takes its own line in the row it stands in */
+.ms-ask { flex: 1 1 100%; display: grid; gap: 0.5rem; padding-left: 1rem; border-left: 3px solid var(--oc-rubric); }
+.ms-ask__q { margin: 0; font-size: 14px; font-weight: 700; color: var(--oc-rubric); }
