@@ -98,7 +98,16 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   calling twice; Cancel calling; two questions at once; the focus not to Cancel; the focus not back; the words; Cancel live
   while the call runs; a failure closing the question; no Escape; the act's press not the danger kind), taken out with the
   file's sha256 equal.
-- NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
+- U2j THE DRAFT'S "SHARE" AND THE ARRIVAL (EDIT PAGE 2, its seating's work (3); the RESUME PLAN's point 3 (2)), BUILT:
+  `e2e/draft-share-line.spec.js` re-aimed to the live form (SIGNED below), 3 of 3 through a scratch config on the container's
+  browser: the draft's "Share" is the one way in (the rail's next-action "Share" stays gone). AND THE LIST'S L40 (the share
+  flag's first read, `lane/cures-after-2026-12-17`'s STATE), STILL APPLYING AFTER U2 (the read in the state initializer took the
+  ask out of the address, so a render thrown away before the page stood left the standing page reading a cleared address):
+  CURED. `shareAskedOnArrival` is a pure read; the new `forgetShareAsk` takes the ask out, no history entry, every other part of
+  the address kept; `SettlementDetail.jsx` reads the flag in its initializer as before and forgets the ask in an effect once the
+  page stands (one line). Cases `tests/ui/shareArrivalFirstRead.test.js` (4 of 4), red first on `07c0a5e3` (all four: the
+  second read answered no); three plants each red (the strip put back into the read; the effect taken out; a history entry
+  added), taken out with both files' sha256 equal.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
   or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
@@ -245,7 +254,10 @@ DRAFTED, for the chair:
   head comment); its first line, the paid editor's, untouched: the "Edit" and "Full editor" lines are EDIT KIT 1's.
 - `src/components/gallery/GalleryDetail.jsx`: the owner card's panel and its phone gate out, one press in; two imports.
 - `src/components/dossier/DossierActionBand.jsx`: the panel out, one press in.
-- `src/components/SettlementDetail.jsx`: the share panel and its import out; the arrival flag; `MUTED` out of its import.
+- `src/components/SettlementDetail.jsx`: the share panel and its import out; the arrival flag; `MUTED` out of its import; (EDIT
+  PAGE 2, L40) `forgetShareAsk` added to the arrival's import and one effect line under the flag's `useState`.
+- `src/components/settlementDetail/shareOnArrival.js` (EDIT PAGE 2, L40): the read made pure, `forgetShareAsk` added.
+- `e2e/draft-share-line.spec.js`: re-aimed here (SIGNED above).
 - `tests/lint/lucideTotality.test.js`: one row out (below).
 
 ## SIGNED BY THE SEAT (N-96)
@@ -255,6 +267,12 @@ DRAFTED, for the chair:
   once shared by link", and `tests/security/editPageSharing.test.jsx` "\"Update shared page\" presses; ...; \"Stop sharing\"
   stops with no press": old, one press makes the call; new, the at-rest press and then the question's act. Cause: the chair's
   ruling of U2i.
+- EDIT PAGE 2, `e2e/draft-share-line.spec.js` (named for the chair by EDIT PAGE 1; its re-aim is this lane's by the seating's
+  work (3)): old beside new: "the share panel open" read the old panel (a box holding a share mark and the word "Share") -> the
+  Sharing form (`[data-sharing-form]`) drawn once, with the Community tab and its "Sharing" chosen (two assertions added); "a
+  reload opens nothing", "no Share offered opens nothing" and "no panel until asked" read the old panel's absence -> the form's
+  absence (the last adds a positive control: the Community tab stands, not chosen). Cause: U2 (the old panel unmounted). Every
+  other assertion kept.
 - EDIT PAGE 2, `e2e/edit-mode-verbs-in-the-box.spec.js` (this lane's by Y-3 point 5; named red by the browser builder): RED ON
   THE BASE `05ab163e` too, at its positive control. Re-run alone, the cause in the spec: the box in edit mode, in a closed build,
   holds Stop Editing, Mark Canon and Session mode. Old beside new: the positive control "Narrate with AI" in the box -> "Stop
