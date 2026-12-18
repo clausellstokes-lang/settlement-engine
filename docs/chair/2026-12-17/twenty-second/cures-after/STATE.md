@@ -43,10 +43,10 @@ AFTER 7 below.
 A successor on another account starts here alone.
 
 CURES AFTER 7'S PLACE (read first; it supersedes what follows where they differ). DONE (see the section CURES AFTER 7): L31, L32 in
-part (this lane's files), L33 named, L34, L35 named, L36 (with L11). NEXT, IN ORDER (its seating's point 5): L40 to L43; then (2)
-`tests/ui/dossierRailLive.test.jsx`, the case MOUNTED BY THE PAGE ALONE (re-run alone; one message to the chair saying what it
-guarantees and which is wrong, the import in `HowToUse.jsx` or the case; cure where the cause lies; if the cure changes what
-`HowToUse.jsx` shows, that message ends the turn); then (3) (iii) for the UNIT AND DESIGN tables alone. The browser table is CURES
+part (this lane's files), L33 named, L34, L35 named, L36 (with L11), L40 to L42 named, L43 (two cured, six closed by measure, five
+named), (2) cured in the case. NEXT: (3) (iii) for the UNIT AND DESIGN tables alone: THE UNIT RED TABLE below and the design
+folder's reds, minus the list's items, each re-run alone first (a base worktree answers "red on the base too?"), cured where its
+cause lies or named with its cause. The browser table is CURES
 BROWSER 2's. HELD: Y-15 point 4 (c) and (e). Not this seat's: `Button.jsx`, `blot.css`, the inks' source; `src/components/editKit/`,
 `src/domain/editKit/`, `src/domain/townEdit/`, `supabase/`, `tests/security/`.
 
@@ -207,7 +207,8 @@ point 5.
 | 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, `3a1b75ebf` | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
 | 32 | `ec9682862` | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
 | 33 | `9cae431fd`, (this commit) | CURES AFTER 6: Z-7 point 5 (g), the inline census banked exactly; STATE whole; CURES AFTER 6 closed |
-| 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, (this commit) | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
+| 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
+| 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, (this commit) | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -866,6 +867,33 @@ server centres them on the base too (its style order differs), so no browser cas
   18.0 s alone against the 20 s timeout (red under load). CAUSE, measured: 17.8 s is the test pressing 278 group heads one event
   at a time, the form (11,066 nodes) drawn again after each. CURE: the same heads pressed once each in one act; end state measured
   equal (278 open, 0 closed, the same nodes). 1.5 and 1.2 s; 33 of 33; no assertion changed, no time added.
+- L40 NAMED (another builder's file): the share flag's first read (`SettlementDetail.jsx` takes `shareOpen` from
+  `shareAskedOnArrival()`, which strips the address; a double first render reads it stripped; the cure weighed in DRAFT ACTIONS'
+  STATE: read without stripping in the initializer, strip in an effect). `SettlementDetail.jsx` is changed on EDIT PAGE 1's, EDIT
+  KIT 2's and EDIT TABS 1's branches, and the share panel is the Sharing's: named to the chair, not touched.
+- L41 NAMED (the browser table, CURES BROWSER 2's): `bookmarks-one-spot` (2) the short window, `dossier-ground` x3.
+- L42 NAMED (EDIT PAGE 1's ground: the readers' pages): `tests/ui/lookPatternGuard.test.jsx` x2, the table of states under
+  "Reveal DM content"; still red alone (2). Its reds withhold more than the case expects, never less (CURES REDS 2's reading).
+- L43, each re-run alone (one run, 14 files, 340 cases, 32 red):
+  - GREEN, CLOSED BY MEASURE: `washWrapper`, `washOutlines`, `lookSiteGallery`, `presumedThings.walker`, `frameFloatingPanel`,
+    `lookChromeIndexTabs`.
+  - CURED: `lookSiteFiveSteps` (2) (`2eb022f06`: the pins re-aimed to STRICT H 1's built words, TABLE.md rows 8, 10, 13, 24);
+    `rawColorLiteral` (1) (857 against 855: About's phone schematics, CURES LOOK 4 (j), added four `'#FFFDF8'`; the schematics now
+    read that paper once from the house's `swatch` map, one key of the same hex in `src/design/tokens.js`, nothing drawn changes;
+    budget banked down to the live 849 with its dated note; a plant reds it at 850).
+  - NAMED, NOT CURED (a register, the engine's corpus or the owner's): `landingFixtureFreshness` (2, the owner's: Y-17 point 2
+    (g)); `chartProportionCensus.walker` (2: ARM 1b's census 17 rows against a floor of 20, ARM 4's derived runs 1 against 3; the
+    look took the charts' runs away; lowering an anti-vacuity floor is the chair's word); `tuningRegister.walker` (6: two tables
+    with no row, `src/domain/voices/bonds.js#BONDS_TUNING` and `roots.js#ROOTS_TUNING`, and the frozen inventory moved with them;
+    rows for another unit's tables are not this seat's to bank); `writerReach.walker` (9: the executed corpus has 1,758 shapes
+    against a frozen 1,746: the engine's writes, a frozen register); `pageCensus.walker` (8: each of eight seeds' rendered dossier
+    no longer reads its banked row P17: a stored register of the page).
+- (2) `tests/ui/dossierRailLive.test.jsx` MOUNTED BY THE PAGE ALONE CURED (`d12eb823c`). WHAT IT GUARANTEES: the rail and its sheet
+  are mounted by `OutputContainer.jsx` alone. RED ALONE: it found `HowToUse.jsx` too. THE CASE WAS WRONG: `HowToUse.jsx` imports
+  nothing; its GUIDE_CONTROLS names the part's path as data ('Actions') for `guideControls.guard`, and the case matched any quoted
+  mention. CURE: the case matches an import (static, re-export, dynamic) with four controls on strings; 24 of 24 (the file whole);
+  a plant (the sheet imported by `HowToUse.jsx`) reds it, sha256 equal after. No page changed. Sent to the chair. FOR THE MERGER:
+  EDIT KIT 2 and EDIT TABS 1 change this file near line 650; this lane near line 353.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none yet.
 
 ## CURES AFTER 6 CLOSED
