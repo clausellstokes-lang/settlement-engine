@@ -2,9 +2,8 @@
  * domain/townEdit/houseRemove.js: REMOVE AN INSTITUTION, the kind `remove-institution` (TOWN HOUSE 1, unit H2).
  *
  * THE CHANGE: `{ kind: 'remove-institution', name }`, any institution the town holds. Refused where the town holds no
- * institution of that name (`unknown_institution`), and, UNTIL TOWN PEOPLE 2's removal of a person is joined, where
- * the institution has a person the simulator made for it (`awaiting_people_removal`, by `madePersonLeaves`, the ONE
- * function that step stands behind: it answers a code and writes nothing).
+ * institution of that name (`unknown_institution`), and with the people's own code where the removal of its made
+ * person refuses (`madePersonLeaves`, the ONE function that step stands behind).
  *
  * WHAT IT DOES: the paired working (houseWorking.js), the removed institution moved LAST in the first roster and absent
  * from the second, the `late` mark read against a working over the roster in its stored order; then its name is
@@ -12,13 +11,19 @@
  * the MAKER added and placed there (who stays, without a place), a handler's house, and a goal that aims at it (dealt
  * again by the simulator's own writer on a stream keyed by the removal and the person). What the town now lacks, a
  * hide or a maker's word that sat on it, and a held part's words that still name it are LISTED in `left`, never mended
- * and never laid on another thing.
+ * and never laid on another thing. ITS MADE PERSON leaves by TOWN PEOPLE 2's removal of a person (removePerson.js), on
+ * the town as it stands once the institution has left, its delta and `left` joined after the institution's own; the
+ * people's `no_face` line for this institution is dropped, since the institution leaves in the same change.
+ * `leftOnRow` (read by the door alone, on a copy of the saved row) hands back the people's own `leftOnRow` for each
+ * person the removal takes, and the hides and the maker's words that sat on the institution.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { dealGoals } from '../../generators/people/goals.js';
 import { pairedWorking, lateInstitutions, sameJson } from './houseWorking.js';
 import { unitLines, powersLeft, FACE_MARK } from './houseAdd.js';
 import { ADDED_PERSON_PREFIX } from './addPerson.js';
+import removePersonKind from './removePerson.js';
+import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../display/galleryVeil.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -44,14 +49,26 @@ export function madePeopleOf(settlement, name) {
 }
 
 /**
- * THE PERSON'S STEP of a removal: an institution's made person leaves by TOWN PEOPLE 2's own removal. Until that
- * commit is joined (the chair names it), this answers a code and writes nothing, so that no institution with a made
- * person is removed before the join.
- * @param {Rec} settlement @param {string} name
- * @returns {{ ok: true } | { ok: false, code: string }}
+ * THE PERSON'S STEP of a removal: each person made for the institution leaves by TOWN PEOPLE 2's own removal
+ * (removePerson.js), in the cast's order, changing the record in place. Its delta and its `left` come back each line
+ * as given, but the people's `no_face` line for this institution, which leaves in the same change. A refusal of the
+ * people's removal refuses the change, with its code. `made` defaults to `madePeopleOf` (the editor's own person of an
+ * added institution is known by the institution's mark).
+ * @param {Rec} settlement @param {string} name @param {Rec[]} [made]
+ * @returns {{ ok: true, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
  */
-export function madePersonLeaves(settlement, name) {
-  return madePeopleOf(settlement, name).length ? { ok: false, code: 'awaiting_people_removal' } : { ok: true };
+export function madePersonLeaves(settlement, name, made = madePeopleOf(settlement, name)) {
+  /** @type {DeltaLine[]} */
+  const delta = [];
+  /** @type {LeftLine[]} */
+  const left = [];
+  for (const person of made) {
+    const r = removePersonKind.apply(settlement, { kind: 'remove-person', id: String(person.id) });
+    if (!r.ok) return { ok: false, code: 'code' in r ? r.code : 'refused' };
+    delta.push(...r.delta);
+    left.push(...(r.left ?? []).filter((l) => !(l.cause === 'no_face' && l.thing.kind === 'institution' && l.thing.name === name)));
+  }
+  return { ok: true, delta, left };
 }
 
 /** The tags the catalogue gives an institution that a town lacks when none is left: the code for each. */
@@ -125,8 +142,7 @@ function apply(settlement, change) {
   const roster = list(settlement.institutions);
   const gone = roster.find((i) => String(i.name ?? '') === name);
   if (!gone) return { ok: false, code: 'unknown_institution' };
-  const person = madePersonLeaves(settlement, name);
-  if (!person.ok) return { ok: false, code: 'code' in person ? person.code : 'refused' };
+  const made = madePeopleOf(settlement, name);
 
   const leftBefore = powersLeft(settlement);
   const rest = roster.filter((i) => i !== gone);
@@ -136,6 +152,9 @@ function apply(settlement, change) {
   const stored = {};
   for (const [part, value] of Object.entries(parts)) { stored[part] = settlement[part]; settlement[part] = value; }
   settlement.institutions = rest;
+  // its made person leaves, on the town as it stands without it (the people's own removal)
+  const person = madePersonLeaves(settlement, name, made);
+  if (!person.ok) return { ok: false, code: 'code' in person ? person.code : 'refused' };
 
   /** @type {DeltaLine[]} */
   const delta = [{ op: 'remove', thing: { kind: 'institution', name }, cause: 'institution_removed' }];
@@ -214,12 +233,40 @@ function apply(settlement, change) {
       left.push({ thing: { kind: 'part', name: 'availableServices' }, cause: 'service_gone', where: key });
     }
   }
-  // 5. the maker's words and hides on it, by their address; a held part's words that still name it
-  for (const where of makerMarksOn(settlement, name)) left.push({ thing: { kind: 'institution', name }, cause: 'maker_mark_on_removed', where });
+  // 5. a held part's words that still name it (the maker's words and hides on it: `leftOnRow`)
   for (const where of namesLeft(settlement, name)) left.push({ thing: { kind: 'part', name: where.split(/[.[]/)[0] }, cause: 'name_still_stands', where });
   const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
   for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
+  // the made person's lines, after the institution's own
+  delta.push(...person.delta);
+  left.push(...person.left);
   return { ok: true, settlement, delta, left };
 }
 
-export default { kind: REMOVE_INSTITUTION, apply };
+/**
+ * What the change leaves on the saved row: the people's own `leftOnRow` for each person the removal takes, then each
+ * hide (the share veil's address on the institution's card or field) and each maker's word that sat on the
+ * institution (`maker_mark_on_removed`, by its address, untouched). Read by the door alone, on a copy of the row.
+ * @param {Rec} row @param {Rec} change
+ * @returns {LeftLine[]}
+ */
+function leftOnRow(row, change) {
+  const name = typeof change.name === 'string' ? change.name : '';
+  const settlement = rec(row.settlement);
+  const house = list(settlement.institutions).find((i) => String(i.name ?? '') === name);
+  if (!house) return [];
+  /** @type {LeftLine[]} */
+  const out = [];
+  for (const person of madePeopleOf(settlement, name)) out.push(...removePersonKind.leftOnRow(row, { kind: 'remove-person', id: String(person.id) }));
+  for (const where of makerMarksOn(settlement, name)) out.push({ thing: { kind: 'institution', name }, cause: 'maker_mark_on_removed', where });
+  const id = CARD_KINDS.institution.idOf(house);
+  for (const d of readShareVeil(row.gallery_member_overrides).deltas) {
+    const at = parseVeilAddress(d.address);
+    if (at && (at.type === 'card' || at.type === 'field') && at.kind === 'institution' && at.id === id) {
+      out.push({ thing: { kind: 'institution', name }, cause: 'maker_mark_on_removed', where: String(d.address) });
+    }
+  }
+  return out;
+}
+
+export default { kind: REMOVE_INSTITUTION, apply, leftOnRow };

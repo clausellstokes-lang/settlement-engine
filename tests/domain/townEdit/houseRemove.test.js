@@ -1,12 +1,13 @@
 /**
- * TOWN HOUSE 1, unit H2: REMOVE AN INSTITUTION through the one door, by the paired working. Until TOWN PEOPLE 2's
- * removal of a person is joined, an institution with a person made for it is refused (`awaiting_people_removal`), so
- * the removals here are of institutions with none. Towns: the fourteen of AMEND 1's scripts and one forged town of
- * each size.
+ * TOWN HOUSE 1, unit H2: REMOVE AN INSTITUTION through the one door, by the paired working; with TOWN PEOPLE 2's
+ * removal of a person joined (TOWN HOUSE 2), an institution's made person leaves with it. On every town two removals
+ * are run: one of an institution with no made person, one of an institution with one. Towns: the fourteen of AMEND 1's
+ * scripts and one forged town of each size.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { madePeopleOf, namesLeft } from '../../../src/domain/townEdit/houseRemove.js';
+import { CARD_KINDS, VEIL_OVERRIDE_KEY } from '../../../src/domain/display/galleryVeil.js';
 import { pairedWorking, workTown, sameJson, WORKED_PARTS } from '../../../src/domain/townEdit/houseWorking.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -26,38 +27,59 @@ beforeAll(() => {
   ].map((t) => {
     const free = t.settlement.institutions.filter((i) => !madePeopleOf(t.settlement, i.name).length);
     const name = free[1 % free.length].name;
+    const faced = t.settlement.institutions.filter((i) => madePeopleOf(t.settlement, i.name).length);
+    const facedName = faced.length ? faced[Math.floor(faced.length / 2)].name : null;
     const save = frozenSave(t.settlement);
-    return { ...t, name, save, result: applyTownChange(save, { kind: 'remove-institution', name }) };
+    return {
+      ...t, name, save, result: applyTownChange(save, { kind: 'remove-institution', name }),
+      facedName, faced: facedName ? applyTownChange(save, { kind: 'remove-institution', name: facedName }) : null,
+    };
   });
 }, 600_000);
 
+/** Both removals of a town, as `[label, name, result]` (a town with no made person has the one). */
+const both = (t) => [[t.label, t.name, t.result], ...(t.faced ? [[`${t.label} (made person)`, t.facedName, t.faced]] : [])];
+/** The value at a stored address of the form `a.b[2].c`. */
+const valueAt = (obj, at) => at.split(/\.|\[(\d+)\]/).filter((k) => k !== undefined && k !== '').reduce((v, k) => (v == null ? v : v[k]), obj);
+/** The towns with an institution that has a made person. */
+const facedTowns = () => towns.filter((t) => t.faced);
+
 describe('remove-institution (H2)', () => {
-  it('U1 (R1): on every town the removal changes only what its delta lists; the rest of the roster stands in order', () => {
+  it('U1 (R1): on every town each removal changes only what its delta lists; the rest of the roster stands in order', () => {
     for (const t of towns) {
-      expect(t.result.ok, t.label).toBe(true);
-      const after = t.result.town.settlement;
-      expect(unlistedDifferences(t.save.settlement, after, t.result.delta), t.label).toEqual([]);
-      expect(t.result.delta[0]).toEqual({ op: 'remove', thing: { kind: 'institution', name: t.name }, cause: 'institution_removed' });
-      expect(after.institutions).toEqual(t.save.settlement.institutions.filter((i) => i.name !== t.name));
+      for (const [label, name, result] of both(t)) {
+        expect(result.ok, label).toBe(true);
+        const after = result.town.settlement;
+        expect(unlistedDifferences(t.save.settlement, after, result.delta), label).toEqual([]);
+        expect(result.delta[0]).toEqual({ op: 'remove', thing: { kind: 'institution', name }, cause: 'institution_removed' });
+        expect(after.institutions).toEqual(t.save.settlement.institutions.filter((i) => i.name !== name));
+      }
     }
   });
 
   it('U5: after a removal the name stands in no stored field but the lines `left` lists by address', () => {
     for (const t of towns) {
-      const listed = new Set(t.result.left.filter((l) => l.cause === 'name_still_stands').map((l) => l.where));
-      expect(namesLeft(t.result.town.settlement, t.name).filter((at) => !listed.has(at)), t.label).toEqual([]);
-      // the fields the start file names as cleaned are never left standing
-      const cleaned = /^(availableServices\.[^.]+\[\d+\]\.institution|stress|stressors|economicState\.(tradeDependencies|activeChains)|defenseProfile|spatialLayout\.quarters\[\d+\]\.landmarks|resourceAnalysis\.gaps|npcs\[\d+\]\.(institution|allegiance|goal\.intent))/;
-      expect([...listed].filter((at) => cleaned.test(at)), t.label).toEqual([]);
+      for (const [label, name, result] of both(t)) {
+        const listed = new Set(result.left.filter((l) => l.cause === 'name_still_stands').map((l) => l.where));
+        expect(namesLeft(result.town.settlement, name).filter((at) => !listed.has(at)), label).toEqual([]);
+        // the fields the start file names as cleaned are never left standing
+        // (a value that only holds the name inside another name, such as a guild of that trade, is not the name)
+        const cleaned = /^(availableServices\.[^.]+\[\d+\]\.institution|stress|stressors|economicState\.(tradeDependencies|activeChains)|defenseProfile|spatialLayout\.quarters\[\d+\]\.landmarks|resourceAnalysis\.gaps|npcs\[\d+\]\.(institution|allegiance|goal\.intent))/;
+        expect([...listed].filter((at) => cleaned.test(at) && valueAt(result.town.settlement, at) === name), label).toEqual([]);
+      }
     }
   });
 
-  it('U2: no person the delta does not name changes', () => {
+  it('U2: no person and no tie the delta does not name changes', () => {
     for (const t of towns) {
-      const named = new Set(t.result.delta.filter((l) => l.thing.kind === 'person').map((l) => l.thing.id));
-      const before = t.save.settlement.npcs.filter((p) => !named.has(p.id));
-      expect(t.result.town.settlement.npcs.filter((p) => !named.has(p.id)), t.label).toEqual(before);
-      expect(t.result.town.settlement.relationships, t.label).toEqual(t.save.settlement.relationships);
+      for (const [label, , result] of both(t)) {
+        const named = new Set(result.delta.filter((l) => l.thing.kind === 'person').map((l) => l.thing.id));
+        const before = t.save.settlement.npcs.filter((p) => !named.has(p.id));
+        expect(result.town.settlement.npcs.filter((p) => !named.has(p.id)), label).toEqual(before);
+        const ties = new Set(result.delta.filter((l) => l.thing.kind === 'tie').map((l) => l.thing.id));
+        expect(result.town.settlement.relationships.filter((r) => !ties.has(r.id)), label)
+          .toEqual(t.save.settlement.relationships.filter((r) => !ties.has(r.id)));
+      }
     }
   });
 
@@ -84,21 +106,49 @@ describe('remove-institution (H2)', () => {
     expect(r.town.settlement.availableServices.food.some((l) => l.institution === t.name)).toBe(false);
   });
 
-  it('(v) the receipt is equal; the record\'s battery finds nothing new; the same change gives the same town', () => {
+  it('(v) the receipt is equal; the record\'s battery finds nothing new (`seat_unfilled` alone, by name, where the seat stands empty); the same change gives the same town', () => {
     for (const t of towns) {
-      const after = t.result.town.settlement;
-      expect(after.generationCoherenceReceipt, t.label).toEqual(t.save.settlement.generationCoherenceReceipt);
-      const seen = new Set(recordBatteryFindings(t.save.settlement).map((f) => JSON.stringify(f)));
-      expect(recordBatteryFindings(after).filter((f) => !seen.has(JSON.stringify(f))), t.label).toEqual([]);
+      for (const [label, , result] of both(t)) {
+        const after = result.town.settlement;
+        expect(after.generationCoherenceReceipt, label).toEqual(t.save.settlement.generationCoherenceReceipt);
+        const seen = new Set(recordBatteryFindings(t.save.settlement).map((f) => JSON.stringify(f)));
+        const empty = result.left.some((l) => l.cause === 'seat_empty');
+        expect(recordBatteryFindings(after).filter((f) => !seen.has(JSON.stringify(f)))
+          .filter((f) => !(empty && String(f.detail).startsWith('seat_unfilled:'))), label).toEqual([]);
+      }
     }
     expect(applyTownChange(towns[3].save, { kind: 'remove-institution', name: towns[3].name })).toEqual(towns[3].result);
+    const f = facedTowns()[1];
+    expect(applyTownChange(f.save, { kind: 'remove-institution', name: f.facedName })).toEqual(f.faced);
   });
 
-  it('an institution with a person made for it waits for the people\'s removal and writes nothing', () => {
-    const t = towns[4];
-    const faced = t.save.settlement.institutions.find((i) => madePeopleOf(t.save.settlement, i.name).length);
-    expect(applyTownChange(t.save, { kind: 'remove-institution', name: faced.name })).toEqual({ ok: false, code: 'awaiting_people_removal' });
-    expect(applyTownChange(t.save, { kind: 'remove-institution', name: 'No such house' })).toEqual({ ok: false, code: 'unknown_institution' });
+  it('an institution\'s made person leaves with it by the people\'s own removal, its lines after the institution\'s own; no `no_face` for it', () => {
+    expect(facedTowns().length).toBeGreaterThan(10);
+    for (const t of facedTowns()) {
+      const made = madePeopleOf(t.save.settlement, t.facedName).map((p) => p.id);
+      const after = t.faced.town.settlement;
+      for (const id of made) expect(after.npcs.some((p) => p.id === id), t.label).toBe(false);
+      const at = made.map((id) => t.faced.delta.findIndex((l) => l.op === 'remove' && l.thing.kind === 'person' && l.thing.id === id));
+      expect(at.every((i) => i > 0), t.label).toBe(true);
+      const own = t.faced.delta.findLastIndex((l) => l.cause === 'institution_removed');
+      expect(Math.min(...at), t.label).toBeGreaterThan(own);
+      expect(t.faced.left.filter((l) => l.cause === 'no_face' && l.thing.name === t.facedName), t.label).toEqual([]);
+    }
+    expect(applyTownChange(towns[4].save, { kind: 'remove-institution', name: 'No such house' })).toEqual({ ok: false, code: 'unknown_institution' });
+  });
+
+  it('leftOnRow: a hide on the institution and on its made person are listed by address, the row untouched', () => {
+    const t = facedTowns()[5];
+    const house = t.save.settlement.institutions.find((i) => i.name === t.facedName);
+    const face = madePeopleOf(t.save.settlement, t.facedName)[0];
+    const address = `card:institution:${CARD_KINDS.institution.idOf(house)}`;
+    const overrides = { [face.id]: { revealDm: false }, [VEIL_OVERRIDE_KEY]: { deltas: [{ address, hidden: true }] } };
+    const save = frozenSave(t.settlement, { gallery_member_overrides: overrides });
+    const r = applyTownChange(save, { kind: 'remove-institution', name: t.facedName });
+    expect(r.ok).toBe(true);
+    expect(r.left).toContainEqual({ thing: { kind: 'institution', name: t.facedName }, cause: 'maker_mark_on_removed', where: address });
+    expect(r.left).toContainEqual({ thing: { kind: 'person', id: face.id }, cause: 'hide_on_removed', where: face.id });
+    expect(r.town.gallery_member_overrides).toEqual(overrides);
   });
 
   it('a crisis\'s levers on it are dropped and listed; a hide or a maker\'s word on it is listed by its address, untouched', () => {
@@ -112,7 +162,7 @@ describe('remove-institution (H2)', () => {
     expect(r.town.settlement._userEdits).toEqual(save.settlement._userEdits);
   });
 
-  it('a person the maker placed there stays, without a place; the person the editor made with an added institution waits with it', () => {
+  it('a person the maker placed there stays, without a place; the person the editor made with an added institution leaves with it', () => {
     const t = towns[2];
     const house = t.save.settlement.institutions.find((i) => !madePeopleOf(t.save.settlement, i.name).length);
     const placed = applyTownChange(t.save, { kind: 'add-person', role: 'the guild master', institution: house.name });
@@ -124,8 +174,13 @@ describe('remove-institution (H2)', () => {
     expect(r.left).toContainEqual({ thing: { kind: 'person', id }, cause: 'placeless', where: house.name });
     const added = applyTownChange(t.save, { kind: 'add-institution', name: 'Pawnbroker' });
     expect(added.ok).toBe(true);
-    expect(applyTownChange(frozenSave(added.town.settlement), { kind: 'remove-institution', name: 'Pawnbroker' }))
-      .toEqual({ ok: false, code: 'awaiting_people_removal' });
+    const face = added.town.settlement.institutions.find((i) => i.name === 'Pawnbroker').townEditFace;
+    const gone = applyTownChange(frozenSave(added.town.settlement), { kind: 'remove-institution', name: 'Pawnbroker' });
+    expect(gone.ok).toBe(true);
+    if (face) {
+      expect(gone.town.settlement.npcs.some((p) => p.id === face)).toBe(false);
+      expect(gone.delta).toContainEqual({ op: 'remove', thing: { kind: 'person', id: face }, cause: 'removed' });
+    }
   });
 
   it('U8: a canon town is refused at the door', () => {
