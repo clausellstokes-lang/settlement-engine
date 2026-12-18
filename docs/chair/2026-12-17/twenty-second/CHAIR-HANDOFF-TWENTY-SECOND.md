@@ -970,3 +970,39 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     now, coming after an ending rather than interrupting one.
   - 4. Y-33 STANDS. TIPS, read by name at 03:32 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
     them.
+
+- **Y-35 THE OWNER'S WORD ON THE FORGING SCREEN'S ENDING: THE FILM HOLDS STILL ON ARRIVAL WHILE THE PAPER FADES, THEN
+  MOVES AGAIN AS THE WASH LIFTS; THE PAPER SLOWER (written 03:58 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-33's pictures: "So here's the change. I would actually make it so the fade out
+    starts after traveling is done completely. As in we are at the point where the map stops moving and the scroll is
+    at a stand still. Then we pause the animation of the background. The paper fades and when it fades completely, we
+    resume the animation in the background. This also means we can slow down the paper animations. Your thoughts?"
+  - 2. THE CHAIR'S VIEW, asked for, as told to the owner: better. The arrival becomes a moment: the journey ends, all
+    goes still, the paper lifts away, and the scroll rises as the colour returns. The paper no longer races the film
+    to one frame. The scroll turns at the film's own speed, in about a second in place of about a third of one (Y-34
+    point 3 (b)). Two catches, met below: the film never stands quite still (its camera drifts slowly to the last
+    frame, and the scroll starts to lift about 12.1 s in), and the pause by itself frees no time, the fade moving from
+    before the arrival to after it, so a slower paper makes the screen longer.
+  - 3. RULED by the chair, the owner's to strike, and drawn in `drawings/FORGING-BOX.md` (THE FILM'S MOTION, THE PACE,
+    THE SEAL, THE ENDING): (a) THE ARRIVAL: the film glides as before and eases to a stop about 12.05 s in, the travel
+    done and the scroll lying flat at the compass mark, just before it starts to lift; it eases over the last half
+    second of screen time before the stop. The full view's 0.8 s ends as the film stops. (b) THE HOLD: the film holds
+    still while the paper, with its words, blots and seal, fades out, in about 600 ms (Y-33's 400), easing in and out.
+    (c) THE RESUME: when the paper is gone the film moves again, from rest to its own speed in about 250 ms and then
+    at its own speed, so the scroll lifts and turns upright in about a second; the wash lifts as it moves, on the
+    owner's curve of Y-33 (half gone half a second after it starts, gone at one second); a quarter second after the
+    wash is gone the settlement opens. (d) THE PAPER SLOWER: the seal's moulding takes about 500 ms (Y-31's 360, as
+    Y-32 point 3 (c) offered); the lines get about 333 ms each where they would have less, the screen growing by up to
+    1 s for it, and screens whose lines already have that do not grow; Y-33's floor stands (no line in less than about
+    180 ms, the screen growing as that needs). So the screen takes about 5.2 s at the least (Y-33: about 4.8 s) and
+    still about 10.8 s at the most. (e) THE SCALE: the seal's moment and the fade keep these lengths on a screen of
+    7.18 s and scale with the screen's length, between three quarters and one and a quarter times; the full view, the
+    wash's lift and the last quarter second do not scale. (f) ON THE MOCKUP'S VILLAGE (a 5.38 s window): the screen
+    takes 7.18 s in place of 6.18; the lines end at about 3.33 s, about 333 ms each (Y-33: about 257 ms); the seal has
+    formed by about 4.53 s; the full view runs to about 5.33 s; the film stops then and the paper fades to about 5.93
+    s; the film moves again and the wash lifts, half gone at about 6.43 s and gone at about 6.93 s; the scroll stands
+    by about 7 s; and the settlement opens at about 7.18 s. (g) Where the film does not play, the screen keeps Y-31's
+    pace exactly, as Y-33 point 2 (e) has it.
+  - 4. Y-33 point 2 (b) to (d) give way to this, its full view standing; Y-34 stands, its point 3 (b) met by this.
+    PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records them. TIPS, read by name at 03:58
+    UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives them.
