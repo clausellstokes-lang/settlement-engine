@@ -148,6 +148,12 @@ begin
           or tg_op = 'UPDATE' and (new.shared_copy is distinct from old.shared_copy or new.shared_at is distinct from old.shared_at)) then
     raise exception 'The shared copy is written by Update shared page alone' using errcode = '42501';
   end if;
+  -- (the chair's ruling S4 of 19:47 UTC) the edits are written by save_dossier_part alone
+  if current_user in ('anon', 'authenticated')
+     and (tg_op = 'INSERT' and coalesce(new.dossier_edits, '[]'::jsonb) <> '[]'::jsonb
+          or tg_op = 'UPDATE' and new.dossier_edits is distinct from old.dossier_edits) then
+    raise exception 'The edits are written by the save of a part alone' using errcode = '42501';
+  end if;
   -- a share that begins is a press: a row that comes to be shared (with no copy, or not shared before this write) takes a
   -- fresh copy in the same write, on every path
   if (new.is_public or new.unlisted_slug is not null)
@@ -412,13 +418,14 @@ as $$
 declare
   ds jsonb := public._veil_read(ov);
   now_closed boolean;
+  lw jsonb;
   rest jsonb;
 begin
   if address ~ '^field:npc:.+:secret$' then
-    -- a secret's own eye: its last writing
-    now_closed := coalesce((select (d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(public._veil_clamp(ov #> '{$veil,deltas}')) as d
-                             where d ->> 'address' = address), false);
-    if now_closed = closed then
+    -- a secret's own eye has three states (the chair's ruling S2 of 19:47 UTC): written shown, written hidden, not written (it
+    -- follows the switch). Opened, it is written shown unless its last writing is shown; closed, hidden unless it is hidden.
+    lw := (select d -> 'hidden' from jsonb_array_elements(public._veil_clamp(ov #> '{$veil,deltas}')) as d where d ->> 'address' = address);
+    if lw is not distinct from to_jsonb(closed) then
       return ov;
     end if;
   else

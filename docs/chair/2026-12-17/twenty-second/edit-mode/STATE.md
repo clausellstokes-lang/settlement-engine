@@ -1,8 +1,9 @@
-# EDIT MODE: STATE (EDIT MODE 7, at work; succeeding EDIT MODE 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 7, closed at its line; succeeding EDIT MODE 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 7, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 18:55 UTC by pointer at `0130dbfd65f44a196b74342dc1abd7fb0105a5bd`, where EDIT MODE 6 closed; its start
-file's sha256 matched. It builds the server half alone, in the order of the chair's message of 18:57 UTC.
+file's sha256 matched. It builds the server half alone, in the order of the chair's messages of 18:57 and 19:47 UTC. It closed at its
+context line (300,000 by its own estimate) on 2026-12-18 after its push of S4 and S2 (a), every commit pushed.
 
 Seat: EDIT MODE 6, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at 15:58 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
@@ -89,6 +90,10 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      press, the save of one part and the eye refuse a town that is not active, as a town not found, and write nothing; the
      preview and the status still answer; means (B), the test added to each, as 102 did); L2 ONE FIELD, ONE NAME (a key that is
      text is a name, a position a JSON number alone); N1 a part of no kind is never sent (a pin). L3 and L4 are carried below.
+  6c. THE CHAIR'S RULINGS OF 19:47 UTC ON (iii): (iii) STANDS. BUILT (EDIT MODE 7), red first, with plants: S4 THE EDITS HAVE ONE
+     WRITER (a client's direct write of `dossier_edits`, on an insert that carries any or an update that changes them, is refused;
+     `save_dossier_part` writes them); S2 (a) A SECRET'S EYE HAS THREE STATES (written shown, written hidden, not written: it
+     follows the switch). NOT BUILT, next in order: S5 (2), S2 (b) with S3's measure (see the RESUME PLAN).
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -115,6 +120,7 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    server. NO LIST OF REFUSED FIELDS (the chair's word of 19:37 UTC, N1): the server's own table of kinds is the refusal, and a
    part of no kind (the Compendium's culture, faith, magic and calamity) applies nowhere and is sent to no one. A POWER'S
    DESCRIPTION (N2) is listed by no kind, on the server or in the kit: it takes an eye and never a quill.
+   THE EDITS HAVE ONE WRITER (S4): no client writes `dossier_edits` directly; `save_dossier_part` is the one writer.
    A LOCKED TOWN IS READ-ONLY (L1): the press, the save of one part and the eye refuse a town whose access is not active,
    answering as for a town not found, and write nothing; the preview and the status still answer the maker.
 2. `shared_copy`: what the shared pages serve, as it stood at the last press: the record, the narrated copy and its
@@ -133,7 +139,10 @@ refused with an error):
   writes exactly what the kit's `overridesAfterEye` writes when it moves that eye that way: a card closed is written hidden;
   opened, its writing is taken away (a person's through the person's own entry, as the veil writes it), so nothing the share's
   defaults hide is opened; the veil's clamp of the list included. A secret's eye is a mark of its own in the share's list, never
-  the person's own entry: closed, it is written hidden; opened, it is written shown. Returns the row's hides
+  the person's own entry, with three states: written shown, written hidden, or not written (it follows the switch); closed, it
+  is written hidden unless it already is; opened, written shown unless it already is. THE EYE'S REACH (S6): it takes every eye
+  the kit can move today, a card's and a secret's; the day the kit gains an eye on anything else (a heading, a tab, a class),
+  this function widens in the same push, with parity. Returns the row's hides
   (`gallery_member_overrides`) after the write. What a closed eye does to the shared page acts at once; an opening shows again at
   once only what the last press sent, else it waits for the press. A secret is sent at all only with the switch on "No" at the
   press.
@@ -243,9 +252,11 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | L1 of 19:37 UTC: a locked town (EDIT MODE 7) | set to each locked state: the save of one part, the eye and the press refused as not found, the row unchanged; the preview and the status answer and write nothing; Stop sharing works (a pin) | red on `2756b911` | the save's test taken out: red; sha256 equal after |
 | L2 of 19:37 UTC: one field, one name (EDIT MODE 7) | '0', '+0', ' 0', '00', '-1' and other texts as a key after the first: refused; the number kept | red on `2756b911` | the old rule of any text: red; sha256 equal after |
 | N1, N2 of 19:37 UTC: a part of no kind (EDIT MODE 7) | entries on the culture, the calamity, the magic and a power's description are kept and never sent on the listed and players' reads; an edit of a kind is (the positive control) | a pin | the edits served unfiltered: red; sha256 equal after |
+| S4 of 19:47 UTC: one writer of the edits (EDIT MODE 7) | the maker's direct update and an insert carrying edits refused; an insert with none and the save of one part land | red on `c7130406` | the guard's clause out: red; sha256 equal after |
+| S2 (a) of 19:47 UTC: three states (EDIT MODE 7) | a secret's eye with no writing, opened, is written shown; each way twice changes nothing | red on `c7130406` | the two-state reading: red; sha256 equal after |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 53 of 53.
+The case file now holds 55 of 55. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -334,6 +345,8 @@ their red cases had stopped early at the base, so the base times were short. One
 - (EDIT MODE 7) MEASURED, NOTHING CLOSED (C 1 (c)): no client writes `dossier_edits` on any lane (the kit only reads it), so its
   direct write could be refused, leaving `save_dossier_part` the one writer; `gallery_member_overrides` is still written directly by
   the Gallery's forms, the rename's carry of the hides and the kit's eye, so it cannot be closed now. Told the chair.
+- (EDIT MODE 7) AN EDGE TO SETTLE THE DAY CUSTOM CONTENT OPENS (the chair's word S5 (1)): the server's test of a house of crime
+  left open may count a custom house that the engine, which reads no custom tag, does not.
 - (EDIT MODE 7) L3, FOR WHOEVER ADDS A PERSON'S KIND TO `_edit_part_at` AND `_edit_part_fields` (the chair's word of 19:37 UTC): in
   the same push, a case of its own pins that no edit within a person whose eye is closed is sent by any read, whatever the
   served record still holds of that person.
@@ -433,7 +446,10 @@ Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
-RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 18:57 UTC, E1 whole as handed on; 9b3eab28 read and ruled; G-P11,
+RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 19:47 UTC, (iii) read and standing; S1 the secret's mark stands;
+S2 what the secret's eye does (three states, and a secret served by its own eye while the switch says Yes); S3 the old per-person
+switch to be measured; S4 the edits' direct write closed; S5 the two edges of B (4) (leave the custom one; cure the powers: the
+line stands on what readers are sent); S6 the eye's reach; and the order. 18:57 UTC, E1 whole as handed on; 9b3eab28 read and ruled; G-P11,
 E11's served form and the maker's words by the part, with their particulars; two small cures placed. 19:37 UTC, (ii) read and
 standing, with three cures (L1 the locked town, L2 one field one name, L3 a person's closed eye when the kind comes), one thing to
 carry for the merger (L4), and the word on N1 (no list of refused fields) and N2 (a power's description takes no quill). Never pushed; a successor
@@ -477,27 +493,36 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 7 is at work; its last push is the lane's tip; read the lane by name. The order is the chair's message of 18:57 UTC.
+EDIT MODE 7 closed at its line; its last push is the lane's tip; read the lane by name. The order is the chair's of 19:47 UTC.
 E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
-   for entries newer than Z-8 naming EDIT MODE. The particulars of E1, G-P11, E11's served form and D1 were given by message only;
-   a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 50 of 50 (about three minutes),
-   `tests/security/closedPowerFigures.test.js` 3 of 3. `tests/security/hostedDefaultGrants.pglite.test.js` is red since 225 (step 5).
+   for entries newer than Z-9 naming EDIT MODE. The particulars of E1, G-P11, E11's served form, D1, L1 to L4, S1 to S6 were given
+   by message only; a successor asks the chair for them.
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 55 of 55 (about three minutes),
+   `tests/security/closedPowerFigures.test.js` 3 of 3. `tests/security/hostedDefaultGrants.pglite.test.js` is red since 225 (step 7).
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a push's hook
-   or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal.
-4. DONE BY EDIT MODE 7: the pin of B (4) (`197ab8da`); (ii) D1 with the refusal and `save_dossier_part` (`18de27cf`); (iii)
-   `set_dossier_eye` and a secret's own eye (`2756b911`). WAITING FOR THE CHAIR'S WORD on (ii) and (iii) before E11 is built upon
-   them, and on: the client's direct write of `dossier_edits`, two edges of B (4) sent by message. (ii) STANDS (19:37 UTC); its
-   cures L1, L2 and N1 are built (see 6b); L3 and L4 are carried.
-5. (iv) E11 as PLACE, THEN CUT, with the look by place, as the chair's message of 18:57 UTC (E) rules it, its cases named there;
-   `_served_edits` gives way to it, and the stored list of edits is served to no one. One message with what the reads then send;
-   go on.
-6. (v) `tests/security/hostedDefaultGrants.pglite.test.js`: class every function of 225 in `tests/security/functionGrantClasses.js`
-   by its grants (the press, `preview_shared_page`, `shared_page_status`, `save_dossier_part`, `set_dossier_eye` granted to
-   signed-in accounts; every helper revoked from everyone; the two trigger functions), THE CLASSES SENT TO THE CHAIR BEFORE THE
-   PUSH, which ends the turn; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name. Then the two small cures of
-   (F): a share that begins takes the frozen page away as the press does; what is sent holds only what a page may draw (measure
-   first, the table to the chair). Then the status's cost measured on a town of the largest size. Then E3 by kind, E6, E8, E9 at 225.
+   or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal. Cases lay edits
+   as the server's own write (`w.q`), never as the maker's direct write, which S4 refuses.
+4. DONE BY EDIT MODE 7: the pin of B (4) (`197ab8da`); (ii) (`18de27cf`, standing); (iii) (`2756b911`, standing); L1, L2, N1
+   (`c7130406`); S4 and S2 (a) (the last push).
+5. S5 (2), THE POWERS, one rule: THE LINE STANDS ON WHAT READERS ARE SENT. In `_closed_houses_cut` the open-crime test counts a
+   house of crime left open AND a criminal power left open (by what the same read sends), never a closed thing nor a thing no read
+   sends; measure whether the engine's other counts (running criminal chains, covert crime) are sent by any read: if one is, name it
+   to the chair and build nothing for it. Extend the parity pin of `197ab8da` over the powers (the engine's `crimeSignalOf` seats:
+   a power whose category is criminal), with a plant. One message with the sha; go on.
+6. S2 (b) WITH S3's MEASURE, PUSHED ALONE, THEN END THE TURN: a person's secret served by its own eye while the switch says Yes
+   (on the listed way and the import read; never on the private link): that person's secret and nothing else the switch withholds,
+   from the same masked source 217's point (15) reads for a revealed person; the card's eye wins; every other cut holds. A secret is
+   sent exactly when, at the last press, the card was open and (its eye written shown, or the switch at No and its eye not written
+   hidden), and its eye has not been closed since. Cases red first, each named in the chair's message (Yes with one eye shown; the
+   card closed; No with one eye hidden; shown, pressed, closed; the private link; the import read; the preview equal to the read; a
+   plant each way). S3: measure and send by message what an entry's `revealDm` true sends today on each read, what the press does with
+   it, whether any page still writes it; build nothing of it.
+7. THEN, AS PLANNED: (iv) E11 as PLACE, THEN CUT, with the look by place (the chair's message of 18:57 UTC, E), `_served_edits`
+   giving way to it, the stored list served to no one; then (v): the grants' classes of every function of 225 in
+   `tests/security/functionGrantClasses.js` (the press, the preview, the status, `save_dossier_part`, `set_dossier_eye` to signed-in
+   accounts; every helper revoked; the two trigger functions), SENT TO THE CHAIR BEFORE THE PUSH, which ends the turn; run it and
+   `migration213AccessClosures`, `galleryMakerIdentity`; then the two small cures (F) (a share that begins takes the frozen page away;
+   what is sent holds only what a page may draw, measured first); the status's cost on the largest town; E3 by kind, E6, E8, E9.

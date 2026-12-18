@@ -79,7 +79,8 @@ async function boot() {
   const anon = (sql, args) => as('anon', '', () => q(sql, args));
   const tryIt = async (fn) => { try { await fn(); return null; } catch (e) { return e; } };
   const press = () => owner('select public.update_shared_page($1)', [S]);
-  const edit = (edits) => owner('update public.settlements set dossier_edits = $2::jsonb where id = $1', [S, JSON.stringify(edits)]);
+  // (S4 of 19:47 UTC) no client writes the edits: a case lays them as the server's own write
+  const edit = (edits) => q('update public.settlements set dossier_edits = $2::jsonb where id = $1', [S, JSON.stringify(edits)]);
   const gallery = async (slug) => (await anon('select to_jsonb(d) as d from public.get_gallery_dossier($1) d', [slug]))[0]?.d ?? null;
   const players = async (slug) => (await anon('select public.get_unlisted_dossier($1) as d', [slug]))[0]?.d ?? null;
   const imported = async (slug) => (await reader('select to_jsonb(d) as d from public.import_gallery_dossier($1) d', [slug]))[0]?.d ?? null;
@@ -1333,7 +1334,7 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
   };
   const MILL = `card:institution:${CARD_KINDS.institution.idOf(TOWNR.institutions[0])}`;
   const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [R, ...args]);
-  const edits = (list) => set('dossier_edits = $2::jsonb', [JSON.stringify(list)]);
+  const edits = (list) => w.q('update public.settlements set dossier_edits = $2::jsonb where id = $1', [R, JSON.stringify(list)]);
   const column = async () => (await w.q('select dossier_edits from public.settlements where id = $1', [R]))[0].dossier_edits;
   const save = async (part, entries) => (await w.owner('select public.save_dossier_part($1, $2, $3::jsonb) as v', [R, part, JSON.stringify(entries)]))[0].v;
   const served = async () => {
@@ -1406,6 +1407,20 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
       expect(said(v, ['MAKER FAIR']), `positive control, ${road}: an edit of a kind is sent`).toEqual(['MAKER FAIR']);
       expect(said(v, mine.slice(0, 5).map((e) => e.html)), road).toEqual([]);
     }
+    await edits([]);
+  });
+
+  it("S4 of 19:47 UTC: a client's direct write of the edits is refused, on an insert and an update; save_dossier_part's write lands", async () => {
+    const one = [{ part: FAIR, field: ['description'], html: 'DIRECT' }];
+    expect(String((await w.tryIt(() => w.owner('update public.settlements set dossier_edits = $2::jsonb where id = $1', [R, JSON.stringify(one)])))?.message),
+      'the maker\'s direct update').toMatch(/save of a part alone/);
+    expect(String((await w.tryIt(() => w.owner(`insert into public.settlements(id, user_id, name, tier, data, dossier_edits)
+      values ('00000000-0000-0000-0000-000000002b02', $1, 'Direct', 'town', '{}'::jsonb, $2::jsonb)`, [OWNER, JSON.stringify(one)])))?.message),
+      'an insert that carries edits').toMatch(/save of a part alone/);
+    expect(await w.tryIt(() => w.owner(`insert into public.settlements(id, user_id, name, tier, data) values ('00000000-0000-0000-0000-000000002b03', $1, 'Plain', 'town', '{}'::jsonb)`, [OWNER])),
+      'positive control: an insert with none').toBeNull();
+    expect(await column(), 'nothing written').toEqual([]);
+    expect(await save(FAIR, [{ field: ['description'], html: 'BY THE SAVE' }]), "the function's write lands").toEqual([{ part: FAIR, field: ['description'], html: 'BY THE SAVE' }]);
     await edits([]);
   });
 
@@ -1588,6 +1603,18 @@ describe("the chair's message of 18:57 UTC (C 1 (a), (m), E3b): one eye moved, o
     await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [E]);
   });
 
+  it("S2 (a) of 19:47 UTC: a secret's eye has three states: opened with no writing, it is written shown; each way twice changes nothing", async () => {
+    const SEC = `field:npc:${VIC}:secret`;
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [E]);
+    const shown = await eye(SEC, false);
+    expect(readShareVeil(shown).deltas, 'opened with no writing: written shown').toEqual([{ address: SEC, hidden: false }]);
+    expect(await eye(SEC, false), 'twice: nothing changes').toEqual(shown);
+    const hid = await eye(SEC, true);
+    expect(readShareVeil(hid).deltas, 'closed: written hidden').toEqual([{ address: SEC, hidden: true }]);
+    expect(await eye(SEC, true), 'twice: nothing changes').toEqual(hid);
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [E]);
+  });
+
   it("E3b, (m): a secret's own eye is a mark of its own, never the person's switch; closed, that secret alone is not sent, at once", async () => {
     const SEC = `field:npc:${UNA}:secret`;
     await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb, gallery_share_dm = true where id = $1", [E]);
@@ -1651,6 +1678,7 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
   const share = (way, id = T) => w.owner(`select public.${way === 'gallery' ? 'publish_settlement' : 'share_settlement_unlisted'}($1)`, [id]);
   const press = (id = T) => w.owner('select public.update_shared_page($1)', [id]);
   const EDIT = { part: RAID, field: ['description'], html: 'EDITED ROLE' };
+  const putEdits = (list) => w.q('update public.settlements set dossier_edits = $2::jsonb where id = $1', [T, JSON.stringify(list)]);
 
   beforeAll(async () => {
     w = await boot();
@@ -1670,7 +1698,8 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
         // an edit; the covert person rides the record
         await hides([card('npc', TOWNP.npcs[2], true), card('institution', CREST, true),
           { address: 'class:faction:description', hidden: true }, { address: `field:faction:${GUILDP}:description`, hidden: false }]);
-        await set('gallery_share_dm = $2, dossier_edits = $3::jsonb', [dm, JSON.stringify([EDIT, { part: FAIR, field: ['description'], html: 'EDITED KIT' }])]);
+        await set('gallery_share_dm = $2', [dm]);
+        await putEdits([EDIT, { part: FAIR, field: ['description'], html: 'EDITED KIT' }]);
         const before = await reader(way);
         const pre = await preview(way);
         if (JSON.stringify(timesAside(pre)) !== JSON.stringify(timesAside(before))) differs += 1;
@@ -1680,7 +1709,8 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
         expect(timesAside(pre), `${way}, ${dm ? 'No' : 'Yes'}`).toEqual(timesAside(after));
         // back to a plain town for the next round
         await hides([]);
-        await set("gallery_share_dm = false, dossier_edits = '[]'::jsonb");
+        await set('gallery_share_dm = false');
+        await putEdits([]);
         await press();
       }
     }
@@ -1706,7 +1736,7 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     await share('link');
     await set('party_live = true');
     await press();
-    await set('dossier_edits = $2::jsonb', [JSON.stringify([EDIT])]);
+    await putEdits([EDIT]);
     const row = async () => (await w.q('select to_jsonb(s) as r from public.settlements s where id = $1', [T]))[0].r;
     const stamp = async () => (await w.q('select version from public.settlement_party_live where settlement_id = $1', [T]))[0]?.version ?? null;
     const [r0, s0] = [await row(), await stamp()];
@@ -1717,7 +1747,8 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     expect(await w.tryIt(() => w.reader('select public.preview_shared_page($1, $2)', [T, 'gallery'])), 'another account').toBeTruthy();
     expect(await w.tryIt(() => w.anon('select public.preview_shared_page($1, $2)', [T, 'link'])), 'signed out').toBeTruthy();
     expect(await w.tryIt(() => w.owner('select public.preview_shared_page($1, $2)', [T, 'elsewhere'])), 'no such way').toBeTruthy();
-    await set("party_live = false, dossier_edits = '[]'::jsonb");
+    await set('party_live = false');
+    await putEdits([]);
     await share('gallery');
     await press();
   });
@@ -1732,13 +1763,13 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     expect((await status()).up_to_date, 'one eye closed since the press (it acted at once)').toBe(true);
     await hides([card('npc', TOWNP.npcs[1], false)]);
     expect((await status()).up_to_date, 'that eye opened again').toBe(true);
-    await set('dossier_edits = $2::jsonb', [JSON.stringify([EDIT])]);
+    await putEdits([EDIT]);
     st = await status();
     expect(st.up_to_date, 'an edit').toBe(false);
     expect(st.unsent_edits, 'the edit readers are not yet sent, as it stands').toEqual([EDIT]);
     await press();
     expect(await status(), 'pressed').toMatchObject({ up_to_date: true, unsent_edits: [] });
-    await set("dossier_edits = '[]'::jsonb");
+    await putEdits([]);
     st = await status();
     expect(st.up_to_date, 'a rewind').toBe(false);
     expect(st.unsent_edits, 'the part readers still see edited (D1 (e): by part and field)').toEqual([{ part: EDIT.part, field: EDIT.field, removed: true }]);
