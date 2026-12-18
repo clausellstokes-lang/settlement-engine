@@ -10,7 +10,9 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
   alone); the chair's word of 20:22 UTC (the search's card through the kit, G-T7) built in the third push. The chair reads them whole.
-- (2) Relationships: BUILT, pushed alone (eyes on ties and conflicts; a tie's quill waits for the chair's word, G-T7).
+- (2) Relationships: BUILT, pushed alone at `0825a634818a` (eyes on ties and conflicts); the chair's word of 21:16 UTC built after it:
+  the search's tie card through the kit and a tie's quill drawn (point 1), a tie's marks first in its line in Edit mode (point 2), a
+  conflict's eye named by its head (point 5).
 - (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
@@ -85,7 +87,7 @@ kit), `src/domain/editKit/kinds/relationships.js` (new: the kind), `src/domain/e
 
 | part | address | eye | quill | fields (key, lead) |
 |---|---|---|---|---|
-| each tie between two people (`relationships`) | `card:relationship:<veil id>` | yes, at the end of the tie's lead line ("A, kind, B"), which always stands; never inside its press | WAITS (G-T7, below) | `description` (none), `tension` (none) |
+| each tie between two people (`relationships`) | `card:relationship:<veil id>` | yes, on the tie's lead line ("A, kind, B"), which always stands, never inside its press: in Edit mode first in the line (a phone floats it at the right of the FIRST line), out of it last | yes, where the tie holds a description or a tension | `description` (none), `tension` (none) |
 | each conflict (`conflicts`) | `card:conflict:<veil id>` | yes, at the end of its head line | no, and no kind | none |
 | Neighbour Network, Cross-Settlement Contacts, Cross-Settlement Engagements, the emergent count, the filters, the neighbour mirror | none (no card of the veil) | no | no | none |
 
@@ -97,17 +99,17 @@ NO QUILL on a conflict: its stakes are one word the engine picks ("Custom" in th
 sentence (`desc`) is printed by the tab only where it has no issue (none in the measured towns) and on the Chronicle panel from the
 powers' copy of the same conflict; its parties and its issue are its identity (the veil's floor).
 
-A TIE'S QUILL WAITS (G-T7): a tie's description and tension are printed on this tab, through the kit, and on the dossier search's
-tie card (`NPCRelCard2`, `src/components/new/npcComponents.jsx` lines 172 and 173), outside it. Named to the chair before any
-change of that file; until its word the tab's constant `TIE_QUILL` is false, so no tie draws a quill and no edit of a tie can be
-made, while the kind and the fields' words through the kit stand ready. A case holds it: while a place prints those words outside
-the kit, no tie draws a quill.
+A TIE'S WORDS READ ONE WAY (G-T7, the chair's grant of 21:16 UTC): a tie's description and tension are printed in two places, both
+through the kit: the tab (`FieldWords`) and the dossier search's tie card (`NPCRelCard2`, `src/components/new/npcComponents.jsx`
+lines 172 and 173, through `TieFieldWords` in `src/components/new/tabs/personFieldWords.jsx`: the kit's `FieldWords` inside the
+card's own frame, the frame left out where the words are all deleted). A census case counts the places.
 
 The measure (six towns, village to city, two seeds each): every tie carries its own `id`, all unique (4 to 73 ties a town); 0 to 3
 conflicts a town, each also held in `powerStructure.conflicts` with the same veil id (the kind would find the part in `conflicts`
 alone).
 
-FOR THE SERVER'S BUILDER (kept for the day the tie's quill is drawn):
+FOR THE SERVER'S BUILDER (a tie's words are saved by the page's kit only, and go to no server until the server's builder binds
+them: the chair's K6 of 21:31 UTC):
 
 | kind | veil card kind | home list (the part is found here alone, exactly once) | fields, key for key (lead) | address |
 |---|---|---|---|---|
@@ -149,9 +151,23 @@ into a scratch worktree there: 7 red; the two inert cases green by construction)
 | G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold or filter moved | a storage write: red |
 | G-T4: no look, voice or tell printed; no such field | (as on NPCs) |
 | G-T5: a tie whose words are all deleted keeps its eye; its lines leave whole | the marks drawn only where the description stands: red (3); the deleted line kept: red |
-| G-T7: the census of the places that print a tie's words; the quill held while one is outside the kit | `TIE_QUILL` true: red (3) |
+| G-T7 (first push): the census; the quill held while a place was outside the kit | `TIE_QUILL` true: red (3) |
 
-G-T6 for the tab: the 30 test files that name `RelationshipsTab` or `relationshipsView`: 27 green; red on this tree and red alike on
+After the chair's word of 21:16 UTC (red first on `0825a634`: 4 red of 11, the new cases copied there; the pin of the held quill
+turned round):
+
+| case | plant (each taken out, the sha256 equal after) |
+|---|---|
+| G-T2: the census now counts a quill on each tie with words (2 of 3 in the fixture) and none on a conflict; G-T3: every quill's press to `openPart` | the tie's quill withheld: red (3) (`RelationshipsTab.jsx` `a44ea0ad...9818`) |
+| point 2: in Edit mode a tie's marks stand first in its lead line; out of it last | the marks after the names in Edit mode: red (5) (`1fec552f...1482`) |
+| point 5: a conflict's eye named by its head as the tab prints it ("Hide Moderate tension Council vs Guild · Who sets the ford toll") | (a pin of the words) |
+| G-T7: the census of the places that print a tie's words (four lines in two files), every one through the kit; the quill drawn | the search card's tension off the kit: red (2) (`npcComponents.jsx` `b60f5465...69be`) |
+| G-T7: the search's tie card prints the maker's words in its own frame; words all deleted leave the frame out | the frame kept: red (`personFieldWords.jsx` `39c1f5c4...7b07`) |
+| G-T7: on a reader's page, with no provider and with one not the maker's, the card's markup equals the card with the kit and the helper away | the helper adding an element: red (2) |
+
+G-T6 after the chair's word of 21:16 UTC: the 64 test files that name the tab, its view, the card's file or the search results,
+by name: reds only as on the bases above (rawColorLiteral 858, voiceMechanics 2, handlerNotCrossed 2, proseNumerics 2,
+phoneChromeFloor 3, peopleRollProves 1, silentFamilyRenders 1). Earlier: the 30 test files that name `RelationshipsTab` or `relationshipsView`: 27 green; red on this tree and red alike on
 the base (not of this lane): dossierWordsHold 1, silentFamilyRenders 1 (both in the NPCs list above), voiceMechanics 2 (the same on
 `ead93759`). The NPCs cases re-run with the fixture's ties: 16 of 16.
 
@@ -160,8 +176,8 @@ the base (not of this lane): dossierWordsHold 1, silentFamilyRenders 1 (both in 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
 - Relationships: a tie named by its two people as its press names them, "{A} and {B}" ("Hide Alda Reeve and Bran Smith"); a
-  conflict by its two parties as its head prints them, "{A} vs {B}" ("Hide Council vs Guild"). FOR THE OWNER: the kit's drafted
-  names, the part named as the page prints it.
+  conflict by its own head as the tab prints it, "Hide " and then that head ("Hide Moderate tension Council vs Guild · Who sets the
+  ford toll"; the chair's word of 21:16 UTC, point 5). FOR THE OWNER: the kit's drafted names, the part named as the page prints it.
 
 G-T7 (the chair's word of 20:22 UTC):
 
@@ -186,15 +202,16 @@ proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e20
 - A person whose record holds no constraint takes its eye and no quill (nothing of it the maker may change), as History's tension
   kept as a bare sentence takes no quill.
 - The person's marks stand at the end of the lead's line, after the pin, as History's stand at the end of their line.
-- A tie's marks stand at the end of its lead line, after the second person and the emergent mark, never inside the role line's
-  press (a press inside a press is not one control); a conflict's at the end of its head, after the issue.
+- A tie's marks stand in its lead line, never inside the role line's press (a press inside a press is not one control): in Edit
+  mode first (ruled, point 2), out of it after the second person and the emergent mark; a conflict's at the end of its head.
 - Every tab's kinds are gathered in `kinds/index.js`, so the kit's file takes one import and one spread once, for every tab.
 
 ## FOR THE MERGER
 
-- `src/components/new/npcComponents.jsx` (the chair's grant of 20:22 UTC): line 563, the constraint's lead and words handed to
-  `ConstraintWords`; and one import line added at the end of the file (`import { ConstraintWords } from
-  './tabs/personFieldWords.jsx';`), so no cited line moves (as HistoryTab.jsx keeps its last import). Nothing else in the file.
+- `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
+  handed to `ConstraintWords`; lines 172 and 173, a tie's description and tension handed to `TieFieldWords` in their own frames;
+  and one import line added at the end of the file (`import { ConstraintWords, TieFieldWords } from './tabs/personFieldWords.jsx';`),
+  so no cited line moves (as HistoryTab.jsx keeps its last import). Nothing else in the file.
 
 - `src/domain/editKit/partFields.js` (EDIT KIT 2's file, changed beside it): one import line (`import { TAB_KINDS } from
   './kinds/index.js';`) after the import of `CARD_KINDS`, and one line `...TAB_KINDS,` at the end of `PART_KINDS`. Nothing else.

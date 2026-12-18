@@ -169,8 +169,8 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
         </button>
       </div>
       {open&&hasBody&&<div style={{padding:'10px 14px',background:swatch['#FAF8F4'],borderTop:`1px solid ${style.border}`}}>
-        {rel.description&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}><MentionText text={churchLineShown(rel.description, settlement)}/></p>}
-        {rel.tension&&<div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c860',borderLeft:'3px solid #b8860b',padding:'7px 10px',fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A10'],lineHeight:1.5}}><MentionText text={churchLineShown(rel.tension, settlement)}/></div>}
+        {rel.description&&<TieFieldWords rel={rel} field="description" frame={(w)=><p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}>{w}</p>}><MentionText text={churchLineShown(rel.description, settlement)}/></TieFieldWords>}
+        {rel.tension&&<TieFieldWords rel={rel} field="tension" frame={(w)=><div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c860',borderLeft:'3px solid #b8860b',padding:'7px 10px',fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A10'],lineHeight:1.5}}>{w}</div>}><MentionText text={churchLineShown(rel.tension, settlement)}/></TieFieldWords>}
       </div>}
     </div>
   );
@@ -630,4 +630,4 @@ export function NPCInlineCard({
     </div>
   );
 }
-import { ConstraintWords } from './tabs/personFieldWords.jsx'; // EDIT TABS 1 (G-T7): the constraint through the kit; at the end of the file, so no cited line moves
+import { ConstraintWords, TieFieldWords } from './tabs/personFieldWords.jsx'; // EDIT TABS 1 (G-T7): a person's constraint and a tie's words through the kit; at the end of the file, so no cited line moves
