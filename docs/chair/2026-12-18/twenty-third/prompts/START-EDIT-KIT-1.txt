@@ -1,0 +1,92 @@
+EDIT KIT 1's START FILE (a builder of the twenty-third chair, SECURITY CLASS BY GUARANTEE; the text of point 5 of its
+seating message after the words that open it; written 16:18 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. EDIT PAGE 1 was seated for the whole page of Edit mode; its start file is `START-EDIT-PAGE-1.txt`
+beside this one. Its first measure showed that the page falls in two halves whose files lie apart: the Sharing form
+with the readers' pages, and EDIT MODE ON THE MAKER'S OWN PAGE, which is the larger. The second half is yours, on a
+branch of your own made at the tip of `lane/edit-mode-2026-12-17`, so that you hold migration 225, its cases and its
+STATE. Ruled by this chair in Z-4, the owner's to strike.
+
+READ FIRST, WHOLE: `START-EDIT-PAGE-1.txt`. Its YOUR DESIGN, YOUR CONTRACT WITH THE SERVER, WHAT ONLY THE SERVER'S
+BUILDER DECIDES, its WORDS, THE FAST TRACK and what it lists as not its builder's bind you as written, with this
+file's changes; so do Z-3 and Z-4 of this chair's file. Read whole what it names: EDIT MODE 1's start file with X-22,
+the drawings' README with the drawings, and Y-2 point 2 and Y-4 to Y-11 of the twenty-second chair's file.
+
+WHAT YOU BUILD: THE KIT OF EDIT MODE AND ITS PATTERN ON ONE TAB. Then the chair divides the remaining tabs among
+builders, by file. The dossier's sections and cards are drawn by the same parts on the maker's own page and on every
+shared page (`src/components/OutputContainer.jsx` and the tabs under `src/components/new/tabs/`), so the kit is hung
+once and is INERT wherever the maker's own page has not turned it on.
+
+(K0) MEASURE. Read whole: `src/components/SettlementDetail.jsx`, `OutputContainer.jsx`, the section head and its fold,
+the bookmark's box (`src/components/organic/editModeVerbs.jsx` and what calls it),
+`src/components/gallery/CurateMode.jsx` and how a hide is stored and read today, the Description's editor and its
+cleaner, the tabs and the cards they draw, 225 and the lane's STATE. Then send the chair ONE message, at most 300
+words and one table: the kit's parts by file; every tab with its sections, cards and list items, and for each whether
+it takes an eye, a quill or neither (design points (2) and (3), Y-10, Y-11); the tab you take as the pattern and why;
+what the "Edit" line does on a town not yet saved; how the fields of one section or one card that the server accepts
+an edit of can be listed from the record alone, each with its lead and its words, without the tab's own drawing; and
+anything the kit needs of the server that the lane's STATE does not yet give. Build on while the chair reads.
+
+(K1) THE FRAME. Edit mode's own state: on and off by the bookmark's "Edit" line, the black blot while on; leaving the
+page leaves it; signed out, the line opens the sign-in pop-up as Save does today; free for a signed-in free account
+(design point (1)). The paid editor's line reads "Full editor", its hints as today, hidden while purchases are closed
+as today (Y-2 point 2 (d)). The marks' column, and where the marks sit in and out of Edit mode, at desk and on a
+phone; the fold marks hidden in Edit mode, the heading still folding its section, a press on a mark never folding it
+(point (4)). The three marks (point (5), Y-9): the closed lid, the quill by its five paths, the circle arrow, each
+told to the icon roster test.
+
+(K2) THE EYES (points (2) and (3)): on each section, card and list item that can be hidden; a hide written where hides
+are kept today; the mark a hide leaves out of Edit mode; the names a screen reader hears (Y-2 point 2 (d) with Y-5
+point 3). THE EYE OF A SECRET waits for the mark that the server's builder states (E3b): until the lane's STATE states
+it, build every other eye and invent none.
+
+(K3) THE QUILL'S MARK AND THE MAKER'S WORDS SHOWN. The quill stands in its seat on each section and card with words
+that can be edited (points (2) and (3), Y-10, Y-11), and none on a part that cannot be; pressed, it calls ONE function
+of the kit and nothing else yet. The gold quill shows only where a part holds an edit (Y-9 point 3 (e)). ONE PART
+DRAWS A FIELD'S WORDS EVERYWHERE: the generated words, or the maker's words in their fixed classes, cleaned as the
+Description is cleaned; a row's bar is hidden where a changed word sits beside it (point (3)). Your cases write an
+edit as the server's guard accepts one, and show it drawn.
+
+HELD, BUILT BY NO ONE BEFORE THE CHAIR'S WORD: WHERE THE MAKER TYPES. The design had an open quill turn its section
+into a writing area where it stands, each change saved at once. At about 16:16 UTC on 2026-12-18 the owner proposed an
+editing page of its own instead (Z-4 gives the owner's words): the rest of the dossier washed away, the part being
+edited at the top with every tool, and a press that saves. Until the chair's word, build nothing of the writing area,
+the toolbar, the save of an edit from the page, or the rewind: the quill's one function stays empty, and STATE says
+so.
+
+(K4) THE PATTERN: one tab whole, every section, card and item of it carrying its marks and drawing its fields through
+the kit's one part, at desk and on a phone, with its cases. PUSH K1 TO K4 AS ONE UNIT the moment the pattern stands on
+one tab, with STATE naming, for every other tab, the files it would touch. The chair reads the unit whole and divides
+the rest.
+
+THE GUARANTEES YOU HOLD, of EDIT PAGE 1's start file, each a case, red first on your base, with a plant that reds it,
+taken out with the file's sha256 shown equal. G-P1 IN ITS KIT FORM: unless the maker's own page has turned Edit mode's
+parts on, the kit draws no eye, no quill, no arrow, no mark, no word, no tooltip and no accessible name, so that no
+shared page and no "Preview as reader" can show one (EDIT PAGE 1 pins it on those pages themselves). G-P4 for the eyes
+and the quill's mark. G-P8 for the quill's mark. G-P9. G-P3, G-P6 and G-P7 belong to what is held and wait with it; of
+G-P3 you hold now only this: the maker's words are drawn through the cleaner, never as raw markup. Your new security
+cases stand in new files under `tests/security/` whose names begin `editKit`, so that no two builders write one file.
+
+WHAT IS EDIT PAGE 1's, NOT YOURS: the Community tab's sub tabs and the Sharing form; `src/lib/sharedPage.js` with the
+press, the status and the preview read; the retiring of the share panel's mounts and of the bookmark's "Share" and
+"Edit share" lines; "Preview as reader" and the readers' pages, with their drawing of a closed card by its name alone
+(G-P2), and G-P5; "Hide all secrets" in step with the eyes (U4), which reads your eyes' state through one function
+that you name in STATE; Import hidden and the ruled words (U5). THE BOOKMARK'S FILE is changed by both of you: yours
+are the "Edit" line and the "Full editor" line, EDIT PAGE 1's the lines that go. Keep your change there small and name
+your lines in STATE under FOR THE MERGER.
+
+THE RULE ON TURNS. (K0)'s message does not end your turn. The push of K1 to K4 ends it: send its sha and end your
+turn; the chair's answer starts your next turn. A question or a find ends your turn the same way. A FIND OF YOURS
+about what a page could give away goes to the chair BY MESSAGE ONLY; your pushed notes say only that a finding was
+sent.
+
+PICTURES of the pattern, from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server,
+whose style order differs: Edit mode on, a part hidden, a part holding the maker's words, and the page after Edit
+mode, at 1440 and 390 px, under `docs/chair/2026-12-18/twenty-third/edit-kit/pictures/` on your lane, with a README in
+plain words. The chair looks first, then shows the owner on the combined copy of the site.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/edit-kit/STATE.md` on your lane: the kit's parts and how a tab is
+hung with them, in plain words, so that another builder can hang a tab from STATE alone; what is built; each case with
+its red first and its plant; the words drafted, old beside new; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the
+RESUME PLAN at its foot. Near your line, close as a successor's start file says: STATE whole, its RESUME PLAN current,
+every commit pushed, one message to the chair.

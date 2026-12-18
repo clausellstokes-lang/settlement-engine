@@ -153,3 +153,55 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     minutes ahead: the messages went between 16:08 and 16:11 UTC. A builder's STATE that lists them by their stamps is
     right to do so; the clock's times are the ones above. From here every time the chair writes is read from the clock
     first (rule 29).
+
+- **Z-4 THE OWNER'S WORD ON EDIT MODE: AN EDITING PAGE OF ITS OWN, PROPOSED; TYPING IN PLACE HELD; A SIXTH BUILDER,
+  EDIT KIT 1, FOR EDIT MODE ON THE MAKER'S OWN PAGE; EDIT PAGE 1'S SCOPE CHANGED (written 16:18 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORD, at about 16:16 UTC, letter for letter: "So I want to change edit mode and I want your
+    thoughts. I'm preparing the website for seamless integration for future features and regarding edit mode,
+    considering that there is little room for additional edits features that don't disrupt the theme, (including
+    choosing or selecting other simulator options etc etc), I'm thinking that if users click the edit button, they
+    enter into a temporary washes away the rest of the dossier tab (it's not actually a tab on the dossier, we're just
+    calling it that) where the section that they are editing floats to the top of the dossier where they have all the
+    full edit ability. There should be a save or update button. But this new page (for when we eventually get all the
+    features working) will give us more space without breaking theme. Think in terms of if players want to change
+    options, yet stay with a simulator, so choosing amongst all the pooled options available to a line or sentence,
+    that's going to take space. What are your thoughts before we do anything?"
+  - 2. OLD (EDIT MODE 1's start file, point (2)): "An open quill (the black blot) turns its section or card into a
+    writing area drawn as an underline, with the Description's toolbar above it" and "A change saves at once on the
+    maker's own page."
+  - 3. THE CHAIR'S ANSWER, given at about 16:18 UTC. NOTHING OF IT IS RULED BEFORE THE OWNER'S WORD. The chair is for
+    it. WHY: room for every tool to come, the pooled options of a line among them, which need a list beside each line;
+    a dossier that stays clean to read; no toolbar squeezed into a section on a phone; one save for one part in place
+    of a save at every change, so fewer ways to write; and a smaller build, since the dossier's files then carry only
+    the marks and one page does the editing. KEPT AS RULED: the eyes on the dossier; the quill on each section and
+    card, which then opens the editing page for that part; the gold quill where a part holds an edit; the rewind,
+    inside the editing page; Y-10's fixed leads and Y-11's foundations; Font, Size, Color and the toolbar, in one bar
+    at that page's top; nothing of it on a shared page; the shared page changing only at "Update shared page". THE
+    CHAIR'S THREE CHOICES, shown to the owner, the owner's to strike: the press reads "Save" with "Cancel" beside it,
+    never "Update", which stays the shared page's word; on the editing page the part is drawn in the dossier's own
+    faces, each fixed lead and then its words; room is left for a column of options and nothing is drawn in it. NAMED
+    AS THE OWNER'S ALONE, LATER: whether picking a pooled option is free or paid. OFFERED: a drawing at desk and on a
+    phone, laid over the page, before anything is built.
+  - 4. HELD FROM NOW, BUILT BY NO ONE BEFORE THE CHAIR'S WORD: where the maker types: the writing area, the toolbar,
+    the save of an edit from the page, the rewind. No builder had begun it. NOT TOUCHED BY THE OWNER'S WORD, AND GOING
+    ON: the server half (an edit is stored the same way either way), the Sharing form, the eyes, the marks, the
+    showing of the maker's words, the forging screen, the fix list.
+  - 5. RULED, A SIXTH BUILDER: EDIT KIT 1, security class by guarantee, new, on `lane/edit-kit-2026-12-18` made at the
+    Edit mode lane's tip: EDIT MODE ON THE MAKER'S OWN PAGE: the frame, the three marks, the eyes, the quill's mark,
+    and one part that draws a field's words everywhere; first as a kit with its pattern on one tab, read whole by the
+    chair; then tab by tab, the tabs divided among builders by file. Its start file is `prompts/START-EDIT-KIT-1.txt`.
+    WHY: EDIT PAGE 1's measure showed the page in two halves whose files lie apart, and this half is the larger. The
+    dossier's sections are drawn by the same parts on the maker's page and on every shared page, so the kit is hung
+    once and is inert wherever the maker's own page has not turned it on. The owner's to strike.
+  - 6. EDIT PAGE 1's SCOPE, CHANGED by message: U2 as it builds it; then THE READERS' SIDE: "Preview as reader" drawn
+    from the server's answer, a closed card drawn by its name alone there and on the shared pages, G-P1 and G-P2
+    pinned on those pages, and G-P5; then U4 and U5. U3 on the maker's own page is EDIT KIT 1's. The bookmark's file
+    is changed by both: the lines that go are EDIT PAGE 1's; the "Edit" line and the "Full editor" line are EDIT KIT
+    1's.
+  - 7. READ AND ACCEPTED: CURES AFTER 5's push 21, `4735f336fe81` (L23): the runbook's head line and its seven entries
+    equal the draft letter for letter, checked by a script; nothing else of the runbook changed. ONE WORD RULED there,
+    old beside new, to ride in its next push: "the owner applies each by his own hands." becomes "the owner applies
+    each by hand." (the runbook names the owner by no pronoun anywhere else). READ WHOLE AND ACCEPTED: EDIT MODE 6's
+    `4a976521837c`, its STATE alone: the plant for the sweep's service pin (the pin went red with the withholding
+    taken out; the file's sha256 was equal after). One phrase of that STATE says where; it goes in the lane's next
+    commit.
