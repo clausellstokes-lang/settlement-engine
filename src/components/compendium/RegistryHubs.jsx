@@ -95,7 +95,7 @@ export function OperationsHub({ search = '' }) {
     <div className="sg-prose cx-lead">
       <p><strong>{ops.count}</strong> operations</p>
     </div>
-    <div className="cx-filters">
+    <div data-blot-set className="cx-filters">
       {filters.map((f) => (
         <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
           {f === 'all' ? 'All' : klassWord(f)}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}

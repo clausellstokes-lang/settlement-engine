@@ -46,6 +46,19 @@ export const INSTRUMENT = Object.freeze({
   blotInfoInk:     '#FBF5E6',  // its words (9.73:1)
 });
 
+// THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18: "Black means chosen but let's add grey"). Black also shows under
+// the pointer on a press that rests with no blot, to say that it can be pressed; while the pointer is on another choice
+// of the same set, the chosen one of that set turns grey: "we are currently here while you are considering that there".
+// The grey is the chosen black THINNED, as ink is thinned with water: sixty-two parts of `blotChosen` in a hundred upon
+// the paper. Lighter than the black (3.40:1 between them), darker than the wash of a press that cannot be pressed
+// (3.92:1), lighter than the sepia's words and set apart from it by the paper's words. It is read by the LATE sheet
+// alone (styles/blot.css), so it is projected to its own late file (styles/blot/blot-inks.css), never to the eager
+// :root block: the first paint carries not a byte of it.
+export const LATE_INSTRUMENT = Object.freeze({
+  blotGrey:    '#706A5C',  // the chosen one while another choice of its set is under the pointer (4.94 page, 4.49 card)
+  blotGreyInk: '#FBF5E6',  // its words, the paper's colour, as the black's (4.94:1)
+});
+
 export const FIELD_INSTRUMENT = Object.freeze({
   fill:       '#2C2416',  // the lifted field panel (= FIELD_INK.panel)
   ink:        '#ECE0C6',  // field ink on the panel (11.7:1)

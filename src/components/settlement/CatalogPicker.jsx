@@ -75,7 +75,7 @@ export default function CatalogPicker({
 
       {/* Category filter pills */}
       {categoryFilters && categoryFilters.length > 1 && (
-        <div style={{ display:'flex', gap:3, padding:'4px 8px', flexWrap:'wrap', borderBottom:`1px solid ${BORDER}` }}>
+        <div data-blot-set style={{ display:'flex', gap:3, padding:'4px 8px', flexWrap:'wrap', borderBottom:`1px solid ${BORDER}` }}>
           {['All', ...categoryFilters].map(c => (
             <Button key={c} variant={catFilter===c ? 'gold' : 'ghost'} size="sm" aria-pressed={catFilter===c} onClick={() => setCatFilter(c)}
               style={{ minHeight:'auto', padding:'1px 7px', fontSize:chromeFontSize(FS.micro, mobile), fontWeight:catFilter===c?700:500, border:`1px solid ${catFilter===c?GOLD:BORDER}`, color:catFilter===c?GOLD:SECOND }}>

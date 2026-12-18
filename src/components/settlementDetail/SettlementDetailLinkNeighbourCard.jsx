@@ -33,7 +33,7 @@ export default function LinkNeighbourCard({currentSave, allSaves, onLink}){
   });
   if(!others.length&&mode==='link') return<p className="lk-edit-line lk-secondary">No other saved settlements to link.</p>;
   return<div className="lk-edit-link">
-    {roadOpen&&<div role="tablist" aria-label="Connect this settlement" className="lk-edit-tabs">
+    {roadOpen&&<div data-blot-set role="tablist" aria-label="Connect this settlement" className="lk-edit-tabs">
       <button type="button" role="tab" aria-selected={mode==='link'} className="lk-edit-tab" onClick={()=>setMode('link')}>Link as neighbour</button>
       <button type="button" role="tab" aria-selected={mode==='road'} className="lk-edit-tab" onClick={()=>setMode('road')}>Charter a road</button>
     </div>}

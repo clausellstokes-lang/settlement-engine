@@ -13,6 +13,7 @@
  * G4: where masks are not supported, or in forced colours, none of this applies and the plain box stays.
  * The focus ring is the house ring on the button's own box (a11y.css), unmasked: the patch is a layer beneath it. */
 @import './blot/blot-outlines.css';
+@import './blot/blot-inks.css';
 
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
@@ -64,6 +65,75 @@
     @media (max-width: 600px) {
       :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight); }
       .sf-blot--full, .sg .sg-actions > .sg-btn { --blot-rx: 0px; }
+    }
+  }
+}
+
+/* ==== THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18: "Black means chosen but let's add grey. The point of grey is that
+ * black will now also highlight buttons that the mouse pointer is over to also signify that it can be clicked. In such cases,
+ * grey is what happens to anything that already is chosen"; the twenty-third chair's six points, Z-5 point 4) ====
+ * (a) BLACK UNDER THE POINTER on a press that rests with no blot and is not chosen: the shared Button drawn as words (a ghost, an
+ *     unchosen option), a line of the bookmark (an action, a section), a tab or a sub tab not chosen, the kit's word verbs, a station of
+ *     the size gauge. It is
+ *     the chosen one's own blot: the same black, the same uneven outline fading to the paper, behind the words, which take the
+ *     paper's colour (the link's sign, a11y.css, reads its ink from `--sf-link-ink`, re-pointed here). Its box, size and place
+ *     are its own to the px: only a layer beneath the words appears.
+ * (b) THE GREY: inside one set of choices (the element marked `data-blot-set`), while the pointer is on another choice of that
+ *     set, the chosen one's black thins to the grey (`--oc-btn-blotgrey`, the late inks). Pointer on the chosen one, or off
+ *     the set: nothing turns grey. Found by `:has()`; where a browser lacks it the chosen one stays black, today's look.
+ * NOT: a coloured blot (it keeps its colour and deepens a step, G6, above), a press that cannot be pressed, a link inside a
+ * sentence, the painted top bar and the phone's bottom bar, the sign-in sheet and pop-up. Only where a pointer can hover: on a
+ * touch device a tap would leave the black behind and read as chosen. A short fade at one of the site's motion times, none
+ * where less motion is asked. The keyboard's ring is the house ring, unchanged. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media (not (forced-colors: active)) and (hover: hover) {
+    /* (a) the presses that rest with no blot, not chosen, not inert, outside the painted bars and the sign-in */
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *) {
+      position: relative;
+      isolation: isolate;
+      --blot-hover-ink: transparent;
+    }
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *)::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0 calc(0px - var(--blot-tight-rx));
+      background-color: var(--blot-hover-ink);
+      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+    }
+    /* an unchosen option of the shared Button wears the chosen option's own patch (the calm outline, its reach) */
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *).sf-btn:is([aria-pressed], [aria-checked], [aria-selected])::before {
+      inset: calc(-1px - var(--blot-calm-ry)) calc(-1px - var(--blot-calm-rx));
+      -webkit-mask-image: var(--blot-calm-17);
+      mask-image: var(--blot-calm-17);
+    }
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover {
+      --blot-hover-ink: var(--oc-btn-blotchosen);
+      --sf-link-ink: var(--oc-btn-blotchosenink);
+      color: var(--oc-btn-blotchosenink);
+    }
+    /* (b) the grey: the chosen one of a set while another choice of it is under the pointer */
+    [data-blot-set]:has(:is(button, a[href], [role="tab"], [role="radio"], [role="option"]):not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not(.is-on):hover)
+      :is(.sf-blot:is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]), .lk-tabs__sub.is-on, .lk-edit-tab[aria-selected="true"]):not(:disabled)::before {
+      background-color: var(--oc-btn-blotgrey);
+    }
+  }
+}
+/* the fade: the site's ink time on its ink curve; none where less motion is asked (a11y.css's floor collapses any left) */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media (not (forced-colors: active)) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.sf-btn[data-sf-words], .lk-act > .lk-act__press, .lk-dr .lk-sl-list a[href], .lk-tabs__sub, .lk-tabs__group, .lk-verb, .sf-gauge-station, .lk-edit-tab)::before {
+      transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);
+    }
+    /* the chosen option keeps the wave's own settling (a11y.css) beside the fade */
+    [data-blot-set] .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {
+      transition: --sf-wave-reach 600ms ease-out, background-color var(--oc-motion-ink) var(--oc-ease-ink);
     }
   }
 }
