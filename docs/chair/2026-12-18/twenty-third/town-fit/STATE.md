@@ -14,7 +14,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
 | (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
 | (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
-| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | `1372cef3e` |
+| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken | `1372cef3e` |
+| (F4) the warning and its hard form, by one allow row of the style law (the chair's ruling of 20:45 UTC) | built, cases green, plants shown | this push |
 | (F5) the list a maker picks from | built, cases green, plants shown | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
@@ -198,7 +199,8 @@ base shows only new files under `src/domain/townEdit/`, `tests/domain/townEdit/`
 | what it would take in: "Takes in {A and B}." | as drawn |
 | not-in-catalogue: "{Institution} is not in the Compendium." | new, of the seat's own (no ruled words for it) |
 | "Add anyway" (the pages' builder's press) | as drawn |
-| THE WARNING: "You can add it anyway. The simulator would not place it here, so parts of {Town} may stop adding up." and its hard form | as drawn; HELD, NOT BUILT (the stop below) |
+| THE WARNING: "You can add it anyway. The simulator would not place it here, so parts of {Town} may stop adding up." | as drawn, built |
+| its hard form: "You can add it anyway. The simulator never places it here, even when forced, so parts of {Town} may stop adding up." | as drawn, built |
 
 THE TEN ODDEST AS PRINTED (the longest of every name under every code, the town "Eastwick", a town of 3,200; the
 size-above sentence is asked here even of names below the town, as the guarantee asks every code of every name):
@@ -215,12 +217,22 @@ size-above sentence is asked here even of names below the town, as the guarantee
 Oddities for the owner: a printed name that is a phrase reads awkwardly as a subject (1); "Massive walls and
 fortifications is" takes a singular verb (4); the smallest size's floor of 5 people says little (1, 5).
 
-## STOP: THE WARNING IS HELD
+## THE WARNING: BUILT BY AN ALLOW ROW (the chair's ruling of 20:45 UTC)
 
-The drawn warning names the machinery by "The simulator", a phrase the style law strikes
-(`tests/lint/styleLaw.walker.test.js`, phrase `the-engine`: "src/copy/townFit.js :: the-engine 0 -> 2"). Letting the
-file off that guard is a row of its baseline or allow-list, a stop of COMMON point 16 (5). The warning and its hard
-form are NOT in `src/copy/townFit.js`; the press "Add anyway" is. Sent to the chair with this push.
+The drawn warning names the machinery by "The simulator", a phrase the style law strikes in a settlement's prose and
+lets through, by its allow list, in strings a visitor reads about the product. RULED: one allow row. THE WAY TAKEN:
+the allow list names keys of any file (a key is the dotted path of object properties around the string, read by
+`scripts/lib/style-law-scan.mjs :: keyPathOf`), so no change to the walker and nothing moved to `src/copy/en.js`: the
+row is `'src/copy/townFit.js': { 'the-engine': ['forceWarningNotPlaced', 'forceWarningNeverPlaced'] }`, and the two
+sentences are the two keys of `FORCE_WARNING` in `src/copy/townFit.js`, filled by `forceWarning(townName, forgeRefuses)`.
+The baseline (`tests/lint/.style-law-baseline.json`) is NOT re-recorded and no count in it rises. The law's cases gain
+one (`tests/lint/styleLaw.walker.test.js`: the row lets the two keys through and still counts a third key of that file).
+Red before the row: with the row taken out of `style-law-scan.mjs`, the ratchet and the new case go red (with the
+dead-key arm's red that stands on the base for `src/copy/en.js`), sha256 `f2a25742...` equal after. PLANT: a third key
+with the phrase in `townFit.js` reds the ratchet (with the same standing red), sha256 `e84d5d52...` equal after.
+
+W4 (the chair's word of 20:45 UTC): a size word typed in the search finds nothing by the span; that is right, and the
+search's first match stays as it was.
 
 ## CHOICES MADE, FOR STRIKING (COMMON point 16 (b))
 
@@ -238,6 +250,8 @@ form are NOT in `src/copy/townFit.js`; the press "Add anyway" is. Sent to the ch
 
 ## FOR THE MERGER
 
+- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`) and
+  `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
   `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
   is new.
@@ -273,7 +287,5 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
    after on the chair's record, then this STATE.
 2. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
-3. (F4) is pushed (its sha in the chair's message). The warning waits for the chair's word on the style law's stop;
-   when ruled, add `forceWarning(townName, forgeRefuses)` to `src/copy/townFit.js` with its case.
-4. (F5) is pushed (its sha in the chair's message). ALL FIVE UNITS STAND. What is open: the warning (the stop above),
-   then whatever the chair rules at its reading. Read the chair's file for Z entries naming TOWN FIT 1 before anything.
+3. (F4) is pushed, the warning with it (each sha in the chair's messages).
+4. (F5) is pushed (its sha in the chair's message). ALL FIVE UNITS STAND. Nothing is open but what the chair rules at its reading. Read the chair's file for Z entries naming TOWN FIT 1 before anything.

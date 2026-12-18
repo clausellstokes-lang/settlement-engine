@@ -225,6 +225,9 @@ export const PHRASE_IDS = Object.freeze(PHRASES.map((p) => p.id));
  */
 export const ALLOW = Object.freeze({
   'src/domain/display/institutionDisplayName.js': Object.freeze({ faction: Object.freeze(['Multiple criminal factions']) }),
+  // TOWN FIT 1 (the chair's ruling of 20:45 UTC on 2026-12-18): the town editor's warning beside "Add anyway" and its
+  // hard form, as the owner saw them drawn: strings a maker reads about the product, never a line of a dossier.
+  'src/copy/townFit.js': Object.freeze({ 'the-engine': Object.freeze(['forceWarningNotPlaced', 'forceWarningNeverPlaced']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'guidance.notes.realm.empty.a',

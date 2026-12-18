@@ -1,10 +1,10 @@
 // TOWN FIT 1 (F4, F5): THE WORDS OF AN INSTITUTION'S FIT (src/copy/townFit.js), as the chair ruled them at 20:19 UTC on
-// 2026-12-18. A case for every reason code; the size line in its three forms; and THE GUARANTEE:
+// 2026-12-18. A case for every reason code; the size line in its three forms; the warning in its two; and THE GUARANTEE:
 // for every catalogue name and every code, the sentence holds no "undefined", no empty place and no doubled space, and
 // ends with one full stop.
 import { describe, it, expect } from 'vitest';
 import {
-  sizeSpan, peopleValue, reasonSentence, sizeNote, takesInSentence, joinWords, ALL_SIZES, ADD_ANYWAY,
+  sizeSpan, peopleValue, reasonSentence, sizeNote, takesInSentence, joinWords, ALL_SIZES, ADD_ANYWAY, forceWarning,
 } from '../../src/copy/townFit.js';
 import { FIT_REASON_CODES } from '../../src/domain/townEdit/institutionFit.js';
 import { allInstitutionSizes } from '../../src/domain/townEdit/institutionSizes.js';
@@ -70,6 +70,10 @@ describe('a sentence for every reason code', () => {
     expect(joinWords(['A', 'B'], 'or')).toBe('A or B');
   });
 
+  it('the warning (as drawn), and its hard form where the forge itself refuses', () => {
+    expect(forceWarning('Eastwick', false)).toBe('You can add it anyway. The simulator would not place it here, so parts of Eastwick may stop adding up.');
+    expect(forceWarning('Eastwick', true)).toBe('You can add it anyway. The simulator never places it here, even when forced, so parts of Eastwick may stop adding up.');
+  });
 });
 
 /** Every catalogue name under every code, with the facts that code carries. */

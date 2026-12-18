@@ -3,7 +3,7 @@
  *
  * The size line the Compendium's Institutions page and the adding page print; the people line of a row that asks a
  * population; the sentence of each reason `src/domain/townEdit/institutionFit.js` gives; the short note under a row in
- * a list; and what an institution would take in. Each is a function of the facts and
+ * a list; what an institution would take in; and the warning beside "Add anyway". Each is a function of the facts and
  * the town's name: a town is spoken of BY ITS NAME, an institution as the catalogue prints it (capitalised, no article).
  * The chair's ruling of 20:19 UTC on 2026-12-18; where the owner's drawing had words they are built as drawn.
  */
@@ -148,5 +148,22 @@ export function takesInSentence(names) {
 /** THE PRESS beside the warning (the pages' builder's; named here so the words agree). */
 export const ADD_ANYWAY = 'Add anyway';
 
-// THE WARNING beside "Add anyway" (as drawn) is HELD for the chair's word: its words name the machinery by the phrase
-// the style law strikes (tests/lint/styleLaw.walker.test.js), and a row letting this file off that guard is a stop.
+/**
+ * THE WARNING beside "Add anyway" (as drawn), two sentences, `{town}` filled with the town's name: `forceWarningNotPlaced` for an
+ * institution that does not fit; `forceWarningNeverPlaced` where a reason carries `forgeRefuses` (the forge's own force refuses
+ * it). Held in one object so the style law's allow list can name these two keys and no other
+ * (`scripts/lib/style-law-scan.mjs :: ALLOW`, the chair's ruling of 20:45 UTC on 2026-12-18).
+ */
+export const FORCE_WARNING = Object.freeze({
+  forceWarningNotPlaced: 'You can add it anyway. The simulator would not place it here, so parts of {town} may stop adding up.',
+  forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
+});
+
+/**
+ * The warning for a town, in its hard form where the forge itself refuses the institution.
+ * @param {string} townName @param {boolean} forgeRefuses
+ * @returns {string}
+ */
+export function forceWarning(townName, forgeRefuses) {
+  return (forgeRefuses ? FORCE_WARNING.forceWarningNeverPlaced : FORCE_WARNING.forceWarningNotPlaced).replace('{town}', townName);
+}
