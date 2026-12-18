@@ -180,7 +180,16 @@ Files run by name that import or read a changed file (87): 81 green; red, and re
 lifecycleRoundTrip 2, savedSettlementPatchKeysWalker 1 (named to the chair), serverOwnedColumns 1, servedReadCost 1,
 playerFilesAtRest 1, printedFiguresOnPlayersPage 1.
 
+K6.1 (3), the report's read (EDIT KIT 3), red first on `5a8a190f`: `tests/security/editKitRegenReport.test.js` (7; the module
+absent) and the fold's two store cases with their new assertions (2 red); five plants, each red, sha256 equal after: a showing
+that followed its person told as taken; every person told as new; a hide laid by the carry told; words that stand told as gone;
+the step not computing the report. Files run by name that import or read a changed file (57): red, and red alike on `5a8a190f`
+(not of this unit): dossierPhoneFloorAllViews 2, deepCraftKillList 2, negativeAssertionAnchor 1 (the kit's older component cases
+among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other file green.
+
 ## WORDS, old beside new
+
+- K6.1 (3), THE REPORT (EDIT KIT 3): its lines DRAFTED AND HELD FOR THE OWNER, sent to the chair by message; no page prints them.
 
 - K5, THE EDITING PAGE (EDIT KIT 2), every word NEW: the drawing's "Editing", "Cancel", "Save", "Saving…", "Leave this edit?",
   "This edit is not saved and will be lost.", "Keep editing", "Discard and go back", "Put back the original words"; DRAFTED FOR THE
@@ -305,6 +314,9 @@ playerFilesAtRest 1, printedFiguresOnPlayersPage 1.
   `veil` in its `Promise.all`; the new helper `carryShareVeilAfterRegen` right after it. Its write is the store's row, then the
   cloud through `updateGalleryMetadata` (the rename's carry's way): the row write of `persistSaveUpdate` carries no
   `gallery_member_overrides`, so the roster and the overrides do not ride one row write (named to the chair).
+- K6.1 (3) (EDIT KIT 3): `src/store/settlementRegenAction.js`, GRANTED: one helper `savedRowOf` above the action's doc block; in
+  the action, the row's overrides read before the regeneration (`rowBefore`, `overridesBefore`, `preservation`), the people's
+  branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.
 - K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
   beside the server's `set_dossier_eye` by an agreement case after the merge.
 
@@ -429,8 +441,14 @@ I. K6 (security by guarantee; a pushed file says only: "when a town's people or 
      one push (`src/domain/display/veilRegeneration.js`, `src/components/editKit/editKitState.js`,
      `src/store/settlementSliceHelpers.js`; cases `tests/security/editKitCarry.test.js` 13, `editKitSecretTrue.test.jsx` 7,
      `editKitCarryFold.test.js` 3). The tabs' builder takes this commit (the reader of a secret's eye changed by (d)).
+   - K6.1 point 3, THE REPORT: ITS READ BUILT, EDIT KIT 3 (`src/domain/editKit/regenerationReport.js ::
+     regenerationHandReport`, four lists, each thing by its own name; the regeneration's step puts it on the delta as `hand`, on
+     the maker's own saved town alone). NOTHING OF IT IS DRAWN: its lines are drafted and HELD FOR THE OWNER, sent to the chair
+     by message; the card's block waits for the chair's word (`primitives/RegenerationDeltaCard.jsx`, granted for that block
+     alone). Cases `tests/security/editKitRegenReport.test.js` 7 (one pins that the card draws the same with the report as
+     without it, until the word), and three assertions more in `editKitCarryFold.test.js`.
    - NOT BUILT, BY LABEL ONLY (each ruled by message; THE CHAIR SENDS IT AGAIN to the successor):
-     * K6.1 point 3, THE REPORT, its lines drafted and held for the owner (ruled at 21:31 UTC).
+     * K6.1 point 3's block on the card, after the chair's word on the drafted lines (sent by message).
      * K6.1 point 4, THE COUNT OF HIDDEN THINGS (ruled at 21:31 UTC); its push ends the turn with the drafted lines and ONE
        MEASURE BY MESSAGE ONLY (ruled at 21:31 UTC).
    A successor starts at the first NOT BUILT label, from the chair's message, after `npm ci` and these by name, all green at
