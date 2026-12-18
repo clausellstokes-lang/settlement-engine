@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._house_head, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._house_head, public._secrets_by_eye, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -1288,6 +1288,62 @@ begin
 end;
 $$;
 revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
+
+-- (the chair's ruling S2 (b) of 19:47 UTC) A SECRET SERVED BY ITS OWN EYE while the switch says Yes, on the listed way and the import
+-- read alone (never the players' read): a person's secret, and nothing else the switch withholds, is laid into the served person
+-- exactly when, at the last press, the person's card was open and the secret's eye was written shown, and that eye has not been closed
+-- since (the laid row's joined hides read it shown) and the card is open now. The words are read from the masked source 217 (15)
+-- reads for a revealed person. Every cut after it (the copy's own hides, the closed cards and houses) runs over the result. On the
+-- import read a person whose entry withholds import takes none.
+create or replace function public._secrets_by_eye(served jsonb, stored jsonb, s public.settlements, for_import boolean)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  shown text[];
+  closed text[];
+  src jsonb;
+begin
+  if s.gallery_share_dm is true or (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(served -> 'npcs') is distinct from 'array' then
+    return served;
+  end if;
+  -- the keys whose secret's eye stands written shown both in the copy and in the joined hides
+  select coalesce(array_agg(substr(c.a, char_length('field:npc:') + 1, char_length(c.a) - char_length('field:npc:') - char_length(':secret'))), '{}'::text[])
+    into shown
+    from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+            from jsonb_array_elements(case when jsonb_typeof(s.shared_copy #> '{gallery_member_overrides,$veil,deltas}') = 'array'
+                                           then s.shared_copy #> '{gallery_member_overrides,$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
+           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
+           order by d ->> 'address', n desc) as c
+    join (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+            from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
+                                           then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
+           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
+           order by d ->> 'address', n desc) as l on l.a = c.a
+   where c.h = 'false'::jsonb and l.h = 'false'::jsonb;
+  if cardinality(shown) = 0 then
+    return served;
+  end if;
+  closed := public._closed_cards(s);
+  src := public._gallery_dm_full_unseen(stored);
+  return jsonb_set(served, '{npcs}', (
+    select coalesce(jsonb_agg(
+             case when jsonb_typeof(t.v) = 'object' and k.key = any(shown) and not ('npc:' || k.key) = any(closed)
+                       and not (for_import and (s.gallery_member_overrides #> array[k.key, 'allowImport']) is not distinct from 'false'::jsonb)
+                       and jsonb_typeof(sec.v) = 'string'
+                  then t.v || jsonb_build_object('secret', sec.v) else t.v end order by t.n), '[]'::jsonb)
+      from jsonb_array_elements(served -> 'npcs') with ordinality as t(v, n)
+     cross join lateral (select public._gallery_veil_card_id('npc', t.v) as key) as k
+     left join lateral (select public._gallery_bare_user_edits(e, true) -> 'secret' as v
+                          from jsonb_array_elements(case when jsonb_typeof(src -> 'npcs') = 'array' then src -> 'npcs' else '[]'::jsonb end) as e
+                         where jsonb_typeof(e) = 'object' and public._gallery_veil_card_id('npc', e) = k.key
+                         limit 1) as sec on true));
+end;
+$$;
+revoke all on function public._secrets_by_eye(jsonb, jsonb, public.settlements, boolean) from public, anon, authenticated;
 
 -- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
 -- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)

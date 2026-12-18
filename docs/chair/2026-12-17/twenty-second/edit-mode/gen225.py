@@ -26,7 +26,8 @@ gd = swap(gd, "         then ap.avatar_key::text || '/' || substring(ap.avatar_u
           "    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits\n")
 gd = swap(gd, "    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,",
           "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
-          "    select public._shared_veil_now(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j,\n"
+          "    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes\n"
+          "    select public._shared_veil_now(public._secrets_by_eye(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j, s, false), base.j,\n"
           "             case when s.gallery_share_dm then null else base.j end, s) as data,")
 gd = swap(gd, "then jsonb_set(srv.ov, '{$veil,snapshot}', public._gallery_veil_fields(srv.ov #> '{$veil,snapshot}', null, hides.o, true))",
           "then jsonb_set(srv.ov, '{$veil,snapshot}', public._shared_veil_frozen(\n"
@@ -78,8 +79,8 @@ st = swap(st, """    end if;
 
 # the import read (217)
 im = body('217_hidden_power_any_case.sql', 'create or replace function public.import_gallery_dossier(dossier_slug text)')
-im = swap(im, "    public._gallery_veil_fields(imp.j, base.j,\n", "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n    public._shared_veil_now(public._gallery_veil_fields(imp.j, base.j,\n")
-im = swap(im, "      false) as data", "      false), base.j, case when s.gallery_share_dm then null else base.j end, s) as data")
+im = swap(im, "    public._gallery_veil_fields(imp.j, base.j,\n", "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes\n    public._shared_veil_now(public._secrets_by_eye(public._gallery_veil_fields(imp.j, base.j,\n")
+im = swap(im, "      false) as data", "      false), base.j, s, true), base.j, case when s.gallery_share_dm then null else base.j end, s) as data")
 im = swap(im, "  from public.settlements s\n  cross join lateral (", "  " + SHARED + "\n  cross join lateral (")
 im = swap(im, "    and s.gallery_importable = true\n", "    and s.gallery_importable = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 

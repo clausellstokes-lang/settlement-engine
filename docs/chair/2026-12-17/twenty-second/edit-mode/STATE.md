@@ -112,7 +112,11 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      counted thing is sent, as the form the engine writes without one; the forms are read from the engine's own source. A running
      chain the closed houses alone run is not sent; one an open house also runs stays (measured first: no generated town without a
      house of crime runs a criminal chain). The income row, the covert services and the open houses' labels stay as they were.
-     NEXT: S2 (b) with S3's measure, pushed alone (see the RESUME PLAN).
+  6g. S2 (b), A SECRET SERVED BY ITS OWN EYE WHILE THE SWITCH SAYS YES (EDIT MODE 8): BUILT, red first, with a plant each, pushed
+     alone. On the listed way and the import read, never the private link: a person's secret, and nothing else the switch withholds,
+     is sent exactly when at the last press the card was open and the secret's eye written shown, and that eye has not been closed
+     since; the card's eye wins; every other cut runs after it. On the import read a person whose entry withholds import takes none.
+     S3's measure was sent to the chair by message; nothing built of it. NEXT: point 7 (see the RESUME PLAN), after the chair's word.
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -163,8 +167,10 @@ refused with an error):
   the kit can move today, a card's and a secret's; the day the kit gains an eye on anything else (a heading, a tab, a class),
   this function widens in the same push, with parity. Returns the row's hides
   (`gallery_member_overrides`) after the write. What a closed eye does to the shared page acts at once; an opening shows again at
-  once only what the last press sent, else it waits for the press. A secret is sent at all only with the switch on "No" at the
-  press.
+  once only what the last press sent, else it waits for the press. WHAT A SECRET'S EYE DOES TO THE SHARED PAGE (S2, built): on
+  the Gallery's page and the import read, with the switch on "Yes" at the press, a secret is sent only where its eye was written
+  shown at the press and is not closed since, and the person's card is open; with "No" at the press, every secret is sent but one
+  whose eye is written hidden. The private link's page sends no secret, ever.
 - `save_dossier_part(town id, part, entries)`: ONE PART'S WORDS SAVED (the editing page's Save and rewind). Takes the town's id,
   the part's address and `entries`, the list of that part's fields as they stand after the save, each {field, html, font, size,
   ink} (no `part` of its own); a field put back is simply absent; an empty list puts the whole part back. On the row as it
@@ -280,13 +286,18 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | the line whole: the chains (EDIT MODE 8) | a chain the closed houses alone run leaves, one an open house also runs stays; all closed: no chain and no network | red on `22058fb0` | the chains' rule out: red; sha256 equal after |
 | the line whole: every form (EDIT MODE 8) | each form beside a network, read from the engine's two writers and its enforcement cut, reads as the form without one where nothing counted is open, and stays where a house of crime is open | red on `22058fb0` | one form taken out of 225's list: red; sha256 equal after |
 | the line whole: a house's head (EDIT MODE 8) | the server's head of a house equals the engine's `houseHead` over the catalogue's names and more | red on `22058fb0` (absent) | the last y not taken off: red; sha256 equal after |
+| S2 (b): Yes, one eye shown (EDIT MODE 8) | nothing before the press; after it, that secret alone on the listed and import reads, in its own field; no other secret, no other DM word; an entry withholding import takes none there | red on `3a8cb5a9` | the secrets' laying off: red; the import's test out: red; sha256 equal after each |
+| S2 (b): shown, pressed, closed (EDIT MODE 8) | closed: not sent, at once; opened again before a press: sent as pressed | red on `3a8cb5a9` | the copy's writing read alone, not today's: red; sha256 equal after |
+| S2 (b): the card closed (EDIT MODE 8) | the card's eye wins, at once and after a press | a pin | - |
+| S2 (b): No, one eye hidden (EDIT MODE 8) | that secret alone is not sent, the rest are (the positive control) | a pin | - |
+| S2 (b): the private link; the preview (EDIT MODE 8) | the private link sends no secret whatever the eye; the preview before the press equals the read after it | red on `3a8cb5a9` | the secrets' laying off: red |
 | L5 of 20:44 UTC: refused (EDIT MODE 8) | each locked state, each function that begins or changes, from each way it acts on: refused as not found, the row unchanged (way, slugs, copy) | red on `063f7e91` | the test taken out of each of the three in turn: red; sha256 equal after each |
 | L5 of 20:44 UTC: the ends (EDIT MODE 8) | each locked state: the three that end a share end it | a pin | - |
 | L5 of 20:44 UTC: active (EDIT MODE 8) | an active town begins, changes and makes a new link as before (the positive control) | a pin | - |
 | L5 of 20:44 UTC: parity (EDIT MODE 8) | each of the three equals its last writer's text (222, 222, 209) but for the test, once; the chain serves 225's; no end holds a test | red on `063f7e91` | (the same plants) |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 69 of 69. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 74 of 74. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -441,6 +452,10 @@ their red cases had stopped early at the base, so the base times were short. One
 - (EDIT MODE 5) A field anywhere in the served record whose value is a withheld person's id leaves its object (one walk,
   only into parts whose text holds such an id), so every home that copies the id is reached, named or not.
 
+- (EDIT MODE 8, S2 (b)) A secret by its own eye is laid on the top-level list of people (the list 217 (15) reveals), from the masked
+  source with the user's bare edits as a revealed person's is; on the import read a person whose entry withholds import takes none.
+- (EDIT MODE 8, the chains) A house runs a chain where the chain names it, by name or by the engine's head of a house.
+
 - (EDIT MODE 4) A closed power is known on a players' page by its shape: a row with no figure that holds its name and own
   id alone. Any other row with no figure keeps the whole family silent, as before.
 - (EDIT MODE 4) A person's id is kept off a closed person by kind, as ruled.
@@ -563,7 +578,7 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    the turn); the running criminal chains: measure whether a town with no house of crime carries one, then cure as the measure
    names ((a) take away what the closed houses alone run, or (b) swap to the generic form). The income row, the covert services
    under (q) and the open houses' labels stay. Cases red first, plants.
-6. S2 (b) WITH S3's MEASURE, PUSHED ALONE, THEN END THE TURN: a person's secret served by its own eye while the switch says Yes
+6. DONE BY EDIT MODE 8 (its fourth push; S3's measure sent by message). S2 (b) WITH S3's MEASURE, PUSHED ALONE, THEN END THE TURN: a person's secret served by its own eye while the switch says Yes
    (on the listed way and the import read; never on the private link): that person's secret and nothing else the switch withholds,
    from the same masked source 217's point (15) reads for a revealed person; the card's eye wins; every other cut holds. A secret is
    sent exactly when, at the last press, the card was open and (its eye written shown, or the switch at No and its eye not written

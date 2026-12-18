@@ -1381,6 +1381,92 @@ describe("S5 (2) of 19:47 UTC: the survival line stands on what readers are sent
   });
 });
 
+describe("S2 (b) of 19:47 UTC: a secret served by its own eye while the switch says Yes: that secret alone, on the listed and import reads", () => {
+  let w;
+  const ANA = { id: 'sa', name: 'Ana Reed', role: 'Ferry warden', secret: 'SECRET ANA', dmNotes: 'DM NOTE ANA' };
+  const BO = { id: 'sb', name: 'Bo Vale', role: 'Toll keeper', secret: 'SECRET BO' };
+  const T = '00000000-0000-0000-0000-000000002909';
+  const SEC_ANA = `field:npc:${galleryMemberKey(ANA)}:secret`;
+  const SEC_BO = `field:npc:${galleryMemberKey(BO)}:secret`;
+  const CARD_ANA = `card:npc:${galleryMemberKey(ANA)}`;
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Eye Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify({ name: 'Eye Ford', tier: 'town', npcs: [ANA, BO] })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const eye = (address, closed) => w.owner('select public.set_dossier_eye($1, $2, $3) as v', [T, address, closed]);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  const fresh = async (dm) => {
+    await w.q("update public.settlements set gallery_member_overrides = '{}'::jsonb, gallery_share_dm = $2 where id = $1", [T, dm]);
+    await press();
+  };
+  const pub = async () => (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  const roads = async () => ({ listed: await w.gallery(await pub()), import: await w.imported(await pub()) });
+  const WORDS = ['SECRET ANA', 'SECRET BO', 'DM NOTE ANA'];
+  const told = async () => Object.fromEntries(Object.entries(await roads()).map(([r, v]) => [r, said(v, WORDS)]));
+  const both = (x) => ({ listed: x, import: x });
+
+  it('Yes, one eye shown: nothing before the press; after it, that secret alone, never another secret nor the person\'s other words', async () => {
+    await fresh(false);
+    expect(await told(), 'positive control: Yes sends no secret').toEqual(both([]));
+    await eye(SEC_ANA, false);
+    expect(await told(), 'an opening waits for the press').toEqual(both([]));
+    await press();
+    expect(await told()).toEqual(both(['SECRET ANA']));
+    const npc = (await w.gallery(await pub())).data.npcs.find((n) => n.name === 'Ana Reed');
+    expect(npc.secret, 'in its own field').toBe('SECRET ANA');
+    // a person whose entry withholds import takes none on the import read
+    await w.owner(`update public.settlements set gallery_member_overrides = gallery_member_overrides || jsonb_build_object($2::text, '{"allowImport": false}'::jsonb) where id = $1`,
+      [T, galleryMemberKey(ANA)]);
+    await press();
+    expect(await told()).toEqual({ listed: ['SECRET ANA'], import: [] });
+  });
+
+  it('Yes, shown and pressed, then closed: not sent, at once; opened again before a press: sent as pressed', async () => {
+    await fresh(false);
+    await eye(SEC_ANA, false);
+    await press();
+    await eye(SEC_ANA, true);
+    expect(await told(), 'closed: at once').toEqual(both([]));
+    await eye(SEC_ANA, false);
+    expect(await told(), 'opened again before a press').toEqual(both(['SECRET ANA']));
+  });
+
+  it("Yes, shown and pressed, the person's card closed: the card's eye wins, at once and after a press", async () => {
+    await fresh(false);
+    await eye(SEC_ANA, false);
+    await press();
+    await eye(CARD_ANA, true);
+    expect(await told(), 'at once').toEqual(both([]));
+    await press();
+    expect(await told(), 'pressed').toEqual(both([]));
+  });
+
+  it('No, one eye hidden: that secret alone is not sent (the switch sends the rest)', async () => {
+    await fresh(true);
+    expect(await told(), 'positive control: No sends both secrets').toEqual(both(['SECRET ANA', 'SECRET BO', 'DM NOTE ANA']));
+    await eye(SEC_BO, true);
+    await press();
+    expect(await told()).toEqual(both(['SECRET ANA', 'DM NOTE ANA']));
+  });
+
+  it('the private link never sends a secret, whatever the eye; the preview equals the read after the press', async () => {
+    await fresh(false);
+    await eye(SEC_ANA, false);
+    const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    await press();
+    const read = await w.gallery(await pub());
+    const strip = (v) => JSON.parse(JSON.stringify(v, (k, x) => (k === 'updated_at' || k === 'published_at' ? undefined : x)));
+    expect(said(preview, WORDS), 'the preview').toEqual(['SECRET ANA']);
+    expect(strip(preview)).toEqual(strip(read));
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const slug = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    expect(said(await w.players(slug), WORDS), 'the private link').toEqual([]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  });
+});
+
 describe("THE LINE WHOLE (20:44 UTC): (r) for a closed power; every form of the survival line; the chains the closed houses alone run", () => {
   let w;
   const CHAPTER = { id: 'ch', name: "Thieves' guild chapter", catalogId: 'thieves_guild_chapter', category: 'criminal' };
