@@ -46,7 +46,12 @@ CURES AFTER 7'S PLACE (read first; it supersedes what follows where they differ)
 part (this lane's files), L33 named, L34, L35 named, L36 (with L11), L40 to L42 named, L43 (two cured, six closed by measure, five
 named), (2) cured in the case. NEXT: (3) (iii) for the UNIT AND DESIGN tables alone: THE UNIT RED TABLE below and the design
 folder's reds, minus the list's items, each re-run alone first (a base worktree answers "red on the base too?"), cured where its
-cause lies or named with its cause. The browser table is CURES
+cause lies or named with its cause. CURES AFTER 7 CLOSED after push 36 with (3) begun: TAKE IT FROM
+`UNIT-RERUN-CURES-AFTER-7.txt` beside this file, its ui, components, copy and lint files first (many are pins of words a ruled pass
+changed: find the row in the pass's TABLE.md or OLD-NEW.md and re-aim; e.g. `galleryPage`'s "Back to the Gallery", `powerTabSwitch`
+and `sectionListLive`'s new "top" address, `forgotPasswordFlow`'s field, `aboutCurrent`'s share panel line, which is EDIT PAGE 1's
+ground); the engine's, the goldens', the stored fixtures' and the edge bundle's are named and left. On the chair's word: L32's 47
+files (anchor each site by a true reason or a positive). The browser table is CURES
 BROWSER 2's. HELD: Y-15 point 4 (c) and (e). Not this seat's: `Button.jsx`, `blot.css`, the inks' source; `src/components/editKit/`,
 `src/domain/editKit/`, `src/domain/townEdit/`, `supabase/`, `tests/security/`.
 
@@ -208,7 +213,8 @@ point 5.
 | 32 | `ec9682862` | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
 | 33 | `9cae431fd`, (this commit) | CURES AFTER 6: Z-7 point 5 (g), the inline census banked exactly; STATE whole; CURES AFTER 6 closed |
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
-| 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, (this commit) | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
+| 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
+| 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -894,7 +900,27 @@ server centres them on the base too (its style order differs), so no browser cas
   mention. CURE: the case matches an import (static, re-export, dynamic) with four controls on strings; 24 of 24 (the file whole);
   a plant (the sheet imported by `HowToUse.jsx`) reds it, sha256 equal after. No page changed. Sent to the chair. FOR THE MERGER:
   EDIT KIT 2 and EDIT TABS 1 change this file near line 650; this lane near line 353.
-- THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none yet.
+- (3) THE UNIT TABLE RE-RUN (one run, 20:58 to 21:40 UTC, on `1607a5e41`): of the base table's 219 files, 212 still exist; 841
+  suites, 3,550 cases, 324 red in 193 files (heavy: a timed case may be load; each is re-run alone before it is cured). Per file,
+  each red case and its first line: `UNIT-RERUN-CURES-AFTER-7.txt` beside this file. By folder: generators 42, lint 33, domain 27,
+  components 27, ui 15, property 8, build 7, edgeFunctions 5, data 5, store 4, pdf 4, scripts 3, and 13 in single files. CURED
+  (push 36), each re-run alone first: `authUiShell`, `staffOnlyRoute`, `staffRefusalOnwardContract` (the Forge page's address
+  `/forge`, STRICT L 1 unit (F)); `createFirstOneControl` (the visitor's one gold "Forge a settlement", CURES LOOK 1 unit (27));
+  `galleryCommentNotices` ("No messages.", STRICT G row 137). NAMED, NOT CURED: `tests/config/viewPages.test.js` (the stored
+  `viewPages.today.json` is keyed by `/create`, and the address is `/forge`: re-keying a stored base is the owner's signing).
+  THE DESIGN TABLE, re-run alone: `organicHousesTowns` (2), `organicPeopleTowns` (2) (frozen town records against a fresh birth:
+  stored records), `organicSamples` (1, a committed fixture against a fresh render: stored), `galleryCountWords` (1: the vote box
+  it reads is gone with "votes" becoming likes; to be read against the ruling that made it), `deepCraftKillList` green.
+- THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none (the record read at 20:16 and 20:47 UTC: nothing newer than Z-9).
+
+## CURES AFTER 7 CLOSED
+
+At its context line, after push 36, every commit pushed. Built: L31, L32 in part, L34, L36 with L11, L43's `lookSiteFiveSteps` and
+`rawColorLiteral`, job (2) (the rail's MOUNTED BY THE PAGE ALONE, the case cured), and five reds of (3). Named: L33 (security), L35
+(no record names the line), L40 to L42, L43's five, L32's 47 files, (3)'s `viewPages` and the design table's four. Not reached: the
+rest of (3), file by file from `UNIT-RERUN-CURES-AFTER-7.txt`. Scratch kept nowhere (the tools to remake: the raw colour count per
+file is the test's own `countColorsInSource` over `src/` with the token sources skipped; the unit re-run is one vitest run of the
+table's files with `--reporter=json`).
 
 ## CURES AFTER 6 CLOSED
 
