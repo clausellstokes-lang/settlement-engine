@@ -72,7 +72,10 @@ describe('G-P11: one door for a part\'s Save', () => {
       expect(/\.(update|upsert|insert)\([^)]*dossier_edits/s.test(src), rel(p)).toBe(false);
       if (src.includes("'save_dossier_part'") || src.includes('SAVE_PART_FUNCTION')) expect(rel(p)).toBe('lib/dossierEdits.js');
       if (/\bsaveDossierPart\b/.test(src)) expect(['lib/dossierEdits.js', 'components/editKit/editKitState.js']).toContain(rel(p));
-      if (rel(p).startsWith('components/editKit/') && /\bupdateGalleryMetadata\b/.test(src)) expect(rel(p)).toBe('components/editKit/editKitState.js');
+      if (src.includes("'set_dossier_eye'") || src.includes('SET_EYE_FUNCTION')) expect(rel(p)).toBe('lib/dossierEdits.js');
+      if (/\bsetDossierEye\b/.test(src)) expect(['lib/dossierEdits.js', 'components/editKit/editKitState.js']).toContain(rel(p));
+      // the kit writes no hides of its own: its eye goes through the server's one-eye function alone (G-P11, EDIT KIT 2)
+      if (rel(p).startsWith('components/editKit/')) expect(/\bupdateGalleryMetadata\b/.test(src), rel(p)).toBe(false);
     }
   });
 });

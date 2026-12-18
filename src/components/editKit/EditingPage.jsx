@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Bold, Italic, Underline, Heading, List, ListOrdered, Link2, Eraser, Check, X } from 'lucide-react';
 import { useEditKit } from './EditKitContext.jsx';
 import EditingField from './EditingField.jsx';
 import { FONTS, SIZES, INKS } from './PartMarks.jsx';
@@ -178,8 +177,9 @@ export default function EditingPage({ address }) {
   };
   const look = active && now[active] ? now[active] : DEFAULT_LOOK;
   const choose = (key, v) => { if (active) setField(active, { [key]: v }); };
-  const toolPress = (Icon, name, cmd, value) => (
-    <Button key={name} variant="ghost" className="ek-tool" aria-label={name} title={name} {...tool(cmd, value)}><Icon size={18} aria-hidden="true" /></Button>
+  // THE TOOLS' MARKS ARE TEXT (the estate draws no icon artwork outside the Realm map, lucideTotality): each its spoken name
+  const toolPress = (mark, name, cmd, value) => (
+    <Button key={name} variant="ghost" className="ek-tool" aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
   );
   const choices = (label, set, names, value, k, draw) => (
     <span role="radiogroup" aria-label={label} className="ek-choices">
@@ -206,15 +206,15 @@ export default function EditingPage({ address }) {
         <h2 className="ek-page__heading">{frame.heading}</h2>
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
-            {toolPress(Bold, 'Bold', 'bold')}
-            {toolPress(Italic, 'Italic', 'italic')}
-            {toolPress(Underline, 'Underline', 'underline')}
-            {toolPress(Heading, 'Heading', 'formatBlock', 'h3')}
-            {toolPress(List, 'Bulleted list', 'insertUnorderedList')}
-            {toolPress(ListOrdered, 'Numbered list', 'insertOrderedList')}
+            {toolPress(<b>B</b>, 'Bold', 'bold')}
+            {toolPress(<i>I</i>, 'Italic', 'italic')}
+            {toolPress(<u>U</u>, 'Underline', 'underline')}
+            {toolPress('H', 'Heading', 'formatBlock', 'h3')}
+            {toolPress('\u2022', 'Bulleted list', 'insertUnorderedList')}
+            {toolPress('1.', 'Numbered list', 'insertOrderedList')}
             <Button variant="ghost" className="ek-tool" aria-label="Add link" title="Add link"
-              onMouseDown={(e) => { e.preventDefault(); openLink(); }} onClick={(e) => { if (e.detail === 0) openLink(); }}><Link2 size={18} aria-hidden="true" /></Button>
-            {toolPress(Eraser, 'Clear formatting', 'removeFormat')}
+              onMouseDown={(e) => { e.preventDefault(); openLink(); }} onClick={(e) => { if (e.detail === 0) openLink(); }}><span aria-hidden="true">Link</span></Button>
+            {toolPress('Clear', 'Clear formatting', 'removeFormat')}
           </span>
           <span className="ek-tools__look">
             {choices('Font', FONTS, FACE_NAMES, look.font, 'font', (v) => <span className={`ek-font-${v}`}>Aa</span>)}
@@ -230,9 +230,9 @@ export default function EditingPage({ address }) {
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as the Description editor's does
                 autoFocus />
               <Button variant="ghost" className="ek-tool" aria-label="Apply link" title="Apply link" onMouseDown={(e) => { e.preventDefault(); applyLink(); }}
-                onClick={(e) => { if (e.detail === 0) applyLink(); }}><Check size={18} aria-hidden="true" /></Button>
+                onClick={(e) => { if (e.detail === 0) applyLink(); }}><span aria-hidden="true">{'\u2713'}</span></Button>
               <Button variant="ghost" className="ek-tool" aria-label="Cancel" title="Cancel" onMouseDown={(e) => { e.preventDefault(); setLinkOpen(false); }}
-                onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}><X size={18} aria-hidden="true" /></Button>
+                onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}><span aria-hidden="true">{'\u00d7'}</span></Button>
             </span>
           )}
         </div>

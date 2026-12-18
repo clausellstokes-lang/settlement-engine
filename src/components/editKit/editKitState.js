@@ -1,15 +1,16 @@
 import { useCallback, useMemo, useState } from 'react';
 import { readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from '../../domain/display/galleryVeil.js';
-import { updateGalleryMetadata } from '../../lib/gallery.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
-import { saveDossierPart } from '../../lib/dossierEdits.js';
+import { saveDossierPart, setDossierEye } from '../../lib/dossierEdits.js';
+import { isSaveActive } from '../../lib/saveAccess.js';
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
  *
- * WHERE A HIDE IS KEPT: where hides are kept today, the row's `gallery_member_overrides`, through the veil's own writer
- * (`writeShareVeil`): a part's eye is a CARD ADDRESS (`card:<kind>:<id>`, the veil's grammar and the card's veil id). Closed,
+ * WHERE A HIDE IS KEPT: where hides are kept today, the row's `gallery_member_overrides`, in the veil's own grammar
+ * (`writeShareVeil`), moved ONE EYE AT A TIME by the server's `set_dossier_eye` on the row as it stands (G-P11, EDIT KIT 2; its
+ * writing is the same as `overridesAfterEye` below, pinned by the server's case): a part's eye is a CARD ADDRESS (`card:<kind>:<id>`, the veil's grammar and the card's veil id). Closed,
  * the address's last writing hides it, which is what the server reads as a closed card (225, `_closed_cards`). Opened, the
  * card's writing is taken away (a person's eye through its `revealDm`, as the veil writes it), so the part goes back to the
  * share's defaults and nothing the defaults hide is opened with it.
@@ -56,12 +57,23 @@ export function overridesAfterEye(overrides, address) {
 }
 
 /**
+ * WHO THE KIT IS ON FOR: the signed-in maker of this saved row, on a town the plan has not locked (its access state active;
+ * the server's writes refuse a locked town as every other write does, and Edit mode's door stays shut on it).
+ * @param {{ saveId: unknown, entry: unknown, authId: unknown, libraryOwnerId: unknown }} p @returns {boolean}
+ */
+export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
+  return saveId != null && entry != null && authId != null && libraryOwnerId != null
+    && String(authId) === String(libraryOwnerId) && isSaveActive(entry);
+}
+
+/**
  * @param {{ owner: boolean, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
- *   updateSavedSettlement?: (id: string, partial: object) => void, write?: typeof updateGalleryMetadata,
- *   saveEdits?: typeof saveDossierPart }} props
+ *   updateSavedSettlement?: (id: string, partial: object) => void, setEye?: typeof setDossierEye,
+ *   saveEdits?: typeof saveDossierPart, write?: unknown }} props
+ *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, write = updateGalleryMetadata,
+export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, setEye = setDossierEye,
   saveEdits = saveDossierPart }) {
   // Edit mode's on and off belongs to one page and one viewer: a new page, or the maker no longer the viewer, finds it off
   const key = `${saveId ?? ''}|${owner ? 1 : 0}`;
@@ -83,16 +95,18 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
     setFailed(null);
     if (!owner || !saveId || !parseVeilAddress(address)) return;
     const act = closedCardAddresses(shown).has(address) ? 'show' : 'hide';
-    const next = overridesAfterEye(shown, address);
-    setHeld({ base: overrides, value: next });
+    // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
+    // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
+    setHeld({ base: overrides, value: overridesAfterEye(shown, address) });
     try {
-      await write(saveId, { memberOverrides: next });
-      updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
+      const answer = await setEye(saveId, address, act === 'hide');
+      setHeld({ base: overrides, value: /** @type {object} */ (answer) });
+      updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
     } catch {
       setHeld(null);
       setFailed({ address, act });
     }
-  }, [owner, saveId, shown, overrides, write, updateSavedSettlement]);
+  }, [owner, saveId, shown, overrides, setEye, updateSavedSettlement]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.

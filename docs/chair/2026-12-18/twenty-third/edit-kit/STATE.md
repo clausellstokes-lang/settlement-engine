@@ -16,8 +16,15 @@ and its builder, nothing of the editing page is built here).
 ## Where the lane stands
 
 - K4b (Z-7 point 10 (a) to (e), and the part-and-field ruling relayed at seating, recorded as Z-8): BUILT, EDIT KIT 2, pushed alone.
-- G-P11 (Z-7 point 11): THE EYE'S ONE DOOR stands (`toggleHide`, its writer handed in); the editing page's Save and rewind door is
-  built with the page (K5). The server's two functions are not yet relayed. NOT TO MERGE WITHOUT G-P11 (FOR THE MERGER).
+- G-P11 (Z-7 point 11): BOTH HALVES BUILT IN THE KIT (EDIT KIT 2, after the chair's relay of 19:47 UTC): the eye's one door calls
+  the server's `set_dossier_eye(target_id, address, closed)`, asking the state it wants, and lays the row's hides from its answer;
+  Save calls `save_dossier_part(target_id, part, entries)` and lays the row's list from its answer; the kit writes neither list
+  itself. Case `tests/security/editKitOneEye.test.jsx`, red first on `00ae0f36`: two pages from one old state each press a
+  different eye, and both end as pressed.
+- A TOWN THE PLAN HAS LOCKED (the chair's 19:47 UTC point 4): MEASURED: the door did not hold (the kit's owner was the signed-in
+  maker of the row, whatever its access state; some library paths refuse to open an inactive save, not all, and a plan can change
+  while the page stands). CLOSED: `editKitOwnerOf` (editKitState.js) also asks `isSaveActive` (src/lib/saveAccess.js); a case,
+  red first.
 - (K5.0): sent and ruled by the chair at 18:46 UTC (six points; recorded in RESUME PLAN D). Point 3 (`heading`, `fixed`) pushed
   alone at `20e09e08c533`.
 - K5, THE EDITING PAGE: BUILT (this push), with its cases and plants, and the PICTURES (the pattern and the editing page, 1440 and
@@ -150,6 +157,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   (Bold, Italic, Underline, Heading, Bulleted list, Numbered list, Add link, Clear formatting, Link URL, Apply link, Cancel); NEW,
   DRAFTED BY THE SEAT, FOR STRIKING: the toolbar's name "Formatting" and the sets' names "Font" (Lora, Nunito), "Size" (Small, Body,
   Large), "Color" (Ink, Sepia, Red, Slate). A leadless field of any other key is named "Description".
+- K5, THE TOOLS' VISIBLE MARKS (EDIT KIT 2, for striking): text, since the estate draws no icon artwork outside the Realm map
+  (`tests/lint/lucideTotality.test.js`): "B", "I", "U", "H", "•", "1.", "Link", "Clear", and in the link field "✓" and
+  "×"; each press keeps its spoken name above.
 - NOT BUILT, FOR THE CHAIR'S READING FIRST: a Save refused because the maker is no longer signed in takes, in this build, the same
   line as every refusal; the site's own words for that state on a save are to be named to the chair by file and words.
 
@@ -235,8 +245,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   fork, joined onto existing lines to hold the file's line ceiling), and one lazy import.
 - `src/components/GalleryDescriptionEditor.jsx`: three helpers exported.
 - `src/lib/dossierEdits.js` calls the server's `save_dossier_part` by the chair's working names: change them there when relayed.
-- NOT TO MERGE WITHOUT G-P11 (Z-7 point 11): a press on one eye changes that eye alone; a part's Save changes that part's words
-  alone. The cure is the server's two functions; until the chair relays them and the doors call them, this lane does not merge.
+- G-P11 (Z-7 point 11): the doors call the server's two functions (built here); this lane merges WITH the server's lane that
+  defines them (225 on `lane/edit-mode-2026-12-17`), never before it. The server's parity case imports this lane's
+  `overridesAfterEye` (`src/components/editKit/editKitState.js`): keep its name and export.
 - `tests/store/lifecycleRoundTrip.test.js`: one row of its read register (`dossier_edits`).
 
 ## SECTIONS THAT CANNOT BE HIDDEN TODAY (Z-7 point 9 (a); EDIT KIT 2, from a survey of the tab files), FOR THE OWNER
@@ -337,7 +348,7 @@ E. K5, THE EDITING PAGE: BUILT. By name: `tests/components/editKitPage.test.jsx`
    the guard never asked, clearing any guard, Save sending every field, put back not reseeding, the cleaner out of the field, the
    guard outliving the page, Save pressable while saving, the refusal unsaid: each red.
 F. PICTURES: TAKEN, `pictures/` with its README (12, at 1440 and 390 px).
-G. NEXT: G-P11's eye: when the chair relays that `set_dossier_eye(town id, address, closed)` stands, the eye's door calls it with
+G. DONE (EDIT KIT 2, after the relay of 19:47 UTC): G-P11's two halves wired; the locked town's door closed. WAS: G-P11's eye: when the chair relays that `set_dossier_eye(town id, address, closed)` stands, the eye's door calls it with
    `closed` true or false, lays the row's hides it returns into the store, the kit's whole-row write of the overrides leaves, and a
    case, red first: a page holding old hides presses one eye, and no other eye moves. Save's writer likewise when its names are
    relayed. The sign-in refusal's words (WORDS). Then K6 (the chair's 18:46 UTC message: where a regeneration leaves a hide or an
