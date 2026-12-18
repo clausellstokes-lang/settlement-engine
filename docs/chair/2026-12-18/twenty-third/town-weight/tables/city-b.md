@@ -8,20 +8,20 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Craft guilds (100-150+).
 
-Weights: Craft guilds (100-150+): 1 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 1 above, weight 25 of power and 25 of income; road closed 13 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Merchant oligarchy | 28 | 28 | 42 | 36 | 13 |
-| Merchant Guilds | 16 | 16 | 13 | 14 | 5 |
-| Religious Authorities | 12 | 12 | 9 | 11 | 19 |
-| Military/Guard | 12 | 12 | 10 | 11 | 15 |
+| Merchant oligarchy | 28 | 28 | 42 | 30 | 13 |
+| Merchant Guilds | 16 | 16 | 13 | 15 | 5 |
+| Religious Authorities | 12 | 12 | 9 | 12 | 19 |
+| Military/Guard | 12 | 12 | 10 | 12 | 15 |
 | Noble Families | 10 | 10 | 8 | 9 | 9 |
-| Craft Guilds | 9 | 9 | 7 | 8 | 5 |
-| Arcane Orders | 7 | 7 | 6 | 6 | 8 |
-| Thieves' Guild | 6 | 6 | 5 | 5 | 8 |
+| Craft Guilds | 9 | 9 | 7 | 9 | 5 |
+| Arcane Orders | 7 | 7 | 6 | 7 | 8 |
+| Thieves' Guild | 6 | 6 | 5 | 6 | 8 |
 | War Council |  |  |  |  | 18 |
 
 INCOMES
@@ -45,20 +45,20 @@ Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road
 
 Craft guilds (100-150+); Dragon resident.
 
-Weights: Craft guilds (100-150+): 1 above, weight undefined; road closed 0. Dragon resident: 1 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 1 above, weight 25 of power and 25 of income; road closed 13 of power. Dragon resident: 1 above, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Merchant oligarchy | 28 | 27 | 42 | 35 | 14 |
-| Merchant Guilds | 16 | 16 | 13 | 14 | 5 |
-| Religious Authorities | 12 | 11 | 9 | 10 | 19 |
-| Military/Guard | 12 | 12 | 9 | 11 | 13 |
+| Merchant oligarchy | 28 | 27 | 42 | 29 | 14 |
+| Merchant Guilds | 16 | 16 | 13 | 15 | 5 |
+| Religious Authorities | 12 | 11 | 9 | 11 | 19 |
+| Military/Guard | 12 | 12 | 9 | 12 | 13 |
 | Noble Families | 10 | 10 | 8 | 9 | 9 |
-| Craft Guilds | 9 | 9 | 7 | 8 | 5 |
-| Arcane Orders | 7 | 9 | 7 | 8 | 10 |
-| Thieves' Guild | 6 | 6 | 5 | 5 | 7 |
+| Craft Guilds | 9 | 9 | 7 | 9 | 5 |
+| Arcane Orders | 7 | 9 | 7 | 9 | 10 |
+| Thieves' Guild | 6 | 6 | 5 | 6 | 7 |
 | War Council |  |  |  |  | 18 |
 
 INCOMES
@@ -82,20 +82,20 @@ Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road
 
 Craft guilds (100-150+); Banking district; Multiple theaters; Advanced water infrastructure; Mages' district.
 
-Weights: Advanced water infrastructure: 1 above, weight undefined; road closed 0. Banking district: 1 above, weight undefined; road closed 0. Craft guilds (100-150+): 1 above, weight undefined; road closed 0. Mages' district: 1 above, weight undefined; road closed 0. Multiple theaters: 1 above, weight undefined; road closed 0.
+Weights: Advanced water infrastructure: 1 above, weight 17 of power and 0 of income; road closed 17 of power. Banking district: 1 above, weight 25 of power and 25 of income; road closed 13 of power. Craft guilds (100-150+): 1 above, weight 25 of power and 25 of income; road closed 13 of power. Mages' district: 1 above, weight 25 of power and 25 of income; road closed 25 of power. Multiple theaters: 1 above, weight 17 of power and 13 of income; road closed 17 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Merchant oligarchy | 28 | 27 | 49 | 42 | 25 |
+| Merchant oligarchy | 28 | 27 | 49 | 39 | 25 |
 | Merchant Guilds | 16 | 16 | 8 | 9 | 3 |
 | Religious Authorities | 12 | 11 | 5 | 6 | 12 |
-| Military/Guard | 12 | 12 | 6 | 6 | 8 |
+| Military/Guard | 12 | 12 | 6 | 7 | 8 |
 | Noble Families | 10 | 10 | 9 | 10 | 11 |
 | Craft Guilds | 9 | 9 | 4 | 5 | 3 |
-| Arcane Orders | 7 | 9 | 16 | 19 | 22 |
-| Thieves' Guild | 6 | 6 | 3 | 3 | 5 |
+| Arcane Orders | 7 | 9 | 16 | 20 | 22 |
+| Thieves' Guild | 6 | 6 | 3 | 4 | 5 |
 | War Council |  |  |  |  | 11 |
 
 INCOMES
@@ -123,20 +123,20 @@ Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road
 
 Adventurers' charter hall; Merchant guilds (3-8).
 
-Weights: Adventurers' charter hall: 1 below, weight undefined; road closed 0. Merchant guilds (3-8): 1 below, weight undefined; road closed 0.
+Weights: Adventurers' charter hall: 1 below, weight 0 of power and 0 of income; road closed 0 of power. Merchant guilds (3-8): 1 below, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Merchant oligarchy | 28 | 28 | 28 | 28 | 13 |
-| Merchant Guilds | 16 | 16 | 16 | 16 | 5 |
-| Religious Authorities | 12 | 12 | 12 | 12 | 19 |
-| Military/Guard | 12 | 12 | 12 | 12 | 15 |
+| Merchant oligarchy | 28 | 28 | 28 | 22 | 13 |
+| Merchant Guilds | 16 | 16 | 16 | 17 | 5 |
+| Religious Authorities | 12 | 12 | 12 | 13 | 19 |
+| Military/Guard | 12 | 12 | 12 | 13 | 15 |
 | Noble Families | 10 | 10 | 10 | 10 | 9 |
-| Craft Guilds | 9 | 9 | 9 | 9 | 5 |
-| Arcane Orders | 7 | 7 | 7 | 7 | 8 |
-| Thieves' Guild | 6 | 6 | 6 | 6 | 8 |
+| Craft Guilds | 9 | 9 | 9 | 10 | 5 |
+| Arcane Orders | 7 | 7 | 7 | 8 | 8 |
+| Thieves' Guild | 6 | 6 | 6 | 7 | 8 |
 | War Council |  |  |  |  | 18 |
 
 INCOMES

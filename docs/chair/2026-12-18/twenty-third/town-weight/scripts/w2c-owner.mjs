@@ -16,6 +16,7 @@ const { institutionLadderEvicts } = await imp('src/data/institutionLadders.js');
 const { backingRowFor } = await imp('src/data/institutionBacking.js');
 const { factionArchetype } = await imp('src/domain/factionArchetypes.js');
 const { weighTown } = await imp('src/domain/townEdit/townWeight.js');
+const { isDefenceOrOrder } = await imp('src/domain/townEdit/weightWorking.js');
 
 const OUT = resolve(process.argv[2] || 'tables');
 const DRY = JSON.parse(readFileSync(resolve(process.argv[3] || 'dry-run.json'), 'utf8'));
@@ -101,17 +102,18 @@ for (const tier of TIERS) for (const key of Object.keys(PLACES)) {
 // Point 8: where the simulator already lowers the powers trade-dependent houses back (more pairs lowered than left or
 // raised), the rule adds nothing to power; elsewhere the proposed power rule stands beside today.
 const ADDS = Object.fromEntries(Object.entries(measure).map(([label, [lo, eq, hi]]) => [label, lo <= eq + hi]));
-for (const e of asForged) for (const [label, st] of Object.entries(e.states)) st.proposed = ADDS[label] ? proposedPowers(st.rec, st.ruled) : st.ruled.powers;
+// The power rule for the road closed is now in the function (the chair's ruling of 21:36 UTC, C): "By the rule" carries it.
+void proposedPowers;
 let own = '# The towns as forged today, with nothing added, in each of four states\n\n';
-own += 'The rule of weight with the defaults as ruled at 21:05 UTC. A house that depends on trade (it needs a good the town does not supply itself, or it lives on people passing through) works not at all under siege and by half with the road closed, under plague and occupied; every other house works in full. INCOME: each line a kind of house makes follows how far its best-working house works. POWER: the rule as ruled moves no power here (no house of a forged town is too big for it); THE PROPOSED POWER RULE (point 8) is shown beside it: a house that does not work backs no power, one that half works backs by half (each power gives up that part of the slice its houses give it, a slice being the house\'s political weight times its share over the town\'s whole backing).\n\n';
+own += 'The rule of weight with the defaults as ruled at 21:05 UTC. A house that depends on trade (it needs a good the town does not supply itself, or it lives on people passing through) works not at all under siege and by half with the road closed, under plague and occupied; every other house works in full. INCOME: each line a kind of house makes follows how far its best-working house works. POWER: the rule as ruled moves no power here (no house of a forged town is too big for it); ON THE ROAD CLOSED (the chair\'s ruling of 21:36 UTC, C), a house that does not work backs no power, one that half works backs by half: each power gives up that part of the slice its houses give it, a slice being the house\'s political weight times its share over the town\'s whole backing. A house of defence or order and a granary work in full in every state (A).\n\n';
 own += '## The measure: what the simulator already does to the powers that trade-dependent houses back\n\nFor every pair of a trade-dependent house that is not working in full and a power it backs, the power\'s share in that state against the town as forged, over the twelve towns. CUT OFF is read from the simulator\'s own isolated town, which it forges again with another roster, so its figures are a different town\'s.\n\n| State | Pairs | The simulator lowers the power | Leaves it | Raises it |\n|---|---|---|---|---|\n';
 for (const [label, [lo, eq, hi]] of Object.entries(measure)) own += `| ${label} | ${lo + eq + hi} | ${lo} | ${eq} | ${hi} |\n`;
-own += `\nSO: the rule adds nothing to power ${Object.keys(ADDS).filter((l) => !ADDS[l]).join(', ') ? `under ${Object.keys(ADDS).filter((l) => !ADDS[l]).join(', ')}` : 'in no state'}, where the simulator already lowers those powers; the proposed power rule is shown ${Object.keys(ADDS).filter((l) => ADDS[l]).length ? `for ${Object.keys(ADDS).filter((l) => ADDS[l]).join(', ')}` : 'nowhere'} (the column "Proposed"; elsewhere it equals "By the rule").\n\n`;
+own += `\nSO: the rule adds nothing to power under ${Object.keys(ADDS).filter((l) => !ADDS[l]).join(', ')}, where the simulator already lowers those powers. On the road closed the function itself now lowers them (the chair\'s ruling of 21:36 UTC, C: a house that does not work backs no power, one that half works backs by half), and the column "By the rule" carries it.\n\n`;
 for (const e of asForged) {
   own += `## ${e.name}\n\n`;
   for (const [label, st] of Object.entries(e.states)) {
     own += `### ${label}\n\nPOWERS\n\n`;
-    own += table(['Power', 'As forged', 'Today', 'By the rule', 'Proposed'], [powersRec(e.base), powersRec(st.rec), st.ruled.powers, st.proposed], 'faction', 'power');
+    own += table(['Power', 'As forged', 'Today', 'By the rule'], [powersRec(e.base), powersRec(st.rec), st.ruled.powers], 'faction', 'power');
     own += '\nINCOMES\n\n';
     own += table(['Line', 'As forged', 'Today', 'By the rule'], [incomesRec(e.base), incomesRec(st.rec), st.ruled.incomes], 'source', 'percentage');
     own += '\n';
@@ -144,10 +146,14 @@ L.push('Nothing here is in the simulator yet: trial figures on towns it forged t
 L.push('## Faults first');
 const town = asForged.find((e) => e.tier === 'town');
 const tn = town.name.split(' (')[0];
-L.push(`1. Walls, the watch, garrisons, mills and granaries carry the simulator's mark of needing a traded good (stone, iron, grain), so under siege the rule stops them: in ${tn} the watch, the mills and the granary stop, just when they matter. A town has no farmland of its own on its list, so its mill is never self-supplied.`);
-L.push('2. A market counts as self-supplied wherever the town grows grain, so a farming village\'s market keeps working under siege.');
-L.push(`3. Under siege the trade-fed lines go and the rest grow: in ${tn} the black market becomes the largest income.`);
-L.push(`4. If this went into the simulator, ${DRY.moved} of the ${DRY.rows} stored test towns would change (part iv).`);
+const cut = town.states['cut off'];
+const fall = powersRec(cut.rec).map((p) => ({ f: p.faction, a: p.power, b: share(cut.ruled.powers, p.faction) })).sort((x, y) => (y.a - y.b) - (x.a - x.b))[0];
+L.push('1. RULED (A): walls, the watch, garrisons, militias, prisons and their kin, and granaries, work in full in every state; a mill counts as self-supplied where the town grows its own grain, as a market does. The houses of defence and order are listed at the end.');
+L.push('2. STANDS, FOR STRIKING (B): a market counts as self-supplied wherever the town grows grain, so a farming village\'s market keeps working under siege.');
+L.push(`3. RULED (C): on a closed road a house that does not work backs no power, one that half works by half. In ${tn} cut off, ${fall.f} falls from ${fall.a} to ${fall.b}.`);
+L.push(`4. Under siege the trade-fed lines go and the rest grow: in ${tn} the largest income under siege by the rule is ${top(town.states.siege.ruled.incomes, 'source', 'percentage')}.`);
+L.push('5. Occupied, the simulator itself cuts the governing power to six tenths, the military to three tenths and every other power to about eight tenths, and seats an Occupation Authority and a Resistance Network; so the rule adds nothing to power there.');
+L.push(`6. If this went into the simulator, ${DRY.moved} of the ${DRY.rows} stored test towns would change (part iv).`);
 L.push('');
 L.push('## i. The owner\'s example: a gambling district');
 for (const tier of ['village', 'hamlet', 'thorp']) {
@@ -167,31 +173,35 @@ for (const tier of ['village', 'hamlet', 'thorp']) {
   L.push('');
 }
 L.push('## ii. Each size: one, two and five houses too big, by the rule');
-L.push('| Town | Houses | Governs | Largest power | Largest income |');
+L.push('| Town | Houses too big | Governs | Largest power | Largest income |');
 L.push('|---|---|---|---|---|');
 for (const tier of TIERS.slice(0, 5)) {
   const ti = TIERS.indexOf(tier); const k = Math.min(3, TIERS.length - 1 - ti);
   const cfg = cfgOf(tier, 'a'); const seed = seedOf(tier, 'a'); const base = gen(cfg, seed);
   for (const n of [1, 2, 5]) {
-    const today = gen(force(cfg, pick(ti + k, n)), seed);
+    const names = pick(ti + k, n);
+    const today = gen(force(cfg, names), seed);
     const r = weighTown(today, {}, { prosperityWithout: base.economicState?.prosperity });
     const gov = govOf(today);
-    L.push(`| ${tier} | ${n}, ${k} size${k > 1 ? 's' : ''} up | ${gov} ${share(r.powers, gov)} | ${top(r.powers, 'faction', 'power')} | ${top(r.incomes, 'source', 'percentage')} |`);
+    L.push(`| ${tier} | ${k} size${k > 1 ? 's' : ''} up: ${names.join('; ')} | ${gov} ${share(r.powers, gov)} | ${top(r.powers, 'faction', 'power')} | ${top(r.incomes, 'source', 'percentage')} |`);
   }
 }
 L.push('');
+L.push('In the thorp the elders stay largest with one or two houses: by political weight a house of little sway weighs a third (hired blades 50 against the elders\' 100), and by public works to the seat a house that backs only the government (a customs house) feeds the elders themselves. With five, one forced house is a town council, which the simulator seats as the thorp\'s government.');
+L.push('');
 L.push(`## iii. A town as forged, nothing added: ${town.name.split(' (')[0]}`);
-L.push('| State | Governs, today / rule / proposed | Largest income, today / rule |');
+L.push('| State | Governs, today / rule | Largest income, today / rule |');
 L.push('|---|---|---|');
 for (const [label, st] of Object.entries(town.states)) {
   const gov = govOf(st.rec);
-  L.push(`| ${label} | ${share(powersRec(st.rec), gov)} / ${share(st.ruled.powers, gov)} / ${share(st.proposed, gov)} | ${top(incomesRec(st.rec), 'source', 'percentage')} / ${top(st.ruled.incomes, 'source', 'percentage')} |`);
+  L.push(`| ${label} | ${share(powersRec(st.rec), gov)} / ${share(st.ruled.powers, gov)} | ${top(incomesRec(st.rec), 'source', 'percentage')} / ${top(st.ruled.incomes, 'source', 'percentage')} |`);
 }
-L.push('');
-L.push('"Proposed": a house that stops working stops backing its powers; only where the simulator does not already lower them.');
 L.push('');
 L.push('## iv. If it went into the simulator');
 L.push('It would be one step after the powers and the economy are settled, reading the forged town and setting its power shares, its income lines and its prosperity again, as this trial does. Nothing else of a town is touched by the rule itself.');
 L.push(`Of the ${DRY.rows} stored test towns, ${DRY.moved} would change: powers in ${DRY.powers}, incomes in ${DRY.incomes}, prosperity in ${DRY.prosperity}. Re-recording them is the owner's to sign.`);
+L.push('');
+L.push('## The houses of defence and order (ruling A), from the catalogue\'s own class');
+for (const n of [...SPAN.keys()].filter((n) => isDefenceOrOrder(n)).sort()) L.push(`- ${n}`);
 writeFileSync(join(OUT, 'OWNER.md'), `${L.join('\n')}\n`);
 console.log('OWNER.md lines', L.length);

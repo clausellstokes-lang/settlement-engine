@@ -8,17 +8,17 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Dungeon delving supply district.
 
-Weights: Dungeon delving supply district: 1 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Town Mayor | 26 | 26 | 24 | 24 | 21 |
-| Merchant Guilds | 20 | 20 | 26 | 26 | 13 |
-| Religious Authorities | 18 | 18 | 17 | 17 | 19 |
-| Military/Guard | 14 | 14 | 13 | 13 | 23 |
-| Craft Guilds | 13 | 13 | 12 | 12 | 5 |
+| Merchant Guilds | 20 | 20 | 26 | 20 | 13 |
+| Religious Authorities | 18 | 18 | 17 | 19 | 19 |
+| Military/Guard | 14 | 14 | 13 | 15 | 23 |
+| Craft Guilds | 13 | 13 | 12 | 14 | 5 |
 | Landed Gentry | 9 | 9 | 8 | 8 |  |
 | War Council |  |  |  |  | 19 |
 
@@ -43,18 +43,18 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Dungeon delving supply district; Major annual fairs.
 
-Weights: Dungeon delving supply district: 1 above, weight undefined; road closed 0. Major annual fairs: 1 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Major annual fairs: 1 above, weight 17 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Town Mayor | 26 | 26 | 21 | 22 | 21 |
-| Merchant Guilds | 20 | 20 | 36 | 31 | 13 |
-| Religious Authorities | 18 | 18 | 14 | 16 | 19 |
-| Military/Guard | 14 | 14 | 11 | 12 | 23 |
-| Craft Guilds | 13 | 13 | 11 | 11 | 5 |
-| Landed Gentry | 9 | 9 | 7 | 8 |  |
+| Town Mayor | 26 | 26 | 21 | 24 | 21 |
+| Merchant Guilds | 20 | 20 | 36 | 26 | 13 |
+| Religious Authorities | 18 | 18 | 14 | 17 | 19 |
+| Military/Guard | 14 | 14 | 11 | 13 | 23 |
+| Craft Guilds | 13 | 13 | 11 | 13 | 5 |
+| Landed Gentry | 9 | 9 | 7 | 7 |  |
 | War Council |  |  |  |  | 19 |
 
 INCOMES
@@ -78,16 +78,16 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Dungeon delving supply district; Contract killer; Caravan masters' exchange; Bardic college; Aqueduct or water system.
 
-Weights: Aqueduct or water system: 1 above, weight undefined; road closed 0. Bardic college: 1 above, weight undefined; road closed 0. Caravan masters' exchange: 1 above, weight undefined; road closed 0. Contract killer: 1 above, weight undefined; road closed 0. Dungeon delving supply district: 1 above, weight undefined; road closed 0.
+Weights: Aqueduct or water system: 1 above, weight 17 of power and 0 of income; road closed 17 of power. Bardic college: 1 above, weight 17 of power and 10 of income; road closed 17 of power. Caravan masters' exchange: 1 above, weight 17 of power and 18 of income; road closed 17 of power. Contract killer: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Dungeon delving supply district: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Town Mayor | 26 | 26 | 30 | 30 | 34 |
-| Merchant Guilds | 20 | 20 | 24 | 24 | 16 |
-| Religious Authorities | 18 | 18 | 11 | 11 | 12 |
-| Military/Guard | 14 | 14 | 11 | 11 | 18 |
+| Town Mayor | 26 | 26 | 30 | 31 | 34 |
+| Merchant Guilds | 20 | 20 | 24 | 21 | 16 |
+| Religious Authorities | 18 | 18 | 11 | 12 | 12 |
+| Military/Guard | 14 | 14 | 11 | 12 | 18 |
 | Craft Guilds | 13 | 13 | 8 | 8 | 3 |
 | Landed Gentry | 9 | 9 | 11 | 11 |  |
 | Contract killer |  |  | 5 | 5 | 5 |
@@ -117,19 +117,19 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Craft guilds (100-150+).
 
-Weights: Craft guilds (100-150+): 2 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 2 above, weight 75 of power and 75 of income; road closed 75 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Town Mayor | 26 | 26 | 15 | 15 | 13 |
-| Merchant Guilds | 20 | 20 | 12 | 12 | 3 |
-| Religious Authorities | 18 | 18 | 10 | 10 | 12 |
-| Military/Guard | 14 | 14 | 8 | 8 | 14 |
-| Craft Guilds | 13 | 13 | 7 | 7 | 3 |
+| Town Mayor | 26 | 26 | 15 | 14 | 13 |
+| Merchant Guilds | 20 | 20 | 12 | 7 | 3 |
+| Religious Authorities | 18 | 18 | 10 | 11 | 12 |
+| Military/Guard | 14 | 14 | 8 | 9 | 14 |
+| Craft Guilds | 13 | 13 | 7 | 8 | 3 |
 | Landed Gentry | 9 | 9 | 5 | 5 |  |
-| Craft guilds (100-150+) |  |  | 43 | 43 | 43 |
+| Craft guilds (100-150+) |  |  | 43 | 46 | 43 |
 | War Council |  |  |  |  | 12 |
 
 INCOMES
@@ -153,19 +153,19 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Craft guilds (100-150+); Dragon resident.
 
-Weights: Craft guilds (100-150+): 2 above, weight undefined; road closed 0. Dragon resident: 2 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 2 above, weight 75 of power and 75 of income; road closed 75 of power. Dragon resident: 2 above, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Town Mayor | 26 | 26 | 15 | 15 | 13 |
-| Merchant Guilds | 20 | 20 | 12 | 12 | 3 |
-| Religious Authorities | 18 | 18 | 10 | 10 | 12 |
-| Military/Guard | 14 | 14 | 8 | 8 | 14 |
-| Craft Guilds | 13 | 13 | 7 | 7 | 3 |
+| Town Mayor | 26 | 26 | 15 | 14 | 13 |
+| Merchant Guilds | 20 | 20 | 12 | 7 | 3 |
+| Religious Authorities | 18 | 18 | 10 | 11 | 12 |
+| Military/Guard | 14 | 14 | 8 | 9 | 14 |
+| Craft Guilds | 13 | 13 | 7 | 8 | 3 |
 | Landed Gentry | 9 | 9 | 5 | 5 |  |
-| Craft guilds (100-150+) |  |  | 43 | 43 | 43 |
+| Craft guilds (100-150+) |  |  | 43 | 46 | 43 |
 | War Council |  |  |  |  | 12 |
 
 INCOMES
@@ -189,20 +189,20 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Craft guilds (100-150+); Banking district; Multiple theaters; Advanced water infrastructure; Mages' district.
 
-Weights: Advanced water infrastructure: 2 above, weight undefined; road closed 0. Banking district: 2 above, weight undefined; road closed 0. Craft guilds (100-150+): 2 above, weight undefined; road closed 0. Mages' district: 2 above, weight undefined; road closed 0. Multiple theaters: 2 above, weight undefined; road closed 0.
+Weights: Advanced water infrastructure: 2 above, weight 50 of power and 0 of income; road closed 50 of power. Banking district: 2 above, weight 75 of power and 75 of income; road closed 75 of power. Craft guilds (100-150+): 2 above, weight 75 of power and 75 of income; road closed 75 of power. Mages' district: 2 above, weight 75 of power and 75 of income; road closed 38 of power. Multiple theaters: 2 above, weight 50 of power and 38 of income; road closed 50 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Town Mayor | 26 | 26 | 18 | 20 | 21 |
-| Merchant Guilds | 20 | 20 | 5 | 5 | 2 |
+| Merchant Guilds | 20 | 20 | 5 | 3 | 2 |
 | Religious Authorities | 18 | 18 | 4 | 5 | 6 |
 | Military/Guard | 14 | 14 | 3 | 4 | 7 |
 | Craft Guilds | 13 | 13 | 3 | 3 | 2 |
 | Landed Gentry | 9 | 9 | 2 | 2 |  |
-| Banking district |  |  | 18 | 19 | 21 |
-| Craft guilds (100-150+) |  |  | 18 | 19 | 21 |
+| Banking district |  |  | 18 | 20 | 21 |
+| Craft guilds (100-150+) |  |  | 18 | 20 | 21 |
 | Mages' district |  |  | 17 | 10 |  |
 | Multiple theaters |  |  | 12 | 13 | 14 |
 | War Council |  |  |  |  | 6 |
@@ -230,17 +230,17 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Access to external mill; Mine (open cast).
 
-Weights: Access to external mill: 2 below, weight undefined; road closed 0. Mine (open cast): 2 below, weight undefined; road closed 0.
+Weights: Access to external mill: 2 below, weight 0 of power and 0 of income; road closed 0 of power. Mine (open cast): 2 below, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Town Mayor | 26 | 26 | 26 | 26 | 23 |
-| Merchant Guilds | 20 | 20 | 20 | 20 | 6 |
-| Religious Authorities | 18 | 18 | 18 | 18 | 21 |
-| Military/Guard | 14 | 14 | 14 | 14 | 25 |
-| Craft Guilds | 13 | 13 | 13 | 13 | 5 |
+| Town Mayor | 26 | 26 | 26 | 28 | 23 |
+| Merchant Guilds | 20 | 20 | 20 | 12 | 6 |
+| Religious Authorities | 18 | 18 | 18 | 20 | 21 |
+| Military/Guard | 14 | 14 | 14 | 16 | 25 |
+| Craft Guilds | 13 | 13 | 13 | 15 | 5 |
 | Landed Gentry | 9 | 9 | 9 | 9 |  |
 | War Council |  |  |  |  | 20 |
 

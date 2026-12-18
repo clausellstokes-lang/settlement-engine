@@ -8,15 +8,15 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Apothecary.
 
-Weights: Apothecary: 1 above, weight undefined; road closed 0.
+Weights: Apothecary: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 37 | 37 | 21 |
-| Religious Authorities | 28 | 28 | 26 | 26 | 21 |
-| Military/Guard | 21 | 21 | 19 | 19 | 25 |
+| Headman's Authority | 40 | 40 | 37 | 35 | 21 |
+| Religious Authorities | 28 | 28 | 26 | 27 | 21 |
+| Military/Guard | 21 | 21 | 19 | 20 | 25 |
 | Manor Household | 11 | 11 | 10 | 10 | 6 |
 | Apothecary |  |  | 8 | 8 | 8 |
 | War Council |  |  |  |  | 19 |
@@ -35,14 +35,14 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Apothecary; Beekeeper.
 
-Weights: Apothecary: 1 above, weight undefined; road closed 0. Beekeeper: 1 above, weight undefined; road closed 0.
+Weights: Apothecary: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Beekeeper: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 41 | 41 | 27 |
-| Religious Authorities | 28 | 28 | 24 | 24 | 20 |
+| Headman's Authority | 40 | 40 | 41 | 40 | 27 |
+| Religious Authorities | 28 | 28 | 24 | 25 | 20 |
 | Military/Guard | 21 | 21 | 18 | 18 | 23 |
 | Manor Household | 11 | 11 | 10 | 10 | 6 |
 | Apothecary |  |  | 7 | 7 | 7 |
@@ -63,18 +63,18 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Apothecary; Dyer; Woodcarver; Mine; Village elder.
 
-Weights: Apothecary: 1 above, weight undefined; road closed 0. Dyer: 1 above, weight undefined; road closed 0. Mine: 1 above, weight undefined; road closed 0. Village elder: 1 above, weight undefined; road closed 0. Woodcarver: 1 above, weight undefined; road closed 0.
+Weights: Apothecary: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Dyer: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Mine: 1 above, weight 17 of power and 13 of income; road closed 17 of power. Village elder: 1 above, weight 17 of power and 0 of income; road closed 17 of power. Woodcarver: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Headman's Authority | 40 |  |  |  |  |
-| Religious Authorities | 28 | 30 | 19 | 19 | 15 |
+| Religious Authorities | 28 | 30 | 19 | 20 | 15 |
 | Military/Guard | 21 | 23 | 15 | 15 | 17 |
 | Manor Household | 11 | 12 | 13 | 13 | 10 |
-| Elder Council |  | 35 | 38 | 38 | 29 |
-| Apothecary |  |  | 5 | 5 | 5 |
+| Elder Council |  | 35 | 38 | 36 | 29 |
+| Apothecary |  |  | 5 | 6 | 5 |
 | Dyer |  |  | 5 | 5 | 5 |
 | Woodcarver |  |  | 5 | 5 | 5 |
 | War Council |  |  |  |  | 14 |
@@ -95,17 +95,17 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Hired blades.
 
-Weights: Hired blades: 2 above, weight undefined; road closed 0.
+Weights: Hired blades: 2 above, weight 25 of power and 30 of income; road closed 25 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 32 | 32 | 18 |
-| Religious Authorities | 28 | 28 | 22 | 22 | 18 |
+| Headman's Authority | 40 | 40 | 32 | 30 | 18 |
+| Religious Authorities | 28 | 28 | 22 | 23 | 18 |
 | Military/Guard | 21 | 21 | 17 | 17 | 22 |
 | Manor Household | 11 | 11 | 9 | 9 | 6 |
-| Hired blades |  |  | 20 | 20 | 20 |
+| Hired blades |  |  | 20 | 21 | 20 |
 | War Council |  |  |  |  | 16 |
 
 INCOMES
@@ -122,17 +122,17 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Hired blades; Customs house.
 
-Weights: Customs house: 2 above, weight undefined; road closed 0. Hired blades: 2 above, weight undefined; road closed 0.
+Weights: Customs house: 2 above, weight 50 of power and 0 of income; road closed 50 of power. Hired blades: 2 above, weight 25 of power and 30 of income; road closed 25 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 52 | 52 | 42 |
+| Headman's Authority | 40 | 40 | 52 | 51 | 42 |
 | Religious Authorities | 28 | 28 | 16 | 16 | 13 |
 | Military/Guard | 21 | 21 | 12 | 12 | 15 |
 | Manor Household | 11 | 11 | 6 | 6 | 4 |
-| Hired blades |  |  | 14 | 14 | 14 |
+| Hired blades |  |  | 14 | 15 | 14 |
 | War Council |  |  |  |  | 12 |
 
 INCOMES
@@ -149,7 +149,7 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Hired blades; Ropemaker; Warden's Lodge; Money changers; Town council.
 
-Weights: Hired blades: 2 above, weight undefined; road closed 0. Money changers: 2 above, weight undefined; road closed 0. Ropemaker: 2 above, weight undefined; road closed 0. Town council: 2 above, weight undefined; road closed 0. Warden's Lodge: 2 above, weight undefined; road closed 0.
+Weights: Hired blades: 2 above, weight 25 of power and 30 of income; road closed 25 of power. Money changers: 2 above, weight 25 of power and 75 of income; road closed 13 of power. Ropemaker: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Town council: 2 above, weight 75 of power and 0 of income; road closed 75 of power. Warden's Lodge: 2 above, weight 25 of power and 0 of income; road closed 25 of power.
 
 POWERS
 
@@ -159,11 +159,11 @@ POWERS
 | Religious Authorities | 28 | 28 | 10 | 11 | 9 |
 | Military/Guard | 21 | 21 | 8 | 8 | 11 |
 | Manor Household | 11 | 11 | 4 | 4 | 3 |
-| Town Council |  | 40 | 42 | 44 | 39 |
+| Town Council |  | 40 | 42 | 42 | 39 |
 | Hired blades |  |  | 9 | 10 | 10 |
 | Money changers |  |  | 9 | 5 |  |
-| Ropemaker |  |  | 9 | 9 | 10 |
-| Warden's Lodge |  |  | 9 | 9 | 10 |
+| Ropemaker |  |  | 9 | 10 | 10 |
+| Warden's Lodge |  |  | 9 | 10 | 10 |
 | War Council |  |  |  |  | 8 |
 
 INCOMES
@@ -182,17 +182,17 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Dungeon delving supply district.
 
-Weights: Dungeon delving supply district: 3 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 3 above, weight 50 of power and 150 of income; road closed 50 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 27 | 27 | 15 |
+| Headman's Authority | 40 | 40 | 27 | 25 | 15 |
 | Religious Authorities | 28 | 28 | 19 | 19 | 15 |
 | Military/Guard | 21 | 21 | 14 | 14 | 18 |
-| Manor Household | 11 | 11 | 7 | 7 | 5 |
-| Dungeon delving supply district |  |  | 33 | 33 | 33 |
+| Manor Household | 11 | 11 | 7 | 8 | 5 |
+| Dungeon delving supply district |  |  | 33 | 34 | 33 |
 | War Council |  |  |  |  | 14 |
 
 INCOMES
@@ -209,19 +209,19 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Dungeon delving supply district; Major annual fairs.
 
-Weights: Dungeon delving supply district: 3 above, weight undefined; road closed 0. Major annual fairs: 3 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 3 above, weight 50 of power and 150 of income; road closed 50 of power. Major annual fairs: 3 above, weight 100 of power and 150 of income; road closed 50 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 30 | 12 | 15 | 15 |
+| Headman's Authority | 40 | 30 | 12 | 14 | 15 |
 | Religious Authorities | 28 | 21 | 8 | 11 | 14 |
-| Military/Guard | 21 | 16 | 6 | 8 | 16 |
-| Manor Household | 11 | 9 | 4 | 4 | 5 |
-| Merchant Guilds |  | 24 | 10 | 12 | 4 |
-| Major annual fairs |  |  | 40 | 25 |  |
-| Dungeon delving supply district |  |  | 20 | 25 | 33 |
+| Military/Guard | 21 | 16 | 6 | 9 | 16 |
+| Manor Household | 11 | 9 | 4 | 5 | 5 |
+| Merchant Guilds |  | 24 | 10 | 9 | 4 |
+| Major annual fairs |  |  | 40 | 26 |  |
+| Dungeon delving supply district |  |  | 20 | 26 | 33 |
 | War Council |  |  |  |  | 13 |
 
 INCOMES
@@ -239,17 +239,17 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Dungeon delving supply district; Contract killer; Caravan masters' exchange; Bardic college; Aqueduct or water system.
 
-Weights: Aqueduct or water system: 3 above, weight undefined; road closed 0. Bardic college: 3 above, weight undefined; road closed 0. Caravan masters' exchange: 3 above, weight undefined; road closed 0. Contract killer: 3 above, weight undefined; road closed 0. Dungeon delving supply district: 3 above, weight undefined; road closed 0.
+Weights: Aqueduct or water system: 3 above, weight 100 of power and 0 of income; road closed 100 of power. Bardic college: 3 above, weight 100 of power and 60 of income; road closed 100 of power. Caravan masters' exchange: 3 above, weight 100 of power and 105 of income; road closed 50 of power. Contract killer: 3 above, weight 50 of power and 150 of income; road closed 50 of power. Dungeon delving supply district: 3 above, weight 50 of power and 150 of income; road closed 50 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 28 | 31 | 31 |
+| Headman's Authority | 40 | 40 | 28 | 30 | 31 |
 | Religious Authorities | 28 | 28 | 6 | 6 | 6 |
 | Military/Guard | 21 | 21 | 4 | 5 | 7 |
 | Manor Household | 11 | 11 | 2 | 3 | 2 |
-| Bardic college |  |  | 20 | 22 | 25 |
+| Bardic college |  |  | 20 | 23 | 25 |
 | Caravan masters' exchange |  |  | 20 | 11 |  |
 | Contract killer |  |  | 10 | 11 | 12 |
 | Dungeon delving supply district |  |  | 10 | 11 | 12 |

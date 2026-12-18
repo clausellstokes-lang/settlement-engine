@@ -13,7 +13,8 @@ sha256 `53c0eb74...2a01`, matched.
 | (W1) the rule as one function | DONE, pushed `0090e9acb` |
 | (W2) the tables | DONE, pushed `5362393d2`; AMENDED (this push) by the chair's message of 19:39 UTC: the black markets work in every state; the passing-trade list in the README; the two rows `slave_market`, `slave_market_district` by catalogue id alone; the towns as forged today in `own-size.md`; pushed `ebb672a4d` |
 | (W2b) the rule corrected by the chair's ruling of 21:05 UTC, points 1 to 6 and 9 | DONE, pushed `900caba8a` |
-| (W2c) point 8's measure; point 10's tables again with OWNER.md | DONE (this push); the turn ends |
+| (W2c) point 8's measure; point 10's tables again with OWNER.md | DONE, pushed `397e3b529` |
+| (W2d) the chair's ruling of 21:36 UTC: A and C in the function; the tables and OWNER.md again | DONE (this push); the seat closes |
 | (W3) | waits for the owner |
 
 ## THE RULE AS CORRECTED AT 21:05 UTC (W2b), which governs where the section below differs
@@ -165,14 +166,43 @@ plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 
 None.
 
+## (W2d) the chair's ruling of 21:36 UTC
+
+- A: `weightWorking.js :: isDefenceOrOrder` (family on the catalogue's Defense shelf, or `isLawEnforcementInstitution`)
+  and `isGranary` (the granary's family): both work in full in every state. A mill: the general read stands (its need
+  supplied by a resource of the need or the town's own farmland, the same read a market takes); no change.
+- C: `townWeight.js`, setting `roadBacking` (on): on a poor or closed road each house's slice of the power it backs
+  (political weight times share over the town's whole backing) is given up by how far the road leaves it unworking.
+  For the road alone: the working read for it ignores siege, plague and occupation.
+- Cases: 44, all green. RED FIRST: the six new cases ran red on `397e3b529` before the code (6 failed). PLANTS: P27
+  defence stops (1 red); P28 granary stops (1); P29 no road backing (1); P30 road backing under every state (2).
+  `FIRST` (the settings as first ruled) now carries `roadBacking: false`.
+- Dry run again: 50 of 525 golden rows would change (powers 50, incomes 12), all on an isolated road.
+- "weight undefined" was the print (a renamed field), cured in `w2-tables.mjs`.
+- OWNER.md: 82 lines and the list of the 22 houses of defence and order after them, one a line, as the chair asked.
+
 ## RESUME PLAN
 
-A successor on another account starts from this file alone. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND,
--TWENTY-THIRD and the start file on the record, then the chair's file's Z entries newer than Z-9 naming TOWN WEIGHT.
-Run the W1 cases by name (above). W0, W1 and W2 are DONE and pushed. NEXT: wait for the chair's word on the tables
-(`tables/README.md`: faults 1 to 5 and the settings it would turn on). (W3) is built ONLY after that word: the rule
-laid into the town editor's change for an institution (with its builder) and into the simulator's own run for a
-forged town with forced institutions, a siege or a closed road; the stored copies it moves are the owner's to sign.
-STATE AT CLOSE: W0 to W2c pushed; README faults 1 to 5 cured by the chair's ruling of 21:05 UTC. WAITING ON: the owner's
-reading of `tables/OWNER.md`; the chair on new faults A and B and on the proposed power rule for the road closed.
-OPTIONAL FOLLOW-UP, NOT BUILT: the proposed power rule in the function.
+A successor on another account starts from this file alone; it is seated when the owner has ruled on the tables.
+
+1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD and this seat's start file on the record
+   (`lane/chair-2026-11-08`), then every Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` newer than Z-9 that names TOWN
+   WEIGHT, and the owner's word on `tables/OWNER.md`.
+2. Check out this lane at its tip; run the cases by name:
+   `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js` (44, green), and Q1:
+   `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`.
+3. Apply what the owner strikes as settings first (`WEIGHT_SETTINGS` in `src/domain/townEdit/townWeight.js`), a case
+   each, red first with a plant, and remake the tables: `scripts/w2-tables.mjs <tables>`, then
+   `scripts/w2c-dry-run.mjs <tables>/dry-run.json`, then `scripts/w2c-owner.mjs <tables> <tables>/dry-run.json`.
+4. (W3), ONLY AFTER THE OWNER'S WORD, in two parts, each pushed alone:
+   (a) THE TOWN EDITOR: when the institution builder's change adds or removes an institution, it calls `weighTown` on
+       the working copy and lays the powers, the incomes and the prosperity it returns; with that builder, on its
+       lane, as the chair seats it.
+   (b) THE SIMULATOR: one step after `powerEconomyReconcilePass` that reads the forged town and writes the power
+       shares, the income lines and the prosperity `weighTown` returns, counting the prosperity step from the town
+       without its forced institutions. It moves stored copies: the dry run says 50 of the golden master's 525 rows;
+       count every other stored figure again then. Re-record nothing: list each under FOR THE OWNER'S SIGNING and
+       stop. `src/domain/townEdit/weightIncomeLines.js` would then become the simulator's own list (economicState.js
+       reading it in place of its words): a change under `src/generators/`, the owner's to order.
+5. Keep OWNER.md faults first and under 80 lines, but for the list of the houses of defence and order the chair asked
+   for.

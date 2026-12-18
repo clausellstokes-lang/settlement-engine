@@ -13,6 +13,20 @@ run twice, equal. One file a town (`thorp-a.md` to `metropolis-b.md`), `summary.
 institution added, under siege and with the road closed: powers and incomes before the rule and after it, and a
 proposed rule for an institution of the town's own size that is not working).
 
+## AFTER THE CHAIR'S RULING OF 21:36 UTC (newest)
+
+- A, RULED AND BUILT: a house of defence or order (its family on the catalogue's Defense shelf, or a house of law
+  enforcement) and a granary work in full in every state; a mill is self-supplied where the town grows its own grain,
+  by the same read a market takes (the general read, unchanged). `OWNER.md` lists the houses of defence and order.
+- B STANDS as the simulator reads it, named to the owner as a fault to strike.
+- C, RULED AND BUILT: on a road poor or closed, a house that does not work backs no power, one that half works backs
+  by half (setting `roadBacking`, on). Under siege, plague and occupation the rule adds nothing to power.
+- THE DRY RUN AGAIN: with C, 50 of the 525 golden rows would change (powers 50, incomes 12, prosperity 0), every one
+  on an isolated road. Re-recorded: none.
+- "weight undefined" in the town files was THE PRINT: the script read a field the function had renamed (`weight`
+  became `powerWeight` and `incomeWeight`); the town files now print both.
+- The figures in the 21:05 section below are from before A and C.
+
 ## AFTER THE CHAIR'S RULING OF 21:05 UTC (read this first; the numbered faults below are as first measured)
 
 The tables are made again with the rule as corrected: only a house that depends on trade stops or is diminished

@@ -38,7 +38,7 @@ const village = (names = [], over = {}) => deepFreeze({
 
 const shares = (r) => r.powers.map((p) => p.power);
 // The settings as first ruled at Z-9 point 8, under which its worked examples were written.
-const FIRST = { politicalWeight: false, civicToSeat: false, passersNeedRoad: false };
+const FIRST = { politicalWeight: false, civicToSeat: false, passersNeedRoad: false, roadBacking: false };
 const W = (town, given = {}) => weighTown(town, { ...FIRST, ...given });
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 
@@ -112,7 +112,7 @@ describe('the settings as ruled at 21:05 UTC (points 2, 3 and 9), now the defaul
   it('the defaults: 25, 75, 150, the ceiling 150, the half; passers need the road; political weight; public works to the seat', () => {
     expect(WEIGHT_SETTINGS).toEqual({
       bySize: [0, 25, 75, 150], ceiling: 150, poorRoadFactor: 0.5, siegeFactor: 0, plagueFactor: 0.5, occupiedFactor: 0.5,
-      passersNeedRoad: true, lackingKind: 'own', politicalWeight: true, civicToSeat: true,
+      passersNeedRoad: true, lackingKind: 'own', politicalWeight: true, civicToSeat: true, roadBacking: true,
     });
   });
   it('by political weight, for POWER only: a bank of 3 whole, hired blades of 1 a third; income not scaled', () => {
@@ -176,6 +176,47 @@ describe('point 1: only an institution that depends on trade stops or is diminis
   it('an institution too big that needs no traded good keeps its weight under siege', () => {
     const r = W(village(['Town council'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['under_siege'] } }));
     expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 56], ['Elders', 24], ['Temple', 20]]);
+  });
+});
+
+describe('the chair\'s ruling of 21:36 UTC: A and C', () => {
+  const none = { siege: false, plague: false, occupied: false, roadPoor: false, resources: [], institutions: [] };
+  const all = { siege: true, plague: true, occupied: true, roadPoor: true, resources: [], institutions: [] };
+  it('A (1): a house of defence or order works in full in every state, by the catalogue\'s own class', () => {
+    for (const name of ['Town walls', 'Town watch', 'Garrison', 'Citizen militia', 'Barracks', 'Small prison/stocks']) {
+      expect(workingOf(name, all, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'defence-or-order' });
+    }
+  });
+  it('A (2): a granary works in full in every state', () => {
+    for (const name of ['Town granary', 'City granaries', 'State granary complex']) {
+      expect(workingOf(name, all, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'granary' });
+    }
+  });
+  it('A (3): a mill is self-supplied where the town grows its own grain, by the market\'s read; else it depends on trade', () => {
+    expect(workingOf('Mills (2-5)', { ...all, institutions: [{ name: 'Farmland' }] }, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'good-supplied' });
+    expect(workingOf('Weekly market', { ...all, institutions: [{ name: 'Farmland' }] }, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'good-supplied' });
+    expect(workingOf('Mills (2-5)', all, WEIGHT_SETTINGS)).toMatchObject({ working: 0 });
+    expect(workingOf('Mills (2-5)', { ...none, resources: ['grain_fields'], siege: true }, WEIGHT_SETTINGS)).toMatchObject({ working: 1 });
+  });
+  // A city on a closed road (banking houses are of its size): Council 45 (governing), Merchant Guilds 30, Temple 25; banking houses (needs precious
+  // metals, backs the merchants, political weight 2) and a parish church (backs the temple, 2).
+  const town = (over = {}) => village([], {
+    tier: 'city', institutions: [{ name: 'Banking houses' }, { name: 'Parish church' }],
+    powerStructure: { factions: [{ faction: 'Council', power: 45, isGoverning: true }, { faction: 'Merchant Guilds', power: 30 }, { faction: 'Temple', power: 25 }] },
+    config: { tradeRouteAccess: 'isolated', nearbyResources: [], stressTypes: [] }, ...over,
+  });
+  it('C: on a closed road a house that half works backs its power by half', () => {
+    // slices: banking houses 2 of 4 = 50 to the merchants; working half, so the merchants give up 25: 45, 5, 25 of 75
+    expect(weighTown(town()).powers.map((p) => [p.faction, p.power])).toEqual([['Council', 60], ['Temple', 33], ['Merchant Guilds', 7]]);
+  });
+  it('C: for the road closed alone; under siege, plague or occupation the rule adds nothing to power', () => {
+    for (const stressTypes of [['under_siege'], ['plague_onset'], ['occupied']]) {
+      const t = town({ config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes } });
+      expect(weighTown(t).powers.map((p) => p.power)).toEqual([45, 30, 25]);
+    }
+  });
+  it('C: off with roadBacking false', () => {
+    expect(weighTown(town(), { roadBacking: false }).powers.map((p) => p.power)).toEqual([45, 30, 25]);
   });
 });
 

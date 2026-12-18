@@ -8,15 +8,15 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Hired blades.
 
-Weights: Hired blades: 1 above, weight undefined; road closed 0.
+Weights: Hired blades: 1 above, weight 8 of power and 10 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 43 | 43 | 24 |
-| Religious Authorities | 40 | 40 | 37 | 37 | 29 |
-| Military Party | 13 | 13 | 17 | 17 | 14 |
+| Elder Council | 47 | 47 | 43 | 39 | 24 |
+| Religious Authorities | 40 | 40 | 37 | 40 | 29 |
+| Military Party | 13 | 13 | 17 | 18 | 14 |
 | Hired blades |  |  | 3 | 3 | 3 |
 | War Council |  |  |  |  | 30 |
 
@@ -36,15 +36,15 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Hired blades; Customs house.
 
-Weights: Customs house: 1 above, weight undefined; road closed 0. Hired blades: 1 above, weight undefined; road closed 0.
+Weights: Customs house: 1 above, weight 17 of power and 0 of income; road closed 17 of power. Hired blades: 1 above, weight 8 of power and 10 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 51 | 51 | 34 |
-| Religious Authorities | 40 | 40 | 32 | 32 | 25 |
-| Military Party | 13 | 13 | 14 | 14 | 12 |
+| Elder Council | 47 | 47 | 51 | 48 | 34 |
+| Religious Authorities | 40 | 40 | 32 | 34 | 25 |
+| Military Party | 13 | 13 | 14 | 15 | 12 |
 | Hired blades |  |  | 3 | 3 | 3 |
 | War Council |  |  |  |  | 26 |
 
@@ -64,16 +64,16 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Hired blades; Ropemaker; Warden's Lodge; Money changers; Town council.
 
-Weights: Hired blades: 1 above, weight undefined; road closed 0. Money changers: 1 above, weight undefined; road closed 0. Ropemaker: 1 above, weight undefined; road closed 0. Town council: 1 above, weight undefined; road closed 0. Warden's Lodge: 1 above, weight undefined; road closed 0.
+Weights: Hired blades: 1 above, weight 8 of power and 10 of income; road closed 8 of power. Money changers: 1 above, weight 8 of power and 25 of income; road closed 4 of power. Ropemaker: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Town council: 1 above, weight 25 of power and 0 of income; road closed 25 of power. Warden's Lodge: 1 above, weight 8 of power and 0 of income; road closed 8 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Elder Council | 47 |  |  |  |  |
-| Religious Authorities | 40 | 36 | 23 | 23 | 19 |
-| Military Party | 13 | 11 | 13 | 13 | 10 |
-| Town Council |  | 53 | 62 | 62 | 45 |
+| Religious Authorities | 40 | 36 | 23 | 25 | 19 |
+| Military Party | 13 | 11 | 13 | 14 | 10 |
+| Town Council |  | 53 | 62 | 59 | 45 |
 | Hired blades |  |  | 2 | 2 | 2 |
 | War Council |  |  |  |  | 24 |
 
@@ -95,16 +95,16 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Dungeon delving supply district.
 
-Weights: Dungeon delving supply district: 2 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 2 above, weight 25 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 38 | 38 | 21 |
-| Religious Authorities | 40 | 40 | 32 | 32 | 25 |
-| Military Party | 13 | 13 | 10 | 10 | 12 |
-| Dungeon delving supply district |  |  | 20 | 20 | 20 |
+| Elder Council | 47 | 47 | 38 | 34 | 21 |
+| Religious Authorities | 40 | 40 | 32 | 34 | 25 |
+| Military Party | 13 | 13 | 10 | 11 | 12 |
+| Dungeon delving supply district |  |  | 20 | 21 | 20 |
 | War Council |  |  |  |  | 22 |
 
 INCOMES
@@ -123,19 +123,19 @@ Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road
 
 Dungeon delving supply district; Major annual fairs.
 
-Weights: Dungeon delving supply district: 2 above, weight undefined; road closed 0. Major annual fairs: 2 above, weight undefined; road closed 0.
+Weights: Dungeon delving supply district: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Major annual fairs: 2 above, weight 50 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Elder Council | 47 | 27 | 15 | 18 | 18 |
-| Religious Authorities | 40 | 23 | 13 | 15 | 23 |
+| Religious Authorities | 40 | 23 | 13 | 17 | 23 |
 | Military Party | 13 | 7 | 4 | 5 | 10 |
-| Merchant Guilds |  | 26 | 15 | 17 | 5 |
-| Craft Guilds |  | 17 | 10 | 11 | 5 |
-| Major annual fairs |  |  | 29 | 17 |  |
-| Dungeon delving supply district |  |  | 14 | 17 | 20 |
+| Merchant Guilds |  | 26 | 15 | 12 | 5 |
+| Craft Guilds |  | 17 | 10 | 12 | 5 |
+| Major annual fairs |  |  | 29 | 18 |  |
+| Dungeon delving supply district |  |  | 14 | 18 | 20 |
 | War Council |  |  |  |  | 19 |
 
 INCOMES
@@ -155,18 +155,18 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Dungeon delving supply district; Contract killer; Caravan masters' exchange; Bardic college; Aqueduct or water system.
 
-Weights: Aqueduct or water system: 2 above, weight undefined; road closed 0. Bardic college: 2 above, weight undefined; road closed 0. Caravan masters' exchange: 2 above, weight undefined; road closed 0. Contract killer: 2 above, weight undefined; road closed 0. Dungeon delving supply district: 2 above, weight undefined; road closed 0.
+Weights: Aqueduct or water system: 2 above, weight 50 of power and 0 of income; road closed 50 of power. Bardic college: 2 above, weight 50 of power and 30 of income; road closed 50 of power. Caravan masters' exchange: 2 above, weight 50 of power and 53 of income; road closed 25 of power. Contract killer: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Dungeon delving supply district: 2 above, weight 25 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 32 | 35 | 30 |
+| Elder Council | 47 | 47 | 32 | 33 | 30 |
 | Religious Authorities | 40 | 40 | 14 | 15 | 13 |
-| Military Party | 13 | 13 | 4 | 5 | 6 |
-| Bardic college |  |  | 17 | 18 | 20 |
-| Caravan masters' exchange |  |  | 17 | 9 |  |
-| Contract killer |  |  | 8 | 9 | 10 |
+| Military Party | 13 | 13 | 4 | 4 | 6 |
+| Bardic college |  |  | 17 | 19 | 20 |
+| Caravan masters' exchange |  |  | 17 | 10 |  |
+| Contract killer |  |  | 8 | 10 | 10 |
 | Dungeon delving supply district |  |  | 8 | 9 | 10 |
 | War Council |  |  |  |  | 11 |
 
@@ -189,16 +189,16 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Craft guilds (100-150+).
 
-Weights: Craft guilds (100-150+): 3 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 3 above, weight 150 of power and 150 of income; road closed 75 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 19 | 27 | 26 |
-| Religious Authorities | 40 | 40 | 16 | 23 | 31 |
-| Military Party | 13 | 13 | 5 | 7 | 15 |
-| Craft guilds (100-150+) |  |  | 60 | 43 |  |
+| Elder Council | 47 | 47 | 19 | 23 | 26 |
+| Religious Authorities | 40 | 40 | 16 | 24 | 31 |
+| Military Party | 13 | 13 | 5 | 8 | 15 |
+| Craft guilds (100-150+) |  |  | 60 | 45 |  |
 | War Council |  |  |  |  | 28 |
 
 INCOMES
@@ -217,16 +217,16 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Craft guilds (100-150+); Dragon resident.
 
-Weights: Craft guilds (100-150+): 3 above, weight undefined; road closed 0. Dragon resident: 3 above, weight undefined; road closed 0.
+Weights: Craft guilds (100-150+): 3 above, weight 150 of power and 150 of income; road closed 75 of power. Dragon resident: 3 above, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 19 | 27 | 26 |
-| Religious Authorities | 40 | 40 | 16 | 23 | 31 |
-| Military Party | 13 | 13 | 5 | 7 | 15 |
-| Craft guilds (100-150+) |  |  | 60 | 43 |  |
+| Elder Council | 47 | 47 | 19 | 23 | 26 |
+| Religious Authorities | 40 | 40 | 16 | 24 | 31 |
+| Military Party | 13 | 13 | 5 | 8 | 15 |
+| Craft guilds (100-150+) |  |  | 60 | 45 |  |
 | War Council |  |  |  |  | 28 |
 
 INCOMES
@@ -245,17 +245,17 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Craft guilds (100-150+); Banking district; Multiple theaters; Advanced water infrastructure; Mages' district.
 
-Weights: Advanced water infrastructure: 3 above, weight undefined; road closed 0. Banking district: 3 above, weight undefined; road closed 0. Craft guilds (100-150+): 3 above, weight undefined; road closed 0. Mages' district: 3 above, weight undefined; road closed 0. Multiple theaters: 3 above, weight undefined; road closed 0.
+Weights: Advanced water infrastructure: 3 above, weight 100 of power and 0 of income; road closed 100 of power. Banking district: 3 above, weight 150 of power and 150 of income; road closed 75 of power. Craft guilds (100-150+): 3 above, weight 150 of power and 150 of income; road closed 75 of power. Mages' district: 3 above, weight 150 of power and 150 of income; road closed 150 of power. Multiple theaters: 3 above, weight 100 of power and 75 of income; road closed 100 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 20 | 25 | 28 |
+| Elder Council | 47 | 47 | 20 | 23 | 28 |
 | Religious Authorities | 40 | 40 | 5 | 7 | 7 |
 | Military Party | 13 | 13 | 2 | 2 | 4 |
-| Banking district |  |  | 20 | 12 |  |
-| Craft guilds (100-150+) |  |  | 20 | 12 |  |
+| Banking district |  |  | 20 | 13 |  |
+| Craft guilds (100-150+) |  |  | 20 | 13 |  |
 | Mages' district |  |  | 20 | 25 | 33 |
 | Multiple theaters |  |  | 13 | 17 | 22 |
 | War Council |  |  |  |  | 6 |
@@ -279,15 +279,15 @@ Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; r
 
 Access to external mill; Shepherd collective.
 
-Weights: Access to external mill: 1 below, weight undefined; road closed 0. Shepherd collective: 2 below, weight undefined; road closed 0.
+Weights: Access to external mill: 1 below, weight 0 of power and 0 of income; road closed 0 of power. Shepherd collective: 2 below, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Elder Council | 47 | 47 | 47 | 47 | 26 |
-| Religious Authorities | 40 | 40 | 40 | 40 | 31 |
-| Military Party | 13 | 13 | 13 | 13 | 15 |
+| Elder Council | 47 | 47 | 47 | 43 | 26 |
+| Religious Authorities | 40 | 40 | 40 | 43 | 31 |
+| Military Party | 13 | 13 | 13 | 14 | 15 |
 | War Council |  |  |  |  | 28 |
 
 INCOMES

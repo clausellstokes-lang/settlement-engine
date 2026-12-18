@@ -8,19 +8,19 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Adventurers' charter hall; Mine (open cast).
 
-Weights: Adventurers' charter hall: 2 below, weight undefined; road closed 0. Mine (open cast): 4 below, weight undefined; road closed 0.
+Weights: Adventurers' charter hall: 2 below, weight 0 of power and 0 of income; road closed 0 of power. Mine (open cast): 4 below, weight 0 of power and 0 of income; road closed 0 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Grand Council | 27 | 27 | 27 | 27 | 18 |
-| Merchant Guilds | 14 | 14 | 14 | 14 | 5 |
-| Military/Guard | 13 | 13 | 13 | 13 | 23 |
-| Religious Authorities | 12 | 12 | 12 | 12 | 15 |
-| Arcane Orders | 10 | 10 | 10 | 10 | 9 |
-| Noble Houses | 10 | 10 | 10 | 10 | 7 |
-| Craft Guilds | 9 | 9 | 9 | 9 | 5 |
+| Grand Council | 27 | 27 | 27 | 28 | 18 |
+| Merchant Guilds | 14 | 14 | 14 | 6 | 5 |
+| Military/Guard | 13 | 13 | 13 | 16 | 23 |
+| Religious Authorities | 12 | 12 | 12 | 14 | 15 |
+| Arcane Orders | 10 | 10 | 10 | 9 | 9 |
+| Noble Houses | 10 | 10 | 10 | 11 | 7 |
+| Craft Guilds | 9 | 9 | 9 | 11 | 5 |
 | Thieves' Guild | 5 | 5 | 5 | 5 | 5 |
 | War Council |  |  |  |  | 13 |
 

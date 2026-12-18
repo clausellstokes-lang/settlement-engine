@@ -115,7 +115,7 @@ for (const town of TOWNS) {
     const placed = sc.names.filter((x) => (today.institutions || []).some((i) => i.name === x));
     md += `## ${sc.title}\n\n${sc.names.join('; ')}${placed.length < sc.names.length ? ` (the forge placed ${placed.length} of ${sc.names.length}: ${sc.names.filter((x) => !placed.includes(x)).join('; ')} not seated)` : ''}.\n\n`;
     const work = ruled.institutions.filter((i) => sc.names.includes(i.name))
-      .map((i) => `${i.name}: ${i.sizesAbove ? `${i.sizesAbove} above` : i.sizesBelow ? `${i.sizesBelow} below` : 'fits'}, weight ${i.weight}${i.countedApart ? ` (${i.countedApart})` : ''}; road closed ${closed.institutions.find((c) => c.name === i.name)?.weight ?? 0}`);
+      .map((i) => `${i.name}: ${i.sizesAbove ? `${i.sizesAbove} above` : i.sizesBelow ? `${i.sizesBelow} below` : 'fits'}, weight ${Math.round(i.powerWeight)} of power and ${Math.round(i.incomeWeight)} of income${i.countedApart ? ` (${i.countedApart})` : ''}; road closed ${Math.round(closed.institutions.find((c) => c.name === i.name)?.powerWeight ?? 0)} of power`);
     md += `Weights: ${work.join('. ')}.\n\nPOWERS\n\n`;
     const cols = ['Power', 'Without them', 'Today', 'By the rule', 'Road closed', 'Under siege'];
     md += table(cols, [powersRec(base), powersRec(today), ruled.powers, closed.powers, besieged.powers], 'faction', 'power');

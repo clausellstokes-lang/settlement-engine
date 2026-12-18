@@ -18,6 +18,7 @@
  * the simulator already makes for its kind where the town has one, else to a line of its own; a public work adds no
  * line. The lines are then worked out again to 100.
  * THE STOPS: too small weighs nothing; in a ladder only the larger form weighs; no institution weighs twice;
+ * ROAD CLOSED (`roadBacking`): a house that does not work backs no power, one that half works backs by half.
  * prosperity moves one step at most, once (from the town without the institutions where the caller gives it); the
  * order of the institutions never matters; taking one out puts every figure back exactly.
  *
@@ -45,6 +46,8 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
  *                                            fallback's: a power of the institution's own, or the governing power
  * @property {boolean} [politicalWeight]     whether the size weight is scaled by the backing catalogue's political
  *                                            weight (0 to 3, read as a third each); a house of no weight weighs nothing
+ * @property {boolean} [roadBacking]         on a poor or closed road, a house that does not work backs no power, one that
+ *                                            half works backs by half (the chair's ruling of 21:36 UTC, C)
  * @property {boolean} [civicToSeat]         whether an institution two sizes or more too big that backs only the
  *                                            government feeds the governing power instead of a power of its own
  */
@@ -61,6 +64,7 @@ export const WEIGHT_SETTINGS = Object.freeze({
   lackingKind: 'own',
   politicalWeight: true,
   civicToSeat: true,
+  roadBacking: true,
 });
 
 /** The kinds of backing that trade, whose share of a house's backing carries its income weight (fault 4). */
@@ -159,6 +163,27 @@ export function weighTown(town, given = {}, options = {}) {
 
   // The powers: the town's own, plus each weight where it goes.
   const raw = new Map(factions.map((f) => [String(f.faction), Number(f.power) || 0]));
+  // C (the road closed alone): each house's slice of the power it backs (its political weight times its share, over the
+  // town's whole backing); a house that does not work by the road backs no power, one that half works backs by half.
+  let roadMoved = false;
+  if (settings.roadBacking && at.roadPoor) {
+    const byRoad = { ...at, siege: false, plague: false, occupied: false };
+    /** @type {Array<{ name: string, to: string, w: number }>} */
+    const slices = [];
+    for (const r of rows) {
+      const row = backingRowFor(r.name);
+      if (!row) continue;
+      for (const [kind, share] of Object.entries(row.shares || {})) {
+        const to = leadOf(factions, kind) ?? (row.fallback ? leadOf(factions, row.fallback) : null);
+        if (to) slices.push({ name: r.name, to, w: (Number(row.weight) || 0) * Number(share) });
+      }
+    }
+    const whole = slices.reduce((s, x) => s + x.w, 0);
+    for (const x of slices) {
+      const lost = (1 - workingOf(x.name, byRoad, settings).working) * (whole > 0 ? (100 * x.w) / whole : 0);
+      if (lost > 0) { raw.set(x.to, Math.max(0, (raw.get(x.to) || 0) - lost)); roadMoved = true; }
+    }
+  }
   /** @type {Map<string, number>} */
   const own = new Map();
   for (const r of weighing) {
@@ -180,10 +205,11 @@ export function weighTown(town, given = {}, options = {}) {
     ...factions.map((f) => ({ name: String(f.faction), raw: raw.get(String(f.faction)) || 0, own: false })),
     ...[...own.entries()].sort((a, b) => codepoint(a[0], b[0])).map(([name, w]) => ({ name, raw: w, own: true })),
   ];
-  const powersShared = weighing.length ? shareTo100(powerEntries) : powerEntries.map((e) => ({ ...e, share: e.raw }));
+  const reshared = weighing.length > 0 || roadMoved;
+  const powersShared = reshared ? shareTo100(powerEntries) : powerEntries.map((e) => ({ ...e, share: e.raw }));
   const powers = powersShared
     .map((e, i) => ({ e, i }))
-    .sort((a, b) => (weighing.length ? b.e.share - a.e.share : 0) || a.i - b.i)
+    .sort((a, b) => (reshared ? b.e.share - a.e.share : 0) || a.i - b.i)
     .map(({ e }) => (e.own
       ? { faction: e.name, power: e.share, own: true, institution: e.name, person: personOf(e.name) }
       : { faction: e.name, power: e.share }));

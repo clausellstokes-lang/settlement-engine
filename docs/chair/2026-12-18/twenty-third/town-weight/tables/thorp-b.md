@@ -8,7 +8,7 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Adventurers' charter hall.
 
-Weights: Adventurers' charter hall: 1 above, weight undefined; road closed 0.
+Weights: Adventurers' charter hall: 1 above, weight 8 of power and 0 of income; road closed 8 of power.
 
 POWERS
 
@@ -31,7 +31,7 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Adventurers' charter hall; Hunter's lodge.
 
-Weights: Adventurers' charter hall: 1 above, weight undefined; road closed 0. Hunter's lodge: 1 above, weight undefined; road closed 0.
+Weights: Adventurers' charter hall: 1 above, weight 8 of power and 0 of income; road closed 8 of power. Hunter's lodge: 1 above, weight 8 of power and 0 of income; road closed 8 of power.
 
 POWERS
 
@@ -55,7 +55,7 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Adventurers' charter hall; Smuggling waypoint; Common grazing land; Pawnbroker; Stone quarry.
 
-Weights: Adventurers' charter hall: 1 above, weight undefined; road closed 0. Common grazing land: 1 above, weight undefined; road closed 0. Pawnbroker: 1 above, weight undefined; road closed 0. Smuggling waypoint: 1 above, weight undefined; road closed 0. Stone quarry: 1 above, weight undefined; road closed 0.
+Weights: Adventurers' charter hall: 1 above, weight 8 of power and 0 of income; road closed 8 of power. Common grazing land: 1 above, weight 8 of power and 0 of income; road closed 8 of power. Pawnbroker: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Smuggling waypoint: 1 above, weight 8 of power and 25 of income; road closed 8 of power. Stone quarry: 1 above, weight 8 of power and 25 of income; road closed 8 of power.
 
 POWERS
 
@@ -84,7 +84,7 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Apothecary.
 
-Weights: Apothecary: 2 above, weight undefined; road closed 0.
+Weights: Apothecary: 2 above, weight 25 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
@@ -108,7 +108,7 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Apothecary; Beekeeper.
 
-Weights: Apothecary: 2 above, weight undefined; road closed 0. Beekeeper: 2 above, weight undefined; road closed 0.
+Weights: Apothecary: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Beekeeper: 2 above, weight 25 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
@@ -134,7 +134,7 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Apothecary; Dyer; Woodcarver; Mine; Village elder.
 
-Weights: Apothecary: 2 above, weight undefined; road closed 0. Dyer: 2 above, weight undefined; road closed 0. Mine: 2 above, weight undefined; road closed 0. Village elder: 2 above, weight undefined; road closed 0. Woodcarver: 2 above, weight undefined; road closed 0.
+Weights: Apothecary: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Dyer: 2 above, weight 25 of power and 75 of income; road closed 25 of power. Mine: 2 above, weight 50 of power and 38 of income; road closed 50 of power. Village elder: 2 above, weight 50 of power and 0 of income; road closed 50 of power. Woodcarver: 2 above, weight 25 of power and 75 of income; road closed 25 of power.
 
 POWERS
 
@@ -165,7 +165,7 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Hired blades.
 
-Weights: Hired blades: 3 above, weight undefined; road closed 0.
+Weights: Hired blades: 3 above, weight 50 of power and 60 of income; road closed 50 of power.
 
 POWERS
 
@@ -189,7 +189,7 @@ Prosperity: without them Comfortable; today Comfortable; by the rule Prosperous;
 
 Hired blades; Customs house.
 
-Weights: Customs house: 3 above, weight undefined; road closed 0. Hired blades: 3 above, weight undefined; road closed 0.
+Weights: Customs house: 3 above, weight 100 of power and 0 of income; road closed 100 of power. Hired blades: 3 above, weight 50 of power and 60 of income; road closed 50 of power.
 
 POWERS
 
@@ -213,18 +213,18 @@ Prosperity: without them Comfortable; today Prosperous; by the rule Prosperous; 
 
 Hired blades; Ropemaker; Warden's Lodge; Money changers; Town council.
 
-Weights: Hired blades: 3 above, weight undefined; road closed 0. Money changers: 3 above, weight undefined; road closed 0. Ropemaker: 3 above, weight undefined; road closed 0. Town council: 3 above, weight undefined; road closed 0. Warden's Lodge: 3 above, weight undefined; road closed 0.
+Weights: Hired blades: 3 above, weight 50 of power and 60 of income; road closed 50 of power. Money changers: 3 above, weight 50 of power and 150 of income; road closed 25 of power. Ropemaker: 3 above, weight 50 of power and 150 of income; road closed 50 of power. Town council: 3 above, weight 150 of power and 0 of income; road closed 150 of power. Warden's Lodge: 3 above, weight 50 of power and 0 of income; road closed 50 of power.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
 | Household Council | 100 |  |  |  |  |
-| Town Council |  | 100 | 56 | 59 | 51 |
+| Town Council |  | 100 | 56 | 58 | 51 |
 | Hired blades |  |  | 11 | 12 | 13 |
 | Money changers |  |  | 11 | 6 |  |
 | Ropemaker |  |  | 11 | 12 | 13 |
-| Warden's Lodge |  |  | 11 | 11 | 12 |
+| Warden's Lodge |  |  | 11 | 12 | 12 |
 | War Council |  |  |  |  | 11 |
 
 INCOMES

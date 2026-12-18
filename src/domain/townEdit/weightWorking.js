@@ -10,11 +10,12 @@
  * the setting `passersNeedRoad`). EVERY OTHER INSTITUTION WORKS IN FULL IN EVERY STATE. For those that depend on
  * trade: under siege `siegeFactor` (nothing); the road poor or closed (a route the simulator reads as disconnected,
  * `domain/tradeRouteSemantics.js`) `poorRoadFactor`; under plague `plagueFactor`; occupied `occupiedFactor` (each a
- * half); where two hold, the lower. The crises are read by the simulator's own names among the town's crises:
+ * half); where two hold, the lower. A house of defence or order and a granary work in full in every state (the chair's
+ * ruling of 21:36 UTC, A); a mill is self-supplied by the same read a market takes (A (3), the general read here). The crises are read by the simulator's own names among the town's crises:
  * `under_siege`, `plague_onset`, `occupied` (`data/stressTypes.js`). The black markets work in full in every state.
  */
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/economicData.js';
-import { catalogIdForName } from '../../data/institutionalCatalog.js';
+import { catalogIdForName, familyOfInstitution, isLawEnforcementInstitution } from '../../data/institutionalCatalog.js';
 import { hasLocalAgriculturalSupply } from '../../generators/economy/localSupplyEvidence.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
 
@@ -34,6 +35,21 @@ export const LIVES_ON_PASSERS = Object.freeze([
  * siege). A first setting, for the owner's striking.
  */
 export const WORKS_IN_EVERY_STATE = Object.freeze(['black_market', 'black_market_bazaar']);
+
+/**
+ * A house of defence or order (the chair's ruling of 21:36 UTC, A (1)): read from the catalogue's own class, its family
+ * on the Defense shelf or a house of law enforcement (`isLawEnforcementInstitution`). Its stone and iron are upkeep,
+ * not its work: it works in full in every state.
+ * @param {string} name
+ */
+export function isDefenceOrOrder(name) {
+  return familyOfInstitution({ name })?.shelf === 'Defense' || isLawEnforcementInstitution({ name });
+}
+
+/** The granary's family (A (2)): the store works in full in every state. */
+const GRANARY_FAMILY = familyOfInstitution({ name: 'Town granary' })?.key ?? null;
+/** @param {string} name */
+export const isGranary = (name) => !!GRANARY_FAMILY && familyOfInstitution({ name })?.key === GRANARY_FAMILY;
 
 /**
  * @typedef {Object} TownConditions
@@ -83,6 +99,8 @@ export function conditionsOf(town) {
  */
 export function workingOf(name, at, settings) {
   if (WORKS_IN_EVERY_STATE.includes(String(catalogIdForName(name) || ''))) return { working: 1, reason: 'black-market' };
+  if (isDefenceOrOrder(name)) return { working: 1, reason: 'defence-or-order' };
+  if (isGranary(name)) return { working: 1, reason: 'granary' };
   const need = /** @type {Record<string, { resources?: string[], label?: string }>} */ (TRADE_DEPENDENCY_NEEDS)[name];
   let depends = '';
   if (need) {
