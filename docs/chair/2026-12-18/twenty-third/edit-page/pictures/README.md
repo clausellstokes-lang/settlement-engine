@@ -41,3 +41,15 @@ not pictured apart.
 | `event` | The History tab: the event by its name alone in the annals, and no tick of its own on the strip of years. |
 | `tension-history` | The History tab's tensions: the named tension by its name alone. |
 | `tension-overview` | The Overview's tensions: the same. |
+
+## The Description on the paper (EDIT PAGE 3, UNIT D; 18 December 2026)
+
+`description-<before|after>-<empty|typed|bold>-<1440|390>.jpg`, window captures of the Sharing form from the BUILT site
+(local data, a test maker by the browser seam), before the unit (its parent, `500c79ac`) and after it, each with the
+Description empty, with words typed, and with the first word made bold and the caret left in it (Bold pressed). Before: the
+old editor, a box with its own ground, its tools as words, its count in a strip. After: the writing area on the paper with
+one rule beneath; the eight tools as the kit's marks and letters on one row; Bold pressed on the black blot; the count at the
+right in the Summary's count's form. In the `typed` pictures the area's rule is darker because the area holds the focus.
+Measured in the browser at both widths after the unit: the eight tools on one row, none hidden; the tools' rule and the area's
+rule start and end at the same place (1440: 265 to 905; 390: 29 to 361); the area draws no line but the rule beneath and no
+ground of its own; Bold pressed reads as pressed and is the blot.

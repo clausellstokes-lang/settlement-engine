@@ -168,6 +168,29 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   THE TREE ROUND IT: every test file naming the four tabs, either reader's page or the source citations (138 files) run on the
   unit and on `003eccaf` in a scratch worktree: the same 37 cases red on both, none new. Typecheck ratchet 167 of 167, domain
   strict 1113 of 1113, lint clean on the files touched. Pictures `pictures/readers-*-staged.jpg` (twenty), README section.
+- THE CHAIR'S ORDER OF 23:43 UTC (the owner's word of about 23:28 UTC on the Sharing page: "no text box just paper"), two units
+  before the pictures and the ask on U4. The chair's word on U3r comes after its reading; U3r's three choices stand till then.
+- UNIT M, THE KIT TAKEN, `500c79ac`: a plain merge of `lane/edit-kit-2026-12-18` at `5a8a190f`; no file met. By name, this lane's
+  seven case files and the kit's seventeen from its STATE: 294 of 297; the three red (`lifecycleRoundTrip` two,
+  `dossierRailLive` one) are red alike on the kit's own tip `5a8a190f`. G-P1's walk stays green on the merged tree.
+- UNIT D, THE DESCRIPTION ON THE PAPER, BUILT: `src/components/gallery/DescriptionOnPaper.jsx`, the page's own part, drawn by
+  `MakerSharing.jsx` in the old editor's place (its import and its one line). No box: the writing area on the paper with one rule
+  beneath (the form's `.ms-input` rule), in the form's ink and 15 px; the eight tools on one row above it in today's order, the
+  kit's marks (`editKit/toolMarks.jsx`) and the four letters, each keeping today's word as its name and tooltip; Bold, Italic,
+  Underline, Heading and the two lists are the shared Button's choice (`aria-pressed` from the browser's state at the caret), so a
+  pressed one is the chosen black blot; Link and Clear are plain marks; one rule under the tools ending where the area's rule
+  ends; the count at the right in `.ms-count`'s form, today's words; the link's small field an underline with the kit's apply and
+  cancel marks. WHAT IT DOES IS TODAY'S: the commands, the cleaner, the cap and the keyboard path are the old editor's own exports
+  (`exec`, `visibleText`, `capVisible`) and its own steps; `GalleryDescriptionEditor.jsx` and every file of the kit are unchanged.
+  Its sheet in `makerSharing.css` (the `.ms-desc` rules). NO NEW WORD. Cases `tests/ui/makerDescriptionPaper.test.jsx` (7 of 7):
+  five on the form, RED FIRST on `500c79ac` (a stub then handed the old editor on), and two of parity with the old editor, letter
+  for letter (six typings: plain, styles, a script, a head, lists, a link with a handler, an inline style, a picture with a
+  handler, past the cap, a bold run past the cap; and every command by pointer and keyboard, and a link). Nine plants, each red,
+  each taken out with the file's sha256 equal: a box round the area; a tool drawn as words; the tools wrapping; a pressed tool
+  without the blot; the link field a box; the cap moved; the keyboard path dropped; no rule beneath the area; the cleaner
+  skipped. In the built site at 1440 and 390: one row, the two rules from 265 to 905 and from 29 to 361, Bold pressed on the
+  blot. MSL, EPS, makerCommunity, the locked share, the words, the a11y walker and wave, lucide: green; `errorCopyBaseline` (2)
+  and `oneList` red as on the base, naming no file of this unit. Pictures `pictures/description-*.jpg` (twelve).
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -453,7 +476,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 3 AT WORK. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
+EDIT PAGE 3 AT WORK: U3r `97cf7092`, UNIT M `500c79ac`, UNIT D (this push), all with the chair for reading. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
 U2k `ce72eb40` and its two cures `385828f2` (U2g, U2h, U2k and its cures with the chair for reading). EDIT PAGE 3: U3r, the readers'
 side with G-P1's pin (this push), with the chair for reading.
 
@@ -465,7 +488,7 @@ side with G-P1's pin (this push), with the chair for reading.
    outside the tree that imports the repository's config, sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'`,
    traces off, one worker, the first web server with `cwd` set to the checkout: `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. NEXT: (6) THE PICTURES RETAKEN at 1440 and 390 from the built site, each a window's capture (never the whole page), with the
+2. NEXT, after the chair's message on UNIT D: (6) THE PICTURES RETAKEN (with the Description as UNIT D draws it) at 1440 and 390 from the built site, each a window's capture (never the whole page), with the
    U2i questions open and closed, the U2h lines standing, scrolled clear of the fixed bars. Build `npx vite build --mode e2e
    --outDir <scratch>`, serve `npx vite preview --mode e2e --outDir <scratch> --port 4319`, sign in by `settlement_mock_auth`,
    forge and save a town, stage states in `dnd_settlement_saves` (`unlisted_slug`, `is_public`, `public_slug`,

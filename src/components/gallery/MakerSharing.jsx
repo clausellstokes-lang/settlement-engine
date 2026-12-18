@@ -29,7 +29,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import GalleryDescriptionEditor from '../GalleryDescriptionEditor.jsx';
+import DescriptionOnPaper from './DescriptionOnPaper.jsx';
 import CoverImageField from './CoverImageField.jsx';
 import { CopyMark } from './marks/CopyMark.jsx';
 import { SHARING as W } from '../../copy/sharing.js';
@@ -381,7 +381,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <div className="ms-field">
           <span className="ms-label">{W.description}</span>
           <span className="ms-hint" data-sharing-note="description">{SHARE_SETTINGS.descriptionNote}</span>
-          <GalleryDescriptionEditor value={description} onChange={setDescription} />
+          <DescriptionOnPaper value={description} onChange={setDescription} />
         </div>
         <div className="ms-field">
           <span className="ms-label">{W.cover}</span>
