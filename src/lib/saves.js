@@ -513,6 +513,9 @@ function saveEntryFromSupabaseRow(row) {
     // the import opt-in + per-member overrides after a reload.
     gallery_importable: row.gallery_importable || false,
     gallery_member_overrides: row.gallery_member_overrides || null,
+    // EDIT MODE (225; EDIT KIT 1, ruled by the chair at 16:47 UTC): the maker's edited words, a list; read on the maker's own
+    // page alone, where the edit kit draws them. A row without the column reads as no edits.
+    dossier_edits: Array.isArray(row.dossier_edits) ? row.dossier_edits : [],
     is_public: row.is_public || false,
     public_slug: row.public_slug || null,
     // V-20 unlisted (party-link) state — read back so a reload re-seeds
@@ -562,7 +565,7 @@ export async function admitSupabaseSavedSettlementRows(value) {
 async function supabaseList() {
   const { data, error } = await supabase
     .from('settlements')
-    .select('id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, campaign_state, version_history, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at')
+    .select('id, name, tier, data, config, toggles, seed, neighbour_links, ai_data, gallery_share_narrated, gallery_share_dm, gallery_importable, gallery_member_overrides, is_public, public_slug, visibility, unlisted_slug, gallery_description, gallery_summary, gallery_title, gallery_image_url, gallery_image_alt, gallery_tags, dossier_edits, campaign_state, version_history, access_state, inactive_reason, inactive_since, retention_expires_at, reactivated_free_at, created_at, updated_at')
     .order('updated_at', { ascending: false });
   if (error) throw error;
   const admitted = await admitSupabaseSavedSettlementRows(data || []);

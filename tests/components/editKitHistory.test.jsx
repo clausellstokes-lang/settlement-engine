@@ -92,5 +92,10 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
     expect(partFields(editKitTown(), 'event', 0).map((f) => f.path.join('.'))).toEqual([
       'history.historicalEvents.0.name', 'history.historicalEvents.0.description', 'history.historicalEvents.0.lastingEffects.0']);
     expect(partFields(editKitTown(), 'event', 9)).toEqual([]);
+    expect(partFields(editKitTown(), 'tension', 1)).toEqual([
+      { path: ['history', 'currentTensions', 1, 'description'], lead: null, words: 'The drover families keep an old grudge.' }]);
+    // a tension kept as a bare sentence is one field with no lead
+    expect(partFields({ history: { currentTensions: ['A quiet feud.'] } }, 'tension', 0)).toEqual([
+      { path: ['history', 'currentTensions', 0], lead: null, words: 'A quiet feud.' }]);
   });
 });

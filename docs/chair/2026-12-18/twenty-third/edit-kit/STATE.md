@@ -121,17 +121,45 @@ silentFamilyRenders 1, pdfCureRoutes3 1.
 - `src/components/SettlementDetail.jsx`: the provider round the page and `data-edit-kit` on its root; EDIT PAGE 1 retires the
   share panel's mount in the same file.
 
+- `src/lib/saves.js`: `dossier_edits` in `supabaseList`'s select and one line in `saveEntryFromSupabaseRow`. IT SHIPS ONLY WITH
+  225 APPLIED: a read naming a column the hosted table lacks fails the library's whole read.
+
+## PARTS WHOSE WORDS ARE COMPOSED AS THE PAGE DRAWS (the chair's ruling (2) of 16:47 UTC: an eye, no quill)
+
+An edit names a place in the saved record; these lines have none. Tab by tab, in plain words (from the tab survey of K0; each
+tab's builder confirms its own list against its file before hanging it):
+- Overview: the town's systems health (its ratings and status words); the lines drawn at the page's mounts (the settlement's
+  account, the pressure from outside beyond its stored sentence, what the settlement is living through).
+- Crisis: the whole page (cast, stakes, levers, what to see first, if nothing is done, the hook), composed from the town's stress.
+- Foundations: every band row (worked out by the engine).
+- Plot Hooks: the hooks drawn from a crisis or a tradition (the stored hooks of people, events, tensions and conflicts have places).
+- Economics: the lines drawn at mounts (the commercial profile and the like), the income descriptions as shown, the accounts.
+- Defense: the threats worked out, the criminal operations' notes, the ratings.
+- Magic: the posture, its standing and roles, the fallback paragraph.
+- Outlook: the verdict's rating and the staff checks (its stored summary, issues and warnings have places).
+- Daily Life: the facts and engine lines (the saved narrated account has a place in the narration, not in the record).
+- Traditions: each tradition's description (composed); its name has a place.
+- Rumors & News: every rumor (composed from the town, and the realm's from the campaign).
+- History: the founding's sentence of texture and the legacy lines beneath the events (the desk's), and the timeline.
+- Power: the ladder, the shape of authority, the ratings and legitimacy words (worked out).
+The chair names this list to the owner (each composed line a name of its own that an edit could point at); built by no one now.
+
+## ROWS WHERE A STORED WORD SITS BESIDE A BAR (the chair's ruling (3) of 16:47 UTC)
+
+On History: NONE (its only figure is the timeline, which carries no stored word an edit can change). On the other tabs, from the
+K0 survey: Power's legitimacy rating sits beside the worked-out legitimacy words (composed, not stored), Defense's threat and
+capability ratings beside worked-out threats, Outlook's verdict rating beside the stored summary (`economicViability.summary`):
+that one row is the candidate, confirmed by the builder of Outlook against its file.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
 
 ## WHAT THE KIT NEEDS OF THE SERVER (named to the chair at (K0))
 
-1. The maker's row as the page reads it (`src/lib/saves.js`'s select) does not carry `dossier_edits`; until it does the kit
-   shows no edit on the real page (its cases hand edits in directly). RULED IN Z-5 POINT 3: the column is the kit's to add.
-   NOT YET BUILT (found on the record after K1 to K4 was pushed): OWED FIRST in the next unit, with the tests that pin the
-   select's columns run by name. FOR THE MERGER: the column read must ship only with 225 applied (a read of a column the
-   hosted table lacks fails the library's whole read).
+1. The maker's row read: BUILT (the chair's ruling (1) of 16:47 UTC): `src/lib/saves.js`'s full read (`supabaseList`) names
+   `dossier_edits` and carries its list onto the entry (`[]` where absent); case `tests/lib/saves.dossierEdits.test.js` 3 of 3,
+   red on the base (the column absent). The light read (`supabaseListMeta`) does not carry it (the page reads the full entry).
 2. The server's refusal of an edit of a part that cannot be edited (Y-11 (f)) is not built.
 3. E3b (a secret's own eye) is not stated: no secret has an eye here.
 4. Section addresses for the eyes of sections (above).
@@ -140,8 +168,8 @@ Nothing.
 
 1. Read the chair's record for Z entries newer than Z-5 naming EDIT KIT; the chair reads K1 to K4 whole and divides the tabs.
    Z-5 point 2: THE EDITING PAGE is this lane's (K5), after K1 to K4 is read, by `drawings/EDITING-PAGE.md` beside the chair's
-   file. Z-5 point 3: a part whose words are composed as the page draws takes an eye and no quill; this STATE lists every such
-   part tab by tab (the table above lists them by tab; a part-by-part list is owed with each tab); the dossier_edits column (need 1).
+   file. Z-5 point 3 and the chair's message of 16:47 UTC: done here (the column, the composed list, the bar rows, a case per kind
+   of partFields). K5 waits for the chair's answer to K1 to K4.
 2. `npm ci`. By name: `tests/security/editKitInert.test.jsx` 9 of 9, `tests/components/editKitHistory.test.jsx` 9 of 9,
    `tests/components/editKitBookmarkLine.test.jsx` 3 of 3.
 3. OWED: the pictures of the pattern from the BUILT site (`vite build --mode e2e`, then `vite preview`), Edit mode on, a part
