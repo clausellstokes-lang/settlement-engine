@@ -111,7 +111,15 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
   or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
-- THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
+- THE READERS' SIDE (EDIT PAGE 2, measured, nothing built): both readers' pages and "Preview as reader" draw the record through
+  the maker's own dossier tabs (`OutputContainer` with `readOnly`, `publicDossier` and `playerView`; the tabs under
+  `src/components/new/tabs/`, EDIT TABS 1's files) and the kit's `Entry` (`src/components/organic/Devices.jsx`). A card served
+  by its name alone is drawn today with a fold that opens on nothing (people), placeholder words and an empty body (events,
+  tensions), a kind word and an empty share (powers); institutions and the defence's forces already draw the name alone;
+  conflicts and ties are never sent closed. G-P2 therefore needs changes in files that are not this lane's: put to the chair
+  by message (EDIT PAGE 2), the turn ended there. G-P1 likewise waits: the eyes and quills are the kit's and are not on this
+  lane.
+- (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
 - U5 IMPORT HIDDEN, THE RULED WORDS: not begun. Of the ruled words, U2 built the private link's line (WORDS (a)).
@@ -360,44 +368,38 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 1 closed at its context line at the tip `2e2c3dca` (U2g), every commit pushed. U2e and U2f were read whole by the
-chair and stand (19:42 UTC); U2g was sent and awaits its reading.
+EDIT PAGE 1 closed at `3a1914b1`. EDIT PAGE 2 (seated 2026-12-18 about 20:45 UTC) built and pushed, by its seating message's
+order: (1) U2h the dropped lines `07bb8193`; (2) U2i the two questions `07c0a5e3`; (3) U2j the draft's "Share" and L40
+`9836ed80`; (4) the measure of the form on a town the plan has locked, sent to the chair by message (nothing built: the form
+never stands on such a town, and no page ends its share; the chair's word awaited before anything of it is built). U2g and
+EDIT PAGE 1's close were with the chair for reading at EDIT PAGE 2's seating.
 
-1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z entries newer
-   than Z-1 naming EDIT PAGE, and this STATE. `git fetch origin lane/edit-mode-2026-12-17` and read its STATE's stored shapes
-   (the server's reads by name: `update_shared_page`, `preview_shared_page`, `shared_page_status`) and its newest commits.
-   The chair's rulings to this lane went by message; their labels and one line each stand above. Ask the chair for the
-   particulars of P1, HIDDEN-1 and HIDDEN-2 if a unit needs them.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24 of 24, `tests/ui/makerSharingLive.test.jsx` 15 of 15,
-   `tests/ui/makerCommunity.test.jsx`, `tests/ui/editModeVerbsInTheBox.test.jsx`, `tests/security/gallery_privacy.contract.test.js`.
-   Red on the base and not this lane's: listed above under "Reds on the base".
-3. OWED FIRST, the chair's four points of 19:42 UTC, as one unit before anything else:
-   (1) "Stop sharing" to the drawing (`b-sharing-2103-desk.jpg` on the record: red underlined words beside the gold press).
-       MEASURED: no shared part of the site draws an action as red underlined words (the shared Button's variants draw a
-       blot or plain words; `ActionLine` draws the section-link words in the body's ink, quiet or unavailable, no red). By
-       the chair's word build no new part: say so to the chair and leave the press as it is unless the chair names a part.
-   (2) The draft's "Share" and the arrival ask, re-aimed in this lane: `e2e/draft-share-line.spec.js` to the live form
-       (the saved page opens with the Community tab on "Sharing": `[data-sharing-form]` visible, the tab chosen), every
-       assertion kept: one press only (the ask gone from the address once read, a reload opens nothing, an address whose
-       page offers no "Share" opens nothing). ON THE TIP TODAY: a made draft's "Share" (`DraftActions.jsx`) navigates to the
-       saved page with `?share=open`; `SettlementDetail.jsx` reads it once (`shareOnArrival.js`) and hands
-       `arriveAt='community_sharing'` through `SettlementDossierHero.jsx` to `OutputContainer.jsx`, which opens that tab
-       first; the rail's next-action "Share" is GONE (U2: `openShare` is no longer handed, so `NextActionRail.jsx` draws no
-       Share item); that arm is red first if the chair wants it to lead to Sharing. Run the spec through a scratch config
-       pointed at `/opt/pw-browsers/chromium` (COMMON point 5), traces off.
-   (3) RETAKE THE PICTURES at the end: window captures (not whole-page), scrolled so that no fixed bar (the header on the
-       desk, the tab bar on a phone) covers a label, a line or a press; the presses clear of the footer; add the readers'
-       side ("Preview as reader" open, either way). The script used is described in the pictures' README; build with
-       `npx vite build --mode e2e --outDir <scratch>`, serve with `npx vite preview --mode e2e --outDir <scratch> --port 4319`,
-       sign in by the repository's own seam (`settlement_mock_auth` in local storage), stage the shared states in the browser's
-       own saves. Replace the files in `docs/chair/2026-12-18/twenty-third/edit-page/pictures/` and its README.
-   (4) The two choices above under THE OWNER'S TO STRIKE: written (this STATE).
-4. THEN THE READERS' SIDE (Z-4 point 6): G-P2 (a closed card drawn by its name alone, no empty box; a closed card with no
-   name not shown) on "Preview as reader" and on the Gallery's page and the players' page, and G-P1 on those two pages, each
-   a case red first with a plant; build only on the readers' own components, never a cut on the page. Then U4 (the pure
-   switch module, reading the eyes through the one function EDIT KIT 1 names in its STATE) and U5 (Import hidden on a Gallery
-   settlement's page while purchases are closed; the ruled words of Y-2 point 2 (d) that are this lane's).
-5. NEW FROM THE SERVER (the chair, 19:42 UTC): an edit's entry is `{part, field, html, font, size, ink}`; the status's put-back
-   is `{part, field, removed: true}`. This lane reads `shared` and `up_to_date` alone; keep it so unless a unit needs the list.
-   A town the plan has locked: the server's writes will refuse it; if the form is found offered on such a town, name it.
-6. Each unit: push, send the chair its sha, end the turn. Never write in the tree while a push's hook runs.
+1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
+   the successor's), the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z entries naming EDIT
+   PAGE), EDIT PAGE 2's seating message (`seats/` on the chair's record, once filed) and this STATE. `git fetch origin
+   lane/edit-mode-2026-12-17` and read its STATE's stored shapes and newest commits.
+2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24 of 24, `tests/ui/makerSharingLive.test.jsx` 30 of 30,
+   `tests/ui/shareArrivalFirstRead.test.js` 4 of 4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`,
+   `tests/security/gallery_privacy.contract.test.js`. The browser specs `e2e/draft-share-line.spec.js` (3) and
+   `e2e/edit-mode-verbs-in-the-box.spec.js` (2) through a scratch config outside the tree that imports the repository's config
+   and sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker, the first web server with its
+   `cwd` set to the checkout.
+3. NEXT, by the seating's (5): THE READERS' SIDE, each pushed alone: G-P2 (a closed card, served as its name and own id alone
+   by 225's `_closed_cards_cut`, kinds npc, institution, faction, event, tension, conflict, relationship, drawn by its name alone
+   with no empty box; a closed card with no name is not sent) on "Preview as reader", the Gallery's page and the players' page;
+   then G-P1 on the two pages; each a case red first with a plant; build only on the readers' own components, never a cut on
+   the page. Then U4 (the pure switch module, reading the eyes through the one function the kit names in its STATE on
+   `lane/edit-kit-2026-12-18`) BUT FIRST ask the chair for the particulars of a secret's own eye (S1 to S6), by message, and
+   end the turn. Then U5 (Import hidden on a Gallery settlement's page while purchases are closed; the ruled words of Y-2 point
+   2 (d) that are this lane's). The particulars of P1, HIDDEN-1 and HIDDEN-2 come by message when a unit needs them.
+4. LAST, the seating's (6): THE PICTURES RETAKEN at 1440 and 390 px from the built site, each a window's capture (never the
+   whole page: the page's foot is pinned to the window), with each question of U2i open and closed and the lines of U2h
+   standing, scrolled so no fixed bar covers a label, a line or a press; the readers' side ("Preview as reader" open, either
+   way). Build `npx vite build --mode e2e --outDir <scratch>`, serve `npx vite preview --mode e2e --outDir <scratch> --port 4319`,
+   sign in by `settlement_mock_auth`, forge and save a town, stage the shared states in `dnd_settlement_saves` (e.g.
+   `unlisted_slug`, `is_public`, `public_slug`, `gallery_share_dm`), open `/settlements/<id>?share=open`. Replace the files
+   in `pictures/` and its README.
+5. NOT THIS LANE'S: the Description's toolbar (`GalleryDescriptionEditor.jsx`, FOR THE MERGER). A town the plan has locked:
+   nothing built before the chair's word on the measure (4).
+6. After each unit's push send the chair its sha and GO ON in the same turn. A turn ends only at: the message asking the
+   particulars before U4; a question, a find or a STOP once sent; the close. Never write in the tree while a push's hook runs.
