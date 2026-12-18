@@ -10,8 +10,10 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
   alone); the chair's word of 20:22 UTC (the search's card through the kit, G-T7) built in the third push. The chair reads them whole.
-- (2) Relationships, (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
-- Pictures: NOT YET (RESUME PLAN).
+- (2) Relationships: BUILT, pushed alone (eyes on ties and conflicts; a tie's quill waits for the chair's word, G-T7).
+- (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
+- Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
+  cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
 ## THE RULES OF A HANG ADDED BY THE CHAIR
 
@@ -75,6 +77,42 @@ WAITS, AND FOR WHOM:
 - The secret's eye (the start file's (f)): the server's builder has not stated a secret's mark. No eye on a secret, a goal or
   another private line.
 
+## THE RELATIONSHIPS TAB
+
+Files: `src/components/new/tabs/RelationshipsTab.jsx` (each tie's and each conflict's marks; a tie's two fields' words through the
+kit), `src/domain/editKit/kinds/relationships.js` (new: the kind), `src/domain/editKit/kinds/index.js` (one import, one spread).
+`relationshipsView.js`: not changed.
+
+| part | address | eye | quill | fields (key, lead) |
+|---|---|---|---|---|
+| each tie between two people (`relationships`) | `card:relationship:<veil id>` | yes, at the end of the tie's lead line ("A, kind, B"), which always stands; never inside its press | WAITS (G-T7, below) | `description` (none), `tension` (none) |
+| each conflict (`conflicts`) | `card:conflict:<veil id>` | yes, at the end of its head line | no, and no kind | none |
+| Neighbour Network, Cross-Settlement Contacts, Cross-Settlement Engagements, the emergent count, the filters, the neighbour mirror | none (no card of the veil) | no | no | none |
+
+What the eyes do: the page's hiding reads a tie's card address as the tie's depth (its description, its tension, its hooks), and a
+tie of debt or of leverage whole (N-121 (1)(a)); a conflict's card address as its depth (stakes, description, hooks). Each part is
+withheld by its own address.
+
+NO QUILL on a conflict: its stakes are one word the engine picks ("Custom" in the measured towns: an option, the town editor's); its
+sentence (`desc`) is printed by the tab only where it has no issue (none in the measured towns) and on the Chronicle panel from the
+powers' copy of the same conflict; its parties and its issue are its identity (the veil's floor).
+
+A TIE'S QUILL WAITS (G-T7): a tie's description and tension are printed on this tab, through the kit, and on the dossier search's
+tie card (`NPCRelCard2`, `src/components/new/npcComponents.jsx` lines 172 and 173), outside it. Named to the chair before any
+change of that file; until its word the tab's constant `TIE_QUILL` is false, so no tie draws a quill and no edit of a tie can be
+made, while the kind and the fields' words through the kit stand ready. A case holds it: while a place prints those words outside
+the kit, no tie draws a quill.
+
+The measure (six towns, village to city, two seeds each): every tie carries its own `id`, all unique (4 to 73 ties a town); 0 to 3
+conflicts a town, each also held in `powerStructure.conflicts` with the same veil id (the kind would find the part in `conflicts`
+alone).
+
+FOR THE SERVER'S BUILDER (kept for the day the tie's quill is drawn):
+
+| kind | veil card kind | home list (the part is found here alone, exactly once) | fields, key for key (lead) | address |
+|---|---|---|---|---|
+| `tie` | `relationship` | `relationships` | `description` (none), `tension` (none) | `card:relationship:` + the veil's id: the tie's own `id` where it has one, else the veil's slug of `relationship` with its two ends and its type (`ownIdOr`, `galleryVeil.js`) |
+
 ## Cases
 
 | file | case | red first on the base `20e09e08` (the new files copied into a scratch worktree there) | plant (each taken out, the file's sha256 shown equal after) |
@@ -101,10 +139,29 @@ Plants' shas on the second push's tree: `src/components/new/tabs/NPCsTab.jsx` `9
 (the kit's, planted and restored only) `f921f89f...7528`, `src/domain/editKit/kinds/npcs.js` `b29e7555...db01`: equal before and
 after each plant.
 
+Relationships (`tests/security/editTabsRelationships.test.jsx`, 9), red first on `ead93759` (the new file and the fixture copied
+into a scratch worktree there: 7 red; the two inert cases green by construction):
+
+| case | plant (each taken out, the file's sha256 shown equal after: `RelationshipsTab.jsx` `e72cdce4...7d2f`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's page, a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2); the kit's inert `FieldWords` wrapping: red |
+| G-T2: the census of eyes (every tie, every conflict, on its lead line, no quill); the kind; no conflict kind | the conflict's eye withheld: red (2) |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold or filter moved | a storage write: red |
+| G-T4: no look, voice or tell printed; no such field | (as on NPCs) |
+| G-T5: a tie whose words are all deleted keeps its eye; its lines leave whole | the marks drawn only where the description stands: red (3); the deleted line kept: red |
+| G-T7: the census of the places that print a tie's words; the quill held while one is outside the kit | `TIE_QUILL` true: red (3) |
+
+G-T6 for the tab: the 30 test files that name `RelationshipsTab` or `relationshipsView`: 27 green; red on this tree and red alike on
+the base (not of this lane): dossierWordsHold 1, silentFamilyRenders 1 (both in the NPCs list above), voiceMechanics 2 (the same on
+`ead93759`). The NPCs cases re-run with the fixture's ties: 16 of 16.
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
+- Relationships: a tie named by its two people as its press names them, "{A} and {B}" ("Hide Alda Reeve and Bran Smith"); a
+  conflict by its two parties as its head prints them, "{A} vs {B}" ("Hide Council vs Guild"). FOR THE OWNER: the kit's drafted
+  names, the part named as the page prints it.
 
 G-T7 (the chair's word of 20:22 UTC):
 
@@ -129,6 +186,8 @@ proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e20
 - A person whose record holds no constraint takes its eye and no quill (nothing of it the maker may change), as History's tension
   kept as a bare sentence takes no quill.
 - The person's marks stand at the end of the lead's line, after the pin, as History's stand at the end of their line.
+- A tie's marks stand at the end of its lead line, after the second person and the emergent mark, never inside the role line's
+  press (a press inside a press is not one control); a conflict's at the end of its head, after the issue.
 - Every tab's kinds are gathered in `kinds/index.js`, so the kit's file takes one import and one spread once, for every tab.
 
 ## FOR THE MERGER
@@ -157,5 +216,6 @@ Nothing.
    Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes their cards can take, no quill, said here. Every field passes rule (m) first and carries G-T7's census of its printing places; each kind gets its row in a table for
    the server's builder. Each tab's cases in a new file
    `tests/security/editTabs<Tab>.test.jsx`, G-T1 to G-T6, red first, plants taken out with the sha256 equal.
-4. Pictures of each tab from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px, under
+4. Pictures of each further tab from the BUILT site (the script's steps in `pictures/README.md`: forge, save by the mock sign-in,
+   open the town's page, World or the tab's group, the tab, the "Edit" line, press the first eye, "Edit" again) (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px, under
    `docs/chair/2026-12-18/twenty-third/edit-tabs/pictures/` with a README.
