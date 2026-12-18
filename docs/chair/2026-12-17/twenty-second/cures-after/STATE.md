@@ -34,7 +34,8 @@ A successor on another account starts here alone.
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
 (push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); (d) the /settlements
 rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); (e) the
-`accountGalleryLazy` anchor BUILT (push 24), its attribution NEXT; (f) BUILT (push 24); then (d)'s banking on the chair's word L28's census, (e) L25's attribution and the
+`accountGalleryLazy` anchor BUILT (push 24), its attribution MADE AND SENT (push 25); (f) BUILT (push 24); (d)'s banking waits
+for the chair's word (asked after push 25). NEXT, while it waits: (ii), then L29 onward L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -148,7 +149,8 @@ point 5.
 | 21 | `4735f336fe81` | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
 | 22 | `7e84302b2` | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
 | 23 | `572ee8a39a` | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
-| 24 | (this commit) | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
+| 24 | `c131b3060e` | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
+| 25 | (this commit) | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -619,6 +621,21 @@ server centres them on the base too (its style order differs), so no browser cas
   "once SurveyorNote is mounted"; each taken out, `tableClerkOffered.js` sha256 equal (`34d25f89b8dce734`). The three files,
   `VERIFY_DIST=1`: green but `vendorPdfLazy`'s budgets (raw, gzip, Brotli, and the engine chunk's size: L25 (a), no budget
   raised); without it 52 passed, 18 skipped by the dist policy.
+- L25 (a), THE ATTRIBUTION BY MODULE, Y-17 point 2 (e) (push 25, STATE alone; NO BUDGET RAISED, NOTHING BUILT). Two builds
+  through the scratch observing config (`vite build`, the plugin writing each chunk's modules and rendered lengths): the
+  budgets' signing `319d75ac1d` (a worktree, `node_modules` linked; its engine chunk 909,927 B against the signed 909,928, so
+  it reproduces the signing) and the tip. Module ids normalised from `src/` and `node_modules/`.
+
+  | item | at the signing | at the tip | the largest growers (bytes rendered; the unit that added each) |
+  |---|---|---|---|
+  | first paint, the entry's static closure (8 chunks both) | 1,159,740 | 1,305,598 (+145,858) | `data/supplyRecipes.js` +61,432 (SUPPLY G2a `8f0c9a5b2b`), `data/supplyGoods.js` +43,369 (SUPPLY G1 `acdb851b78`), `domain/townRename.js` +28,943 (124-K2 `ee6fe4dc61`), `data/people/personMention.js` +22,477 (NAMES-1 `e8304992a6`), `domain/facts/powerKind.js` +17,717 (124b-K3 `952b66bd98`), `domain/seat/seatTable.js` +17,382 (seat U2 `0ab0345317`), `factVocabulary.js` +15,228, `lib/publicIdentity.js` +11,494, `data/goodBuckets.js` +11,493; 120 modules moved, falls -12,125 |
+  | the engine chunk | 909,927 | 950,002 (+40,075) | `generators/people/goals.js` +36,381, `generators/stapleOf.js` +21,382 (STAPLE BUILD 1 `c139d6af47`), `factionDynamics.js` +11,518, `npcStructure.js` +10,601, `power/factionStanding.js` +8,149; 68 modules moved |
+  | the generation worker | 2,579,708 | 2,937,578 (+357,870) | `data/houseNameLinesByCulture.js` +85,648 (SOUTH ASIAN BUILD 3 `eff5c5af3e`), `supplyRecipes.js` +61,432, `goals.js` +36,641, `supplyGoods.js` +31,347, `data/npcStructureVariants.js` +30,252 (people-1 b1 `2609dd3a18`), `domain/seat/holderOfSeat.js` +22,702 (seat U3 `b9bb5620e3`), `personMention.js` +22,495; 200 modules moved |
+  | render-blocking CSS (`index-*.css`) | 19,734 | 22,741 (+3,007) | the ink marks (`sf-ink-mark*`), the organic look's `lk-*` rules, `@property` rules |
+
+  READING: the growth is the engine's and its data (supply, the seat table, renames, names), which no builder cuts; NO
+  PLAINLY SURFACE CURE: of the first paint's growers only `config/pageBackgrounds.js` (+9,435) is the look's, and it is
+  FORGING 1's file. The landing fixture and the edge bundle (Y-17 point 2 (g)) are touched by no one.
 
 ## CURES AFTER 4 CLOSED
 
