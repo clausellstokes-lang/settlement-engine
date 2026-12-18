@@ -13,9 +13,9 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F1) the fit | built, cases green, plants shown | `2af192808fca` |
 | (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
 | (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
-| (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | this push |
-| (F4) the Compendium's line and filter | words SENT to the chair at about 19:46 UTC with the first push's sha; built on its answer | |
-| (F5) the list a maker picks from | not begun | |
+| (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
+| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:24 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | this push |
+| (F5) the list a maker picks from | next | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -114,6 +114,14 @@ PLANTS, each taken out with the file's sha256 shown equal (`plant.sh`, scratch):
 | the ladder read backwards | institutionAbsorbs.js | 6 red | `0b5db5d3...` equal |
 | the mark taken off the sea's reason | institutionFit.js | 1 red | `067554c3...` equal |
 | the mark laid on the land's reason | institutionFit.js | 1 red | equal |
+| (F4) the size filter ignored | CatalogTabs.jsx | 7 red | `a6fb2a05...` equal |
+| (F4) the column back to the smallest size | CatalogTabs.jsx | 1 red | equal |
+| (F4) the people line gone | CatalogTabs.jsx | 1 red | equal |
+| (F4) a doubled space in the span | copy/townFit.js | 1 red | `1f0fdb37...` equal |
+
+(F4)'s cases: `tests/copy/townFit.test.js` (30, a case for every code, the guarantee over every name and code) and
+`tests/ui/compendiumSizeFilter.test.jsx` (10), both red on `6cfc7a8a1` (the modules absent); the page's existing cases
+`compendiumInstitutionsPage` and `compendiumGrammar` green by name, with the one re-aim signed below.
 
 The mark's case is red on the first push's `institutionFit.js` (1 failed of 45). THE TWO ROWS the chair named (ids
 `slave_market`, `slave_market_district`) are reached in the cases by catalogue id alone (`catalogIdForName`), by the
@@ -122,9 +130,73 @@ standing rule; no pushed file of this lane names them otherwise.
 H4, forging untouched: no file under `src/generators/` or `src/data/` changes on this lane (`git diff --stat` from the
 base shows only new files under `src/domain/townEdit/`, `tests/domain/townEdit/` and this folder). No export was added.
 
-## WORDS DRAFTED, OLD BESIDE NEW
+## (F4) WHAT WAS BUILT
 
-None yet: the reasons are codes. The sentences a maker reads, and the one warning line, are drafted with (F4)'s words.
+- `src/components/compendium/CatalogTabs.jsx :: InstitutionsTab`: the row's "Size" prints the span (`spanOf`, from
+  `institutionSizes` worded by `copy/townFit.js :: sizeSpan`); the fold's FIRST fact line "People" on the seven rows
+  that ask a population; the filter "All sizes", "Thorpe" to "Metropolis", drawn as the Powers page draws its presses
+  (`cx-filters`, primary when chosen, `aria-pressed`), no counts (that set draws none), opening on "All sizes"; a size
+  keeps each entry whose catalogue block lists it; the search narrows within the size; the count line reads what is
+  shown (282 at rest, 144 under "Metropolis") and the index's counts add to it.
+- `src/copy/townFit.js`: `sizeSpan`, `PEOPLE_LABEL`, `peopleValue`, `ALL_SIZES`, `reasonSentence(reason, ctx)` with
+  `ctx = { townName, townSize, population, institution, needs }`, `sizeNote(steps, townSize)`, `takesInSentence(names)`,
+  `joinWords`, `ADD_ANYWAY`. An institution is printed by `institutionDisplayName` (as the Compendium prints it).
+- W4, A LINE MOVED: `printedCardText` reads the span in place of the smallest size, and the "People" line after it.
+  A FIND ON W4: the search keeps a row only where its FIRST match (the name, the printed name, the text, the class,
+  the tags) holds the typed words, and only then narrows by the printed text; so a search for "and larger" finds no
+  row by its span alone (measured: 0 rows). Nothing of the search's first match was changed; told to the chair.
+
+## WORDS DRAFTED, OLD BESIDE NEW (there is no old)
+
+| Words | Mark |
+|---|---|
+| the span: "Village"; "Town and larger"; "Hamlet to village" | as drawn |
+| "People", "10,000 or more" in the fold | new, ruled by the chair, for the owner's striking |
+| "All sizes" | as drawn; the six sizes in SIZE_LABEL's words, new |
+| size-above: "{Institution} is for a metropolis: 15,000 people or more. {Town} is a town of 3,200." (three forms: "is for a {size}", "is for a {size} or larger", "is for a {smallest} up to a {largest}"; the people the row asks, else the smallest of its size by the Compendium's table) | as drawn |
+| size-below: "{Institution} is for a hamlet up to a village. {Town} is a city of 12,000." | new |
+| the short note: "Larger than a town." / "Smaller than a city." | as drawn |
+| population: "{Institution} needs 10,000 people. {Town} has 9,088." | new |
+| needs-institution: "Needs Coaching inn in {Town}." / "Needs Coaching inn or Hostelry in {Town}." | new |
+| route-needed: "Needs a port or river route." / "..., or coastal land." | new |
+| route-forbidden: "Not found on an isolated route." (an article by the route's word) | new |
+| terrain-needed: "Needs forest or mountain land." | new |
+| resource-forbidden: "Marshlands nearby rules it out." ("rule" for two or more; the resource's own label) | new |
+| excluded-by: "Cannot stand beside Town watch." (its example here is another row, as ruled) | new |
+| group-seat-held: "Only one of its kind stands in a settlement, and {Town} has {Holder}." | new |
+| magic-absent: "Magic does not work in this world." | new |
+| sea-needed: "Needs the sea." | new |
+| theme: "Outside {Town}'s themes." | new |
+| never-offered: "Not forged on this route." / "Needs stronger magic." / "Not forged with these settings." | new |
+| land-withholds / deposit-withholds: "The land here cannot support it." / "Needs a deposit the land lacks." | new |
+| planar-needs-circle: "Needs a teleportation circle." | new |
+| absorbed-by: "{Town} already has its larger form, {Larger}." | as drawn |
+| what it would take in: "Takes in {A and B}." | as drawn |
+| not-in-catalogue: "{Institution} is not in the Compendium." | new, of the seat's own (no ruled words for it) |
+| "Add anyway" (the pages' builder's press) | as drawn |
+| THE WARNING: "You can add it anyway. The simulator would not place it here, so parts of {Town} may stop adding up." and its hard form | as drawn; HELD, NOT BUILT (the stop below) |
+
+THE TEN ODDEST AS PRINTED (the longest of every name under every code, the town "Eastwick", a town of 3,200; the
+size-above sentence is asked here even of names below the town, as the guarantee asks every code of every name):
+1. "Access to a house of worship is for a thorpe up to a hamlet: 5 people or more. Eastwick is a town of 3,200."
+2. "Barge and river transport company is for a town or larger: 300 people or more. Eastwick is a town of 3,200."
+3. "Dungeon delving supply district is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+4. "Massive walls and fortifications is for a metropolis: 15,000 people or more. Eastwick is a town of 3,200."
+5. "Informal elder consensus is for a thorpe up to a village: 5 people or more. Eastwick is a town of 3,200."
+6. "Multiple adventurers' guilds is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+7. "Brothel (red light district) is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+8. "Palisade or earthworks is for a hamlet up to a village: 20 people or more. Eastwick is a town of 3,200."
+9. "Adventurers' charter hall is for a hamlet up to a town: 20 people or more. Eastwick is a town of 3,200."
+10. "Inns and taverns (district) is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+Oddities for the owner: a printed name that is a phrase reads awkwardly as a subject (1); "Massive walls and
+fortifications is" takes a singular verb (4); the smallest size's floor of 5 people says little (1, 5).
+
+## STOP: THE WARNING IS HELD
+
+The drawn warning names the machinery by "The simulator", a phrase the style law strikes
+(`tests/lint/styleLaw.walker.test.js`, phrase `the-engine`: "src/copy/townFit.js :: the-engine 0 -> 2"). Letting the
+file off that guard is a row of its baseline or allow-list, a stop of COMMON point 16 (5). The warning and its hard
+form are NOT in `src/copy/townFit.js`; the press "Add anyway" is. Sent to the chair with this push.
 
 ## CHOICES MADE, FOR STRIKING (COMMON point 16 (b))
 
@@ -139,6 +211,9 @@ None yet: the reasons are codes. The sentences a maker reads, and the one warnin
 
 ## FOR THE MERGER
 
+- `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
+  `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
+  is new.
 - `src/domain/townEdit/` IS SHARED with TOWN PEOPLE 1 (`lane/town-people-2026-12-18`) and TOWN WEIGHT 1
   (`lane/town-weight-2026-12-18`); this lane's files there are named for the institution: `institutionFit.js`,
   `institutionSizes.js`, `institutionAbsorbs.js`. Likewise `tests/domain/townEdit/`.
@@ -155,21 +230,24 @@ Nothing.
 
 ## SIGNED BY THE SEAT (N-96)
 
-Nothing.
+- `tests/ui/compendiumGrammar.test.jsx` line 144: the list of the fold's fact labels gains "People", re-aimed to the
+  label the chair ruled at 20:24 UTC (old `['Size', 'Priority slider', 'Backing', 'Services', 'Flows into']`, new the
+  same with "People" first).
+
+## REDS SEEN THAT ARE NOT THIS LANE'S
+
+Red on the base as well (run in a scratch worktree at `6cfc7a8a1`, before (F4)), so not this unit's: 
+`tests/ui/aboutManifesto.test.jsx` (an engine count "159") and `tests/ui/dossierWordsHold.test.jsx` (the characters at
+the record); in the lint, `errorCopyBaseline`, `oneList.walker`, `sourceCitationIntegrity.walker` and the styleLaw
+case "the allow-list holds no dead key". Each with the same count of failures with and without this unit.
 
 ## RESUME PLAN
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
    after on the chair's record, then this STATE.
 2. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
-3. Next: (F4). Its words were SENT at about 19:46 UTC (the span, the seven presses, one sentence per code, the
-   warning line); build when the chair's answer is on the record or by message. What was drafted: the "Size" span ("Village to city", "Town and larger", "Hamlet
-   only", with the population where the row asks one, from `institutionSizes`), the filter's seven words as the page
-   draws its other filters, one short sentence per reason code of the table above, and the one warning line for a
-   forced institution that does not fit. SEND THEM AND END THE TURN; build after the chair's answer. The Compendium's
-   page is `src/components/compendium/CatalogTabs.jsx :: InstitutionsTab` (lines 428 to 529); the size fact is
-   `fact={{ label: 'Size', value: ... }}` at line 521; its search text is `printedCardText` (line 404). Pictures from the
-   built site (`vite build --mode e2e`, `vite preview`) at 1440 and 390 px under `town-fit/pictures/` with a README.
+3. (F4) is pushed (its sha in the chair's message). The warning waits for the chair's word on the style law's stop;
+   when ruled, add `forceWarning(townName, forgeRefuses)` to `src/copy/townFit.js` with its case.
 4. Then (F5): the list a maker picks from, as data only, in a new file `src/domain/townEdit/institutionChoices.js`:
    every catalogue name the town does not hold, grouped as the Compendium groups them (by class, the page's own read of
    `getFullCatalogWithTierMeta`, first name wins, nothing filtered out: CatalogTabs.jsx 440 to 445), each with its facts
