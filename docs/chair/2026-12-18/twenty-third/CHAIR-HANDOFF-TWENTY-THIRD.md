@@ -339,3 +339,61 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     before the merged copy is pushed, as the lines about money, legal text, sign-in and consent are read first. (e)
     FOR THE TOWN EDITOR (points 5 to 8): what a settlement never says binds what the simulator may offer there; the
     particulars go to AMEND 1 by message.
+- **Z-6 THE OWNER'S GUIDE AT WORK. BLOT 1 AND AMEND 1 SEATED: EIGHT BUILDERS. TWO SECURITY UNITS OF THE SERVER HALF
+  AND THE SHARING FORM'S FIRST UNIT READ WHOLE AND RULED (written 17:14 UTC on 2026-12-18).**
+  - 1. SEATED, each by its seating message in `seats/` beside this file, each on a new branch made at THE TWELFTH
+    MERGE `3dec08d4758393696e4a9768750d8d9b81c29c67`, with the record at `ef0204ab98c53fe1e78d2eb3905294a8b4087beb`:
+    BLOT 1 at 17:05 UTC on `lane/blot-2026-12-18`, a look builder on the fast track: the grey blot and the black under
+    the pointer, ordered by the owner (Z-5 points 4 and 13); AMEND 1 at 17:05 UTC on `lane/amend-2026-12-18`, a
+    measuring builder that changes no file of the product (Z-5 points 5 to 8). EIGHT OF THE TEN PLACES ARE FILLED.
+    AMEND 1's plan of its measure came at 17:07 UTC and stands as sent. What a settlement never says, which binds what
+    the simulator may offer on an adding page, went to AMEND 1 by message at 17:06 UTC.
+  - 2. THE SERVER HALF (EDIT MODE 6), SECURITY CLASS: TWO UNITS READ WHOLE BY THE CHAIR, BOTH STANDING: `893cdfd4954d`
+    and `19db6e1698ee` on `lane/edit-mode-2026-12-17`. E1's ruling 4 (a) is built whole as ruled by message at 16:30
+    UTC; the lane's STATE gives the guarantee and its limit in plain words; 31 of 31 cases by its report; migration
+    225 and its generator changed line for line alike, by the chair's own comparison. ASKED OF IT at 17:12 UTC, by
+    message: one guard more, SENTENCE PARITY (every sentence the server's cut matches or writes is held, letter for
+    letter, to the simulator's own source, so that a later change of a word there reds a case; the spellings' table
+    and the income words are held so already); and two additions to its order from the page's side: the press itself
+    writes a frozen page's mode away, since the page no longer does (point 3 (a)); the status read also answers, for
+    the marks' words and for the maker alone, which edits readers are not yet sent and whether the switch is not yet
+    shown. ITS ORDER FROM HERE: the parity with the two reads for the maker (the preview, the status); then E3b; then
+    the refusal of an edit of a part that cannot be edited; then E11.
+  - 3. THE SHARING FORM (EDIT PAGE 1), SECURITY CLASS BY GUARANTEE: U2, `d3f96142c421` on `lane/edit-page-2026-12-18`,
+    READ WHOLE (the form, its words, its sheet, its calls, its ten cases, STATE). THE UNIT STANDS, WITH FOUR CHANGES
+    RULED by message at 17:10 UTC, built first as one unit: (a) A NEW GUARANTEE, G-P10, THE PRESS OPENS NOTHING:
+    "Share" and "Update shared page" write no eye, no hide and no switch; only an eye's own press and the switch's own
+    press change what is hidden; and the switch is never shown on a guess. Its particulars went by message only. (b)
+    THE OLD SHARE PANEL GOES from the Gallery's owner card and from the dossier's action band: under 225 it has no
+    press, so it would promise what it does not do. In its place, one press, "Sharing", that leads to the town's own
+    page with Sharing open. The two security files that read the old panel by path are re-aimed to the live form, and
+    an assertion that loses its subject comes to the chair by name before it changes. (c) The owner's floors and the
+    house's colour names in the form's sheet: a label stood under the floor, and the error line took a colour that is
+    no name of the house. (d) Its STATE's count of cases made true. RULED WITH IT: the long form of a mark's words
+    (Y-2 point 2 (d), Y-5 point 3) is the server's answer part by part, never worked out on the page; an eye closed by
+    its own press takes the short form always. THE WORDS OF SHARING ARE HELD FOR THE OWNER (Z-5 point 13 (d)): no word
+    of the form changes until the owner has seen them old beside new.
+  - 4. THE LIST (CURES AFTER 5), ruled by message at 17:03 UTC. Pushes 22 to 24 and 28 accepted. Push 27's one source
+    for the two rings stands, TURNED ROUND: its gold is the house's named gold, which eleven files read, not the
+    avatar's own literal. THE FLOORS FOLLOW THE SIZES INTO THE SHEETS: the census of text sizes reads inline sizes
+    only, and sizes have moved into style sheets, one of which sets text under the floors. RULED: a stylesheet arm
+    first (every font size of every sheet a route reaches, against the owner's floors of 14 px on a desk and 12 px on
+    a phone), red first; then each red cured by the smallest size that clears the floor, old beside new, for striking;
+    and only then the inline count banked exactly, so that no push holds the floors nowhere for a size that moved. A
+    red is cured, not named (SampleCard's tags line). ASKED: two lines in its STATE on how a commit reached the remote
+    from another push's process, and what stops it.
+  - 5. THE BROWSER TABLE (CURES BROWSER 1), ruled at 17:03 UTC: three sign-in cases re-aimed to the pop-up's present
+    words, the pop-up untouched to the byte; built in its push 3 (`1fa43108c786`), the ruling that changed each word
+    named (PLAIN BUILD 3, unit 3), a plant for each.
+  - 6. A SLIP OF THE CHAIR'S, corrected: a message to EDIT MODE 6 was stamped "17:15 UTC" by guess; the clock read
+    17:13 (rule 29: a time is read from the clock before it is written).
+  - 7. THE TIPS, read by name at 17:13 UTC: `lane/edit-mode-2026-12-17` `19db6e1698ee`; `lane/edit-page-2026-12-18`
+    `d3f96142c421`; `lane/edit-kit-2026-12-18` `c467a9770dfe` (its first push, not yet read);
+    `lane/cures-after-2026-12-17` `de97797d8262` (pushes 25 and after, read next); `lane/cures-browser-2026-12-18`
+    `1fa43108c786`; `lane/forging-2026-12-18` `87fda4a9cd15` (two pushes, read with its pictures);
+    `lane/blot-2026-12-18` and `lane/amend-2026-12-18` had no push yet; the combined copy `lane/fifth-join-2026-12-13`
+    `3dec08d47583` (the twelfth merge).
+  - 8. OWED TO THE OWNER: the words of Sharing, old beside new, with the new press on the Gallery's owner card; the
+    grey blot built, at desk, old beside new; the forging screen built, on the combined copy; a plan with sizes for
+    the town editor; a person's page drawn with the bookmark and the options beside each line; the look moves listed
+    for striking (the sizes grown to the floors among them).
