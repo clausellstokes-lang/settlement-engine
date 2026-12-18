@@ -1,4 +1,4 @@
-# Pictures: Edit mode on the NPCs, Relationships and Power tabs (EDIT TABS 1)
+# Pictures: Edit mode on the NPCs, Relationships, Power and Overview tabs (EDIT TABS 1)
 
 Taken from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 and 390 px wide, twice the pixels, as JPEG. A
 town is forged and saved by the site's own mock sign-in, then its own page is opened. Each tab has three pictures: Edit mode on;
@@ -16,7 +16,9 @@ one part hidden, in Edit mode (STAGED, below); and the page after Edit mode is t
 3. ON THE POWER TAB AT 390 PX a power's own fold mark (the small triangle at the right of its row, which opens its description)
    still stands in Edit mode, above and right of the eye, so the row's right edge carries two marks (`power-390-*`). The kit hides
    a section's fold mark in Edit mode, not a row's; named to the chair, not changed.
-4. CURED: at 390 px a tie's eye fell below the tie's wrapped first line. In Edit mode a tie's marks now stand first in its line, so
+4. ON THE OVERVIEW a folding section's own triangle ("Settlement origin", "Tensions & conflicts") still stands beside its heading in
+   Edit mode (`overview-*`); the kit's sheet hides it for the sections it knows. The kit's; not changed here.
+5. CURED: at 390 px a tie's eye fell below the tie's wrapped first line. In Edit mode a tie's marks now stand first in its line, so
    a phone floats them at the right of its FIRST line and the names wrap beside them (`relationships-390-*`).
 
 ## The pictures
@@ -32,6 +34,9 @@ one part hidden, in Edit mode (STAGED, below); and the page after Edit mode is t
 | `power-1440-1-edit-mode.jpg`, `power-390-1-edit-mode.jpg` | Edit mode on (the Power tab, under Systems): an eye on every power of "The powers"; no quill |
 | `power-1440-2-one-hidden-staged.jpg`, `power-390-2-one-hidden-staged.jpg` | the first power hidden (staged) |
 | `power-1440-3-after-edit-mode.jpg`, `power-390-3-after-edit-mode.jpg` | Edit mode off: the hidden power's closed lid after its line |
+| `overview-1440-1-edit-mode.jpg`, `overview-390-1-edit-mode.jpg` | Edit mode on (the Overview, under Summary): an eye and a quill on each tension, an eye on each conflict, a quill in the heads of "The settlement" and "Settlement origin" |
+| `overview-1440-2-one-hidden-staged.jpg`, `overview-390-2-one-hidden-staged.jpg` | the first tension hidden (staged) |
+| `overview-1440-3-after-edit-mode.jpg`, `overview-390-3-after-edit-mode.jpg` | Edit mode off: the hidden tension's closed lid after its line |
 
 Counted on the built site beside the pictures: in Edit mode one closed lid on each tab (Power too); after Edit mode one mark on each tab, the
 hidden part's "Hidden from readers". An earlier census (two towns): every person one eye; a quill on exactly the people whose card

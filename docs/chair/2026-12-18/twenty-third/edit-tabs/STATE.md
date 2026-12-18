@@ -15,8 +15,10 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
   conflict's eye named by its head (point 5).
 - THE KIT MERGED IN (the chair's order of 21:16 UTC, point 6): `lane/edit-kit-2026-12-18` at `50972d730073` merged by a plain
   merge, `5a6caddf5b73` (no conflict). A SECRET'S OWN EYE hung on the NPCs tab after it, pushed alone.
-- (3) Power: BUILT, pushed alone (an eye on each power of the roster; no quill, no kind).
-- (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
+- (3) Power: BUILT, pushed alone at `17132780e703`; READ WHOLE BY THE CHAIR AND IT STANDS (22:50 UTC).
+- (4) Overview: BUILT, pushed alone (an eye and a quill on each tension, an eye on each conflict, a quill on the arrival scene and the
+  origin).
+- (5) (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -158,6 +160,45 @@ are worked out (Z-5 point 7). G-T5 and G-T7 hold by having no field.
 
 What the eye does: the page's hiding reads a power's card address as its depth (description, goals, conflicts, members, capture).
 
+## SECTIONS THE SHARE HOLDS BACK TO START WITH (the chair's ruling of 22:50 UTC, point 3: no section or tab eye until the one unit
+across the server, the kit and the tabs; listed tab by tab for it, by heading and address, from `STATIC_DEFAULT_GROUPINGS`)
+
+| tab | heading | address |
+|---|---|---|
+| Power | Crime and the hall | `block:power.criminalUnderside` |
+| Overview | Coherence Notes | `block:housekeeping.coherenceNotes` |
+
+Cards held back to start with (a tie of debt or of leverage; a house of crime or a hidden house) keep their eyes exactly as built,
+open before the maker has touched anything; the same unit rules them (point 4).
+
+## THE OVERVIEW TAB
+
+Files: `src/components/new/tabs/OverviewTab.jsx` (two heads drawn by small functions above the page's return, the two single parts'
+marks in their section heads, the fields' words through the kit; one import line at the end of the file), `src/domain/editKit/kinds/
+overview.js` (new), `kinds/index.js` (one import, one spread).
+
+| part | address | eye | quill | fields |
+|---|---|---|---|---|
+| each tension with an address of its own (`history.currentTensions`) | `card:tension:<veil id>` | yes, first in its line in Edit mode, last out of it | yes (History's kind `tension`) | `description` |
+| a tension kept as a bare sentence | none | no | no | none |
+| each conflict (`conflicts`) | `card:conflict:<veil id>` | yes, as a tension's | no | none |
+| The settlement (the arrival scene) | `part:overview.arrival` | no (a single part) | yes, in the section's head | `arrivalScene` |
+| Settlement Origin | `part:overview.origin` | no | yes, in the fold's head | `settlementReason` (each line by its place inside the part) |
+| Coherence Notes | `block:housekeeping.coherenceNotes` | NO: held back to start with (above) | no | none |
+| Systems Health, the crisis pointer, the site lines, the pressure sentence, Notable connection, the steadings, the pressure from outside, the living conditions | none | no | no | none (worked out or composed; the pressure sentence has no line of its own to carry its marks; the connection's words sit under a key of the record) |
+
+G-T7: a tension's sentence is printed on the History tab and on the Overview, both through the kit (one edit reads one way on both,
+a case). The census of the places that read the arrival scene, the origin or a tension's printed sentence, a case: the Overview
+(through the kit); the History tab's read; the fields' labels; the paid workbench's editor of the record itself (it writes the
+record: named); the versions' comparison of saved records (the maker's words are no version); the old Summary tab (mounted nowhere).
+
+FOR THE SERVER'S BUILDER:
+
+| kind | part | home | fields (lead) | address |
+|---|---|---|---|---|
+| `arrival` | a single part | the record itself | `arrivalScene` (none) | `part:overview.arrival` |
+| `origin` | a single part | the record itself | `settlementReason` (none): a list of lines, each by its place inside the part; one sentence the one field | `part:overview.origin` |
+
 ## Cases
 
 | file | case | red first on the base `20e09e08` (the new files copied into a scratch worktree there) | plant (each taken out, the file's sha256 shown equal after) |
@@ -242,10 +283,30 @@ G-T6 for the tab: the 60 test files that name `PowerTab` or `powerView`: reds on
 proseNumerics 2, rawColorLiteral 1, silentFamilyRenders 1, dossierPhoneFloorAllViews 2, styleShorthandLonghand 1,
 organicHousesTowns 2, powerTabSwitch 3). The fixture gained two powers; the NPCs and Relationships cases re-run: green.
 
+Overview (`tests/security/editTabsOverview.test.jsx`, 10), red first on `b9ef972e` (the file and the fixture copied there: 7 red; the
+inert, equality and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `OverviewTab.jsx` `a8c459f6...e23c`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's and a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2); the kit's inert `FieldWords` wrapping (`PartMarks.jsx` `7a721a99...` after the kit's merge): red |
+| G-T2: the census (each part's marks, the cards' first in their line, the single parts' in their heads); the two kinds | the tension's marks not first: red (3); the conflict's eye withheld: red (2) |
+| G-T3: every eye to `toggleHide`, every quill to `openPart`; no store key, no storage, no fold moved | a storage write: red |
+| G-T4: no look, voice or tell printed | (as on NPCs) |
+| G-T5: the arrival scene, an origin line and the tension all deleted: marks stand, lines leave whole | the arrival's line kept: red |
+| G-T7: one tension edit drawn on History and the Overview alike; the census of the places | the Overview's tension off the kit: red (2) |
+
+THE NAME-LIST CENSUS (`tests/lint/nameListColumns.walker.test.js`) reads a list's row as `.map((t,i)=>(`: the two heads are drawn by
+small functions above the page's return so the rows keep their form (a first draw with a block body made its ruling stale; cured
+before the push). G-T6: the 88 test files that name the tab, the kinds or the kit, by name: reds only as on `b9ef972e`
+(phoneChromeFloor.census 3, chartProportionCensus 2, deepCraftKillList 2, proseNumerics 2, rawColorLiteral 1, styleShorthandLonghand
+1, writerReach 9, rawButtonBaseline 2, safetyReaderBytes 1, magicMeasuresApart 1, silentFamilyRenders 1, sectionRerollBoundary 1).
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
+- Overview: a tension named as on History, by its kind's word ("Hide Economic"); a conflict by its head as this tab prints it
+  ("Hide Council vs Guild"); the single parts by their headings ("Edit The settlement", "Edit Settlement Origin"). FOR THE OWNER.
 - Power: a power named as its row prints it ("Hide Guild"). FOR THE OWNER: the kit's drafted names.
 - A secret's own eye: the kit's names, "Hide {name}'s secret" / "Show {name}'s secret" and its inert reasons (the kit's, drafted, FOR
   THE OWNER); nothing new here.
@@ -299,17 +360,27 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-1. `npm ci`. By name: `tests/security/editTabsNpcs.test.jsx` 12 of 12, `tests/security/editTabsNpcsWordsOneWay.test.jsx` 4 of 4.
-2. Read the chair's record for Z entries newer than Z-9 that name EDIT TABS: the chair's reading of the NPCs hang (its rulings of
-   19:39 and 20:22 UTC are built: rule (m), the constraint alone, G-T7). Build what it rules on NPCs first.
-3. Then the tabs in order, each its own kind file under `src/domain/editKit/kinds/` added to `kinds/index.js`, each pushed alone with
-   one message to the chair: (2) Relationships (`card:relationship`, `card:conflict`), (3) Power (`card:faction`; none on the kind's
-   text or the ratings), (4) Overview (`card:tension`, `card:conflict`; stored words only), (5) Economics, Resources, Outlook,
-   Defense (stored words only; the Outlook row of a stored word beside a bar hides its bar where the field holds an edit), (6)
-   Institutions, Services, Magic (eyes only, `card:institution` where the veil may close the house). Crisis, Foundations, Daily
-   Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes their cards can take, no quill, said here. Every field passes rule (m) first and carries G-T7's census of its printing places; each kind gets its row in a table for
-   the server's builder. Each tab's cases in a new file
-   `tests/security/editTabs<Tab>.test.jsx`, G-T1 to G-T6, red first, plants taken out with the sha256 equal.
-4. Pictures of each further tab from the BUILT site (the script's steps in `pictures/README.md`: forge, save by the mock sign-in,
-   open the town's page, World or the tab's group, the tab, the "Edit" line, press the first eye, "Edit" again) (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px, under
-   `docs/chair/2026-12-18/twenty-third/edit-tabs/pictures/` with a README.
+Done and pushed: (1) NPCs (with the chair's rulings of 19:39, 20:22 and 21:16 UTC: the constraint's quill, G-T7, the secret's own eye
+after the kit's merge `5a6caddf`), (2) Relationships, (3) Power (read and stands), (4) Overview. Next: (5).
+
+1. `npm ci`. By name, all green: `tests/security/editTabsNpcs.test.jsx` 12, `editTabsNpcsWordsOneWay` 4, `editTabsNpcsSecretEye` 4,
+   `editTabsRelationships` 12, `editTabsPower` 8, `editTabsOverview` 10.
+2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-9 that name EDIT TABS; the chair's rulings
+   by message are recorded in this STATE where they bind (rule (m); G-T7; no section or tab eye until the chair's one unit, listing
+   each held-back section; held-back cards left as built; the kit's next commit taken by a plain merge when named).
+3. (5) Economics, Resources, Outlook, Defense: stored words only, each field passing rule (m) and G-T7's census; Outlook's row of a
+   stored word beside a bar hides its bar where the field holds an edit (rule (j)); Defense's held-back sections listed, no eye.
+   (6) Institutions, Services, Magic: eyes only (`card:institution` where the veil may close the house; the houses held back to start
+   with wait for the chair's unit, said in STATE). Crisis, Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes
+   their cards can take, no quill, said here. Each tab: its kind file (if any) under `src/domain/editKit/kinds/` joined in
+   `kinds/index.js`; its marks first in a card's line in Edit mode (`useEditKit().editing`), last out of it; a section head's marks
+   via `headIn(...)` plus `PartMarks`; a new `tests/security/editTabs<Tab>.test.jsx` (G-T1 to G-T5 and G-T7, red first on the last
+   tip in a scratch worktree, plants each red with the sha256 equal); the tests naming the tab by name, reds compared to the base;
+   a list's row keeps the form `.map((x,i)=>(` for the name-list census.
+4. Pictures from the BUILT site: `vite build --mode e2e --outDir <scratch>/dist`, `vite preview --mode e2e --outDir <scratch>/dist
+   --port 4173`, then a Playwright script (mock sign-in in `settlement_mock_auth`; forge; "Save to Library"; open the town's page;
+   the tab's group then the tab; the "Edit" line by a dispatched click; the first part; then a hide STAGED in the saved entry's
+   `gallery_member_overrides` as `{ $veil: { deltas: [{ address, hidden: true }] } }` and a reload), JPEG at 1440 and 390 px, twice
+   the pixels, under `pictures/` with the README's faults first.
+5. Each tab pushed alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`), its full sha sent to the chair at once; end
+   the turn after (6), at a stop, or where the chair's word is needed.

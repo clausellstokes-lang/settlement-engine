@@ -1,6 +1,7 @@
 /**
  * A small hand-made town for EDIT TABS 1's cases (three ties between its people and one conflict of its powers, for the
- * Relationships tab, and two powers for the Power tab): four people of the town's roster (one with no id, one with no constraint, one
+ * Relationships tab, two powers for the Power tab, and an arrival scene, an origin and two
+ * tensions (one a bare sentence) for the Overview): four people of the town's roster (one with no id, one with no constraint, one
  * with no title), each with a secret, and the look, voice and tell the page never prints (X-48), with marked words so a case can see them.
  */
 export const LOOK_WORDS = Object.freeze(['Broad-shouldered', 'mud-hemmed coat', 'clipped and dry', 'taps a ring', 'measures every word']);
@@ -31,6 +32,14 @@ export function editTabsTown() {
         npc2Name: 'Cora Vane', description: 'Bran owes Cora for a winter of iron.', strength: 'strained' },
       { id: 'tie_cora_alda', from: 'npc_cora', to: 'npc_alda', type: 'respect', typeName: 'Respect', npc1Name: 'Cora Vane', npc2Name: 'Alda Reeve' },
     ],
+    arrivalScene: 'The ford road drops between two tollhouses and the river smell comes up to meet it.',
+    settlementReason: ['A ford on the salt road.', 'The drovers stopped here and stayed.'],
+    history: {
+      currentTensions: [
+        { id: 'tension.ford-rights', type: 'economic', description: 'The ferrymen and the toll-keeper both claim the ford.', severity: 'moderate' },
+        'An old grudge between the drover families.',
+      ],
+    },
     powerStructure: {
       stability: 'Stable',
       factions: [
