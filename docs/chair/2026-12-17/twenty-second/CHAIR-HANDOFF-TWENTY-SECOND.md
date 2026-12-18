@@ -825,3 +825,22 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     at the most as Y-27 gives it. `drawings/FORGING-BOX.md` says so.
   - 5. Y-28 STANDS, and Y-20 point 3 with it. TIPS, read by name at 22:59 UTC, unchanged but for the record's own: as
     Y-21 gives them.
+
+- **Y-30 THE CHAIR'S VIEW: DOES THE FORGING SCREEN CARRY THE BRAND, ASKED FOR (written 01:59 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-29: "But is this contributing a novel yet consistent brand identity to our forge
+    screen?" Nothing is ordered; what follows is the owner's to take or leave.
+  - 2. THE CHAIR'S ANSWER: consistent, yes; novel only in part, and only while it moves. Consistent: everything on it
+    is the site's own, drawn by its own rules (the pages' paper and wash, the buttons' blots, the book face). Novel:
+    the motion, the lines brushed in ink as the film travels and both arriving together, which no other page does and
+    which fits the name. Short of it: any still of it is a paper list with black marks; nothing in a still says whose
+    it is. The house mark, the crimson wax seal the owner painted (`public/brand/seal.png`, drawn by
+    `src/components/brand/HouseDevice.jsx`, standing in the wordmark for its `o`), is not on the screen, and the
+    screen is black on cream throughout.
+  - 3. WHAT THE CHAIR WOULD ADD, one thing: THE SEAL. As the last line's brush ends and the film reaches its last
+    frame, the house seal is pressed onto the sheet, so sealed reads as forged, as a charter is sealed (the printed
+    dossier's cover already carries a seal). One spot of the house crimson on the black and cream makes the screen
+    known in a still; it is the owner's own mark used as it stands, so no painting is asked for; it gives Y-28's rest
+    a moment of its own; and the sealed sheet could carry into the settlement's page, which answers Y-29 point 3 (a).
+    Not built; nothing is ordered until the owner says so.
+  - 4. Y-29 STANDS, and Y-20 point 3 with it. TIPS, read by name at 01:59 UTC on 2026-12-18, unchanged but for the
+    record's own: as Y-21 gives them.

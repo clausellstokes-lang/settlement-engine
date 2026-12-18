@@ -24,6 +24,6 @@ by itself; the next chair rules on each step.
    combined copy, his one checklist, PR 75 last.
 9. AT THE TWENTY-SECOND CHAIR'S STOP (12:52 UTC on 2026-12-17, just short of the line of this account's weekly
    allowance, by the chair's choice): no seat is at work and every seat's work is pushed; Y-19 says what the next
-   chair does first, in order, and Y-20 to Y-29 add the owner's order on the forging screen's box and the chair's view
+   chair does first, in order, and Y-20 to Y-30 add the owner's order on the forging screen's box and the chair's view
    of it (Y-22, as Y-23 to Y-28 refine it, rules what is built). The owner holds a private hand-over for the next
    chair: ask the owner for it, read it before the long files, and put nothing of it into any pushed file.
