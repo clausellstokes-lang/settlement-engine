@@ -35,10 +35,11 @@ A successor on another account starts here alone.
    record for it first; if ruled, build it with its plant). CURES BROWSER 2 CLOSED AT ITS LINE after push 11.
    CURES BROWSER 3, push 12: that assertion RULED (the chair's seating message) and BUILT with its two plants: `visual-polish`
    7 of 7. Push 13: `saved-head-strip` 2 of 2, `regional-causality` 4 of 4, `link-sign-census` 5 of 5,
-   `library-phone-controls` 2 of 2.
-   NEXT, in the table's order, the rows with no status: `flow-d-export`, `draft-bar-name`, `draft-bar-name-first`, `create-first-screen`, `change-settings-line`,
+   `library-phone-controls` 2 of 2. Push 14: `flow-d-export` 2 of 2, `draft-bar-name` 2 of 2, `draft-bar-name-first` 2 of 2 (a
+   product mend: the made draft's bar's left inset, `WizardOutputToolbar.jsx`), `saved-bar-name-first` green alone (3 of 3).
+   NEXT, in the table's order, the rows with no status: `create-first-screen`, `change-settings-line`,
    `bookmarks-one-spot` (2 each); `war-tab-column` (to its switch, `src/config/dossierWorldTabs.js`),
-   `saved-bar-name-first`, `notes-tab-column`, `look-buttons-guarantees`, `frame-floating-panel`, `flow-f-single-dossier`,
+   `notes-tab-column`, `look-buttons-guarantees`, `frame-floating-panel`, `flow-f-single-dossier`,
    `flow-c-save-journey`, `flow-a-generate-save-export`, `dossier-bookmarks`, `dossier-bookmarks-box` (1 each).
    LEADS SEEN, NOT YET RE-RUN ALONE: `frame-floating-panel` and `dossier-bookmarks` press "Forge a town" as a visitor
    (signed out the title is "Forge a settlement", CURES LOOK 3 unit (27), as cured in `draft-actions-box`);
@@ -70,7 +71,9 @@ A successor on another account starts here alone.
 
 | 12 | `ca6aab3c7` | CURES BROWSER 3: `visual-polish` (b)'s gap assertion as ruled (7 of 7); the picture of a wrapped line at 1440 |
 
-| 13 | this commit | `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls` |
+| 13 | `bc65cc2dd` | `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls` |
+
+| 14 | this commit | `flow-d-export`, `draft-bar-name`, `draft-bar-name-first` (the draft bar's inset mended), `saved-bar-name-first` green |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -101,15 +104,15 @@ New: `saved-bar-name-first` 1.
 | regional-causality | 2 | "Between Your Towns"; "Discover regional channels" | CURED 2 (push 13) |
 | link-sign-census | 2 | the active tab's ink on its ground | CURED 2 (push 13) |
 | library-phone-controls | 2 | the card's heading | CURED 2 (push 13) |
-| flow-d-export | 2 | the generator section | |
+| flow-d-export | 2 | the generator section | CURED 2 (push 14) |
 | edit-mode-verbs-in-the-box | 2 | NOT MINE (EDIT PAGE 1 rebuilds the bookmark's Edit line; Y-3 point 5): named, untouched | NAMED |
-| draft-bar-name | 2 | the name in the bar | |
-| draft-bar-name-first | 2 | the name's left edge 33 px off the search line | |
+| draft-bar-name | 2 | the name in the bar | CURED 2 (push 14) |
+| draft-bar-name-first | 2 | the name's left edge 33 px off the search line | CURED 2 (push 14), A PRODUCT MEND |
 | create-first-screen | 2 | three stations on a drop line | |
 | change-settings-line | 2 | "Create" to "Forge" in a pill's tip; "Basic" | |
 | bookmarks-one-spot | 2 | | |
 | war-tab-column | 1 | the War tab hidden by the owner's word: to re-aim to its switch | |
-| saved-bar-name-first | 1 | the search line | |
+| saved-bar-name-first | 1 | the search line | GREEN WHEN RE-RUN ALONE (3 of 3, push 14's tree): falls out |
 | notes-tab-column | 1 | | |
 | look-buttons-guarantees | 1 | `/pricing` G3, a blot cut by `div.sg-table-wrap` | |
 | frame-floating-panel | 1 | "Forge a town" | |
@@ -144,6 +147,9 @@ New: `saved-bar-name-first` 1.
 | `e2e/regional-causality.spec.js` | 2 | the regional system's words rewritten by STRICT K 1 (its table, `docs/chair/2026-12-14/twentieth/strict/K/TABLE.md`, rows 135 to 166) | RE-AIMED to that table, row by row: "Between Your Towns" to "Between your settlements" (138); "Causal chains" to "All changes" (152); the fraction "1/2 ready" and "2/2 ready" gone (139): the glance's "1 change ready to apply." / "2 changes ready to apply." (137) with the figures' "1 waiting" / "0 waiting"; "Show causal details" to "Show details" (158); "Source event" to "Cause" (159); "Target condition" to "Condition" and its id gone, its archetype "regional import shortage" printed (161), the id asserted absent; "Apply regional impact" to "Apply change" (149, 158); "Resolve applied regional impact" to "Resolve change" (158); the hover note "Discover regional channels" gone (143): the control "Suggest links" (142); "Confirm channel" to "Confirm link" (146); "2 confirmed" to the glance's "2 confirmed links between your settlements." (136). Every other step kept. Words: red first released. 4 of 4 | push 13 |
 | `e2e/link-sign-census.spec.js` | 2 | (a) a made draft: the chosen sub-tab "Overview" read as a clickable word on the paper: its chosen ground is no longer the element's own background (a plain box, read as "a boxed button") but its own layer, `.lk-tabs__sub.is-on::before`, a masked blot of the chosen ink (`src/styles/organicDevices.css`); (b) the Gallery visitor's page: "0 comments" (`a.lk-db__endlink`) and the chosen tab read on the paper: the dark bar lays its own ground aside and its `::before` draws the sheet's dark band as a border image (DOSSIER GROUND 6, `src/styles/siteWash.css` section 6) | RE-AIMED, the census's readings of a ground: (a) a box counts a ground drawn as the element's own absolute `::before` (a colour or a picture), as its own background counted; (b) the ground behind a word reads an ancestor's own absolute `::before` first: a colour is that ground, a picture is a picture (no contrast read, as for every picture ground already). PLANTS: the chosen tab's layer taken away (`organicDevices.css`, `content: none`) reds (a) ("Overview" 1.00 to 1); the dark bar's layer taken away (`siteWash.css`) reds (b) ("0 comments" 1.00 to 1); restored, sha256 equal (`41b7097e4a9a7d12`, `78ed3737bbc40b5a`). 5 of 5 | push 13 |
 | `e2e/library-phone-controls.spec.js` | 2 | the row's heading is spoken "Open {name}" and the action cell holds two controls: the separate "Open" went with LIBRARY SHEET 1 (L4), the settlement's name the press that opens it (`SettlementCard.jsx`) | RE-AIMED: the heading found by its spoken name "Open {name}"; the row's action controls are the name's press and the action cell's (so the pin now holds the name's press inside its box and under a tap too); the count of at least 3 kept. PLANT: the name's press moved 500 px right (`siteWash.css`) reds both rows ("Open Hearthfell: x 567-642 outside its box 28-362"; "a tap at its centre lands elsewhere"); restored, sha256 equal (`78ed3737bbc40b5a`). 2 of 2 | push 13 |
+| `e2e/flow-d-export.spec.js` | 2 | (a) both cases sought Create's hero by `section[aria-label*="generator"]`: the hero is labelled "Make a settlement" (`HomeHero.jsx`), as flow-c and dossier-wheel read it; (b) the premium non-staff case pressed "Export dossier" on its saved page: on a maker's page what cannot be used yet is hidden (CURES LOOK 4 unit (k), `DossierRail.jsx` `hideNotYetUsable`), and a non-staff account's export is closed before launch (`exportLaunchGate.js` `exportsOpenFor`) | RE-AIMED: (a) the hero by its label; (b) TO THE SWITCH, as `box-action-lines` reads it: closed, the saved page's box is drawn (positive control), no "Export dossier" is drawn, no export sheet, no download; open, as it stood. The staff journey (a real .pdf download) unchanged and green. PLANT: the export's line shown with exports closed (`DossierRail.jsx`, the gate's line made `false &&`) reds (b) ("not drawn": 1 against 0); restored, sha256 equal (`af0882c0e00e0084`). 2 of 2 | push 14 |
+| `e2e/draft-bar-name.spec.js` | 2 | the case found the name's block by "Pop.": the made draft's line reads "Town · population N" in sentence case, no spacing (CURES LOOK 3 unit (27) w12, accepted 12:07 UTC on 2026-12-16); the seal stands at the name's right on its line, so the block's first child holds the name and the seal | RE-AIMED: the block found by "· population"; the name the innermost element holding the name's whole words; the line's capitals and 0.08em spacing to w12's sentence case and normal spacing (its words matched as a capitalised kind then "· population"); size, weight, gold and quiet ink kept. PLANT: the line put back in capitals spaced 0.08em (`WizardOutputToolbar.jsx`) reds both widths ("uppercase" against "none"); restored, sha256 equal (`a4046fcc43c0efc2`). 2 of 2 | push 14 |
+| `e2e/draft-bar-name-first.spec.js` | 2 | THE PRODUCT, NOT THE CASE: the made draft's bar kept a left padding of 0.5rem when CURES REDS 1 moved the saved bar's to the search row's inset (`organic/dossierBar.css`, `clamp(1rem, 4%, 2.5rem)`), so the name stood 33 px left of the search line at 1440 (232 against 265) and at 1920 (368 against 401); the saved page's name stands on it (`saved-bar-name-first` green) | MENDED: `src/components/generate/WizardOutputToolbar.jsx`, the bar's `paddingLeft` `'0.5rem'` to `'calc(1px + clamp(1rem, 4%, 2.5rem))'`: the saved bar's inset and the card's one-pixel edge, which the draft's bar stands outside of (with the inset alone it read 263.7 against 265). RED FIRST: the base, as above. PICTURES from the built site (`vite build --mode e2e`, `vite preview`), 1440: `pictures/draft-name-before.png`, `pictures/draft-name-after.png`. `draft-bar-name`, `saved-bar-name-first` green beside it; the phone's width keeps the same rule as the saved bar's. 2 of 2 | push 14 |
 | `e2e/dossier-ground.spec.js` "made at 390" | 1 | the presence control asked more than 150 px of bare ground under the Outlook's last line; the Outlook's own page (`article.lk-outlook-page`, which paints) ends 32 px under the line and the box 40 px under that: 123 px read | THE CHAIR'S WORD OF 20:22 UTC: the control is a figure measured in the page, at 390 and 1440 alike: (a) the stretch read equals the ground the page has under that line (below the last line and the read's 6 px, below the foot of the tab's own painted page, down to the box's foot or the window's clear foot; three columns), within a pixel a column; (b) it is longer than RUN * 2. PLANT: the read cut to half reds (a) at both widths ("135 ... 267", "61 ... 123"); restored, sha256 equal (`5eece98ea87eaa52`). 11 of 11 | push 11 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
@@ -233,7 +239,14 @@ New: `saved-bar-name-first` 1.
   two comment lines above them (push 8).
 - `src/components/organic/actionLine.css`: three lines at its end, the `data-wrap` rule (push 8).
 
+- `src/components/generate/WizardOutputToolbar.jsx`: one line, the bar's `paddingLeft`, and the two comment lines above it
+  (push 14).
+
 ## CHOICES MADE, FOR STRIKING
+
+- (push 14) The made draft's bar takes the saved bar's left inset at every width (the phone's included: 8 px to 17 px), not
+  only where the search line stands: one rule for both bars. The card's one-pixel edge added, so the name stands on the
+  search line within half a pixel at 1440 and on it at 1920.
 
 - (push 8) The two lines of whole words drawn by the press shrinking and wrapping at its spaces, the mark after the words,
   centred on them (the line's own centring); no new size or colour.
@@ -261,8 +274,14 @@ New: `saved-bar-name-first` 1.
 - `e2e/regional-causality.spec.js`: eleven words re-aimed to STRICT K 1's table, each by its row (CURES, push 13).
 - `e2e/library-phone-controls.spec.js`: the heading's name to "Open {name}"; the name's press counted among the row's controls;
   cause: LIBRARY SHEET 1 (L4).
+- `e2e/flow-d-export.spec.js`: the hero's label "Make a settlement"; the non-staff case to the purchases' switch.
+- `e2e/draft-bar-name.spec.js`: "Pop." to "· population"; capitals and spacing to w12's sentence case; cause: CURES LOOK 3 (27) w12.
 - `e2e/flow-b-auth-credits-ai.spec.js`: the pop-up's old opening lines to its band's "Sign in" / "Create account"; the
   password field by its label; the tab's word; cause: SIGNIN 11 step 2, E-32 point 3, the words digest's section g.
+
+OPTIONAL FOLLOW-UP, NOT BUILT: `e2e/flow-d-export.spec.js`'s non-staff case on its OPEN side (purchases open) still expects the
+"Available at launch" dialog as it stood; with purchases open `exportsOpenFor` opens exports to every account, so that side
+would want the export sheet instead. Not run here (the switch is closed); kept as it stood, named.
 
 OPTIONAL FOLLOW-UP, NOT BUILT: `e2e/flow-b-auth-credits-ai.spec.js` line 320, the live money suite (skipped without its
 operator's settings), still reads the password field by a placeholder; it is not among the reds.
