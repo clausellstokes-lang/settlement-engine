@@ -1,10 +1,15 @@
-# EDIT TABS: STATE (EDIT TABS 1, at work)
+# EDIT TABS: STATE (EDIT TABS 2, at work)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
 `lane/edit-kit-2026-12-18`, EDIT KIT 2's heading commit, from which the kit's hand-off is frozen). Start file:
 `docs/chair/2026-12-18/twenty-third/prompts/START-EDIT-TABS-1.txt` on the chair's record at `4724b1ed` (sha256 `d1dc0637...211b`,
 matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of the chair's file.
+
+EDIT TABS 2, the successor (security class by guarantee), seated 2026-12-18 at about 23:21 UTC from `1adaf12cab8a9124c14c8833c2a137999f127a98`
+(read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `bb9f9209` (sha256 `53f5e946...47f2`, matched), with
+EDIT TABS 1's start file, Z-1 to Z-10 and the chair's word of 23:21 UTC in its seating message (six things newer than this STATE,
+written into the sections below where they bind).
 
 ## Where the lane stands
 
@@ -18,7 +23,11 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
 - (3) Power: BUILT, pushed alone at `17132780e703`; READ WHOLE BY THE CHAIR AND IT STANDS (22:50 UTC).
 - (4) Overview: BUILT, pushed alone (an eye and a quill on each tension, an eye on each conflict, a quill on the arrival scene and the
   origin).
-- (5) (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
+- THE KIT'S NEXT COMMIT MERGED IN (the chair's word of 23:21 UTC, point 1): `lane/edit-kit-2026-12-18` at `5a8a190fcdd0` merged by
+  a plain merge, `13461adbe3b4` (no conflict, no file of the kit's changed), pushed alone. The six case files of the RESUME PLAN's
+  point 1 green on the base and on the merge (50 of 50), with the kit's four new or changed case files (80 of 80 in all).
+- (5) Economics, Resources, Outlook, Defense: MEASURED AND BUILT AS NONE (below): no tab takes a mark; four case files hold it.
+- (6) Institutions, Services, Magic: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -167,6 +176,13 @@ across the server, the kit and the tabs; listed tab by tab for it, by heading an
 |---|---|---|
 | Power | Crime and the hall | `block:power.criminalUnderside` |
 | Overview | Coherence Notes | `block:housekeeping.coherenceNotes` |
+| Defense | Criminal Architecture & Public Order | `block:defense.criminalStructure` |
+| Defense | Vulnerabilities | `block:defense.vulnerabilities` |
+
+Economics, Resources and Outlook hold no section of their own that the share holds back to start with. (Economics' Shadow
+Economy has no address of its own; Outlook's staff checks are the maker's alone and reached by the rows of
+`block:housekeeping.structuralIssues`, not as a section.) The chair's word of 23:21 UTC, point 3: still NO SECTION EYE AND NO TAB
+EYE, the chair ruling them as one unit across the server, the kit and the tabs after a measure being made.
 
 Cards held back to start with (a tie of debt or of leverage; a house of crime or a hidden house) keep their eyes exactly as built,
 open before the maker has touched anything; the same unit rules them (point 4).
@@ -198,6 +214,33 @@ FOR THE SERVER'S BUILDER:
 |---|---|---|---|---|
 | `arrival` | a single part | the record itself | `arrivalScene` (none) | `part:overview.arrival` |
 | `origin` | a single part | the record itself | `settlementReason` (none): a list of lines, each by its place inside the part; one sentence the one field | `part:overview.origin` |
+
+## THE FOUR TABS OF UNIT (5): ECONOMICS, RESOURCES, OUTLOOK, DEFENSE (EDIT TABS 2)
+
+MEASURED, EACH TAB FILE READ AGAINST THE RULES OF A HANG: NO TAB OF THE FOUR TAKES A MARK. No product file changed.
+
+| tab | files | what it prints | eye | quill |
+|---|---|---|---|---|
+| Economics (`EconomicsTab.jsx`, `EconomicsGlance.jsx`, `MarketPricesSection.jsx`, `economicsView.js`) | the accounts, the income sources with their shares and descriptions as shown, the trade, the prices, the food, the flows, the desk's lines at mounts | none: no card of the veil | none: worked out by the engine or composed as the page draws (Z-5 point 7) |
+| Resources (`ResourcesTab.jsx`, `resourcesView.js`) | the terrain, the worked grounds and their chains, the nearby grounds, the gaps, the exports with their reasons, the terrain's effects | none | none: the resource analysis is the engine's, the chains and the terrain's effects the catalogue's |
+| Outlook (`ViabilityTab.jsx`, `viabilityView.js`) | the verdict, its summary, the vintage label, the issues with their fixes, the stress effects, the by-design contradictions, the warnings, the staff checks | none | none (below) |
+| Defense (`DefenseTab.jsx`) | the threats, the forces and the houses of defence, the ratings, the supporting capabilities, the criminal architecture, the vulnerabilities | none: a house of defence is a copy of the institution's card (`defenseProfile.institutions`); its one eye stands on the Institutions tab, as a power's stands once on Power | none: what is in an institution (rule (c)), the ratings and threats worked out |
+
+THE OUTLOOK'S SUMMARY, THE KIT'S ONE CANDIDATE (the kit's STATE, "ROWS WHERE A STORED WORD SITS BESIDE A BAR", left it to this tab's
+builder to confirm): IT TAKES NO QUILL. `economicViability.summary` is built by the engine from the issues, the dependencies and the
+food balance (`buildViabilitySummary`, `src/domain/viabilitySummary.js`, called by `src/generators/economy/viability.js`): a thing the
+engine works out. And the page does not print the stored field: under the flag `canonicalViewModel` (on by default) `summaryOf`
+prints the canonical read `viabilityVerdictRead`, composed as the page draws. The verdict is a rating word, not a bar, so rule (j)
+has no row here. The issues, the stress effects and the warnings are items of no card (rule (e)).
+
+Cases (`tests/security/editTabsEconomics.test.jsx`, `editTabsResources.test.jsx`, `editTabsOutlook.test.jsx`,
+`editTabsDefense.test.jsx`, 7 each, through the shared `tests/helpers/editTabsNoMarks.jsx`, on one forged city): G-T1, under every kit
+(the maker's own page in and out of Edit mode, and one not the maker's) and on the maker's, a reader's and a players' page, the
+tab's markup equals the tab with no provider, and the tab's files import nothing of the kit; G-T2, a census of none (no part, mark,
+kit word or kit name with every part answering hidden, edited and held), and no kind of part homes in the tab's own record; G-T3,
+nothing written (no press reaches `toggleHide` or `openPart`, no storage, no store key, no fold); G-T4, no person's look, voice or
+tell, read from the forged town, printed in or out of Edit mode. A positive control in each (the tab's own words drawn). G-T5 and
+G-T7 hold by having no field.
 
 ## Cases
 
@@ -301,6 +344,20 @@ before the push). G-T6: the 88 test files that name the tab, the kinds or the ki
 (phoneChromeFloor.census 3, chartProportionCensus 2, deepCraftKillList 2, proseNumerics 2, rawColorLiteral 1, styleShorthandLonghand
 1, writerReach 9, rawButtonBaseline 2, safetyReaderBytes 1, magicMeasuresApart 1, silentFamilyRenders 1, sectionRerollBoundary 1).
 
+Unit (5) (EDIT TABS 2), red first: every case is GREEN on the base `13461adbe3b4` by construction (nothing of the kit was ever hung
+on these tabs); the cases pin that the rule keeps it so. Plants, each taken out with the file's sha256 shown equal after:
+
+| plant | result | sha256 before and after |
+|---|---|---|
+| a `PartMarks` eye in `EconomicsTab.jsx` (with its import) | red, 4 of 7 (markup equality, the import, the census, the writes) | `f9d27ce00facdb33...`, equal |
+| the same in `ResourcesTab.jsx` | red, 4 of 7 | `9b8f39226f59f70d...`, equal |
+| the same in `ViabilityTab.jsx` | red, 4 of 7 | `9989866add656ea1...`, equal |
+| the same in `DefenseTab.jsx` | red, 4 of 7 | `f481c9c803a6adcc...`, equal |
+| a line printing each person's look in `ViabilityTab.jsx` | red, 1 of 7 (G-T4) | `9989866add656ea1...`, equal |
+
+G-T6 for unit (5): no tab file, view file or kit file changed, so no existing case of the four tabs can move; none deleted, skipped,
+weakened or given more time. The linter on the five new files: clean.
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
@@ -326,6 +383,22 @@ G-T6 for the card's file: the 37 test files that name `npcComponents.jsx` or the
 tree and red alike on `0f14d8ea`: phoneChromeFloor.census 3, peopleRollProves 1, rawColorLiteral 1 (858, as the kit's base),
 proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e201...6f88`, `personFieldWords.jsx` `c7f4574e...897b`.
 
+HELD FOR THE OWNER WITH THE KIT'S EYE NAMES (the chair's word of 23:21 UTC, point 5), each built as drafted, old beside new (old:
+no mark and no name):
+
+| part | name drafted | built on |
+|---|---|---|
+| a tension (Overview) | "Hide {its kind's word}" / "Show {...}", "Edit {its kind's word}" ("Hide Economic", "Edit Economic") | Overview |
+| a conflict (Overview) | "Hide {A} vs {B}" / "Show {A} vs {B}" | Overview |
+| a conflict (Relationships) | "Hide " and its head as the tab prints it | Relationships |
+| the arrival scene | "Edit The settlement" | Overview |
+| the origin | "Edit Settlement Origin" | Overview |
+| a person | "Hide {name}", "Edit {name}" | NPCs |
+| a tie | "Hide {A} and {B}", "Edit {A} and {B}" | Relationships |
+| a power | "Hide {its row's name}" | Power |
+
+Unit (5) drafts NO new name: its four tabs take no mark.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - `tests/security/editTabsNpcs.test.jsx` (this lane's own): the G-T2 census re-aimed to count a person's card marks and a secret's
@@ -344,6 +417,23 @@ proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e20
 - Power: one eye a power, on the roster's row ("The Powers"), not again on the seat list, which names the same powers.
 - Every tab's kinds are gathered in `kinds/index.js`, so the kit's file takes one import and one spread once, for every tab.
 
+- (EDIT TABS 2) Unit (5) pushed as ONE push of four case files and this STATE, not four: no tab file changed, so there is no tab to
+  push alone, and each tab's file stands as on the base (COMMON point 16 (b): the order of the work).
+- (EDIT TABS 2) The Outlook's stored summary takes no quill (the engine builds it and the page prints a composed read of it).
+- (EDIT TABS 2) A house of defence takes no eye on Defense: its one eye stands on the Institutions tab, as a power's on Power.
+- (EDIT TABS 2) The four tabs' cases draw one forged city (`edit-tabs-ledgers-city-1`) through the census births' own call, so
+  each list the tab prints is drawn; the shared cases stand in `tests/helpers/editTabsNoMarks.jsx`.
+
+## TO FIX AFTER THE MERGE (named, nothing changed here)
+
+- THE KIT'S PICTURE FAULT, found by EDIT TABS 1 (the chair's word of 23:21 UTC, point 4): in Edit mode a folding section's triangle
+  still stands beside its heading. The kit's (`src/styles/editKit.css`, the fold marks in Edit mode); nothing changed on this lane.
+
+## STRUCK OR NOT YET READ (the chair's word of 23:21 UTC, point 6)
+
+The Overview at `1adaf12cab8a` is not yet read by the chair: nothing on this lane is built on a choice of it that this STATE lists
+for striking.
+
 ## FOR THE MERGER
 
 - `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
@@ -361,26 +451,30 @@ Nothing.
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 Done and pushed: (1) NPCs (with the chair's rulings of 19:39, 20:22 and 21:16 UTC: the constraint's quill, G-T7, the secret's own eye
-after the kit's merge `5a6caddf`), (2) Relationships, (3) Power (read and stands), (4) Overview. Next: (5).
+after the kit's merge `5a6caddf`), (2) Relationships, (3) Power (read and stands), (4) Overview (not yet read by the chair), the kit's
+merge `13461adbe3b4` (EDIT TABS 2), (5) Economics, Resources, Outlook, Defense (no mark; four case files). Next: (6).
 
 1. `npm ci`. By name, all green: `tests/security/editTabsNpcs.test.jsx` 12, `editTabsNpcsWordsOneWay` 4, `editTabsNpcsSecretEye` 4,
-   `editTabsRelationships` 12, `editTabsPower` 8, `editTabsOverview` 10.
-2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-9 that name EDIT TABS; the chair's rulings
-   by message are recorded in this STATE where they bind (rule (m); G-T7; no section or tab eye until the chair's one unit, listing
-   each held-back section; held-back cards left as built; the kit's next commit taken by a plain merge when named).
-3. (5) Economics, Resources, Outlook, Defense: stored words only, each field passing rule (m) and G-T7's census; Outlook's row of a
-   stored word beside a bar hides its bar where the field holds an edit (rule (j)); Defense's held-back sections listed, no eye.
-   (6) Institutions, Services, Magic: eyes only (`card:institution` where the veil may close the house; the houses held back to start
-   with wait for the chair's unit, said in STATE). Crisis, Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes
-   their cards can take, no quill, said here. Each tab: its kind file (if any) under `src/domain/editKit/kinds/` joined in
-   `kinds/index.js`; its marks first in a card's line in Edit mode (`useEditKit().editing`), last out of it; a section head's marks
-   via `headIn(...)` plus `PartMarks`; a new `tests/security/editTabs<Tab>.test.jsx` (G-T1 to G-T5 and G-T7, red first on the last
-   tip in a scratch worktree, plants each red with the sha256 equal); the tests naming the tab by name, reds compared to the base;
-   a list's row keeps the form `.map((x,i)=>(` for the name-list census.
+   `editTabsRelationships` 12, `editTabsPower` 8, `editTabsOverview` 10, `editTabsEconomics` 7, `editTabsResources` 7,
+   `editTabsOutlook` 7, `editTabsDefense` 7.
+2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-10 that name EDIT TABS, in
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`. Binding by message so far and recorded here: rule (m); G-T7;
+   no section or tab eye until the chair's one unit, each held-back section listed by heading; held-back cards keep their eyes as
+   built; the kit's next commit taken by a plain merge only when the chair names it, no file of the kit's changed; the eye and
+   quill names held for the owner and listed old beside new; nothing built on a choice of the Overview listed for striking.
+3. (6) Institutions, Services, Magic: eyes only (`card:institution`, by the veil's own id, `CARD_KINDS.institution.idOf`, on the
+   house's own card on the Institutions tab, its lead line, first in it in Edit mode, last out of it; a house held back to start
+   with keeps its eye as built and is listed); Services and Magic: an eye only where a row is a card of the veil (a copy of a house
+   takes none where its one eye stands on Institutions); no quill and no kind (what is in an institution, Y-11, Z-5 point 7).
+   Crisis, Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes their cards can take, no quill, said here
+   (a tab that takes none is held by the shared none-cases of `tests/helpers/editTabsNoMarks.jsx`). Each tab with marks: its marks
+   first in a card's line in Edit mode (`useEditKit().editing`), last out of it; a new `tests/security/editTabs<Tab>.test.jsx` (G-T1
+   to G-T5 and G-T7 as on Power, red first on the last tip in a scratch worktree, plants each red with the sha256 equal); the tests
+   naming the tab by name, reds compared to the base; a list's row keeps the form `.map((x,i)=>(` for the name-list census.
 4. Pictures from the BUILT site: `vite build --mode e2e --outDir <scratch>/dist`, `vite preview --mode e2e --outDir <scratch>/dist
    --port 4173`, then a Playwright script (mock sign-in in `settlement_mock_auth`; forge; "Save to Library"; open the town's page;
    the tab's group then the tab; the "Edit" line by a dispatched click; the first part; then a hide STAGED in the saved entry's
    `gallery_member_overrides` as `{ $veil: { deltas: [{ address, hidden: true }] } }` and a reload), JPEG at 1440 and 390 px, twice
-   the pixels, under `pictures/` with the README's faults first.
-5. Each tab pushed alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`), its full sha sent to the chair at once; end
-   the turn after (6), at a stop, or where the chair's word is needed.
+   the pixels, under `pictures/` with the README's faults first. (Unit (5) has nothing to picture: no mark.)
+5. Each tab pushed alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`), its full sha sent to the chair at once,
+   never leaving the lane mid-tab at a push; end the turn after (6), at a stop, or where the chair's word is needed.
