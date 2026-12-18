@@ -289,7 +289,7 @@ export default function SettlementDetail({
     && String(authenticatedOwnerId) === String(savedLibraryOwnerId);
   const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
   const editKitState = useEditKitState({ owner: editKitOwner, saveId, overrides: liveSaveEntry?.gallery_member_overrides,
-    edits: liveSaveEntry?.dossier_edits, updateSavedSettlement });
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   const editKit = React.useMemo(() => (editMode && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, editKitState]);
   const network = currentSettlement?.neighbourNetwork || [];

@@ -11,7 +11,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { overridesAfterEye, kitHiddenAddresses } from '../../src/components/editKit/editKitState.js';
-import { partFields } from '../../src/domain/editKit/partFields.js';
+import { partFields, partAt } from '../../src/domain/editKit/partFields.js';
 import { readShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { editKitTown } from '../fixtures/editKitTown.js';
@@ -19,7 +19,7 @@ import { editKitTown } from '../fixtures/editKitTown.js';
 afterEach(() => cleanup());
 
 const FLOOD = 'card:event:event.the-long-flood';
-const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, toggleHide: vi.fn(), openPart: vi.fn(), ...over });
+const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partAt(editKitTown(), a) !== null, toggleHide: vi.fn(), openPart: vi.fn(), ...over });
 const draw = (kit) => render(<EditKitContext.Provider value={kit}><HistoryTab settlement={editKitTown()} narrativeNote={null} /></EditKitContext.Provider>);
 
 describe('Edit mode on', () => {
@@ -42,10 +42,20 @@ describe('Edit mode on', () => {
     fireEvent.click(container.querySelector('[aria-label="Hide The Long Flood"]'));
     expect(kit.toggleHide).toHaveBeenCalledWith(FLOOD);
   });
-  it('a hidden part shows the closed lid, its name "Show ..."', () => {
+  it('a hidden part shows the closed lid, its name "Show ..."; an eye names its act and carries no pressed state', () => {
     const { container } = draw(kitOf({ editing: true, isHidden: (a) => a === FLOOD }));
     expect(container.querySelectorAll('[data-mark="closed-lid"]').length).toBe(1);
-    expect(container.querySelector('[aria-label="Show The Long Flood"]').getAttribute('aria-pressed')).toBe('true');
+    // re-aimed by EDIT KIT 2 (Z-7 point 10 (c)): the eye's name says what a press will do, so it does not also say "pressed"
+    expect(container.querySelector('[aria-label="Show The Long Flood"]').hasAttribute('aria-pressed')).toBe(false);
+    expect(container.querySelector('[aria-label="Hide The Toll Quarrel"]').hasAttribute('aria-pressed')).toBe(false);
+  });
+  it('A PART\'S MARKS NEVER LEAVE WITH ITS WORDS: an event whose description is all deleted keeps its eye and quill', () => {
+    const gone = { part: FLOOD, field: ['description'], html: '<p> </p>' };
+    const { container } = draw(kitOf({ editing: true, editOf: (part, field) => (part === gone.part && field.join('.') === 'description' ? gone : null),
+      isEdited: (part) => part === FLOOD }));
+    expect(container.textContent).not.toContain('The river stood in the streets for a month.');
+    expect(container.querySelector('[aria-label="Hide The Long Flood"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Edit The Long Flood"]')).not.toBeNull();
   });
 });
 
@@ -55,9 +65,10 @@ describe('Edit mode off', () => {
     expect(container.querySelectorAll('[data-mark]').length).toBe(0);
   });
   it('only the hidden part keeps its closed lid and only the edited part its gold quill, with their ruled names', () => {
-    const edits = [{ path: ['history', 'historicalEvents', 1, 'description'], html: 'A winter of shouting.' }];
-    const kit = kitOf({ isHidden: (a) => a === FLOOD, isEdited: (p) => edits.some((e) => p.every((x, i) => String(x) === String(e.path[i]))),
-      editOf: (p) => edits.find((e) => e.path.length === p.length && p.every((x, i) => String(x) === String(e.path[i]))) || null });
+    const QUARREL = 'card:event:event.the-toll-quarrel';
+    const edits = [{ part: QUARREL, field: ['description'], html: 'A winter of shouting.' }];
+    const kit = kitOf({ isHidden: (a) => a === FLOOD, isEdited: (part) => edits.some((e) => e.part === part),
+      editOf: (part, field) => edits.find((e) => e.part === part && e.field.join('.') === field.join('.')) || null });
     const { container } = draw(kit);
     expect([...container.querySelectorAll('[aria-label="Hidden from readers"]')].length).toBe(1);
     expect([...container.querySelectorAll('[aria-label="Edited: readers see your words"]')].length).toBe(1);
@@ -65,8 +76,8 @@ describe('Edit mode off', () => {
     expect(container.textContent).not.toContain('The ford toll was fought over for a winter.');
   });
   it('words all deleted after a lead leave the line out, lead and all (Y-10 (e))', () => {
-    const edit = { path: ['history', 'founding', 'reason'], html: '<p> </p>' };
-    const { container } = draw(kitOf({ editOf: (p) => (p.join('.') === edit.path.join('.') ? edit : null) }));
+    const edit = { part: 'part:history.founding', field: ['reason'], html: '<p> </p>' };
+    const { container } = draw(kitOf({ editOf: (part, field) => (part === edit.part && field.join('.') === 'reason' ? edit : null) }));
     expect(container.textContent).not.toContain('Origin');
     expect(container.textContent).toContain('Founded by');
   });
@@ -86,16 +97,17 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
     expect(closed.mira).toEqual({ revealDm: false });
     expect(overridesAfterEye(closed, 'card:npc:mira').mira).toBeUndefined();
   });
-  it('each field of a part with its fixed lead and its words', () => {
-    expect(partFields(editKitTown(), 'founding').map((f) => [f.lead, f.words])).toEqual([
+  it('each field of a part, found by its address, with its fixed lead and its words', () => {
+    expect(partFields(editKitTown(), 'part:history.founding').map((f) => [f.lead, f.words])).toEqual([
       ['Origin', 'A ford on the salt road.'], ['Founded by', 'Three drover families.'], ['Early trial', 'Spring floods.'], ['How survived', 'Raised banks of turf.']]);
-    expect(partFields(editKitTown(), 'event', 0).map((f) => f.path.join('.'))).toEqual([
-      'history.historicalEvents.0.name', 'history.historicalEvents.0.description', 'history.historicalEvents.0.lastingEffects.0']);
-    expect(partFields(editKitTown(), 'event', 9)).toEqual([]);
-    expect(partFields(editKitTown(), 'tension', 1)).toEqual([
-      { path: ['history', 'currentTensions', 1, 'description'], lead: null, words: 'The drover families keep an old grudge.' }]);
-    // a tension kept as a bare sentence is one field with no lead
-    expect(partFields({ history: { currentTensions: ['A quiet feud.'] } }, 'tension', 0)).toEqual([
-      { path: ['history', 'currentTensions', 0], lead: null, words: 'A quiet feud.' }]);
+    expect(partFields(editKitTown(), FLOOD).map((f) => f.field.join('.'))).toEqual(['name', 'description', 'lastingEffects.0']);
+    expect(partFields(editKitTown(), 'card:event:event.no-such-event')).toEqual([]);
+    expect(partFields(editKitTown(), 'card:tension:tension.old-grudge')).toEqual([
+      { field: ['description'], lead: null, words: 'The drover families keep an old grudge.' }]);
+    // a tension kept as a bare sentence has no address of its own, so it is no part
+    expect(partAt({ history: { currentTensions: ['A quiet feud.'] } }, 'card:tension:tension.a-quiet-feud')).toBeNull();
+    // two cards answering to one address: the part is not in the record
+    const twice = editKitTown(); twice.history.historicalEvents.push({ ...twice.history.historicalEvents[0] });
+    expect(partAt(twice, FLOOD)).toBeNull();
   });
 });

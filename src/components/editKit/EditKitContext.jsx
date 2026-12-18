@@ -9,9 +9,11 @@ import { createContext, useContext } from 'react';
  *   owner        the signed-in maker of the saved row is looking at it (the provider is mounted only there)
  *   editing      Edit mode is on (the bookmark's "Edit" line); leaving the page leaves it
  *   isHidden     (address) => whether that part's eye is closed, read where hides are kept (the row's overrides)
- *   editOf       (path) => the maker's edit of that field, or null
- *   isEdited     (path) => whether any field at or under that path holds an edit
- *   toggleHide   (address) => closes or opens that part's eye, written where hides are kept
+ *   hasPart      (address) => whether the saved record holds exactly one part by that address (domain/editKit/partFields.js)
+ *   editOf       (part, field) => the maker's edit of that field of that part, or null
+ *   isEdited     (part) => whether any field of that part holds an edit
+ *   failedEye    (address) => 'hide' or 'show' where that part's eye was just pressed and its write failed, else null
+ *   toggleHide   (address) => closes or opens that part's eye, written where hides are kept (THE EYE'S ONE DOOR)
  *   openPart     (address) => THE EDITING PAGE'S DOOR (Z-5): takes the part's address and, for now, does nothing
  *   toggleEditing () => turns Edit mode on or off
  */
@@ -19,8 +21,10 @@ export const INERT_KIT = Object.freeze({
   owner: false,
   editing: false,
   isHidden: () => false,
+  hasPart: () => false,
   editOf: () => null,
   isEdited: () => false,
+  failedEye: () => null,
   toggleHide: () => {},
   openPart: () => {},
   toggleEditing: () => {},

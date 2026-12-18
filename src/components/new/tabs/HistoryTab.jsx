@@ -20,12 +20,11 @@ import { eventOf, paragraphOf, tensionOf, timelineOf } from './historyView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K4, the pattern): each part's marks and each field's words through the kit;
 // inert on every other page (editKit/EditKitContext.jsx).
 import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
-import { CARD_KINDS } from '../../../domain/display/galleryVeil.js';
-import { partPath } from '../../../domain/editKit/partFields.js';
+import { PART_KINDS, cardPartAddress } from '../../../domain/editKit/partFields.js';
 import { headIn, DEVICE_CHOICES } from '../../../design/organic/deviceChoices.js';
 
-/** A card's eye address, the veil's own grammar and the card's veil id (galleryVeil.js :: CARD_KINDS); none for a card with no record of its own. */
-const cardAddress = (kind, card) => (card && typeof card === 'object' ? `card:${kind}:${CARD_KINDS[kind].idOf(card)}` : null);
+/** The founding's address: a single part, a fixed name with no position in it (domain/editKit/partFields.js). */
+const FOUNDING = PART_KINDS.founding.address;
 
 // Recency label (the event's era word; read here by the desk's and the arrival scene's own contracts)
 const recencyLabel = yrs => yrs<=10?'Recent':yrs<=30?'Living memory':yrs<=80?'Last century':yrs<=200?'Ancient':'Deep history';
@@ -99,16 +98,16 @@ function TensionVoice({ id }) {
  * One current-tension row (BUILD-W2-SEARCH U2: the dossier search mounts a tension through its own row), an entry.
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
-export function TensionRow({t, settlement, index = null}) {
+export function TensionRow({t, settlement}) {
   const v = tensionOf(t, settlement);
-  const at = Number.isInteger(index) ? partPath('tension', index) : null;
-  const wordsAt = at && (typeof t === 'string' ? at : (typeof t?.description === 'string' ? [...at, 'description'] : null));
-  const address = cardAddress('tension', t);
+  // the tension's part is its eye's address; a tension kept as a bare sentence has none, so it takes no mark (K4b)
+  const address = cardPartAddress('tension', t);
+  const desc = address && typeof t?.description === 'string' ? ['description'] : null;
   return (
     <Entry className="lk-history-tension" name={v.label}
       particulars={v.sevOne && <span className="lk-history-scale">{v.sevOne}</span>}>
-      <p>{wordsAt ? <FieldWords path={wordsAt}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}
-        {(address || wordsAt) && <PartMarks address={address || `part:tension:${index}`} label={v.label} eye={!!address} quill={!!wordsAt} path={at} />}</p>
+      <p>{desc ? <FieldWords part={address} field={desc}><HistoryMentions text={v.text}/></FieldWords> : <HistoryMentions text={v.text}/>}
+        {address && <PartMarks address={address} label={v.label} eye quill={!!desc} />}</p>
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the History card, never the Overview's row) */}
       {typeof t==='object'&&<TensionVoice id={tensionCardId(t)} />}
       {t.factions?.length>0&&<CommaLine items={t.factions.map((f,j)=><HistoryMentions key={j} text={f} structural/>)} />}
@@ -122,13 +121,14 @@ export function TensionRow({t, settlement, index = null}) {
  * lasting effects folds them in the kit's small fold: a press on its line opens or shuts it through `onToggle`, as the
  * live card's press did, and a link inside it follows its own address.
  */
-export function HistoryEventCard({evt, h, isExp, onToggle, index = null}) {
+export function HistoryEventCard({evt, h, isExp, onToggle}) {
   const v = eventOf(evt, h);
-  const at = Number.isInteger(index) ? partPath('event', index) : null;
   const stands = useFieldStands();
-  const descAt = at && typeof evt?.description === 'string' ? [...at, 'description'] : null;
-  const nameAt = at && typeof evt?.name === 'string' ? [...at, 'name'] : null;
-  const address = cardAddress('event', evt);
+  // the event's part is its eye's address (K4b: never its place in the list)
+  const address = cardPartAddress('event', evt);
+  const desc = address && typeof evt?.description === 'string' ? ['description'] : null;
+  const named = address && typeof evt?.name === 'string' ? ['name'] : null;
+  const descStands = !desc || stands(address, desc);
   // X-20 (c): a link to this event opens its detail and scrolls the card to the top. The tab
   // owns which card is open, so focus asks it through `onToggle`, and only when closed.
   const evtId = eventIdFor(evt);
@@ -136,14 +136,16 @@ export function HistoryEventCard({evt, h, isExp, onToggle, index = null}) {
   const lead = (
     <>
       <p className="lk-entry__lead">
-        <span className="lk-entry__name">{nameAt ? <FieldWords path={nameAt}>{v.name}</FieldWords> : v.name}</span>
+        <span className="lk-entry__name">{named ? <FieldWords part={address} field={named}>{v.name}</FieldWords> : v.name}</span>
         {v.typeLabel && <> <ClerksWord>{v.typeLabel}</ClerksWord></>}
         {v.sev && <span className="lk-entry__parts"><span className="lk-history-scale">{v.sev}</span></span>}
       </p>
-      {(!descAt || stands(descAt)) && <div className="lk-entry__desc"><p>{descAt
-        ? <FieldWords path={descAt}><HistoryMentions text={v.sentence} selfId={evtId}/></FieldWords>
-        : <HistoryMentions text={v.sentence} selfId={evtId}/>}
-        {address && <PartMarks address={address} label={v.name || 'event'} eye quill={!!at} path={at} />}</p></div>}
+      {/* A PART'S MARKS NEVER LEAVE WITH ITS WORDS (K4b): where the description's words are all deleted, its line stands
+          for the marks alone (an edit there always draws its gold quill out of Edit mode, so the line is never empty). */}
+      <div className="lk-entry__desc"><p>{descStands && (desc
+        ? <FieldWords part={address} field={desc}><HistoryMentions text={v.sentence} selfId={evtId}/></FieldWords>
+        : <HistoryMentions text={v.sentence} selfId={evtId}/>)}
+        {address && <PartMarks address={address} label={v.name || 'event'} eye quill />}</p></div>
     </>
   );
   // The fold's line is the card's own control: its press goes to the tab (one card open at a time), never to the
@@ -170,8 +172,8 @@ export function HistoryEventCard({evt, h, isExp, onToggle, index = null}) {
           <Fold summary={lead} open={!!isExp}>
             {/* The event's plot hooks live on the Plot Hooks tab (X-2). Printed while the card is open, as before. */}
             {isExp&&<p className="lk-entry__line">
-              <span className="lk-entry__label">{labelWords('Lasting Effects')}</span> {at
-                ? v.effects.map((x, j) => <React.Fragment key={j}>{j > 0 && ' · '}<FieldWords path={[...at, 'lastingEffects', j]}><HistoryMentions text={x} selfId={evtId}/></FieldWords></React.Fragment>)
+              <span className="lk-entry__label">{labelWords('Lasting Effects')}</span> {address
+                ? v.effects.map((x, j) => <React.Fragment key={j}>{j > 0 && ' · '}<FieldWords part={address} field={['lastingEffects', j]}><HistoryMentions text={x} selfId={evtId}/></FieldWords></React.Fragment>)
                 : <HistoryMentions text={v.effects.join(' · ')} selfId={evtId}/>}
             </p>}
           </Fold>
@@ -210,17 +212,15 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
   const {founding, historicalEvents=[], currentTensions=[], historicalCharacter, age} = h;
 
   // Sort events most recent first
-  // each event keeps its place in the record (the gated record keeps every event in its order), for its fields' paths
-  const sortedEvents = historicalEvents.map((evt, at) => ({ evt, at })).sort((a,b) => (a.evt.yearsAgo||0)-(b.evt.yearsAgo||0));
+  const sortedEvents = [...historicalEvents].sort((a,b) => (a.yearsAgo||0)-(b.yearsAgo||0));
   const strip = timelineOf(h);
-  const foundingAt = partPath('founding');
   const foundingRows = founding ? [
     {label:'Origin',     key:'reason'},
     {label:'Founded by', key:'foundedBy'},
     {label:'Early trial',key:'initialChallenge'},
     {label:'How survived',key:'overcoming'},
-  ].map(f=>({...f, value:founding[f.key]})).filter(f=>f.value && stands([...foundingAt, f.key]))
-    .map(({label,key,value})=>({label, value:<FieldWords path={[...foundingAt, key]}><HistoryMentions text={value}/></FieldWords>})) : [];
+  ].map(f=>({...f, value:founding[f.key]})).filter(f=>f.value && stands(FOUNDING, [f.key]))
+    .map(({label,key,value})=>({label, value:<FieldWords part={FOUNDING} field={[key]}><HistoryMentions text={value}/></FieldWords>})) : [];
 
   return (
     <Surface as="article" className="lk-page lk-history-page">
@@ -234,13 +234,13 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
       {/* ── CURRENT TENSIONS (most DM-relevant: first) */}
       {currentTensions.length>0&&<SectionFold id="history-tensions" head={`Current Tensions (${currentTensions.length})`}>
-        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r} index={i}/>)}
+        {currentTensions.map((t,i)=><TensionRow key={i} t={t} settlement={r}/>)}
       </SectionFold>}
 
       {/* ── FOUNDING */}
-      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address="part:history.founding" label="Founding" quill path={foundingAt} /></>}>
+      {founding&&<SectionFold id="history-founding" head={<>{headIn('Founding', DEVICE_CHOICES.headCase)}<PartMarks address={FOUNDING} label="Founding" quill /></>}>
         {foundingRows.length>0&&<FieldList rows={foundingRows} />}
-        {founding.stressNote&&stands([...foundingAt, 'stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords path={[...foundingAt, 'stressNote']}>{founding.stressNote}</FieldWords></p>}
+        {founding.stressNote&&stands(FOUNDING, ['stressNote'])&&<p className="lk-i lk-history-prose"><FieldWords part={FOUNDING} field={['stressNote']}>{founding.stressNote}</FieldWords></p>}
         {/* ── DS-GEN-14 (history.founded): the one sentence of texture, coupled to the founding facts it explains
             (chair ruling H3), UNDER them (the block law, X-16: prose never above the fact it explains). */}
         {foundedLine&&<HistoryProse lines={[foundedLine]} settlementName={r.name} tier={r.tier}/>}
@@ -255,7 +255,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           }))} />
         </div>}
         <div className="lk-history-annals">
-          {sortedEvents.map(({evt, at},i)=><HistoryEventCard key={i} evt={evt} h={h} index={at} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
+          {sortedEvents.map((evt,i)=><HistoryEventCard key={i} evt={evt} h={h} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
         </div>
         {/* ── DS-GEN-16 (history.legacy): the recent blow in living memory and the record's
             past-to-present link, UNDER the events they name (X-16). W5 construction 2026-11-07. */}

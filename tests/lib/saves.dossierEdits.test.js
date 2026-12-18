@@ -46,3 +46,47 @@ describe('the maker\'s read carries the list (supabase mocked)', () => {
     expect(entry.dossier_edits).toEqual([]);
   });
 });
+
+/**
+ * THE MAKER'S READ SURVIVES A TABLE WITHOUT THE COLUMN (EDIT KIT 2, K4b; Z-7 point 10 (e)): where the database answers that the
+ * edits' column does not exist, the library is read again without it and carries no edits; any other failure fails as before.
+ */
+describe('the maker\'s read on a table 225 has not reached', () => {
+  let saves;
+  const state = { answer: () => ({ data: [], error: null }), selects: [] };
+  beforeEach(async () => {
+    state.selects = [];
+    vi.resetModules();
+    vi.doMock('../../src/lib/supabase.js', () => {
+      const from = () => {
+        let cols = '';
+        const chain = { select: (c) => { cols = c; state.selects.push(c); return chain; },
+          order: () => Promise.resolve(state.answer(cols)), eq: () => Promise.resolve({ data: [], error: null }) };
+        return chain;
+      };
+      return { supabase: { from, rpc: () => Promise.resolve({ data: null, error: null }),
+        auth: { getUser: () => Promise.resolve({ data: { user: { id: 'u1' } } }) } }, isConfigured: true };
+    });
+    ({ saves } = await import('../../src/lib/saves.js'));
+  });
+  const row = { id: 'sb-1', name: 'Quillmere', tier: 'village', data: { name: 'Quillmere', tier: 'village', npcs: [] },
+    config: { settType: 'village' }, access_state: 'active', updated_at: new Date().toISOString() };
+  const missing = { code: '42703', message: 'column settlements.dossier_edits does not exist' };
+
+  test('the database\'s own answer naming the column: read again without it, the library whole, no edits', async () => {
+    state.answer = (cols) => (cols.includes('dossier_edits') ? { data: null, error: missing } : { data: [row], error: null });
+    const entries = await saves.list();
+    expect(state.selects).toHaveLength(2);
+    expect(state.selects[1].split(/,\s*/)).toEqual(state.selects[0].split(/,\s*/).filter((c) => c !== 'dossier_edits'));
+    expect(entries).toHaveLength(1);
+    expect(entries[0].dossier_edits).toEqual([]);
+  });
+  test('any other failure fails as it does today, with no second read', async () => {
+    for (const error of [{ code: '42703', message: 'column settlements.other does not exist' }, { code: '42501', message: 'permission denied dossier_edits' }, { message: 'network' }]) {
+      state.selects = [];
+      state.answer = () => ({ data: null, error });
+      await expect(saves.list()).rejects.toBeTruthy();
+      expect(state.selects).toHaveLength(1);
+    }
+  });
+});

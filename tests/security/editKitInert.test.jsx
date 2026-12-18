@@ -28,18 +28,18 @@ function kitTrace(container) {
   return {
     parts: container.querySelectorAll('[data-edit-kit-part]').length,
     marks: container.querySelectorAll('[data-mark]').length,
-    words: container.querySelectorAll('.ek-words, .ek-marks').length,
+    words: container.querySelectorAll('.ek-words, .ek-marks, .ek-failed').length,
     named,
   };
 }
 const NOTHING = { parts: 0, marks: 0, words: 0, named: [] };
 /** A kit that would show everything, were it on. */
-const FULL = { ...INERT_KIT, isHidden: () => true, isEdited: () => true,
-  editOf: () => ({ path: ['history', 'founding', 'reason'], html: '<b>Maker words</b>', font: 'lora', size: 'body', ink: 'ink' }) };
+const FULL = { ...INERT_KIT, isHidden: () => true, isEdited: () => true, hasPart: () => true, failedEye: () => 'hide',
+  editOf: () => ({ part: 'part:history.founding', field: ['reason'], html: '<b>Maker words</b>', font: 'lora', size: 'body', ink: 'ink' }) };
 
 describe('G-P1, the kit form: nothing at all unless the maker\'s own page turned the kit on', () => {
   it('with no provider (a shared page, the players\' page, the preview) a part asking for every mark draws nothing', () => {
-    const { container } = render(<p>Words<PartMarks address="card:event:x" label="x" eye quill path={['history']} /></p>);
+    const { container } = render(<p>Words<PartMarks address="card:event:x" label="x" eye quill /></p>);
     expect(kitTrace(container)).toEqual(NOTHING);
     expect(container.textContent).toBe('Words');
   });
@@ -47,7 +47,7 @@ describe('G-P1, the kit form: nothing at all unless the maker\'s own page turned
     for (const editing of [false, true]) {
       const { container, unmount } = render(
         <EditKitContext.Provider value={{ ...FULL, owner: false, editing }}>
-          <p><FieldWords path={['history', 'founding', 'reason']}>Generated</FieldWords><PartMarks address="card:event:x" label="x" eye quill path={['history']} /></p>
+          <p><FieldWords part="part:history.founding" field={['reason']}>Generated</FieldWords><PartMarks address="card:event:x" label="x" eye quill /></p>
         </EditKitContext.Provider>);
       expect(kitTrace(container)).toEqual(NOTHING);
       expect(container.textContent).toBe('Generated');
@@ -100,7 +100,7 @@ describe('G-P8: no quill on a part that cannot be edited', () => {
     for (const editing of [true, false]) {
       const { container, unmount } = render(
         <EditKitContext.Provider value={{ ...FULL, owner: true, editing }}>
-          <p>House<PartMarks address="card:institution:i" label="House" eye path={['institutions', 0]} /></p>
+          <p>House<PartMarks address="card:institution:i" label="House" eye /></p>
         </EditKitContext.Provider>);
       expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(0);
       unmount();
@@ -111,8 +111,8 @@ describe('G-P8: no quill on a part that cannot be edited', () => {
 describe('G-P3, its part held now: the maker\'s words through the cleaner, never raw', () => {
   it('markup the Description does not allow never reaches the page', () => {
     const html = '<img src=x onerror="alert(1)"><script>alert(2)</script><a href="javascript:alert(3)">x</a><b style="color:red">kept</b>';
-    const kit = { ...FULL, owner: true, editing: false, editOf: () => ({ path: ['p'], html, font: 'comic', size: 'huge', ink: 'gold' }) };
-    const { container } = render(<EditKitContext.Provider value={kit}><p><FieldWords path={['p']}>Gen</FieldWords></p></EditKitContext.Provider>);
+    const kit = { ...FULL, owner: true, editing: false, editOf: () => ({ part: 'part:p', field: ['p'], html, font: 'comic', size: 'huge', ink: 'gold' }) };
+    const { container } = render(<EditKitContext.Provider value={kit}><p><FieldWords part="part:p" field={['p']}>Gen</FieldWords></p></EditKitContext.Provider>);
     expect(container.querySelector('img, script, [onerror], [style]')).toBeNull();
     expect(container.querySelector('a[href^="javascript"]')).toBeNull();
     expect(container.textContent).toContain('kept');

@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import { readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from '../../domain/display/galleryVeil.js';
 import { updateGalleryMetadata } from '../../lib/gallery.js';
+import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
+import { partAt } from '../../domain/editKit/partFields.js';
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
@@ -10,6 +12,9 @@ import { updateGalleryMetadata } from '../../lib/gallery.js';
  * the address's last writing hides it, which is what the server reads as a closed card (225, `_closed_cards`). Opened, the
  * card's writing is taken away (a person's eye through its `revealDm`, as the veil writes it), so the part goes back to the
  * share's defaults and nothing the defaults hide is opened with it.
+ *
+ * WHERE AN EDIT IS READ: the row's `dossier_edits`, each entry read through `readEdit` (domain/editKit/editEntry.js), the one
+ * place that knows a stored entry's keys; an edit is found by its part's address and its field, never by a place in a list.
  *
  * NO NEW STORAGE: Edit mode's own on and off lives in this hook's state, so leaving the page leaves it; nothing of an edit or
  * a hide is kept outside the row's own write (G-P9).
@@ -49,27 +54,36 @@ export function overridesAfterEye(overrides, address) {
   return writeShareVeil(overrides, next);
 }
 
-const samePath = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => String(x) === String(b[i]));
-const under = (path, prefix) => Array.isArray(path) && Array.isArray(prefix) && prefix.length <= path.length
-  && prefix.every((x, i) => String(x) === String(path[i]));
-
 /**
- * @param {{ owner: boolean, saveId: string|null, overrides: unknown, edits: unknown,
+ * @param {{ owner: boolean, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
  *   updateSavedSettlement?: (id: string, partial: object) => void, write?: typeof updateGalleryMetadata }} props
+ *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner, saveId, overrides, edits, updateSavedSettlement, write = updateGalleryMetadata }) {
+export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, write = updateGalleryMetadata }) {
   // Edit mode's on and off belongs to one page and one viewer: a new page, or the maker no longer the viewer, finds it off
   const key = `${saveId ?? ''}|${owner ? 1 : 0}`;
   const [mode, setMode] = useState({ key, on: false });
   const editing = mode.key === key && mode.on;
   // an eye pressed shows at once, held over the row it was pressed on; the row as the store holds it wins once it changes
   const [held, setHeld] = useState(/** @type {{ base: unknown, value: object } | null} */ (null));
+  // an eye whose write failed: its part and the act that failed; it leaves at the next press of any of the kit's marks
+  const [failed, setFailed] = useState(/** @type {{ address: string, act: 'hide'|'show' } | null} */ (null));
   const shown = held && held.base === overrides ? held.value : overrides;
   const closed = useMemo(() => closedCardAddresses(shown), [shown]);
-  const list = useMemo(() => (Array.isArray(edits) ? edits.filter((e) => e && Array.isArray(e.path)) : []), [edits]);
+  const list = useMemo(() => readEdits(edits), [edits]);
+  const parts = useMemo(() => {
+    /** @type {Map<string, boolean>} */
+    const memo = new Map();
+    return (/** @type {string} */ address) => {
+      if (!memo.has(address)) memo.set(address, partAt(record, address) !== null);
+      return /** @type {boolean} */ (memo.get(address));
+    };
+  }, [record]);
 
   const toggleHide = useCallback(async (address) => {
+    setFailed(null);
     if (!owner || !saveId || !parseVeilAddress(address)) return;
+    const act = closedCardAddresses(shown).has(address) ? 'show' : 'hide';
     const next = overridesAfterEye(shown, address);
     setHeld({ base: overrides, value: next });
     try {
@@ -77,6 +91,7 @@ export function useEditKitState({ owner, saveId, overrides, edits, updateSavedSe
       updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
     } catch {
       setHeld(null);
+      setFailed({ address, act });
     }
   }, [owner, saveId, shown, overrides, write, updateSavedSettlement]);
 
@@ -84,10 +99,12 @@ export function useEditKitState({ owner, saveId, overrides, edits, updateSavedSe
     owner: !!owner,
     editing: !!owner && editing,
     isHidden: (address) => closed.has(address),
-    editOf: (path) => list.find((e) => samePath(e.path, path)) || null,
-    isEdited: (path) => list.some((e) => under(e.path, path)),
+    hasPart: parts,
+    editOf: (part, field) => list.find((e) => e.part === part && sameField(e.field, field)) || null,
+    isEdited: (part) => list.some((e) => e.part === part),
+    failedEye: (address) => (failed && failed.address === address ? failed.act : null),
     toggleHide,
-    openPart: () => {},
-    toggleEditing: () => setMode((m) => ({ key, on: !(m.key === key && m.on) })),
-  }), [owner, editing, key, closed, list, toggleHide]);
+    openPart: () => { setFailed(null); },
+    toggleEditing: () => { setFailed(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
+  }), [owner, editing, key, closed, parts, list, failed, toggleHide]);
 }

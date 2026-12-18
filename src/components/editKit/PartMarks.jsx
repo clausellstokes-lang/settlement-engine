@@ -16,8 +16,12 @@ import '../../styles/editKit.css';
  * part's words like a footnote mark.
  * ON ANY OTHER PAGE THAN THE MAKER'S OWN: nothing at all (EditKitContext.jsx).
  *
- * @param {{ address: string, label: string, eye?: boolean, quill?: boolean, path?: Array<string|number>|null }} props
- *   `path`: where the part's fields lie in the record, so the gold quill shows exactly where a field under it holds an edit.
+ * A quill stands only on a part the saved record holds by its address (one part, never two); the gold quill shows where a
+ * field of that part holds an edit. AN EYE NAMES ITS ACT ("Hide ..." or "Show ...") AND CARRIES NO PRESSED STATE. AN EYE
+ * THAT FAILS SAYS SO: the eye returns to what the row holds, and one line by the part says what happened and the one thing
+ * to do, said politely to a screen reader; the line leaves at the next press of any of the kit's marks.
+ *
+ * @param {{ address: string, label: string, eye?: boolean, quill?: boolean }} props
  */
 /** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
 const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
@@ -25,20 +29,26 @@ const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, ju
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
-export default function PartMarks({ address, label, eye = false, quill = false, path = null }) {
+/** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
+export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
+
+export default function PartMarks({ address, label, eye = false, quill: asksQuill = false }) {
   const kit = useEditKit();
+  const quill = asksQuill && kit.owner && kit.hasPart(address);
   if (!kit.owner || (!eye && !quill)) return null;
   const hidden = eye && kit.isHidden(address);
-  const edited = quill && !!path && kit.isEdited(path);
+  const edited = quill && kit.isEdited(address);
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
     const eyeName = `${hidden ? 'Show' : 'Hide'} ${label}`;
     const quillName = `Edit ${label}`;
+    const failed = eye ? kit.failedEye(address) : null;
     return (
+      <>
       <span className="ek-marks ek-marks--edit" data-edit-kit-part={address}>
         {eye && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed'].filter(Boolean).join(' ')}
-            aria-pressed={hidden} aria-label={eyeName} title={eyeName}
+            aria-label={eyeName} title={eyeName}
             onClick={(e) => { hold(e); kit.toggleHide(address); }}>
             {hidden ? <ClosedLid /> : <OpenEye />}
           </Button>
@@ -51,6 +61,8 @@ export default function PartMarks({ address, label, eye = false, quill = false, 
           </Button>
         )}
       </span>
+      {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
+      </>
     );
   }
   if (!hidden && !edited) return null;
@@ -73,15 +85,25 @@ function visible(html) {
 }
 
 /**
- * ONE PART DRAWS A FIELD'S WORDS EVERYWHERE (unit K3): the generated words as the tab draws them (`children`), or, on the
- * maker's own page where the field holds an edit, the maker's words, cleaned by the Description's own cleaner and set in their
- * fixed font, size and ink classes, never a free style. An edit whose words are all deleted leaves the field out (null), and
- * the caller leaves its lead out with it. On every other page the generated words alone.
- * @param {{ path: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div' }} props
+ * WHERE AN EDIT COMES FROM, in one function: on the maker's own page, the kit's edit of that field of that part, where the
+ * saved record holds the part. (The readers' half of the drawing, Z-7 point 12, hands the look in here alone.)
+ * @param {ReturnType<typeof useEditKit>} kit @param {string} part @param {Array<string|number>} field
  */
-export function FieldWords({ path, children = null, as: Tag = 'span' }) {
+function editFor(kit, part, field) {
+  return kit.owner && typeof part === 'string' && Array.isArray(field) && kit.hasPart(part) ? kit.editOf(part, field) : null;
+}
+
+/**
+ * ONE PART DRAWS A FIELD'S WORDS EVERYWHERE (unit K3; K4b: handed the part and the field): the generated words as the tab
+ * draws them (`children`), or, on the maker's own page where the field holds an edit, the maker's words, cleaned by the
+ * Description's own cleaner and set in their fixed font, size and ink classes, never a free style. An edit whose words are all
+ * deleted leaves the field out (null), and the caller leaves its lead out with it. On every other page the generated words
+ * alone.
+ * @param {{ part: string, field: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div' }} props
+ */
+export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
   const kit = useEditKit();
-  const edit = kit.owner ? kit.editOf(path) : null;
+  const edit = editFor(kit, part, field);
   if (!edit) return <>{children}</>;
   if (!visible(edit.html)) return null;
   const pick = (set, v, d) => (set.includes(v) ? v : d);
@@ -93,8 +115,8 @@ export function FieldWords({ path, children = null, as: Tag = 'span' }) {
 /** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
 export function useFieldStands() {
   const kit = useEditKit();
-  return (/** @type {Array<string|number>} */ path) => {
-    const edit = kit.owner ? kit.editOf(path) : null;
+  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => {
+    const edit = editFor(kit, part, field);
     return !edit || !!visible(edit.html);
   };
 }

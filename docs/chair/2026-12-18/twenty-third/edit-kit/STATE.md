@@ -1,4 +1,10 @@
-# EDIT KIT: STATE (EDIT KIT 1, at work)
+# EDIT KIT: STATE (EDIT KIT 2, at work; succeeding EDIT KIT 1)
+
+Seat now: EDIT KIT 2, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
+seated 2026-12-18 at about 17:42 UTC by pointer at `2817de5f1d78244cf2ee0c73f3b2f71a03a06c3c`, where EDIT KIT 1 closed. Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched), with EDIT KIT 1's start file and
+seating message, Z-5, Z-6 point 3 and Z-7 points 8 to 14 of the chair's file, and the seating message's point 5 (the work in
+order: K4b, G-P11, (K5.0), K5, pictures). EDIT KIT 1's own seating paragraph follows.
 
 Seat: EDIT KIT 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 16:26 UTC. Branch `lane/edit-kit-2026-12-18`, made at `4a976521837c28e7d1919db3bbde533ec02fd69e` (the tip of
@@ -9,6 +15,12 @@ and its builder, nothing of the editing page is built here).
 
 ## Where the lane stands
 
+- K4b (Z-7 point 10 (a) to (e), and the part-and-field ruling relayed at seating, recorded as Z-8): BUILT, EDIT KIT 2, pushed alone.
+- G-P11 (Z-7 point 11): THE EYE'S ONE DOOR stands (`toggleHide`, its writer handed in); the editing page's Save and rewind door is
+  built with the page (K5). The server's two functions are not yet relayed. NOT TO MERGE WITHOUT G-P11 (FOR THE MERGER).
+- (K5.0), K5 and the pictures: NOT YET (RESUME PLAN).
+
+EDIT KIT 1's lines, as it left them:
 - (K0) THE MEASURE: sent to the chair by message at 16:35 UTC (the kit's parts, every tab's marks, the pattern, the line on a
   town not yet saved, how far a part's fields can be listed from the record, what the kit needs of the server).
 - K1 THE FRAME: BUILT. K2 THE EYES: BUILT on the pattern's cards. K3 THE QUILL'S MARK AND THE MAKER'S WORDS: BUILT. K4 THE
@@ -20,33 +32,52 @@ and its builder, nothing of the editing page is built here).
 
 The kit is hung once and is INERT wherever the maker's own page has not turned it on.
 
-1. `src/components/editKit/EditKitContext.jsx`: Edit mode's one state as the kit reads it. Only `SettlementDetail.jsx` (the
-   maker's own saved page) provides it. Every other page reads `INERT_KIT`, with which no part draws anything.
-2. `src/components/editKit/editKitState.js`: the hook behind it on the maker's page (`useEditKitState`). Edit mode's on and off is
-   this hook's own state, keyed to the page and the viewer, so leaving the page leaves it; no store key, no browser storage.
-   An eye writes where hides are kept today: the row's `gallery_member_overrides`, through the veil's own writer, as a CARD
-   ADDRESS `card:<kind>:<veil id>` (the id is `CARD_KINDS[kind].idOf(card)` in `src/domain/display/galleryVeil.js`). Closed, the
-   address is written hidden; opened, its writing is taken away (a person's through its own entry), so the part returns to the
-   share's defaults. `kitHiddenAddresses(overrides)` is THE ONE FUNCTION through which "Hide all secrets" (EDIT PAGE 1's U4) reads
-   the eyes' state.
-3. `src/components/editKit/editMarks.jsx`: the marks: open eye, closed lid, the quill by its five paths, the circle arrow (the
-   arrow is drawn by no part: the rewind lives on the editing page, held).
-4. `src/components/editKit/PartMarks.jsx`: `PartMarks` (one part's marks: `address`, `label`, `eye`, `quill`, `path`) and
-   `FieldWords` (ONE PART DRAWS A FIELD'S WORDS: the generated words, or the maker's edit at that path through the Description's
-   cleaner `sanitizeGalleryHtml`, in the fixed font, size and ink classes) and `useFieldStands` (an edit whose words are all
-   deleted leaves its line out, lead and all).
-5. `src/domain/editKit/partFields.js`: a part's fields from the record alone, `[{ path, lead, words }]`, for the editing page.
-   Its `PART_KINDS` table lists each kind's home in the record and its fields with their fixed leads.
-6. `src/styles/editKit.css`: the marks' column (desk), the float at a phone's width, the footnote mark out of Edit mode, the fold
-   marks hidden in Edit mode, the maker's words' classes. No blot is drawn here.
+AN EDIT IS {part, field, and the words with their look} (K4b; the chair's ruling relayed at seating, Z-8). `part` is the part's own
+address: for a card, the address the page's hiding gives it, the one the eyes write (`card:<kind>:<veil id>`, the id being
+`CARD_KINDS[kind].idOf(card)` in `src/domain/display/galleryVeil.js`); for a single part that is no card, a fixed name with no
+position in it (the founding: `part:history.founding`). `field` is the keys from the part to the words; a position stands in it
+only inside the part (one line of a card's own list, e.g. `['lastingEffects', 0]`). A part is found in the record by its address
+alone; where no card answers to the address, or more than one does, the part is not in the record: it takes no quill and an edit
+naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
 
-TO HANG A TAB: (a) for each card that the veil can close, `<PartMarks address={`card:${kind}:${CARD_KINDS[kind].idOf(card)}`}
-label={name} eye quill={editable} path={partPath(kind, index)} />`, placed right after the card's words (Edit mode moves it to
-the column by the sheet); (b) for each section with words of its own, the same with `quill` alone, in the section fold's head;
-(c) every field's words through `<FieldWords path={[...]}>` and every lead's line kept only where `useFieldStands()(path)`;
-(d) the kind and its fields added to `PART_KINDS`; (e) a part of the Compendium's foundations (Y-11) gets no `quill` and no
-kind; (f) a row whose bar sits beside a field drawn by `FieldWords` hides its bar when the field holds an edit (no bar on
-History; owed on the tabs that have them).
+1. `src/components/editKit/EditKitContext.jsx`: Edit mode's one state as the kit reads it. Only `SettlementDetail.jsx` (the
+   maker's own saved page) provides it. Every other page reads `INERT_KIT`, with which no part draws anything. Its members:
+   `owner`, `editing`, `isHidden(address)`, `hasPart(address)`, `editOf(part, field)`, `isEdited(part)`, `failedEye(address)`,
+   `toggleHide(address)` (THE EYE'S ONE DOOR), `openPart(address)` (THE EDITING PAGE'S DOOR), `toggleEditing()`.
+2. `src/components/editKit/editKitState.js`: the hook behind it on the maker's page (`useEditKitState`, handed the row's
+   overrides, its edits and the saved record). Edit mode's on and off is this hook's own state, keyed to the page and the viewer,
+   so leaving the page leaves it; no store key, no browser storage. An eye writes where hides are kept today: the row's
+   `gallery_member_overrides`, through the veil's own writer, as the card address. Closed, the address is written hidden; opened,
+   its writing is taken away (a person's through its own entry), so the part returns to the share's defaults. An eye whose write
+   fails returns to what the row holds and leaves `failedEye(address)` set until the next press of any of the kit's marks.
+   `kitHiddenAddresses(overrides)` is THE ONE FUNCTION through which "Hide all secrets" (EDIT PAGE 1's U4) reads the eyes' state.
+3. `src/domain/editKit/editEntry.js`: THE ONE PLACE THAT READS A STORED EDIT'S KEY NAMES (`ENTRY_KEYS`, `readEdit`, `readEdits`).
+   When the server's builder states 225's stored shape, only `ENTRY_KEYS` changes. An entry that names no part or no field (an
+   entry naming its words by a place in the record) is read as no edit.
+4. `src/domain/editKit/partFields.js`: `PART_KINDS` (each kind: a single part's `address` and `home`, or a card's veil `card` kind
+   and home `lists`; its fields with their fixed leads), `cardPartAddress(kind, card)`, `partAt(record, address)` and
+   `partFields(record, address)` = `[{ field, lead, words }]`, from the record alone, for the editing page.
+5. `src/components/editKit/editMarks.jsx`: the marks: open eye, closed lid, the quill by its five paths, the circle arrow (drawn by
+   no part yet: the rewind lives on the editing page).
+6. `src/components/editKit/PartMarks.jsx`: `PartMarks` (one part's marks: `address`, `label`, `eye`, `quill`), `FieldWords` (ONE
+   PART DRAWS A FIELD'S WORDS: handed `part` and `field`; the generated words, or the maker's edit through the Description's
+   cleaner `sanitizeGalleryHtml` in the fixed font, size and ink classes; where an edit comes from is ONE FUNCTION, `editFor`) and
+   `useFieldStands()` = `(part, field) => boolean` (an edit whose words are all deleted leaves its line out, lead and all).
+7. `src/styles/editKit.css`: the marks' column (desk), the float at a phone's width, the footnote mark out of Edit mode, the fold
+   marks hidden in Edit mode, the failed eye's line, the maker's words' classes. Every colour by the house's name; no blot.
+
+FROZEN FROM K4b ON (Z-7 point 13; a change of any of them comes to the chair first): `PartMarks`'s props `{ address, label, eye,
+quill }`; `FieldWords`'s props `{ part, field, children, as }`; `useFieldStands()(part, field)`; the shape of `PART_KINDS` above.
+
+TO HANG A TAB: (a) for each card that the veil can close, `<PartMarks address={cardPartAddress(kind, card)} label={name} eye
+quill={editable} />`, placed on the part's first line that always stands (never inside words that an edit can delete: a part's
+marks never leave with its words); Edit mode moves it to the column by the sheet; (b) for a single part with words of its own, the
+same with its fixed address and `quill` alone, in the section fold's head; (c) every field's words through `<FieldWords
+part={address} field={[key]}>` and every lead's line kept only where `useFieldStands()(address, [key])`; (d) the kind and its
+fields added to `PART_KINDS`; (e) a part of the Compendium's foundations (Y-11), what is in an institution, and what the engine
+works out (Z-5 point 7) get no `quill` and no kind; (f) a row whose bar sits beside a field drawn by `FieldWords` hides its bar when
+the field holds an edit (no bar on History); (g) an item of a list that is no card of the veil (no address of its own) takes no
+quill until the server's builder states how such an item is named (relayed by the chair).
 
 ## Every other tab, and the files it would touch
 
@@ -82,6 +113,25 @@ npcAuthoringScope 16, dossierStateProseProjection 4, errorCopyBaseline 2, launch
 (858 on both), styleShorthandLonghand 1, dossierRailLive 1 (the HowToUse import), dossierWordsHold 1, sectionListLive 1,
 silentFamilyRenders 1, pdfCureRoutes3 1.
 
+K4b (EDIT KIT 2), red first on the lane's tip `2817de5f` (the new cases copied into a scratch worktree at that tip and run there:
+13 red), each plant taken out and the file's sha256 shown equal after:
+
+| file | case | red first on `2817de5f` | plant |
+|---|---|---|---|
+| `tests/components/editKitParts.test.jsx` (6) | NAMED BY THE PART: as saved, each edit on its own part; the lists reordered, each still on its own part and none on the part now in its old place; the edited items lost, their edits drawn nowhere and the rest in place; two cards answering to one address, neither takes a quill and the edit is drawn nowhere; an entry naming a place in the record read as no edit | red (5 of the 5 then written) | `editOf` matching the field without the part: red (3); `partAt` taking the first of several: red; the quill without `hasPart`: red; `editFor` without `hasPart`: red |
+| same | AN EYE THAT FAILS SAYS SO: the eye returns, the line "Could not hide this. Try again." by the part, `role="status"`, gone at the next press | red | the failure not kept: red; `openPart` not clearing it: red |
+| `tests/components/editKitHistory.test.jsx` (10) | A PART'S MARKS NEVER LEAVE WITH ITS WORDS: an event whose description is all deleted keeps its eye and quill | red | the description's line dropped with its words again: red |
+| same | AN EYE NAMES ITS ACT, NO PRESSED STATE (the case re-aimed, SIGNED below) | red | `aria-pressed` put back: red |
+| same | a part's fields by its address; a bare-sentence tension no part; two cards on one address no part | red | `partAt` taking the first of several: red |
+| `tests/design/editKitInks.test.js` (2) | EVERY COLOUR BY THE HOUSE'S NAME: no colour literal or fallback in the kit's sheet; the four inks and the gold quill by name | red (2) | a fallback literal on the sepia ink: red (2) |
+| `tests/lib/saves.dossierEdits.test.js` (5) | THE MAKER'S READ SURVIVES A TABLE WITHOUT THE COLUMN: on the database's answer naming the column, read again without it (the columns equal less that one), no edits; any other failure (another column, another code, no code) fails with no second read | red (1) | the test of the answer always false: red; always true on an error: red |
+| `tests/security/editKitInert.test.jsx` (9) | the G-P1 trace now counts the failed eye's line too; every case on the part-and-field props | green on the tip (its cases are of the kit form) | (as above) |
+
+K4b's files run by name (113: every test that imports or reads a changed file, and the sheets' censuses): 109 green; red, and red
+alike on `2817de5f` (not of this unit): rawColorLiteral 1 (858, unchanged), dossierWordsHold 1 (History's words equal),
+evictedSaveRenewalOrder 5, lifecycleRoundTrip 2 (its register's `gallery_summary` row, not this lane's, and an anonymous draft's
+clear; this lane's `dossier_edits` row is now registered, SIGNED below). The push hook's three gates: green.
+
 ## WORDS, old beside new
 
 - The bookmark's paid editor line: "Edit dossier" becomes "Full editor" (ruled, Y-2 point 2 (d)), in `NextActionRail.jsx` and
@@ -92,12 +142,21 @@ silentFamilyRenders 1, pdfCureRoutes3 1.
 - NEW, DRAFTED, the owner's to veto: in Edit mode an eye's name and tooltip "Hide {part}" / "Show {part}"; a quill's
   "Edit {part}" (the part's own name, e.g. "Hide The Long Flood", "Edit Founding").
 - NEW: on a made draft signed out, an "Edit" line that opens the sign-in pop-up.
+- NEW, DRAFTED FOR THE OWNER (K4b (d), the chair's drafting): by a part whose eye failed to write, "Could not hide this. Try
+  again." or "Could not show this. Try again.", said politely to a screen reader, gone at the next press.
+- CHANGED (K4b (c)): an eye no longer says "pressed" to a screen reader; its name alone says what a press will do.
 
 ## SIGNED BY THE SEAT (N-96)
 
 - Tests that pinned "Edit dossier", re-aimed to the ruled "Full editor", every other assertion kept:
   `tests/components/launchLock.dossier.test.jsx` (4 lines), `tests/components/actionsPanelRelocation.test.jsx` (2),
   `tests/ui/editModeVerbsInTheBox.test.jsx` (1), `tests/ui/dossierRailLive.test.jsx` (1).
+- EDIT KIT 2: `tests/components/editKitHistory.test.jsx`, the case that pinned the eye's pressed state (`aria-pressed` "true"),
+  re-aimed to its absence on a closed and on an open eye (Z-7 point 10 (c)); every other assertion kept.
+- EDIT KIT 2: `tests/store/lifecycleRoundTrip.test.js`, `SETTLEMENTS_DB_READ_COLUMNS` gains the row `dossier_edits`, the column
+  this lane's read adds (EDIT KIT 1's), so that its register counts it.
+- EDIT KIT 2: the kit's own cases moved to the part-and-field shape (`editKitHistory`, `editKitInert`): their edits written
+  `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -105,8 +164,19 @@ silentFamilyRenders 1, pdfCureRoutes3 1.
 - A section's quill only where the section has words of its own (History: Founding); a section whose words are all in cards has
   its quills on the cards.
 - Opening an eye takes the card's writing away rather than writing it shown, so nothing the share's defaults hide is opened with it.
-- The marks are drawn at the stroke 2 on the 24 grid; the gold quill's ink `#8A6414` (a darker gold, readable on the paper as a
-  mark); the inks Sepia `#6B4A2B`, Red the rubric, Slate the dossier's slate.
+- The marks are drawn at the stroke 2 on the 24 grid.
+- K4b (b), EDIT KIT 2: the gold quill reads THE HOUSE'S NAMED GOLD FOR A MARK ON PAPER, the entry-point gold `--_entry`
+  (organicKit.css, from `--oc-entry`, the rubrication's `entry`, gold-800; on the paper about 6.2:1, a text gold, and on the
+  dark field its own field gold). The four inks: "ink" reads the body ink `--_ink-body`, "sepia" the secondary ink
+  `--_ink-secondary`, "red" the rubric `--_rubric`, "slate" the dossier's slate `--lk-slate`. Each clears the words' floor on the
+  paper (the house's own pins); nothing named to the chair. The stored names stay 225's fixed set.
+- K4b, EDIT KIT 2: a part is found only where exactly one card answers to its address; two cards on one address (none in 40
+  generated towns, thorp to metropolis) take no quill and draw no edit, rather than draw one edit twice.
+- K4b (d), EDIT KIT 2: "the next press" read as the next press of any of the kit's marks (an eye or a quill) or the Edit line;
+  the line stands in the part's first standing line, below its words, in the dossier's form for an error (the working face at
+  the detail size, bold, the rubric), as the Versions tab writes one.
+- K4b (a), EDIT KIT 2: an event's marks stay in its description's line, which now stands for the marks alone where its words are
+  all deleted (as a tension's line does), rather than moving to the name's line; the look out of Edit mode is unchanged.
 - In Edit mode the marks' column stands 6.5rem wide at the page's right; at a phone's width (the page's container under 40rem)
   they float right of the part's first line.
 - On a town not yet saved: signed out, "Edit" opens the sign-in pop-up; signed in, no Edit line until the town is saved.
@@ -121,8 +191,12 @@ silentFamilyRenders 1, pdfCureRoutes3 1.
 - `src/components/SettlementDetail.jsx`: the provider round the page and `data-edit-kit` on its root; EDIT PAGE 1 retires the
   share panel's mount in the same file.
 
-- `src/lib/saves.js`: `dossier_edits` in `supabaseList`'s select and one line in `saveEntryFromSupabaseRow`. IT SHIPS ONLY WITH
-  225 APPLIED: a read naming a column the hosted table lacks fails the library's whole read.
+- `src/lib/saves.js`: `dossier_edits` in `supabaseList`'s select and one line in `saveEntryFromSupabaseRow`; K4b (e): on the
+  database's own answer that the column does not exist, the library is read again without it (`LIST_COLUMNS_BEFORE_225`), so a
+  site deployed before 225 is applied still reads every library. The runbook still applies 225 first (Z-7 point 14).
+- NOT TO MERGE WITHOUT G-P11 (Z-7 point 11): a press on one eye changes that eye alone; a part's Save changes that part's words
+  alone. The cure is the server's two functions; until the chair relays them and the doors call them, this lane does not merge.
+- `tests/store/lifecycleRoundTrip.test.js`: one row of its read register (`dossier_edits`).
 
 ## PARTS WHOSE WORDS ARE COMPOSED AS THE PAGE DRAWS (the chair's ruling (2) of 16:47 UTC: an eye, no quill)
 
@@ -163,9 +237,33 @@ Nothing.
 2. The server's refusal of an edit of a part that cannot be edited (Y-11 (f)) is not built.
 3. E3b (a secret's own eye) is not stated: no secret has an eye here.
 4. Section addresses for the eyes of sections (above).
+5. (EDIT KIT 2) 225's stored shape of an edit as {part, field, the words with their look} (the chair relays its key names; the
+   kit reads them in `ENTRY_KEYS` alone, today `part`, `field`, `html`, `font`, `size`, `ink`).
+6. (EDIT KIT 2) How an item of a list with no id of its own is named by its own generated words (until then it takes no quill).
+7. (EDIT KIT 2) G-P11's two functions: one that moves one eye, one that saves one part's words, each on the row as it stands.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT KIT 2's plan, in order (the seating message's point 5; EDIT KIT 1's lines below are history):
+A. K4b: BUILT and pushed alone (this push). By name: `tests/components/editKitParts.test.jsx` 6 of 6,
+   `tests/components/editKitHistory.test.jsx` 10 of 10, `tests/security/editKitInert.test.jsx` 9 of 9,
+   `tests/components/editKitBookmarkLine.test.jsx` 3 of 3, `tests/lib/saves.dossierEdits.test.js` 5 of 5,
+   `tests/design/editKitInks.test.js` 2 of 2.
+B. Z-7 point 9 (a): a list in this STATE, tab by tab, of each section that cannot be hidden today, by its heading, for the owner.
+C. G-P11 (Z-7 point 11; its particular by message alone): the eye keeps its one door (`toggleHide`, its writer handed in); the
+   editing page's Save and rewind get one door of the same kind (with K5); nothing else in the kit writes either list. When the
+   chair relays the server's two functions, the doors call them, the kit's own writes of the two lists leave, and a case pins it,
+   red first (a page holding old hides presses one eye, and no other eye moves).
+D. (K5.0): the measure of the editing page, sent to the chair by message before any of it is built (the seating message's point 5
+   (3) lists what it holds); the turn ends there.
+E. K5, THE EDITING PAGE, by `drawings/EDITING-PAGE.md` on the chair's record and Z-5, after the chair's word on (K5.0).
+F. PICTURES from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px: the pattern (owed by EDIT KIT
+   1) and the editing page, filed beside this STATE under `pictures/` with a README.
+Before each unit: fetch the chair's record and read the Z entries newer than Z-7 that name EDIT KIT; `git fetch origin
+lane/edit-mode-2026-12-17` and read its STATE's section on the stored shapes (225's shape of an edit: when it names part and field
+by its own key names, change `ENTRY_KEYS` in `src/domain/editKit/editEntry.js` alone).
+
+EDIT KIT 1's plan, as it left it:
 1. Read the chair's record for Z entries newer than Z-5 naming EDIT KIT; the chair reads K1 to K4 whole and divides the tabs.
    Z-5 point 2: THE EDITING PAGE is this lane's (K5), after K1 to K4 is read, by `drawings/EDITING-PAGE.md` beside the chair's
    file. Z-5 point 3 and the chair's message of 16:47 UTC: done here (the column, the composed list, the bar rows, a case per kind

@@ -1,64 +1,94 @@
 /**
- * domain/editKit/partFields.js: ONE PART'S FIELDS, FROM THE RECORD ALONE (EDIT KIT 1, (K0) and unit K3; Z-5: the editing page
- * will draw one part from this list, each field with its fixed lead and its words). Pure: no tab's drawing is read.
+ * domain/editKit/partFields.js: A PART FOUND BY ITS ADDRESS, AND ITS FIELDS, FROM THE RECORD ALONE (EDIT KIT 1, (K0) and unit
+ * K3; EDIT KIT 2, unit K4b: the maker's words are named by the part, never by a number in a list). Pure: no tab's drawing is
+ * read. The editing page (Z-5) draws one part from this list, each field with its fixed lead and its words.
  *
- * A FIELD is one string in the saved record: its `path` (as 225 names an edit's part: keys and list places from the record's
- * root), its `lead` (the page's own one-word descriptor before it, never editable, Y-10; null where the field has none) and its
- * `words` (the generated words as stored). Only the town's own words are listed: names, descriptions and the words after each
- * lead. A part of the Compendium's foundations (Y-11) has no entry here, so it has no fields and takes no quill.
+ * A PART is named by its ADDRESS: a card by the address the page's hiding gives it (`card:<kind>:<veil id>`, the veil's own
+ * id, `CARD_KINDS[kind].idOf`), a single part that is no card by a fixed name with no position in it. A card is found in its
+ * home list by that address; where no card answers to it, or more than one does, the part is not in the record, so it takes
+ * no quill and an edit naming it is drawn nowhere.
+ * A FIELD is one string under the part: its `field` (the keys from the part to the words; a position only for one line of
+ * the part's own list), its `lead` (the page's own one-word descriptor before it, never editable, Y-10; null where it has
+ * none) and its `words` (the generated words as stored). Only the town's own words are listed. A part of the Compendium's
+ * foundations (Y-11) has no kind here, so it has no fields and takes no quill.
  *
  * REACH TODAY: the History tab's parts (the founding, each event, each tension). Every other tab is listed in STATE with the
- * homes it would add here; a line a tab composes when it draws has no path in the record, so it has no field.
+ * kinds it would add here; a line a tab composes when it draws has no place in the record, so it has no field.
+ */
+import { CARD_KINDS } from '../display/galleryVeil.js';
+
+/**
+ * A kind of part: a single part (`address`, `home`) or a card of the veil's kind `card` living in the lists `lists`; and its
+ * fields in the order the page prints them: [key, lead].
+ * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], fields: Array<[string, string|null]> }} PartKind
  */
 
-/** @typedef {{ home: string[], list: boolean, fields: Array<[string, string|null]> }} PartKind */
-
-/** Where each kind of part lives in the record, and its fields in the order the page prints them: [key, lead]. */
 /** @type {Readonly<Record<string, PartKind>>} */
 export const PART_KINDS = Object.freeze({
-  founding: { home: ['history', 'founding'], list: false,
+  founding: { address: 'part:history.founding', home: ['history', 'founding'],
     fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
-  event: { home: ['history', 'historicalEvents'], list: true,
+  event: { card: 'event', lists: [['history', 'historicalEvents']],
     fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects']] },
-  tension: { home: ['history', 'currentTensions'], list: true,
+  tension: { card: 'tension', lists: [['history', 'currentTensions']],
     fields: [['description', null]] },
 });
+
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
+const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** @param {unknown} record @param {Array<string|number>} path @returns {unknown} */
 const at = (record, path) => path.reduce((/** @type {any} */ o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
 
 /**
- * @param {unknown} record  the saved record (the settlement)
- * @param {string} kind  a key of PART_KINDS
- * @param {number} [index]  the part's place in its list, for a kind that lives in a list
- * @returns {{ path: Array<string|number>, lead: string|null, words: string }[]}
+ * The address a card's eye and quill take: the veil's own grammar and id. Null for an item that is no record of its own.
+ * @param {string} kind  a veil card kind (`event`, `tension`, ...) @param {unknown} card @returns {string|null}
  */
-export function partFields(record, kind, index) {
-  const k = PART_KINDS[kind];
-  if (!k || !record || typeof record !== 'object') return [];
-  if (k.list && !Number.isInteger(index)) return [];
-  /** @type {Array<string|number>} */
-  const base = k.list ? [...k.home, /** @type {number} */ (index)] : k.home;
-  const part = /** @type {any} */ (at(record, base));
-  // a list item that is itself a string is one field with no lead
-  if (typeof part === 'string') return part.trim() ? [{ path: base, lead: null, words: part }] : [];
-  if (!part || typeof part !== 'object') return [];
-  /** @type {{ path: Array<string|number>, lead: string|null, words: string }[]} */
-  const out = [];
-  for (const [key, lead] of k.fields) {
-    const v = part[key];
-    if (typeof v === 'string' && v.trim()) out.push({ path: [...base, key], lead, words: v });
-    else if (Array.isArray(v)) v.forEach((/** @type {unknown} */ x, /** @type {number} */ j) => { if (typeof x === 'string' && x.trim()) out.push({ path: [...base, key, j], lead, words: x }); });
-  }
-  return out;
+export function cardPartAddress(kind, card) {
+  const k = CARD_KINDS[kind];
+  if (!k || !isRec(card)) return null;
+  const id = k.idOf(card);
+  return id ? `card:${kind}:${id}` : null;
 }
 
 /**
- * The path of a part's home, for the gold quill's "any field under it holds an edit".
- * @param {string} kind @param {number} [index] @returns {Array<string|number>|null}
+ * The part an address names in the record, with its kind; null where the record holds no such part, or holds more than one.
+ * @param {unknown} record @param {string} address @returns {{ kind: string, part: Record<string, unknown> }|null}
  */
-export function partPath(kind, index) {
-  const k = PART_KINDS[kind];
-  if (!k) return null;
-  return k.list ? [...k.home, /** @type {number} */ (index)] : [...k.home];
+export function partAt(record, address) {
+  if (!isRec(record) || typeof address !== 'string') return null;
+  for (const [kind, k] of Object.entries(PART_KINDS)) {
+    if (k.address) {
+      if (k.address !== address) continue;
+      const part = at(record, /** @type {string[]} */ (k.home));
+      return isRec(part) ? { kind, part } : null;
+    }
+    if (!k.card || !address.startsWith(`card:${k.card}:`)) continue;
+    /** @type {Record<string, unknown>[]} */
+    const found = [];
+    for (const list of k.lists || []) {
+      const items = at(record, list);
+      if (Array.isArray(items)) for (const item of items) if (cardPartAddress(k.card, item) === address) found.push(item);
+    }
+    return found.length === 1 ? { kind, part: found[0] } : null;
+  }
+  return null;
+}
+
+/**
+ * One part's fields, found by its address.
+ * @param {unknown} record  the saved record (the settlement) @param {string} address
+ * @returns {{ field: Array<string|number>, lead: string|null, words: string }[]}
+ */
+export function partFields(record, address) {
+  const found = partAt(record, address);
+  if (!found) return [];
+  const { part, kind } = found;
+  /** @type {{ field: Array<string|number>, lead: string|null, words: string }[]} */
+  const out = [];
+  for (const [key, lead] of PART_KINDS[kind].fields) {
+    const v = part[key];
+    if (typeof v === 'string' && v.trim()) out.push({ field: [key], lead, words: v });
+    else if (Array.isArray(v)) v.forEach((/** @type {unknown} */ x, /** @type {number} */ j) => { if (typeof x === 'string' && x.trim()) out.push({ field: [key, j], lead, words: x }); });
+  }
+  return out;
 }
