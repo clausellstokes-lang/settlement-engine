@@ -87,7 +87,7 @@ describe("the private link's caption (row 35, the chair's ruling)", () => {
   test('says what the link does now: it lasts until a new link is made, it shows the changes, and what players do not see', async () => {
     await renderDialog({ isPublic: false, unlistedSlug: 'u'.repeat(42) });
     const caption = screen.getByText(/It stays the same until you make a new link/);
-    expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('It stays the same until you make a new link, and it shows the settlement as it changes. Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
+    expect(caption.textContent.replace(/\s+/g, ' ').trim()).toBe('It stays the same until you make a new link, and it shows the settlement as of your last update. Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
     expect(caption.textContent).not.toMatch(/exact link|neither ends|Rotate|never appears in the public gallery/); // anchored: the caption is asserted whole above
   });
 });

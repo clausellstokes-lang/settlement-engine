@@ -1,13 +1,14 @@
 /** @vitest-environment jsdom */
 /**
  * makerCommunity.test.jsx: THE MAKER'S OWN COMMUNITY TAB IN THE LIBRARY (GALLERY VISITOR 1, unit (55); the twenty-first chair's
- * ruling of 08:35 UTC on 2026-12-16, its (e)).
+ * ruling of 08:35 UTC on 2026-12-16, its (e)). RE-AIMED by EDIT PAGE 1, unit U2 (the owner's design, EDIT MODE 1's start file,
+ * point (6)): the tab stands from the first save with "Sharing" and "Comments"; the Description is edited in Sharing.
  *
  * What is guaranteed:
- *   • the description's editor and its Save appear only on the maker's own LISTED settlement: never on another person's
- *     settlement, never to a signed-out reader, never on a settlement that is not listed, and never on the visitor's page;
- *   • a Save from Community sends what the share panel's own save sends: the one function (lib/gallery.js ::
- *     updateGalleryMetadata), the one sanitizer, the description alone, and no other column written.
+ *   • the Sharing form appears only on the maker's own saved settlement: never on another person's settlement, never to a
+ *     signed-out reader, never on a settlement not saved, and never on the visitor's page;
+ *   • what Sharing keeps of the Description goes through the share panel's own function (lib/gallery.js ::
+ *     updateGalleryMetadata), the one sanitizer, and no column beyond the Sharing fields.
  */
 import React, { act } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -48,24 +49,21 @@ afterEach(() => { cleanup(); writes.length = 0; vi.clearAllMocks(); });
 const ME = { user: { id: 'zq-maker' } };
 const LISTED = Object.freeze({ id: 'zq-save', user_id: 'zq-maker', is_public: true, public_slug: 'zq-slug', gallery_description: '<p>Zq words</p>' });
 
-describe('(55) the editor and its Save stand only on the maker\'s own listed settlement', () => {
-  test('the maker\'s own listed settlement: Description (the editor and Save) and Comments', async () => {
+describe('(55, U2) the Sharing form stands only on the maker\'s own saved settlement', () => {
+  test('the maker\'s own saved settlement: Sharing (one Description editor) and Comments', async () => {
     const pages = makerCommunityPages({ save: LISTED, saveId: 'zq-save', auth: ME });
-    expect(pages.map((p) => [p.id, p.label])).toEqual([['community_description', 'Description'], ['community_comments', 'Comments']]);
+    expect(pages.map((p) => [p.id, p.label])).toEqual([['community_sharing', 'Sharing'], ['community_comments', 'Comments']]);
     let c;
     await act(async () => { c = render(<div>{pages.map((p) => <section key={p.id}>{p.node}</section>)}</div>); });
     expect(c.container.querySelectorAll('[contenteditable="true"]').length).toBe(1);
-    expect(screen.getByRole('button', { name: 'Save' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Update shared page' })).toBeTruthy();
   });
 
-  test('never on another person\'s settlement, never signed out, never on a settlement that is not listed', () => {
+  test('never on another person\'s settlement, never signed out, never on a settlement not saved', () => {
     const cases = [
       ['another person\'s', { save: { ...LISTED, user_id: 'zq-other' }, saveId: 'zq-save', auth: ME }],
       ['signed out', { save: LISTED, saveId: 'zq-save', auth: { user: null } }],
       ['no auth at all', { save: LISTED, saveId: 'zq-save', auth: null }],
-      ['not listed', { save: { ...LISTED, is_public: false }, saveId: 'zq-save', auth: ME }],
-      ['a private link alone', { save: { ...LISTED, is_public: false, public_slug: null, unlisted_slug: 'zq-link' }, saveId: 'zq-save', auth: ME }],
-      ['no listing address', { save: { ...LISTED, public_slug: '' }, saveId: 'zq-save', auth: ME }],
       ['no save', { save: null, saveId: 'zq-save', auth: ME }],
       ['no save id', { save: LISTED, saveId: null, auth: ME }],
     ];
@@ -74,37 +72,41 @@ describe('(55) the editor and its Save stand only on the maker\'s own listed set
       expect(makerCommunityPages(p), why).toBeNull();
     }
     expect(makerCommunityStands({ save: LISTED, saveId: 'zq-save', auth: ME }), 'anchored: the maker\'s own listed settlement stands').toBe(true);
+    // RE-AIMED (U2): a settlement not listed, or shared by a private link alone, now stands (Sharing from the first save)
+    expect(makerCommunityStands({ save: { ...LISTED, is_public: false, public_slug: null }, saveId: 'zq-save', auth: ME })).toBe(true);
   });
 
   test('the visitor\'s page mounts no editor of the description: GalleryDetail never imports MakerCommunity or the editor', () => {
     const src = readFileSync(join(process.cwd(), 'src/components/gallery/GalleryDetail.jsx'), 'utf8');
     expect(src).toContain("import ShareToGallery from '../ShareToGallery.jsx';"); // anchored: the page's imports are read
-    expect(src).not.toMatch(/MakerCommunity|GalleryDescriptionEditor/); // anchored: the import list above is read
+    expect(src).not.toMatch(/MakerCommunity|MakerSharing|GalleryDescriptionEditor/); // anchored: the import list above is read
   });
 });
 
-describe('(55) a Save from Community sends what the share panel sends', () => {
-  test('the one function, the one sanitizer, the description alone', async () => {
-    const dirty = '<p>Zq <b>bold</b><script>alert(1)</script><img src=x onerror=alert(1)></p>';
-    const pages = makerCommunityPages({ save: { ...LISTED, gallery_description: dirty }, saveId: 'zq-save', auth: ME });
-    await act(async () => { render(<div>{pages[0].node}</div>); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Save' })); });
-    expect(gallery.updateGalleryMetadata).toHaveBeenCalledTimes(1);
-    const [id, bag] = gallery.updateGalleryMetadata.mock.calls[0];
-    expect(id).toBe('zq-save');
-    expect(Object.keys(bag)).toEqual(['description']);
-    // the editor hands back what it was given (the value the share panel would hold)
-    expect(typeof bag.description).toBe('string');
-    expect(writes).toHaveLength(1);
-    expect(writes[0].table).toBe('settlements');
-    expect(Object.keys(writes[0].patch).sort()).toEqual(['gallery_description', 'gallery_updated_at']);
-    const expected = sanitizeGalleryHtml(String(bag.description).slice(0, 8000)).trim().slice(0, 4000) || null;
-    expect(writes[0].patch.gallery_description).toBe(expected);
-    expect(writes[0].patch.gallery_description).not.toMatch(/<script|onerror/i); // anchored: the patch is asserted equal to the sanitizer's output above
-    // the share panel's own save is the same function, called the same way
-    const panel = readFileSync(join(process.cwd(), 'src/components/ShareToGallery.jsx'), 'utf8');
-    expect(panel).toContain('await updateGalleryMetadata(saveId, metadata);');
-    const mine = readFileSync(join(process.cwd(), 'src/components/gallery/MakerCommunity.jsx'), 'utf8');
-    expect(mine).toContain("import { updateGalleryMetadata, fetchGalleryReactionState } from '../../lib/gallery.js';");
+describe('(55, U2) what Sharing keeps of the Description goes through the share panel\'s own function', () => {
+  test('the one function, the one sanitizer, the Sharing fields alone', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const dirty = '<p>Zq <b>bold</b><script>alert(1)</script><img src=x onerror=alert(1)></p>';
+      const pages = makerCommunityPages({ save: LISTED, saveId: 'zq-save', auth: ME });
+      await act(async () => { render(<div>{pages[0].node}</div>); });
+      const box = document.querySelector('[contenteditable="true"]');
+      box.innerHTML = dirty;
+      await act(async () => { fireEvent.input(box); });
+      await act(async () => { vi.advanceTimersByTime(1000); });
+      expect(gallery.updateGalleryMetadata).toHaveBeenCalledTimes(1);
+      const [id, bag] = gallery.updateGalleryMetadata.mock.calls[0];
+      expect(id).toBe('zq-save');
+      expect(Object.keys(bag).sort()).toEqual(['description', 'imageUrl', 'summary', 'title']);
+      expect(typeof bag.description).toBe('string');
+      const w = writes.filter((x) => x.table === 'settlements');
+      expect(w).toHaveLength(1);
+      expect(Object.keys(w[0].patch).sort()).toEqual(['gallery_description', 'gallery_image_url', 'gallery_summary', 'gallery_title', 'gallery_updated_at']);
+      const expected = sanitizeGalleryHtml(String(bag.description).slice(0, 64000)).trim() || null;
+      expect(w[0].patch.gallery_description).toBe(expected);
+      expect(w[0].patch.gallery_description).not.toMatch(/<script|onerror/i); // anchored: the patch is asserted equal to the sanitizer's output above
+      const mine = readFileSync(join(process.cwd(), 'src/components/gallery/MakerSharing.jsx'), 'utf8');
+      expect(mine).toContain("import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';");
+    } finally { vi.useRealTimers(); }
   });
 });

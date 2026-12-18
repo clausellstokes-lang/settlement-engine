@@ -1,8 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Share2} from 'lucide-react';
-import ShareToGallery from './ShareToGallery.jsx';
 import Button from './primitives/Button.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
@@ -72,7 +70,7 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { MUTED, SECOND, BORDER, CARD, FS } from './theme';
+import { SECOND, BORDER, CARD, FS } from './theme';
 import { REL_HEX } from '../domain/display/relationshipColors.js';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
@@ -190,7 +188,7 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
-  const [shareOpen, setShareOpen] = useState(shareAskedOnArrival); // the share panel; asked by the address (a made draft's "Share"), one press of the page's own control: settlementDetail/shareOnArrival.js
+  const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
@@ -498,36 +496,6 @@ export default function SettlementDetail({
         </Suspense>
       )}
 
-      {/* Share to Gallery — revealed by the header's "Share to Gallery" button
-          (in line with Edit Dossier / Export Dossier). The publish flow has an
-          expandable details form, so the header button toggles this panel
-          rather than living inline in the dense button row. Owners only;
-          ShareToGallery self-gates on auth + canonized state. */}
-      {saveId && shareOpen && (
-        <div style={{ borderTop:'1px solid var(--oc-ink-hairline)', padding:'10px 0', marginBottom:14 }}>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:800, color:MUTED, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8, display:'flex', alignItems:'center', gap:6 }}>
-            <Share2 size={12}/> Share
-          </div>
-          <ShareToGallery
-            saveId={saveId}
-            isPublic={liveSaveEntry?.is_public} publicSlug={liveSaveEntry?.public_slug}
-            visibility={liveSaveEntry?.visibility} unlistedSlug={liveSaveEntry?.unlisted_slug}
-            settlement={currentSettlement}
-            galleryDescription={liveSaveEntry?.gallery_description}
-            gallerySummary={liveSaveEntry?.gallery_summary}
-            galleryTitle={liveSaveEntry?.gallery_title}
-            galleryImageUrl={liveSaveEntry?.gallery_image_url}
-            galleryImageAlt={liveSaveEntry?.gallery_image_alt}
-            galleryTags={liveSaveEntry?.gallery_tags}
-            campaignState={liveSaveEntry?.campaignState || detail.saveData?.campaignState}
-            galleryShareNarrated={liveSaveEntry?.gallery_share_narrated}
-            galleryShareDm={liveSaveEntry?.gallery_share_dm}
-            galleryImportable={liveSaveEntry?.gallery_importable}
-            galleryMemberOverrides={liveSaveEntry?.gallery_member_overrides}
-          />
-        </div>
-      )}
-
       {/* Edit-mode chrome — hidden in the read-only View, revealed by "Edit
           Dossier". State snapshot, AI polish, event composer, next-action rail,
           provenance, settlement editor, name editing, neighbour links, network
@@ -738,13 +706,13 @@ export default function SettlementDetail({
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={flag('sessionMode') ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        openShare={saveId ? () => setShareOpen(v => !v) : undefined}
+        arriveAt={saveId && shareOnArrival ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
           onRevertToRaw: handleRevertToRaw, sessionModeEnabled: flag('sessionMode'), onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
-          shareOpen, onToggleShare: () => setShareOpen(v => !v), galleryPublished: liveSaveEntry?.is_public }}
+          galleryPublished: liveSaveEntry?.is_public }}
       />
 
       <ConfirmDialog

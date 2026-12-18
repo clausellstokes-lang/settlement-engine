@@ -1,0 +1,21 @@
+/* makerSharing.css: THE COMMUNITY TAB'S "Sharing" (EDIT PAGE 1, unit U2). On the paper, no boxes: labels in the kit's small
+   capitals, the two choices close together (the chosen one the black blot, drawn by the shared Button's aria-pressed), the
+   address shortened with an ellipsis so that its copy mark always shows. Look choices are listed in the lane's STATE. */
+.ms-form { display: grid; gap: 1.25rem; max-width: 40rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body, #4A3B22); }
+.ms-group, .ms-field { display: grid; gap: 0.4rem; min-width: 0; }
+.ms-label { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-deepest, #1B1408); }
+.ms-picks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ms-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary, #6B5340); }
+.ms-address { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.ms-address__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
+  color: var(--oc-ink-body, #4A3B22); }
+.ms-copy { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
+  padding: 0; border: 0; background: transparent; color: var(--oc-ink-deepest, #1B1408); cursor: pointer; }
+.ms-input { min-height: 2.25rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A);
+  background: transparent; color: var(--oc-ink-deepest, #1B1408); font: inherit; font-size: 15px; }
+.ms-summary { resize: none; field-sizing: content; min-height: 3.2rem; }
+.ms-public { display: grid; gap: 1.25rem; }
+.ms-public[hidden] { display: none; }
+.ms-status { margin: 0; font-size: 14px; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.ms-error { margin: 0; font-size: 14px; color: var(--oc-ink-red, #8E2A1E); }
+.ms-presses { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }

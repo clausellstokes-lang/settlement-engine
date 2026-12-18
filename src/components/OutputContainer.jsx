@@ -151,7 +151,7 @@ export const TAB_GROUPS = Object.freeze({
 // stands only where a host hands them; no other page hands any.
 // A SHARED PAGE'S CHRONICLE (the chair's order of 09:35 UTC on 2026-12-16): the main tab that stands in Notes' place there.
 const CHRONICLE_GROUP = Object.freeze({ label: 'Chronicle', tabs: Object.freeze(['chronicle']) });
-const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_description', 'community_comments', 'community_maker']) });
+const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_sharing', 'community_description', 'community_comments', 'community_maker']) });
 
 const TABS = [
   { id: 'overview',   label: 'Overview' },
@@ -324,7 +324,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // the pref reactively so the overlay mounts/unmounts on toggle.
   const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
-  const [activeTab, _setActiveTab] = useState('overview');
+  // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once, as the page first stands
+  const [activeTab, _setActiveTab] = useState(() => rail?.visit?.arrive || 'overview');
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
   // click reports 'tab_click', a group click 'group_click'; the resolver falling
   // back to a different tab (or the initial mount) reports 'auto_select'. Read +
