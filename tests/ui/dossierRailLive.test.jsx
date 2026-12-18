@@ -350,7 +350,15 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
   test('MOUNTED BY THE PAGE ALONE (THE FRAME\'S SWITCH, LOOK FRAME 8): OutputContainer is the one file of the app that imports the part or its sheet; the list is imported by the rail alone', () => {
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const files = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p));
-    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && /DossierRail(\.jsx)?['"]|dossierRail\.css/.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
+    // RE-AIMED (CURES AFTER 7): an IMPORT of the part or its sheet (a static import, a re-export or a dynamic import), not any
+    // mention of its path: the Guide's GUIDE_CONTROLS (src/components/HowToUse.jsx) names the part's path as data, for the guard
+    // that finds each control word in its file, and imports nothing; the old pattern counted that string as a mount.
+    const IMPORTS_THE_PART = /\b(?:from|import)\s*\(?\s*['"][^'"\n]*(?:\/DossierRail(?:\.jsx)?|\/dossierRail\.css)['"]/;
+    expect(IMPORTS_THE_PART.test("import DossierRail from './organic/DossierRail.jsx';"), 'the pattern finds an import').toBe(true);
+    expect(IMPORTS_THE_PART.test("import './organic/dossierRail.css';"), 'the pattern finds the sheet\'s import').toBe(true);
+    expect(IMPORTS_THE_PART.test("const L = lazy(() => import('./organic/DossierRail'));"), 'the pattern finds a dynamic import').toBe(true);
+    expect(IMPORTS_THE_PART.test("  'Actions': ['src/components/organic/DossierRail.jsx'],"), 'a path named as data is no import').toBe(false);
+    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && IMPORTS_THE_PART.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
