@@ -10,7 +10,9 @@ screen.
 
 1. (P0) THE ONE DOOR: `d21a268f1ff7062e42d137421792aea62271eee1`, sent to the chair (another builder is seated on it).
 2. (P1), first half, ADD A PERSON: `af9d3a80276e0e65ca45b2812ad78174952a3eae`.
-3. The measure before the removal: this push.
+3. The measure before the removal: `650e57ebc1a28517b1529063af8cc2ffef91d90f`. RULED by the chair at 21:02 UTC: the add
+   stands with A1 to A4; the removal ruled (R-1 to R-10); the door's two changes D-1 and D-2 first.
+4. D-1 AND D-2, the door's two changes: this push, alone; its sha to the chair (the institutions' builder is seated on it).
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -22,17 +24,19 @@ keys }`, the town's record under `settlement`. The door is handed the whole row 
 store keeps it (`phase`, `canonizedAt`, `campaignState`, or the same on the record).
 
 THE DOOR: `applyTownChange(save, change)`, where `change` is `{ kind: '<word>', ...the kind's own fields }`. It
-returns `{ ok: true, town, delta }` (town: the next row, `{ ...save, settlement: next }`, every other key of the row
-carried as it was) or `{ ok: false, code }`. Its order: no record, `no_settlement`; a canon town (`isCanonSave`),
+returns `{ ok: true, town, delta, left }` (town: the next row, `{ ...save, settlement: next }`, every other key of the
+row carried as it was; `left`: what the change leaves for the maker, below) or `{ ok: false, code }`. Its order: no record, `no_settlement`; a canon town (`isCanonSave`),
 `canon_locked`, before any kind runs; not an object or no `kind` word, `bad_change`; a word no kind carries,
 `unknown_kind`; then the kind runs on A COPY of the record and a copy of the change (`deepClone`), so what the door
-was handed is never changed; a kind's refusal `{ ok: false, code }` is handed through with its code; a kind's delta
-that is not a list of well-formed lines, `bad_delta` (with `detail: { index, fault }`). `runTownChange(kinds, save,
+was handed is never changed; a kind that THROWS is caught (D-1): `kind_failed`, with `detail` the fault's message, and nothing the door was handed
+is changed; a kind's refusal `{ ok: false, code }` is handed through with its code; a kind's delta that is not a list
+of well-formed lines, `bad_delta` (with `detail: { index, fault }`); a kind's `left` that is not a list of well-formed
+lines, `bad_left`. `runTownChange(kinds, save,
 change)` is the same door with the table handed in (`kindsByWord(table)` builds it), for cases with kinds of their
 own.
 
 A KIND OF CHANGE is a module whose default export is `{ kind: '<word>', apply(settlement, change) }`. `apply` is handed
-the copy and may change it in place; it returns `{ ok: true, settlement, delta }` or `{ ok: false, code }`. It may draw
+the copy and may change it in place; it returns `{ ok: true, settlement, delta, left? }` or `{ ok: false, code }`. It may draw
 only from streams keyed by what it is handed (the same town and change must give the same result): never a clock,
 never `Math.random`, never the store, the browser or the network. TO ADD ONE: write the module under
 `src/domain/townEdit/` and add ONE line to `kindTable.js`: `export { default as <name> } from './<file>.js';`. Two
@@ -45,6 +49,13 @@ key of the record (`pressureSentence`, `economicState`, ...). `field` only on a 
 that changed (for a part, its second-level key); absent, the line covers the whole thing. `cause` is a short code,
 never a sentence. The kinds of thing are `THING_KINDS` in `delta.js`; a builder whose change touches a list not named
 there (the crises, for one) adds it there and in the proof's `COLLECTIONS`.
+
+WHAT A CHANGE LEAVES (D-2): `left`, a list beside the delta of what the change leaves for the maker: an institution
+with no one to speak for it, a role no one could take, the maker's own words on a removed person, a line that still
+names a removed person. It is NOT a difference of the record, so it is never a delta line and the proof of R1 never
+reads it. One line is `{ thing, cause, where? }`: `thing` in the delta's own shape, `cause` a short code, `where` (a
+short address in words) only where the cause needs one; no `op`. `delta.js :: leftFault` checks it. A kind that leaves
+nothing returns no `left`, and the door hands an empty list.
 
 THE PROOF OF R1: `unlistedDifferences(before, after, delta)` walks two records and returns every difference no line
 lists; `expectOnlyListed(...)` throws naming them. It matches the lists of `COLLECTIONS` item by item by key (people
@@ -90,6 +101,8 @@ then one label per step. THE DELTA: the person added, their tie added, the count
 | T6: the maker's words and hides (`_userEdits`, `userCanon`) the same after; no line names them | same | as above | (held by T1: any write there is an unlisted difference) |
 | T7: a change carrying looks, a tell or speech sets none of them | same | as above | (the kind reads no such field) |
 | refusals, canon included | same | as above | |
+| D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
+| D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
 
 T9, THE FORGE UNTOUCHED: no file under `src/generators/`, `src/data/` or `src/kernel/` changes on this lane
 (`git diff --stat 6a69553748aa -- src/generators src/data src/kernel` is empty); the kind calls the forge's own
@@ -122,7 +135,7 @@ ranks it finds; the Institutions tab carries a house with no face as `face: null
 
 1. The door takes the whole saved row, not the record alone, so that canon is read wherever the store keeps it.
 2. The proof of R1 lives under `tests/helpers/` (only cases use it), not under `src/`.
-3. A kind that throws is not caught by the door: the throw reaches the caller (no refusal code hides a fault).
+3. STRUCK by the chair (D-1): a kind that throws is now caught as `kind_failed`.
 4. The order of a list is a change of its own (`field: 'order'`); a person added at the end moves no order.
 5. An added person's memberships carry no rank: the ranks the town's people hold are not dealt again (dealing them
    would move other people's cards).

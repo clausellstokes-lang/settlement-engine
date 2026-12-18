@@ -8,8 +8,9 @@
  *
  * `applyTownChange(save, change)` takes THE SAVED TOWN (a library row: `{ id, settlement, ... }`,
  * the record under `settlement`) and ONE CHANGE (`{ kind, ...its own fields }`), and returns
- *   { ok: true, town, delta }   town: the next saved town, `{ ...save, settlement: next }`;
- *                               delta: what the change adds, changes and removes (delta.js)
+ *   { ok: true, town, delta, left }  town: the next saved town, `{ ...save, settlement: next }`;
+ *                               delta: what the change adds, changes and removes (delta.js);
+ *                               left: what the change leaves for the maker (delta.js, LeftLine), never a difference
  *   { ok: false, code }         a refusal; nothing is written anywhere
  *
  * THE DOOR'S PROMISES, each held by a case (tests/domain/townEdit/door.test.js):
@@ -20,16 +21,17 @@
  *   - a kind's delta is checked for shape, and a malformed one is refused (`bad_delta`).
  *
  * THE REFUSAL CODES OF THE DOOR: `no_settlement`, `canon_locked`, `bad_change`, `unknown_kind`,
- * `bad_delta`. A kind refuses with codes of its own, handed through as they are.
+ * `kind_failed` (the kind threw; `detail` is the fault's message), `bad_delta`, `bad_left`. A kind refuses with codes of its own, handed through as they are.
  *
  * Nothing here reads the store, the browser, the network or a clock.
  */
 import { isCanonSave } from '../campaign/canon.js';
 import { deepClone } from '../clone.js';
-import { deltaFault } from './delta.js';
+import { deltaFault, leftFault } from './delta.js';
 import * as KIND_TABLE from './kindTable.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
 
 /**
  * One change: its kind's word and the kind's own fields.
@@ -38,7 +40,7 @@ import * as KIND_TABLE from './kindTable.js';
 
 /**
  * What a kind returns.
- * @typedef {{ok: true, settlement: Record<string, unknown>, delta: DeltaLine[]} | {ok: false, code: string}} KindResult
+ * @typedef {{ok: true, settlement: Record<string, unknown>, delta: DeltaLine[], left?: LeftLine[]} | {ok: false, code: string}} KindResult
  */
 
 /**
@@ -51,7 +53,7 @@ import * as KIND_TABLE from './kindTable.js';
 
 /**
  * What the door returns.
- * @typedef {{ok: true, town: Record<string, unknown>, delta: DeltaLine[]} | {ok: false, code: string, detail?: unknown}} DoorResult
+ * @typedef {{ok: true, town: Record<string, unknown>, delta: DeltaLine[], left: LeftLine[]} | {ok: false, code: string, detail?: unknown}} DoorResult
  */
 
 /**
@@ -94,7 +96,14 @@ export function runTownChange(kinds, save, change) {
   const kind = kinds.get(word);
   if (!kind) return { ok: false, code: 'unknown_kind' };
 
-  const result = kind.apply(deepClone(settlement), /** @type {TownChange} */ (deepClone(change)));
+  /** @type {KindResult} */
+  let result;
+  try {
+    result = kind.apply(deepClone(settlement), /** @type {TownChange} */ (deepClone(change)));
+  } catch (fault) {
+    // D-1 (the chair, 21:02 UTC on 2026-12-18): a kind that throws is a refusal; the page does not fall with it
+    return { ok: false, code: 'kind_failed', detail: fault instanceof Error ? fault.message : String(fault) };
+  }
   if (!result || typeof result !== 'object') return { ok: false, code: 'bad_delta' };
   if (!result.ok) {
     const refusal = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result)).code;
@@ -106,7 +115,10 @@ export function runTownChange(kinds, save, change) {
   }
   const fault = deltaFault(result.delta);
   if (fault) return { ok: false, code: 'bad_delta', detail: fault };
-  return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta };
+  const left = result.left === undefined ? [] : result.left;
+  const leftWrong = leftFault(left);
+  if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
+  return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta, left };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */

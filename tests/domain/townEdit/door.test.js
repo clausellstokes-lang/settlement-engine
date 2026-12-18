@@ -113,6 +113,32 @@ describe('town editor: the one door', () => {
     expect(result.code).toBe('bad_delta');
   });
 
+  test('D-1: a kind that throws is refused as kind_failed, with the fault\'s message, and the town is unchanged', () => {
+    const kinds = kindsByWord({ k: { kind: 'test-throw', apply: () => { throw new Error('broke inside'); } } });
+    const save = deepFreeze(makeSave());
+    const before = JSON.stringify(save);
+    expect(runTownChange(kinds, save, { kind: 'test-throw' })).toEqual({ ok: false, code: 'kind_failed', detail: 'broke inside' });
+    expect(JSON.stringify(save)).toBe(before);
+  });
+
+  test('D-2: what a change leaves comes back beside the delta; none given is an empty list', () => {
+    const left = [{ thing: { kind: 'institution', name: 'Mill' }, cause: 'no_face' }, { thing: { kind: 'person', id: 'npc_mill' }, cause: 'still_names', where: 'pressureSentence' }];
+    const kinds = kindsByWord({ k: { kind: 'test-left', apply: (s) => ({ ok: true, settlement: s, delta: [], left }) } });
+    expect(runTownChange(kinds, deepFreeze(makeSave()), { kind: 'test-left' }).left).toEqual(left);
+    expect(runTownChange(KINDS, deepFreeze(makeSave()), CHANGE).left).toEqual([]);
+  });
+
+  test.each([
+    ['not a list', 'x'],
+    ['an op on a line', [{ op: 'add', thing: { kind: 'person', id: 'npc_x' }, cause: 't' }]],
+    ['no cause', [{ thing: { kind: 'person', id: 'npc_x' } }]],
+    ['a person named by name', [{ thing: { kind: 'person', name: 'Ada' }, cause: 't' }]],
+    ['an empty where', [{ thing: { kind: 'part', name: 'stress' }, cause: 'role_empty', where: '' }]],
+  ])('D-2: a kind whose left has %s is refused as bad_left', (_label, left) => {
+    const kinds = kindsByWord({ k: { kind: 'test-left', apply: (s) => ({ ok: true, settlement: s, delta: [], left }) } });
+    expect(runTownChange(kinds, deepFreeze(makeSave()), { kind: 'test-left' }).code).toBe('bad_left');
+  });
+
   test('two kinds of one word, or a module without { kind, apply }, make the table unusable', () => {
     expect(() => kindsByWord({ a: renameGoal, b: renameGoal })).toThrow(/two kinds/);
     expect(() => kindsByWord({ a: { kind: 'x' } })).toThrow(/kind module/);

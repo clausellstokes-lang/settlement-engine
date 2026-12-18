@@ -96,6 +96,41 @@ export function deltaFault(delta) {
 }
 
 /**
+ * WHAT A CHANGE LEAVES (D-2, the chair, 21:02 UTC on 2026-12-18): beside the delta, a list of lines naming what the
+ * change leaves for the maker (an institution with no one to speak for it, a role no one could take, the maker's own
+ * words on a removed person). Not a difference of the record, so never a delta line and never read by the proof of R1.
+ * ONE LINE: `{ thing, cause }`, `thing` in the delta's own shape, `cause` a short code; no `op`, and `where` (a
+ * short address in words) only where the cause needs one.
+ * @typedef {Object} LeftLine
+ * @property {DeltaThing} thing
+ * @property {string} cause
+ * @property {string} [where]
+ */
+
+/**
+ * The first fault of a list of what a change leaves, as `{ index, fault }`, or null when every line is well formed.
+ * @param {unknown} left
+ * @returns {{index: number, fault: string}|null}
+ */
+export function leftFault(left) {
+  if (!Array.isArray(left)) return { index: -1, fault: 'not_a_list' };
+  for (let index = 0; index < left.length; index += 1) {
+    const line = left[index];
+    if (!line || typeof line !== 'object' || Array.isArray(line)) return { index, fault: 'not_an_object' };
+    const l = /** @type {Record<string, unknown>} */ (line);
+    if (Object.hasOwn(l, 'op')) return { index, fault: 'op_on_left' };
+    const thing = l.thing;
+    if (!thing || typeof thing !== 'object' || Array.isArray(thing)) return { index, fault: 'bad_thing' };
+    const t = /** @type {Record<string, unknown>} */ (thing);
+    if (typeof t.kind !== 'string' || !Object.hasOwn(THING_KINDS, t.kind)) return { index, fault: 'bad_thing_kind' };
+    if (!isWord(t[THING_KINDS[t.kind]])) return { index, fault: 'bad_thing_key' };
+    if (!isWord(l.cause)) return { index, fault: 'bad_cause' };
+    if (Object.hasOwn(l, 'where') && !isWord(l.where)) return { index, fault: 'bad_where' };
+  }
+  return null;
+}
+
+/**
  * The thing's key word: its id or its name, by its kind.
  * @param {DeltaThing} thing
  * @returns {string}
