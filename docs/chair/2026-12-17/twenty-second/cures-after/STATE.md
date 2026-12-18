@@ -36,7 +36,15 @@ CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ)
 rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); (e) the
 `accountGalleryLazy` anchor BUILT (push 24), its attribution MADE AND SENT (push 25); (f) BUILT (push 24); (d)'s banking waits
 for the chair's word (asked after push 25). (ii) BUILT where its cause is
-this lane's (push 26), the rest named; NEXT L29 onward L28's census, (e) L25's attribution and the
+this lane's (push 26), the rest named; L29 CURED (push 27). NEXT, IN ORDER: the chair's word on (d) (asked after push 27; if
+it says teach the walk a stylesheet arm, build that red first, then the count; if it says the sheets are judged by the sheet
+guards, bank `ROUTE_BASELINE` row by row to the exact live count (each row's old and new in STATE, only down) and the
+anti-vacuity floor 2,000 to the live judged count (1,342 after push 23), with a case pinning the walk's reach: its routes
+(35 and more), its files (613 at the tip), its sub-floor keys (10)); the census's third red (SampleCard's tags) as the chair
+rules; then L31 (`doorSites.walker`), L32 (`negativeAssertionAnchor` NEW list: 49 files, many other lanes'), L33 (anti-vacuity
+Rule 2 on `tests/security/simulationRailReadsThePage`: a security file, name it), L34 (`surveyorInterpretApplyPanel`,
+`createModeAsksBeforeDiscard`), L35 (one stale comment), L36 (two Forge form timing cases), L40 to L43 (L43's files each re-run
+alone; `landingFixtureFreshness` is Y-17 (g), touched by no one); then (iii) for the unit and design tables alone L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -152,7 +160,8 @@ point 5.
 | 23 | `572ee8a39a` | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
 | 24 | `c131b3060e` | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
 | 25 | `9b202a69d2` | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
-| 26 | (this commit) | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
+| 26 | `6d4be0b425` | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
+| 27 | (this commit) | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -652,6 +661,16 @@ server centres them on the base too (its style order differs), so no browser cas
     line in `MagicTab.jsx`; EconomicsTab.jsx's figures). ARM 2 NAMED, NOT TOUCHED: 80 new past-EOF citations in documents
     against a baseline that never grows, every one in another lane's record (the seventeenth chair's landing STATE 16, its
     About words part 14, the W1-ECO worklist 4, and 40 more in 33 records): rewriting closed seats' records is not this seat's.
+- L29, `tests/design/deepCraftKillList.test.js` (push 27). RED alone: borderRadius 45 over 44, boxShadow 49 over 48. CAUSE, by
+  the matching lines at `7dca3cf648` (the ceilings' last lowering) and the tip: ONE line, `AccountMenu.jsx`'s signed-out circle
+  (`borderRadius: '50%', boxShadow: \`0 0 0 1px ${GOLD}\``), CURES LOOK B 3 `6911705d9d`, the chair's ruling (u): "the same
+  circle" as the signed-in plate's avatar. CURE, no ceiling raised: `primitives/PublicAvatar.jsx` exports `CIRCLE` (the corner)
+  and `ringOf(name)` (the ring), which its own frame reads (the same keys in the same order, `square` still 0) and the
+  signed-out circle reads (`...CIRCLE, ...ringOf('gold')`): one source for both circles. Counts 44 and 48, at their ceilings.
+  ONE LOOK MOVE, for striking: the signed-out ring's gold from `#C9A24C` (GOLD) to the avatar's gold ring `#c8a44a`, one or two
+  levels a channel, so the two circles are the same. The plant is the base (the old line reds both counts). The 21 unit files
+  that name either component: green but the base's own reds (`publicIdentitySingleRender` 1, App.jsx and AccountMenu.jsx
+  unlisted readers, alike on the base; `wordsBuildC.pins` 1; `enforcement-claims` 2; `oneList.walker` 1).
 
 ## CURES AFTER 4 CLOSED
 
@@ -705,6 +724,7 @@ CURES AFTER 5'S CHOICES, FOR STRIKING:
 
 - (L28 census) the three error lines set at 12 px (`FS.sm`), the words' floor for needed words, rather than on a phone helper
   (which would leave them 11 px on a desk, under that floor).
+- (L29) the signed-out circle's ring takes the avatar's gold (`#c8a44a`, from `#C9A24C`) so that both circles read one source.
 - (L28 raw button) the seat component kept in `App.jsx` (module scope), not a new file: no new row in the raw-button
   baseline, and the bar's code stays beside its styles.
 
