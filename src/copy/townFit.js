@@ -157,6 +157,8 @@ export const ADD_ANYWAY = 'Add anyway';
 export const FORCE_WARNING = Object.freeze({
   forceWarningNotPlaced: 'You can add it anyway. The simulator would not place it here, so parts of {town} may stop adding up.',
   forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
+  // TOWN FIT 2 (the chair's word of 22:06 UTC on 2026-12-18): a crisis's warning, the institution's but for its verb.
+  forceWarningCrisis: 'You can add it anyway. The simulator would not bring this crisis here, so parts of {town} may stop adding up.',
 });
 
 /**
@@ -190,7 +192,7 @@ export function crisisReasonSentence(reason, ctx) {
   switch (reason.code) {
     case 'already-held': return `${ctx.townName} already faces this crisis.`;
     case 'needs-size': return `Needs a ${sizeLower(reason.needs)} or larger. ${townIs({ ...ctx, institution: '' })}`;
-    case 'settings-chose': return `${ctx.townName} was forged with its crises chosen.`;
+    case 'settings-chose': return `${ctx.townName}'s crises were chosen when it was forged.`;
     case 'count-full': return `${ctx.townName} already has ${countWord(reason.held)} crises, the most a settlement is forged with.`;
     case 'theme': return `Outside ${ctx.townName}'s themes.`;
     case 'not-in-catalogue': return 'This crisis is not in the Compendium.';
@@ -211,4 +213,14 @@ export function crisisReturnSentence(ret, ctx) {
     case 'brought-by-isolation': return `An isolated ${sizeLower(ret.townSize)} can fall into famine.`;
     default: return '';
   }
+}
+
+/**
+ * THE WARNING beside "Add anyway" for a crisis that does not fit (the chair's word of 22:06 UTC on 2026-12-18), `{town}`
+ * filled with the town's name. No crisis is refused by the forge's own force, so it has no hard form.
+ * @param {string} townName
+ * @returns {string}
+ */
+export function crisisForceWarning(townName) {
+  return FORCE_WARNING.forceWarningCrisis.replace('{town}', townName);
 }

@@ -3,7 +3,7 @@
 // crisis back; and THE GUARANTEE: for every crisis of the catalogue, every size and every code, the sentence holds no
 // "undefined", no empty place and no doubled space, and ends with one full stop.
 import { describe, it, expect } from 'vitest';
-import { crisisReasonSentence, crisisReturnSentence } from '../../src/copy/townFit.js';
+import { crisisReasonSentence, crisisReturnSentence, crisisForceWarning } from '../../src/copy/townFit.js';
 import { CRISIS_REASON_CODES, CRISIS_RETURN_CODES } from '../../src/domain/townEdit/crisisFit.js';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
 
@@ -14,7 +14,7 @@ describe('a sentence for every reason of a crisis', () => {
     [{ code: 'not-in-catalogue' }, ctx({ crisis: 'dragon_tax' }), 'This crisis is not in the Compendium.'],
     [{ code: 'already-held' }, ctx(), 'Eastwick already faces this crisis.'],
     [{ code: 'needs-size', townSize: 'village', needs: 'town' }, ctx(), 'Needs a town or larger. Eastwick is a village of 640.'],
-    [{ code: 'settings-chose', chosen: ['wartime'] }, ctx(), 'Eastwick was forged with its crises chosen.'],
+    [{ code: 'settings-chose', chosen: ['wartime'] }, ctx(), "Eastwick's crises were chosen when it was forged."],
     [{ code: 'count-full', held: 2, most: 2 }, ctx(), 'Eastwick already has two crises, the most a settlement is forged with.'],
     [{ code: 'theme', profile: 'grounded', topics: ['slavery'] }, ctx(), "Outside Eastwick's themes."],
   ];
@@ -23,6 +23,12 @@ describe('a sentence for every reason of a crisis', () => {
   });
   it.each(cases.map(([r, c, want]) => [r.code, r, c, want]))('%s', (_code, reason, context, want) => {
     expect(crisisReasonSentence(reason, context)).toBe(want);
+  });
+});
+
+describe('the warning beside "Add anyway" for a crisis (the chair\'s word of 22:06 UTC)', () => {
+  it('reads as drafted, the town named', () => {
+    expect(crisisForceWarning('Eastwick')).toBe('You can add it anyway. The simulator would not bring this crisis here, so parts of Eastwick may stop adding up.');
   });
 });
 

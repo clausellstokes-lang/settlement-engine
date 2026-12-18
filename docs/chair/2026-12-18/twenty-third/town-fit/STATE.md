@@ -205,7 +205,7 @@ the strict-domain gate holds at its ceiling (1113 of 1113); the linter is clean 
 |---|---|
 | `already-held` | "Eastwick already faces this crisis." |
 | `needs-size` | "Needs a town or larger. Eastwick is a village of 640." |
-| `settings-chose` | "Eastwick was forged with its crises chosen." |
+| `settings-chose` | "Eastwick's crises were chosen when it was forged." (RULED by the chair, 22:06 UTC; the draft was "Eastwick was forged with its crises chosen.") |
 | `count-full` | "Eastwick already has two crises, the most a settlement is forged with." |
 | `theme` | "Outside Eastwick's themes." (the institutions' sentence, as ruled) |
 | `not-in-catalogue` | "This crisis is not in the Compendium." |
@@ -213,10 +213,21 @@ the strict-domain gate holds at its ceiling (1113 of 1113); the linter is clean 
 | `authored-event` | "Added by an event." |
 | `brought-by-isolation` | "An isolated hamlet can fall into famine." |
 
-NOT DRAFTED, OWED IF THE CHAIR WANTS IT: a warning beside "Add anyway" for a crisis. The institutions' warning says "would
-not place it here", which is the wrong verb for a crisis; a crisis's warning is proposed in the message, not built.
+THE WORDS STAND AS DRAFTED, for the owner's reading on the built page, with the one change above (the chair, 22:06 UTC).
+THE CRISIS'S WARNING, BUILT on the chair's word of 22:06 UTC: "You can add it anyway. The simulator would not bring this
+crisis here, so parts of {town} may stop adding up." (`FORCE_WARNING.forceWarningCrisis`, filled by
+`crisisForceWarning(townName)` in `src/copy/townFit.js`; no hard form, since the forge's force refuses no crisis). Its key
+joins the style law's allow row (`scripts/lib/style-law-scan.mjs`), GRANTED FOR THE MERGER; the baseline is not
+re-recorded; the walker's case names three keys. PLANTS: the key off the row reds the ratchet and the row's case (beside
+the standing dead-key red), sha256 `297af9c657a7` equal after; the warning's words moved red its case, `202d50a0920c`
+equal after.
 
-### (F6) FINDS
+### (F6) FINDS (the chair, 22:06 UTC: both stand; IN PLAIN WORDS FOR THE BUILDER OF THE CRISES' KINDS)
+
+FOR THAT BUILDER: when a maker removes a famine in the editor, it stays gone; nothing in the town brings it back while the
+town is edited. What `crisesHeld(town)` lists under `returns` is what a NEW FORGE of the town would do (the settings, an
+event, or the isolation's draw); the page says that, and the kind does not re-add anything. And no crisis is ever taken
+away by the town's houses for certain, so a crisis the maker adds is never refused by them.
 
 - A FAMINE IS NOT BROUGHT BY THE TOWN'S FOOD. The food record's band reads "famine" only because the crisis is there
   (`src/data/bandLadders.js :: foodSecurityBandKeyOf`, line 87, `if (stressFamine) return 'famine'`); a food gap alone
@@ -386,7 +397,7 @@ search's first match stays as it was.
 
 ## FOR THE MERGER
 
-- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`) and
+- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, three keys since TOWN FIT 2's warning) and
   `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
   `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
@@ -438,8 +449,8 @@ SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
    (`left`) and catches a kind that throws (`kind_failed`): this lane builds no kind; it hands the kinds' builders
    what they need and says in STATE which function answers which question. Every new sentence a maker reads goes to
    the chair; none ships as final.
-3. (F6)'s words wait for the chair's reading (the table above); a crisis's warning beside "Add anyway" is proposed in
-   the message of this push and NOT built.
+3. (F6)'s words are RULED (the chair, 22:06 UTC: as drafted, one sentence changed) and the crisis's warning is BUILT;
+   both are for the owner's reading on the built page.
 4. (F7) THE TRADE GOODS: THE MEASURE STANDS in `MEASURE-F7.md` (its last section lists the three things the chair
    rules first: the list's universe; whether to build `tradeGoodsHeld(town)` and a goods fit by asking the draw-free
    writers again; whether the find goes on the list TO FIX AFTERWARDS). BUILD NOTHING OF (F7) BEFORE THE CHAIR'S WORD;
