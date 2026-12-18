@@ -27,7 +27,9 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F7) (a) `tradeGoodsHeld`, (b) `goodFit` as an export, (c) `goodChoices`, and the words drafted | built, cases green, plants shown | `697540744` |
 | (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | `e7a744a24` |
 | (F7) (d) RULED at 23:11 UTC as built; the import's words as ruled and the import's warning, with its one key on the allow row | built, cases green, plants shown | this push |
-| THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | this push |
+| THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | `148f2aa41` |
+| UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | NOT BEGUN | |
+| UNIT F, the folds' triangle (the chair's order of 23:41 UTC) | NOT BEGUN | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -600,31 +602,85 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 
 ## RESUME PLAN
 
-TOWN FIT 3 MEASURED THE KINDS TO COME (`MEASURE-KINDS.md`, this push) and sent the chair its answers by message; that
-message ended its turn. NOTHING IS BUILT UNDER `src` BY TOWN FIT 3. A SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
+TOWN FIT 3 MEASURED THE KINDS TO COME (`MEASURE-KINDS.md`, at `148f2aa41`) and sent the chair its answers; THE CHAIR'S
+RULING ON THE KINDS COMES LATER, AND NOTHING OF THEM IS BUILT BEFORE IT. TOWN FIT 3 PASSED TWO THIRDS OF ITS CONTEXT at
+about 23:50 UTC on 2026-12-18 and wrote this plan first. A SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
    TOWN FIT 1's start file, Z-1 and after on the chair's record (`lane/chair-2026-11-08`,
    `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`), then this STATE and `MEASURE-KINDS.md`. Check
-   out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`. Its figures are yours (COMMON 16 (d)).
-2. WAIT FOR THE CHAIR'S RULING ON THE KINDS (the chair's word of 23:21 UTC, point 3): look for an entry after Z-10
-   naming TOWN FIT. The chair rules the six kinds (add and remove a crisis, an export, an import) from the measure and
-   the door's proposal in codes; the builder builds them ON THE CHAIR'S WORD, UPON A PLAIN MERGE OF THE INSTITUTIONS'
-   LANE (`lane/town-house-2026-12-18`) AT A SHA THE CHAIR NAMES, and not before. TOWN FIT 2's choices 6 to 13 are not
-   yet ruled, and its pushes of the goods and the imports are not yet read whole by the chair: build nothing on them
-   before the chair's word. The six keys on the style law's allow row and the words in `src/copy/townFit.js` stand as
-   ruled; no word on a screen is added before the chair rules it.
-3. WHAT THE MEASURE LEAVES FOR THAT BUILD (each in `MEASURE-KINDS.md`): K-1, a working's `config` is never taken (the
-   saved `config.stressTypes` holds drawn crises, which a working stamps chosen); K-2, the maker's goods' channel
-   (`config.customTradeGoods`) is last re-applied before `generateNarratives`, so a removed import came back in 2 of 12
-   towns: the set-back point for both lists is after `generateNarratives`; a maker's good moves no income, prosperity,
-   dependency or complexity (they are read inside the writer before it joins); a working that holds the people writes
-   nothing on them, so what a forge would deal them for a crisis goes to the `left` list; the house's `WORKED_PARTS`
-   leave out eleven parts a crisis moves.
-4. The standing rules of this lane: the two institution rows the chair named are reached by catalogue id alone in every
+   out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`. Its figures are yours (COMMON 16 (d)). Look at the
+   table WHAT IS BUILT for what of units B and F below already stands.
+2. THE CHAIR'S ORDER OF 23:41 UTC ON 2026-12-18, GIVEN HERE IN FULL SINCE A SUCCESSOR HOLDS NONE OF ITS MESSAGES. THE
+   OWNER'S ORDERS COME FIRST. The owner, on the pictures of the Compendium's Institutions page, at about 23:30 UTC: (O1)
+   "Here you can remove the category institutions with the number next to them... because we have the bookmark that does
+   the same thing." (O2) "Here you have the arrows pointing to the side when collapsed. The rest of the site has them
+   pointing up." TWO UNITS, EACH ITS OWN PUSH, IN THIS ORDER. NO WORD ON A SCREEN IS NEW OR CHANGED IN EITHER.
+   UNIT B, THE BOOKMARK, THEN THE ROW GOES. (1) A section page of the Compendium has no bookmark today; `SectionIndex`
+   (`nav.sg-index`, `src/components/compendium/CompendiumRoll.jsx`) is its only list of classes. So the bookmark is
+   built, and then the row goes. (2) THE BOOKMARK stands on every section page that hands items to `SectionIndex` (nine:
+   Economy, Powers, Magic and religion, Stress and stability, Institutions, Calamity, Operations, Living world, A to Z).
+   It is the house's own: beside the sheet where there is room, the box whose head line is "Jump to" over the list, in
+   the form of the dossier's (`src/components/organic/DossierRail.jsx` with `SectionList.jsx` and `dossierRail.css`), as
+   `src/components/account/AccountNav.jsx` already draws the Account's in that form; where the box cannot stand beside the
+   sheet, the one docked row "Jump to" under the site's header, as the dossier's on a phone. (3) ITS ENTRIES: the items
+   `SectionIndex` is handed, in their order, the words alone, NO COUNT. The entry whose class is on show is marked as that
+   list marks its own. Under a search or the size filter it lists the classes that hold a row now. A press lands the
+   class's heading below the site's header, and below the docked row where that row shows. (4) THE SHEET DOES NOT MOVE:
+   measure the sheet's left edge and width at 1440 and at 390 before and after, to the pixel; if the sheet must move for
+   the box to stand, STOP and send the chair the numbers. (5) THE ROW GOES: `SectionIndex` draws nothing in the sheet any
+   more; it hands its items to the page's bookmark. ITS CALL SITES ARE NOT TOUCHED: `CatalogTabs.jsx`, `RegistryHubs.jsx`,
+   `CatalogHubs.jsx` and `CompendiumDashboard.jsx` change by no line in this unit (other lanes hold changes in them). The
+   count line ("144 institutions") and the size filter stay as they are. (6) FILES: `CompendiumRoll.jsx`,
+   `src/components/CompendiumPanel.jsx`, `src/styles/compendiumPage.css`, and a new file where one is needed. NO FILE OF
+   THE DOSSIER'S RAIL CHANGES (`DossierRail.jsx`, `SectionList.jsx`, `dossierRail.css`: two other lanes hold changes
+   there); use its parts as they are, or draw the Compendium's in its form as the Account's does; if neither can be done,
+   STOP and say what the part lacks. (7) The panel's in-place filter reads `data-filter-keep` on the index today: say in
+   STATE what reads it after.
+   UNIT F, THE FOLDS. (1) THE RULE (`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md` section 8 on the record): a
+   triangle at the right end of the head, pointing down while open, pointing up while folded. (2) `details.cx-fold >
+   summary` draws the browser's own marker today (`compendiumPage.css` 91 to 93), at the left, pointing to the side. It
+   is drawn no more. In its place: the kit's fold triangle as the dossier's section fold draws it
+   (`src/styles/organicDevices.css` 70 to 71: `.lk-secfold__summary::after` is '▴' folded and '▾' open, in
+   `var(--_sans)`, `var(--lk-t5)`, `var(--_ink-secondary)`; its glyphs and its ink, no new shape), at the right end of
+   the row's head, after the fact where a row has one. The facts of a roll stay in one column (the triangle stands in a
+   slot of one width). The press target stays 44 px, the whole head is the press, and the keyboard and what a screen
+   reader hears are unchanged. (3) Every roll of every section takes it, since they share `RollRow`. The fold's text
+   stays under the name: say what `cx-body`'s indent does now. (4) A CENSUS BY MESSAGE of every other fold or
+   side-pointing mark in the Compendium's files (name, file, line). Change none of them; the chair rules.
+   PROOF, both units: red first wherever a case can be written (the index row absent from the sheet; the bookmark's
+   entries equal to the classes that hold rows, at rest, under a search and under a size filter; the folded row's mark
+   and the open row's mark by their computed content; no marker of the browser's drawn). A case whose object the owner's
+   order removes (the count beside a class) is re-pointed to what stands in its place (the count line's figure equal to
+   the rows shown; the bookmark's entries) and is named in STATE with its old and its new assertion, for the chair's
+   reading. None is deleted, skipped or weakened. A stored picture or stored size that would move is named, not
+   re-recorded. THE CASES THAT READ THE ROW TODAY: `tests/ui/compendiumGrammar.test.jsx` (lines 126, 164 to 169, 355 to
+   360, 388 to 396, 428 to 433, 479 to 482, 508 to 514, 551 to 553, 578 to 587, 617 to 619, 646 to 651, 677 to 679, 758
+   to 765, 788 to 790, 826 to 829, 855 to 857, 900 to 904, 999 to 1014) and `tests/ui/compendiumSizeFilter.test.jsx`
+   line 21 (`indexSum`).
+   PICTURES, on the lane's build (`vite build --mode e2e`, then `vite preview`; never the dev server), before beside
+   after, at 1440 and at 390: Institutions at rest from the top of the page; Institutions with one row open among folded
+   rows; A to Z; one more section; on a phone the docked row opened. No picture carries the two rows known by their
+   catalogue ids. Send each push's full sha at once. THE SECOND PUSH'S MESSAGE, WITH THE PICTURES' PATHS AND THE CENSUS,
+   ENDS THE TURN.
+3. WHAT TOWN FIT 3 MEASURED FOR UNIT B: a Compendium section page draws its sheet as `.sg .sg-sheet.sg-sheet--reading`
+   (666 px box, centred; `src/styles/siteGrammar.css` 36, 52 to 61; edge to edge under 600 px), so at 1440 the margin
+   beside it is about 387 px and holds a box of 12rem; under about 70rem the margin cannot hold one, and the docked row
+   stands there. The dossier's `SectionList` reads only the dossier's own heads (`h2.lk-sechead__text[id]`), and the
+   Compendium's class heads are `h2[id^="class-"]` (`RollGroup`), so the Compendium's bookmark is drawn in its form as
+   the Account's is. `SectionIndex`'s call sites cannot change, so `SectionIndex` hands its items through a context the
+   panel provides.
+4. THEN WAIT FOR THE CHAIR'S RULING ON THE KINDS (point 3 of its word of 23:21 UTC): the six kinds are built on its word,
+   upon a plain merge of `lane/town-house-2026-12-18` at a sha the chair names. TOWN FIT 2's choices 6 to 13 are not yet
+   ruled: build nothing on them before that word. The six keys on the style law's allow row and the words in
+   `src/copy/townFit.js` stand as ruled.
+5. WHAT THE MEASURE LEAVES FOR THE KINDS (each in `MEASURE-KINDS.md`): K-1, a working's `config` is never taken; K-2,
+   the maker's goods' channel (`config.customTradeGoods`) is last re-applied before `generateNarratives`, so a removed
+   import came back in 2 of 12 towns; a maker's good moves no income, prosperity, dependency or complexity; a working
+   that holds the people writes nothing on them; the house's `WORKED_PARTS` leave out eleven parts a crisis moves.
+6. The standing rules of this lane: the two institution rows the chair named are reached by catalogue id alone in every
    pushed file and kept out of every picture; the crime chains' two rows and the good they make stay out of every
    fixture and example; the crisis gated at "town" is reached in cases by its gate (`requiresTier`), never by its words.
    Every new sentence a maker reads goes to the chair; none ships as final.
-5. A forge in a plain node script runs out of memory past about fifty towns in one process: scan in chunks of fifty.
-   The fourteen towns: seeds `amend-m2-0` to `amend-m2-13`, settings in `scripts/kinds-lib.mjs :: AMEND_TOWNS` (the same
-   as `tests/domain/townEdit/goodFit.test.js :: AMEND_TOWNS`). Each measure script runs in under ten seconds.
+7. A forge in a plain node script runs out of memory past about fifty towns in one process: scan in chunks of fifty.
+   The fourteen towns: seeds `amend-m2-0` to `amend-m2-13`, settings in `scripts/kinds-lib.mjs :: AMEND_TOWNS`.
