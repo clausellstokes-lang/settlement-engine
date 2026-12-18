@@ -186,7 +186,7 @@ function apply(settlement, change) {
   // R-4: a handler by the allegiance's own rule, for the agents the removed person handled alone
   const handled = new Set(people.filter((p) => rec(p.allegiance).handler === id).map((p) => String(p.id)));
   if (handled.size) {
-    const kept = new Map(people.map((p) => [String(p.id), p.allegiance]));
+    const kept = new Map(people.map((p) => [String(p.id), p.allegiance === undefined ? undefined : structuredClone(p.allegiance)])); // copies: the rule writes a handler in place
     assignHandlers(people, settlement);
     for (const p of people) {
       const pid = String(p.id);

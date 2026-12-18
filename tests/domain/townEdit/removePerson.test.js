@@ -37,6 +37,7 @@ const remove = (s, id, over) => applyTownChange(frozenSave(s, over), { kind: 're
 describe('town editor: remove a person', () => {
   test('T1, T4: on every person of the fourteen towns, the removal changes only what its delta lists, and nothing still names them but what `left` lists', () => {
     let removals = 0;
+    let stillListed = 0;
     for (const town of towns) {
       const s = town.settlement;
       for (const person of s.npcs) {
@@ -47,6 +48,7 @@ describe('town editor: remove a person', () => {
         expect(after.npcs.some((n) => n.id === person.id)).toBe(false);
         const still = stillNaming(after, person, s.npcs);
         const listed = new Set(result.left.filter((l) => l.cause === 'still_names').map((l) => l.where));
+        stillListed += listed.size;
         expect(still.filter((at) => !listed.has(at)), `${town.label} ${person.id}`).toEqual([]);
         for (const line of result.delta) expect(CAUSES.has(line.cause), line.cause).toBe(true);
         // R-6: each power the person stood in keeps its ranks unbroken, 1 up to at most 3
@@ -58,6 +60,8 @@ describe('town editor: remove a person', () => {
       }
     }
     expect(removals).toBe(492);
+    // T4 MADE STRICT (the chair, 22:42 UTC): over the 492, no line still names a removed person, listed or not
+    expect(stillListed).toBe(0);
   }, 300_000);
 
   test('T2: a deep-frozen town is never changed, and the same removal gives the same town twice', () => {
@@ -171,6 +175,38 @@ describe('town editor: remove a person', () => {
     expect(JSON.stringify(alone.settlement)).toBe(JSON.stringify(door.town.settlement));
     expect(alone.delta).toEqual(door.delta);
     expect(alone.left).toEqual(door.left);
+  });
+
+  test('the rare road: a rare secret that names the removed person names, by its own row, a person who stands in the town now', async () => {
+    const { rareSecretRows, rareRowOf } = await import('../../../src/generators/people/rareSecrets.js');
+    const s = structuredClone(towns[4].settlement);
+    const { row } = rareSecretRows().find((r) => r.row.key === 'hired');
+    const [holder, named] = s.npcs.filter((n) => !n.temporary).slice(2, 4);
+    holder.secret = { what: row.what.replaceAll('{target}', named.name), stakes: row.stakes.replaceAll('{target}', named.name) };
+    expect(rareRowOf(holder.secret)?.name).toBe(named.name);
+    const result = remove(s, named.id);
+    expect(result.ok, result.code).toBe(true);
+    const after = result.town.settlement;
+    expect(unlistedDifferences(s, after, result.delta)).toEqual([]);
+    expect(stillNaming(after, named, s.npcs)).toEqual([]);
+    const now = rareRowOf(after.npcs.find((n) => n.id === holder.id).secret);
+    expect(now?.row.key).toBe('hired');
+    expect(after.npcs.map((n) => n.name)).toContain(now.name);
+    expect(result.delta).toContainEqual({ op: 'change', thing: { kind: 'person', id: holder.id }, field: 'secret', cause: 'secret_named_removed' });
+  });
+
+  test('the handler rule: an agent whose handler still stands, or who has none, is not moved by the removal of another agent\'s handler', () => {
+    const town = towns.find((t) => t.settlement.npcs.some((n) => n.allegiance?.handler && t.settlement.npcs.some((h) => h.id === n.allegiance.handler)));
+    const s = structuredClone(town.settlement);
+    const agent = s.npcs.find((n) => n.allegiance?.handler && s.npcs.some((h) => h.id === n.allegiance.handler));
+    const handler = agent.allegiance.handler;
+    // another person given an allegiance to the same power with no handler: the rule would deal them one now
+    const other = s.npcs.find((n) => n.id !== agent.id && n.id !== handler && !n.allegiance && !(n.memberships || []).some((m) => m.power === agent.allegiance.power));
+    other.allegiance = { ...agent.allegiance, handler: null };
+    const result = remove(s, handler);
+    expect(result.ok, result.code).toBe(true);
+    expect(unlistedDifferences(s, result.town.settlement, result.delta)).toEqual([]);
+    expect(result.town.settlement.npcs.find((n) => n.id === other.id).allegiance).toEqual(other.allegiance);
   });
 
   test('refusals: an unknown person, no id; a canon town', () => {
