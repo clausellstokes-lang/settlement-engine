@@ -1381,11 +1381,13 @@ describe("S5 (2) of 19:47 UTC: the survival line stands on what readers are sent
   });
 });
 
-describe("S2 (b) of 19:47 UTC: a secret served by its own eye while the switch says Yes: that secret alone, on the listed and import reads", () => {
+// the chair's find of 22:01 UTC: a forged person's secret is an object (what, stakes: npcGenerator.js), an old save's a string; both
+for (const shape of ['string', 'object']) describe(`S2 (b) of 19:47 UTC: a secret served by its own eye while the switch says Yes: that secret alone, on the listed and import reads (the ${shape} shape)`, () => {
   let w;
-  const ANA = { id: 'sa', name: 'Ana Reed', role: 'Ferry warden', secret: 'SECRET ANA', dmNotes: 'DM NOTE ANA' };
-  const BO = { id: 'sb', name: 'Bo Vale', role: 'Toll keeper', secret: 'SECRET BO' };
-  const T = '00000000-0000-0000-0000-000000002909';
+  const secretOf = (words) => (shape === 'string' ? words : { what: words, stakes: `${words} STAKES` });
+  const ANA = { id: 'sa', name: 'Ana Reed', role: 'Ferry warden', secret: secretOf('SECRET ANA'), dmNotes: 'DM NOTE ANA' };
+  const BO = { id: 'sb', name: 'Bo Vale', role: 'Toll keeper', secret: secretOf('SECRET BO') };
+  const T = shape === 'string' ? '00000000-0000-0000-0000-000000002909' : '00000000-0000-0000-0000-00000000290a';
   const SEC_ANA = `field:npc:${galleryMemberKey(ANA)}:secret`;
   const SEC_BO = `field:npc:${galleryMemberKey(BO)}:secret`;
   const CARD_ANA = `card:npc:${galleryMemberKey(ANA)}`;
@@ -1415,7 +1417,7 @@ describe("S2 (b) of 19:47 UTC: a secret served by its own eye while the switch s
     await press();
     expect(await told()).toEqual(both(['SECRET ANA']));
     const npc = (await w.gallery(await pub())).data.npcs.find((n) => n.name === 'Ana Reed');
-    expect(npc.secret, 'in its own field').toBe('SECRET ANA');
+    expect(npc.secret, 'in its own field, as the record holds it').toEqual(ANA.secret);
     // a person whose entry withholds import takes none on the import read
     await w.owner(`update public.settlements set gallery_member_overrides = gallery_member_overrides || jsonb_build_object($2::text, '{"allowImport": false}'::jsonb) where id = $1`,
       [T, galleryMemberKey(ANA)]);
@@ -1464,6 +1466,50 @@ describe("S2 (b) of 19:47 UTC: a secret served by its own eye while the switch s
     const slug = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
     expect(said(await w.players(slug), WORDS), 'the private link').toEqual([]);
     await w.owner('select public.publish_settlement($1)', [T]);
+  });
+});
+
+describe("the chair's question of 21:32 UTC (5): a person the town editor adds (npc_added_<n>) is found by every address check and every cut", () => {
+  let w;
+  const ADDED = { id: 'npc_added_1', name: 'Mira Added', role: 'Ferry clerk', secret: { what: 'SECRET MIRA', stakes: 'STAKES MIRA' }, description: 'DESC MIRA' };
+  const BORN = { id: 'npc_3', name: 'Tam Born', role: 'Boatwright', secret: 'SECRET TAM', description: 'DESC TAM' };
+  const T = '00000000-0000-0000-0000-00000000290b';
+  const KEY = galleryMemberKey(ADDED);
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_share_dm) values ($1, $2, 'Added Ford', 'town', $3::jsonb, true, true)`,
+      [T, OWNER, JSON.stringify({ name: 'Added Ford', tier: 'town', npcs: [BORN, ADDED] })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const roads = async () => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return { listed: g, import: i, players: p };
+  };
+
+  it('the secret\'s eye writes and withholds that secret alone; the card\'s eye closes it to its name on every road, as a born person', async () => {
+    const r0 = await roads();
+    expect(said(r0.listed, ['SECRET MIRA', 'DESC MIRA', 'SECRET TAM']), 'positive control: "No" sends the added person whole').toEqual(['SECRET MIRA', 'DESC MIRA', 'SECRET TAM']);
+    const ov = (await w.owner('select public.set_dossier_eye($1, $2, true) as v', [T, `field:npc:${KEY}:secret`]))[0].v;
+    expect(readShareVeil(ov).deltas, 'the secret\'s eye is written').toEqual([{ address: `field:npc:${KEY}:secret`, hidden: true }]);
+    for (const [road, v] of Object.entries(await roads())) {
+      if (road === 'players') continue;
+      expect(said(v, ['SECRET MIRA', 'DESC MIRA', 'SECRET TAM']), `${road}: that secret alone withheld, at once`).toEqual(['DESC MIRA', 'SECRET TAM']);
+    }
+    await w.owner('select public.set_dossier_eye($1, $2, true)', [T, `card:npc:${KEY}`]);
+    await w.owner('select public.set_dossier_eye($1, $2, true)', [T, `card:npc:${galleryMemberKey(BORN)}`]);
+    for (const [road, v] of Object.entries(await roads())) {
+      const doc = road === 'players' ? v?.dossier : v?.data;
+      const mira = (doc?.npcs || []).find((n) => n?.name === 'Mira Added');
+      const tam = (doc?.npcs || []).find((n) => n?.name === 'Tam Born');
+      expect(mira, `${road}: the added person by its name alone`).toEqual({ name: 'Mira Added' });
+      expect(tam, `${road}: as the born person`).toEqual({ name: 'Tam Born' });
+      expect(said(v, ['SECRET MIRA', 'DESC MIRA', 'npc_added_1']), `${road}: nothing else of it, nor its id`).toEqual([]);
+    }
   });
 });
 

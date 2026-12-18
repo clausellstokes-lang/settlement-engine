@@ -1,8 +1,10 @@
-# EDIT MODE: STATE (EDIT MODE 8; succeeding EDIT MODE 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 8, closed at its line; succeeding EDIT MODE 7, 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 8, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 20:20 UTC by pointer at `c1f86296884c4db2a5a001dcc2e538e08fea0ec5`, where EDIT MODE 7 closed; its start
-file's sha256 matched. It builds the server half alone, in the order of the chair's message that reached it at 20:24 UTC.
+file's sha256 matched. It builds the server half alone, in the order of the chair's message that reached it at 20:24 UTC. It closed
+at its context line on 2026-12-18 after its push of the secret's shape and the added person's case, every commit pushed, by the
+chair's order of 22:01 UTC (S3 with K6-S (3) is one unit for one builder, too large for what was left).
 
 Seat: EDIT MODE 7, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 18:55 UTC by pointer at `0130dbfd65f44a196b74342dc1abd7fb0105a5bd`, where EDIT MODE 6 closed; its start
@@ -116,7 +118,13 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      alone. On the listed way and the import read, never the private link: a person's secret, and nothing else the switch withholds,
      is sent exactly when at the last press the card was open and the secret's eye written shown, and that eye has not been closed
      since; the card's eye wins; every other cut runs after it. On the import read a person whose entry withholds import takes none.
-     S3's measure was sent to the chair by message; nothing built of it. NEXT: point 7 (see the RESUME PLAN), after the chair's word.
+     S3's measure was sent to the chair by message; nothing built of it.
+  6h. THE CHAIR'S FIND ON 6g (22:01 UTC), CURED (EDIT MODE 8): the secret is laid as the source holds it, a string or an object (a
+     forged person's secret is an object), never null; the cases run on both shapes, red first on the object shape, a plant.
+  6i. THE CHAIR'S QUESTION (5) OF 21:32 UTC, ANSWERED WITH A CASE (EDIT MODE 8): no address check assumes the shape of an id: a
+     person the town editor adds (`npc_added_<n>`) has its secret's eye written and its card's eye closed, and every cut finds it as it
+     finds a born person, on the listed, import and players' reads (a pin, green).
+     NEXT: see the RESUME PLAN.
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -291,13 +299,15 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | S2 (b): the card closed (EDIT MODE 8) | the card's eye wins, at once and after a press | a pin | - |
 | S2 (b): No, one eye hidden (EDIT MODE 8) | that secret alone is not sent, the rest are (the positive control) | a pin | - |
 | S2 (b): the private link; the preview (EDIT MODE 8) | the private link sends no secret whatever the eye; the preview before the press equals the read after it | red on `3a8cb5a9` | the secrets' laying off: red |
+| S2 (b), both shapes (EDIT MODE 8, the chair's find of 22:01 UTC) | every S2 (b) case runs on a secret as a string and as an object (what, stakes), the hide included | red on `732ddeaf` (the object shape: three cases) | the shape test back to a string alone: red; sha256 equal after |
+| (5) an added person (EDIT MODE 8) | `npc_added_1` beside a born person: the secret's eye written and withholding that secret alone; the card's eye closed: name alone on every road, its id not sent | a pin | - |
 | L5 of 20:44 UTC: refused (EDIT MODE 8) | each locked state, each function that begins or changes, from each way it acts on: refused as not found, the row unchanged (way, slugs, copy) | red on `063f7e91` | the test taken out of each of the three in turn: red; sha256 equal after each |
 | L5 of 20:44 UTC: the ends (EDIT MODE 8) | each locked state: the three that end a share end it | a pin | - |
 | L5 of 20:44 UTC: active (EDIT MODE 8) | an active town begins, changes and makes a new link as before (the positive control) | a pin | - |
 | L5 of 20:44 UTC: parity (EDIT MODE 8) | each of the three equals its last writer's text (222, 222, 209) but for the test, once; the chain serves 225's; no end holds a test | red on `063f7e91` | (the same plants) |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 74 of 74. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 80 of 80. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -488,6 +498,32 @@ their red cases had stopped early at the base, so the base times were short. One
   servedHeldCopies (l) and (n), servedVeilWhole R13 and C17 part B). A share that begins still copies the hides as they stand, a
   frozen page included.
 
+## FOR THE MERGER: 225'S OWN WAVE, AS ITS BUILDER WOULD WRITE IT (the chair's word of 22:01 UTC; plain text, not the script)
+
+The rehearsal's manifest (`scripts/ops/migrationRehearsalCore.mjs`) ends at 217; the waves of 218 to 225 are written later in one
+unit by the builder of the owner's deploy list. 225's, for that builder:
+- from: 225, to: 225; id: edit-mode-shared-copy.
+- purpose: Edit mode's stored shapes and the shared copy. Three columns on the saved settlements table (the maker's edits, named
+  by the part; the shared copy a press writes; the time of the last press), filled for every town shared before it; two triggers
+  before every write (the guard: no client writes the copy or the edits, a share that begins is a press; the edits' check); the
+  maker's writes (the press, one part's words, one eye) and two reads for the maker alone (the preview, the status); every reader's
+  way in (the Gallery's page, the players' page, the import read, the tiles, the summaries, the shared campaign map's members)
+  re-stated to read the copy through one function and to cut what a closed eye withholds; the share family's three functions that
+  begin or change a share re-stated with the test of a town's access. No row is deleted; no policy changes.
+- the way back: documented manual reversal, by its own @rollback annotation: re-run the earlier bodies it names (223, 222, 217, 215,
+  209), drop its new functions and its two triggers, then drop the three columns. The last step destroys the maker's edits and every
+  shared copy, so it is the owner's act alone; forward-only by the wave policy otherwise.
+- what it makes: columns `settlements.dossier_edits`, `settlements.shared_copy`, `settlements.shared_at`; triggers
+  `trg_dossier_edits_guard`, `trg_dossier_edits_check`; functions `update_shared_page`, `save_dossier_part`, `set_dossier_eye`,
+  `preview_shared_page`, `shared_page_status`, `_dossier_edits_guard`, `_dossier_edits_check`, `_edit_part_at`, `_edit_part_fields`,
+  `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
+  `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut`, `_closed_houses_cut`, `_house_head`,
+  `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
+  `_closed_addresses_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_served_edits`, `_without_frozen_page`;
+  re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
+  `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
+  `share_settlement_unlisted`, `rotate_settlement_unlisted_slug`.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
@@ -497,7 +533,8 @@ Nothing yet.
 RULINGS THAT REACHED EDIT MODE 8 BY MESSAGE, in labels, by time: 20:24 UTC, E1 whole as handed on; G-P11, D1, E11's served form,
 L1 to L5, N1, N2, S1 to S6 with their particulars; the two small cures placed. 20:44 UTC, L5 covers three; (r) for a closed power; every form of the line; the running chains. 21:32 UTC, the rehearsal's
 manifest; K6 (people and history regenerated) and its server half K6-S (G1, G2); a plan for the kinds whose ids move; the question
-of an added person's id; the order.
+of an added person's id; the order. 22:01 UTC, the manifest closed (225's wave in STATE); a find on point 6 (the secret's shape), cured;
+S3 ruled; the order and the close.
 Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 19:47 UTC, (iii) read and standing; S1 the secret's mark stands;
@@ -547,7 +584,11 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 7 closed at its line; its last push is the lane's tip; read the lane by name. The order is the chair's of 19:47 UTC.
+EDIT MODE 8 closed at its line; its last push is the lane's tip; read the lane by name. Steps 5 to 6 and 6b's (1) and (5) are done
+(below). WHAT IS NEXT, IN THE CHAIR'S ORDER, EACH RULED BY MESSAGE (THE CHAIR SENDS IT AGAIN): (a) S3 (the old per-person reveal read
+as the secret's eye shown and no more, under a laid copy) WITH K6-S (3) (two rules in the guard when people or history are
+regenerated), ONE SECURITY UNIT, one push that ends the turn; (b) K6-S (4), a plan by message only; (c) point 7 below. Earlier
+history follows. The order before 20:24 UTC was the chair's of 19:47 UTC.
 E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
@@ -592,7 +633,8 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    K6 only: "when a town's people or history are regenerated, what the maker hid stays hidden, and what the maker showed or wrote
    passes to no other thing." (1) THE REHEARSAL'S MANIFEST (`tests/ops/migrationRehearsal.test.js` red by its guard): EDIT MODE 8
    measured that the manifest (`scripts/ops/migrationRehearsalCore.mjs`, MIGRATION_TRAIN_REPO_HEAD) ends at 217, so 218 to 225 all
-   lack a wave: more than a row; STOPPED and told the chair; build nothing of it before the chair's word. (5) ONE CASE: a person the
+   lack a wave: more than a row; STOPPED; RULED at 22:01 UTC: closed for this lane, 225's own wave written in plain text under FOR
+   THE MERGER (done). (5) DONE (a pin, green). ONE CASE: a person the
    town editor adds (id `npc_added_<n>`) is found by every address check and cut as a born person is (the card's eye, the secret's
    eye, every cut). (3) K6-S: two rules in `_dossier_edits_guard` (before every write, client roles, on an update): G1 a showing
    never passes to another person; G2 a hidden person stays hidden when moved to another key. MEASURE FIRST and message the chair if

@@ -1333,7 +1333,7 @@ begin
     select coalesce(jsonb_agg(
              case when jsonb_typeof(t.v) = 'object' and k.key = any(shown) and not ('npc:' || k.key) = any(closed)
                        and not (for_import and (s.gallery_member_overrides #> array[k.key, 'allowImport']) is not distinct from 'false'::jsonb)
-                       and jsonb_typeof(sec.v) = 'string'
+                       and jsonb_typeof(sec.v) in ('string', 'object') -- as the source holds it (the chair's find of 22:01 UTC)
                   then t.v || jsonb_build_object('secret', sec.v) else t.v end order by t.n), '[]'::jsonb)
       from jsonb_array_elements(served -> 'npcs') with ordinality as t(v, n)
      cross join lateral (select public._gallery_veil_card_id('npc', t.v) as key) as k
