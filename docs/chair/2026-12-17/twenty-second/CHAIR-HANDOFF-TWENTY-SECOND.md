@@ -1175,3 +1175,21 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     map, where a sheet belongs, and `drawings/FORGING-BOX.md` is unchanged.
   - 4. Y-41 STANDS as this amends it. TIPS, read by name at 05:33 UTC on 2026-12-18, unchanged but for the record's
     own: as Y-21 gives them.
+
+- **Y-43 THE BLOTS' SOFT EDGES: THE CHAIR'S NOTE WITHDRAWN, THE OWNER'S OWN DESIGN FOUND (written 05:55 UTC on
+  2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-42, of its last line as told in chat: "Tell me more", then "About My idea about the
+    button blots' soft edges is still only an idea."
+  - 2. FOUND, in reading for the answer: the blots' faded edges are the owner's own design, in the owner's words of
+    2026-12-15 recorded in the twenty-first chair's file ((h) "replace every single square button in the entire
+    website with one that has the blotched faded edges"; (j) "ink blotches that also act as organic button throughout.
+    and full colors that fade as they get towards the edge to match the paper"), and they are drawn by the paper's own
+    recipe (`src/styles/blot.css`, its outlines generated as the paper's are).
+  - 3. THE CHAIR'S VIEW, as told to the owner: the note in Y-39 point 3 (c), that the blots' soft, almost airbrushed
+    edges would look made by hand if drier, is WITHDRAWN. The soft edge is the point, for the reason the owner gave
+    for the paper (Y-42): ink and paper are one family, the colour soaking into the page as the painting fades into
+    it, where a dry, hard edge would look stuck on; up close on the cream pages it reads so (the forge's button, the
+    black Overview tab, the pricing buttons). Only the gold button on the dark home cover reads more as a glow than as
+    ink; the cover being the desk at night by lamplight, that suits it, and it is left as it is. Nothing is offered.
+  - 4. Y-42 STANDS. TIPS, read by name at 05:55 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
+    them.
