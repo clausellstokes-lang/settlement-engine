@@ -31,23 +31,34 @@ in the section CURES AFTER 5 below.
 
 A successor on another account starts here alone.
 
-CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
-(push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); (d) the /settlements
-rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); (e) the
-`accountGalleryLazy` anchor BUILT (push 24), its attribution MADE AND SENT (push 25); (f) BUILT (push 24); (d)'s banking waits
-for the chair's word (asked after push 25). (ii) BUILT where its cause is
-this lane's (push 26), the rest named; L29 CURED (push 27). NEXT, IN ORDER: the chair's word on (d) (asked after push 27; if
-it says teach the walk a stylesheet arm, build that red first, then the count; if it says the sheets are judged by the sheet
-guards, bank `ROUTE_BASELINE` row by row to the exact live count (each row's old and new in STATE, only down) and the
-anti-vacuity floor 2,000 to the live judged count (1,342 after push 23), with a case pinning the walk's reach: its routes
-(35 and more), its files (613 at the tip), its sub-floor keys (10)); the census's third red (SampleCard's tags) as the chair
-rules; then L31 (`doorSites.walker`), L32 (`negativeAssertionAnchor` NEW list: 49 files, many other lanes'), L33 (anti-vacuity
-Rule 2 on `tests/security/simulationRailReadsThePage`: a security file, name it), L34 (`surveyorInterpretApplyPanel`,
-`createModeAsksBeforeDiscard`), L35 (one stale comment), L36 (two Forge form timing cases), L40 to L43 (L43's files each re-run
-alone; `landingFixtureFreshness` is Y-17 (g), touched by no one); then (iii) for the unit and design tables alone L28's census, (e) L25's attribution and the
-`accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
-and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
-BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
+CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 5 CLOSED at its line after push
+30. BUILT: Y-17 point 2 (a) L23 (push 21, and the chair's one word, push 28); (b) (push 20); (c) L28 the raw button (push 22);
+(d) the /settlements rise (push 23) and the census's misclassified red (SampleCard's tags at 14 px, push 29); (e) the
+`accountGalleryLazy` anchor (push 24) and the attribution (push 25, sent); (f) (push 24); (ii) where its cause is this lane's
+(push 26); L29 (push 27, turned round by the chair, push 29). HELD by Y-15 point 4: (c) the packets (`validate:packets` stays
+red; never cured here) and (e) L22.
+NEXT, IN ORDER, BY THE CHAIR'S RULING OF 17:03 UTC ON QUESTION 1 (THE OWNER'S FLOORS FOLLOW THE SIZES INTO THE SHEETS):
+(1) THE CHAIR'S WORD ON THE SHEET ARM'S MEASURE (sent at the close, 88 reds, over the ruling's "about fifteen": the ruling
+says stop after the measure and send the table before curing). The measure is `tools/sheetFloors.measure.mjs` beside this file
+(`node <it> <checkout>`): every `.css` a route's closure or `main.jsx`/`App.jsx` imports (70 sheets), every `font-size` resolved
+at 390 and 1440 (rem x16, vw, `var()` through every sheet's custom properties taking the smallest definition, `clamp`/`min`/
+`max`/`calc`), against 12 px at 390 and 14 px at 1440; relative sizes (em, %, inherit, cqi) listed apart (13 sites). 653
+judged, 88 red: 77 are `var(--lk-t5)` (`--oc-type-uiS`, 12.5 px) at 1440 in 17 organic sheets (`organicDevices.css` 22,
+`organicEditStack.css` 16, `organicWarFaith.css` 9, ...); `--oc-type-eyebrow` (11.03 px at 390, 12 at 1440) on `.oc-eyebrow`
+and `.oc-rubric` (`organicKit.css`); `galleryVisit.css` `.gv-comment__maker` 0.68rem (both widths), `.gv-comment__pinned` 0.8rem
+and `.gv-comments__count` 0.85rem (1440); `index.css` `.root-error-boundary pre` 12px (1440); `organicInstitutionsRoll.css`
+`.lk-houses-links` `font-size: 0` (a layout device, not text: name it to the chair as such). (2) ON THE CHAIR'S WORD: build the
+arm as a guard of its own (the smaller choice: `tests/design/routeSheetFloors.test.js`, the measure's logic with controls on
+strings, red first), cure each red by the smallest size that clears the floor at each width (likely one token move for
+`--oc-type-uiS`/`--lk-t5` and `--oc-type-eyebrow` in `src/styles/organicVars.css`, a look move FOR STRIKING, old beside new),
+then (3) bank `phoneChromeFloor.census`'s `ROUTE_BASELINE` row by row to the exact live count (old and new in STATE, only down)
+and its anti-vacuity floor 2,000 to the live judged count (1,342 after push 23; measure again: SampleCard moved), with a case
+pinning the walk's reach (routes 35+, files 613 at push 23, sub-floor keys 10). NEVER the banking before the sheet arm. Then
+L31 (`doorSites.walker`), L32 (`negativeAssertionAnchor`: 49 files, many other lanes'), L33 (Rule 2 on a security file: name it),
+L34, L35, L36, L40 to L43, then (iii) for the unit and design tables alone. The browser table is CURES BROWSER 1's.
+TOOLS BESIDE THIS FILE (records, not tests): `tools/phoneCensus.byFile.mjs` (`node <it> <checkout> <out.json>`: the census's own
+derivation and scanner, per file). Remade in scratch, not kept: the observing vite config of push 25 (the repository's config
+plus one `generateBundle` plugin writing each chunk's modules) and the attribution diff.
 
 CURES AFTER 4'S PLACE (read first; it supersedes the "NEXT, IN ORDER" of point 5 where they differ). BUILT: Y-15 point 4
 (d) (push 16), (a) (push 17), (b) whole (push 18; ARM 3's strip by the chair's 09:01 ruling, push 20). HELD by Y-15: (c) and (e). THE CHAIR'S
@@ -163,7 +174,8 @@ point 5.
 | 26 | `6d4be0b425` | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
 | 27 | `da9c2907a9` | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
 | 28 | `e831034e17` | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
-| 29 | (this commit) | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
+| 29 | `de97797d82` | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
+| 30 | (this commit) | CURES AFTER 5: STATE whole; the sheet arm's measure (88 reds) sent; the two measure tools kept beside STATE; CURES AFTER 5 closed |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -692,6 +704,12 @@ server centres them on the base too (its style order differs), so no browser cas
   stylesheet arm FIRST (every font-size of every sheet a route reaches, resolved, against the floors), red first; cure each red
   by the smallest clearing size; ONLY THEN bank the inline count; if the arm reds more than about fifteen places, stop after the
   measure and send the table.
+
+## CURES AFTER 5 CLOSED
+
+At its context line, after push 30, every commit pushed. Built and pushed: L23, L28's raw button and rise, the census's
+misclassified red, L25's anchor, sentinels and attribution, (ii) in part, L29, the chair's 16:13 and 17:03 rulings. Waiting for
+the chair: the sheet arm's measure (88 reds). Not reached: the census banking (after the arm), L31 onward, (iii).
 
 ## CURES AFTER 4 CLOSED
 
