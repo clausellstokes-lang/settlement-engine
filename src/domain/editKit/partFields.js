@@ -11,7 +11,10 @@
  * homes it would add here; a line a tab composes when it draws has no path in the record, so it has no field.
  */
 
+/** @typedef {{ home: string[], list: boolean, fields: Array<[string, string|null]> }} PartKind */
+
 /** Where each kind of part lives in the record, and its fields in the order the page prints them: [key, lead]. */
+/** @type {Readonly<Record<string, PartKind>>} */
 export const PART_KINDS = Object.freeze({
   founding: { home: ['history', 'founding'], list: false,
     fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
@@ -21,7 +24,8 @@ export const PART_KINDS = Object.freeze({
     fields: [['description', null]] },
 });
 
-const at = (record, path) => path.reduce((o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
+/** @param {unknown} record @param {Array<string|number>} path @returns {unknown} */
+const at = (record, path) => path.reduce((/** @type {any} */ o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
 
 /**
  * @param {unknown} record  the saved record (the settlement)
@@ -32,24 +36,29 @@ const at = (record, path) => path.reduce((o, k) => (o != null && typeof o === 'o
 export function partFields(record, kind, index) {
   const k = PART_KINDS[kind];
   if (!k || !record || typeof record !== 'object') return [];
-  const base = k.list ? [...k.home, index] : k.home;
   if (k.list && !Number.isInteger(index)) return [];
-  const part = at(record, base);
+  /** @type {Array<string|number>} */
+  const base = k.list ? [...k.home, /** @type {number} */ (index)] : k.home;
+  const part = /** @type {any} */ (at(record, base));
   // a list item that is itself a string is one field with no lead
   if (typeof part === 'string') return part.trim() ? [{ path: base, lead: null, words: part }] : [];
   if (!part || typeof part !== 'object') return [];
+  /** @type {{ path: Array<string|number>, lead: string|null, words: string }[]} */
   const out = [];
   for (const [key, lead] of k.fields) {
     const v = part[key];
     if (typeof v === 'string' && v.trim()) out.push({ path: [...base, key], lead, words: v });
-    else if (Array.isArray(v)) v.forEach((x, j) => { if (typeof x === 'string' && x.trim()) out.push({ path: [...base, key, j], lead, words: x }); });
+    else if (Array.isArray(v)) v.forEach((/** @type {unknown} */ x, /** @type {number} */ j) => { if (typeof x === 'string' && x.trim()) out.push({ path: [...base, key, j], lead, words: x }); });
   }
   return out;
 }
 
-/** The path of a part's home, for the gold quill's "any field under it holds an edit". */
+/**
+ * The path of a part's home, for the gold quill's "any field under it holds an edit".
+ * @param {string} kind @param {number} [index] @returns {Array<string|number>|null}
+ */
 export function partPath(kind, index) {
   const k = PART_KINDS[kind];
   if (!k) return null;
-  return k.list ? [...k.home, index] : [...k.home];
+  return k.list ? [...k.home, /** @type {number} */ (index)] : [...k.home];
 }
