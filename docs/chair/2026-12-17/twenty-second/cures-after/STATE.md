@@ -36,17 +36,12 @@ point 4 and Z-7 points 3 to 5. Its pushes continue the table below from 31; its 
 
 A successor on another account starts here alone.
 
-CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). Z-7 point 5, in order: (a) BUILT, the guard
-`tests/design/routeSheetFloors.test.js`; (b) BUILT, ruled YES by the chair at 18:02 UTC (the names move; the six controls grow
-with them; a fixed box is measured at 1440 and 640 and its words must stand whole); (c) BUILT; (d) BUILT in the guard (the
-device named and checked). NEXT: (e) every dossier case of look, order and a phone's overflow, run by name, a break cured where
-it lies (by the box, never by the size); the neighbour card's two tabs (`.lk-edit-tab`, min-height fixed) measured at 1440 and
-640; the bookmark's action lines' widths at 1280, 1440 and 1920 named in STATE FOR THE MERGER (CURES BROWSER 1's guard: whole on
-one line where the box reaches 13.5rem); (f) pictures old beside new at 1440 and 390 from the built site (`vite build --mode
-e2e`, `vite preview`): the Overview, a field-list tab, a card tab, the bookmark, the Gallery town page with comments, each of
-the six controls in one crop pair at least, one whole dossier page; filed in `pictures/` beside this file, paths sent to the
-chair; nothing else built upon (b) before they are sent; (g) then the inline census banked exactly (see CURES AFTER 5'S PLACE
-(3)). Then L31 onward as below.
+CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). Z-7 point 5, in order: (a), (b), (c), (d)
+BUILT (push 31; (b) ruled YES by the chair at 18:02 UTC); (e) RUN (push 32: no red caused; the fixed box measured; the
+bookmark's lines FOR THE MERGER); (f) PICTURES FILED (push 32, `pictures/z7-*`), paths sent to the chair. NEXT: (g) the inline
+census banked exactly (see CURES AFTER 5'S PLACE (3): `phoneChromeFloor.census` ROUTE_BASELINE row by row to the live count,
+only down; its anti-vacuity floor to the live judged count; a case pinning the walk's reach), the owner may still strike (b)
+from the pictures. Then L31 onward as below.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 5 CLOSED at its line after push
 30. BUILT: Y-17 point 2 (a) L23 (push 21, and the chair's one word, push 28); (b) (push 20); (c) L28 the raw button (push 22);
@@ -194,6 +189,7 @@ point 5.
 | 29 | `de97797d82` | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
 | 30 | `2eaac2c441` | CURES AFTER 5: STATE whole; the sheet arm's measure (88 reds) sent; the two measure tools kept beside STATE; CURES AFTER 5 closed |
 | 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, (this commit) | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
+| 32 | (this commit) | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -747,6 +743,52 @@ server centres them on the base too (its style order differs), so no browser cas
   `WizardOutputToolbar.jsx` LOOK_LABEL); the controls among them: `.lk-act__press`, `.lk-tabs__group`, `.lk-edit-tab`,
   `.lk-fold__summary`, `.lk-sl-list a`, `.oc-rubric` (Register's summary). The 15 unit files that read the names or the tokens:
   green but three base reds (`organicSamples` 1, `dossierRailLive` 1, `sectionListLive` 1, each on the base table).
+- (e) THE DOSSIER'S CASES OF LOOK, ORDER AND A PHONE'S OVERFLOW, RUN BY NAME AFTER (b) (push 32). BROWSER, 23 specs, both projects
+  (the scratch config of point 3; `mobile-safari` drawn by the container's chromium at the iPhone 13's size), on the tip and on a
+  base worktree at `2eaac2c441be`, each in the background: `bookmarks-one-spot`, `box-action-lines`, `dossier-bar-box-joint`,
+  `dossier-bar-scrolls`, `dossier-bookmarks-box`, `dossier-bookmarks`, `dossier-box-outline`, `dossier-ground`,
+  `dossier-sheet-head`, `dossier-wheel`, `draft-actions-box`, `draft-bar-name-first`, `draft-verbs-box`,
+  `edit-mode-verbs-in-the-box`, `frame-floating-panel`, `frame-ribbon-shut`, `mobile-pointer-targets`, `notes-tab-column`,
+  `phone-horizontal-overflow`, `saved-bar-name-first`, `war-tab-column`, `tonight-sheet-pinned`, `look-buttons-guarantees`. Base
+  51 failed, 244 passed; the tip 53 failed, 242 passed, 55 skipped both. The 51 are the same cases on both (the browser table,
+  CURES BROWSER 1's). The two more on the tip (`bookmarks-one-spot` "one spot at 1,440 by 900 and 1,920 by 1,080" chromium, a
+  1.3 px offset; `saved-bar-name-first` "at 1440" mobile-safari, "the search line stands") are GREEN RUN ALONE on the tip (7 of 7):
+  load in a two-worker run, not the sizes. UNIT AND DESIGN: `lookOrder`, `dossierPhoneFloorAllViews`, `dossierPhoneProse`,
+  `organicHousesTowns`, `organicLedgerTowns`, `organicPeopleTowns`, `organicSampleTowns`, `organicOneForm`,
+  `organicPeopleRollSheet`, `siteGrammarSheet`: 74 passed, 6 red, each on the base table (`dossierPhoneFloorAllViews` 2,
+  `organicHousesTowns` 2, `organicPeopleTowns` 2). NO RED CAUSED BY THE LARGER LABELS; nothing cured.
+- THE FIXED BOX (the chair's 18:02 point 3): the neighbour card's two tabs (`.lk-edit-tab`, min-height 2.75rem) stand behind the
+  Realm's closed door (`SettlementDetailLinkNeighbourCard.jsx` draws them only where `doorClosed(DOOR.REALM)` is false; REALM is
+  closed in this release), so no page draws them. By arithmetic at the new size (14 px from 640 px, the house line, so 640 and
+  1440 alike): each tab's words are one line of about 19 px in a box of 44 px (0.4rem padding), the box's width free (no width
+  set, a flex row with no wrap of two tabs of about 140 and 120 px): the words stand whole. Not pictured (no page draws them).
+  `Register.jsx`'s summary (`.oc-rubric`): mounted by no file of the app; not pictured.
+- FOR THE MERGER, THE BOOKMARK'S ACTION LINES (the chair's 18:02 point 5; CURES BROWSER 1's `box-action-lines` R2 on its own
+  branch: whole on one line where the box reaches 13.5rem). Measured on the made draft's box with the four named lines laid in
+  as that case lays them, the line's scrollWidth over its clientWidth, OLD (`2eaac2c441be`) then NEW (this lane). The press's
+  words stand at 15 px in the box on both (set by the box, not by the names); only the quiet word (`.lk-act__state`, --lk-t5) grew.
+  | line | 1280 (box 184) | 1440 (box 184) | 1920 (box 216) |
+  |---|---|---|---|
+  | Narrate again + 5 credits | 175/151 to 181/151 | 175/144 to 181/144 | 175/168 to 181/168 |
+  | Buy this dossier + At launch | 166/151 to 173/151 | 166/144 to 173/144 | 166/166 (one line) to 173/168 (over) |
+  | Apply your first event | 175/151, the same | 175/144, the same | 175/168, the same |
+  | Export + Save first | 132/132 to 138/138 (one line) | 132/132 to 138/138 | 132/132 to 138/138 |
+  A line with a quiet word grows by 6 to 7 px; a line without one does not move. At 1920 (box 216 px, 13.5rem) "Buy this dossier +
+  At launch" stood on one line and no longer does: where the two branches meet, R2 at 1920 needs it whole; the merger cures it in
+  the box (its width, or the quiet word's form), never by the size. (On this base "Narrate again" and "Apply your first event"
+  already overran at 1920; the other branch's box width differs.)
+- (f) THE PICTURES, OLD BESIDE NEW (push 32): from the BUILT sites (`vite build --mode e2e`, `vite preview`; the Gallery from a
+  build with the configured backend's mock values, answered from fixed data), old `2eaac2c441be` beside new, at 1440 and 390, one
+  saved village (the landing's seed) on both sides. In `pictures/` beside this file, each `z7-<name>-old-new.png`:
+  `overview-1440`, `overview-390` (the Overview, first screen); `overview-whole-1440`, `overview-whole-390` (a whole dossier
+  page); `tab-fields-Economics-1440`/`-390` (a tab with field lists: its labels at 14 px on a desk); `tab-cards-NPCs-1440`/`-390`
+  and `tab-cards2-Institutions-1440`/`-390` (tabs with cards); `tab-fold-Power-1440`/`-390` and `control-foldsummary-1440`/`-390`
+  (a fold summary); `bookmark-1440`/`-390` (the bookmark; on a phone its menu opened); `control-actionpress-1440`/`-390` (the box's
+  presses: 15 px in the box, unchanged); `control-sectionlinks-1440` (the section links); `control-tabgroups-1440`/`-390` (the
+  main tab groups); `gallery-top-1440`/`-390` and `gallery-comments-1440`/`-390` (the Gallery's page of a town and its comments:
+  the maker's mark, the count, the pin, and the comments' Reply and Report presses, `.lk-act__press`, at 14 px on a desk). On a
+  phone nothing of --lk-t5 moves; the eyebrow 11 to 12 px. The tools that made them stand beside this file
+  (`tools/z7Pictures.shots.mjs`, `tools/z7Pictures.combine.mjs`; records, not tests).
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
