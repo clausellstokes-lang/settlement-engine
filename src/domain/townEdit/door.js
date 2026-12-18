@@ -1,0 +1,124 @@
+/**
+ * domain/townEdit/door.js: THE ONE DOOR every town change passes through (TOWN PEOPLE 1, unit P0).
+ *
+ * The town editor (the owner's order of 2026-12-18) changes a saved town that is not yet canon by
+ * one change at a time: adding or removing an institution, a crisis, a trade good or a person, or
+ * picking another option for a person's attribute. Each kind of change is a module in the table
+ * of kindTable.js; this door is the only way any of them is applied.
+ *
+ * `applyTownChange(save, change)` takes THE SAVED TOWN (a library row: `{ id, settlement, ... }`,
+ * the record under `settlement`) and ONE CHANGE (`{ kind, ...its own fields }`), and returns
+ *   { ok: true, town, delta }   town: the next saved town, `{ ...save, settlement: next }`;
+ *                               delta: what the change adds, changes and removes (delta.js)
+ *   { ok: false, code }         a refusal; nothing is written anywhere
+ *
+ * THE DOOR'S PROMISES, each held by a case (tests/domain/townEdit/door.test.js):
+ *   - it never changes what it was handed: the kind works on a copy of the record and of the change;
+ *   - a canon town is refused (`canon_locked`, by `isCanonSave`, D3) before any kind runs;
+ *   - the same town and the same change give the same result, every time (a kind may draw only
+ *     from streams keyed by what it is handed, never from a clock or Math.random);
+ *   - a kind's delta is checked for shape, and a malformed one is refused (`bad_delta`).
+ *
+ * THE REFUSAL CODES OF THE DOOR: `no_settlement`, `canon_locked`, `bad_change`, `unknown_kind`,
+ * `bad_delta`. A kind refuses with codes of its own, handed through as they are.
+ *
+ * Nothing here reads the store, the browser, the network or a clock.
+ */
+import { isCanonSave } from '../campaign/canon.js';
+import { deepClone } from '../clone.js';
+import { deltaFault } from './delta.js';
+import * as KIND_TABLE from './kindTable.js';
+
+/** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+
+/**
+ * One change: its kind's word and the kind's own fields.
+ * @typedef {{kind: string} & Record<string, unknown>} TownChange
+ */
+
+/**
+ * What a kind returns.
+ * @typedef {{ok: true, settlement: Record<string, any>, delta: DeltaLine[]} | {ok: false, code: string}} KindResult
+ */
+
+/**
+ * A kind of change: the default export of a module named in kindTable.js. `apply` is handed a
+ * COPY of the record and a copy of the change, and may change the copy it was handed.
+ * @typedef {Object} TownChangeKind
+ * @property {string} kind the change's word, as `change.kind` names it
+ * @property {(settlement: Record<string, any>, change: TownChange) => KindResult} apply
+ */
+
+/**
+ * What the door returns.
+ * @typedef {{ok: true, town: Record<string, any>, delta: DeltaLine[]} | {ok: false, code: string, detail?: unknown}} DoorResult
+ */
+
+/**
+ * The kinds of a table, by their word. Two kinds of one word make the table unusable.
+ * @param {Record<string, unknown>} table
+ * @returns {Map<string, TownChangeKind>}
+ */
+export function kindsByWord(table) {
+  /** @type {Map<string, TownChangeKind>} */
+  const byWord = new Map();
+  for (const value of Object.values(table)) {
+    const kind = /** @type {TownChangeKind} */ (value);
+    if (!kind || typeof kind.kind !== 'string' || typeof kind.apply !== 'function') {
+      throw new TypeError('townEdit: a kind module must export { kind, apply } by default');
+    }
+    if (byWord.has(kind.kind)) throw new TypeError(`townEdit: two kinds named ${kind.kind}`);
+    byWord.set(kind.kind, kind);
+  }
+  return byWord;
+}
+
+/**
+ * The door, with the table of kinds handed in. `applyTownChange` is this door over the real table.
+ * @param {Map<string, TownChangeKind>} kinds
+ * @param {unknown} save
+ * @param {unknown} change
+ * @returns {DoorResult}
+ */
+export function runTownChange(kinds, save, change) {
+  if (!save || typeof save !== 'object') return { ok: false, code: 'no_settlement' };
+  const row = /** @type {Record<string, any>} */ (save);
+  const settlement = row.settlement;
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) {
+    return { ok: false, code: 'no_settlement' };
+  }
+  if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
+  if (!change || typeof change !== 'object' || Array.isArray(change)) return { ok: false, code: 'bad_change' };
+  const word = /** @type {Record<string, unknown>} */ (change).kind;
+  if (typeof word !== 'string') return { ok: false, code: 'bad_change' };
+  const kind = kinds.get(word);
+  if (!kind) return { ok: false, code: 'unknown_kind' };
+
+  const result = kind.apply(deepClone(settlement), /** @type {TownChange} */ (deepClone(change)));
+  if (!result || typeof result !== 'object') return { ok: false, code: 'bad_delta' };
+  if (!result.ok) {
+    const refusal = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result)).code;
+    const code = typeof refusal === 'string' && refusal ? refusal : 'refused';
+    return { ok: false, code };
+  }
+  if (!result.settlement || typeof result.settlement !== 'object' || Array.isArray(result.settlement)) {
+    return { ok: false, code: 'bad_delta' };
+  }
+  const fault = deltaFault(result.delta);
+  if (fault) return { ok: false, code: 'bad_delta', detail: fault };
+  return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta };
+}
+
+/** @type {Map<string, TownChangeKind>|null} */
+let realKinds = null;
+
+/**
+ * THE ONE DOOR. Every town change passes through here.
+ * @param {unknown} save the saved town: a library row holding the record under `settlement`
+ * @param {unknown} change one change, `{ kind, ...fields }`
+ * @returns {DoorResult}
+ */
+export function applyTownChange(save, change) {
+  if (!realKinds) realKinds = kindsByWord(/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (KIND_TABLE)));
+  return runTownChange(realKinds, save, change);
+}
