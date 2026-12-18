@@ -20,6 +20,6 @@ base of this lane (the twelfth merge, `3dec08d47583`). "new" is this lane.
 6. `6-main-tabs-pointer-on-another-*.png`: a set whose chosen one is not the black blot. The main tabs, with the pointer on
    "World", which is not chosen. OLD: World does not change. NEW: World wears the black blot. Summary, the chosen tab, keeps its
    box: it is not black, so it takes no grey. This is listed for the owner to strike (Z-7 point 7). The same holds for the
-   dossier's verbs, the segmented press, the Gallery's tabs and the ledger's filters.
+   dossier's verbs, the Gallery's tabs and the ledger's filters. The segmented press is not reached: it keeps its look.
 
 Not shown: on a touch device nothing changes, and where less motion is asked the change comes at once, with no fade.
