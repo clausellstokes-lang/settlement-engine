@@ -56,10 +56,14 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       without them: MEASURED by EDIT MODE 6 and sent to the chair by message; BUILT for every line the measure left no choice
       on, red first with plants (below): with no thieves' guild left open, its lead, its row and its hook read as in a town
       without it and its own row of crime leaves; with no smuggling house left open, a smuggling hook leaves; with no house of
-      crime left open, the survival line is the one with no network. TWO CHOICES WAIT FOR THE CHAIR'S RULING (the criminal
-      income row; the services a town without such houses would hold): NOTHING BUILT for them. A FINDING WAS SENT TO THE CHAIR
+      crime left open, the survival line is the one with no network. RULED BY THE CHAIR BY MESSAGE at 16:30 UTC and BUILT: the
+      criminal income row, where a read sends it, keeps its figure and reads the label and sentence the engine gives over the
+      labels left (a parity case against the engine's rule, red first, with a plant); the services a town without such houses
+      would hold are not added. (4 (a))'S LIMIT, in plain words: the cut only swaps words inside what is sent and takes away,
+      never adds, so a list may be shorter than in a town without the closed houses. A FINDING WAS SENT TO THE CHAIR
       BY MESSAGE by EDIT MODE 6 (security class), and cured as proposed: a closed house of crime is withheld under every
-      spelling the served record copies it by, a maker's rename included; a spelling an open house also gives stays.
+      spelling the served record copies it by, a maker's rename included; a spelling an open house also gives stays. The server's
+      table of those spellings equals the engine's, row for row (a parity case: a label added to the engine reds it).
       (4 (b)) A LIMIT: Figures worked out over the whole town are served as computed.
       SQUARING (j) WITH (4 (b)), in plain words: (j) covers the figures a players' page prints for each power (its share, its
       rank and the like, `printedFigures.js`): none is computed with a closed power, and a closed power prints by its name
@@ -149,9 +153,12 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | the find, ruled at 11:35 UTC: the sweep | generated towns of every tier, two seeds; every such house closed, on the four roads, then each alone: no string is its name or catalogue id, no kind of crime it alone gives is told | red on `671213a9` | the name cut out: red; the kinds read again out: red; sha256 equal after each |
 | (4 (a)), in the sweep (EDIT MODE 6) | no label of a closed house of crime in the safety list, no smuggling hook with no smuggling house open, no network survival line with no house of crime open; the label table covers every listed label; a positive control of a label that is not its house's name | the label: red on `4a976521` | the other spellings not passed to the cut: red; sha256 equal after |
 | (4 (a)), a town of every such line (EDIT MODE 6) | open: every line served as held (the positive control); all closed: the guild's lead, row and hook read as without it, its row of crime and the smuggling hook leave, the label leaves, the survival line has no network; the gangs alone: their label leaves, the rest stays; the guild alone, renamed: its label and spellings leave by its catalogue id; on the listed, import and players' reads, and the hooks on the one road that serves them (the switch on "No") | red on `4a976521` (three of four) | the other spellings not passed: red; the lines' cut not called: red; sha256 equal after each |
+| (4 (a)), the criminal income row (EDIT MODE 6, ruling A) | open: the row as computed; all closed: the row stays with its figure and reads the generic words; the guild alone closed: the words the labels left give | red on `893cdfd4` | the row's swap taken out: red; sha256 equal after |
+| parity: the income row's words | the server's words equal the engine's rule over every set of seven labels and four capture shares; every label the rule gives is met | red on `893cdfd4` (the function absent) | the capture share's threshold moved by one: red; sha256 equal after |
+| parity: the spellings' table | each row of the engine's label table, by catalogue id (renamed) and by name, gives its two spellings; the server's table holds no row the engine lacks | a pin, green on `893cdfd4` | one row replaced: red; sha256 equal after |
 | the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the veil's own drop of a closed house's services taken out: red; sha256 equal after |
 
-The case file now holds 29 of 29.
+The case file now holds 31 of 31.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -288,6 +295,10 @@ their red cases had stopped early at the base, so the base times were short. One
 - Y-2 point 2 (e), PREFERRED, NOT TAKEN YET: the copy holds the whole record, as the reads must cut it afresh at every
   read for a hide to act at once (Y-4 point 2); a copy cut at the press could not be cut again by a hide made after it.
 
+## FOR THE CHAIR
+
+- (EDIT MODE 6, ruling A) the client's veil, a second defense, unchanged: the reader's page may still show no criminal income row.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
@@ -296,7 +307,8 @@ Nothing yet.
 
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
 is built and what is owed; 16:16 UTC, two new reads for the maker alone (the preview read and the status) and the order after
-(r); 16:19 UTC, the plant accepted, pushed words say what only. Never pushed; a successor asks the chair for them.
+(r); 16:19 UTC, the plant accepted, pushed words say what only; 16:30 UTC, (r)'s measure ruled (A, E, B to D, the find, the
+limit), a date corrected. Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
@@ -330,13 +342,12 @@ EDIT MODE 6 is at work; its last push is the lane's tip; read the lane by name. 
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
    for entries newer than Z-1 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 29 of 29, `tests/security/closedPowerFigures.test.js`
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 31 of 31, `tests/security/closedPowerFigures.test.js`
    3 of 3; the whole-chain files as listed in the newest commit's message.
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook or a test that boots the chain runs.
-4. (r) (the ruling of 12:37 UTC, 4 (a)): built but for the two choices the chair rules (the criminal income row; the services a
-   town without such houses would hold); build them as ruled, red first, with a plant.
+4. (r) (the ruling of 12:37 UTC, 4 (a)): BUILT as ruled at 16:30 UTC.
 5. THE TWO READS FOR THE MAKER ALONE (the chair's 16:16 message): (S1) the preview read, what a reader on the given way would be
    sent if the maker pressed now, for the maker alone, writing nothing; its case a parity (the preview before a press equals the
    reader's read after it, field for field, times aside, on each way, over every kind of cut), with a plant; a never-shared

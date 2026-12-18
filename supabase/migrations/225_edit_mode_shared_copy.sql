@@ -26,7 +26,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._closed_kinds_cut, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -528,6 +528,23 @@ begin
   end if;
   -- in the economy, the closed houses' other spellings leave too (the safety list's labels, a catalogue name)
   es := public._closed_names_cut(es, names || spellings);
+  -- (the chair's ruling A by message, 16:30 UTC on 2026-12-18) the criminal income row, where it is sent, keeps its figure and
+  -- reads the words the engine gives over the labels left in the safety list (economicState.js; domain/criminalIncome.js)
+  if jsonb_typeof(es -> 'incomeSources') = 'array' then
+    es := jsonb_set(es, '{incomeSources}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' and (r.v -> 'isCriminal') = 'true'::jsonb
+                                      and (r.v ->> 'source') in ('Criminal Syndicate Revenue', 'Thieves'' Guild Revenue', 'Smuggling Network Revenue',
+                                                                 'Shadow Economy (untaxed)', 'Black Market Revenue')
+                                     then r.v || public._closed_income_words(
+                                            array(select lower(x #>> '{}')
+                                                    from jsonb_array_elements(case when jsonb_typeof(es #> '{safetyProfile,criminalInstitutions}') = 'array'
+                                                                                   then es #> '{safetyProfile,criminalInstitutions}' else '[]'::jsonb end) as x
+                                                   where jsonb_typeof(x) = 'string'),
+                                            case when jsonb_typeof(es #> '{safetyProfile,blackMarketCapture}') = 'number'
+                                                 then (es #>> '{safetyProfile,blackMarketCapture}')::numeric end)
+                                     else r.v end order by r.n), '[]'::jsonb)
+        from jsonb_array_elements(es -> 'incomeSources') with ordinality as r(v, n)));
+  end if;
   -- the kinds of crime the institutions' names give (priorityHelpers.js :: getInstitutionNames), read again over the names
   -- left: a kind the closed houses alone gave reads false, as in a town without it
   for p in select array['compound', 'inst'] union all select array['safetyProfile', 'compound', 'inst'] loop
@@ -572,6 +589,32 @@ begin
 end;
 $$;
 revoke all on function public._closed_houses_cut(jsonb, text[], text[]) from public, anon, authenticated;
+
+-- The criminal income row's label and sentence over the safety list's labels (each lower case) and the capture share, as the
+-- engine writes them (domain/criminalIncome.js :: criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc).
+create or replace function public._closed_income_words(labels text[], bmc numeric)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+           'source', case when f.g and f.m then 'Criminal Syndicate Revenue'
+                          when f.g then 'Thieves'' Guild Revenue'
+                          when f.sm then 'Smuggling Network Revenue'
+                          when coalesce(bmc >= 20, false) then 'Shadow Economy (untaxed)'
+                          else 'Black Market Revenue' end,
+           'desc', case when f.g then 'Guild-run fencing, extortion and black-market trade'
+                        when f.sm then 'Smuggling, contraband and protection rackets'
+                        else 'Untaxed trade, fencing and theft' end
+                   || ' bring money in here, '
+                   || case when coalesce(cardinality(labels), 0) > 0 then 'but it goes to the criminals who run them and the treasury sees none of it'
+                           else 'but none of it reaches the treasury' end || '.')
+    from (select exists (select 1 from unnest(labels) as l where position('guild' in l) > 0 or position('thieves' in l) > 0) as g,
+                 exists (select 1 from unnest(labels) as l where position('black market' in l) > 0 or position('underground' in l) > 0) as m,
+                 exists (select 1 from unnest(labels) as l where position('smuggl' in l) > 0) as sm) as f;
+$$;
+revoke all on function public._closed_income_words(text[], numeric) from public, anon, authenticated;
 
 -- The two other spellings of a house of crime (safetyProfile.js :: CRIMINAL_INST_LABELS, matched by catalogue id first and by
 -- name only where no id is stamped, as institutionClassify.js :: institutionMatchesNativeName): its catalogue name and its

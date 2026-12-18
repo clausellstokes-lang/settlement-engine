@@ -20,6 +20,9 @@ import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { institutionCategoryFlags } from '../../src/generators/roleCategory.js';
+import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
+import { criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc } from '../../src/domain/criminalIncome.js';
+import { readFileSync } from 'node:fs';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -893,12 +896,16 @@ describe("the chair's ruling by message (G (d)): the server's test of a house th
   });
 });
 
-/** The safety list's label of a house of crime (safetyProfile.js :: CRIMINAL_INST_LABELS, by catalogue id, else by name). */
-const CRIME_LABELS = { thieves_guild_chapter: "thieves' guild chapter", thieves_guild_powerful: "thieves' guild (powerful)", assassins_guild: "assassins' guild",
-  multiple_criminal_factions: 'rival gangs', black_market: 'black market', black_market_bazaar: 'black market bazaar', smuggling_operation: 'smuggling operation',
-  smuggling_network: 'smuggling network', street_gang: 'street gang', front_businesses: 'front businesses', underground_city: 'underground city',
-  gambling_den: 'gambling den', gambling_halls: 'gambling halls', gambling_district: 'gambling district', red_light_district: 'red light district' };
-const labelOf = (h) => CRIME_LABELS[h?.catalogId] ?? CRIME_LABELS[String(h?.name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')] ?? null;
+/** The safety list's label of a house of crime, read from the engine's own table (safetyProfile.js :: CRIMINAL_INST_LABELS),
+ * keyed by catalogue id (the canonical name's catalogue id), else by name. Read from the source, so a label added there reds the
+ * parity case below until the server's table holds it too. */
+const ENGINE_CRIME_LABELS = (() => {
+  const src = readFileSync(new URL('../../src/generators/safetyProfile.js', import.meta.url), 'utf8');
+  const body = src.slice(src.indexOf('const CRIMINAL_INST_LABELS = {'), src.indexOf('};', src.indexOf('const CRIMINAL_INST_LABELS = {')));
+  return [...body.matchAll(/^\s*(["'])(.+?)\1:\s*(["'])(.+?)\3,?\s*$/gm)].map((m) => ({ canon: m[2], label: m[4] }));
+})();
+const CRIME_LABELS = Object.fromEntries(ENGINE_CRIME_LABELS.map(({ canon, label }) => [catalogIdForName(canon), label.toLowerCase()]));
+const labelOf = (h) => (h?.catalogId ? CRIME_LABELS[h.catalogId] : CRIME_LABELS[catalogIdForName(String(h?.name ?? ''))]) ?? null;
 const SMUGGLING_HOOKS = new Set([
   'The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives.',
   'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.',
@@ -1022,6 +1029,9 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
   const RICH = "The thieves' guild is rich and well run: protection rackets, smuggling, and jobs done for whoever pays. With no reliable court system to fear, operations are conducted openly enough to be an open secret.";
   const HOOK = 'Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is the guild.';
   const SMUG_HOOK = 'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.';
+  const ROW = { source: "Thieves' Guild Revenue", percentage: 25, isCriminal: true,
+    desc: 'Guild-run fencing, extortion and black-market trade bring money in here, but it goes to the criminals who run them and the treasury sees none of it.' };
+  const row = (doc) => (doc?.economicState?.incomeSources || []).find((r) => r?.isCriminal);
   const inst = (houses) => ({ names: houses.map((h) => h.name.toLowerCase()),
     hasCriminalInst: true, hasThievesGuild: false, hasSmuggling: houses.includes(SMUG), hasGangInfra: houses.includes(GANGS) });
   const TOWN = {
@@ -1029,9 +1039,11 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
     institutions: [GUILD, GANGS, SMUG, MILL],
     economicState: {
       compound: { inst: { ...inst([GUILD, GANGS, SMUG, MILL]), names: ["thieves' guild (powerful)", 'multiple criminal factions', 'smuggling network', 'grist mill'], hasThievesGuild: true } },
+      incomeSources: [{ source: 'Grain tithe', percentage: 60, desc: 'A tithe on the mill.' }, ROW],
       safetyProfile: {
         compound: { inst: { ...inst([GUILD, GANGS, SMUG, MILL]), names: ["thieves' guild (powerful)", 'multiple criminal factions', 'smuggling network', 'grist mill'], hasThievesGuild: true } },
         safetyDesc: LEAD,
+        blackMarketCapture: 25,
         criminalInstitutions: ["Thieves' Guild (Powerful)", 'Rival Gangs', 'Smuggling Network'],
         crimeTypes: [{ type: 'Criminal governance', desc: GOV }, { type: 'Organized guild crime', desc: RICH },
           { type: 'Survival crime', desc: NETWORK_THEFT }, { type: 'Famine theft', desc: NETWORK_THEFT }],
@@ -1079,6 +1091,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
       expect(sp?.criminalInstitutions, road).toEqual(["Thieves' Guild (Powerful)", 'Rival Gangs', 'Smuggling Network']);
       expect(sp?.crimeTypes?.map((c) => c.desc), road).toEqual([GOV, RICH, NETWORK_THEFT, NETWORK_THEFT]);
       if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual([HOOK, SMUG_HOOK, 'A miller is short of grain.']);
+      expect(row(doc), road).toEqual(ROW);
     }
   });
 
@@ -1088,6 +1101,9 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
       const sp = doc?.economicState?.safetyProfile;
       expect(sp?.safetyDesc, road).toBe('The criminals are the government here. Organized crime keeps its own kind of order: protection is bought, and those who cannot pay go without.');
       expect(sp?.criminalInstitutions ?? [], road).toEqual([]);
+      // the chair's ruling A (16:30 UTC): the row stays, as computed, with the words a town without the houses reads
+      expect(row(doc), road).toEqual({ ...ROW, source: 'Shadow Economy (untaxed)',
+        desc: 'Untaxed trade, fencing and theft bring money in here, but none of it reaches the treasury.' });
       expect(sp?.crimeTypes, road).toEqual([
         { type: 'Criminal governance', desc: GOV.replace("The thieves' guild", 'Organized crime') },
         { type: 'Survival crime', desc: NO_NETWORK_THEFT }, { type: 'Famine theft', desc: NETWORK_THEFT }]);
@@ -1101,6 +1117,7 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
     for (const [road, doc] of Object.entries(await roads())) {
       const sp = doc?.economicState?.safetyProfile;
       expect(sp?.criminalInstitutions, road).toEqual(["Thieves' Guild (Powerful)", 'Smuggling Network']);
+      expect(row(doc), road).toEqual(ROW);
       expect(sp?.safetyDesc, road).toBe(LEAD);
       expect(sp?.crimeTypes?.map((c) => c.desc), road).toEqual([GOV, RICH, NETWORK_THEFT, NETWORK_THEFT]);
       if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual([HOOK, SMUG_HOOK, 'A miller is short of grain.']);
@@ -1112,10 +1129,43 @@ describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses
     for (const [road, doc] of Object.entries(await roads())) {
       const sp = doc?.economicState?.safetyProfile;
       expect(sp?.criminalInstitutions, road).toEqual(['Rival Gangs', 'Smuggling Network']);
+      expect(row(doc), road).toEqual({ ...ROW, source: 'Smuggling Network Revenue',
+        desc: 'Smuggling, contraband and protection rackets bring money in here, but it goes to the criminals who run them and the treasury sees none of it.' });
       if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual(['Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is whoever holds this quarter.',
         SMUG_HOOK, 'A miller is short of grain.']);
       expect(sp?.crimeTypes?.map((c) => c.type), road).toEqual(['Criminal governance', 'Survival crime', 'Famine theft']);
       expect(sp?.crimeTypes?.[1]?.desc, road).toBe(NETWORK_THEFT);
     }
+  });
+
+  it("parity: the server's table of a house of crime's spellings is the engine's, row for row", async () => {
+    expect(ENGINE_CRIME_LABELS.length, 'positive control: the engine table is read').toBeGreaterThan(10);
+    for (const { canon, label } of ENGINE_CRIME_LABELS) {
+      const id = catalogIdForName(canon);
+      expect(id, canon).toBeTruthy();
+      for (const h of [{ catalogId: id, name: 'Renamed by its maker' }, { name: canon.toUpperCase() }]) {
+        const got = (await w.q('select public._crime_house_spellings($1::jsonb) as v', [JSON.stringify(h)]))[0].v;
+        expect([...got].sort(), JSON.stringify(h)).toEqual([...new Set([canon, label.toLowerCase()])].sort());
+      }
+    }
+    const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+    const fn = sql.slice(sql.indexOf('create or replace function public._crime_house_spellings'), sql.indexOf('revoke all on function public._crime_house_spellings'));
+    expect([...fn.matchAll(/\('([a-z_]+)', '/g)].length, 'the server table holds no row the engine lacks').toBe(ENGINE_CRIME_LABELS.length);
+  });
+
+  it("parity: the criminal income row's words are the engine's rule over the labels left (the chair's ruling A)", async () => {
+    const pool = ["Thieves' Guild Chapter", 'Black Market', 'Underground City', 'Smuggling Network', 'Front Businesses', 'Gambling Den', "Assassins' Guild"];
+    const seen = new Set();
+    for (let mask = 0; mask < (1 << pool.length); mask += 1) {
+      const labels = pool.filter((_, i) => mask & (1 << i));
+      for (const bmc of [11, 19, 20, 35]) {
+        const flags = criminalIncomeFlags(labels);
+        const want = { source: criminalIncomeLabel(flags, bmc), desc: criminalIncomeDesc(flags, bmc, labels.length > 0) };
+        const got = (await w.q('select public._closed_income_words($1::text[], $2::numeric) as v', [labels.map((l) => l.toLowerCase()), bmc]))[0].v;
+        expect(got, JSON.stringify({ labels, bmc })).toEqual(want);
+        seen.add(want.source);
+      }
+    }
+    expect(seen.size, 'positive control: every label the rule gives is met').toBe(5);
   });
 });
