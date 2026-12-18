@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 1, closed at its line)
+# EDIT PAGE: STATE (EDIT PAGE 2, closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -394,38 +394,60 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 1 closed at `3a1914b1`. EDIT PAGE 2 (seated 2026-12-18 about 20:45 UTC) built and pushed, by its seating message's
-order: (1) U2h the dropped lines `07bb8193`; (2) U2i the two questions `07c0a5e3`; (3) U2j the draft's "Share" and L40
-`9836ed80`; (4) the measure of the form on a town the plan has locked, sent to the chair by message (nothing built: the form
-never stands on such a town, and no page ends its share; the chair's word awaited before anything of it is built). U2g and
-EDIT PAGE 1's close were with the chair for reading at EDIT PAGE 2's seating.
+EDIT PAGE 2 CLOSED AT ITS CONTEXT LINE at `385828f2` (every commit pushed). Built and pushed, in its seating's order: U2h the
+dropped lines `07bb8193`; U2i the two questions `07c0a5e3`; U2j the draft's "Share" and L40 `9836ed80`; U2k the locked town's
+door `ce72eb40` and its two cures `385828f2`. The chair read (2) and (3) and they stand; U2k's cures were the chair's word of
+22:03 UTC and await its reading.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
-   the successor's), the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z entries naming EDIT
-   PAGE), EDIT PAGE 2's seating message (`seats/` on the chair's record, once filed) and this STATE. `git fetch origin
-   lane/edit-mode-2026-12-17` and read its STATE's stored shapes and newest commits.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24 of 24, `tests/ui/makerSharingLive.test.jsx` 30 of 30,
-   `tests/ui/shareArrivalFirstRead.test.js` 4 of 4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`,
-   `tests/security/gallery_privacy.contract.test.js`. The browser specs `e2e/draft-share-line.spec.js` (3) and
-   `e2e/edit-mode-verbs-in-the-box.spec.js` (2) through a scratch config outside the tree that imports the repository's config
-   and sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker, the first web server with its
-   `cwd` set to the checkout.
-3. NEXT, by the seating's (5): THE READERS' SIDE, each pushed alone: G-P2 (a closed card, served as its name and own id alone
-   by 225's `_closed_cards_cut`, kinds npc, institution, faction, event, tension, conflict, relationship, drawn by its name alone
-   with no empty box; a closed card with no name is not sent) on "Preview as reader", the Gallery's page and the players' page;
-   then G-P1 on the two pages; each a case red first with a plant; build only on the readers' own components, never a cut on
-   the page. Then U4 (the pure switch module, reading the eyes through the one function the kit names in its STATE on
-   `lane/edit-kit-2026-12-18`) BUT FIRST ask the chair for the particulars of a secret's own eye (S1 to S6), by message, and
-   end the turn. Then U5 (Import hidden on a Gallery settlement's page while purchases are closed; the ruled words of Y-2 point
-   2 (d) that are this lane's). The particulars of P1, HIDDEN-1 and HIDDEN-2 come by message when a unit needs them.
-4. LAST, the seating's (6): THE PICTURES RETAKEN at 1440 and 390 px from the built site, each a window's capture (never the
-   whole page: the page's foot is pinned to the window), with each question of U2i open and closed and the lines of U2h
-   standing, scrolled so no fixed bar covers a label, a line or a press; the readers' side ("Preview as reader" open, either
-   way). Build `npx vite build --mode e2e --outDir <scratch>`, serve `npx vite preview --mode e2e --outDir <scratch> --port 4319`,
-   sign in by `settlement_mock_auth`, forge and save a town, stage the shared states in `dnd_settlement_saves` (e.g.
-   `unlisted_slug`, `is_public`, `public_slug`, `gallery_share_dm`), open `/settlements/<id>?share=open`. Replace the files
-   in `pictures/` and its README.
-5. NOT THIS LANE'S: the Description's toolbar (`GalleryDescriptionEditor.jsx`, FOR THE MERGER). A town the plan has locked:
-   nothing built before the chair's word on the measure (4).
-6. After each unit's push send the chair its sha and GO ON in the same turn. A turn ends only at: the message asking the
-   particulars before U4; a question, a find or a STOP once sent; the close. Never write in the tree while a push's hook runs.
+   `START-SUCCESSOR.txt`), the chair's file (Z entries naming EDIT PAGE), EDIT PAGE 2's seating (`seats/` on the record, once
+   filed) and this STATE. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24, `tests/security/editPageLockedShare.test.jsx`
+   8, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/shareArrivalFirstRead.test.js` 4, `tests/components/shareSettingsWords.test.js`,
+   `tests/ui/makerCommunity.test.jsx`. Browser specs through a scratch config outside the tree that imports the repository's
+   config, sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker, and the first web server
+   with `cwd` set to the checkout: `e2e/draft-share-line.spec.js` (3), `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
+2. NEXT: (5) THE READERS' SIDE WITH G-P1's PIN, ONE PUSH. THE CHAIR'S RULING OF 22:03 UTC (by message; here in full, as it binds):
+   (A) GRANTED AND BOUNDED. THIS LANE'S: ONE pure helper `isNameOnlyCard(kind, card)` (a card served by its name and own id
+   alone: 225's `_closed_cards_cut`; `src/domain/display/printedFigures.js` holds a private `isClosedPower` of the same idea, not
+   this lane's file; `galleryVeil.js` `CARD_KINDS` names each kind's homes and identity keys) and ONE small part that draws a
+   name alone in the row's own type: no fold, no chip, no number, no empty box. IN EACH OF EDIT TABS 1's TAB FILES
+   (`src/components/new/tabs/`): one import line and ONE line at the head of each card's draw that hands a name-only card to
+   that part; nothing else; every such line named FOR THE MERGER by file and place, and the list sent to the chair. THE DRAW:
+   a person: the name alone, after the last group of the people, under NO heading (never under "In no power"); a power: the
+   name alone at its served place, no kind chip, no share; an event: the name alone at its served place in the list and NOT
+   on the timeline (no tick, no "years ago"); a tension: its name alone where it has one, not drawn at all where it has none,
+   on the History tab and on the Overview; an institution and a defence force: as today. NO NEW WORD (a word that seems needed
+   is sent drafted and not built). The same draw on the Gallery's page, the players' page and "Preview as reader"; the maker's
+   own page untouched. CASES under `tests/security/` (a new file beginning `editPage`), for each kind on each of the three
+   pages: the name shows; none of an empty fold or box, a chip, a number, the word "undefined", a heading that states a
+   membership; an unnamed tension draws nothing; plants. Pictures at 1440 and 390, staged, named as staged.
+   WHERE THE DRAWS ARE TODAY (EDIT PAGE 2's measure): people `NPCsTab.jsx` `Person` (about l.90, called about l.252; a `Fold`
+   with an empty body under the "In no power" group); powers `PowerTab.jsx` `TheFactions` (about l.167) and `ThePowers` (about
+   l.112) (a guessed kind chip from `powerView.js`, an empty `lk-power-share` span); events `HistoryTab.jsx`
+   `HistoryEventCard` (about l.112; a placeholder kind word, "undefined years ago", an empty body) and the timeline
+   (`historyView.js` `timelineOf`, about l.90; a tick "undefinedy"); tensions `HistoryTab.jsx` `TensionRow` (about l.93; the
+   word "Tension", an empty line) and `OverviewTab.jsx` (about l.348; an empty entry); institutions `InstitutionsTab.jsx` and
+   forces `DefenseTab.jsx` already draw the name alone; conflicts and ties are never sent closed. The readers' pages reach
+   the tabs through `OutputContainer` with `readOnly` (`publicDossier = readOnly && !saveId`) and `playerView`; the kit's
+   `Entry` is `src/components/organic/Devices.jsx`.
+   G-P1's PIN, BUILT NOW in the same push: on the Gallery's page, the players' page and "Preview as reader" no mark of the kit
+   stands: against the names the kit froze (on `lane/edit-kit-2026-12-18`: classes `ek-marks`, `ek-mark`, `ek-mark--eye`,
+   `ek-mark--quill`, `ek-mark--closed`, `ek-mark--gold`, attributes `data-edit-kit-part`, `data-edit-kit-failed`, `data-mark`;
+   `PartMarks`, `SecretEye`), with a plant that mounts one mark on a reader's page and reds the case; named FOR THE MERGER as a
+   case that must run on the merged tree (green in the join and red on the merged tree stops the merge).
+   The push's message carries the FOR THE MERGER lines, any drafted word, and the line of point 4 below, and ENDS THE TURN.
+3. POINT 4 (a measure by message only), MEASURED BY EDIT PAGE 2, TO SEND IN THAT MESSAGE IF NOT YET SENT: no file under `src/`
+   imports `ShareToGallery.jsx`; `GalleryMemberVisibility.jsx` is imported by `ShareToGallery.jsx` alone; the only other
+   mention is a path string in the Guide's source map (`HowToUse.jsx` l.210, 'Manage gallery'), which the same map's 'Share'
+   line (to `editModeVerbs.jsx`, which no longer has it) also outlives. So both are reached from no page: name the old form, its
+   row and their cases for the list of things to fix after the merge; remove nothing.
+4. THEN (6), THE PICTURES RETAKEN at 1440 and 390 from the built site, each a window's capture (never the whole page), with the
+   U2i questions open and closed, the U2h lines standing, the readers' side, scrolled clear of the fixed bars. Build `npx vite
+   build --mode e2e --outDir <scratch>`, serve `npx vite preview --mode e2e --outDir <scratch> --port 4319`, sign in by
+   `settlement_mock_auth`, forge and save a town, stage states in `dnd_settlement_saves` (`unlisted_slug`, `is_public`,
+   `public_slug`, `gallery_share_dm`, `access_state: 'inactive_plan'`), open `/settlements/<id>?share=open` or `/settlements`.
+5. THEN U4 (the switch in step with the eyes: the kit's `secretEyeState`, `sharingWayOf`, `secretsSwitchOf` in
+   `editKitState.js` on the kit's lane) BUT FIRST ask the chair for the particulars of a secret's own eye (S1 to S6), by
+   message, and end the turn. Then U5 (Import hidden on a Gallery settlement's page while purchases are closed; Y-2 point 2 (d)).
+6. NOT THIS LANE'S: the Description's toolbar (`GalleryDescriptionEditor.jsx`). After each push send the chair its sha and go
+   on; never write in the tree while a push's hook runs.
