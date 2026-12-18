@@ -21,7 +21,7 @@ update public.settlements s
    and s.shared_copy is null;
 
 comment on column public.settlements.dossier_edits is
-  '225: the maker''s edited words, a list of {path, html, font, size, ink}; checked on every write by _dossier_edits_guard. Also the mark of which parts were edited.';
+  '225: the maker''s edited words, a list of {part, field, html, font, size, ink}, named by the part; checked on every write by _dossier_edits_check; one part saved by save_dossier_part. Also the mark of which parts were edited.';
 comment on column public.settlements.shared_copy is
   '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
 comment on function public.update_shared_page(uuid) is

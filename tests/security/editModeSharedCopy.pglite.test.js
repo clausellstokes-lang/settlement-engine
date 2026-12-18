@@ -26,6 +26,7 @@ import { readFileSync } from 'node:fs';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
 import { smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
 import { isCriminalInstitution } from '../../src/domain/corruption.js';
+import { fnv1a32 } from '../../src/kernel/proseHash.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -42,8 +43,18 @@ const TOWN = {
     { id: 'n3', name: 'Cy', role: 'Ferry hand' },
   ],
   notes: NOTE,
+  // (D1, EDIT MODE 7) the parts an edit names: the founding, two events, a tension
+  history: {
+    founding: { reason: 'Founded where the ford runs shallow.', foundedBy: 'Ferry folk' },
+    historicalEvents: [{ name: 'The Flood', description: 'The river rose over the ford.', lastingEffects: ['The ferry moved upstream.'] },
+      { name: 'The Toll War', description: 'TOLL WAR GOLF' }],
+    currentTensions: [{ name: 'Ferry dues', description: 'The dues rise each spring.' }],
+  },
 };
-const HIDE_CY = writeShareVeil({}, [{ address: `card:npc:${galleryMemberKey(TOWN.npcs[2])}`, hidden: true }]);
+const FLOOD = `card:event:${CARD_KINDS.event.idOf(TOWN.history.historicalEvents[0])}`;
+const TOLL = `card:event:${CARD_KINDS.event.idOf(TOWN.history.historicalEvents[1])}`;
+const FOUNDING = 'part:history.founding';
+const HIDE_CY = writeShareVeil({}, [{ address: `card:npc:${galleryMemberKey(TOWN.npcs[2])}`, hidden: true }, { address: TOLL, hidden: true }]);
 const said = (v, words) => words.filter((w) => JSON.stringify(v ?? null).includes(w));
 
 async function boot() {
@@ -109,8 +120,12 @@ describe('225 on the whole chain', () => {
       expect(String((await w.tryIt(() => w.owner(`update public.settlements set ${set} where id = $1`, [S])))?.message), set)
         .toMatch(/Update shared page alone/);
     }
-    const theirs = await w.reader(`update public.settlements set dossier_edits = '[{"path":["name"],"html":"x"}]'::jsonb
+    const theirs = await w.reader(`update public.settlements set dossier_edits = '[{"part":"part:history.founding","field":["reason"],"html":"x"}]'::jsonb
       where id = $1 returning id`, [S]);
+    expect(String((await w.tryIt(() => w.reader('select public.save_dossier_part($1, $2, $3::jsonb)', [S, FOUNDING, '[{"field":["reason"],"html":"x"}]'])))?.message),
+      "(ii) another account's save of one part").toMatch(/not owned/);
+    expect(String((await w.tryIt(() => w.anon('select public.save_dossier_part($1, $2, $3::jsonb)', [S, FOUNDING, '[{"field":["reason"],"html":"x"}]'])))?.message),
+      '(ii) signed out').toMatch(/permission denied|not authenticated/);
     expect(theirs).toEqual([]);
     expect((await w.q('select dossier_edits from public.settlements where id = $1', [S]))[0].dossier_edits).toEqual([]);
     expect(pub).toBeTruthy();
@@ -125,18 +140,18 @@ describe('225 on the whole chain', () => {
     expect(first?.data?.npcs?.[1]?.role, 'positive control').toBe('Toll keeper');
     expect(await w.tiles()).toContain(S);
     await w.owner(`update public.settlements set data = jsonb_set(data, '{npcs,1,role}', '"Bridge keeper"') where id = $1`, [S]);
-    await w.edit([{ path: ['npcs', 1, 'role'], html: 'Ferry master' }]);
+    await w.edit([{ part: FLOOD, field: ['description'], html: 'Ferry master' }]);
     const after = await w.gallery(pub);
     expect(said(after, ['Bridge keeper', 'Ferry master']), 'a save and an edit after the press').toEqual([]);
     expect(after?.dossier_edits).toEqual([]);
     await w.press();
     const pressed = await w.gallery(pub);
     expect(pressed?.data?.npcs?.[1]?.role).toBe('Bridge keeper');
-    expect(pressed?.dossier_edits).toEqual([{ path: ['npcs', '1', 'role'].map((x) => (x === '1' ? 1 : x)), html: 'Ferry master' }]);
+    expect(pressed?.dossier_edits).toEqual([{ part: FLOOD, field: ['description'], html: 'Ferry master' }]);
     // the players' page: the same rule
     await w.owner('select public.share_settlement_unlisted($1)', [S]);
     const link = (await w.q('select unlisted_slug from public.settlements where id = $1', [S]))[0].unlisted_slug;
-    await w.edit([{ path: ['npcs', 1, 'role'], html: 'Ferry lord' }]);
+    await w.edit([{ part: FLOOD, field: ['description'], html: 'Ferry lord' }]);
     const pl = await w.players(link);
     expect(pl?.dossier?.npcs?.[1]?.role, 'positive control').toBe('Bridge keeper');
     expect(said(pl, ['Ferry lord'])).toEqual([]);
@@ -148,13 +163,13 @@ describe('225 on the whole chain', () => {
   it('E1 E3 E7 a secret and the notes are never sent, nor an edit of them or within a closed eye, by any read', async () => {
     const pub = (await w.q('select public_slug from public.settlements where id = $1', [S]))[0].public_slug;
     await w.edit([
-      { path: ['npcs', 0, 'secret'], html: 'EDITED SECRET DELTA' },
-      { path: ['npcs', 2, 'role'], html: 'EDITED HIDDEN ECHO' },
-      { path: ['notes'], html: 'EDITED NOTE FOXTROT' },
-      { path: ['npcs', 0, 'role'], html: 'Ferry mistress' },
+      { part: `card:npc:${galleryMemberKey(TOWN.npcs[0])}`, field: ['secret'], html: 'EDITED SECRET DELTA' },
+      { part: TOLL, field: ['description'], html: 'EDITED HIDDEN ECHO' },
+      { part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' },
+      { part: FLOOD, field: ['description'], html: 'Ferry mistress' },
     ]);
     await w.press();
-    const words = [SECRET, NOTE, 'EDITED SECRET DELTA', 'EDITED HIDDEN ECHO', 'EDITED NOTE FOXTROT'];
+    const words = [SECRET, NOTE, 'EDITED SECRET DELTA', 'EDITED HIDDEN ECHO', 'EDITED NOTE FOXTROT', 'TOLL WAR GOLF'];
     const g = await w.gallery(pub);
     expect(said(g, ['Ferry mistress']), 'positive control: the edit of a served word is served').toEqual(['Ferry mistress']);
     expect(said(g, words), 'the listed read').toEqual([]);
@@ -168,26 +183,30 @@ describe('225 on the whole chain', () => {
   });
 
   it('E4 the edits hold the Description\'s markup and the fixed sets alone, on every write', async () => {
+    const F = { part: FOUNDING, field: ['reason'] };
     const refused = [
-      { path: ['name'], html: '<script>alert(1)</script>' },
-      { path: ['name'], html: '<img src=x onerror=alert(1)>' },
-      { path: ['name'], html: '<a href="javascript:alert(1)">x</a>' },
-      { path: ['name'], html: '<b style="color:red">x</b>' },
-      { path: ['name'], html: '<span class="x">x</span>' },
-      { path: ['name'], html: 'x', font: 'Comic Sans' },
-      { path: ['name'], html: 'x', size: '40px' },
-      { path: ['name'], html: 'x', ink: '#ff0000' },
-      { path: ['name'], html: 'x', style: 'color:red' },
-      { path: [], html: 'x' },
-      { path: ['name'], html: 'x'.repeat(4001) },
+      { ...F, html: '<script>alert(1)</script>' },
+      { ...F, html: '<img src=x onerror=alert(1)>' },
+      { ...F, html: '<a href="javascript:alert(1)">x</a>' },
+      { ...F, html: '<b style="color:red">x</b>' },
+      { ...F, html: '<span class="x">x</span>' },
+      { ...F, html: 'x', font: 'Comic Sans' },
+      { ...F, html: 'x', size: '40px' },
+      { ...F, html: 'x', ink: '#ff0000' },
+      { ...F, html: 'x', style: 'color:red' },
+      { part: FOUNDING, field: [], html: 'x' },
+      { ...F, html: 'x'.repeat(4001) },
     ];
     for (const e of refused) {
       expect(await w.tryIt(() => w.edit([e])), JSON.stringify(e).slice(0, 80)).not.toBeNull();
       expect(await w.tryIt(() => w.q('update public.settlements set dossier_edits = $2::jsonb where id = $1', [S, JSON.stringify([e])])),
         `the server's own write: ${JSON.stringify(e).slice(0, 60)}`).not.toBeNull();
     }
-    const kept = { path: ['name'], html: '<p><b>Quill</b> <i>Ford</i> <a href="https://example.com/x">x</a><br></p>', font: 'nunito', size: 'large', ink: 'sepia' };
+    const kept = { ...F, html: '<p><b>Quill</b> <i>Ford</i> <a href="https://example.com/x">x</a><br></p>', font: 'nunito', size: 'large', ink: 'sepia' };
     expect(await w.tryIt(() => w.edit([kept]))).toBeNull();
+    expect(await w.tryIt(() => w.owner('select public.save_dossier_part($1, $2, $3::jsonb)', [S, FOUNDING, JSON.stringify([{ field: ['reason'], html: '<script>x</script>' }])])),
+      "(ii) the save of one part is judged by the same guard").not.toBeNull();
+    await w.edit([]);
   });
 });
 
@@ -314,7 +333,7 @@ describe("the chair's word of 05:50 UTC: an eye reopened before the press; the f
     expect(said(await w.gallery(pub), ['PERSONA OSCAR']), 'positive control').toEqual(['PERSONA OSCAR']);
     await veil([{ address: FEN, hidden: true }]);
     expect(said(await w.gallery(pub), ['PERSONA OSCAR']), 'closed').toEqual([]);
-    await w.edit([{ path: ['npcs', 1, 'personality'], html: 'EDITED QUEBEC' }]);
+    await w.edit([{ part: FOUNDING, field: ['reason'], html: 'EDITED QUEBEC' }]);
     await veil([]);
     const g = await w.gallery(pub);
     expect(said(g, ['PERSONA OSCAR']), 'opened again, no press: as pressed').toEqual(['PERSONA OSCAR']);
@@ -1295,6 +1314,125 @@ describe("the chair's message of 18:57 UTC (B (4)): the server's test of a house
   });
 });
 
+describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named by the part, with the refusal; one part's words saved", () => {
+  let w;
+  const R = '00000000-0000-0000-0000-000000002b01';
+  const EV = [{ name: 'The Raid', description: 'RAID WORDS', lastingEffects: ['RAID LASTING'], yearsAgo: 40 },
+    { name: 'The Fair', description: 'FAIR WORDS' }, { name: 'The Drought', description: 'DROUGHT WORDS' }];
+  const at = (e) => `card:event:${CARD_KINDS.event.idOf(e)}`;
+  const [RAID, FAIR, DROUGHT] = EV.map(at);
+  const TOWNR = {
+    name: 'Part Reach', tier: 'town',
+    institutions: [{ id: 'ml', name: 'Grist mill', category: 'economy', desc: 'MILL DESC' }],
+    history: { founding: { reason: 'FOUNDING WORDS' }, historicalEvents: EV, currentTensions: [{ name: 'Dues', description: 'DUES WORDS' }] },
+  };
+  const MILL = `card:institution:${CARD_KINDS.institution.idOf(TOWNR.institutions[0])}`;
+  const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [R, ...args]);
+  const edits = (list) => set('dossier_edits = $2::jsonb', [JSON.stringify(list)]);
+  const column = async () => (await w.q('select dossier_edits from public.settlements where id = $1', [R]))[0].dossier_edits;
+  const save = async (part, entries) => (await w.owner('select public.save_dossier_part($1, $2, $3::jsonb) as v', [R, part, JSON.stringify(entries)]))[0].v;
+  const served = async () => {
+    await w.owner('select public.update_shared_page($1)', [R]);
+    return w.gallery((await w.q('select public_slug from public.settlements where id = $1', [R]))[0].public_slug);
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Part Reach', 'town', $3::jsonb)`, [R, OWNER, JSON.stringify(TOWNR)]);
+    await w.owner('select public.publish_settlement($1)', [R]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('D (a), (d): an entry is {part, field, html, font, size, ink}; the guard judges the part, the field and the sets; the refusal reads the part', async () => {
+    const accepted = [
+      [{ part: 'part:history.founding', field: ['reason'], html: 'F' }],
+      [{ part: RAID, field: ['description'], html: 'R', font: 'lora', size: 'small', ink: 'red' }, { part: RAID, field: ['lastingEffects', 0], html: 'L' }],
+      [{ part: `card:tension:${CARD_KINDS.tension.idOf(TOWNR.history.currentTensions[0])}`, field: ['description'], html: 'T' }],
+      // (c) a part not in the record is kept: it applies nowhere
+      [{ part: 'card:event:event.no-such-event', field: ['description'], html: 'KEPT' }, { part: 'item:history.notes:0a1b2c3d', field: ['text'], html: 'K' }],
+    ];
+    for (const list of accepted) expect(await w.tryIt(() => edits(list)), JSON.stringify(list).slice(0, 90)).toBeNull();
+    const refused = [
+      ['the old shape', { path: ['history', 'founding', 'reason'], html: 'x' }],
+      ['no part', { field: ['reason'], html: 'x' }],
+      ['a part by a number in a list', { part: 'history.historicalEvents.0', field: ['description'], html: 'x' }],
+      ['a card of no kind', { part: 'card:dragon:x', field: ['description'], html: 'x' }],
+      ['an item with no mark', { part: 'item:history.notes', field: ['text'], html: 'x' }],
+      ['a single part named by a position', { part: 'part:history.0', field: ['reason'], html: 'x' }],
+      ['a field that starts with a position', { part: RAID, field: [0], html: 'x' }],
+      ['no field', { part: RAID, field: [], html: 'x' }],
+      ["an institution's card (Y-11)", { part: MILL, field: ['desc'], html: 'x' }],
+      ['a field its kind does not list', { part: RAID, field: ['yearsAgo'], html: 'x' }],
+      ['a field that holds no words in the record', { part: 'part:history.founding', field: ['stressNote'], html: 'x' }],
+      ['a position past the list', { part: RAID, field: ['lastingEffects', 3], html: 'x' }],
+    ];
+    for (const [why, e] of refused) {
+      expect(await w.tryIt(() => edits([e])), why).not.toBeNull();
+    }
+    expect(await w.tryIt(() => edits([{ part: RAID, field: ['description'], html: 'a' }, { part: RAID, field: ['description'], html: 'b' }])),
+      'a field named twice').not.toBeNull();
+    await edits([]);
+  });
+
+  it('D (f): a list reordered, then a list that loses an item: every entry lands on its own part or on none', async () => {
+    const mine = [{ part: RAID, field: ['description'], html: 'MAKER RAID' }, { part: DROUGHT, field: ['description'], html: 'MAKER DROUGHT' }];
+    await edits(mine);
+    expect((await served())?.dossier_edits, 'positive control: as born, both land').toEqual(mine);
+    // reordered: the drought first, the raid last
+    await set(`data = jsonb_set(data, '{history,historicalEvents}', $2::jsonb)`, [JSON.stringify([EV[2], EV[1], EV[0]])]);
+    const pathOf = async (e) => (await w.q('select public._edit_field_path(data, $2, $3::jsonb) as p from public.settlements where id = $1',
+      [R, e.part, JSON.stringify(e.field)]))[0].p;
+    expect(await pathOf(mine[0]), 'the raid is found where it now stands').toEqual(['history', 'historicalEvents', '2', 'description']);
+    expect(await pathOf(mine[1]), 'the drought too').toEqual(['history', 'historicalEvents', '0', 'description']);
+    expect((await served())?.dossier_edits, 'reordered: both land on their own parts').toEqual(mine);
+    // the raid lost: its entry lands nowhere and is sent to no one, and is kept
+    await set(`data = jsonb_set(data, '{history,historicalEvents}', $2::jsonb)`, [JSON.stringify([EV[2], EV[1]])]);
+    expect(await pathOf(mine[0]), 'the lost raid is found nowhere').toBeNull();
+    expect((await served())?.dossier_edits, 'the lost part\'s entry is sent to no one').toEqual([mine[1]]);
+    expect(await column(), 'and kept').toEqual(mine);
+    await set(`data = jsonb_set(data, '{history,historicalEvents}', $2::jsonb)`, [JSON.stringify(EV)]);
+    await edits([]);
+  });
+
+  it("D (b): the mark of an item with no id of its own is the page's fnv1a32 over its words, eight hex figures", async () => {
+    const words = ['', 'a', 'Ferry dues', 'The river rose over the ford.', 'na\u00efve caf\u00e9', '\u{1D50A}ate of the \u{1F5E1}\uFE0F', 'x'.repeat(500), 'Tab\tand\nline'];
+    const server = (await w.q('select public._edit_item_mark(x) as m from unnest($1::text[]) with ordinality as t(x, n) order by n', [words])).map((r) => r.m);
+    expect(server).toEqual(words.map((x) => fnv1a32(x).toString(16).padStart(8, '0')));
+    expect(new Set(server).size, 'positive control: the marks differ').toBe(words.length);
+  });
+
+  it("C 1 (b): save_dossier_part replaces exactly that part's entries on the row as it stands, returns the whole list; an empty list puts the part back", async () => {
+    const A = { part: RAID, field: ['description'], html: 'A ONE' };
+    const C = { part: DROUGHT, field: ['description'], html: 'C ONE' };
+    const F = { part: 'part:history.founding', field: ['reason'], html: 'F ONE' };
+    await edits([A, C, F]);
+    const after = await save(RAID, [{ field: ['name'], html: 'A NAME' }, { field: ['lastingEffects', 0], html: 'A LASTING', ink: 'sepia' }]);
+    const want = [C, F, { part: RAID, field: ['name'], html: 'A NAME' }, { part: RAID, field: ['lastingEffects', 0], html: 'A LASTING', ink: 'sepia' }];
+    expect(after, 'the whole list after the write').toEqual(want);
+    expect(await column(), 'as stored').toEqual(want);
+    expect(await save(DROUGHT, []), 'an empty list puts the part back').toEqual([F, want[2], want[3]]);
+    expect(await w.tryIt(() => save(FAIR, [{ part: RAID, field: ['description'], html: 'x' }])), 'an entry carries no part of its own').not.toBeNull();
+    expect(await w.tryIt(() => save(FAIR, { field: ['description'], html: 'x' })), 'not a list').not.toBeNull();
+    expect(await w.tryIt(() => save(MILL, [{ field: ['desc'], html: 'x' }])), "an institution's card, refused by the guard").not.toBeNull();
+    expect(await column(), 'a refused save writes nothing').toEqual([F, want[2], want[3]]);
+    await edits([]);
+  });
+
+  it('C 1 (b), THE TWO WRITERS: two pages start from one old list, each saves a different part, and both parts end as saved', async () => {
+    const old = [{ part: RAID, field: ['description'], html: 'OLD RAID' }, { part: FAIR, field: ['description'], html: 'OLD FAIR' }];
+    // positive control: two whole lists written from the old list, as the page wrote them before, lose the first page's save
+    await edits(old);
+    await edits([{ ...old[0], html: 'PAGE ONE RAID' }, old[1]]);
+    await edits([old[0], { ...old[1], html: 'PAGE TWO FAIR' }]);
+    expect((await column()).map((e) => e.html), 'positive control: the whole list written twice loses a save').toEqual(['OLD RAID', 'PAGE TWO FAIR']);
+    await edits(old);
+    await save(RAID, [{ field: ['description'], html: 'PAGE ONE RAID' }]);
+    await save(FAIR, [{ field: ['description'], html: 'PAGE TWO FAIR' }]);
+    const end = await column();
+    expect(end.find((e) => e.part === RAID)?.html, "page one's part").toBe('PAGE ONE RAID');
+    expect(end.find((e) => e.part === FAIR)?.html, "page two's part").toBe('PAGE TWO FAIR');
+    await edits([]);
+  });
+});
+
 describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)): the preview, the status, the press opens nothing", () => {
   let w;
   const T = '00000000-0000-0000-0000-000000002a01';
@@ -1307,8 +1445,11 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     institutions: [CREST, { id: 'ml', name: 'Grist mill', category: 'economy' }],
     powerStructure: { factions: [{ name: 'Reach Guild', category: 'trade', power: 2, description: 'GUILD DESC', goal: 'GUILD GOAL',
       members: [{ id: 'npc_kemember', name: 'Ke Member', covert: true }] }] },
+    history: { historicalEvents: [{ name: 'The Raid', description: 'Raiders came.' }, { name: 'The Fair', description: 'A fair was held.' }] },
   };
   const GUILDP = CARD_KINDS.faction.idOf(TOWNP.powerStructure.factions[0]);
+  const RAID = `card:event:${CARD_KINDS.event.idOf(TOWNP.history.historicalEvents[0])}`;
+  const FAIR = `card:event:${CARD_KINDS.event.idOf(TOWNP.history.historicalEvents[1])}`;
   const card = (kind, c, hidden) => ({ address: `card:${kind}:${CARD_KINDS[kind].idOf(c)}`, hidden });
   const set = (sql, args = []) => w.owner(`update public.settlements set ${sql} where id = $1`, [T, ...args]);
   const hides = (deltas) => set('gallery_member_overrides = $2::jsonb', [JSON.stringify(writeShareVeil({}, deltas))]);
@@ -1319,7 +1460,7 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
   const status = async (id = T) => (await w.owner('select public.shared_page_status($1) as v', [id]))[0].v;
   const share = (way, id = T) => w.owner(`select public.${way === 'gallery' ? 'publish_settlement' : 'share_settlement_unlisted'}($1)`, [id]);
   const press = (id = T) => w.owner('select public.update_shared_page($1)', [id]);
-  const EDIT = { path: ['npcs', 1, 'role'], html: 'EDITED ROLE' };
+  const EDIT = { part: RAID, field: ['description'], html: 'EDITED ROLE' };
 
   beforeAll(async () => {
     w = await boot();
@@ -1339,7 +1480,7 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
         // an edit; the covert person rides the record
         await hides([card('npc', TOWNP.npcs[2], true), card('institution', CREST, true),
           { address: 'class:faction:description', hidden: true }, { address: `field:faction:${GUILDP}:description`, hidden: false }]);
-        await set('gallery_share_dm = $2, dossier_edits = $3::jsonb', [dm, JSON.stringify([EDIT, { path: ['npcs', 2, 'role'], html: 'EDITED KIT' }])]);
+        await set('gallery_share_dm = $2, dossier_edits = $3::jsonb', [dm, JSON.stringify([EDIT, { part: FAIR, field: ['description'], html: 'EDITED KIT' }])]);
         const before = await reader(way);
         const pre = await preview(way);
         if (JSON.stringify(timesAside(pre)) !== JSON.stringify(timesAside(before))) differs += 1;
@@ -1410,7 +1551,7 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     await set("dossier_edits = '[]'::jsonb");
     st = await status();
     expect(st.up_to_date, 'a rewind').toBe(false);
-    expect(st.unsent_edits, 'the part readers still see edited').toEqual([{ path: EDIT.path, removed: true }]);
+    expect(st.unsent_edits, 'the part readers still see edited (D1 (e): by part and field)').toEqual([{ part: EDIT.part, field: EDIT.field, removed: true }]);
     await hides([card('npc', TOWNP.npcs[1], true)]);
     await press();
     await hides([card('npc', TOWNP.npcs[1], false)]);

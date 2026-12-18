@@ -6,9 +6,10 @@
 --
 -- THE STORED SHAPES (granted by the owner's order), all on public.settlements:
 --   dossier_edits  jsonb, a list: the maker's own words for an edited part of the dossier. Each entry names the
---                  part by its path in the saved record and carries the words (the Description's markup alone),
---                  and a font, a size and an ink from fixed sets. The list is also the mark of which parts were
---                  edited. The saved record itself is not changed by an edit. Checked on every write (section 2).
+--                  part by its own address (never by a number in a list) and the field by its keys inside the part,
+--                  and carries the words (the Description's markup alone), and a font, a size and an ink from fixed
+--                  sets. The list is also the mark of which parts were edited. The saved record itself is not changed
+--                  by an edit. Checked on every write (section 2); one part's words saved by save_dossier_part (2a).
 --   shared_copy    jsonb: what the shared pages serve, written ONLY by update_shared_page (section 4): the saved
 --                  record, the narrated copy and its switch, the maker's hides, the secrets switch, the chronicle and
 --                  the edits, as they stood at the press. No client write reaches it (section 2).
@@ -26,9 +27,9 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
--- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
+-- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
 
 set local lock_timeout = '5s';
@@ -39,19 +40,108 @@ alter table public.settlements add column if not exists shared_copy jsonb;
 alter table public.settlements add column if not exists shared_at timestamptz;
 
 -- ── 2. every write: the edits' shape and words checked; the copy written by the press alone ───────────────
--- An entry: {"path": [1 to 12 keys or positions], "html": the words, "font": null|"lora"|"nunito",
--- "size": null|"small"|"body"|"large", "ink": null|"ink"|"sepia"|"red"|"slate"}, nothing else. The words hold the
--- Description's tags alone (b strong i em u p br ul ol li h3 h4 span, a with an http, https or mailto address and no other
--- attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an entry, 500 entries.
+-- An entry (the chair's ruling of 17:39 UTC on 2026-12-18, D1: THE MAKER'S WORDS ARE NAMED BY THE PART): {"part": the part's
+-- own address, "field": [1 to 8 keys, a position only after the first], "html": the words, "font": null|"lora"|"nunito",
+-- "size": null|"small"|"body"|"large", "ink": null|"ink"|"sepia"|"red"|"slate"}, nothing else; one entry a field. A part is
+-- a card by the address the veil gives it ("card:<kind>:<id>"), a single part by a fixed name ("part:<keys>"), or an item of a
+-- list with no id of its own by its list and a mark of its own words ("item:<keys>:<mark>", _edit_item_mark). THE REFUSAL (Y-11
+-- point 4 (f)): a part that cannot be edited takes no entry (an institution's card); where the part is in the record, a field
+-- that is not words there takes none. An entry whose part is not in the record is kept: it applies nowhere and is sent to no
+-- one. The words hold the Description's tags alone (b strong i em u p br ul ol li h3 h4 span, a with an http, https or mailto
+-- address and no other attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an
+-- entry, 500 entries.
+--
+-- THE PARTS THE RECORD IS SEARCHED FOR (the kit's `PART_KINDS`, src/domain/editKit/partFields.js on lane/edit-kit-2026-12-18,
+-- name for name): a single part at its home; a card in its home list, by the veil's id, found only where exactly one answers.
+-- Returns the part's path in the record, or null.
+create or replace function public._edit_part_at(rec jsonb, part text)
+returns text[]
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  kind text;
+  home text[];
+  found bigint[];
+begin
+  if jsonb_typeof(rec) is distinct from 'object' or part is null then
+    return null;
+  end if;
+  if part = 'part:history.founding' then
+    return case when jsonb_typeof(rec #> '{history,founding}') = 'object' then array['history', 'founding'] end;
+  end if;
+  kind := case when part like 'card:event:_%' then 'event' when part like 'card:tension:_%' then 'tension' end;
+  if kind is null then
+    return null;
+  end if;
+  home := case kind when 'event' then array['history', 'historicalEvents'] else array['history', 'currentTensions'] end;
+  select array_agg(t.n) into found
+    from jsonb_array_elements(case when jsonb_typeof(rec #> home) = 'array' then rec #> home else '[]'::jsonb end) with ordinality as t(v, n)
+   where jsonb_typeof(t.v) = 'object' and ('card:' || kind || ':' || coalesce(public._gallery_veil_card_id(kind, t.v), '')) = part;
+  return case when cardinality(found) = 1 then home || (found[1] - 1)::text end;
+end;
+$$;
+revoke all on function public._edit_part_at(jsonb, text) from public, anon, authenticated;
+
+-- The fields a part's kind lists (the kit's `PART_KINDS`, key for key); null for a part of no kind.
+create or replace function public._edit_part_fields(part text)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when part = 'part:history.founding' then array['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote']
+              when part like 'card:event:_%' then array['name', 'description', 'lastingEffects']
+              when part like 'card:tension:_%' then array['description'] end;
+$$;
+revoke all on function public._edit_part_fields(text) from public, anon, authenticated;
+
+-- An entry's words in the record: the path of its field, where its part is in the record, its kind lists the field, and the
+-- field holds words (a string with a letter or a figure); else null.
+create or replace function public._edit_field_path(rec jsonb, part text, field jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when p.at is not null and jsonb_typeof(field) = 'array' and jsonb_array_length(field) >= 1
+                   and (field ->> 0) = any(coalesce(public._edit_part_fields(part), '{}'::text[]))
+                   and jsonb_typeof(rec #> (p.at || f.keys)) = 'string' and btrim(rec #>> (p.at || f.keys)) <> ''
+              then p.at || f.keys end
+    from (select public._edit_part_at(rec, part) as at) as p,
+         (select array(select x #>> '{}' from jsonb_array_elements(case when jsonb_typeof(field) = 'array' then field else '[]'::jsonb end) as x)
+                 as keys) as f;
+$$;
+revoke all on function public._edit_field_path(jsonb, text, jsonb) from public, anon, authenticated;
+
+-- The mark of an item of a list with no id of its own: FNV-1a over the UTF-16 units of its words, eight hex figures, as the page's
+-- `fnv1a32` (src/kernel/proseHash.js) writes it.
+create or replace function public._edit_item_mark(words text)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  h bigint := 2166136261;
+  c integer;
+  u integer;
+begin
+  foreach c in array array(select ascii(ch) from regexp_split_to_table(coalesce(words, ''), '') as ch where ch <> '') loop
+    for u in select x from unnest(case when c > 65535 then array[55296 + ((c - 65536) >> 10), 56320 + ((c - 65536) & 1023)] else array[c] end) as x loop
+      h := ((h # u) * 16777619) % 4294967296;
+    end loop;
+  end loop;
+  return lpad(to_hex(h), 8, '0');
+end;
+$$;
+revoke all on function public._edit_item_mark(text) from public, anon, authenticated;
 create or replace function public._dossier_edits_guard()
 returns trigger
 language plpgsql
 set search_path = public, pg_temp
 as $$
-declare
-  e jsonb;
-  k text;
-  rest text;
 begin
   if current_user in ('anon', 'authenticated')
      and (tg_op = 'INSERT' and (new.shared_copy is not null or new.shared_at is not null)
@@ -81,6 +171,24 @@ begin
       'gallery_tags', to_jsonb(new.gallery_tags));
     new.shared_at := now();
   end if;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
+
+-- The edits' own check, a trigger of its own that runs as its owner (it reads the record's parts through helpers no writer
+-- may call); it changes nothing of the row.
+create or replace function public._dossier_edits_check()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  e jsonb;
+  k text;
+  rest text;
+begin
   if tg_op = 'UPDATE' and new.dossier_edits is not distinct from old.dossier_edits then return new; end if;
   if jsonb_typeof(new.dossier_edits) is distinct from 'array' or jsonb_array_length(new.dossier_edits) > 500 then
     raise exception 'The edits are not a list of at most 500' using errcode = '22023';
@@ -88,16 +196,34 @@ begin
   for e in select x from jsonb_array_elements(new.dossier_edits) x loop
     if jsonb_typeof(e) <> 'object' then raise exception 'An edit is not an object' using errcode = '22023'; end if;
     for k in select jsonb_object_keys(e) loop
-      if k not in ('path', 'html', 'font', 'size', 'ink') then
+      if k not in ('part', 'field', 'html', 'font', 'size', 'ink') then
         raise exception 'An edit carries an unknown field' using errcode = '22023';
       end if;
     end loop;
-    if jsonb_typeof(e -> 'path') is distinct from 'array'
-       or jsonb_array_length(e -> 'path') not between 1 and 12
-       or exists (select 1 from jsonb_array_elements(e -> 'path') p
+    if jsonb_typeof(e -> 'part') is distinct from 'string'
+       or not ((e ->> 'part') ~ '^card:(npc|institution|faction|event|tension|conflict|relationship):[^[:cntrl:]]{1,200}$'
+               or (e ->> 'part') ~ '^part:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}$'
+               or (e ->> 'part') ~ '^item:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}:[0-9a-f]{8}$') then
+      raise exception 'An edit names no part' using errcode = '22023';
+    end if;
+    if jsonb_typeof(e -> 'field') is distinct from 'array'
+       or jsonb_array_length(e -> 'field') not between 1 and 8
+       or jsonb_typeof(e -> 'field' -> 0) is distinct from 'string'
+       or exists (select 1 from jsonb_array_elements(e -> 'field') p
                    where not (jsonb_typeof(p) = 'string' and char_length(p #>> '{}') between 1 and 80
                               or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
-      raise exception 'An edit names no part' using errcode = '22023';
+      raise exception 'An edit names no field' using errcode = '22023';
+    end if;
+    -- THE REFUSAL (Y-11 point 4 (f)): an institution's card is the Compendium's, whole
+    if (e ->> 'part') like 'card:institution:%' then
+      raise exception 'An edit names a part that cannot be edited' using errcode = '22023';
+    end if;
+    if public._edit_part_at(new.data, e ->> 'part') is not null and public._edit_field_path(new.data, e ->> 'part', e -> 'field') is null then
+      raise exception 'An edit names a field that holds no words' using errcode = '22023';
+    end if;
+    if (select count(*) from jsonb_array_elements(new.dossier_edits) x
+         where x -> 'part' = e -> 'part' and x -> 'field' = e -> 'field') > 1 then
+      raise exception 'An edit names a field twice' using errcode = '22023';
     end if;
     if jsonb_typeof(e -> 'html') is distinct from 'string' then
       raise exception 'An edit carries no words' using errcode = '22023';
@@ -115,7 +241,7 @@ begin
     if position('<' in rest) > 0 then
       raise exception 'An edit carries markup the Description does not allow' using errcode = '22023';
     end if;
-    -- 222's visible count, inline: the guard runs as the writer, who may not call 222's helper
+    -- 222's visible count, inline
     if char_length(regexp_replace(regexp_replace(e ->> 'html', '<[^>]*>', '', 'g'),
          '&(#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);', '_', 'g')) > 4000 then
       raise exception 'An edit is longer than 4,000 characters' using errcode = '22001';
@@ -124,12 +250,49 @@ begin
   return new;
 end;
 $$;
-revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
+revoke all on function public._dossier_edits_check() from public, anon, authenticated;
 
 drop trigger if exists trg_dossier_edits_guard on public.settlements;
 create trigger trg_dossier_edits_guard
   before insert or update on public.settlements
   for each row execute function public._dossier_edits_guard();
+drop trigger if exists trg_dossier_edits_check on public.settlements;
+create trigger trg_dossier_edits_check
+  before insert or update on public.settlements
+  for each row execute function public._dossier_edits_check();
+
+-- ── 2a. ONE PART'S WORDS SAVED (G-P11's second half, the chair's ruling of 17:28 UTC on 2026-12-18): for the signed-in maker
+-- alone. `entries` is the part's fields as they stand after the save, each {field, html, font, size, ink}; a field put back is
+-- absent; an empty list puts the whole part back. On the row as it stands, in one statement, exactly that part's entries are
+-- replaced and no other's; the guard judges the result. Returns the row's whole list of edits after the write.
+create or replace function public.save_dossier_part(target_id uuid, part text, entries jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if part is null or jsonb_typeof(entries) is distinct from 'array'
+     or exists (select 1 from jsonb_array_elements(entries) x where jsonb_typeof(x) <> 'object' or x ? 'part') then
+    raise exception 'The part''s entries are a list of fields' using errcode = '22023';
+  end if;
+  update public.settlements s
+     set dossier_edits = coalesce((select jsonb_agg(x.v order by x.n) from jsonb_array_elements(s.dossier_edits) with ordinality as x(v, n)
+                                    where (x.v ->> 'part') is distinct from part), '[]'::jsonb)
+                         || coalesce((select jsonb_agg(jsonb_build_object('part', part) || x.v order by x.n)
+                                        from jsonb_array_elements(entries) with ordinality as x(v, n)), '[]'::jsonb)
+   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+  returning s.dossier_edits into out;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  return out;
+end;
+$$;
+revoke all on function public.save_dossier_part(uuid, text, jsonb) from public, anon;
+grant execute on function public.save_dossier_part(uuid, text, jsonb) to authenticated;
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
 -- WHAT ACTS AT ONCE (the chair's Y-4 point 2, as the owner's word of Y-5 amends it): a thing is sent only if the last
@@ -900,8 +1063,8 @@ end;
 $$;
 revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
--- An edit is served only where the read serves the part it replaces, a word or a number, unchanged, and never within a
--- person the maker hid whole.
+-- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
+-- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)
 create or replace function public._served_edits(edits jsonb, raw jsonb, served jsonb, overrides jsonb)
 returns jsonb
 language sql
@@ -911,13 +1074,10 @@ as $$
   select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
     from jsonb_array_elements(case when jsonb_typeof(edits) = 'array' then edits else '[]'::jsonb end)
          with ordinality as e(v, n)
-   cross join lateral (select array(select jsonb_array_elements_text(e.v -> 'path')) as p) at
-   where jsonb_typeof(e.v -> 'path') = 'array'
-     and jsonb_typeof(served #> at.p) in ('string', 'number')
-     and (served #> at.p) = (raw #> at.p)
-     -- nor within a person the maker hid whole (a person's eye closed is kept as revealDm false, 092)
-     and not (at.p[1] = 'npcs' and at.p[2] ~ '^[0-9]{1,5}$'
-              and coalesce(overrides -> public._gallery_npc_key(raw -> 'npcs' -> (at.p[2]::int)) ->> 'revealDm', '') = 'false');
+   cross join lateral (select public._edit_field_path(raw, e.v ->> 'part', e.v -> 'field') as r,
+                              public._edit_field_path(served, e.v ->> 'part', e.v -> 'field') as s) as at
+   where jsonb_typeof(e.v) = 'object' and at.r is not null and at.s is not null
+     and (served #> at.s) = (raw #> at.r);
 $$;
 revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
@@ -1070,9 +1230,10 @@ begin
             from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) with ordinality as e(v, n)
            where not exists (select 1 from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) as c(v) where c.v = e.v)
           union all
-          select jsonb_build_object('path', c.v -> 'path', 'removed', true), 100000 + c.n
+          select jsonb_build_object('part', c.v -> 'part', 'field', c.v -> 'field', 'removed', true), 100000 + c.n
             from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) with ordinality as c(v, n)
-           where not exists (select 1 from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) as e(v) where e.v -> 'path' = c.v -> 'path')) as u;
+           where not exists (select 1 from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) as e(v)
+                              where e.v -> 'part' = c.v -> 'part' and e.v -> 'field' = c.v -> 'field')) as u;
   switch_differs := coalesce((r.shared_copy -> 'gallery_share_dm') = 'true'::jsonb, false) is distinct from coalesce(r.gallery_share_dm, false);
   fields_differ := coalesce(r.shared_copy -> 'gallery_title', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_title), 'null'::jsonb)
                 or coalesce(r.shared_copy -> 'gallery_summary', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_summary), 'null'::jsonb)
@@ -1736,7 +1897,7 @@ update public.settlements s
    and s.shared_copy is null;
 
 comment on column public.settlements.dossier_edits is
-  '225: the maker''s edited words, a list of {path, html, font, size, ink}; checked on every write by _dossier_edits_guard. Also the mark of which parts were edited.';
+  '225: the maker''s edited words, a list of {part, field, html, font, size, ink}, named by the part; checked on every write by _dossier_edits_check; one part saved by save_dossier_part. Also the mark of which parts were edited.';
 comment on column public.settlements.shared_copy is
   '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
 comment on function public.update_shared_page(uuid) is

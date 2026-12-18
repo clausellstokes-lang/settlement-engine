@@ -81,17 +81,31 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      backfill, and laid by `_shared_row`; the listed read, the tiles (the list, the maker's other towns, From the maker)
      and the summaries read serve them as they stood at the press. "Stop sharing" acts at once. The maker's own lists
      (their towns, their comment notices) and the moderators' list read the row, as before.
-  5. Not begun: E3 by kind and E3b; E6; E8; E9 at 225; E10; E11.
+  5. (ii) THE MAKER'S WORDS NAMED BY THE PART, WITH THE REFUSAL, AND ONE PART'S WORDS SAVED (D1; G-P11's second half): BUILT
+     (EDIT MODE 7), red first, with plants (below).
+  6. Not begun: (iii) one eye moved (G-P11's first half) and E3b; E11 (place, then cut); the grants' classes; E3 by kind; E6;
+     E8; E9 at 225. E10 is the page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
   editable) all land in U3; Y-11's refusal of an edit to a part that cannot be edited lands also in 225's edits guard.
 
 ## The stored shapes (migration 225, `supabase/migrations/225_edit_mode_shared_copy.sql`), in plain words
 
 All on the saved settlements table. Written, not applied: the owner applies it after 224.
-1. `dossier_edits`: a list of the maker's own words. Each entry names the part of the dossier it replaces by its place in
-   the saved record, and carries the words (the Description's markup alone) and a font, a size and an ink from fixed sets.
-   The list is also the mark of which parts were edited. The saved record itself is not changed by an edit. Every write is
-   checked by the server.
+1. `dossier_edits`: a list of the maker's own words, NAMED BY THE PART, never by a number in a list (BUILT by EDIT MODE 7). Each
+   entry is {part, field, html, font, size, ink}, nothing else, one entry a field:
+   - `part`, the part's own address: a card by the address the veil gives it, `card:<kind>:<id>`; a single part by a fixed name,
+     `part:<keys>` (today `part:history.founding`); an item of a list with no id of its own, `item:<keys of the list>:<mark>`,
+     the mark being eight hex figures of FNV-1a over the item's words (the page's `fnv1a32`, `src/kernel/proseHash.js`).
+   - `field`, the keys from the part to its words (one to eight); a position may stand only after the first key (one line of
+     the part's own list).
+   - `html`, the words (the Description's markup alone); `font`, `size`, `ink` from the fixed sets, or absent.
+   The parts the server finds in the record are the kit's (`PART_KINDS`): the founding (its fields reason, foundedBy,
+   initialChallenge, overcoming, stressNote), an event (name, description, lastingEffects) in the History's list of events, a
+   tension (description) in its list of tensions; a card is found by the veil's id where exactly one answers. THE REFUSAL: an
+   institution's card takes no entry; where the part is in the record, a field its kind does not list, or that holds no words
+   there, takes none. An entry whose part is not in the record is kept: it applies nowhere and is sent to no one. The list is
+   also the mark of which parts were edited. The saved record itself is not changed by an edit. Every write is checked by the
+   server.
 2. `shared_copy`: what the shared pages serve, as it stood at the last press: the record, the narrated copy and its
    switch, the secrets switch, the maker's hides as stored, the chronicle, the edits, and the Sharing fields (title, summary,
    description, picture and its words, tags). Written only by the new server
@@ -99,16 +113,14 @@ All on the saved settlements table. Written, not applied: the owner applies it a
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
 
-RULED, NOT YET BUILT (the chair's message of 17:39 UTC, item 3; Z-8 on the record): an edit's entry becomes {part, field, html,
-font, size, ink}. `part` is the part's own address: for a card, the address the veil gives it (`card:<kind>:<id>`), found on the
-generated record by the rule that finds a closed card; for a single part that is no card (the founding, the top card), a fixed
-name with no position in it. `field` is the keys from the part to its words; a position may stand in `field` only inside the
-part (one line of a card's own list). A list item with no id of its own is named by a short hash of its own generated words,
-computed alike by the page and the server. An entry whose part is not in the record applies nowhere and is sent to no one, and is
-kept. Until it is built, the entry is the `path` shape above.
 
 THE READS AND WRITES THE PAGE CALLS (each for the signed-in maker of the town alone; anyone else, signed out included, is
 refused with an error):
+- `save_dossier_part(town id, part, entries)`: ONE PART'S WORDS SAVED (the editing page's Save and rewind). Takes the town's id,
+  the part's address and `entries`, the list of that part's fields as they stand after the save, each {field, html, font, size,
+  ink} (no `part` of its own); a field put back is simply absent; an empty list puts the whole part back. On the row as it
+  stands, in one statement, it replaces exactly that part's entries and no other's; the server's check judges the result as
+  every write. Returns the row's whole list of edits after the write.
 - `update_shared_page(town id)`: THE PRESS ("Share", then "Update shared page"). Takes the town's id; returns the time of the
   press. It copies what readers will be sent and, in the same write, takes the retiring frozen page (the old Live and Snapshot
   choice: its mode, its time and its frozen copy) out of the maker's hides, keeping every hide; the copy holds none. So the press
@@ -121,8 +133,8 @@ refused with an error):
 - `shared_page_status(town id)`: THE STATUS. Takes the town's id; returns an object: `shared` (true or false); `way`
   (`'gallery'`, `'link'` or null); `shared_at` (the time of the last press, or null); `up_to_date` (true exactly when a press now
   would change nothing readers are sent, and the maker's edits, the switch and the Sharing fields stand as pressed; null when
-  not shared); `unsent_edits` (a list: each of the maker's edits that readers are not yet sent, as it stands now, and for a part
-  readers still see edited that the maker has put back, `{path, removed: true}`); `switch_differs` (true when the secrets switch
+  not shared); `unsent_edits` (a list: each of the maker's edits that readers are not yet sent, as it stands now, and for a field
+  readers still see edited that the maker has put back, `{part, field, removed: true}`); `switch_differs` (true when the secrets switch
   readers are sent differs from the switch now). One eye closed since the press, or closed and opened again, leaves `up_to_date`
   true; an edit, a put-back, an opening of a thing the last press did not send, the switch either way, or a Sharing field typed
   makes it false. On the private link's way the Sharing fields are not sent to readers, but a typed field still makes it false.
@@ -198,9 +210,14 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | S2 the status | each change named above, in order, with the unsent edits and the switch; a town not shared; another account and signed out refused | red on `19db6e16` | the reads compared with their times: red; sha256 equal after |
 | (1) the press opens nothing | the press takes the frozen page out of the row's hides and the copy, keeps every hide and every person's entry; no frozen page is served | red on `19db6e16` | the row written without that step: red; sha256 equal after |
 | the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the veil's own drop of a closed house's services taken out: red; sha256 equal after |
+| D (a), (d) the shape and the refusal (EDIT MODE 7) | the entry's shape on each kind; the old shape, a part by a number, a card of no kind, an item with no mark, a field starting with a position, an institution's card, a field its kind does not list, a field with no words, a field named twice: refused; a part not in the record: kept | red on `197ab8da` | the institution's refusal out: red; the field's refusal out: red; sha256 equal after each |
+| D (f) reordered, then a lost item (EDIT MODE 7) | every entry lands on its own part, found where it now stands; a lost part's entry is sent to no one and kept | red on `197ab8da` | the part found by its place in the list: red; sha256 equal after |
+| D (b) the item's mark (EDIT MODE 7) | the server's mark equals the page's `fnv1a32` over a table of words (empty, accents, astral, long, tabs) | red on `197ab8da` | the FNV prime off by one: red; sha256 equal after |
+| C 1 (b) `save_dossier_part` (EDIT MODE 7) | replaces exactly that part's entries, returns the whole list; an empty list puts the part back; an entry with a part of its own, a list that is no list, an institution's card: refused, nothing written; another account and signed out refused (in E5) | red on `197ab8da` | the other parts' entries not kept: red; sha256 equal after |
+| C 1 (b) THE TWO WRITERS (EDIT MODE 7) | two pages from one old list each save a different part: both end as saved (the whole list written twice loses one: the positive control) | red on `197ab8da` | the same plant: red |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 41 of 41.
+The case file now holds 46 of 46.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -226,6 +243,16 @@ The figures' guards by name stay green: `printedFiguresOnPlayersPage`, `playersR
 | servedVeilWhole | R1: no served key spells a hidden name; ... a key drawn under another takes it | each person drawn under a key not written carries its entry | by the chair's rule for re-aims (by message): less a closed person sent without its own id, whose entry is no longer sent |
 | servedVeilWhole | R1: the control: a town that hides no power serves its keys as the maker wrote them | the keys as written | by the same rule: as written, less the keys of the closed people no read holds (one without its own id, one covert), listed from the fixture's own data |
 | servedStaleAddresses | (r): ... the control keeps its keys | two keys | by the same rule: one key, the other's person sent without its own id |
+
+## D1's re-aims (EDIT MODE 7; the stored shape ruled by the chair at 17:39 UTC), by case, in labels
+
+Every case that wrote an edit by its place in the record now writes it by its part, every assertion kept: E5 (another account's
+write; it also refuses another account's and a signed-out save of one part), E2 and E1 E3 E7 (the fixture's town gains a History:
+a founding, two events, a tension, and its second event's eye closed beside the person's; the positive control is an edit of the
+open event; the secret's and the notes' edits name parts the record search does not hold, and stay unsent), E4 (each refused
+entry names the founding's reason; the save of one part is judged by the same check), the eye reopened before the press (its
+edit names the founding), S1 and S2 (the fixture's town gains two events; the edits name them; the status's put-back is by part
+and field).
 
 ## THE CHRONICLE (the chair's ruling (b) of 05:50 UTC), A GUARANTEE
 
@@ -276,6 +303,11 @@ their red cases had stopped early at the base, so the base times were short. One
 - Y-6 reaches the served record: the reads still send the maker's edits as a list beside the record, each naming the
   part it replaces, so a reader's copy of the record says which parts were edited. E11 (the maker's words in place of the
   generated words, server side) is to take the list off every read, and a case to pin it.
+- (EDIT MODE 7) THE PARTS THE SERVER FINDS are the kit's three kinds today (the founding, an event, a tension). A part of any
+  other kind (a person, a power, a conflict, a tie, an item of a list) is accepted in the grammar and kept, and applies nowhere
+  until its kind is added to `_edit_part_at` and `_edit_part_fields` as the kit adds it. The Compendium's culture, faith, magic and
+  calamity, and the text of a power's kind, hold no kind, so an entry naming them applies nowhere; their explicit refusal waits
+  for the chair's word on which record fields they are. The kit holds no item mark yet: the server's is the page's `fnv1a32`.
 - "Hide all secrets" and a person's own eye share one stored mark today (a person's entry closed hides the whole card):
   U4 and E3b must keep a secret's eye apart from the person's card eye. Not built.
 - FOUND RED AT THE SEATING TIP, NOT BUILT: `tests/security/hostedDefaultGrants.pglite.test.js`, 31 of 53 red at
@@ -289,6 +321,10 @@ their red cases had stopped early at the base, so the base times were short. One
   sufficient for the two re-aimed cases.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- (EDIT MODE 7) 225: the edits' check moves out of `_dossier_edits_guard` into a trigger of its own, `_dossier_edits_check`, which
+  runs as its owner, since the refusal reads the record's parts through helpers no writer may call; the guard keeps the copy's
+  lock and the share that begins. Cause: D1's refusal.
 
 - (EDIT MODE 5) `tests/security/editModeSharedCopy.pglite.test.js`: E1's cards: the first person's own id a planted word, a
   second tie as a generated town's ties are, and the homes that copy a person's id (a cast, a lever); a tie's own words are
