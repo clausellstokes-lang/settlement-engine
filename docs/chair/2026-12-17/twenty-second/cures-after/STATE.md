@@ -35,7 +35,8 @@ CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ)
 (push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); (d) the /settlements
 rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); (e) the
 `accountGalleryLazy` anchor BUILT (push 24), its attribution MADE AND SENT (push 25); (f) BUILT (push 24); (d)'s banking waits
-for the chair's word (asked after push 25). NEXT, while it waits: (ii), then L29 onward L28's census, (e) L25's attribution and the
+for the chair's word (asked after push 25). (ii) BUILT where its cause is
+this lane's (push 26), the rest named; NEXT L29 onward L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -150,7 +151,8 @@ point 5.
 | 22 | `7e84302b2` | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
 | 23 | `572ee8a39a` | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
 | 24 | `c131b3060e` | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
-| 25 | (this commit) | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
+| 25 | `9b202a69d2` | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
+| 26 | (this commit) | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -636,6 +638,20 @@ server centres them on the base too (its style order differs), so no browser cas
   READING: the growth is the engine's and its data (supply, the seat table, renames, names), which no builder cuts; NO
   PLAINLY SURFACE CURE: of the first paint's growers only `config/pageBackgrounds.js` (+9,435) is the look's, and it is
   FORGING 1's file. The landing fixture and the edge bundle (Y-17 point 2 (g)) are touched by no one.
+- (ii), L28's three files, each re-run alone first (push 26).
+  - `tests/components/doorsCuresAboutCausal.test.jsx` (2) and `tests/components/doorsGuideAboutManifesto.test.jsx` (2): RED, the
+    anchor paragraph ("live causal variables sit under every", "That loop is why the war layer ends its own wars.") and the
+    sentence's end ("link your towns as neighbours.") are STRICT H 1's re-worded lines (`bf97502b5f`, built as ruled and
+    accepted). RE-AIMED to those ruled words, every assertion kept: the paragraph "What changes as time passes" ("Once a
+    campaign moves forward, every settlement carries", ending "That is why wars end on their own."); the sentence ending "link
+    your settlements as neighbors."; the page's Realm marks are the three that STRICT H 1's Realm paragraphs end with, each
+    found by its own ruled words (the old one-mark list named a paragraph no longer drawn). No word on the page changed. 4 of 4.
+  - `tests/lint/sourceCitationIntegrity.walker.test.js` (2). ARM 1 CURED: two comments in tests cited lines past their files'
+    ends (`houseNameCallers.scan.test.js` "on `MagicTab.jsx:176`", the context of a ruling, outside its quotation;
+    `economicsTabFlow.test.js` "EconomicsTab.jsx:542/544/545/546"): each re-addressed to what it names (the magic tab's house
+    line in `MagicTab.jsx`; EconomicsTab.jsx's figures). ARM 2 NAMED, NOT TOUCHED: 80 new past-EOF citations in documents
+    against a baseline that never grows, every one in another lane's record (the seventeenth chair's landing STATE 16, its
+    About words part 14, the W1-ECO worklist 4, and 40 more in 33 records): rewriting closed seats' records is not this seat's.
 
 ## CURES AFTER 4 CLOSED
 
@@ -680,7 +696,10 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
-- (CURES AFTER 5) none yet.
+- (CURES AFTER 5) `tests/components/doorsCuresAboutCausal.test.jsx`, `tests/components/doorsGuideAboutManifesto.test.jsx`: the
+  anchors and ends re-aimed to STRICT H 1's ruled sentences (old and new in the section CURES AFTER 5). Cause: a ruled word pass.
+- (CURES AFTER 5) two test comments' citations re-addressed to what they name (`houseNameCallers.scan.test.js`,
+  `economicsTabFlow.test.js`). Cause: the cited lines left with the organic look.
 
 CURES AFTER 5'S CHOICES, FOR STRIKING:
 
