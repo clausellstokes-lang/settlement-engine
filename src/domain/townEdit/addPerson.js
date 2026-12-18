@@ -46,6 +46,7 @@ import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
+import { heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
 import { drawTies } from '../../generators/people/ties.js';
 import { dealGoals } from '../../generators/people/goals.js';
@@ -165,15 +166,15 @@ function apply(settlement, change) {
   };
   // A2 (the chair, 21:02 UTC): the town's people's "How they deal" lines held, as the forge's reroll holds the kept
   // people's (regenerationPreservation.js :: keptDealingOf), so a titled face's line is none another person holds
-  const dealingHeld = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
+  const dealingHeld = new Set(people.map((p) => heldCardLine(text(rec(p.presentation).behaviour))).filter(Boolean)); // the held form (personMention.js), as a drawn line reads
   /** @returns {Rec} */
   const birth = (/** @type {number} */ attempt) => {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: dealingHeld },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld) },
     )));
-    settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)));
+    settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)), dealingHeld); // 5c: the settle step holds the town's "How they deal" lines too
     card.id = id;
     card.title = role;
     card.role = role;
@@ -187,12 +188,14 @@ function apply(settlement, change) {
     if (held !== card.title) { card.title = held; if (!Object.hasOwn(FACES_127, role)) card.role = held; }
     return card;
   };
+  // a drawn name another person carries, or a "How they deal" line another person prints (a title row's twin words,
+  // which the first draw's hold does not see), is born again on the next stream; a name still taken after the last
+  // try is refused, a line still held is kept (its pool is spent, as the forge repeats a line only then)
+  const clash = (/** @type {Rec} */ c) => (!typed && names.has(text(c.name))) || dealingHeld.has(heldCardLine(text(rec(c.presentation).behaviour)));
   let card = birth(0);
+  for (let attempt = 1; clash(card) && attempt < NAME_TRIES; attempt += 1) card = birth(attempt);
+  if (!typed && names.has(text(card.name))) return { ok: false, code: 'name_taken' };
   if (typed) card.name = typed;
-  for (let attempt = 1; !typed && names.has(text(card.name)); attempt += 1) {
-    if (attempt >= NAME_TRIES) return { ok: false, code: 'name_taken' };
-    card = birth(attempt);
-  }
 
   // 3. THE MEMBERSHIPS (castPowers.js :: landMemberships, one face, rank not dealt)
   if (house && !isNoPowerInstitution(house)) {

@@ -16,10 +16,23 @@ const { addablePersonRoles, TYPED_NAME_MAX } = await import('../../../src/domain
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { MANNERISMS, SPEECH_PATTERNS } = await import('../../../src/data/npcData.js');
+const { settleTitleLines, titleLinesFor } = await import('../../../src/generators/people/poolMap.js');
+const { birthFactsOf } = await import('../../../src/domain/facts/factsOf.js');
+const { resolveGenerationContentProfile } = await import('../../../src/domain/generationContentProfile.js');
+const { resolveGenerationWorldLaw } = await import('../../../src/generators/generationContext.js');
 
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
 
+/** Is every presentation line the title admits in this town held? (each row settled alone: kept as is, it is admitted) */
+function titleLinesSpent(s, title, held) {
+  const lines = titleLinesFor(title);
+  if (!lines) return false;
+  const worldLaw = resolveGenerationWorldLaw(null, s.config || {});
+  const town = { facts: birthFactsOf({ institutions: s.institutions, config: s.config || {}, tier: s.tier }, worldLaw), boundaries: resolveGenerationContentProfile(s.config || {}).boundaries, held: new Set() };
+  const admitted = lines.presentations.filter((row) => settleTitleLines({ presentation: { ...row } }, title, town).presentation.impression === row.impression);
+  return admitted.every((row) => held.has(row.behaviour));
+}
 const faced = (s) => s.institutions.find((i) => s.npcs.some((n) => n.institution?.kind === 'house' && n.institution.key === i.name));
 
 describe('town editor: add a person', () => {
@@ -53,6 +66,10 @@ describe('town editor: add a person', () => {
         if (card.secret) expect(others.map((n) => n.secret?.what)).not.toContain(card.secret.what);
         expect(others.map((n) => n.goal?.short)).not.toContain(card.goal.short);
         expect(others.map((n) => n.name)).not.toContain(card.name);
+        // 5c (the chair, 21:36 UTC): the "How they deal" line too, through the title's settle step
+        // (a repeat only where every line the title's declarations admit in this town is already held, as the forge repeats)
+        const held = new Set(others.map((n) => n.presentation?.behaviour));
+        if (card.presentation?.behaviour && !titleLinesSpent(s, card.title, held)) expect([...held], town.label).not.toContain(card.presentation.behaviour);
       }
     }
   });

@@ -26,7 +26,8 @@ TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seat
    honest state, accepted; the battery is not changed; the case's pin of the two towns stands.
 9. The three things owed on the removal (the chair, 22:42 UTC): T4's pin, the table of what a removal leaves, the two
    roads no case reached (one of them found a fault, cured): `c0ed184556cd`.
-10. THE RENDER CASES (5 (b)): this push; the seat's printed lines sent to the chair by message.
+10. THE RENDER CASES (5 (b)): `7d29248a1bbe`; the seat's printed lines sent to the chair by message.
+11. 5c, THE SETTLE'S HOLD, with what its red first found: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -270,6 +271,28 @@ LEFT WITHOUT A PERSON by a removal: an institution whose only face they are (477
 (74); the seat (14, one a town). The Power tab already prints a line for a power with no member and prints the
 ranks it finds; the Institutions tab carries a house with no face as `face: null`.
 
+## 5c: THE "HOW THEY DEAL" LINE OF AN ADDED PERSON (TOWN PEOPLE 2)
+
+The T1 case now asserts that an added person prints no "How they deal" line another person of the town prints, but
+where every line the newcomer's title admits in this town is already held (the forge repeats a line only then; the
+case settles each of the title's rows alone to know which are admitted). RED FIRST, on two towns (the desert town's
+senior guild master, the riverside metropolis's master fishmonger), and NEITHER BY THE SETTLE STEP my predecessor's
+find named. WHAT THE RED FOUND: (1) the forge's guard of the first draw (`npc/dealingGuard.js :: presentationOnce`)
+ADDS the row it keeps into the held set it is handed, so the add's own set came back holding the newcomer's line;
+(2) a title row whose stored words are its TWIN's (`TITLE_LINE_TWINS`) is not seen as held by the first draw, which
+holds a row by its own words. CURED IN THE ADD'S OWN FILE: the birth is handed a copy of the held set; and a newcomer
+whose line another person prints is born again on its next stream (`face-<n>`), as a drawn name already is, up to
+eight times, the line kept where every try clashes; the held lines are read in their held form
+(`personMention.js :: heldCardLine`). AS RULED, BUILT: `poolMap.js :: settleTitleLines` takes one OPTIONAL argument,
+the lines a settled presentation must not take, which the add hands; where every admitted line is held it falls back
+to the next admitted line as without it (or the settle would keep a line its declaration refuses). NO CASE OF THE
+FOURTEEN TOWNS REACHES THE SETTLE'S HOLD once the two cures stand (its plant passes); it is kept as ruled. Plants: the
+re-birth on a held line taken out: red; the copy taken out: red; sha `ce7335a6625fe69e` (addPerson.js) and
+`3652ea7465f256da` (poolMap.js) before and after. T9: 72 towns of every size forged at `7d29248a1bbe` and here are byte
+for byte equal (one sha256 over their JSON, `8fed6b32...25ca6`); the forge's cases that name `settleTitleLines` run by
+name, green. Choice 14 below. The forge's own reroll is NOT changed (5c): it hands no copy, so the same mutation of its
+held set may stand there; named for the list of things to fix, not measured.
+
 ## THE EMPTY SEAT AND THE BATTERY (a STOP sent to the chair, TOWN PEOPLE 2)
 
 5a's measure, as cases: where the seat stands empty (the thorp `amend-m2-0`, the hamlet `amend-m2-1`), the record's
@@ -317,6 +340,10 @@ battery already found at birth) and nothing else. Told to the chair.
 13. (TOWN PEOPLE 2) A4's visible characters read as: no character of the Unicode format class (`\p{Cf}`), on top of
     the control characters already refused.
 
+14. (TOWN PEOPLE 2, 5c) An added person whose "How they deal" line another prints is born again (up to eight tries),
+    not settled to another row in place: the first draw's guard cannot see a twin's words, and a re-birth is the add's
+    one road for a clash, as for a name. A name and its line clash together on one loop.
+
 ## FOR THE MERGER
 
 - `src/domain/townEdit/kindTable.js`: each kind's builder adds ONE line; the lines join one by one, in any order.
@@ -325,6 +352,8 @@ battery already found at birth) and nothing else. Told to the chair.
   adds a root moves them; the merger adds the moves.
 - This lane's second line: `export { default as removePerson } from './removePerson.js';`.
 - `src/generators/narrativeGenerator.js` line 117: one word, `export`, on `genSettSummary`.
+- `src/generators/people/poolMap.js :: settleTitleLines`: one optional argument and its fallback (5c), in two lines and
+  the doc comment.
 - The share's hides: `removePerson.js :: leftOnRow` reads the row's `gallery_member_overrides` (the per person key and
   `$veil.deltas`). Where the Edit mode lanes move hides or the maker's words to other columns (225, D1), the merger
   points `leftOnRow` at them and the R-9 case with it.
@@ -360,7 +389,7 @@ A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
-   (51 green, about 30 s).
+   (51 green, about 30 s); and `tests/components/townEditRemoveRender.test.jsx` (about 45 s).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
    for entries after Z-10 naming TOWN PEOPLE: the word on THE EMPTY SEAT AND THE BATTERY (above) stands there or in
    the chair's message. Its words govern this plan.
@@ -372,7 +401,7 @@ A successor on another account starts here alone.
    and the lines those tabs print for the seat on the thorp, the hamlet and two towns where it passes, quoted to the
    chair BY MESSAGE (that message does not end the turn unless a page prints a hole). (c) 5a's last line: who fills an empty seat: an add into the governing power takes rank 1 there, by A3;
    today's case pins that, A3 not built, the seat stays empty after such an add.
-5c. A2's FIND RULED: BUILD IT. `src/generators/people/poolMap.js :: settleTitleLines` takes one more OPTIONAL
+5c. DONE (see the section 5c above). Was: A2's FIND RULED: BUILD IT. `src/generators/people/poolMap.js :: settleTitleLines` takes one more OPTIONAL
    argument, the lines it must hold off (the town's "How they deal" lines), used by the add alone; with it absent
    every forged town is byte for byte as before, proved by the forge's own stored copies and gates, run by name and
    read with the gate reader (T9). The forge's reroll is NOT changed: name it under CHOICES for the list of things to
