@@ -1,21 +1,25 @@
 /**
- * domain/townEdit/townWeight.js: THE RULE OF WEIGHT (TOWN WEIGHT 1, W1): what an institution larger than its town
- * does to the town's powers and incomes. The chair's position of Z-9 point 8, the owner's to strike, NOT YET LAID
- * INTO THE SIMULATOR: this function stands outside the simulator's run, draws nothing and changes nothing it is
- * handed. A town record in; out, for each institution, its sizes, its size weight, how far it works and why, and its
- * weight; the powers after, to 100; the incomes after, to 100; the prosperity before and after.
+ * domain/townEdit/townWeight.js: THE RULE OF WEIGHT (TOWN WEIGHT 1): what an institution larger than its town does to
+ * the town's powers and incomes, and what an institution that is not working takes out. The chair's rule of Z-9
+ * point 8 as corrected by its ruling of 21:05 UTC on 2026-12-18, the owner's to strike, NOT YET LAID INTO THE
+ * SIMULATOR: this function stands outside the simulator's run, draws nothing and changes nothing it is handed.
  *
- * THE RULE. The town's own powers hold 100 between them as the simulator gives them. An institution too big for the
- * town weighs by how many sizes it stands above: one size 25, two 75, three or more 150, the ceiling 150
- * (`WEIGHT_SETTINGS`). One size too big: its weight goes to the power it backs (the backing catalogue the Compendium
- * prints, `data/institutionBacking.js`, split by its shares; a share whose kind of power the town lacks goes to the
- * row's fallback kind, and where that is lacking too, to a power of the institution's own). Two sizes or more: a power
- * of its own, named for the institution, under the institution's own person. Then every share is worked out again to
- * 100 by the largest remainder. Income the same way with the same weights: a line of the institution's own among the
- * town's incomes. Too small: it weighs nothing. THE STOPS: in a ladder only the larger form weighs; no institution
- * weighs twice; prosperity moves one step at most, once; the order of the institutions never matters; taking one out
- * puts every figure back exactly (the function reads only what it is handed). IN OPERATION: a weight is the size
- * weight times how far the institution works (`weightWorking.js`).
+ * POWER. The town's own powers hold 100 between them as the simulator gives them. An institution too big for the town
+ * weighs by how many sizes it stands above (one 25, two 75, three or more 150, the ceiling 150), times its political
+ * weight from the backing catalogue (0 to 3, in thirds; `data/institutionBacking.js`), times how far it works
+ * (`weightWorking.js`). One size too big, or any size where it backs the government alone ("public works to the
+ * seat"): its weight goes to the powers it backs, split by the backing's shares (a share whose kind the town lacks goes
+ * to the row's fallback kind, and where that is lacking too, to a power of its own). Two sizes or more otherwise: a
+ * power of its own, named for it, under its own person. Every share is then worked out again to 100 by the largest
+ * remainder.
+ * INCOME. Each line the simulator makes for a kind of house (`weightIncomeLines.js`, by catalogue id) follows how far
+ * the best-working house of that kind in the town works. An institution too big for the town adds its size weight
+ * times the share of its backing that trades (merchant, craft, criminal, arcane) times how far it works: to the line
+ * the simulator already makes for its kind where the town has one, else to a line of its own; a public work adds no
+ * line. The lines are then worked out again to 100.
+ * THE STOPS: too small weighs nothing; in a ladder only the larger form weighs; no institution weighs twice;
+ * prosperity moves one step at most, once (from the town without the institutions where the caller gives it); the
+ * order of the institutions never matters; taking one out puts every figure back exactly.
  *
  * FOR THE MERGER: `src/domain/townEdit/` is shared with TOWN PEOPLE 1 and TOWN FIT 1; this lane's files say "weight".
  */
@@ -25,12 +29,17 @@ import { factionArchetype } from '../factionArchetypes.js';
 import { PROSPERITY_LABELS } from '../prosperityRank.js';
 import { sizesFromTown } from './weightSizes.js';
 import { conditionsOf, workingOf } from './weightWorking.js';
+import { INCOME_LINE_HOUSES } from './weightIncomeLines.js';
+import { catalogIdForName } from '../../data/institutionalCatalog.js';
 
 /**
  * @typedef {Object} WeightSettings
  * @property {ReadonlyArray<number>} bySize  the weight at 0, 1, 2 and 3 or more sizes above the town
  * @property {number} ceiling                no institution weighs more
- * @property {number} poorRoadFactor         how far one works that needs a good the town lacks, on a poor road
+ * @property {number} poorRoadFactor         how far a house that depends on trade works on a poor or closed road
+ * @property {number} [siegeFactor]          ... under siege
+ * @property {number} [plagueFactor]         ... under plague
+ * @property {number} [occupiedFactor]       ... occupied
  * @property {boolean} [passersNeedRoad]     whether `LIVES_ON_PASSERS` works by that factor on a poor road too
  * @property {'own' | 'governing'} [lackingKind]  where a one-size share goes when the town lacks its kind and the
  *                                            fallback's: a power of the institution's own, or the governing power
@@ -45,11 +54,17 @@ export const WEIGHT_SETTINGS = Object.freeze({
   bySize: Object.freeze([0, 25, 75, 150]),
   ceiling: 150,
   poorRoadFactor: 0.5,
-  passersNeedRoad: false,
+  siegeFactor: 0,
+  plagueFactor: 0.5,
+  occupiedFactor: 0.5,
+  passersNeedRoad: true,
   lackingKind: 'own',
-  politicalWeight: false,
-  civicToSeat: false,
+  politicalWeight: true,
+  civicToSeat: true,
 });
+
+/** The kinds of backing that trade, whose share of a house's backing carries its income weight (fault 4). */
+const TRADING_KINDS = Object.freeze(['merchant', 'craft', 'criminal', 'arcane']);
 
 const codepoint = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ? -1 : a > b ? 1 : 0);
 
@@ -98,8 +113,11 @@ function leadOf(factions, kind) {
  * @param {any} town  a town record: `tier`, `institutions`, `powerStructure.factions`, `economicState.incomeSources`
  *                    and `.prosperity`, `config` (route, resources, crises), `npcs` (read only)
  * @param {Partial<WeightSettings>} [given]  settings other than `WEIGHT_SETTINGS`, for the owner's tables
+ * @param {{ prosperityWithout?: string | null }} [options]  the prosperity of the town without its too-big
+ *                    institutions, where known: the one step is counted from it, so the simulator's own move and the
+ *                    rule's never add
  */
-export function weighTown(town, given = {}) {
+export function weighTown(town, given = {}, options = {}) {
   const settings = { ...WEIGHT_SETTINGS, ...given };
   const tier = String(town?.tier || '');
   const at = conditionsOf(town);
@@ -116,22 +134,28 @@ export function weighTown(town, given = {}) {
   const rows = names.map((name) => {
     const sizes = sizesFromTown(name, tier);
     const above = sizes?.above ?? 0;
-    const bySize = above > 0 ? Math.min(settings.bySize[Math.min(above, settings.bySize.length - 1)] ?? 0, settings.ceiling) : 0;
-    const sizeWeight = settings.politicalWeight ? (bySize * (Number(backingRowFor(name)?.weight) || 0)) / 3 : bySize;
+    const sizeWeight = above > 0 ? Math.min(settings.bySize[Math.min(above, settings.bySize.length - 1)] ?? 0, settings.ceiling) : 0;
+    const backing = backingRowFor(name);
+    const political = settings.politicalWeight ? (Number(backing?.weight) || 0) / 3 : 1;
+    const trades = Object.entries(backing?.shares || {}).reduce((s, [kind, share]) => s + (TRADING_KINDS.includes(kind) ? Number(share) : 0), 0);
     const { working, reason } = workingOf(name, at, settings);
     return {
-      name, sizesAbove: above, sizesBelow: sizes?.below ?? 0, sizeWeight, working, workingReason: reason,
-      weight: sizeWeight * working, countedApart: sizes ? /** @type {string|null} */ (null) : 'not-in-catalogue',
+      name, id: catalogIdForName(name) ?? null, sizesAbove: above, sizesBelow: sizes?.below ?? 0, sizeWeight,
+      working, workingReason: reason,
+      powerWeight: sizeWeight * political * working,
+      incomeWeight: sizeWeight * trades * working,
+      countedApart: sizes ? /** @type {string|null} */ (null) : 'not-in-catalogue',
     };
   });
   // In a ladder only the larger form weighs.
   for (const row of rows) {
     if (row.sizeWeight > 0 && rows.some((g) => g !== row && g.sizeWeight > 0 && institutionLadderEvicts(g.name, row.name))) {
-      row.weight = 0;
+      row.powerWeight = 0;
+      row.incomeWeight = 0;
       row.countedApart = 'larger-form-stands';
     }
   }
-  const weighing = rows.filter((r) => r.weight > 0);
+  const weighing = rows.filter((r) => r.powerWeight > 0);
 
   // The powers: the town's own, plus each weight where it goes.
   const raw = new Map(factions.map((f) => [String(f.faction), Number(f.power) || 0]));
@@ -141,9 +165,9 @@ export function weighTown(town, given = {}) {
     const civic = settings.civicToSeat && Object.keys(backingRowFor(r.name)?.shares || {}).join() === 'government';
     /** @type {Array<[string, number]>} */
     const parts = r.sizesAbove === 1 || civic
-      ? Object.entries(backingRowFor(r.name)?.shares || {}).map(([kind, share]) => [kind, Number(share) * r.weight])
+      ? Object.entries(backingRowFor(r.name)?.shares || {}).map(([kind, share]) => [kind, Number(share) * r.powerWeight])
       : [];
-    if (!parts.length) { own.set(r.name, (own.get(r.name) || 0) + r.weight); continue; }
+    if (!parts.length) { own.set(r.name, (own.get(r.name) || 0) + r.powerWeight); continue; }
     const fallback = backingRowFor(r.name)?.fallback;
     for (const [kind, w] of parts) {
       const to = leadOf(factions, kind) ?? (fallback ? leadOf(factions, fallback) : null)
@@ -164,21 +188,35 @@ export function weighTown(town, given = {}) {
       ? { faction: e.name, power: e.share, own: true, institution: e.name, person: personOf(e.name) }
       : { faction: e.name, power: e.share }));
 
-  // The incomes: the town's lines, plus a line of each weighing institution's own.
-  const incomeEntries = [
-    ...lines.map((l) => ({ name: String(l.source), raw: Number(l.percentage) || 0, institution: /** @type {string|null} */ (null) })),
-    ...weighing.map((r) => ({ name: r.name, raw: r.weight, institution: /** @type {string|null} */ (r.name) })),
-  ];
-  const incomes = weighing.length
+  // The incomes: each line of a kind of house follows its best-working house; each too-big house joins its kind's
+  // line where the town has one, else takes a line of its own.
+  let moved = false;
+  const incomeEntries = lines.map((l) => {
+    const source = String(l.source);
+    const kinds = INCOME_LINE_HOUSES[source];
+    const houses = kinds ? rows.filter((r) => r.id && kinds.includes(r.id)) : [];
+    const factor = houses.length ? Math.max(...houses.map((h) => h.working)) : 1;
+    if (factor !== 1) moved = true;
+    return { name: source, raw: (Number(l.percentage) || 0) * factor, institution: /** @type {string|null} */ (null), factor };
+  });
+  for (const r of rows.filter((x) => x.incomeWeight > 0)) {
+    moved = true;
+    const line = incomeEntries.find((e) => !e.institution && r.id && (INCOME_LINE_HOUSES[e.name] || []).includes(r.id));
+    if (line) line.raw += r.incomeWeight;
+    else incomeEntries.push({ name: r.name, raw: r.incomeWeight, institution: r.name, factor: 1 });
+  }
+  const incomes = moved
     ? shareTo100(incomeEntries)
       .map((e, i) => ({ e, i }))
+      .filter(({ e }) => e.share > 0 || e.raw > 0)
       .sort((a, b) => b.e.share - a.e.share || a.i - b.i)
       .map(({ e }) => (e.institution ? { source: e.name, percentage: e.share, institution: e.institution } : { source: e.name, percentage: e.share }))
     : lines.map((l) => ({ source: String(l.source), percentage: Number(l.percentage) || 0 }));
 
-  // Prosperity: one step at most, once.
+  // Prosperity: one step at most, once, from the town without them where the caller knows it.
   const before = town?.economicState?.prosperity ?? null;
-  const rank = PROSPERITY_LABELS.indexOf(before);
+  const from = options.prosperityWithout ?? before;
+  const rank = PROSPERITY_LABELS.indexOf(/** @type {any} */ (from));
   const after = weighing.length && rank >= 0 ? PROSPERITY_LABELS[Math.min(rank + 1, PROSPERITY_LABELS.length - 1)] : before;
 
   return { institutions: rows, powers, incomes, prosperity: { before, after }, settings };

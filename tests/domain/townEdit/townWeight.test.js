@@ -1,11 +1,15 @@
-// TOWN WEIGHT 1 (W1): the rule of weight (the chair's Z-9 point 8), as one function that draws nothing and
-// changes nothing it is handed. The worked examples of Z-9 point 8, figure for figure; the stops on piling up,
-// one case each; order never matters; taking one out returns the town's own figures exactly; a town with nothing
-// too big comes out as it went in; the shares always sum to 100 and none is negative.
+// TOWN WEIGHT 1: the rule of weight (the chair's Z-9 point 8, corrected by its ruling of 21:05 UTC on 2026-12-18), as
+// one function that draws nothing and changes nothing it is handed. The worked examples of Z-9 point 8, figure for
+// figure, under the settings as first ruled (FIRST); the stops on piling up, one case each; order never matters; taking
+// one out returns the town's own figures exactly; a town with nothing too big comes out as it went in; the shares always
+// sum to 100 and none is negative; then the corrections of 21:05 UTC, points 1 to 6, 8 and 9.
 import { describe, it, expect } from 'vitest';
 import { weighTown, WEIGHT_SETTINGS } from '../../../src/domain/townEdit/townWeight.js';
 import { sizesFromTown } from '../../../src/domain/townEdit/weightSizes.js';
 import { workingOf } from '../../../src/domain/townEdit/weightWorking.js';
+import { INCOME_LINE_HOUSES, NO_HOUSE_LINES } from '../../../src/domain/townEdit/weightIncomeLines.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { readFileSync } from 'node:fs';
 
 const deepFreeze = (o) => {
   if (o && typeof o === 'object' && !Object.isFrozen(o)) {
@@ -33,6 +37,9 @@ const village = (names = [], over = {}) => deepFreeze({
 });
 
 const shares = (r) => r.powers.map((p) => p.power);
+// The settings as first ruled at Z-9 point 8, under which its worked examples were written.
+const FIRST = { politicalWeight: false, civicToSeat: false, passersNeedRoad: false };
+const W = (town, given = {}) => weighTown(town, { ...FIRST, ...given });
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 
 // Three sizes above a village (metropolis): Banking district, Gambling district, Colosseum/arena,
@@ -52,38 +59,38 @@ describe('sizesFromTown: how many sizes an institution stands above or below the
 
 describe('the worked examples of Z-9 point 8, figure for figure', () => {
   it('one institution three sizes too big: 60, 18, 12, 10', () => {
-    const r = weighTown(village(['Banking district']));
+    const r = W(village(['Banking district']));
     expect(r.powers.map((p) => [p.faction, p.power])).toEqual([
       ['Banking district', 60], ['Council', 18], ['Elders', 12], ['Temple', 10],
     ]);
     expect(r.powers[0]).toMatchObject({ own: true, institution: 'Banking district', person: 'npc_Banking district' });
   });
   it('two of them: 38, 38, 11, 7, 6', () => {
-    expect(shares(weighTown(village(THREE.slice(0, 2))))).toEqual([38, 38, 11, 7, 6]);
+    expect(shares(W(village(THREE.slice(0, 2))))).toEqual([38, 38, 11, 7, 6]);
   });
   it('five: about 18 each, the village\'s own powers 11 between them', () => {
-    const r = weighTown(village(THREE));
+    const r = W(village(THREE));
     const own = r.powers.filter((p) => p.own).map((p) => p.power);
     expect(own).toHaveLength(5);
     own.forEach((s) => expect(s === 17 || s === 18).toBe(true));
     expect(sum(r.powers.filter((p) => !p.own).map((p) => p.power))).toBe(11);
   });
   it('one at two sizes: 43, 26, 17, 14', () => {
-    expect(shares(weighTown(village(['Gambling halls'])))).toEqual([43, 26, 17, 14]);
+    expect(shares(W(village(['Gambling halls'])))).toEqual([43, 26, 17, 14]);
   });
   it('one a single size too big that backs the Council: 56, 24, 20', () => {
-    const r = weighTown(village(['Town council']));
+    const r = W(village(['Town council']));
     expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 56], ['Elders', 24], ['Temple', 20]]);
   });
   it('the first cut off from trade (needs a good the town lacks, the road closed): 43, 26, 17, 14', () => {
-    const r = weighTown(village(['Banking district'], { config: { tradeRouteAccess: 'isolated', nearbyResources: [], stressTypes: [] } }));
+    const r = W(village(['Banking district'], { config: { tradeRouteAccess: 'isolated', nearbyResources: [], stressTypes: [] } }));
     expect(shares(r)).toEqual([43, 26, 17, 14]);
     expect(r.institutions.find((i) => i.name === 'Banking district')).toMatchObject({ working: 0.5, workingReason: 'needs-good-road-poor' });
   });
   it('the first under siege: 45, 30, 25', () => {
-    const r = weighTown(village(['Banking district'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['under_siege'] } }));
+    const r = W(village(['Banking district'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['under_siege'] } }));
     expect(shares(r)).toEqual([45, 30, 25]);
-    expect(r.institutions.find((i) => i.name === 'Banking district')).toMatchObject({ working: 0, workingReason: 'siege' });
+    expect(r.institutions.find((i) => i.name === 'Banking district')).toMatchObject({ working: 0, workingReason: 'needs-good-siege' });
   });
 });
 
@@ -92,34 +99,89 @@ describe('a one-size share whose kind the town lacks (the setting of rule (b))',
   // neither a criminal nor a merchant power.
   const city = () => village(['Gambling district'], { tier: 'city' });
   it('by default a power of the institution\'s own', () => {
-    const r = weighTown(city());
+    const r = W(city());
     expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 36], ['Elders', 24], ['Temple', 20], ['Gambling district', 20]]);
   });
   it('with lackingKind "governing", the governing power', () => {
-    const r = weighTown(city(), { lackingKind: 'governing' });
+    const r = W(city(), { lackingKind: 'governing' });
     expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 56], ['Elders', 24], ['Temple', 20]]);
   });
 });
 
-describe('the other settings shown in the owner\'s tables', () => {
-  it('politicalWeight: the size weight times the backing\'s political weight in thirds (a guild hall of 3 whole; hired blades of 1 a third)', () => {
-    const r = weighTown(village([], { tier: 'thorp', institutions: [{ name: 'Banking district' }, { name: 'Hired blades' }] }), { politicalWeight: true });
-    const w = Object.fromEntries(r.institutions.map((i) => [i.name, i.weight]));
-    expect(w['Banking district']).toBe(150);
-    expect(w['Hired blades']).toBe(50);
+describe('the settings as ruled at 21:05 UTC (points 2, 3 and 9), now the defaults', () => {
+  it('the defaults: 25, 75, 150, the ceiling 150, the half; passers need the road; political weight; public works to the seat', () => {
+    expect(WEIGHT_SETTINGS).toEqual({
+      bySize: [0, 25, 75, 150], ceiling: 150, poorRoadFactor: 0.5, siegeFactor: 0, plagueFactor: 0.5, occupiedFactor: 0.5,
+      passersNeedRoad: true, lackingKind: 'own', politicalWeight: true, civicToSeat: true,
+    });
   });
-  it('civicToSeat: a public work two sizes or more too big feeds the governing power', () => {
+  it('by political weight, for POWER only: a bank of 3 whole, hired blades of 1 a third; income not scaled', () => {
+    const r = weighTown(village([], { tier: 'thorp', institutions: [{ name: 'Banking district' }, { name: 'Hired blades' }] }));
+    const at = Object.fromEntries(r.institutions.map((i) => [i.name, i]));
+    expect(at['Banking district']).toMatchObject({ powerWeight: 150, incomeWeight: 150 });
+    // hired blades three sizes too big: 150; political weight 1 of 3 -> 50 of power; backing military 0.6, criminal 0.4 -> 60 of income
+    expect(at['Hired blades'].powerWeight).toBe(50);
+    expect(at['Hired blades'].incomeWeight).toBeCloseTo(60, 10);
+  });
+  it('the owner\'s own example under it: a gambling district carries the catalogue\'s full weight', () => {
+    const r = weighTown(village(['Gambling district']));
+    expect(r.institutions.find((i) => i.name === 'Gambling district')).toMatchObject({ powerWeight: 150 });
+  });
+  it('public works to the seat: a public work two sizes or more too big feeds the governing power', () => {
     const thorp = village([], { tier: 'thorp', institutions: [{ name: 'Aqueduct or water system' }] });
-    const r = weighTown(thorp, { civicToSeat: true });
+    const r = weighTown(thorp);
     expect(r.powers.some((p) => p.own)).toBe(false);
-    expect(r.powers[0]).toEqual({ faction: 'Council', power: 78 });
-    expect(weighTown(thorp).powers[0]).toMatchObject({ faction: 'Aqueduct or water system', own: true });
+    // 150 times 2 of 3 = 100 to the Council: 145, 30, 25 of 200
+    expect(r.powers[0]).toEqual({ faction: 'Council', power: 73 });
+    expect(weighTown(thorp, { civicToSeat: false }).powers[0]).toMatchObject({ faction: 'Aqueduct or water system', own: true });
+  });
+});
+
+describe('point 1: only an institution that depends on trade stops or is diminished', () => {
+  const none = { siege: false, plague: false, occupied: false, roadPoor: false, resources: [], institutions: [] };
+  it('a house that needs no traded good works in full in every state', () => {
+    for (const state of [{ siege: true }, { plague: true }, { occupied: true }, { roadPoor: true }]) {
+      expect(workingOf('Parish church', { ...none, ...state }, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'no-trade-dependence' });
+    }
+  });
+  it('one that needs a good the town supplies works in full in every state', () => {
+    expect(workingOf('Banking district', { ...none, siege: true, resources: ['precious_metals'] }, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'good-supplied' });
+  });
+  it('one that depends on trade: siege nothing, road closed half, plague half, occupied half', () => {
+    const w = (state) => workingOf('Banking district', { ...none, ...state }, WEIGHT_SETTINGS);
+    expect(w({})).toEqual({ working: 1, reason: 'needs-good-trade-open' });
+    expect(w({ siege: true })).toEqual({ working: 0, reason: 'needs-good-siege' });
+    expect(w({ roadPoor: true })).toEqual({ working: 0.5, reason: 'needs-good-road-poor' });
+    expect(w({ plague: true })).toEqual({ working: 0.5, reason: 'needs-good-plague' });
+    expect(w({ occupied: true })).toEqual({ working: 0.5, reason: 'needs-good-occupied' });
+  });
+  it('where two hold, the lower', () => {
+    const w = (state) => workingOf('Banking district', { ...none, ...state }, WEIGHT_SETTINGS).working;
+    expect(w({ siege: true, plague: true })).toBe(0);
+    expect(w({ plague: true, roadPoor: true })).toBe(0.5);
+    expect(w({ plague: true }, { plagueFactor: 0.25 })).toBe(0.5);
+    expect(workingOf('Banking district', { ...none, plague: true, roadPoor: true }, { ...WEIGHT_SETTINGS, plagueFactor: 0.25 }).working).toBe(0.25);
+  });
+  it('a house that lives on passers depends on trade (the setting on); off, it works in full', () => {
+    const at = { ...none, roadPoor: true };
+    expect(workingOf('Gambling district', at, WEIGHT_SETTINGS)).toEqual({ working: 0.5, reason: 'passers-road-poor' });
+    expect(workingOf('Gambling district', at, { ...WEIGHT_SETTINGS, passersNeedRoad: false })).toEqual({ working: 1, reason: 'no-trade-dependence' });
+  });
+  it('the crises are read by the simulator\'s own names, from the settings or from the record', () => {
+    const fromRecord = village(['Banking district'], { config: { tradeRouteAccess: 'road', nearbyResources: [] }, stress: [{ type: 'plague_onset' }] });
+    expect(weighTown(fromRecord).institutions.find((i) => i.name === 'Banking district')).toMatchObject({ working: 0.5, workingReason: 'needs-good-plague' });
+    const occupied = village(['Banking district'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['occupied'] } });
+    expect(weighTown(occupied).institutions.find((i) => i.name === 'Banking district')).toMatchObject({ working: 0.5 });
+  });
+  it('an institution too big that needs no traded good keeps its weight under siege', () => {
+    const r = W(village(['Town council'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['under_siege'] } }));
+    expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 56], ['Elders', 24], ['Temple', 20]]);
   });
 });
 
 describe('a black market works in full in every state (the chair, 19:39 UTC)', () => {
   it('under siege and on a closed road, by catalogue id', () => {
-    const at = { siege: true, roadPoor: true, resources: [], institutions: [] };
+    const at = { siege: true, plague: true, occupied: true, roadPoor: true, resources: [], institutions: [] };
     for (const name of ['Black market', 'Black market bazaar']) {
       expect(workingOf(name, at, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'black-market' });
     }
@@ -128,7 +190,7 @@ describe('a black market works in full in every state (the chair, 19:39 UTC)', (
 });
 
 describe('income: the same weights among the town\'s incomes', () => {
-  it('a line of the institution\'s own, the lines to 100', () => {
+  it('a line of the institution\'s own where the town has no line of its kind, the lines to 100', () => {
     const r = weighTown(village(['Banking district']));
     expect(r.incomes).toEqual([
       { source: 'Banking district', percentage: 60, institution: 'Banking district' },
@@ -140,40 +202,93 @@ describe('income: the same weights among the town\'s incomes', () => {
     const r = weighTown(village(['Banking district'], { config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes: ['under_siege'] } }));
     expect(r.incomes).toEqual([{ source: 'Harvest', percentage: 80 }, { source: 'Market Taxes', percentage: 20 }]);
   });
+  it('point 4: the weight joins the simulator\'s own line for its kind, which follows how far the house works', () => {
+    const guilds = (stressTypes) => village(['Craft guilds (100-150+)'], {
+      economicState: { prosperity: 'Poor', incomeSources: [{ source: 'Harvest', percentage: 72 }, { source: 'Guild Licensing', percentage: 28 }] },
+      config: { tradeRouteAccess: 'road', nearbyResources: [], stressTypes },
+    });
+    // three sizes too big, craft 1: 150 joins Guild Licensing (28 + 150 of 250 = 71.2), no line of its own
+    expect(weighTown(guilds([])).incomes).toEqual([{ source: 'Guild Licensing', percentage: 71 }, { source: 'Harvest', percentage: 29 }]);
+    // under plague the house half works: (28 + 150) / 2 = 89 of 161
+    expect(weighTown(guilds(['plague_onset'])).incomes).toEqual([{ source: 'Guild Licensing', percentage: 55 }, { source: 'Harvest', percentage: 45 }]);
+    // under siege it does not work: its line goes
+    expect(weighTown(guilds(['under_siege'])).incomes).toEqual([{ source: 'Harvest', percentage: 100 }]);
+  });
+  it('point 5: income by the share of the backing that trades; a public work adds no line', () => {
+    const thorp = village([], { tier: 'thorp', institutions: [{ name: 'Aqueduct or water system' }] });
+    expect(weighTown(thorp).incomes).toEqual(thorp.economicState.incomeSources);
+    expect(weighTown(thorp).institutions[0]).toMatchObject({ incomeWeight: 0 });
+  });
+  it('point 8: a house of the town\'s own size: the churches keep their lines under siege, the lines trade feeds go', () => {
+    const port = village(['Docks/port facilities'], {
+      institutions: [{ name: 'Farmland' }, { name: 'Parish church' }, { name: 'Docks/port facilities' }], tier: 'town',
+      economicState: { prosperity: 'Poor', incomeSources: [{ source: 'Port Duties', percentage: 50 }, { source: 'Church Tithes', percentage: 20 }, { source: 'Harvest', percentage: 30 }] },
+      config: { tradeRouteAccess: 'port', nearbyResources: [], stressTypes: ['under_siege'] },
+    });
+    expect(weighTown(port).incomes).toEqual([{ source: 'Harvest', percentage: 60 }, { source: 'Church Tithes', percentage: 40 }]);
+    expect(weighTown(port).powers.map((p) => p.power)).toEqual([45, 30, 25]);
+  });
+  it('point 4: every line the simulator can make is on the list or is named as no house\'s', () => {
+    const listed = new Set([...Object.keys(INCOME_LINE_HOUSES), ...NO_HOUSE_LINES]);
+    // the lines written in the simulator's income code
+    const written = new Set();
+    for (const f of ['src/generators/economy/economicState.js', 'src/generators/economy/incomeLineSiblings.js', 'src/domain/criminalIncome.js']) {
+      const text = readFileSync(f, 'utf8');
+      for (const m of text.matchAll(/source:([^,\n]*)/g)) for (const q of m[1].matchAll(/'([^']+)'/g)) written.add(q[1]);
+      for (const m of text.matchAll(/'((?:[A-Z][\w']* )*(?:Revenue|\(untaxed\)))'/g)) written.add(m[1]);
+    }
+    written.add('Local Trades');
+    // "<good> Trade", a custom good the maker forces in (economicState.js, `goodName + ' Trade'`): no house's, as the list's head names it
+    written.delete(' Trade');
+    for (const x of ['forced', 'cascade', 'custom', 'faction_boost', 'staple.substitute', 'staple.bread_share']) written.delete(x);
+    // and the lines forged towns hold
+    for (const settType of ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']) {
+      for (const [tradeRouteAccess, priorityMagic, selectedStresses] of [['road', 90, []], ['port', 20, ['under_siege']], ['isolated', 60, ['plague_onset']]]) {
+        const s = generateSettlementPipeline({ settType, tradeRouteAccess, priorityMagic, priorityCriminal: 85, culture: 'germanic', selectedStressesRandom: false, selectedStresses }, null, { seed: `weight-lines-${settType}-${tradeRouteAccess}`, customContent: {} });
+        for (const l of s.economicState?.incomeSources || []) written.add(l.source);
+      }
+    }
+    expect([...written].filter((l) => !listed.has(l)).sort()).toEqual([]);
+  });
 });
 
 describe('the stops on piling up (Z-9 point 8, (f)), one case each', () => {
   it('too small for the town: it weighs nothing, however many there are', () => {
     const metro = village([], { tier: 'metropolis' });
     const many = village(['Wayside shrine', 'Stable yard', 'Pack animal trader'], { tier: 'metropolis' });
-    expect(weighTown(many).powers).toEqual(weighTown(metro).powers);
-    expect(weighTown(many).institutions.filter((i) => i.sizesBelow > 0).every((i) => i.weight === 0)).toBe(true);
+    expect(W(many).powers).toEqual(W(metro).powers);
+    expect(W(many).institutions.filter((i) => i.sizesBelow > 0).every((i) => i.powerWeight === 0)).toBe(true);
   });
   it('in a ladder only the larger form weighs (a banking district beside banking houses)', () => {
-    const r = weighTown(village(['Banking district', 'Banking houses'], { tier: 'hamlet' }));
+    const r = W(village(['Banking district', 'Banking houses'], { tier: 'hamlet' }));
     const houses = r.institutions.find((i) => i.name === 'Banking houses');
-    expect(houses).toMatchObject({ weight: 0, countedApart: 'larger-form-stands' });
+    expect(houses).toMatchObject({ powerWeight: 0, incomeWeight: 0, countedApart: 'larger-form-stands' });
     expect(r.powers.filter((p) => p.own).map((p) => p.faction)).toEqual(['Banking district']);
   });
   it('no institution weighs twice: the same name twice counts once', () => {
-    expect(weighTown(village(['Banking district', 'Banking district']))).toEqual(weighTown(village(['Banking district'])));
+    expect(W(village(['Banking district', 'Banking district']))).toEqual(W(village(['Banking district'])));
   });
   it('prosperity moves one step at most, once, whatever the number', () => {
-    expect(weighTown(village(['Banking district'])).prosperity).toEqual({ before: 'Poor', after: 'Moderate' });
-    expect(weighTown(village(THREE)).prosperity).toEqual({ before: 'Poor', after: 'Moderate' });
-    expect(weighTown(village([])).prosperity).toEqual({ before: 'Poor', after: 'Poor' });
+    expect(W(village(['Banking district'])).prosperity).toEqual({ before: 'Poor', after: 'Moderate' });
+    expect(W(village(THREE)).prosperity).toEqual({ before: 'Poor', after: 'Moderate' });
+    expect(W(village([])).prosperity).toEqual({ before: 'Poor', after: 'Poor' });
+  });
+  it('point 6: the step is counted from the town without them, so the simulator\'s own move and the rule\'s never add', () => {
+    const t = village(['Banking district'], { economicState: { prosperity: 'Moderate', incomeSources: [{ source: 'Harvest', percentage: 100 }] } });
+    expect(W(t).prosperity).toEqual({ before: 'Moderate', after: 'Comfortable' });
+    expect(weighTown(t, FIRST, { prosperityWithout: 'Poor' }).prosperity).toEqual({ before: 'Moderate', after: 'Moderate' });
   });
   it('the order in which institutions were added never matters', () => {
-    const a = weighTown(village(THREE));
-    const b = weighTown(village([...THREE].reverse()));
+    const a = W(village(THREE));
+    const b = W(village([...THREE].reverse()));
     expect(b.powers).toEqual(a.powers);
     expect(b.incomes).toEqual(a.incomes);
   });
   it('taking one out puts every figure back exactly', () => {
-    const before = weighTown(village(['Banking district']));
-    const plusOne = weighTown(village(['Banking district', 'Gambling halls']));
+    const before = W(village(['Banking district']));
+    const plusOne = W(village(['Banking district', 'Gambling halls']));
     expect(plusOne.powers).not.toEqual(before.powers);
-    expect(weighTown(village(['Banking district']))).toEqual(before);
+    expect(W(village(['Banking district']))).toEqual(before);
   });
 });
 

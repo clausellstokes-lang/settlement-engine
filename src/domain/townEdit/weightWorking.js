@@ -1,14 +1,17 @@
 /**
- * domain/townEdit/weightWorking.js: how far an institution is working (TOWN WEIGHT 1, W1; the chair's Z-9 point 8,
- * "in operation", by the owner's word of 18:53 UTC on 2026-12-18). Draws nothing.
+ * domain/townEdit/weightWorking.js: how far an institution is working (TOWN WEIGHT 1; the owner's word of 18:53 UTC
+ * on 2026-12-18, "only ... when in operation ... If trade dependent and without self sufficiency in settlement", and
+ * the owner's "Yes:" to plague and occupation; the chair's ruling of 21:05 UTC, point 1). Draws nothing.
  *
- * Under siege: not at all. One that needs a traded good the town does not supply itself, on a road that is poor or
- * closed: by the setting `poorRoadFactor` (one half). Every other: in full. "Needs a traded good" is the simulator's
- * own mark (`data/economicData.js :: TRADE_DEPENDENCY_NEEDS`); "supplies itself" is the simulator's own reading (a
- * resource of the need among the town's, or the land worked for grain or grazing,
- * `generators/economy/localSupplyEvidence.js`); "poor or closed" is a route the simulator reads as disconnected
- * (`domain/tradeRouteSemantics.js :: isTradeRouteDisconnected`). With the setting `passersNeedRoad`, an institution of
- * `LIVES_ON_PASSERS` (proposed in W0, the chair's to rule) works by the same factor on such a road.
+ * ONLY AN INSTITUTION THAT DEPENDS ON TRADE stops or is diminished: one that needs a traded good the town does not
+ * supply itself (the simulator's own mark, `data/economicData.js :: TRADE_DEPENDENCY_NEEDS`, and its own reading of
+ * supply: a resource of the need among the town's, or the land worked for grain or grazing,
+ * `generators/economy/localSupplyEvidence.js`), or one that lives on people passing through (`LIVES_ON_PASSERS`, with
+ * the setting `passersNeedRoad`). EVERY OTHER INSTITUTION WORKS IN FULL IN EVERY STATE. For those that depend on
+ * trade: under siege `siegeFactor` (nothing); the road poor or closed (a route the simulator reads as disconnected,
+ * `domain/tradeRouteSemantics.js`) `poorRoadFactor`; under plague `plagueFactor`; occupied `occupiedFactor` (each a
+ * half); where two hold, the lower. The crises are read by the simulator's own names among the town's crises:
+ * `under_siege`, `plague_onset`, `occupied` (`data/stressTypes.js`). The black markets work in full in every state.
  */
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/economicData.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
@@ -35,6 +38,8 @@ export const WORKS_IN_EVERY_STATE = Object.freeze(['black_market', 'black_market
 /**
  * @typedef {Object} TownConditions
  * @property {boolean} siege
+ * @property {boolean} plague
+ * @property {boolean} occupied
  * @property {boolean} roadPoor   the route is poor or closed
  * @property {ReadonlyArray<string>} resources
  * @property {ReadonlyArray<{ name?: string }>} institutions
@@ -53,6 +58,8 @@ export function conditionsOf(town) {
   const resources = town?.resourceAnalysis?.availableResources || config.nearbyResources || [];
   return {
     siege: stressList.includes('under_siege'),
+    plague: stressList.includes('plague_onset'),
+    occupied: stressList.includes('occupied'),
     roadPoor: isTradeRouteDisconnected(config.tradeRouteAccess || 'road'),
     resources: Array.isArray(resources) ? resources : [],
     institutions: Array.isArray(town?.institutions) ? town.institutions : [],
@@ -60,24 +67,40 @@ export function conditionsOf(town) {
 }
 
 /**
+ * @typedef {Object} WorkingSettings
+ * @property {number} poorRoadFactor
+ * @property {number} [siegeFactor]
+ * @property {number} [plagueFactor]
+ * @property {number} [occupiedFactor]
+ * @property {boolean} [passersNeedRoad]
+ */
+
+/**
  * @param {string} name
  * @param {TownConditions} at
- * @param {{ poorRoadFactor: number, passersNeedRoad?: boolean }} settings
+ * @param {WorkingSettings} settings
  * @returns {{ working: number, reason: string }}
  */
 export function workingOf(name, at, settings) {
   if (WORKS_IN_EVERY_STATE.includes(String(catalogIdForName(name) || ''))) return { working: 1, reason: 'black-market' };
-  if (at.siege) return { working: 0, reason: 'siege' };
   const need = /** @type {Record<string, { resources?: string[], label?: string }>} */ (TRADE_DEPENDENCY_NEEDS)[name];
+  let depends = '';
   if (need) {
     const supplied = (need.resources || []).some((r) => at.resources.includes(r))
       || hasLocalAgriculturalSupply(need.label, /** @type {any} */ (at.institutions));
     if (supplied) return { working: 1, reason: 'good-supplied' };
-    if (at.roadPoor) return { working: settings.poorRoadFactor, reason: 'needs-good-road-poor' };
-    return { working: 1, reason: 'needs-good-road-open' };
+    depends = 'needs-good';
+  } else if (settings.passersNeedRoad && LIVES_ON_PASSERS.includes(name)) {
+    depends = 'passers';
   }
-  if (settings.passersNeedRoad && LIVES_ON_PASSERS.includes(name) && at.roadPoor) {
-    return { working: settings.poorRoadFactor, reason: 'passers-road-poor' };
-  }
-  return { working: 1, reason: 'needs-no-good' };
+  if (!depends) return { working: 1, reason: 'no-trade-dependence' };
+  /** @type {Array<[number, string]>} */
+  const held = [];
+  if (at.siege) held.push([settings.siegeFactor ?? 0, 'siege']);
+  if (at.roadPoor) held.push([settings.poorRoadFactor, 'road-poor']);
+  if (at.plague) held.push([settings.plagueFactor ?? 0.5, 'plague']);
+  if (at.occupied) held.push([settings.occupiedFactor ?? 0.5, 'occupied']);
+  if (!held.length) return { working: 1, reason: `${depends}-trade-open` };
+  const [working, state] = held.reduce((low, h) => (h[0] < low[0] ? h : low));
+  return { working, reason: `${depends}-${state}` };
 }
