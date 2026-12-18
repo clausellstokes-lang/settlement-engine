@@ -178,6 +178,14 @@ describe('the scanner\'s rules, EXECUTED on planted source', () => {
     expect(count(en, 'src/copy/en.js')).toEqual({ 'the-engine': 1 });
   });
 
+  test('the town editor\'s allow row lets its two warning keys through and still counts a third key of that file', () => {
+    const src = "export const FORCE_WARNING = Object.freeze({ forceWarningNotPlaced: 'The simulator would not place it.', forceWarningNeverPlaced: 'The simulator never places it.', other: 'up to the simulator' });";
+    const { counts, hits } = scanSource('src/copy/townFit.js', src);
+    expect(counts).toEqual({ 'the-engine': 1 });
+    expect(hits.filter((h) => h.allowed).map((h) => h.key)).toEqual(['forceWarningNotPlaced', 'forceWarningNeverPlaced']);
+    expect(hits.find((h) => !h.allowed).key).toBe('other');
+  });
+
   test('⛔ RED: a planted literal that RAISES a count is a rise; one that only FALLS is green', () => {
     const planted = scanSource('src/domain/display/planted.js', "const a = 'the hall kept it quiet rather than ended it';");
     const v = compare({ ...baseline.files, 'src/domain/display/planted.js': planted.counts }, baseline);

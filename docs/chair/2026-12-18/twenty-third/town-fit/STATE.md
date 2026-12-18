@@ -1,0 +1,325 @@
+# TOWN FIT 1: STATE
+
+Seat: TOWN FIT 1, a builder of the twenty-third chair (session of the chair: session_01FE9mEubYxA8vXKc7fexbKy).
+Branch: `lane/town-fit-2026-12-18`, made at `6a69553748aaf114db7a1b3745195acfa27b1fc9` (AMEND 1's close, the twelfth
+merge with the measure). Start file: `docs/chair/2026-12-18/twenty-third/prompts/START-TOWN-FIT-1.txt` on the chair's
+record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a`, matched at seating).
+
+## WHAT IS BUILT
+
+| Unit | State | Push |
+|---|---|---|
+| (F0) the measure | sent to the chair by message before 19:35 UTC; it does not end the turn | none (message only) |
+| (F1) the fit | built, cases green, plants shown | `2af192808fca` |
+| (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
+| (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
+| (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
+| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken | `1372cef3e` |
+| (F4) the warning and its hard form, by one allow row of the style law (the chair's ruling of 20:45 UTC) | built, cases green, plants shown | this push |
+| (F5) the list a maker picks from | built, cases green, plants shown | this push |
+
+## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
+
+All three live in `src/domain/townEdit/`. None draws, none changes the town it is handed. A "town" is a saved town
+record as the forge writes it: `tier`, `population`, `config` (the resolved settings: `tradeRouteAccess`,
+`terrainType`, `nearbyResources`, `nearbyResourcesNative`, `magicExists`, `priorityMagic`, `contentProfile`,
+`contentBoundaries`, `threat` or `monsterThreat`) and `institutions` (each with its `name`).
+
+### `institutionSizes.js` (F2)
+
+- `institutionSizes(name)` gives `{ name, smallest, largest, sizes, population }` for a catalogue name, or `null`.
+  `smallest` is the smallest size at which the simulator offers it; `largest` the largest size at which the catalogue
+  lists it (the owner's "suggested ceiling"); `sizes` every size whose block lists it, smallest first (the catalogue has
+  no gaps: measured, 0 of 282 names); `population` the population the row at the smallest size asks for, or `null`.
+- `allInstitutionSizes()` gives every catalogue name's sizes, in catalogue order (282).
+- `sizeSteps(name, townSize)` gives how many sizes the institution stands above (positive) or below (negative) a town
+  size; `0` where the catalogue lists it at that size; `null` for an unknown name or size.
+
+### `institutionFit.js` (F1)
+
+- `institutionFit(town, name)` gives `{ name, fits, reasons, sizeSteps }`. `fits` is true when the simulator could have
+  seated that institution in that town by its rules; `reasons` lists EVERY reason it could not, each `{ code, ...facts }`;
+  `sizeSteps` as above (the weight's builder reads it). A chance is never a reason. A third argument (a source of
+  chance) is accepted and never asked.
+- `FIT_REASON_CODES`, the codes in the order a fit lists them, with their facts:
+
+| Code | Facts | The simulator's rule (file) |
+|---|---|---|
+| `not-in-catalogue` | | the name is no catalogue row |
+| `size-above` | `townSize, smallest, largest, steps` | the town's size block does not list it (`assembleInstitutions.js` 426) |
+| `size-below` | the same | the same; waived where the threat's defence repair may seat it from a smaller block (`coherenceRepairPass.js` 95, `threatDefensePolicy.js`) |
+| `population` | `population, needs` | the row's population floor (`institutionalCatalog.js :: institutionRowGuardsPass`); waived where a house of the town requires it, as the dependency repair seats it (`spatialData.js :: GATE_FEATURES`) |
+| `needs-institution` | `anyOf` | the row's prerequisite (`requiresAny`) |
+| `route-needed` | `route, anyOf, terrain, orTerrain` | `tradeRouteRequired` unless `terrainAccess` holds; waived for the docks and the harbour master where the town holds an airship dock (`cascadePass.js`) |
+| `route-forbidden` | `route` | `forbiddenTradeRoutes` |
+| `terrain-needed` | `terrain, anyOf` | `terrainRequired` |
+| `resource-forbidden` | `resources` | `forbiddenResources` against the native nearby resources |
+| `excluded-by` | `institutions` | `exclusionConditions` |
+| `group-seat-held` | `group, holder` | one seat a group (`exclusiveGroup`), unless the row coexists (`exclusiveGroupCoexists`) |
+| `magic-absent` | `forgeRefuses: true` | the world's law: no working magic (`generationContext.js :: allowsInstitution`); THE FORCE DOES NOT STEP OVER IT |
+| `sea-needed` | `forgeRefuses: true, route, terrain` | the world's law: a shipyard, a major port or a navy off the sea; THE FORCE DOES NOT STEP OVER IT |
+| `theme` | `profile` | the theme profile (the content boundaries); the force steps over it |
+| `never-offered` | `cause` (`route`, `magic-level`, `settings`), `route, magic` | the row's chance is nought by the town's settings (`institutionProbability.js` 190 to 217, 342), asked of `getBaseChance` itself |
+| `land-withholds` | `terrain, route` | `landWithholding.js :: landWithholdsHouse` |
+| `deposit-withholds` | | `supply/depositWithholding.js :: depositWithholdsHouse` |
+| `planar-needs-circle` | | planar traders and the planar embassy need a teleportation circle (`isolationGenerator.js :: cullPlanarWithoutCircle`) |
+| `absorbed-by` | `larger` | the town holds its larger form (`institutionLadders.js :: institutionLadderEvicts`) |
+
+- `forgeRefuses: true` stands on those two reasons alone (RULED by the chair, 19:39 UTC): nothing is refused in the town
+  editor, but the forge's own force does not step over these two, so the page warns hardest there. The forge's
+  refusal itself is untouched.
+- `townFacts(town)` gives the facts the fit reads, gathered once.
+
+RULES NOT ANSWERED (the institution FITS where only these would refuse it; each needs the forge's state, not the saved
+town): the staple's withdrawal of a mill or the Bakers (`assembleInstitutions.js` 1014; the Bakers' half is a chance);
+the isolation step's stripping of trade houses in an isolated town that needs magic for its trade; the structural
+validator's access and dependency repair (a dependency is added by the repair where it can be); the maker's own toggles
+and the category switches of the town's settings; the density factor, which only lowers a chance.
+
+### `institutionAbsorbs.js` (F3)
+
+- `institutionAbsorbs(town, name)` gives `{ name, takesIn, takenInBy }`: `takesIn` the institutions of the town it
+  would absorb as the larger form of the same ladder; `takenInBy` the institutions of the town that would absorb it.
+  Each entry is `{ name, protected }`; `protected` is true for a house the forge shields from the absorbing step
+  (required, forced, a maker's own, locked or pinned: `generationOwnership.js :: isProtectedGenerationEntity`). Read
+  from the one ladder question both absorbing steps answer (`institutionLadders.js :: institutionLadderEvicts`: the
+  upgrade chains and the subsumption rules).
+
+### `institutionChoices.js` (F5)
+
+- `institutionChoices(town, { size, search })` gives `{ count, groups }`: every catalogue institution the town does not
+  hold, NOTHING LEFT OUT FOR NOT FITTING, grouped as the Compendium groups them (`groups[]` of `{ category, rows }`, the
+  classes and the rows in the page's order). Each row: `{ name, category, required, desc, facts, sizes, fit, absorbs }`:
+  `facts` as the page prints them (`domain/compendium/institutionFacts.js`), `sizes` from `institutionSizes`, `fit` from
+  `institutionFit`, `absorbs` from `institutionAbsorbs`. `size` is the page's size filter (absent or null: all sizes);
+  `search` the page's search. The words of a row come from `src/copy/townFit.js` (above).
+- THE PAGE'S RULE FOLLOWED: what the Compendium's page does not show is not offered: the page shows every distinct
+  catalogue name, the first placement winning (`src/components/compendium/CatalogTabs.jsx` lines 440 to 445, the
+  `all` memo of `InstitutionsTab`); so does this list, nothing more filtered out.
+- THE SEARCH is the page's FIRST match (the name, the printed name, the text, the class, a tag; CatalogTabs.jsx, the
+  `filtered` memo). The page then narrows by the card's printed text (`printedCardText`), which lives in the
+  component; that second narrowing is not repeated here (CHOICES, below).
+
+## THE CASES, EACH RED FIRST, EACH WITH A PLANT
+
+Red first on the base: both test files run in a scratch worktree at `6a69553748aa` fail to load ("Cannot find module
+'../../../src/domain/townEdit/institutionFit.js'" and "institutionSizes.js"): `Test Files 2 failed (2)`.
+
+`tests/domain/townEdit/institutionFit.test.js` (44 cases, green):
+- H2: the 14 towns of AMEND 1's scripts and one town of each size (seeds `town-fit-size-0` to `-5`, threat frontier):
+  every institution not forced and not the maker's own fits. Also run by a scratch script over 314 towns (sizes,
+  terrains, routes, threats and magic varied): 11,650 seated, 0 misfits, after the population waiver for a dependency.
+- H1: a deep-frozen forged town, every catalogue name asked, a source of chance that throws and `Math.random` made to
+  throw: nothing asked, the record equal after.
+- every reason code on a town built for it (18 kinds and the unknown name), the facts of three.
+
+`tests/domain/townEdit/institutionSizesAbsorbs.test.js` (291 cases, green): F2 pinned against the catalogue for every
+name (sizes, smallest, largest, population); F3 on a town with each rung of the watch ladder, a subsumption rule and a
+protected house.
+
+PLANTS, each taken out with the file's sha256 shown equal (`plant.sh`, scratch):
+
+| Plant | File | Result | sha256 before = after |
+|---|---|---|---|
+| the fit asks `Math.random` | institutionFit.js | 1 red (H1) | `18c4157f...` equal |
+| the fit reverses the town's list | institutionFit.js | 1 red (H1) | equal |
+| a chance under 1 made a reason | institutionFit.js | 20 red (H2) | equal |
+| the land's reason removed | institutionFit.js | 1 red | equal |
+| the ladder's reason removed | institutionFit.js | 2 red | equal |
+| the ceiling made the floor | institutionSizes.js | 138 red | `d0ccfa30...` equal |
+| the ladder read backwards | institutionAbsorbs.js | 6 red | `0b5db5d3...` equal |
+| the mark taken off the sea's reason | institutionFit.js | 1 red | `067554c3...` equal |
+| the mark laid on the land's reason | institutionFit.js | 1 red | equal |
+| (F4) the size filter ignored | CatalogTabs.jsx | 7 red | `a6fb2a05...` equal |
+| (F4) the column back to the smallest size | CatalogTabs.jsx | 1 red | equal |
+| (F4) the people line gone | CatalogTabs.jsx | 1 red | equal |
+| (F4) a doubled space in the span | copy/townFit.js | 1 red | `1f0fdb37...` equal |
+| (F5) a misfit left out (H3) | institutionChoices.js | 4 red | `dcdbb0ef...` equal |
+| (F5) the list asks `Math.random` (H1) | institutionChoices.js | 1 red | equal |
+| (F5) the size filter ignored | institutionChoices.js | 2 red | equal |
+
+(F5)'s cases: `tests/domain/townEdit/institutionChoices.test.js` (7), red on `1372cef3e` (the module absent): H3 on a
+forged village and a forged city; the rows equal to the separate functions; the page's classes and order; the size
+filter; the search with the size; H1 on a deep-frozen forged town.
+
+(F4)'s cases: `tests/copy/townFit.test.js` (30, a case for every code, the guarantee over every name and code) and
+`tests/ui/compendiumSizeFilter.test.jsx` (10), both red on `6cfc7a8a1` (the modules absent); the page's existing cases
+`compendiumInstitutionsPage` and `compendiumGrammar` green by name, with the one re-aim signed below.
+
+The mark's case is red on the first push's `institutionFit.js` (1 failed of 45). THE TWO ROWS the chair named (ids
+`slave_market`, `slave_market_district`) are reached in the cases by catalogue id alone (`catalogIdForName`), by the
+standing rule; no pushed file of this lane names them otherwise.
+
+H4, forging untouched: no file under `src/generators/` or `src/data/` changes on this lane (`git diff --stat` from the
+base shows only new files under `src/domain/townEdit/`, `tests/domain/townEdit/` and this folder). No export was added.
+
+## (F4) WHAT WAS BUILT
+
+- `src/components/compendium/CatalogTabs.jsx :: InstitutionsTab`: the row's "Size" prints the span (`spanOf`, from
+  `institutionSizes` worded by `copy/townFit.js :: sizeSpan`); the fold's FIRST fact line "People" on the seven rows
+  that ask a population; the filter "All sizes", "Thorpe" to "Metropolis", drawn as the Powers page draws its presses
+  (`cx-filters`, primary when chosen, `aria-pressed`), no counts (that set draws none), opening on "All sizes"; a size
+  keeps each entry whose catalogue block lists it; the search narrows within the size; the count line reads what is
+  shown (282 at rest, 144 under "Metropolis") and the index's counts add to it.
+- `src/copy/townFit.js`: `sizeSpan`, `PEOPLE_LABEL`, `peopleValue`, `ALL_SIZES`, `reasonSentence(reason, ctx)` with
+  `ctx = { townName, townSize, population, institution, needs }`, `sizeNote(steps, townSize)`, `takesInSentence(names)`,
+  `joinWords`, `ADD_ANYWAY`. An institution is printed by `institutionDisplayName` (as the Compendium prints it).
+- W4, A LINE MOVED: `printedCardText` reads the span in place of the smallest size, and the "People" line after it.
+  A FIND ON W4: the search keeps a row only where its FIRST match (the name, the printed name, the text, the class,
+  the tags) holds the typed words, and only then narrows by the printed text; so a search for "and larger" finds no
+  row by its span alone (measured: 0 rows). Nothing of the search's first match was changed; told to the chair.
+
+(The chair's word on (F4) was sent at 20:19 UTC; its first line said 20:24, corrected by the chair's message.)
+
+## WORDS DRAFTED, OLD BESIDE NEW (there is no old)
+
+| Words | Mark |
+|---|---|
+| the span: "Village"; "Town and larger"; "Hamlet to village" | as drawn |
+| "People", "10,000 or more" in the fold | new, ruled by the chair, for the owner's striking |
+| "All sizes" | as drawn; the six sizes in SIZE_LABEL's words, new |
+| size-above: "{Institution} is for a metropolis: 15,000 people or more. {Town} is a town of 3,200." (three forms: "is for a {size}", "is for a {size} or larger", "is for a {smallest} up to a {largest}"; the people the row asks, else the smallest of its size by the Compendium's table) | as drawn |
+| size-below: "{Institution} is for a hamlet up to a village. {Town} is a city of 12,000." | new |
+| the short note: "Larger than a town." / "Smaller than a city." | as drawn |
+| population: "{Institution} needs 10,000 people. {Town} has 9,088." | new |
+| needs-institution: "Needs Coaching inn in {Town}." / "Needs Coaching inn or Hostelry in {Town}." | new |
+| route-needed: "Needs a port or river route." / "..., or coastal land." | new |
+| route-forbidden: "Not found on an isolated route." (an article by the route's word) | new |
+| terrain-needed: "Needs forest or mountain land." | new |
+| resource-forbidden: "Marshlands nearby rules it out." ("rule" for two or more; the resource's own label) | new |
+| excluded-by: "Cannot stand beside Town watch." (its example here is another row, as ruled) | new |
+| group-seat-held: "Only one of its kind stands in a settlement, and {Town} has {Holder}." | new |
+| magic-absent: "Magic does not work in this world." | new |
+| sea-needed: "Needs the sea." | new |
+| theme: "Outside {Town}'s themes." | new |
+| never-offered: "Not forged on this route." / "Needs stronger magic." / "Not forged with these settings." | new |
+| land-withholds / deposit-withholds: "The land here cannot support it." / "Needs a deposit the land lacks." | new |
+| planar-needs-circle: "Needs a teleportation circle." | new |
+| absorbed-by: "{Town} already has its larger form, {Larger}." | as drawn |
+| what it would take in: "Takes in {A and B}." | as drawn |
+| not-in-catalogue: "{Institution} is not in the Compendium." | new, of the seat's own (no ruled words for it) |
+| "Add anyway" (the pages' builder's press) | as drawn |
+| THE WARNING: "You can add it anyway. The simulator would not place it here, so parts of {Town} may stop adding up." | as drawn, built |
+| its hard form: "You can add it anyway. The simulator never places it here, even when forced, so parts of {Town} may stop adding up." | as drawn, built |
+
+THE TEN ODDEST AS PRINTED (the longest of every name under every code, the town "Eastwick", a town of 3,200; the
+size-above sentence is asked here even of names below the town, as the guarantee asks every code of every name):
+1. "Access to a house of worship is for a thorpe up to a hamlet: 5 people or more. Eastwick is a town of 3,200."
+2. "Barge and river transport company is for a town or larger: 300 people or more. Eastwick is a town of 3,200."
+3. "Dungeon delving supply district is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+4. "Massive walls and fortifications is for a metropolis: 15,000 people or more. Eastwick is a town of 3,200."
+5. "Informal elder consensus is for a thorpe up to a village: 5 people or more. Eastwick is a town of 3,200."
+6. "Multiple adventurers' guilds is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+7. "Brothel (red light district) is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+8. "Palisade or earthworks is for a hamlet up to a village: 20 people or more. Eastwick is a town of 3,200."
+9. "Adventurers' charter hall is for a hamlet up to a town: 20 people or more. Eastwick is a town of 3,200."
+10. "Inns and taverns (district) is for a city or larger: 2,000 people or more. Eastwick is a town of 3,200."
+Oddities for the owner: a printed name that is a phrase reads awkwardly as a subject (1); "Massive walls and
+fortifications is" takes a singular verb (4); the smallest size's floor of 5 people says little (1, 5).
+
+## THE WARNING: BUILT BY AN ALLOW ROW (the chair's ruling of 20:45 UTC)
+
+The drawn warning names the machinery by "The simulator", a phrase the style law strikes in a settlement's prose and
+lets through, by its allow list, in strings a visitor reads about the product. RULED: one allow row. THE WAY TAKEN:
+the allow list names keys of any file (a key is the dotted path of object properties around the string, read by
+`scripts/lib/style-law-scan.mjs :: keyPathOf`), so no change to the walker and nothing moved to `src/copy/en.js`: the
+row is `'src/copy/townFit.js': { 'the-engine': ['forceWarningNotPlaced', 'forceWarningNeverPlaced'] }`, and the two
+sentences are the two keys of `FORCE_WARNING` in `src/copy/townFit.js`, filled by `forceWarning(townName, forgeRefuses)`.
+The baseline (`tests/lint/.style-law-baseline.json`) is NOT re-recorded and no count in it rises. The law's cases gain
+one (`tests/lint/styleLaw.walker.test.js`: the row lets the two keys through and still counts a third key of that file).
+Red before the row: with the row taken out of `style-law-scan.mjs`, the ratchet and the new case go red (with the
+dead-key arm's red that stands on the base for `src/copy/en.js`), sha256 `f2a25742...` equal after. PLANT: a third key
+with the phrase in `townFit.js` reds the ratchet (with the same standing red), sha256 `e84d5d52...` equal after.
+
+W4 (the chair's word of 20:45 UTC): a size word typed in the search finds nothing by the span; that is right, and the
+search's first match stays as it was.
+
+## CHOICES MADE, FOR STRIKING (COMMON point 16 (b))
+
+1. (F4) widens the Compendium's existing "Size" fact (today the smallest size alone, under the roll's column head
+   "Size") into the span, instead of adding a second line. Told to the chair in (F0)'s message.
+2. Where a rule cannot be answered from the saved town, the institution fits (listed above): a reason is only ever a
+   rule the simulator holds without a draw.
+3. Out of the town's size, the other rules are read from the nearest size's row (the smallest above, the largest
+   below).
+4. `never-offered` asks the simulator's own `getBaseChance` with the town's settings and names its cause by asking it
+   again with a port and with full magic, rather than copying its lists.
+
+5. (F5)'s search repeats the page's first match and not its second narrowing by the card's printed text, which lives
+   in the component; moving `printedCardText` to a domain file both read would make them one.
+
+## FOR THE MERGER
+
+- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`) and
+  `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
+- `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
+  `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
+  is new.
+- `src/domain/townEdit/` IS SHARED with TOWN PEOPLE 1 (`lane/town-people-2026-12-18`) and TOWN WEIGHT 1
+  (`lane/town-weight-2026-12-18`); this lane's files there are named for the institution: `institutionFit.js`,
+  `institutionSizes.js`, `institutionAbsorbs.js`. Likewise `tests/domain/townEdit/`.
+
+## FINDS
+
+- THE FORCE REFUSES TWO THINGS, NOT ONE: magic where magic does not work, and a shipyard, major port or navy off the
+  sea (`generationContext.js` 54 and 278). Sent to the chair in (F0)'s message; RULED at 19:39 UTC: both are reasons
+  like the rest, each marked `forgeRefuses`.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/ui/compendiumGrammar.test.jsx` line 144: the list of the fold's fact labels gains "People", re-aimed to the
+  label the chair ruled at 20:19 UTC (old `['Size', 'Priority slider', 'Backing', 'Services', 'Flows into']`, new the
+  same with "People" first).
+
+## REDS SEEN THAT ARE NOT THIS LANE'S
+
+Red on the base as well (run in a scratch worktree at `6cfc7a8a1`, before (F4)), so not this unit's: 
+`tests/ui/aboutManifesto.test.jsx` (an engine count "159") and `tests/ui/dossierWordsHold.test.jsx` (the characters at
+the record); in the lint, `errorCopyBaseline`, `oneList.walker`, `sourceCitationIntegrity.walker` and the styleLaw
+case "the allow-list holds no dead key". Each with the same count of failures with and without this unit.
+
+## RESUME PLAN
+
+THE SEAT CLOSED NEAR ITS LINE at about 21:13 UTC on 2026-12-18, past two thirds of its context, after the chair's
+message of 21:09 UTC. (F1) to (F5) and the warning STAND (the chair, 21:09 UTC); the two pictures of the people line
+were retaken to begin at the head of their class, as ordered. A SUCCESSOR STARTS HERE:
+
+1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
+   after on the chair's record, then this STATE. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
+   The base figures of this STATE are yours (COMMON 16 (d)).
+2. NEXT, (F6) THE CRISES A MAKER PICKS FROM (the chair's message of 21:09 UTC; data and words only, no page, nothing of
+   the simulator changed, nothing written to a record). Read first AMEND 1's MEASURE.md (M3), (M4) and U5 of (M10)
+   (`docs/chair/2026-12-18/twenty-third/amend/MEASURE.md` on this branch). Then, in new files under
+   `src/domain/townEdit/` named for the crisis:
+   (a) `crisisFit(town, crisis)`: whether the simulator could have given the town that crisis by its rules and, where
+       not, EVERY reason as a code with its facts: the world's law and the content profile; what the confirm pass would
+       drop against the town's houses (`src/generators/steps/stressConfirmPass.js`); a crisis the town already has; the
+       one gate of size (slave revolt needs a town or larger, `src/generators/stressGenerator.js :: generateStress`). A
+       chance is not a reason; nothing is excluded.
+   (b) `crisisChoices(town, { search })`: every crisis of the catalogue (`src/data/stressTypes.js :: STRESS_TYPE_MAP`,
+       15) the town does not have, in the Compendium's order with the facts it prints
+       (`src/components/compendium/CatalogTabs.jsx :: StressTab`: label, `viabilityNote` or description, `crisisHook`),
+       each with its fit.
+   (c) `crisesHeld(town)`: the crises the town has (`town.stress`), each with whether the town's own state brings it
+       (a famine from its food: MEASURE.md (M2) point 4; `src/generators/isolationGenerator.js` adds one for an
+       isolated subsistence town) and so comes back if removed, with the reason as a code.
+   (d) The sentences of the reasons in `src/copy/townFit.js`, a town spoken of by its name, in the house's words, each
+       old beside new in STATE for the owner's striking.
+   Cases red first with plants, over the fourteen towns of AMEND 1's scripts (the seeds and settings are in
+   `tests/domain/townEdit/institutionFit.test.js :: AMEND_TOWNS`) and a deep-frozen town unchanged, as (F1) did.
+   Push, send the chair one message with the sha, and go on.
+3. THEN (F7) THE TRADE GOODS: A MEASURE FIRST, pushed as a table in this folder; it ENDS THE TURN; build nothing of it
+   before the chair's word. Measure: (a) what in a saved town's record holds its trade goods (exports, imports, what
+   else), which function wrote each, and what the Economy tab prints from each; (b) whether ONE read-only function can
+   answer "the town's trade goods, each with its source" (the goods table, a resource, a chain, the route) from the
+   record alone, on the fourteen towns; (c) what decides that a good fits a town (the size's table, an institution it
+   needs, the route: `src/generators/economy/tradeGoods.js :: getGoodsModifiers`); (d) the list a maker would pick
+   from: how many goods, grouped how, with which facts, given that no Compendium page prints them. Start from AMEND
+   1's (M2) point 3 and (M3)'s table of goods.
+4. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
+   and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
+   them in a pushed file.

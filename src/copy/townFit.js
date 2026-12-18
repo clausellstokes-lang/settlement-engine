@@ -1,0 +1,169 @@
+/**
+ * copy/townFit.js: THE WORDS OF AN INSTITUTION'S FIT (TOWN FIT 1, units F4 and F5).
+ *
+ * The size line the Compendium's Institutions page and the adding page print; the people line of a row that asks a
+ * population; the sentence of each reason `src/domain/townEdit/institutionFit.js` gives; the short note under a row in
+ * a list; what an institution would take in; and the warning beside "Add anyway". Each is a function of the facts and
+ * the town's name: a town is spoken of BY ITS NAME, an institution as the catalogue prints it (capitalised, no article).
+ * The chair's ruling of 20:19 UTC on 2026-12-18; where the owner's drawing had words they are built as drawn.
+ */
+import { SIZE_LABEL } from '../config/tierFacts.js';
+import { formatCount } from '../domain/formatNumber.js';
+import { institutionDisplayName } from '../domain/display/institutionDisplayName.js';
+import { COMPENDIUM_DATA } from '../domain/compendium/generated/compendiumData.generated.js';
+import { RESOURCE_DATA } from '../data/goods/identity.js';
+
+/** @param {string} size a size id @returns {string} the size's word, capitalised */
+const sizeWord = (size) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (size)] || String(size || '');
+/** @param {string} size @returns {string} the size's word in a sentence */
+const sizeLower = (size) => sizeWord(size).toLowerCase();
+/** @param {string} name a catalogue name @returns {string} the institution as the catalogue prints it */
+const inst = (name) => institutionDisplayName(String(name || '')) || String(name || '');
+
+/**
+ * "A", "A and B", "A, B and C" (or with "or" where any one serves).
+ * @param {ReadonlyArray<string>} items @param {'and' | 'or'} [word]
+ * @returns {string}
+ */
+export function joinWords(items, word = 'and') {
+  const list = items.filter(Boolean);
+  if (list.length <= 1) return list[0] || '';
+  return `${list.slice(0, -1).join(', ')} ${word} ${list[list.length - 1]}`;
+}
+
+const ROUTE_WORD = Object.freeze({
+  road: 'road', isolated: 'isolated', river: 'river', port: 'port', mountain_pass: 'mountain pass', crossroads: 'crossroads',
+});
+/** @param {string} route @returns {string} */
+const routeWord = (route) => ROUTE_WORD[/** @type {keyof typeof ROUTE_WORD} */ (route)] || String(route || '').replace(/_/g, ' ');
+/** @param {string} terrain @returns {string} */
+const terrainWord = (terrain) => String(terrain || '').replace(/_/g, ' ');
+/** @param {string} key @returns {string} */
+const resourceWord = (key) => /** @type {Record<string, { label?: string }>} */ (RESOURCE_DATA)[key]?.label || String(key || '').replace(/_/g, ' ');
+
+/**
+ * THE SIZE LINE (as drawn): one size alone is that size's word; a span that reaches the largest size is
+ * "{Smallest} and larger"; a span between two sizes is "{Smallest} to {largest}".
+ * @param {{ smallest: string, largest: string }} sizes
+ * @returns {string}
+ */
+export function sizeSpan(sizes) {
+  if (sizes.smallest === sizes.largest) return sizeWord(sizes.smallest);
+  if (sizes.largest === 'metropolis') return `${sizeWord(sizes.smallest)} and larger`;
+  return `${sizeWord(sizes.smallest)} to ${sizeLower(sizes.largest)}`;
+}
+
+/** THE PEOPLE LINE's label and value (in the entry's fold, where the row asks a population). */
+export const PEOPLE_LABEL = 'People';
+/** @param {number} population @returns {string} "10,000 or more" */
+export const peopleValue = (population) => `${formatCount(population)} or more`;
+
+/** THE FILTER's first word (as drawn); the six sizes follow in SIZE_LABEL's words. */
+export const ALL_SIZES = 'All sizes';
+
+/** The smallest population of a size by the Compendium's own table. @param {string} size @returns {number | null} */
+function sizeFloor(size) {
+  const row = (COMPENDIUM_DATA.tiers || []).find((/** @type {{ id: string }} */ t) => t.id === size);
+  return row ? row.min : null;
+}
+
+/** @param {{ smallest: string, largest: string }} f @returns {string} "is for a {size}" in its three forms */
+function isFor(f) {
+  if (f.smallest === f.largest) return `is for a ${sizeLower(f.smallest)}`;
+  if (f.largest === 'metropolis') return `is for a ${sizeLower(f.smallest)} or larger`;
+  return `is for a ${sizeLower(f.smallest)} up to a ${sizeLower(f.largest)}`;
+}
+
+/**
+ * @typedef {{ townName: string, townSize: string, population: number | null, institution: string, needs?: number | null }} SentenceContext
+ *   `institution` the catalogue name the reason is about; `needs` the population the row asks, where it asks one
+ */
+
+/** @param {SentenceContext} ctx @returns {string} "{Town} is a town of 3,200." */
+function townIs(ctx) {
+  const people = typeof ctx.population === 'number' ? ` of ${formatCount(ctx.population)}` : '';
+  return `${ctx.townName} is a ${sizeLower(ctx.townSize)}${people}.`;
+}
+
+/**
+ * THE SENTENCE OF A REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `institutionFit`
+ * @param {SentenceContext} ctx
+ * @returns {string}
+ */
+export function reasonSentence(reason, ctx) {
+  const name = inst(ctx.institution);
+  switch (reason.code) {
+    case 'size-above': {
+      const people = typeof ctx.needs === 'number' ? ctx.needs : sizeFloor(reason.smallest);
+      const asks = typeof people === 'number' ? `: ${formatCount(people)} people or more` : '';
+      return `${name} ${isFor(reason)}${asks}. ${townIs(ctx)}`;
+    }
+    case 'size-below': return `${name} ${isFor(reason)}. ${townIs(ctx)}`;
+    case 'population': return `${name} needs ${formatCount(reason.needs)} people. ${ctx.townName} has ${formatCount(reason.population)}.`;
+    case 'needs-institution': return `Needs ${joinWords(reason.anyOf.map(inst), 'or')} in ${ctx.townName}.`;
+    case 'route-needed': {
+      const routes = `Needs a ${joinWords(reason.anyOf.map(routeWord), 'or')} route`;
+      const land = Array.isArray(reason.orTerrain) && reason.orTerrain.length ? `, or ${joinWords(reason.orTerrain.map(terrainWord), 'or')} land` : '';
+      return `${routes}${land}.`;
+    }
+    case 'route-forbidden': return `Not found on ${/^[aeiou]/.test(routeWord(reason.route)) ? 'an' : 'a'} ${routeWord(reason.route)} route.`;
+    case 'terrain-needed': return `Needs ${joinWords(reason.anyOf.map(terrainWord), 'or')} land.`;
+    case 'resource-forbidden': {
+      const list = reason.resources.map(resourceWord);
+      return `${joinWords(list)} nearby ${list.length > 1 ? 'rule' : 'rules'} it out.`;
+    }
+    case 'excluded-by': return `Cannot stand beside ${joinWords(reason.institutions.map(inst), 'or')}.`;
+    case 'group-seat-held': return `Only one of its kind stands in a settlement, and ${ctx.townName} has ${inst(reason.holder)}.`;
+    case 'magic-absent': return 'Magic does not work in this world.';
+    case 'sea-needed': return 'Needs the sea.';
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'never-offered':
+      return reason.cause === 'route' ? 'Not forged on this route.'
+        : reason.cause === 'magic-level' ? 'Needs stronger magic.' : 'Not forged with these settings.';
+    case 'land-withholds': return 'The land here cannot support it.';
+    case 'deposit-withholds': return 'Needs a deposit the land lacks.';
+    case 'planar-needs-circle': return 'Needs a teleportation circle.';
+    case 'absorbed-by': return `${ctx.townName} already has its larger form, ${joinWords(reason.larger.map(inst))}.`;
+    case 'not-in-catalogue': return `${name} is not in the Compendium.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE SHORT NOTE under a row in a list (as drawn), for an institution out of the town's size; null within it.
+ * @param {number | null} steps how many sizes above (positive) or below (negative) @param {string} townSize
+ * @returns {string | null}
+ */
+export function sizeNote(steps, townSize) {
+  if (typeof steps !== 'number' || steps === 0) return null;
+  return steps > 0 ? `Larger than a ${sizeLower(townSize)}.` : `Smaller than a ${sizeLower(townSize)}.`;
+}
+
+/** WHAT IT WOULD TAKE IN (as drawn). @param {ReadonlyArray<string>} names @returns {string | null} */
+export function takesInSentence(names) {
+  return names.length ? `Takes in ${joinWords(names.map(inst))}.` : null;
+}
+
+/** THE PRESS beside the warning (the pages' builder's; named here so the words agree). */
+export const ADD_ANYWAY = 'Add anyway';
+
+/**
+ * THE WARNING beside "Add anyway" (as drawn), two sentences, `{town}` filled with the town's name: `forceWarningNotPlaced` for an
+ * institution that does not fit; `forceWarningNeverPlaced` where a reason carries `forgeRefuses` (the forge's own force refuses
+ * it). Held in one object so the style law's allow list can name these two keys and no other
+ * (`scripts/lib/style-law-scan.mjs :: ALLOW`, the chair's ruling of 20:45 UTC on 2026-12-18).
+ */
+export const FORCE_WARNING = Object.freeze({
+  forceWarningNotPlaced: 'You can add it anyway. The simulator would not place it here, so parts of {town} may stop adding up.',
+  forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
+});
+
+/**
+ * The warning for a town, in its hard form where the forge itself refuses the institution.
+ * @param {string} townName @param {boolean} forgeRefuses
+ * @returns {string}
+ */
+export function forceWarning(townName, forgeRefuses) {
+  return (forgeRefuses ? FORCE_WARNING.forceWarningNeverPlaced : FORCE_WARNING.forceWarningNotPlaced).replace('{town}', townName);
+}
