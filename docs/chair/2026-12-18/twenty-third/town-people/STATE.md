@@ -27,7 +27,8 @@ TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seat
 9. The three things owed on the removal (the chair, 22:42 UTC): T4's pin, the table of what a removal leaves, the two
    roads no case reached (one of them found a fault, cured): `c0ed184556cd`.
 10. THE RENDER CASES (5 (b)): `7d29248a1bbe`; the seat's printed lines sent to the chair by message.
-11. 5c, THE SETTLE'S HOLD, with what its red first found: this push.
+11. 5c, THE SETTLE'S HOLD, with what its red first found: `21e1160ecf4d`.
+12. THE MEASURE 5d (what the simulator works out from the people), nothing built: this push; the table sent to the chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -293,6 +294,43 @@ for byte equal (one sha256 over their JSON, `8fed6b32...25ca6`); the forge's cas
 name, green. Choice 14 below. The forge's own reroll is NOT changed (5c): it hands no copy, so the same mutation of its
 held set may stand there; named for the list of things to fix, not measured.
 
+## 5d: WHAT THE SIMULATOR WORKS OUT FROM THE PEOPLE (a measure, nothing built; TOWN PEOPLE 2)
+
+THE PARTS, found by reading who reads the people in the forge (the cards, ties, goals, prominent tie, pressure line and
+crisis casts are the removal's own and not counted here): (1) the hall capture, `narrativeGenerator.js ::
+withHallCapture` (`powerStructure.criminalCaptureState`, the governing power's `captureState`, the capture rows of
+`factionRelationships`), draw-free; (2) the quarrels, `power/conflicts.js :: generateConflicts` (`conflicts` and its copy
+in `powerStructure`), drawn on the assembly's `faction-conflicts` stream, its rival pairs read from the people's
+memberships and ties; (3) the quarrel's relation lines, `factionDynamics.js :: withConflictRelations`, draw-free; (4)
+the seat holder's lines, `power/factionStanding.js :: settleSeatHolderToRecord`, keyed on the seed; (5) the arcane
+advisory lines, `power/claimStanding.js :: settleArcaneToPractitioners`, draw-free; (6) the generation receipt,
+`generationCoherence.js :: buildGenerationCoherenceReceipt` (its checks and judgments compared). Not recomputable from
+the record and not measured: the allegiance and population entries of `simulationTrace`, and the density law's resize
+of the powers (each read a cast the forge held only mid-way). Read and found NOT to read the people: `coherenceNotes`,
+the siege narrative, the defence profile, the hooks the truth filter keeps, any stored member list or leader (none is
+stored). Reached only through a fact that may read the people, not measured: the arrival scene, the historical
+character, a crisis's late lines, the institutions' late descriptions, the powers' closing labels, the recent conflict.
+
+Each function asked again (`docs/chair/2026-12-18/twenty-third/town-people/scripts/m-derived.mjs`) on the town after each
+of the 492 removals and one add a town, against what the record stores; the floor is the town as forged:
+
+| part | towns differing as forged (of 14) | removals differing (of 492) | of them on a town differing as forged | adds differing (of 14) | of them already |
+|---|---|---|---|---|---|
+| hall capture | 0 | 0 | 0 | 0 | 0 |
+| quarrel relation lines | 2 | 65 | 65 | 2 | 2 |
+| seat holder lines | 0 | 0 | 0 | 0 | 0 |
+| arcane advisory lines | 0 | 0 | 0 | 0 | 0 |
+| quarrels (on their own stream) | 0 | 63 | 0 | 0 | 0 |
+| generation receipt (checks, judgments) | 1 | 4 | 2 | 1 | 1 |
+
+READ: four parts follow already (nothing owed). THE QUARRELS ARE OWED: on 63 removals the simulator, asked again on its
+own stream, would print other quarrels (55 the same number with another pair or issue, 6 one fewer, 2 one more; on the
+thorp, the one quarrel goes when either of its two people is removed). Asked whole it would deal every quarrel again,
+those the removal does not touch among them (R1), so what is owed is a narrower rule (the quarrels whose rival pair the
+removal breaks), for the chair to rule. THE RECEIPT: the 2 new are the removal of the role-named face on two villages,
+the receipt's dramatic tension judgment going from pass to pass with tension; the receipt is the forge's record of the
+birth and is not rebuilt by an edit.
+
 ## THE EMPTY SEAT AND THE BATTERY (a STOP sent to the chair, TOWN PEOPLE 2)
 
 5a's measure, as cases: where the seat stands empty (the thorp `amend-m2-0`, the hamlet `amend-m2-1`), the record's
@@ -407,7 +445,7 @@ A successor on another account starts here alone.
    read with the gate reader (T9). The forge's reroll is NOT changed: name it under CHOICES for the list of things to
    fix. Then the T1 assertion in `addPerson.test.js`: an added person repeats no line the town holds (the "How they
    deal" line included).
-5d. A MEASURE, NOTHING BUILT (the chair's 6 (iii)): every part of the record a function of the simulator works out by
+5d. DONE (the section 5d above; the chair's word on the quarrels asked). Was: A MEASURE, NOTHING BUILT (the chair's 6 (iii)): every part of the record a function of the simulator works out by
    reading the people (who reads `npcs`: each function and the part it writes, the hall capture among them); for each
    of the 492 removals and an add on each of the fourteen towns, each such function asked again on the town after:
    where it answers other than the record stores, and where it ALREADY did before the change (the floor). The table
