@@ -399,6 +399,10 @@ I. NEXT, K6.1 AND K7 (the chair's ruling of 21:31 UTC; security by guarantee, it
       and the pipeline's report (`_preservation.preserved`, fromId to id). A kept person's hide and secret's writing: the new key
       added, the old kept. A secret written shown at a key whose person is now another person: taken out. Nothing else moves;
       nothing to carry hands back the same reference.
+      BUILT (EDIT KIT 2): `carryVeilAcrossRegeneration` in `src/domain/display/veilRegeneration.js`; case
+      `tests/security/editKitCarry.test.js` 6 of 6, red first (the module absent); plants, each red, sha256 equal after: a showing
+      passing to a replaced person, a kept person not carried, every key read as the same person, a new object where nothing
+      moves, the old place dropped when a person moves.
    2. K7: the failure line takes a line of its own under the row (never in a head; the NPCs tab's picture, the other tabs'
       builder's `edit-tabs/pictures` README fault 2); a case at 1440 and 390; the picture retaken.
    3. THE FOLD'S FIFTH HOME: `foldRegeneratedRoster` (`src/store/settlementSliceHelpers.js`) calls the carry where it lands the
