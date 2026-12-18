@@ -4,8 +4,9 @@
  *   G-T1: with the kit inert the tab draws no eye, no quill, no mark, no word, no tooltip and no accessible name of the kit, and
  *     its markup equals the tab's markup with the kit's parts taken away (the tab as it stood before the hang): no shared page
  *     and no "Preview as reader" can show one.
- *   G-T2: in Edit mode every person carries its eye and its quill, by its veil address, and nothing else on the tab carries a
- *     mark (a census over the tab's parts against the kind, not a sample).
+ *   G-T2: in Edit mode every person carries its eye by its veil address, and its quill where it holds words the maker may change
+ *     (the constraint, the one field whose words stand in one place: rule (m)); nothing else on the tab carries a mark (a census
+ *     over the tab's parts against the kind, not a sample).
  *   G-T3: every press of a mark goes through the kit's one door (`toggleHide` for an eye, `openPart` for a quill); no press
  *     writes the store's town, a hide or an edit by another road, or browser storage.
  *   G-T4: nothing of how a person looks, talks or fidgets: no field of the kind, and no line of the tab, in Edit mode or out.
@@ -29,6 +30,8 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 const town = editTabsTown();
 const tab = (props = {}) => <NPCsTab npcs={town.npcs} settlement={town} narrativeNote={null} {...props} />;
 const ADDRESSES = town.npcs.map((n) => `card:npc:${galleryMemberKey(n)}`);
+/** The people with words of their own the maker may change (the constraint): the quill's census. */
+const QUILLED = town.npcs.filter((n) => typeof n.activeConstraint === 'string' && n.activeConstraint).map((n) => `card:npc:${galleryMemberKey(n)}`);
 const kitOf = (over = {}) => ({ ...INERT_KIT, owner: true, hasPart: (a) => partAt(town, a) !== null, toggleHide: vi.fn(),
   openPart: vi.fn(), ...over });
 const draw = (kit, props) => render(kit ? <EditKitContext.Provider value={kit}>{tab(props)}</EditKitContext.Provider> : tab(props));
@@ -86,7 +89,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
   });
 });
 
-describe('G-T2: in Edit mode every person carries its eye and quill, and nothing else carries a mark', () => {
+describe('G-T2: in Edit mode every person carries its eye, its quill where it has a field, and nothing else carries a mark', () => {
   it('a census over the tab\'s parts against the kind', () => {
     const { container } = draw(kitOf({ editing: true }));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
@@ -94,21 +97,33 @@ describe('G-T2: in Edit mode every person carries its eye and quill, and nothing
     for (const a of ADDRESSES) {
       const marks = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(marks.querySelectorAll('[data-mark="open-eye"]').length).toBe(1);
-      expect(marks.querySelectorAll('[data-mark="quill"]').length).toBe(1);
+      expect(marks.querySelectorAll('[data-mark="quill"]').length).toBe(QUILLED.includes(a) ? 1 : 0);
     }
     expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(town.npcs.length);
-    expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(town.npcs.length);
+    expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(QUILLED.length);
+    expect(QUILLED.length).toBe(3);
+    expect(container.querySelector('[aria-label="Edit Cora Vane"]')).toBeNull();
     expect(container.querySelector('[aria-label="Hide Alda Reeve"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit Alda Reeve"]')).not.toBeNull();
     // each person's marks stand on its lead's line (the fold's head), never in its opened lines
     for (const el of container.querySelectorAll('[data-edit-kit-part]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
   });
-  it('the kind: a person is a card of the veil\'s `npc`, found in the town\'s roster alone; its fields are the stored words', () => {
+  it('the kind: a person is a card of the veil\'s `npc`, found in the town\'s roster alone; its one field the constraint', () => {
     expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'Key NPCs',
-      fields: [['name', null], ['title', null], ['activeConstraint', 'Constraint']] });
+      fields: [['activeConstraint', 'Constraint']] });
     expect(cardPartAddress('npc', town.npcs[3])).toBe('card:npc:npc.dunn_hollow');
-    expect(partFields(town, ADDRESSES[0]).map((f) => f.field.join('.'))).toEqual(['name', 'title', 'activeConstraint']);
-    expect(partFields(town, ADDRESSES[2]).map((f) => f.field.join('.'))).toEqual(['name', 'activeConstraint']);
+    expect(partFields(town, ADDRESSES[0]).map((f) => f.field.join('.'))).toEqual(['activeConstraint']);
+    expect(partFields(town, ADDRESSES[2])).toEqual([]);
+  });
+  it('RULE (m): no quill on the name or the title, which stand in other places on the page; none on what the town editor picks', () => {
+    const keys = PART_KINDS.person.fields.map(([k]) => k);
+    for (const k of ['name', 'title', 'role', 'personality', 'goal', 'goals', 'secret', 'structuralPosition', 'whereabouts']) expect(keys).not.toContain(k);
+    const everything = (part, field) => ({ part, field, html: 'Maker words' });
+    const { container } = draw(kitOf({ editOf: everything }));
+    expect([...container.querySelectorAll('.lk-entry__name')].map((n) => n.textContent)).toEqual(['Alda Reeve', 'Bran Smith', 'Cora Vane', 'Dunn Hollow']);
+    expect([...container.querySelectorAll('.lk-people-title')].map((n) => n.textContent)).toEqual(['Reeve of the Ford', 'Master Smith', 'Ferryman']);
+    expect(container.textContent).toContain('Alda Reeve keeps a second ledger.');
+    expect(container.querySelectorAll('.ek-words').length).toBe(QUILLED.length);
   });
   it('a person the town\'s roster does not hold once takes no quill; its eye stands', () => {
     const twice = { ...town, npcs: [...town.npcs, { ...town.npcs[0] }] };
@@ -130,7 +145,7 @@ describe('G-T3: every press through the kit\'s one door, and no other write', ()
     const folds = [...container.querySelectorAll('details')];
     for (const b of container.querySelectorAll('.ek-mark')) fireEvent.click(b);
     expect(kit.toggleHide.mock.calls.map((c) => c[0]).sort()).toEqual([...ADDRESSES].sort());
-    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...ADDRESSES].sort());
+    expect(kit.openPart.mock.calls.map((c) => c[0]).sort()).toEqual([...QUILLED].sort());
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     const after = useStore.getState();
     for (const [k, v] of Object.entries(keys)) expect(after[k]).toBe(v);
@@ -159,23 +174,21 @@ describe('G-T4: nothing of how a person looks, talks or fidgets', () => {
 });
 
 describe('G-T5: a part\'s marks never leave with its words', () => {
-  it('a person whose name, title and constraint are all deleted keeps its eye and quill; its words and lead leave', () => {
+  it('a person whose constraint is all deleted keeps its eye and quill; the words and their lead leave', () => {
     const gone = (part, field) => (part === ADDRESSES[0] ? { part, field, html: '<p> </p>' } : null);
     const { container } = draw(kitOf({ editing: true, editOf: gone, isEdited: (p) => p === ADDRESSES[0] }));
-    expect([...container.querySelectorAll('.lk-entry__name')].map((n) => n.textContent)).toEqual(['', 'Bran Smith', 'Cora Vane', 'Dunn Hollow']);
-    expect(container.textContent).not.toContain('Reeve of the Ford');
     expect(container.textContent).not.toContain('Alda Reeve cannot leave the market for long.');
     expect(container.querySelector('[aria-label="Hide Alda Reeve"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit Alda Reeve"]')).not.toBeNull();
-    // the other people's constraint lines keep their lead; Alda's alone left with its words
-    expect([...container.querySelectorAll('.lk-entry__label')].filter((l) => l.textContent.startsWith('Constraint')).length).toBe(3);
+    // the other people's constraint lines keep their lead; Alda's alone left with its words (Cora has none)
+    expect([...container.querySelectorAll('.lk-entry__label')].filter((l) => l.textContent.startsWith('Constraint')).length).toBe(2);
   });
   it('out of Edit mode the maker\'s words stand in place, cleaned, and the gold quill follows them', () => {
-    const edits = [{ part: ADDRESSES[1], field: ['title'], html: 'Smith of the <b>Ford</b><script>x</script>' }];
+    const edits = [{ part: ADDRESSES[1], field: ['activeConstraint'], html: 'Bran owes the <b>Ford</b><script>x</script>' }];
     const { container } = draw(kitOf({ isEdited: (p) => edits.some((e) => e.part === p),
       editOf: (part, field) => edits.find((e) => e.part === part && e.field.join('.') === field.join('.')) || null }));
-    expect(container.textContent).toContain('Smith of the Ford');
-    expect(container.textContent).not.toContain('Master Smith');
+    expect(container.textContent).toContain('Bran owes the Ford');
+    expect(container.textContent).not.toContain('Bran Smith cannot leave the market for long.');
     expect(container.querySelector('script')).toBeNull();
     expect(container.querySelectorAll('[aria-label="Edited: readers see your words"]').length).toBe(1);
   });

@@ -128,17 +128,18 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
       onAction={(e) => { e?.preventDefault?.(); e?.stopPropagation?.(); onTogglePin(pinKey); }}>{isPinned ? 'Pinned' : 'Pin'}</Verb></>
   ) : null;
   const ownWords = c.nativeRole || c.showRoleArchetype;
-  // THE PERSON'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:npc:<veil id>`); its fields the town's stored words
-  // (domain/editKit/kinds/npcs.js). Its marks stand on the lead's line, which always stands: they never leave with its words.
+  // THE PERSON'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:npc:<veil id>`); its one field the constraint, the
+  // town's stored words printed on this card alone (domain/editKit/kinds/npcs.js; the chair's rule (m)). Its marks stand on the
+  // lead's line, which always stands: they never leave with its words.
   const address = cardPartAddress('npc', npc);
   const stands = useFieldStands();
-  const titled = !c.cardDoor && npc.title && stands(address, ['title']);
+  const editable = typeof npc.activeConstraint === 'string' && !!npc.activeConstraint;
   const constrained = npc.activeConstraint && stands(address, ['activeConstraint']);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
-        <span className="lk-entry__name"><FieldWords part={address} field={['name']}>{npc.name}</FieldWords></span>
-        {titled ? <span className="lk-people-title"><FieldWords part={address} field={['title']}>{npc.title}</FieldWords></span> : null}
+        <span className="lk-entry__name">{npc.name}</span>
+        {!c.cardDoor && npc.title ? <span className="lk-people-title">{npc.title}</span> : null}
         {c.hasSubline && c.honorific ? <span className="lk-people-role">{c.honorific}</span> : null}
         {c.cardLineTail || ownWords ? (
           <span className="lk-people-parts">
@@ -151,7 +152,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
           </span>
         ) : null}
         {pin}
-        {address && <PartMarks address={address} label={npc.name || 'person'} eye quill />}
+        {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
       {/* A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: the voice part is handed the page's own record */}

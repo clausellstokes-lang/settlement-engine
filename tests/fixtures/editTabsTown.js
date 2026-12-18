@@ -1,6 +1,6 @@
 /**
- * A small hand-made town for EDIT TABS 1's cases: four people of the town's roster (one with no id), each with a title, a
- * constraint, a secret, and the look, voice and tell the page never prints (X-48), with marked words so a case can see them.
+ * A small hand-made town for EDIT TABS 1's cases: four people of the town's roster (one with no id, one with no constraint, one
+ * with no title), each with a secret, and the look, voice and tell the page never prints (X-48), with marked words so a case can see them.
  */
 export const LOOK_WORDS = Object.freeze(['Broad-shouldered', 'mud-hemmed coat', 'clipped and dry', 'taps a ring', 'measures every word']);
 
@@ -20,7 +20,7 @@ export function editTabsTown() {
     npcs: [
       person('npc_alda', 'Alda Reeve', 'Council', 1, { title: 'Reeve of the Ford' }),
       person('npc_bran', 'Bran Smith', 'Council', 2, { title: 'Master Smith' }),
-      person('npc_cora', 'Cora Vane', 'Guild', 1),
+      person('npc_cora', 'Cora Vane', 'Guild', 1, { activeConstraint: null }),
       person(null, 'Dunn Hollow', 'Guild', 2, { title: 'Ferryman' }),
     ],
   };
