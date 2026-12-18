@@ -147,8 +147,9 @@ export default function EditingPage({ address }) {
       return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
     });
     try {
-      await kit.savePart(address, entries);
+      const list = await kit.savePart(address, entries);
       setSaving(false);
+      if (list === null) return; // signed out: the sign-in pop-up stands over the page, every word kept; Save is pressed again
       close();
     } catch {
       setSaving(false);

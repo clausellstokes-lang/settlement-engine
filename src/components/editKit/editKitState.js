@@ -73,8 +73,14 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, setEye = setDossierEye,
-  saveEdits = saveDossierPart }) {
+export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, saveId, overrides, edits, record = null,
+  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart }) {
+  // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
+  // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
+  // makes no call. Another account signed in is no maker.
+  const [makerOf, setMakerOf] = useState(/** @type {string|null} */ (ownerNow && saveId != null ? String(saveId) : null));
+  if (ownerNow && saveId != null && makerOf !== String(saveId)) setMakerOf(String(saveId));
+  const owner = !!ownerNow || (!signedIn && saveId != null && makerOf === String(saveId));
   // Edit mode's on and off belongs to one page and one viewer: a new page, or the maker no longer the viewer, finds it off
   const key = `${saveId ?? ''}|${owner ? 1 : 0}`;
   const [mode, setMode] = useState({ key, on: false });
@@ -94,6 +100,7 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
   const toggleHide = useCallback(async (address) => {
     setFailed(null);
     if (!owner || !saveId || !parseVeilAddress(address)) return;
+    if (!signedIn) { onSignIn?.(); return; }
     const act = closedCardAddresses(shown).has(address) ? 'show' : 'hide';
     // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
@@ -106,16 +113,18 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
       setHeld(null);
       setFailed({ address, act });
     }
-  }, [owner, saveId, shown, overrides, setEye, updateSavedSettlement]);
+  }, [owner, signedIn, onSignIn, saveId, shown, overrides, setEye, updateSavedSettlement]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.
   const savePart = useCallback(async (address, entries) => {
     if (!owner || !saveId || typeof address !== 'string') throw new Error('not the maker');
+    // signed out: the site's own sign-in pop-up, no call; the page keeps its words (resolves to null, not a refusal)
+    if (!signedIn) { onSignIn?.(); return null; }
     const list = await saveEdits(saveId, address, entries);
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     return list;
-  }, [owner, saveId, saveEdits, updateSavedSettlement]);
+  }, [owner, signedIn, onSignIn, saveId, saveEdits, updateSavedSettlement]);
 
   return useMemo(() => ({
     owner: !!owner,

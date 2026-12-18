@@ -160,8 +160,14 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
 - K5, THE TOOLS' VISIBLE MARKS (EDIT KIT 2, for striking): text, since the estate draws no icon artwork outside the Realm map
   (`tests/lint/lucideTotality.test.js`): "B", "I", "U", "H", "•", "1.", "Link", "Clear", and in the link field "✓" and
   "×"; each press keeps its spoken name above.
-- NOT BUILT, FOR THE CHAIR'S READING FIRST: a Save refused because the maker is no longer signed in takes, in this build, the same
-  line as every refusal; the site's own words for that state on a save are to be named to the chair by file and words.
+- THE SIGNED-OUT PRESS (the chair's word of 20:22 UTC: NO NEW WORDS): BUILT. A Save or an eye pressed while the maker is signed
+  out opens the site's own sign-in pop-up (the store's `setAuthModalOpen`, as a made draft's Save does) and makes no call; the kit
+  knows it from the account state before any call. The maker of the page whose account signs out under it stays its maker to the
+  kit, so the editing page and every word typed stand; another account signed in is no maker. Case
+  `tests/security/editKitSignedOut.test.jsx` (4), red first on `e9484aad`; plants (each red, sha256 equal after): the eye calling
+  while signed out, Save calling while signed out, the page dropped when the account signs out, another account kept as maker.
+  MEASURED, NAMED TO THE CHAIR: on the real site a sign-out also clears the library (`clearSavedSettlementsCache`) and the saved
+  page's eviction flow takes over; the kit keeps its words for as long as the page itself stands, and no further.
 
 - The bookmark's paid editor line: "Edit dossier" becomes "Full editor" (ruled, Y-2 point 2 (d)), in `NextActionRail.jsx` and
   `editModeVerbs.jsx`.

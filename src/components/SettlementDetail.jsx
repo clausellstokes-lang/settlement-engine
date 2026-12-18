@@ -287,7 +287,9 @@ export default function SettlementDetail({
   // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
   const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });
   const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
-  const editKitState = useEditKitState({ owner: editKitOwner, saveId, overrides: liveSaveEntry?.gallery_member_overrides,
+  const openSignIn = useStore(s => s.setAuthModalOpen);
+  const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true),
+    saveId, overrides: liveSaveEntry?.gallery_member_overrides,
     edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
   const editKit = React.useMemo(() => (editMode && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, editKitState]);

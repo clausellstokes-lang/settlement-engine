@@ -19,7 +19,8 @@ import { createContext, useContext } from 'react';
  *   openAddress  the address of the part open on the editing page, or null
  *   closePart    () => returns from the editing page to the dossier
  *   savePart     (address, entries) => SAVE'S ONE DOOR (G-P11): that part's entries through the server's function; resolves
- *                to the row's whole list of edits, laid into the store; rejects on a refusal
+ *                to the row's whole list of edits, laid into the store; rejects on a refusal; signed out, opens the sign-in
+ *                pop-up, makes no call and resolves to null
  *   toggleEditing () => turns Edit mode on or off
  */
 export const INERT_KIT = Object.freeze({
