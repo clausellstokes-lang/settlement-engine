@@ -1127,3 +1127,33 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     here touches it.
   - 4. Y-39 STANDS as this amends it. TIPS, read by name at 05:15 UTC on 2026-12-18, unchanged but for the record's
     own: as Y-21 gives them.
+
+- **Y-41 THE CHAIR'S VIEW OF A READING OF THE SITE'S VISUAL IDENTITY, ASKED FOR (written 05:28 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-40: "What do you think:", with a pasted reading of the site's visual identity in
+    seven characteristics: the world set apart from the document; the paper that does not behave like a website's
+    container, its organic edges fading into the painting; the feather-and-arrow navigation as the brand's signature;
+    controls with a material identity (the ink blots and the bookmark, black ink for a choice, gold for the principal
+    action); historical illustration rather than fantasy spectacle; visual richness with editorial restraint; and an
+    identity that can change with the user's activity, which the mapmaking proposal (the PLAT) would add. It ranks the
+    painted world around the paper and the fading edges first, and calls the site a modern digital instrument designed
+    around the idea of an old manuscript. Nothing is ordered; what follows is the owner's to take or leave.
+  - 2. THE CHAIR'S VIEW, as told to the owner: a good reading, mostly agreed with, and better than Y-39 in two lines:
+    that the world is documented rather than advertised, and that the site is an instrument designed around a
+    manuscript rather than a website pretending to be one. Its world and its document are Y-39's painting and paper.
+  - 3. WHERE IT SEEMS TO DIFFER FROM Y-39, agreed on the idea and differing on how it is drawn: (a) THE EDGE: the
+    organic edge, never a rectangle, is essential; Y-39 point 3 (c) is about its softness, paper having an edge and
+    not dissolving into mist; the forging screen's tighter, still organic edge (Y-23, the owner's word) keeps the
+    sheet placed in the world and reads more as paper. (b) THE ARROW BAR: the most memorable element, to be kept; Y-39
+    point 3 (a) asks only that it be painted by the same hand as the pages. (c) THE TYPE: the book face is scholarly;
+    the rounded sans of the labels, tabs and menus is not; in the reading's own terms it is the instrument's voice,
+    and should look engraved and exact, not soft. Its closing test, that no central idea give way to conventional
+    application design, is the right one; Y-39 point 3 (a) to (c) name where such design has already come in.
+  - 4. WHAT IT MISSES: motion, the road (Y-40), the most distinctive thing the site does; the house seal, now the
+    site's mark; and the night desk that opens and closes the home page.
+  - 5. ITS POINT ON THE MAPMAKING PROPOSAL matters most for later: the dossier's world becoming the settlement's own
+    map grows the grammar rather than breaking it, and fits the owner's word that the dossier is almost its own page
+    (Y-38). One caution: a map is busier than a painting; behind the paper it needs the wash to keep it quiet, and
+    where the map is the working surface it should follow the paper's rules, plain and exact, not the painting's. Not
+    ordered; the PLAT is its own program.
+  - 6. Y-40 STANDS. TIPS, read by name at 05:28 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
+    them.
