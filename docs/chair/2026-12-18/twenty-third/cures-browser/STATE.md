@@ -20,8 +20,7 @@ A successor on another account starts here alone.
    `use.launchOptions.executablePath` `/opt/pw-browsers/chromium`, each `webServer` entry's `cwd` the checkout, and a
    json reporter beside `list`. Run a spec by name with `--project=chromium`.
 4. THE TABLE below is the measure of the base; each row's status says what is done. NEXT: the first row not marked
-   CURED or NAMED, most red first (after push 2: `phone-horizontal-overflow`). The three pop-up cases of
-   `signin-one-container` wait for the chair's word (NAMED TO THE CHAIR).
+   CURED or NAMED, most red first (after push 3: `phone-horizontal-overflow`).
 5. A plant is made on a scratch copy: copy the file to scratch, plant, run, copy back, show sha256 equal. Never `git
    checkout` a file.
 
@@ -30,7 +29,8 @@ A successor on another account starts here alone.
 | # | commit | what |
 |---|---|---|
 | 1 | `ced7eeb30` | STATE: the measure of the base (B0) |
-| 2 | `6206122e9`, `4177c3c5a`, (this STATE commit) | `signin-one-container` 27 of 30; `flow-b-auth-credits-ai` 10 of 10 |
+| 2 | `6206122e9`, `4177c3c5a`, `392f7b431` | `signin-one-container` 27 of 30; `flow-b-auth-credits-ai` 10 of 10 |
+| 3 | (this commit) | `signin-one-container`'s last 3, by the chair's ruling of 17:03 UTC |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -44,7 +44,7 @@ New: `saved-bar-name-first` 1.
 
 | spec | red | first reading of the cause | status |
 |---|---|---|---|
-| signin-one-container | 30 | `/create` is `/forge` (STRICT L 1 unit (F)); the Guide's "Create a free account" behind the Realm's door; two pop-up word reaches | CURED 27 (push 2); 3 NAMED |
+| signin-one-container | 30 | `/create` is `/forge` (STRICT L 1 unit (F)); the Guide's "Create a free account" behind the Realm's door; two pop-up word reaches | CURED 27 (push 2), 3 (push 3, the chair's ruling of 17:03 UTC) |
 | flow-b-auth-credits-ai | 10 | the pop-up's old opening lines | CURED 10 (push 2) |
 | phone-horizontal-overflow | 7 | `/create` to `/forge`; the Guide's cards; the Compendium's "Back"; the draft's menu | |
 | draft-actions-box | 5 | "Forge a town"; "Unlock exports" | |
@@ -85,17 +85,15 @@ New: `saved-bar-name-first` 1.
 |---|---|---|---|---|
 | `e2e/signin-one-container.spec.js` | 12 | a member's landing, a refused link's landing and Create's address read `/create`; Create's page is `/forge` since STRICT L 1 unit (F) (the owner's word of 2026-12-16; `/create` still forwards) | RE-AIMED: each landing and `CREATE_PAGE` read `/forge`; every other assertion kept | `6206122e9` |
 | `e2e/signin-one-container.spec.js` | 15 | the cases pressed the Guide's "Create a free account", which stands in the ladder of the living-world section; that section is drawn only while the Realm's door is open (PLAIN LAST 3, section 3, the chair's ruling (iii) of 2026-12-14; `src/components/HowToUse.jsx` `isPublished('living')`) | RE-AIMED TO THE DOOR'S SWITCH, as the session view's spec was re-aimed to its switch (Y-3): `GUIDE_ROAD_OPEN = isPublished('living')` (`src/lib/aboutMapping.js`); while the door is shut each case proves on the Guide that the Guide stands to its "Find your way around" section, the living world's heading is not drawn and the road is not drawn; opened, each case runs exactly as it stood. PLANT: the section drawn with the door shut (`HowToUse.jsx`, `true \|\| isPublished('living')`) reds "(d)" with "the Realm's door is shut: its section is not drawn" (received 1); restored from a scratch copy, sha256 equal (`f3424284a196ff63`). The spec: 95 of 98 | `6206122e9` |
+| `e2e/signin-one-container.spec.js` | 3 | the pop-up's words, changed by PLAIN BUILD 3, unit 3 (`3752a228a4`, the sign-in rows S1 to S27 by rulings (i), (j), (m) and (cc); its OLD-NEW section 0): SIGNIN 11 unit 0 (at 1440 and 390), the forgot flow's button back to the start, OLD "Start over with a different email", NEW "Use a different email" (`src/copy/en.js` `auth.recovery.startOver`); SIGNIN 14 P6, the step after creating an account, OLD "We sent a confirmation link to {email}. Check your inbox and click the link to activate your account.", NEW "Check {email} for a confirmation link." (`AuthPanel.jsx`) | THE CHAIR'S RULING OF 17:03 UTC: RE-AIMED to the present words (unit 0 by the button's exact name, its test title with it; P6 by the step's exact line), every other assertion kept, the pop-up and its copy untouched. PLANT: each old word put back (`en.js` `startOver`; `AuthPanel.jsx` the verify line) reds all three; restored from scratch copies, sha256 equal (`9d170b1e19cd0374`, `7aafcdd85f955ab4`). The four cases green | push 3 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
 ## NAMED TO THE CHAIR
 
 - `e2e/engine-remote-flagged.spec.js` (4): the engine's flagged client; touched by no one (start file).
 - `e2e/edit-mode-verbs-in-the-box.spec.js` (2): EDIT PAGE 1's (Y-3 point 5; start file).
-- `e2e/signin-one-container.spec.js` (3), the pop-up's words, the pop-up not this seat's (start file): SIGNIN 11 unit 0
-  at 1440 and 390 presses "Start over" in forgot password's question step; the pop-up's button reads "Use a different
-  email" (`src/copy/en.js` `auth.recovery.startOver`). SIGNIN 14 P6 waits for "Check your inbox" in the step after a
-  sign-up that needs its mail confirmed; the pop-up prints "Check <email> for a confirmation link." The re-aim would read
-  the pop-up's present words, every other assertion kept, the pop-up untouched: for the chair's word.
+- `e2e/signin-one-container.spec.js` (3), the pop-up's words: named by message after push 2; RULED by the chair at 17:03
+  UTC (re-aim to the pop-up's present words, the pop-up and its copy untouched to the byte); BUILT in push 3 (CURES).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -112,6 +110,7 @@ New: `saved-bar-name-first` 1.
 ## SIGNED BY THE SEAT (N-96)
 
 - `e2e/signin-one-container.spec.js`: `/create` to `/forge` in 12 landings and `CREATE_PAGE`; cause: STRICT L 1 unit (F).
+- `e2e/signin-one-container.spec.js`: SIGNIN 11 unit 0's test title "Start over" to "Use a different email"; cause: the chair's ruling of 17:03 UTC.
 - `e2e/flow-b-auth-credits-ai.spec.js`: the pop-up's old opening lines to its band's "Sign in" / "Create account"; the
   password field by its label; the tab's word; cause: SIGNIN 11 step 2, E-32 point 3, the words digest's section g.
 

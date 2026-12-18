@@ -117,7 +117,7 @@ for (const [W, H] of WIDTHS) {
 // Each one's box equals the full-width plain button's ("Continue with Google", read in the same pop-up) in left, width
 // and height to a pixel, its words centred, a plain button's face; still a button. Plant `narrow`: red.
 for (const [W, H] of WIDTHS) {
-  test(`SIGNIN 11 unit 0 at ${W}: "Start over" and "Back to sign in" (forgot password) take the full-width plain button's box`, async ({ page }) => {
+  test(`SIGNIN 11 unit 0 at ${W}: "Use a different email" and "Back to sign in" (forgot password) take the full-width plain button's box`, async ({ page }) => {
     await page.setViewportSize({ width: W, height: H }); await wire(page);
     await page.goto('/create');
     await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
@@ -127,9 +127,12 @@ for (const [W, H] of WIDTHS) {
     await d.getByRole('button', { name: 'Reset password', exact: true }).click();
     await d.locator('input[type=email]').first().fill(EMAIL);
     await d.getByRole('button', { name: 'Continue', exact: true }).click();
-    const over = d.getByRole('button', { name: /^Start over/ });
+    // RE-AIMED (CURES BROWSER 1, the chair's ruling of 17:03 UTC on 2026-12-18): the button reads "Use a different email"
+    // (src/copy/en.js auth.recovery.startOver) since plain build 3, unit 3 (OLD-NEW section 0); it read "Start over with a
+    // different email".
+    const over = d.getByRole('button', { name: 'Use a different email', exact: true });
     await expect(over).toBeVisible();
-    sameBox(await boxOf(over), ref, 'Start over');
+    sameBox(await boxOf(over), ref, 'Use a different email');
     await d.locator('input[type=text]').first().fill('made-up answer');
     await d.getByRole('button', { name: 'Check answer', exact: true }).click();
     const back = d.getByRole('button', { name: 'Sign in', exact: true });
@@ -508,7 +511,9 @@ test('SIGNIN 14 P6: /register, the "check your inbox" step\'s "Back to sign in" 
   await d.locator('input[type=password]').nth(0).fill('not-a-password');
   await d.locator('input[type=password]').nth(1).fill('not-a-password');
   await d.getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
-  await expect(d.getByText('Check your inbox', { exact: false }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
+  // RE-AIMED (CURES BROWSER 1, the chair's ruling of 17:03 UTC on 2026-12-18): the step prints "Check <email> for a
+  // confirmation link." since plain build 3, unit 3 (OLD-NEW section 0); it read "... Check your inbox and click the link ...".
+  await expect(d.getByText(`Check ${EMAIL} for a confirmation link.`, { exact: true }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
   await d.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
   await expect(d.locator('input[type=email]')).toHaveCount(1);
