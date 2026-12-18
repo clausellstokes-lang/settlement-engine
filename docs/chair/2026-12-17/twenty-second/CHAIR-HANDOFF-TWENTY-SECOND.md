@@ -844,3 +844,45 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     Not built; nothing is ordered until the owner says so.
   - 4. Y-29 STANDS, and Y-20 point 3 with it. TIPS, read by name at 01:59 UTC on 2026-12-18, unchanged but for the
     record's own: as Y-21 gives them.
+
+- **Y-31 THE OWNER'S WORD ON THE FORGING SCREEN: THE HOUSE SEAL FORMS AT THE SHEET'S FOOT, IN HOT WAX (written 02:49
+  UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-30: "How about at the bottom after everything is done being brushed over with subtle
+    animation of it starting off slightly larger to smaller to give it the illusion of depth of being pressed onto the
+    page." And, while it was being built: "But slightly dripping and not a uniformly crisp edge in the wax"; "Think
+    hot wax"; "It needs FULL detail"; "Make it smaller or an appropriate size compared to the text and document.
+    Imagine that the page it rests on is a full paper height and dimension. For back in the day how big should the
+    seal be?"; then a painting of the seal in hot wax, given in chat at 02:26 UTC on 2026-12-18, with "Here use this";
+    and "And the animation should be of a gathering red wax unformed kind of a glob that molds (expanding slightly)
+    itself into the seal and drips after the seal has formed."
+  - 2. RULED by the chair, the owner's to strike, and drawn in full in `drawings/FORGING-BOX.md` (THE SEAL): (a) THE
+    PAINTING: the owner's painting of the seal in hot wax (the house device stamped in glossy red wax with an uneven
+    lip and two drips), which the owner holds. A builder places it as given and shows it lifted off its cream ground:
+    the wax exactly as painted, the ground made clear, the darkening of the ground near the seal kept as a see-through
+    shadow so it falls on the sheet's paper. It is a new file beside `public/brand/seal.png`, which with its every use
+    stays as it is. The chair's lifted copy was sent to the owner in chat at 02:49 UTC, to keep with the hand-over.
+    (b) WHERE: at the foot of the sheet, centred under the last line; the sheet is taller by the seal, its room kept
+    from the screen's opening, so nothing moves when it forms. (c) THE SIZE, by the owner's measure: the sheet taken
+    as a page about 21 cm wide and the seal as a seal of the time on it, the wax about 3 cm across, about a seventh of
+    the sheet's width. On the mockup's sheet of about 470 px the wax is about 64 px across and the painting, drips and
+    all, about 67 by 84 px; the painting is far larger than that, so it is sharp on every screen. (d) THE MOMENT,
+    after the last line's brush ends and the film reaches its last frame: a glob of red wax gathers on the sheet, a
+    small drop swelling into a glob, molten and unformed, for about 280 ms; it moulds itself into the seal, spreading
+    slightly as the stamped face sharpens out of it, for about 360 ms; and only then the drips run down, slowing as
+    they cool, for about 420 ms. Then all is still for a moment, and the settlement opens. (e) THE TIME: the lines and
+    the film keep Y-28's pace exactly. The screen's own close comes later by the seal's moment, about 800 ms, so the
+    settlement opens about 1.2 s after the last brush in place of Y-28's 400 ms, and the waiting screen is that much
+    longer at every size. (f) Under reduced motion the seal stands formed at once, drips and all. It is decoration:
+    hidden from screen readers, so the live region still speaks only the words, and it takes no pointer.
+  - 3. THE OWNER'S QUESTION ANSWERED, from the chair's general knowledge and not looked up: a wax seal pressed onto a
+    letter or deed was about the size of a large coin, roughly 2.5 to 4 cm across on a sheet about 21 cm wide; a ring
+    seal on a private letter was smaller, about 1.5 to 2 cm; the great seals of kings, 8 to 12 cm, hung on cords below
+    a charter and were not pressed on the page.
+  - 4. DROPPED: the seal coming down from above onto the sheet (from scale 1.22 to its size), which the gathering glob
+    replaces; and the wax the chair drew around `public/brand/seal.png` (a pool with a glossy uneven lip and two drawn
+    drips), shown in the chair's working pictures at the painting's own size and at about twice it (112 px), which the
+    owner's own painting replaces. "Full detail", as the chair reads it: the owner's painting shown sharp, and the new
+    screen recorded at twice the screen's resolution.
+  - 5. PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records them.
+  - 6. Y-30 STANDS as this amends it, and Y-20 point 3 with it. TIPS, read by name at 02:48 UTC on 2026-12-18,
+    unchanged but for the record's own: as Y-21 gives them.
