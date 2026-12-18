@@ -220,7 +220,11 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       for (const head of [...container.querySelectorAll('[data-testid="pre-gen-options"] section.sheet-fold > button[aria-expanded="false"]')]) fireEvent.click(head);
       expect([...container.querySelectorAll('section.sheet-fold > button')].map((b) => b.getAttribute('aria-expanded')))
         .toEqual(['true', 'true', 'true', 'true']);
-      for (const head of [...container.querySelectorAll('.sheet-fold-body button[aria-expanded="false"]:not([aria-label^="Help: "])')]) fireEvent.click(head);
+      // L36 (CURES AFTER 7): the groups' heads are pressed in one act, so the form draws once after them, not once per head
+      // (one draw per head over the form's eleven thousand nodes took 17 to 18 s of the 20 s a case may take); the same heads,
+      // found as before, each pressed once, and the count of opened groups asserted as before.
+      const groupHeads = [...container.querySelectorAll('.sheet-fold-body button[aria-expanded="false"]:not([aria-label^="Help: "])')];
+      act(() => { for (const head of groupHeads) head.click(); });
       expect(container.querySelectorAll('.sheet-fold-body button[aria-expanded="true"]').length, 'the panels\' groups opened').toBeGreaterThan(10);
       const helpOwn = (el) => !!el.closest('button[aria-label^="Help: "]');
       parts.forEach((part, k) => drawsNothing(part, `part ${k + 1}`, helpOwn));
