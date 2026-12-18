@@ -68,6 +68,10 @@ naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
 
 FROZEN FROM K4b ON (Z-7 point 13; a change of any of them comes to the chair first): `PartMarks`'s props `{ address, label, eye,
 quill }`; `FieldWords`'s props `{ part, field, children, as }`; `useFieldStands()(part, field)`; the shape of `PART_KINDS` above.
+THE ONE ADDITION RULED (the chair, 18:50 UTC, point 3): each kind of `PART_KINDS` gains `heading` (the heading of the section the
+part stands under) and, where a kind needs it, `fixed` (keys of the part's plain lines that are not fields, in reading order; no
+History kind needs one); `partFrame(record, address)` reads both. THE HAND-OFF IS FROZEN AGAIN FROM THAT COMMIT (pushed alone;
+the tabs' builder is seated on it).
 
 TO HANG A TAB: (a) for each card that the veil can close, `<PartMarks address={cardPartAddress(kind, card)} label={name} eye
 quill={editable} />`, placed on the part's first line that always stands (never inside words that an edit can delete: a part's

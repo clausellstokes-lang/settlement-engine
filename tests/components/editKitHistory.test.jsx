@@ -111,3 +111,13 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
     expect(partAt(twice, FLOOD)).toBeNull();
   });
 });
+
+describe('the kinds\' table: each kind names the heading its part stands under (K5, ruled 18:50 UTC)', () => {
+  it('heading and fixed lines by address', async () => {
+    const { PART_KINDS, partFrame } = await import('../../src/domain/editKit/partFields.js');
+    for (const k of Object.values(PART_KINDS)) expect(typeof k.heading).toBe('string');
+    expect(partFrame(editKitTown(), FLOOD)).toEqual({ kind: 'event', heading: 'Major Historical Events', fixed: [] });
+    expect(partFrame(editKitTown(), 'part:history.founding').heading).toBe('Founding');
+    expect(partFrame(editKitTown(), 'card:event:nothing')).toBeNull();
+  });
+});

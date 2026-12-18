@@ -18,18 +18,22 @@
 import { CARD_KINDS } from '../display/galleryVeil.js';
 
 /**
- * A kind of part: a single part (`address`, `home`) or a card of the veil's kind `card` living in the lists `lists`; and its
- * fields in the order the page prints them: [key, lead].
- * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], fields: Array<[string, string|null]> }} PartKind
+ * A kind of part: a single part (`address`, `home`) or a card of the veil's kind `card` living in the lists `lists`; its
+ * fields in the order the page prints them: [key, lead]; `heading`, the heading of the section the part stands under (the
+ * editing page draws it, never editable); and, where a kind needs it, `fixed`, the keys of the part's lines that are plain
+ * words and not fields, in reading order (named only where the part cannot be told without them). `heading` and `fixed` were
+ * added by EDIT KIT 2 as the chair ruled (18:50 UTC on 2026-12-18), additive; the hand-off is frozen again from that commit.
+ * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], heading: string, fixed?: string[],
+ *   fields: Array<[string, string|null]> }} PartKind
  */
 
 /** @type {Readonly<Record<string, PartKind>>} */
 export const PART_KINDS = Object.freeze({
-  founding: { address: 'part:history.founding', home: ['history', 'founding'],
+  founding: { address: 'part:history.founding', home: ['history', 'founding'], heading: 'Founding',
     fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
-  event: { card: 'event', lists: [['history', 'historicalEvents']],
+  event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Major Historical Events',
     fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects']] },
-  tension: { card: 'tension', lists: [['history', 'currentTensions']],
+  tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
     fields: [['description', null]] },
 });
 
@@ -91,4 +95,19 @@ export function partFields(record, address) {
     else if (Array.isArray(v)) v.forEach((/** @type {unknown} */ x, /** @type {number} */ j) => { if (typeof x === 'string' && x.trim()) out.push({ field: [key, j], lead, words: x }); });
   }
   return out;
+}
+
+/**
+ * One part's heading and its fixed lines (plain words, not fields), found by its address; null where the part is not in the
+ * record.
+ * @param {unknown} record @param {string} address
+ * @returns {{ kind: string, heading: string, fixed: { key: string, words: string }[] }|null}
+ */
+export function partFrame(record, address) {
+  const found = partAt(record, address);
+  if (!found) return null;
+  const k = PART_KINDS[found.kind];
+  const fixed = (k.fixed || []).map((key) => ({ key, words: found.part[key] }))
+    .filter((/** @type {{ key: string, words: unknown }} */ f) => typeof f.words === 'string' && f.words.trim());
+  return { kind: found.kind, heading: k.heading, fixed: /** @type {{ key: string, words: string }[]} */ (fixed) };
 }
