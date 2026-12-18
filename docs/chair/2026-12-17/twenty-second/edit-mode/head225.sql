@@ -26,7 +26,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -922,6 +922,21 @@ $$;
 revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── 4. the press: Update shared page (and the first Share) ───────────────────────────────────────────
+-- THE PRESS OPENS NOTHING (the chair's message of 17:12 UTC on 2026-12-18): the press writes the retiring frozen page (X-24:
+-- its mode, its time and its copy) away from the maker's hides in its own write, and keeps every hide; the copy it takes holds
+-- none. Only an eye's own press and the switch's own press change what is hidden.
+create or replace function public._without_frozen_page(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov -> '$veil') = 'object'
+              then jsonb_set(ov, '{$veil}', (ov -> '$veil') - 'snapshot' - 'at' - 'mode')
+              else coalesce(ov, '{}'::jsonb) end;
+$$;
+revoke all on function public._without_frozen_page(jsonb) from public, anon, authenticated;
+
 create or replace function public.update_shared_page(target_id uuid)
 returns timestamptz
 language plpgsql
@@ -934,12 +949,13 @@ begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
   if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
   update public.settlements s
-     set shared_copy = jsonb_build_object(
+     set gallery_member_overrides = public._without_frozen_page(s.gallery_member_overrides),
+         shared_copy = jsonb_build_object(
            'data', s.data,
            'ai_data', s.ai_data,
            'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
            'gallery_share_dm', coalesce(s.gallery_share_dm, false),
-           'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
+           'gallery_member_overrides', public._without_frozen_page(s.gallery_member_overrides),
            'campaign_state', case when s.campaign_state ? 'eventLog'
                                   then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
            'dossier_edits', s.dossier_edits,
@@ -960,3 +976,119 @@ end;
 $$;
 revoke all on function public.update_shared_page(uuid) from public, anon;
 grant execute on function public.update_shared_page(uuid) to authenticated;
+
+-- ── 4a. THE PREVIEW (the chair's message of 16:16 UTC on 2026-12-18, S1): for the maker alone, exactly what a reader on the
+-- given way ('gallery', the Gallery's page; 'link', the private link's page) would be sent if the maker pressed now, and
+-- nothing more. It shares (where the town is not shared that way) and presses inside a subtransaction, reads as a reader
+-- reads, and undoes every write before it returns: it writes nothing and moves no stamp. A never-shared town previews its
+-- first share.
+create or replace function public.preview_shared_page(target_id uuid, way text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+  slug text;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if way is null or way not in ('gallery', 'link') then raise exception 'The way is gallery or link' using errcode = '22023'; end if;
+  perform 1 from public.settlements where id = target_id and user_id = auth.uid() and admin_deleted_at is null;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  begin
+    if way = 'gallery' then
+      update public.settlements
+         set is_public = true,
+             public_slug = coalesce(public_slug, 'preview-' || replace(id::text, '-', '')),
+             parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+             unlisted_slug = null,
+             visibility = 'public'
+       where id = target_id
+      returning public_slug into slug;
+      perform public.update_shared_page(target_id);
+      select to_jsonb(d) into out from public.get_gallery_dossier(slug) as d;
+    else
+      update public.settlements
+         set is_public = false,
+             visibility = 'unlisted',
+             unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug, 'preview-' || replace(id::text, '-', '')),
+             parked_unlisted_slug = null
+       where id = target_id
+      returning unlisted_slug into slug;
+      perform public.update_shared_page(target_id);
+      -- a reader is not the maker
+      out := public.get_unlisted_dossier(slug) || '{"is_owner": false}'::jsonb;
+    end if;
+    raise exception 'the preview is undone' using errcode = 'PV225';
+  exception when sqlstate 'PV225' then
+    null;
+  end;
+  return out;
+end;
+$$;
+revoke all on function public.preview_shared_page(uuid, text) from public, anon;
+grant execute on function public.preview_shared_page(uuid, text) to authenticated;
+
+-- ── 4b. THE STATUS (the chair's messages of 16:16 and 17:12 UTC on 2026-12-18, S2): for the maker alone.
+create or replace function public.shared_page_status(target_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  r public.settlements;
+  way text;
+  now_read jsonb;
+  next_read jsonb;
+  unsent jsonb;
+  switch_differs boolean;
+  fields_differ boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select * into r from public.settlements where id = target_id and user_id = auth.uid() and admin_deleted_at is null;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  way := case when r.is_public then 'gallery' when r.unlisted_slug is not null then 'link' end;
+  if way is null or r.shared_copy is null then
+    return jsonb_build_object('shared', false, 'way', null, 'shared_at', r.shared_at, 'up_to_date', null,
+                              'unsent_edits', '[]'::jsonb, 'switch_differs', false);
+  end if;
+  -- what readers are sent now, and what they would be sent after a press now, times aside
+  if way = 'gallery' then
+    select to_jsonb(d) into now_read from public.get_gallery_dossier(r.public_slug) as d;
+  else
+    now_read := public.get_unlisted_dossier(r.unlisted_slug) || '{"is_owner": false}'::jsonb;
+  end if;
+  next_read := public.preview_shared_page(target_id, way);
+  -- the maker's edits that readers are not yet sent as they stand: each entry now that the copy does not hold as it is, and
+  -- each part the copy holds an edit of that now holds none
+  select coalesce(jsonb_agg(u.e order by u.o), '[]'::jsonb) into unsent
+    from (select e.v as e, e.n as o
+            from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) with ordinality as e(v, n)
+           where not exists (select 1 from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) as c(v) where c.v = e.v)
+          union all
+          select jsonb_build_object('path', c.v -> 'path', 'removed', true), 100000 + c.n
+            from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) with ordinality as c(v, n)
+           where not exists (select 1 from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) as e(v) where e.v -> 'path' = c.v -> 'path')) as u;
+  switch_differs := coalesce((r.shared_copy -> 'gallery_share_dm') = 'true'::jsonb, false) is distinct from coalesce(r.gallery_share_dm, false);
+  fields_differ := coalesce(r.shared_copy -> 'gallery_title', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_title), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_summary', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_summary), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_description', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_description), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_image_url', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_image_url), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_image_alt', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_image_alt), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_tags', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_tags), 'null'::jsonb);
+  return jsonb_build_object(
+    'shared', true,
+    'way', way,
+    'shared_at', r.shared_at,
+    'up_to_date', (now_read - 'updated_at' - 'published_at') is not distinct from (next_read - 'updated_at' - 'published_at')
+                  and jsonb_array_length(unsent) = 0 and not switch_differs and not fields_differ,
+    'unsent_edits', unsent,
+    'switch_differs', switch_differs);
+end;
+$$;
+revoke all on function public.shared_page_status(uuid) from public, anon;
+grant execute on function public.shared_page_status(uuid) to authenticated;

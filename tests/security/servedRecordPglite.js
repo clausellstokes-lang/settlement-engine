@@ -68,9 +68,19 @@ export async function servedRoads(db) {
     if (!(await q("select to_regprocedure('public.update_shared_page(uuid)') is not null as on"))[0].on) return;
     const id = (await q('select id from public.settlements where public_slug = $1', [slug]))[0]?.id;
     if (!id) throw new Error(`no row for ${slug}`);
+    // THE PRESS OPENS NOTHING (the chair's message of 17:12 UTC on 2026-12-18): a press writes the retiring frozen page away. A
+    // fixture that holds one stands for a row whose copy was taken, at that moment, before 225 or by a share that began (the two
+    // ways a copy still holds a frozen page): its frozen page is laid back into the row and the copy after the press.
+    const before = (await q("select gallery_member_overrides -> '$veil' as v from public.settlements where id = $1", [id]))[0]?.v;
     await db.exec(`set test.uid = '${SERVED_OWNER}'`);
     await db.exec('set role authenticated');
     try { await q('select public.update_shared_page($1)', [id]); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
+    const keep = before && typeof before === 'object' ? Object.fromEntries(['snapshot', 'at', 'mode'].filter((k) => k in before).map((k) => [k, before[k]])) : {};
+    if (!Object.keys(keep).length) return;
+    await q(`update public.settlements
+       set gallery_member_overrides = jsonb_set(gallery_member_overrides, '{$veil}', coalesce(gallery_member_overrides -> '$veil', '{}'::jsonb) || $2::jsonb),
+           shared_copy = jsonb_set(shared_copy, '{gallery_member_overrides,$veil}', coalesce(shared_copy #> '{gallery_member_overrides,$veil}', '{}'::jsonb) || $2::jsonb)
+     where id = $1`, [id, JSON.stringify(keep)]);
   }
 
   /**

@@ -93,6 +93,26 @@ All on the saved settlements table. Written, not applied: the owner applies it a
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
 
+THE READS AND WRITES THE PAGE CALLS (each for the signed-in maker of the town alone; anyone else, signed out included, is
+refused with an error):
+- `update_shared_page(town id)`: THE PRESS ("Share", then "Update shared page"). Takes the town's id; returns the time of the
+  press. It copies what readers will be sent and, in the same write, takes the retiring frozen page (the old Live and Snapshot
+  choice: its mode, its time and its frozen copy) out of the maker's hides, keeping every hide; the copy holds none. So the press
+  opens nothing: only an eye's own press and the switch's own press change what is hidden (the chair's message of 17:12 UTC).
+- `preview_shared_page(town id, way)`: "PREVIEW AS READER". Takes the town's id and the way, `'gallery'` (the Gallery's page) or
+  `'link'` (the private link's page); returns exactly what a reader on that way would be sent if the maker pressed now, in the
+  same shape that way's reader gets (the Gallery's page read as one object; the private link's read, with "is_owner" false).
+  It writes nothing and moves no stamp. A town never shared previews its first share; its address in the preview is a stand-in,
+  since the share mints the real one.
+- `shared_page_status(town id)`: THE STATUS. Takes the town's id; returns an object: `shared` (true or false); `way`
+  (`'gallery'`, `'link'` or null); `shared_at` (the time of the last press, or null); `up_to_date` (true exactly when a press now
+  would change nothing readers are sent, and the maker's edits, the switch and the Sharing fields stand as pressed; null when
+  not shared); `unsent_edits` (a list: each of the maker's edits that readers are not yet sent, as it stands now, and for a part
+  readers still see edited that the maker has put back, `{path, removed: true}`); `switch_differs` (true when the secrets switch
+  readers are sent differs from the switch now). One eye closed since the press, or closed and opened again, leaves `up_to_date`
+  true; an edit, a put-back, an opening of a thing the last press did not send, the switch either way, or a Sharing field typed
+  makes it false. On the private link's way the Sharing fields are not sent to readers, but a typed field still makes it false.
+
 A SHARE THAT BEGINS IS A PRESS: a row that comes to be shared (it was shared neither way, or it has no copy) takes a fresh
 copy in that same write, on every path, so a copy kept from before "Stop sharing" is never served again. A row that stays
 shared (one way to the other) keeps its copy. BUILT TWICE AND JOINED (the chair's word of 06:50 UTC): EDIT MODE 2's
@@ -156,9 +176,16 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | (4 (a)), the criminal income row (EDIT MODE 6, ruling A) | open: the row as computed; all closed: the row stays with its figure and reads the generic words; the guild alone closed: the words the labels left give | red on `893cdfd4` | the row's swap taken out: red; sha256 equal after |
 | parity: the income row's words | the server's words equal the engine's rule over every set of seven labels and four capture shares; every label the rule gives is met | red on `893cdfd4` (the function absent) | the capture share's threshold moved by one: red; sha256 equal after |
 | parity: the spellings' table | each row of the engine's label table, by catalogue id (renamed) and by name, gives its two spellings; the server's table holds no row the engine lacks | a pin, green on `893cdfd4` | one row replaced: red; sha256 equal after |
+| SENTENCE PARITY (the chair's message of 17:12 UTC (a)) | every sentence the lines' cut matches or writes, the row types it and the houses' cut take out, and the income labels A swaps, read from the engine (its export, else its file's text), stand in 225 letter for letter | a pin | one letter of a smuggling hook changed: red; one letter of an income label changed: red; sha256 equal after each |
+| the tier rule (17:12 UTC (b)) | the guild's hook ends as the engine's rule gives over every tier | a pin | the town tier taken out of the rule: red; sha256 equal after |
+| S1 the preview: parity | on each way, with the switch either way, every kind of cut made since the press (a closed card, a closed house, a field taken back, an edit, the switch; a covert person in the record): the preview before the press equals the reader's read after it, times aside; what waited changed what is sent (the positive control) | red on `19db6e16` (absent) | the preview without its press: red; sha256 equal after |
+| S1 a town never shared | previews its first share on each way, its address aside; the preview shares nothing | red on `19db6e16` | (the same plant) |
+| S1 writes nothing; the maker alone | the row and the players' stamp are as they were after a preview on each way; another account, signed out and an unknown way are refused | red on `19db6e16` | - |
+| S2 the status | each change named above, in order, with the unsent edits and the switch; a town not shared; another account and signed out refused | red on `19db6e16` | the reads compared with their times: red; sha256 equal after |
+| (1) the press opens nothing | the press takes the frozen page out of the row's hides and the copy, keeps every hide and every person's entry; no frozen page is served | red on `19db6e16` | the row written without that step: red; sha256 equal after |
 | the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the veil's own drop of a closed house's services taken out: red; sha256 equal after |
 
-The case file now holds 31 of 31.
+The case file now holds 40 of 40.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -298,6 +325,17 @@ their red cases had stopped early at the base, so the base times were short. One
 ## FOR THE CHAIR
 
 - (EDIT MODE 6, ruling A) the client's veil, a second defense, unchanged: the reader's page may still show no criminal income row.
+- (EDIT MODE 6, (c) of 17:12 UTC) the sweep's towns hold a smuggling hook; the governance lead and the network survival line
+  were made by no generated town in 1,200 tried: the hand-made town of every such line holds them.
+- (EDIT MODE 6, (1) of 17:12 UTC) BUILT, not shown inert: the press takes the frozen page away. RE-AIMED BY IT, every assertion
+  kept, for the chair's reading: six cases of the case file that read a frozen page after a press (the 05:50 frozen page; E1 card
+  by card on the frozen page; a field taken back inside a closed card, on the frozen page; the closed houses on every road; G (c);
+  the sweep) now press through `pressKeepingFrozen`, which lays the frozen page the row held back into the row and the copy
+  after the press: such a case stands for a row whose copy was taken before 225, or by a share that began, at that moment (the
+  two ways a copy still holds a frozen page). The shared helper of the whole-chain files, `tests/security/servedRecordPglite.js`
+  (`served.press`), does the same, so its files' fixtures that hold a frozen page keep it after their press (red without it:
+  servedHeldCopies (l) and (n), servedVeilWhole R13 and C17 part B). A share that begins still copies the hides as they stand, a
+  frozen page included.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -308,7 +346,7 @@ Nothing yet.
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
 is built and what is owed; 16:16 UTC, two new reads for the maker alone (the preview read and the status) and the order after
 (r); 16:19 UTC, the plant accepted, pushed words say what only; 16:30 UTC, (r)'s measure ruled (A, E, B to D, the find, the
-limit), a date corrected. Never pushed; a successor asks the chair for them.
+limit), a date corrected; 17:12 UTC, `893cdfd4` accepted, SENTENCE PARITY ordered, the press opens nothing, the status's shape. Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
@@ -342,19 +380,13 @@ EDIT MODE 6 is at work; its last push is the lane's tip; read the lane by name. 
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
    for entries newer than Z-1 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 31 of 31, `tests/security/closedPowerFigures.test.js`
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 40 of 40, `tests/security/closedPowerFigures.test.js`
    3 of 3; the whole-chain files as listed in the newest commit's message.
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook or a test that boots the chain runs.
 4. (r) (the ruling of 12:37 UTC, 4 (a)): BUILT as ruled at 16:30 UTC.
-5. THE TWO READS FOR THE MAKER ALONE (the chair's 16:16 message): (S1) the preview read, what a reader on the given way would be
-   sent if the maker pressed now, for the maker alone, writing nothing; its case a parity (the preview before a press equals the
-   reader's read after it, field for field, times aside, on each way, over every kind of cut), with a plant; a never-shared
-   town previews its first share. (S2) the status: shared or not, the way, the last press's time, and up to date (true exactly
-   when a press now would change nothing readers are sent), a case for each change named, red first, with a plant. Working
-   names `preview_shared_page` and `shared_page_status`; the moment they exist, state each under the stored shapes in plain
-   words (name, what it takes, what it returns).
+5. THE TWO READS, THE SENTENCE PARITY, THE PRESS THAT OPENS NOTHING: BUILT (EDIT MODE 6); see the stored shapes.
 6. E3b: the mark a secret's own eye writes, stated under the stored shapes in plain words the moment it is ruled.
 7. The server's refusal of an edit of a part that cannot be edited (Y-11 point 4 (f)) and what Y-10 point 3 (d) needs, a case
    each, red first; then say under the stored shapes which parts the server accepts an edit of.
