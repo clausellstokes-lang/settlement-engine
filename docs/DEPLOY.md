@@ -353,7 +353,7 @@ old roster shape (keyed `name`), each power's name by one rule on both sides. It
 public sanitizer and three of 216's helpers (create or replace, their grants kept). Read projections
 only; no table, column, rule, row or stored data. Push it after 205..216.
 
-`218` to `224` are authored, never applied by a builder: the owner applies each by his own hands.
+`218` to `224` are authored, never applied by a builder: the owner applies each by hand.
 
 `218_gallery_comment_votes.sql` (GALLERY VISITOR 1, unit 2) adds one up vote on a live Gallery comment, given and taken
 back by a signed-in reader through one function that re-checks sign-in and account status under its own rate key. The

@@ -161,7 +161,8 @@ point 5.
 | 24 | `c131b3060e` | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
 | 25 | `9b202a69d2` | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
 | 26 | `6d4be0b425` | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
-| 27 | (this commit) | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
+| 27 | `da9c2907a9` | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
+| 28 | (this commit) | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -671,6 +672,13 @@ server centres them on the base too (its style order differs), so no browser cas
   levels a channel, so the two circles are the same. The plant is the base (the old line reds both counts). The 21 unit files
   that name either component: green but the base's own reds (`publicIdentitySingleRender` 1, App.jsx and AccountMenu.jsx
   unlisted readers, alike on the base; `wordsBuildC.pins` 1; `enforcement-claims` 2; `oneList.walker` 1).
+
+- THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 16:13 UTC (read 16:43 UTC, at a turn's end): push 21 accepted; ONE WORD
+  RULED in `docs/DEPLOY.md`, "the owner applies each by his own hands." to "the owner applies each by hand." (built, push 28; the
+  draft file left as it is).
+- A SLIP AND A SURPRISE, SAID: the L29 commit was made while push 26's hook still ran (the rule forbids it); the remote then
+  stood at that commit (`da9c2907a9`) through push 26's process, and the seat's own push 27 ran the full check in its hook and
+  stopped at `validate:packets` (HELD, Y-15 (c)). Nothing forced; the remote equals the local commit.
 
 ## CURES AFTER 4 CLOSED
 
