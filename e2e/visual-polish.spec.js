@@ -107,13 +107,23 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900
         range.selectNodeContents(k);
         return rect(k).height - range.getBoundingClientRect().height;
       });
-      const contentGaps = kids.slice(1).map((k, i) => rect(k).top - rect(kids[i]).bottom);
+      const contentGaps = kids.slice(1).map((k, i) => ({
+        gap: rect(k).top - rect(kids[i]).bottom,
+        subHead: k.matches('h3.pr-h3-gap'),
+      }));
       return { paragraphSlack, contentGaps };
     });
     expect(m.paragraphSlack.length, 'presence control: the block\'s paragraphs').toBeGreaterThan(1);
     expect(m.contentGaps.length, 'presence control: the block\'s children').toBeGreaterThan(2);
     for (const slack of m.paragraphSlack) expect(slack, 'no paragraph box grows past its text').toBeLessThanOrEqual(6);
-    for (const gap of m.contentGaps) expect(gap, 'the block\'s children sit one gap apart').toBeLessThanOrEqual(24);
+    // RULED (the chair, seating CURES BROWSER 3, 2026-12-18): the block's gaps measure 24, 16, 32, 8, 16, 16, 32, 8 px, and
+    // the two of 32 stand above its two sub-heads, which the sheet gives that gap by name (`.sg .pr-h3-gap`, 32 px). OLD: every
+    // gap at most 24. NEW: every gap at most 24, BUT the gap above a sub-head of that class, which is exactly 32.
+    expect(m.contentGaps.filter((g) => g.subHead).length, 'presence control: the block\'s sub-heads').toBeGreaterThan(0);
+    for (const { gap, subHead } of m.contentGaps) {
+      if (subHead) expect(Math.round(gap), 'the gap above a sub-head is the sheet\'s 32').toBe(32);
+      else expect(gap, 'the block\'s children sit one gap apart').toBeLessThanOrEqual(24);
+    }
   });
 }
 
