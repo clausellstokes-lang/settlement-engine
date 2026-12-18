@@ -280,6 +280,14 @@ export default function PipelineReveal({ onComplete }) {
               clipPath: `inset(0 0 ${((1 - seal.drip) * 20).toFixed(2)}% 0)`,
             }}
           />
+          <div
+            className="pr-forge__seal-gloss"
+            style={{
+              visibility: seal.gloss > 0.001 ? 'visible' : 'hidden',
+              opacity: (seal.gloss * (seal.opacity ?? 1)).toFixed(3),
+              transform: `scale(${(seal.scale * (1 + seal.wobble)).toFixed(4)}, ${(seal.scale * (1 - seal.wobble)).toFixed(4)})`,
+            }}
+          />
         </div>
       </div>
     </div>

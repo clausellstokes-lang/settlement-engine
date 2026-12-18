@@ -151,6 +151,21 @@
   transform-origin: 50% 38%;
 }
 
+/* the glob's wet gloss along its lip, from the upper left: the paper's tone, cut by the painting's own shape, fading as
+   the seal forms (the painting carries its own) */
+.pr-forge__seal-gloss {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 67px;
+  height: 84px;
+  margin-left: -33.5px;
+  transform-origin: 50% 38%;
+  background: radial-gradient(ellipse 38% 26% at 30% 22%, color-mix(in srgb, var(--sem-page-bg) 70%, transparent), transparent 70%);
+  -webkit-mask: url('/brand/seal-hot-wax.png') 0 0 / 100% 100% no-repeat;
+          mask: url('/brand/seal-hot-wax.png') 0 0 / 100% 100% no-repeat;
+}
+
 @media (max-width: 600px) {
   .pr-forge__sheet { padding: 28px 24px 12px; }
 }

@@ -5,7 +5,7 @@ on the record. The build's measure is the drawing `docs/chair/2026-12-17/twenty-
 The words, The seal, THE ENDING), with Y-20 to Y-38, Y-42 and Y-43 of the twenty-second chair's file. Base: `89a60792`
 (the chair's commit placing `public/brand/seal-hot-wax.png` upon the twelfth merge `3dec08d4`).
 
-Written 16:21 UTC on 2026-12-18, brought up to date at 16:36 UTC (read from `date -u`). Pushes: 1 `8968df646`.
+Written 16:21 UTC on 2026-12-18, brought up to date at 16:30 UTC (read from `date -u`). Pushes: 1 `8968df646`.
 
 ## WHAT IS BUILT
 
@@ -94,7 +94,7 @@ the outline `forging` is in any first-paint file.
     (tight beside a blot, by its place) never changes as later steps are reached.
 13. The glob: the painting through a blur and an alpha steepening (a goo filter), from a fifth of its size to seven
     eighths while it gathers, with a small wobble; the steepening and blur ease to nothing while it moulds; the drips
-    are uncovered from four fifths of its height down, quick then slowing. The wet gloss along the lip is NOT yet drawn.
+    are uncovered from four fifths of its height down, quick then slowing. The wet gloss along the lip: the paper's tone at 70 in a soft ellipse at the upper left, cut by the painting's shape, fading as it moulds.
 14. The fallback where blot.css never arrives: each reached step a plain box of the ink, brushed to the same line.
 
 ## FOR THE OWNER
