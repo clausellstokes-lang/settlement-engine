@@ -27,8 +27,8 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._secrets_by_eye, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
--- drop trigger trg_dossier_edits_guard on
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
 
@@ -420,8 +420,16 @@ declare
   now_closed boolean;
   lw jsonb;
   rest jsonb;
+  k text;
 begin
   if address ~ '^field:npc:.+:secret$' then
+    -- (S3 (iv), the chair's ruling of 22:01 UTC) one eye, one write: the old per-person reveal on the person's own entry, the
+    -- secret's other spelling, is taken out in the same write, whatever state is written
+    k := substr(address, char_length('field:npc:') + 1, char_length(address) - char_length('field:npc:') - char_length(':secret'));
+    if k <> '$veil' and jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> k) = 'object'
+       and (ov -> k -> 'revealDm') is not null and (ov -> k -> 'revealDm') <> 'false'::jsonb then
+      ov := case when ((ov -> k) - 'revealDm') = '{}'::jsonb then ov - k else jsonb_set(ov, array[k], (ov -> k) - 'revealDm') end;
+    end if;
     -- a secret's own eye has three states (the chair's ruling S2 of 19:47 UTC): written shown, written hidden, not written (it
     -- follows the switch). Opened, it is written shown unless its last writing is shown; closed, hidden unless it is hidden.
     lw := (select d -> 'hidden' from jsonb_array_elements(public._veil_clamp(ov #> '{$veil,deltas}')) as d where d ->> 'address' = address);
@@ -581,6 +589,47 @@ end;
 $$;
 revoke all on function public._shared_overrides(jsonb, jsonb) from public, anon, authenticated;
 
+-- (S3 (iii)) The keys whose secret's eye reads shown in a share's overrides: the writing at the secret's own address where one
+-- stands (its last); else, with `entries`, shown where the person's own entry carries the old reveal (217 (15) reads any
+-- reveal that is not false as one); else not written.
+create or replace function public._secret_shown_keys(ov jsonb, entries boolean)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  with w as (
+    select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+      from jsonb_array_elements(case when jsonb_typeof(ov #> '{$veil,deltas}') = 'array' then ov #> '{$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
+     where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
+     order by d ->> 'address', n desc)
+  select coalesce(array_agg(distinct k), '{}'::text[]) from (
+    select substr(w.a, char_length('field:npc:') + 1, char_length(w.a) - char_length('field:npc:') - char_length(':secret')) as k
+      from w where w.h = 'false'::jsonb
+    union all
+    select e.key from jsonb_each(case when entries and jsonb_typeof(ov) = 'object' then ov else '{}'::jsonb end) as e
+     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null and (e.value -> 'revealDm') <> 'false'::jsonb
+       and not exists (select 1 from w where w.a = 'field:npc:' || e.key || ':secret')) as z;
+$$;
+revoke all on function public._secret_shown_keys(jsonb, boolean) from public, anon, authenticated;
+
+-- (S3 (ii)) A share's overrides with every person's old reveal taken off the person's own entry (an entry left empty leaves).
+create or replace function public._reveals_off(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov) = 'object' then coalesce((
+    select jsonb_object_agg(e.key, case when r then e.value - 'revealDm' else e.value end)
+      from jsonb_each(ov) as e
+     cross join lateral (select e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null
+                                and (e.value -> 'revealDm') <> 'false'::jsonb as r) as x
+     where not (r and (e.value - 'revealDm') = '{}'::jsonb)), '{}'::jsonb)
+  else ov end;
+$$;
+revoke all on function public._reveals_off(jsonb) from public, anon, authenticated;
+
 -- `hides` false: the hides are laid as the copy holds them, unjoined, for a read that reads no hide (the Gallery's tiles).
 create or replace function public._shared_row(s public.settlements, hides boolean default true)
 returns public.settlements
@@ -593,9 +642,15 @@ as $$
     'ai_data', s.shared_copy -> 'ai_data',
     'gallery_share_narrated', coalesce(s.shared_copy -> 'gallery_share_narrated', 'false'::jsonb),
     'gallery_share_dm', coalesce(s.shared_copy -> 'gallery_share_dm', 'false'::jsonb),
-    'gallery_member_overrides', case when hides
-                                  then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
-                                  else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end,
+    -- (S3 (ii), the chair's ruling of 22:01 UTC) under a copy a press took, no read restores a person whole by an entry's old
+    -- reveal (217 (15) is off there): the reveal is read as the secret's eye written shown, by _secrets_by_eye alone
+    'gallery_member_overrides', case when (s.shared_copy -> 'before_225') = 'true'::jsonb
+                                  then case when hides
+                                            then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
+                                            else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end
+                                  else public._reveals_off(case when hides
+                                            then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
+                                            else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end) end,
     'campaign_state', s.shared_copy -> 'campaign_state',
     'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb),
     -- the Sharing fields (Y-7 point 6), as they stood at the press
@@ -606,7 +661,8 @@ as $$
     'gallery_image_alt', s.shared_copy -> 'gallery_image_alt',
     'gallery_tags', s.shared_copy -> 'gallery_tags',
     -- the mark of a laid row, which _shared_veil_now alone reads (a row read as stored is not cut again)
-    'shared_copy', s.shared_copy || '{"$laid": true}'::jsonb));
+    -- and the hides as they stand now, which _secrets_by_eye reads beside the copy's (never served)
+    'shared_copy', s.shared_copy || jsonb_build_object('$laid', true, '$now_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb))));
 $$;
 revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
 
@@ -1316,20 +1372,11 @@ begin
      or jsonb_typeof(served -> 'npcs') is distinct from 'array' then
     return served;
   end if;
-  -- the keys whose secret's eye stands written shown both in the copy and in the joined hides
-  select coalesce(array_agg(substr(c.a, char_length('field:npc:') + 1, char_length(c.a) - char_length('field:npc:') - char_length(':secret'))), '{}'::text[])
-    into shown
-    from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
-            from jsonb_array_elements(case when jsonb_typeof(s.shared_copy #> '{gallery_member_overrides,$veil,deltas}') = 'array'
-                                           then s.shared_copy #> '{gallery_member_overrides,$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
-           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
-           order by d ->> 'address', n desc) as c
-    join (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
-            from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
-                                           then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
-           where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
-           order by d ->> 'address', n desc) as l on l.a = c.a
-   where c.h = 'false'::jsonb and l.h = 'false'::jsonb;
+  -- the keys whose secret's eye reads shown both in the copy and in the hides as they stand now (closed in either wins); (S3 (iii))
+  -- under a copy a press took, an entry's old reveal is the eye's other spelling, read where no writing of the eye stands
+  shown := array(select unnest(public._secret_shown_keys(s.shared_copy -> 'gallery_member_overrides', (s.shared_copy -> 'before_225') is distinct from 'true'::jsonb))
+                 intersect
+                 select unnest(public._secret_shown_keys(coalesce(s.shared_copy -> '$now_overrides', s.gallery_member_overrides), (s.shared_copy -> 'before_225') is distinct from 'true'::jsonb)));
   if cardinality(shown) = 0 then
     return served;
   end if;
@@ -1350,6 +1397,118 @@ begin
 end;
 $$;
 revoke all on function public._secrets_by_eye(jsonb, jsonb, public.settlements, boolean) from public, anon, authenticated;
+
+-- (K6-S) A record's people by key, as the veil keys them (_gallery_veil_card_id), each with its name (null where it has none);
+-- the first person of a key holds it.
+create or replace function public._people_by_key(rec jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_object_agg(z.k, z.nm), '{}'::jsonb)
+    from (select distinct on (k) public._gallery_veil_card_id('npc', p) as k,
+                 case when jsonb_typeof(p -> 'name') = 'string' then p -> 'name' else 'null'::jsonb end as nm
+            from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) with ordinality as t(p, n)
+           where jsonb_typeof(p) = 'object'
+           order by k, n) as z
+   where z.k is not null;
+$$;
+revoke all on function public._people_by_key(jsonb) from public, anon, authenticated;
+
+-- (K6-S, the chair's ruling of 21:32 UTC) When a write moves a town's people to other keys, the overrides after it, so that:
+-- G1 A SHOWING NEVER PASSES: a secret shown at a key (either spelling, S3 (v)) stands only where the person at that key bears the
+--    same name before and after, or where the overrides before held a showing on a person of that name at another key (a kept
+--    person who moved, carried by the page); else that one writing is taken out (the secret then follows the switch).
+-- G2 A HIDDEN PERSON STAYS HIDDEN: a person hidden before (as the veil reads the overrides) who sits at another key after, and no
+--    longer at its own, is hidden there after. A person at the same key is not touched: an opening by the maker stays the maker's.
+-- Read through the veil's reader and written through its writer, as one eye is (_eye_after).
+create or replace function public._people_kept(old_rec jsonb, new_rec jsonb, old_ov jsonb, new_ov jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  po jsonb := public._people_by_key(old_rec);
+  pn jsonb := public._people_by_key(new_rec);
+  was text[] := public._secret_shown_keys(old_ov, true);
+  out jsonb := new_ov;
+  bad text[];
+  ds jsonb;
+  add jsonb := '[]'::jsonb;
+  k text;
+begin
+  if po = pn then
+    return new_ov;
+  end if;
+  -- G1: the keys whose showing does not stand
+  select coalesce(array_agg(x.k), '{}'::text[]) into bad
+    from (select unnest(public._secret_shown_keys(new_ov, false)) as k
+          union
+          select e.key from jsonb_each(case when jsonb_typeof(new_ov) = 'object' then new_ov else '{}'::jsonb end) as e
+           where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null
+             and (e.value -> 'revealDm') <> 'false'::jsonb) as x
+   where not (pn ? x.k
+              and ((po ? x.k and (po -> x.k) = (pn -> x.k))
+                   or exists (select 1 from unnest(was) as j(k) where j.k <> x.k and po ? j.k and (po -> j.k) = (pn -> x.k))));
+  if cardinality(bad) > 0 then
+    foreach k in array bad loop
+      if jsonb_typeof(out -> k) = 'object' and (out -> k -> 'revealDm') is not null and (out -> k -> 'revealDm') <> 'false'::jsonb then
+        out := case when ((out -> k) - 'revealDm') = '{}'::jsonb then out - k else jsonb_set(out, array[k], (out -> k) - 'revealDm') end;
+      end if;
+    end loop;
+    if exists (select 1 from unnest(public._secret_shown_keys(out, false)) as b(k) where b.k = any(bad)) then
+      ds := (select coalesce(jsonb_agg(d order by n), '[]'::jsonb) from jsonb_array_elements(public._veil_clamp(public._veil_read(out))) with ordinality as t(d, n)
+              where not ((d ->> 'address') = any(array(select 'field:npc:' || b || ':secret' from unnest(bad) as b))));
+      out := public._veil_write(out, ds);
+    end if;
+  end if;
+  -- G2: a person hidden before, now at another key and not at its own
+  select coalesce(jsonb_agg(distinct jsonb_build_object('address', 'card:npc:' || m.key, 'hidden', true)), '[]'::jsonb) into add
+    from (select substr(d ->> 'address', char_length('card:npc:') + 1) as k
+            from (select distinct on (d ->> 'address') d
+                    from jsonb_array_elements(public._veil_read(old_ov)) with ordinality as t(d, n)
+                   where (d ->> 'address') ~ '^card:npc:.+$'
+                   order by d ->> 'address', n desc) as l
+           where (d -> 'hidden') = 'true'::jsonb) as h
+    cross join jsonb_each(pn) as m
+   where po ? h.k and jsonb_typeof(po -> h.k) = 'string'
+     and not (pn ? h.k and (pn -> h.k) = (po -> h.k))
+     and m.key <> h.k and m.value = (po -> h.k)
+     and not coalesce((select (d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(public._veil_read(out)) with ordinality as t(d, n)
+                        where d ->> 'address' = 'card:npc:' || m.key order by n desc limit 1), false);
+  if jsonb_array_length(add) > 0 then
+    out := public._veil_write(out, public._veil_clamp(public._veil_read(out)) || add);
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._people_kept(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- (K6-S) The two rules before every write of a row, for the client's roles, on an update. A trigger of its own beside the guard,
+-- running as its owner as the edits' check does (it reads through helpers no writer may call), named to run before the guard so a
+-- share that begins copies what it leaves. An eye moved by set_dossier_eye changes no person, so it is not touched.
+create or replace function public._dossier_people_kept()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if tg_op = 'UPDATE' and current_setting('role', true) in ('anon', 'authenticated')
+     and new.data is distinct from old.data then
+    new.gallery_member_overrides := public._people_kept(old.data, new.data, old.gallery_member_overrides, new.gallery_member_overrides);
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_people_kept() from public, anon, authenticated;
+
+drop trigger if exists trg_dossier_carry_people on public.settlements;
+create trigger trg_dossier_carry_people
+  before update on public.settlements
+  for each row execute function public._dossier_people_kept();
 
 -- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
 -- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)
@@ -2332,7 +2491,9 @@ update public.settlements s
          'gallery_description', s.gallery_description,
          'gallery_image_url', s.gallery_image_url,
          'gallery_image_alt', s.gallery_image_alt,
-         'gallery_tags', to_jsonb(s.gallery_tags)),
+         'gallery_tags', to_jsonb(s.gallery_tags),
+         -- (S3 (i)) the mark of a copy taken here, before any press: its people are served as before 225
+         'before_225', true),
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;

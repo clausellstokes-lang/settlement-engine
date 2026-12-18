@@ -15,7 +15,9 @@ update public.settlements s
          'gallery_description', s.gallery_description,
          'gallery_image_url', s.gallery_image_url,
          'gallery_image_alt', s.gallery_image_alt,
-         'gallery_tags', to_jsonb(s.gallery_tags)),
+         'gallery_tags', to_jsonb(s.gallery_tags),
+         -- (S3 (i)) the mark of a copy taken here, before any press: its people are served as before 225
+         'before_225', true),
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;

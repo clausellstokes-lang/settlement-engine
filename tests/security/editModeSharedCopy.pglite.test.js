@@ -2265,3 +2265,171 @@ describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)):
     expect((await w.gallery((await slugs()).public_slug))?.gallery_member_overrides?.$veil?.snapshot, 'no frozen page is served').toBeUndefined();
   });
 });
+
+describe("S3 of 22:01 UTC: the old per-person reveal is the secret's eye written shown, and no more, from the first press under 225", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002d01';
+  const ANA = { id: 's3a', name: 'Ana Vale', role: 'Reeve', secret: 'SECRET ANA', goal: 'GOAL ANA' };
+  const BO = { id: 's3b', name: 'Bo Vale', role: 'Smith', secret: 'SECRET BO', goal: 'GOAL BO' };
+  const KA = galleryMemberKey(ANA);
+  const SEC_ANA = `field:npc:${KA}:secret`;
+  const REVEAL = { ...writeShareVeil({}, []), [KA]: { revealDm: true } };
+  const WORDS = ['SECRET ANA', 'GOAL ANA', 'SECRET BO', 'GOAL BO'];
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Vale Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify({ name: 'Vale Ford', tier: 'town', npcs: [ANA, BO] })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  const hides = async () => (await w.q('select gallery_member_overrides as o from public.settlements where id = $1', [T]))[0].o;
+  const lay = async (ov) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb, gallery_share_dm = false where id = $1', [T, JSON.stringify(ov)]);
+    await press();
+  };
+  const pub = async () => (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  const told = async () => ({ listed: said(await w.gallery(await pub()), WORDS), import: said(await w.imported(await pub()), WORDS) });
+  const both = (x) => ({ listed: x, import: x });
+
+  it('under a copy a press took, an old reveal sends that secret alone, in its own field, and no other withheld word', async () => {
+    await lay(writeShareVeil({}, []));
+    expect(await told(), 'positive control: Yes sends no secret').toEqual(both([]));
+    await lay(REVEAL);
+    expect(await told()).toEqual(both(['SECRET ANA']));
+    const npc = (await w.gallery(await pub())).data.npcs.find((n) => n.name === 'Ana Vale');
+    expect(npc.secret, 'in its own field').toBe('SECRET ANA');
+  });
+
+  it("the secret's eye closed stops it at once and leaves no reveal behind; the writing taken away leaves the eye not written", async () => {
+    await lay(REVEAL);
+    const ov = (await w.owner('select public.set_dossier_eye($1, $2, true) as v', [T, SEC_ANA]))[0].v;
+    expect(ov[KA], 'no reveal is left on the entry').toBeUndefined();
+    expect(readShareVeil(ov).deltas, 'one spelling: the eye written hidden').toEqual([{ address: SEC_ANA, hidden: true }]);
+    expect(await told(), 'at once').toEqual(both([]));
+    // the writing taken away (a client's direct write of the hides): the eye is not written, and the old reveal does not show it again
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(writeShareVeil(await hides(), []))]);
+    await press();
+    expect(await told()).toEqual(both([]));
+    // opened by the eye on a row that still carries the old reveal: one spelling again
+    await lay(REVEAL);
+    const opened = (await w.owner('select public.set_dossier_eye($1, $2, false) as v', [T, SEC_ANA]))[0].v;
+    expect(opened[KA], 'opened: no reveal left').toBeUndefined();
+    expect(readShareVeil(opened).deltas).toEqual([{ address: SEC_ANA, hidden: false }]);
+  });
+
+  it('the preview equals the read after the press; the import read where the entry and the town allow it; the players\' read never', async () => {
+    await lay(writeShareVeil({}, []));
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(REVEAL)]);
+    const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    await press();
+    const read = await w.gallery(await pub());
+    const strip = (v) => JSON.parse(JSON.stringify(v, (k, x) => (k === 'updated_at' || k === 'published_at' ? undefined : x)));
+    expect(said(preview, WORDS), 'the preview').toEqual(['SECRET ANA']);
+    expect(strip(preview)).toEqual(strip(read));
+    await lay({ ...REVEAL, [KA]: { revealDm: true, allowImport: false } });
+    expect(await told(), 'an entry withholding import takes none there').toEqual({ listed: ['SECRET ANA'], import: [] });
+    await lay(REVEAL);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const slug = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    expect(said(await w.players(slug), WORDS), 'the private link').toEqual([]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  });
+
+  it('a copy section 10 took (shared before 225, no press since) serves as before 225: the person whole', async () => {
+    const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+    const at = sql.indexOf('-- ── 10.');
+    const section10 = sql.slice(at, sql.indexOf(';\n', at) + 1);
+    expect(section10, 'section 10 is read from the migration').toMatch(/update public\.settlements s/);
+    await lay(REVEAL);
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q('update public.settlements set shared_copy = null where id = $1', [T]);
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(section10);
+    const t = await told();
+    expect(t.listed, 'the person whole, as before 225').toEqual(['SECRET ANA', 'GOAL ANA']);
+    expect(t.import, 'the person whole, as before 225').toEqual(['SECRET ANA', 'GOAL ANA']);
+    await press();
+    expect(await told(), 'from the first press under 225: the secret alone').toEqual(both(['SECRET ANA']));
+  });
+});
+
+describe("K6-S of 21:32 UTC: when a town's people are regenerated, what the maker hid stays hidden, and what the maker showed passes to no other person", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002d02';
+  const people = (...names) => names.map((name, i) => ({ id: `p${i + 1}`, name, role: 'Hand', secret: `SECRET ${name.toUpperCase()}` }));
+  const SEC = (k) => `field:npc:${k}:secret`;
+  const START = writeShareVeil({}, [{ address: SEC('p1'), hidden: false }, { address: 'card:npc:p2', hidden: true }]);
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Kept Ford', 'town', $3::jsonb)`,
+      [T, OWNER, JSON.stringify({ name: 'Kept Ford', tier: 'town', npcs: people('Ana', 'Bo', 'Cy') })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const reset = async (ov = START) => w.q('update public.settlements set data = $2::jsonb, gallery_member_overrides = $3::jsonb where id = $1',
+    [T, JSON.stringify({ name: 'Kept Ford', tier: 'town', npcs: people('Ana', 'Bo', 'Cy') }), JSON.stringify(ov)]);
+  const hides = async () => (await w.q('select gallery_member_overrides as o from public.settlements where id = $1', [T]))[0].o;
+  // the keys whose secret's eye reads shown (S3 (iii)): the last writing at the secret's own address, else an entry's old reveal
+  const shown = async () => {
+    const ov = await hides();
+    const last = new Map();
+    for (const d of (ov?.$veil?.deltas || [])) if (/^field:npc:.+:secret$/.test(d?.address) && typeof d.hidden === 'boolean') last.set(d.address, d.hidden);
+    const keys = [...last].filter(([, h]) => h === false).map(([a]) => a.slice('field:npc:'.length, -':secret'.length));
+    for (const [k, e] of Object.entries(ov || {})) {
+      if (k !== '$veil' && e && typeof e === 'object' && e.revealDm != null && e.revealDm !== false && !last.has(SEC(k))) keys.push(k);
+    }
+    return [...new Set(keys)].sort();
+  };
+  const closed = async () => [...kitClosedCardAddresses(await hides())].sort();
+  const regen = (names, ov) => (ov
+    ? w.owner('update public.settlements set data = $2::jsonb, gallery_member_overrides = $3::jsonb where id = $1', [T, JSON.stringify({ name: 'Kept Ford', tier: 'town', npcs: people(...names) }), JSON.stringify(ov)])
+    : w.owner('update public.settlements set data = $2::jsonb where id = $1', [T, JSON.stringify({ name: 'Kept Ford', tier: 'town', npcs: people(...names) })]));
+
+  it('an update that replaces the people and leaves the hides (an old tab): the showing is gone, and the moved hidden person is hidden', async () => {
+    await reset();
+    expect(await shown(), 'positive control: Ana shown').toEqual(['p1']);
+    await regen(['Dee', 'Ana', 'Bo']);
+    expect(await shown(), 'no showing passes to Dee').toEqual([]);
+    expect(await closed(), 'Bo hidden at his new key; the old key stays hidden').toEqual(['card:npc:p2', 'card:npc:p3']);
+    // the old reveal on the entry is a showing too (S3 (v))
+    await reset({ ...writeShareVeil({}, []), p1: { revealDm: true } });
+    expect(await shown(), 'positive control: the old reveal reads shown').toEqual(['p1']);
+    await regen(['Dee', 'Ana', 'Bo']);
+    expect((await hides()).p1, 'the old reveal taken out').toBeUndefined();
+    expect(await shown()).toEqual([]);
+  });
+
+  it("an update that writes both together (the page's carry): the kept person's showing stands at the new key, the old key has none", async () => {
+    await reset();
+    const carried = writeShareVeil({}, [{ address: SEC('p2'), hidden: false }, { address: 'card:npc:p2', hidden: true }, { address: 'card:npc:p3', hidden: true }]);
+    await regen(['Dee', 'Ana', 'Bo'], carried);
+    expect(await shown()).toEqual(['p2']);
+    expect(await closed()).toEqual(['card:npc:p2', 'card:npc:p3']);
+  });
+
+  it('a rename takes the showing back; the hide stays', async () => {
+    await reset();
+    await regen(['Anna', 'Bo', 'Cy']);
+    expect(await shown()).toEqual([]);
+    expect(await closed()).toEqual(['card:npc:p2']);
+  });
+
+  it('nothing to guard: the row is written byte for byte as before', async () => {
+    await reset(writeShareVeil({}, [{ address: 'card:event:e1', hidden: true }]));
+    const before = JSON.stringify(await hides());
+    await regen(['Dee', 'Eve', 'Fay']);
+    expect(JSON.stringify(await hides()), 'no hide of a person and no showing').toBe(before);
+    await reset();
+    const kept = JSON.stringify(await hides());
+    await w.owner(`update public.settlements set data = jsonb_set(data, '{npcs,0,role}', '"Warden"') where id = $1`, [T]);
+    expect(JSON.stringify(await hides()), 'no one moved').toBe(kept);
+  });
+
+  it('set_dossier_eye before and after a regeneration moves its eye as today', async () => {
+    await reset();
+    await w.owner('select public.set_dossier_eye($1, $2, true)', [T, SEC('p1')]);
+    expect(await shown()).toEqual([]);
+    await regen(['Dee', 'Ana', 'Bo']);
+    await w.owner('select public.set_dossier_eye($1, $2, false)', [T, SEC('p2')]);
+    expect(await shown()).toEqual(['p2']);
+    expect(readShareVeil(await hides()).deltas.filter((d) => d.address === SEC('p2'))).toEqual([{ address: SEC('p2'), hidden: false }]);
+  });
+});
