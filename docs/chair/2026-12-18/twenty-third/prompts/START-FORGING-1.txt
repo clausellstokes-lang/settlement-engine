@@ -1,0 +1,84 @@
+FORGING 1's START FILE (a look builder of the twenty-third chair, NOT security class; the text of point 5 of its
+seating message after the words that open it; written 15:52 UTC on 2026-12-18)
+
+THE OWNER'S ORDER. After the twenty-second chair's stop the owner ordered the forging screen redesigned, as part of
+the new look: the box that lists the forging steps over the journey film, drawn in
+`src/components/generate/PipelineReveal.jsx`. The owner's words, letter for letter, and the chair's rulings on them
+stand in Y-20 to Y-38 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the chair's record,
+with Y-42 and Y-43 on the paper's edge and the blots' soft edges. READ THEM WHOLE FIRST. WHAT IS TO BE BUILT IS DRAWN
+in `docs/chair/2026-12-17/twenty-second/drawings/FORGING-BOX.md` on the record: THAT DRAWING IS YOUR BUILD'S MEASURE.
+Build its section D as Y-23 to Y-36 refine it, with The words, The seal and THE ENDING. Its list "Offered by the
+chair, not ordered" is NOT built. Its lists "Withdrawn by the owner's word" and "Dropped" are NOT built. The owner saw
+every part of it in motion as a mockup laid over the page; the mockup is not code and you do not have it: the drawing
+holds its numbers.
+
+WHAT STANDS, in short (the drawing governs where this summary is shorter): the pages' wash over the moving film, a
+little thinner than the pages' own, a named value of its own; the screen's own ground the page tone; the pages' paper
+under the words, its edge tight and organic by an outline of its own name; no border, no shadow, nothing rounded, no
+colour but a token; every step in the book serif at body size, the title in black italic with its dots cycling in a
+box three dots wide; each step, as it is reached, brushed from left to right onto the buttons' own black blot, drawn
+by the buttons' own rules and outlines, the blots staying; no ticks, no bullet, no progress line; the lines paced one
+after another across the screen's length; the house seal in hot wax forming at the sheet's foot as the last brush ends
+(gathering, moulding, then the drips); the sealed sheet in full view for 0.8 s; the film easing to a stop on arrival
+and holding while the paper fades; then the film moving again as the wash lifts; the settlement opening half a second
+after the wash is gone. Phones, tablets and reduced motion keep the pace and the still the drawing gives them.
+
+THE SEAL'S FILE. `public/brand/seal-hot-wax.png` is the owner's painting, lifted off its ground. THE CHAIR PLACED IT,
+in the one commit your branch holds above its base. A PAINTING IS THE OWNER'S ALONE: you never make, alter, resize,
+re-encode, optimise or regenerate it, and no script of yours writes to it. `public/brand/seal.png` and its every use
+stay as they are. If the page needs the painting in another size or form, say so to the chair in one line and build on
+with the file as it is. THE MEDIA REGISTER (`scripts/ai-media-provenance.json`, held by
+`tests/build/aiMediaProvenance.test.js`) wants a row for every painting, naming what made it: those facts are the
+owner's alone. Write no row, run no injector, write no credit. Run that test by name once, list its red by name under
+FOR THE OWNER in your STATE, and leave it.
+
+WHAT IS YOURS: `src/components/generate/PipelineReveal.jsx` and its styles; the forging page's steering of the journey
+film (the progress it hands the overlay, the stop on arrival, the resume); the new outline name for this screen's
+paper (`WASH_NAMES` in `src/config/pageBackgrounds.js`, its settings in `scripts/generate-wash-outlines.mjs`, the
+outline that script writes); the line of `src/styles/a11y.css` that leaves the steps out of the blots' hover wave; the
+tests of these. WHAT IS NOT: `src/components/loadingJourney/progressChase.js` stays byte for byte (a case of yours
+shows its sha256 equal before and after); the Realm map's loading screen, which shares the overlay, keeps its real
+progress, shown by its own tests green by name; the pages' own wash value (`--wash-veil`) does not change; the
+buttons' blot rules and outlines are used, not copied and not changed; no word of the screen changes (the steps and
+the title stay as the copy has them); nothing of money, sign-in, sharing, a held kind of line, stored data or a
+browser storage key; no file under `supabase/` or `tests/security/`; the map; the engine.
+
+HOW YOU BUILD. THE FAST TRACK (X-7 point 2 (c) to (i) of the twenty-first chair's file) binds your look: you decide
+each look choice, and list it in STATE under CHOICES MADE, FOR STRIKING. The drawing's numbers are the mockup's: where
+the built screen needs another number to look as drawn, the look governs and the number is listed. BEHAVIOUR IS NOT
+FAST TRACK, and takes a case, red first on your base, with a plant: (a) the plan of times as one pure function of the
+screen's window and the count of steps (a step at least about 333 ms where the screen may grow by up to 1 s, never
+under about 180 ms; the screen about 5.45 s at the least and about 11.05 s at the most; the seal's moment and the fade
+scaled as the drawing says; the full view 0.8 s at every size; the wash's lift 1 s; the last half second); (b) one
+brush position drives both the ink's mask and the words' colour; (c) under reduced motion the blots, the light words
+and the formed seal stand at once and the dots stand still; (d) the screen stays a live region that speaks the title
+once and the words, the cycling dots and the seal hidden from screen readers, the seal taking no pointer; (e) where
+the film does not play, the pace of Y-31 exactly, and the sealed sheet staying until the settlement opens; (f) the
+film never seeks hard once it runs, and holds still while the paper fades; (g) the chase rule's file unchanged; (h)
+the new image and the screen's styles stay out of the site's first paint (the build's own first-paint checks, by name,
+read the same before and after for what is yours: no size budget is raised by anyone; say the figures).
+
+THE ORDER OF YOUR WORK, each step pushed with STATE current and its RESUME PLAN. (F0) MEASURE: read whole
+`PipelineReveal.jsx`, the overlay, the conductor and the film's files beside it, `progressChase.js`, the pages' wash
+(`src/styles/siteWash.css`, `src/config/pageBackgrounds.js`, `scripts/generate-wash-outlines.mjs`), the blots
+(`src/styles/blot.css`, `src/styles/blot/blot-outlines.css`, how the shared Button asks for the late sheet), the hover
+wave in `src/styles/a11y.css`, and every test that names any of them; run those tests by name once for your base
+figures; then send the chair ONE message: your plan by file, and anything of the drawing your measure refutes. Build
+on while the chair reads. (F1) The wash, the ground, the paper and its edge, the box, the words, the title and its
+dots, the steps on their blots at rest: no bar, no ticks. (F2) The brush and the plan of times. (F3) The film's glide,
+its stop on arrival and its resume. (F4) The seal's moment and the ending. (F5) Phones, tablets and reduced motion.
+(F6) By name: every test and every browser spec that passes through the forging screen; one that waited on the old
+screen's length or on its ticks, its bar or its bold step is re-aimed to the new form, every other assertion kept,
+each named in STATE; none is loosened, skipped, deleted or given more time beyond the screen's own new length. (F7)
+PICTURES, from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, whose style order
+differs: old beside new at 1440 px, the whole screen as one clip recorded frame by frame as the drawing's Pictures
+section says (the page's clock held and stepped, every animation pinned to it, the film's own clock held too), the
+ending at its own speed and at a quarter of it, stills of the sealed sheet and of the upright scroll; at 390 px and
+under reduced motion, stills. Push them under `docs/chair/2026-12-18/twenty-third/forging/pictures/` on your lane with
+a README in plain words, each clip small. The chair looks first, then shows the owner on the combined copy of the
+site.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/forging/STATE.md` on your lane: what is built, each case with its
+red first and its plant, CHOICES MADE, FOR STRIKING, FOR THE OWNER, FOR THE MERGER, and the RESUME PLAN at its foot.
+Report each push with its commits and its files. A question to the chair ends your turn; a push that asks nothing does
+not.

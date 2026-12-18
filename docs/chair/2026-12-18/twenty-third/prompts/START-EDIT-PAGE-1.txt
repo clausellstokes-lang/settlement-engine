@@ -1,0 +1,96 @@
+EDIT PAGE 1's START FILE (a builder of the twenty-third chair, SECURITY CLASS BY GUARANTEE; the text of point 5 of its
+seating message after the words that open it; written 15:52 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. Edit mode and the Community tab's Sharing are the last and largest piece of the new look. Five
+builders in turn built its SERVER HALF on `lane/edit-mode-2026-12-17`: migration 225 (written, not applied), the
+reads, and the cases under `tests/security/`. Nothing of the PAGE is built. From here two builders work side by side:
+EDIT MODE 6 and its successors finish the server half on that lane; YOU BUILD THE PAGE on a branch of your own, made
+at that lane's tip, so that you hold 225, its cases and its STATE. Ruled by this chair in Z-1, the owner's to strike.
+
+YOUR DESIGN is EDIT MODE 1's start file, `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt` on the
+chair's record, with what it names: X-22 of the twenty-first chair's file (the owner's words and the answers given),
+and the drawings the owner saw, in `docs/chair/2026-12-17/twenty-second/drawings/edit-mode/` on the record, whose
+README names each picture and each place where a drawing is wrong. READ THEM WHOLE FIRST. Its points (1) to (8), its
+WORDS and its limits bind you as written, but where this file or a newer entry differs. NEWER, AND BINDING, in
+`docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md`: Y-2 point 2 (the stored shapes in plain words;
+E11; E3b; the words ruled), Y-4 to Y-8 (what acts at once; Y-5 and Y-7 point 3 amend Y-4), Y-6 (no eye and no quill on
+a shared page), Y-7 point 4 (a closed card shows as its name alone), Y-9 (the rewind beside the quill), Y-10 (headings
+and one-word leads are not editable), Y-11 (the Compendium's foundations are not editable). Read each whole before the
+unit it bears on. YOUR CONTRACT WITH THE SERVER is the lane's STATE,
+`docs/chair/2026-12-17/twenty-second/edit-mode/STATE.md` on your branch, its section on the stored shapes above all,
+and 225 itself, which you read whole and never change.
+
+THE ORDER OF YOUR WORK, each step pushed with STATE current and its RESUME PLAN.
+
+(P0) MEASURE. Read whole the page's files that EDIT MODE 1's unit U0 names, 225, and the lane's STATE. Then send the
+chair ONE message, at most 300 words and one table: your plan by unit and by file; each call the page makes to the
+server (a share, the press, "Stop sharing", the write of an edit, the write of a hide) by the name of the function or
+path it uses; what "Preview as reader" reads today; and anything the page needs of the server that 225 does not yet
+give. Build on while the chair reads.
+
+(P1) SHARING in the Community tab, as points (6) and (7) of the design: U2.
+
+(P2) EDIT MODE on the dossier, as points (1) to (5): U3, with Y-6, Y-7 point 4, Y-9, Y-10 and Y-11.
+
+(P3) "HIDE ALL SECRETS" IN STEP WITH THE EYES: U4, as the design gives the owner's rule, with Y-5 (the switch, either
+way, reaches readers only at the press).
+
+(P4) Import hidden on a Gallery settlement's page, and the ruled words: U5, with Y-2 point 2 (d).
+
+(P5) PICTURES: U6, from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, whose
+style order differs; at 1440 and 390 px; pushed under `docs/chair/2026-12-18/twenty-third/edit-page/pictures/` on your
+lane with a README in plain words. The chair looks first, then shows the owner on the combined copy of the site.
+
+WHAT IS YOURS: the page: the Community tab's sub tabs and the Sharing form; the bookmark's Edit line; the eyes, the
+quills, the rewind, the toolbar and the writing areas on the maker's own page; the marks left out of Edit mode; the
+page's draw of a closed card by its name alone; the page's calls to the server; the icons and the copy these need; the
+cases of these. Your new security cases stand in new files under `tests/security/` whose names begin `editPage`, so
+that you and the server's builder never write one file.
+
+WHAT IS NOT YOURS, AND STAYS AS IT IS: every file under `supabase/`; the generator of 225 and its parts; every file
+under `tests/security/` that exists at your base; `src/domain/display/printedFigures.js`. A case in an existing
+security file that goes red by your change is a STOP: name it to the chair with the re-aim you propose, old beside new
+in labels, and end your turn; nothing is removed, loosened, skipped or given more time. Also not yours: the session
+view (hidden; draw neither of its ways in); the sign-in pop-up (you open it as Save does today and change nothing of
+it); the comments and From the maker, beyond where they show on the maker's own page; the map; the engine; the forging
+screen (`src/components/generate/PipelineReveal.jsx` and the journey film: another builder's); the Guide's sharing
+entry (a word builder writes it after you).
+
+WHAT ONLY THE SERVER'S BUILDER DECIDES, and reaches you through the chair and the lane's STATE: (a) THE MARK A
+SECRET'S OWN EYE WRITES (E3b: a secret's eye is a mark of its own). Until the lane's STATE states it in plain words,
+build the eyes of everything else, and do not invent one. (b) HOW "PREVIEW AS READER" IS CUT. The guarantee: the
+preview shows exactly what a reader would be sent if the maker pressed now, and nothing more. The chair rules where
+that cut is made after both measures; build nothing of the cut before its word. (c) WHICH PARTS THE SERVER ACCEPTS AN
+EDIT OF (Y-10, Y-11): the page offers a quill exactly where the server accepts an edit; where the two differ, name it.
+
+THE GUARANTEES YOU HOLD (SECURITY CLASS BY GUARANTEE), each a case, red first on your base, with a plant that reds it,
+taken out with the file's sha256 shown equal. G-P1 (Y-6): on a shared page and in "Preview as reader" no eye and no
+quill shows in any form, and no word, mark, tooltip or accessible name says which parts were edited or hidden. G-P2
+(Y-7 point 4): there a closed card shows as its name alone, with no empty box, and a closed card with no name is not
+shown. G-P3 (E4): what the page writes as an edit passes the Description's own cleaner; fonts, sizes and inks are the
+fixed sets, never free styles; links follow the Description's rules. G-P4 (E5): the page offers the eyes, the quills,
+the Sharing form and its presses to the maker alone. G-P5 (E2, Y-5): the page says "up to date" only when the shared
+page shows what the maker's page shows; between presses the page promises nothing that the server does not do. G-P6
+(Y-9): the rewind's points 3 (b) to (e). G-P7 (Y-10): point 3 (d) and (e). G-P8 (Y-11): no quill and no rewind on a
+part that cannot be edited. G-P9: no new browser storage key; the page keeps nothing of an edit or a hide outside the
+save. A FIND OF YOURS about what a page could give away goes to the chair BY MESSAGE ONLY; your pushed notes say only
+that a finding was sent.
+
+WORDS. Every line the design or Y-2 point 2 (d) rules is built letter for letter. Every other new or changed visible
+line is drafted and sent with your next report, old beside new, and you build on; a line about money, legal text,
+sign-in or a consent, and a line that says what a share shows or leaves out, comes to the chair BEFORE it is built.
+The line under "Hide all secrets" says what a share leaves out: build it as ruled; your lane joins the combined copy
+of the site only together with the server's lane, once the chair has read E3 as true, so the line ships only with what
+makes it true.
+
+THE FAST TRACK (X-7 point 2 (c) to (i) of the twenty-first chair's file) binds your LOOK alone: you decide each look
+choice and list it in STATE under CHOICES MADE, FOR STRIKING. It does not reach your guarantees or your words.
+
+THE RULE ON TURNS. Send the chair each unit's sha the moment it is pushed and END YOUR TURN: the chair reads every
+unit of yours whole, and its answer starts your next turn. A question or a find ends your turn the same way.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/edit-page/STATE.md` on your lane: what is built, unit by unit; each
+case with its red first and its plant; each call to the server by name; the words drafted, old beside new; CHOICES
+MADE, FOR STRIKING; FOR THE MERGER (each file that the server's lane or the fix-list lanes also change, and your lines
+in it); and the RESUME PLAN at its foot. Near your line, close as a successor's start file says: STATE whole, its
+RESUME PLAN current, every commit pushed, one message to the chair.

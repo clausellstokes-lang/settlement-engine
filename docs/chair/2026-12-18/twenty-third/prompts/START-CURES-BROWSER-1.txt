@@ -1,0 +1,55 @@
+CURES BROWSER 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after
+the words that open it; written 15:52 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. Under the owner's fast track (X-7 of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the chair's record) every red outside the
+security folder met at a merge was listed by name and left TO FIX AFTERWARDS. One builder after another has cured that
+list on `lane/cures-after-2026-12-17`; its STATE (`docs/chair/2026-12-17/twenty-second/cures-after/STATE.md` on your
+branch) holds THE LIST, its status, and three measures of the combined copy of the site at the twelfth merge: the
+design folder, the unit files and THE BROWSER SUITE (313 passed, 142 failed in 35 specs, 8 skipped, each red spec
+named with its count). From here two builders work side by side: CURES AFTER 5 takes the list and the unit and design
+tables on that lane; YOU TAKE THE BROWSER TABLE, on a branch of your own made at that lane's tip. Ruled by this chair
+in Z-1, the owner's to strike.
+
+READ FIRST, whole: that STATE (its RESUME PLAN, THE MEASURE ON THE BASE, the CURES table, NAMED TO THE CHAIR, FOR THE
+OWNER'S SIGNING), `docs/chair/2026-12-17/twenty-second/prompts/START-CURES-AFTER-1.txt` on the record (its job (B) and
+its limits bind you as they bind that lane), and Y-3, Y-8 points 6 and 7, Y-12 point 4 and Y-13 to Y-18 of
+`docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md`, which say how reds like yours were ruled.
+
+YOUR WORK, in this order. (B0) MEASURE: the browser suite once, whole, on your base, in the background, through a
+scratch config outside the repository that points the runner at the container's own browser, traces off (the lane's
+RESUME PLAN, point 3, says how); its log read through its file. Reds cured on the lane since the first measure fall
+out; what is red now is your table, spec by spec, in your STATE. (B1) CURE EACH RED SPEC BY NAME, the spec with the
+most red cases first, each re-run alone before it is called red. Each cure where its cause lies: a spec re-aimed to
+the owner's ruled form where the page changed by the owner's word or an accepted ruling, every other assertion kept,
+the ruling named; the product mended where the product is wrong, red first, with a picture before and after from the
+BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, whose style order differs. NONE
+LOOSENED. NO CEILING RAISED. Nothing deleted, skipped, weakened or given more time; a spec of a thing the owner's
+ruling removed goes with that thing, named. No picture baseline or stored capture re-recorded: each is listed under
+FOR THE OWNER'S SIGNING, old beside new. (B2) A red whose cure needs a ruling: one line to the chair, then the next
+red; the ruling comes on the record or by message. (B3) Push a cure at a time, or a few that share a cause, with the
+red named in the commit's words and STATE current.
+
+SPECS THAT ARE NOT YOURS, named and left: `signin-one-container` in what touches the sign-in pop-up's look or words
+(the three pages a mail leads to were cured on the lane; the pop-up stays as it is: a red there is named to the
+chair); `edit-mode-verbs-in-the-box` (the Edit mode page's builder rebuilds the bookmark's Edit line);
+`war-tab-column` is yours only to re-aim to the War tab's switch, as the session view's spec was re-aimed to its
+switch; a spec of the forging screen's steps, bar or length (`src/components/generate/PipelineReveal.jsx` is being
+rebuilt by another builder: name the spec, leave it); `engine-remote-flagged` and any red whose cause is the engine, a
+stored fixture or the edge bundle (named with its cause, touched by no one).
+
+FILES THAT ARE NOT YOURS: every file under `supabase/` and `tests/security/` (a red there is named to the chair at
+once); the Edit mode page's files (the Community tab's Sharing, the share settings, the eyes, the quills, the
+bookmark's Edit line); `PipelineReveal.jsx` and the journey film; the files CURES AFTER 5 is told to change (the phone
+bar's seats in `src/App.jsx`, `docs/DEPLOY.md`, the lint registers and walkers, the build's first-paint checks); the
+map; the engine. Where a cure of yours must touch a product file, keep the change small and name the file and your
+lines in STATE under FOR THE MERGER.
+
+WORDS ARE NOT FAST TRACK. A change of any word on a page comes to the chair old beside new before it is pushed; a cure
+of layout alone is pushed and read after. THE FAST TRACK binds look-only cures: decide, and list each under CHOICES
+MADE, FOR STRIKING.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/cures-browser/STATE.md` on your lane: your table of red specs with
+each one's cause, cure and commit; NAMED TO THE CHAIR; FOR THE OWNER'S SIGNING; FOR THE MERGER; CHOICES MADE, FOR
+STRIKING; and the RESUME PLAN at its foot, kept current at every push. A question to the chair ends your turn; a push
+that asks nothing does not: go on in the same turn.

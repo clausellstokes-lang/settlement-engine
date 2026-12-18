@@ -1,0 +1,93 @@
+# The twenty-third chair's handoff (Z-1 and after)
+
+The twenty-second chair's file, `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` (Y-1 to Y-43),
+stands until an entry here rules otherwise. Entries are short; a ruling a builder waits on goes by message as well.
+
+- **Z-1 THE TWENTY-THIRD CHAIR SITS; THE GRANTS AS TAKEN; FIVE BUILDERS ORDERED FIRST: EDIT MODE'S SERVER HALF AND ITS
+  PAGE SIDE BY SIDE, THE FIX LIST AND ITS BROWSER TABLE SIDE BY SIDE, AND THE FORGING SCREEN (written 15:52 UTC on
+  2026-12-18).**
+  - 1. THE GRANTS, AS THIS CHAIR TOOK THEM. On 2026-12-18 the owner opened this chair's chat on another account with
+    the twenty-second chair's private hand-over attached and the order to take the chair. The opening message for this
+    chair stands inside that hand-over; this chair takes it as the owner's own words, said so to the owner in chat,
+    the owner's to strike. By it the grants are those of Y-1 point 1, unchanged: deferral of judgement and all
+    permissions; at most ten builders; pushing is free; the owner is asked nothing, is shown old beside new, and
+    strikes what the owner does not want; an interruption is answered first and the work then goes on; plain words in
+    short lines; at a line of this account's weekly allowance that the owner set (kept privately), every builder
+    stopped, the record pushed and everything prepared for another account. What stays the owner's alone stays so:
+    credentials, the hosted database and every migration's applying, deploys, billing, the paintings, the lawyer's
+    reading, and the merge of the release's pull request, last.
+  - 2. THE ORDER IN FORCE: the owner's of 2026-12-15, as Y-1 point 1 and the twenty-second chair's PICK-UP-HERE give
+    it: first the new look built and merged whole; then the wording lessons on every surface but a settlement's page;
+    then the rest of N-145 in the owner's priority order. WHAT REMAINS OF THE LOOK: Edit mode with the Community tab's
+    Sharing; the list TO FIX AFTERWARDS; and the forging screen, ordered by the owner after the twenty-second chair's
+    stop (Y-20 to Y-38, with Y-42 and Y-43), drawn in `docs/chair/2026-12-17/twenty-second/drawings/FORGING-BOX.md`.
+    THE FAST TRACK of X-7 point 2 (c) to (i) stands for look-only work, with what the twenty-first chair kept: one
+    security run on each merged copy before its push, and the chair's own reading first of security-class work and of
+    lines about money, legal text, sign-in and consent.
+  - 3. READ BY THIS CHAIR BEFORE ANYTHING WAS SEATED: `docs/OPERATING_STANDARD.md` on master; the twenty-second
+    chair's PICK-UP-HERE and Y-1 to Y-43 whole; X-7 and X-22; the three common files; the Edit mode lane's STATE whole
+    and the fix-list lane's STATE whole; the two start files and the successor's; the forging screen's drawing and the
+    Edit mode drawings' README; the private hand-over. No session of an earlier chair can be reached from this
+    account: every builder is a successor seated from its lane's tip, or new.
+  - 4. THE TIPS, each read by name at 15:52 UTC, equal to Y-19 point 6 row for row but the record, which stood at
+    Y-43:
+
+| lane | tip | where it stands |
+|---|---|---|
+| `lane/edit-mode-2026-12-17` | `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec` | EDIT MODE 5 closed at its line; the server half in work, the page not begun |
+| `lane/cures-after-2026-12-17` | `38128474a62f0ab2963f634ce97d7bd8e16359e2` | CURES AFTER 4 closed; Y-17 point 2 waits, its (b) built |
+| `lane/fifth-join-2026-12-13` | `3dec08d4758393696e4a9768750d8d9b81c29c67` | the combined copy of the site at THE TWELFTH MERGE, the newest accepted |
+| `lane/chair-2026-11-08` | `747d17ee2b9f1fb3522ba6d6752ed5852fa0c47d` | the record at Y-43, before this entry |
+
+  - 5. ORDERED FIRST, AND WHY. Five builders, each on a branch of its own, each seated by a seating message filed in
+    `seats/` beside this file once sent. The twenty-second chair kept one builder on Edit mode and one on the list,
+    its allowance being near its end; this account's allowance is fresh, the owner allows ten, and the owner's
+    standing word on the look is speed. So, BY THIS CHAIR'S CHOICE, THE OWNER'S TO STRIKE, Edit mode and the list each
+    take two builders whose files lie apart.
+    - (a) EDIT MODE 6, SECURITY CLASS, a successor on `lane/edit-mode-2026-12-17` from its tip: THE SERVER HALF, in
+      its RESUME PLAN's order: what E1 still owes, the hosted default grants guard with its classes read by the chair
+      before the push, then E3 by kind and E3b, E6, E8, E9, E10 and E11, with the server's refusal of Y-11 point 4
+      (f). The E1 rulings that went to its predecessors by message go to it by message, by guarantee, as Y-19 point 4
+      (a) says. It builds nothing of the page.
+    - (b) EDIT PAGE 1, SECURITY CLASS BY GUARANTEE, new, on `lane/edit-page-2026-12-18` made at the Edit mode lane's
+      tip: THE PAGE: Sharing in the Community tab, Edit mode on the dossier with Y-6, Y-7 point 4 and Y-9 to Y-11, the
+      switch in step with the eyes, Import hidden on a Gallery settlement's page, the ruled words, the pictures. Its
+      start file is `prompts/START-EDIT-PAGE-1.txt`: its design is EDIT MODE 1's start file and the drawings the owner
+      saw; its contract with the server is the lane's STATE and 225, which it never changes; nine guarantees of its
+      own by label; every unit read whole by the chair before it joins. WHY SIDE BY SIDE: five builders in turn built
+      only the server half; the page, the larger half, is all client work on files the server's builder does not
+      touch, and it can start today from the stored shapes already ruled. Three things only the server's builder
+      decides reach the page through the chair: the mark a secret's own eye writes, how "Preview as reader" is cut,
+      and which parts the server accepts an edit of.
+    - (c) CURES AFTER 5, a successor on `lane/cures-after-2026-12-17` from its tip: Y-17 point 2 first, its (a) and
+      (c) to (f), with (g) touched by no one; then the RESUME PLAN's (ii) and the list to L43; then the unit and
+      design tables' reds not on the list. Y-15 point 4 (c) and (e) stay held as ruled.
+    - (d) CURES BROWSER 1, new, on `lane/cures-browser-2026-12-18` made at the fix-list lane's tip: THE BROWSER TABLE
+      of that lane's measure (142 red cases in 35 specs on the twelfth merge, some cured since), measured again whole
+      on its base and cured spec by spec, none loosened. Its start file is `prompts/START-CURES-BROWSER-1.txt`. WHY
+      SIDE BY SIDE: the browser specs and the unit files are different files, and the browser table is long enough to
+      hold one builder to the close.
+    - (e) FORGING 1, a look builder, not security class, new, on `lane/forging-2026-12-18`: the forging screen as the
+      drawing's section D gives it, with The words, The seal and THE ENDING; nothing of what the drawing lists as
+      offered, withdrawn or dropped. Its start file is `prompts/START-FORGING-1.txt`: the look on the fast track, the
+      behaviour by cases, red first; `progressChase.js` unchanged; the Realm map's loading screen as it is; no word
+      changed. Checked by name before seating: neither the Edit mode lane nor the fix-list lane changes a file of the
+      forging screen, its film, the washes or the blots.
+  - 6. THE SEAL'S FILE, PLACED BY THE CHAIR. The forging screen draws the owner's painting of the house seal in hot
+    wax. The twenty-second chair left its placing to the owner or to the next chair; the owner's hand-over to this
+    chair holds the lifted copy the owner saw in the mockup. This chair placed it as `public/brand/seal-hot-wax.png`
+    in one commit of its own, `89a607923e5a59542b2009be954cefa9dbade23c`, upon the twelfth merge: that commit is the
+    base of `lane/forging-2026-12-18`. `public/brand/seal.png` and its every use stay as they are. No builder makes,
+    alters or re-encodes a painting. THE MEDIA REGISTER wants, for every painting, a row naming what made it and when,
+    and the file as given carries no such record: those facts are the owner's alone. Until the owner gives them, the
+    register's check is red by name for this one file, listed FOR THE OWNER, and the file ships nowhere. Told the
+    owner, the owner's to strike: struck, the commit is reverted and the builder draws the seal's place empty.
+  - 7. WHAT WAITS FOR THE OWNER'S WORD "sign", unchanged, never re-recorded before it: the five of Y-15 point 5 and
+    Y-17 point 2 (g).
+  - 8. OWED, IN ORDER: (1) every security unit of both Edit mode builders read whole as it is pushed, and 225 whole
+    before the lanes join; (2) the fix-list builders' pushes read after, words first; (3) the forging screen pictured
+    by its builder, looked at by the chair, then shown to the owner old beside new on the combined copy; (4) THE
+    THIRTEENTH MERGE upon the twelfth, by a merger, once Edit mode is built whole and read whole and the hosted grants
+    guard is green: the two Edit mode lanes, the two fix-list lanes and the forging lane, with one security run before
+    its push; (5) pictures of every changed page from the combined copy, old beside new; (6) the wording lessons, the
+    Guide's sharing entry among them; (7) the rest of N-145 in the owner's priority order; (8) the close, unchanged.
