@@ -27,7 +27,8 @@
  * stored in the town's list of ties, not on the card at its other end.
  *
  * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
- * another person of the town carries), `no_seed`.
+ * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break, a control
+ * character or one that does not show), `no_seed`.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { checkCivility } from '../../lib/civility.js';
@@ -57,6 +58,10 @@ export const ADD_PERSON = 'add-person';
 export const ADDED_PERSON_PREFIX = 'npc_added_';
 /** The record's key that keeps the town editor's counters. */
 export const COUNTERS_KEY = 'townEditCounters';
+/** A typed person's name is 1 to this many characters (A4, the chair's ruling of 21:32 UTC on 2026-12-18). */
+export const TYPED_NAME_MAX = 60;
+/** A character of the format class, which does not show (A4: a name is visible characters). */
+const FORMAT_CLASS = /\p{Cf}/u;
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
@@ -111,7 +116,7 @@ export function nextAddedPersonId(settlement, people) {
 
 /**
  * @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[] } | { ok: false, code: string }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[] } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
   const seed = settlement._seed ?? settlement.id;
@@ -129,7 +134,13 @@ function apply(settlement, change) {
   const face = house ? faceOfInstitution(house) : null;
   if (!role || !(Object.hasOwn(POOL_BY_TITLE, role) || role === face)) return { ok: false, code: 'unknown_role' };
 
-  const typed = text(change.name);
+  const rawName = typeof change.name === 'string' ? change.name : '';
+  // A4 (the chair, 21:32 UTC): a line break or a control character is refused; spaces trimmed and folded; 1 to 60
+  // A4 held as worded (the chair, 21:56 UTC): 1 to 60 VISIBLE characters, so a character that does not show (the
+  // format class: a zero width character, a direction mark) is refused too, alone or inside a name
+  if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { ok: false, code: 'bad_name' };
+  const typed = rawName.trim().replace(/ {2,}/g, ' ');
+  if ([...typed].length > TYPED_NAME_MAX) return { ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX };
   if (typed && checkCivility(typed).blocked) return { ok: false, code: 'name_refused' };
   const names = new Set(people.map((p) => text(p.name)));
   if (typed && names.has(typed)) return { ok: false, code: 'name_taken' };
@@ -152,12 +163,15 @@ function apply(settlement, change) {
     _government: powerStructure.government ?? null,
     _prosperity: economicState.prosperity || null,
   };
+  // A2 (the chair, 21:02 UTC): the town's people's "How they deal" lines held, as the forge's reroll holds the kept
+  // people's (regenerationPreservation.js :: keptDealingOf), so a titled face's line is none another person holds
+  const dealingHeld = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
   /** @returns {Rec} */
   const birth = (/** @type {number} */ attempt) => {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: null },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: dealingHeld },
     )));
     settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)));
     card.id = id;

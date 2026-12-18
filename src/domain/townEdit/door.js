@@ -49,6 +49,8 @@ import * as KIND_TABLE from './kindTable.js';
  * @typedef {Object} TownChangeKind
  * @property {string} kind the change's word, as `change.kind` names it
  * @property {(settlement: Record<string, unknown>, change: TownChange) => KindResult} apply
+ * @property {(row: Record<string, unknown>, change: TownChange) => LeftLine[]} [leftOnRow] optional: what the change
+ *   leaves on the saved row (the share's hides), read by the door alone on a copy of the row, joined after `left`
  */
 
 /**
@@ -106,16 +108,24 @@ export function runTownChange(kinds, save, change) {
   }
   if (!result || typeof result !== 'object') return { ok: false, code: 'bad_delta' };
   if (!result.ok) {
-    const refusal = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result)).code;
-    const code = typeof refusal === 'string' && refusal ? refusal : 'refused';
-    return { ok: false, code };
+    const refused = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result));
+    const code = typeof refused.code === 'string' && refused.code ? refused.code : 'refused';
+    return refused.detail === undefined ? { ok: false, code } : { ok: false, code, detail: refused.detail };
   }
   if (!result.settlement || typeof result.settlement !== 'object' || Array.isArray(result.settlement)) {
     return { ok: false, code: 'bad_delta' };
   }
   const fault = deltaFault(result.delta);
   if (fault) return { ok: false, code: 'bad_delta', detail: fault };
-  const left = result.left === undefined ? [] : result.left;
+  let left = result.left === undefined ? [] : result.left;
+  // a kind may list what the change leaves on the saved row itself (the share's hides): read on a copy of the row
+  if (Array.isArray(left) && typeof kind.leftOnRow === 'function') {
+    try {
+      left = [...left, ...kind.leftOnRow(deepClone(row), /** @type {TownChange} */ (deepClone(change)))];
+    } catch (fault) {
+      return { ok: false, code: 'kind_failed', detail: fault instanceof Error ? fault.message : String(fault) };
+    }
+  }
   const leftWrong = leftFault(left);
   if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
   return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta, left };

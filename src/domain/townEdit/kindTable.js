@@ -12,5 +12,6 @@
  * Nothing else goes in this file.
  */
 export { default as addPerson } from './addPerson.js';
+export { default as removePerson } from './removePerson.js';
 export { default as houseAdd } from './houseAdd.js';
 export { default as houseRemove } from './houseRemove.js';
