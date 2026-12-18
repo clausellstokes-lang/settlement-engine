@@ -205,3 +205,137 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     `4a976521837c`, its STATE alone: the plant for the sweep's service pin (the pin went red with the withholding
     taken out; the file's sha256 was equal after). One phrase of that STATE says where; it goes in the lane's next
     commit.
+- **Z-5 THE OWNER'S "DO IT": THE EDITING PAGE ORDERED, DRAWN AND SHOWN. FOUR MORE WORDS OF THE OWNER: THE GREY BLOT;
+  ADDING AND REMOVING HOUSES, CRISES, TRADE GOODS AND PEOPLE ON A FREE ACCOUNT; ANOTHER OPTION OF THE POOL FOR ANY
+  LINE; WHAT CAN NEVER BE EDITED. THE OWNER'S GUIDE ATTACHED AND READ. EDIT KIT 1 SEATED; BLOT 1 ORDERED; AMEND 1
+  RULED (written 17:00 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORD at about 16:20 UTC, letter for letter: "Do it". It answers Z-4 point 3. RULED BY IT: the
+    editing page as Z-4 point 3 gives it, the chair's three choices unstruck. What Z-4 point 4 held is released to the
+    drawing of point 2.
+  - 2. THE DRAWING. Made by the chair on the combined copy of the site (the twelfth merge with the seal's commit,
+    built in e2e mode and served locally), laid over a saved town's page at 1440 and 390 px. Shown to the owner at
+    16:41 UTC as three pictures, old beside new, the chair's own faults first. The pictures stay private (they show
+    the site's paintings). THE DRAWING IN WORDS IS `drawings/EDITING-PAGE.md` BESIDE THIS FILE: it is what is built,
+    and it is the owner's to strike. ITS BUILDER: EDIT KIT 1, as (K5), after its unit K1 to K4 is read.
+  - 3. EDIT KIT 1's MEASURE, READ AND RULED by message at about 16:44 UTC. Accepted: the kit's parts by file, History
+    as the pattern, the default state inert. The measure found that an edit can name only words stored in the town's
+    record (the Edit mode lane's STATE, the stored shapes, 1), and that many lines are composed when the page draws.
+    RULED: a part whose words are composed when the page draws takes an eye and no quill in this build; the kit's
+    STATE lists every such part tab by tab; the kit's list of a part's fields is what the editing page draws from; the
+    one column that the maker's own read lacks is the kit's to add. AN ERROR OF THE CHAIR'S, corrected to the owner at
+    about 16:44 UTC: its third picture showed the status words of Systems health as fields; the engine works them out.
+  - 4. THE OWNER'S WORD at about 16:23 UTC, letter for letter: "Also, a new ink blot for you to consider. Black means
+    chosen but let's add grey. The point of grey is that black will now also highlight buttons that the mouse pointer
+    is over to also signify that it can be clicked. In such cases, grey is what happens to anything that already is
+    chosen to show (hey we are currently here while you are considering that there) of those selections. What are your
+    thoughts?" THE CHAIR'S ANSWER: for it, since the new look has few boxes and little tells that a word can be
+    pressed. SIX POINTS, shown to the owner, none struck: grey only inside one set of choices and only while the
+    pointer is on another choice of it; the pointer only, never on a touch device, the keyboard's ring unchanged; the
+    grey an ink of its own between the black and the pale wash, its words readable by measure; a coloured blot keeps
+    its colour and deepens a step as today; nothing on a link in a sentence or on a press that cannot be pressed; a
+    short fade, none under reduced motion. THE PRICE, told: black then says two things. OLD: the pointer only deepens
+    a button a step, and a plain word takes no blot. RULED, UNLESS THE OWNER STRIKES IT: a seventh builder, BLOT 1, a
+    look builder on the fast track, on `lane/blot-2026-12-18` made at the twelfth merge; its start file is
+    `prompts/START-BLOT-1.txt`.
+  - 5. THE OWNER'S WORDS at about 16:34 UTC, letter for letter, three paragraphs joined: "And I'm going to cave in.
+    Let free account users remove or add institutions, crises, trade goods, that gets reflected in all derived systems
+    including power, economics, NPCs, defense, etc) under them. New NPCs are added as well or taken away accordingly
+    with full detail and ties. In the institution tab, somewhere appropriate, they can have a (+) symbol and for trade
+    goods and crises where most appropriate that takes them to a special edit mode that operates similar to the
+    compendium of that type to add it to the dossier and system. This is not the simulation. It only adds and amends
+    things to precanonized settlements. What do you think and how would you refine?" AND at about 16:38 UTC: "And
+    creating NPCs as well". THE CHAIR'S ANSWER: for it: the free product becomes a tool, the line between free and
+    paid gets clean (free shapes a town before canon; paid makes it live), and the engine already lists the adding of
+    a house, a faction and a person among the changes it knows. TEN REFINEMENTS, shown to the owner: nothing changes
+    that the change does not cause; a change is shown before it happens and can be undone; the maker's words and
+    closed eyes survive wherever their part survives; at first only what fits the town by the engine's own rules, the
+    rest listed with its reason; the (+) and a remove mark only in Edit mode, in the marks' column; the adding page a
+    sibling of the editing page, drawing the Compendium's own cards of that kind; before canon only; readers see
+    nothing of it before "Update shared page"; a narrated town's narrative is marked out of date; then one Edit mode
+    for everyone, the paid editor's line going if nothing is left behind it, the pricing page's words the owner's.
+    PEOPLE: no catalogue; a short form (a name, a role of this town, a house or none), the engine filling in the rest
+    with ties.
+  - 6. THE OWNER'S WORDS at about 16:45 UTC, letter for letter, six paragraphs joined: "Might as well find a way to
+    bring them to all the pooled options then anyways... So anything that can be substituted for a different pooled
+    option can be based on what is upstream and we can recalculate downstream or downstream limits what can be
+    substituted (your choice). Each option is filtered by what works prior. If no option works they are limited to
+    manual edits. The beauty is that our system only allows one at a time editing making this work. What are your
+    thoughts? Also consider all the moving pieces, if they ar editing an NPC for example they have the options of
+    choosing temperament, goal, flaw, etc etc. that should all exist on that one page. But it would still be navigable
+    if we add a bookmark with sections to it. What are your thoughts?" THE CHAIR'S CHOICE, as the owner left it to the
+    chair: UPSTREAM DECIDES WHAT MAY BE PICKED; DOWNSTREAM FOLLOWS, BUT ONLY WHERE IT MUST. The options of a line are
+    those that fit everything before it; after a pick, everything later that still fits stays, the maker's own picks
+    and words included; only what no longer fits is picked again, and that list is shown first; each option says
+    beforehand what else it changes; where no option fits, the maker's own words alone. WHY NOT the other way: it
+    hides good options, often leaves none, and makes the maker undo what is below first. ADDED BY THE CHAIR: a picked
+    option changes the town and the figures follow, typed words change only the text, and the page says which is
+    which; one change at a time on a copy of the town, which "Save" stores and "Cancel" throws away, each step to be
+    undone. A PERSON'S PAGE: one page, its sections in the order the engine builds a person, so that working downward
+    never undoes what is above; THE BOOKMARK RETURNS on the editing page, as the owner says, listing only the sections
+    of what is being edited, while "Save" and "Cancel" stay in the top row.
+  - 7. THE OWNER'S WORD at about 16:47 UTC, letter for letter: "They cannot edit what's in an institution or derived
+    calculations if the engine such as power and the likes or foundations from the compendium." RULED AS SAID: three
+    things are never edited, by an option or by typing: what is in an institution (its card; a house is added or
+    removed whole); what the engine works out (power, the ratings, the status words, the figures); the Compendium's
+    foundations. It confirms Y-11 and widens it. IT CORRECTS A LINE OF THE CHAIR'S to the owner (that every line a
+    reader sees should be editable in the end). THE CHAIR'S READING, told to the owner, the owner's to strike: an
+    institution's people are people and are edited on their own page.
+  - 8. WHAT IS RULED OF POINTS 5 TO 7, AND WHAT IS NOT. NOTHING OF THEM IS ORDERED AS A BUILD, and the owner's order
+    of 2026-12-15 stands: the look merges first. RULED, UNLESS THE OWNER STRIKES IT: an eighth builder, AMEND 1,
+    measures and builds nothing, on `lane/amend-2026-12-18` made at the twelfth merge; its start file is
+    `prompts/START-AMEND-1.txt`, which gives the design's rules (R1 to R8) and the ten measures (M1 to M10), the one
+    that decides the cost first: whether a rebuild after one change leaves the rest of the town untouched. From its
+    measure the chair shows the owner a plan with sizes. NAMED TO THE OWNER: this is a program of its own, weeks of
+    building. THE OWNER'S WORD at about 16:50 UTC, letter for letter: "And remember it has to stay consistent with
+    theme, branding, and tone throughout!" RULED AS A RULE OF ITS OWN (R9), binding every builder of these pages:
+    built from the site's own parts (the paper, the two faces, the blots, the hairlines, the bookmark) and no new
+    furniture, a plan that needs a new part saying so; every new word by
+    `docs/chair/2026-12-05/sixteenth/site-look-research/words/WORDS-RULES.md` and
+    `docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md` on this record, drafted old beside new for the owner; every
+    new page drawn over the real page first, the chair looking before the owner. The owner's own brand and style guide
+    was not attached to this chair's chat when this was ruled, and the owner was told; it came a minute later (point
+    13).
+  - 9. SEATED: EDIT KIT 1 at 16:27 UTC, security class by guarantee, new, on `lane/edit-kit-2026-12-18` made at
+    `4a976521837c28e7d1919db3bbde533ec02fd69e` (the Edit mode lane's tip, read by name at 16:26 UTC); its seating
+    message is filed under `seats/`. Six of ten places are filled; BLOT 1 and AMEND 1 make eight.
+  - 10. RULED BY MESSAGE. FORGING 1 (16:30 UTC), the guard on the wash outlines: the guard follows the owner's order
+    of Y-23: every name but `forging` keeps the one profile as pinned; `forging` is pinned to the drawing's figures;
+    the names with settings of their own are exactly `forging`; the transfer is read at each name's own slope. Built
+    in its push 2, `87fda4a9cd15`. EDIT MODE 6 (16:30 UTC), its measure of the ruling of 12:37 UTC (4 (a)), by message
+    alone, as every ruling on E1 goes: its two choices are ruled, the rest is built as measured, a finding was sent
+    and its cure is ordered in the same unit. Nothing of it stands here beyond these labels. TWO SLIPS OF THE CHAIR'S,
+    CORRECTED: its message of 16:02 UTC gave the day of one earlier ruling as 2026-12-18, and it was 2026-12-17; its
+    message to EDIT KIT 1 was stamped 16:47 UTC by guess and went at about 16:44 UTC (rule 29).
+  - 11. READ AND ACCEPTED: CURES AFTER 5's pushes 22 to 24 and its STATE (`7e84302b24`, `572ee8a39a`, `c131b3060e`,
+    `9b202a69d2`): the phone bar's seats drawn by one component, their markup and attributes pinned in order; the one
+    rise of the census cured (three error lines at the words' floor, a look choice, listed for striking); the
+    gallery's anchor finding its module by a literal that is the module's own; two sentinels stating their worlds. No
+    guarantee changed, no budget raised. NOTED: CURES BROWSER 1's measure of the whole browser suite on its base: 337
+    passed, 118 failed in 34 specs, 8 skipped; it cures on, most red first. FORGING 1's pushes 1 and 2 are noted and
+    read after; its pictures are looked at when its screen stands.
+  - 12. THE TIPS, read by name at 16:41 UTC: `lane/edit-mode-2026-12-17` `4a976521837c`; `lane/cures-after-2026-12-17`
+    `9b202a69d25c`; `lane/forging-2026-12-18` `87fda4a9cd15`; the combined copy `lane/fifth-join-2026-12-13`
+    `3dec08d47583` (the twelfth merge). `lane/edit-page-2026-12-18`, `lane/edit-kit-2026-12-18` and
+    `lane/cures-browser-2026-12-18` had no push yet.
+  - 13. THE OWNER'S GUIDE, ATTACHED AND READ. THE OWNER'S WORD at about 16:51 UTC, with the brand and style guide
+    attached, letter for letter: "It's minus they grey ink blot we just added". READ WHOLE by the chair at once. IT IS
+    PRIVATE, like the hand-over's zip (the opening message, point 2): nothing of it stands in any pushed file, and
+    where this record gives a rule of the look or of the words, it gives it by its public source (the site's own style
+    sheets, the design cases under `tests/design/`, the owner's words on the chairs' record). RULED BY THE WORD AND BY
+    THE READING: (a) THE GREY BLOT IS ORDERED ("we just added"); point 4's "unless the owner strikes it" is overtaken,
+    and BLOT 1 builds it. (b) WHAT THE READING CHANGED, told to the owner at about 16:58 UTC, old beside new. In
+    `drawings/EDITING-PAGE.md`: the word "Editing" at the owner's floors (14 px on a desk, 12 px on a phone), where
+    the drawing had the small red leads' 12.5 px; the leave question in the site's own words for the same question
+    ("Leave this edit?", "This edit is not saved and will be lost.", "Keep editing", "Discard and go back"), where the
+    chair had drafted "Leave without saving?", "Keep editing" and "Leave"; "Saving" with the site's ellipsis; the wash
+    and the rise made of the site's own named motions and times. In BLOT 1's start file, before it was pushed: the
+    grey is the chosen black thinned, warm, never the grey of software; its fade takes one of the site's motion times;
+    and ONE ERROR OF THE CHAIR'S, caught in its own draft and told to the owner: the pale ink is the ink of a press
+    that cannot be pressed (the shared Button draws it so), so it never turns black under the pointer, where the draft
+    had said it would. (c) KEPT, AND TOLD: the quill, the eye and the circle arrow stay pictures without words, by the
+    owner's own word of 2026-12-17 (Y-9), each with its spoken name and the same words under the pointer, though the
+    rule of controls says that no control is a picture alone (T-42 point 4 of the twentieth chair's file). (d) RULED:
+    the words of the Community tab's Sharing, which say what a page shows to others, go to the owner old beside new
+    before the merged copy is pushed, as the lines about money, legal text, sign-in and consent are read first. (e)
+    FOR THE TOWN EDITOR (points 5 to 8): what a settlement never says binds what the simulator may offer there; the
+    particulars go to AMEND 1 by message.

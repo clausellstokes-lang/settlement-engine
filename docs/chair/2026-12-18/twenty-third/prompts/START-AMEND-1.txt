@@ -1,0 +1,91 @@
+AMEND 1's START FILE (a measuring builder of the twenty-third chair; the text of point 5 of its seating message after
+the words that open it; written 17:00 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. Between about 16:34 and 16:47 UTC on 2026-12-18 the owner proposed a new part of the product and
+asked the chair's thoughts. Z-5 of this chair's file gives the owner's words letter for letter and the chair's answers
+(points 5 to 8); read it whole before anything else. In short: a signed-in FREE account may, on a town NOT YET CANON,
+(1) add or remove institutions, crises, trade goods and people, each change carried into everything the engine derives
+from them, people coming or going with full detail and ties; (2) for a line or an attribute that the generator picked
+from a pool (a person's temperament, goal or flaw; a sentence), pick another option of that pool; (3) or type its own
+words, which is Edit mode as it is being built on other lanes. THE OWNER'S LIMITS: what is in an institution, what the
+engine works out (power, the ratings, the figures) and the Compendium's foundations are never edited, by an option or
+by typing. NOTHING OF THIS IS ORDERED AS A BUILD. You MEASURE, so that the chair can show the owner a plan with sizes.
+YOU BUILD NOTHING: no file under `src/`, `supabase/`, `tests/`, `e2e/` or `public/` changes on your lane.
+
+THE DESIGN'S RULES, which your measure tests against the engine as it is: (R1) nothing changes that the change does
+not cause: the same people, the same names, the same ties, unless the change touches them; (R2) a change is shown
+before it is applied (what it adds, what it changes, what it removes) and can be undone; (R3) the maker's own words
+and hides survive wherever their part survives; (R4) at first only what fits the town by the engine's own rules, the
+rest listed with its reason; (R5) upstream decides what may be picked, and downstream follows only where it must: what
+still fits stays, the maker's picks and words included, and only what no longer fits is picked again; (R6) a picked
+option changes the town and the figures follow, while typed words change only the text; (R7) one change at a time, on
+a copy of the town that "Save" stores and "Cancel" throws away; (R8) before canon only; (R9) THE THEME, by the owner's
+word of about 16:50 UTC ("it has to stay consistent with theme, branding, and tone throughout"): every page of this
+family is built from the site's own parts (the paper, the two faces, the blots, the hairlines, the bookmark) with no
+new furniture, and its words follow `docs/chair/2026-12-05/sixteenth/site-look-research/words/WORDS-RULES.md` and
+`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md` on the chair's record: read both before (M10), and where your plan
+needs a part the site does not have, say so.
+
+WHAT YOU MEASURE, each answered in plain words with the file and the function named, and a table wherever one fits:
+
+(M1) THE EDITOR THAT IS THERE. What a paying maker can change today in "Edit dossier", tab by tab; how each change is
+applied; when the town is rebuilt from its settings and what that rebuild re-derives. What `src/domain/edit/` holds
+(the catalogue of operations, the layer of the maker's own changes, the registry, the guards, the re-derivation), and
+which of it a page reaches today and which is landed and reached by no page yet.
+
+(M2) THE TEST THAT DECIDES THE COST. On at least twelve generated towns across the sizes, terrains and routes, with
+fixed seeds, by a script of your own that calls the engine's own paths and changes no file of the product: add one
+institution that fits, remove one; add and remove one trade good; add and remove one crisis; add and remove one
+person. Compare the town's record before and after, part by part. Report, per kind of change: what changed that the
+change causes; WHAT CHANGED THAT IT DOES NOT CAUSE (a person renamed, a tie redrawn, a line picked again), with
+counts; and whether the ids of people, houses and powers stay the same across the rebuild. Where there is more than
+one path (a rebuild from the settings; a scoped operation), measure each.
+
+(M3) THE CATALOGUES. For institutions, crises and trade goods: where the Compendium's list of each lives, how many
+entries it has, and what decides that an entry fits a town (its size, its terrain, its route, what else must be
+present), by function. For people: how the engine makes the people of one institution at forging; whether it can make
+them alone for one added institution, with ties to the people already there; and what a removal must clean (ties, and
+mentions in tensions, hooks and history).
+
+(M4) WHAT READS WHAT. The engine's steps in their order and, for institutions, crises, trade goods and people, which
+later steps read them (power, economics, services, safety, defense, the people, the prose). One table: the step, what
+it reads, what it writes.
+
+(M5) THE POOLS. For every tab of the dossier: which lines and attributes are picked from a pool (name the pool and its
+size); which are filled in from the town's figures and have no other option; which are stored in the town's record and
+which are composed when the page draws (EDIT KIT 1's STATE on `lane/edit-kit-2026-12-18` will list the composed parts
+tab by tab: read it when it stands). For a pool: what filters it (what is upstream) and what later reads the pick
+(what is downstream). For a person: every attribute with a pool, in the order the engine sets them. And what it would
+take for a composed line to carry a name of its own that an edit or a pick can point at.
+
+(M6) RULE R5 AGAINST THE ENGINE. Can one step be run again alone with one pick changed, keeping every later pick that
+still fits and picking again only what does not? Name what stands in the way, step by step.
+
+(M7) THE MAKER'S WORDS AND HIDES ACROSS A REBUILD. An edit names a place in the saved record and a hide names a part
+(the STATE of `lane/edit-mode-2026-12-17`, its section on the stored shapes). Which of those addresses stay true after
+each kind of change of (M2), and which break.
+
+(M8) CANON. What canon is in the code, what the simulation owns after it, and where "before canon only" is best
+enforced.
+
+(M9) FREE AND PAID. Where the gate of today's editor sits, by file and function; what else hangs on it; and which rows
+of the pricing page and which lines of copy name the editor, BY FILE AND LINE ONLY. You change no word: a word about
+money is the owner's.
+
+(M10) A PLAN IN UNITS, the smallest first, each with what it needs, what it risks and a size in builder turns: the
+first thing that could ship alone, then the rest in an order you argue. Say which parts of the Compendium's pages an
+adding page could reuse, and what the Edit kit already gives.
+
+YOUR OUTPUT: `docs/chair/2026-12-18/twenty-third/amend/MEASURE.md` on your lane, in plain words, each of (M1) to (M10)
+under its own heading; your scripts beside it under `docs/chair/2026-12-18/twenty-third/amend/scripts/`, so that
+another builder can run them; and your STATE beside it (`STATE.md`: what is measured, what is open, the RESUME PLAN at
+its foot). Push when (M1) and (M2) stand, send the chair one message of at most 300 words with (M2)'s table, and go on
+in the same turn. Push again as each further part stands. When all ten stand, send the chair one message and end your
+turn.
+
+WHAT IS NOT YOURS: every file of the product. If your measure finds a fault of the engine, name it in MEASURE.md under
+FAULTS FOUND, by file and line, and cure nothing. A FIND about what a shared page could give away goes to the chair BY
+MESSAGE ONLY; your pushed notes say only that a finding was sent.
+
+MEASURE FIRST, CLAIM AFTER. A sentence of MEASURE.md that you have read and not run says so. A count comes from a run
+of yours, with its command beside it.

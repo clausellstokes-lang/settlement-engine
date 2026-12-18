@@ -1,0 +1,106 @@
+BLOT 1's START FILE (a look builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 17:00 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. At about 16:23 UTC on 2026-12-18 the owner proposed a new use of the ink blot; Z-5 point 4 of this
+chair's file gives the words letter for letter, and you read it whole before anything else. Black, which today means
+CHOSEN, also shows under the mouse pointer on anything that can be pressed, to say that it can be pressed; and where
+the pointer is on another choice of a set, the chosen one of that set turns GREY ("we are currently here while you are
+considering that there"). The chair is for it and gave the owner six points; the owner struck none, and at about 16:51
+UTC wrote of "the grey ink blot we just added" (Z-5 point 13): IT IS ORDERED. It is look work on THE FAST TRACK (X-7
+point 2 (c) to (i) of the twenty-first chair's file,
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the chair's record, which you read whole): one
+merge, fix afterwards; the owner sees it built, old beside new, and strikes what the owner does not want.
+
+READ FIRST, WHOLE: `src/styles/blot.css` with `src/styles/blot/blot-outlines.css`; `src/styles/organicVars.css`;
+`src/components/primitives/Button.jsx`; every rule of `src/styles/a11y.css` that names the pointer; the cases that pin
+the blot and the pointer (find them by name and by the classes they read); the guarantees of LOOK BUTTONS 1 that the
+head of `src/styles/blot.css` names (B1 to B6, G1 to G6), in the twenty-first chair's file; and
+`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md` on the chair's record.
+
+THE SIX POINTS, as given to the owner. They are your design:
+
+(1) GREY SHOWS ONLY INSIDE ONE SET OF CHOICES (a row of tabs, a row of sub tabs, a pair such as Public and Private or
+   Yes and No, the choices of a toolbar), AND ONLY WHILE THE POINTER IS ON ANOTHER CHOICE OF THAT SET. Pointer on the
+   chosen one: it stays black. Pointer anywhere else: nothing turns grey.
+
+(2) THE POINTER ONLY. The rules stand inside a media query for a device whose pointer can hover; on a touch device
+   nothing changes, since a tapped press would otherwise stay black and look chosen. The keyboard's focus ring stays
+   as it is.
+
+(3) THE GREY IS AN INK, NEVER THE GREY OF SOFTWARE: it is the chosen black THINNED, as ink is thinned with water,
+   warm, on the one line of the ink names in `organicVars.css`. A new pair of names beside the others (the blot and
+   its words), lighter than the chosen black and darker than the pale ink of a press that cannot be pressed, so that
+   the three never read alike, and unlike the sepia of an ordinary press by its lightness and by its paper words; its
+   words on it at 4.5 to 1 or better, pinned by a case beside the other pairs in `tests/design/contrast.test.js`. The
+   chair's first figure, yours to better by measure: about six parts of the deepest ink in ten upon the paper, near
+   #706A5C, with the paper's words (near 4.9 to 1 by the chair's sum).
+
+(4) A COLOURED BLOT KEEPS ITS COLOUR UNDER THE POINTER and deepens a step, as today (G6): gold, red, sepia, the AI's,
+   success, warning, info. BLACK UNDER THE POINTER IS FOR A PRESS THAT RESTS WITH NO BLOT: a line of the bookmark, a
+   tab or a choice not chosen, a word that is a button. THE PALE INK IS NOT SUCH A REST: in the shared Button it is
+   the ink of a press that cannot be pressed, and that never changes; where (B0) finds a press that CAN be pressed
+   resting on the pale ink (the Gallery's reaction chips may), say so in your message and treat it as one with no
+   blot.
+
+(5) NOTHING on a link inside a sentence; nothing on a press that cannot be pressed; nothing on the site's top bar and
+   the phone's bottom bar, which are painted; nothing in the sign-in pop-up, which stays as it is to the byte.
+
+(6) A SHORT FADE, so that a row does not flicker as the pointer crosses the gap between two choices; none where less
+   motion is asked. Its time is one of the site's own motion times and it adds no named motion: read
+   `tests/design/organicMotion.test.js` and what it reads, whole. The deepening of ink under the pointer is the one
+   colour change that file allows today; if its closed set cannot hold this fade, say so in (B0) with the lines, and
+   build without the fade until the chair rules.
+
+THE THEME, by the owner's word of about 16:50 UTC (Z-5 point 8): the look stays consistent with the site's theme,
+branding and tone throughout. The black under the pointer is the SAME blot the chosen one wears (the same patch, the
+same outline, the same fade to the paper); the grey is the same blot in its own ink. No new shape, no box, no line, no
+shadow, nothing that moves or grows. Every design case under `tests/design/` stays green as written, the pairs of
+contrast and the order of the look among them.
+
+(B0) MEASURE, then one message to the chair (at most 300 words and one table), and build on in the same turn: every
+family of press on the site by its class or part (the shared Button's kinds, the bookmark's lines, tabs and sub tabs,
+the Create form's choices, chips, word buttons, fold heads); what each shows at rest, chosen and under the pointer
+today, and what it will show; every SET OF CHOICES by file, and how its chosen one is marked today (a class,
+`aria-selected`, `aria-checked`, `aria-pressed`); the cases that pin any of it, by name; and what the first paint
+weighs today (the page, its first style sheet and the entry's closure, in bytes).
+
+(B1) THE NAMES AND THE RULES. The grey's pair in `organicVars.css`. The pointer's rules in the LATE sheet
+`src/styles/blot.css` and in no first-paint sheet: THE FIRST PAINT STAYS EQUAL TO YOUR BASE TO THE BYTE (the page, its
+first style sheet, the entry's closure), shown by measure in STATE. No raw colour outside the names' file. No ceiling
+raised.
+
+(B2) ONE WAY TO MARK A SET: one attribute on the element that holds the choices (name it; the chair suggests
+`data-blot-set`), the chosen one found by the mark it already carries. Hang it on every set that (B0) found. The grey
+comes by `:has()`: where a browser lacks it, the chosen one stays black, which is today's look.
+
+(B3) BLACK UNDER THE POINTER on the presses of point (4), drawn with the blot's own patch and outline, the words
+turning to the paper's ink; the press's box, size and place the same to the px at rest and under the pointer: nothing
+moves.
+
+(B4) CASES, red first on your base, each with a plant that reds it, taken out with the file's sha256 shown equal: the
+grey's contrast; a set's chosen one is grey only while another choice of the same set is under the pointer (a browser
+spec under `e2e/`, the pointer moved by the test); a coloured blot keeps its colour; nothing changes without a
+hovering pointer; nothing changes in the sign-in pop-up or on the two painted bars; no fade where less motion is
+asked; the first paint's bytes. G6's own case stays green as written for the coloured blots. Where a case pins today's
+look of a press that now turns black under the pointer, RE-AIM it, old beside new in STATE, and weaken none.
+
+(B5) PICTURES from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, at 1440 px,
+the pointer placed by the script: a row of sub tabs with the pointer on one not chosen (black under it, the chosen one
+grey); the same row at rest; the bookmark's lines with the pointer on one; a gold press under the pointer; a press
+that cannot be pressed under the pointer, unchanged. They stand under
+`docs/chair/2026-12-18/twenty-third/blot/pictures/` on your lane with a README in plain words, old beside new. The
+chair looks first, then shows the owner.
+
+WHAT IS NOT YOURS: any file under `supabase/`; the sign-in pop-up's files; the forging screen
+(`src/components/generate/PipelineReveal.jsx` and the files beside it that its builder adds); and the work of the
+three Edit mode builders, which stands on branches of their own and is not on your base (the dossier's marks, the
+editing page, the Community tab's Sharing). Where you mark a set in a file of the dossier, add the one attribute and
+change nothing else in that file: those builders change the same files. They draw chosen blots through the shared
+parts and were told to write no blot style: say in STATE under FOR THE MERGER, in plain words, how a set is marked, so
+that the merger can mark theirs.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/blot/STATE.md` on your lane: what is built; each case with its red
+first and its plant; the re-aimed cases old beside new; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME
+PLAN at its foot. Push each unit as it stands, send the chair its sha, and go on in the same turn; a question ends
+your turn. Near your line, close as a successor's start file says: STATE whole, its RESUME PLAN current, every commit
+pushed, one message to the chair.
