@@ -19,6 +19,7 @@ import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { institutionCategoryFlags } from '../../src/generators/roleCategory.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -892,6 +893,22 @@ describe("the chair's ruling by message (G (d)): the server's test of a house th
   });
 });
 
+/** The safety list's label of a house of crime (safetyProfile.js :: CRIMINAL_INST_LABELS, by catalogue id, else by name). */
+const CRIME_LABELS = { thieves_guild_chapter: "thieves' guild chapter", thieves_guild_powerful: "thieves' guild (powerful)", assassins_guild: "assassins' guild",
+  multiple_criminal_factions: 'rival gangs', black_market: 'black market', black_market_bazaar: 'black market bazaar', smuggling_operation: 'smuggling operation',
+  smuggling_network: 'smuggling network', street_gang: 'street gang', front_businesses: 'front businesses', underground_city: 'underground city',
+  gambling_den: 'gambling den', gambling_halls: 'gambling halls', gambling_district: 'gambling district', red_light_district: 'red light district' };
+const labelOf = (h) => CRIME_LABELS[h?.catalogId] ?? CRIME_LABELS[String(h?.name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')] ?? null;
+const SMUGGLING_HOOKS = new Set([
+  'The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives.',
+  'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.',
+  'The smugglers have stopped moving their usual goods this week, and nobody can say why.',
+  'A smuggled load went missing on the way in, and the people who paid for it are asking questions.',
+  'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.',
+  'The last smuggled load before the siege went missing, and the people who paid for it are asking questions.']);
+const NETWORK_THEFT = 'Hunger-driven theft of food, livestock, and stored goods. Enforcement struggles to distinguish survival crime from organised theft.';
+const NO_NETWORK_THEFT = 'Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.';
+
 describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of crime or hidden house, swept over generated towns", () => {
   let w;
   const isHouse = (h) => h && typeof h === 'object' && isHideableHouse(h);
@@ -927,6 +944,18 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
       for (const [flag, pats] of Object.entries(KINDS)) if (inst[flag] === true && !names.some((n) => pats.some((p) => n.includes(p)))) out.push(`kind: ${flag}`);
     }
     const sp = es?.safetyProfile?.compound?.inst;
+    // the chair's ruling by message (16:02 UTC, (r)): a house of crime's label in the safety list is a copy of it, and a text
+    // the closed houses alone decide reads as in a town without them
+    const shown = (doc?.institutions || []).filter((h) => h && typeof h === 'object');
+    const givenByShown = new Set(shown.map(labelOf).filter(Boolean));
+    for (const h of houses) {
+      const l = labelOf(h);
+      if (l && !givenByShown.has(l) && (es?.safetyProfile?.criminalInstitutions || []).some((x) => String(x).toLowerCase() === l)) out.push(`label: ${l}`);
+    }
+    if (sp?.hasSmuggling !== true) for (const x of strings(doc)) if (SMUGGLING_HOOKS.has(x)) out.push('hook: smuggling');
+    if (!institutionCategoryFlags(shown).hasCriminal) {
+      for (const c of es?.safetyProfile?.crimeTypes || []) if (c?.type === 'Survival crime' && c?.desc === NETWORK_THEFT) out.push('survival: the network line');
+    }
     for (const c of es?.safetyProfile?.crimeTypes || []) {
       if (c?.type === 'Smuggling' && sp?.hasSmuggling !== true) out.push('crime: Smuggling');
       if (c?.type === 'Street gang activity' && sp?.hasGangInfra !== true) out.push('crime: Street gang activity');
@@ -937,6 +966,10 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
 
   it('each town, every such house closed, on every road and the frozen page; then each house closed alone: nothing tells it', async () => {
     expect(TOWNS.length, 'positive control: generated towns hold such houses').toBeGreaterThan(4);
+    const listed = TOWNS.flatMap((t) => t.economicState?.safetyProfile?.criminalInstitutions || []).map((x) => String(x).toLowerCase());
+    expect(listed.filter((x) => !Object.values(CRIME_LABELS).includes(x)), 'the label table covers every listed label').toEqual([]);
+    expect(TOWNS.some((t) => t.institutions.some((h) => isHouse(h) && labelOf(h) && labelOf(h) !== String(h.name).toLowerCase())),
+      'positive control: a house whose label is not its name').toBe(true);
     let opened = 0;
     let services = 0;
     for (const [n, town] of TOWNS.entries()) {
@@ -976,4 +1009,113 @@ describe("the chair's ruling by message on EDIT MODE 5's find: a closed house of
     expect(opened, 'positive control: an open house is told on the listed read').toBeGreaterThan(2);
     expect(services, 'positive control: an open house\'s services are served').toBeGreaterThan(0);
   }, 900_000);
+});
+
+describe("the chair's ruling by message (16:02 UTC, (r)): what the closed houses alone decide reads as in a town without them", () => {
+  let w;
+  const GUILD = { id: 'tg', name: 'The Velvet Hand', catalogId: 'thieves_guild_powerful', category: 'criminal' };
+  const GANGS = { id: 'mc', name: 'Multiple criminal factions', catalogId: 'multiple_criminal_factions', category: 'criminal' };
+  const SMUG = { id: 'sn', name: 'Smuggling network', catalogId: 'smuggling_network', category: 'criminal' };
+  const MILL = { id: 'ml', name: 'Grist mill', catalogId: 'grist_mill', category: 'economy' };
+  const LEAD = "The criminals are the government here. The thieves' guild keeps its own kind of order: protection is bought, and those who cannot pay go without.";
+  const GOV = "The thieves' guild has filled the power vacuum left by absent or failed civil authority. It provides a form of order and extracts a price for it.";
+  const RICH = "The thieves' guild is rich and well run: protection rackets, smuggling, and jobs done for whoever pays. With no reliable court system to fear, operations are conducted openly enough to be an open secret.";
+  const HOOK = 'Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is the guild.';
+  const SMUG_HOOK = 'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.';
+  const inst = (houses) => ({ names: houses.map((h) => h.name.toLowerCase()),
+    hasCriminalInst: true, hasThievesGuild: false, hasSmuggling: houses.includes(SMUG), hasGangInfra: houses.includes(GANGS) });
+  const TOWN = {
+    name: 'Coin Hollow', tier: 'town', config: { tier: 'town' },
+    institutions: [GUILD, GANGS, SMUG, MILL],
+    economicState: {
+      compound: { inst: { ...inst([GUILD, GANGS, SMUG, MILL]), names: ["thieves' guild (powerful)", 'multiple criminal factions', 'smuggling network', 'grist mill'], hasThievesGuild: true } },
+      safetyProfile: {
+        compound: { inst: { ...inst([GUILD, GANGS, SMUG, MILL]), names: ["thieves' guild (powerful)", 'multiple criminal factions', 'smuggling network', 'grist mill'], hasThievesGuild: true } },
+        safetyDesc: LEAD,
+        criminalInstitutions: ["Thieves' Guild (Powerful)", 'Rival Gangs', 'Smuggling Network'],
+        crimeTypes: [{ type: 'Criminal governance', desc: GOV }, { type: 'Organized guild crime', desc: RICH },
+          { type: 'Survival crime', desc: NETWORK_THEFT }, { type: 'Famine theft', desc: NETWORK_THEFT }],
+        plotHooks: [HOOK, SMUG_HOOK, 'A miller is short of grain.'],
+      },
+    },
+  };
+  const T = '00000000-0000-0000-0000-000000002901';
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Coin Hollow', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  // an opening waits for the press: each case presses after it sets its eyes
+  const close = async (houses) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
+      JSON.stringify(writeShareVeil({}, [GUILD, GANGS, SMUG].map((h) => ({ address: `card:institution:${CARD_KINDS.institution.idOf(h)}`, hidden: houses.includes(h) }))))]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  };
+  const roads = async () => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    const g = await w.gallery(pub);
+    const i = await w.imported(pub);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    // the switch on "No" (Reveal DM), pressed and pressed back: the one road that serves the plot hooks
+    await w.owner('update public.settlements set gallery_share_dm = true where id = $1', [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+    const dm = await w.gallery(pub);
+    await w.owner('update public.settlements set gallery_share_dm = false where id = $1', [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+    return { listed: g?.data, import: i?.data, players: p?.dossier, 'listed, Reveal DM': dm?.data };
+  };
+  /** The plot hooks, on the one road that serves them; null elsewhere (a public road serves none). */
+  const hooks = (road, sp) => (road === 'listed, Reveal DM' ? sp?.plotHooks : (expect(sp?.plotHooks, road).toBeUndefined(), null));
+
+  it('every house open: each text is served as the maker\'s town holds it (the positive control)', async () => {
+    await close([]);
+    for (const [road, doc] of Object.entries(await roads())) {
+      const sp = doc?.economicState?.safetyProfile;
+      expect(sp?.safetyDesc, road).toBe(LEAD);
+      expect(sp?.criminalInstitutions, road).toEqual(["Thieves' Guild (Powerful)", 'Rival Gangs', 'Smuggling Network']);
+      expect(sp?.crimeTypes?.map((c) => c.desc), road).toEqual([GOV, RICH, NETWORK_THEFT, NETWORK_THEFT]);
+      if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual([HOOK, SMUG_HOOK, 'A miller is short of grain.']);
+    }
+  });
+
+  it('every house of crime closed: the guild\'s lines read as in a town without it, its row and the smuggling hook leave, the label leaves, the survival line has no network', async () => {
+    await close([GUILD, GANGS, SMUG]);
+    for (const [road, doc] of Object.entries(await roads())) {
+      const sp = doc?.economicState?.safetyProfile;
+      expect(sp?.safetyDesc, road).toBe('The criminals are the government here. Organized crime keeps its own kind of order: protection is bought, and those who cannot pay go without.');
+      expect(sp?.criminalInstitutions ?? [], road).toEqual([]);
+      expect(sp?.crimeTypes, road).toEqual([
+        { type: 'Criminal governance', desc: GOV.replace("The thieves' guild", 'Organized crime') },
+        { type: 'Survival crime', desc: NO_NETWORK_THEFT }, { type: 'Famine theft', desc: NETWORK_THEFT }]);
+      if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual(['Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is whoever holds this quarter.',
+        'A miller is short of grain.']);
+    }
+  });
+
+  it('the gangs closed alone: their label leaves (a label that is not the house\'s name); the guild\'s lines and the network line stay', async () => {
+    await close([GANGS]);
+    for (const [road, doc] of Object.entries(await roads())) {
+      const sp = doc?.economicState?.safetyProfile;
+      expect(sp?.criminalInstitutions, road).toEqual(["Thieves' Guild (Powerful)", 'Smuggling Network']);
+      expect(sp?.safetyDesc, road).toBe(LEAD);
+      expect(sp?.crimeTypes?.map((c) => c.desc), road).toEqual([GOV, RICH, NETWORK_THEFT, NETWORK_THEFT]);
+      if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual([HOOK, SMUG_HOOK, 'A miller is short of grain.']);
+    }
+  });
+
+  it('the guild closed alone, renamed by its maker: its label leaves by its catalogue id; the smuggling hook stays', async () => {
+    await close([GUILD]);
+    for (const [road, doc] of Object.entries(await roads())) {
+      const sp = doc?.economicState?.safetyProfile;
+      expect(sp?.criminalInstitutions, road).toEqual(['Rival Gangs', 'Smuggling Network']);
+      if (hooks(road, sp)) expect(sp.plotHooks, road).toEqual(['Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is whoever holds this quarter.',
+        SMUG_HOOK, 'A miller is short of grain.']);
+      expect(sp?.crimeTypes?.map((c) => c.type), road).toEqual(['Criminal governance', 'Survival crime', 'Famine theft']);
+      expect(sp?.crimeTypes?.[1]?.desc, road).toBe(NETWORK_THEFT);
+    }
+  });
 });

@@ -1,7 +1,7 @@
 # EDIT MODE: STATE (EDIT MODE 6, at work; succeeding EDIT MODE 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 6, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
-2026-12-18 at about 15:55 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
+2026-12-18 at 15:58 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
 `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` this lane builds THE SERVER HALF alone: 225 through its
 generator, the reads, and the cases under `tests/security/`. The page (U2 to U6) is EDIT PAGE 1's, on `lane/edit-page-2026-12-18`.
 
@@ -52,8 +52,20 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       BUILT there before its word. `671213a9` ACCEPTED by the chair (11:38 UTC); `d9f38aad` ACCEPTED (12:37 UTC).
       RULED BY THE CHAIR BY MESSAGE at 12:37 UTC: (3) a service a closed house offers leaves whole, in every list; one an open
       house offers stays: MEASURED HOLDING on `3d6c1c61`; the sweep pins it, with a positive control; ITS PLANT: BUILT (EDIT MODE
-      6): the veil's own drop of a closed house's services (217's field cut) taken out, the sweep red; put back, sha256 equal. (4 (a)) a figure or text that the closed houses ALONE decide reads as in a town
-      without them: NOT BUILT. (4 (b)) A LIMIT: Figures worked out over the whole town are served as computed.
+      6): the veil's own drop of a closed house's services taken out, the sweep went red; put back, sha256 equal. (4 (a)) a figure or text that the closed houses ALONE decide reads as in a town
+      without them: MEASURED by EDIT MODE 6 and sent to the chair by message; BUILT for every line the measure left no choice
+      on, red first with plants (below): with no thieves' guild left open, its lead, its row and its hook read as in a town
+      without it and its own row of crime leaves; with no smuggling house left open, a smuggling hook leaves; with no house of
+      crime left open, the survival line is the one with no network. TWO CHOICES WAIT FOR THE CHAIR'S RULING (the criminal
+      income row; the services a town without such houses would hold): NOTHING BUILT for them. A FINDING WAS SENT TO THE CHAIR
+      BY MESSAGE by EDIT MODE 6 (security class), and cured as proposed: a closed house of crime is withheld under every
+      spelling the served record copies it by, a maker's rename included; a spelling an open house also gives stays.
+      (4 (b)) A LIMIT: Figures worked out over the whole town are served as computed.
+      SQUARING (j) WITH (4 (b)), in plain words: (j) covers the figures a players' page prints for each power (its share, its
+      rank and the like, `printedFigures.js`): none is computed with a closed power, and a closed power prints by its name
+      alone. (4 (b)) leaves every figure the engine works out over the whole town, open and closed houses together: the share
+      of the shadow economy, the safety reading and its words, the economy's priorities and totals, and the lines chosen from
+      them. No claim of protection covers those.
   4. The Sharing fields into the copy (Y-7 point 6): BUILT (EDIT MODE 4). The title, the summary, the description, the
      picture and its words, and the tags are taken into the copy at the press, at a share that begins and in the
      backfill, and laid by `_shared_row`; the listed read, the tiles (the list, the maker's other towns, From the maker)
@@ -135,9 +147,11 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | E1's owed points (G (c)): an open card that carries a closed house | nothing spells the house on any road, pressed or not; the people and their ties stay, by name | red on `359fd227` | the house's ids kept: red; the copies' cut out: red; the keys' cut out: red; sha256 equal after each |
 | E1's owed points (G (d)): parity | the server's test of a house the veil may hide whole equals the client's over the catalogue, born houses and declared spellings | a pin (they agreed) | one declared spelling taken out of the server's test: red; sha256 equal after |
 | the find, ruled at 11:35 UTC: the sweep | generated towns of every tier, two seeds; every such house closed, on the four roads, then each alone: no string is its name or catalogue id, no kind of crime it alone gives is told | red on `671213a9` | the name cut out: red; the kinds read again out: red; sha256 equal after each |
-| the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the services' drop in 217's field cut taken out: red; sha256 equal after |
+| (4 (a)), in the sweep (EDIT MODE 6) | no label of a closed house of crime in the safety list, no smuggling hook with no smuggling house open, no network survival line with no house of crime open; the label table covers every listed label; a positive control of a label that is not its house's name | the label: red on `4a976521` | the other spellings not passed to the cut: red; sha256 equal after |
+| (4 (a)), a town of every such line (EDIT MODE 6) | open: every line served as held (the positive control); all closed: the guild's lead, row and hook read as without it, its row of crime and the smuggling hook leave, the label leaves, the survival line has no network; the gangs alone: their label leaves, the rest stays; the guild alone, renamed: its label and spellings leave by its catalogue id; on the listed, import and players' reads, and the hooks on the one road that serves them (the switch on "No") | red on `4a976521` (three of four) | the other spellings not passed: red; the lines' cut not called: red; sha256 equal after each |
+| the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the veil's own drop of a closed house's services taken out: red; sha256 equal after |
 
-The case file now holds 25 of 25.
+The case file now holds 29 of 29.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -281,7 +295,8 @@ Nothing yet.
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
-is built and what is owed. Never pushed; a successor asks the chair for them.
+is built and what is owed; 16:16 UTC, two new reads for the maker alone (the preview read and the status) and the order after
+(r); 16:19 UTC, the plant accepted, pushed words say what only. Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
@@ -311,29 +326,32 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 5 closed at its context line. Its last push is the lane's tip; read the lane by name.
+EDIT MODE 6 is at work; its last push is the lane's tip; read the lane by name. Its order is the chair's of 16:16 UTC.
 
-1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `CHAIR-HANDOFF-TWENTY-SECOND.md`, for entries newer
-   than Y-17 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them, and for its
-   ruling on EDIT MODE 5's finding (sent by message).
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 24 of 24, `tests/security/closedPowerFigures.test.js`
+1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
+   for entries newer than Z-1 naming EDIT MODE. E1's rulings were given by message only; a successor asks the chair for them.
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 29 of 29, `tests/security/closedPowerFigures.test.js`
    3 of 3; the whole-chain files as listed in the newest commit's message.
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook or a test that boots the chain runs.
-4. E1: built as ruled, through the chair's ruling of 12:37 UTC (3), its plant built (EDIT MODE 6). OWED FIRST: (b) the ruling of 12:37 UTC (4 (a)), ruled by the chair by message: a figure or text the closed
-   houses alone decide reads as in a town without them; measure first what the engine gives there, then build, red first,
-   with a plant; ask the chair for the ruling's words. (4 (b)) is a limit, named above; nothing is built for it.
-5. Then `tests/security/hostedDefaultGrants.pglite.test.js` (red since 225): class 225's functions in
-   `tests/security/functionGrantClasses.js` by their grants (the press granted to signed-in accounts; every helper revoked
-   from everyone: `_closed_ids_cut`, `_closed_houses_cut` and `_closed_names_cut` among them), the classes SENT TO THE
-   CHAIR BEFORE THE PUSH; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name.
-6. Then E3 by kind and E3b (a secret's eye is a mark of its own, never `revealDm:false`), E6, E8, E9 at 225, E10, E11
-   (E11 also takes the served list of edits off every read, by Y-6); then U2 Sharing in the Community tab (its Share
-   calls the press, `update_shared_page`, after the share itself); U3 Edit mode on the dossier (Y-6: no eye and no quill
-   on a shared page or in "Preview as reader"; a closed card drawn by its name alone, no empty box, on a shared page and
-   in "Preview as reader", which cuts the maker's own record as the reads do; Y-9 the rewind, a case for its points 3 (b)
-   to (e); Y-10 leads fixed, cases for its point 3 (d) and (e), red first; Y-11 the foundations not editable, no quill and
-   no rewind on them, the server refusing such an edit on every write, a case each, red first; read Y-9 to Y-11 whole
-   first); U4 the switch in step with the eyes; U5 Import hidden on a Gallery settlement's page, and the ruled words; U6
-   pictures. Send the chair each security unit's sha the moment it is pushed, and end the turn.
+4. (r) (the ruling of 12:37 UTC, 4 (a)): built but for the two choices the chair rules (the criminal income row; the services a
+   town without such houses would hold); build them as ruled, red first, with a plant.
+5. THE TWO READS FOR THE MAKER ALONE (the chair's 16:16 message): (S1) the preview read, what a reader on the given way would be
+   sent if the maker pressed now, for the maker alone, writing nothing; its case a parity (the preview before a press equals the
+   reader's read after it, field for field, times aside, on each way, over every kind of cut), with a plant; a never-shared
+   town previews its first share. (S2) the status: shared or not, the way, the last press's time, and up to date (true exactly
+   when a press now would change nothing readers are sent), a case for each change named, red first, with a plant. Working
+   names `preview_shared_page` and `shared_page_status`; the moment they exist, state each under the stored shapes in plain
+   words (name, what it takes, what it returns).
+6. E3b: the mark a secret's own eye writes, stated under the stored shapes in plain words the moment it is ruled.
+7. The server's refusal of an edit of a part that cannot be edited (Y-11 point 4 (f)) and what Y-10 point 3 (d) needs, a case
+   each, red first; then say under the stored shapes which parts the server accepts an edit of.
+8. E11 (an edited part sent in place of the generated words, never both), which also takes the served list of edits off every
+   read (Y-6).
+9. `tests/security/hostedDefaultGrants.pglite.test.js` (red since 225): class every function of 225 in
+   `tests/security/functionGrantClasses.js` by its grants (the press and the two new reads granted to signed-in accounts;
+   every helper revoked from everyone), THE CLASSES SENT TO THE CHAIR BEFORE THE PUSH; run it and
+   `migration213AccessClosures`, `galleryMakerIdentity` by name.
+10. E3 by kind, E6, E8, E9 at 225, E10.
+Each security unit's push is sent to the chair with its sha, and the turn ends.
