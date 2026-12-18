@@ -21,9 +21,21 @@ the seating's expected `9a9352da23ca`, the exception of its seating message; tol
 Y-15 point 4 and the chair's message of 08:26 UTC. Its pushes continue the table below from 16; its work is in the
 section CURES AFTER 4 below.
 
+CURES AFTER 5 (successor, seated 2026-12-18 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message
+in the chair's `seats/` folder under `docs/chair/2026-12-18/twenty-third/`; the same start file, sha256 `53f5e946...6647f2`,
+matched) took the lane at `38128474a62f0ab2963f634ce97d7bd8e16359e2` (read by name; checkout equal). It holds the same
+chain, Y-17 point 2 (its first work, in its order), Y-18 and Z-1. Its pushes continue the table below from 21; its work is
+in the section CURES AFTER 5 below.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
+(push 21); (b) BUILT (push 20); (c) L28 the raw button: NEXT; then (d) L28's census, (e) L25's attribution and the
+`accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
+and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
+BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
 
 CURES AFTER 4'S PLACE (read first; it supersedes the "NEXT, IN ORDER" of point 5 where they differ). BUILT: Y-15 point 4
 (d) (push 16), (a) (push 17), (b) whole (push 18; ARM 3's strip by the chair's 09:01 ruling, push 20). HELD by Y-15: (c) and (e). THE CHAIR'S
@@ -129,7 +141,9 @@ point 5.
 | 17 | `ffa291329658` | CURES AFTER 4: L17 `voiceMechanics` (Y-15 (a)): a doctype's `!` is not a word; the inline script passes by one declared row |
 | 18 | `5ef950fca` | CURES AFTER 4: L19 `presumedThings.walker` (Y-15 (b)): the rows follow the words; ARM 3's new strip named |
 | 19 | `afba6a222908` | CURES AFTER 4: STATE; the L23 runbook draft (a record, not the runbook); L25 and L28 measures; CURES AFTER 4 closed |
-| 20 | (this commit) | CURES AFTER 4, after its close, on the chair's ruling of 09:01 UTC: ARM 3's `ActionLine.jsx :: node` banked under one ruled after-base reason; L19 whole |
+| 20 | `38128474a62f` | CURES AFTER 4, after its close, on the chair's ruling of 09:01 UTC: ARM 3's `ActionLine.jsx :: node` banked under one ruled after-base reason; L19 whole |
+
+| 21 | (this commit) | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -531,6 +545,16 @@ server centres them on the base too (its style order differs), so no browser cas
   seat (CURES LOOK 1 unit (22) item 1, `6225ad22c1`, a ruled look; the bar's other seats are raw buttons in the same file).
   `Button` and `IconButton` add their own press motion and classes (`oc-m-press sf-btn`), so drawing the seat with either
   changes the ruled look: NAMED TO THE CHAIR, nothing changed, the ceiling not raised.
+
+## CURES AFTER 5
+
+- L23, Y-17 point 2 (a) (push 21). RED on `38128474a62f`, by name: `tests/docs/deployRunbookFreshness.test.js` "names the
+  current migration head file" and `tests/lint/testRatchet.test.js` "an OWNER-GATED row leaves the census only against a
+  NAMED GRANT" (2 of 101). CURE: `L23-DEPLOY-DRAFT.md`'s head line (the filename alone, 217 to 224) and its seven entries
+  (with the line before them) put into `docs/DEPLOY.md` after 217's paragraph and before "Read these preambles", exactly as
+  drafted; nothing else of the runbook changed. 101 of 101. The draft file stays beside this STATE as the record.
+  FOR THE MERGER: when the Edit mode lane joins, the runbook's head moves to its migration (225): that entry is the
+  merger's.
 
 ## CURES AFTER 4 CLOSED
 
