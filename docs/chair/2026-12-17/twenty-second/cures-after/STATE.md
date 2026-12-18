@@ -27,9 +27,26 @@ matched) took the lane at `38128474a62f0ab2963f634ce97d7bd8e16359e2` (read by na
 chain, Y-17 point 2 (its first work, in its order), Y-18 and Z-1. Its pushes continue the table below from 21; its work is
 in the section CURES AFTER 5 below.
 
+CURES AFTER 6 (successor, seated 2026-12-18 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message in the
+chair's `seats/` folder; start file `START-SUCCESSOR.txt` at the record's `d0bcc06aa547`, sha256 `53f5e946...6647f2`, matched)
+took the lane at `2eaac2c441be8c6316da7f1d9302e29d3dda9732` (read by name; checkout equal). It holds the same chain, Z-1, Z-6
+point 4 and Z-7 points 3 to 5. Its pushes continue the table below from 31; its work is in the section CURES AFTER 6 below.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). Z-7 point 5, in order: (a) BUILT, the guard
+`tests/design/routeSheetFloors.test.js`; (b) BUILT, ruled YES by the chair at 18:02 UTC (the names move; the six controls grow
+with them; a fixed box is measured at 1440 and 640 and its words must stand whole); (c) BUILT; (d) BUILT in the guard (the
+device named and checked). NEXT: (e) every dossier case of look, order and a phone's overflow, run by name, a break cured where
+it lies (by the box, never by the size); the neighbour card's two tabs (`.lk-edit-tab`, min-height fixed) measured at 1440 and
+640; the bookmark's action lines' widths at 1280, 1440 and 1920 named in STATE FOR THE MERGER (CURES BROWSER 1's guard: whole on
+one line where the box reaches 13.5rem); (f) pictures old beside new at 1440 and 390 from the built site (`vite build --mode
+e2e`, `vite preview`): the Overview, a field-list tab, a card tab, the bookmark, the Gallery town page with comments, each of
+the six controls in one crop pair at least, one whole dossier page; filed in `pictures/` beside this file, paths sent to the
+chair; nothing else built upon (b) before they are sent; (g) then the inline census banked exactly (see CURES AFTER 5'S PLACE
+(3)). Then L31 onward as below.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 5 CLOSED at its line after push
 30. BUILT: Y-17 point 2 (a) L23 (push 21, and the chair's one word, push 28); (b) (push 20); (c) L28 the raw button (push 22);
@@ -175,7 +192,8 @@ point 5.
 | 27 | `da9c2907a9` | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
 | 28 | `e831034e17` | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
 | 29 | `de97797d82` | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
-| 30 | (this commit) | CURES AFTER 5: STATE whole; the sheet arm's measure (88 reds) sent; the two measure tools kept beside STATE; CURES AFTER 5 closed |
+| 30 | `2eaac2c441` | CURES AFTER 5: STATE whole; the sheet arm's measure (88 reds) sent; the two measure tools kept beside STATE; CURES AFTER 5 closed |
+| 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, (this commit) | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -704,6 +722,33 @@ server centres them on the base too (its style order differs), so no browser cas
   stylesheet arm FIRST (every font-size of every sheet a route reaches, resolved, against the floors), red first; cure each red
   by the smallest clearing size; ONLY THEN bank the inline count; if the arm reds more than about fifteen places, stop after the
   measure and send the table.
+
+## CURES AFTER 6
+
+- Z-7 point 5 (a), THE SHEET ARM (push 31). `tests/design/routeSheetFloors.test.js`: every font-size of every sheet a route or the
+  shell reaches (70 sheets, 646 sizes judged, one per selector and width), resolved at 390 and 1440 (media; the cascade within a
+  sheet and selector; var() through every sheet under `src/`, a definition in a media block only where it holds; clamp, min,
+  max, calc), against 12 px (phone) and 14 px (desk). A form it cannot resolve must be relative to its parent (em, %, inherit,
+  a container unit). Controls on strings. RED FIRST on `2eaac2c441be`: 86 reds (77 `var(--lk-t5)` at 1440, 4 eyebrow, 4
+  `galleryVisit.css`, 1 `index.css`); the measure's 88 counted the device's two.
+- (d) THE LAYOUT DEVICE (push 31): `.lk-houses-page .lk-houses-links` (`organicInstitutionsRoll.css`, font-size 0) is named in
+  the guard's LAYOUT_DEVICES; a size of nought anywhere else reds; the device's `> *` rule must size its children above both
+  floors, and the markup that carries the class (`InstitutionsTab.jsx`, parsed) must hold no words of its own (only spaces).
+- (c) (push 31): `galleryVisit.css` `.gv-comment__maker` 0.68rem to 0.75rem, and 0.875rem from 640 px; `.gv-comments__count`
+  0.85rem and `.gv-comment__pinned` 0.8rem kept on a phone, 0.875rem from 640 px; `index.css` `.root-error-boundary pre` 12px
+  kept on a phone, 14px from 640 px. 86 to 81. LOOK MOVES FOR STRIKING, old beside new above.
+- (b) THE TWO NAMES (push 31, ONE COMMIT OF THEIR OWN, `b574738d6`): `TYPE_FLOORS` in `src/design/organic/fluidScale.js`;
+  `organicCssFloorsBlock()` in `src/design/organic/index.js`; `scripts/gen-organic-vars.mjs` appends it after the :root block:
+  `:root { --oc-type-eyebrow: 0.75rem; }` and `@media (min-width: 640px) { :root { --oc-type-eyebrow: 0.875rem; --oc-type-uiS:
+  0.875rem; } }`. OLD BESIDE NEW: uiS 12.0 to 12.5 px (fluid) at every width, now the same below 640 and 14 px from it; eyebrow
+  11 to 12 px (fluid), now 12 px below 640 and 14 px from it. TYPE and `organicCssRootBlock` unchanged: the stored samples do not
+  move (`organicSamples` is red on the base by the same file, `dossier-desk.html`). 0 reds. WHAT READS THE NAMES, measured and
+  sent before the move: 99 sheet declarations (font-size only) and two inline (`CardVoice.jsx` DM_MARK,
+  `WizardOutputToolbar.jsx` LOOK_LABEL); the controls among them: `.lk-act__press`, `.lk-tabs__group`, `.lk-edit-tab`,
+  `.lk-fold__summary`, `.lk-sl-list a`, `.oc-rubric` (Register's summary). The 15 unit files that read the names or the tokens:
+  green but three base reds (`organicSamples` 1, `dossierRailLive` 1, `sectionListLive` 1, each on the base table).
+- THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
+  PLAN above.
 
 ## CURES AFTER 5 CLOSED
 
