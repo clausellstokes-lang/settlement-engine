@@ -560,7 +560,7 @@ export function NPCInlineCard({
           )}
           {npc.activeConstraint && (
             <p style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.danger,margin:'4px 0',lineHeight:1.4}}>
-              <span style={{fontWeight:700}}>Constraint: </span><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/>
+              <ConstraintWords npc={npc} lead={<span style={{fontWeight:700}}>Constraint: </span>}><MentionText text={npc.activeConstraint} selfId={entityIdFor('npc', npc)}/></ConstraintWords>
             </p>
           )}
           {(wants.length > 0 || disposition.length > 0 || standingWord || dealing) && (
@@ -630,3 +630,4 @@ export function NPCInlineCard({
     </div>
   );
 }
+import { ConstraintWords } from './tabs/personFieldWords.jsx'; // EDIT TABS 1 (G-T7): the constraint through the kit; at the end of the file, so no cited line moves

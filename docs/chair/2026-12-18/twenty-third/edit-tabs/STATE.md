@@ -8,8 +8,8 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
 
 ## Where the lane stands
 
-- (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC (which crossed that push) built in the second push:
-  the quill on the constraint alone. WAITING FOR THE CHAIR'S READING of the first hang before tab (2) (the start file's rule on turns).
+- (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
+  alone); the chair's word of 20:22 UTC (the search's card through the kit, G-T7) built in the third push. The chair reads them whole.
 - (2) Relationships, (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
 - Pictures: NOT YET (RESUME PLAN).
 
@@ -58,9 +58,18 @@ served list keeps only entries that name a place in the record, and the kit writ
 is served; the person kind is not yet the server's (EDIT MODE 7's unit, after these tabs). On the readers' pages the kit is inert
 (G-T1), so nothing of an edit is drawn from the page's side either.
 
-ONE GAP, NAMED TO THE CHAIR: the dossier's search results draw a person through the old card (`NPCInlineCard`,
-`src/components/new/npcComponents.jsx`, not a file of this lane), which prints the stored constraint and not the maker's words. On
-the maker's own page only (no reader sees an edit). Not built.
+THE WORDS READ ONE WAY (G-T7, the chair's word of 20:22 UTC): the census of every place under `src/components/` that prints a
+person's constraint, a case (`tests/security/editTabsNpcsWordsOneWay.test.jsx`):
+
+| place | how it prints the constraint |
+|---|---|
+| `src/components/new/tabs/NPCsTab.jsx` (the person's card on the NPCs tab) | through the kit's `FieldWords` |
+| `src/components/new/npcComponents.jsx` (`NPCInlineCard`, the card the dossier's search results draw) | through `ConstraintWords` (`src/components/new/tabs/personFieldWords.jsx`, new), which is the kit's `FieldWords` with the lead left out where the words are all deleted (the chair's grant (a)) |
+| `src/components/new/tabs/personFieldWords.jsx` | the helper itself: prints nothing of its own |
+
+Outside `src/components/`: `src/domain/dossier/dossierSearch.js` matches the search on the stored words (it prints nothing; a
+search for the maker's words finds nothing until the town editor writes the record); `src/domain/regenerationPreservation.js` and
+`galleryVeil.js` print nothing. The sample towns' data files under `src/components/organic/samples/towns/` are data.
 
 WAITS, AND FOR WHOM:
 - The secret's eye (the start file's (f)): the server's builder has not stated a secret's mark. No eye on a secret, a goal or
@@ -97,6 +106,18 @@ after each plant.
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
 
+G-T7 (the chair's word of 20:22 UTC):
+
+| file | case | red first | plant (each taken out, the file's sha256 shown equal after) |
+|---|---|---|---|
+| `tests/security/editTabsNpcsWordsOneWay.test.jsx` (4) | G-T7: the census of the places that print a person's constraint, each classed and each through the kit | red on `0f14d8ea` | the search card's line off the kit: red (3) |
+| same | G-T7: the search's card prints the maker's words in Edit mode and out; words all deleted leave the lead out too | red (2) on `0f14d8ea` | the lead kept where the words are deleted: red |
+| same | G-T7: on a reader's page, with no provider and with a provider not the maker's, the card's markup equals the card with the kit and the helper away | green on `0f14d8ea` (equal by construction) | the helper wrapping its lead: red; the kit's inert `FieldWords` wrapping: red |
+
+G-T6 for the card's file: the 37 test files that name `npcComponents.jsx` or the search results, by name: 32 green; red on this
+tree and red alike on `0f14d8ea`: phoneChromeFloor.census 3, peopleRollProves 1, rawColorLiteral 1 (858, as the kit's base),
+proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e201...6f88`, `personFieldWords.jsx` `c7f4574e...897b`.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - Nothing.
@@ -112,6 +133,10 @@ after each plant.
 
 ## FOR THE MERGER
 
+- `src/components/new/npcComponents.jsx` (the chair's grant of 20:22 UTC): line 563, the constraint's lead and words handed to
+  `ConstraintWords`; and one import line added at the end of the file (`import { ConstraintWords } from
+  './tabs/personFieldWords.jsx';`), so no cited line moves (as HistoryTab.jsx keeps its last import). Nothing else in the file.
+
 - `src/domain/editKit/partFields.js` (EDIT KIT 2's file, changed beside it): one import line (`import { TAB_KINDS } from
   './kinds/index.js';`) after the import of `CARD_KINDS`, and one line `...TAB_KINDS,` at the end of `PART_KINDS`. Nothing else.
 
@@ -121,15 +146,15 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-1. `npm ci`. By name: `tests/security/editTabsNpcs.test.jsx` 12 of 12.
-2. Read the chair's record for Z entries newer than Z-9 that name EDIT TABS: the chair's reading of the NPCs hang (its ruling of
-   19:39 UTC is built: rule (m) and the constraint alone). Build what it rules on NPCs first; then the gap named above, if ruled.
+1. `npm ci`. By name: `tests/security/editTabsNpcs.test.jsx` 12 of 12, `tests/security/editTabsNpcsWordsOneWay.test.jsx` 4 of 4.
+2. Read the chair's record for Z entries newer than Z-9 that name EDIT TABS: the chair's reading of the NPCs hang (its rulings of
+   19:39 and 20:22 UTC are built: rule (m), the constraint alone, G-T7). Build what it rules on NPCs first.
 3. Then the tabs in order, each its own kind file under `src/domain/editKit/kinds/` added to `kinds/index.js`, each pushed alone with
    one message to the chair: (2) Relationships (`card:relationship`, `card:conflict`), (3) Power (`card:faction`; none on the kind's
    text or the ratings), (4) Overview (`card:tension`, `card:conflict`; stored words only), (5) Economics, Resources, Outlook,
    Defense (stored words only; the Outlook row of a stored word beside a bar hides its bar where the field holds an edit), (6)
    Institutions, Services, Magic (eyes only, `card:institution` where the veil may close the house). Crisis, Foundations, Daily
-   Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes their cards can take, no quill, said here. Every field passes rule (m) first; each kind gets its row in a table for
+   Life, Traditions, Rumors, Guidance, Plot Hooks: the eyes their cards can take, no quill, said here. Every field passes rule (m) first and carries G-T7's census of its printing places; each kind gets its row in a table for
    the server's builder. Each tab's cases in a new file
    `tests/security/editTabs<Tab>.test.jsx`, G-T1 to G-T6, red first, plants taken out with the sha256 equal.
 4. Pictures of each tab from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px, under
