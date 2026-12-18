@@ -117,3 +117,39 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     apart from every other builder's: the chair reads each first measure for that.
   - 4. TOLD THE OWNER at 16:02 UTC, in the chat: where the release stands, the five builders and why, the seal's
     placing and the media register's open row, the five signings still waiting. Nothing was asked.
+
+- **Z-3 THE FIRST MEASURES READ AND RULED: THE PREVIEW AND THE STATUS LINE ARE THE SERVER'S; THE SERVER BUILDER'S
+  ORDER CHANGED TO SERVE THE PAGE (written 16:11 UTC on 2026-12-18).**
+  - 1. EDIT PAGE 1's MEASURE (its P0) came at 16:02 UTC and was ruled by message at about 16:09 UTC. ACCEPTED: its
+    plan by unit and its table of the page's calls to the server. ITS TWO CHOICES STAND, the owner's to strike:
+    "Update open pages live" leaves the Sharing form (the design's point (7): the Live and Snapshot switch goes; the
+    stored column stays, unused); new Sharing writes the retiring frozen page's mode away before its press (the Edit
+    mode lane's STATE, EDIT MODE 1's choice).
+  - 2. RULED, "PREVIEW AS READER" IS A READ ON THE SERVER, FOR THE MAKER ALONE. THE GUARANTEE: it returns exactly what
+    a reader on the chosen way (the Gallery's page, or the private link's page) would be sent if the maker pressed
+    now, and nothing more; it writes nothing; anyone but the maker is refused. The page never rebuilds the cut itself:
+    the old projection made on the page is not the preview and does not ship as one. Its case is a parity: the preview
+    before a press equals the reader's read after it. WHY: one cut, in one place; a second cut written on the page
+    would have to be kept equal to the server's by hand, for ever.
+  - 3. RULED, THE STATUS LINE IS THE SERVER'S ANSWER (G-P5 of the page's start file made exact): "Your shared page is
+    up to date." shows exactly when a press now would change nothing that readers are sent; otherwise "You have
+    changes your shared page doesn't show yet." So one eye closed since the press, which acts at once (Y-5), leaves it
+    up to date; an edit, an opening, the switch either way or a Sharing field typed does not. While the answer is not
+    known, neither sentence shows.
+  - 4. EDIT MODE 6's ORDER, CHANGED by message at about 16:10 UTC so that the page waits least: the unit it is in
+    (what E1 still owes); then the two reads of points 2 and 3; then E3b, the mark a secret's own eye writes; then the
+    server's refusal of an edit of a part that cannot be edited (Y-10, Y-11); then E11; then the hosted default grants
+    guard, the new reads classed with the rest, its classes read by the chair before the push; then E3 by kind, E6,
+    E8, E9 and E10. The lane's STATE names each new read in plain words under the stored shapes the moment it exists:
+    that section is the page's contract.
+  - 5. FORGING 1's MEASURE (its F0) came at 16:05 UTC and was answered at about 16:10 UTC: its plan by file and its
+    six choices stand. Three notes went with it: the render made each frame is kept cheap; the film's length, from
+    which the arrival is mapped, is one named constant pinned by a case against the film itself; and a case shows the
+    screen running its whole plan when the film is expected to play and never starts. On its base 36 cases in 11 test
+    files that name its files are red, none of its making: they are the fix-list builders'.
+  - 6. CURES AFTER 5 reported in at 16:01 UTC and began Y-17 point 2 (a).
+  - 7. CORRECTED, THE CHAIR'S OWN STAMPS: the three messages of points 1, 4 and 5 carry the times 16:14, 16:16 and
+    16:17 UTC in their first lines. Those were the chair's guesses, not read from the clock, and each runs some five
+    minutes ahead: the messages went between 16:08 and 16:11 UTC. A builder's STATE that lists them by their stamps is
+    right to do so; the clock's times are the ones above. From here every time the chair writes is read from the clock
+    first (rule 29).
