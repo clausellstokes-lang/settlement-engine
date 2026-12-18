@@ -33,12 +33,20 @@ function collect() {
   };
   const words = (el) => (el.innerText || '').replace(/\s+/g, ' ').trim();
   const clear = (c) => !c || c === 'transparent' || /rgba\([^)]*,\s*0\)$/.test(c);
+  // RE-AIMED (CURES BROWSER 3): a ground of its own may be drawn as the element's own layer behind its words, its `::before`
+  // (the chosen tab's blot, `.lk-tabs__sub.is-on::before`, styles/organicDevices.css: a masked ground of the chosen ink where
+  // the plain box of that ink stood); such a layer is the element's own ground, read as its box was.
+  const ownLayer = (b) => {
+    const ps = getComputedStyle(b, '::before');
+    if (!ps.content || ps.content === 'none' || ps.position !== 'absolute') return false;
+    return !clear(ps.backgroundColor) || (ps.backgroundImage && ps.backgroundImage !== 'none');
+  };
   // a box: a ground of its own, or an edge at both sides (a single rule above or below is a rule, not a box)
   const boxed = (b) => {
     if (!b) return false;
     const cs = getComputedStyle(b);
     const edge = (side) => parseFloat(cs[`border${side}Width`]) > 0 && !clear(cs[`border${side}Color`]) && cs[`border${side}Style`] !== 'none';
-    return !clear(cs.backgroundColor) || (cs.backgroundImage && cs.backgroundImage !== 'none') || (edge('Left') && edge('Right'));
+    return !clear(cs.backgroundColor) || (cs.backgroundImage && cs.backgroundImage !== 'none') || (edge('Left') && edge('Right')) || ownLayer(b);
   };
   // a tab is drawn as a tab where the chosen tab of its list is drawn as a box
   const chosenTab = (t) => (t.closest('[role="tablist"]') || t.parentElement).querySelector('[role="tab"][aria-selected="true"]');
@@ -98,10 +106,21 @@ function resolveInk(i) {
   return c;
 }
 
-/** The colour of the first ground behind the i-th clickable word, or null where a picture lies behind it first. */
+/** The colour of the first ground behind the i-th clickable word, or null where a picture lies behind it first. RE-AIMED
+ * (CURES BROWSER 3): an ancestor's own layer behind its content (`::before`, laid absolute) lies over its ground and is read
+ * first: a ground of a colour is that colour; a picture (a border image or a background image) is a picture. The dark bar of a
+ * settlement's page is such a layer since DOSSIER GROUND 6 (styles/siteWash.css: the bar lays its own ground aside and its
+ * `::before` draws the sheet's dark band as a border image). */
 function groundOf(i) {
   const el = document.querySelector(`[data-census="${i}"]`);
   for (let a = el; a; a = a.parentElement) {
+    const ps = getComputedStyle(a, '::before');
+    if (a !== el && ps.content && ps.content !== 'none' && ps.position === 'absolute') {
+      const pm = /rgba?\(([^)]+)\)/.exec(ps.backgroundColor);
+      const pp = pm ? pm[1].split(',').map(Number) : [];
+      if (pp.length && (pp.length < 4 || pp[3] > 0.5)) return ps.backgroundColor;
+      if ((ps.backgroundImage && ps.backgroundImage !== 'none') || (ps.borderImageSource && ps.borderImageSource !== 'none')) return null;
+    }
     const cs = getComputedStyle(a);
     const m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor);
     const parts = m ? m[1].split(',').map(Number) : [];
