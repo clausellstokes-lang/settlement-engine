@@ -146,7 +146,7 @@ From `npm run build` on this push's tree, by the same reader:
 
 ## (B5) PICTURES
 
-Ten pictures, old beside new, and a README in plain words: `docs/chair/2026-12-18/twenty-third/blot/pictures/`.
+Twelve pictures, old beside new (the sixth pair, the main tabs, is the picture Z-7 point 7 lists for the owner's striking), and a README in plain words: `docs/chair/2026-12-18/twenty-third/blot/pictures/`.
 
 ## CHOICES MADE, FOR STRIKING
 
