@@ -152,12 +152,15 @@ function apply(settlement, change) {
     _government: powerStructure.government ?? null,
     _prosperity: economicState.prosperity || null,
   };
+  // A2 (the chair, 21:02 UTC): the town's people's "How they deal" lines held, as the forge's reroll holds the kept
+  // people's (regenerationPreservation.js :: keptDealingOf), so a titled face's line is none another person holds
+  const dealingHeld = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
   /** @returns {Rec} */
   const birth = (/** @type {number} */ attempt) => {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: null },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: dealingHeld },
     )));
     settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)));
     card.id = id;

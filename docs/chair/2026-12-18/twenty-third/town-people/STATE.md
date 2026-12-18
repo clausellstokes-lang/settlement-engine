@@ -12,7 +12,8 @@ screen.
 2. (P1), first half, ADD A PERSON: `af9d3a80276e0e65ca45b2812ad78174952a3eae`.
 3. The measure before the removal: `650e57ebc1a28517b1529063af8cc2ffef91d90f`. RULED by the chair at 21:02 UTC: the add
    stands with A1 to A4; the removal ruled (R-1 to R-10); the door's two changes D-1 and D-2 first.
-4. D-1 AND D-2, the door's two changes: this push, alone; its sha to the chair (the institutions' builder is seated on it).
+4. D-1 AND D-2, the door's two changes: `8093fd6356009c2da51f7ef6d8a0bc82bd659006`, alone, sent to the chair.
+5. A2 and R-7's measure, with a STOP on R-7 (below): this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -112,6 +113,38 @@ GATES BY NAME, red on the base and not this lane's (COMMON: no repair of unrelat
 `tests/lint/domainAnyCastBaseline.test.js` and `tests/lint/domainStrictBaseline.test.js`, 4 red on
 `6a69553748aa` and the same 4 here; no file of this lane is named in them.
 
+## R-7's MEASURE: THE SEAT'S HOLDER REMOVED (a STOP sent to the chair)
+
+`node docs/chair/2026-12-18/twenty-third/town-people/scripts/m-seat.mjs`: on the fourteen towns, the seat's holder
+(`seatHolder.js :: seatCandidatesOf`, first) removed with their ties, and the ranks below them closed up by one (R-6).
+
+| town | holder removed | the readers read next | how | vacant modifier / keeper |
+|---|---|---|---|---|
+| thorp/plains/road | the head shepherd (rank 1) |  | no one | false/false |
+| hamlet/forest/isolated | the steward (rank 1) |  | no one | false/false |
+| village/hills/river | the boat-master (rank 1) | the fishmonger | the power's next first | false/false |
+| village/coastal/port | the boat-headman (rank 1) | the salt master | the power's next first | false/false |
+| town/riverside/road | the senior guild master (rank 1) | the granary keeper | the power's next first | false/false |
+| town/mountain/mountain_pass | the master smith (rank 1) | the customs collector | the power's next first | false/false |
+| town/desert/crossroads | the senior guild master (rank 1) | the customs collector | the power's next first | false/false |
+| city/plains/crossroads | the senior guild master (rank 1) | the mint master | the power's next first | false/false |
+| city/coastal/port | the monarch (rank 1) | the chief magistrate | the power's next first | false/false |
+| city/forest/river | the senior guild master (rank 1) | the chief magistrate | the power's next first | false/false |
+| metropolis/riverside/port | the exchange master (rank 1) | the master of granaries | the power's next first | false/false |
+| metropolis/hills/road | the senior guild master (rank 1) | the master of granaries | the power's next first | false/false |
+| village/mountain/isolated | the master of the hunt (rank 1) | the alewife | the power's next first | false/false |
+| town/plains/port | the senior guild master (rank 1) | the wharfinger | the power's next first | false/false |
+
+So the seat PASSES in 12 towns (the governing power's next first, by R-6's close-up) and stands EMPTY in 2 (the thorp
+and the hamlet, where the holder was the governing power's only member). THE STOP: the simulator's one writer of the
+empty-seat state is the `succession_void` crisis's branch in `src/generators/power/stressFactions.js` (near line 161):
+it adds `vacant` to the governing power AND halves its power, multiplies the noble powers' by 1.8 and appends to their
+descriptions "The succession crisis has transformed latent noble power into active leverage. Every claimant needs their
+backing." Run for a removal, that writer would print a succession crisis that did not happen and move the worked-out
+power figures. The `vacant` modifier alone (with no keeper, as no member stands) is read by `seatKeeper.js`, whose
+keeper line is then empty. Not built; the chair's word asked. The readers' pages (Overview, Power, Summary) and the
+record's battery are not yet measured for this table.
+
 ## THE MEASURE BEFORE THE REMOVAL (sent to the chair; the removal waits on its word)
 
 `node docs/chair/2026-12-18/twenty-third/town-people/scripts/m-remove.mjs`, on the fourteen towns (492 people): what
@@ -148,6 +181,12 @@ ranks it finds; the Institutions tab carries a house with no face as `face: null
 9. The tie's words are drawn without the town's other ties' words held (the tie writer holds only the words of the
    ties it draws in one call): a newcomer's tie may repeat another tie's sentence.
 10. An added person's power band reads the record's stored config, not the regeneration's seat law.
+11. A2 BUILT: the add hands the town's people's "How they deal" lines as `heldDealing`, as the forge's reroll does
+    (`regenerationPreservation.js :: keptDealingOf`). FOUND: that option reaches only a titled face's first draw
+    (`presentationOnce`); the title's draw-free settle step that follows (`poolMap.js :: settleTitleLines`) takes the
+    next ADMITTED line without holding the town's lines, so a held line can still come back. On `amend-m2-7` (a city)
+    an added "the master fishmonger" takes the fish market's face's line. The forge's reroll does the same. So no T1
+    assertion on it; told to the chair.
 
 ## FOR THE MERGER
 
@@ -177,13 +216,35 @@ None.
 A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
-   tests/domain/townEdit/proof.test.js`.
-3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
-   `lane/chair-2026-11-08`) for entries newer than 19:20 UTC on 2026-12-18 that name TOWN PEOPLE.
-4. Next unit: the REMOVAL of (P1), after the chair's word on the list of pages that assume a person (sent at this
-   push; read the chair's file for it). What a removal cleans: ties from and to the person, the handler that pointed
-   at them (`npcs[].allegiance.handler`), their role in a crisis's cast (`stress.cast.roles`, also `stressors`),
-   goal intents that target them (`npcs[].goal.intent.*.target {kind:'npc', id}`) and goal and secret lines that name
-   them (written again by the simulator's writer on a stream keyed by the person and the removal), the prose that
-   names them (`prominentRelationship`, `pressureSentence`); and what is left without a person LISTED in the delta.
-   Then (P2) the working copy, then (P3).
+   tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js` (37 green).
+3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
+   for entries after Z-9 naming TOWN PEOPLE; the chair's message of 21:02 UTC on 2026-12-18 (the removal's rules R-1 to
+   R-10, A1 to A4, the order) should stand there. Its words govern this plan.
+4. THE ORDER THE CHAIR GAVE: D-1 and D-2 (DONE), the removal with R-7's measure inside it and A2 (A2 DONE; the measure
+   DONE, its STOP sent: wait for the chair's word on the empty seat), then (P2) the working copy, then A1 with A3, then
+   (P3).
+5. THE REMOVAL, as ruled: `src/domain/townEdit/removePerson.js`, kind `remove-person`, `{ kind, id }`, refusal
+   `unknown_person`; one line in `kindTable.js`. Streams: the town's seed forked 'town-edit', 'remove-person', the
+   removed id, then a label per step and per person written. Rule: no name left hanging, nothing refused; whatever
+   named the person is made again by the function that made it on the town as it now stands, everything else held;
+   what cannot be is emptied and put in `left`. R-1 goals (`people/goals.js :: dealGoals`, keep every card but those
+   whose goal names the person) and secrets (their writer) that name them, the simulator's line under a maker's words
+   too; R-2 ties from and to removed, a person whose own tie pointed at them draws a new one (`drawTies`, sources that
+   person); R-3 the prominent tie (`narrativeGenerator.js :: genRelNarrative` over the ties now) and the pressure line
+   (its writer); R-4 a handler by the allegiance's own rule (`domain/people/allegiance.js`), else none and `left`
+   `handler_none`; R-5 a crisis's cast role and a lever's holder by `src/domain/crisis/crisisCast.js` on the town now,
+   the least that leaves the cast true, `stress` and `stressors` together, a role no one can take dropped and `left`
+   `role_empty`; R-6 a power's ranks close up (no draw), each a change line; R-7 the seat per the chair's word on the
+   STOP above (`seat_passed` / `seat_empty`); R-8 `no_face`; R-9 the maker's words and hides on the removed person
+   untouched, each in `left` by its address (`makers_words_on_removed`, `hide_on_removed`), the maker's words elsewhere
+   naming them in `left` (`makers_words_name_removed`); R-10 a last walk (the name as whole words) putting whatever
+   still names them in `left` (`still_names`, with where), and a word in STATE on what `simulationTrace` and
+   `generationCoherenceReceipt` hold of a person and whether any page prints from them. CASES: T4 for every person
+   anything names on the fourteen towns; T1 on every removal; the chain (the smallest town emptied one by one, and a
+   town with a crisis cast); the record's battery (`src/domain/coherence/recordBattery.js`, called as the forge's
+   receipt calls it) finds nothing new after an add and after a removal; render cases of the People, Power,
+   Institutions, Crisis, Overview and Summary tabs after each kind of removal, no throw and no hole; a page that
+   prints a hole NAMED for the pages' builder. The measure `scripts/m-remove.mjs` lists what names a person.
+6. (P2) THE WORKING COPY, per the start file; then A1 (the full-detail table first, pushed; then each printed line
+   dealt to the newcomer by its writer; the security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the
+   newcomer's rank after the last held where the forge ranks every member); then (P3).
