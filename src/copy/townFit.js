@@ -167,3 +167,48 @@ export const FORCE_WARNING = Object.freeze({
 export function forceWarning(townName, forgeRefuses) {
   return (forgeRefuses ? FORCE_WARNING.forceWarningNeverPlaced : FORCE_WARNING.forceWarningNotPlaced).replace('{town}', townName);
 }
+
+// THE WORDS OF A CRISIS'S FIT (TOWN FIT 2, unit F6).
+// The sentence of each reason `src/domain/townEdit/crisisFit.js :: crisisFit` gives, and of each thing that would bring
+// a held crisis back (`crisesHeld`). A town is spoken of by its name; a crisis as the Compendium prints it. Drafted for
+// the chair and the owner's striking; none ships as final.
+
+/** @param {number} n @returns {string} a small count in words, a larger one in figures */
+const countWord = (n) => ['no', 'one', 'two', 'three', 'four', 'five'][n] || formatCount(n);
+
+/**
+ * @typedef {{ townName: string, townSize: string, population: number | null }} CrisisSentenceContext
+ */
+
+/**
+ * THE SENTENCE OF A CRISIS'S REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `crisisFit`
+ * @param {CrisisSentenceContext & { crisis: string }} ctx `crisis` the crisis's key in the catalogue
+ * @returns {string}
+ */
+export function crisisReasonSentence(reason, ctx) {
+  switch (reason.code) {
+    case 'already-held': return `${ctx.townName} already faces this crisis.`;
+    case 'needs-size': return `Needs a ${sizeLower(reason.needs)} or larger. ${townIs({ ...ctx, institution: '' })}`;
+    case 'settings-chose': return `${ctx.townName} was forged with its crises chosen.`;
+    case 'count-full': return `${ctx.townName} already has ${countWord(reason.held)} crises, the most a settlement is forged with.`;
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'not-in-catalogue': return 'This crisis is not in the Compendium.';
+    default: return '';
+  }
+}
+
+/**
+ * THE SENTENCE OF WHAT BRINGS A HELD CRISIS BACK.
+ * @param {{ code: string } & Record<string, any>} ret a `returns` entry of `crisesHeld`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function crisisReturnSentence(ret, ctx) {
+  switch (ret.code) {
+    case 'chosen-in-settings': return `Chosen in ${ctx.townName}'s settings.`;
+    case 'authored-event': return 'Added by an event.';
+    case 'brought-by-isolation': return `An isolated ${sizeLower(ret.townSize)} can fall into famine.`;
+    default: return '';
+  }
+}

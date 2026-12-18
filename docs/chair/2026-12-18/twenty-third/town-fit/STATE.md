@@ -1,6 +1,8 @@
-# TOWN FIT 1: STATE
+# TOWN FIT: STATE (TOWN FIT 1, then TOWN FIT 2)
 
-Seat: TOWN FIT 1, a builder of the twenty-third chair (session of the chair: session_01FE9mEubYxA8vXKc7fexbKy).
+Seat now: TOWN FIT 2, seated at about 21:35 UTC on 2026-12-18 from the tip `a387a07eed32c0cb201cf1f2f6c638045d51a3dd`
+(TOWN FIT 1's close), by START-SUCCESSOR.txt (sha256 `53f5e946...47f2`, matched); TOWN FIT 1's start file binds it.
+Seat before: TOWN FIT 1, a builder of the twenty-third chair (session of the chair: session_01FE9mEubYxA8vXKc7fexbKy).
 Branch: `lane/town-fit-2026-12-18`, made at `6a69553748aaf114db7a1b3745195acfa27b1fc9` (AMEND 1's close, the twelfth
 merge with the measure). Start file: `docs/chair/2026-12-18/twenty-third/prompts/START-TOWN-FIT-1.txt` on the chair's
 record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a`, matched at seating).
@@ -16,7 +18,9 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
 | (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken | `1372cef3e` |
 | (F4) the warning and its hard form, by one allow row of the style law (the chair's ruling of 20:45 UTC) | built, cases green, plants shown | this push |
-| (F5) the list a maker picks from | built, cases green, plants shown | this push |
+| (F5) the list a maker picks from | built, cases green, plants shown | `a387a07ee` (with the two retaken pictures) |
+| (F6) the crises a maker picks from (TOWN FIT 2) | built, cases green, plants shown, words drafted for the chair | this push |
+| (F7) the trade goods: A MEASURE FIRST | not begun | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -99,6 +103,138 @@ and the category switches of the town's settings; the density factor, which only
 - THE SEARCH is the page's FIRST match (the name, the printed name, the text, the class, a tag; CatalogTabs.jsx, the
   `filtered` memo). The page then narrows by the card's printed text (`printedCardText`), which lives in the
   component; that second narrowing is not repeated here (CHOICES, below).
+
+## (F6) THE CRISES A MAKER PICKS FROM (TOWN FIT 2), IN PLAIN WORDS
+
+Two new files in `src/domain/townEdit/`, named for the crisis. None draws, none changes the town it is handed, nothing
+of the simulator changed (H4: no file under `src/generators/` or `src/data/` changes; no export added). A "town" is a
+saved town record: `tier`, `population`, `config` (`tradeRouteAccess`, `contentProfile`, `contentBoundaries`,
+`intendedStressTypes`, `selectedStressesRandom`, `selectedStresses`, `stressorEdits`) and `stress` (null, one entry or a
+list; each entry `{ type, ... }`, `source: 'forced'` on one the maker chose).
+
+### `crisisFit.js`
+
+- `crisisFit(town, type)` gives `{ type, fits, reasons }` for a crisis's key in `STRESS_TYPE_MAP` (15 keys). `fits` is
+  true when the simulator could have given that town that crisis by its rules; `reasons` lists EVERY reason it could
+  not, each `{ code, ...facts }`. A third argument (a source of chance) is accepted and never asked.
+- `CRISIS_REASON_CODES`, in the order a fit lists them:
+
+| Code | Facts | The simulator's rule (file) |
+|---|---|---|
+| `not-in-catalogue` | | the key is no row of `STRESS_TYPE_MAP` |
+| `already-held` | | the town has it (`resolveStress.js`: one entry a kind) |
+| `needs-size` | `townSize, needs` | the one gate of size, `requiresTier` (`stressGenerator.js :: generateStress`, mode 3); one crisis of 15 carries it, at "town" |
+| `settings-chose` | `chosen` | crises chosen in the settings: the roll is not made (`generateStress` modes 0 to 2); an isolated thorp's or hamlet's famine still joins |
+| `count-full` | `held, most` | the roll gives two at most (mode 3, `slice(0, 2)`); the maker's own are not counted; the isolation's famine joins beyond |
+| `theme` | `profile, topics` | the theme profile on a drawn entry (`resolveStress.js`, `generationContentProfile.js :: allowsGeneratedContent`), refused only where every way its summary can fall is refused (the wartime's summary turns on a draw) |
+
+- NO REASON IS `forgeRefuses`: the forge's own force steps over every one of them (a chosen crisis skips the gate of
+  size, the count and the theme profile, and the confirm pass never drops it).
+- NOT A REASON, BEING A CHANCE: the confirm pass (`stressConfirmPass.js`) keeps a drawn crisis with a chance of at least
+  0.4 whatever houses the town holds, so it never refuses a crisis by rule. NO CRISIS'S CHANCE IS NOUGHT for any town
+  (`buildStressContext`: every base above nought, every multiplier above nought), so there is no "never offered".
+- `crisesHeld(town)` gives, for each crisis the town has, `{ type, inCatalogue, forced, returns }`. `forced` is true for
+  one the maker chose (in the settings or by an event). `returns` says what would bring it back if it were removed and
+  the town forged again (empty: nothing of the town's own); `CRISIS_RETURN_CODES`:
+
+| Code | Facts | What brings it back (file) |
+|---|---|---|
+| `chosen-in-settings` | | the settings name it (`intendedStressTypes`, or the chosen list with the random switch off) |
+| `authored-event` | | an event added it (`config.stressorEdits.added`, re-applied by `resolveStress.js`) |
+| `brought-by-isolation` | `townSize, route, byDraw: true` | a famine of an isolated thorp or hamlet: the isolation step adds one BY A DRAW, 35 in 100 (`isolationGenerator.js :: applySubsistenceMode`); the same seed forged again draws the same |
+
+- `crisisTownFacts(town)` gives the facts both read, gathered once.
+
+### `crisisChoices.js`
+
+- `crisisChoices(town, { search })` gives `{ count, rows }`: every crisis of the catalogue the town does not have,
+  NOTHING LEFT OUT FOR NOT FITTING, in the Compendium's order. Each row `{ type, label, note, hook, fit }`: `label`,
+  `note` (the `viabilityNote`) and `hook` (the `crisisHook`, which the page prints after "At the table: ") as the page
+  prints them; `fit` from `crisisFit`. THE PAGE'S RULE FOLLOWED: the Compendium's crisis page shows every row of the
+  map in its order (`src/components/compendium/CatalogTabs.jsx :: StressTab`, `Object.values(STRESS_TYPE_MAP)`), and
+  its search keeps a row whose name, note or line at the table holds the typed words; so does this list (the words
+  trimmed and case folded).
+
+### WHICH FUNCTION ANSWERS WHICH QUESTION (for the kinds' builders, the door's `left` and `kind_failed` beside them)
+
+| The question | The function |
+|---|---|
+| Which crises can this town be given, and why not each one? (the adding page's list) | `crisisChoices(town, { search })` |
+| Could the simulator have given this town this crisis, and if not, every reason? | `crisisFit(town, type)` |
+| Which crises does the town have, which did the maker choose, and what would bring each back after a removal? | `crisesHeld(town)` |
+| The sentence a maker reads for a reason, or for what brings a crisis back | `src/copy/townFit.js :: crisisReasonSentence(reason, ctx)`, `crisisReturnSentence(ret, ctx)`, with `ctx = { townName, townSize, population, crisis }` |
+
+What these functions do NOT answer, by the chair's word of 21:38 UTC: what a crisis does to an institution (siege, cut
+off from trade, plague, occupation): the weight's function reads those four states on its own lane, and nothing here
+reads them a second time.
+
+### (F6)'s cases, each red first, with plants
+
+Red first on the base: `tests/domain/townEdit/crisisFit.test.js` and `tests/copy/townFitCrisis.test.js`, run in a
+scratch worktree at `a387a07ee`, fail to load ("Cannot find module '../../../src/domain/townEdit/crisisFit.js'"):
+`Test Files 2 failed (2)`. Green now: 48 and 12 cases.
+
+- H2 over the 14 towns of AMEND 1's scripts, one town of each size, and twelve forged towns that hold crises (seeds
+  `scan-<i>` of a scratch scan, two of them with two crises, one the isolated thorp's famine, one the gated crisis under
+  the grim profile): every crisis not chosen by the maker fits the town without it (at least 14 asked). Also run by a
+  scratch script over 300 forged towns: 97 crises held, 0 misfits.
+- H1: a deep-frozen forged town; every crisis asked of `crisisFit`, then `crisesHeld` and `crisisChoices`; a source of
+  chance that throws and `Math.random` made to throw: nothing asked, the record equal after.
+- H3: a village with two crises is offered the other 13, every one a misfit with its reasons; each row's facts equal the
+  catalogue's and its fit equals `crisisFit`; the search as the page's.
+- Every reason code and every return code on a town built for it; the order of the codes.
+
+| Plant | File | Result | sha256 before = after |
+|---|---|---|---|
+| the fit asks `Math.random` | crisisFit.js | 1 red (H1) | `2650af4b14ac` equal |
+| the held list asks `Math.random` | crisisFit.js | 1 red (H1) | equal |
+| a chance made a reason (a low base chance as a reason) | crisisFit.js | 22 red (H2 and more) | equal |
+| the count forgets the isolation's famine | crisisFit.js | 1 red | equal |
+| the settings forget the isolation's famine | crisisFit.js | 1 red | equal |
+| the isolation's return removed | crisisFit.js | 2 red | equal |
+| the list asks `Math.random` | crisisChoices.js | 1 red (H1) | `1b807e3d9eed` equal |
+| a misfit left out (H3) | crisisChoices.js | 2 red | equal |
+| a doubled space in a sentence | copy/townFit.js | 2 red | `c472ba51cda5` equal |
+
+The style law's walker case reds by the one standing case it red before (the dead key of `src/copy/en.js`), no more;
+the strict-domain gate holds at its ceiling (1113 of 1113); the linter is clean on the five files.
+
+### (F6) THE WORDS DRAFTED, OLD BESIDE NEW (there is no old; each for the chair, none final)
+
+| Code | Drafted sentence |
+|---|---|
+| `already-held` | "Eastwick already faces this crisis." |
+| `needs-size` | "Needs a town or larger. Eastwick is a village of 640." |
+| `settings-chose` | "Eastwick was forged with its crises chosen." |
+| `count-full` | "Eastwick already has two crises, the most a settlement is forged with." |
+| `theme` | "Outside Eastwick's themes." (the institutions' sentence, as ruled) |
+| `not-in-catalogue` | "This crisis is not in the Compendium." |
+| `chosen-in-settings` | "Chosen in Eastwick's settings." |
+| `authored-event` | "Added by an event." |
+| `brought-by-isolation` | "An isolated hamlet can fall into famine." |
+
+NOT DRAFTED, OWED IF THE CHAIR WANTS IT: a warning beside "Add anyway" for a crisis. The institutions' warning says "would
+not place it here", which is the wrong verb for a crisis; a crisis's warning is proposed in the message, not built.
+
+### (F6) FINDS
+
+- A FAMINE IS NOT BROUGHT BY THE TOWN'S FOOD. The food record's band reads "famine" only because the crisis is there
+  (`src/data/bandLadders.js :: foodSecurityBandKeyOf`, line 87, `if (stressFamine) return 'famine'`); a food gap alone
+  reads "deficit" at worst. The one step of the town's own state that adds a crisis is the isolation step, and BY A DRAW
+  (35 in 100, an isolated thorp or hamlet). AMEND 1's famine that "came back" ((M2) point 4) came back because the same
+  seed was forged again and drew the same. In the town editor, where nothing is forged again, a removed famine does
+  not come back; `returns` says what WOULD bring it back on a new forge.
+- THE CONFIRM PASS NEVER REFUSES BY RULE: its keeping chance has a floor of 0.4.
+
+### (F6) CHOICES MADE, FOR STRIKING
+
+6. `count-full` and `settings-chose` are reasons: both are rules of the roll that need no draw. The count does not apply
+   where the settings chose (that reason says it).
+7. `theme` is refused only where every way the summary can fall is refused (the wartime's two summaries).
+8. `crisesHeld` lists what brings a crisis back rather than "removable or not": nothing is excluded, so the page's
+   builder decides what to say; `brought-by-isolation` carries `byDraw: true`.
+9. The search of the list folds case and trims the typed words, as (F5) does; the page's own filter reads the words as
+   the hub hands them.
 
 ## THE CASES, EACH RED FIRST, EACH WITH A PLANT
 
@@ -255,6 +391,8 @@ search's first match stays as it was.
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
   `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
   is new.
+- `src/domain/townEdit/crisisFit.js`, `crisisChoices.js`, `tests/domain/townEdit/crisisFit.test.js` and
+  `tests/copy/townFitCrisis.test.js` are new (F6); `src/copy/townFit.js` gains the crisis's sentences at its end.
 - `src/domain/townEdit/` IS SHARED with TOWN PEOPLE 1 (`lane/town-people-2026-12-18`) and TOWN WEIGHT 1
   (`lane/town-weight-2026-12-18`); this lane's files there are named for the institution: `institutionFit.js`,
   `institutionSizes.js`, `institutionAbsorbs.js`. Likewise `tests/domain/townEdit/`.
@@ -284,42 +422,34 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 
 ## RESUME PLAN
 
-THE SEAT CLOSED NEAR ITS LINE at about 21:13 UTC on 2026-12-18, past two thirds of its context, after the chair's
-message of 21:09 UTC. (F1) to (F5) and the warning STAND (the chair, 21:09 UTC); the two pictures of the people line
-were retaken to begin at the head of their class, as ordered. A SUCCESSOR STARTS HERE:
+TOWN FIT 1 CLOSED at `a387a07ee` (21:13 UTC on 2026-12-18). TOWN FIT 2 was seated from that tip; (F1) to (F5) and the
+warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (this push). A
+SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
-1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
-   after on the chair's record, then this STATE. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
-   The base figures of this STATE are yours (COMMON 16 (d)).
-2. NEXT, (F6) THE CRISES A MAKER PICKS FROM (the chair's message of 21:09 UTC; data and words only, no page, nothing of
-   the simulator changed, nothing written to a record). Read first AMEND 1's MEASURE.md (M3), (M4) and U5 of (M10)
-   (`docs/chair/2026-12-18/twenty-third/amend/MEASURE.md` on this branch). Then, in new files under
-   `src/domain/townEdit/` named for the crisis:
-   (a) `crisisFit(town, crisis)`: whether the simulator could have given the town that crisis by its rules and, where
-       not, EVERY reason as a code with its facts: the world's law and the content profile; what the confirm pass would
-       drop against the town's houses (`src/generators/steps/stressConfirmPass.js`); a crisis the town already has; the
-       one gate of size (slave revolt needs a town or larger, `src/generators/stressGenerator.js :: generateStress`). A
-       chance is not a reason; nothing is excluded.
-   (b) `crisisChoices(town, { search })`: every crisis of the catalogue (`src/data/stressTypes.js :: STRESS_TYPE_MAP`,
-       15) the town does not have, in the Compendium's order with the facts it prints
-       (`src/components/compendium/CatalogTabs.jsx :: StressTab`: label, `viabilityNote` or description, `crisisHook`),
-       each with its fit.
-   (c) `crisesHeld(town)`: the crises the town has (`town.stress`), each with whether the town's own state brings it
-       (a famine from its food: MEASURE.md (M2) point 4; `src/generators/isolationGenerator.js` adds one for an
-       isolated subsistence town) and so comes back if removed, with the reason as a code.
-   (d) The sentences of the reasons in `src/copy/townFit.js`, a town spoken of by its name, in the house's words, each
-       old beside new in STATE for the owner's striking.
-   Cases red first with plants, over the fourteen towns of AMEND 1's scripts (the seeds and settings are in
-   `tests/domain/townEdit/institutionFit.test.js :: AMEND_TOWNS`) and a deep-frozen town unchanged, as (F1) did.
-   Push, send the chair one message with the sha, and go on.
-3. THEN (F7) THE TRADE GOODS: A MEASURE FIRST, pushed as a table in this folder; it ENDS THE TURN; build nothing of it
-   before the chair's word. Measure: (a) what in a saved town's record holds its trade goods (exports, imports, what
-   else), which function wrote each, and what the Economy tab prints from each; (b) whether ONE read-only function can
-   answer "the town's trade goods, each with its source" (the goods table, a resource, a chain, the route) from the
-   record alone, on the fourteen towns; (c) what decides that a good fits a town (the size's table, an institution it
-   needs, the route: `src/generators/economy/tradeGoods.js :: getGoodsModifiers`); (d) the list a maker would pick
-   from: how many goods, grouped how, with which facts, given that no Compendium page prints them. Start from AMEND
-   1's (M2) point 3 and (M3)'s table of goods.
-4. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
+1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
+   TOWN FIT 1's start file, Z-1 and after on the chair's record (`lane/chair-2026-11-08`,
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`), then this STATE. Check out
+   `lane/town-fit-2026-12-18` at its remote tip; `npm ci`. The base figures of this STATE are yours (COMMON 16 (d)).
+2. THE CHAIR'S WORD OF 21:38 UTC, binding, not yet on the record when (F6) was built: markets and taverns DO carry the
+   simulator's mark of needing trade; only an institution that depends on trade stops or is diminished, in four states
+   (under siege, cut off from trade, under plague, occupied), read by the weight's function on
+   `lane/town-weight-2026-12-18`; this lane adds no second reading of them and builds no weight. The door
+   (`lane/town-people-2026-12-18` at `8093fd6356009c2da51f7ef6d8a0bc82bd659006`) lists what a change leaves empty
+   (`left`) and catches a kind that throws (`kind_failed`): this lane builds no kind; it hands the kinds' builders
+   what they need and says in STATE which function answers which question. Every new sentence a maker reads goes to
+   the chair; none ships as final.
+3. (F6)'s words wait for the chair's reading (the table above); a crisis's warning beside "Add anyway" is proposed in
+   the message of this push and NOT built.
+4. NEXT, (F7) THE TRADE GOODS: A MEASURE FIRST, pushed as a table in this folder (`MEASURE-F7.md`); its message ENDS THE
+   TURN; build nothing of it before the chair's word. Measure: (a) what in a saved town's record holds its trade goods
+   (exports, imports, what else), which function wrote each, and what the Economy tab prints from each; (b) whether ONE
+   read-only function can answer "the town's trade goods, each with its source" (the goods table, a resource, a chain,
+   the route) from the record alone, on the fourteen towns; (c) what decides that a good fits a town (the size's table,
+   an institution it needs, the route: `src/generators/economy/tradeGoods.js :: getGoodsModifiers`); (d) the list a
+   maker would pick from: how many goods, grouped how, with which facts, given that no Compendium page prints them.
+   Start from AMEND 1's (M2) point 3 and (M3)'s table of goods.
+5. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
    and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
-   them in a pushed file.
+   them in a pushed file. The crisis gated at "town" is reached in the cases by its gate (`requiresTier`), never by its
+   words.
+6. A forge in a plain node script runs out of memory past about fifty towns in one process: scan in chunks of fifty.
