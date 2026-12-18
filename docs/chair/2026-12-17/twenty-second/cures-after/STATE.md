@@ -32,9 +32,23 @@ chair's `seats/` folder; start file `START-SUCCESSOR.txt` at the record's `d0bcc
 took the lane at `2eaac2c441be8c6316da7f1d9302e29d3dda9732` (read by name; checkout equal). It holds the same chain, Z-1, Z-6
 point 4 and Z-7 points 3 to 5. Its pushes continue the table below from 31; its work is in the section CURES AFTER 6 below.
 
+CURES AFTER 7 (successor, seated 2026-12-18 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain; start file `START-SUCCESSOR.txt` at the record's `4724b1ed530e`, sha256 `53f5e946...6647f2`,
+matched) took the lane at `a6cd86060d56319bb2eaf2c89dbf40709a9fe75e` (read by name; checkout equal). It holds the same chain, Z-1, Z-6
+point 4, Z-7 points 3 to 8 and Z-8 points 1, 7 and 16. Its pushes continue the table below from 34; its work is in the section CURES
+AFTER 7 below.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 7'S PLACE (read first; it supersedes what follows where they differ). DONE (see the section CURES AFTER 7): L31, L32 in
+part (this lane's files), L33 named, L34, L35 named, L36 (with L11). NEXT, IN ORDER (its seating's point 5): L40 to L43; then (2)
+`tests/ui/dossierRailLive.test.jsx`, the case MOUNTED BY THE PAGE ALONE (re-run alone; one message to the chair saying what it
+guarantees and which is wrong, the import in `HowToUse.jsx` or the case; cure where the cause lies; if the cure changes what
+`HowToUse.jsx` shows, that message ends the turn); then (3) (iii) for the UNIT AND DESIGN tables alone. The browser table is CURES
+BROWSER 2's. HELD: Y-15 point 4 (c) and (e). Not this seat's: `Button.jsx`, `blot.css`, the inks' source; `src/components/editKit/`,
+`src/domain/editKit/`, `src/domain/townEdit/`, `supabase/`, `tests/security/`.
 
 CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 6 CLOSED at its line after push
 33. Z-7 point 5 IS BUILT WHOLE, (a) to (g): pushes 31 to 33 (see the section CURES AFTER 6). The owner may still strike (b) from
@@ -193,6 +207,7 @@ point 5.
 | 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, `3a1b75ebf` | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
 | 32 | `ec9682862` | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
 | 33 | `9cae431fd`, (this commit) | CURES AFTER 6: Z-7 point 5 (g), the inline census banked exactly; STATE whole; CURES AFTER 6 closed |
+| 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, (this commit) | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -806,6 +821,53 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 7
+
+- L31 CURED (`0d921d3ef`). RED: `doorSites.walker` "every file under src/ that asks the registry ... is in a table" named
+  `src/lib/aboutMapping.js` (PLAIN LAST 3's published anchors) and `src/lib/underDevelopmentOperations.js` (PLAIN LAST 1's
+  operations, N-122 point 5 (b)): each asks `doorClosed(` and was listed in no table. CURE: one table of their own,
+  `tests/helpers/doorSites/plainLast.js`, a row each, cure `withheld`. 4 of 4; `doorsGuideSites`, `testRatchet` green.
+- L32 IN PART (`e3abc4e14`). RED: `negativeAssertionAnchor.walker` "no NEW un-anchored negative" names 49 files, 128 sites, each
+  file at ceiling 0. CURED, this lane's own two files: `tests/ui/aboutManifesto.test.jsx` (1) and
+  `tests/ui/galleryVisitorGuarantee.test.jsx` (5): each site anchored by a true reason on the line above, two of them given the
+  positive they lacked (the page's actions drawn; the source files counted). 49 to 47; no row added to the roster (a row that lets
+  a file off a guard is a kept stop). NAMED, NOT CURED, by file (sites) and builder:
+  - `tests/security/` (EDIT MODE 8's; touched by no one but on the chair's word): `galleryCommentReplies.pglite` 11,
+    `galleryCommentVotes.pglite` 3, `galleryReactionPick.pglite` 3, `openingPanelsReadThePage` 1.
+  - THE SHARING FORM (EDIT PAGE 1's): `components/shareSettingsPanel` 4, `components/partyLinkShareDialog` 1,
+    `components/shareToGalleryPublicWords` 1.
+  - THE BOOKMARK'S EDIT VERBS AND THE DOSSIER'S MARKS (EDIT PAGE 1's and EDIT KIT 2's ground): `ui/editModeVerbsInTheBox` 7,
+    `ui/dossierBookmarks` 3, `ui/dossierBookmarksSide` 4.
+  - CLOSED LANES OF EARLIER CHAIRS, merged at or before the twelfth merge (their histories squashed into the merges, so the
+    builder is read from the file's subject): NOT FOUND 1 (`components/pageFailed` 3, `components/gallery/galleryHubPage` 1,
+    `ui/rootCardProduction` 1); share model 2 (the three Sharing files above); CURES LOOK 4 (`ui/homeLanding` 11,
+    `copy/landingClaimsParity` 3, `ui/sectionListLive` 1); CURES LOOK B 3 (`ui/dossierRailLive` 8); the tenth merge's lanes
+    (`build/blotOutlines` 2, `build/washOutlines` 1, `components/accountSectionCard` 1, `components/appShellResilience` 4,
+    `components/buttonInkBlot` 2, `components/createFirstOneControl` 1, `components/doorsCuresGuide` 1,
+    `components/draftActionsInTheBox` 3, `components/foundersHallPage` 1, `components/handbookVoice` 3,
+    `components/helpPopoverName` 2, `components/lookPanelsCardLettering` 1, `components/lookPanelsDialog` 1,
+    `components/lookPanelsPageHead` 1, `components/lookSiteAccount` 1, `components/powerTabSupport` 3,
+    `components/simulationDrawerPresentation` 2, `copy/landingProseGrounding` 3, `copy/signInUnlocks` 1,
+    `lib/galleryCommentReplies` 1, `lint/oneList.walker` 2, `ui/anonCapWords` 1, `ui/dossierBarLive` 2, `ui/dossierEntityLink` 2,
+    `ui/dossierFrameSwitch` 5, `ui/galleryCommentVotesSwitch` 1, `ui/galleryDetailRestore` 1, `ui/homeHeroAnonGauge` 3,
+    `ui/organicIndexTabs` 1, `ui/savedHeadStripInTheBar` 3). No live builder writes these; this seat took the cheaper of two
+    honest readings ("this lane's" as the files this lane changed) and names the choice under SIGNED BY THE SEAT: on the chair's
+    word it anchors them, site by site, each with a true reason or a positive.
+- L33 NAMED TO THE CHAIR (a security file): `contractTestAntiVacuity.walker` Rule 2 reds on one case of
+  `tests/security/simulationRailReadsThePage.test.jsx` ("handed the page's record: what prints in every state of the store is what
+  an empty store prints": an "every" claim over a local literal). Touched by no one.
+- L34 CURED (`3c77ab1c3`). `surveyorInterpretApplyPanel` looked for `/engine gen-.*\/sim-/`; PLAIN DOSSIER 1 ruled the receipt's
+  word "version" (`docs/chair/2026-12-13/nineteenth/plain-dossier/OLD-NEW.md`, "the Surveyor's receipt"). Re-aimed; no word
+  changed; 10 of 10. `createModeAsksBeforeDiscard`: green alone, CLOSED BY MEASURE.
+- L35 NAMED: "one stale comment line" was named by the twenty-first chair's message of 18:49 UTC to CURES LOOK B 3 (X-21 point
+  (x)); neither that lane's STATE nor any record names the line, and both sessions are out of reach. Nothing cured: a line that
+  cannot be found is not guessed at. The chair may name it.
+- L36 CURED, WITH L11 (`6d51cefe8`). `createFormFrame` "advanced, desk, free|premium: ... every fold opened ..." took 16.7 and
+  18.0 s alone against the 20 s timeout (red under load). CAUSE, measured: 17.8 s is the test pressing 278 group heads one event
+  at a time, the form (11,066 nodes) drawn again after each. CURE: the same heads pressed once each in one act; end state measured
+  equal (278 open, 0 closed, the same nodes). 1.5 and 1.2 s; 33 of 33; no assertion changed, no time added.
+- THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none yet.
+
 ## CURES AFTER 6 CLOSED
 
 At its context line, after push 33, every commit pushed. Built: Z-7 point 5 whole: (a) the sheet arm, (b) the two names in a
@@ -862,6 +924,11 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (CURES AFTER 7) L32: "cure what is this lane's" read as the files this lane changed (two of 49), the cheaper of two honest
+  readings (N-96 (b)); the 47 others named by file and builder in the section CURES AFTER 7. Overrule to have them anchored here.
+- (CURES AFTER 7) `tests/components/surveyorInterpretApplyPanel.test.jsx`: a pin re-aimed to PLAIN DOSSIER 1's ruled word
+  ("Reproducible: version"). `tests/components/createFormFrame.test.jsx`: the groups' heads pressed in one act (a test's form;
+  end state measured equal).
 - (CURES AFTER 5) `tests/components/doorsCuresAboutCausal.test.jsx`, `tests/components/doorsGuideAboutManifesto.test.jsx`: the
   anchors and ends re-aimed to STRICT H 1's ruled sentences (old and new in the section CURES AFTER 5). Cause: a ruled word pass.
 - (CURES AFTER 5) two test comments' citations re-addressed to what they name (`houseNameCallers.scan.test.js`,
