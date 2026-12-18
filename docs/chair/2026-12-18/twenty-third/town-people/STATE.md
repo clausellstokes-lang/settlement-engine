@@ -9,8 +9,8 @@ screen.
 ## Pushes
 
 1. (P0) THE ONE DOOR: `d21a268f1ff7062e42d137421792aea62271eee1`, sent to the chair (another builder is seated on it).
-2. (P1), first half, ADD A PERSON: this push. The removal waits on the measure of the pages that assume a person
-   (the start file's (P1)), which is sent to the chair and ends the turn.
+2. (P1), first half, ADD A PERSON: `af9d3a80276e0e65ca45b2812ad78174952a3eae`.
+3. The measure before the removal: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -98,6 +98,25 @@ functions and changes none. T4 comes with the removal.
 GATES BY NAME, red on the base and not this lane's (COMMON: no repair of unrelated gate failures):
 `tests/lint/domainAnyCastBaseline.test.js` and `tests/lint/domainStrictBaseline.test.js`, 4 red on
 `6a69553748aa` and the same 4 here; no file of this lane is named in them.
+
+## THE MEASURE BEFORE THE REMOVAL (sent to the chair; the removal waits on its word)
+
+`node docs/chair/2026-12-18/twenty-third/town-people/scripts/m-remove.mjs`, on the fourteen towns (492 people): what
+names a person outside their own card and their own ties, by id or by name in words, summed over every person.
+
+| Where | By id | By name | Towns | Read by |
+|---|---|---|---|---|
+| another person's goal, its intent's target (`npcs[].goal.intent.short/long.target.id`) and its words (`goal.short/long`) | 306 | 304 | 13 | the People tab (goal lines) |
+| another person's secret (`npcs[].secret.what/stakes`) | 0 | 56 | 12 | the People tab, the secrets |
+| the prominent tie (`prominentRelationship`) | 0 | 20 to each of its five fields | 10 | Overview, Summary |
+| a handler (`npcs[].allegiance.handler`) | 19 | 0 | 4 | the People tab, Who runs this town (the maker's own pages) |
+| the pressure line (`pressureSentence`) | 0 | 12 | 6 | Overview, Summary, the map's inspector |
+| a crisis's cast role (`stress.cast.roles[]`, and the same in `stressors`) | 8 | 8 | 4 | the Crisis tab |
+| a crisis's lever holder (`stress.cast.levers[].holderId/holderName`, and `stressors`) | 7 | 7 | 2 | the Crisis tab |
+
+LEFT WITHOUT A PERSON by a removal: an institution whose only face they are (477 of 492 people); a power's first
+(74); the seat (14, one a town). The Power tab already prints a line for a power with no member and prints the
+ranks it finds; the Institutions tab carries a house with no face as `face: null`.
 
 ## CHOICES MADE, FOR STRIKING
 
