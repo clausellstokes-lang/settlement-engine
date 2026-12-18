@@ -26,7 +26,7 @@ WHERE THE START FILE AND THE SITE DIFFER (said in (B0)):
    and projected by the same script (`scripts/gen-organic-vars.mjs`) to a late file, `src/styles/blot/blot-inks.css`, which the
    late sheet imports. Freshness is guarded by `tests/design/organicVars.test.js`.
 2. The pale ink: the only press that can be pressed and rests on it is `GalleryReactionChips.jsx`, which nothing mounts. No live
-   case.
+   case. The reaction chips are left as they are (the chair's word of 17:16 UTC, point 3).
 3. The fade: `tests/design/organicMotion.test.js` reads `organic.css` alone, so its closed set does not bind the late sheet. The
    fade takes `--oc-motion-ink` (180 ms) on `--oc-ease-ink`.
 
@@ -137,6 +137,12 @@ From `npm run build` on this push's tree, by the same reader:
 | render-blocking sheet | 22,729, `140a3f03d3b3e85e` | 22,729, `140a3f03d3b3e85e` (EQUAL TO THE BYTE, same name) |
 | entry closure | 1,322,746 (8 files) | 1,322,746 (8 files); the content differs only by the late sheet's hashed name inside the Button's dynamic import |
 
+## REDS ON THE BASE (the chair's word of 17:16 UTC, point 4)
+
+- `tests/build/firstPaintNonJs.test.js`: render-blocking CSS 22,729 B against a budget of 19,800. The same 22,729 B on this lane, equal to the byte.
+- `tests/build/vendorPdfLazy.test.js`: first-paint Brotli 348,410 B against a budget of 313,994. The entry closure is 1,322,746 B on the base and on this lane.
+- Neither is this lane's. The three byte counts are under FIRST PAINT AFTER: the page 8,210, the sheet 22,729 and the closure 1,322,746, each equal to the base's.
+
 ## TO FIX AFTERWARDS (found, not this lane's)
 
 - `e2e/link-sign-census.spec.js`, the visitor's page of a Gallery settlement: "0 comments" (`.lk-db__endlink`, the dark bar) is
@@ -153,7 +159,7 @@ Twelve pictures, old beside new (the sixth pair, the main tabs, is the picture Z
 1. The grey's names live in a late file of their own, projected from the same source, not in `organicVars.css` (the first
    paint, (B1)).
 2. The grey kept at the chair's figure, `#706A5C`.
-3. Not given the black under the pointer: fold heads (`.lk-secfold__summary`, `.sheet-fold-head`, `.cr-goods-head`, `.lk-fold__summary`),
+3. Not given the black under the pointer (the chair agreed at 17:16 UTC that a heading never wears a blot; kept for striking): fold heads (`.lk-secfold__summary`, `.sheet-fold-head`, `.cr-goods-head`, `.lk-fold__summary`),
    filter summaries, links that are not lines of the bookmark, chips with a fill of their own, `Segmented`. A fold head spans
    its column and a black band across it reads as a bar; they keep the link's sign.
 4. A chosen press that is not drawn black (the current section of the bookmark, the chosen main tab's box, a rubric
@@ -161,9 +167,19 @@ Twelve pictures, old beside new (the sixth pair, the main tabs, is the picture Z
 5. The underline and the hair stroke of the link's sign stay on a word that wears the black blot, in the paper's colour.
 6. A multi-choice set (the stresses' chips) greys every chosen one while another choice is under the pointer.
 7. The main tabs, unchosen, take the black blot under the pointer although the chosen one is a box.
-8. A line of words takes a patch reaching past it above and below by the tight outline's reach (9 px) and at its sides by
+8. THE SETS WHOSE CHOSEN ONE IS NOT THE BLACK BLOT (the chair's word of 17:16 UTC, point 1). Under the pointer, their other
+   choices turn black and the chosen one stays as it is, with no grey. Each family:
+   - the main tabs (`.lk-tabs__group`, a box);
+   - the kit's verbs (`.lk-verb`, a rubric underline: the dossier bar's Narrated and Raw);
+   - the Gallery's tabs (`.gx-tabs`, unchosen ghosts drawn as words);
+   - the ledger's filters (`.lk-ledger-filter`, ghosts drawn as words);
+   - the bookmark's action lines and sections (rubric or bold).
+
+   The segmented press (`primitives/Segmented.jsx`) is hand-written and not reached: it keeps today's look, both chosen and
+   not. One picture, the main tabs: `pictures/6-main-tabs-pointer-on-another-*.png`.
+9. A line of words takes a patch reaching past it above and below by the tight outline's reach (9 px) and at its sides by
    twice it (16 px); the edge of that patch may lie faintly over a neighbouring line.
-9. The picture of a press that cannot be pressed is the prices page's "Subscribe" (it waits for launch): none other is
+10. The picture of a press that cannot be pressed is the prices page's "Subscribe" (it waits for launch): none other is
    disabled on the pages a free maker sees at rest.
 
 ## FOR THE MERGER
@@ -176,6 +192,9 @@ tab's Sharing) take the same one attribute on their holder and nothing else. Fil
 `src/components/organic/Devices.jsx` (two lines), `src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx`,
 `src/components/new/tabs/InstitutionsTab.jsx`, and the gallery, generate, compendium, settlement, admin and HomeHero files of
 the table above.
+
+THE OWNER'S FLOORS (no text under 14 px on a desk, none under 12 px on a phone): this lane changes no size, and no rule of it
+states a size.
 
 ## FOR THE OWNER'S SIGNING
 
