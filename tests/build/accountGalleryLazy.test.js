@@ -13,7 +13,8 @@
  *   1. SOURCE: no chain of static imports (comments stripped; dynamic `import()` is not
  *      an edge) leads from the Account page's module to `src/lib/gallery.js`.
  *   2. BUILD (VERIFY_DIST=1 after `npm run build`, the size gate's stale-dist policy): the
- *      Account page's chunk's static closure names none of the six chunks.
+ *      Account page's chunk's static closure holds none of the six (each found by its chunk's name, or,
+ *      where the build shares its module into another chunk, by a literal that is the module's own).
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -24,6 +25,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const ACCOUNT_PAGE = 'src/components/AccountPage.jsx';
 const GALLERY = 'src/lib/gallery.js';
 const SIX = ['gallery', 'galleryVeil', 'coherence-lazy', 'fortune-law', 'fortune-merits', 'ageBands'];
+// A MODULE FOUND BY WHAT ITS CHUNK HOLDS (L25, the chair's ruling Y-17 point 2 (e)). The build placed
+// `src/domain/display/galleryVeil.js` in a shared chunk that only the gallery loads, so no chunk is named for it.
+// Such a module is found by a string literal that is its own (in its source and in no other src file): a chunk
+// that holds the literal holds the module. The others are still found by their chunk's name as well.
+const HELD_BY = Object.freeze({
+  galleryVeil: { module: 'src/domain/display/galleryVeil.js', fingerprint: 'block:housekeeping.coherenceNotes' },
+});
 
 /** Static (never dynamic) relative import / re-export specifiers, comments stripped. */
 function staticSpecs(code) {
@@ -71,6 +79,24 @@ describe('the Account page loads none of the gallery\'s reading closure', () => 
     expect(path, `a static path reaches the gallery: ${path && path.join(' -> ')}`).toBeNull();
   });
 
+  it('source: each module found by what its chunk holds has a literal that is its own', () => {
+    const srcFiles = [];
+    const walk = (dir) => {
+      for (const e of readdirSync(resolve(ROOT, dir))) {
+        const rel = `${dir}/${e}`;
+        if (statSync(resolve(ROOT, rel)).isDirectory()) walk(rel);
+        else if (/\.(?:js|jsx|mjs)$/.test(e)) srcFiles.push(rel);
+      }
+    };
+    walk('src');
+    expect(srcFiles.length, 'the src walk is live').toBeGreaterThan(200);
+    for (const [name, { module, fingerprint }] of Object.entries(HELD_BY)) {
+      expect(SIX, `${name} is one of the six`).toContain(name);
+      const carriers = srcFiles.filter((f) => readFileSync(resolve(ROOT, f), 'utf8').includes(fingerprint));
+      expect(carriers, `${name}'s literal is its module's own`).toEqual([module]);
+    }
+  });
+
   // ── The build (the size gate's stale-dist policy: read only after a fresh build). ──
   const requireDistRead = process.env.VERIFY_DIST === '1';
   const assetsDir = resolve(ROOT, 'dist', 'assets');
@@ -101,7 +127,9 @@ describe('the Account page loads none of the gallery\'s reading closure', () => 
     const closure = closureOf(account[0]);
     // The walk is live: the Account page's closure is more than its own chunk.
     expect(closure.length).toBeGreaterThan(1);
-    const named = closure.filter((f) => SIX.some((name) => f.startsWith(`${name}-`)));
+    const holds = (f, name) => f.startsWith(`${name}-`)
+      || (HELD_BY[name] != null && readFileSync(join(assetsDir, f), 'utf8').includes(HELD_BY[name].fingerprint));
+    const named = closure.filter((f) => SIX.some((name) => holds(f, name)));
     expect(named, 'the gallery\'s reading chunks ride the Account page\'s load').toEqual([]);
     // The chunk that holds gallery.js, read from the build itself: the Account page's lazy
     // import whose module namespace carries `unshareMap`. It exists, the Account page takes it
@@ -115,7 +143,7 @@ describe('the Account page loads none of the gallery\'s reading closure', () => 
     expect(closure).not.toContain(holders[0]);
     // And the six are still in the build (the gallery itself still loads them).
     for (const name of SIX) {
-      expect(files.some((f) => f.startsWith(`${name}-`) && f.endsWith('.js')), `${name} is in the build`).toBe(true);
+      expect(files.some((f) => f.endsWith('.js') && holds(f, name)), `${name} is in the build`).toBe(true);
     }
   });
 });

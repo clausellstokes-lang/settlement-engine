@@ -33,8 +33,8 @@ A successor on another account starts here alone.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
 (push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); (d) the /settlements
-rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); NEXT (e), (f), then (d)'s
-banking on the chair's word L28's census, (e) L25's attribution and the
+rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); (e) the
+`accountGalleryLazy` anchor BUILT (push 24), its attribution NEXT; (f) BUILT (push 24); then (d)'s banking on the chair's word L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -147,7 +147,8 @@ point 5.
 
 | 21 | `4735f336fe81` | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
 | 22 | `7e84302b2` | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
-| 23 | (this commit) | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
+| 23 | `572ee8a39a` | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
+| 24 | (this commit) | CURES AFTER 5: L25 (Y-17 point 2 (e) and (f)): `accountGalleryLazy` finds galleryVeil by what its chunk holds; the two sentinels state their worlds |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -598,6 +599,26 @@ server centres them on the base too (its style order differs), so no browser cas
   tags line, a plain `<p>` on the chrome helper (12 px on a phone where the rendered walk holds a plain line to 14); LIBRARY
   SHEET 1 unit 4 kept "the words and their size" by the chair's order; the cure is `proseFontSize` (14 px on a phone, a
   look change) or a ruling row (a row that lets a site off: a kept stop). Banking waits for (1).
+- L25, Y-17 point 2 (e), the anchor (push 24). A build of the tip (`vite build` through a scratch config that adds one
+  observing plugin: every chunk's modules and sizes written to a file, the output unchanged), then `VERIFY_DIST=1`. RED,
+  by name, on the base's test: `tests/build/accountGalleryLazy.test.js` "build: the Account page's static closure names none
+  of the six chunks" ("galleryVeil is in the build"): `src/domain/display/galleryVeil.js` now rides the shared chunk
+  `publicSafe-*.js`, which only the gallery loads; no chunk is named for it. CURE: `HELD_BY`, one row: galleryVeil is found by
+  a literal that is its module's own (`'block:housekeeping.coherenceNotes'`); a chunk holds one of the six if it is named for
+  it or holds its literal; both the closure check and the presence anchor read it. A new source case: the literal is in its
+  module and in no other src file. The guarantee unchanged (the Account page's static closure holds none of the six). PLANT:
+  the literal altered reds the source case and the build case; restored, sha256 equal (`2cffe806de5189bf`).
+- L25, Y-17 point 2 (f), the two sentinels whose chunks do not ship (push 24). RED, by name, on the base's tests:
+  `tableClerkLazy` "anti-vacuity: the fingerprint IS present in some emitted chunk" and `vendorPdfLazy` "the guidance notes
+  sentinel is PRESENT in some lazy chunk". CURE, each case states its world, never a bare "if present": the clerk by
+  `TABLE_CLERK_OFFERED` (`src/lib/tableClerkOffered.js`): not offered, the fingerprint is in NO chunk; offered, the old
+  presence check. The guidance notes by whether any src file imports `SurveyorNote.jsx`, read live from the tree (with a case
+  that the importer scan finds HelpPopover's importers, so the reading is not vacuous): mounted by no file, the sentinel is in
+  NO chunk; mounted, the old presence check. The absence-from-first-paint cases unchanged. PLANTS: the clerk offered
+  (`TABLE_CLERK_OFFERED = true`, no rebuild) reds "once the clerk is offered"; a scratch file importing SurveyorNote reds
+  "once SurveyorNote is mounted"; each taken out, `tableClerkOffered.js` sha256 equal (`34d25f89b8dce734`). The three files,
+  `VERIFY_DIST=1`: green but `vendorPdfLazy`'s budgets (raw, gzip, Brotli, and the engine chunk's size: L25 (a), no budget
+  raised); without it 52 passed, 18 skipped by the dist policy.
 
 ## CURES AFTER 4 CLOSED
 
