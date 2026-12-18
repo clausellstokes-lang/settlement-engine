@@ -159,8 +159,8 @@ export const FORCE_WARNING = Object.freeze({
   forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
   // TOWN FIT 2 (the chair's word of 22:06 UTC on 2026-12-18): a crisis's warning, the institution's but for its verb.
   forceWarningCrisis: 'You can add it anyway. The simulator would not bring this crisis here, so parts of {town} may stop adding up.',
-  // TOWN FIT 2 (F7; the chair's form of 22:27 UTC on 2026-12-18): a trade good's warning, for the chair's ruling.
-  forceWarningGood: 'You can add it anyway. The simulator would not send this out from here, so parts of {town} may stop adding up.',
+  // TOWN FIT 2 (F7; the chair's form, ruled at 22:55 UTC on 2026-12-18): a trade good's warning.
+  forceWarningGood: 'You can add it anyway. The simulator would not export this from here, so parts of {town} may stop adding up.',
   // The cap of what the simulator writes, a fact beside an add that never stops it (the chair's form).
   goodCapFull: '{town} already exports twelve goods, the most the simulator writes.',
 });
@@ -242,18 +242,18 @@ export function crisisForceWarning(townName) {
 export function goodReasonSentence(reason, ctx) {
   const resources = (/** @type {unknown} */ list) => joinWords((Array.isArray(list) ? list : []).map((r) => resourceWord(r).toLowerCase()), 'or');
   switch (reason.code) {
-    case 'not-in-universe': return 'No trade makes this good.';
-    case 'already-held': return `${ctx.townName} already sends it out.`;
+    case 'not-in-universe': return 'No trade produces this.';
+    case 'already-held': return `${ctx.townName} already exports it.`;
     case 'isolated-small': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: nothing leaves it.`;
     case 'under-siege': return `${ctx.townName} is under siege: nothing leaves it.`;
     case 'theme': return `Outside ${ctx.townName}'s themes.`;
     case 'no-resource': return `Needs ${resources(reason.resources)} nearby.`;
     case 'resource-spent': return `Nothing is left of the ${resources(reason.resources)} near ${ctx.townName}.`;
     case 'no-house-digs': return `No institution in ${ctx.townName} works the ${resourceWord(reason.resource).toLowerCase()}.`;
-    case 'no-house-finishes': return `No institution in ${ctx.townName} finishes it.`;
+    case 'no-house-finishes': return `No institution in ${ctx.townName} makes it.`;
     case 'eats-what-it-grows': return `${ctx.townName} eats all the food it grows.`;
     case 'chain-not-at-work': return `Its trade is not at work in ${ctx.townName}.`;
-    case 'chain-sends-two': return `Its trade in ${ctx.townName} sends out two goods, and this is not one of them.`;
+    case 'chain-sends-two': return `Its trade in ${ctx.townName} exports two goods, and this is not one of them.`;
     default: return '';
   }
 }
@@ -267,9 +267,9 @@ export function goodReasonSentence(reason, ctx) {
 export function goodFactSentence(fact, ctx) {
   switch (fact.code) {
     case 'cap': return FORCE_WARNING.goodCapFull.replace('{town}', ctx.townName);
-    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already sends out.`;
-    case 'by-sea-only': return `Under siege, ${ctx.townName} sends out three goods by sea at most.`;
-    case 'occupied': return `Under occupation, ${ctx.townName} sends out five goods at most, taxed.`;
+    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already exports.`;
+    case 'by-sea-only': return `Under siege, ${ctx.townName} exports at most three goods, by sea.`;
+    case 'occupied': return `Under occupation, ${ctx.townName} exports at most five goods, taxed.`;
     default: return '';
   }
 }
@@ -281,4 +281,37 @@ export function goodFactSentence(fact, ctx) {
  */
 export function goodForceWarning(townName) {
   return FORCE_WARNING.forceWarningGood.replace('{town}', townName);
+}
+
+// THE WORDS OF AN IMPORT'S FIT (TOWN FIT 2, unit F7 (d)): drafted for the chair's ruling in the forms of 22:55 UTC
+// ("imports" where the Economics tab says "Imports"), built into no page.
+
+/**
+ * THE SENTENCE OF AN IMPORT'S REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `importFit`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function importReasonSentence(reason, ctx) {
+  switch (reason.code) {
+    case 'already-held': return `${ctx.townName} already imports it.`;
+    case 'no-trade': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: nothing comes in.`;
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'not-asked': return `Nothing in ${ctx.townName} needs it.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE SENTENCE OF AN IMPORT'S FACT: none of them stops an add.
+ * @param {{ code: string } & Record<string, any>} fact a fact of `importFit`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function importFactSentence(fact, ctx) {
+  switch (fact.code) {
+    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already imports.`;
+    case 'by-chance': return `One of ${ctx.townName}'s institutions may import it.`;
+    default: return '';
+  }
 }

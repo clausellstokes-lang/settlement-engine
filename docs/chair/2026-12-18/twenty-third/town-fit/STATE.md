@@ -22,8 +22,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F6) the crises a maker picks from (TOWN FIT 2) | built, cases green, plants shown, words drafted for the chair | `1ffa66977` |
 | (F7) the trade goods: A MEASURE FIRST | MEASURED: `MEASURE-F7.md` beside this file, with `scripts/f7-attr.mjs` and `scripts/f7-rerun.mjs`; RULED by the chair at 22:27 UTC | `8c5617567` |
 | (F6) the crisis's warning and one sentence, as ruled at 22:06 UTC | built, cases green, plants shown | `d0df374f9` |
-| (F7) (a) `tradeGoodsHeld`, (b) `goodFit` as an export, (c) `goodChoices`, and the words drafted | built, cases green, plants shown | this push |
-| (F7) (d) the fit as an IMPORT | NOT BEGUN: the next unit | |
+| (F7) (a) `tradeGoodsHeld`, (b) `goodFit` as an export, (c) `goodChoices`, and the words drafted | built, cases green, plants shown | `697540744` |
+| (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -308,7 +308,8 @@ town already sends out, the page says so; the add still stands. `goodFit` names 
 | Which goods can this town be given to send out, and why not each one? (the adding page's list) | `goodChoices(town, { search, group })` |
 | Could the simulator send this good out from this town, and if not, every reason; what facts stand beside an add? | `goodFit(town, label)` |
 | What does the town send out and bring in, and where does each come from? | `tradeGoodsHeld(town)` |
-| The words | `src/copy/townFit.js :: goodReasonSentence`, `goodFactSentence`, `goodForceWarning` |
+| Could the simulator bring this good in, and if not, why? | `importFit(town, label)` |
+| The words | `src/copy/townFit.js :: goodReasonSentence`, `goodFactSentence`, `goodForceWarning`, `importReasonSentence`, `importFactSentence` |
 
 ### (F7)'s cases, each red first, with plants
 
@@ -335,27 +336,48 @@ source; each reason and fact on a town that shows it; the cap and the folding ne
 
 The strict-domain gate holds at its ceiling; the linter is clean on every file touched.
 
-### (F7) THE WORDS DRAFTED, FOR THE CHAIR'S RULING (there is no old; built into no page)
+### (F7) THE WORDS, RULED BY THE CHAIR AT 22:55 UTC (one rule: the Economics tab says "Exports" and "Imports", so a trade good's sentence says "exports" or "imports")
 
-| Code | Drafted sentence |
+| Code | Ruled sentence | My draft, struck |
+|---|---|---|
+| `not-in-universe` | "No trade produces this." | "No trade makes this good." |
+| `already-held` | "Eastwick already exports it." | "Eastwick already sends it out." |
+| `isolated-small`, `under-siege`, `theme`, `no-resource`, `resource-spent`, `no-house-digs`, `eats-what-it-grows`, `chain-not-at-work` | as drafted | |
+| `no-house-finishes` | "No institution in Eastwick makes it." | "... finishes it." |
+| `chain-sends-two` | "Its trade in Eastwick exports two goods, and this is not one of them." | "... sends out two goods, ..." |
+| fact `folded` | "Counted under Grain surplus, which Eastwick already exports." | "... already sends out." |
+| fact `by-sea-only` | "Under siege, Eastwick exports at most three goods, by sea." | "... sends out three goods by sea at most." |
+| fact `occupied` | "Under occupation, Eastwick exports at most five goods, taxed." | "... sends out five goods at most, taxed." |
+| fact `cap` | "Eastwick already exports twelve goods, the most the simulator writes." | (as built) |
+| the warning | "You can add it anyway. The simulator would not export this from here, so parts of Eastwick may stop adding up." | "... send this out ..." (the chair's own form of 22:27) |
+
+### (F7) (d) THE FIT AS AN IMPORT, IN PLAIN WORDS (`importFit.js`)
+
+- READ FOR A DRAW FIRST: the powers' wants (`demandProfile.js :: computeDemandImports`) draw nothing; nor do
+  `deriveImportsFromChains`, the spent land's words and a house's demand. ONE IMPORT WRITER TAKES A CHANCE:
+  `resourceGenerator.js :: importsBroughtAtBirth`, which, where a ground of a house's material is spent, buys the input or
+  not by the seed's pick (`boughtAtBirth`, its branches (1a) and (2)). A CHANCE IS NOT A REASON: a good that writer may
+  bring fits, with the fact `by-chance`.
+- `importFit(town, label)` gives `{ label, fits, reasons, facts }`. `IMPORT_REASON_CODES`: `already-held` (the same
+  words), `no-trade` (`townSize`: an isolated thorp, hamlet or village without magic's trade brings nothing in),
+  `theme`, `not-asked` (no draw-free writer of the town asks for it and the chance writer could not). `IMPORT_FACT_CODES`:
+  `folded` (`under`: another label of the same catalogue good the town imports), `by-chance`.
+- NO CAP IS NAMED FOR IMPORTS: the import list has no firm ceiling (the chain writer cuts its own list at ten, the
+  powers' wants cut at ten when they append, but the spent land and a house's demand join after; measured up to fourteen
+  on the fourteen towns).
+- H2: all 113 imports of the fourteen towns fit the town without them (20 of them by chance). Red first: the case files
+  fail to load at `697540744`. PLANTS (each sha256 equal after): `Math.random` asked (1 red, `14f862a5d650`); the chance
+  made a reason (2 red); the powers' wants forgotten (1 red); the folding made a reason (1 red); an import sentence's
+  stop dropped (2 red, `cc10efc943b6`).
+
+| Code | Drafted sentence, for the chair's ruling |
 |---|---|
-| `not-in-universe` | "No trade makes this good." |
-| `already-held` | "Eastwick already sends it out." |
-| `isolated-small` | "Eastwick is an isolated hamlet: nothing leaves it." |
-| `under-siege` | "Eastwick is under siege: nothing leaves it." |
+| `already-held` | "Eastwick already imports it." |
+| `no-trade` | "Eastwick is an isolated hamlet: nothing comes in." |
 | `theme` | "Outside Eastwick's themes." |
-| `no-resource` | "Needs iron ore deposits or fishing grounds nearby." |
-| `resource-spent` | "Nothing is left of the marshlands near Eastwick." |
-| `no-house-digs` | "No institution in Eastwick works the iron ore deposits." |
-| `no-house-finishes` | "No institution in Eastwick finishes it." |
-| `eats-what-it-grows` | "Eastwick eats all the food it grows." |
-| `chain-not-at-work` | "Its trade is not at work in Eastwick." |
-| `chain-sends-two` | "Its trade in Eastwick sends out two goods, and this is not one of them." |
-| fact `cap` (the chair's form) | "Eastwick already exports twelve goods, the most the simulator writes." |
-| fact `folded` | "Counted under Grain surplus, which Eastwick already sends out." |
-| fact `by-sea-only` | "Under siege, Eastwick sends out three goods by sea at most." |
-| fact `occupied` | "Under occupation, Eastwick sends out five goods at most, taxed." |
-| the warning (the chair's form) | "You can add it anyway. The simulator would not send this out from here, so parts of Eastwick may stop adding up." |
+| `not-asked` | "Nothing in Eastwick needs it." |
+| fact `folded` | "Counted under Grain, which Eastwick already imports." |
+| fact `by-chance` | "One of Eastwick's institutions may import it." |
 
 The warning and the cap name "the simulator": their two keys (`forceWarningGood`, `goodCapFull` of `FORCE_WARNING`) join
 the style law's allow row, FOR THE MERGER; the baseline is not re-recorded; the walker's case names five keys.
@@ -531,6 +553,7 @@ search's first match stays as it was.
 ## FOR THE MERGER
 
 - `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, five keys since TOWN FIT 2's crisis and goods words)
+- `src/domain/townEdit/importFit.js` and `tests/domain/townEdit/importFit.test.js` are new (F7 (d)).
 - `src/domain/townEdit/goodFit.js`, `tradeGoodsHeld.js`, `tests/domain/townEdit/goodFit.test.js` and `tests/copy/townFitGoods.test.js` are new (F7). and
   `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
@@ -585,15 +608,10 @@ SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
    the chair; none ships as final.
 3. (F6)'s words are RULED (the chair, 22:06 UTC: as drafted, one sentence changed) and the crisis's warning is BUILT;
    both are for the owner's reading on the built page.
-4. (F7): THE CHAIR RULED AT 22:27 UTC (the universe of 248 by the chain's need; build (a) to (d); the cap and the folding
-   are facts; two rows for the list TO FIX AFTERWARDS; bounds: read only, no file of the simulator, no page, the crime
-   chains' two rows and their good out of every fixture and example). (a), (b), (c) and the words are BUILT (this push;
-   its message to the chair carries the words and ends the turn). NEXT, (d): THE FIT AS AN IMPORT, `importFit(town,
-   label)` beside `goodFit`, the same shape, ONLY where the import writers' rules answer it without a draw
-   (`deriveImportsFromChains`: a chain's missing resource, a necessity, a missing feeder line, the size's lines; the
-   spent land; the house demand and the house inputs). The powers' wants (`economyReconcilePass.js ::
-   computeDemandImports`) must be read for a draw first: if any writer draws, say so and stop there. Red first, H1, an
-   H2 over the fourteen towns' imports, plants; push alone with a message to the chair.
+4. (F7) IS BUILT WHOLE: (a) to (c) at `697540744`; the ruled words and (d), the fit as an import, in this push, whose
+   message carries the import's drafted words and ends the turn. WHAT REMAINS: the chair's word on the import's words and
+   its reading of the functions; then this lane's close (or a unit the chair names). The two rows TO FIX AFTERWARDS are
+   above, with the chair, for the owner.
 5. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
    and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
    them in a pushed file. The crisis gated at "town" is reached in the cases by its gate (`requiresTier`), never by its
