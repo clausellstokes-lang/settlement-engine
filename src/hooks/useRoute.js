@@ -47,6 +47,27 @@ function emit() {
   window.dispatchEvent(new Event(NAV_EVENT));
 }
 
+// THE LEAVE GUARD (EDIT KIT 2, K5; granted by the chair at 18:50 UTC on 2026-12-18 for this one change): a page with work
+// not saved sets one guard, which navigate and navigatePath ask before they move. The guard is handed the move; it answers
+// false to hold it (and makes the move itself later, once its question is answered, after clearing itself), anything else
+// to let it go now. With no guard set, both behave exactly as before.
+/** @type {((go: () => void) => unknown) | null} */
+let leaveGuard = null;
+
+/**
+ * Set the one leave guard; returns the function that clears it (and only it).
+ * @param {(go: () => void) => unknown} guard
+ */
+export function setLeaveGuard(guard) {
+  leaveGuard = typeof guard === 'function' ? guard : null;
+  return () => { if (leaveGuard === guard) leaveGuard = null; };
+}
+
+/** Whether the guard holds this move. @param {() => void} go */
+function heldByGuard(go) {
+  return !!leaveGuard && leaveGuard(go) === false;
+}
+
 /**
  * Imperative navigation. `view` is an internal view id — the same strings
  * App's render switch and nav arrays use.
@@ -60,6 +81,7 @@ function emit() {
  */
 export function navigate(view, opts = {}) {
   if (typeof window === 'undefined') return;
+  if (heldByGuard(() => navigate(view, opts))) return;
   const { params, replace = false, search = '', hash = '', scroll = true } = opts;
   const url = viewToPath(view, params) + search + hash;
   if (url === currentHref() && !replace) return; // don't stack identical entries
@@ -76,6 +98,7 @@ export function navigate(view, opts = {}) {
  */
 export function navigatePath(path, opts = {}) {
   if (typeof window === 'undefined') return;
+  if (heldByGuard(() => navigatePath(path, opts))) return;
   if (!isSafeNextPath(path)) { navigate('generate', opts); return; }
   const { replace = false, scroll = true } = opts;
   if (replace) window.history.replaceState(window.history.state, '', path);

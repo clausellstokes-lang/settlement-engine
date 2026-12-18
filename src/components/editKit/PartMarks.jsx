@@ -1,5 +1,6 @@
 import { useEditKit } from './EditKitContext.jsx';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
+import { noteRiseFrom } from './editKitMotion.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import '../../styles/editKit.css';
@@ -56,7 +57,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
         {quill && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
             aria-label={quillName} title={quillName}
-            onClick={(e) => { hold(e); kit.openPart(address); }}>
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); kit.openPart(address); }}>
             <Quill />
           </Button>
         )}

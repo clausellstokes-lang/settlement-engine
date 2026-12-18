@@ -3,6 +3,7 @@ import { readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from
 import { updateGalleryMetadata } from '../../lib/gallery.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
+import { saveDossierPart } from '../../lib/dossierEdits.js';
 
 /**
  * editKit/editKitState.js: THE STATE BEHIND EditKitContext ON THE MAKER'S OWN PAGE (EDIT KIT 1, units K1 and K2).
@@ -56,10 +57,12 @@ export function overridesAfterEye(overrides, address) {
 
 /**
  * @param {{ owner: boolean, saveId: string|null, overrides: unknown, edits: unknown, record?: unknown,
- *   updateSavedSettlement?: (id: string, partial: object) => void, write?: typeof updateGalleryMetadata }} props
+ *   updateSavedSettlement?: (id: string, partial: object) => void, write?: typeof updateGalleryMetadata,
+ *   saveEdits?: typeof saveDossierPart }} props
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, write = updateGalleryMetadata }) {
+export function useEditKitState({ owner, saveId, overrides, edits, record = null, updateSavedSettlement, write = updateGalleryMetadata,
+  saveEdits = saveDossierPart }) {
   // Edit mode's on and off belongs to one page and one viewer: a new page, or the maker no longer the viewer, finds it off
   const key = `${saveId ?? ''}|${owner ? 1 : 0}`;
   const [mode, setMode] = useState({ key, on: false });
@@ -68,17 +71,13 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
   const [held, setHeld] = useState(/** @type {{ base: unknown, value: object } | null} */ (null));
   // an eye whose write failed: its part and the act that failed; it leaves at the next press of any of the kit's marks
   const [failed, setFailed] = useState(/** @type {{ address: string, act: 'hide'|'show' } | null} */ (null));
+  // THE EDITING PAGE (K5): the address of the part open on it, on this page and for this viewer alone
+  const [open, setOpen] = useState(/** @type {{ key: string, address: string } | null} */ (null));
+  const openAddress = open && open.key === key ? open.address : null;
   const shown = held && held.base === overrides ? held.value : overrides;
   const closed = useMemo(() => closedCardAddresses(shown), [shown]);
   const list = useMemo(() => readEdits(edits), [edits]);
-  const parts = useMemo(() => {
-    /** @type {Map<string, boolean>} */
-    const memo = new Map();
-    return (/** @type {string} */ address) => {
-      if (!memo.has(address)) memo.set(address, partAt(record, address) !== null);
-      return /** @type {boolean} */ (memo.get(address));
-    };
-  }, [record]);
+  const parts = useCallback((/** @type {string} */ address) => partAt(record, address) !== null, [record]);
 
   const toggleHide = useCallback(async (address) => {
     setFailed(null);
@@ -95,6 +94,15 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
     }
   }, [owner, saveId, shown, overrides, write, updateSavedSettlement]);
 
+  // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
+  // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.
+  const savePart = useCallback(async (address, entries) => {
+    if (!owner || !saveId || typeof address !== 'string') throw new Error('not the maker');
+    const list = await saveEdits(saveId, address, entries);
+    updateSavedSettlement?.(saveId, { dossier_edits: list });
+    return list;
+  }, [owner, saveId, saveEdits, updateSavedSettlement]);
+
   return useMemo(() => ({
     owner: !!owner,
     editing: !!owner && editing,
@@ -104,7 +112,11 @@ export function useEditKitState({ owner, saveId, overrides, edits, record = null
     isEdited: (part) => list.some((e) => e.part === part),
     failedEye: (address) => (failed && failed.address === address ? failed.act : null),
     toggleHide,
-    openPart: () => { setFailed(null); },
-    toggleEditing: () => { setFailed(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
-  }), [owner, editing, key, closed, parts, list, failed, toggleHide]);
+    record: owner ? record : null,
+    openAddress: owner && editing ? openAddress : null,
+    openPart: (address) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) setOpen({ key, address }); },
+    closePart: () => setOpen(null),
+    savePart,
+    toggleEditing: () => { setFailed(null); setOpen(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
+  }), [owner, editing, key, closed, parts, list, failed, toggleHide, record, openAddress, savePart]);
 }

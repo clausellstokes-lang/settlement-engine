@@ -14,7 +14,12 @@ import { createContext, useContext } from 'react';
  *   isEdited     (part) => whether any field of that part holds an edit
  *   failedEye    (address) => 'hide' or 'show' where that part's eye was just pressed and its write failed, else null
  *   toggleHide   (address) => closes or opens that part's eye, written where hides are kept (THE EYE'S ONE DOOR)
- *   openPart     (address) => THE EDITING PAGE'S DOOR (Z-5): takes the part's address and, for now, does nothing
+ *   openPart     (address) => THE EDITING PAGE'S DOOR (Z-5): opens the editing page on that part (K5)
+ *   record       the saved record, on the maker's page alone (the editing page finds its part in it)
+ *   openAddress  the address of the part open on the editing page, or null
+ *   closePart    () => returns from the editing page to the dossier
+ *   savePart     (address, entries) => SAVE'S ONE DOOR (G-P11): that part's entries through the server's function; resolves
+ *                to the row's whole list of edits, laid into the store; rejects on a refusal
  *   toggleEditing () => turns Edit mode on or off
  */
 export const INERT_KIT = Object.freeze({
@@ -27,6 +32,10 @@ export const INERT_KIT = Object.freeze({
   failedEye: () => null,
   toggleHide: () => {},
   openPart: () => {},
+  record: null,
+  openAddress: null,
+  closePart: () => {},
+  savePart: async () => { throw new Error('inert'); },
   toggleEditing: () => {},
 });
 
