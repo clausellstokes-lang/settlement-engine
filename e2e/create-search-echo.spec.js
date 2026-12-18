@@ -64,7 +64,10 @@ async function openDesigner(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/create', { waitUntil: 'domcontentloaded' });
   await settle(page);
-  await page.getByRole('button', { name: /Advanced/ }).first().click({ timeout: 15000 });
+  // RE-AIMED (CURES BROWSER 1): the road the Guide gives (STRICT I 1): "press Designer mode on Forge, then Advanced" (the
+  // owner's name "Designer mode", SITE-PAGE CREATE FIRST 6 unit 1); the first screen no longer draws an "Advanced" of its own
+  await page.getByRole('button', { name: 'Designer mode', exact: true }).click({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Advanced', exact: true }).click({ timeout: 15000 });
   await settle(page);
   await page.evaluate(() => Promise.race([
     Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))),
