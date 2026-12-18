@@ -204,7 +204,7 @@ export default function GalleryModerationPanel() {
         </h3>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
-        <div style={{ display: 'inline-flex', border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
+        <div data-blot-set style={{ display: 'inline-flex', border: `1px solid ${BORDER}`, overflow: 'hidden' }}>
           {STATUS_OPTIONS.map(([id, label]) => {
             const active = status === id;
             return (

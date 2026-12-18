@@ -109,12 +109,12 @@ export function StressPanel({config,updateConfig}){
         <p className="sg-label">Stress</p>
         {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
-      <div className="cr-fine-tools">
+      <div data-blot-set className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
         {!isRandom&&<><Button onClick={()=>updateConfig({selectedStresses:allKeys})} {...crInkChip(false)}>All</Button><Button onClick={()=>updateConfig({selectedStresses:[]})} {...crInkChip(false)}>None</Button></>}
       </div>
     </div>
-    {!isRandom&&<div className="cr-chips">
+    {!isRandom&&<div data-blot-set className="cr-chips">
       {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,justifyContent:'flex-start',gap:8,textAlign:'left',whiteSpace:'normal'}}><span aria-hidden="true">{d.icon}</span><span>{d.label}</span></Button>;})}
     </div>}
   </div>;
@@ -190,7 +190,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
         <p className="sg-label">Nearby resources<span className="cr-aside">limited by the trade route</span></p>
         {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected`}</p>}
       </div>
-      <div className="cr-fine-tools">
+      <div data-blot-set className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
         {!isRandom&&<>
           <Button onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})} {...crInkChip(false)}>All</Button>

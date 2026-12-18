@@ -101,6 +101,10 @@ function resolveInk(i) {
 /** The colour of the first ground behind the i-th clickable word, or null where a picture lies behind it first. */
 function groundOf(i) {
   const el = document.querySelector(`[data-census="${i}"]`);
+  // RE-AIMED (BLOT 1): a press that rests with no blot wears the black blot under the pointer, its words in the paper's colour;
+  // the ground its words stand on is then that patch, its ::before
+  const under = getComputedStyle(el, '::before');
+  if (under.content !== 'none' && under.content !== 'normal' && !/^transparent$|rgba\([^)]*,\s*0\)$/.test(under.backgroundColor)) return under.backgroundColor;
   for (let a = el; a; a = a.parentElement) {
     const cs = getComputedStyle(a);
     const m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor);
@@ -142,14 +146,15 @@ async function census(page, label) {
     const hovered = await loc.evaluate((el) => el.matches(':hover'));
     if (!hovered) continue; // something lies over it at this point (a sticky bar): not reachable by this pointer here
     const s = await page.evaluate(readSign, item.i);
+    // RE-AIMED (BLOT 1): the ink and the ground are read while the pointer is still on the word, as its sign is
+    const ink = await page.evaluate(resolveInk, item.i);
+    const ground = await page.evaluate(groundOf, item.i);
     await page.mouse.move(1, 1);
     if (item.kind) {
       // a kind the ruling leaves out takes no stroke (the header's menu and the pop-up are not this census's to judge)
       if (/blot|boxed|chip|switch/.test(item.kind) && s.stroke > 0) misses.push(`${label}: "${item.text}" <${item.tag} class="${item.cls}"> is ${item.kind}, yet it took the stroke`);
       continue;
     }
-    const ink = await page.evaluate(resolveInk, item.i);
-    const ground = await page.evaluate(groundOf, item.i);
     const faults = [];
     if (ground && contrast(s.color, ground) < 3) faults.push(`its ink ${s.color} on its ground ${ground} stands at ${contrast(s.color, ground).toFixed(2)} to 1`);
     if (!(s.stroke > 0)) faults.push('no stroke');

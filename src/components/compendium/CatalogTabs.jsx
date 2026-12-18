@@ -151,7 +151,7 @@ export function PowerTab_({ search='' }) {
       ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
       ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
     ]} />
-    <div className="cx-filters">
+    <div data-blot-set className="cx-filters">
       {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (

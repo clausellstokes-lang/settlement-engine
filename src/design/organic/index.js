@@ -13,7 +13,7 @@
 
 import { INK, FIELD_INK } from './ink.js';
 import { RUBRIC, FIELD_RUBRIC } from './rubrication.js';
-import { INSTRUMENT, FIELD_INSTRUMENT } from './instruments.js';
+import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from './instruments.js';
 import { TYPE, SPACE } from './fluidScale.js';
 import { MOTION_DURATION, MOTION_EASE } from './motion.js';
 
@@ -48,6 +48,17 @@ export function organicCssVars() {
   for (const [k, v] of Object.entries(MOTION_DURATION)) vars[`--oc-motion-${k}`] = v;
   for (const [k, v] of Object.entries(MOTION_EASE)) vars[`--oc-ease-${k}`] = v;
   return vars;
+}
+
+/**
+ * THE LATE INKS (BLOT 1): the names only the late blot sheet reads, as a `:root{…}` block for
+ * src/styles/blot/blot-inks.css. Kept out of organicCssVars, so the eager sheet and the inlined
+ * fixtures stay byte-identical.
+ * @returns {string}
+ */
+export function organicLateCssRootBlock() {
+  const body = Object.entries(LATE_INSTRUMENT).map(([k, v]) => `  --oc-btn-${k.toLowerCase()}: ${v};`).join('\n');
+  return `:root {\n${body}\n}`;
 }
 
 /**
