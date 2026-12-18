@@ -10,12 +10,15 @@ made at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Start fi
 
 1. `cb220842f6c5`: (M1), (M2), the scripts and the table. Sent to the chair with (M2)'s table.
 2. `70664540f949`: (M3) to (M10) and FAULTS FOUND. Sent to the chair.
-3. This push: the chair's message of 17:06 UTC measured into (M3) (what the simulator may offer) and (M10); two
+3. `a139a9a19`: the chair's message of 17:06 UTC measured into (M3) (what the simulator may offer) and (M10); two
    scripts more (`scripts/m3-taverns.mjs`, `scripts/m3-pool-civility.mjs`).
+4. This push, the close: the chair's rulings of 18:04 UTC written into (M3), (M10) and U3 (D1 ruled; D2 to D4 wait
+   for the owner's order; the taverns and districts stand by X-47; no new list of words); (M11)'s one line.
 
 ## What is measured
 
-All ten, in MEASURE.md. RUN: (M2) whole (`scripts/m2-change-diff.mjs`, `scripts/m2-table.mjs`,
+All ten, in MEASURE.md, and (M11), whose results are with the chair.
+RUN: (M2) whole (`scripts/m2-change-diff.mjs`, `scripts/m2-table.mjs`,
 `scripts/m2-newcomer.mjs`, `results/m2-table.md`); the catalogue and pool counts; the step order and contracts.
 READ: the rest, marked so; the claims that decide the plan were checked by this seat in the files named.
 
@@ -26,25 +29,25 @@ change ((M2)). The town editor needs one scoped operation per kind of change. A 
 stream of their own; the pinned path already holds the rest). Plan: four rulings (D1 to D4), then eight units, about
 37 builder turns, the person first ((M10)).
 
-## For the chair to rule (no stop: nothing is built here)
+## The rulings
 
-- D1: the maker's words are addressed by position both in migration 225's shape and in the Edit kit's `partPath`;
-  any add or remove moves them to the wrong part. Address by id, as hides are. A stored shape: the owner's.
-- D2: ids minted once and kept on houses, powers and people. A stored shape: the owner's.
-- D3: where "before canon only" holds (the server's half is a migration).
-- D4: the free door cut out of `viewerCanAuthor` without opening the rest; the words about money the owner's.
+- D1 RULED (17:39 UTC): the maker's words named by the part, never by a number in a list; built on Edit mode's
+  branches (the chair's Z-8).
+- D2 (stable ids), D3 (canon's enforcement), D4 (the free door): NOT RULED; they wait for the owner's order of the
+  town editor, and nothing of the town editor is built before it.
+- The taverns and districts forged today STAND (X-47 binds names of places, not kinds of house); U3 offers them.
+- No new list of words is needed to open a pool for picking.
 
 ## What is open
 
-- For the chair: whether the taverns, inns, districts and quarters the simulator forges today stand against the
-  owner's rule while the maps are closed ((M3), last part).
-- No list of words never to be carried exists in the code; a pool opened for picking needs one (the owner's to give).
+- Nothing of this lane. The town editor waits for the owner's order.
 - The Edit kit's part-by-part list of composed parts is owed by that lane with each tab; (M5) uses its tab-by-tab
   table.
 
 ## Findings sent by message only
 
-One, at push 3.
+One, at push 3 (kept by the chair for the security-class builder). (M11)'s results went to the chair by message
+alone, as ordered; no script, test or fixture of it is pushed.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -57,7 +60,7 @@ A successor on another account starts here alone.
 2. Re-run (M2) to confirm the base: `node docs/chair/2026-12-18/twenty-third/amend/scripts/m2-change-diff.mjs
    /tmp/r.json && node docs/chair/2026-12-18/twenty-third/amend/scripts/m2-table.mjs /tmp/r.json`; the table must
    equal `results/m2-table.md` (about 30 seconds).
-3. Read the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
-   `lane/chair-2026-11-08` for entries after Z-6 naming AMEND 1; build what they rule on this measure (MEASURE.md
-   only; no product file).
+3. The lane is CLOSED. Read the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
+   `lane/chair-2026-11-08` for entries after Z-8 naming AMEND 1; only a new ruling reopens it (MEASURE.md only; no
+   product file). (M11)'s results are not on the lane: ask the chair for them.
 4. Push only by `git push origin HEAD:refs/heads/lane/amend-2026-12-18`, never a pull request.
