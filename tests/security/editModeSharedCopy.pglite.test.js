@@ -24,10 +24,11 @@ import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc } from '../../src/domain/criminalIncome.js';
 import { readFileSync } from 'node:fs';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
-import { smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
+import { smugglingHookUnderSiege, THEFT_NETWORK_DESC } from '../../src/generators/safetyLineTruth.js';
 import { isCriminalInstitution } from '../../src/domain/corruption.js';
 import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 import { fnv1a32 } from '../../src/kernel/proseHash.js';
+import { houseHead } from '../../src/domain/facts/houseInputAtHand.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -1377,6 +1378,115 @@ describe("S5 (2) of 19:47 UTC: the survival line stands on what readers are sent
   it('the house and the power closed: the line has no network on every road (a closed power is not counted)', async () => {
     await set([HOUSE, POWER]);
     expect(await lines()).toEqual({ listed: NO_NETWORK_THEFT, import: NO_NETWORK_THEFT, players: NO_NETWORK_THEFT });
+  });
+});
+
+describe("THE LINE WHOLE (20:44 UTC): (r) for a closed power; every form of the survival line; the chains the closed houses alone run", () => {
+  let w;
+  const CHAPTER = { id: 'ch', name: "Thieves' guild chapter", catalogId: 'thieves_guild_chapter', category: 'criminal' };
+  const DEN = { id: 'gd', name: 'Gambling den', catalogId: 'gambling_den', category: 'criminal' };
+  const MILL = { id: 'ml', name: 'Grist mill', catalogId: 'grist_mill', category: 'economy' };
+  const RING = { faction: 'The Black Circle', category: 'criminal', power: 30 };
+  const HALL = { faction: 'Town Council', category: 'government', power: 60 };
+  const chain = (chainId, label, procs) => ({ chainId, label, needKey: 'criminal_economy', status: 'operational', processingInstitutions: procs });
+  const CHAINS = [chain('c1', 'Organised Crime', ["Thieves' guild (powerful)"]), chain('c2', 'Gaming', ['Gambling den']),
+    chain('c3', 'Fencing', ['Front businesses', 'Gambling den', "Thieves' guild (powerful)"])];
+  const town = (name, institutions) => ({ name, tier: 'town', config: { tier: 'town' }, institutions, powerStructure: { factions: [RING, HALL] },
+    economicState: { activeChains: CHAINS, safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc: THEFT_NETWORK_DESC }] } } });
+  const A = '00000000-0000-0000-0000-000000002907';
+  const B = '00000000-0000-0000-0000-000000002908';
+  const addr = (kind, card) => `card:${kind}:${CARD_KINDS[kind].idOf(card)}`;
+  const ALL = [addr('institution', CHAPTER), addr('institution', DEN), addr('faction', RING)];
+  beforeAll(async () => {
+    w = await boot();
+    for (const [id, t] of [[A, town('Line Ford', [CHAPTER, DEN, MILL])], [B, town('Ring Hollow', [MILL])]]) {
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, 'town', $4::jsonb, true)`,
+        [id, OWNER, t.name, JSON.stringify(t)]);
+      await w.owner('select public.publish_settlement($1)', [id]);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const set = async (id, hides) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [id,
+      JSON.stringify(writeShareVeil({}, ALL.map((address) => ({ address, hidden: hides.includes(address) }))))]);
+    await w.owner('select public.update_shared_page($1)', [id]);
+  };
+  const roads = async (id) => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [id]))[0].public_slug;
+    const g = (await w.gallery(pub))?.data;
+    const i = (await w.imported(pub))?.data;
+    await w.owner('select public.share_settlement_unlisted($1)', [id]);
+    const p = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [id]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [id]);
+    const of = (doc) => ({ line: (doc?.economicState?.safetyProfile?.crimeTypes || []).find((c) => c?.type === 'Survival crime')?.desc,
+      chains: (doc?.economicState?.activeChains || []).map((c) => c?.chainId) });
+    return { listed: of(g), import: of(i), players: of(p) };
+  };
+  const every = (want) => ({ listed: want, import: want, players: want });
+
+  it('all open: the line and every chain as the town holds them (the positive control)', async () => {
+    await set(A, []);
+    expect(await roads(A)).toEqual(every({ line: THEFT_NETWORK_DESC, chains: ['c1', 'c2', 'c3'] }));
+    await set(B, []);
+    expect(await roads(B)).toEqual(every({ line: THEFT_NETWORK_DESC, chains: ['c1', 'c2', 'c3'] }));
+  });
+
+  it('(r) for a closed power: the only counted thing a criminal power, closed alone, the line reads as in a town without it', async () => {
+    await set(B, [addr('faction', RING)]);
+    expect((await roads(B)).listed.line).toBe(NO_NETWORK_THEFT);
+    expect(Object.values(await roads(B)).map((r) => r.line)).toEqual([NO_NETWORK_THEFT, NO_NETWORK_THEFT, NO_NETWORK_THEFT]);
+  });
+
+  it('(r) for a closed power: the same with a house of crime left open, the line stays', async () => {
+    await set(A, [addr('faction', RING)]);
+    expect(await roads(A)).toEqual(every({ line: THEFT_NETWORK_DESC, chains: ['c1', 'c2', 'c3'] }));
+  });
+
+  it('the chains: one the closed houses alone run leaves; one an open house also runs stays', async () => {
+    await set(A, [addr('institution', CHAPTER)]);
+    expect(await roads(A)).toEqual(every({ line: THEFT_NETWORK_DESC, chains: ['c2', 'c3'] }));
+  });
+
+  it('every counted thing closed: the line has no network (the form without hunger) and no chain the closed houses ran is sent', async () => {
+    await set(A, ALL);
+    expect(await roads(A)).toEqual(every({ line: NO_NETWORK_THEFT, chains: [] }));
+  });
+
+  it("parity: the server's head of a house is the engine's houseHead, over every name of the catalogue and the chains' own spellings", async () => {
+    const names = [...new Set([...Object.values(institutionalCatalog).flatMap((shelves) => Object.values(shelves).flatMap((g) => Object.keys(g))),
+      ...CHAINS.flatMap((c) => c.processingInstitutions), "Thieves’ guild", 'Gallery', 'Smiths / Farriers', '  Lone  ', '', 'Ys'])];
+    const server = (await w.q('select public._house_head(n) as h from unnest($1::text[]) with ordinality as t(n, o) order by o', [names])).map((r) => r.h);
+    expect(names.length, 'positive control: a long table').toBeGreaterThan(100);
+    expect(names.filter((n, i) => server[i] !== houseHead(n)).map((n, i) => n)).toEqual([]);
+  });
+
+  it("every form of the survival line the engine writes beside a network, read from the engine's source, is swapped for its form without one", async () => {
+    const src = readFileSync(new URL('../../src/generators/safetyProfile.js', import.meta.url), 'utf8');
+    const truth = readFileSync(new URL('../../src/generators/safetyLineTruth.js', import.meta.url), 'utf8');
+    const constOf = (name) => {
+      for (const text of [src, truth]) {
+        const m = text.match(new RegExp(`const ${name} =\\s*'((?:[^'\\\\]|\\\\.)*)';`));
+        if (m) return m[1].replace(/\\'/g, "'");
+      }
+      throw new Error(`no constant ${name}`);
+    };
+    // the engine's two writers of the line: its birth, and the settle that reads the final signal
+    const birth = src.match(/type: 'Survival crime',\s*desc: institutionCategoryFlags\(institutions\)\.hasCriminal\s*\?\s*([A-Z_]+)\s*:\s*([A-Z_]+),/);
+    const settle = src.match(/'Survival crime': infrastructure \? \(hunger \? ([A-Z_]+) : ([A-Z_]+)\) : ([A-Z_]+),/);
+    expect(birth, 'the birth is read').toBeTruthy();
+    expect(settle, 'the settle is read').toBeTruthy();
+    expect(src.includes('entry.desc.endsWith(ENFORCEMENT_STRUGGLES)'), 'the enforcement clause is cut where no force stands').toBe(true);
+    const cut = constOf('ENFORCEMENT_STRUGGLES');
+    const none = constOf(settle[3]);
+    expect(constOf(birth[2]), 'one form without a network').toBe(none);
+    const networked = [...new Set([birth[1], settle[1], settle[2]].map(constOf))];
+    const forms = [...new Set(networked.flatMap((f) => [f, f.endsWith(cut) ? f.slice(0, -cut.length) : f]))];
+    expect(forms.length, 'the forms (the positive control)').toBe(4);
+    expect(none.endsWith(cut), 'the form without a network carries no enforcement clause').toBe(false);
+    const doc = (desc, institutions) => ({ institutions, economicState: { safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc }] } } });
+    const run = async (docs) => (await w.q(`select public._closed_houses_cut(t.r, array['a house not in this record']) #>> '{economicState,safetyProfile,crimeTypes,0,desc}' as v
+      from jsonb_array_elements($1::jsonb) with ordinality as t(r, n) order by n`, [JSON.stringify(docs)])).map((r) => r.v);
+    expect(await run(forms.map((f) => doc(f, []))), 'nothing open: each form reads as without a network').toEqual(forms.map(() => none));
+    expect(await run(forms.map((f) => doc(f, [DEN]))), 'a house of crime open: each form stays').toEqual(forms);
   });
 });
 

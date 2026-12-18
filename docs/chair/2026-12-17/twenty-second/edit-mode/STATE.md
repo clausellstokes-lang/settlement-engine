@@ -106,8 +106,13 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      Gallery's publish, the private link, a new link) refuse a town whose access is not active, as a town not found, and write
      nothing; the three that end a share take no test and end it in every state. Each of the three is its last writer's body
      changed by that test alone, held so by a parity case.
-     NEXT, in order: "the line whole" (the chair's message of 20:44 UTC, points 2 to 4), then S2 (b) with S3's measure (see the
-     RESUME PLAN).
+  6f. THE LINE WHOLE (the chair's message of 20:44 UTC; EDIT MODE 8): BUILT, red first, with a plant each. (r) holds for a closed
+     criminal power as for a closed house: where one is closed, the survival line stands on what the same read sends. Every form of
+     the line the engine writes beside a network (with hunger or without, with its enforcement clause or without) reads, where no
+     counted thing is sent, as the form the engine writes without one; the forms are read from the engine's own source. A running
+     chain the closed houses alone run is not sent; one an open house also runs stays (measured first: no generated town without a
+     house of crime runs a criminal chain). The income row, the covert services and the open houses' labels stay as they were.
+     NEXT: S2 (b) with S3's measure, pushed alone (see the RESUME PLAN).
   7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
      page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
@@ -270,13 +275,18 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | S2 (a) of 19:47 UTC: three states (EDIT MODE 7) | a secret's eye with no writing, opened, is written shown; each way twice changes nothing | red on `c7130406` | the two-state reading: red; sha256 equal after |
 | S5 (2) of 19:47 UTC: the powers, parity (EDIT MODE 8) | over the powers of generated towns of every tier, each with its category changed and renamed, in either home of the powers: the server keeps the network line exactly where the engine's signal counts the seat | red on `c1f86296` | the powers' clause made false: red; sha256 equal after |
 | S5 (2) of 19:47 UTC: the roads (EDIT MODE 8) | a closed house of crime and an open criminal power: the network line on the listed, import and players' reads; the power closed too: no network | red on `c1f86296` (the first) | the powers' clause made false: red; every power counted, closed or not: red; sha256 equal after each |
+| the line whole: the control (EDIT MODE 8) | all open: the line and every chain as held, on the listed, import and players' reads | a pin | - |
+| the line whole: (r) for a closed power (EDIT MODE 8) | a town whose only counted thing is a criminal power, closed: no network on every road; with a house of crime open: the line stays | red on `22058fb0` (the first) | the closed power not counted: red; sha256 equal after |
+| the line whole: the chains (EDIT MODE 8) | a chain the closed houses alone run leaves, one an open house also runs stays; all closed: no chain and no network | red on `22058fb0` | the chains' rule out: red; sha256 equal after |
+| the line whole: every form (EDIT MODE 8) | each form beside a network, read from the engine's two writers and its enforcement cut, reads as the form without one where nothing counted is open, and stays where a house of crime is open | red on `22058fb0` | one form taken out of 225's list: red; sha256 equal after |
+| the line whole: a house's head (EDIT MODE 8) | the server's head of a house equals the engine's `houseHead` over the catalogue's names and more | red on `22058fb0` (absent) | the last y not taken off: red; sha256 equal after |
 | L5 of 20:44 UTC: refused (EDIT MODE 8) | each locked state, each function that begins or changes, from each way it acts on: refused as not found, the row unchanged (way, slugs, copy) | red on `063f7e91` | the test taken out of each of the three in turn: red; sha256 equal after each |
 | L5 of 20:44 UTC: the ends (EDIT MODE 8) | each locked state: the three that end a share end it | a pin | - |
 | L5 of 20:44 UTC: active (EDIT MODE 8) | an active town begins, changes and makes a new link as before (the positive control) | a pin | - |
 | L5 of 20:44 UTC: parity (EDIT MODE 8) | each of the three equals its last writer's text (222, 222, 209) but for the test, once; the chain serves 225's; no end holds a test | red on `063f7e91` | (the same plants) |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 62 of 62. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 69 of 69. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -546,7 +556,7 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    gives; never the ones that end. Cases red first, a plant each: 'inactive_plan' and 'pending_delete' each refused, the row unchanged;
    Stop sharing works; an active town as today; a parity case that each re-created function equals 222's text but for the test. Its
    own commit, push, sha to the chair; go on.
-5c. "THE LINE WHOLE" (the chair's message of 20:44 UTC, points 2 to 4), ONE UNIT, pushed, its sha and a table of the line's forms
+5c. DONE BY EDIT MODE 8 (its third push). "THE LINE WHOLE" (the chair's message of 20:44 UTC, points 2 to 4), ONE UNIT, pushed, its sha and a table of the line's forms
    to the chair, then go on: (r) holds for a closed criminal power as for a closed house (the cut runs where any counted thing is
    closed); every form of the survival line the engine writes beside a network is swapped for the form it writes without one, the
    forms read from the engine's own source (a form written inline and reached by no import: name file and line to the chair and end
