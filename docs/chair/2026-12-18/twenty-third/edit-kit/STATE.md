@@ -198,6 +198,35 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   alone. The cure is the server's two functions; until the chair relays them and the doors call them, this lane does not merge.
 - `tests/store/lifecycleRoundTrip.test.js`: one row of its read register (`dossier_edits`).
 
+## SECTIONS THAT CANNOT BE HIDDEN TODAY (Z-7 point 9 (a); EDIT KIT 2, from a survey of the tab files), FOR THE OWNER
+
+A section takes an eye only where the page's hiding holds an address of its own for it (the `tab:` and `block:` rows of
+`GROUPING_REMOVERS`, `src/domain/display/galleryVeil.js`) and the server withholds it by that address (the server's builder confirms
+the second half). SECTIONS WITH SUCH AN ADDRESS: Overview's Coherence Notes; Power's Crime and the hall; Defense's Criminal
+Architecture & Public Order and Vulnerabilities; Services' Criminal Services; War's "DM · what this town believes of its
+neighbours"; Rumors' "Rumors in {name}"; the whole Plot Hooks tab. EVERY OTHER SECTION CANNOT BE HIDDEN TODAY, by heading:
+- Overview: The settlement; Systems Health; Tensions & Conflicts; Settlement Origin; Notable connection; The pressure from outside;
+  What the settlement is living through (and its unheaded crisis, site lines, pressure and steadings blocks).
+- Power: Who runs this settlement?; The Seat (and Its Contenders); The Powers; The Web; The shape of authority; Rule and
+  succession; Who really runs this {town}; Sides and combinations; The Ladder.
+- Defense: Threat Assessment; Armed Forces & Fortifications; Supporting Capabilities.
+- Economics: Income Sources; Trade Profile; Market Prices; Food Security; Economic Flows; Shadow Economy (it goes with Power's
+  criminal address); Custom Supply Chains; Live Trade Flow.
+- Resources: Resource Exploitation; Nearby Resources; Gaps & Opportunities; Export Potential; Terrain Effects.
+- Services: each category's fold (Lodging, Food & Drink, Goods & Crafts, Magical Services, Information, Healing, Transportation,
+  Legal & Financial, Entertainment, Employment).
+- NPCs: Key NPCs; Without a place here. Institutions: no headed sections.
+- Relationships: Neighbour Network; Cross-Settlement Contacts; Cross-Settlement Engagements; NPC Relationships; Active Conflicts;
+  What the neighbours have been shown.
+- History: Current Tensions; Founding; Major Historical Events.
+- Outlook: Critical Issues; Issues; Active Stress Effects; By-Design Contradictions; Warnings (Generator checks (staff) is the
+  maker's alone).
+- Crisis: each crisis's block. Magic: Standing; Roles; Reliance on magic; Deity & magic. Faith: Faith; Divine influence; Pantheon.
+- War: The war(s); Muster & condition; Units abroad; Treaties. Guidance: Guidance; Identity Markers; Friction Points; Connections
+  Map. Notes: DM Notes; Campaign Context. Foundations: Foundations. Traditions, Daily Life, Chronicle: no headed sections.
+Addresses with no section: `block:housekeeping.firstSurvey`, `.receipt` (the Versions tab), `.decrees`; `.structuralIssues` reaches
+the staff checks and Defense's vulnerabilities by their rows, not as a section of its own.
+
 ## PARTS WHOSE WORDS ARE COMPOSED AS THE PAGE DRAWS (the chair's ruling (2) of 16:47 UTC: an eye, no quill)
 
 An edit names a place in the saved record; these lines have none. Tab by tab, in plain words (from the tab survey of K0; each
@@ -249,13 +278,18 @@ A. K4b: BUILT and pushed alone (this push). By name: `tests/components/editKitPa
    `tests/components/editKitHistory.test.jsx` 10 of 10, `tests/security/editKitInert.test.jsx` 9 of 9,
    `tests/components/editKitBookmarkLine.test.jsx` 3 of 3, `tests/lib/saves.dossierEdits.test.js` 5 of 5,
    `tests/design/editKitInks.test.js` 2 of 2.
-B. Z-7 point 9 (a): a list in this STATE, tab by tab, of each section that cannot be hidden today, by its heading, for the owner.
+B. Z-7 point 9 (a): DONE (the section above).
 C. G-P11 (Z-7 point 11; its particular by message alone): the eye keeps its one door (`toggleHide`, its writer handed in); the
    editing page's Save and rewind get one door of the same kind (with K5); nothing else in the kit writes either list. When the
    chair relays the server's two functions, the doors call them, the kit's own writes of the two lists leave, and a case pins it,
    red first (a page holding old hides presses one eye, and no other eye moves).
-D. (K5.0): the measure of the editing page, sent to the chair by message before any of it is built (the seating message's point 5
-   (3) lists what it holds); the turn ends there.
+D. (K5.0): SENT to the chair by message (18:5x UTC on 2026-12-18), with six questions: Save's writer (the server's function alone,
+   recommended, or an interim row write); a leave guard in `src/hooks/useRoute.js` (not this lane's file) or the question on Cancel
+   and Back alone; `heading` added to the frozen `PART_KINDS`; only fields and leads drawn; the drafted field names ("Name",
+   "Description", "Lasting effect {n}"); the server's shape, save function and refusal words. WAITING FOR THE CHAIR'S WORD; nothing
+   of the page is built. The measure in brief: new `EditingPage.jsx`, `EditingField.jsx`, `EditingTools.jsx`, `editKitPage.css`;
+   `OutputContainer.jsx` forks (name bar kept, the page in the body's place); motion from `--oc-motion-ink`/`--oc-ease-ink` (the
+   fade) and `--oc-motion-settle`/`--oc-ease-settle` (the rise), none under reduced motion; the Description editor's helpers reused.
 E. K5, THE EDITING PAGE, by `drawings/EDITING-PAGE.md` on the chair's record and Z-5, after the chair's word on (K5.0).
 F. PICTURES from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px: the pattern (owed by EDIT KIT
    1) and the editing page, filed beside this STATE under `pictures/` with a README.
