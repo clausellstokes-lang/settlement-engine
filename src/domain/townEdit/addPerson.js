@@ -27,8 +27,8 @@
  * stored in the town's list of ties, not on the card at its other end.
  *
  * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
- * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break or a control
- * character), `no_seed`.
+ * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break, a control
+ * character or one that does not show), `no_seed`.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { checkCivility } from '../../lib/civility.js';
@@ -60,6 +60,8 @@ export const ADDED_PERSON_PREFIX = 'npc_added_';
 export const COUNTERS_KEY = 'townEditCounters';
 /** A typed person's name is 1 to this many characters (A4, the chair's ruling of 21:32 UTC on 2026-12-18). */
 export const TYPED_NAME_MAX = 60;
+/** A character of the format class, which does not show (A4: a name is visible characters). */
+const FORMAT_CLASS = /\p{Cf}/u;
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
@@ -134,7 +136,9 @@ function apply(settlement, change) {
 
   const rawName = typeof change.name === 'string' ? change.name : '';
   // A4 (the chair, 21:32 UTC): a line break or a control character is refused; spaces trimmed and folded; 1 to 60
-  if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029; })) return { ok: false, code: 'bad_name' };
+  // A4 held as worded (the chair, 21:56 UTC): 1 to 60 VISIBLE characters, so a character that does not show (the
+  // format class: a zero width character, a direction mark) is refused too, alone or inside a name
+  if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { ok: false, code: 'bad_name' };
   const typed = rawName.trim().replace(/ {2,}/g, ' ');
   if ([...typed].length > TYPED_NAME_MAX) return { ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX };
   if (typed && checkCivility(typed).blocked) return { ok: false, code: 'name_refused' };

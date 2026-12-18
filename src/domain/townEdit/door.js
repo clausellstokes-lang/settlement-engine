@@ -49,6 +49,8 @@ import * as KIND_TABLE from './kindTable.js';
  * @typedef {Object} TownChangeKind
  * @property {string} kind the change's word, as `change.kind` names it
  * @property {(settlement: Record<string, unknown>, change: TownChange) => KindResult} apply
+ * @property {(row: Record<string, unknown>, change: TownChange) => LeftLine[]} [leftOnRow] optional: what the change
+ *   leaves on the saved row (the share's hides), read by the door alone on a copy of the row, joined after `left`
  */
 
 /**
@@ -115,7 +117,15 @@ export function runTownChange(kinds, save, change) {
   }
   const fault = deltaFault(result.delta);
   if (fault) return { ok: false, code: 'bad_delta', detail: fault };
-  const left = result.left === undefined ? [] : result.left;
+  let left = result.left === undefined ? [] : result.left;
+  // a kind may list what the change leaves on the saved row itself (the share's hides): read on a copy of the row
+  if (Array.isArray(left) && typeof kind.leftOnRow === 'function') {
+    try {
+      left = [...left, ...kind.leftOnRow(deepClone(row), /** @type {TownChange} */ (deepClone(change)))];
+    } catch (fault) {
+      return { ok: false, code: 'kind_failed', detail: fault instanceof Error ? fault.message : String(fault) };
+    }
+  }
   const leftWrong = leftFault(left);
   if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
   return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta, left };

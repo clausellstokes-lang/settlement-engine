@@ -1,10 +1,14 @@
-# TOWN PEOPLE 1: STATE
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2 from that commit)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
 measure). Start file: `docs/chair/2026-12-18/twenty-third/prompts/START-TOWN-PEOPLE-1.txt` on `lane/chair-2026-11-08`
 at `4724b1ed530e` (sha256 `1d68135b...c191`, matched). Domain and store work only: no page, no mark, no word on a
 screen.
+
+TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seating message, start file
+`START-SUCCESSOR.txt` at the record's `bb9f9209bb69`, sha256 `53f5e946...47f2`, matched), took the lane at
+`a6a31880bb68bec78c2d1b8e85eee1f3175fba05`, read by name and equal.
 
 ## Pushes
 
@@ -15,7 +19,9 @@ screen.
 4. D-1 AND D-2, the door's two changes: `8093fd6356009c2da51f7ef6d8a0bc82bd659006`, alone, sent to the chair.
 5. A2 and R-7's measure, with a STOP on R-7 (below): `8168816ea0cbde427ac439171b543b2fd4a6f53f`.
 6. A4, as the chair ruled at 21:32 UTC (the site held no bound): `f277fca8d5093adca8c5928bb650969489e50457`.
-7. The close: the chair's rulings of 21:36 UTC written into the RESUME PLAN: this push. A successor is seated on it.
+7. The close: the chair's rulings of 21:36 UTC written into the RESUME PLAN: `a6a31880bb68`. TOWN PEOPLE 1 CLOSED.
+8. TOWN PEOPLE 2: REMOVE A PERSON (RESUME PLAN 5, 5a, 5b) with A4 held as worded: this push, its sha sent to the
+   chair at once (TOWN HOUSE 1 builds a house's person's step on it), with ONE STOP (the empty seat and the battery, below).
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -44,6 +50,11 @@ only from streams keyed by what it is handed (the same town and change must give
 never `Math.random`, never the store, the browser or the network. TO ADD ONE: write the module under
 `src/domain/townEdit/` and add ONE line to `kindTable.js`: `export { default as <name> } from './<file>.js';`. Two
 kinds of one word make the table throw at the first call.
+
+A KIND MAY ALSO EXPORT `leftOnRow(row, change)` (added by TOWN PEOPLE 2): what the change leaves on the saved ROW
+itself (the share's hides live on the row, `gallery_member_overrides`, not on the record). The door alone calls it,
+after the kind succeeds, on a copy of the row, and joins its lines after the kind's `left`; a throw there is
+`kind_failed`. A caller that is not the door does not get those lines.
 
 THE DELTA: a list of lines `{ op, thing, field?, cause }`. `op` is `add`, `change` or `remove`. `thing` names the
 thing, never by its place in a list: `{ kind: 'person', id }`, `{ kind: 'tie', id }`, `{ kind: 'institution', name }`,
@@ -91,6 +102,44 @@ then one label per step. THE DELTA: the person added, their tie added, the count
 held to 1 to `TYPED_NAME_MAX` (60, exported from `addPerson.js` for the adding page's field); empty after trimming is
 no name, and the simulator names the person. The door now hands a kind's refusal `detail` through. About 12 ms a change on a village.
 
+(P1) REMOVE A PERSON (TOWN PEOPLE 2), `src/domain/townEdit/removePerson.js`, the kind `remove-person`, one line in
+`kindTable.js`. THE CHANGE: `{ kind: 'remove-person', id }`. Refusals: `unknown_person`, `no_seed`. Nothing else is
+refused. Streams: the town's seed forked `town-edit`, `remove-person`, the removed id, then one label per step (`ties`,
+`goals`, `secret` then the person's id then the ask's number, `prominent`, `pressure`). In order, each as ruled:
+R-6 the ranks close up with no draw (ranked by old rank, then the unranked in cast order, the first three ranked),
+`rank_closed`; R-8 `no_face` (an institution whose only face they were) and `no_member` (a power left with none);
+R-4 the agents they handled get a handler by `assignHandlers`, every other person's allegiance put back as it was,
+`handler_of_removed`, none found `handler_none`; R-2 their ties go (`tie_of_removed`), a person whose own tie pointed
+at them draws a new one by `drawTies`, standing where the old one stood (`tie_redrawn`; the tie's id is `tie_<from>`,
+so it is a change of that tie); R-1 a goal naming them (its target id or its words, as whole words) dealt again by
+`dealGoals` with every other card kept, then `refuseWantsBesideSecrets` with the same keep and `boundReflexives` on
+those cards (`goal_named_removed`); a secret naming them: a rare one by `dealRareSecrets` with every card kept (it
+names the row again), any other by `generateCrimeLevel` with the town's summary, asked up to eight times on its own
+streams, none given: emptied, `secret_empty` (`secret_named_removed`); R-3 the prominent tie by `genRelNarrative`, then
+the pressure line by `generatePressureSentence`, each only where it named them (`line_named_removed`); R-5 a cast role
+or lever they held cast again by `deriveCrisisCast` on the town now, that one row taken, `stress` and `stressors`
+together (`cast_of_removed`), a role no one takes dropped (`role_empty`, where `<crisis>:<role>`), a lever no one
+holds left with no holder (`lever_empty`); R-7 `seat_passed` (where `<old id> > <new id>`) or `seat_empty`, no mark
+written; R-9 `makers_words_on_removed` (the card's own `_userEdits`, by field; they leave with the card),
+`makers_words_name_removed` (another person's `_userEdits` naming them, untouched), `hide_on_removed` (by the door,
+from `leftOnRow`: the per person override key and every `$veil` delta addressed to the person or to one of their ties,
+the row carried as it was); R-10 a last walk, `still_names` with the path (it finds nothing on the fourteen towns).
+A namesake still in the town turns the reading by name off; only the id is read. About 10 ms a removal.
+
+HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
+`addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
+your kind, with `{ kind: 'add-person', role, institution, name? }` or `{ kind: 'remove-person', id }`. Each reads
+nothing but that record and that change, draws only from streams keyed by the new or the removed id, changes the
+record in place, and hands back `{ ok: true, settlement, delta, left }` (the add hands no `left`) or `{ ok: false,
+code, detail? }`. Join its `delta` and its `left` to your own. What the removal's `leftOnRow` lists (the share's hides)
+only the door adds, and only for the door's own kind: name it in your own `leftOnRow` if your change removes a person.
+
+THE TWO RECEIPTS (R-10): `simulationTrace` holds, of a person, their id only (as `targetId` of the steps about them,
+and a handler's id in a step's effects); `generationCoherenceReceipt` holds findings that may quote an id or a name.
+Both are the forge's record of how the town was made; the removal does not walk or rewrite them. No page prints a
+person from the trace (it reaches the page only through `domain/explanation.js`, by a living person's id); the
+receipt's page prints its checks and counts, never a finding's evidence.
+
 ## THE CASES
 
 | Case | File | Red first on the base | Plant (taken out, sha256 equal) |
@@ -108,16 +157,34 @@ no name, and the simulator names the person. The door now hands a kind's refusal
 | T7: a change carrying looks, a tell or speech sets none of them | same | as above | (the kind reads no such field) |
 | refusals, canon included | same | as above | |
 | A4: trim and fold; 60 passes, 61 is `name_too_long` with the bound; a line break and a control character are `bad_name`; empty is the drawn name | `tests/domain/townEdit/addPerson.test.js` | 1 of 7 red at `8168816e` with the new case | the bound, the fold, the refusal each taken out: 1 red each; sha `245b8c425357fb59` before and after (the last plant; the first two at the regex form, `9e66e0396607b1c3`, before lint asked for a code-point check) |
+| T1, T4: every person of the fourteen towns (492) removed: only what the delta lists changes; nothing still names them but `left`'s lines; every delta cause known; each power's ranks unbroken | `tests/domain/townEdit/removePerson.test.js` | the file does not load at `a6a31880bb68` (no kind) | a redrawn tie dropped: red; goals not dealt again: red; ranks not closed: 3 red; sha `90eed39a4c6fefcd` before and after (the one type cast added after; no behaviour) |
+| T2: the town deep-frozen and unchanged; the same removal twice the same | same | as above | (the door's plants hold it) |
+| the chain: the thorp emptied one by one, R1 and T4 at each step | same | as above | (held by the plants above) |
+| R-5: a cast role cast again or dropped and listed, `stressors` never naming them | same | as above | the old row kept: 2 red |
+| R-7: `seat_empty` on the thorp and the hamlet, `seat_passed` on two others, no mark written | same | as above | |
+| R-9's pin: no person answers to the removed key; hides and maker's words listed, the row carried | same | as above | the hides on the person not read: red |
+| another kind calls `apply` alone and gets what the door gets | same | as above | |
+| the record's battery: nothing new after an add or a removal on five towns, but what is named (below) | same | as above | |
+| A4 held as worded: a format character (zero width, direction mark, soft hyphen, byte order mark) refused, alone or inside | `tests/domain/townEdit/addPerson.test.js` | 1 red at `a6a31880bb68` | the format check taken out: red; sha `5f701575cbf0d22a` before and after |
 | D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
 | D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
 
+NOT REACHED ON THE FOURTEEN TOWNS (no plant reds them; kept as the rule says): the handler rule moving no other
+person's allegiance (assignHandlers re-deals only the orphaned agents there), and the rare secret's renaming (no rare
+secret names a person on those towns).
+
 T9, THE FORGE UNTOUCHED: no file under `src/generators/`, `src/data/` or `src/kernel/` changes on this lane
-(`git diff --stat 6a69553748aa -- src/generators src/data src/kernel` is empty); the kind calls the forge's own
-functions and changes none. T4 comes with the removal.
+but ONE word: `src/generators/narrativeGenerator.js` line 117, `const genSettSummary` made `export const` (TOWN PEOPLE
+2, by T9's split, so the removal can hand the secret's writer the town's summary), no line moved, no behaviour; the
+forge's cases run by name after it (below). The kinds call the forge's own functions and change none. T4 comes with the removal.
 
 GATES BY NAME, red on the base and not this lane's (COMMON: no repair of unrelated gate failures):
 `tests/lint/domainAnyCastBaseline.test.js` and `tests/lint/domainStrictBaseline.test.js`, 4 red on
 `6a69553748aa` and the same 4 here; no file of this lane is named in them.
+THE FORGE'S CASES BY NAME after the one word of T9 (TOWN PEOPLE 2): `tests/generators/assemblyCoherenceRngIsolation.test.js`
+and `tests/lint/entropyRootCensus.walker.test.js` green; `tests/generators/pipelinePinnedMode.test.js`,
+`generationForkCensus.test.js` and `nameHeldThroughAssembly.test.js`: 6 red (the golden corpus cases) at
+`a6a31880bb68`, without the word, and the SAME 6 by name here; not this lane's.
 
 ## R-7's MEASURE: THE SEAT'S HOLDER REMOVED (a STOP sent to the chair)
 
@@ -170,6 +237,21 @@ LEFT WITHOUT A PERSON by a removal: an institution whose only face they are (477
 (74); the seat (14, one a town). The Power tab already prints a line for a power with no member and prints the
 ranks it finds; the Institutions tab carries a house with no face as `face: null`.
 
+## THE EMPTY SEAT AND THE BATTERY (a STOP sent to the chair, TOWN PEOPLE 2)
+
+5a's measure, as cases: where the seat stands empty (the thorp `amend-m2-0`, the hamlet `amend-m2-1`), the record's
+battery goes red by the removal: `battery.seat-holder`, `seat_unfilled: nobody holds the seat of <power>`, written by
+`src/domain/coherence/seatHolderFindings.js` (its `seat_unfilled`: a governing power, no claimant, nobody seated). The
+Power tab's chain reads the state from `src/domain/dossier/powerStrata.js :: rulingChainOf` (its absence `unrecorded`)
+and prints the line it carries for it. Where the seat passes (12 towns), nothing new. Not changed; the chair's word
+asked. The case pins the two findings by name.
+
+A FIND, the forge's own class: on three villages and the hamlet a person the forge names by a role ("The Veteran
+Soldier", a face of the Military Party in a town with no soldiers) is already judged by the battery's `defense-words` at
+the town's birth; a goal or secret written again by the simulator's writers may name that person, and the battery
+judges the new line as it judged the forge's. The case lets that class pass by name (a new line holding a phrase the
+battery already found at birth) and nothing else. Told to the chair.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The door takes the whole saved row, not the record alone, so that canon is read wherever the store keeps it.
@@ -194,12 +276,25 @@ ranks it finds; the Institutions tab carries a house with no face as `face: null
     an added "the master fishmonger" takes the fish market's face's line. The forge's reroll does the same. So no T1
     assertion on it; told to the chair.
 
+12. (TOWN PEOPLE 2) The removal's choices: a rank re-deal that lets the first unranked member take a freed third
+    place (the simulator's own draw-free re-deal); a redrawn tie standing where the old one stood; a secret's writer
+    asked up to eight times, then the secret emptied (`secret_empty`); `no_member` for a power left with no member (a
+    code of the seat's, not in the ruling); the door's optional `leftOnRow` for the hides on the row; the hall capture
+    (`powerStructure`'s derived state) is NOT worked out again after a removal (a follow-up, named, not built).
+13. (TOWN PEOPLE 2) A4's visible characters read as: no character of the Unicode format class (`\p{Cf}`), on top of
+    the control characters already refused.
+
 ## FOR THE MERGER
 
 - `src/domain/townEdit/kindTable.js`: each kind's builder adds ONE line; the lines join one by one, in any order.
   This lane's line: `export { default as addPerson } from './addPerson.js';`.
 - `tests/lint/entropyRootCensus.walker.test.js`, the `createPRNG(` counts (lines near 830 and 850): every lane that
   adds a root moves them; the merger adds the moves.
+- This lane's second line: `export { default as removePerson } from './removePerson.js';`.
+- `src/generators/narrativeGenerator.js` line 117: one word, `export`, on `genSettSummary`.
+- The share's hides: `removePerson.js :: leftOnRow` reads the row's `gallery_member_overrides` (the per person key and
+  `$veil.deltas`). Where the Edit mode lanes move hides or the maker's words to other columns (225, D1), the merger
+  points `leftOnRow` at them and the R-9 case with it.
 - `src/domain/townEdit/delta.js :: THING_KINDS` and `tests/helpers/townEditProof.js :: COLLECTIONS`: a builder whose
   change touches a new list adds one row to each.
 
@@ -207,6 +302,8 @@ ranks it finds; the Institutions tab carries a house with no face as `face: null
 
 - `tests/lint/entropyRootCensus.walker.test.js`: the `createPRNG(` count 35 -> 36 in src/domain and 47 -> 48
   whole-src, one site: `src/domain/townEdit/addPerson.js`, the root of an added person's own streams.
+- (TOWN PEOPLE 2) the same: 36 -> 37 and 48 -> 49, one site: `src/domain/townEdit/removePerson.js`, the root of a
+  removal's own streams; the test's title moved with them.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -222,55 +319,26 @@ None.
 A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
-   tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js` (37 green).
+   tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
+   (49 green, about 30 s).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
-   for entries after Z-9 naming TOWN PEOPLE; the chair's message of 21:02 UTC on 2026-12-18 (the removal's rules R-1 to
-   R-10, A1 to A4, the order) should stand there. Its words govern this plan.
-4. THE ORDER THE CHAIR GAVE: D-1 and D-2 (DONE), the removal with R-7's measure inside it and A2 (A2 DONE; the measure
-   DONE, its STOP sent: wait for the chair's word on the empty seat), then (P2) the working copy, then A1 with A3, then
-   (P3).
-5. THE REMOVAL, as ruled: `src/domain/townEdit/removePerson.js`, kind `remove-person`, `{ kind, id }`, refusal
-   `unknown_person`; one line in `kindTable.js`. Streams: the town's seed forked 'town-edit', 'remove-person', the
-   removed id, then a label per step and per person written. Rule: no name left hanging, nothing refused; whatever
-   named the person is made again by the function that made it on the town as it now stands, everything else held;
-   what cannot be is emptied and put in `left`. R-1 goals (`people/goals.js :: dealGoals`, keep every card but those
-   whose goal names the person) and secrets (their writer) that name them, the simulator's line under a maker's words
-   too; R-2 ties from and to removed, a person whose own tie pointed at them draws a new one (`drawTies`, sources that
-   person); R-3 the prominent tie (`narrativeGenerator.js :: genRelNarrative` over the ties now) and the pressure line
-   (its writer); R-4 a handler by the allegiance's own rule (`domain/people/allegiance.js`), else none and `left`
-   `handler_none`; R-5 a crisis's cast role and a lever's holder by `src/domain/crisis/crisisCast.js` on the town now,
-   the least that leaves the cast true, `stress` and `stressors` together, a role no one can take dropped and `left`
-   `role_empty`; R-6 a power's ranks close up (no draw), each a change line; R-7 the seat per the chair's word on the
-   STOP above (`seat_passed` / `seat_empty`); R-8 `no_face`; R-9 the maker's words and hides on the removed person
-   untouched, each in `left` by its address (`makers_words_on_removed`, `hide_on_removed`), the maker's words elsewhere
-   naming them in `left` (`makers_words_name_removed`); R-10 a last walk (the name as whole words) putting whatever
-   still names them in `left` (`still_names`, with where), and a word in STATE on what `simulationTrace` and
-   `generationCoherenceReceipt` hold of a person and whether any page prints from them. CASES: T4 for every person
-   anything names on the fourteen towns; T1 on every removal; the chain (the smallest town emptied one by one, and a
-   town with a crisis cast); the record's battery (`src/domain/coherence/recordBattery.js`, called as the forge's
-   receipt calls it) finds nothing new after an add and after a removal; render cases of the People, Power,
-   Institutions, Crisis, Overview and Summary tabs after each kind of removal, no throw and no hole; a page that
-   prints a hole NAMED for the pages' builder. The measure `scripts/m-remove.mjs` lists what names a person.
-5a. R-7 RULED BY THE CHAIR AT 21:36 UTC: option (ii). The seat is left with NO HOLDER AND NO MODIFIER (never the
-   `vacant` mark: it is the succession crisis's, and its one writer moves figures and prints a crisis that did not
-   happen), and the door lists it: `left` `seat_empty`. The seat's own reader already knows that state
-   (`seatHolder.js`: nobody qualifies, null). Where the seat passes to the governing power's next first (12 of the
-   fourteen towns, `scripts/m-seat.mjs`), `left` `seat_passed` with both names. STILL TO MEASURE, AS CASES, on the two
-   towns where it stands empty (thorp `amend-m2-0`, hamlet `amend-m2-1`) and on two where it passes: the lines the
-   Overview, the Power tab and the Summary print for the seat, quoted in the message to the chair, and the record's
-   own battery. STOP only if a printed line says something that did not happen (a succession, a crisis, a keeper who
-   is not there) or the battery goes red by the removal; then name the line and its writer. WHO FILLS AN EMPTY SEAT:
-   an add into the governing power takes rank 1 there (A3), so the seat is held again by the people's own rule; one
-   case.
+   for entries after Z-10 naming TOWN PEOPLE: the word on THE EMPTY SEAT AND THE BATTERY (above) stands there or in
+   the chair's message. Its words govern this plan.
+4. DONE: D-1, D-2, A2, A4 (held as worded, the format class), THE REMOVAL (5, 5a as far as the battery, 5b).
+5. OPEN OF THE REMOVAL: (a) the chair's word on the empty seat's `seat_unfilled`; build what it rules, red first.
+   (b) RENDER CASES (5's last item, not yet built): the People, Power, Institutions, Crisis, Overview and Summary tabs
+   rendered after each kind of removal (a goal's target, a handler, a tie's other end, a cast role, the seat passed,
+   the seat empty, a house's only face): no throw and no hole; a page that prints a hole NAMED for the pages' builder;
+   and the lines those tabs print for the seat on the thorp, the hamlet and two towns where it passes, quoted to the
+   chair. (c) 5a's last line: who fills an empty seat: an add into the governing power takes rank 1 there, by A3;
+   today's case pins that, A3 not built, the seat stays empty after such an add.
 5c. A2's FIND RULED: BUILD IT. `src/generators/people/poolMap.js :: settleTitleLines` takes one more OPTIONAL
    argument, the lines it must hold off (the town's "How they deal" lines), used by the add alone; with it absent
    every forged town is byte for byte as before, proved by the forge's own stored copies and gates, run by name and
    read with the gate reader (T9). The forge's reroll is NOT changed: name it under CHOICES for the list of things to
    fix. Then the T1 assertion in `addPerson.test.js`: an added person repeats no line the town holds (the "How they
    deal" line included).
-5b. R-9's PIN (the chair, 21:32 UTC): a case that after a removal and a later add, no person answers to the removed
-   person's key (an added id is never reused, a born id never reissued by a removal); the share's hides and the
-   secret's own writing on the removed person left as they are and listed (`hide_on_removed`).
 6. (P2) THE WORKING COPY, per the start file; then A1 (the full-detail table first, pushed; then each printed line
    dealt to the newcomer by its writer; the security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the
-   newcomer's rank after the last held where the forge ranks every member); then (P3).
+   newcomer's rank after the last held where the forge ranks every member; then the seat case of 5 (c) flips); then
+   (P3).

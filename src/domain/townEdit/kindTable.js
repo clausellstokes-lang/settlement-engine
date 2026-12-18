@@ -12,3 +12,4 @@
  * Nothing else goes in this file.
  */
 export { default as addPerson } from './addPerson.js';
+export { default as removePerson } from './removePerson.js';

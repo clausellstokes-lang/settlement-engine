@@ -131,4 +131,14 @@ describe('town editor: add a person', () => {
     expect(add('    ').town.settlement.npcs.at(-1)).toEqual(drawn.town.settlement.npcs.at(-1));
     expect(TYPED_NAME_MAX).toBe(60);
   });
+
+  test('A4 held as worded: a character that does not show (the format class) is refused, alone or inside a name', () => {
+    const s = towns[6].settlement;
+    const save = frozenSave(s);
+    const add = (name) => applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null, name });
+    for (const name of ['Hil\u200Bde Brook', 'Hilde\u200EBrook', '\u2066Hilde\u2069', '\u200B\u200C\u200D', '\uFEFFHilde', '\u00ADHilde']) {
+      expect(add(name), JSON.stringify(name)).toEqual({ ok: false, code: 'bad_name' });
+    }
+    expect(add('Hilde Brook').ok).toBe(true);
+  });
 });
