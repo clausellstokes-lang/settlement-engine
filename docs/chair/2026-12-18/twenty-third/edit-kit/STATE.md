@@ -75,6 +75,15 @@ naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
    PART DRAWS A FIELD'S WORDS: handed `part` and `field`; the generated words, or the maker's edit through the Description's
    cleaner `sanitizeGalleryHtml` in the fixed font, size and ink classes; where an edit comes from is ONE FUNCTION, `editFor`) and
    `useFieldStands()` = `(part, field) => boolean` (an edit whose words are all deleted leaves its line out, lead and all).
+6a. A SECRET'S OWN EYE (EDIT KIT 2; the chair's ruling of 20:48 UTC, point 3), the tabs' builder's contract: the part is
+   `SecretEye` (exported by `src/components/editKit/PartMarks.jsx`); it takes `address` = `field:npc:<key>:secret` (the key the
+   person's card eye uses, `galleryMemberKey`) and `name` = the person's name; it stands right after the secret's words on a
+   person's card, as the card's own marks do. It draws only in Edit mode on the maker's own page. What it draws is ONE pure
+   function, `secretEyeState` (editKitState.js): the person's card closed: closed and inert; a private link: closed and inert;
+   else its own last writing (shown: open; hidden: closed); else "Hide all secrets" (Yes: closed; No: open; not known: closed).
+   A press goes through the eye's one door, asking the state it wants (`set_dossier_eye(..., address, closed)`). The way and the
+   switch are read from the row by `sharingWayOf` and `secretsSwitchOf` (editKitState.js), handed to the kit by
+   SettlementDetail.jsx. A private link shows no secret. NOT HUNG ON ANY TAB BY THIS LANE.
 6b. `src/components/editKit/toolMarks.jsx` (EDIT KIT 2): THE EDITING PAGE'S TOOL MARKS, the kit's own outline drawings, stroke 2 on
    the 24 grid, in one module that imports nothing: bullets, numbers, link, clear, and the link field's apply and cancel. Bold,
    Italic, Underline and Heading stay letters in their own styles. Each press keeps its spoken name, its words as its tooltip.
@@ -162,6 +171,8 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   Large), "Color" (Ink, Sepia, Red, Slate). A leadless field of any other key is named "Description".
 - K5, THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2: marks, not words, X-22): the letters B, I, U, H in their own
   styles and the kit's own outline marks (`toolMarks.jsx`) for the rest; no visible word; each press keeps its spoken name.
+- A SECRET'S OWN EYE, DRAFTED, HELD FOR THE OWNER: "Show {Name}'s secret", "Hide {Name}'s secret", and on a private link
+  "Secrets stay hidden on a private link"; where the person's card is closed, the card's own "Hidden from readers".
 - THE SIGNED-OUT PRESS (the chair's word of 20:22 UTC: NO NEW WORDS): BUILT. A Save or an eye pressed while the maker is signed
   out opens the site's own sign-in pop-up (the store's `setAuthModalOpen`, as a made draft's Save does) and makes no call; the kit
   knows it from the account state before any call. The maker of the page whose account signs out under it stays its maker to the
@@ -199,6 +210,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
 ## CHOICES MADE, FOR STRIKING
+
+- A SECRET'S OWN EYE draws nothing out of Edit mode (a secret closed by the switch would otherwise mark every person); an inert
+  eye is a press with `aria-disabled`, its name saying why.
 
 - AT A SIGN-OUT the site's own flow takes the private settlement off the page, as it always has; an edit not yet saved is lost
   with the page (the chair's ruling of 20:48 UTC, point 1: not kept).
@@ -256,6 +270,8 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   fork, joined onto existing lines to hold the file's line ceiling), and one lazy import.
 - `src/components/GalleryDescriptionEditor.jsx`: three helpers exported. AFTER THE MERGE the Description's toolbar on the Sharing
   form draws the same marks from `src/components/editKit/toolMarks.jsx` (one cure, the chair seats it).
+- `sharingWayOf` (editKitState.js) becomes the Sharing form's own `wayOf` (`src/components/gallery/MakerSharing.jsx` on the page's
+  lane), and `secretsSwitchOf` its `switchOf`, with a case that each pair agrees over a table.
 - `src/lib/dossierEdits.js` calls the server's `save_dossier_part` by the chair's working names: change them there when relayed.
 - G-P11 (Z-7 point 11): the doors call the server's two functions (built here); this lane merges WITH the server's lane that
   defines them (225 on `lane/edit-mode-2026-12-17`), never before it. The server's parity case imports this lane's
@@ -359,6 +375,10 @@ E. K5, THE EDITING PAGE: BUILT. By name: `tests/components/editKitPage.test.jsx`
    without the owner check, `openPart` without the record check, the page without the owner check, the door laying its own memory,
    the guard never asked, clearing any guard, Save sending every field, put back not reseeding, the cleaner out of the field, the
    guard outliving the page, Save pressable while saving, the refusal unsaid: each red.
+E2. A SECRET'S OWN EYE, the kit's part: BUILT (point 3 of 20:48 UTC). `tests/security/editKitSecretEye.test.jsx` 12 of 12, red on
+   `56ba8fb4`; plants, each red, sha256 equal after: an unknown switch read as No, the private link not inert, the card not winning,
+   the door asking for an inert eye, the part pressing an inert eye, the eye drawn without the kit on, the optimistic write
+   replacing the row.
 F. PICTURES: TAKEN, `pictures/` with its README (12, at 1440 and 390 px).
 G. DONE (EDIT KIT 2, after the relay of 19:47 UTC): G-P11's two halves wired; the locked town's door closed. WAS: G-P11's eye: when the chair relays that `set_dossier_eye(town id, address, closed)` stands, the eye's door calls it with
    `closed` true or false, lays the row's hides it returns into the store, the kit's whole-row write of the overrides leaves, and a

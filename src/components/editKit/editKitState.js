@@ -56,6 +56,54 @@ export function overridesAfterEye(overrides, address) {
   return writeShareVeil(overrides, next);
 }
 
+/** A secret's eye written the way the server's `_eye_after` writes it: that one address, last, shown or hidden. */
+function secretWritten(overrides, address, hidden) {
+  const rest = clampVeilDeltas(readShareVeil(overrides).deltas).filter((d) => d.address !== address);
+  return writeShareVeil(overrides, [...rest, { address, hidden }]);
+}
+
+/**
+ * THE WAY A SAVED ROW IS SHARED, from the row's own fields (the chair's ruling of 20:48 UTC, point 3 (c)): 'public' where
+ * `is_public` is true and `public_slug` stands; else 'private' where `unlisted_slug` stands; else 'none'. FOR THE MERGER: this
+ * becomes the Sharing form's own `wayOf` (MakerSharing.jsx on the page's lane), with a case that the two agree over a table.
+ * @param {any} save @returns {'public'|'private'|'none'}
+ */
+export function sharingWayOf(save) {
+  if (save?.is_public === true && save?.public_slug) return 'public';
+  if (save?.unlisted_slug) return 'private';
+  return 'none';
+}
+
+/**
+ * "Hide all secrets" as the row holds it: true for Yes (secrets withheld), false for No, null where it is not known.
+ * @param {any} save @returns {boolean|null}
+ */
+export function secretsSwitchOf(save) {
+  return typeof save?.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
+}
+
+const SECRET_ADDRESS = /^field:npc:(.+):secret$/;
+/** Whether an address is a secret's own eye (`field:npc:<key>:secret`). @param {unknown} address */
+export const isSecretAddress = (address) => typeof address === 'string' && SECRET_ADDRESS.test(address);
+
+/**
+ * WHAT A SECRET'S OWN EYE DRAWS (the chair's ruling of 20:48 UTC, point 3): THE CARD'S EYE WINS (its person's card closed: closed
+ * and inert); A PRIVATE LINK SHOWS NO SECRET (closed and inert, its writing untouched); else its own last writing (shown: open;
+ * hidden: closed); else the switch (Yes: closed; No: open; not known: closed, never open on a guess).
+ * @param {{ overrides: unknown, address: string, hideAll: boolean|null|undefined, way: string }} p
+ * @returns {{ closed: boolean, inert: boolean, why: 'card'|'private'|null }}
+ */
+export function secretEyeState({ overrides, address, hideAll, way }) {
+  const m = SECRET_ADDRESS.exec(String(address));
+  if (m && closedCardAddresses(overrides).has(`card:npc:${m[1]}`)) return { closed: true, inert: true, why: 'card' };
+  if (way === 'private') return { closed: true, inert: true, why: 'private' };
+  /** @type {boolean|undefined} */
+  let own;
+  for (const d of readShareVeil(overrides).deltas) if (d.address === address) own = !!d.hidden;
+  if (own !== undefined) return { closed: own, inert: false, why: null };
+  return { closed: hideAll !== false, inert: false, why: null };
+}
+
 /**
  * WHO THE KIT IS ON FOR: the signed-in maker of this saved row, on a town the plan has not locked (its access state active;
  * the server's writes refuse a locked town as every other write does, and Edit mode's door stays shut on it).
@@ -73,7 +121,7 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
  *   `write` is no longer read: the eye's one writer is the server's function (`setEye`), G-P11.
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
-export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, saveId, overrides, edits, record = null,
+export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
   updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
@@ -100,11 +148,13 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sa
   const toggleHide = useCallback(async (address) => {
     setFailed(null);
     if (!owner || !saveId || !parseVeilAddress(address)) return;
+    const secret = isSecretAddress(address) ? secretEyeState({ overrides: shown, address, hideAll: sharing?.hideAll, way: sharing?.way }) : null;
+    if (secret?.inert) return; // a private link, or a closed card: nothing to ask
     if (!signedIn) { onSignIn?.(); return; }
-    const act = closedCardAddresses(shown).has(address) ? 'show' : 'hide';
+    const act = secret ? (secret.closed ? 'show' : 'hide') : (closedCardAddresses(shown).has(address) ? 'show' : 'hide');
     // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
     // state wanted (never a toggle); the row's hides are taken from its answer, never from this page's memory
-    setHeld({ base: overrides, value: overridesAfterEye(shown, address) });
+    setHeld({ base: overrides, value: secret ? secretWritten(shown, address, act === 'hide') : overridesAfterEye(shown, address) });
     try {
       const answer = await setEye(saveId, address, act === 'hide');
       setHeld({ base: overrides, value: /** @type {object} */ (answer) });
@@ -113,7 +163,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sa
       setHeld(null);
       setFailed({ address, act });
     }
-  }, [owner, signedIn, onSignIn, saveId, shown, overrides, setEye, updateSavedSettlement]);
+  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, updateSavedSettlement]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.
@@ -133,6 +183,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sa
     hasPart: parts,
     editOf: (part, field) => list.find((e) => e.part === part && sameField(e.field, field)) || null,
     isEdited: (part) => list.some((e) => e.part === part),
+    secretEye: (address) => secretEyeState({ overrides: shown, address, hideAll: sharing?.hideAll, way: sharing?.way }),
     failedEye: (address) => (failed && failed.address === address ? failed.act : null),
     toggleHide,
     record: owner ? record : null,
@@ -141,5 +192,5 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sa
     closePart: () => setOpen(null),
     savePart,
     toggleEditing: () => { setFailed(null); setOpen(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
-  }), [owner, editing, key, closed, parts, list, failed, toggleHide, record, openAddress, savePart]);
+  }), [owner, editing, key, closed, parts, list, failed, toggleHide, record, openAddress, savePart, shown, sharing]);
 }

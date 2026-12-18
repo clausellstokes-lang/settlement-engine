@@ -84,7 +84,7 @@ import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
-import { useEditKitState, editKitOwnerOf } from './editKit/editKitState.js';
+import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
 // `vassal` and `criminal_network` entirely, so those two live edge types fell to
@@ -288,7 +288,8 @@ export default function SettlementDetail({
   const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });
   const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
   const openSignIn = useStore(s => s.setAuthModalOpen);
-  const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true),
+  const editKitSharing = React.useMemo(() => ({ way: sharingWayOf(liveSaveEntry), hideAll: secretsSwitchOf(liveSaveEntry) }), [liveSaveEntry]);
+  const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
     saveId, overrides: liveSaveEntry?.gallery_member_overrides,
     edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
   // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
