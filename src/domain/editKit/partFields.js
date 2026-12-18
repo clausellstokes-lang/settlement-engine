@@ -1,0 +1,113 @@
+/**
+ * domain/editKit/partFields.js: A PART FOUND BY ITS ADDRESS, AND ITS FIELDS, FROM THE RECORD ALONE (EDIT KIT 1, (K0) and unit
+ * K3; EDIT KIT 2, unit K4b: the maker's words are named by the part, never by a number in a list). Pure: no tab's drawing is
+ * read. The editing page (Z-5) draws one part from this list, each field with its fixed lead and its words.
+ *
+ * A PART is named by its ADDRESS: a card by the address the page's hiding gives it (`card:<kind>:<veil id>`, the veil's own
+ * id, `CARD_KINDS[kind].idOf`), a single part that is no card by a fixed name with no position in it. A card is found in its
+ * home list by that address; where no card answers to it, or more than one does, the part is not in the record, so it takes
+ * no quill and an edit naming it is drawn nowhere.
+ * A FIELD is one string under the part: its `field` (the keys from the part to the words; a position only for one line of
+ * the part's own list), its `lead` (the page's own one-word descriptor before it, never editable, Y-10; null where it has
+ * none) and its `words` (the generated words as stored). Only the town's own words are listed. A part of the Compendium's
+ * foundations (Y-11) has no kind here, so it has no fields and takes no quill.
+ *
+ * REACH TODAY: the History tab's parts (the founding, each event, each tension). Every other tab is listed in STATE with the
+ * kinds it would add here; a line a tab composes when it draws has no place in the record, so it has no field.
+ */
+import { CARD_KINDS } from '../display/galleryVeil.js';
+
+/**
+ * A kind of part: a single part (`address`, `home`) or a card of the veil's kind `card` living in the lists `lists`; its
+ * fields in the order the page prints them: [key, lead]; `heading`, the heading of the section the part stands under (the
+ * editing page draws it, never editable); and, where a kind needs it, `fixed`, the keys of the part's lines that are plain
+ * words and not fields, in reading order (named only where the part cannot be told without them). `heading` and `fixed` were
+ * added by EDIT KIT 2 as the chair ruled (18:46 UTC on 2026-12-18), additive; the hand-off is frozen again from that commit.
+ * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], heading: string, fixed?: string[],
+ *   fields: Array<[string, string|null]> }} PartKind
+ */
+
+/** @type {Readonly<Record<string, PartKind>>} */
+export const PART_KINDS = Object.freeze({
+  founding: { address: 'part:history.founding', home: ['history', 'founding'], heading: 'Founding',
+    fields: [['reason', 'Origin'], ['foundedBy', 'Founded by'], ['initialChallenge', 'Early trial'], ['overcoming', 'How survived'], ['stressNote', null]] },
+  event: { card: 'event', lists: [['history', 'historicalEvents']], heading: 'Major Historical Events',
+    fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects']] },
+  tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
+    fields: [['description', null]] },
+});
+
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
+const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** @param {unknown} record @param {Array<string|number>} path @returns {unknown} */
+const at = (record, path) => path.reduce((/** @type {any} */ o, k) => (o != null && typeof o === 'object' ? o[k] : undefined), record);
+
+/**
+ * The address a card's eye and quill take: the veil's own grammar and id. Null for an item that is no record of its own.
+ * @param {string} kind  a veil card kind (`event`, `tension`, ...) @param {unknown} card @returns {string|null}
+ */
+export function cardPartAddress(kind, card) {
+  const k = CARD_KINDS[kind];
+  if (!k || !isRec(card)) return null;
+  const id = k.idOf(card);
+  return id ? `card:${kind}:${id}` : null;
+}
+
+/**
+ * The part an address names in the record, with its kind; null where the record holds no such part, or holds more than one.
+ * @param {unknown} record @param {string} address @returns {{ kind: string, part: Record<string, unknown> }|null}
+ */
+export function partAt(record, address) {
+  if (!isRec(record) || typeof address !== 'string') return null;
+  for (const [kind, k] of Object.entries(PART_KINDS)) {
+    if (k.address) {
+      if (k.address !== address) continue;
+      const part = at(record, /** @type {string[]} */ (k.home));
+      return isRec(part) ? { kind, part } : null;
+    }
+    if (!k.card || !address.startsWith(`card:${k.card}:`)) continue;
+    /** @type {Record<string, unknown>[]} */
+    const found = [];
+    for (const list of k.lists || []) {
+      const items = at(record, list);
+      if (Array.isArray(items)) for (const item of items) if (cardPartAddress(k.card, item) === address) found.push(item);
+    }
+    return found.length === 1 ? { kind, part: found[0] } : null;
+  }
+  return null;
+}
+
+/**
+ * One part's fields, found by its address.
+ * @param {unknown} record  the saved record (the settlement) @param {string} address
+ * @returns {{ field: Array<string|number>, lead: string|null, words: string }[]}
+ */
+export function partFields(record, address) {
+  const found = partAt(record, address);
+  if (!found) return [];
+  const { part, kind } = found;
+  /** @type {{ field: Array<string|number>, lead: string|null, words: string }[]} */
+  const out = [];
+  for (const [key, lead] of PART_KINDS[kind].fields) {
+    const v = part[key];
+    if (typeof v === 'string' && v.trim()) out.push({ field: [key], lead, words: v });
+    else if (Array.isArray(v)) v.forEach((/** @type {unknown} */ x, /** @type {number} */ j) => { if (typeof x === 'string' && x.trim()) out.push({ field: [key, j], lead, words: x }); });
+  }
+  return out;
+}
+
+/**
+ * One part's heading and its fixed lines (plain words, not fields), found by its address; null where the part is not in the
+ * record.
+ * @param {unknown} record @param {string} address
+ * @returns {{ kind: string, heading: string, fixed: { key: string, words: string }[] }|null}
+ */
+export function partFrame(record, address) {
+  const found = partAt(record, address);
+  if (!found) return null;
+  const k = PART_KINDS[found.kind];
+  const fixed = (k.fixed || []).map((key) => ({ key, words: found.part[key] }))
+    .filter((/** @type {{ key: string, words: unknown }} */ f) => typeof f.words === 'string' && f.words.trim());
+  return { kind: found.kind, heading: k.heading, fixed: /** @type {{ key: string, words: string }[]} */ (fixed) };
+}

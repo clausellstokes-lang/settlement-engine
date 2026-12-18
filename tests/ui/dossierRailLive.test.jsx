@@ -647,7 +647,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
         const words = lines.map((l) => l.querySelector('.lk-act__words')?.textContent);
         expect(lines.length, `${place}: the usable lines stand`).toBeGreaterThan(0);
         expect(lines.filter((l) => l.classList.contains('lk-act--launch')), `${place}: no line waits`).toEqual([]);
-        for (const w of ['Edit dossier', 'Export dossier', 'Narrate with AI']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
+        for (const w of ['Full editor', 'Export dossier', 'Narrate with AI']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
       }
       cleanup(); vi.unstubAllEnvs();
     }

@@ -63,7 +63,7 @@ const TableView = lazy(() => import('./TableView.jsx'));
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
 const PublicSimulationBand = lazy(() => import('./dossier/PublicSimulationBand.jsx'));
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
-const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx'));
+const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
 // product. The dossier's tab set is Summary / Systems / World / Notes — there is no
 // fifth Map tab, no MapTabShell specifier, and no map body to keep off first paint.
@@ -72,7 +72,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -242,7 +242,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null }) {
-  const storeSettlement = useStore(s => s.settlement);
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -891,7 +891,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} />
-        )}
+        )} {editingAddress ? <Suspense fallback={null}><EditingPage address={editingAddress} /></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
             THE ONE BOUNDARY FOR THIS CHUNK, and it NARRATES (the witnessed-wait
@@ -1048,7 +1048,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               PDF export cover — those are untouched (HouseColophon remains used by
               components/organic/samples/DossierSample + howto/AboutManifesto). */}
           <style>{'@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }'}</style>
-        </div>
+        </div></>)}
       </div>
       <SettlementWorkbenchMount enabled={flag('settlementWorkbench') && !publicDossier && !playerView}
         readOnly={readOnly && (!mapCanEdit || !npcAuthoringAllowed)} />

@@ -1,0 +1,161 @@
+import { useEditKit } from './EditKitContext.jsx';
+import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
+import { noteRiseFrom } from './editKitMotion.js';
+import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
+import Button from '../primitives/Button.jsx';
+import '../../styles/editKit.css';
+
+/**
+ * editKit/PartMarks.jsx: A PART'S MARKS (EDIT KIT 1, units K1 to K3; the design's points (2) to (5), Y-9 point 3 (e), Y-10,
+ * Y-11, Z-5). One part: a section, a card or a list item, named by its address.
+ *
+ * IN EDIT MODE: the eye (a part that can be hidden: `eye`), then the quill (a part with words the maker may edit: `quill`),
+ * in the marks' column at the right of the part's first line; on a phone they float at the right of that line and the words
+ * wrap round them. The eye closes or opens the part at once; the quill opens the editing page for the part (its door, which
+ * for now does nothing). A press on a mark never folds the section it stands in.
+ * OUT OF EDIT MODE: only a hidden part (the closed lid) and an edited part (the gold quill) keep a mark, set right after the
+ * part's words like a footnote mark.
+ * ON ANY OTHER PAGE THAN THE MAKER'S OWN: nothing at all (EditKitContext.jsx).
+ *
+ * A quill stands only on a part the saved record holds by its address (one part, never two); the gold quill shows where a
+ * field of that part holds an edit. AN EYE NAMES ITS ACT ("Hide ..." or "Show ...") AND CARRIES NO PRESSED STATE. AN EYE
+ * THAT FAILS SAYS SO: the eye returns to what the row holds, and one line by the part says what happened and the one thing
+ * to do, said politely to a screen reader; the line leaves at the next press of any of the kit's marks.
+ *
+ * @param {{ address: string, label: string, eye?: boolean, quill?: boolean }} props
+ */
+/** The house's Button with its own box unset, so the kit's sheet alone draws a mark (as Devices.jsx draws its verbs). */
+const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+
+/** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
+export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
+
+export default function PartMarks({ address, label, eye = false, quill: asksQuill = false }) {
+  const kit = useEditKit();
+  const quill = asksQuill && kit.owner && kit.hasPart(address);
+  if (!kit.owner || (!eye && !quill)) return null;
+  const hidden = eye && kit.isHidden(address);
+  const edited = quill && kit.isEdited(address);
+  const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
+  if (kit.editing) {
+    const eyeName = `${hidden ? 'Show' : 'Hide'} ${label}`;
+    const quillName = `Edit ${label}`;
+    const failed = eye ? kit.failedEye(address) : null;
+    return (
+      <>
+      <span className="ek-marks ek-marks--edit" data-edit-kit-part={address}>
+        {eye && (
+          <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed'].filter(Boolean).join(' ')}
+            aria-label={eyeName} title={eyeName}
+            onClick={(e) => { hold(e); kit.toggleHide(address); }}>
+            {hidden ? <ClosedLid /> : <OpenEye />}
+          </Button>
+        )}
+        {quill && (
+          <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
+            aria-label={quillName} title={quillName}
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); kit.openPart(address); }}>
+            <Quill />
+          </Button>
+        )}
+        {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
+        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
+      </span>
+      </>
+    );
+  }
+  if (!hidden && !edited) return null;
+  return (
+    <span className="ek-marks ek-marks--after" data-edit-kit-part={address}>
+      {hidden && <span className="ek-mark ek-mark--closed" role="img" aria-label="Hidden from readers" title="Hidden from readers"><ClosedLid /></span>}
+      {edited && <span className="ek-mark ek-mark--gold" role="img" aria-label="Edited: readers see your words" title="Edited: readers see your words"><Quill /></span>}
+    </span>
+  );
+}
+
+/** The fixed sets (the design's point (2); 225's guard holds the same three). */
+export const FONTS = Object.freeze(['lora', 'nunito']);
+export const SIZES = Object.freeze(['small', 'body', 'large']);
+export const INKS = Object.freeze(['ink', 'sepia', 'red', 'slate']);
+
+/** The visible length of the maker's words (markup taken off), so that words all deleted leave the line out (Y-10 (e)). */
+function visible(html) {
+  return String(html || '').replace(/<[^>]*>/g, '').replace(/&nbsp;|&#160;/g, ' ').trim();
+}
+
+/**
+ * WHERE AN EDIT COMES FROM, in one function: on the maker's own page, the kit's edit of that field of that part, where the
+ * saved record holds the part. (The readers' half of the drawing, Z-7 point 12, hands the look in here alone.)
+ * @param {ReturnType<typeof useEditKit>} kit @param {string} part @param {Array<string|number>} field
+ */
+function editFor(kit, part, field) {
+  return kit.owner && typeof part === 'string' && Array.isArray(field) && kit.hasPart(part) ? kit.editOf(part, field) : null;
+}
+
+/**
+ * ONE PART DRAWS A FIELD'S WORDS EVERYWHERE (unit K3; K4b: handed the part and the field): the generated words as the tab
+ * draws them (`children`), or, on the maker's own page where the field holds an edit, the maker's words, cleaned by the
+ * Description's own cleaner and set in their fixed font, size and ink classes, never a free style. An edit whose words are all
+ * deleted leaves the field out (null), and the caller leaves its lead out with it. On every other page the generated words
+ * alone.
+ * @param {{ part: string, field: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div' }} props
+ */
+export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
+  const kit = useEditKit();
+  const edit = editFor(kit, part, field);
+  if (!edit) return <>{children}</>;
+  if (!visible(edit.html)) return null;
+  const pick = (set, v, d) => (set.includes(v) ? v : d);
+  const cls = ['ek-words', `ek-font-${pick(FONTS, edit.font, 'lora')}`, `ek-size-${pick(SIZES, edit.size, 'body')}`,
+    `ek-ink-${pick(INKS, edit.ink, 'ink')}`].join(' ');
+  return <Tag className={cls} dangerouslySetInnerHTML={{ __html: sanitizeGalleryHtml(edit.html) }} />;
+}
+
+/** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
+export function useFieldStands() {
+  const kit = useEditKit();
+  return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => {
+    const edit = editFor(kit, part, field);
+    return !edit || !!visible(edit.html);
+  };
+}
+
+/** The secret's eye's names (DRAFTED, HELD FOR THE OWNER) and its two inert reasons ("Hidden from readers" is the card's own). */
+export const SECRET_WORDS = Object.freeze({
+  hide: (name) => `Hide ${name}'s secret`,
+  show: (name) => `Show ${name}'s secret`,
+  private: 'Secrets stay hidden on a private link',
+  card: 'Hidden from readers',
+});
+
+/**
+ * A SECRET'S OWN EYE (EDIT KIT 2; the chair's ruling of 20:48 UTC, point 3). Hung by the tabs' builder on a person's secret,
+ * never by the kit: `address` is `field:npc:<key>:secret` (the key the person's card eye uses, `galleryMemberKey`), `name` the
+ * person's name. In Edit mode on the maker's own page it draws the eye as `secretEyeState` gives it; a press asks the state it
+ * wants through the eye's one door. Where it is inert (a private link; the person's card closed) it is drawn closed, its name
+ * and tooltip say why, and a press asks nothing. Out of Edit mode, and on every other page, it draws nothing.
+ * @param {{ address: string, name: string }} props
+ */
+export function SecretEye({ address, name }) {
+  const kit = useEditKit();
+  if (!kit.owner || !kit.editing) return null;
+  const st = kit.secretEye(address);
+  const words = st.inert ? (st.why === 'private' ? SECRET_WORDS.private : SECRET_WORDS.card)
+    : (st.closed ? SECRET_WORDS.show(name) : SECRET_WORDS.hide(name));
+  const failed = kit.failedEye(address);
+  return (
+    <>
+      <span className="ek-marks ek-marks--edit ek-marks--secret" data-edit-kit-part={address}>
+        <Button variant="ghost" style={MARK_DRAWN} aria-label={words} title={words} aria-disabled={st.inert ? 'true' : undefined}
+          className={['ek-mark', 'ek-mark--eye', st.closed && 'ek-mark--closed', st.inert && 'ek-mark--inert'].filter(Boolean).join(' ')}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!st.inert) kit.toggleHide(address); }}>
+          {st.closed ? <ClosedLid /> : <OpenEye />}
+        </Button>
+        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
+      </span>
+    </>
+  );
+}

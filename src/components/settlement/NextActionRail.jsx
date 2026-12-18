@@ -225,7 +225,7 @@ export function computeItems({
   if (handlers.onEdit) {
     const editItem = {
       id: 'edit', Icon: canEdit ? Edit3 : Lock,
-      label: 'Edit dossier',
+      label: 'Full editor',
       hint:  canEdit
         ? (phase === 'canon'
             ? 'A correction outside the timeline.'

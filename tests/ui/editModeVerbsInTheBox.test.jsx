@@ -87,7 +87,7 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
   });
   test('THE EDIT TOGGLE\'S OWN GATE: no right to edit before launch, "Edit dossier" locked with the launch note; after launch it opens the pricing', () => {
     const locked = editModeActs(base({ canEdit: false }), [])[0];
-    expect(locked).toMatchObject({ words: 'Edit dossier', disabled: true, launch: true, hint: 'Cartographer' });
+    expect(locked).toMatchObject({ words: 'Full editor', disabled: true, launch: true, hint: 'Cartographer' });
     const v = base({ canEdit: false, purchasesAreOpen: true });
     const open = editModeActs(v, [])[0];
     expect(open).toMatchObject({ disabled: false, launch: false });

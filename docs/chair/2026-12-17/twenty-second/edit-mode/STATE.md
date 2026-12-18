@@ -1,4 +1,9 @@
-# EDIT MODE: STATE (EDIT MODE 5, closed at its line; succeeding EDIT MODE 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 6, at work; succeeding EDIT MODE 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 6, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
+2026-12-18 at about 15:55 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
+`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` this lane builds THE SERVER HALF alone: 225 through its
+generator, the reads, and the cases under `tests/security/`. The page (U2 to U6) is EDIT PAGE 1's, on `lane/edit-page-2026-12-18`.
 
 Seat: EDIT MODE 5, a builder (security class) of the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W), seated
 2026-12-17 at about 10:10 UTC by pointer at `359fd2279d9428c83d9f10809de7e4fb1ce972ea`, where EDIT MODE 4 closed. EDIT MODE 4
@@ -46,8 +51,8 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
       every tier is its case, red first with plants. Figures computed with a closed house: measured and told the chair; NOTHING
       BUILT there before its word. `671213a9` ACCEPTED by the chair (11:38 UTC); `d9f38aad` ACCEPTED (12:37 UTC).
       RULED BY THE CHAIR BY MESSAGE at 12:37 UTC: (3) a service a closed house offers leaves whole, in every list; one an open
-      house offers stays: MEASURED HOLDING on `3d6c1c61`; the sweep pins it, with a positive control; ITS PLANT IS OWED (the
-      code that withholds it not yet found). (4 (a)) a figure or text that the closed houses ALONE decide reads as in a town
+      house offers stays: MEASURED HOLDING on `3d6c1c61`; the sweep pins it, with a positive control; ITS PLANT: BUILT (EDIT MODE
+      6): the veil's own drop of a closed house's services (217's field cut) taken out, the sweep red; put back, sha256 equal. (4 (a)) a figure or text that the closed houses ALONE decide reads as in a town
       without them: NOT BUILT. (4 (b)) A LIMIT: Figures worked out over the whole town are served as computed.
   4. The Sharing fields into the copy (Y-7 point 6): BUILT (EDIT MODE 4). The title, the summary, the description, the
      picture and its words, and the tags are taken into the copy at the press, at a share that begins and in the
@@ -130,7 +135,7 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | E1's owed points (G (c)): an open card that carries a closed house | nothing spells the house on any road, pressed or not; the people and their ties stay, by name | red on `359fd227` | the house's ids kept: red; the copies' cut out: red; the keys' cut out: red; sha256 equal after each |
 | E1's owed points (G (d)): parity | the server's test of a house the veil may hide whole equals the client's over the catalogue, born houses and declared spellings | a pin (they agreed) | one declared spelling taken out of the server's test: red; sha256 equal after |
 | the find, ruled at 11:35 UTC: the sweep | generated towns of every tier, two seeds; every such house closed, on the four roads, then each alone: no string is its name or catalogue id, no kind of crime it alone gives is told | red on `671213a9` | the name cut out: red; the kinds read again out: red; sha256 equal after each |
-| the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | OWED |
+| the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the services' drop in 217's field cut taken out: red; sha256 equal after |
 
 The case file now holds 25 of 25.
 
@@ -275,6 +280,9 @@ Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
+RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
+is built and what is owed. Never pushed; a successor asks the chair for them.
+
 RULINGS THAT REACHED EDIT MODE 5 BY MESSAGE, in labels, by time: 10:13 UTC, E1 card by card whole (its two limits; the
 rulings of 08:24, 08:29, 08:42; and the owed points of 09:01, 09:25 and 10:04 UTC: F, E, G (c), (d), (e)); 10:19 UTC, a
 fact (EDIT MODE 4's STATE commit, to be built on); 11:35 UTC, EDIT MODE 5's find ruled, its four points; 11:38 UTC,
@@ -313,9 +321,7 @@ EDIT MODE 5 closed at its context line. Its last push is the lane's tip; read th
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
    push's hook or a test that boots the chain runs.
-4. E1: built as ruled, through the chair's ruling of 12:37 UTC (3). OWED FIRST, in this order: (a) the plant for the
-   sweep's service pin (find what withholds a closed house's service on the server; take it out; the sweep must go red;
-   sha256 equal after); (b) the ruling of 12:37 UTC (4 (a)), ruled by the chair by message: a figure or text the closed
+4. E1: built as ruled, through the chair's ruling of 12:37 UTC (3), its plant built (EDIT MODE 6). OWED FIRST: (b) the ruling of 12:37 UTC (4 (a)), ruled by the chair by message: a figure or text the closed
    houses alone decide reads as in a town without them; measure first what the engine gives there, then build, red first,
    with a plant; ask the chair for the ruling's words. (4 (b)) is a limit, named above; nothing is built for it.
 5. Then `tests/security/hostedDefaultGrants.pglite.test.js` (red since 225): class 225's functions in
