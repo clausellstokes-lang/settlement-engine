@@ -13,3 +13,7 @@ failure line, and no part is shown hidden or holding saved words.
 | `editing-page-changed-*.png` | A field changed and set in Sepia and Large: the circle arrow at the end of its hairline. |
 | `editing-page-leave-question-*.png` | Cancel with a field changed: the leave question in the drawing's words. |
 | `pattern-back-on-dossier-*.png` | After "Discard and go back": the dossier again, in Edit mode. |
+
+THE EDITING PAGE'S PICTURES (`editing-page*.png`) were RETAKEN by EDIT KIT 2 on the tree of the commit that adds the kit's tool marks
+(`src/components/editKit/toolMarks.jsx`, the chair's ruling of 20:48 UTC on 2026-12-18, point 2): the four letters and the kit's own
+outline marks in the toolbar. The pattern's pictures are those of K5 (`aed92615`).

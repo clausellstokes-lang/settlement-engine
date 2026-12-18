@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useEditKit } from './EditKitContext.jsx';
 import EditingField from './EditingField.jsx';
+import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from './toolMarks.jsx';
 import { FONTS, SIZES, INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { partFields, partFrame } from '../../domain/editKit/partFields.js';
@@ -178,7 +179,8 @@ export default function EditingPage({ address }) {
   };
   const look = active && now[active] ? now[active] : DEFAULT_LOOK;
   const choose = (key, v) => { if (active) setField(active, { [key]: v }); };
-  // THE TOOLS' MARKS ARE TEXT (the estate draws no icon artwork outside the Realm map, lucideTotality): each its spoken name
+  // THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2): the four letters in their own styles, the rest the kit's own
+  // outline marks (toolMarks.jsx), never the icon library; each press keeps its spoken name and its words as its tooltip
   const toolPress = (mark, name, cmd, value) => (
     <Button key={name} variant="ghost" className="ek-tool" aria-label={name} title={name} {...tool(cmd, value)}><span aria-hidden="true">{mark}</span></Button>
   );
@@ -211,11 +213,11 @@ export default function EditingPage({ address }) {
             {toolPress(<i>I</i>, 'Italic', 'italic')}
             {toolPress(<u>U</u>, 'Underline', 'underline')}
             {toolPress('H', 'Heading', 'formatBlock', 'h3')}
-            {toolPress('\u2022', 'Bulleted list', 'insertUnorderedList')}
-            {toolPress('1.', 'Numbered list', 'insertOrderedList')}
+            {toolPress(<BulletsMark />, 'Bulleted list', 'insertUnorderedList')}
+            {toolPress(<NumbersMark />, 'Numbered list', 'insertOrderedList')}
             <Button variant="ghost" className="ek-tool" aria-label="Add link" title="Add link"
-              onMouseDown={(e) => { e.preventDefault(); openLink(); }} onClick={(e) => { if (e.detail === 0) openLink(); }}><span aria-hidden="true">Link</span></Button>
-            {toolPress('Clear', 'Clear formatting', 'removeFormat')}
+              onMouseDown={(e) => { e.preventDefault(); openLink(); }} onClick={(e) => { if (e.detail === 0) openLink(); }}><span aria-hidden="true"><LinkMark /></span></Button>
+            {toolPress(<ClearMark />, 'Clear formatting', 'removeFormat')}
           </span>
           <span className="ek-tools__look">
             {choices('Font', FONTS, FACE_NAMES, look.font, 'font', (v) => <span className={`ek-font-${v}`}>Aa</span>)}
@@ -231,9 +233,9 @@ export default function EditingPage({ address }) {
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as the Description editor's does
                 autoFocus />
               <Button variant="ghost" className="ek-tool" aria-label="Apply link" title="Apply link" onMouseDown={(e) => { e.preventDefault(); applyLink(); }}
-                onClick={(e) => { if (e.detail === 0) applyLink(); }}><span aria-hidden="true">{'\u2713'}</span></Button>
+                onClick={(e) => { if (e.detail === 0) applyLink(); }}><span aria-hidden="true"><ApplyMark /></span></Button>
               <Button variant="ghost" className="ek-tool" aria-label="Cancel" title="Cancel" onMouseDown={(e) => { e.preventDefault(); setLinkOpen(false); }}
-                onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}><span aria-hidden="true">{'\u00d7'}</span></Button>
+                onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}><span aria-hidden="true"><CancelMark /></span></Button>
             </span>
           )}
         </div>

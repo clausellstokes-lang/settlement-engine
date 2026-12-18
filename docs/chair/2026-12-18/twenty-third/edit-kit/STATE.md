@@ -75,6 +75,9 @@ naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
    PART DRAWS A FIELD'S WORDS: handed `part` and `field`; the generated words, or the maker's edit through the Description's
    cleaner `sanitizeGalleryHtml` in the fixed font, size and ink classes; where an edit comes from is ONE FUNCTION, `editFor`) and
    `useFieldStands()` = `(part, field) => boolean` (an edit whose words are all deleted leaves its line out, lead and all).
+6b. `src/components/editKit/toolMarks.jsx` (EDIT KIT 2): THE EDITING PAGE'S TOOL MARKS, the kit's own outline drawings, stroke 2 on
+   the 24 grid, in one module that imports nothing: bullets, numbers, link, clear, and the link field's apply and cancel. Bold,
+   Italic, Underline and Heading stay letters in their own styles. Each press keeps its spoken name, its words as its tooltip.
 7. `src/styles/editKit.css`: the marks' column (desk), the float at a phone's width, the footnote mark out of Edit mode, the fold
    marks hidden in Edit mode, the failed eye's line, the maker's words' classes. Every colour by the house's name; no blot.
 
@@ -157,9 +160,8 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   (Bold, Italic, Underline, Heading, Bulleted list, Numbered list, Add link, Clear formatting, Link URL, Apply link, Cancel); NEW,
   DRAFTED BY THE SEAT, FOR STRIKING: the toolbar's name "Formatting" and the sets' names "Font" (Lora, Nunito), "Size" (Small, Body,
   Large), "Color" (Ink, Sepia, Red, Slate). A leadless field of any other key is named "Description".
-- K5, THE TOOLS' VISIBLE MARKS (EDIT KIT 2, for striking): text, since the estate draws no icon artwork outside the Realm map
-  (`tests/lint/lucideTotality.test.js`): "B", "I", "U", "H", "•", "1.", "Link", "Clear", and in the link field "✓" and
-  "×"; each press keeps its spoken name above.
+- K5, THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2: marks, not words, X-22): the letters B, I, U, H in their own
+  styles and the kit's own outline marks (`toolMarks.jsx`) for the rest; no visible word; each press keeps its spoken name.
 - THE SIGNED-OUT PRESS (the chair's word of 20:22 UTC: NO NEW WORDS): BUILT. A Save or an eye pressed while the maker is signed
   out opens the site's own sign-in pop-up (the store's `setAuthModalOpen`, as a made draft's Save does) and makes no call; the kit
   knows it from the account state before any call. The maker of the page whose account signs out under it stays its maker to the
@@ -197,6 +199,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
 ## CHOICES MADE, FOR STRIKING
+
+- AT A SIGN-OUT the site's own flow takes the private settlement off the page, as it always has; an edit not yet saved is lost
+  with the page (the chair's ruling of 20:48 UTC, point 1: not kept).
 
 - K5 (EDIT KIT 2): no prompt of the browser's own on reload or on closing the tab in this build (the chair's ruling, point 2).
 - K5: the page draws the section's heading and the part's fields under their leads alone; a bar, a badge, a figure and the card's
@@ -249,7 +254,8 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   and `navigatePath` ask before they move; with no guard set, both behave as before (a case holds it).
 - `src/components/OutputContainer.jsx`: the editing page in place of the body below the name bar, on the maker's page alone (one
   fork, joined onto existing lines to hold the file's line ceiling), and one lazy import.
-- `src/components/GalleryDescriptionEditor.jsx`: three helpers exported.
+- `src/components/GalleryDescriptionEditor.jsx`: three helpers exported. AFTER THE MERGE the Description's toolbar on the Sharing
+  form draws the same marks from `src/components/editKit/toolMarks.jsx` (one cure, the chair seats it).
 - `src/lib/dossierEdits.js` calls the server's `save_dossier_part` by the chair's working names: change them there when relayed.
 - G-P11 (Z-7 point 11): the doors call the server's two functions (built here); this lane merges WITH the server's lane that
   defines them (225 on `lane/edit-mode-2026-12-17`), never before it. The server's parity case imports this lane's

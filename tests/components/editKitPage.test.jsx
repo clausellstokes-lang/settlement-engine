@@ -160,3 +160,29 @@ describe('Cancel, Back and the leave question', () => {
     expect(window.location.pathname).not.toBe(before);
   });
 });
+
+describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, point 2)', () => {
+  it('every tool draws a mark, the four letters in their own styles, and no visible word; each keeps its spoken name as its tooltip', async () => {
+    await openFlood();
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
+    const tools = [...document.querySelectorAll('.ek-tool')];
+    expect(tools.map((t) => t.getAttribute('aria-label'))).toEqual(['Bold', 'Italic', 'Underline', 'Heading', 'Bulleted list',
+      'Numbered list', 'Add link', 'Clear formatting', 'Apply link', 'Cancel']);
+    for (const t of tools) {
+      expect(t.getAttribute('title')).toBe(t.getAttribute('aria-label'));
+      const words = t.textContent.trim();
+      if (t.querySelector('svg')) expect(words).toBe('');
+      else expect(['B', 'I', 'U', 'H']).toContain(words);
+    }
+    expect(tools.filter((t) => t.querySelector('svg')).length).toBe(6);
+    expect(tools[0].querySelector('b')).not.toBeNull();
+    expect(tools[1].querySelector('i')).not.toBeNull();
+    expect(tools[2].querySelector('u')).not.toBeNull();
+  });
+  it('the marks\' module imports nothing', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync(`${process.cwd()}/src/components/editKit/toolMarks.jsx`, 'utf-8');
+    expect(src).not.toMatch(/^\s*import\s/m);
+    expect(src).not.toMatch(/require\(|import\(/);
+  });
+});
