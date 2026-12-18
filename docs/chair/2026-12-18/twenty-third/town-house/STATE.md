@@ -9,7 +9,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 
 ## Pushes
 
-1. (H0) THE MEASURE: this push. THE FLOOR IS NOT EMPTY: sent to the chair; the turn ends there (start file, (H0)).
+1. (H0) THE MEASURE: `370bec5d8c5f537b06f7739a39de88541c417684`. THE FLOOR IS NOT EMPTY: sent to the chair, which
+   RULED at 22:24 UTC: THE PAIRED WORKING (below).
+2. (H1) ADD AN INSTITUTION, by the paired working, with its person and the report of the ruling's point 5: this push.
 
 ## (H0) THE MEASURE (reading and running; no file of the product changed)
 
@@ -105,15 +107,188 @@ about 34; `npcs[].goal.short/long` 8; `economicState.activeChains[].label/output
 `config._isolationSupport` evidence 3 each; the receipt's reasons 3; a power tie's narrative 2; a person's
 presentation 2; one each in a conflict, the safety words, an income line and a viability issue.
 
+
+## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
+
+THE PAIRED WORKING. A change takes from the simulator only what the change moves. The town is worked over twice by
+the simulator's own functions, in their order, on their own streams, FROM THE STORED RECORD: once over the roster as
+held (the first working), once over the roster after the change (the second). The named institution stands LAST in
+both. What the two agree on stays as stored, letter for letter; what they differ on is taken from the second, BY
+UNITS. A unit that also differs between the stored record and the first working carries a second cause,
+`counted_late`, with the late institutions' names; no unit moves for that cause alone. The receipt is held. The
+people are held; the change's own person comes through the door.
+
+## (H1) WHAT IS BUILT
+
+FILES: `src/domain/townEdit/houseWorking.js` (the paired working), `src/domain/townEdit/houseAdd.js` (the kind
+`add-institution`), ONE line in `kindTable.js`, `tests/domain/townEdit/houseAdd.test.js`, the report's script
+`docs/chair/2026-12-18/twenty-third/town-house/scripts/h1-report.mjs`.
+
+### THE KIND, for the pages' builder (codes, never sentences)
+
+THE CHANGE: `{ kind: 'add-institution', name }`, `name` a catalogue name of any size. Through the door:
+`applyTownChange(save, change)`. REFUSALS: `institution_held` (the town holds one of that name, D2),
+`unknown_institution` (no such catalogue name); and the door's own. NOTHING IS REFUSED FOR NOT FITTING: the page's
+warning reads TOWN FIT 1's `institutionFit` (the seam of the reasons; this kind neither computes nor checks it).
+WHAT IT DOES: the catalogue's row (of the town's size, else of the NEAREST size that lists it, by the fit's
+`institutionSizes`; of two equally near, the smaller) is seated as the simulator seats a forced institution
+(`source: 'forced'`, `forcedByToggle: true`, `catalogId`, and `outOfTier: true` with `nativeTier` where the town's
+size does not list it), MARKED `townEditAdded: true`, LAST in the roster; the paired working; then, where the
+simulator gives such an institution a person (`faceOfInstitution`), TOWN PEOPLE 1's own `add-person` makes one, its
+id from the town's counter (`npc_added_<n>`). THE DELTA: `add` of the institution (`institution_added`); one `change`
+line a part and second key for the units taken (`institution_added`; extra keys `units`, the units' addresses, and
+`also: { cause: 'counted_late', institutions }` where it applies); the powers by power (`add`, `remove`, `change`
+with the field, and the order of `powerStructure.factions`); the person's lines as `add-person` gives them. LEFT
+(nothing mended): `face_not_made` (the institution, where the people's add refused; `where` its code);
+`membership_power_gone` (a person whose membership names a power that no longer stands; `where` the power);
+`power_without_member` (a power no person is a member of, new with this change).
+
+### WHERE THE WORKING STARTS (the ruling's point 3)
+
+`workTown(settlement, roster)` calls the forge's own run with the RECORD'S OWN SETTINGS (`config`) and a watcher that
+sets back, after each step that would draw them again: the land (`config.nearbyResources` and its kin), the crises
+(`stress`), the isolation (`isolationSupport`), the repairs (the receipt's), the roster handed in; the people and the
+ties are held by the run's own pins (`npcs`, `relationships`) and the town's name by its pin. The streams are rooted
+in the record's `_seed`, else its id. MEASURED (14 towns): worked so over its own roster, a town comes back equal to
+its record in every part but the receipt, except where the late institutions are (two towns) and in `city/coastal/
+port`; with another root of the streams nearly every worked part differs, so a town that holds neither `_seed` nor an
+id is worked on a fixed root and its first working differs from its record: the pairing still takes only what the
+change moves. A town that took an added person first is worked from what it holds and the person stands after (a
+case).
+
+### THE UNITS, part by part (`houseWorking.js :: UNIT_RULES`)
+
+| Part | Unit |
+|---|---|
+| `availableServices` | one line of one institution in one list, matched by institution and service name |
+| `defenseProfile` | each key; in `institutions.<kind>`, one entry, by name |
+| `economicState` | each key, walked down; `incomeSources` WHOLE (its shares add up); `activeChains` WHOLE; `tradeDependencies` one entry by institution and good |
+| `powerStructure` | each key, walked down; `factions` WHOLE (the shares add up); `factionRelationships` WHOLE |
+| `resourceAnalysis` | each key, walked down; `gaps` one entry by institution and resource |
+| every other worked part (`spatialLayout`, the structural notes, `economicViability`, `settlementReason`, `conflicts`) | each key of a plain object, walked down; a string (a sentence or a composed paragraph), a number, or a list with no rule is ONE unit |
+| held, never worked | the people, the ties, the history, the crises, the receipt, the names, the maker's words and hides |
+
+A keyed list whose key repeats is one unit. A unit keeps the stored list's order; a new item stands after the item
+before it in the second working.
+
+### DRAWS IN ANOTHER ORDER THAN THE ROSTER'S (the ruling's point 1 (b))
+
+None found that moves a unit: over the fourteen towns and the floor town, for an add and a removal each, NO unit of
+an institution the change does not name was taken (the report below), and case (ii) holds it for the add. With the
+named institution FIRST in place of last, case (ii) and U1 go red (the plant).
+
+### THE REPORT OF THE RULING'S POINT 5
+
+`node docs/chair/2026-12-18/twenty-third/town-house/scripts/h1-report.mjs` (about 9 s). The add is the middle row,
+by name, of the rows at the town's size that fit and stand on no ladder with the town; the removal is the middle
+institution of the roster, by the paired working alone (the roster less it, moved last in the first working), not
+yet (H2)'s kind.
+
+| Town | Change | Units | By part | counted_late | Units of an institution not named |
+|---|---|---|---|---|---|
+| thorp/plains/road | add Local fence | 4 | economicState 4 | 0 | none |
+| thorp/plains/road | remove Access to parish church | 13 | economicState 7, availableServices 2, spatialLayout 1, defenseProfile 3 | 2 | none |
+| hamlet/forest/isolated | add Palisade or earthworks | 9 | economicState 4, defenseProfile 5 | 0 | none |
+| hamlet/forest/isolated | remove Burial ground | 3 | economicState 2, availableServices 1 | 2 | none |
+| village/hills/river | add Pawnbroker | 28 | economicState 8, powerStructure 12, availableServices 2, defenseProfile 6 | 0 | none |
+| village/hills/river | remove Brewer | 7 | economicState 5, availableServices 2 | 2 | none |
+| village/coastal/port | add Maltster | 3 | economicState 2, availableServices 1 | 0 | none |
+| village/coastal/port | remove Village scribe | 17 | economicState 8, powerStructure 3, availableServices 1, defenseProfile 5 | 2 | none |
+| town/riverside/road (floor) | add Hunter's lodge | 5 | economicState 3, availableServices 2 | 0 | none |
+| town/riverside/road (floor) | remove Craft guilds (5-15) | 4 | economicState 2, availableServices 2 | 2 | none |
+| town/mountain/mountain_pass | add Glassblower | 8 | economicState 3, availableServices 1, resourceAnalysis 4 | 0 | none |
+| town/mountain/mountain_pass | remove Craft guilds (5-15) | 3 | economicState 2, availableServices 1 | 2 | none |
+| town/desert/crossroads | add Hireling hall | 9 | economicState 4, availableServices 1, defenseProfile 4 | 0 | none |
+| town/desert/crossroads | remove Smelter | 9 | economicState 6, availableServices 1, resourceAnalysis 2 | 2 | none |
+| city/plains/crossroads | add Hired blades | 6 | economicState 4, availableServices 1, economicViability 1 | 0 | none |
+| city/plains/crossroads | remove Printing house | 9 | economicState 5, availableServices 2, economicViability 2 | 3 | none |
+| city/coastal/port | add Gladiatorial school | 4 | economicState 2, availableServices 2 | 0 | none |
+| city/coastal/port | remove Chandler | 5 | economicState 3, availableServices 2 | 3 | none |
+| city/forest/river | add Glassmakers | 8 | economicState 5, availableServices 2, economicViability 1 | 0 | none |
+| city/forest/river | remove Smelter | 10 | economicState 3, availableServices 1, resourceAnalysis 5, economicViability 1 | 2 | none |
+| metropolis/riverside/port | add Opera house | 4 | economicState 2, availableServices 1, economicViability 1 | 0 | none |
+| metropolis/riverside/port | remove Ropemaker | 7 | economicState 3, availableServices 2, economicViability 2 | 2 | none |
+| metropolis/hills/road (floor) | add Hired blades | 3 | economicState 2, availableServices 1 | 0 | none |
+| metropolis/hills/road (floor) | remove Midwife | 3 | economicState 2, availableServices 1 | 2 | none |
+| village/mountain/isolated | add Pawnbroker | 3 | economicState 2, availableServices 1 | 0 | none |
+| village/mountain/isolated | remove Parish church | 8 | economicState 4, spatialLayout 2, defenseProfile 2 | 2 | none |
+| town/plains/port | add Fuller | 5 | economicState 2, availableServices 1, economicViability 2 | 0 | none |
+| town/plains/port | remove Weavers/Textile workers | 9 | economicState 5, availableServices 1, economicViability 3 | 3 | none |
+| town/forged (floor) | add Hireling hall | 27 | economicState 4, powerStructure 12, availableServices 2, defenseProfile 9 | 0 | none |
+| town/forged (floor) | remove Craft guilds (5-15) | 3 | economicState 2, availableServices 1 | 2 | none |
+
+NO STOP: no unit of an institution the change does not name was taken. The town-level units taken (the safety
+words, the compound list of institutions' names, a food figure, the powers' shares) are each moved by the named
+institution entering or leaving the town. A FIND FOR (H2), NOT A FAULT OF (H1): in a removal the first working moves
+the removed institution LAST, so the stored record and the first working differ by that move and `counted_late`
+marks 2 or 3 units of every removal although no late institution is in them; (H2) compares the stored record with a
+working over the roster IN ITS STORED ORDER for that mark.
+
+## THE CASES (H1)
+
+All in `tests/domain/townEdit/houseAdd.test.js`, 13 cases, about 12 s, over the fourteen towns and one forged town
+of each size. RED FIRST: the file does not load on `442bb6869` (no kind, no working). PLANTS (each taken out;
+sha256 of `houseAdd.js` `199251d7c2067c85` and of `houseWorking.js` `00a65ed58bd22605` before and after, taken before two type fixes added after: a return annotation and the narrowing of the people's refusal code, which change no behaviour):
+
+| Case | Plant | Red |
+|---|---|---|
+| U1 (R1): the add changes only what its delta lists, on every town; the institution last and marked | a part taken whole from the second working in place of by units | U1 (the late towns' stored values replaced unlisted) |
+| U2: every other card and tie equal | every other card touched on the way out | U2 and two more |
+| the person by the people's own add, id from the counter | (held by U2's plant) | |
+| (i) THE FLOOR IS EMPTY BY CONSTRUCTION: the same roster twice takes nothing, on the three floor towns and two more | (by construction; the plant of U1 shows the stored values held) | |
+| (ii) no unit of an institution the change does not name is taken | the named institution FIRST in the second roster | (ii) and U1 |
+| (iii) the same save and change give the same town | | |
+| (iv) the powers' shares and the incomes add up as before | | |
+| (v) the receipt equal; the record's battery (`recordBatteryFindings`, as the forge's receipt calls it) finds nothing new | | |
+| U3 (D2): `institution_held`, `unknown_institution`; no id on an institution or a power | | |
+| U4 (R3): the maker's words and hides untouched by an add | | |
+| U8: a canon town refused at the door | | |
+| point 3: a town that took an added person first is worked from what it holds; the person stands | | |
+| the nearest size's row for a size that does not list the name | | |
+
+U5 (no name left after a removal) and the removal's battery come with (H2). U6: the kind writes no words; its delta
+and refusals are codes. U7, THE FORGE UNTOUCHED: no file under `src/generators/`, `src/data/` or `src/kernel/` changes
+on this lane (`git diff --stat 8093fd63 -- src/generators src/data src/kernel` names only TOWN FIT 1's merged files,
+none of them there: empty). GATES BY NAME, red on the base and not this lane's: `tests/lint/domainAnyCastBaseline.test.js`,
+4 red, naming files of other lanes (TOWN FIT 1's three among them) and none of this lane's.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
    roster), not by calling each function alone: it runs every function in its order on its own stream, so a part
    that moves is a part the functions themselves move.
+2. The working is the forge's own run from the record's settings with a watcher that sets the held parts back (not
+   each step's function called alone): the steps read some eight values the record never stores (the route, the
+   threat, the neighbour's profile, the toggles, the world's context), which the simulator's own first steps work out
+   from the stored settings.
+3. An added institution's `desc` is the catalogue row's own: the forge's draw-free pick of a variant lives inside its
+   roster step and is not called alone (splitting it would touch `src/generators/`).
+4. The run takes no custom content (`customContent: {}`): a town forged with custom content is worked without it.
+5. Of two sizes equally near, the smaller row is seated.
+6. A string is one unit even where it holds several sentences (the safety words): a composed paragraph is written to
+   hold together.
+7. A change of the powers is LISTED in `left` (`membership_power_gone`, `power_without_member`), not dealt again:
+   no add of the report and the cases changed the set of powers, so the dealing is not built; it is named here.
+8. A later regeneration holds the added institution by the forge's own protection of a forced one
+   (`forcedByToggle`); a full forge from the settings alone, which reads no record, would not hold it.
 
 ## FOR THE MERGER
 
-Nothing yet: no file of the product changed. The fit's commit `a387a07eed32` came by a plain merge.
+- `src/domain/townEdit/kindTable.js`: this lane's ONE line, `export { default as houseAdd } from './houseAdd.js';`.
+- `houseWorking.js` imports the forge's entry (`generateSettlementPipeline`) into the domain; no page imports the door
+  yet, so no chunk of the build moves; when a page does, the engine comes with it.
+- The fit's commit `a387a07eed32` came by a plain merge, none of its files changed.
+
+## FOR THE OWNER (two finds, in plain words; changed by nobody now; the chair tells the owner)
+
+1. The simulator places up to two institutions AFTER it works out the economy (a repair pass and a pass that follows
+   the powers). So the stored economy, the services, the safety words and the viability never count them. Of 120
+   forged towns, 24 held such an institution, and in 13 of them a part of the record would read differently if they
+   were counted.
+2. The services and the town's layout draw their chances on one stream, in the order of the roster. So one
+   institution more or less, early in the roster, changes the services of the institutions after it. The town editor
+   keeps every other institution's draws in place by setting the named one last; the forge itself still works so.
+Both cures would change what the simulator forges (every town's births): the owner's to order.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -124,7 +299,17 @@ None.
 A successor on another account starts here alone.
 1. `git fetch origin lane/town-house-2026-12-18` and stand at its tip; `npm ci`.
 2. Read COMMON (the twentieth's, with the twenty-first's, twenty-second's and twenty-third's beside it), this lane's
-   start file and the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
-   `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE: the chair's ruling on how each moving part
-   of the floor is held binds before any build.
-3. Then (H1), (H2), (H3) as the start file and the seating message's point 5 give them.
+   start file, the section THE CHAIR'S RULING OF 22:24 UTC above, and the chair's file
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08` for entries after
+   Z-10 that name TOWN HOUSE.
+3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js` (13 green).
+4. NEXT: (H2) REMOVE AN INSTITUTION, a kind `remove-institution` in a file `houseRemove.js`: the paired working with
+   the removed institution moved LAST in the first roster and absent from the second (`pairedWorking`); its name
+   cleaned from every stored field of (H0) (c) (the people's institution keys and goal targets, the services, the
+   trade dependencies and chains, the defence, the layout's landmarks, the resource gaps, a crisis's levers); a hide
+   or a maker's word on it listed in `left` by its address; what the town now lacks (no market, no seat of
+   government, a service no institution offers) in `left` by a code; `counted_late` compared against a working over
+   the roster in its STORED order (the find above); the institution's made person leaves by TOWN PEOPLE 2's removal,
+   taken by a plain merge of the commit the chair names: until then that step stands behind ONE named function that
+   answers a code and writes nothing, so that no institution with a made person is removed before the join. Then
+   (H3), the absorbing, with the fit's `institutionAbsorbs` (the one reading of the ladders).

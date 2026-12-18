@@ -1,0 +1,203 @@
+/**
+ * domain/townEdit/houseAdd.js: ADD AN INSTITUTION, the kind `add-institution` (TOWN HOUSE 1, unit H1).
+ *
+ * THE CHANGE: `{ kind: 'add-institution', name }`, `name` one name of the catalogue, of any size. A name the town's
+ * size does not list is seated as the catalogue's row of the NEAREST size that lists it (TOWN FIT 1's
+ * `institutionSizes`, the one reading of the sizes). Refused only where the town already holds an institution of that
+ * name (`institution_held`, D2) or the catalogue holds no such name (`unknown_institution`); NEVER for not fitting.
+ *
+ * WHAT IT DOES:
+ *   1. seats the row as the simulator seats a forced institution (`source: 'forced'`, `forcedByToggle: true`, its
+ *      catalogue id, and `outOfTier` with `nativeTier` where the town's size does not list it), marked as the
+ *      maker's own by `townEditAdded: true`; it stands LAST in the roster;
+ *   2. works the town over twice by the simulator's own functions (houseWorking.js, the paired working) and takes
+ *      only the units the two workings differ on;
+ *   3. where the simulator gives such an institution a person, makes one by TOWN PEOPLE 1's own add
+ *      (addPerson.js), with an id from the town's counter;
+ *   4. lists every line in the delta; a unit the simulator had not counted a late institution in carries a second
+ *      cause, `counted_late`, with the late institutions' names; a power that a change of the powers leaves without
+ *      its members, or a membership whose power no longer stands, goes into `left`.
+ * No id is minted on an institution or a power. Nothing here reads the store, the browser, the network or a clock.
+ */
+import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
+import { institutionSizes } from './institutionSizes.js';
+import { pairedWorking, lateInstitutions, sameJson } from './houseWorking.js';
+import addPerson from './addPerson.js';
+
+/** @typedef {import('./delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('./delta.js').LeftLine} LeftLine */
+/** @typedef {import('./houseWorking.js').TakenUnit} TakenUnit */
+/** @typedef {Record<string, unknown>} Rec */
+
+export const ADD_INSTITUTION = 'add-institution';
+/** The mark of an institution the maker added through the town editor. */
+export const ADDED_MARK = 'townEditAdded';
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {Rec[]} */
+const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
+
+/**
+ * The size whose row is seated: the town's own where the catalogue lists the name there, else the nearest listed
+ * (the smaller of two equally near).
+ * @param {string[]} sizes @param {string} townSize
+ */
+export function seatedSize(sizes, townSize) {
+  if (sizes.includes(townSize)) return townSize;
+  const at = INSTITUTION_TIERS.indexOf(/** @type {typeof INSTITUTION_TIERS[number]} */ (townSize));
+  let best = sizes[0];
+  let gap = Infinity;
+  for (const size of sizes) {
+    const d = Math.abs(INSTITUTION_TIERS.indexOf(/** @type {typeof INSTITUTION_TIERS[number]} */ (size)) - at);
+    if (d < gap) { gap = d; best = size; }
+  }
+  return best;
+}
+
+/**
+ * The institution as the simulator seats a forced one, or null for a name the catalogue does not hold.
+ * @param {string} name @param {string} townSize
+ * @returns {Rec | null}
+ */
+export function seatInstitution(name, townSize) {
+  const sizes = institutionSizes(name);
+  if (!sizes) return null;
+  const size = seatedSize([...sizes.sizes], townSize);
+  const block = rec(/** @type {Rec} */ (/** @type {unknown} */ (institutionalCatalog))[size]);
+  for (const [shelf, rows] of Object.entries(block)) {
+    const row = rec(rows)[name];
+    if (!row) continue;
+    const catalogId = catalogIdForName(name);
+    return {
+      category: shelf,
+      name,
+      ...structuredClone(rec(row)),
+      source: 'forced',
+      forcedByToggle: true,
+      ...(size !== townSize ? { outOfTier: true, nativeTier: size } : {}),
+      ...(catalogId ? { catalogId } : {}),
+      [ADDED_MARK]: true,
+    };
+  }
+  return null;
+}
+
+/**
+ * THE TWO ROSTERS of an add: the first as held, the second with the seated institution LAST, so that every other
+ * institution draws at the same place in both workings.
+ * @param {Rec[]} roster @param {Rec} seat
+ * @returns {[Rec[], Rec[]]}
+ */
+export function addRosters(roster, seat) {
+  return [roster, [...roster, seat]];
+}
+
+/**
+ * The delta's lines for the units taken: one line a part and second key (the proof's own grain), the powers by power.
+ * @param {Rec} stored @param {Rec} parts @param {TakenUnit[]} units @param {string} cause @param {string[]} late
+ * @returns {DeltaLine[]}
+ */
+export function unitLines(stored, parts, units, cause, late) {
+  /** @type {Map<string, DeltaLine & { units: string[], also?: { cause: string, institutions: string[] } }>} */
+  const byField = new Map();
+  /** @type {DeltaLine[]} */
+  const powerLines = [];
+  for (const unit of units) {
+    const [part, field] = unit.path;
+    if (!Object.hasOwn(parts, part)) continue;
+    if (part === 'powerStructure' && field === 'factions') continue;
+    const id = `${part}|${field ?? ''}`;
+    const line = byField.get(id) || { op: /** @type {'change'} */ ('change'), thing: { kind: 'part', name: part }, ...(field !== undefined && sameShape(stored[part], parts[part]) ? { field } : {}), cause, units: [] };
+    line.units.push(unit.path.join('.') + (unit.key !== undefined ? `[${unit.key}]` : ''));
+    if (unit.late) line.also = { cause: 'counted_late', institutions: late };
+    byField.set(id, line);
+  }
+  if (Object.hasOwn(parts, 'powerStructure')) {
+    const before = list(rec(stored.powerStructure).factions);
+    const after = list(rec(parts.powerStructure).factions);
+    const key = (/** @type {Rec} */ f) => String(f.faction ?? '');
+    const am = new Map(after.map((f) => [key(f), f]));
+    const bm = new Map(before.map((f) => [key(f), f]));
+    for (const [k, f] of bm) {
+      if (!am.has(k)) { powerLines.push({ op: 'remove', thing: { kind: 'power', name: k }, cause }); continue; }
+      const g = rec(am.get(k));
+      for (const field of new Set([...Object.keys(f), ...Object.keys(g)])) {
+        if (!sameJson(f[field], g[field])) powerLines.push({ op: 'change', thing: { kind: 'power', name: k }, field, cause });
+      }
+    }
+    for (const k of am.keys()) if (!bm.has(k)) powerLines.push({ op: 'add', thing: { kind: 'power', name: k }, cause });
+    const orderBefore = [...bm.keys()].filter((k) => am.has(k));
+    const orderAfter = [...am.keys()].filter((k) => bm.has(k));
+    if (!sameJson(orderBefore, orderAfter)) powerLines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause });
+  }
+  return [...byField.values(), ...powerLines];
+}
+
+/** Both plain objects: the proof names a difference by its second key. @param {unknown} a @param {unknown} b */
+function sameShape(a, b) {
+  const plain = (/** @type {unknown} */ v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  return plain(a) && plain(b);
+}
+
+/**
+ * What a change of the powers leaves: a power no person is a member of, and a membership whose power no longer stands.
+ * @param {Rec} settlement the record after the change
+ * @returns {LeftLine[]}
+ */
+export function powersLeft(settlement) {
+  const powers = new Set(list(rec(settlement.powerStructure).factions).map((f) => String(f.faction ?? '')));
+  /** @type {Set<string>} */
+  const held = new Set();
+  /** @type {LeftLine[]} */
+  const left = [];
+  for (const person of list(settlement.npcs)) {
+    for (const m of list(person.memberships)) {
+      const power = String(m.power ?? '');
+      if (powers.has(power)) held.add(power);
+      else if (power) left.push({ thing: { kind: 'person', id: String(person.id) }, cause: 'membership_power_gone', where: power });
+    }
+  }
+  for (const power of powers) if (power && !held.has(power)) left.push({ thing: { kind: 'power', name: power }, cause: 'power_without_member' });
+  return left;
+}
+
+/**
+ * @param {Rec} settlement @param {Rec} change
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
+ */
+function apply(settlement, change) {
+  const name = typeof change.name === 'string' ? change.name : '';
+  const roster = list(settlement.institutions);
+  if (roster.some((i) => String(i.name ?? '') === name)) return { ok: false, code: 'institution_held' };
+  const seat = seatInstitution(name, String(settlement.tier || 'town'));
+  if (!seat) return { ok: false, code: 'unknown_institution' };
+
+  const leftBefore = powersLeft(settlement);
+  const [firstRoster, secondRoster] = addRosters(roster, seat);
+  const { parts, units } = pairedWorking(settlement, firstRoster, secondRoster);
+  const late = lateInstitutions(settlement);
+  /** @type {Rec} */
+  const stored = {};
+  for (const [part, value] of Object.entries(parts)) { stored[part] = settlement[part]; settlement[part] = value; }
+  settlement.institutions = secondRoster;
+
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'add', thing: { kind: 'institution', name }, cause: 'institution_added' }];
+  delta.push(...unitLines(stored, parts, units, 'institution_added', late));
+
+  // THE PERSON, by TOWN PEOPLE 1's own add, where the simulator gives such an institution one
+  /** @type {LeftLine[]} */
+  const left = [];
+  const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
+  if (face) {
+    const made = addPerson.apply(settlement, { kind: 'add-person', role: face, institution: name });
+    if (made.ok) delta.push(...made.delta);
+    else left.push({ thing: { kind: 'institution', name }, cause: 'face_not_made', where: 'code' in made ? made.code : 'refused' });
+  }
+  const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
+  for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
+  return { ok: true, settlement, delta, left };
+}
+
+export default { kind: ADD_INSTITUTION, apply };
