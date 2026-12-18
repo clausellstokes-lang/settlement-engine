@@ -1,4 +1,4 @@
-# The forging screen's box (Y-20 to Y-37)
+# The forging screen's box (Y-20 to Y-38)
 
 Ordered by the owner after the twenty-second chair's stop: the box that lists the forging steps fits the theme, is
 less opaque so the scene behind it shows, and has no straight edges (Y-20). The owner then said in full what was meant
@@ -13,10 +13,12 @@ done, in hot wax, from the owner's own painting, at the size of a seal of the ti
 finished sheet and its seal stand in full view for 0.8 s, then the paper fades out as the film reaches its
 destination, and the wash over the film lifts as the scroll there stands up (Y-33); and that the film holds still on
 arrival while the paper fades, then moves again as the wash lifts, the paper slower (Y-35); and a quarter second more
-at the end, the scroll standing clear (Y-36). Ruled by the chair, the owner's to strike: D, as Y-23 to Y-36 refine it,
-is built. A, B and C, shown before the owner's full word, are dropped; one line each below records what was shown. The
-box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy. What the chair
-offered and the owner has not ordered is listed below (Y-37): build none of it unless the owner orders it.
+at the end, the scroll standing clear (Y-36); and that the screen's length is kept, as the buffer in which the PLAT's
+maps will build with the dossier, which is treated almost as its own page (Y-38). Ruled by the chair, the owner's to
+strike: D, as Y-23 to Y-36 refine it, is built. A, B and C, shown before the owner's full word, are dropped; one line
+each below records what was shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as
+they are in the copy. What the chair offered and the owner has not ordered is listed below (Y-37): build none of it
+unless the owner orders it.
 
 ## D: the pages' wash over the film, the pages' paper under the words (built)
 
@@ -78,21 +80,22 @@ offered and the owner has not ordered is listed below (Y-37): build none of it u
   full view's 0.8 s and the seal's moment come last, and the lines share what is left, one step each. A step is at
   least about 333 ms where the screen can grow by up to 1 s to give it, and never less than about 180 ms, the screen
   growing as that needs; screens whose steps already have 333 ms do not grow. So the screen takes about 5.45 s at the
-  least and about 11.05 s at the most; on the mockup's village (a 5.38 s window) 7.43 s, with about 333 ms a line
-  (Y-33 gave it about 257 ms, Y-28 about 498 ms); about 650 ms a line at the largest tier's 10 s. The seal's moment
-  and the fade keep their lengths on a screen of 7.18 s and scale with the screen's length, from three quarters of
-  them on the smallest screens to one and a quarter times on the largest. Where the film does not play, the screen
-  keeps Y-31's pace exactly: a step is the window, less a rest of about 400 ms, over the number of steps; the seal
-  forms as the last line's brush ends; and the settlement opens 0.8 s after the window's end. The steps' fixed 280 ms
-  interval and the dwell after them go. The brush's leading edge is soft and uneven, about 32 px across, never a
-  straight line: in the mockup, a band of full ink and a narrow drawn edge that wanders a few px either way, the two
-  together cut by the blot's own outline. The words take the paper's tone exactly where the ink has passed, at one
-  sharp line that moves with the middle of the brush's edge, so every letter reads at every moment: dark on the paper
-  ahead, light on the ink behind. One brush position, run once as each step is reached, drives both the ink's mask and
-  the words' colour, so the two cannot drift apart. Under reduced motion the blot and its light words appear at once,
-  whole. The site's hover wave for blots (`src/styles/a11y.css`, LINK REACH 1) sets the size and place of every blot's
-  mask and outweighs a plain rule for the steps: the steps are not controls, take no wave, and are left out of that
-  rule, or the brush is cut short.
+  least and about 11.05 s at the most, a length kept (Y-38): when the PLAT is built, its maps build with the dossier
+  while this screen plays, its time their buffer room, and no shorter version is made for repeat forgings; on the
+  mockup's village (a 5.38 s window) 7.43 s, with about 333 ms a line (Y-33 gave it about 257 ms, Y-28 about 498 ms);
+  about 650 ms a line at the largest tier's 10 s. The seal's moment and the fade keep their lengths on a screen of
+  7.18 s and scale with the screen's length, from three quarters of them on the smallest screens to one and a quarter
+  times on the largest. Where the film does not play, the screen keeps Y-31's pace exactly: a step is the window, less
+  a rest of about 400 ms, over the number of steps; the seal forms as the last line's brush ends; and the settlement
+  opens 0.8 s after the window's end. The steps' fixed 280 ms interval and the dwell after them go. The brush's
+  leading edge is soft and uneven, about 32 px across, never a straight line: in the mockup, a band of full ink and a
+  narrow drawn edge that wanders a few px either way, the two together cut by the blot's own outline. The words take
+  the paper's tone exactly where the ink has passed, at one sharp line that moves with the middle of the brush's edge,
+  so every letter reads at every moment: dark on the paper ahead, light on the ink behind. One brush position, run
+  once as each step is reached, drives both the ink's mask and the words' colour, so the two cannot drift apart. Under
+  reduced motion the blot and its light words appear at once, whole. The site's hover wave for blots
+  (`src/styles/a11y.css`, LINK REACH 1) sets the size and place of every blot's mask and outweighs a plain rule for
+  the steps: the steps are not controls, take no wave, and are left out of that rule, or the brush is cut short.
 - The ticks and the bullet go: the blot is the mark of a step reached; a step to come carries none. The lines stand a
   little further apart (11px between them in the mockup), so each blot stands on its own and the ten do not run into
   one column. The contrast rule this screen already keeps stands.
@@ -147,14 +150,18 @@ offered and the owner has not ordered is listed below (Y-37): build none of it u
 - UNDER REDUCED MOTION the seal stands formed at once, drips and all. It is decoration: hidden from screen readers, so
   the live region speaks only the words; it takes no pointer.
 
-## Offered by the chair, not ordered (Y-32, Y-37)
+## Offered by the chair, not ordered (Y-37)
 
-- The hand-off: the settlement's paper unrolling out of the scroll, in place of the cut from the film's scroll to the
-  settlement page's painting (Y-37 point 4 (a); Y-32 point 3 (a) offered the like for the sealed sheet).
 - For phones, tablets and reduced motion, which get no film: two stills from the film, the arrival and the upright
   scroll, with a fade between them (Y-37 point 4 (b)).
-- A shorter version for repeat forgings in one sitting, the whole ceremony kept for the first (Y-37 point 4 (c)); the
-  owner's ruling that the screen plays through stands (Y-32 point 3 (b)).
+
+## Withdrawn by the owner's word (Y-38)
+
+- The paper unrolling out of the scroll, in place of the cut to the dossier (Y-37 point 4 (a); Y-32 point 3 (a)
+  offered the like for the sealed sheet): the dossier is treated almost as its own page, so the cut into it is the
+  site's change of page, and it stays.
+- A shorter version for repeat forgings in one sitting (Y-37 point 4 (c)): the screen's length is kept, as the buffer
+  in which the PLAT's maps will build with the dossier.
 
 ## Dropped (shown before the owner's full word)
 

@@ -1054,3 +1054,25 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     up to date with all since the stop, and a short note in plain words. Nothing of either is on this record.
   - 6. Y-36 STANDS. TIPS, read by name at 04:18 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
     them.
+
+- **Y-38 THE OWNER'S WORD ON THE FORGING SCREEN'S LENGTH AND ON THE DOSSIER: THE LENGTH IS KEPT, AS THE BUFFER FOR THE
+  PLAT'S MAPS; THE DOSSIER ALMOST ITS OWN PAGE (written 04:25 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-37, with its point 4 (c) as told in chat quoted back: "We will need this time when
+    the PLAT is built to give buffer room for the maps to build with the dossier"; and "Also I treat the created
+    document dossier almost as its own page."
+  - 2. RULED by the chair, the owner's to strike, and drawn in `drawings/FORGING-BOX.md`: (a) THE LENGTH IS KEPT as
+    drawn, about 5.45 to 11.05 s, and it has a job: when the PLAT is built, its maps build with the dossier while the
+    screen plays, the screen's time being their buffer room. The shorter version for repeat forgings in one sitting
+    (Y-37 point 4 (c)) is withdrawn; the owner's ruling that the screen plays through stands (Y-32 point 3 (b)). If a
+    town's maps ever need longer than the screen gives, what the screen does then is for the PLAT's own drawing, and
+    is not ruled here. (b) THE DOSSIER, treated almost as its own page: the forging screen hands over to it as the
+    site moves from one page to the next, each page with its own painting and its own paper, so the cut from the
+    film's scroll to the dossier is the site's change of page and not a seam. The paper unrolling out of the scroll
+    (Y-37 point 4 (a); Y-32 point 3 (a) offered the like for the sealed sheet) is withdrawn, and the cut stays as
+    built. (c) Two stills for phones, tablets and reduced motion (Y-37 point 4 (b)) stay an offer, not ordered.
+  - 3. THE CHAIR'S VIEW, as told to the owner: both words are right. A wait that covers real work is the best use such
+    a screen can have: it stops being a wait. And with the dossier arrived at as a page of its own, the cut is no
+    fault: it was one only while the dossier was read as the forging screen's continuation.
+  - 4. Y-37 STANDS as this amends it. The private hand-over the owner holds is not given again: the next chair reads
+    this record first. TIPS, read by name at 04:24 UTC on 2026-12-18, unchanged but for the record's own: as Y-21
+    gives them.
