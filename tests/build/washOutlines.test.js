@@ -90,6 +90,7 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
   for (const [face, url, p, reach] of [['desk', o.desk, o.params, null], ['phone', o.phoneMask, o.phone, 32]]) {
     it(`${face}: the image has a fixed width and height, not the card's (no 100%)`, () => {
       const r = root(url);
+      // anchored: r is the image's root tag, matched above (exec throws on a miss), and its width and height are asserted numbers below
       expect(r).not.toMatch(/width="100%"|height="100%"/);
       const w = +/ width="(\d+)"/.exec(r)?.[1], h = +/ height="(\d+)"/.exec(r)?.[1];
       expect(w, r).toBeGreaterThan(0);

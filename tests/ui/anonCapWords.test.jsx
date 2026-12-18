@@ -21,6 +21,7 @@ describe('the teaser beneath the cap (w10)', () => {
     expect(screen.queryByText(/What a free account unlocks/i)).toBeNull();
     expect(container.querySelectorAll('article').length, 'presence control: the tiers are drawn').toBeGreaterThan(0);
     expect(container.querySelectorAll('button')).toHaveLength(0);
+    // anchored: the tiers are asserted drawn in this same container two lines above
     expect(container.textContent).not.toMatch(/Sign in \(free\)/);
   });
 });

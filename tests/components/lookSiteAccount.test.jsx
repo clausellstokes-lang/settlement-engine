@@ -48,6 +48,7 @@ describe('the account\'s section stands square on the paper sheet', () => {
       expect(card.className).toBe('acct-section');
       // the hairline: the sheet's rule above the section; the paper: the sheet's own ground, never a ground of its own
       expect(SHEET_CSS).toMatch(/\.sg\.acct \.acct-section \{ border-top: 1px solid var\(--oc-ink-hairline\)/);
+      // anchored: the same sheet is asserted on the line above to draw the section's hairline
       expect(SHEET_CSS).not.toMatch(/border-radius|box-shadow/);
       expect(card.style.background).toBe('');
       expect(screen.getByRole('heading', { name: 'Profile' })).toBeTruthy();

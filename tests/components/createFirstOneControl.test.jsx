@@ -195,6 +195,7 @@ describe('(i) a member\'s first screen holds one control in the old picker\'s pl
       expect(gold, 'the screen\'s one gold action stays the forge').toEqual(['Forge a town']);
       expect(ctl.hasAttribute('aria-pressed'), 'one act, not a choice between two').toBe(false);
       // The line the owner struck (2026-12-16): "Set the details yourself." is no longer printed.
+      // anchored: the screen's one gold action is asserted above on this same render (the screen was read)
       expect(container.textContent).not.toContain('Set the details yourself.');
       // The owner's words (2026-12-09): nothing on the first screen speaks of Basic or Advanced any more.
       // anchored: the same text is asserted above to hold the line and the forge (the screen was read)

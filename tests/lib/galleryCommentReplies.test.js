@@ -50,6 +50,8 @@ describe('gallery comment replies: the client', () => {
       id: 'n1', kind: 'reply', settlementName: 'Harrowmere', settlementSlug: 'harrowmere-x1', authorLabel: 'BenOfTheHill',
       excerpt: '@Ann_Writes agreed.', createdAt: '2026-12-16T09:00:00Z', readAt: null,
     }]);
+    expect(normalizeGalleryCommentNotice({ ...NOTICE, user_id: 'u1', email: 'x@y' })).toHaveProperty('id', 'n1');
+    // anchored: the line above proves the same normalized notice carries its fields
     expect(normalizeGalleryCommentNotice({ ...NOTICE, user_id: 'u1', email: 'x@y' })).not.toHaveProperty('email');
     await expect(listMyGalleryCommentNotices({ limit: 101 })).rejects.toThrow();
   });

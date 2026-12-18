@@ -88,6 +88,7 @@ describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
   const sheet = () => readFileSync(join(ROOT, 'src/styles/blot.css'), 'utf8');
   it('is asked for by the Button\'s own module, by a dynamic import, and nothing imports it statically', () => {
     expect(src()).toContain("import('../../styles/blot.css')");
+    // anchored: the same source is asserted on the line above to hold the dynamic import (the module was read)
     expect(src()).not.toMatch(/^import\s+['"][^'"]*blot\.css['"]/m);
   });
   it('pulls in the generated shapes and turns the line and the fill, never the box', () => {
@@ -95,6 +96,7 @@ describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
     const code = sheet().replace(/\/\*[\s\S]*?\*\//g, '');
     expect(code).toContain('--blot-line: transparent;');
     // nothing in the late sheet sets a size, a padding, a margin, a border width or a font: the box cannot move
+    // anchored: the same code is asserted above to hold the line's transparent ink (the sheet was read)
     expect(code).not.toMatch(/(^|[\s;{])(width|height|min-width|min-height|padding|margin|font-size|border-width|line-height)\s*:/);
     // G4: only where masks are supported and colours are not forced
     expect(code).toMatch(/@supports \(\(mask-image: none\) or \(-webkit-mask-image: none\)\)\s*\{\s*@media not \(forced-colors: active\)/);

@@ -138,6 +138,7 @@ describe('THE SENTENCES THAT NAME THEM', () => {
     expect(en.hero.anonCap.spent).toBe('That’s all for today.');
     for (const key of ANON_SIZES) {
       expect(en.hero.anonCap.spent.toLowerCase(), `the spent line names ${key}`)
+        // anchored: the spent line is asserted word for word above
         .not.toContain(SIZE_LABEL[key].toLowerCase());
     }
     // …and it names NOTHING an anonymous visitor did not have: Town only since 2026-10-30.

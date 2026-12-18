@@ -63,6 +63,7 @@ describe('the root card prints its two ruled lines in production (RULED-9 RT1, R
     // RE-AIMED (NOT FOUND 1, unit (n4); the chair's ruling of 13:11 UTC on 2026-12-16): the heading without its full
     // stop and one gold Reload; the second line cut.
     expect(text).toContain('This page could not be shown');
+    // anchored: the card's heading is asserted in this same text on the line above
     expect(text).not.toContain('Reload the page');
     expect(text).not.toMatch(/boom|Secret|\.jsx|at \w|Error/); // anchored: the two toContain above read this card's live text
     expect(container.querySelector('pre')).toBeNull();

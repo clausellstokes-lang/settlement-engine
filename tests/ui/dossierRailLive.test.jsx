@@ -424,6 +424,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
         // THE MARK: the kit's section fold's own rule draws it, by its two classes
         expect([d.classList.contains('lk-secfold'), head.classList.contains('lk-secfold__summary')], `${what}: the kit's fold`).toEqual([true, true]);
       }
+      // anchored: the rail's parts are asserted above in this same container, each by its head's words
       expect(container.querySelector('.lk-dr').textContent, `${what}: no "Hide"`).not.toMatch(/\bHide\b/);
       cleanup();
       vi.restoreAllMocks();
@@ -463,12 +464,16 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     // 13:01 UTC on 2026-12-16): a `content` whose value is anything but an empty string ('' or "") fails (a quoted character,
     // an escaped one, attr(), counter(), url()); the empty content of the menu's halo layer passes. CONTROL below.
     const GLYPH_CONTENT = /[\s;{]content:(?!\s*(?:''|"")\s*[;}])/;
+    // anchored: rules is asserted below, in this same case, to hold the head's after rule (the sheet was read)
     expect(rules).not.toMatch(GLYPH_CONTENT);
     expect('.x::after { content: \'▾\'; }', 'control: a quoted glyph fails').toMatch(GLYPH_CONTENT);
     expect('.x::after { content: "\\25BE"; }', 'control: an escaped glyph fails').toMatch(GLYPH_CONTENT);
     expect('.x::after { content: attr(data-mark); }', 'control: attr() fails').toMatch(GLYPH_CONTENT);
+    // anchored: the subject is a literal control string: it proves the pattern lets an empty content pass
     expect('.x::before { content: \'\'; }', 'control: an empty content passes').not.toMatch(GLYPH_CONTENT);
+    // anchored: the subject is a literal control string: it proves the pattern lets an unspaced empty content pass
     expect('.x::before { content:\'\'; z-index: -1; }', 'control: an empty content passes, unspaced').not.toMatch(GLYPH_CONTENT);
+    // anchored: rules is asserted on the next line to hold the head's after rule
     expect(rules).not.toMatch(/[▸▹►▶◂◃◄◀▾▴▼▲]/);
     expect(rules).toMatch(/\.lk-dr__head > summary::after \{ margin-left: auto; \}/);
   });
@@ -478,6 +483,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(rules).toMatch(/\.lk-dr__actions \{[^}]*border-top: 1px solid var\(--_hairline\);/);
     // anchored: the two lines above prove rules holds the box's two rules
     expect(rules.match(/border-bottom/g), 'the one line under a head: "Jump to" open').toHaveLength(1);
+    // anchored: rules is asserted above to hold the box's two hairlines
     expect(rules).not.toMatch(/lk-dossier-card[^{]*\[open\]|lk-sheet-place[^{]*\[open\]|lk-sl-column[^{]*\[open\]/);
   });
 
@@ -485,6 +491,8 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(code.length).toBeGreaterThan(0);
     // anchored: the line above proves code is the part's stripped source
     for (const gone of ['Hide', 'Show sections and actions', 'Show actions', 'Show sections', 'ribbon', 'Ribbon', OLD_KEY, 'shut']) expect(code, gone).not.toContain(gone);
+    expect(rules, 'positive control: the box\'s sheet holds its actions\' rule').toMatch(/\.lk-dr__actions \{/);
+    // anchored: the line above proves rules is the box's live sheet
     for (const gone of ['lk-dr__ribbon', 'lk-dr__spoken', 'lk-dr__hide', 'lk-dr__lift', 'lk-dr__band', 'lk-dr__shade', '108px', 'translateY']) expect(rules, gone).not.toContain(gone);
     expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]), 'the part names no picture').toEqual([]);
     const sharp = (await import('sharp')).default;
@@ -677,6 +685,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       const press = line.querySelector(':scope > .lk-act__press');
       const words = press.querySelector('.lk-act__words').textContent;
       expect(face(getComputedStyle(press)), words).toEqual(face(link));
+      // anchored: the same press's words are read live above and its face asserted equal to a link's
       { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
       expect(press.getAttribute('title'), words).toBeNull();
       const mark = line.querySelector(':scope > .lk-act__help');

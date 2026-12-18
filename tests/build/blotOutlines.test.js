@@ -75,6 +75,7 @@ describe('the two families hold the ruled values (B5)', () => {
       // the guard bites: a seed outside the chosen six that fails the cover exists and is refused
       const refused = Array.from({ length: 60 }, (_, k) => params(family, k)).filter((p) => !coversWords(family, p));
       expect(refused.length, 'presence control: some seeds would lay the words in the fade').toBeGreaterThan(0);
+      // anchored: the six chosen seeds are walked and held above, and the refused seeds are asserted non-empty on the line above
       for (const p of refused) expect(seedsOf(family).map((q) => q.seed)).not.toContain(p.seed);
     });
   }
@@ -114,6 +115,7 @@ describe('the sheet keeps the stylesheet law, and the file on disk is it', () =>
   it('a button\'s shape is taken by its place among its siblings: each place names one seed of each family', () => {
     const css = sheet();
     for (let i = 1; i < SEEDS; i++) expect(css).toContain(`:is(.sf-blot, .sg-btn):nth-of-type(${SEEDS}n+${i + 1}) { --blot-calm: var(--blot-calm-${seedsOf('calm')[i].k}); --blot-tight: var(--blot-tight-${seedsOf('tight')[i].k}); }`);
+    // anchored: the same sheet is asserted on the line above to hold each place's seed rule (the sheet was read)
     expect(css).not.toMatch(/Math\.random|Date\.now/);
   });
 });
