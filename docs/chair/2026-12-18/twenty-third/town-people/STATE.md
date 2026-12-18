@@ -25,7 +25,8 @@ TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seat
    READ WHOLE BY THE CHAIR AND STANDS (22:42 UTC); the STOP RULED: `seat_unfilled` after an editor's removal is the
    honest state, accepted; the battery is not changed; the case's pin of the two towns stands.
 9. The three things owed on the removal (the chair, 22:42 UTC): T4's pin, the table of what a removal leaves, the two
-   roads no case reached (one of them found a fault, cured): this push.
+   roads no case reached (one of them found a fault, cured): `c0ed184556cd`.
+10. THE RENDER CASES (5 (b)): this push; the seat's printed lines sent to the chair by message.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -197,6 +198,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | T4 MADE STRICT: over the 492, no line still names a removed person, listed or not (pinned 0) | `tests/domain/townEdit/removePerson.test.js` | the pin is new at `db301cc13a79`, where the count was 0 | a listed `still_names` line planted: red; sha `6594100bfcc484f4` before and after |
 | THE RARE ROAD: a card given the simulator's own rare row (`hired`) naming another; that person removed: R1, T4, the same row names a person who stands now | same | passes at `db301cc13a79` (the road was built) | the rare road skipped: red; sha equal |
 | THE HANDLER RULE: an agent with no handler of the same power is not moved by the removal of another agent's handler | same | RED at `db301cc13a79` (the fault above) | the put-back dropped: red; its copies dropped: red; sha equal |
+| THE PAGES AFTER A REMOVAL: eight kinds (the seat empty on the thorp and the hamlet, passed on a village and a town; an agent's handler; a cast role; a secret left empty; a lever with no holder), the whole dossier walked before and after: every tab draws, nothing throws, no line after holds the removed person's id or name, or a raw `undefined`, `null`, `NaN` or object, that the tab did not hold before | `tests/components/townEditRemoveRender.test.jsx` (about 45 s) | a case of a built kind: no red on the base, its red is the plant's | the prominent tie not written again: red (the village's Overview names the removed); sha `6594100bfcc484f4` before and after |
 | A4 held as worded: a format character (zero width, direction mark, soft hyphen, byte order mark) refused, alone or inside | `tests/domain/townEdit/addPerson.test.js` | 1 red at `a6a31880bb68` | the format check taken out: red; sha `5f701575cbf0d22a` before and after |
 | D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
 | D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
@@ -364,7 +366,7 @@ A successor on another account starts here alone.
    the chair's message. Its words govern this plan.
 4. DONE: D-1, D-2, A2, A4 (held as worded, the format class), THE REMOVAL (5, 5a, 5b; the STOP ruled: `seat_unfilled`
    accepted as built), the three things owed on it (T4's pin, the table, the two roads).
-5. NEXT, IN THE CHAIR'S ORDER (22:42 UTC): (b) RENDER CASES (5's last item, not yet built): the People, Power, Institutions, Crisis, Overview and Summary tabs
+5. NEXT, IN THE CHAIR'S ORDER (22:42 UTC): (b) DONE (no page prints a hole): RENDER CASES (5's last item, not yet built): the People, Power, Institutions, Crisis, Overview and Summary tabs
    rendered after each kind of removal (a goal's target, a handler, a tie's other end, a cast role, the seat passed,
    the seat empty, a house's only face): no throw and no hole; a page that prints a hole NAMED for the pages' builder;
    and the lines those tabs print for the seat on the thorp, the hamlet and two towns where it passes, quoted to the
