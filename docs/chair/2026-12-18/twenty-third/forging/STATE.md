@@ -1,0 +1,136 @@
+# FORGING 1: STATE (lane `lane/forging-2026-12-18`)
+
+Seated by the twenty-third chair (Z-1 point 5 (e)); start file `docs/chair/2026-12-18/twenty-third/prompts/START-FORGING-1.txt`
+on the record. The build's measure is the drawing `docs/chair/2026-12-17/twenty-second/drawings/FORGING-BOX.md` (section D,
+The words, The seal, THE ENDING), with Y-20 to Y-38, Y-42 and Y-43 of the twenty-second chair's file. Base: `89a60792`
+(the chair's commit placing `public/brand/seal-hot-wax.png` upon the twelfth merge `3dec08d4`).
+
+Written 16:21 UTC on 2026-12-18 (read from `date -u`).
+
+## WHAT IS BUILT
+
+- (F0) The measure, sent to the chair at about 16:05 UTC; answered (Z-3 point 5): the plan by file and its six choices
+  stand, with three notes, each built: (1) the frame's render kept cheap (each step is its own memoised part, re-rendered
+  only while its brush moves); (2) the film's length is one named constant (`FORGING.FILM_S`) pinned by a case against
+  the film's own header; (3) a case shows the screen running its whole plan when the film is expected and never starts.
+- (F1) The wash, the ground, the paper and its edge, the box, the words, the title and its dots, the steps on their blots:
+  `src/components/generate/PipelineReveal.jsx`, `src/components/generate/pipelineReveal.css` (new, imported by the screen
+  alone, a lazy leaf), the outline `forging` (`WASH_NAMES` in `src/config/pageBackgrounds.js`; its settings in
+  `scripts/generate-wash-outlines.mjs`; `src/styles/wash/wash-forging.css` written by that script). No bar, no ticks, no
+  bullet.
+- (F2) The brush and the plan of times: `src/components/generate/forgingPlan.js` (new), one pure function of the window,
+  the count of steps and whether the film plays; one clock (the screen's own time, by animation frame, each of the
+  plan's moments also set as a timer) drives every moment.
+- (F3) The film's glide, its stop on arrival and its resume: the progress the screen hands the overlay is the plan's
+  `filmProgressAt`. The overlay and the chase rule (`progressChase.js`) are byte for byte as on the base; the Realm map's
+  loading screen is untouched.
+- (F4) The seal's moment (gathering, moulding, drips; the owner's painting through a goo filter, then itself) and the
+  ending (the full view, the paper's fade with the film held, the wash's lift with the film moving, the last half
+  second).
+- (F5) Phones, tablets and reduced motion: the plan without the film (Y-31's pace); under reduced motion each blot whole
+  as its step is reached, the seal formed at once, the dots still.
+- Seen in the built site (`vite build --mode e2e`, `vite preview`) at 1440 px, end to end, in real time: the brush, the
+  seal, the fade, the scroll standing. Pictures (F7) are NOT yet taken.
+
+## THE CASES (behaviour: red first on the base, then a plant)
+
+| case | file | red on the base | plant, red, taken out (sha256 equal) |
+|---|---|---|---|
+| (a) the plan of times; the film's length; (g) `progressChase.js` sha256 | `tests/components/forgingPlan.test.js` | the plan's module absent: the file fails to load | the 180 ms floor removed (red); the no-film seal unclamped (red); `FILM_S` 15.5 (red); `forgingPlan.js` back to `03e39424e5cc` |
+| (b) one brush number for ink and words; (c) reduced motion; (d) the live region; (e) without the film; the film never starting; (f) no hard seek, still in the fade | `tests/components/forgingScreen.test.jsx` | the base screen in place: 6 of 12 red (the (f) group is pure and reads the new plan) | dots spoken (red); reduced motion ignored (red); the film's plan on a phone (red); the film moving in the fade (red, 5); the words given a clock of their own (red); the close 2 s late (red, 3); `PipelineReveal.jsx` back to `30ebf7c98357` |
+
+A plant that stayed GREEN, named: the film's ease into its stop removed (it is look, held by the pictures, not a case).
+
+(h) FIRST PAINT, the build's own checks by name (`VERIFY_DIST=1`, after `npm run build`, base in a scratch worktree):
+`tests/build/firstPaintNonJs.test.js`, `tests/build/loadingJourneyLazy.test.js`, `tests/build/vendorPdfLazy.test.js`:
+6 red on the base and the same 6 red on this lane, name for name (render-blocking CSS over 19,800 B; five of the vendor
+PDF contract), none of them this lane's. The figures, base and lane EQUAL: index.html 8,210 B; render-blocking CSS
+22,729 B (one sheet); the entry's static JS closure 1,322,746 B (8 files). Neither `pr-forge`, nor `seal-hot-wax`, nor
+the outline `forging` is in any first-paint file.
+
+## RE-AIMED (F6)
+
+- `tests/components/pipelineRevealSteps.test.jsx`: it pinned the old dark card (contrast over its lightest ground), the
+  typewriter face and the ticks (done / current / to come by their marks, the current step the strongest ink). Re-aimed,
+  every other assertion kept: every step to come clears 4.5 to 1 on the paper; the words on a blot and the words ahead
+  of the brush each clear 4.5 to 1; none is faded; the state is the blot's alone (no bold, no face, no ink of its own:
+  Y-23 gives the step under way no ink of its own, so "the current step is the strongest ink" gives way); the step list
+  is set in the serif token's own stack. The two face tests stand unchanged.
+- The browser specs that pass through the screen: NOT yet run (F6 continues).
+
+## CHOICES MADE, FOR STRIKING (the fast track)
+
+1. The plan is chosen as the screen opens by the overlay's own media test (a fine pointer that can hover, motion allowed),
+   the asset taken as present; the overlay learns of the asset only after a probe.
+2. The film's arrival is mapped from the shipped film's 15.042 s (12.05 / 15.042), pinned against the file.
+3. The seal's and the fade's scale is read on the screen less Y-36's quarter second (Y-35's numbers stand before the last
+   half second): the village 7.43 s, the least 5.45 s, the most 11.05 s, as drawn.
+4. Without the film the seal takes the same scale, never more than 1 (so its drips have run as the settlement opens).
+5. The words' ink is `--oc-ink-strong` (#2C2210), the token nearest the mockup's #2E2112 (no token holds that colour);
+   the title's is `--oc-ink-deepest` (#1B1408, the mockup's own).
+6. The title keeps today's size and weight (`FS.xl`, 600), in italic; the step list keeps the box's left edge (Y-26 (b),
+   centring it, is an offer not ordered).
+7. The box: 420 px wide (or the window less 48 px), padding 36 by 48 px, 16 px at the foot (the seal's room: 10 px over
+   an 84 px box); on a phone 28 by 24 px.
+8. The seal is shown at 67 by 84 px (the painting is 268 by 336, four times that), centred under the last line.
+9. The hover wave (a11y.css) is OVERRIDDEN, not edited: the steps' ink rule is written at seven classes' weight against
+   the wave's six, its mask a shorthand. Editing a11y.css put 14 B into the first-paint sheet; overriding adds nothing.
+10. The brush's edge is a drawn SVG band 32 px wide, its boundary wandering a few px, cut with the blot's own outline.
+11. The words' turn and the ink use the same line, the middle of the edge, in the step's own box, derived in the sheet
+    from the one number `--b`.
+12. Each step is a `div` of the class `sf-blot` from the opening, its ink cut to nothing until reached, so its outline
+    (tight beside a blot, by its place) never changes as later steps are reached.
+13. The glob: the painting through a blur and an alpha steepening (a goo filter), from a fifth of its size to seven
+    eighths while it gathers, with a small wobble; the steepening and blur ease to nothing while it moulds; the drips
+    are uncovered from four fifths of its height down, quick then slowing. The wet gloss along the lip is NOT yet drawn.
+14. The fallback where blot.css never arrives: each reached step a plain box of the ink, brushed to the same line.
+
+## FOR THE OWNER
+
+- `tests/build/aiMediaProvenance.test.js`, by name: "every media file on disk is registered with an origin" is red for
+  `public/brand/seal-hot-wax.png` (the register wants its maker and date: the owner's facts). Left. (Its other red on the
+  base, "every file marked present carries every marker it declares", is not this lane's.)
+- `tests/build/washOutlines.test.js`, two cases red by the drawing's own order (Y-23 point 3: the outline `forging` takes
+  settings of its own "in place of the one profile"): "one profile: slope 0.7, amplitude 0.9, ... the side band about 95"
+  and "wash-forging: the transfer follows the clamp, eased at both ends" (its slope 1.5 spans the whole table). The hook
+  does not run them. Letting the file off that guard is a row the chair rules; NOT written. Sent to the chair.
+- No visible word changed but these, old beside new: the title "Forging <name>…" is drawn "Forging <name>" with its dots
+  cycling in a box three dots wide (spoken "Forging <name>…", as before); the ticks "✓" and the bullet "•" are gone.
+
+## FOR THE MERGER
+
+- `src/config/pageBackgrounds.js` (one name added to `WASH_NAMES`, and its comment) and
+  `scripts/generate-wash-outlines.mjs` (one row added to `SETTINGS`): a merge with another lane that adds a wash name
+  regenerates with `node scripts/generate-wash-outlines.mjs`.
+
+## SIGNED BY THE SEAT (N-96)
+
+- none yet.
+
+## BASE FIGURES (the 57 test files that name this lane's files, by name, on the base)
+
+36 red in 11 files, none this lane's: arrowHeaderAssets (8), arrowHeader (2), aiMediaProvenance (2), createFirstOneControl
+(1), createFirstScreen.guards (14), viewPages (1), docCounts (1), launchPillHostWrap (1), negativeAssertionAnchor (1),
+sovereigntyLightingContract (2), dossierProseManifest (3). Also red on the base and not this lane's:
+`tests/ui/verbLineTarget.test.js` (organicChrome.css).
+
+## RESUME PLAN
+
+A successor starts here alone. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it),
+the start file, Z-1 and every Z entry after it that names FORGING or this lane, then this file.
+
+1. `npm ci`. Check the lane's tip by name equals the last push named below.
+2. Run by name: `tests/components/forgingPlan.test.js tests/components/forgingScreen.test.jsx
+   tests/components/pipelineRevealSteps.test.jsx tests/build/washOutlines.test.js` (expect only the two washOutlines
+   reds named above).
+3. Owed, in order: (F4) the wax's wet gloss along the lip, fading as it moulds; (F6) every browser spec that passes
+   through the forging screen (`grep -rl "Forge a\|waitForDossier\|PipelineReveal" e2e`), run by name under a scratch
+   config pointing at `/opt/pw-browsers/chromium`, traces off; re-aim any that waited on the old screen's length, ticks,
+   bar or bold step, each named here; (F7) the pictures from the built site (`npx vite build --mode e2e`, `npx vite
+   preview --mode e2e --port 4300`), the clock held and stepped (Playwright's `page.clock`), the video's own clock held
+   (pause it and set `currentTime` to the plan's `filmAt` each frame), old beside new at 1440 px, the ending at its own
+   speed and a quarter of it, stills of the sealed sheet and the upright scroll, 390 px and reduced motion stills, under
+   `docs/chair/2026-12-18/twenty-third/forging/pictures/` with a README.
+4. The scratch helpers of this seat (outside the repository, lost with its container): a Playwright script that opens
+   `/create`, presses the hero's "Forge a ..." and shoots the screen at set times; a first-paint figure script reading
+   `dist/index.html`'s stylesheet and the entry's static closure.

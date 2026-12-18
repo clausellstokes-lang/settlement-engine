@@ -1,0 +1,156 @@
+/* pipelineReveal.css: THE FORGING SCREEN (FORGING 1; the owner's words of Y-20 to Y-38 in the twenty-second chair's file,
+   drawn in its drawings/FORGING-BOX.md, section D, "The words", "The seal" and "THE ENDING").
+
+   The journey film plays under the pages' own wash, a little thinner than theirs (--forge-veil beside the pages'
+   --wash-veil, which does not change); the words stand on the pages' paper, which dissolves into the wash along a seeded
+   outline of its own (src/styles/wash/wash-forging.css, generated), tighter than the pages'. No border, no shadow,
+   nothing rounded, no colour but a token. Each step, as it is reached, is brushed from left to right onto the buttons'
+   own black blot (src/styles/blot.css draws it; this sheet only says where the brush has reached), and the blots stay.
+
+   Imported by generate/PipelineReveal.jsx alone, a lazy leaf: nothing of this sheet is in the site's first paint.
+
+   The screen's own clock writes three numbers, and nothing else moves: --b on each step (its brush, 0 to 1), --forge-paper
+   on the sheet (the paper's opacity at the ending), --forge-wash on the veil (the wash's strength at the ending). */
+
+.pr-forge {
+  /* THE WASH OVER THE FILM: 50 against the pages' 62 (`--wash-veil`, src/styles/siteWash.css), so the film's motion shows */
+  --forge-veil: 0.5;
+  /* THE BRUSH'S EDGE: soft and uneven, about 32 px across */
+  --forge-edge-w: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* THE GROUND: the page tone, so the wash lies on paper before the film's first frame paints */
+  background: var(--sem-page-bg);
+}
+.pr-forge__film { position: absolute; inset: 0; z-index: 0; }
+.pr-forge__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--sem-page-bg) calc(var(--forge-veil) * 100%), transparent);
+  opacity: var(--forge-wash, 1);
+}
+
+/* THE SHEET: about today's width; its paper is its own layer (::before), flat page tone over the box and dissolving
+   outward across the outline's bands, as the pages' paper does (siteWash.css, section 2). */
+.pr-forge__sheet {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 48px));
+  /* the seal's room is kept from the opening (THE SEAL): 20 px of it taken from the sheet's foot */
+  padding: 36px 48px 16px;
+  text-align: center;
+  opacity: var(--forge-paper, 1);
+}
+.pr-forge__sheet::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(0px - var(--wash-dt));
+  bottom: calc(0px - var(--wash-db));
+  left: calc(0px - var(--wash-dl));
+  right: calc(0px - var(--wash-dr));
+  background: var(--sem-page-bg);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+}
+
+/* THE TITLE: the black ink, in italic; its dots cycle in a box three dots wide, so the name never moves */
+.pr-forge__title {
+  color: var(--oc-ink-deepest);
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.pr-forge__dots { position: relative; display: inline-block; text-align: left; }
+.pr-forge__dots-room { visibility: hidden; }
+.pr-forge__dots-ink { position: absolute; left: 0; top: 0; }
+
+/* THE STEPS: the book serif at body size, full-strength ink, a little further apart so each blot stands on its own */
+.pr-forge__steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.pr-forge .pr-step {
+  position: relative;
+  --blot-ink: var(--oc-btn-blotchosen);
+  /* the brush's line, in the step's own box: from wholly before the blot's left end to wholly past its right end; the
+     blot reaches `--blot-rx` and a pixel past the box at each side (blot.css), none before its sheet arrives */
+  --forge-reach: calc(var(--blot-rx, 0px) + 1px);
+  --forge-line: calc(var(--b, 0) * (100% + 2 * var(--forge-reach) + var(--forge-edge-w)) - var(--forge-reach) - var(--forge-edge-w) / 2);
+  /* THE BUTTONS' OWN FALLBACK, where the late sheet never arrives: a plain box of the ink, brushed to the same line
+     (the sheet turns --blot-fill transparent and draws the blot) */
+  background: linear-gradient(90deg, var(--blot-fill, var(--oc-btn-blotchosen)) var(--forge-line), transparent var(--forge-line));
+}
+/* the words: the paper's tone exactly where the ink has passed, at one sharp line, dark on the paper ahead of it */
+.pr-forge .pr-step__words {
+  display: block;
+  padding: 3px 14px;
+  color: transparent;
+  background: linear-gradient(90deg, var(--oc-btn-blotchosenink) var(--forge-line), var(--oc-ink-strong) var(--forge-line));
+  -webkit-background-clip: text;
+          background-clip: text;
+}
+
+/* THE INK, brushed: the blot's own outline (blot.css's mask) cut by the brush, a band of full ink up to the edge and the
+   soft, uneven edge itself, about 32 px across. In the blot's own box (its ::before, wider than the step by its reach),
+   the edge's left end stands at b * (box + edge) - edge. Only where blot.css draws the blot.
+   THE HOVER WAVE (src/styles/a11y.css, LINK REACH 1) sets every blot's mask by a rule of six classes' weight; the steps
+   are not controls and take no wave, so this rule is written at seven (each class twice but one) and its mask, a shorthand,
+   sets the place and size of every layer: the wave never reaches a step, and nothing is added to the site's first
+   paint. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    .pr-forge.pr-forge .pr-forge__steps.pr-forge__steps .pr-step.pr-step.sf-blot::before {
+      --forge-solid: calc(var(--b, 0) * (100% + var(--forge-edge-w)) - var(--forge-edge-w));
+      -webkit-mask:
+        var(--blot-shape) 0 0 / 100% 100% no-repeat,
+        var(--forge-edge) calc(var(--b, 0) * 100% + var(--b, 0) * 2 * var(--forge-edge-w) - var(--forge-edge-w)) 0 / var(--forge-edge-w) 100% no-repeat,
+        linear-gradient(90deg, white var(--forge-solid), transparent var(--forge-solid));
+      -webkit-mask-composite: source-in, source-over;
+      mask:
+        var(--blot-shape) 0 0 / 100% 100% no-repeat,
+        var(--forge-edge) calc(var(--b, 0) * 100% + var(--b, 0) * 2 * var(--forge-edge-w) - var(--forge-edge-w)) 0 / var(--forge-edge-w) 100% no-repeat,
+        linear-gradient(90deg, white var(--forge-solid), transparent var(--forge-solid));
+      mask-composite: intersect, add;
+    }
+    /* the steps are not controls: no hover deepening (blot.css G6) */
+    .pr-forge.pr-forge .pr-forge__steps.pr-forge__steps .pr-step.pr-step.sf-blot:hover::before { background-color: var(--blot-ink); }
+  }
+}
+.pr-forge {
+  /* the edge: full ink at its left, nothing at its right, its boundary wandering a few px either way */
+  --forge-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='0.35' stop-color='white'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0H20C25 5 15 10 19 16S28 25 21 31S14 41 23 48H0Z'/%3E%3C/svg%3E");
+}
+
+/* THE SEAL: at the sheet's foot, centred under the last line, its room kept from the opening so nothing moves when it
+   forms; about a seventh of the sheet's width (67 by 84 px on today's sheet). Decoration: it takes no pointer. */
+.pr-forge__seal {
+  position: relative;
+  height: 84px;
+  margin-top: 10px;
+  pointer-events: none;
+}
+.pr-forge__seal-wax {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 67px;
+  height: 84px;
+  margin-left: -33.5px;
+  transform-origin: 50% 38%;
+}
+
+@media (max-width: 600px) {
+  .pr-forge__sheet { padding: 28px 24px 12px; }
+}
