@@ -32,7 +32,8 @@ import { SHARING as W } from '../../copy/sharing.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
-import { updateSharedPage, fetchSharedPageStatus } from '../../lib/sharedPage.js';
+import { updateSharedPage, fetchSharedPageStatus, fetchSharedPagePreview } from '../../lib/sharedPage.js';
+import SharingPreview from './SharingPreview.jsx';
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
@@ -97,6 +98,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(/** @type {string | null} */ (null));
   const [copied, setCopied] = useState(false);
+  // "Preview as reader": the server's answer for the way chosen, drawn by that way's own page (U2g); null while not asked
+  const [preview, setPreview] = useState(/** @type {{ way: 'gallery'|'link', dossier: any } | null} */ (null));
+  const [previewing, setPreviewing] = useState(false);
   const live = useRef(true);
   useEffect(() => () => { live.current = false; }, []);
 
@@ -232,6 +236,16 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
+  /** Asks the server what a reader on the way chosen would be sent if the maker pressed now; a second press hides it. */
+  const togglePreview = async () => {
+    if (previewing) { setPreviewing(false); setPreview(null); return; }
+    setPreviewing(true); setError(null);
+    const pw = choice === 'private' ? 'link' : 'gallery';
+    const dossier = await fetchSharedPagePreview(saveId, pw);
+    if (!live.current) return;
+    setPreview(dossier ? { way: pw, dossier } : null);
+  };
+
   // the Description is kept a moment after the maker stops typing (its editor has no blur of its own to read)
   useEffect(() => {
     if (description === kept.description) return undefined;
@@ -342,7 +356,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       <div className="ms-presses">
         <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || (!onPrivate && hideAll === null)}>{way === 'none' ? W.share : W.update}</Button>
         {way !== 'none' && <Button variant="ghost" size="sm" onClick={stop} disabled={busy}>{W.stop}</Button>}
+        <Button variant="ghost" size="sm" aria-pressed={previewing} onClick={togglePreview}>{W.preview}</Button>
       </div>
+      {previewing && preview && <SharingPreview way={preview.way} dossier={preview.dossier} auth={auth} />}
     </div>
   );
 }

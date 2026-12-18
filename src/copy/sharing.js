@@ -44,6 +44,8 @@ export const SHARING = Object.freeze({
   cover: 'Cover image',
   upToDate: 'Your shared page is up to date.',
   changes: 'You have changes your shared page doesn’t show yet.',
+  /** The design's point (3): "Preview as reader" stays. A press that shows and hides the preview below the form. */
+  preview: 'Preview as reader',
   share: 'Share',
   update: 'Update shared page',
   stop: 'Stop sharing',

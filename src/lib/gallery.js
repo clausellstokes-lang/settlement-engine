@@ -485,7 +485,9 @@ export async function setPartyLiveUpdates(settlementId, on) {
  * unlisted read reuses the SAME server sanitizer, so it leaks no more than a
  * public read.
  */
-export async function fetchPublicDossier(slug) {
+export async function fetchPublicDossier(slug, { answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
+  if (answer) return sanitizeDossier(answer);
   if (!isConfigured) return null;
   if (!slug || typeof slug !== 'string') return null;
 
@@ -529,8 +531,9 @@ export async function fetchPublicDossier(slug) {
  * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
  *   reading as a missing link (a live refresh keeps the page on a failure)
  */
-export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {}) {
-  const unlisted = await fetchUnlistedDossier(slug, { throwOnError });
+export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's payload, mapped here as this page maps its own
+  const unlisted = answer || await fetchUnlistedDossier(slug, { throwOnError });
   if (!unlisted) return null;
   return {
     ...sanitizeDossier({

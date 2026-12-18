@@ -7,6 +7,7 @@
  * nothing known.
  */
 import { supabase, isConfigured } from './supabase.js';
+import { fetchPublicDossier, fetchPartyLinkDossier } from './gallery.js';
 
 /**
  * The press: what the maker's page shows now becomes what readers are sent (less what is hidden).
@@ -36,6 +37,26 @@ export async function fetchSharedPageStatus(settlementId) {
       shared: data.shared === true,
       up_to_date: typeof data.up_to_date === 'boolean' ? data.up_to_date : null,
     };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * "PREVIEW AS READER" (U2g; the chair's Z-3 point 2): exactly what a reader on the way would be sent if the maker pressed now,
+ * read from 225's `preview_shared_page` for the maker alone, and mapped by that way's own read function, handed the answer
+ * (`fetchPublicDossier` with no votes and no view, `fetchPartyLinkDossier`). Never a cut made on the page. The read writes nothing. Null where it fails or answers nothing.
+ * @param {string} settlementId
+ * @param {'gallery' | 'link'} way
+ */
+export async function fetchSharedPagePreview(settlementId, way) {
+  if (!isConfigured || !settlementId || (way !== 'gallery' && way !== 'link')) return null;
+  try {
+    const { data, error } = await supabase.rpc('preview_shared_page', { target_id: settlementId, way });
+    if (error || !data || typeof data !== 'object') return null;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) return null;
+    return way === 'gallery' ? await fetchPublicDossier(null, { answer: row }) : await fetchPartyLinkDossier(null, { answer: row });
   } catch {
     return null;
   }

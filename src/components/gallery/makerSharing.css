@@ -19,3 +19,4 @@
 .ms-status { margin: 0; font-size: 14px; font-weight: 700; color: var(--oc-ink-deepest); }
 .ms-error { margin: 0; font-size: 14px; color: var(--oc-rubric); } /* the alert lines' house ink (signinSheet.css :: the sign-in's error note) */
 .ms-presses { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.ms-preview { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--oc-ink-hairline); }

@@ -65,6 +65,14 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   press, a new link, Stop sharing), never on a timer, never while typing; while the answer is not known, or the read fails,
   neither shows; a field typed and not yet kept, or another way chosen, reads as a change. Cases in EPS (21 of 21), red first on
   `ee92dc2b`, five plants each red.
+- U2g "PREVIEW AS READER", BUILT: a press "Preview as reader" (the design's point (3)) beside the presses shows and hides, below
+  the form, the server's answer for the way chosen on the form: one door, `src/lib/sharedPage.js :: fetchSharedPagePreview`,
+  to 225's `preview_shared_page(target_id, way)` (`gallery` on Public, `link` on Private), mapped by that way's own function
+  (`lib/gallery.js :: galleryDossierFrom` for the Gallery's page, `partyLinkDossierFrom` for the players' page, the latter
+  now the one mapping `fetchPartyLinkDossier` runs), drawn by that way's own page (`PublicDossierView`, `PartyLinkView`,
+  `src/components/gallery/SharingPreview.jsx`). The page cuts nothing itself; the preview writes nothing. Cases in EPS (24 of
+  24), red first on `03f619d9`, four plants each red. G-P1 is pinned on the preview's drawing. NOT YET PINNED: G-P2 (a closed
+  card drawn by its name alone, no empty box) on the preview and on the two shared pages, and G-P1 on the two shared pages.
 - NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
@@ -128,7 +136,7 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | `shared_page_status` (U2f), read as `shared` and `up_to_date` alone; asked on opening and after each write |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 21 of 21
+## Cases (`tests/security/editPageSharing.test.jsx`): 24 of 24
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -143,6 +151,7 @@ Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` abs
 | G-P10 (b) | the switch's own press writes the switch alone | a pin on `d3f96142` (it held); the hides added to the switch's write: red |
 | G-P10 (c) | the switch shows what the row holds, follows it when it changes; not known, neither is chosen and the press is inert | red on `d3f96142`; a guess of Yes: red; the follow taken out: red |
 | G-P10 (c) the read | the library's list read selects `gallery_share_dm` | a pin |
+| U2g and G-P1 on the preview | the way chosen asked, mapped by that way's own function, drawn by its own page; nothing written; no eye, quill, word or spoken name of an edit or a hide in the preview | red on `03f619d9`; four plants: red |
 | G-P5 the server's answer (U2f) | up to date as answered, the other line as answered; neither on failure or not shared; asked on opening and once after each write, never on a timer or while typing; typed reads as a change | red on `ee92dc2b`; five plants: red |
 | P1 (U2e) | on Private "Yes" shown chosen, "No" not pressable, nothing written; P1's sentence there and not the switch's line; back on Public the row's value and the line; on Private the press does not wait on the switch | red on `e1b56871`; three plants: red |
 | E10 (U2c) | the press writes the listing's facts, equal with and without edits and with every eye closed | red on `f76d0ab0` (none written); an edit handed to the helper: red |
@@ -274,9 +283,10 @@ Nothing.
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z entries
    newer than Z-1 naming EDIT PAGE, and this STATE. `git fetch origin lane/edit-mode-2026-12-17` and read its STATE's
    stored shapes and its newest commits' words: the server half moves beside this lane.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 21 of 21, `tests/ui/makerSharingLive.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
+2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24 of 24, `tests/ui/makerSharingLive.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
    `tests/ui/editModeVerbsInTheBox.test.jsx`.
-3. U2 waits on the chair's reading. Then THE READERS' SIDE (Z-4 point 6): "Preview as reader" drawn from the server's read
+3. U2e, U2f and U2g wait on the chair's reading. What remains of THE READERS' SIDE (Z-4 point 6), after the chair's word:
+   G-P2 and G-P1 on the Gallery's page and the players' page, and G-P2 on the preview; U4 and U5 after. The readers' side was: "Preview as reader" drawn from the server's read
    for the maker (Z-3 point 2: never a cut made on the page), a closed card drawn by its name alone, with no empty box, in
    the preview and on the shared pages, a closed card with no name not shown (G-P2), no eye, quill, mark, word, tooltip or
    spoken name of an edit or a hide there (G-P1), and the status line from the server's answer (G-P5; MakerSharing's
