@@ -8,9 +8,19 @@ import { ActionLine } from '../organic/ActionLine.jsx';
 import { navigate } from '../../hooks/useRoute.js';
 import { SHARE_ON_ARRIVAL } from '../settlementDetail/shareOnArrival.js';
 import { SHARING } from '../../copy/sharing.js';
+import { useStore } from '../../store/index.js';
+import { isSaveActive } from '../../lib/saveAccess.js';
 
-/** @param {{ saveId?: string | null }} props */
+/**
+ * NO PRESS LEADS NOWHERE (EDIT PAGE 2, the chair's ruling (4b)): a town the plan has locked has no page of its own that opens,
+ * so its press goes to the Library, with no ask in the address, where its card carries the door that ends its share
+ * (LockedShareStop.jsx). An active town (or one not in the library's list) goes on as built.
+ * @param {{ saveId?: string | null }} props
+ */
 export default function SharingPress({ saveId }) {
+  const save = useStore((st) => (saveId ? (st.savedSettlements || []).find((x) => String(x.id) === String(saveId)) : null));
   if (!saveId) return null;
-  return <ActionLine words={SHARING.tab} onClick={() => navigate('settlements', { params: { id: saveId }, search: SHARE_ON_ARRIVAL })} />;
+  const locked = !!save && !isSaveActive(save);
+  return <ActionLine words={SHARING.tab} onClick={() => (locked ? navigate('settlements')
+    : navigate('settlements', { params: { id: saveId }, search: SHARE_ON_ARRIVAL }))} />;
 }

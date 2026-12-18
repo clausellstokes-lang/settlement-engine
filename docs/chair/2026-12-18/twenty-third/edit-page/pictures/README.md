@@ -13,6 +13,7 @@ show how the form draws each state. No server was written to.
 | `*-listed-private-chosen.jpg` | A listed town with Private chosen: the note under the hint that it leaves the Gallery. |
 | `*-narrated-switch.jpg` | A town with a narration: "Share the AI-narrated version", Yes and No, with its line. |
 | `*-stop-question.jpg` | EDIT PAGE 2, U2i: a town shared by link, "Stop sharing" pressed: its question stands where the press stood: "Stop sharing this settlement?", its line, the act's press "Stop sharing" and "Cancel". A window's capture. |
+| `*-locked-shared-card.jpg`, `*-locked-shared-card-question.jpg` | EDIT PAGE 2, the chair's ruling (4a): STAGED (the saved town's `access_state` set to the plan's lock and its private link set, in the browser's own saves): the Library's card of a town locked and shared, with "Stop sharing" beside the lines it prints for a locked town, then its question open. The card's own fade for a locked town falls on the press too. Window captures. |
 | `*-new-link-question.jpg` | EDIT PAGE 2, U2i: the same town, "New link" pressed: "Make a new link?", its line, the act's press "New link" and "Cancel", under the address. A window's capture. |
 
 Where the pictures are not the product:

@@ -111,6 +111,19 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
   or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
+- U2k A SHARE CAN ALWAYS BE ENDED, WITH A DOOR ON THE PAGE (EDIT PAGE 2; the chair's ruling (4a) and (4b) of 21:36 UTC on the
+  measure (4)), BUILT. (4a) The Library's card of a town the plan has locked AND that is shared carries one press, "Stop
+  sharing" (`src/components/gallery/LockedShareStop.jsx`, mounted by one line in `SettlementCard.jsx` under the "Frozen" line),
+  which asks its question in place by the Sharing form's own component (`ShareAsk.jsx`, moved out of `MakerSharing.jsx`
+  unchanged), words and failure line, and calls the server's ending of a share (`stop_sharing_settlement`) once; then the card
+  shows no press. A locked town not shared, and an active town, show none. Nothing else of the form stands there. (4b) The
+  press "Sharing" (`SharingPress.jsx`, on the Gallery page's owner card) on a locked town goes to the Library with no ask in
+  the address; on an active town as built. The one line of `GalleryDetail.jsx` granted was not needed: the press reads the
+  town's state from the library's list itself. `wayOf` moved to `src/components/gallery/shareWay.js` (MakerSharing re-exports
+  it) so the Library loads no form. Cases `tests/security/editPageLockedShare.test.jsx` (8 of 8): four red first on `afe75171`
+  (the door's two ways, its Cancel, Escape and failure, the Gallery press), four pins (the census over the measure's surfaces:
+  the card, the town's page opening only an active save, the Account take-down and the band; and no press on a town not
+  shared); six plants each red, taken out with the three files' sha256 equal. Pictures `*-locked-shared-card*.jpg`, staged.
 - THE READERS' SIDE (EDIT PAGE 2, measured, nothing built): both readers' pages and "Preview as reader" draw the record through
   the maker's own dossier tabs (`OutputContainer` with `readOnly`, `publicDossier` and `playerView`; the tabs under
   `src/components/new/tabs/`, EDIT TABS 1's files) and the kit's `Entry` (`src/components/organic/Devices.jsx`). A card served
@@ -264,6 +277,8 @@ DRAFTED, for the chair:
 - `src/components/dossier/DossierActionBand.jsx`: the panel out, one press in.
 - `src/components/SettlementDetail.jsx`: the share panel and its import out; the arrival flag; `MUTED` out of its import; (EDIT
   PAGE 2, L40) `forgetShareAsk` added to the arrival's import and one effect line under the flag's `useState`.
+- `src/components/settlements/SettlementCard.jsx` (EDIT PAGE 2, granted by the chair's (4a)): one import and one line
+  (`<LockedShareStop save={s} />` under the "Frozen" line).
 - `src/components/settlementDetail/shareOnArrival.js` (EDIT PAGE 2, L40): the read made pure, `forgetShareAsk` added.
 - `e2e/draft-share-line.spec.js`: re-aimed here (SIGNED above).
 - `tests/lint/lucideTotality.test.js`: one row out (below).

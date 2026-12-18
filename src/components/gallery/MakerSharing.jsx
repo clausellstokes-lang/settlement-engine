@@ -38,6 +38,10 @@ import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stop
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
 import { updateSharedPage, fetchSharedPageStatus, fetchSharedPagePreview } from '../../lib/sharedPage.js';
 import SharingPreview from './SharingPreview.jsx';
+import Ask from './ShareAsk.jsx';
+import { wayOf } from './shareWay.js';
+
+export { wayOf };
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
@@ -49,16 +53,6 @@ export function addressFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
   if (typeof window === 'undefined') return path;
   return `${window.location.origin}${path}`;
-}
-
-/**
- * The way a saved row is shared: 'public', 'private' or 'none' (one way at a time, 222).
- * @param {any} save
- */
-export function wayOf(save) {
-  if (save?.is_public === true && save?.public_slug) return 'public';
-  if (save?.unlisted_slug) return 'private';
-  return 'none';
 }
 
 /**
@@ -414,26 +408,3 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   );
 }
 
-/**
- * A question asked in place of the press that opened it (U2i), after the Account page's take-down: the question, the line
- * under it, a failure's own line, the act's press (the shared Button's danger kind) and "Cancel" (a ghost). No box round it.
- * The group is named by the question and described by its line, so a screen reader says both as the focus enters it.
- * @param {{ kind: 'stop'|'newLink', question: string, note: string, actWords: string, onAct: () => void, onCancel: () => void,
- *   busy: boolean, failed: string | null, cancelRef: import('react').RefObject<HTMLButtonElement | null> }} props
- */
-function Ask({ kind, question, note, actWords, onAct, onCancel, busy, failed, cancelRef }) {
-  const q = `ms-ask-${kind}`;
-  return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape closes the question, as Cancel does
-    <div className="ms-ask" role="group" aria-labelledby={`${q}-q`} aria-describedby={`${q}-n`} data-sharing-ask={kind}
-      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onCancel(); } }}>
-      <p id={`${q}-q`} className="ms-ask__q" data-sharing-ask-question="">{question}</p>
-      <p id={`${q}-n`} className="ms-hint" data-sharing-ask-note="">{note}</p>
-      {failed && <p className="ms-error" role="alert">{failed}</p>}
-      <div className="ms-picks">
-        <Button variant="danger" size="sm" busy={busy} onClick={onAct}>{actWords}</Button>
-        <Button ref={cancelRef} variant="ghost" size="sm" disabled={busy} onClick={onCancel}>{W.cancel}</Button>
-      </div>
-    </div>
-  );
-}

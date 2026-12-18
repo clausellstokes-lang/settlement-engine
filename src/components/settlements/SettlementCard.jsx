@@ -18,6 +18,7 @@ import { settlementSignals, healthPip } from './livingWorldSignals.js';
 import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
+import LockedShareStop from '../gallery/LockedShareStop.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
@@ -372,6 +373,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}
+            {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
+            <LockedShareStop save={s} />
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
             {exportError && (
               <div role="alert" style={{ fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger, fontFamily:sans }}>{exportError}</div>
