@@ -44,9 +44,34 @@ at the record's `bb9f9209bb69`, sha256 `53f5e946...6647f2`, matched) took the la
 name; checkout equal). It holds the same chain, Z-1, Z-6 point 4, Z-7 points 3 to 8, Z-8 points 1, 7 and 16 and Z-10 point 12. Its pushes
 continue the table below from 37; its work is in the section CURES AFTER 8 below.
 
+CURES AFTER 9 (successor, seated 2026-12-18 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE OWNER'S ORDER of about 23:30 UTC on 2026-12-18 (the purple buttons of launch hidden
+for now) as its first unit; start file `START-SUCCESSOR.txt` at the record's `bb9f9209bb69`, sha256 `53f5e946...6647f2`, matched)
+took the lane at `deadeb0db73509db01bb6e34551aafbfd2ff37ac` (read by name; checkout equal). Its pushes continue the table below
+from 40.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18):
+"For now we can hide the purple buttons because that's for launch". RULED by the chair (23:50 UTC): every control in the launch skin
+is drawn no more until launch, by ONE switch in `src/lib/launchGate.js` (no import added), false unless the build carries one named
+value; the purchase gate and the checkout's refusal unchanged. UNIT P1 (THE CENSUS) DONE, push 40: `LAUNCH-CENSUS-P1.md` beside
+this file, sent to the chair; it names six questions for the chair's ruling (the AI pass that wears the skin and works; the
+unskinned "At launch" lines; the Rumors tab; what stands round a hidden control; the pill on an unskinned host; the switch's name)
+and the test seam (a setup file and a line of `.env.e2e`). NEXT: UNIT P2, ON THE CHAIR'S RULING OF THE CENSUS AND ONLY UPON A PLAIN
+MERGE OF THE MERGER'S MERGED TIP AT A SHA THE CHAIR NAMES (`lane/fifth-join-2026-12-13`, merging `lane/blot-2026-12-18` at
+`e1df7a8c6cf0` and `lane/cures-browser-2026-12-18` at `4c0eb39904d2`). P2's fixed rules, from the seating message: (a) the fewest
+places: the shared Button (a launch-locked Button draws nothing while the switch is off) and the few skinned things that are no
+Button; (b) a sentence, card or row there only for a hidden control is hidden by the same switch; (c) no word changes or is added;
+(d) the gate not weakened, its cases and the checkout's untouched and green; (e) the pill and skin cases run with the switch ON by
+the seam and assert what they assert today, letter for letter; new cases prove, control by control, nothing drawn with it off; red
+first, plants, sha256 equal after; (f) a stored picture or size that would move is FOR THE OWNER'S SIGNING; (g) pictures before
+beside after at 1440 and 390: the Library with a frozen settlement at its limit, Pricing, the Account's Subscription, a dossier's
+Actions, a Gallery settlement's page; (h) money lines: the chair reads P2 before it is merged. AFTER P2: CURES AFTER 8'S NEXT below
+((b) the writers' reach and the page census, (c) the unit table, (d) the engine's files). THE LEGITIMACY WORD stays HELD FOR THE
+OWNER: build nothing of it.
 
 CURES AFTER 8 CLOSED at its line (the chair's word of 23:43 UTC on 2026-12-18), every commit pushed. THE SUCCESSOR'S FIRST UNIT IS
 NOT THE LIST'S: it is the owner's order of about 23:30 UTC on 2026-12-18 (the purple buttons of launch, hidden for now), given in the
@@ -259,6 +284,7 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
+| 40 | (this commit) | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
 | 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
 | 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
 | 37 | `d2171278f`, `b9beebe24`, `742b28509`, `4c74b513d`, (this commit) | CURES AFTER 8: L32 (35 closed lanes' files anchored); L33 (the security case, that one); L43 `galleryCountWords` re-aimed and `tuningRegister`'s two rows banked; L35, L40 to L42 closed; the owner's four named; the census measured and sent; STATE |
