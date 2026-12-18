@@ -32,7 +32,8 @@ A successor on another account starts here alone.
    (F)) and presses a "Basic" that stands only after "Designer mode"; `create-first-screen` measures the gauge's drop
    lines, which CURES LOOK B 1 (36) took away (`09f4667ae5`: a spec of a removed thing goes with it, named);
    `flow-d-export` and `flow-c-save-journey` wait for the old generator section and "Export dossier"; `war-tab-column`
-   waits for `#sf-tab-war`. WAITING ON THE CHAIR: `box-action-lines` R2's fit; `create-search-echo` (4)'s premise.
+   waits for `#sf-tab-war`. WAITING ON THE CHAIR: `box-action-lines` R2's third line ("Apply your first event");
+   `create-search-echo` (4)'s premise. `pinned-footer`'s reveal case: FORGING 1's, left red (the chair, 17:38 UTC).
 6. PROBES: a scratch folder outside the repository holding a throwaway spec, with `node_modules` linked into it, run by
    a scratch config that imports the browser config of point 3 and sets `testDir` to that folder. Never a file in `e2e/`.
 5. A plant is made on a scratch copy: copy the file to scratch, plant, run, copy back, show sha256 equal. Never `git
@@ -47,6 +48,7 @@ A successor on another account starts here alone.
 | 3 | `1fa43108c7` | `signin-one-container`'s last 3, by the chair's ruling of 17:03 UTC |
 | 4 | `43ac8c5282`, `b88499156e`, `7eb09f5d06`, `343ad5bf4a` | `phone-horizontal-overflow` 7 of 7; `draft-actions-box` 5 of 5; `box-action-lines` 4 of 5 (R2's fit named) |
 | 5 | `b8aaa28145`, `705df2c534`, `3d1e3d820f` (pushed at `3d1e3d820f`), then this STATE commit | `pinned-footer` 3 of 4; `gallery-card-foot` 4 of 4; `create-search-held` 3 of 4 and `create-search-echo` 3 of 4; CURES BROWSER 1 closed at its line |
+| 7 | R2 commit and this STATE | `box-action-lines` R2 as ruled at 17:38 UTC, (a); its third line named |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -117,7 +119,15 @@ New: `saved-bar-name-first` 1.
 - `e2e/signin-one-container.spec.js` (3), the pop-up's words: named by message after push 2; RULED by the chair at 17:03
   UTC (re-aim to the pop-up's present words, the pop-up and its copy untouched to the byte); BUILT in push 3 (CURES).
 
-- `e2e/box-action-lines.spec.js` (R2), NAMED: at 1280 the box is 184 px (CURES LOOK 2 unit (30) took the window's edge gap
+- `e2e/box-action-lines.spec.js` (R2), RULED BY THE CHAIR AT 17:38 UTC, (a): the fit on one line asserted only where the box
+  reaches 13.5rem; under it a line one line cannot hold carries its quiet word under its words (R3's form). BUILT after the
+  close. PLANT: the second line undone (`actionLine.css`, `.lk-act[data-two]` nowrap) reds the two paid lines at 1280;
+  restored, sha256 equal (`34bf26c04671d02f`). STILL RED, NAMED AGAIN: at 1280 (box 184 px) "Apply your first event +
+  mark" has no quiet word to carry under and does not fit on one line; the plant of the 13.5rem side (a wrapping line at
+  1920) is owed once that is ruled, since the case stops at 1280 first. THE LOOK MOVE FOR THE OWNER AT LAUNCH (the chair's
+  word): at 1280 px the box's paid lines ("Narrate again + 5 credits", "Buy this dossier + At launch") stand on two lines
+  each, hidden today, shown when purchases open; a picture then.
+- EARLIER, NAMED: at 1280 the box is 184 px (CURES LOOK 2 unit (30) took the window's edge gap
   and the painted spill from its width; it was 216 px under the chair's ruling of 20:17 UTC on 2026-12-15), and three of
   the four named lines no longer fit on one line: "Narrate again + 5 credits + mark", "Buy this dossier + At launch",
   "Apply your first event + mark" ("Export + Save first + mark" fits). All three are hidden today (purchases closed, the
