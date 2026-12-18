@@ -17,3 +17,6 @@ failure line, and no part is shown hidden or holding saved words.
 THE EDITING PAGE'S PICTURES (`editing-page*.png`) were RETAKEN by EDIT KIT 2 on the tree of the commit that adds the kit's tool marks
 (`src/components/editKit/toolMarks.jsx`, the chair's ruling of 20:48 UTC on 2026-12-18, point 2): the four letters and the kit's own
 outline marks in the toolbar. The pattern's pictures are those of K5 (`aed92615`).
+
+`pattern-eye-failed-*.png` were RETAKEN by EDIT KIT 2 for K7 (the chair's ruling of 21:31 UTC): the failure line stands under the
+row at the marks' edge, out of the row's flow, so nothing that shares the row moves.

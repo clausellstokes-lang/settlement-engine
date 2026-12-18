@@ -56,10 +56,21 @@ export function overridesAfterEye(overrides, address) {
   return writeShareVeil(overrides, next);
 }
 
-/** A secret's eye written the way the server's `_eye_after` writes it: that one address, last, shown or hidden. */
-function secretWritten(overrides, address, hidden) {
+/**
+ * A secret's eye written the way the server's `_eye_after` writes it: that one address, last, shown or hidden; and IN THE SAME
+ * WRITE the person's entry loses the old switch's true, whatever state is written (the chair's ruling of 22:04 UTC, (d): one
+ * eye, one write), so the writing taken away later leaves the eye not written, never shown again by the old true.
+ */
+export function secretWritten(overrides, address, hidden) {
   const rest = clampVeilDeltas(readShareVeil(overrides).deltas).filter((d) => d.address !== address);
-  return writeShareVeil(overrides, [...rest, { address, hidden }]);
+  const out = writeShareVeil(overrides, [...rest, { address, hidden }]);
+  const m = SECRET_ADDRESS.exec(String(address));
+  const entry = m ? out[m[1]] : null;
+  if (entry && typeof entry === 'object' && /** @type {any} */ (entry).revealDm === true) {
+    const { revealDm: _gone, ...left } = /** @type {Record<string, unknown>} */ (entry);
+    if (Object.keys(left).length) out[m[1]] = left; else delete out[m[1]];
+  }
+  return out;
 }
 
 /**
@@ -101,6 +112,10 @@ export function secretEyeState({ overrides, address, hideAll, way }) {
   let own;
   for (const d of readShareVeil(overrides).deltas) if (d.address === address) own = !!d.hidden;
   if (own !== undefined) return { closed: own, inert: false, why: null };
+  // THE PAGE READS A SECRET'S EYE AS THE SERVER DOES (the chair's ruling of 22:04 UTC, (d)): no writing at the secret's own
+  // address, and the person's entry holding the old switch's true: the eye written shown
+  const entry = m && overrides && typeof overrides === 'object' ? /** @type {any} */ (overrides)[m[1]] : null;
+  if (entry && typeof entry === 'object' && entry.revealDm === true) return { closed: false, inert: false, why: null };
   return { closed: hideAll !== false, inert: false, why: null };
 }
 

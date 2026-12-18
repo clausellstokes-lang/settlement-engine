@@ -1,4 +1,11 @@
-# EDIT KIT: STATE (EDIT KIT 2, at work; succeeding EDIT KIT 1)
+# EDIT KIT: STATE (EDIT KIT 3, at work; succeeding EDIT KIT 2, which succeeded EDIT KIT 1)
+
+Seat now: EDIT KIT 3, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
+seated 2026-12-18 at about 22:30 UTC by pointer at `e6ff1089251e6d7adc7a17c2defb75e4c595769d`, where EDIT KIT 2 closed. Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` (sha256 `53f5e946...47f2`, matched), with the chain's start file and
+seating messages, Z-5 to Z-10 of the chair's file, and the seating message's point 5 (the work in order: K6.1 point 1's four
+changes with point 2, one push; point 3, the report, its lines held for the owner; point 4, the count). The particulars of K6 came
+by message (22:34 UTC) and are in no file.
 
 Seat now: EDIT KIT 2, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 17:42 UTC by pointer at `2817de5f1d78244cf2ee0c73f3b2f71a03a06c3c`, where EDIT KIT 1 closed. Start file:
@@ -160,6 +167,19 @@ alike on `2817de5f` (not of this unit): rawColorLiteral 1 (858, unchanged), doss
 evictedSaveRenewalOrder 5, lifecycleRoundTrip 2 (its register's `gallery_summary` row, not this lane's, and an anonymous draft's
 clear; this lane's `dossier_edits` row is now registered, SIGNED below). The push hook's three gates: green.
 
+K6.1 (1) changes (a) to (d) with K6.1 (2) (EDIT KIT 3), red first on the lane's tip `e6ff1089` (the new and changed cases copied
+into a scratch worktree at that tip and run there: 12 red), each plant taken out and the file's sha256 shown equal after:
+
+| file | case, by label | red first on `e6ff1089` | plants (each red) |
+|---|---|---|---|
+| `tests/security/editKitCarry.test.js` (13) | (a) the old switch's showing; (b) a showing stands only on the same person; (c) no report; the five cases of K6.1 (1) kept | red (7) | three in the carry's rule; the unmarked row's branch |
+| `tests/security/editKitSecretTrue.test.jsx` (7) | (d) the page reads a secret's eye as the server does; one eye, one write | red (4) | the reader's branch; the writer's branch |
+| `tests/security/editKitCarryFold.test.js` (3) | the fold's fifth home, through the store and the real pipeline; nothing to carry; (c) history leaves every writing on a person as it was | red (1); the two dormancy cases green on the tip by design | the fold not calling the carry; the cloud write dropped; the history branch calling the carry |
+
+Files run by name that import or read a changed file (87): 81 green; red, and red alike on `e6ff1089` (not of this unit):
+lifecycleRoundTrip 2, savedSettlementPatchKeysWalker 1 (named to the chair), serverOwnedColumns 1, servedReadCost 1,
+playerFilesAtRest 1, printedFiguresOnPlayersPage 1.
+
 ## WORDS, old beside new
 
 - K5, THE EDITING PAGE (EDIT KIT 2), every word NEW: the drawing's "Editing", "Cancel", "Save", "Saving…", "Leave this edit?",
@@ -210,6 +230,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
 ## CHOICES MADE, FOR STRIKING
+
+- K6.1 (EDIT KIT 3): on a row the veil never marked, a regeneration marks nothing: what K6 takes out is taken out there, and
+  nothing is added there (which fails closed).
 
 - A SECRET'S OWN EYE draws nothing out of Edit mode (a secret closed by the switch would otherwise mark every person); an inert
   eye is a press with `aria-disabled`, its name saying why.
@@ -277,6 +300,13 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   defines them (225 on `lane/edit-mode-2026-12-17`), never before it. The server's parity case imports this lane's
   `overridesAfterEye` (`src/components/editKit/editKitState.js`): keep its name and export.
 - `tests/store/lifecycleRoundTrip.test.js`: one row of its read register (`dossier_edits`).
+- K6.1 (2) (EDIT KIT 3): `src/store/settlementSliceHelpers.js`, GRANTED by the chair for the fold and one helper: in
+  `foldRegeneratedRoster` the line `const before = get().settlement;`, the line `const veil = carryShareVeilAfterRegen(...)` and
+  `veil` in its `Promise.all`; the new helper `carryShareVeilAfterRegen` right after it. Its write is the store's row, then the
+  cloud through `updateGalleryMetadata` (the rename's carry's way): the row write of `persistSaveUpdate` carries no
+  `gallery_member_overrides`, so the roster and the overrides do not ride one row write (named to the chair).
+- K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
+  beside the server's `set_dossier_eye` by an agreement case after the merge.
 
 ## SECTIONS THAT CANNOT BE HIDDEN TODAY (Z-7 point 9 (a); EDIT KIT 2, from a survey of the tab files), FOR THE OWNER
 
@@ -388,6 +418,25 @@ G. DONE (EDIT KIT 2, after the relay of 19:47 UTC): G-P11's two halves wired; th
 Before each unit: fetch the chair's record and read the Z entries newer than Z-7 that name EDIT KIT; `git fetch origin
 lane/edit-mode-2026-12-17` and read its STATE's section on the stored shapes (225's shape of an edit: when it names part and field
 by its own key names, change `ENTRY_KEYS` in `src/domain/editKit/editEntry.js` alone).
+
+H. DONE: the tool marks (`56ba8fb4`), a secret's own eye (`50972d73`), K6.0's measure (by message, no file). All stand by the
+   chair's message of 21:31 UTC.
+I. K6 (security by guarantee; a pushed file says only: "when a town's people or history are regenerated, what the maker hid
+   stays hidden, and what the maker showed or wrote passes to no other thing"):
+   - K6.1 point 1, THE CARRY: BUILT at `9fe3cf16` (`src/domain/display/veilRegeneration.js`, `tests/security/editKitCarry.test.js`).
+   - K7, THE FAILURE LINE: BUILT at `a1f6bd10`.
+   - K6.1 point 1's four changes, (a) to (d), ruled at 22:04 UTC, WITH K6.1 point 2, THE FOLD'S FIFTH HOME: BUILT, EDIT KIT 3,
+     one push (`src/domain/display/veilRegeneration.js`, `src/components/editKit/editKitState.js`,
+     `src/store/settlementSliceHelpers.js`; cases `tests/security/editKitCarry.test.js` 13, `editKitSecretTrue.test.jsx` 7,
+     `editKitCarryFold.test.js` 3). The tabs' builder takes this commit (the reader of a secret's eye changed by (d)).
+   - NOT BUILT, BY LABEL ONLY (each ruled by message; THE CHAIR SENDS IT AGAIN to the successor):
+     * K6.1 point 3, THE REPORT, its lines drafted and held for the owner (ruled at 21:31 UTC).
+     * K6.1 point 4, THE COUNT OF HIDDEN THINGS (ruled at 21:31 UTC); its push ends the turn with the drafted lines and ONE
+       MEASURE BY MESSAGE ONLY (ruled at 21:31 UTC).
+   A successor starts at the first NOT BUILT label, from the chair's message, after `npm ci` and these by name, all green at
+   `a1f6bd10`: tests/security/editKitCarry.test.js, editKitSecretEye.test.jsx, editKitSignedOut.test.jsx, editKitOneEye.test.jsx,
+   editKitPage.test.jsx, editKitInert.test.jsx; tests/components/editKitPage.test.jsx, editKitParts.test.jsx, editKitHistory.test.jsx,
+   editKitBookmarkLine.test.jsx; tests/design/editKitInks.test.js; tests/lib/saves.dossierEdits.test.js.
 
 EDIT KIT 1's plan, as it left it:
 1. Read the chair's record for Z entries newer than Z-5 naming EDIT KIT; the chair reads K1 to K4 whole and divides the tabs.

@@ -15,7 +15,9 @@
 .ek-mark--gold { color: var(--_entry); }
 
 /* AN EYE THAT FAILS SAYS SO: one line by the part, in the dossier's form for an error (organicVersions.css). */
-.ek-failed { display: block; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0.2rem 0 0; }
+/* K7: it takes a line of its own UNDER the row, out of the row's flow, at the marks' edge, so nothing sharing the row moves. */
+.ek-failed { position: absolute; top: 100%; right: 0; z-index: 1; display: block; white-space: nowrap; padding: 0.1rem 0;
+  background-color: var(--_ground); font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); }
 
 /* OUT OF EDIT MODE: right after the part's words, like a footnote mark, wrapping with the text. */
 .ek-marks--after { margin-left: 0.3em; gap: 0.25em; vertical-align: -0.1em; }
@@ -37,7 +39,7 @@
   [data-edit-kit="on"] .lk-secfold__summary,
   [data-edit-kit="on"] .lk-entry,
   [data-edit-kit="on"] .ek-part { padding-right: 0; }
-  .ek-marks--edit { position: static; float: right; margin: 0 0 0 0.5rem; }
+  .ek-marks--edit { position: relative; float: right; margin: 0 0 0 0.5rem; }
 }
 
 /* THE MAKER'S WORDS in their fixed classes (the design's point (2)): the dossier's two faces, its own sizes, its own inks,

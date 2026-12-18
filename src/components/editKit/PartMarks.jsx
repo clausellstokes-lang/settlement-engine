@@ -61,8 +61,9 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
             <Quill />
           </Button>
         )}
+        {/* K7: the failure line stands under the row, out of its flow, never moving what shares the row (editKit.css) */}
+        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
-      {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </>
     );
   }
@@ -153,8 +154,8 @@ export function SecretEye({ address, name }) {
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!st.inert) kit.toggleHide(address); }}>
           {st.closed ? <ClosedLid /> : <OpenEye />}
         </Button>
+        {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
       </span>
-      {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
     </>
   );
 }
