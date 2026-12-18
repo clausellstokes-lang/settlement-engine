@@ -194,7 +194,9 @@ test('the TABLET landing keeps the below fold, and its two-column track never ex
   const widths = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
     client: document.documentElement.clientWidth,
-    forgeTrack: getComputedStyle([...document.querySelectorAll('#forge > div')].find((d) => getComputedStyle(d).display === 'grid')).gridTemplateColumns,
+    // RE-AIMED (CURES BROWSER 2): each cream scene of Home's lower part stands on one sheet of paper (CURES LOOK 4 (h1)(a),
+    // `e5991aa32d`), so the two-column grid is the first grid inside the scene's sheet, no longer the scene's own child
+    forgeTrack: getComputedStyle([...document.querySelectorAll('#forge div')].find((d) => getComputedStyle(d).display === 'grid')).gridTemplateColumns,
   }));
   expect(widths.scroll).toBeLessThanOrEqual(widths.client);
   expect(Number.parseFloat(widths.forgeTrack)).toBeLessThanOrEqual(widths.client);

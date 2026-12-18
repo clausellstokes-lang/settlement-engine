@@ -234,6 +234,10 @@ async function madePage(browser, width) {
   await settle(page);
   await page.locator('[role="tabpanel"][id^="sf-panel-"]').first().waitFor({ timeout: 30_000 });
   await settle(page);
+  // RE-AIMED (CURES BROWSER 2): the bookmarks' box stands in the margin beside the dossier at the desk, over the paper's band on
+  // the left (its own part, read by its own specs: dossier-bookmarks-box, box-action-lines); the paper under it is read with
+  // the box out of sight, so the left band is read where it stood unread before (nothing of the paper changes)
+  await page.addStyleTag({ content: 'aside.lk-dr { visibility: hidden !important; }' });
   return { ctx, page };
 }
 
@@ -336,7 +340,9 @@ test('saved city at 1440: one fixed paper image for a short card and a long one,
   const seamAbs = long.top + bT + (k * region) / n;
   await page.evaluate((y) => window.scrollTo(0, y), Math.round(seamAbs - 450));
   await settle(page);
-  const flat = await page.addStyleTag({ content: '.page-wash.parchment-bg, .page-wash.parchment-bg main#main-content { background: rgb(20, 20, 20) !important; }' });
+  // RE-AIMED (CURES BROWSER 2): the bookmarks' box, which stands over the left band beside the dossier, out of sight for the read
+  // (as in madePage above)
+  const flat = await page.addStyleTag({ content: '.page-wash.parchment-bg, .page-wash.parchment-bg main#main-content { background: rgb(20, 20, 20) !important; } aside.lk-dr { visibility: hidden !important; }' });
   await settle(page);
   const sy = await page.evaluate((a) => a - scrollY, seamAbs);
   const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });

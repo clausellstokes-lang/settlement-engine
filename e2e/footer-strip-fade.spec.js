@@ -81,7 +81,10 @@ for (const pg of PAGES) {
       for (const k of g.links) {
         for (const [x, y] of [[k.l - 3, (k.t + k.b) / 2], [k.r + 3, (k.t + k.b) / 2], [(k.l + k.r) / 2, k.t - 3], [(k.l + k.r) / 2, k.b + 3]]) probes.push([Math.round(x), Math.round(y)]);
       }
-      const onStrip = await page.evaluate((ps) => ps.map(([x, y]) => document.elementFromPoint(x, y)?.tagName === 'FOOTER'), probes);
+      // RE-AIMED (CURES BROWSER 2): the strip is hit where the point stands inside the footer and on no control of it: the links
+      // stand in the ribbon's row and its list (LegalRibbonRow), which draw no ground of their own, and since the words moved to
+      // the owner's floors (cures look 1, unit (12), `34141509f0`) most points 3 px out land in them, not on the footer's own box
+      const onStrip = await page.evaluate((ps) => ps.map(([x, y]) => { const el = document.elementFromPoint(x, y); return !!el?.closest('footer') && !el.closest('a, button'); }), probes);
       const read = probes.filter((_, i) => onStrip[i]);
       expect(read.length, 'presence control: points of the strip round its links').toBeGreaterThan(3);
       const weak = read.filter(([x, y]) => dark(x, y) < FULL);

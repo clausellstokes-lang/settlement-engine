@@ -25,8 +25,8 @@ A successor on another account starts here alone.
 4. THE TABLE below is the measure of the base; each row's status says what is done. CURES BROWSER 1 CLOSED AT ITS LINE
    after push 5. CURES BROWSER 2 took Z-8 point 8's three rulings first (push 8), then the chair's rulings of 19:28 UTC
    (push 9): `box-action-lines` 6 of 6 and `create-search-echo` 4 of 4; the held capture stays FOR THE OWNER'S SIGNING.
-   NEXT, in the table's order, the rows with no status: `visual-polish`, `footer-strip-fade`,
-   `dossier-ground` (3 each); `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls`,
+   Push 10: `visual-polish` 1 of 3 (2 NAMED), `footer-strip-fade` 3 of 3, `dossier-ground` 2 of 3 (1 NAMED).
+   NEXT, in the table's order, the rows with no status: `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls`,
    `flow-d-export`, `draft-bar-name`, `draft-bar-name-first`, `create-first-screen`, `change-settings-line`,
    `bookmarks-one-spot` (2 each); `war-tab-column` (to its switch, `src/config/dossierWorldTabs.js`),
    `saved-bar-name-first`, `notes-tab-column`, `look-buttons-guarantees`, `frame-floating-panel`, `flow-f-single-dossier`,
@@ -55,7 +55,8 @@ A successor on another account starts here alone.
 | 5 | `b8aaa28145`, `705df2c534`, `3d1e3d820f` (pushed at `3d1e3d820f`), then this STATE commit | `pinned-footer` 3 of 4; `gallery-card-foot` 4 of 4; `create-search-held` 3 of 4 and `create-search-echo` 3 of 4; CURES BROWSER 1 closed at its line |
 | 7 | R2 commit and this STATE | `box-action-lines` R2 as ruled at 17:38 UTC, (a); its third line named |
 | 8 | `b66fc84eb0` | Z-8 point 8: (i) built (1280, 1440), 1920 named; (ii) and (iii) measured and named |
-| 9 | this commit | the chair's rulings of 19:28 UTC: R2 per line (6 of 6); the echo's arm re-aimed, the move arm retired (4 of 4) |
+| 9 | `c794e10a38` | the chair's rulings of 19:28 UTC: R2 per line (6 of 6); the echo's arm re-aimed, the move arm retired (4 of 4) |
+| 10 | this commit | `visual-polish` TABLET; `footer-strip-fade` 3; `dossier-ground` 2; two named |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -79,9 +80,9 @@ New: `saved-bar-name-first` 1.
 | engine-remote-flagged | 4 | NOT MINE (the engine's flagged client): named, untouched | NAMED |
 | create-search-held | 4 | the road into Advanced; a stored capture | CURED 3 (push 5); 1 FOR THE OWNER'S SIGNING (its cause measured, push 8) |
 | create-search-echo | 4 | the road into Advanced; a premise of the list | CURED 3 (push 5); 1 RE-AIMED, its move arm RETIRED by ruling (push 9) |
-| visual-polish | 3 | the Surveyor card; the tablet landing | |
-| footer-strip-fade | 3 | | |
-| dossier-ground | 3 | | |
+| visual-polish | 3 | the Surveyor card; the tablet landing | CURED 1 (push 10); 2 NAMED (the Surveyor card, gone) |
+| footer-strip-fade | 3 | the strip hit inside its ribbon | CURED 3 (push 10) |
+| dossier-ground | 3 | the bookmarks' box over the left band; the Outlook's own box | CURED 2 (push 10); 1 NAMED |
 | saved-head-strip | 2 | the phase chip | |
 | regional-causality | 2 | "Between Your Towns"; "Discover regional channels" | |
 | link-sign-census | 2 | the active tab's ink on its ground | |
@@ -120,6 +121,9 @@ New: `saved-bar-name-first` 1.
 | `e2e/box-action-lines.spec.js` (R2) | 1 | at 1280 "Apply your first event + mark" has no quiet word to carry under and one line of the 184 px box cannot hold it; the part held every line to one line (`white-space: nowrap`), so it ran past the box | THE CHAIR'S RULING Z-8 point 8 (i): A LINE WITH NO QUIET WORD that one line cannot hold stands on two lines of whole words, no word cut and none clipped. THE PART (`ActionLine.jsx`): where the line cannot hold itself it marks `data-wrap` when it has no quiet word (`data-two` as before when it has one); THE SHEET (`actionLine.css`): `.lk-act[data-wrap] > .lk-act__press` shrinks and wraps at its spaces. THE CASE: "one line" now read from the words' own line boxes (a line that wraps inside the box is never read as one line); under 13.5rem a line with no quiet word may read "two lines of whole words" (two line boxes, each word on one, nothing past the line, the press holding all its words). PLANT (the full-width side): at 1900 px and over the press wraps at 6em (`actionLine.css`), and "Buy this dossier + At launch", one line without it, reads as not one line at 1920 (red); restored from a scratch copy, sha256 equal (`cec74ed9f03a0175`). PICTURES from the built site (`vite build --mode e2e`, `vite preview`), 1280 px, the box held at 9rem by a sheet of the probe's own, a real line: `pictures/box-wrap-before.png` ("How it was made" cut at the box's edge), `pictures/box-wrap-after.png` (on two lines, whole). The spec: 5 of 6; at 1920 RED, NAMED | push 8 |
 | `e2e/box-action-lines.spec.js` (R2) at 1920 | 1 | the box at its full width (216 px, inner line 168) cannot hold two of the four lines on one line since the small labels moved to the owner's floors: "Narrate again + 5 credits + mark" needs 175, "Apply your first event + mark" 175 | THE CHAIR'S RULING OF 19:28 UTC, (b), PER LINE: at every width a line the box can hold stands on one line, a line it cannot takes its designed second form (its quiet word under, or two lines of whole words). The case reads each line's need against the room the box gives, both in the page, and asserts the form each owes; nothing past the line, cut or clipped, as before. No gutter or size changed. PLANT: at 1900 px and over a press that fits made to wrap at 6em (`actionLine.css`): "Buy this dossier + At launch" (and the others) owed one line, drawn as two: red; restored, sha256 equal (`cec74ed9f03a0175`). 6 of 6 | push 9 |
 | `e2e/create-search-echo.spec.js` (4) | 1 | "the page moved" received 0 at each depth: under a text the list draws only its matches, the document shrinks (about 70,000 px to 3,930) and the browser's clamp brings the matches into the window ("temple": 22183 to 9480 at "tem", 3030 at "temple"), so the page needs no move of its own; the premise once ruled (no match in the window before typing) already held | THE CHAIR'S RULING OF 19:28 UTC, (a): RE-AIMED to what the maker sees: once the text stands a matching row stands WHOLE in the window (below the held field's foot, above the window's) at each of the three depths, with no press and no scroll of the maker's. RETIRED BY THAT RULING, BY NAME: the arm "the page moved" and "each move brings the first showing fold's head just under the held field" (no scene needs the move: a text that narrows the list brings its matches in by the shrinking, one that narrows little leaves matches in the window). Kept: never in a key's own frame, never twice for one key, the first showing fold, the section's top where the page never moves. PLANT: the services rows set 2000 px apart (`src/styles/createForms.css`) reds "from 0.3: once the text stands, a matching row stands whole in the window"; restored, sha256 equal (`0ebe33e14b312c82`). 4 of 4 | push 9 |
+| `e2e/visual-polish.spec.js` TABLET | 1 | `#forge > div` holds no grid: each cream scene of Home's lower part stands on one sheet of paper (CURES LOOK 4 (h1)(a), `e5991aa32d`), the two-column grid now inside the sheet | RE-AIMED: the first grid inside `#forge`. PLANT: the forge's grid track set to 2000 px (`siteWash.css`) reds it (2532 against 640); restored, sha256 equal (`78ed3737bbc40b5a`). 1 of 1 | push 10 |
+| `e2e/footer-strip-fade.spec.js` | 3 | "points of the strip round its links" counted only hits on the footer's own box; the links stand in the ribbon's row and list (`LegalRibbonRow.jsx`), which draw no ground, and since the words moved to the owner's floors (cures look 1, unit (12), `34141509f0`) most points 3 px out land in them (3, 0 and 3 points). The saved page at 390 was also red once in the first run, cold, and green in 15 runs since | RE-AIMED: a point is on the strip where it stands inside the footer and on no link or button of it; the darkness is still read from the painted pixels. PLANT: the ribbon's list given a grey ground (`siteWash.css`, `footer nav`) reds (b), "10 of 28 points round the links not on full dark"; restored, sha256 equal (`78ed3737bbc40b5a`). 6 of 6, then 12 of 12 | push 10 |
+| `e2e/dossier-ground.spec.js` | 2 | at 1440 the bookmarks' box (`aside.lk-dr`, 40 to 224 px) stands in the margin over the paper's left band: the fourth height found "nothing but the band beside the box" false on the left; the saved city's seam read its "flat ground beyond the band" on the box's paper (251,245,230) | RE-AIMED: the bookmarks' box out of sight for the paper's reads (a style of the case's own, as the seam's read lays its flat ground); the left band is then read where it stood unread. PLANT: a 3 px red outline round the dossier's ground (`siteWash.css`) reds "1440 the Overview at rest: pixels across the box's sides"; restored, sha256 equal (`78ed3737bbc40b5a`). 10 of 11 (one NAMED) | push 10 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
 ## NAMED TO THE CHAIR
@@ -160,6 +164,14 @@ New: `saved-bar-name-first` 1.
   removed): `src/components/generate/LayeredConfigurationPanel.jsx`, `matchInWindow` and the layout effect under "SITE-PAGE
   CREATE T, cure (e)" that scrolls the first showing fold's head under the held field. Its browser arm is retired; whether a
   unit file holds it is not read here.
+- `e2e/visual-polish.spec.js` (b) at 1024 and 1440, "the Surveyor card reads straight down": the pricing page has drawn no
+  plan cards since SITE-PAGE PRICING 4 (B) (`66d543bcfe`, 2026-12-08: the plans, the ladder and the kept lines in one ruled
+  table; no `article[aria-labelledby="tier-surveyor-name"]`). A case that measures a thing a ruled unit took away: NAMED,
+  not deleted, for the chair's word.
+- `e2e/dossier-ground.spec.js` "made at 390", "a stretch of ground under the short tab's last line": 123 px read, the
+  presence control asks more than 150. The Outlook's own page (`article.lk-outlook-page`, an `oc-surface` that paints)
+  stands 32 px under its last line, and the dossier's box ends 40 px under that, so the bare ground under the line is 41 px
+  a column. The pixels read are all paper. Lowering the presence figure would loosen it: NAMED for the chair.
 - `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": red on the base too (`HowToUse.jsx` imports the part);
   a unit file, not this lane's: named; the chair passes it to the list's builder (19:28 UTC).
 
