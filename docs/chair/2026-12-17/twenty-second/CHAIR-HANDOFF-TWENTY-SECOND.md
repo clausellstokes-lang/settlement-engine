@@ -1108,3 +1108,22 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     too, so the forge's last beat carries into the page it opens while the dossier stays its own page (Y-38).
   - 6. Y-38 STANDS. TIPS, read by name at 04:37 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
     them.
+
+- **Y-40 THE OWNER'S WORD ON THE HOME PAGE: IT SCROLLS; Y-39'S POINT ON IT CORRECTED (written 05:15 UTC on
+  2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-39: "The home pages scrolls. See it".
+  - 2. CORRECTED: Y-39 point 3 (d) was read from the home page's first screen alone. Read whole on the combined copy
+    of the site, at a desktop's width, at about 05:13 UTC, the home page is the site's fullest statement of its
+    language, not its exception: the cover is the desk at night; below it, the road by day, the same place growing as
+    the visitor scrolls, from a few houses by a standing stone to a village with its mill, a walled town and a city
+    with a cathedral, the film's legs between the stops; each chapter on its own sheet laid over that world (the
+    forge, the narration, the realm, the gallery); then the desk at night again, to set out. It shows living
+    settlements without a word. Its legs share the machinery of the forging screen's journey, so the forging screen is
+    the home page's road in miniature.
+  - 3. Y-39's grammar, amended: motion is the road, almost nothing moving but the road, on the home page as the
+    visitor scrolls and on the forging screen as the visitor waits; and a slate blue marks what AI writes (the Narrate
+    button's ink). Y-39 point 3 (a) to (c) stand, the home page's sheets fading like fog at their edges as (c) says.
+    On a phone the home page is the cover alone, by the owner's word (ODQ 934.27, pinned in the code), and nothing
+    here touches it.
+  - 4. Y-39 STANDS as this amends it. TIPS, read by name at 05:15 UTC on 2026-12-18, unchanged but for the record's
+    own: as Y-21 gives them.
