@@ -19,8 +19,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken | `1372cef3e` |
 | (F4) the warning and its hard form, by one allow row of the style law (the chair's ruling of 20:45 UTC) | built, cases green, plants shown | this push |
 | (F5) the list a maker picks from | built, cases green, plants shown | `a387a07ee` (with the two retaken pictures) |
-| (F6) the crises a maker picks from (TOWN FIT 2) | built, cases green, plants shown, words drafted for the chair | this push |
-| (F7) the trade goods: A MEASURE FIRST | not begun | |
+| (F6) the crises a maker picks from (TOWN FIT 2) | built, cases green, plants shown, words drafted for the chair | `1ffa66977` |
+| (F7) the trade goods: A MEASURE FIRST | MEASURED: `MEASURE-F7.md` beside this file, with `scripts/f7-attr.mjs` and `scripts/f7-rerun.mjs`; WAITS FOR THE CHAIR'S WORD, nothing of it built | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -423,7 +423,7 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 ## RESUME PLAN
 
 TOWN FIT 1 CLOSED at `a387a07ee` (21:13 UTC on 2026-12-18). TOWN FIT 2 was seated from that tip; (F1) to (F5) and the
-warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (this push). A
+warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (`1ffa66977`); (F7)'s MEASURE IS PUSHED and waits for the chair's word. A
 SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
@@ -440,14 +440,13 @@ SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
    the chair; none ships as final.
 3. (F6)'s words wait for the chair's reading (the table above); a crisis's warning beside "Add anyway" is proposed in
    the message of this push and NOT built.
-4. NEXT, (F7) THE TRADE GOODS: A MEASURE FIRST, pushed as a table in this folder (`MEASURE-F7.md`); its message ENDS THE
-   TURN; build nothing of it before the chair's word. Measure: (a) what in a saved town's record holds its trade goods
-   (exports, imports, what else), which function wrote each, and what the Economy tab prints from each; (b) whether ONE
-   read-only function can answer "the town's trade goods, each with its source" (the goods table, a resource, a chain,
-   the route) from the record alone, on the fourteen towns; (c) what decides that a good fits a town (the size's table,
-   an institution it needs, the route: `src/generators/economy/tradeGoods.js :: getGoodsModifiers`); (d) the list a
-   maker would pick from: how many goods, grouped how, with which facts, given that no Compendium page prints them.
-   Start from AMEND 1's (M2) point 3 and (M3)'s table of goods.
+4. (F7) THE TRADE GOODS: THE MEASURE STANDS in `MEASURE-F7.md` (its last section lists the three things the chair
+   rules first: the list's universe; whether to build `tradeGoodsHeld(town)` and a goods fit by asking the draw-free
+   writers again; whether the find goes on the list TO FIX AFTERWARDS). BUILD NOTHING OF (F7) BEFORE THE CHAIR'S WORD;
+   read the chair's file for it first (an entry after Z-10 naming TOWN FIT), then build as ruled, red first, as (F6).
+   THE FIND: the goods table (`GOODS_MODIFIERS_BY_TIER`) writes no export; the exports are written by the draw-free
+   `computeActiveChains.js :: deriveExportsFromChains` and `deriveServiceExports`, which asked again on the record find
+   121 of the 123 exports of the fourteen towns.
 5. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
    and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
    them in a pushed file. The crisis gated at "town" is reached in the cases by its gate (`requiresTier`), never by its
