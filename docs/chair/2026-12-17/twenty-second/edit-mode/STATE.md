@@ -495,7 +495,9 @@ Nothing yet.
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
 RULINGS THAT REACHED EDIT MODE 8 BY MESSAGE, in labels, by time: 20:24 UTC, E1 whole as handed on; G-P11, D1, E11's served form,
-L1 to L5, N1, N2, S1 to S6 with their particulars; the two small cures placed. 20:44 UTC, L5 covers three; (r) for a closed power; every form of the line; the running chains.
+L1 to L5, N1, N2, S1 to S6 with their particulars; the two small cures placed. 20:44 UTC, L5 covers three; (r) for a closed power; every form of the line; the running chains. 21:32 UTC, the rehearsal's
+manifest; K6 (people and history regenerated) and its server half K6-S (G1, G2); a plan for the kinds whose ids move; the question
+of an added person's id; the order.
 Never pushed; a successor asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 19:47 UTC, (iii) read and standing; S1 the secret's mark stands;
@@ -586,6 +588,17 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
    card closed; No with one eye hidden; shown, pressed, closed; the private link; the import read; the preview equal to the read; a
    plant each way). S3: measure and send by message what an entry's `revealDm` true sends today on each read, what the press does with
    it, whether any page still writes it; build nothing of it.
+6b. AFTER POINT 6, THE CHAIR'S ORDER OF 21:32 UTC (its particulars by message only; a successor asks the chair). Pushed files say of
+   K6 only: "when a town's people or history are regenerated, what the maker hid stays hidden, and what the maker showed or wrote
+   passes to no other thing." (1) THE REHEARSAL'S MANIFEST (`tests/ops/migrationRehearsal.test.js` red by its guard): EDIT MODE 8
+   measured that the manifest (`scripts/ops/migrationRehearsalCore.mjs`, MIGRATION_TRAIN_REPO_HEAD) ends at 217, so 218 to 225 all
+   lack a wave: more than a row; STOPPED and told the chair; build nothing of it before the chair's word. (5) ONE CASE: a person the
+   town editor adds (id `npc_added_<n>`) is found by every address check and cut as a born person is (the card's eye, the secret's
+   eye, every cut). (3) K6-S: two rules in `_dossier_edits_guard` (before every write, client roles, on an update): G1 a showing
+   never passes to another person; G2 a hidden person stays hidden when moved to another key. MEASURE FIRST and message the chair if
+   either cannot be stated on the row as stored; cases red first, plants; name in STATE, FOR THE MERGER, an agreement case (the page's
+   carry through the guard comes out unchanged). (4) A PLAN ONLY, by message: a count of regenerations of people on the row, and
+   entries of a kind whose ids move bound to it; its cost; a smaller sound rule if one exists. Then point 7.
 7. THEN, AS PLANNED: (iv) E11 as PLACE, THEN CUT, with the look by place (the chair's message of 18:57 UTC, E), `_served_edits`
    giving way to it, the stored list served to no one; then (v): the grants' classes of every function of 225 in
    `tests/security/functionGrantClasses.js` (the press, the preview, the status, `save_dossier_part`, `set_dossier_eye` to signed-in
