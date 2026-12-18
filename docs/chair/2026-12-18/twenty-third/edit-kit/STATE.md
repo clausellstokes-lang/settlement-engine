@@ -238,6 +238,11 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 - EDIT KIT 2: the kit's own cases moved to the part-and-field shape (`editKitHistory`, `editKitInert`): their edits written
   `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
+## SIGNED BY THE SEAT (N-96), EDIT KIT 3
+
+- `tests/store/updateSavedSettlementAllowlist.test.js`: its census `CENSUS_KEYS` gains `dossier_edits`, the row this lane's
+  own key adds (the chair's word of 23:49 UTC).
+
 ## CHOICES MADE, FOR STRIKING
 
 - K6.1 (EDIT KIT 3): on a row the veil never marked, a regeneration marks nothing: what K6 takes out is taken out there, and
@@ -314,6 +319,10 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
   `veil` in its `Promise.all`; the new helper `carryShareVeilAfterRegen` right after it. Its write is the store's row, then the
   cloud through `updateGalleryMetadata` (the rename's carry's way): the row write of `persistSaveUpdate` carries no
   `gallery_member_overrides`, so the roster and the overrides do not ride one row write (named to the chair).
+- THE STORE'S PATCH LIST (EDIT KIT 3, the chair's word of 23:49 UTC): `src/store/settlementSliceHelpers.js ::
+  SAVED_SETTLEMENT_PATCH_KEYS` gains `dossier_edits` (one line, beside the server's own list of the edits' one writer), so the
+  editing page's Save lays the row's list into the store; `tests/store/updateSavedSettlementAllowlist.test.js` (its census and
+  one case: the key lands, and not beside a key off the list) and the walker, red first, green after.
 - K6.1 (3) (EDIT KIT 3): `src/store/settlementRegenAction.js`, GRANTED: one helper `savedRowOf` above the action's doc block; in
   the action, the row's overrides read before the regeneration (`rowBefore`, `overridesBefore`, `preservation`), the people's
   branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.

@@ -325,6 +325,8 @@ export const SAVED_SETTLEMENT_PATCH_KEYS = Object.freeze([
   'gallery_description', 'gallery_summary', 'gallery_title', 'gallery_image_url', 'gallery_image_alt',
   'gallery_tags', 'gallery_share_dm', 'gallery_share_narrated', 'gallery_importable',
   'gallery_member_overrides',
+  // the editing page's Save lays the row's list of the maker's words (EDIT KIT 3, the chair's word of 23:49 UTC on 2026-12-18)
+  'dossier_edits',
 ]);
 
 /**
