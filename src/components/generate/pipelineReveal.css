@@ -150,6 +150,7 @@
   margin-left: -33.5px;
   transform-origin: 50% 38%;
 }
+.pr-forge__seal-wax > img { display: block; width: 100%; height: 100%; }
 
 /* the glob's wet gloss along its lip, from the upper left: the paper's tone, cut by the painting's own shape, fading as
    the seal forms (the painting carries its own) */

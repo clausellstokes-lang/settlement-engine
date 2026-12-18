@@ -5,7 +5,7 @@ on the record. The build's measure is the drawing `docs/chair/2026-12-17/twenty-
 The words, The seal, THE ENDING), with Y-20 to Y-38, Y-42 and Y-43 of the twenty-second chair's file. Base: `89a60792`
 (the chair's commit placing `public/brand/seal-hot-wax.png` upon the twelfth merge `3dec08d4`).
 
-Written 16:21 UTC on 2026-12-18, brought up to date at 16:30 UTC (read from `date -u`). Pushes: 1 `8968df646`.
+Written 16:21 UTC on 2026-12-18, brought up to date at 17:58 UTC (read from `date -u`). Pushes: 1 `8968df646`; 2 `87fda4a9c`; 3 (this one: the gloss, the round glob, F6, F7).
 
 ## WHAT IS BUILT
 
@@ -29,8 +29,20 @@ Written 16:21 UTC on 2026-12-18, brought up to date at 16:30 UTC (read from `dat
   second).
 - (F5) Phones, tablets and reduced motion: the plan without the film (Y-31's pace); under reduced motion each blot whole
   as its step is reached, the seal formed at once, the dots still.
-- Seen in the built site (`vite build --mode e2e`, `vite preview`) at 1440 px, end to end, in real time: the brush, the
-  seal, the fade, the scroll standing. Pictures (F7) are NOT yet taken.
+- (F4, push 3) The wax's wet gloss along its lip, fading as it moulds; the glob made round (the goo is laid on a layer
+  over the painting, the drips cut from the painting beneath it, so the glob's foot is not cut flat).
+- (F6) THE BROWSER SPECS, run by name under a scratch config (the container's chromium, traces off, never committed): the
+  45 specs that open `/create` or press a forge (404 cases, chromium): 275 passed, 122 failed, 7 skipped, 33 minutes. The
+  122 failing cases (85 places in 28 specs, signin-one-container 48 of them) were run again on the base in a scratch
+  worktree: EVERY ONE is red on the base too (none red on this lane alone). No spec waited on the old screen's length,
+  ticks, bar or bold step: none re-aimed. They are the fix-list builders' (CURES BROWSER 1).
+- (F7) THE PICTURES, `docs/chair/2026-12-18/twenty-third/forging/pictures/` with its README: from the built site, the
+  page's clock and the film's own clock both held and stepped at 60 frames a second; old beside new at 1440 whole, the
+  new whole, its ending at its own speed and a quarter of it, stills at twice the resolution (old beside new, the seal
+  close in its four phases, the sealed sheet in full view, the upright scroll, 390 px old beside new and the sealed
+  sheet, reduced motion). FRAMES DROPPED: NONE (the chair's note of 16:17 UTC): each clip holds one frame for every
+  sixtieth of a second of the screen's time, by the held clocks. Recorded at the screen's own resolution (1440 by 900)
+  to keep the clips small (5.8 MB for all); the stills at twice it.
 
 ## THE CASES (behaviour: red first on the base, then a plant)
 
@@ -68,7 +80,7 @@ the outline `forging` is in any first-paint file.
     smootherstep figure over that range.
   Red first: the two old cases were red on the lane at push 1 (named in push 1's STATE). Plants: `terms` given slope 1.0
   (6 red, among them "exactly `forging`"); `forging`'s amplitude 1.1 (red); the generator back to its sha256, equal.
-- The browser specs that pass through the screen: NOT yet run (F6 continues).
+- The browser specs that pass through the screen: run (F6, above); none re-aimed.
 
 ## CHOICES MADE, FOR STRIKING (the fast track)
 
@@ -96,10 +108,10 @@ the outline `forging` is in any first-paint file.
     eighths while it gathers, with a small wobble; the steepening and blur ease to nothing while it moulds; the drips
     are uncovered from four fifths of its height down, quick then slowing. The wet gloss along the lip: the paper's tone at 70 in a soft ellipse at the upper left, cut by the painting's shape, fading as it moulds.
 14. The fallback where blot.css never arrives: each reached step a plain box of the ink, brushed to the same line.
+15. The pictures' clips at the screen's own resolution, not twice it (size); the stills at twice it.
 
 ## FOR THE OWNER
 
-- (the chair's notes of 16:17 UTC, kept for F7: say in this file how many frames the recorded clip drops, if any.)
 - `tests/build/aiMediaProvenance.test.js`, by name: "every media file on disk is registered with an origin" is red for
   `public/brand/seal-hot-wax.png` (the register wants its maker and date: the owner's facts). Left. (Its other red on the
   base, "every file marked present carries every marker it declares", is not this lane's.)
@@ -138,14 +150,13 @@ the start file, Z-1 and every Z entry after it that names FORGING or this lane, 
 1. `npm ci`. Check the lane's tip by name equals the last push named below.
 2. Run by name: `tests/components/forgingPlan.test.js tests/components/forgingScreen.test.jsx
    tests/components/pipelineRevealSteps.test.jsx tests/build/washOutlines.test.js` (all green).
-3. Owed, in order: (F4) the wax's wet gloss along the lip, fading as it moulds; (F6) every browser spec that passes
-   through the forging screen (`grep -rl "Forge a\|waitForDossier\|PipelineReveal" e2e`), run by name under a scratch
-   config pointing at `/opt/pw-browsers/chromium`, traces off; re-aim any that waited on the old screen's length, ticks,
-   bar or bold step, each named here; (F7) the pictures from the built site (`npx vite build --mode e2e`, `npx vite
-   preview --mode e2e --port 4300`), the clock held and stepped (Playwright's `page.clock`), the video's own clock held
-   (pause it and set `currentTime` to the plan's `filmAt` each frame), old beside new at 1440 px, the ending at its own
-   speed and a quarter of it, stills of the sealed sheet and the upright scroll, 390 px and reduced motion stills, under
-   `docs/chair/2026-12-18/twenty-third/forging/pictures/` with a README.
+3. Owed: nothing of F0 to F7. Wait for the chair's reading of the pushes and the pictures; then any ruling on the look,
+   with the pictures taken again the same way (`vite build --mode e2e`; `vite preview --mode e2e --port 4300`; a
+   Playwright script with `page.clock.install()`, the clock held before the forge is pressed and stepped by `runFor`
+   in 8 ms slices until the screen mounts, then by a sixtieth of a second; the video's `play`, `pause` and `paused`
+   replaced in an init script so the video never plays by itself, and each frame its `currentTime` moved on by its
+   `playbackRate` and the frame taken on `seeked`; `Math.random` seeded alike for old and new; frames joined by
+   `ffmpeg` at 60 a second, libx264, crf 28 to 30).
 4. The scratch helpers of this seat (outside the repository, lost with its container): a Playwright script that opens
    `/create`, presses the hero's "Forge a ..." and shoots the screen at set times; a first-paint figure script reading
    `dist/index.html`'s stylesheet and the entry's static closure.

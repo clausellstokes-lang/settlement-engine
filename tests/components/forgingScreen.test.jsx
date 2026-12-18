@@ -110,7 +110,7 @@ describe('(c) under reduced motion', () => {
     expect(rows(container).map(brush)).toEqual([1, 1, 1, 1]);
     expect(wax.style.visibility).toBe('visible');
     expect(wax.style.filter).toBe('none');
-    expect(wax.style.clipPath).toBe('inset(0 0 0.00% 0)');
+    expect(wax.querySelector('img').style.clipPath).toBe('inset(0 0 0.00% 0)');
   });
   test('with motion allowed, the dots cycle', () => {
     setMedia({ fine: true });
@@ -141,6 +141,7 @@ describe('(d) a live region that speaks the title once and the words', () => {
     const seal = container.querySelector('.pr-forge__seal');
     expect(seal.getAttribute('aria-hidden')).toBe('true');
     expect(seal.querySelector('img').getAttribute('alt')).toBe('');
+    expect(seal.querySelectorAll('img')).toHaveLength(1);
     const i = SHEET.indexOf('.pr-forge__seal {');
     expect(SHEET.slice(i, SHEET.indexOf('}', i))).toMatch(/pointer-events: none;/);
     // the title is one node of text, spoken once: the dots change, the spoken title does not

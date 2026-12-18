@@ -265,21 +265,28 @@ export default function PipelineReveal({ onComplete }) {
               />
             </filter>
           </svg>
-          <img
+          {/* the glob is the painting blurred and steepened as one (the goo on this layer); the drips are cut from the
+              painting beneath it, so the glob is round and the drips are uncovered only once the seal has formed */}
+          <div
             className="pr-forge__seal-wax"
-            src={SEAL_SRC}
-            alt=""
-            draggable="false"
             style={{
               visibility: seal.shown ? 'visible' : 'hidden',
               opacity: seal.opacity ?? 1,
               transform: `scale(${(seal.scale * (1 + seal.wobble)).toFixed(4)}, ${(seal.scale * (1 - seal.wobble)).toFixed(4)})`,
               filter: seal.blur > 0.01 || seal.steep > 0.001 ? `url(#${gooId})` : 'none',
-              // the drips: hidden from the pool's foot (about four fifths of the painting's height) down, uncovered as
-              // they run
-              clipPath: `inset(0 0 ${((1 - seal.drip) * 20).toFixed(2)}% 0)`,
             }}
-          />
+          >
+            <img
+              src={SEAL_SRC}
+              alt=""
+              draggable="false"
+              style={{
+                // the drips: hidden from the pool's foot (about four fifths of the painting's height) down, uncovered
+                // as they run
+                clipPath: `inset(0 0 ${((1 - seal.drip) * 20).toFixed(2)}% 0)`,
+              }}
+            />
+          </div>
           <div
             className="pr-forge__seal-gloss"
             style={{
