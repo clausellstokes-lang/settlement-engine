@@ -23,3 +23,21 @@ Where the pictures are not the product:
    footer's edge. The build now leaves room under them.
 3. The Description's toolbar draws its words (the site's icons are off), and on a phone they wrap to a second row. The
    toolbar is the Description's own editor, unchanged here.
+
+## The readers' side (EDIT PAGE 3, G-P2; 18 December 2026): STAGED
+
+`readers-<page>-<what>-<width>-staged.jpg`, twenty window captures at 1440 and 390 px from the BUILT site configured as the
+repository's own browser cases configure it (`vite build --mode e2e` with the mock backend's address), its backend answered
+in the browser from a fixed record: STAGED. The record is a town born by the repository's own landing fixture, with one
+person, one power and one event cut to their names as the server's cut sends a closed card, and one tension added with a
+name of its own ("The Quarrel at the Ford", a staged tension: the generator gives tensions no name). `<page>` is `gallery`
+(the Gallery's page) or `players` (the private link's page); "Preview as reader" draws through these same two pages and is
+not pictured apart.
+
+| `<what>` | what it shows |
+|---|---|
+| `person` | The People tab: the person by the name alone, after the last group, a group's gap above it and no heading. |
+| `power` | The Power tab's roster: the power by its name alone at its place (A to Z, the page's own order where a row prints no share). |
+| `event` | The History tab: the event by its name alone in the annals, and no tick of its own on the strip of years. |
+| `tension-history` | The History tab's tensions: the named tension by its name alone. |
+| `tension-overview` | The Overview's tensions: the same. |

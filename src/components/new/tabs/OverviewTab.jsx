@@ -344,7 +344,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* ── CURRENT TENSIONS & CONFLICTS ── */}
       {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
         <SectionFold head="Tensions & Conflicts" pill={SECTION_HELP.tensions} id="overview-tensions">
-          {hist.currentTensions?.map((t,i)=>(
+          {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
             <Entry key={`t${i}`} name={<span className="lk-overview-plain">{typeof t==='object'?tensionDescriptionShown(r,t):t}</span>}>
               {t.factions?.length>0?<CommaLine items={t.factions}/>:null}
             </Entry>
@@ -425,3 +425,4 @@ export default React.memo(OverviewTab);
 import { scoresAsShown } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
+import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves

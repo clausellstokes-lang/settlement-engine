@@ -116,6 +116,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
       <SectionFold head={seatListTitle(powers)} id="power-seat">
         <p className="lk-power-caption">Who holds and who contests the seat. Open a power to see the institutions behind it.</p>
         {seatShownOf(powers).map((p, i) => {
+          if (isNameOnlyCard('faction', powerCardNamed(settlement, p.name))) return <NameOnlyCard key={`${p.name}-${i}`} kind="faction" card={powerCardNamed(settlement, p.name)} className="lk-power-card" />;
           const isRuler = p.role === 'ruler';
           const support = factionSupport.get(p.name) || [];
           const risk = isRuler ? rulerRiskOf(settlement) : null;
@@ -175,6 +176,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
     <div className="lk-power-roster" ref={oneOpen}>
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} id="power-roster">
         {rosterShownOf(roster, settlement).map(({ row, at: i }) => {
+          if (isNameOnlyCard('faction', row.faction)) return <NameOnlyCard key={i} kind="faction" card={row.faction} className="lk-power-row" />;
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
           const members = membersByRank(settlement?.npcs || [], r.name);
           const memberCount = members.length;
@@ -478,3 +480,4 @@ function veiledRulerOf(settlement) {
   const ruler = governingFactionOf(/** @type {any} */ (settlement));
   return !!ruler && isVeiledPower(ruler);
 }
+import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
