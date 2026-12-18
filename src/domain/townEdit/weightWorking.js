@@ -1,5 +1,5 @@
 /**
- * domain/townEdit/weightWorking.js — how far an institution is working (TOWN WEIGHT 1, W1; the chair's Z-9 point 8,
+ * domain/townEdit/weightWorking.js: how far an institution is working (TOWN WEIGHT 1, W1; the chair's Z-9 point 8,
  * "in operation", by the owner's word of 18:53 UTC on 2026-12-18). Draws nothing.
  *
  * Under siege: not at all. One that needs a traded good the town does not supply itself, on a road that is poor or

@@ -86,6 +86,36 @@ describe('the worked examples of Z-9 point 8, figure for figure', () => {
   });
 });
 
+describe('a one-size share whose kind the town lacks (the setting of rule (b))', () => {
+  // A gambling district (backs criminal 0.6, merchant 0.4; fallback merchant) one size too big for a city that holds
+  // neither a criminal nor a merchant power.
+  const city = () => village(['Gambling district'], { tier: 'city' });
+  it('by default a power of the institution\'s own', () => {
+    const r = weighTown(city());
+    expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 36], ['Elders', 24], ['Temple', 20], ['Gambling district', 20]]);
+  });
+  it('with lackingKind "governing", the governing power', () => {
+    const r = weighTown(city(), { lackingKind: 'governing' });
+    expect(r.powers.map((p) => [p.faction, p.power])).toEqual([['Council', 56], ['Elders', 24], ['Temple', 20]]);
+  });
+});
+
+describe('the other settings shown in the owner\'s tables', () => {
+  it('politicalWeight: the size weight times the backing\'s political weight in thirds (a guild hall of 3 whole; hired blades of 1 a third)', () => {
+    const r = weighTown(village([], { tier: 'thorp', institutions: [{ name: 'Banking district' }, { name: 'Hired blades' }] }), { politicalWeight: true });
+    const w = Object.fromEntries(r.institutions.map((i) => [i.name, i.weight]));
+    expect(w['Banking district']).toBe(150);
+    expect(w['Hired blades']).toBe(50);
+  });
+  it('civicToSeat: a public work two sizes or more too big feeds the governing power', () => {
+    const thorp = village([], { tier: 'thorp', institutions: [{ name: 'Aqueduct or water system' }] });
+    const r = weighTown(thorp, { civicToSeat: true });
+    expect(r.powers.some((p) => p.own)).toBe(false);
+    expect(r.powers[0]).toEqual({ faction: 'Council', power: 78 });
+    expect(weighTown(thorp).powers[0]).toMatchObject({ faction: 'Aqueduct or water system', own: true });
+  });
+});
+
 describe('income: the same weights among the town\'s incomes', () => {
   it('a line of the institution\'s own, the lines to 100', () => {
     const r = weighTown(village(['Banking district']));

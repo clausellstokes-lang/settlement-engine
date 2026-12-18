@@ -10,8 +10,8 @@ sha256 `53c0eb74...2a01`, matched.
 | Unit | State |
 |---|---|
 | (W0) measure | DONE, pushed `052b5e181`: `MEASURE-W0.md` beside this file; sent to the chair at 19:34 UTC |
-| (W1) the rule as one function | DONE (this push) |
-| (W2) the tables | next |
+| (W1) the rule as one function | DONE, pushed `0090e9acb` |
+| (W2) the tables | DONE (this push): `tables/` with its README; sent to the chair; the turn ends |
 | (W3) | only after the chair's word |
 
 ## The rule and the function, in plain words
@@ -39,7 +39,10 @@ largest size for the name). Working: `weightWorking.js`.
 - (W0): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-measure.mjs <out.json>` then
   `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-summary.cjs <out.json>`. The roster held under a
   siege (0 in, 0 out in six towns) and forged again under isolation was read by a scratch run of the same entry.
-- (W1): `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js`: 19 passed.
+- (W1, with W2's settings): `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js`: 23 passed.
+- (W2): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2-tables.mjs docs/chair/2026-12-18/twenty-third/town-weight/tables`
+  (about 15 seconds; run twice, equal). The README's counts (30 of 80 counted beside the simulator's line; 30 of 80
+  two prosperity steps) are read from `tables/summary.md`.
   `npx tsc --noEmit -p tsconfig.domain-strict.json`: no error in `src/domain/townEdit/`. `npx eslint
   src/domain/townEdit tests/domain/townEdit`: clean.
 
@@ -62,6 +65,12 @@ out, the file's sha256 shown equal), 19:40 UTC:
 | P8 no largest remainder | Q4 and four examples |
 | P9 too small weighs 25 | "too small" and "nothing too big" |
 | P10 a hidden count across calls | "taking one out", Q2, Q4, order and others (11) |
+| P13 (W2) `lackingKind` ignored | "with lackingKind governing" |
+| P14 (W2) `politicalWeight` ignored | "politicalWeight" |
+| P15 (W2) `civicToSeat` ignored | "civicToSeat" |
+
+The three settings of W2 (`lackingKind`, `politicalWeight`, `civicToSeat`) are off by default; each went red by its
+plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 
 ## Guarantees
 
@@ -93,6 +102,11 @@ out, the file's sha256 shown equal), 19:40 UTC:
 - (W1) prosperity: one step UP when any institution weighs and works.
 - (W1) a siege is read from the town's crises (`config.stressTypes` or the record's `stress`); a poor or closed road
   is a route the simulator reads as disconnected (`isolated`); teleportation trade is not read.
+- (W2) the towns are forged with no crisis (`selectedStressesRandom: false`), so the siege column is the siege alone.
+- (W2) "road closed" in the tables is the same record with its route read as `isolated` (the town not forged again),
+  so the rule's own effect shows; W0 shows what forging again does.
+- (W2) the forced houses are picked by size alone, spread over the shelves, never a slave market row, none in a ladder
+  with another; they repeat across towns (README fault 11).
 - (W1) Q1 is held by a script beside this file, not a case in the suite: a case that reads git would hang on the
   checkout's history.
 
@@ -111,8 +125,9 @@ None.
 
 A successor on another account starts from this file alone. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND,
 -TWENTY-THIRD and the start file on the record, then the chair's file's Z entries newer than Z-9 naming TOWN WEIGHT.
-Run the W1 cases by name (above). Next: (W2) per the start file: a script under `scripts/` that forges two towns of
-each size, forces one, two and five institutions too big at one, two and three sizes and some too small, runs
-`weighTown` on each, again under siege and cut off from trade, and writes plain tables under `tables/` with a README
-(faults first, numbered; the other settings beside; the rule for an institution of the town's own size that is not
-working; the other crises that stop work in the simulator's data). (W2)'s push ends the turn.
+Run the W1 cases by name (above). W0, W1 and W2 are DONE and pushed. NEXT: wait for the chair's word on the tables
+(`tables/README.md`: faults 1 to 5 and the settings it would turn on). (W3) is built ONLY after that word: the rule
+laid into the town editor's change for an institution (with its builder) and into the simulator's own run for a
+forged town with forced institutions, a siege or a closed road; the stored copies it moves are the owner's to sign.
+OPTIONAL FOLLOW-UPS, NOT BUILT: README faults 3 to 5 (the income joined to the simulator's line, income only for
+houses that trade, the prosperity step counted from the town without them); the own-size rule of `tables/own-size.md`.

@@ -1,0 +1,86 @@
+# The rule of weight, tried on forged towns
+
+What this is. The chair's rule of weight (Z-9 point 8) as one function (`src/domain/townEdit/townWeight.js`), tried on
+twelve forged towns, two of each size, with no crisis. Into each, the forge's own force put one, two and five
+institutions one, two and three sizes too big (where the catalogue has such sizes above the town), and two too
+small. Every scenario is shown five ways: the town without them; with them as the simulator forges it today; by the
+rule; by the rule with the road closed; by the rule under siege. NOTHING OF THE SIMULATOR IS CHANGED: the rule stands
+outside it until the owner's word.
+
+Made by `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2-tables.mjs <dir>`, 19:51 UTC on 2026-12-18;
+run twice, equal. One file a town (`thorp-a.md` to `metropolis-b.md`), `summary.md` (every scenario on one line),
+`alternatives.md` (the same scenarios under other settings), `own-size.md` (a proposed rule for an institution of the
+town's own size that is not working).
+
+## Faults first
+
+1. A POWER OF ITS OWN FOR A HOUSE THAT HOLDS NO POWER. Two sizes too big, every institution becomes a power named for
+   itself. So an aqueduct, a water system, a customs house or an annual fair becomes one of the town's powers ("Aqueduct
+   or water system 18" in Warmmoor, five houses two and three sizes too big). A public work belongs to the government
+   that built it, and a fair is a market day, not a party. SETTING I WOULD CHANGE: "public works to the seat" (a house
+   whose backing is the government alone feeds the governing power instead). Beside it in `alternatives.md`: in
+   Flachbrücke, two houses three sizes too big, the government's share by the rule rises from 8 to 46.
+2. THE WEIGHT IS BLIND TO WHAT A HOUSE CAN SWAY. Hired blades three sizes too big weigh 150, as much as a banking
+   district. The backing catalogue already gives each house a political weight from 0 to 3 (a well 0, a guild hall 3).
+   SETTING I WOULD CHANGE: "by political weight" (the size weight times that weight in thirds). Beside it: in
+   Unterwalde, one house three sizes too big holds 33 in place of 60, the elders 67 in place of 40.
+3. INCOME COUNTED TWICE, in 30 of 80 scenarios. The simulator already gives a forced house its own fixed line (a
+   guild's "Guild Licensing", a bank's "Financial Services"), and the rule adds a line named for the house beside it.
+   In Großgasse a city's craft guilds take 60 by the rule and 11 more as "Guild Licensing": 71 of the village's income.
+   Under siege the rule's line goes to nothing while the simulator's line stays. PROPOSED, NOT BUILT: the weight joins
+   the simulator's own line for that kind of house where the town has one, and that line follows how far the house
+   works. It needs the list of which line belongs to which kind of house (the keys in
+   `src/generators/economy/economicState.js`), written once where both can read it.
+4. INCOME FOR A HOUSE THAT EARNS NOTHING. The aqueduct of point 1 also takes a fifth of the village's income as if it
+   traded. PROPOSED, NOT BUILT: the income weight only by the share of the backing that trades (merchant, craft,
+   criminal, arcane); a public work adds power to the seat and no line.
+5. PROSPERITY MOVES TWO STEPS in 30 of 80 scenarios: once by the simulator itself (a forced market or guild sets its
+   flag), once more by the rule. The rule's "one step at most" holds for the rule alone. PROPOSED for the build into
+   the simulator: the step counted from the town without the institutions, so the two never add.
+6. FIVE HOUSES THREE SIZES TOO BIG LEAVE THE GOVERNMENT 4 TO 5 IN 100 in the hamlets and villages (12 in the thorps).
+   That is the owner's casino, five times over, and the government "still governs, in name" only as a name. With
+   faults 1 and 2 cured it holds 18 to 28 there. The lighter weights (25, 50, 100) give 5 to 8 only: the weights are
+   not the cure.
+7. ONE SIZE TOO BIG IN A CITY IS STRONG. Two houses one size too big carry Warmgasse's merchant oligarchy from 27 to
+   51. That is the rule as written (the power it backs gains a strong share); named, not judged wrong.
+8. "CUT OFF FROM TRADE" RARELY BITES. Only the simulator's 65 marked houses halve; among the forced houses here few
+   carry the mark, so the road closed moves little (Großgasse, the city's craft guilds: 60 to 43). A fair, an inn or a
+   house of games works in full with the road closed unless the setting "houses of passers need the road" is on
+   (W0's proposed list). "A poor road a quarter" moves only the marked houses (Breithafen 43 to 16, against 27 by the
+   half).
+9. THE SIEGE WORKS AS RULED: in all 80 scenarios the institutions' own powers fall to 0 and their lines go, and the
+   simulator's own siege (a War Council, the merchants down, a black market line) stands around them.
+10. THE SETTING FOR A KIND THE TOWN LACKS never came up in these towns (each held a power of the backing's kind or the
+   fallback's); it is shown in the cases only.
+11. THE FORCED HOUSES REPEAT: the script picks by size alone, spread over the shelves, so the same houses come back
+   in many towns (hired blades, a customs house, the craft guilds). The tables show the rule's shape, not every house.
+
+WHAT I WOULD SET: keep 25, 75, 150, the ceiling 150 and the half; turn on "by political weight" and "public works to
+the seat"; cure the income by fault 3 and fault 4 before the rule goes into the simulator; count the prosperity step
+by fault 5. The last column of `alternatives.md` shows the first two together.
+
+## An institution of the town's own size that is not working
+
+TODAY (W0): nothing follows. Under siege every income line stays, and only the shares around it move.
+
+THE SMALLEST RULE THAT MAKES THE OWNER'S "ALL INSTITUTIONS" TRUE OF INCOME (`own-size.md`): each line the simulator
+makes for a kind of house (markets, guilds, the port, the banks, the court, the gates, the garrison, the churches) is
+multiplied by how far the best-working house of that kind works, read as the rule of weight reads it; the lines are
+then worked out again to 100. Powers are left alone: a house of the town's own size counts there only as a presence.
+WHAT IT SHOWS, FAULTS FIRST: under siege a town's black market or shadow economy then holds 40 to 73 in 100 of its
+income (Warmgasse 73), because it is the one line no house makes; the tithes a siege brings vanish, since the churches
+are not working; the list of which line belongs to which house is matched by words and misses some (a metropolis's
+court fees stay). It may be that "under siege, nothing works" is too hard for a town's own houses, and the half would
+read better; the chair's to rule.
+
+## Other crises that stop work, in the simulator's own data
+
+- UNDER SIEGE: a house that needs a traded good is marked "critical": "Supply route severed. Operating at minimal
+  capacity or shut down." (`economicState.js`); its chains are impaired and the exports of the town's land stop
+  (`src/generators/computeActiveChains.js`).
+- OCCUPIED: read beside the siege in the exports of `computeActiveChains.js`.
+- The economy's output is cut for every crisis by its own factor (`src/generators/priorityHelpers.js :: getInstFlags`):
+  siege 0.45, famine 0.60, occupied 0.70, slave revolt 0.72, plague 0.75, in debt 0.85, politically fractured 0.85,
+  insurgency 0.88, wartime 0.88, mass migration 0.90, religious conversion 0.92. No house is named in it.
+- An isolated road: markets earn no tax (`economicState.js`), and an isolated thorp, hamlet or village exports
+  nothing (`computeActiveChains.js`).

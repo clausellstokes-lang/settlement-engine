@@ -1,0 +1,36 @@
+# The same scenarios under other settings
+
+Each cell: the share the institutions' own powers hold between them by the rule / the same with the road closed; then the governing power's share by the rule. Scenarios: the largest size the catalogue has above each town.
+
+| Town | Scenario | as ruled (25, 75, 150; half) | lighter (25, 50, 100; ceiling 100) | heavier (50, 100, 200; ceiling 200) | a poor road a quarter | lacking kind to the governing power | houses of passers need the road | by political weight | public works to the seat | political weight and public works to the seat |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Unterwalde (thorp-a) | One institution three sizes too big | 60 / 60; gov 40 | 50 / 50; gov 50 | 67 / 67; gov 33 | 60 / 60; gov 40 | 60 / 60; gov 40 | 60 / 60; gov 40 | 33 / 33; gov 67 | 60 / 60; gov 40 | 33 / 33; gov 67 |
+| Unterwalde (thorp-a) | Two institutions three sizes too big | 75 / 75; gov 25 | 67 / 67; gov 33 | 80 / 80; gov 20 | 75 / 75; gov 25 | 75 / 75; gov 25 | 75 / 75; gov 25 | 60 / 60; gov 40 | 37 / 37; gov 63 | 20 / 20; gov 80 |
+| Unterwalde (thorp-a) | Five institutions three sizes too big | 88 / 88; gov 12 | 83 / 83; gov 17 | 91 / 91; gov 9 | 88 / 88; gov 12 | 88 / 88; gov 12 | 88 / 88; gov 12 | 78 / 78; gov 22 | 71 / 71; gov 29 | 44 / 44; gov 56 |
+| Spitzbach (thorp-b) | One institution three sizes too big | 60 / 60; gov 40 | 50 / 50; gov 50 | 67 / 67; gov 33 | 60 / 60; gov 40 | 60 / 60; gov 40 | 60 / 60; gov 40 | 33 / 33; gov 67 | 60 / 60; gov 40 | 33 / 33; gov 67 |
+| Spitzbach (thorp-b) | Two institutions three sizes too big | 75 / 75; gov 25 | 67 / 67; gov 33 | 80 / 80; gov 20 | 75 / 75; gov 25 | 75 / 75; gov 25 | 75 / 75; gov 25 | 60 / 60; gov 40 | 37 / 37; gov 63 | 20 / 20; gov 80 |
+| Spitzbach (thorp-b) | Five institutions three sizes too big | 88 / 87; gov 12 | 83 / 82; gov 17 | 91 / 90; gov 9 | 88 / 86; gov 12 | 88 / 87; gov 12 | 88 / 87; gov 12 | 78 / 77; gov 22 | 71 / 68; gov 29 | 44 / 41; gov 56 |
+| Warmmoor (hamlet-a) | One institution three sizes too big | 60 / 60; gov 16 | 50 / 50; gov 20 | 67 / 67; gov 13 | 60 / 60; gov 16 | 60 / 60; gov 16 | 60 / 60; gov 16 | 33 / 33; gov 27 | 60 / 60; gov 16 | 33 / 33; gov 27 |
+| Warmmoor (hamlet-a) | Two institutions three sizes too big | 76 / 76; gov 7 | 66 / 66; gov 10 | 80 / 80; gov 6 | 76 / 76; gov 7 | 76 / 76; gov 7 | 76 / 69; gov 7 | 60 / 60; gov 12 | 76 / 76; gov 7 | 60 / 60; gov 12 |
+| Warmmoor (hamlet-a) | Five institutions three sizes too big | 89 / 86; gov 5 | 83 / 81; gov 7 | 90 / 90; gov 4 | 89 / 85; gov 5 | 89 / 86; gov 5 | 89 / 86; gov 5 | 80 / 77; gov 8 | 72 / 67; gov 22 | 60 / 55; gov 28 |
+| Langenfeld (hamlet-b) | One institution three sizes too big | 60 / 60; gov 14 | 50 / 50; gov 18 | 66 / 66; gov 12 | 60 / 60; gov 14 | 60 / 60; gov 14 | 60 / 60; gov 14 | 33 / 33; gov 24 | 60 / 60; gov 14 | 33 / 33; gov 24 |
+| Langenfeld (hamlet-b) | Two institutions three sizes too big | 76 / 76; gov 7 | 66 / 66; gov 9 | 80 / 80; gov 5 | 76 / 76; gov 7 | 76 / 76; gov 7 | 76 / 69; gov 7 | 60 / 60; gov 10 | 76 / 76; gov 7 | 60 / 60; gov 10 |
+| Langenfeld (hamlet-b) | Five institutions three sizes too big | 89 / 86; gov 4 | 83 / 81; gov 6 | 91 / 90; gov 3 | 89 / 86; gov 4 | 89 / 86; gov 4 | 89 / 86; gov 4 | 80 / 77; gov 7 | 71 / 67; gov 22 | 60 / 55; gov 27 |
+| Flachbrücke (village-a) | One institution three sizes too big | 60 / 60; gov 13 | 50 / 50; gov 16 | 67 / 67; gov 11 | 60 / 60; gov 13 | 60 / 60; gov 13 | 60 / 60; gov 13 | 60 / 60; gov 13 | 60 / 60; gov 13 | 60 / 60; gov 13 |
+| Flachbrücke (village-a) | Two institutions three sizes too big | 75 / 75; gov 8 | 66 / 66; gov 11 | 80 / 80; gov 6 | 75 / 75; gov 8 | 75 / 75; gov 8 | 75 / 75; gov 8 | 60 / 60; gov 13 | 37 / 37; gov 46 | 60 / 60; gov 13 |
+| Flachbrücke (village-a) | Five institutions three sizes too big | 89 / 85; gov 4 | 84 / 80; gov 5 | 90 / 88; gov 3 | 89 / 84; gov 4 | 89 / 85; gov 4 | 89 / 85; gov 4 | 86 / 83; gov 4 | 72 / 64; gov 21 | 73 / 66; gov 18 |
+| Großgasse (village-b) | One institution three sizes too big | 60 / 43; gov 19 | 50 / 33; gov 24 | 67 / 50; gov 16 | 60 / 27; gov 19 | 60 / 43; gov 19 | 60 / 43; gov 19 | 60 / 43; gov 19 | 60 / 43; gov 19 | 60 / 43; gov 19 |
+| Großgasse (village-b) | Two institutions three sizes too big | 75 / 69; gov 12 | 66 / 60; gov 16 | 80 / 75; gov 9 | 75 / 65; gov 12 | 75 / 69; gov 12 | 75 / 69; gov 12 | 60 / 43; gov 19 | 38 / 23; gov 49 | 60 / 43; gov 19 |
+| Großgasse (village-b) | Five institutions three sizes too big | 89 / 85; gov 5 | 83 / 80; gov 8 | 90 / 88; gov 5 | 89 / 84; gov 5 | 89 / 85; gov 5 | 89 / 85; gov 5 | 87 / 83; gov 6 | 71 / 64; gov 23 | 73 / 66; gov 20 |
+| Flachsteig (town-a) | One institution two sizes too big | 43 / 43; gov 15 | 33 / 33; gov 18 | 50 / 50; gov 13 | 43 / 43; gov 15 | 43 / 43; gov 15 | 43 / 43; gov 15 | 43 / 43; gov 15 | 43 / 43; gov 15 | 43 / 43; gov 15 |
+| Flachsteig (town-a) | Two institutions two sizes too big | 60 / 60; gov 10 | 50 / 50; gov 13 | 66 / 66; gov 9 | 60 / 60; gov 10 | 60 / 60; gov 10 | 60 / 60; gov 10 | 43 / 43; gov 15 | 30 / 30; gov 40 | 43 / 43; gov 15 |
+| Flachsteig (town-a) | Five institutions two sizes too big | 80 / 77; gov 5 | 70 / 69; gov 8 | 85 / 81; gov 4 | 80 / 77; gov 5 | 80 / 77; gov 5 | 80 / 77; gov 5 | 77 / 74; gov 6 | 64 / 60; gov 21 | 65 / 61; gov 18 |
+| Breithafen (town-b) | One institution two sizes too big | 43 / 27; gov 18 | 33 / 20; gov 21 | 50 / 33; gov 16 | 43 / 16; gov 18 | 43 / 27; gov 18 | 43 / 27; gov 18 | 43 / 27; gov 18 | 43 / 27; gov 18 | 43 / 27; gov 18 |
+| Breithafen (town-b) | Two institutions two sizes too big | 60 / 53; gov 12 | 50 / 43; gov 16 | 66 / 60; gov 11 | 60 / 49; gov 12 | 60 / 53; gov 12 | 60 / 53; gov 12 | 43 / 27; gov 18 | 30 / 18; gov 42 | 43 / 27; gov 18 |
+| Breithafen (town-b) | Five institutions two sizes too big | 80 / 75; gov 6 | 70 / 66; gov 8 | 84 / 80; gov 5 | 80 / 73; gov 6 | 80 / 75; gov 6 | 80 / 75; gov 6 | 78 / 72; gov 6 | 64 / 56; gov 21 | 66 / 58; gov 18 |
+| Kleinplatz (city-a) | One institution one size too big | 0 / 0; gov 22 | 0 / 0; gov 22 | 0 / 0; gov 18 | 0 / 0; gov 22 | 0 / 0; gov 22 | 0 / 0; gov 22 | 0 / 0; gov 22 | 0 / 0; gov 22 | 0 / 0; gov 22 |
+| Kleinplatz (city-a) | Two institutions one size too big | 0 / 0; gov 34 | 0 / 0; gov 34 | 0 / 0; gov 38 | 0 / 0; gov 34 | 0 / 0; gov 34 | 0 / 0; gov 34 | 0 / 0; gov 21 | 0 / 0; gov 34 | 0 / 0; gov 21 |
+| Kleinplatz (city-a) | Five institutions one size too big | 0 / 0; gov 23 | 0 / 0; gov 23 | 0 / 0; gov 22 | 0 / 0; gov 23 | 0 / 0; gov 23 | 0 / 0; gov 23 | 0 / 0; gov 20 | 0 / 0; gov 23 | 0 / 0; gov 20 |
+| Warmgasse (city-b) | One institution one size too big | 0 / 0; gov 42 | 0 / 0; gov 42 | 0 / 0; gov 52 | 0 / 0; gov 42 | 0 / 0; gov 42 | 0 / 0; gov 42 | 0 / 0; gov 42 | 0 / 0; gov 42 | 0 / 0; gov 42 |
+| Warmgasse (city-b) | Two institutions one size too big | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 64 | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 42 | 0 / 0; gov 51 | 0 / 0; gov 42 |
+| Warmgasse (city-b) | Five institutions one size too big | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 58 | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 51 | 0 / 0; gov 49 | 0 / 0; gov 51 | 0 / 0; gov 49 |

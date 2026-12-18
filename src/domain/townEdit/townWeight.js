@@ -1,5 +1,5 @@
 /**
- * domain/townEdit/townWeight.js — THE RULE OF WEIGHT (TOWN WEIGHT 1, W1): what an institution larger than its town
+ * domain/townEdit/townWeight.js: THE RULE OF WEIGHT (TOWN WEIGHT 1, W1): what an institution larger than its town
  * does to the town's powers and incomes. The chair's position of Z-9 point 8, the owner's to strike, NOT YET LAID
  * INTO THE SIMULATOR: this function stands outside the simulator's run, draws nothing and changes nothing it is
  * handed. A town record in; out, for each institution, its sizes, its size weight, how far it works and why, and its
@@ -32,6 +32,12 @@ import { conditionsOf, workingOf } from './weightWorking.js';
  * @property {number} ceiling                no institution weighs more
  * @property {number} poorRoadFactor         how far one works that needs a good the town lacks, on a poor road
  * @property {boolean} [passersNeedRoad]     whether `LIVES_ON_PASSERS` works by that factor on a poor road too
+ * @property {'own' | 'governing'} [lackingKind]  where a one-size share goes when the town lacks its kind and the
+ *                                            fallback's: a power of the institution's own, or the governing power
+ * @property {boolean} [politicalWeight]     whether the size weight is scaled by the backing catalogue's political
+ *                                            weight (0 to 3, read as a third each); a house of no weight weighs nothing
+ * @property {boolean} [civicToSeat]         whether an institution two sizes or more too big that backs only the
+ *                                            government feeds the governing power instead of a power of its own
  */
 
 /** @type {Readonly<WeightSettings>} */
@@ -40,6 +46,9 @@ export const WEIGHT_SETTINGS = Object.freeze({
   ceiling: 150,
   poorRoadFactor: 0.5,
   passersNeedRoad: false,
+  lackingKind: 'own',
+  politicalWeight: false,
+  civicToSeat: false,
 });
 
 const codepoint = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -107,7 +116,8 @@ export function weighTown(town, given = {}) {
   const rows = names.map((name) => {
     const sizes = sizesFromTown(name, tier);
     const above = sizes?.above ?? 0;
-    const sizeWeight = above > 0 ? Math.min(settings.bySize[Math.min(above, settings.bySize.length - 1)] ?? 0, settings.ceiling) : 0;
+    const bySize = above > 0 ? Math.min(settings.bySize[Math.min(above, settings.bySize.length - 1)] ?? 0, settings.ceiling) : 0;
+    const sizeWeight = settings.politicalWeight ? (bySize * (Number(backingRowFor(name)?.weight) || 0)) / 3 : bySize;
     const { working, reason } = workingOf(name, at, settings);
     return {
       name, sizesAbove: above, sizesBelow: sizes?.below ?? 0, sizeWeight, working, workingReason: reason,
@@ -128,14 +138,16 @@ export function weighTown(town, given = {}) {
   /** @type {Map<string, number>} */
   const own = new Map();
   for (const r of weighing) {
+    const civic = settings.civicToSeat && Object.keys(backingRowFor(r.name)?.shares || {}).join() === 'government';
     /** @type {Array<[string, number]>} */
-    const parts = r.sizesAbove === 1
+    const parts = r.sizesAbove === 1 || civic
       ? Object.entries(backingRowFor(r.name)?.shares || {}).map(([kind, share]) => [kind, Number(share) * r.weight])
       : [];
     if (!parts.length) { own.set(r.name, (own.get(r.name) || 0) + r.weight); continue; }
     const fallback = backingRowFor(r.name)?.fallback;
     for (const [kind, w] of parts) {
-      const to = leadOf(factions, kind) ?? (fallback ? leadOf(factions, fallback) : null);
+      const to = leadOf(factions, kind) ?? (fallback ? leadOf(factions, fallback) : null)
+        ?? (settings.lackingKind === 'governing' ? leadOf(factions, 'government') : null);
       if (to) raw.set(to, (raw.get(to) || 0) + w);
       else own.set(r.name, (own.get(r.name) || 0) + w);
     }

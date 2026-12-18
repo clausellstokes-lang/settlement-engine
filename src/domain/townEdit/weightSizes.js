@@ -1,5 +1,5 @@
 /**
- * domain/townEdit/weightSizes.js — how many sizes an institution stands above or below a town, read from the
+ * domain/townEdit/weightSizes.js: how many sizes an institution stands above or below a town, read from the
  * catalogue alone (TOWN WEIGHT 1, W1). Draws nothing.
  *
  * The FLOOR is the smallest size whose catalogue block lists the name (the forge's own reading of a forced
