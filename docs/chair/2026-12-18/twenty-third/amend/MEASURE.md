@@ -239,6 +239,20 @@ cast.
 
 A person's hooks live on the person and go with them. History events carry no person's id in the towns sampled.
 
+
+### What the simulator may offer a maker to pick, by the site's own rules (added after the chair's message of 17:06 UTC)
+
+The chair sent the owner's standing rules that bind what an adding page or a list of options may offer. Each is
+measured here against the code: where it is kept, and whether a catalogue or a pool could break it once a maker can
+pick.
+
+| Rule | Where the site keeps it today | Could a pick break it? |
+|---|---|---|
+| a settlement says nothing of how a person looks, talks or fidgets | the record keeps `physical`, `personality.tell` and `personality.speech` ((M5), attributes 5 to 10), and nothing draws them: no component under `src/components` reads them (RUN: `grep -rn "physical\|\.speech\|personality\.tell" src/components --include=*.jsx`, one hit, a comment), and the printed file says so in its own comment (`src/pdf/lib/viewModel.js` lines 724 to 727) | YES, if a person's page offered those pools. (M10) leaves them out of every form and every list of options; what a maker types is the maker's own |
+| no districts and no taverns while the maps are closed | the catalogue HOLDS them (RUN, the catalogue scanned by name: `node docs/chair/2026-12-18/twenty-third/amend/scripts/m3-taverns.mjs`): 11 rows by tier (8 names) of inns, taverns and alehouses, hamlet to metropolis (for example `Wayside inn`, `Alehouse`, `Taverns (5-20)`, `Inns and taverns (district)`, `Coaching inn`) and 29 rows by tier (16 names) named a district or a quarter, the inns' district counted with the inns (`Stable district`, `Warehouse district`, `Alchemist quarter`, ...). The simulator forges them as ordinary houses, each with its keeper as a person (the town of (M2) seed `amend-m2-4` holds `Taverns (5-20)` and its keeper `npc_taverns_5_20`), and the Institutions tab prints them with a description (`src/domain/display/institutionVocabulary.js` lines 196 and 214). No filter on them was found under `src/domain/display` or the tabs (RUN, `grep -rni tavern`) | YES: an adding page drawn from the catalogue would offer them. (M10)'s U3 leaves out every row whose name is an inn, a tavern, an alehouse, a district or a quarter until the maps open; WHETHER TODAY'S FORGED TAVERNS AND DISTRICTS STAND AGAINST THIS RULE is the chair's to rule (named, not measured further) |
+| never a slur in any pool | the one guard is `src/lib/civility.js :: checkCivility` over `src/data/civilityLists.js :: TERMS`, 8 words seeded from migration 075's profanity list, applied to text a person writes for the public, not to the simulator's pools | RUN: `node docs/chair/2026-12-18/twenty-third/amend/scripts/m3-pool-civility.mjs`: 10,634 strings of the people's data, the names, the catalogue, the crises and the goods; 0 refused. That proves only that none of the 8 words is there: NO LIST OF SLURS EXISTS in the code and nothing holds the pools to one. A pool opened for picking would need a case that holds it so |
+| the words on a screen | the code's names (pool, seed, id, generate, reroll, engine) never reach a control's label | the town editor's controls must take the site's words: "forge" for making the town, "regenerate" for making a part again, "the simulator" for what makes it. MEASURE.md uses the code's names; no screen word is drafted here but (M10)'s names for controls, old beside new |
+
 ## (M4) What reads what
 
 The order RUN (`getStepOrder()` after `src/generators/steps/index.js` registers the steps); the reads and writes from
@@ -481,9 +495,9 @@ leaves the town copy untouched until "Save" ((R7)).
 
 | # | Unit | What it needs | What it risks | Turns |
 |---|---|---|---|---|
-| U1 | ADD AND REMOVE A PERSON, scoped. A short form (name, a role of this town, a house or none); the engine fills the rest on the person's own stream (`generateSingleNPC` keyed by the minted id) and draws their tie (`drawTies` with `sources`); a removal cleans the ties, the handler, the crisis cast and the two lines that name people in prose (the pressure line, the prominent tie). Shown before it is applied by the before-and-after view that exists (`regenerationDelta.js`). | path B as it is ((M2): 1 untouched person moved of 492, the floor); D1 for R3 | the town-wide sets of lines taken (a newcomer must read them, not reset them); prose that names a removed person | 3 |
-| U2 | A PERSON'S PAGE: another option of the pool for each attribute, in the engine's order ((M5)), each option filtered by what is above it, what is below kept where it still fits and dealt again where not, the list shown first ((R5)). | U1; field declarations for temperament, flaw, tell, speech, looks, secret, presentation, hooks, goal, each with its pool and its "still fits" test (`drawDeclared`'s `needs` and `excludes` are a start) | the tests of fit are new code for each pool; a goal reads the ties | 4 |
-| U3 | THE FIT OF A HOUSE, gathered: one predicate that draws nothing and answers fits, or does not fit and why ((R4)), from the guards spread through `assembleInstitutions.js` and its five passes. Read-only; ships as the adding page's list. | nothing | a predicate that disagrees with the engine's own passes: held by a case that compares them on the census towns | 2 |
+| U1 | ADD AND REMOVE A PERSON, scoped. A short form (name, a role of this town, a house or none; NO field for looks, speech or a habit); the engine fills the rest on the person's own stream (`generateSingleNPC` keyed by the minted id) and draws their tie (`drawTies` with `sources`); a removal cleans the ties, the handler, the crisis cast and the two lines that name people in prose (the pressure line, the prominent tie). Shown before it is applied by the before-and-after view that exists (`regenerationDelta.js`). | path B as it is ((M2): 1 untouched person moved of 492, the floor); D1 for R3 | the town-wide sets of lines taken (a newcomer must read them, not reset them); prose that names a removed person | 3 |
+| U2 | A PERSON'S PAGE: another option of the pool for each attribute the site prints, in the engine's order ((M5)), never the looks, the tell or the speech, each option filtered by what is above it, what is below kept where it still fits and dealt again where not, the list shown first ((R5)). | U1; field declarations for temperament, flaw, secret, presentation, hooks, goal, each with its pool and its "still fits" test (`drawDeclared`'s `needs` and `excludes` are a start) | the tests of fit are new code for each pool; a goal reads the ties | 4 |
+| U3 | THE FIT OF A HOUSE, gathered: one predicate that draws nothing and answers fits, or does not fit and why ((R4)), from the guards spread through `assembleInstitutions.js` and its five passes; inns, taverns, alehouses, districts and quarters left out while the maps are closed. Read-only; ships as the adding page's list. | nothing | a predicate that disagrees with the engine's own passes: held by a case that compares them on the census towns | 2 |
 | U4 | ADD AND REMOVE A HOUSE, scoped: the row appended or taken out; its person by U1; the parts worked out from the roster (services, economy, defense, power) worked out again over the held roster with NO draw of the roster or the people; what the power change causes (a membership, a goal that named the power) listed and dealt again, nothing else ((R1)). | U1, U3, D1, D2 | the economy step draws (a good's chance) and its readings were taken before the repair passes ((M6) point 5): a re-derivation over a held roster may move figures the forge never had; the census of births must not move for an unedited town | 8 |
 | U5 | ADD AND REMOVE A CRISIS, scoped: the crisis, the powers and roles it brings, its cast, its tensions; what no longer fits listed. A crisis brought by the town's state (a famine from its food) is listed with its reason and is not removable. | U4's re-derivation of power; D1 | a crisis touches goals and hooks of nearly everyone ((M2): 476 of 486 in path A); the line between caused and uncaused must be ruled per part | 6 |
 | U6 | ADD AND REMOVE A TRADE GOOD: first one list of the town's goods with one writer and each good's source kept (the table, a resource, a chain, the route), then add and remove on it, the economy's figures following. | U4's re-derivation of the economy | today an export has several writers ((M2) point 3); the Compendium has no list of goods, so the adding page has nothing to reuse | 5 |
@@ -514,10 +528,23 @@ THE SITE DOES NOT HAVE, named: the list of what a change adds, changes and remov
 nearest is the before-and-after card of a re-roll (`primitives/RegenerationDeltaCard.jsx`), which would need drawing
 in the new look. The words rules bind its lines (no forecast of a wait, no reassurance, the fewest words).
 
-**WHAT A SETTLEMENT NEVER SAYS** binds what the adding page may offer (Z-5 point 13 (e)). Its particulars went to this
-seat by message at 17:06 UTC and had not reached this seat when this was written; the plan above offers only what the
-engine itself would make (U3), which already leaves out what the town's content profile and world refuse. Read again
-when the message is in.
+**WHAT A SETTLEMENT NEVER SAYS** binds what the adding page may offer (Z-5 point 13 (e)); measured under (M3), last
+part. In the plan: no form or list offers looks, speech or a habit (U1, U2); no inn, tavern, district or quarter is
+offered (U3); every pool opened for picking is first held by a case against a list of words never to be carried
+(none exists: a new list of words is the owner's to give); every control takes the site's words.
+
+**THE PAGES' SKETCH, under the site's rules.** One gold press a view ("Save"); every field keeps its label in place;
+nothing shows only under the pointer (a pick's "what else this changes" is a line on the page, not a hint); no text
+under 14 px on a desk or 12 px on a phone; no box with rounded corners and no shadow; every colour one of the house's
+named colours. NAMES FOR CONTROLS (c, new words, old beside new for the owner's striking; there is no old):
+
+| Control | New |
+|---|---|
+| the mark that adds a house, a crisis, a good or a person | (+), spoken "Add" |
+| the mark that removes one | spoken "Remove" |
+| the press that makes a person's line again | "Regenerate" |
+| the main press | "Save" |
+| the other | "Cancel" |
 
 ## FAULTS FOUND
 

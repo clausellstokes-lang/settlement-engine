@@ -9,7 +9,9 @@ made at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Start fi
 ## Pushes
 
 1. `cb220842f6c5`: (M1), (M2), the scripts and the table. Sent to the chair with (M2)'s table.
-2. This push: (M3) to (M10) and FAULTS FOUND.
+2. `70664540f949`: (M3) to (M10) and FAULTS FOUND. Sent to the chair.
+3. This push: the chair's message of 17:06 UTC measured into (M3) (what the simulator may offer) and (M10); two
+   scripts more (`scripts/m3-taverns.mjs`, `scripts/m3-pool-civility.mjs`).
 
 ## What is measured
 
@@ -34,14 +36,15 @@ stream of their own; the pinned path already holds the rest). Plan: four rulings
 
 ## What is open
 
-- The chair's message of 17:06 UTC (what a settlement never says, which binds the adding page) had not reached this
-  seat when (M10) was written: read it when it comes and amend (M10)'s last part.
+- For the chair: whether the taverns, inns, districts and quarters the simulator forges today stand against the
+  owner's rule while the maps are closed ((M3), last part).
+- No list of words never to be carried exists in the code; a pool opened for picking needs one (the owner's to give).
 - The Edit kit's part-by-part list of composed parts is owed by that lane with each tab; (M5) uses its tab-by-tab
   table.
 
 ## Findings sent by message only
 
-None.
+One, at push 3.
 
 ## SIGNED BY THE SEAT (N-96)
 
