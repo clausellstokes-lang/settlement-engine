@@ -155,8 +155,17 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
           line.removeAttribute('data-two'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
           if (st) { const e = document.createElement('span'); e.className = 'lk-act__state'; e.textContent = st; line.querySelector('.lk-act__press').after(e); }
           if (!mk) line.querySelector('.lk-act__help')?.remove();
-          const one = line.scrollWidth <= line.clientWidth + 0.5; li.remove();
-          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : 'does not fit'}`;
+          const one = line.scrollWidth <= line.clientWidth + 0.5;
+          // R3's form, where one line does not hold it: the part marks the line `data-two` and only its quiet word goes under
+          let two = false;
+          if (!one && st) {
+            line.setAttribute('data-two', '');
+            const p = line.querySelector('.lk-act__press').getBoundingClientRect(); const q = line.querySelector('.lk-act__state').getBoundingClientRect();
+            const m = line.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null;
+            two = line.scrollWidth <= line.clientWidth + 0.5 && q.top >= p.bottom - 1 && (!m || m.top < p.bottom);
+          }
+          li.remove();
+          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : two ? 'the quiet word under' : 'does not fit'}`;
         });
         return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits,
           spill: parseFloat(getComputedStyle(box).getPropertyValue('--wash-box-dl')) || 0 };
@@ -167,7 +176,14 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       expect(Math.abs(m.box[2] - want), `at ${width}: the box ${m.box[2]}, the ruled ${want}`).toBeLessThanOrEqual(1);
       expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
       expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
-      expect(m.fits, `at ${width}`).toEqual(FOUR.map(([w, st, mk]) => `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: one line`));
+      // THE CHAIR'S RULING OF 17:38 UTC ON 2026-12-18, (a): the four lines whole on one line where the box reaches 13.5rem; under
+      // it R3's second line is the designed form, so a line that one line cannot hold carries its quiet word under the words
+      const wide = m.box[2] >= 13.5 * m.rem - 1;
+      expect(m.fits, `at ${width} (the box ${m.box[2]}, ${wide ? 'at' : 'under'} 13.5rem)`).toEqual(FOUR.map(([w, st, mk], i) => {
+        const name = `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}`;
+        if (wide) return `${name}: one line`;
+        return m.fits[i] === `${name}: one line` ? m.fits[i] : `${name}: the quiet word under`;
+      }));
     }
   });
 
