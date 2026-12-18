@@ -528,7 +528,7 @@ export async function fetchPublicDossier(slug, { answer = null } = {}) {
  * already sanitized the dossier; sanitizeDossier's party-link road applies the projection and the
  * veil. No votes / reactions / view-bump (public-gallery features an unlisted world is absent from).
  * @param {string} slug the unlisted slug
- * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
+ * @param {{ throwOnError?: boolean, answer?: any }} [options] `answer`: the preview's payload (U2g), mapped with no read; `throwOnError`: a failed read throws instead of
  *   reading as a missing link (a live refresh keeps the page on a failure)
  */
 export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
