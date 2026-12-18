@@ -35,7 +35,7 @@ import { swatch, serif_ } from '../theme.js';
 const RINGS = Object.freeze({
   none: null,
   plain: 'rgba(0,0,0,0.14)',
-  gold: '#c8a44a',
+  gold: swatch['#C9A24C'], // the house's named gold (the chair, 17:03 UTC on 2026-12-18), which the plate's circle reads too
 });
 
 /**

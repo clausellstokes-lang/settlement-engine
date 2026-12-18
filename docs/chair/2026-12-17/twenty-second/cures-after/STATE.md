@@ -162,7 +162,8 @@ point 5.
 | 25 | `9b202a69d2` | CURES AFTER 5: STATE: L25 (a)'s attribution by module (Y-17 point 2 (e)), made and sent; nothing built |
 | 26 | `6d4be0b425` | CURES AFTER 5: (ii) L28's three files: the doors' About pair re-aimed to STRICT H 1's ruled words; ARM 1 of the citation walker cured; ARM 2 named |
 | 27 | `da9c2907a9` | CURES AFTER 5: L29 `deepCraftKillList` (2): the signed-out circle reads the avatar's circle and ring from one source |
-| 28 | (this commit) | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
+| 28 | `e831034e17` | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
+| 29 | (this commit) | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -679,6 +680,18 @@ server centres them on the base too (its style order differs), so no browser cas
 - A SLIP AND A SURPRISE, SAID: the L29 commit was made while push 26's hook still ran (the rule forbids it); the remote then
   stood at that commit (`da9c2907a9`) through push 26's process, and the seat's own push 27 ran the full check in its hook and
   stopped at `validate:packets` (HELD, Y-15 (c)). Nothing forced; the remote equals the local commit.
+  HOW (two lines, the chair's 17:03 ask): push 26 printed "9b202a69d2..6d4be0b425" yet the remote read `da9c2907a9` at once: the
+  commit made in the tree while push 26's hook ran rode that push's process; push 27 then had no ref to send, and the hook's rule
+  for "a push with no ref" ran the whole check, which stopped at `validate:packets`. NOW: no commit is made in the tree while a
+  push's hook runs there; the seat waits for the push's exit line first. Push 28's hook PASSED: its exit line "EXIT 0", "da9c2907a9..e831034e17".
+- THE CHAIR'S RULINGS OF 17:03 UTC (read at once): pushes 22 to 24 and 28 accepted. (1) PUSH 27 TURNED ROUND (push 29): the
+  avatar's gold ring reads the house's named gold `swatch['#C9A24C']`, and the plate's circle reads it through `ringOf('gold')`;
+  no gold literal left in PublicAvatar; `tests/ui/galleryVisitorGuarantee.test.jsx` (53) re-aimed from the literal `#c8a44a` to
+  `swatch['#C9A24C']`. (2) QUESTION 2, SampleCard's tags line (push 29): `FS['14']` at every width (the smallest size that
+  clears the owner's floors, 14 px on a desk and 12 on a phone): the census's `misclassified` arm green. (3) QUESTION 1: the
+  stylesheet arm FIRST (every font-size of every sheet a route reaches, resolved, against the floors), red first; cure each red
+  by the smallest clearing size; ONLY THEN bank the inline count; if the arm reds more than about fifteen places, stop after the
+  measure and send the table.
 
 ## CURES AFTER 4 CLOSED
 
@@ -732,7 +745,10 @@ CURES AFTER 5'S CHOICES, FOR STRIKING:
 
 - (L28 census) the three error lines set at 12 px (`FS.sm`), the words' floor for needed words, rather than on a phone helper
   (which would leave them 11 px on a desk, under that floor).
-- (L29) the signed-out circle's ring takes the avatar's gold (`#c8a44a`, from `#C9A24C`) so that both circles read one source.
+- (L29, TURNED ROUND BY THE CHAIR, push 29) the avatar's gold ring: OLD `#c8a44a` (PublicAvatar's own literal), NEW `#c9a24c`
+  (`swatch['#C9A24C']`, the house's named gold); the plate's signed-out circle stays at the house gold it always had.
+- (Q2, push 29) SampleCard's tags line: OLD 11 px at 1440 and 12 px at 390 (`chromeFontSize(FS.xs, mobile)`), NEW 14 px at both
+  (`FS['14']`). LIBRARY SHEET 1's "size as before" yields to the owner's floors (the chair's ruling).
 - (L28 raw button) the seat component kept in `App.jsx` (module scope), not a new file: no new row in the raw-button
   baseline, and the bar's code stays beside its styles.
 
