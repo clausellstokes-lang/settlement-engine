@@ -32,7 +32,9 @@ in the section CURES AFTER 5 below.
 A successor on another account starts here alone.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
-(push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); NEXT (d) L28's census, (e) L25's attribution and the
+(push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); (d) the /settlements
+rise CURED (push 23), the rest of (d) MEASURED and NAMED TO THE CHAIR (see CURES AFTER 5, L28 census); NEXT (e), (f), then (d)'s
+banking on the chair's word L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -144,7 +146,8 @@ point 5.
 | 20 | `38128474a62f` | CURES AFTER 4, after its close, on the chair's ruling of 09:01 UTC: ARM 3's `ActionLine.jsx :: node` banked under one ruled after-base reason; L19 whole |
 
 | 21 | `4735f336fe81` | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
-| 22 | (this commit) | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
+| 22 | `7e84302b2` | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
+| 23 | (this commit) | CURES AFTER 5: L28 census (Y-17 point 2 (d)): the one rise, `/settlements` (and `/gallery`) bare 0 to 3, cured at the words' floor; the census measured by file |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -570,6 +573,31 @@ server centres them on the base too (its style order differs), so no browser cas
   equal (`a37208674e0a6e9c`). The 25 unit files that read App.jsx: the same 6 reds as the base table (`deepCraftKillList` 2,
   L29; `phoneChromeFloor.census` 3, L28 (d), its output equal line for line on the old and new App.jsx; `staffOnlyRoute` 1),
   the rest green.
+- L28 census, Y-17 point 2 (d) (push 23, in part). MEASURED BY FILE FIRST: a scratch script runs the census's own
+  derivation (`routeClosures`, the shell crawl) and its own scanner (`censusOfSource`) over a tree and writes each file's
+  judged sites; run at `57174a757e^` (2,005 judged, 582 files), `57174a757e` (1,942, 586) and the tip (1,345, 613). THE FALL
+  2,005 to 1,345 (net -660) is in 179 files, nearly all to zero: the dossier's tabs (`EconomicsTab` 53, `DefenseTab` 31,
+  `WarTab` 25, `ViabilityTab` 18, `RelationshipsTab` 17, `HistoryTab` 14, ...), the Compendium's (`RegistryHubs` 22,
+  `CatalogTabs` 20), the create form's (`ConfigurationPanel` 21, `InstitutionalGrid` 12, `ServicesTogglePanel` 9,
+  `TradeDynamicsPanel` 9), the Account page's, the landing's. THE CAUSE, read in the diffs: the inline `fontSize` sites left
+  for class names whose sizes live in stylesheets (the site grammar's sheets and the organic look's `var(--lk-tN)` sheets,
+  whose smallest step, `--oc-type-uiS`, is `clamp(0.75rem, ...)`, 12 px at least). The census by its own header reads only
+  inline JSX (the stylesheet is the rendered walk's); the sheet guards (`tests/design/siteGrammarSheet.test.js`, the public
+  census's sheet arm) read some sheets and not others: NAMED TO THE CHAIR (below). New inline forms at the tip, each at or
+  above the floor: `NOTE_SIZE` (the prose floor), `TITLE_SIZE` and `PRESSED_FLOOR` (14), `desk14(FS.md)`, two `var(--oc-type-*)`
+  strings. THE ONE RISE, CURED (not banked): `/settlements` bare 0 to 3 (and `/gallery` 0 to 3): three error lines at 11 px
+  (`generate/SaveToLibraryButton.jsx` two `role="alert"` lines, `generate/ExportDraftButton.jsx` one), newly reached from
+  those routes; each set at 12 px (`FS.xs` to `FS.sm`), the words' floor for needed words at both widths (CURES LOOK 1, unit
+  (12)); no word changed. Both rows' bare lines gone; `/forge` (owned) 97 to 94. The 27 unit files that name the two
+  components: green but the base's reds (`oneList.walker` 1; the census's own 3, as below).
+  NAMED TO THE CHAIR, NOT BUILT: (1) whether a site that left for a stylesheet is "a form the walk does not judge" that the
+  walk must be taught (a stylesheet arm), or is judged by the sheet guards and banked; the measure: about thirty stylesheets
+  reached by routes have no font-size guard (the organic look's sheets, `accountSheet.css`, `galleryVisit.css`), and one of
+  them sets sizes under the floors (`galleryVisit.css`: `.gv-comment__maker` 0.68rem, `.gv-comment__pinned` 0.8rem,
+  `.gv-comments__count` 0.85rem); (2) the census's third red, `misclassified`: `settlements/SampleCard.jsx:68`, the samples'
+  tags line, a plain `<p>` on the chrome helper (12 px on a phone where the rendered walk holds a plain line to 14); LIBRARY
+  SHEET 1 unit 4 kept "the words and their size" by the chair's order; the cure is `proseFontSize` (14 px on a phone, a
+  look change) or a ruling row (a row that lets a site off: a kept stop). Banking waits for (1).
 
 ## CURES AFTER 4 CLOSED
 
@@ -615,6 +643,13 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 ## SIGNED BY THE SEAT (N-96)
 
 - (CURES AFTER 5) none yet.
+
+CURES AFTER 5'S CHOICES, FOR STRIKING:
+
+- (L28 census) the three error lines set at 12 px (`FS.sm`), the words' floor for needed words, rather than on a phone helper
+  (which would leave them 11 px on a desk, under that floor).
+- (L28 raw button) the seat component kept in `App.jsx` (module scope), not a new file: no new row in the raw-button
+  baseline, and the bar's code stays beside its styles.
 
 - `scripts/.raw-button-baseline.json` (CURES AFTER 3): rows `src/components/SettlementDetail.jsx` and
   `src/components/new/tabs/ServicesTab.jsx` out. Cause: neither file draws a raw button now (L28).

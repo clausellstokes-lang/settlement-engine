@@ -157,7 +157,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
             : 'Save to Library'}
         </Control>
         {saveError && (
-          <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+          <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
             {saveError}
           </div>
         )}
@@ -177,7 +177,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         {saved || (activeSaveId != null && Control !== Button && !saving) ? 'Saved to Library' : saving ? 'Saving...' : 'Save to Library'}
       </Control>
       {saveError && (
-        <div role="alert" style={{ color: swatch.danger, fontSize: FS.xs, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
+        <div role="alert" style={{ color: swatch.danger, fontSize: FS.sm, fontFamily: sans, maxWidth: 420, textAlign: 'center' }}>
           {saveError}
         </div>
       )}
