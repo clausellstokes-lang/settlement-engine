@@ -23,7 +23,9 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F7) the trade goods: A MEASURE FIRST | MEASURED: `MEASURE-F7.md` beside this file, with `scripts/f7-attr.mjs` and `scripts/f7-rerun.mjs`; RULED by the chair at 22:27 UTC | `8c5617567` |
 | (F6) the crisis's warning and one sentence, as ruled at 22:06 UTC | built, cases green, plants shown | `d0df374f9` |
 | (F7) (a) `tradeGoodsHeld`, (b) `goodFit` as an export, (c) `goodChoices`, and the words drafted | built, cases green, plants shown | `697540744` |
-| (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | this push |
+| (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | `e7a744a24` |
+| (F7) (d) RULED at 23:11 UTC as built; the import's words as ruled and the import's warning, with its one key on the allow row | built, cases green, plants shown | this push |
+| THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC) | NOT BEGUN: the successor's first unit | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -370,14 +372,20 @@ The strict-domain gate holds at its ceiling; the linter is clean on every file t
   made a reason (2 red); the powers' wants forgotten (1 red); the folding made a reason (1 red); an import sentence's
   stop dropped (2 red, `cc10efc943b6`).
 
-| Code | Drafted sentence, for the chair's ruling |
+RULED BY THE CHAIR AT 23:11 UTC: (d) stands as built (the chance is not a reason; no cap for imports); the words as
+drafted but `no-trade`; and an import's warning, its key `forceWarningImport` the ONE more key on the style law's allow
+row, FOR THE MERGER. PLANTS: the key off the row reds the ratchet and the row's case (`643cbca68699` equal after); the
+warning's words moved red its case (`f149dd9fbc83` equal after).
+
+| Code | Ruled sentence |
 |---|---|
 | `already-held` | "Eastwick already imports it." |
-| `no-trade` | "Eastwick is an isolated hamlet: nothing comes in." |
+| `no-trade` | "Eastwick is an isolated hamlet: it imports nothing." (my draft "... nothing comes in.", struck) |
 | `theme` | "Outside Eastwick's themes." |
 | `not-asked` | "Nothing in Eastwick needs it." |
 | fact `folded` | "Counted under Grain, which Eastwick already imports." |
 | fact `by-chance` | "One of Eastwick's institutions may import it." |
+| the warning | "You can add it anyway. The simulator would not import this here, so parts of Eastwick may stop adding up." (`importForceWarning`) |
 
 The warning and the cap name "the simulator": their two keys (`forceWarningGood`, `goodCapFull` of `FORCE_WARNING`) join
 the style law's allow row, FOR THE MERGER; the baseline is not re-recorded; the walker's case names five keys.
@@ -552,7 +560,7 @@ search's first match stays as it was.
 
 ## FOR THE MERGER
 
-- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, five keys since TOWN FIT 2's crisis and goods words)
+- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, six keys since TOWN FIT 2's crisis, goods and import words)
 - `src/domain/townEdit/importFit.js` and `tests/domain/townEdit/importFit.test.js` are new (F7 (d)).
 - `src/domain/townEdit/goodFit.js`, `tradeGoodsHeld.js`, `tests/domain/townEdit/goodFit.test.js` and `tests/copy/townFitGoods.test.js` are new (F7). and
   `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
@@ -590,30 +598,44 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 
 ## RESUME PLAN
 
-TOWN FIT 1 CLOSED at `a387a07ee` (21:13 UTC on 2026-12-18). TOWN FIT 2 was seated from that tip; (F1) to (F5) and the
-warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (`1ffa66977`, the ruled words `d0df374f9`); (F7)'s measure `8c5617567` was ruled and (F7) (a) to (c) are built. A
-SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
+TOWN FIT 1 CLOSED at `a387a07ee`. TOWN FIT 2 CLOSED NEAR ITS LINE at this push (about 23:20 UTC on 2026-12-18), past two
+thirds of its context, as the chair's message of 23:11 UTC orders: it built (F6) and (F7) whole and the chair's rulings
+on their words; nothing of what is built waits for a fix. A SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
    TOWN FIT 1's start file, Z-1 and after on the chair's record (`lane/chair-2026-11-08`,
-   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`), then this STATE. Check out
-   `lane/town-fit-2026-12-18` at its remote tip; `npm ci`. The base figures of this STATE are yours (COMMON 16 (d)).
-2. THE CHAIR'S WORD OF 21:38 UTC, binding, not yet on the record when (F6) was built: markets and taverns DO carry the
-   simulator's mark of needing trade; only an institution that depends on trade stops or is diminished, in four states
-   (under siege, cut off from trade, under plague, occupied), read by the weight's function on
-   `lane/town-weight-2026-12-18`; this lane adds no second reading of them and builds no weight. The door
-   (`lane/town-people-2026-12-18` at `8093fd6356009c2da51f7ef6d8a0bc82bd659006`) lists what a change leaves empty
-   (`left`) and catches a kind that throws (`kind_failed`): this lane builds no kind; it hands the kinds' builders
-   what they need and says in STATE which function answers which question. Every new sentence a maker reads goes to
-   the chair; none ships as final.
-3. (F6)'s words are RULED (the chair, 22:06 UTC: as drafted, one sentence changed) and the crisis's warning is BUILT;
-   both are for the owner's reading on the built page.
-4. (F7) IS BUILT WHOLE: (a) to (c) at `697540744`; the ruled words and (d), the fit as an import, in this push, whose
-   message carries the import's drafted words and ends the turn. WHAT REMAINS: the chair's word on the import's words and
-   its reading of the functions; then this lane's close (or a unit the chair names). The two rows TO FIX AFTERWARDS are
-   above, with the chair, for the owner.
-5. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
-   and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
-   them in a pushed file. The crisis gated at "town" is reached in the cases by its gate (`requiresTier`), never by its
-   words.
-6. A forge in a plain node script runs out of memory past about fifty towns in one process: scan in chunks of fifty.
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`; Z-10 point 3 corrects Z-9 point 8 and points 3
+   and 7 name the fit), then this STATE. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`. Its figures
+   are yours (COMMON 16 (d)). The chair said at 23:11 UTC that it would read (F7) whole (both pushes) and send its word:
+   look for an entry after Z-10 naming TOWN FIT, and build any ruling there FIRST.
+2. NEXT UNIT: THE KINDS TO COME, A MEASURE, NOTHING BUILT UNDER `src/` (the chair's point 3 of 23:11 UTC, given here in
+   full, since a successor holds none of its messages). The town editor will add and remove a crisis, an export and an
+   import through the one door (`lane/town-people-2026-12-18`, `src/domain/townEdit/door.js :: applyTownChange`), each
+   worked out as the simulator would. Measure by scripts under this folder (`scripts/`) and send the chair the answers
+   BY MESSAGE (function, file and line; counts; no sentences); that message ENDS THE TURN.
+   CRISES. (a) Where the record holds its crises and what one crisis's record holds. (b) How the forge takes a crisis the
+   maker picks at the forge: the setting, the function that writes a picked crisis, what it draws (start:
+   `steps/resolveStress.js`, `stressGenerator.js :: generateStress` modes 0 to 2, `buildStressEntry`). (c) With the
+   roster and the people held, run the forge's own run from the record's settings three times on the fourteen towns:
+   with the crises as held, with one more (one `crisisFit` says fits), and with one fewer: the parts and fields that
+   come back different, and whether anything differs that the crisis's own writers do not write. THE APPROACH TO COPY:
+   `src/domain/townEdit/houseWorking.js :: workTown` on `lane/town-house-2026-12-18` (the forge's own run with a watcher
+   that sets held parts back): read it by `git show`, change nothing of it, copy the approach into the script. (d) What
+   a crisis writes on people (the cast, the levers, the hooks) and on institutions, by which functions, from which draws
+   (`steps/resolveCrisisCast.js`, `assembleSettlement.js`).
+   GOODS. (a) Every function that READS the list of exports or of imports after it is written, and what it writes from
+   it (incomes, prosperity, dependencies, sentences); if nothing reads a list after it is written, say so plainly. (b)
+   The step after which each list is final, so that a maker's added good can be set back after it in a later working:
+   THE MAKER'S ADDED GOOD ALWAYS STANDS (start: `economicState.js` from line 764, `steps/economyReconcilePass.js`,
+   `steps/generateEconomy.js` lines 78 to 314). (c) For one fitting export (`goodFit`) and one fitting import
+   (`importFit`) added on each of the fourteen towns: what comes back different downstream, by part.
+   THE DOOR. For each of the six kinds (add and remove a crisis, an export, an import): a proposal in codes alone: the
+   refusals, the lines of what changed, the lines of what is left (the door's `left` list and `kind_failed` refusal are
+   in Z-10 point 5).
+3. The standing rules of this lane: the two institution rows the chair named are reached by catalogue id alone in every
+   pushed file and kept out of every picture; the crime chains' two rows and the good they make stay out of every
+   fixture and example; the crisis gated at "town" is reached in cases by its gate (`requiresTier`), never by its words.
+   Every new sentence a maker reads goes to the chair; none ships as final.
+4. A forge in a plain node script runs out of memory past about fifty towns in one process: scan in chunks of fifty.
+   The fourteen towns: seeds `amend-m2-0` to `amend-m2-13`, settings in `tests/domain/townEdit/goodFit.test.js ::
+   AMEND_TOWNS`.

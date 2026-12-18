@@ -3,7 +3,7 @@
 // warning and the cap in the chair's form; and THE GUARANTEE: for every resource, every size and every code, the sentence
 // holds no "undefined", no empty place and no doubled space, and ends with one full stop.
 import { describe, it, expect } from 'vitest';
-import { goodReasonSentence, goodFactSentence, goodForceWarning, importReasonSentence, importFactSentence } from '../../src/copy/townFit.js';
+import { goodReasonSentence, goodFactSentence, goodForceWarning, importReasonSentence, importFactSentence, importForceWarning } from '../../src/copy/townFit.js';
 import { GOOD_REASON_CODES, GOOD_FACT_CODES } from '../../src/domain/townEdit/goodFit.js';
 import { IMPORT_REASON_CODES, IMPORT_FACT_CODES } from '../../src/domain/townEdit/importFit.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
@@ -54,7 +54,7 @@ describe('a sentence for every fact, none of which stops an add', () => {
 describe('a sentence for every reason and fact of an import (F7 (d))', () => {
   const reasons = [
     [{ code: 'already-held' }, 'Eastwick already imports it.'],
-    [{ code: 'no-trade', townSize: 'hamlet' }, 'Eastwick is an isolated hamlet: nothing comes in.'],
+    [{ code: 'no-trade', townSize: 'hamlet' }, 'Eastwick is an isolated hamlet: it imports nothing.'],
     [{ code: 'theme' }, "Outside Eastwick's themes."],
     [{ code: 'not-asked' }, 'Nothing in Eastwick needs it.'],
   ];
@@ -71,6 +71,9 @@ describe('a sentence for every reason and fact of an import (F7 (d))', () => {
   });
   it.each(facts.map(([r, want]) => [r.code, r, want]))('fact %s', (_code, fact, want) => {
     expect(importFactSentence(fact, ctx())).toBe(want);
+  });
+  it('the warning beside "Add anyway" for an import, in the chair\'s form', () => {
+    expect(importForceWarning('Eastwick')).toBe('You can add it anyway. The simulator would not import this here, so parts of Eastwick may stop adding up.');
   });
 });
 

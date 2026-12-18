@@ -163,6 +163,8 @@ export const FORCE_WARNING = Object.freeze({
   forceWarningGood: 'You can add it anyway. The simulator would not export this from here, so parts of {town} may stop adding up.',
   // The cap of what the simulator writes, a fact beside an add that never stops it (the chair's form).
   goodCapFull: '{town} already exports twelve goods, the most the simulator writes.',
+  // An import's warning, parallel to the export's (the chair's form of 23:11 UTC on 2026-12-18).
+  forceWarningImport: 'You can add it anyway. The simulator would not import this here, so parts of {town} may stop adding up.',
 });
 
 /**
@@ -295,7 +297,7 @@ export function goodForceWarning(townName) {
 export function importReasonSentence(reason, ctx) {
   switch (reason.code) {
     case 'already-held': return `${ctx.townName} already imports it.`;
-    case 'no-trade': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: nothing comes in.`;
+    case 'no-trade': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: it imports nothing.`;
     case 'theme': return `Outside ${ctx.townName}'s themes.`;
     case 'not-asked': return `Nothing in ${ctx.townName} needs it.`;
     default: return '';
@@ -314,4 +316,13 @@ export function importFactSentence(fact, ctx) {
     case 'by-chance': return `One of ${ctx.townName}'s institutions may import it.`;
     default: return '';
   }
+}
+
+/**
+ * THE WARNING beside "Add anyway" for an import that does not fit (the chair's form of 23:11 UTC on 2026-12-18).
+ * @param {string} townName
+ * @returns {string}
+ */
+export function importForceWarning(townName) {
+  return FORCE_WARNING.forceWarningImport.replace('{town}', townName);
 }
