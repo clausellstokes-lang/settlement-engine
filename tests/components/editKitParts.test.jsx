@@ -27,7 +27,7 @@ const EDITS = [
 
 /** The maker's own page, as SettlementDetail.jsx provides it, less the page around it; Edit mode on where asked. */
 function Page({ record, edits = EDITS, write = async () => ({}), editing = false }) {
-  const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits, record, write });
+  const kit = useEditKitState({ owner: true, saveId: 's1', overrides: null, edits, record, setEye: write });
   return (
     <EditKitContext.Provider value={editing ? { ...kit, editing: true } : kit}>
       <HistoryTab settlement={record} narrativeNote={null} />

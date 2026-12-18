@@ -72,22 +72,22 @@ describe('G-P1, the kit form: nothing at all unless the maker\'s own page turned
 
 describe('G-P4 and G-P9: the maker alone; nothing kept outside the row\'s own write', () => {
   it('for anyone but the maker the state is off and an eye writes nothing', async () => {
-    const write = vi.fn(async () => ({}));
-    const { result } = renderHook(() => useEditKitState({ owner: false, saveId: 's1', overrides: null, edits: [], write }));
+    const write = vi.fn(async () => ({})); // the eye's writer (G-P11: the server's one-eye function), re-aimed by EDIT KIT 2
+    const { result } = renderHook(() => useEditKitState({ owner: false, saveId: 's1', overrides: null, edits: [], setEye: write }));
     act(() => result.current.toggleEditing());
     expect(result.current.editing).toBe(false);
     await act(async () => { await result.current.toggleHide('card:event:event.the-long-flood'); });
     expect(write).not.toHaveBeenCalled();
   });
-  it('the maker\'s Edit mode and eye touch no browser storage; the eye writes the row\'s overrides alone', async () => {
-    const write = vi.fn(async () => ({}));
+  it('the maker\'s Edit mode and eye touch no browser storage; the eye writes one eye of the row alone', async () => {
+    const write = vi.fn(async () => ({})); // the eye's writer (G-P11: the server's one-eye function), re-aimed by EDIT KIT 2
     const spies = [vi.spyOn(Storage.prototype, 'setItem'), vi.spyOn(Storage.prototype, 'removeItem')];
-    const { result } = renderHook(() => useEditKitState({ owner: true, saveId: 's1', overrides: null, edits: [], write }));
+    const { result } = renderHook(() => useEditKitState({ owner: true, saveId: 's1', overrides: null, edits: [], setEye: write }));
     act(() => result.current.toggleEditing());
     expect(result.current.editing).toBe(true);
     await act(async () => { await result.current.toggleHide('card:event:event.the-long-flood'); });
     expect(write).toHaveBeenCalledTimes(1);
-    expect(Object.keys(write.mock.calls[0][1])).toEqual(['memberOverrides']);
+    expect(write.mock.calls[0]).toEqual(['s1', 'card:event:event.the-long-flood', true]);
     for (const s of spies) { expect(s).not.toHaveBeenCalled(); s.mockRestore(); }
   });
 });

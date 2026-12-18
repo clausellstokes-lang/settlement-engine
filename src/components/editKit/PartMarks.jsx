@@ -1,5 +1,6 @@
 import { useEditKit } from './EditKitContext.jsx';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
+import { noteRiseFrom } from './editKitMotion.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import '../../styles/editKit.css';
@@ -56,7 +57,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
         {quill && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
             aria-label={quillName} title={quillName}
-            onClick={(e) => { hold(e); kit.openPart(address); }}>
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); kit.openPart(address); }}>
             <Quill />
           </Button>
         )}
@@ -119,4 +120,41 @@ export function useFieldStands() {
     const edit = editFor(kit, part, field);
     return !edit || !!visible(edit.html);
   };
+}
+
+/** The secret's eye's names (DRAFTED, HELD FOR THE OWNER) and its two inert reasons ("Hidden from readers" is the card's own). */
+export const SECRET_WORDS = Object.freeze({
+  hide: (name) => `Hide ${name}'s secret`,
+  show: (name) => `Show ${name}'s secret`,
+  private: 'Secrets stay hidden on a private link',
+  card: 'Hidden from readers',
+});
+
+/**
+ * A SECRET'S OWN EYE (EDIT KIT 2; the chair's ruling of 20:48 UTC, point 3). Hung by the tabs' builder on a person's secret,
+ * never by the kit: `address` is `field:npc:<key>:secret` (the key the person's card eye uses, `galleryMemberKey`), `name` the
+ * person's name. In Edit mode on the maker's own page it draws the eye as `secretEyeState` gives it; a press asks the state it
+ * wants through the eye's one door. Where it is inert (a private link; the person's card closed) it is drawn closed, its name
+ * and tooltip say why, and a press asks nothing. Out of Edit mode, and on every other page, it draws nothing.
+ * @param {{ address: string, name: string }} props
+ */
+export function SecretEye({ address, name }) {
+  const kit = useEditKit();
+  if (!kit.owner || !kit.editing) return null;
+  const st = kit.secretEye(address);
+  const words = st.inert ? (st.why === 'private' ? SECRET_WORDS.private : SECRET_WORDS.card)
+    : (st.closed ? SECRET_WORDS.show(name) : SECRET_WORDS.hide(name));
+  const failed = kit.failedEye(address);
+  return (
+    <>
+      <span className="ek-marks ek-marks--edit ek-marks--secret" data-edit-kit-part={address}>
+        <Button variant="ghost" style={MARK_DRAWN} aria-label={words} title={words} aria-disabled={st.inert ? 'true' : undefined}
+          className={['ek-mark', 'ek-mark--eye', st.closed && 'ek-mark--closed', st.inert && 'ek-mark--inert'].filter(Boolean).join(' ')}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!st.inert) kit.toggleHide(address); }}>
+          {st.closed ? <ClosedLid /> : <OpenEye />}
+        </Button>
+      </span>
+      {failed && <span className="ek-failed" role="status" data-edit-kit-failed={address}>{EYE_FAILED[failed]}</span>}
+    </>
+  );
 }

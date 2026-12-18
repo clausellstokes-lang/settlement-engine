@@ -16,9 +16,21 @@ and its builder, nothing of the editing page is built here).
 ## Where the lane stands
 
 - K4b (Z-7 point 10 (a) to (e), and the part-and-field ruling relayed at seating, recorded as Z-8): BUILT, EDIT KIT 2, pushed alone.
-- G-P11 (Z-7 point 11): THE EYE'S ONE DOOR stands (`toggleHide`, its writer handed in); the editing page's Save and rewind door is
-  built with the page (K5). The server's two functions are not yet relayed. NOT TO MERGE WITHOUT G-P11 (FOR THE MERGER).
-- (K5.0), K5 and the pictures: NOT YET (RESUME PLAN).
+- G-P11 (Z-7 point 11): BOTH HALVES BUILT IN THE KIT (EDIT KIT 2, after the chair's relay of 19:47 UTC): the eye's one door calls
+  the server's `set_dossier_eye(target_id, address, closed)`, asking the state it wants, and lays the row's hides from its answer;
+  Save calls `save_dossier_part(target_id, part, entries)` and lays the row's list from its answer; the kit writes neither list
+  itself. Case `tests/security/editKitOneEye.test.jsx`, red first on `00ae0f36`: two pages from one old state each press a
+  different eye, and both end as pressed.
+- A TOWN THE PLAN HAS LOCKED (the chair's 19:47 UTC point 4): MEASURED: the door did not hold (the kit's owner was the signed-in
+  maker of the row, whatever its access state; some library paths refuse to open an inactive save, not all, and a plan can change
+  while the page stands). CLOSED: `editKitOwnerOf` (editKitState.js) also asks `isSaveActive` (src/lib/saveAccess.js); a case,
+  red first.
+- (K5.0): sent and ruled by the chair at 18:46 UTC (six points; recorded in RESUME PLAN D). Point 3 (`heading`, `fixed`) pushed
+  alone at `20e09e08c533`.
+- K5, THE EDITING PAGE: BUILT (this push), with its cases and plants, and the PICTURES (the pattern and the editing page, 1440 and
+  390 px, from the built site) under `pictures/` with a README. Save's writer is the server's function alone (`save_dossier_part`,
+  the chair's working names, in `src/lib/dossierEdits.js` alone): until the server's builder applies it, a Save on the real page
+  is refused and says so; nothing is stored by any other path.
 
 EDIT KIT 1's lines, as it left them:
 - (K0) THE MEASURE: sent to the chair by message at 16:35 UTC (the kit's parts, every tab's marks, the pattern, the line on a
@@ -63,12 +75,24 @@ naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
    PART DRAWS A FIELD'S WORDS: handed `part` and `field`; the generated words, or the maker's edit through the Description's
    cleaner `sanitizeGalleryHtml` in the fixed font, size and ink classes; where an edit comes from is ONE FUNCTION, `editFor`) and
    `useFieldStands()` = `(part, field) => boolean` (an edit whose words are all deleted leaves its line out, lead and all).
+6a. A SECRET'S OWN EYE (EDIT KIT 2; the chair's ruling of 20:48 UTC, point 3), the tabs' builder's contract: the part is
+   `SecretEye` (exported by `src/components/editKit/PartMarks.jsx`); it takes `address` = `field:npc:<key>:secret` (the key the
+   person's card eye uses, `galleryMemberKey`) and `name` = the person's name; it stands right after the secret's words on a
+   person's card, as the card's own marks do. It draws only in Edit mode on the maker's own page. What it draws is ONE pure
+   function, `secretEyeState` (editKitState.js): the person's card closed: closed and inert; a private link: closed and inert;
+   else its own last writing (shown: open; hidden: closed); else "Hide all secrets" (Yes: closed; No: open; not known: closed).
+   A press goes through the eye's one door, asking the state it wants (`set_dossier_eye(..., address, closed)`). The way and the
+   switch are read from the row by `sharingWayOf` and `secretsSwitchOf` (editKitState.js), handed to the kit by
+   SettlementDetail.jsx. A private link shows no secret. NOT HUNG ON ANY TAB BY THIS LANE.
+6b. `src/components/editKit/toolMarks.jsx` (EDIT KIT 2): THE EDITING PAGE'S TOOL MARKS, the kit's own outline drawings, stroke 2 on
+   the 24 grid, in one module that imports nothing: bullets, numbers, link, clear, and the link field's apply and cancel. Bold,
+   Italic, Underline and Heading stay letters in their own styles. Each press keeps its spoken name, its words as its tooltip.
 7. `src/styles/editKit.css`: the marks' column (desk), the float at a phone's width, the footnote mark out of Edit mode, the fold
    marks hidden in Edit mode, the failed eye's line, the maker's words' classes. Every colour by the house's name; no blot.
 
 FROZEN FROM K4b ON (Z-7 point 13; a change of any of them comes to the chair first): `PartMarks`'s props `{ address, label, eye,
 quill }`; `FieldWords`'s props `{ part, field, children, as }`; `useFieldStands()(part, field)`; the shape of `PART_KINDS` above.
-THE ONE ADDITION RULED (the chair, 18:50 UTC, point 3): each kind of `PART_KINDS` gains `heading` (the heading of the section the
+THE ONE ADDITION RULED (the chair, 18:46 UTC, point 3): each kind of `PART_KINDS` gains `heading` (the heading of the section the
 part stands under) and, where a kind needs it, `fixed` (keys of the part's plain lines that are not fields, in reading order; no
 History kind needs one); `partFrame(record, address)` reads both. THE HAND-OFF IS FROZEN AGAIN FROM THAT COMMIT (pushed alone;
 the tabs' builder is seated on it).
@@ -138,6 +162,26 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
 
 ## WORDS, old beside new
 
+- K5, THE EDITING PAGE (EDIT KIT 2), every word NEW: the drawing's "Editing", "Cancel", "Save", "Saving…", "Leave this edit?",
+  "This edit is not saved and will be lost.", "Keep editing", "Discard and go back", "Put back the original words"; DRAFTED FOR THE
+  OWNER (the chair's rulings, standing as drafted): the region's name "Editing {part}", the field names "Name", "Description",
+  "Lasting effect {n}", the refusal "Could not save this. Try again."; the tools' spoken names as the Description's editor has them
+  (Bold, Italic, Underline, Heading, Bulleted list, Numbered list, Add link, Clear formatting, Link URL, Apply link, Cancel); NEW,
+  DRAFTED BY THE SEAT, FOR STRIKING: the toolbar's name "Formatting" and the sets' names "Font" (Lora, Nunito), "Size" (Small, Body,
+  Large), "Color" (Ink, Sepia, Red, Slate). A leadless field of any other key is named "Description".
+- K5, THE TOOLS' MARKS (the chair's ruling of 20:48 UTC, point 2: marks, not words, X-22): the letters B, I, U, H in their own
+  styles and the kit's own outline marks (`toolMarks.jsx`) for the rest; no visible word; each press keeps its spoken name.
+- A SECRET'S OWN EYE, DRAFTED, HELD FOR THE OWNER: "Show {Name}'s secret", "Hide {Name}'s secret", and on a private link
+  "Secrets stay hidden on a private link"; where the person's card is closed, the card's own "Hidden from readers".
+- THE SIGNED-OUT PRESS (the chair's word of 20:22 UTC: NO NEW WORDS): BUILT. A Save or an eye pressed while the maker is signed
+  out opens the site's own sign-in pop-up (the store's `setAuthModalOpen`, as a made draft's Save does) and makes no call; the kit
+  knows it from the account state before any call. The maker of the page whose account signs out under it stays its maker to the
+  kit, so the editing page and every word typed stand; another account signed in is no maker. Case
+  `tests/security/editKitSignedOut.test.jsx` (4), red first on `e9484aad`; plants (each red, sha256 equal after): the eye calling
+  while signed out, Save calling while signed out, the page dropped when the account signs out, another account kept as maker.
+  MEASURED, NAMED TO THE CHAIR: on the real site a sign-out also clears the library (`clearSavedSettlementsCache`) and the saved
+  page's eviction flow takes over; the kit keeps its words for as long as the page itself stands, and no further.
+
 - The bookmark's paid editor line: "Edit dossier" becomes "Full editor" (ruled, Y-2 point 2 (d)), in `NextActionRail.jsx` and
   `editModeVerbs.jsx`.
 - NEW, ruled: the bookmark's "Edit" line (the design's point (1)); out of Edit mode a closed eye's name "Hidden from readers" and
@@ -152,6 +196,9 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
 
 ## SIGNED BY THE SEAT (N-96)
 
+- EDIT KIT 2, K5: `src/components/GalleryDescriptionEditor.jsx`: three of its helpers (`exec`, `visibleText`, `capVisible`)
+  exported, unchanged, for the editing page (K5.0 as measured, read by the chair).
+
 - Tests that pinned "Edit dossier", re-aimed to the ruled "Full editor", every other assertion kept:
   `tests/components/launchLock.dossier.test.jsx` (4 lines), `tests/components/actionsPanelRelocation.test.jsx` (2),
   `tests/ui/editModeVerbsInTheBox.test.jsx` (1), `tests/ui/dossierRailLive.test.jsx` (1).
@@ -163,6 +210,25 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
   `{ part, field, html }`, their kits given `hasPart`; every assertion kept but the path-based field list, re-aimed by address.
 
 ## CHOICES MADE, FOR STRIKING
+
+- A SECRET'S OWN EYE draws nothing out of Edit mode (a secret closed by the switch would otherwise mark every person); an inert
+  eye is a press with `aria-disabled`, its name saying why.
+
+- AT A SIGN-OUT the site's own flow takes the private settlement off the page, as it always has; an edit not yet saved is lost
+  with the page (the chair's ruling of 20:48 UTC, point 1: not kept).
+
+- K5 (EDIT KIT 2): no prompt of the browser's own on reload or on closing the tab in this build (the chair's ruling, point 2).
+- K5: the page draws the section's heading and the part's fields under their leads alone; a bar, a badge, a figure and the card's
+  other plain lines (its years, its kind, its scale) are not drawn, where the drawing says such things stay as drawn (point 4).
+- K5: THE WASH: the rest of the dossier is gone at once (the body is not drawn while the page stands) and the page rises from where
+  its quill stood, its ink coming up, on the house's settle time and curve (`--oc-motion-settle`, `--oc-ease-settle`), place and
+  opacity alone, none under reduced motion; the drawing's fade of the rest as ink washed off is not drawn (it would need the body
+  kept mounted under the page).
+- K5: at 390 px the tools stand in three rows, not two (the tools; Font and Size; Color), and the last tool reaches the column's
+  edge: the measured widths of the house's presses do not fit two rows in 332 px. The chosen ink's dot sits in the black blot
+  (the shared part draws a chosen option so), where the drawing has a ring.
+- K5: on opening, the writing mark in the first field; on Save and on Cancel, back to the quill that opened the page.
+- K5: Escape closes the link field only; the leave question is the site's own confirm dialog, which also carries its "Close".
 
 - History is the pattern (small; every kind of part; a timeline with no quill).
 - A section's quill only where the section has words of its own (History: Founding); a section whose words are all in cards has
@@ -198,8 +264,18 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
 - `src/lib/saves.js`: `dossier_edits` in `supabaseList`'s select and one line in `saveEntryFromSupabaseRow`; K4b (e): on the
   database's own answer that the column does not exist, the library is read again without it (`LIST_COLUMNS_BEFORE_225`), so a
   site deployed before 225 is applied still reads every library. The runbook still applies 225 first (Z-7 point 14).
-- NOT TO MERGE WITHOUT G-P11 (Z-7 point 11): a press on one eye changes that eye alone; a part's Save changes that part's words
-  alone. The cure is the server's two functions; until the chair relays them and the doors call them, this lane does not merge.
+- `src/hooks/useRoute.js` (GRANTED by the chair for this one change, 18:46 UTC): one leave guard (`setLeaveGuard`) that `navigate`
+  and `navigatePath` ask before they move; with no guard set, both behave as before (a case holds it).
+- `src/components/OutputContainer.jsx`: the editing page in place of the body below the name bar, on the maker's page alone (one
+  fork, joined onto existing lines to hold the file's line ceiling), and one lazy import.
+- `src/components/GalleryDescriptionEditor.jsx`: three helpers exported. AFTER THE MERGE the Description's toolbar on the Sharing
+  form draws the same marks from `src/components/editKit/toolMarks.jsx` (one cure, the chair seats it).
+- `sharingWayOf` (editKitState.js) becomes the Sharing form's own `wayOf` (`src/components/gallery/MakerSharing.jsx` on the page's
+  lane), and `secretsSwitchOf` its `switchOf`, with a case that each pair agrees over a table.
+- `src/lib/dossierEdits.js` calls the server's `save_dossier_part` by the chair's working names: change them there when relayed.
+- G-P11 (Z-7 point 11): the doors call the server's two functions (built here); this lane merges WITH the server's lane that
+  defines them (225 on `lane/edit-mode-2026-12-17`), never before it. The server's parity case imports this lane's
+  `overridesAfterEye` (`src/components/editKit/editKitState.js`): keep its name and export.
 - `tests/store/lifecycleRoundTrip.test.js`: one row of its read register (`dossier_edits`).
 
 ## SECTIONS THAT CANNOT BE HIDDEN TODAY (Z-7 point 9 (a); EDIT KIT 2, from a survey of the tab files), FOR THE OWNER
@@ -290,13 +366,25 @@ C. G-P11 (Z-7 point 11; its particular by message alone): the eye keeps its one 
 D. (K5.0): SENT to the chair by message (18:5x UTC on 2026-12-18), with six questions: Save's writer (the server's function alone,
    recommended, or an interim row write); a leave guard in `src/hooks/useRoute.js` (not this lane's file) or the question on Cancel
    and Back alone; `heading` added to the frozen `PART_KINDS`; only fields and leads drawn; the drafted field names ("Name",
-   "Description", "Lasting effect {n}"); the server's shape, save function and refusal words. WAITING FOR THE CHAIR'S WORD; nothing
-   of the page is built. The measure in brief: new `EditingPage.jsx`, `EditingField.jsx`, `EditingTools.jsx`, `editKitPage.css`;
+   "Description", "Lasting effect {n}"); the server's shape, save function and refusal words. RULED at 18:46 UTC (all six as asked; nothing
+   other path stores an edit; the tools built inside `EditingPage.jsx`). The measure in brief: new `EditingPage.jsx`, `EditingField.jsx`, `editKitPage.css`;
    `OutputContainer.jsx` forks (name bar kept, the page in the body's place); motion from `--oc-motion-ink`/`--oc-ease-ink` (the
    fade) and `--oc-motion-settle`/`--oc-ease-settle` (the rise), none under reduced motion; the Description editor's helpers reused.
-E. K5, THE EDITING PAGE, by `drawings/EDITING-PAGE.md` on the chair's record and Z-5, after the chair's word on (K5.0).
-F. PICTURES from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 and 390 px: the pattern (owed by EDIT KIT
-   1) and the editing page, filed beside this STATE under `pictures/` with a README.
+E. K5, THE EDITING PAGE: BUILT. By name: `tests/components/editKitPage.test.jsx` 10 of 10, `tests/security/editKitPage.test.jsx`
+   8 of 8 (both red on `20e09e08`: the page and the guard absent); plants, each taken out with the file's sha256 equal: Save's door
+   without the owner check, `openPart` without the record check, the page without the owner check, the door laying its own memory,
+   the guard never asked, clearing any guard, Save sending every field, put back not reseeding, the cleaner out of the field, the
+   guard outliving the page, Save pressable while saving, the refusal unsaid: each red.
+E2. A SECRET'S OWN EYE, the kit's part: BUILT (point 3 of 20:48 UTC). `tests/security/editKitSecretEye.test.jsx` 12 of 12, red on
+   `56ba8fb4`; plants, each red, sha256 equal after: an unknown switch read as No, the private link not inert, the card not winning,
+   the door asking for an inert eye, the part pressing an inert eye, the eye drawn without the kit on, the optimistic write
+   replacing the row.
+F. PICTURES: TAKEN, `pictures/` with its README (12, at 1440 and 390 px).
+G. DONE (EDIT KIT 2, after the relay of 19:47 UTC): G-P11's two halves wired; the locked town's door closed. WAS: G-P11's eye: when the chair relays that `set_dossier_eye(town id, address, closed)` stands, the eye's door calls it with
+   `closed` true or false, lays the row's hides it returns into the store, the kit's whole-row write of the overrides leaves, and a
+   case, red first: a page holding old hides presses one eye, and no other eye moves. Save's writer likewise when its names are
+   relayed. The sign-in refusal's words (WORDS). Then K6 (the chair's 18:46 UTC message: where a regeneration leaves a hide or an
+   edit holding no longer, the maker is told which), its particulars by message; nothing of it built.
 Before each unit: fetch the chair's record and read the Z entries newer than Z-7 that name EDIT KIT; `git fetch origin
 lane/edit-mode-2026-12-17` and read its STATE's section on the stored shapes (225's shape of an edit: when it names part and field
 by its own key names, change `ENTRY_KEYS` in `src/domain/editKit/editEntry.js` alone).

@@ -18,7 +18,7 @@ import IconButton from './primitives/IconButton.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
-const exec = (cmd, value = null) => {
+export const exec = (cmd, value = null) => {
   try { document.execCommand(cmd, false, value); } catch { /* command unsupported */ }
 };
 
@@ -27,7 +27,7 @@ const exec = (cmd, value = null) => {
 // on its tags. Parse through a detached element so we read textContent off the
 // same fragment DOMPurify produced; degrade to a markup-stripped string when
 // there's no DOM (worker/SSR), matching sanitizeGalleryHtml's fail-safe.
-function visibleText(html) {
+export function visibleText(html) {
   if (!html) return '';
   if (typeof document !== 'undefined') {
     const box = document.createElement('div');
@@ -41,7 +41,7 @@ function visibleText(html) {
 // mid-tag: shave whole trailing text nodes, then the final node char-by-char,
 // until the visible budget fits. Re-sanitize the result so any node we emptied
 // is re-balanced. Returns the original when it already fits.
-function capVisible(clean, maxLength) {
+export function capVisible(clean, maxLength) {
   if (typeof document === 'undefined') {
     // DOM-less fallback: slice the stripped text and re-sanitize (no markup to keep).
     const text = visibleText(clean);

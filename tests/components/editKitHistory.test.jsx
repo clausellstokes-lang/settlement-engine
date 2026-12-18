@@ -112,7 +112,7 @@ describe('where hides are kept, and one part\'s fields from the record alone', (
   });
 });
 
-describe('the kinds\' table: each kind names the heading its part stands under (K5, ruled 18:50 UTC)', () => {
+describe('the kinds\' table: each kind names the heading its part stands under (K5, ruled 18:46 UTC)', () => {
   it('heading and fixed lines by address', async () => {
     const { PART_KINDS, partFrame } = await import('../../src/domain/editKit/partFields.js');
     for (const k of Object.values(PART_KINDS)) expect(typeof k.heading).toBe('string');
