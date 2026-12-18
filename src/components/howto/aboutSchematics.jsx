@@ -10,12 +10,16 @@
  * own ink. Decorative — aria-hidden, with a prose caption carrying the meaning.
  */
 
+import { swatch } from '../../design/tokens.js';
 import { GOLD, INK, SECOND as SEC, BORDER as BOR, serif_, sans } from '../theme.js';
 
 // The five stations of the loop. Engine derives the dossier; the dossier draws the
 // maps; the AI narrates from (never writes) that state; play feeds new constraints
 // back to the engine — the return arc is the whole point.
 const LOOP = ['Forge', 'Dossier', 'Maps', 'AI', 'Play'];
+/** The paper inside every disc and box of both schematics, desk and phone, read from the house's swatch map (CURES AFTER 7, L43:
+ *  the phone drawings had repeated it as four more raw literals; the value is the same hex, so nothing drawn changes). */
+const DISC = swatch['#FFFDF8'];
 
 /** Every word the two schematics draw stands at 14 in the drawing's own units (CURES LOOK 4, unit (i); the chair's order of 13:25
  *  UTC on 2026-12-16): the three that stood at 11 ("play sets the next conditions", "in", "the record") and the 13s with them.
@@ -52,7 +56,7 @@ function WholeLoopPhone() {
             <path d={`M ${x - 4} ${ys[i] + 26} L ${x} ${ys[i] + 34} L ${x + 4} ${ys[i] + 26}`}
               fill="none" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
           )}
-          <circle cx={x} cy={ys[i]} r="21" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
+          <circle cx={x} cy={ys[i]} r="21" fill={DISC} stroke={INK} strokeWidth="1.5" />
           <circle cx={x} cy={ys[i]} r="16" fill="none" stroke={BOR} strokeWidth="0.75" />
           <text x={x + 34} y={ys[i] + 5} textAnchor="start"
             fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="600" fill={INK}>{label}</text>
@@ -82,12 +86,12 @@ function TickPhone() {
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>in</text>
       {['start', 'conditions', 'before'].map((t, i) => (
         <g key={t}>
-          <rect x={c - 70} y={36 + i * 44} width="140" height="34" rx="4" fill="#FFFDF8" stroke={INK} strokeWidth="1.25" />
+          <rect x={c - 70} y={36 + i * 44} width="140" height="34" rx="4" fill={DISC} stroke={INK} strokeWidth="1.25" />
           <text x={c} y={58 + i * 44} textAnchor="middle" fontFamily={serif_} fontSize={TEXT_FLOOR} fill={INK}>{t}</text>
         </g>
       ))}
       {arrow(170, 204)}
-      <circle cx={c} cy={cy} r="58" fill="#FFFDF8" stroke={INK} strokeWidth="1.75" />
+      <circle cx={c} cy={cy} r="58" fill={DISC} stroke={INK} strokeWidth="1.75" />
       <circle cx={c} cy={cy} r="46" fill="none" stroke={BOR} strokeWidth="0.75" />
       <circle cx={c} cy={cy} r="30" fill="none" stroke={GOLD} strokeWidth="1" />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
@@ -102,7 +106,7 @@ function TickPhone() {
       {arrow(cy + 60, cy + 94)}
       <text x={c} y={cy + 122} textAnchor="middle" fontFamily={sans} fontSize={TEXT_FLOOR} fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>the record</text>
-      <rect x={c - 75} y={cy + 136} width="150" height="98" rx="4" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
+      <rect x={c - 75} y={cy + 136} width="150" height="98" rx="4" fill={DISC} stroke={INK} strokeWidth="1.5" />
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
           <line x1={c - 61} y1={cy + 156 + i * 20} x2={c - 49} y2={cy + 156 + i * 20} stroke={GOLD} strokeWidth="1.5" />
@@ -156,7 +160,7 @@ function WholeLoopDesk() {
               fill="none" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round" />
           )}
           {/* the station: an engraved disc + plate label */}
-          <circle cx={xs[i]} cy={cy} r="21" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
+          <circle cx={xs[i]} cy={cy} r="21" fill={DISC} stroke={INK} strokeWidth="1.5" />
           <circle cx={xs[i]} cy={cy} r="16" fill="none" stroke={BOR} strokeWidth="0.75" />
           <text x={xs[i]} y={cy - 34} textAnchor="middle"
             fontFamily={serif_} fontSize={TEXT_FLOOR} fontWeight="600" fill={INK}>{label}</text>
@@ -186,13 +190,13 @@ function TickDesk() {
       {['start', 'conditions', 'before'].map((t, i) => (
         <g key={t}>
           <rect x="20" y={60 + i * 46} width="132" height="34" rx="4"
-            fill="#FFFDF8" stroke={INK} strokeWidth="1.25" />
+            fill={DISC} stroke={INK} strokeWidth="1.25" />
           <text x="86" y={82 + i * 46} textAnchor="middle" fontFamily={serif_} fontSize={TEXT_FLOOR} fill={INK}>{t}</text>
           <line x1="152" y1={77 + i * 46} x2="270" y2="115" stroke={INK} strokeWidth="1" />
         </g>
       ))}
       {/* the works (centre) — a rota */}
-      <circle cx="360" cy="115" r="58" fill="#FFFDF8" stroke={INK} strokeWidth="1.75" />
+      <circle cx="360" cy="115" r="58" fill={DISC} stroke={INK} strokeWidth="1.75" />
       <circle cx="360" cy="115" r="46" fill="none" stroke={BOR} strokeWidth="0.75" />
       <circle cx="360" cy="115" r="30" fill="none" stroke={GOLD} strokeWidth="1" />
       {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
@@ -211,7 +215,7 @@ function TickDesk() {
         strokeLinejoin="round" strokeLinecap="round" />
       <text x="612" y="40" textAnchor="middle" fontFamily={sans} fontSize={TEXT_FLOOR} fill={SEC}
         letterSpacing="0.08em" style={{ textTransform: 'uppercase' }}>the record</text>
-      <rect x="548" y="66" width="150" height="98" rx="4" fill="#FFFDF8" stroke={INK} strokeWidth="1.5" />
+      <rect x="548" y="66" width="150" height="98" rx="4" fill={DISC} stroke={INK} strokeWidth="1.5" />
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
           <line x1="562" y1={86 + i * 20} x2="574" y2={86 + i * 20} stroke={GOLD} strokeWidth="1.5" />
