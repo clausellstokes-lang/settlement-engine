@@ -25,6 +25,7 @@ import { criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc } from '..
 import { readFileSync } from 'node:fs';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
 import { smugglingHookUnderSiege } from '../../src/generators/safetyLineTruth.js';
+import { isCriminalInstitution } from '../../src/domain/corruption.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -1262,6 +1263,35 @@ describe("the chair's message of 17:12 UTC (a): SENTENCE PARITY, every sentence 
     }
     expect(labels.size, 'positive control: the five labels').toBe(5);
     for (const t of labels) expect(cut.includes(lit(t)), t).toBe(true);
+  });
+});
+
+describe("the chair's message of 18:57 UTC (B (4)): the server's test of a house of crime left open is the engine's, behind the survival line", () => {
+  let w;
+  beforeAll(async () => { w = await boot(); }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server says criminal exactly where the engine does', async () => {
+    // each row as a town is born with it (assembleInstitutions: its shelf as category, the row, its catalogue id)
+    const seen = new Set();
+    const rows = Object.values(institutionalCatalog).flatMap((shelves) => Object.entries(shelves)
+      .flatMap(([shelf, g]) => Object.entries(g).map(([name, row]) => ({ category: shelf, name, ...row, source: 'generated', catalogId: catalogIdForName(name) }))))
+      .filter((h) => !seen.has(`${h.category}/${h.name}`) && seen.add(`${h.category}/${h.name}`));
+    const houses = rows.flatMap((h) => [h, { ...h, name: 'The Quiet House' },
+      { ...h, tags: [...(h.tags || []), 'criminal'] }, { ...h, tags: [] }, { ...h, name: 'The Quiet House', tags: [] }]);
+    // the engine's own tests: the line's last word reads a house by `isCriminalInstitution` (crimeSignal.js, the settle of
+    // safetyProfile.js); the line as first drawn, by the Institutions tab's mark (institutionCategoryFlags)
+    const engine = houses.map((h) => isCriminalInstitution(h));
+    const drawn = houses.map((h) => institutionCategoryFlags([h]).hasCriminal);
+    expect(engine.filter(Boolean).length, 'positive control: some houses are criminal').toBeGreaterThan(20);
+    expect(engine.filter((x) => !x).length, 'positive control: some are not').toBeGreaterThan(100);
+    expect(drawn, "the engine's two tests agree on the catalogue").toEqual(engine);
+    // the server's test, read where it acts: one house left open, a house not in the record closed, the network line served
+    const served = houses.map((h) => ({ institutions: [h], economicState: { safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc: NETWORK_THEFT }] } } }));
+    const server = (await w.q(`select public._closed_houses_cut(t.r, array['a house not in this record']) #>> '{economicState,safetyProfile,crimeTypes,0,desc}' as v
+      from jsonb_array_elements($1::jsonb) with ordinality as t(r, n) order by n`, [JSON.stringify(served)])).map((r) => r.v === NETWORK_THEFT);
+    expect(server.filter((x) => !x).length, 'positive control: the line reads as without a network where no house of crime is open').toBeGreaterThan(100);
+    const differ = houses.filter((h, i) => server[i] !== engine[i]).map((h) => `${h.category}/${h.name} ${JSON.stringify(h.tags)}`);
+    expect(differ).toEqual([]);
   });
 });
 

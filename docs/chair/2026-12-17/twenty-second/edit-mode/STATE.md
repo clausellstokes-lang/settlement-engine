@@ -1,4 +1,8 @@
-# EDIT MODE: STATE (EDIT MODE 6, closed at its line; succeeding EDIT MODE 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 7, at work; succeeding EDIT MODE 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 7, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
+2026-12-18 at about 18:55 UTC by pointer at `0130dbfd65f44a196b74342dc1abd7fb0105a5bd`, where EDIT MODE 6 closed; its start
+file's sha256 matched. It builds the server half alone, in the order of the chair's message of 18:57 UTC.
 
 Seat: EDIT MODE 6, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at 15:58 UTC by pointer at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`, where EDIT MODE 5 closed. By Z-1 of
@@ -194,8 +198,9 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | S2 the status | each change named above, in order, with the unsent edits and the switch; a town not shared; another account and signed out refused | red on `19db6e16` | the reads compared with their times: red; sha256 equal after |
 | (1) the press opens nothing | the press takes the frozen page out of the row's hides and the copy, keeps every hide and every person's entry; no frozen page is served | red on `19db6e16` | the row written without that step: red; sha256 equal after |
 | the ruling of 12:37 UTC (3), in the sweep | no service a closed house alone offers is served | a pin (it held), with a positive control | (EDIT MODE 6) the veil's own drop of a closed house's services taken out: red; sha256 equal after |
+| B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 40 of 40.
+The case file now holds 41 of 41.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -352,6 +357,10 @@ their red cases had stopped early at the base, so the base times were short. One
 Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
+
+RULINGS THAT REACHED EDIT MODE 7 BY MESSAGE, in labels, by time: 18:57 UTC, E1 whole as handed on; 9b3eab28 read and ruled; G-P11,
+E11's served form and the maker's words by the part, with their particulars; two small cures placed. Never pushed; a successor
+asks the chair for them.
 
 RULINGS THAT REACHED EDIT MODE 6 BY MESSAGE, in labels, by time: 16:02 UTC, E1 card by card, whole, as handed on, with what
 is built and what is owed; 16:16 UTC, two new reads for the maker alone (the preview read and the status) and the order after
