@@ -404,3 +404,31 @@ A successor on another account starts here alone.
    refusal; the kept-apart seat; R1 by the proof.
 7. Near the line: STATE whole, this plan current, every commit pushed, one message to the chair
    (session_01FE9mEubYxA8vXKc7fexbKy).
+
+## THE CHAIR'S WORD AFTER THE CLOSE (messages of 22:41 and 22:53 UTC on 2026-12-18; read after this seat's close at its line, so the join is the successor's FIRST unit)
+
+1. TAKE `c0ed184556cdc588fe3f29ca8c3905b1e261d14d` on `lane/town-people-2026-12-18` (NOT `db301cc1`) by a PLAIN
+   MERGE, on the chair's word. `src/domain/townEdit/kindTable.js` conflicts: keep BOTH sides, the people's
+   `removePerson` line first and then this lane's `houseAdd` and `houseRemove` lines, and nothing else. Name that one
+   resolution in the merge's message. `tests/lint/entropyRootCensus.walker.test.js` may conflict too, since both lanes
+   moved 36 -> 37. The people's commit stands at 37 and 49; this lane's `houseRemove.js` root adds one, so the joined
+   figure is 38 and 50, re-recorded with both sites named. Change no other file of theirs. If a gate green on both
+   sides goes red upon the merge, STOP and say so.
+2. THEN REPLACE THE BODY OF `houseRemove.js :: madePersonLeaves`, and nothing else of the guard. For each person
+   `madePeopleOf` gives, in the cast's order, call the default export's `apply(settlement, { kind: 'remove-person', id })`
+   of `src/domain/townEdit/removePerson.js`. It changes the record in place. Join its delta and its `left` into the
+   kind's own, each line as given, the person's lines AFTER the institution's own. A refusal of it refuses the change,
+   with its code. Its streams are keyed by the person's id; pin in a case that the same town and change give the same
+   town twice.
+3. DROP from `left` the people's `no_face` line for the institution that leaves in the same change, and say so here.
+   Keep it where an institution that STAYS loses a person (an absorbing that keeps the larger form).
+4. GIVE `remove-institution` a `leftOnRow(row, change)`. The door reads it on a copy of the saved row. It hands back
+   the people's own `leftOnRow` for each person the removal takes, joined with this kind's lines for a hide or a
+   maker's word that sat on the institution. Read the row nowhere else.
+5. THE SEAT is the removal's own rule (`seat_passed`, `seat_empty`); add no rule. The battery case lets the one
+   finding `seat_unfilled` pass BY NAME where the removal's `left` lists `seat_empty`, and nothing else.
+6. NOT IN THAT COMMIT, so do not lean on it: an added person takes no rank; the hall's worked-out state is not worked
+   out again after a person leaves.
+7. ANSWER IN STATE: what differs on city/coastal/port when the town is worked over its own roster, and why, by part
+   and unit (see FOUND under (H2): the parts are named, the units and the cause are not yet measured).
+8. Then (H3) as step 6 of the RESUME PLAN.
