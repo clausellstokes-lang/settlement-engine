@@ -13,6 +13,8 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
 - (2) Relationships: BUILT, pushed alone at `0825a634818a` (eyes on ties and conflicts); the chair's word of 21:16 UTC built after it:
   the search's tie card through the kit and a tie's quill drawn (point 1), a tie's marks first in its line in Edit mode (point 2), a
   conflict's eye named by its head (point 5).
+- THE KIT MERGED IN (the chair's order of 21:16 UTC, point 6): `lane/edit-kit-2026-12-18` at `50972d730073` merged by a plain
+  merge, `5a6caddf5b73` (no conflict). A SECRET'S OWN EYE hung on the NPCs tab after it, pushed alone.
 - (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
@@ -75,9 +77,24 @@ Outside `src/components/`: `src/domain/dossier/dossierSearch.js` matches the sea
 search for the maker's words finds nothing until the town editor writes the record); `src/domain/regenerationPreservation.js` and
 `galleryVeil.js` print nothing. The sample towns' data files under `src/components/organic/samples/towns/` are data.
 
-WAITS, AND FOR WHOM:
-- The secret's eye (the start file's (f)): the server's builder has not stated a secret's mark. No eye on a secret, a goal or
-  another private line.
+A SECRET'S OWN EYE (the kit's contract 6a; the chair's order of 21:16 UTC, point 6): `SecretEye` stands right after the secret's
+words in the person's "Secret" line, `address` = `field:npc:<galleryMemberKey>:secret` (the key the person's card eye uses), `name`
+= the person's name; only where the person has a secret. What it draws (open, closed, inert) is the kit's `secretEyeState`; the
+way and the switch are handed in by the page; nothing of them is read by the tab. No eye on a goal or another private line.
+
+THE CENSUS OF THE PLACES THAT READ A PERSON'S SECRET (a case, `tests/security/editTabsNpcsSecretEye.test.jsx`):
+
+| place | how it stands |
+|---|---|
+| `src/components/new/tabs/NPCsTab.jsx` | prints the secret with its own eye |
+| `src/components/new/tabs/peopleView.js` | the card's read; prints nothing of its own |
+| `src/components/new/npcComponents.jsx` (`NPCInlineCard`) | the dossier search's person card prints the secret, no eye: the maker's page |
+| `src/components/ChroniclePanel.jsx` | a person's line falls back to the secret's words: the maker's page |
+| `src/components/session/SessionMode.jsx` | session mode prints a person's secret: the maker's table |
+| `src/components/settlement/eventComposer/editSeed.js`, `buildEvent.js` | the event composer's own field (an event's words, not a person's card) |
+
+NAMED TO THE CHAIR: the three places that print a secret on the maker's own page with no eye. The maker sees every secret there
+whatever its eye says; what readers are sent is the server's cut. Nothing changed in them.
 
 ## THE RELATIONSHIPS TAB
 
@@ -171,10 +188,26 @@ phoneChromeFloor 3, peopleRollProves 1, silentFamilyRenders 1). Earlier: the 30 
 the base (not of this lane): dossierWordsHold 1, silentFamilyRenders 1 (both in the NPCs list above), voiceMechanics 2 (the same on
 `ead93759`). The NPCs cases re-run with the fixture's ties: 16 of 16.
 
+A secret's own eye (`tests/security/editTabsNpcsSecretEye.test.jsx`, 4), red first on the merge `5a6caddf` (the file copied there:
+3 red; the "none outside Edit mode" case green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `NPCsTab.jsx` `66e04f1d...8150`) |
+|---|---|
+| one eye at each secret in Edit mode, by the person's own address, in the Secret line, its card's address of the same key | the eye not hung: red (3); the address by the name: red (3) |
+| none out of Edit mode, with no provider, on a reader's page, for anyone but the maker | (the kit's own; pinned here on the tab) |
+| a press through the eye's one door with the secret's address; an inert eye asks nothing | (as the first) |
+| the census of the places that read a person's secret, each classed | a new place reading a secret (in `OverviewTab.jsx`): red |
+
+The NPCs cases re-aimed (SIGNED below): the census of G-T2 counts the card eyes and, apart, the secret eyes; the markup equality's
+stand-in of the kit gains `SecretEye`. After the merge, by name (37 files: the kit's cases, these lanes' cases and every test that
+names `NPCsTab`): reds only as before (silentFamilyRenders 1, phoneChromeFloor.census 3, organicPeopleTowns 2, peopleRollProves 1).
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
+- A secret's own eye: the kit's names, "Hide {name}'s secret" / "Show {name}'s secret" and its inert reasons (the kit's, drafted, FOR
+  THE OWNER); nothing new here.
 - Relationships: a tie named by its two people as its press names them, "{A} and {B}" ("Hide Alda Reeve and Bran Smith"); a
   conflict by its own head as the tab prints it, "Hide " and then that head ("Hide Moderate tension Council vs Guild · Who sets the
   ford toll"; the chair's word of 21:16 UTC, point 5). FOR THE OWNER: the kit's drafted names, the part named as the page prints it.
@@ -193,7 +226,9 @@ proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e20
 
 ## SIGNED BY THE SEAT (N-96)
 
-- Nothing.
+- `tests/security/editTabsNpcs.test.jsx` (this lane's own): the G-T2 census re-aimed to count a person's card marks and a secret's
+  own eye apart (the secret's eye is the kit's contract 6a, hung by the chair's order); the markup case's stand-in of the kit gains
+  `SecretEye`. Every assertion kept.
 
 ## CHOICES MADE, FOR STRIKING
 

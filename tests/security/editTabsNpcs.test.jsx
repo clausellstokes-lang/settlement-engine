@@ -75,6 +75,7 @@ describe('G-T1: nothing of the kit unless the maker\'s own page turned it on', (
     vi.doMock('../../src/components/editKit/PartMarks.jsx', () => ({
       default: () => null,
       FieldWords: ({ children = null }) => <>{children}</>,
+      SecretEye: () => null,
       useFieldStands: () => () => true,
     }));
     const { NPCsTab: Bare } = await import('../../src/components/new/tabs/NPCsTab.jsx');
@@ -93,20 +94,22 @@ describe('G-T2: in Edit mode every person carries its eye, its quill where it ha
   it('a census over the tab\'s parts against the kind', () => {
     const { container } = draw(kitOf({ editing: true }));
     const parts = [...container.querySelectorAll('[data-edit-kit-part]')].map((el) => el.getAttribute('data-edit-kit-part'));
-    expect(parts.sort()).toEqual([...ADDRESSES].sort());
+    // the persons' own marks, and each secret's own eye (editTabsNpcsSecretEye.test.jsx)
+    expect(parts.filter((a) => a.startsWith('card:')).sort()).toEqual([...ADDRESSES].sort());
+    expect(parts.filter((a) => !a.startsWith('card:')).sort()).toEqual(town.npcs.map((n) => `field:npc:${galleryMemberKey(n)}:secret`).sort());
     for (const a of ADDRESSES) {
       const marks = container.querySelector(`[data-edit-kit-part="${a}"]`);
       expect(marks.querySelectorAll('[data-mark="open-eye"]').length).toBe(1);
       expect(marks.querySelectorAll('[data-mark="quill"]').length).toBe(QUILLED.includes(a) ? 1 : 0);
     }
-    expect(container.querySelectorAll('[data-mark="open-eye"]').length).toBe(town.npcs.length);
+    expect(container.querySelectorAll('[data-edit-kit-part^="card:"] [data-mark="open-eye"]').length).toBe(town.npcs.length);
     expect(container.querySelectorAll('[data-mark="quill"]').length).toBe(QUILLED.length);
     expect(QUILLED.length).toBe(3);
     expect(container.querySelector('[aria-label="Edit Cora Vane"]')).toBeNull();
     expect(container.querySelector('[aria-label="Hide Alda Reeve"]')).not.toBeNull();
     expect(container.querySelector('[aria-label="Edit Alda Reeve"]')).not.toBeNull();
     // each person's marks stand on its lead's line (the fold's head), never in its opened lines
-    for (const el of container.querySelectorAll('[data-edit-kit-part]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
+    for (const el of container.querySelectorAll('[data-edit-kit-part^="card:"]')) expect(el.closest('.lk-entry__lead')).not.toBeNull();
   });
   it('the kind: a person is a card of the veil\'s `npc`, found in the town\'s roster alone; its one field the constraint', () => {
     expect(PART_KINDS.person).toEqual({ card: 'npc', lists: [['npcs']], heading: 'Key NPCs',

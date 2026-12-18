@@ -25,7 +25,8 @@ import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
 // words through the kit; inert on every other page (editKit/EditKitContext.jsx).
-import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
+import PartMarks, { FieldWords, SecretEye, useFieldStands } from '../../editKit/PartMarks.jsx';
+import { galleryMemberKey } from '../../../domain/display/publicSafe.js';
 import { cardPartAddress } from '../../../domain/editKit/partFields.js';
 
 /**
@@ -201,6 +202,9 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
                   onSave={canEditSecret ? onSaveSecret : undefined} onRevert={canEditSecret ? onRevertSecret : undefined}
                   placeholder="Add a secret…" ariaLabel={`Secret for ${npc.name}`} />
               ) : <span>{c.secretText}</span>}
+              {/* A SECRET'S OWN EYE (the kit's contract 6a, the chair's order of 21:16 UTC point 6): right after the secret's words,
+                  by the person's own key; only in Edit mode on the maker's own page; the way and the switch are the page's */}
+              {npc.secret && <SecretEye address={`field:npc:${galleryMemberKey(npc)}:secret`} name={npc.name} />}
             </Line>
           )}
           {canAuthorNpc && (c.authorEditMode || hasNpcLifecycleAction(npc)) && (
