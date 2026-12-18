@@ -185,6 +185,52 @@ DRAFTED, for the chair:
 `playerFilesAtRest` (f) (a row of another file), `aboutCurrent`, `errorCopyBaseline` (2), `loadingNarrationRatchet`,
 `oneList.walker`, `dossierRailLive`, `powerTabSwitch` (3), `sectionListLive`.
 
+## U2d: THE OLD PANEL'S GUARANTEES, AGAINST THE LIVE FORM (the chair's ruling of 18:03 UTC)
+
+Every test file that mounts, reads or names `src/components/ShareToGallery.jsx` (31), by what it guarantees, whether the live
+path (MakerSharing, its press, SharingPress, MakerCommunity, the server) holds the same, and the live proof. New live cases:
+`tests/ui/makerSharingLive.test.jsx` (MSL), 8 of 8, each with a plant taken out with the file's sha256 equal. EPS is
+`tests/security/editPageSharing.test.jsx`. Nothing is deleted, skipped or weakened; the old panel and its tests stay until the
+chair rules each by name. Rows that touch what the page tells the maker about what stays hidden went to the chair by message:
+here by label only.
+
+| # | file | guarantee (in short) | live path | live proof |
+|---|---|---|---|---|
+| 1 | aboutCurrent | the Guide's sharing entry claims only what the panel says | NO: the entry still quotes the old panel | NONE: FOR THE WORDS PASS (with the chair) |
+| 2 | doorsGuideShareCanon | the canon line and the gate read the same | NOT APPLICABLE (no canon before sharing, design (7)); "Your email stays private." dropped, the chronicle line kept | EPS the chronicle's line; the email line with the chair |
+| 3 | exportGalleryException | the Gallery's publish is the export lock's exception | YES | MSL posting is free |
+| 4 | coverImageFieldStorageLifecycle | a replaced cover deletes no stored object | YES (the same field, mounted unchanged) | its own cases (the field) |
+| 5 | shareHiddenHousesNotice | a line on what a private link withholds (label: HIDDEN-1) | NO | NONE: with the chair by message |
+| 6 | shareHidingSaidPlainly | a line on what hiding does (label: HIDDEN-2) | PARTLY | NONE: with the chair by message |
+| 7 | galleryPostingFree | posting to the Gallery is free and ungated | YES for Share and Update; the removed controls NOT APPLICABLE | MSL posting is free |
+| 8 | launchLock.upsells | (a stub of the panel only) | NOT APPLICABLE | n/a |
+| 9 | lookPanelsSharePanel | the panel's look | NOT APPLICABLE (its controls removed) | n/a |
+| 10 | partyLinkShareDialog | Private shares by link; "New link"; the switch notes; the link's caption | YES for sharing by link; NO for "New link", its error, the two switch notes, the caption | EPS, MSL; the rest with the chair |
+| 11 | phoneChromeFloor.census | (a comment only) | NOT APPLICABLE | n/a |
+| 12 | shareSettingsPanel | the panel's choices, fields, folds, limits, errors, the narrated switch | YES for the fold, the Summary's limit, Stop sharing; NO for the narrated switch and its note, "New link" | MSL the fields, Stop sharing; the rest with the chair |
+| 13 | shareSettingsWords | the suggested tags print the dossier's words | YES (`galleryListingFacts.js`, the same rule) | NONE on the live helper yet: its import from the old panel stays |
+| 14 | shareToGalleryHeldCopy | the frozen copy clamped to Reveal DM | NOT APPLICABLE (the frozen mode and Reveal DM removed; the server writes the mode away, the copy is 225's) | n/a |
+| 15 | shareToGalleryPublicWords | the public page's words ("publicly visible", the email line) | PARTLY (the chronicle line kept, the email line dropped) | EPS the chronicle's line; the email line with the chair |
+| 16 | shareToGalleryReloadSeed | a reload keeps the opt-ins; a link not made again; every mount wires the props | YES for the link (MSL); the opt-ins NOT APPLICABLE; THE MOUNT CENSUS IS RED (it finds no mount and wants three) since U2 | MSL; the census with the chair |
+| 17 | publishGateWiring | the consistency check runs before a town is listed | YES | MSL the publish gate |
+| 18 | saves.galleryOptIns | (the library's read; a comment) | NOT APPLICABLE | n/a |
+| 19 | terrainReaderRouting | (a stub) | NOT APPLICABLE | n/a |
+| 20 | economyReadModelCoverage.walker | the panel's prosperity read is a classified facet write | the read moved to the helper, outside the walker's reach | the walker; with the chair |
+| 21 | errorCopyBaseline | no hard-coded error literal | YES | the walker |
+| 22 | lucideTotality | a frozen lucide importer | YES (the form imports no lucide) | the walker |
+| 23 | oneList.walker | the panel outside the one-list pass | the form is inside it (stricter) | the walker |
+| 24 | presumedThings register | the import box's sentence | NOT APPLICABLE (removed) | n/a |
+| 25 | terrainReadSingleSource | one terrain read | YES (the helper reads `resolveTerrain`) | the walker |
+| 26 | gallery_privacy.contract | the share flow names the public chronicle | YES | the contract (re-aimed), EPS |
+| 27 | playerFilesAtRest | the digest reads no players' feed | YES (the helper, same check) | the census (f), row added |
+| 28 | savedSettlementPatchKeysWalker | every patch key known and every allowlisted key written | YES for the form's keys; three keys are written only by the old panel (liveness, when it goes) | the walker |
+| 29 | updateSavedSettlementAllowlist | unknown keys refused | YES | the walker |
+| 30 | galleryDetailRestore | the owner card | YES (one press, "Sharing") | its re-aimed case |
+| 31 | partyLinkView | the players' page draws no share control | YES | its own case |
+
+THE GATE'S LIMITS, NAMED: the consistency check passes a town with no record handed to it; "Update shared page" on a town
+already listed sends its changes with no check, as the old panel's details save did.
+
 ## FOR THE WORDS PASS
 
 - The Guide's sharing entry (`src/components/HowToUse.jsx`) quotes the old panel; untouched here, by the chair's word.
