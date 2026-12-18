@@ -14,7 +14,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { writeShareVeil, CARD_KINDS, readShareVeil, clampVeilDeltas, parseVeilAddress } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
@@ -1432,6 +1432,136 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
     await edits([]);
   });
 });
+
+/** THE KIT'S EYE WRITER, letter for letter from `src/components/editKit/editKitState.js` on lane/edit-kit-2026-12-18 at
+ * 20e09e08c533 (`closedCardAddresses`, `overridesAfterEye`), over this lane's galleryVeil.js, which equals the kit's. FOR THE MERGER:
+ * once the lanes join, import the kit's two functions here in place of this copy. */
+function kitClosedCardAddresses(overrides) {
+  const out = new Set();
+  for (const d of readShareVeil(overrides).deltas) {
+    const p = parseVeilAddress(d.address);
+    if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  }
+  return out;
+}
+function kitOverridesAfterEye(overrides, address) {
+  const veil = readShareVeil(overrides);
+  const closed = kitClosedCardAddresses(overrides).has(address);
+  const rest = clampVeilDeltas(veil.deltas).filter((d) => d.address !== address);
+  const p = parseVeilAddress(address);
+  const next = closed
+    ? (p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
+    : [...rest, { address, hidden: true }];
+  return writeShareVeil(overrides, next);
+}
+/** The kit's eye moved THAT WAY: unchanged where it already stands so (set_dossier_eye's `closed` is never a toggle). */
+const kitMove = (ov, address, closed) => (kitClosedCardAddresses(ov).has(address) === closed ? ov : kitOverridesAfterEye(ov, address));
+
+describe("the chair's message of 18:57 UTC (C 1 (a), (m), E3b): one eye moved, on the row as it stands; a secret's own eye", () => {
+  let w;
+  const E = '00000000-0000-0000-0000-000000002c01';
+  const TOWNE = {
+    name: 'Eye Reach', tier: 'town',
+    npcs: [{ id: 'e1', name: 'Una', role: 'Reeve', secret: 'SECRET UNIFORM' }, { id: 'e2', name: 'Vic', role: 'Smith', secret: 'SECRET VICTOR' }],
+    history: { historicalEvents: [{ name: 'The Storm', description: 'STORM WORDS' }, { name: 'The Wake', description: 'WAKE WORDS' }] },
+  };
+  const UNA = galleryMemberKey(TOWNE.npcs[0]);
+  const VIC = galleryMemberKey(TOWNE.npcs[1]);
+  const STORM = `card:event:${CARD_KINDS.event.idOf(TOWNE.history.historicalEvents[0])}`;
+  const WAKE = `card:event:${CARD_KINDS.event.idOf(TOWNE.history.historicalEvents[1])}`;
+  const hides = async () => (await w.q('select gallery_member_overrides as o from public.settlements where id = $1', [E]))[0].o;
+  const eye = async (address, closed) => (await w.owner('select public.set_dossier_eye($1, $2, $3) as v', [E, address, closed]))[0].v;
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Eye Reach', 'town', $3::jsonb, true)`,
+      [E, OWNER, JSON.stringify(TOWNE)]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it("parity: over a table of rows and addresses, either way, the server writes exactly what the kit's overridesAfterEye writes", async () => {
+    const npc = `card:npc:${UNA}`;
+    const big = Array.from({ length: 2001 }, (_, i) => ({ address: `field:faction:f${i}:goals`, hidden: i % 2 === 0 }));
+    const rows = [
+      null, {}, { [UNA]: { revealDm: false } }, { [UNA]: { revealDm: false, allowImport: false }, x: 3, $veil: { v: 1, deltas: [] } },
+      { $veil: { v: 1, deltas: [{ address: STORM, hidden: true }, { address: 'class:npc:secret', hidden: true }, { address: 'tab:plot_hooks', hidden: false }] } },
+      { $veil: { v: 1, deltas: [{ address: STORM, hidden: true }, { address: STORM, hidden: false }, { address: 'bad', hidden: true },
+        { address: WAKE, hidden: 'yes' }, { address: 'card:event:a:b', hidden: true }, { address: npc, hidden: true }], extra: 1 } },
+      { [VIC]: { allowImport: false }, $veil: { v: 1, mode: 'snapshot', at: '2026-12-01T00:00:00.000Z', snapshot: { name: 'Frozen' }, deltas: [{ address: npc, hidden: false }] } },
+      { $veil: { v: 1, mode: 'later', at: 'not a time', snapshot: { name: 'x' }, deltas: [{ address: `field:npc:${UNA}:secret`, hidden: true }] } },
+      { $veil: { v: 1, mode: 'live', snapshot: { name: 'live drops it' }, deltas: big } },
+    ];
+    const addresses = [npc, `card:npc:${VIC}`, STORM, WAKE, 'card:event:a:b', 'card:institution:inst.mill'];
+    const cases = rows.flatMap((ov) => addresses.flatMap((a) => [true, false].map((closed) => ({ ov, a, closed }))));
+    const server = (await w.q('select public._eye_after(c -> \'ov\', c ->> \'a\', (c -> \'closed\')::boolean) as v from jsonb_array_elements($1::jsonb) with ordinality as t(c, n) order by n',
+      [JSON.stringify(cases)])).map((r) => r.v);
+    const want = cases.map(({ ov, a, closed }) => JSON.parse(JSON.stringify(kitMove(ov, a, closed) ?? null)));
+    const differ = cases.map((c, i) => [c, server[i], want[i]]).filter(([, g, x]) => JSON.stringify(sortKeys(g)) !== JSON.stringify(sortKeys(x)))
+      .map(([c]) => `${JSON.stringify(c.ov)?.slice(0, 60)} ${c.a} ${c.closed}`);
+    expect(differ).toEqual([]);
+    expect(cases.filter((c, i) => JSON.stringify(sortKeys(want[i])) !== JSON.stringify(sortKeys(c.ov ?? null))).length, 'positive control: most moves change the row').toBeGreaterThan(40);
+  });
+
+  it('the maker alone; an eye is a card or a secret, closed or open; the same call twice changes nothing', async () => {
+    expect(String((await w.tryIt(() => w.reader('select public.set_dossier_eye($1, $2, true)', [E, STORM])))?.message), 'another account').toMatch(/not owned/);
+    expect(String((await w.tryIt(() => w.anon('select public.set_dossier_eye($1, $2, true)', [E, STORM])))?.message), 'signed out').toMatch(/permission denied|not authenticated/);
+    for (const [a, c] of [['class:npc:secret', true], ['tab:plot_hooks', true], ['field:faction:f:goals', true], ['card:event', true], [STORM, null]]) {
+      expect(await w.tryIt(() => w.owner('select public.set_dossier_eye($1, $2, $3)', [E, a, c])), `${a} ${c}`).not.toBeNull();
+    }
+    const once = await eye(STORM, true);
+    expect(once, 'returns the row\'s hides').toEqual(await hides());
+    expect(await eye(STORM, true), 'twice: nothing changes').toEqual(once);
+    expect(await eye(STORM, false)).toEqual(await hides());
+    expect(kitClosedCardAddresses(await hides()).has(STORM), 'opened').toBe(false);
+  });
+
+  it('THE TWO WRITERS: two pages from one old state each move a different eye, and both end as pressed', async () => {
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [E]);
+    const old = await hides();
+    // positive control: the whole hides written twice from the old state, as the page wrote them, lose the first page's eye
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [E, JSON.stringify(kitOverridesAfterEye(old, STORM))]);
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [E, JSON.stringify(kitOverridesAfterEye(old, WAKE))]);
+    expect([...kitClosedCardAddresses(await hides())], 'positive control: one eye lost').toEqual([WAKE]);
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [E, JSON.stringify(old)]);
+    await eye(STORM, true);
+    await eye(`card:npc:${VIC}`, true);
+    const end = kitClosedCardAddresses(await hides());
+    expect(end.has(STORM) && end.has(`card:npc:${VIC}`), 'both eyes as pressed').toBe(true);
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb where id = $1", [E]);
+  });
+
+  it("E3b, (m): a secret's own eye is a mark of its own, never the person's switch; closed, that secret alone is not sent, at once", async () => {
+    const SEC = `field:npc:${UNA}:secret`;
+    await w.owner("update public.settlements set gallery_member_overrides = '{}'::jsonb, gallery_share_dm = true where id = $1", [E]);
+    await w.owner('select public.publish_settlement($1)', [E]);
+    await w.owner('select public.update_shared_page($1)', [E]);
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [E]))[0].public_slug;
+    const roads = async () => ({ listed: await w.gallery(pub), import: await w.imported(pub) });
+    for (const [road, v] of Object.entries(await roads())) {
+      expect(said(v, ['SECRET UNIFORM', 'SECRET VICTOR']), `positive control, ${road}: with "No" pressed both secrets are sent`).toEqual(['SECRET UNIFORM', 'SECRET VICTOR']);
+    }
+    const ov = await eye(SEC, true);
+    expect(ov[UNA], "the person's own entry is not written").toBeUndefined();
+    expect(readShareVeil(ov).deltas, 'the mark of its own').toEqual([{ address: SEC, hidden: true }]);
+    for (const [road, v] of Object.entries(await roads())) {
+      expect(said(v, ['SECRET UNIFORM']), `${road}: the closed secret, at once`).toEqual([]);
+      expect(said(v, ['SECRET VICTOR', 'Una', 'Reeve']), `${road}: the other secret and the person stay`).toEqual(['SECRET VICTOR', 'Una', 'Reeve']);
+    }
+    await eye(SEC, false);
+    expect(said((await roads()).listed, ['SECRET UNIFORM']), 'opened again before a press: sent at once, as the last press sent it (Y-7 point 3)').toEqual(['SECRET UNIFORM']);
+    await eye(SEC, true);
+    await w.owner('select public.update_shared_page($1)', [E]);
+    await eye(SEC, false);
+    expect(said((await roads()).listed, ['SECRET UNIFORM']), 'opened after a press that did not send it: it waits for the press').toEqual([]);
+    await w.owner('select public.update_shared_page($1)', [E]);
+    expect(said((await roads()).listed, ['SECRET UNIFORM']), 'pressed: sent').toEqual(['SECRET UNIFORM']);
+  });
+});
+
+/** Object keys sorted, for comparing two JSON values whose key order differs (jsonb keeps none). */
+function sortKeys(v) {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])]));
+  return v;
+}
 
 describe("the chair's message of 16:16 UTC (S1, S2) and of 17:12 UTC ((1), (2)): the preview, the status, the press opens nothing", () => {
   let w;

@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -293,6 +293,174 @@ end;
 $$;
 revoke all on function public.save_dossier_part(uuid, text, jsonb) from public, anon;
 grant execute on function public.save_dossier_part(uuid, text, jsonb) to authenticated;
+
+-- ── 2b. ONE EYE MOVED (G-P11's first half, the chair's ruling of 17:28 UTC on 2026-12-18): for the signed-in maker alone. On the
+-- row as it stands, in one statement, it writes exactly what the kit's `overridesAfterEye` (src/components/editKit/editKitState.js
+-- on lane/edit-kit-2026-12-18) writes when it moves that eye that way, through the veil's own reader, clamp and writer
+-- (galleryVeil.js :: readShareVeil, clampVeilDeltas, writeShareVeil): a card closed is written hidden; opened, its writing is taken
+-- away (a person's through the person's own entry, as the veil writes it), so nothing the share's defaults hide is opened. `closed`
+-- is never a toggle: the same call twice changes nothing. A SECRET'S OWN EYE (E3b) is the field address `field:npc:<key>:secret`,
+-- a mark of its own beside the person's card eye: closed, it is written hidden; opened, it is written shown. Returns the row's hides.
+
+-- An address in the veil's grammar (galleryVeil.js :: parseVeilAddress).
+create or replace function public._veil_address_ok(a text)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select a is not null and char_length(a) between 1 and 300
+     and (a ~ '^(tab|block):.+$' or a ~ '^class:[^:]+:.+$' or a ~ '^card:[^:]+:.+$' or a ~ '^field:[^:]+:.+:[^:]+$');
+$$;
+revoke all on function public._veil_address_ok(text) from public, anon, authenticated;
+
+-- A delta list clamped (clampVeilDeltas): grammar-valid addresses, a boolean hidden, the last write of each address kept where
+-- it last stood, the last 2,000.
+create or replace function public._veil_clamp(raw jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('address', z.a, 'hidden', z.h) order by z.n), '[]'::jsonb)
+    from (select * from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h, n
+                           from jsonb_array_elements(case when jsonb_typeof(raw) = 'array' then raw else '[]'::jsonb end) with ordinality as t(d, n)
+                          where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean'
+                            and jsonb_typeof(d -> 'address') = 'string' and public._veil_address_ok(d ->> 'address')
+                          order by d ->> 'address', n desc) as l
+           order by n desc limit 2000) as z;
+$$;
+revoke all on function public._veil_clamp(jsonb) from public, anon, authenticated;
+
+-- The share's deltas as the veil reads them (readShareVeil): none for an unmarked share; else each person's entry that reveals
+-- nothing as a card hide, then the stored list clamped.
+create or replace function public._veil_read(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> '$veil') = 'object' then
+           coalesce((select jsonb_agg(jsonb_build_object('address', 'card:npc:' || e.key, 'hidden', true))
+                       from jsonb_each(ov) as e
+                      where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb), '[]'::jsonb)
+           || public._veil_clamp(ov #> '{$veil,deltas}')
+         else '[]'::jsonb end;
+$$;
+revoke all on function public._veil_read(jsonb) from public, anon, authenticated;
+
+-- A delta list written into the overrides (writeShareVeil, with no change of mode): each object entry kept; a person's card delta
+-- written to the person's own entry; every other delta into the reserved key, with the share's mode record clamped as the veil
+-- clamps it.
+create or replace function public._veil_write(ov jsonb, deltas jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := '{}'::jsonb;
+  rest jsonb := '[]'::jsonb;
+  d jsonb;
+  id text;
+  entry jsonb;
+  prior jsonb := case when jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> '$veil') = 'object' then ov -> '$veil' else '{}'::jsonb end;
+  m jsonb := '{}'::jsonb;
+begin
+  if jsonb_typeof(ov) = 'object' then
+    select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into out
+      from jsonb_each(ov) as e where e.key <> '$veil' and jsonb_typeof(e.value) = 'object';
+  end if;
+  for d in select x from jsonb_array_elements(public._veil_clamp(deltas)) as x loop
+    if (d ->> 'address') ~ '^card:npc:.+$' then
+      id := substr(d ->> 'address', char_length('card:npc:') + 1);
+      entry := coalesce(case when jsonb_typeof(out -> id) = 'object' then out -> id end, '{}'::jsonb);
+      if (d -> 'hidden') = 'true'::jsonb then
+        entry := entry || '{"revealDm": false}'::jsonb;
+      elsif (entry -> 'revealDm') = 'false'::jsonb then
+        entry := entry - 'revealDm';
+      end if;
+      out := case when entry = '{}'::jsonb then out - id else out || jsonb_build_object(id, entry) end;
+    else
+      rest := rest || jsonb_build_array(d);
+    end if;
+  end loop;
+  -- the mode record (clampShareMode): a known mode; a time that reads as a time; a frozen page only in the frozen mode
+  if (prior ->> 'mode') in ('snapshot', 'live') and jsonb_typeof(prior -> 'mode') = 'string' then
+    m := m || jsonb_build_object('mode', prior -> 'mode');
+  end if;
+  if jsonb_typeof(prior -> 'at') = 'string' and char_length(prior ->> 'at') <= 40
+     and (prior ->> 'at') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]{1,9})?)?(Z|[+-][0-9]{2}:[0-9]{2})?)?$' then
+    m := m || jsonb_build_object('at', prior -> 'at');
+  end if;
+  if (m ->> 'mode') = 'snapshot' and jsonb_typeof(prior -> 'snapshot') = 'object' and char_length((prior -> 'snapshot')::text) <= 1000000 then
+    m := m || jsonb_build_object('snapshot', prior -> 'snapshot');
+  end if;
+  return out || jsonb_build_object('$veil', jsonb_build_object('v', 1, 'deltas', rest) || m);
+end;
+$$;
+revoke all on function public._veil_write(jsonb, jsonb) from public, anon, authenticated;
+
+-- The overrides after one eye is moved that way; unchanged where the eye already stands so.
+create or replace function public._eye_after(ov jsonb, address text, closed boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  ds jsonb := public._veil_read(ov);
+  now_closed boolean;
+  rest jsonb;
+begin
+  if address ~ '^field:npc:.+:secret$' then
+    -- a secret's own eye: its last writing
+    now_closed := coalesce((select (d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(public._veil_clamp(ov #> '{$veil,deltas}')) as d
+                             where d ->> 'address' = address), false);
+    if now_closed = closed then
+      return ov;
+    end if;
+  else
+    -- a card's eye, as the kit reads it (closedCardAddresses): the last writing of the address among the share's deltas
+    now_closed := coalesce((select (x.d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(ds) with ordinality as x(d, n)
+                             where x.d ->> 'address' = address order by x.n desc limit 1), false);
+    if now_closed = closed then
+      return ov;
+    end if;
+  end if;
+  rest := coalesce((select jsonb_agg(d order by n) from jsonb_array_elements(public._veil_clamp(ds)) with ordinality as t(d, n)
+                     where d ->> 'address' <> address), '[]'::jsonb);
+  return public._veil_write(ov, rest || case when closed then jsonb_build_array(jsonb_build_object('address', address, 'hidden', true))
+                                             when address ~ '^(card:npc|field:npc):' then jsonb_build_array(jsonb_build_object('address', address, 'hidden', false))
+                                             else '[]'::jsonb end);
+end;
+$$;
+revoke all on function public._eye_after(jsonb, text, boolean) from public, anon, authenticated;
+
+create or replace function public.set_dossier_eye(target_id uuid, address text, closed boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if closed is null or address is null or not (address ~ '^card:[^:]+:.+$' and public._veil_address_ok(address) or address ~ '^field:npc:.+:secret$' and public._veil_address_ok(address)) then
+    raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
+  end if;
+  update public.settlements s
+     set gallery_member_overrides = public._eye_after(s.gallery_member_overrides, address, closed)
+   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+  returning s.gallery_member_overrides into out;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  return out;
+end;
+$$;
+revoke all on function public.set_dossier_eye(uuid, text, boolean) from public, anon;
+grant execute on function public.set_dossier_eye(uuid, text, boolean) to authenticated;
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
 -- WHAT ACTS AT ONCE (the chair's Y-4 point 2, as the owner's word of Y-5 amends it): a thing is sent only if the last

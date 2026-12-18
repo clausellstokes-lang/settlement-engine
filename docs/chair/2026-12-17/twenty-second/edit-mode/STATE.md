@@ -83,8 +83,10 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      (their towns, their comment notices) and the moderators' list read the row, as before.
   5. (ii) THE MAKER'S WORDS NAMED BY THE PART, WITH THE REFUSAL, AND ONE PART'S WORDS SAVED (D1; G-P11's second half): BUILT
      (EDIT MODE 7), red first, with plants (below).
-  6. Not begun: (iii) one eye moved (G-P11's first half) and E3b; E11 (place, then cut); the grants' classes; E3 by kind; E6;
-     E8; E9 at 225. E10 is the page's.
+  6. (iii) ONE EYE MOVED (G-P11's first half), AND A SECRET'S OWN EYE (E3b, (m)): BUILT (EDIT MODE 7), red first, with plants
+     (below). Measured, nothing closed: the client's direct write of the two columns (the chair's word awaited).
+  7. Not begun: (iv) E11 (place, then cut); (v) the grants' classes, the two small cures, E3 by kind, E6, E8, E9 at 225. E10 is the
+     page's.
 - U2 to U6: not begun. Y-9 (the rewind), Y-10 (headings and leads fixed) and Y-11 (the Compendium's foundations not
   editable) all land in U3; Y-11's refusal of an edit to a part that cannot be edited lands also in 225's edits guard.
 
@@ -116,6 +118,16 @@ The maker's hides keep the store they have today; no column is added for them.
 
 THE READS AND WRITES THE PAGE CALLS (each for the signed-in maker of the town alone; anyone else, signed out included, is
 refused with an error):
+- `set_dossier_eye(town id, address, closed)`: ONE EYE MOVED (the kit's eye and E3b's). Takes the town's id, one address and
+  `closed` (true or false, never a toggle: the same call twice changes nothing). The address is a card's, `card:<kind>:<id>` in
+  the veil's grammar, or A SECRET'S OWN EYE, `field:npc:<person's key>:secret`. On the row as it stands, in one statement, it
+  writes exactly what the kit's `overridesAfterEye` writes when it moves that eye that way: a card closed is written hidden;
+  opened, its writing is taken away (a person's through the person's own entry, as the veil writes it), so nothing the share's
+  defaults hide is opened; the veil's clamp of the list included. A secret's eye is a mark of its own in the share's list, never
+  the person's own entry: closed, it is written hidden; opened, it is written shown. Returns the row's hides
+  (`gallery_member_overrides`) after the write. What a closed eye does to the shared page acts at once; an opening shows again at
+  once only what the last press sent, else it waits for the press. A secret is sent at all only with the switch on "No" at the
+  press.
 - `save_dossier_part(town id, part, entries)`: ONE PART'S WORDS SAVED (the editing page's Save and rewind). Takes the town's id,
   the part's address and `entries`, the list of that part's fields as they stand after the save, each {field, html, font, size,
   ink} (no `part` of its own); a field put back is simply absent; an empty list puts the whole part back. On the row as it
@@ -215,9 +227,13 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | D (b) the item's mark (EDIT MODE 7) | the server's mark equals the page's `fnv1a32` over a table of words (empty, accents, astral, long, tabs) | red on `197ab8da` | the FNV prime off by one: red; sha256 equal after |
 | C 1 (b) `save_dossier_part` (EDIT MODE 7) | replaces exactly that part's entries, returns the whole list; an empty list puts the part back; an entry with a part of its own, a list that is no list, an institution's card: refused, nothing written; another account and signed out refused (in E5) | red on `197ab8da` | the other parts' entries not kept: red; sha256 equal after |
 | C 1 (b) THE TWO WRITERS (EDIT MODE 7) | two pages from one old list each save a different part: both end as saved (the whole list written twice loses one: the positive control) | red on `197ab8da` | the same plant: red |
+| C 1 (a) parity with the kit's eye writer (EDIT MODE 7) | over nine rows (none, empty, an unmarked share with a person closed, entries that are no objects, every kind of delta, bad and duplicate addresses, a frozen page, a bad mode and time, a list at the clamp) and six addresses, either way: the server writes what the kit writes | red on `18de27cf` | the other deltas not kept: red; sha256 equal after |
+| C 1 (a) the maker alone; never a toggle (EDIT MODE 7) | another account and signed out refused; a class, a tab, a field that is no secret, a bad card, no way: refused; the same call twice changes nothing; it returns the row's hides | red on `18de27cf` | - |
+| C 1 (a) THE TWO WRITERS (EDIT MODE 7) | two pages from one old state each move a different eye: both end as pressed (the whole hides written twice lose one: the positive control) | red on `18de27cf` | the eye moved on an empty row, not the row as it stands: red; sha256 equal after |
+| E3b, (m) a secret's own eye (EDIT MODE 7) | its mark is its own, the person's entry untouched; closed, that secret alone is not sent, at once, on the listed and import reads, the other secret and the person sent; opened again before a press, sent as pressed; opened after a press that did not send it, it waits | red on `18de27cf` | the secret's eye written through the person's entry: red; sha256 equal after |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 46 of 46.
+The case file now holds 50 of 50.
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -303,6 +319,11 @@ their red cases had stopped early at the base, so the base times were short. One
 - Y-6 reaches the served record: the reads still send the maker's edits as a list beside the record, each naming the
   part it replaces, so a reader's copy of the record says which parts were edited. E11 (the maker's words in place of the
   generated words, server side) is to take the list off every read, and a case to pin it.
+- (EDIT MODE 7) MEASURED, NOTHING CLOSED (C 1 (c)): no client writes `dossier_edits` on any lane (the kit only reads it), so its
+  direct write could be refused, leaving `save_dossier_part` the one writer; `gallery_member_overrides` is still written directly by
+  the Gallery's forms, the rename's carry of the hides and the kit's eye, so it cannot be closed now. Told the chair.
+- (EDIT MODE 7) FOR THE MERGER: the case file holds a letter-for-letter copy of the kit's `closedCardAddresses` and
+  `overridesAfterEye` (kit lane at `20e09e08c533`); once the lanes join, the parity case imports the kit's own.
 - (EDIT MODE 7) THE PARTS THE SERVER FINDS are the kit's three kinds today (the founding, an event, a tension). A part of any
   other kind (a person, a power, a conflict, a tie, an item of a list) is accepted in the grammar and kept, and applies nowhere
   until its kind is added to `_edit_part_at` and `_edit_part_fields` as the kit adds it. The Compendium's culture, faith, magic and
