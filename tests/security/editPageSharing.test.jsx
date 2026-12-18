@@ -10,7 +10,9 @@
  *         its own (no read of the shared copy, no second cut). Between presses the form promises nothing the server does
  *         not do: the switch and the fields are kept on the row with no press; only "Share" and "Update shared page"
  *         press; "Stop sharing" stops with no press.
- *   G-P10 THE PRESS OPENS NOTHING: the press writes no eye, no hide and no switch; only an eye's own press and the switch's
+ *   E10   the Gallery's filters read only generated facts that readers can see: never an edited word, never a closed thing.
+ *   G-P10 THE PRESS OPENS NOTHING: the press writes no eye, no hide and no switch (its write carries the typed Sharing
+ *         fields and the listing's facts); only an eye's own press and the switch's
  *         own press change what is hidden. The switch shows what the row holds; where that is not known, neither choice
  *         is chosen and the press is inert.
  *   G-P9  no browser storage is read or written by the form, its words, its marks, its reads or its rule.
@@ -180,6 +182,33 @@ describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
     expect(screen.queryByText(SHARING.chronicleLine)).toBeNull();
+  });
+});
+
+describe('E10: the listing\'s facts, from generated facts readers can see', () => {
+  const TOWN = { name: 'Zq Town', tier: 'town', config: { culture: 'east_asian', magicLevel: 'high' }, economicState: { prosperity: 'thriving' } };
+  const LISTING = ['gallery_tags', 'gallery_realm_arc_summary', 'gallery_facet_culture', 'gallery_facet_prosperity', 'gallery_facet_deity',
+    'gallery_facet_at_war', 'gallery_facet_aliveness'];
+  const listed = (patch) => Object.fromEntries(LISTING.filter((k) => k in patch).map((k) => [k, patch[k]]));
+  async function pressWith(save) {
+    sent.length = 0;
+    await act(async () => { render(<MakerSharing saveId="zq-save" save={save} settlement={TOWN} auth={ME} />); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.update })); });
+    const w = sent.find((c) => c.write === 'settlements');
+    cleanup();
+    return w.patch;
+  }
+
+  test('the press writes the listing\'s facts, equal with and without edits, and with every eye closed', async () => {
+    const plain = await pressWith(sharedRow({ gallery_tags: [] }));
+    const closedAll = { $veil: { v: 1, deltas: ['card:faction:zq-f', 'field:npc:zq-a:secret', 'tab:economics', 'block:faith'].map((address) => ({ address, hidden: true })) }, 'zq-a': { revealDm: false } };
+    const edited = await pressWith(sharedRow({ gallery_tags: [], gallery_share_dm: false, gallery_member_overrides: closedAll,
+      dossier_edits: [{ path: ['config', 'culture'], html: 'Zq edited words' }, { path: ['name'], html: 'Zq edited name' }] }));
+    expect(listed(plain).gallery_facet_culture, 'anchored: the facts are written').toBe('east_asian');
+    expect(listed(plain).gallery_tags.length, 'anchored: the tags are written').toBeGreaterThan(0);
+    expect(Object.keys(listed(plain)).sort()).toEqual([...LISTING].sort());
+    expect(listed(edited)).toEqual(listed(plain));
+    expect(JSON.stringify(listed(edited))).not.toMatch(/zq edited/i);
   });
 });
 

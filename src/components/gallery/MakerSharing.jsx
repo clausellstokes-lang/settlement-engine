@@ -32,6 +32,7 @@ import { SHARING as W } from '../../copy/sharing.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { updateSharedPage } from '../../lib/sharedPage.js';
+import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
@@ -70,6 +71,9 @@ export function switchOf(save) {
  */
 export default function MakerSharing({ saveId, save, settlement = null, auth = null }) {
   const updateSavedSettlement = useStore((s) => s.updateSavedSettlement);
+  // the listing's facts are made from the same inputs the old panel read: the campaign that holds the town, and the saves
+  const campaign = useStore((s) => (s.campaigns || []).find((c) => (c.settlementIds || []).map(String).includes(String(saveId))) || null);
+  const saves = useStore((s) => s.savedSettlements);
   const way = wayOf(save);
   const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (way === 'private' ? 'private' : 'public'));
   const [hideAll, setHideAll] = useState(() => switchOf(save));
@@ -141,8 +145,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           return;
         }
       }
-      // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields alone: no eye, no hide, no switch.
-      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl });
+      // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields and the listing's facts: no eye, no
+      // hide, no switch. E10: the facts are made from the generated record and the realm's public state alone.
+      const facts = listingFactsFor({ settlement, saveId, tags: save?.gallery_tags, campaign, saves });
+      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts });
       setKept({ title, summary, description, imageUrl });
       try {
         updateSavedSettlement?.(saveId, {
