@@ -132,7 +132,7 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     });
   }
 
-  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; the four named lines whole on one line', async ({ page }) => {
+  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; each named line on one line where the box holds it, else in its designed second form', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
@@ -159,6 +159,8 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
           // box is never read as one line
           const wordsEl = line.querySelector('.lk-act__words');
           const rows = () => { const r = document.createRange(); r.selectNodeContents(wordsEl); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size; };
+          // what the line needs on one line against the room the box gives it, both measured in the page (never a typed number)
+          const need = line.scrollWidth; const room = line.clientWidth;
           const one = line.scrollWidth <= line.clientWidth + 0.5 && rows() === 1;
           // R3's form, where one line does not hold it: the part marks the line `data-two` and only its quiet word goes under
           let two = false;
@@ -181,7 +183,10 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
               && press.scrollHeight <= press.clientHeight + 0.5;
           }
           li.remove();
-          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : two ? 'the quiet word under' : wrapped ? 'two lines of whole words' : 'does not fit'}`;
+          const name = `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}`;
+          const form = need <= room + 0.5 ? 'one line' : st ? 'the quiet word under' : 'two lines of whole words';
+          return { drawn: `${name}: ${one ? 'one line' : two ? 'the quiet word under' : wrapped ? 'two lines of whole words' : 'does not fit'}`,
+            owed: `${name}: ${form}`, need, room };
         });
         return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits,
           spill: parseFloat(getComputedStyle(box).getPropertyValue('--wash-box-dl')) || 0 };
@@ -192,15 +197,15 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       expect(Math.abs(m.box[2] - want), `at ${width}: the box ${m.box[2]}, the ruled ${want}`).toBeLessThanOrEqual(1);
       expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
       expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
-      // THE CHAIR'S RULING OF 17:38 UTC ON 2026-12-18, (a): the four lines whole on one line where the box reaches 13.5rem; under
-      // it R3's second line is the designed form, so a line that one line cannot hold carries its quiet word under the words; and
-      // (THE CHAIR'S RULING Z-8 point 8 (i)) a line with no quiet word that one line cannot hold stands on two lines of whole words
-      const wide = m.box[2] >= 13.5 * m.rem - 1;
-      expect(m.fits, `at ${width} (the box ${m.box[2]}, ${wide ? 'at' : 'under'} 13.5rem)`).toEqual(FOUR.map(([w, st, mk], i) => {
-        const name = `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}`;
-        if (wide) return `${name}: one line`;
-        return m.fits[i] === `${name}: one line` ? m.fits[i] : `${name}: ${st ? 'the quiet word under' : 'two lines of whole words'}`;
-      }));
+      // THE CHAIR'S RULING OF 19:28 UTC ON 2026-12-18 (on Z-8 point 8 (i), (b), per line, not per box; the lines grew when the small
+      // labels moved to the owner's floors, and the floors outrank one line at the box's full width): AT EVERY WIDTH a line the box
+      // can hold stands on one line (a line that fits drawn on two fails, the full width included); a line it cannot hold takes its
+      // designed second form: its quiet word under the words (R3), or, with no quiet word, two lines of whole words. Which form each
+      // line owes is read from what it needs against the room the box gives, both measured in the page; nothing passes the line, no
+      // word is cut and none is clipped (each form's own reading above)
+      expect(m.fits.map((f) => f.drawn), `at ${width} (the box ${m.box[2]}; needs against room: ${m.fits.map((f) => `${f.need}/${f.room}`).join(', ')})`)
+        .toEqual(m.fits.map((f) => f.owed));
+      expect(m.fits.filter((f) => f.drawn.endsWith('does not fit')), `at ${width}: no line passes the box, is cut or clipped`).toEqual([]);
     }
   });
 
