@@ -54,7 +54,8 @@ CURED on the Sharing page's lane; L41 the browser builder's; L42 not this seat's
 five as each row of the section CURES AFTER 8 says. DONE: L32 (35 files), L33, L43 `galleryCountWords`, L43 `tuningRegister`'s two
 rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. DONE TOO
 (push 38): L43 `chartProportionCensus` as ruled (the walk widened, the rows, the rung pinned, the floors). NEXT, IN ORDER: (a) THE
-LEGITIMACY CURE, by the chair's ruling of 23:08 UTC: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
+LEGITIMACY CURE, MEASURED AND SENT (rule (b): print, export and the narrator read the stored word; see the section CURES AFTER 8):
+WAIT FOR THE CHAIR'S WORD before building any of it. The ruling, for the record: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
 `.governanceFractured` outside the writers (file and line; pages, composed sentences, print, export, the narrator's context, the
 Realm), whether each reads otherwise on a town whose score has crossed a cut, and which stored copies the cure would move; THEN if
 every reader is a page or a sentence a page draws and no stored copy moves, build in one push: one domain helper answering, from
@@ -942,6 +943,20 @@ server centres them on the base too (its style order differs), so no browser cas
   own arm; sha256 equal after (`059ed948...`). FLOORS, set only after: ARM 1b 20 to 19, ARM 4 derived 3 to 2, each with a dated
   note naming the rows lost, the commit that took each, and the rows brought back; ARM 3's floor (12, live 12) untouched. The
   file's census line made true: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported. 14 of 14.
+- THE LEGITIMACY CURE (the chair's ruling of 23:08 UTC, point 2), MEASURED, NOTHING BUILT: rule (b) applies. Readers of the stored
+  `publicLegitimacy.label` / `.governanceFractured` outside the writers (a grep of `.label`/`.governanceFractured` on the legitimacy
+  object; destructured reads may add more): PAGES `components/new/tabs/PowerTab.jsx:455`, `SubstrateTab.jsx:122`; SENTENCES A PAGE
+  DRAWS `domain/display/rulingAuthorityShown.js:27-28`, `governanceAccount.js:375`, `tensionCauseHolds.js:109`,
+  `stateProse/powerStateProse.js:289, 1112, 1114`, `simulationSpine.js:515`, `hookEscalation.js:553`, `facts/legitimacyCrisis.js:25`;
+  PRINT `pdf/sections/PowerStructure.jsx:65`, `pdf/lib/viewModel.js:547`; EXPORT `foundry/journalPages.js:272`,
+  `lib/structuralFingerprint.js:260`; THE NARRATOR'S CONTEXT the edge bundles `supabase/functions/_shared/engineBundle.js` (5) and
+  `aiGroundingBundle.js` (5) (the prose and grounding built from these readers), `aiOutputSchemaBundle.js`, `aiCharterBundle.js`;
+  THE ENGINE AT BIRTH OR IN THE SIMULATOR `generators/npcStructure.js:50`, `generators/power/rulingStructure.js:769`,
+  `domain/governanceLedger.js:58`, `domain/rulingPower.js:747`, `domain/fortune/fortuneMerits.js:222` (which re-bands when the band
+  changes: one writer that keeps the word true). Every one reads otherwise on a town whose score has crossed a cut. A page-only cure
+  would set the Power tab's word against the print, the export and the narrator for the same town, so the pages do not stand alone:
+  nothing built; the list sent to the chair. Stored copies not yet measured (fresh births store the band of their score, so a birth's
+  golden should not move; a stored simulated town would).
 - `writerReach.walker` and `pageCensus.walker`: NOT YET MEASURED past STATE's figures (see the RESUME PLAN (b)).
 - `tests/config/viewPages.test.js` and the design table's three stored records: FOR THE OWNER'S SIGNING (below); nothing re-recorded.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: the seating's word of 22:09 UTC (above); the record read at 22:36 UTC: nothing
