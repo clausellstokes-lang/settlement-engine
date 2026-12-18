@@ -53,7 +53,7 @@ needing grain or "trade access". The inns, the fairs and the houses of games are
 | trade that comes for the day | Annual fair; Major annual fairs; Auction house |
 | visitors who come to spend | Gambling den; Gambling halls; Gambling district; Brothel; Brothel (red light district); Traveling performers; Fighting pits; Colosseum/arena |
 
-Left out and named: the two slave market rows (ids `slave_market`, `slave_market_district`), which live on traders
+Left out and named: the rows `slave_market` and `slave_market_district`, which live on traders
 too, for the chair to rule; the black markets, which live on smuggling and are criminal houses.
 
 ## What an institution of the town's own size that is not working does today

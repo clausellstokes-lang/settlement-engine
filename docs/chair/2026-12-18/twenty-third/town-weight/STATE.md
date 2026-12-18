@@ -11,7 +11,7 @@ sha256 `53c0eb74...2a01`, matched.
 |---|---|
 | (W0) measure | DONE, pushed `052b5e181`: `MEASURE-W0.md` beside this file; sent to the chair at 19:34 UTC |
 | (W1) the rule as one function | DONE, pushed `0090e9acb` |
-| (W2) the tables | DONE (this push): `tables/` with its README; sent to the chair; the turn ends |
+| (W2) the tables | DONE, pushed `5362393d2`; AMENDED (this push) by the chair's message of 19:39 UTC: the black markets work in every state; the passing-trade list in the README; the two rows `slave_market`, `slave_market_district` by catalogue id alone; the towns as forged today in `own-size.md` |
 | (W3) | only after the chair's word |
 
 ## The rule and the function, in plain words
@@ -39,7 +39,8 @@ largest size for the name). Working: `weightWorking.js`.
 - (W0): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-measure.mjs <out.json>` then
   `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w0-summary.cjs <out.json>`. The roster held under a
   siege (0 in, 0 out in six towns) and forged again under isolation was read by a scratch run of the same entry.
-- (W1, with W2's settings): `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js`: 23 passed.
+- (W1, with W2's settings): `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js`: 24 passed.
+- The twelve W2 towns as forged hold no house above their size (a scratch run of `weighTown` on each: 0 weigh).
 - (W2): `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2-tables.mjs docs/chair/2026-12-18/twenty-third/town-weight/tables`
   (about 15 seconds; run twice, equal). The README's counts (30 of 80 counted beside the simulator's line; 30 of 80
   two prosperity steps) are read from `tables/summary.md`.
@@ -68,6 +69,7 @@ out, the file's sha256 shown equal), 19:40 UTC:
 | P13 (W2) `lackingKind` ignored | "with lackingKind governing" |
 | P14 (W2) `politicalWeight` ignored | "politicalWeight" |
 | P15 (W2) `civicToSeat` ignored | "civicToSeat" |
+| P16 (W2 amended) the black-market line taken out | "a black market works in full in every state" |
 
 The three settings of W2 (`lackingKind`, `politicalWeight`, `civicToSeat`) are off by default; each went red by its
 plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
@@ -105,7 +107,7 @@ plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 - (W2) the towns are forged with no crisis (`selectedStressesRandom: false`), so the siege column is the siege alone.
 - (W2) "road closed" in the tables is the same record with its route read as `isolated` (the town not forged again),
   so the rule's own effect shows; W0 shows what forging again does.
-- (W2) the forced houses are picked by size alone, spread over the shelves, never a slave market row, none in a ladder
+- (W2) the forced houses are picked by size alone, spread over the shelves, never the rows `slave_market` or `slave_market_district`, none in a ladder
   with another; they repeat across towns (README fault 11).
 - (W1) Q1 is held by a script beside this file, not a case in the suite: a case that reads git would hang on the
   checkout's history.

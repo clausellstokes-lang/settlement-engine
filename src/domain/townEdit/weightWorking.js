@@ -11,6 +11,7 @@
  * `LIVES_ON_PASSERS` (proposed in W0, the chair's to rule) works by the same factor on such a road.
  */
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/economicData.js';
+import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { hasLocalAgriculturalSupply } from '../../generators/economy/localSupplyEvidence.js';
 import { isTradeRouteDisconnected } from '../tradeRouteSemantics.js';
 
@@ -23,6 +24,13 @@ export const LIVES_ON_PASSERS = Object.freeze([
   'Gambling den', 'Gambling halls', 'Gambling district', 'Brothel', 'Brothel (red light district)',
   'Traveling performers', 'Fighting pits', 'Colosseum/arena',
 ]);
+
+/**
+ * The black markets, by catalogue id: they work in full in every state, never stopped by a siege nor halved by a
+ * closed road (the chair's ruling of 19:39 UTC on 2026-12-18; the simulator itself gives a black market more under
+ * siege). A first setting, for the owner's striking.
+ */
+export const WORKS_IN_EVERY_STATE = Object.freeze(['black_market', 'black_market_bazaar']);
 
 /**
  * @typedef {Object} TownConditions
@@ -58,6 +66,7 @@ export function conditionsOf(town) {
  * @returns {{ working: number, reason: string }}
  */
 export function workingOf(name, at, settings) {
+  if (WORKS_IN_EVERY_STATE.includes(String(catalogIdForName(name) || ''))) return { working: 1, reason: 'black-market' };
   if (at.siege) return { working: 0, reason: 'siege' };
   const need = /** @type {Record<string, { resources?: string[], label?: string }>} */ (TRADE_DEPENDENCY_NEEDS)[name];
   if (need) {

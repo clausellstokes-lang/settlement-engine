@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { weighTown, WEIGHT_SETTINGS } from '../../../src/domain/townEdit/townWeight.js';
 import { sizesFromTown } from '../../../src/domain/townEdit/weightSizes.js';
+import { workingOf } from '../../../src/domain/townEdit/weightWorking.js';
 
 const deepFreeze = (o) => {
   if (o && typeof o === 'object' && !Object.isFrozen(o)) {
@@ -113,6 +114,16 @@ describe('the other settings shown in the owner\'s tables', () => {
     expect(r.powers.some((p) => p.own)).toBe(false);
     expect(r.powers[0]).toEqual({ faction: 'Council', power: 78 });
     expect(weighTown(thorp).powers[0]).toMatchObject({ faction: 'Aqueduct or water system', own: true });
+  });
+});
+
+describe('a black market works in full in every state (the chair, 19:39 UTC)', () => {
+  it('under siege and on a closed road, by catalogue id', () => {
+    const at = { siege: true, roadPoor: true, resources: [], institutions: [] };
+    for (const name of ['Black market', 'Black market bazaar']) {
+      expect(workingOf(name, at, WEIGHT_SETTINGS)).toEqual({ working: 1, reason: 'black-market' });
+    }
+    expect(workingOf('Banking district', at, WEIGHT_SETTINGS)).toMatchObject({ working: 0 });
   });
 });
 

@@ -14,7 +14,7 @@ import { resolve, join } from 'node:path';
 const ROOT = process.cwd();
 const imp = (p) => import(resolve(ROOT, p));
 const { generateSettlementPipeline } = await imp('src/generators/generateSettlementPipeline.js');
-const { institutionalCatalog, INSTITUTION_TIERS } = await imp('src/data/institutionalCatalog.js');
+const { institutionalCatalog, INSTITUTION_TIERS, catalogIdForName } = await imp('src/data/institutionalCatalog.js');
 const { institutionLadderEvicts } = await imp('src/data/institutionLadders.js');
 const { weighTown, WEIGHT_SETTINGS } = await imp('src/domain/townEdit/townWeight.js');
 const { conditionsOf, workingOf } = await imp('src/domain/townEdit/weightWorking.js');
@@ -34,9 +34,11 @@ for (const [ti, t] of TIERS.entries()) {
     }
   }
 }
-// n names, spread over the shelves, none in a ladder with another, never a slave market row.
+// n names, spread over the shelves, none in a ladder with another, never the rows `slave_market` or
+// `slave_market_district` (by catalogue id; the chair, 19:39 UTC: they follow the general rule, and are left out of the
+// forced picks only).
 function pick(pred, n) {
-  const list = [...SPAN.entries()].filter(([name, s]) => pred(s) && !/slave/i.test(name))
+  const list = [...SPAN.entries()].filter(([name, s]) => pred(s) && !['slave_market', 'slave_market_district'].includes(catalogIdForName(name)))
     .map(([name, s]) => ({ name, ...s })).sort((a, b) => (a.shelf + a.name < b.shelf + b.name ? -1 : 1));
   const chosen = [];
   const spread = Array.from({ length: Math.min(n, list.length) }, (_, i) => list[Math.floor((i * list.length) / n)]);
@@ -147,7 +149,7 @@ for (const town of TOWNS) {
   // Own size, not working: the proposal measured on the siege town and the road-closed reading.
   {
     const sieged = gen(SIEGE(town.config), town.seed);
-    ownSize.push({ town: `${name} (${town.id})`, closedRec: cutOff(base), base, sieged });
+    ownSize.push({ town: `${name} (${town.id})`, closedRec: cutOff(base), base, sieged, ruledSiege: weighTown(sieged), ruledClosed: weighTown(cutOff(base)) });
   }
   writeFileSync(join(OUT, `${town.id}.md`), md);
 }
@@ -173,12 +175,17 @@ function ownSizeRule(rec) {
   [...out].sort((a, b) => b.rem - a.rem).forEach((l) => { if (left > 0) { l.percentage += 1; left -= 1; } });
   return out.filter((l) => l.percentage > 0).sort((a, b) => b.percentage - a.percentage);
 }
-let own = '# An institution of the town\'s own size that is not working: the proposal, tried\n\n';
-own += 'THE PROPOSED RULE (the smallest that makes the owner\'s "all institutions" true of income): each income line the simulator makes for a kind of house (markets, guilds, the port, the banks, the court, the gates, the garrison, the churches) is multiplied by how far the best-working house of that kind works, by the same reading as the rule of weight (under siege nothing works; a house that needs a good the town lacks works by half on a closed road); the lines are then worked out again to 100. Harvest, rents, the shadow economy and the lines the land makes are left as they are. The powers are left as the simulator gives them.\n\n';
+let own = '# The towns as forged today, with no institution added: what "in operation" would change\n\n';
+own += 'FAULTS FIRST. (1) The rule of weight as ruled (Z-9 point 8) changes NOTHING in a town as forged: no house of a forged town stands above its size, so none weighs, and the powers and the incomes by the rule are the simulator\'s own, under siege and with the road closed alike (the columns "by the rule" below). The owner\'s "all institutions" is therefore not reached by it. (2) What would reach it is the proposal below, for income only; it moves stored copies of every forged town under siege or cut off from trade, which are the owner\'s to sign. (3) Under siege by the proposal, the black market or the shadow economy holds 40 to 73 in 100 of a town\'s income; the black markets themselves work in full in every state (the chair\'s ruling). (4) The list of which line belongs to which house is matched by words and misses some.\n\n';
+own += 'THE PROPOSED RULE FOR AN INSTITUTION OF THE TOWN\'S OWN SIZE (the smallest that makes the owner\'s "all institutions" true of income): each income line the simulator makes for a kind of house (markets, guilds, the port, the banks, the court, the gates, the garrison, the churches) is multiplied by how far the best-working house of that kind works, by the same reading as the rule of weight (under siege nothing works; a house that needs a good the town lacks works by half on a closed road); the lines are then worked out again to 100. Harvest, rents, the shadow economy and the lines the land makes are left as they are. The powers are left as the simulator gives them.\n\n';
 for (const o of ownSize) {
   own += `## ${o.town}\n\n`;
-  own += table(['Line', 'As forged', 'Under siege, today', 'Under siege, proposed', 'Road closed, proposed'],
-    [incomesRec(o.base), incomesRec(o.sieged), ownSizeRule(o.sieged), ownSizeRule(o.closedRec)], 'source', 'percentage');
+  own += 'POWERS\n\n';
+  own += table(['Power', 'As forged', 'Under siege, today', 'Under siege, by the rule', 'Road closed, by the rule'],
+    [powersRec(o.base), powersRec(o.sieged), o.ruledSiege.powers, o.ruledClosed.powers], 'faction', 'power');
+  own += '\nINCOMES\n\n';
+  own += table(['Line', 'As forged', 'Under siege, today', 'Under siege, by the rule', 'Under siege, proposed', 'Road closed, by the rule', 'Road closed, proposed'],
+    [incomesRec(o.base), incomesRec(o.sieged), o.ruledSiege.incomes, ownSizeRule(o.sieged), o.ruledClosed.incomes, ownSizeRule(o.closedRec)], 'source', 'percentage');
   own += '\n';
 }
 writeFileSync(join(OUT, 'own-size.md'), own);

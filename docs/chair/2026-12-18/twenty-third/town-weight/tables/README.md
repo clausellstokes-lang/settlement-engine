@@ -9,8 +9,9 @@ outside it until the owner's word.
 
 Made by `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2-tables.mjs <dir>`, 19:51 UTC on 2026-12-18;
 run twice, equal. One file a town (`thorp-a.md` to `metropolis-b.md`), `summary.md` (every scenario on one line),
-`alternatives.md` (the same scenarios under other settings), `own-size.md` (a proposed rule for an institution of the
-town's own size that is not working).
+`alternatives.md` (the same scenarios under other settings), `own-size.md` (THE TOWNS AS FORGED TODAY, with no
+institution added, under siege and with the road closed: powers and incomes before the rule and after it, and a
+proposed rule for an institution of the town's own size that is not working).
 
 ## Faults first
 
@@ -59,7 +60,13 @@ WHAT I WOULD SET: keep 25, 75, 150, the ceiling 150 and the half; turn on "by po
 the seat"; cure the income by fault 3 and fault 4 before the rule goes into the simulator; count the prosperity step
 by fault 5. The last column of `alternatives.md` shows the first two together.
 
-## An institution of the town's own size that is not working
+## The towns as forged today, and an institution of the town's own size that is not working
+
+FAULT FIRST: THE RULE OF WEIGHT AS RULED CHANGES NOTHING IN A TOWN AS FORGED. In all twelve towns no house stands
+above the town's size, so none weighs: by the rule, under siege and with the road closed, the powers and the incomes
+are the simulator's own (`own-size.md`, the columns "by the rule"). The owner's "all institutions" is reached only by
+a rule for houses of the town's own size, below; that rule would move the stored copies of every forged town under
+siege or cut off from trade, which are the owner's to sign.
 
 TODAY (W0): nothing follows. Under siege every income line stays, and only the shares around it move.
 
@@ -72,6 +79,24 @@ income (Warmgasse 73), because it is the one line no house makes; the tithes a s
 are not working; the list of which line belongs to which house is matched by words and misses some (a metropolis's
 court fees stay). It may be that "under siege, nothing works" is too hard for a town's own houses, and the half would
 read better; the chair's to rule.
+
+## First settings named for the owner
+
+- HOUSES THAT LIVE ON PEOPLE PASSING THROUGH (W0's proposal, standing as a first setting by the chair's word of 19:39
+  UTC; the setting "houses of passers need the road", off in the main tables, on in `alternatives.md`). With a poor
+  or closed road they work by half, as a house that needs a traded good does.
+  - lodging and feeding travellers: Wayside inn; Travelers' inn; Inn (multiple); Coaching inn; Caravanserai; Waystation.
+  - serving carriers and their beasts: Caravaneer's post; Pack animal trader; Stable yard; Stable master; Stable
+    district; Carriers' hiring hall; Carriers' guild; Post relay station; Barge and river transport company.
+  - a crossing that takes tolls: River ferry; Toll bridge.
+  - trade that comes for the day: Annual fair; Major annual fairs; Auction house.
+  - visitors who come to spend: Gambling den; Gambling halls; Gambling district; Brothel; Brothel (red light
+    district); Traveling performers; Fighting pits; Colosseum/arena.
+- THE BLACK MARKETS (`black_market`, `black_market_bazaar`) WORK IN FULL IN EVERY STATE: never stopped by a siege, never
+  halved by a closed road (the chair's ruling of 19:39 UTC; the simulator itself gives a black market more under
+  siege, 11 to 33 in W0). Built in `src/domain/townEdit/weightWorking.js`, with its case.
+- The rows `slave_market` and `slave_market_district` have no list and no rule of their own: they follow the general
+  rule by what the catalogue marks. They are left out of the forced picks of these tables only.
 
 ## Other crises that stop work, in the simulator's own data
 
