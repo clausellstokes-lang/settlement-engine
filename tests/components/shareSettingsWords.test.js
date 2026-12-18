@@ -33,6 +33,7 @@ describe('the share settings, word for word', () => {
       applyToLink: 'Switch to private link',
       applyStop: 'Stop sharing',
       stopQuestion: 'Stop sharing this settlement?',
+      frozenStopNote: 'A frozen settlement cannot be shared again until you reactivate it.',
       saved: 'Saved',
       galleryTitle: 'Gallery title',
       galleryTitleNote: 'Blank uses the settlement name.',

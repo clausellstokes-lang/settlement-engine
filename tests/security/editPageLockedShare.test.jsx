@@ -74,6 +74,12 @@ describe('the door on a locked, shared town\'s card', () => {
       expect(ask, 'the question in place').toBeTruthy();
       expect(ask.querySelector('[data-sharing-ask-question]').textContent).toBe(SHARE_SETTINGS.stopQuestion);
       expect(ask.querySelector('[data-sharing-ask-note]').textContent).toBe(SHARE_SETTINGS.choiceStopNote);
+      // the chair's cure (i): one line more on what this stop costs a locked town (the form's question on an active town has none)
+      expect(ask.querySelector('[data-sharing-ask-more]').textContent).toBe('A frozen settlement cannot be shared again until you reactivate it.');
+      // the chair's cure (ii): the question stands in a row of the card's full width, under the card's row
+      const cell = ask.closest('td');
+      expect(cell.colSpan).toBe(cell.closest('table, tbody, body').querySelector('tr').children.length);
+      expect(cell.closest('tr').previousElementSibling.contains(screen.getAllByText(/^Frozen/)[0])).toBe(true);
       expect(document.activeElement.textContent).toBe(SHARE_SETTINGS.cancel);
       await press(stopPresses()[0]);
       await settle();

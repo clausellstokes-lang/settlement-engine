@@ -332,6 +332,7 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
       expect(place.contains(box), 'in place: where the at-rest press stood').toBe(true);
       expect(box.querySelector('[data-sharing-ask-question]').textContent).toBe(q.question);
       expect(box.querySelector('[data-sharing-ask-note]').textContent).toBe(q.note);
+      expect(box.querySelector('[data-sharing-ask-more]'), 'the locked card\'s line is not the form\'s').toBeNull();
       const presses = [...box.querySelectorAll('button')].map((b) => b.textContent);
       expect(presses).toEqual([q.act, SHARE_SETTINGS.cancel]);
       // the act's press is the shared Button's danger kind; Cancel a ghost (no blot)

@@ -6,7 +6,7 @@
  * (ShareAsk.jsx, U2i), and calls the server's own ending of a share (`stop_sharing_settlement`). Nothing else of the form stands
  * here: no way to begin a share or change its way. A town locked and not shared, or not locked, shows nothing.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import Ask from './ShareAsk.jsx';
 import { SHARING as W } from '../../copy/sharing.js';
@@ -21,8 +21,12 @@ export function lockedAndShared(save) {
   return !!save && !isSaveActive(save) && wayOf(save) !== 'none';
 }
 
-/** @param {{ save: any }} props */
-export default function LockedShareStop({ save }) {
+/**
+ * The door's state, held by the card so that its press stands in the row's cell and its question in a row of the card's full
+ * width under it (the chair's cure (ii); the delete confirmation's own place).
+ * @param {any} save
+ */
+export function useLockedShareStop(save) {
   const updateSavedSettlement = useStore((st) => st.updateSavedSettlement);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -35,9 +39,8 @@ export default function LockedShareStop({ save }) {
     if (asking) { cancelRef.current?.focus(); return; }
     if (back.current) { back.current = false; pressRef.current?.focus(); }
   }, [asking]);
-
-  if (ended || !lockedAndShared(save)) return null;
-
+  const stands = !ended && lockedAndShared(save);
+  const open = () => { setAsking(true); setFailed(null); };
   const cancel = () => { if (busy) return; back.current = true; setAsking(false); setFailed(null); };
   const stop = async () => {
     setBusy(true); setFailed(null);
@@ -51,13 +54,30 @@ export default function LockedShareStop({ save }) {
       setBusy(false);
     }
   };
+  // callback refs, so the parts read no ref while they draw
+  const cancelAt = useCallback((/** @type {HTMLButtonElement | null} */ el) => { cancelRef.current = el; }, []);
+  const pressAt = useCallback((/** @type {HTMLButtonElement | null} */ el) => { pressRef.current = el; }, []);
+  return { stands, asking: stands && asking, busy, failed, open, cancel, stop, cancelAt, pressAt };
+}
 
+/** The at-rest press, in the row's cell; drawn while the door stands and no question is open. @param {{ door: any }} props */
+export function LockedSharePress({ door }) {
+  if (!door.stands || door.asking) return null;
   return (
-    <div data-locked-share-stop="" style={{ display: 'flex', flexWrap: 'wrap', alignSelf: 'stretch' }}>
-      {asking
-        ? <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} onCancel={cancel}
-          busy={busy} failed={failed} cancelRef={cancelRef} />
-        : <Button ref={pressRef} variant="ghost" size="sm" onClick={() => { setAsking(true); setFailed(null); }}>{W.stop}</Button>}
+    <div data-locked-share-stop="">
+      <Button ref={door.pressAt} variant="ghost" size="sm" onClick={door.open}>{W.stop}</Button>
+    </div>
+  );
+}
+
+/** The question, in a row of the card's full width; the Sharing form's own component, words and failure line, and one line
+ *  more on what this stop costs a locked town (DRAFTED, HELD FOR THE OWNER). @param {{ door: any }} props */
+export function LockedShareQuestion({ door }) {
+  if (!door.asking) return null;
+  return (
+    <div data-locked-share-question="" style={{ display: 'flex', padding: '0.5rem 1rem 0.75rem' }}>
+      <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} more={SHARE_SETTINGS.frozenStopNote} actWords={W.stop}
+        onAct={door.stop} onCancel={door.cancel} busy={door.busy} failed={door.failed} cancelRef={door.cancelAt} />
     </div>
   );
 }

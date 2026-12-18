@@ -26,6 +26,9 @@ export const SHARE_SETTINGS = Object.freeze({
   /** "Stop sharing" asks first, in place (EDIT PAGE 2, U2i; the chair's ruling): the question; under it `choiceStopNote`;
    *  the act's press `applyStop`. HELD FOR THE OWNER. */
   stopQuestion: 'Stop sharing this settlement?',
+  /** One line more under the question on the Library card of a town the plan has locked (the chair's cure (i)); DRAFTED, HELD
+   *  FOR THE OWNER. The Sharing form's question on an active town does not carry it. */
+  frozenStopNote: 'A frozen settlement cannot be shared again until you reactivate it.',
   saved: 'Saved',
   /** The fields, each name with its line under it. */
   galleryTitle: 'Gallery title',

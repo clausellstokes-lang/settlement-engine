@@ -18,7 +18,7 @@ import { settlementSignals, healthPip } from './livingWorldSignals.js';
 import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
-import LockedShareStop from '../gallery/LockedShareStop.jsx';
+import { useLockedShareStop, LockedSharePress, LockedShareQuestion } from '../gallery/LockedShareStop.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
@@ -258,6 +258,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // Column count for the full-width confirmation / recovery rows. The tally column
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
   const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
+  const door = useLockedShareStop(s); // EDIT PAGE 2 (4a): a locked, shared town's share can be ended here
 
   // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
   // 2026-12-06: a bin drawn alone, its word only in the aria-label; no icon stands alone), in the danger ink the menu's
@@ -374,7 +375,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               </div>
             )}
             {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
-            <LockedShareStop save={s} />
+            <LockedSharePress door={door} />
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
             {exportError && (
               <div role="alert" style={{ fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger, fontFamily:sans }}>{exportError}</div>
@@ -672,6 +673,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </div>
         </td>
       </tr>
+
+      {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
+      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0 }}><LockedShareQuestion door={door} /></td></tr>}
 
       {/* Delete confirmation — a full-width ledger row. DeleteConfirmation carries
           its own frame + confirm/cancel controls. */}

@@ -124,6 +124,14 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   (the door's two ways, its Cancel, Escape and failure, the Gallery press), four pins (the census over the measure's surfaces:
   the card, the town's page opening only an active save, the Account take-down and the band; and no press on a town not
   shared); six plants each red, taken out with the three files' sha256 equal. Pictures `*-locked-shared-card*.jpg`, staged.
+- U2k's TWO CURES (the chair, 22:03 UTC), BUILT: (i) on the locked card alone the question carries one line more after its
+  note, "A frozen settlement cannot be shared again until you reactivate it." (`SHARE_SETTINGS.frozenStopNote`, DRAFTED, HELD
+  FOR THE OWNER; pinned by `shareSettingsWords`); the Sharing form's question carries none (pinned in MSL). (ii) the question
+  stands in a row of the card's full width under the card's row (the delete confirmation's own place), on every width: the
+  card holds the door's state (`useLockedShareStop`), the press in the cell (`LockedSharePress`), the question in the row
+  (`LockedShareQuestion`). Two assertions added in `editPageLockedShare`, each red by its plant (the line taken out; the row
+  narrowed to one cell), the files' sha256 equal after. Pictures retaken. Two lint warnings of the hooks' ref rule stand on
+  `LockedShareStop.jsx` (the press's callback ref read through the door's object; not an error, the lint gate passes).
 - THE READERS' SIDE (EDIT PAGE 2, measured, nothing built): both readers' pages and "Preview as reader" draw the record through
   the maker's own dossier tabs (`OutputContainer` with `readOnly`, `publicDossier` and `playerView`; the tabs under
   `src/components/new/tabs/`, EDIT TABS 1's files) and the kit's `Entry` (`src/components/organic/Devices.jsx`). A card served
@@ -277,8 +285,9 @@ DRAFTED, for the chair:
 - `src/components/dossier/DossierActionBand.jsx`: the panel out, one press in.
 - `src/components/SettlementDetail.jsx`: the share panel and its import out; the arrival flag; `MUTED` out of its import; (EDIT
   PAGE 2, L40) `forgetShareAsk` added to the arrival's import and one effect line under the flag's `useState`.
-- `src/components/settlements/SettlementCard.jsx` (EDIT PAGE 2, granted by the chair's (4a)): one import and one line
-  (`<LockedShareStop save={s} />` under the "Frozen" line).
+- `src/components/settlements/SettlementCard.jsx` (EDIT PAGE 2, granted by the chair's (4a)): one import; one line under
+  `colCount` (`const door = useLockedShareStop(s)`); one line under the "Frozen" line (`<LockedSharePress door={door} />`); one
+  full-width row before the delete confirmation's (`<LockedShareQuestion door={door} />`).
 - `src/components/settlementDetail/shareOnArrival.js` (EDIT PAGE 2, L40): the read made pure, `forgetShareAsk` added.
 - `e2e/draft-share-line.spec.js`: re-aimed here (SIGNED above).
 - `tests/lint/lucideTotality.test.js`: one row out (below).
@@ -370,6 +379,8 @@ THE GATE'S LIMITS: a first public share with no record handed to the form FAILS 
 
 - (a) "New link" acts at once, as the old panel's did, though it ends every copy of the old link. CURED BY U2i (EDIT PAGE 2):
   "New link" and "Stop sharing" each ask their own question first.
+- THE LOCKED CARD'S LINE (EDIT PAGE 2, the chair's cure (i)), DRAFTED, HELD FOR THE OWNER: (none) -> "A frozen settlement
+  cannot be shared again until you reactivate it.", under the question on a locked, shared town's Library card alone.
 - THE WORDS OF U2i, HELD FOR THE OWNER (the chair's words, built exactly in `src/copy/shareSettings.js`, pinned word for word by
   `tests/components/shareSettingsWords.test.js`), old beside new: (none) -> "Stop sharing this settlement?" with under it "Only
   you can open it until you share it again." (`choiceStopNote`, the old panel's, unchanged) and the act's press "Stop sharing"
