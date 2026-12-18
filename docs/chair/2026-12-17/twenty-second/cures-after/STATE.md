@@ -32,7 +32,7 @@ in the section CURES AFTER 5 below.
 A successor on another account starts here alone.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). Y-17 point 2, in its order: (a) L23 BUILT
-(push 21); (b) BUILT (push 20); (c) L28 the raw button: NEXT; then (d) L28's census, (e) L25's attribution and the
+(push 21); (b) BUILT (push 20); (c) L28 the raw button BUILT (push 22); NEXT (d) L28's census, (e) L25's attribution and the
 `accountGalleryLazy` anchor, (f) L25's two sentinels' worlds; (g) touched by no builder. HELD by Y-15 point 4: (c) the packets
 and (e) L22. THEN (ii) below, then L29 to L43 in the list's order, then (iii) for THE UNIT AND DESIGN TABLES alone. THE
 BROWSER TABLE IS CURES BROWSER 1's (`lane/cures-browser-2026-12-18`): a list item that is a browser spec is named and left.
@@ -143,7 +143,8 @@ point 5.
 | 19 | `afba6a222908` | CURES AFTER 4: STATE; the L23 runbook draft (a record, not the runbook); L25 and L28 measures; CURES AFTER 4 closed |
 | 20 | `38128474a62f` | CURES AFTER 4, after its close, on the chair's ruling of 09:01 UTC: ARM 3's `ActionLine.jsx :: node` banked under one ruled after-base reason; L19 whole |
 
-| 21 | (this commit) | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
+| 21 | `4735f336fe81` | CURES AFTER 5: L23 (Y-17 point 2 (a)): the runbook's head line and seven entries into `docs/DEPLOY.md` exactly as drafted |
+| 22 | (this commit) | CURES AFTER 5: L28 the raw button (Y-17 point 2 (c)): the phone bar's seats drawn by one component, markup equal |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -555,6 +556,20 @@ server centres them on the base too (its style order differs), so no browser cas
   drafted; nothing else of the runbook changed. 101 of 101. The draft file stays beside this STATE as the record.
   FOR THE MERGER: when the Edit mode lane joins, the runbook's head moves to its migration (225): that entry is the
   merger's.
+- L28, the raw button over its ceiling, Y-17 point 2 (c) (push 22). RED on `4735f336fe81`: `tests/lint/rawButtonBaseline.test.js`
+  "total raw-button debt never grows past its committed budget" (33 of 32; App.jsx wrote two: the five destinations' seat
+  and the back-to-top seat). CURE: `src/App.jsx` `PhoneBarSeat`, one small component at module scope that writes the one raw
+  button (`type="button"` first, then the seat's props in the order it passes them); the destinations and the back-to-top
+  seat are drawn through it; every style, label and handler stays at its call site. The count 33 to 32, at the ceiling; the
+  ceiling unchanged. THE MARKUP THE SAME, MEASURED: the phone bar (on `/forge` and on the Library), and the tablet bar,
+  rendered in the file's own harness before and after: byte-equal (sha256 `9a6e5afa7d608cbe...` both). THE CASE,
+  `tests/components/navFlowArrows.test.jsx` "THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)" (2): App.jsx's comment-stripped
+  source writes one raw button and it is PhoneBarSeat's (red on the base: 2); each seat is a bare button with its attributes
+  in their order (`type`, `aria-current` on the page's own seat, `style`; the arrow `type`, `title`, `aria-label`, `style`),
+  six on the phone and six on the tablet. PLANT: the seat's spread put before `type` reds the markup arm; restored, sha256
+  equal (`a37208674e0a6e9c`). The 25 unit files that read App.jsx: the same 6 reds as the base table (`deepCraftKillList` 2,
+  L29; `phoneChromeFloor.census` 3, L28 (d), its output equal line for line on the old and new App.jsx; `staffOnlyRoute` 1),
+  the rest green.
 
 ## CURES AFTER 4 CLOSED
 
@@ -598,6 +613,8 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- (CURES AFTER 5) none yet.
 
 - `scripts/.raw-button-baseline.json` (CURES AFTER 3): rows `src/components/SettlementDetail.jsx` and
   `src/components/new/tabs/ServicesTab.jsx` out. Cause: neither file draws a raw button now (L28).
