@@ -150,46 +150,48 @@ function ruleFor(path) {
  */
 
 /**
- * Take one value by units. `s` stored, `a` first working, `b` second working.
- * @param {unknown} s @param {unknown} a @param {unknown} b @param {string[]} path @param {TakenUnit[]} out
+ * Take one value by units. `s` stored, `a` first working, `b` second working, `l` the working a unit's `late` mark is
+ * read against (the first working, or a working over the roster in its stored order).
+ * @param {unknown} s @param {unknown} a @param {unknown} b @param {unknown} l @param {string[]} path @param {TakenUnit[]} out
  * @returns {unknown}
  */
-function takeValue(s, a, b, path, out) {
+function takeValue(s, a, b, l, path, out) {
   if (sameJson(a, b)) return s;
   const rule = ruleFor(path);
   if (typeof rule === 'function' && Array.isArray(a) && Array.isArray(b)) {
-    const keyed = takeKeyed(s, a, b, path, rule, out);
+    const keyed = takeKeyed(s, a, b, l, path, rule, out);
     if (keyed !== undefined) return keyed;
   }
   if (rule !== 'whole' && isPlain(a) && isPlain(b)) {
     const so = rec(s);
     const ao = /** @type {Rec} */ (a);
     const bo = /** @type {Rec} */ (b);
+    const lo = rec(l);
     /** @type {Rec} */
     const next = {};
     for (const key of Object.keys(isPlain(s) ? so : bo)) {
-      if (Object.hasOwn(bo, key)) next[key] = takeValue(so[key], ao[key], bo[key], [...path, key], out);
-      else if (Object.hasOwn(ao, key)) out.push({ path: [...path, key], op: 'remove', late: !sameJson(so[key], ao[key]), institution: null });
+      if (Object.hasOwn(bo, key)) next[key] = takeValue(so[key], ao[key], bo[key], lo[key], [...path, key], out);
+      else if (Object.hasOwn(ao, key)) out.push({ path: [...path, key], op: 'remove', late: !sameJson(so[key], lo[key]), institution: null });
       else next[key] = so[key];
     }
     for (const key of Object.keys(bo)) {
       if (Object.hasOwn(next, key) || (isPlain(s) && Object.hasOwn(so, key))) continue;
       if (sameJson(ao[key], bo[key])) continue;
-      out.push({ path: [...path, key], op: Object.hasOwn(ao, key) ? 'change' : 'add', late: !sameJson(so[key], ao[key]), institution: null });
+      out.push({ path: [...path, key], op: Object.hasOwn(ao, key) ? 'change' : 'add', late: !sameJson(so[key], lo[key]), institution: null });
       next[key] = copy(bo[key]);
     }
     return next;
   }
-  out.push({ path, op: 'change', late: !sameJson(s, a), institution: null });
+  out.push({ path, op: 'change', late: !sameJson(s, l), institution: null });
   return copy(b);
 }
 
 /**
  * A keyed list taken item by item; undefined where a key repeats (the list is then one unit).
- * @param {unknown} s @param {unknown[]} a @param {unknown[]} b @param {string[]} path
+ * @param {unknown} s @param {unknown[]} a @param {unknown[]} b @param {unknown} l @param {string[]} path
  * @param {(item: Rec) => string} keyOf @param {TakenUnit[]} out
  */
-function takeKeyed(s, a, b, path, keyOf, out) {
+function takeKeyed(s, a, b, l, path, keyOf, out) {
   const sl = Array.isArray(s) ? s : [];
   const index = (/** @type {unknown[]} */ l) => {
     /** @type {Map<string, unknown>} */
@@ -204,6 +206,7 @@ function takeKeyed(s, a, b, path, keyOf, out) {
   const sm = index(sl);
   const am = index(a);
   const bm = index(b);
+  const lm = index(Array.isArray(l) ? l : []) || new Map();
   if (!sm || !am || !bm) return undefined;
   const institutionOf = (/** @type {unknown} */ item) => {
     const r = rec(item);
@@ -217,10 +220,10 @@ function takeKeyed(s, a, b, path, keyOf, out) {
       const bItem = bm.get(k);
       const aItem = am.get(k);
       if (am.has(k) && sameJson(aItem, bItem)) { next.push(item); continue; }
-      out.push({ path, key: k, op: 'change', late: !sameJson(item, aItem), institution: institutionOf(bItem) });
+      out.push({ path, key: k, op: 'change', late: !sameJson(item, lm.get(k)), institution: institutionOf(bItem) });
       next.push(copy(bItem));
     } else if (am.has(k)) {
-      out.push({ path, key: k, op: 'remove', late: !sameJson(item, am.get(k)), institution: institutionOf(item) });
+      out.push({ path, key: k, op: 'remove', late: !sameJson(item, lm.get(k)), institution: institutionOf(item) });
     } else {
       next.push(item);
     }
@@ -242,9 +245,10 @@ function takeKeyed(s, a, b, path, keyOf, out) {
 /**
  * THE TAKE: the stored record's worked parts, with every unit the two workings differ on taken from the second.
  * @param {Rec} stored @param {Rec} first @param {Rec} second
+ * @param {Rec} [lateRef] the working a unit's `late` mark is read against (default: the first working)
  * @returns {{ parts: Rec, units: TakenUnit[] }} `parts`: the worked parts that changed, as they now stand
  */
-export function takeUnits(stored, first, second) {
+export function takeUnits(stored, first, second, lateRef = first) {
   /** @type {TakenUnit[]} */
   const units = [];
   /** @type {Rec} */
@@ -252,7 +256,7 @@ export function takeUnits(stored, first, second) {
   for (const part of WORKED_PARTS) {
     if (sameJson(first[part], second[part])) continue;
     const before = units.length;
-    const next = takeValue(stored[part], first[part], second[part], [part], units);
+    const next = takeValue(stored[part], first[part], second[part], lateRef[part], [part], units);
     if (units.length > before && !sameJson(next, stored[part])) parts[part] = next;
   }
   return { parts, units };
@@ -269,9 +273,12 @@ export function lateInstitutions(settlement) {
  * @param {Rec} settlement the stored record (read)
  * @param {unknown[]} firstRoster the roster as held, the named institution last where it stands there
  * @param {unknown[]} secondRoster the roster after the change, the named institution last where it stands there
+ * @param {unknown[]} [lateRoster] where the first roster is not the stored order (a removal moves the named
+ *   institution last), the stored roster, over which a third working is made for the `late` mark alone
  */
-export function pairedWorking(settlement, firstRoster, secondRoster) {
+export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster) {
   const first = weightSeam(workTown(settlement, firstRoster));
   const second = weightSeam(workTown(settlement, secondRoster));
-  return takeUnits(settlement, first, second);
+  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster)) : first;
+  return takeUnits(settlement, first, second, lateRef);
 }

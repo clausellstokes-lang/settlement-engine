@@ -32,6 +32,8 @@ import addPerson from './addPerson.js';
 export const ADD_INSTITUTION = 'add-institution';
 /** The mark of an institution the maker added through the town editor. */
 export const ADDED_MARK = 'townEditAdded';
+/** On an added institution: the id of the person the town editor made for it, who leaves with it. */
+export const FACE_MARK = 'townEditFace';
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
@@ -110,7 +112,7 @@ export function unitLines(stored, parts, units, cause, late) {
     const id = `${part}|${field ?? ''}`;
     const line = byField.get(id) || { op: /** @type {'change'} */ ('change'), thing: { kind: 'part', name: part }, ...(field !== undefined && sameShape(stored[part], parts[part]) ? { field } : {}), cause, units: [] };
     line.units.push(unit.path.join('.') + (unit.key !== undefined ? `[${unit.key}]` : ''));
-    if (unit.late) line.also = { cause: 'counted_late', institutions: late };
+    if (unit.late && late.length) line.also = { cause: 'counted_late', institutions: late };
     byField.set(id, line);
   }
   if (Object.hasOwn(parts, 'powerStructure')) {
@@ -192,7 +194,11 @@ function apply(settlement, change) {
   const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
   if (face) {
     const made = addPerson.apply(settlement, { kind: 'add-person', role: face, institution: name });
-    if (made.ok) delta.push(...made.delta);
+    if (made.ok) {
+      delta.push(...made.delta);
+      const id = made.delta.find((l) => l.op === 'add' && l.thing.kind === 'person')?.thing.id;
+      if (id) settlement.institutions = [...roster, { ...seat, [FACE_MARK]: id }];
+    }
     else left.push({ thing: { kind: 'institution', name }, cause: 'face_not_made', where: 'code' in made ? made.code : 'refused' });
   }
   const known = new Set(leftBefore.map((l) => JSON.stringify(l)));

@@ -836,7 +836,11 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // src/domain/townEdit/addPerson.js, the root of an added person's own streams, createPRNG of the town's seed, forked
     // 'town-edit', 'person' and the new id. Not one draw of the world's sequence is consumed; the same town and the same
     // change always draw the same. Re-read from this file's own red run.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(36);
+    // RE-RECORDED 2026-12-18 BY TOWN HOUSE 1 (signed by the seat under N-96 (a)): 36 -> 37 in src/domain and 48 -> 49
+    // whole-src, ONE site: src/domain/townEdit/houseRemove.js, the root of the stream on which a goal that aimed at a
+    // removed institution is dealt again, createPRNG of the town's seed, forked 'town-edit', 'remove-institution' and
+    // the institution's name. Re-read from this file's own red run.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(37);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -852,7 +856,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // and house always draw the same (STAPLE BUILD 6 under N-21 point 4; in the join by merge 15). Proven one site: the count
     // file by file at the join before merge 15 (b595eb48f1) beside this tree differs in that one file alone, 0 → 1.
     // 47 -> 48 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 1).
-    expect(count(() => true, /createPRNG\(/)).toBe(48);
+    // 48 -> 49 on 2026-12-18 for the SAME single site as the domain figure above (TOWN HOUSE 1, houseRemove.js).
+    expect(count(() => true, /createPRNG\(/)).toBe(49);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);
