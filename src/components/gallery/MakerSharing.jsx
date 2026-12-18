@@ -31,6 +31,7 @@ import { CopyMark } from './marks/CopyMark.jsx';
 import { SHARING as W } from '../../copy/sharing.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
+import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
 import { updateSharedPage } from '../../lib/sharedPage.js';
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
@@ -86,6 +87,10 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [description, setDescription] = useState(save?.gallery_description || '');
   const [imageUrl, setImageUrl] = useState(save?.gallery_image_url || '');
   const [kept, setKept] = useState(() => ({ title, summary, description, imageUrl }));
+  // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
+  const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
+  // a new private link made on this page (the address shown changes to it at once)
+  const [newSlug, setNewSlug] = useState(/** @type {string | null} */ (null));
   // the server's answer: true (up to date), false (changes), null (not known). No read gives it yet (Z-3 point 3).
   const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
   const [busy, setBusy] = useState(false);
@@ -133,9 +138,44 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
+  /** The narrated switch's own press: writes `shareNarrated` alone (the press never writes it: G-P10). */
+  const pickNarrated = async (on) => {
+    if (on === narrated) return;
+    setNarrated(on); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { shareNarrated: on });
+      try { updateSavedSettlement?.(saveId, { gallery_share_narrated: on }); } catch { /* non-fatal */ }
+      await refresh();
+    } catch (e) {
+      setNarrated(!on);
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
+
+  /** "New link": a new private address; every old copy stops working. It does not press and writes nothing else. */
+  const rotate = async () => {
+    setBusy(true); setError(null);
+    try {
+      const fresh = await rotateSettlementUnlistedSlug(saveId);
+      setNewSlug(fresh);
+      try { updateSavedSettlement?.(saveId, { unlisted_slug: fresh }); } catch { /* non-fatal */ }
+      await refresh();
+    } catch (e) {
+      setError(shareErrorWords(e, W.newLinkFailed));
+    } finally {
+      if (live.current) setBusy(false);
+    }
+  };
+
   const press = async () => {
     setBusy(true); setError(null);
     try {
+      // FAIL CLOSED (the chair's ruling of 19:09 UTC, 10 (a)): a first public share with no record handed to the form
+      // writes nothing, shares nothing and presses nothing
+      if (choice === 'public' && way !== 'public' && !settlement) {
+        setError(SHARE_SETTINGS.shareFailed);
+        return;
+      }
       if (choice === 'public' && way !== 'public') {
         const { blocking } = validateDossier(settlement);
         if (blocking.length > 0) {
@@ -194,7 +234,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   if (!auth?.user || !saveId) return null;
 
-  const slug = choice === 'public' ? (way === 'public' ? save.public_slug : null) : (way === 'private' ? save.unlisted_slug : null);
+  const linkSlug = newSlug || save?.unlisted_slug || null;
+  const slug = choice === 'public' ? (way === 'public' ? save.public_slug : null) : (way === 'private' ? linkSlug : null);
+  const onPrivate = choice === 'private';
+  // the narration, by the old panel's own test (ShareToGallery.jsx :: hasNarrative), and the kinds of AI prose it names
+  const aiData = (saves || []).find((x) => x.id === saveId)?.aiData || null;
+  const hasNarrative = !!aiData?.aiSettlement || aiData?.narrativeMode === 'narrated';
+  const aiKinds = [hasNarrative && 'narrative', !!aiData?.aiDailyLife && 'daily-life'].filter(Boolean).join(' and ');
+  // each line only where true: with the switch's value not known on Public, no narrated-on line is drawn
+  const narratedLine = !narrated ? W.narratedOff(aiKinds)
+    : onPrivate || hideAll === true ? W.narratedOnWithheld
+      : hideAll === false ? W.narratedOnOpen : null;
   const address = slug ? addressFor(slug) : null;
   const copy = () => {
     if (!address || typeof navigator === 'undefined' || !navigator.clipboard) return;
@@ -206,6 +256,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   const typedNotKept = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl;
   const current = way === 'none' || answer === null ? null : ((typedNotKept || choice !== way) ? false : answer);
+  const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
 
   return (
     <div className="ms-form" data-sharing-form="">
@@ -216,6 +267,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => setChoice('private')}>{W.private}</Button>
         </div>
         <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
+        {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
         {/* the chronicle's line (a line of privacy), while Public is chosen; shown always there, as the listed read sends the
             chronicle and the page cannot know without a new read whether it is empty; the private link's read sends none */}
         {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
@@ -225,18 +277,34 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
             <Button variant="ghost" size="sm" className="ms-copy" onClick={copy} aria-label={copied ? W.copied : W.copyLink} title={copied ? W.copied : W.copyLink}>
               <CopyMark />
             </Button>
+            {onPrivate && <Button variant="ghost" size="sm" onClick={rotate} disabled={busy}>{W.newLink}</Button>}
           </div>
         )}
+        {address && onPrivate && <p className="ms-hint" data-sharing-link-caption="">{W.linkCaption}</p>}
       </div>
 
       <div className="ms-group" role="group" aria-labelledby="ms-hide">
         <span id="ms-hide" className="ms-label">{W.hideAll}</span>
-        <p className="ms-hint">{W.hideAllLine}</p>
+        {/* P1: on Private the players' page is made from the town's public form alone, so the pair is fixed on Yes and says
+            what the link withholds; choosing Private writes nothing, and the row's switch shows again on Public */}
+        <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
+        <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         <div className="ms-picks">
-          <Button variant="secondary" size="sm" aria-pressed={hideAll === true} onClick={() => pickHideAll(true)}>{W.yes}</Button>
-          <Button variant="secondary" size="sm" aria-pressed={hideAll === false} onClick={() => pickHideAll(false)}>{W.no}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={onPrivate || hideAll === true} onClick={() => { if (!onPrivate) pickHideAll(true); }}>{W.yes}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
         </div>
       </div>
+
+      {hasNarrative && (
+        <div className="ms-group" role="group" aria-labelledby="ms-narrated">
+          <span id="ms-narrated" className="ms-label">{W.narrated}</span>
+          <div className="ms-picks">
+            <Button variant="secondary" size="sm" aria-pressed={narrated} onClick={() => pickNarrated(true)}>{W.yes}</Button>
+            <Button variant="secondary" size="sm" aria-pressed={!narrated} onClick={() => pickNarrated(false)}>{W.no}</Button>
+          </div>
+          {narratedLine && <p className="ms-hint" data-sharing-narrated-line="">{narratedLine}</p>}
+        </div>
+      )}
 
       <label className="ms-field" htmlFor="ms-title">
         <span className="ms-label">{choice === 'public' ? W.galleryTitle : W.title}</span>
@@ -265,7 +333,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       {error && <p className="ms-error" role="alert">{error}</p>}
 
       <div className="ms-presses">
-        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || hideAll === null}>{way === 'none' ? W.share : W.update}</Button>
+        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || (!onPrivate && hideAll === null)}>{way === 'none' ? W.share : W.update}</Button>
         {way !== 'none' && <Button variant="ghost" size="sm" onClick={stop} disabled={busy}>{W.stop}</Button>}
       </div>
     </div>

@@ -11,6 +11,7 @@
  *         not do: the switch and the fields are kept on the row with no press; only "Share" and "Update shared page"
  *         press; "Stop sharing" stops with no press.
  *   E10   the Gallery's filters read only generated facts that readers can see: never an edited word, never a closed thing.
+ *   P1    on Private the form says what the private link withholds, and promises nothing of the secrets switch there.
  *   G-P10 THE PRESS OPENS NOTHING: the press writes no eye, no hide and no switch (its write carries the typed Sharing
  *         fields and the listing's facts); only an eye's own press and the switch's
  *         own press change what is hidden. The switch shows what the row holds; where that is not known, neither choice
@@ -178,10 +179,45 @@ describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38
   test('shown while Public is chosen, letter for letter; not on Private, whose read sends no chronicle', async () => {
     await mount({ id: 'zq-save', gallery_share_dm: false }, null);
     expect(screen.getByText(SHARING.chronicleLine)).toBeTruthy();
-    expect(SHARING.chronicleLine).toBe('Your settlement\u2019s event chronicle (event titles and summaries) is publicly visible on the Gallery page.');
+    // RE-AIMED (the chair's ruling of 19:09 UTC, item 6): the old note returns whole, its first sentence with it
+    expect(SHARING.chronicleLine).toBe('Your email stays private. Your settlement\u2019s event chronicle (event titles and summaries) is publicly visible on the Gallery page.');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
     expect(screen.queryByText(SHARING.chronicleLine)).toBeNull();
+  });
+});
+
+describe('P1: on Private the form says what the private link withholds', () => {
+  const swLine = () => document.querySelector('[data-sharing-switch-line]').textContent;
+  const pressed = () => [SHARING.yes, SHARING.no].map((w) => screen.getByRole('button', { name: w }).getAttribute('aria-pressed'));
+
+  test('on Private: "Yes" shown chosen, "No" cannot be pressed and no write goes; the sentence stands, the switch\'s line does not', async () => {
+    await mount(sharedRow({ gallery_share_dm: true }), null);
+    expect(pressed(), 'anchored: the row says No on Public').toEqual(['false', 'true']);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+    expect(pressed()).toEqual(['true', 'false']);
+    const no = screen.getByRole('button', { name: SHARING.no });
+    expect(no.disabled).toBe(true);
+    await act(async () => { fireEvent.click(no); fireEvent.click(screen.getByRole('button', { name: SHARING.yes })); });
+    expect(sent).toEqual([]);
+    expect(swLine()).toBe('Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
+    expect(document.body.textContent).not.toContain(SHARING.hideAllLine);
+  });
+
+  test('back on Public the row\'s value shows and the switch\'s line returns; the sentence does not show on Public', async () => {
+    await mount(sharedRow({ gallery_share_dm: true }), null);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
+    expect(pressed()).toEqual(['false', 'true']);
+    expect(swLine()).toBe(SHARING.hideAllLine);
+    expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
+  });
+
+  test('on Private the press does not wait on the switch; on Public it does, while the row\'s value is not known', async () => {
+    await mount({ id: 'zq-save' }, null);
+    expect(screen.getByRole('button', { name: SHARING.share }).disabled, 'Public, not known').toBe(true);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+    expect(screen.getByRole('button', { name: SHARING.share }).disabled).toBe(false);
   });
 });
 

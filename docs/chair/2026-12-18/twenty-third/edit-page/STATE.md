@@ -40,6 +40,26 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   3. `ShareToGallery.jsx` STAYS, UNMOUNTED: a dozen component tests mount it (the `shareToGallery*`, `shareSettings*`,
      `galleryPostingFree`, `exportGalleryException`, `shareHid*`, `partyLinkShareDialog` files), `shareSettingsWords` imports
      its `suggestedTagsFor`, and `HowToUse.jsx` names its path in code (its source map, line 210, 'Manage gallery').
+- U2c part 2 `8944a128` and U2d `e1b56871` READ WHOLE AND STAND (the chair, 19:09 UTC). THE CHAIR'S RULINGS OF 19:09 UTC:
+  P1: on Private the form says what the private link withholds. Then the ten items, one line each:
+  1. HIDDEN-1 returns, as P1 places it (under "Hide all secrets" on Private).
+  2. HIDDEN-2 returns, read from its one copy entry, once on the form on either way.
+  3. "New link" and its error return on Private once shared by link, beside the copy mark; the caption's first sentence
+     under the address.
+  4. The two notes where the way changes return, each only while the chosen way differs from the way it is shared.
+  5. The narrated switch and its lines return, only on a town with a narration, written by its own press alone.
+  6. "Your email stays private." returns: the old note whole, one line, while Public is chosen.
+  7. The old mount census is carried to the live form; the old case stays red with the old panel and goes with it.
+  8. `economyReadModelCoverage` granted one additive change: the helper in reach, classified as the old panel's read was.
+  9. `aboutCurrent`: the words pass.
+  10. (a) a first public share with no record fails closed; (b) Update on a listed town sends with no check: STANDS.
+- U2e: P1 and items 1 to 8 and 10 (a), BUILT (this push). Cases: EPS 19 of 19 (P1's three, and the chronicle case re-aimed to
+  the whole note), MSL 15 of 15 (items 2 to 5, 7, 10 (a)); each new case red first on `e1b56871` but the census (a pin), each
+  with a plant taken out with the file's sha256 equal (13 plants). The walker: red first (the helper in reach, unclassified),
+  then green. Every returned line is held FOR THE OWNER.
+- U2e PICTURES: `docs/chair/2026-12-18/twenty-third/edit-page/pictures/` with its README (ten, at 1440 and 390 px, from the
+  built site; the shared states drawn by staging the saved town's fields in the browser's own saves, no server written).
+- NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
   or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
@@ -102,7 +122,7 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | none yet: the server's answer (Z-3 point 3), its read not yet standing; neither sentence shows |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 16 of 16
+## Cases (`tests/security/editPageSharing.test.jsx`): 19 of 19
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -117,6 +137,7 @@ Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` abs
 | G-P10 (b) | the switch's own press writes the switch alone | a pin on `d3f96142` (it held); the hides added to the switch's write: red |
 | G-P10 (c) | the switch shows what the row holds, follows it when it changes; not known, neither is chosen and the press is inert | red on `d3f96142`; a guess of Yes: red; the follow taken out: red |
 | G-P10 (c) the read | the library's list read selects `gallery_share_dm` | a pin |
+| P1 (U2e) | on Private "Yes" shown chosen, "No" not pressable, nothing written; P1's sentence there and not the switch's line; back on Public the row's value and the line; on Private the press does not wait on the switch | red on `e1b56871`; three plants: red |
 | E10 (U2c) | the press writes the listing's facts, equal with and without edits and with every eye closed | red on `f76d0ab0` (none written); an edit handed to the helper: red |
 | the chronicle's line (U2c) | shown on Public letter for letter, not on Private | red on `0fbd21ca` (absent); the line taken out: red |
 
@@ -163,6 +184,7 @@ DRAFTED, for the chair:
 - The copy mark is the page's own outline mark, drawn inline (the icons-off gate governs lucide alone); it stands beside its
   one user. No icon roster test exists in the tree to tell (searched by name).
 - The address is shown only for the way the town is shared now; choosing the other way shows its hint alone until the press.
+- Look (U2e): room under the presses (3rem), so they stand clear of the dark footer's edge.
 - Look: labels in the kit's small capitals; fields drawn as an underline; the form at most 40rem wide.
 
 ## FOR THE MERGER
@@ -197,25 +219,25 @@ here by label only.
 | # | file | guarantee (in short) | live path | live proof |
 |---|---|---|---|---|
 | 1 | aboutCurrent | the Guide's sharing entry claims only what the panel says | NO: the entry still quotes the old panel | NONE: FOR THE WORDS PASS (with the chair) |
-| 2 | doorsGuideShareCanon | the canon line and the gate read the same | NOT APPLICABLE (no canon before sharing, design (7)); "Your email stays private." dropped, the chronicle line kept | EPS the chronicle's line; the email line with the chair |
+| 2 | doorsGuideShareCanon | the canon line and the gate read the same | NOT APPLICABLE (no canon before sharing, design (7)); the public note whole since U2e | EPS the chronicle's line |
 | 3 | exportGalleryException | the Gallery's publish is the export lock's exception | YES | MSL posting is free |
 | 4 | coverImageFieldStorageLifecycle | a replaced cover deletes no stored object | YES (the same field, mounted unchanged) | its own cases (the field) |
-| 5 | shareHiddenHousesNotice | a line on what a private link withholds (label: HIDDEN-1) | NO | NONE: with the chair by message |
-| 6 | shareHidingSaidPlainly | a line on what hiding does (label: HIDDEN-2) | PARTLY | NONE: with the chair by message |
+| 5 | shareHiddenHousesNotice | a line on what a private link withholds (label: HIDDEN-1) | YES since U2e (P1) | EPS P1 |
+| 6 | shareHidingSaidPlainly | a line on what hiding does (label: HIDDEN-2) | YES since U2e | MSL the hiding line |
 | 7 | galleryPostingFree | posting to the Gallery is free and ungated | YES for Share and Update; the removed controls NOT APPLICABLE | MSL posting is free |
 | 8 | launchLock.upsells | (a stub of the panel only) | NOT APPLICABLE | n/a |
 | 9 | lookPanelsSharePanel | the panel's look | NOT APPLICABLE (its controls removed) | n/a |
-| 10 | partyLinkShareDialog | Private shares by link; "New link"; the switch notes; the link's caption | YES for sharing by link; NO for "New link", its error, the two switch notes, the caption | EPS, MSL; the rest with the chair |
+| 10 | partyLinkShareDialog | Private shares by link; "New link"; the switch notes; the link's caption | YES since U2e | EPS, MSL |
 | 11 | phoneChromeFloor.census | (a comment only) | NOT APPLICABLE | n/a |
-| 12 | shareSettingsPanel | the panel's choices, fields, folds, limits, errors, the narrated switch | YES for the fold, the Summary's limit, Stop sharing; NO for the narrated switch and its note, "New link" | MSL the fields, Stop sharing; the rest with the chair |
+| 12 | shareSettingsPanel | the panel's choices, fields, folds, limits, errors, the narrated switch | YES since U2e | MSL |
 | 13 | shareSettingsWords | the suggested tags print the dossier's words | YES (`galleryListingFacts.js`, the same rule) | NONE on the live helper yet: its import from the old panel stays |
 | 14 | shareToGalleryHeldCopy | the frozen copy clamped to Reveal DM | NOT APPLICABLE (the frozen mode and Reveal DM removed; the server writes the mode away, the copy is 225's) | n/a |
-| 15 | shareToGalleryPublicWords | the public page's words ("publicly visible", the email line) | PARTLY (the chronicle line kept, the email line dropped) | EPS the chronicle's line; the email line with the chair |
-| 16 | shareToGalleryReloadSeed | a reload keeps the opt-ins; a link not made again; every mount wires the props | YES for the link (MSL); the opt-ins NOT APPLICABLE; THE MOUNT CENSUS IS RED (it finds no mount and wants three) since U2 | MSL; the census with the chair |
+| 15 | shareToGalleryPublicWords | the public page's words ("publicly visible", the email line) | YES since U2e (the note whole) | EPS the chronicle's line |
+| 16 | shareToGalleryReloadSeed | a reload keeps the opt-ins; a link not made again; every mount wires the props | YES for the link (MSL); the opt-ins NOT APPLICABLE; THE OLD MOUNT CENSUS IS RED (it finds no mount and wants three) since U2, and stays red by name with the old panel and goes with it (ruled, item 7) | MSL; MSL's census of the live form's mounts |
 | 17 | publishGateWiring | the consistency check runs before a town is listed | YES | MSL the publish gate |
 | 18 | saves.galleryOptIns | (the library's read; a comment) | NOT APPLICABLE | n/a |
 | 19 | terrainReaderRouting | (a stub) | NOT APPLICABLE | n/a |
-| 20 | economyReadModelCoverage.walker | the panel's prosperity read is a classified facet write | the read moved to the helper, outside the walker's reach | the walker; with the chair |
+| 20 | economyReadModelCoverage.walker | the panel's prosperity read is a classified facet write | YES since U2e (the helper in reach, classified the same; granted) | the walker |
 | 21 | errorCopyBaseline | no hard-coded error literal | YES | the walker |
 | 22 | lucideTotality | a frozen lucide importer | YES (the form imports no lucide) | the walker |
 | 23 | oneList.walker | the panel outside the one-list pass | the form is inside it (stricter) | the walker |
@@ -228,8 +250,9 @@ here by label only.
 | 30 | galleryDetailRestore | the owner card | YES (one press, "Sharing") | its re-aimed case |
 | 31 | partyLinkView | the players' page draws no share control | YES | its own case |
 
-THE GATE'S LIMITS, NAMED: the consistency check passes a town with no record handed to it; "Update shared page" on a town
-already listed sends its changes with no check, as the old panel's details save did.
+THE GATE'S LIMITS: a first public share with no record handed to the form FAILS CLOSED since U2e (ruled 10 (a));
+"Update shared page" on a town already listed sends its changes with no check, as the old panel's details save did: STANDS
+(ruled 10 (b)).
 
 ## FOR THE WORDS PASS
 
@@ -244,7 +267,7 @@ Nothing.
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z entries
    newer than Z-1 naming EDIT PAGE, and this STATE. `git fetch origin lane/edit-mode-2026-12-17` and read its STATE's
    stored shapes and its newest commits' words: the server half moves beside this lane.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 16 of 16, `tests/ui/makerCommunity.test.jsx`,
+2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 19 of 19, `tests/ui/makerSharingLive.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
    `tests/ui/editModeVerbsInTheBox.test.jsx`.
 3. U2 waits on the chair's reading. Then THE READERS' SIDE (Z-4 point 6): "Preview as reader" drawn from the server's read
    for the maker (Z-3 point 2: never a cut made on the page), a closed card drawn by its name alone, with no empty box, in

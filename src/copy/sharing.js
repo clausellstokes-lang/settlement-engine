@@ -12,9 +12,25 @@ export const SHARING = Object.freeze({
   private: 'Private',
   publicHint: SHARE_SETTINGS.choicePublicNote,
   privateHint: SHARE_SETTINGS.choiceLinkNote,
-  /** Under "Who can see this" while Public is chosen (the chair's ruling of 17:38 UTC): the old panel's second sentence,
-   *  letter for letter, a line of privacy. FOR THE OWNER with the rest of Sharing. */
-  chronicleLine: 'Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.',
+  /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): the old panel's note,
+   *  whole and letter for letter, a line of privacy. FOR THE OWNER with the rest of Sharing. */
+  chronicleLine: 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.',
+  /** The notes where the way changes (the old panel's, letter for letter): Public chosen on a town shared by link; Private
+   *  chosen on a listed town. */
+  toPublicNote: SHARE_SETTINGS.toPublicNote,
+  toLinkNote: SHARE_SETTINGS.toLinkNote,
+  /** Once shared by link: "New link" beside the copy mark, its error, and the caption's first sentence (ruled 2026-12-16). */
+  newLink: SHARE_SETTINGS.newLink,
+  newLinkFailed: SHARE_SETTINGS.newLinkFailed,
+  linkCaption: 'It stays the same until you make a new link, and it shows the settlement as of your last update.',
+  /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
+  privateWithholds: 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.',
+  /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
+  narrated: 'Share the AI-narrated version',
+  narratedOnWithheld: 'The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.',
+  narratedOnOpen: 'The page will show your AI-narrated dossier. Readers see the narrated prose.',
+  /** @param {string} kinds "narrative", "daily-life" or "narrative and daily-life" */
+  narratedOff: (kinds) => `The page shows the settlement as simulated. Your AI ${kinds} prose stays private and is not included.`,
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',

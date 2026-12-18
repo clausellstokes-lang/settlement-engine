@@ -13,6 +13,10 @@
  *   THE SUMMARY HOLDS 160 CHARACTERS (was shareSettingsPanel 4).
  *   A PRIVATE LINK IS NOT MADE AGAIN BY AN UPDATE (was shareToGalleryReloadSeed 2): on a town shared by link, Update presses
  *     alone; and Stop sharing writes no row and clears no other choice (was shareSettingsPanel 6).
+ *   U2e (the chair's ruling of 19:09 UTC): the hiding line once on both ways (was shareHidingSaidPlainly); "New link" and the
+ *     link's caption (was partyLinkShareDialog, shareSettingsPanel); the two notes where the way changes; the narrated switch
+ *     and its lines (was shareSettingsPanel 9); a first public share with no record fails closed; every mount of the form
+ *     hands it the town's id and its row (was shareToGalleryReloadSeed's mount census).
  */
 import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -43,6 +47,10 @@ vi.mock('../../src/domain/validation/consistency.js', async (orig) => {
 });
 
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
+import { useStore } from '../../src/store/index.js';
+import { t } from '../../src/copy/index.js';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { SHARING } from '../../src/copy/sharing.js';
 import * as consistency from '../../src/domain/validation/consistency.js';
 
@@ -139,6 +147,96 @@ describe('the private link and Stop sharing', () => {
       await press(SHARING.stop);
       expect(sent).toEqual([{ rpc: 'stop_sharing_settlement' }]);
       cleanup(); sent.length = 0;
+    }
+  });
+});
+
+describe('U2e: the lines and controls returned', () => {
+  test('the hiding line, read from its one copy entry, stands exactly once on Public and on Private', async () => {
+    await mount(NEW);
+    const line = t('gallery.hidingIsNotProtection');
+    const count = () => document.body.textContent.split(line).length - 1;
+    expect(line.length, 'anchored: the entry is read').toBeGreaterThan(40);
+    expect(count()).toBe(1);
+    await press(SHARING.private);
+    expect(count()).toBe(1);
+  });
+
+  test('"New link" on Private once shared by link: it makes a new address alone, shown at once; the caption under the address', async () => {
+    await mount(LINKED);
+    expect(document.querySelector('.ms-address__text').textContent).toContain('zq-link');
+    expect(screen.getByText(SHARING.linkCaption)).toBeTruthy();
+    await press(SHARING.newLink);
+    expect(sent).toEqual([{ rpc: 'rotate_settlement_unlisted_slug' }]);
+    expect(document.querySelector('.ms-address__text').textContent).toContain('zq-slug');
+    await press(SHARING.public);
+    expect(screen.queryByRole('button', { name: SHARING.newLink }), 'not on Public').toBeNull();
+    expect(screen.queryByText(SHARING.linkCaption)).toBeNull();
+  });
+
+  test('no "New link" and no caption before the first share by link', async () => {
+    await mount(NEW);
+    await press(SHARING.private);
+    expect(screen.queryByRole('button', { name: SHARING.newLink })).toBeNull();
+    expect(screen.queryByText(SHARING.linkCaption)).toBeNull();
+  });
+
+  test('the notes where the way changes: each only while the chosen way is not the way it is shared', async () => {
+    await mount(LINKED);
+    expect(document.querySelector('[data-sharing-way-note]'), 'its own way: no note').toBeNull();
+    await press(SHARING.public);
+    expect(screen.getByText(SHARING.toPublicNote)).toBeTruthy();
+    cleanup();
+    await mount(PUBLIC);
+    expect(document.querySelector('[data-sharing-way-note]')).toBeNull();
+    await press(SHARING.private);
+    expect(screen.getByText(SHARING.toLinkNote)).toBeTruthy();
+    cleanup();
+    await mount(NEW);
+    await press(SHARING.private);
+    expect(document.querySelector('[data-sharing-way-note]'), 'never shared: no note').toBeNull();
+  });
+
+  test('the narrated switch: only on a town with a narration; its own press writes it alone; its lines where true; the press never writes it', async () => {
+    await mount(NEW);
+    expect(screen.queryByText(SHARING.narrated), 'no narration: nothing drawn').toBeNull();
+    cleanup();
+    useStore.setState({ savedSettlements: [{ id: 'zq-save', aiData: { aiSettlement: { name: 'Zq' } } }] });
+    try {
+      await mount({ ...NEW, gallery_share_narrated: false });
+      expect(screen.getByText(SHARING.narrated)).toBeTruthy();
+      expect(screen.getByText(SHARING.narratedOff('narrative'))).toBeTruthy();
+      const yesNarrated = screen.getAllByRole('button', { name: SHARING.yes })[1];
+      await act(async () => { fireEvent.click(yesNarrated); });
+      const w = sent.filter((c) => c.write === 'settlements');
+      expect(w).toHaveLength(1);
+      expect(Object.keys(w[0].patch).sort()).toEqual(['gallery_share_narrated', 'gallery_updated_at']);
+      expect(screen.getByText(SHARING.narratedOnWithheld), 'Public, the switch at Yes').toBeTruthy();
+      cleanup(); sent.length = 0;
+      await mount({ ...NEW, gallery_share_dm: true, gallery_share_narrated: true });
+      expect(screen.getByText(SHARING.narratedOnOpen), 'Public, the switch at No').toBeTruthy();
+      await press(SHARING.private);
+      expect(screen.getByText(SHARING.narratedOnWithheld), 'Private').toBeTruthy();
+      await press(SHARING.share);
+      expect(sent.filter((c) => c.write === 'settlements' && 'gallery_share_narrated' in c.patch)).toEqual([]);
+    } finally { useStore.setState({ savedSettlements: [] }); }
+  });
+
+  test('a first public share with no record fails closed: nothing written, shared or pressed; the share\'s own error', async () => {
+    await act(async () => { render(<MakerSharing saveId="zq-save" save={NEW} settlement={null} auth={{ user: { id: 'zq-maker' } }} />); });
+    await press(SHARING.share);
+    expect(sent).toEqual([]);
+    expect(screen.getByRole('alert').textContent).toBe('Could not share it. Try again.');
+  });
+
+  test('every JSX mount of the form under src/ hands it the town\'s id and its row (at least one found)', () => {
+    const walk = (d) => readdirSync(d).flatMap((n) => { const f = join(d, n); return statSync(f).isDirectory() ? walk(f) : [f]; });
+    const mounts = walk(join(process.cwd(), 'src')).filter((f) => /\.jsx$/.test(f))
+      .flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/<MakerSharing\b([^>]*)\/?>/g)].map((m) => [f, m[1]]));
+    expect(mounts.length, 'anchored: a mount is found').toBeGreaterThanOrEqual(1);
+    for (const [f, props] of mounts) {
+      expect(props, f).toMatch(/\bsaveId=\{/);
+      expect(props, f).toMatch(/\bsave=\{/);
     }
   });
 });

@@ -1,0 +1,22 @@
+# Sharing: pictures for the owner (EDIT PAGE 1, unit U2e, 18 December 2026)
+
+Made from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, at 1440 px (desk) and
+390 px (phone), by a signed-in test maker of the repository's own browser seam (no real account). A town was forged and
+saved; each shared state was then drawn by setting the saved town's sharing fields in the browser's own saves, so these
+show how the form draws each state. No server was written to.
+
+| picture | what it shows |
+|---|---|
+| `*-public-never-shared.jpg` | The Community tab's "Sharing" on a town never shared: Public chosen, its hint, the email and chronicle line, "Hide all secrets" on Yes with its line and the hiding line, the Gallery's fields, and the press "Share". |
+| `*-private-never-shared.jpg` | The same with Private chosen: the Gallery's own fields folded away, the title reading "Title", the secrets pair fixed on Yes with the line on what the private link withholds. |
+| `*-shared-by-link.jpg` | A town shared by a private link: the link's address with the copy mark and "New link", the link's caption under it, the fixed pair, "Update shared page" and "Stop sharing". |
+| `*-listed-private-chosen.jpg` | A listed town with Private chosen: the note under the hint that it leaves the Gallery. |
+| `*-narrated-switch.jpg` | A town with a narration: "Share the AI-narrated version", Yes and No, with its line. |
+
+Where the pictures are not the product:
+1. The phone pictures are taken whole; the site's fixed bars (the header and the page's tab bar) sit where the window stood
+   when each was taken, over the form's middle.
+2. On the desk, the first pictures were taken before the form gained room at its foot: there the presses touch the dark
+   footer's edge. The build now leaves room under them.
+3. The Description's toolbar draws its words (the site's icons are off), and on a phone they wrap to a second row. The
+   toolbar is the Description's own editor, unchanged here.
