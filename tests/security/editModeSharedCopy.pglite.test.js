@@ -28,7 +28,9 @@ import { smugglingHookUnderSiege, THEFT_NETWORK_DESC } from '../../src/generator
 import { isCriminalInstitution } from '../../src/domain/corruption.js';
 import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 import { fnv1a32 } from '../../src/kernel/proseHash.js';
-import { houseHead } from '../../src/domain/facts/houseInputAtHand.js';
+import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
+import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
+import { RESOURCE_CHAINS } from '../../src/data/resourceChains.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -1527,11 +1529,24 @@ describe("THE LINE WHOLE (20:44 UTC): (r) for a closed power; every form of the 
     economicState: { activeChains: CHAINS, safetyProfile: { crimeTypes: [{ type: 'Survival crime', desc: THEFT_NETWORK_DESC }] } } });
   const A = '00000000-0000-0000-0000-000000002907';
   const B = '00000000-0000-0000-0000-000000002908';
+  // (the chair's find of 22:33 UTC, A1 and A2) a town whose chains list, as the engine does, the patterns its houses run
+  const C = '00000000-0000-0000-0000-000000002909';
+  const BAZAAR = { id: 'bz', name: 'Black market bazaar', catalogId: 'black_market_bazaar', category: 'criminal' };
+  const FENCE = { id: 'lf', name: 'Local fence', catalogId: 'local_fence', category: 'criminal' };
+  const GANG = { id: 'sg', name: 'Street gang', catalogId: 'street_gang', category: 'criminal' };
+  const SAW = { id: 'sw', name: 'Sawmill', category: 'economy' };
+  const CELLAR = { id: 'mc', name: 'Mill cellar', category: 'economy', facets: { clandestine: 'clandestine' } };
+  const C_CHAINS = [chain('black_market', 'Black Market', ['Local fence', 'Black market']), chain('guild_crime', 'Guild Crime', ['Street gang']),
+    chain('river_milling', 'River Milling', ['Mill'])];
   const addr = (kind, card) => `card:${kind}:${CARD_KINDS[kind].idOf(card)}`;
   const ALL = [addr('institution', CHAPTER), addr('institution', DEN), addr('faction', RING)];
+  const C_ALL = [BAZAAR, FENCE, GANG, CELLAR].map((h) => addr('institution', h));
+  const C_CLOSED = [BAZAAR, GANG, CELLAR].map((h) => addr('institution', h));
   beforeAll(async () => {
     w = await boot();
-    for (const [id, t] of [[A, town('Line Ford', [CHAPTER, DEN, MILL])], [B, town('Ring Hollow', [MILL])]]) {
+    const c = { ...town('Bazaar Reach', [BAZAAR, FENCE, GANG, SAW, CELLAR]), powerStructure: { factions: [HALL] } };
+    c.economicState = { ...c.economicState, activeChains: C_CHAINS };
+    for (const [id, t] of [[A, town('Line Ford', [CHAPTER, DEN, MILL])], [B, town('Ring Hollow', [MILL])], [C, c]]) {
       await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, 'town', $4::jsonb, true)`,
         [id, OWNER, t.name, JSON.stringify(t)]);
       await w.owner('select public.publish_settlement($1)', [id]);
@@ -1554,6 +1569,21 @@ describe("THE LINE WHOLE (20:44 UTC): (r) for a closed power; every form of the 
     return { listed: of(g), import: of(i), players: of(p) };
   };
   const every = (want) => ({ listed: want, import: want, players: want });
+  const setC = async (hides) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [C,
+      JSON.stringify(writeShareVeil({}, C_ALL.map((address) => ({ address, hidden: hides.includes(address) }))))]);
+    await w.owner('select public.update_shared_page($1)', [C]);
+  };
+  const chainsOf = async () => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [C]))[0].public_slug;
+    const g = (await w.gallery(pub))?.data;
+    const i = (await w.imported(pub))?.data;
+    await w.owner('select public.share_settlement_unlisted($1)', [C]);
+    const p = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [C]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [C]);
+    const of = (doc) => Object.fromEntries((doc?.economicState?.activeChains || []).map((x) => [x?.chainId, x?.processingInstitutions]));
+    return { listed: of(g), import: of(i), players: of(p) };
+  };
 
   it('all open: the line and every chain as the town holds them (the positive control)', async () => {
     await set(A, []);
@@ -1583,12 +1613,42 @@ describe("THE LINE WHOLE (20:44 UTC): (r) for a closed power; every form of the 
     expect(await roads(A)).toEqual(every({ line: NO_NETWORK_THEFT, chains: [] }));
   });
 
-  it("parity: the server's head of a house is the engine's houseHead, over every name of the catalogue and the chains' own spellings", async () => {
-    const names = [...new Set([...Object.values(institutionalCatalog).flatMap((shelves) => Object.values(shelves).flatMap((g) => Object.keys(g))),
-      ...CHAINS.flatMap((c) => c.processingInstitutions), "Thieves’ guild", 'Gallery', 'Smiths / Farriers', '  Lone  ', '', 'Ys'])];
-    const server = (await w.q('select public._house_head(n) as h from unnest($1::text[]) with ordinality as t(n, o) order by o', [names])).map((r) => r.h);
-    expect(names.length, 'positive control: a long table').toBeGreaterThan(100);
-    expect(names.filter((n, i) => server[i] !== houseHead(n)).map((n, i) => n)).toEqual([]);
+  it("A1 parity: the server's join of a house to a chain's pattern is the engine's, over every pattern of the two chain tables and every catalogue name", async () => {
+    const chains = [];
+    const walk = (v) => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') {
+        if (v.processingInstitutions || v.processingInstitutionsByResource) chains.push(v); else Object.values(v).forEach(walk);
+      }
+    };
+    walk(SUPPLY_CHAIN_NEEDS); walk(RESOURCE_CHAINS);
+    const patterns = [...new Set(chains.flatMap((c) => [...(c.processingInstitutions || []), ...Object.values(c.processingInstitutionsByResource || {}).flat()]))];
+    const names = [...new Set(Object.values(institutionalCatalog).flatMap((shelves) => Object.values(shelves).flatMap((g) => Object.keys(g))))];
+    expect(patterns.length, 'positive control: every pattern of the two tables').toBeGreaterThan(150);
+    expect(names.length, 'positive control: every catalogue name').toBeGreaterThan(250);
+    const engine = names.map((n) => patterns.map((p) => institutionMatchesProcessor({ name: n, catalogId: catalogIdForName(n) }, p)));
+    expect(engine.flat().filter(Boolean).length, 'positive control: some pairs join').toBeGreaterThan(100);
+    expect(engine.flat().filter((x) => !x).length, 'positive control: most do not').toBeGreaterThan(10000);
+    const rows = await w.q(`select array_agg(public._runs_pattern(n, p) order by po) as v
+      from unnest($1::text[]) with ordinality as a(n, no) cross join unnest($2::text[]) with ordinality as b(p, po) group by no order by no`, [names, patterns]);
+    const differ = names.flatMap((n, i) => patterns.filter((p, j) => rows[i].v[j] !== engine[i][j]).map((p) => `${n} / ${p}`));
+    expect(differ).toEqual([]);
+  });
+
+  it('A1 and A2, all open: every chain and its list as the town holds them (the positive control)', async () => {
+    await setC([]);
+    expect(await chainsOf()).toEqual(every({ black_market: ['Local fence', 'Black market'], guild_crime: ['Street gang'], river_milling: ['Mill'] }));
+  });
+
+  it("A1: a chain an open house runs by the engine's join stays, though a closed house shares its pattern's first word", async () => {
+    await setC([addr('institution', CELLAR)]);
+    expect((await chainsOf()).listed.river_milling).toEqual(['Mill']);
+    expect(Object.values(await chainsOf()).map((r) => r.river_milling)).toEqual([['Mill'], ['Mill'], ['Mill']]);
+  });
+
+  it('A2: in a chain that stays, a pattern the closed houses alone run leaves its list; the open house\'s pattern stays; a chain the closed houses alone run leaves', async () => {
+    await setC(C_CLOSED);
+    expect(await chainsOf()).toEqual(every({ black_market: ['Local fence'], river_milling: ['Mill'] }));
   });
 
   it("every form of the survival line the engine writes beside a network, read from the engine's source, is swapped for its form without one", async () => {
