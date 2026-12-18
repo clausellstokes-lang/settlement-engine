@@ -9,7 +9,10 @@
  *         is up to date." nor "You have changes your shared page doesn't show yet." shows; the page computes no answer of
  *         its own (no read of the shared copy, no second cut). Between presses the form promises nothing the server does
  *         not do: the switch and the fields are kept on the row with no press; only "Share" and "Update shared page"
- *         press; "Stop sharing" stops with no press; the press writes the frozen page's mode away and keeps every hide.
+ *         press; "Stop sharing" stops with no press.
+ *   G-P10 THE PRESS OPENS NOTHING: the press writes no eye, no hide and no switch; only an eye's own press and the switch's
+ *         own press change what is hidden. The switch shows what the row holds; where that is not known, neither choice
+ *         is chosen and the press is inert.
  *   G-P9  no browser storage is read or written by the form, its words, its marks, its reads or its rule.
  */
 import React, { act } from 'react';
@@ -150,13 +153,12 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.update })); });
     expect(sent.filter((c) => c.rpc).map((c) => c.rpc)).toEqual(['update_shared_page']);
     cleanup(); sent.length = 0;
-    await mount({ id: 'zq-save' }, null);
+    await mount({ id: 'zq-save', gallery_share_dm: false }, null);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.share })); });
     expect(sent.filter((c) => c.rpc).map((c) => c.rpc)).toEqual(['publish_settlement', 'update_shared_page']);
-    const kept = sent.find((c) => c.write === 'settlements');
-    expect(kept.patch.gallery_share_dm, 'Hide all secrets starts on Yes').toBe(false);
+    expect(screen.getByRole('button', { name: SHARING.yes }).getAttribute('aria-pressed'), 'a new town\'s row holds the default: Yes').toBe('true');
     cleanup(); sent.length = 0;
-    await mount({ id: 'zq-save' }, null);
+    await mount({ id: 'zq-save', gallery_share_dm: false }, null);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.share })); });
     expect(sent.filter((c) => c.rpc).map((c) => c.rpc)).toEqual(['share_settlement_unlisted', 'update_shared_page']);
@@ -166,22 +168,73 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
     expect(sent.filter((c) => c.rpc).map((c) => c.rpc)).toEqual(['stop_sharing_settlement']);
   });
 
-  test('the press writes the frozen page\'s mode away and keeps every hide', async () => {
-    const frozen = { $veil: { ...HIDES.$veil, mode: 'snapshot', at: '2026-12-01T00:00:00Z', snapshot: { name: 'Zq old' } }, 'zq-a': { revealDm: false } };
-    await mount(sharedRow({ gallery_member_overrides: frozen }), sharedRow());
+  // RE-AIMED (the chair's ruling of 17:10 UTC, G-P10): was "the press writes the frozen page's mode away and keeps every hide"
+  // (the press wrote the hides back with the mode taken out); now the press writes no hide at all: G-P10 (a) below.
+});
+
+describe('G-P10: the press opens nothing', () => {
+  const OPENED = { $veil: { v: 1, deltas: [{ address: 'field:npc:zq-a:secret', hidden: false }] } };
+  const carriesHides = (c) => c.write === 'settlements' && ('gallery_share_dm' in c.patch || 'gallery_member_overrides' in c.patch);
+
+  test('(a) the switch on No and an open eye in the page\'s memory: "Update shared page" writes neither', async () => {
+    await mount(sharedRow({ gallery_share_dm: true, gallery_member_overrides: OPENED }), null);
+    expect(screen.getByRole('button', { name: SHARING.no }).getAttribute('aria-pressed'), 'anchored: the page holds No').toBe('true');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.update })); });
-    const ov = sent.find((c) => c.write === 'settlements').patch.gallery_member_overrides;
-    expect(ov.$veil.mode).toBeUndefined();
-    expect(ov.$veil.snapshot).toBeUndefined();
-    expect(ov.$veil.deltas).toEqual(HIDES.$veil.deltas);
-    expect(ov['zq-a']).toEqual({ revealDm: false });
+    expect(sent.filter((c) => c.rpc).map((c) => c.rpc), 'anchored: it pressed').toEqual(['update_shared_page']);
+    expect(sent.filter((c) => c.write === 'settlements').length, 'anchored: the fields were written').toBeGreaterThan(0);
+    expect(sent.filter(carriesHides)).toEqual([]);
+  });
+
+  test('(a) the same on the first "Share", either way', async () => {
+    for (const way of [SHARING.public, SHARING.private]) {
+      await mount({ id: 'zq-save', gallery_share_dm: true, gallery_member_overrides: OPENED }, null);
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: way })); });
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.share })); });
+      expect(sent.filter((c) => c.rpc).length, `anchored: ${way} shared and pressed`).toBe(2);
+      expect(sent.filter(carriesHides), way).toEqual([]);
+      cleanup(); sent.length = 0;
+    }
+  });
+
+  test('(b) the switch\'s own press writes the switch alone', async () => {
+    await mount(sharedRow({ gallery_share_dm: true }), null);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.yes })); });
+    const w = sent.filter((c) => c.write === 'settlements');
+    expect(w).toHaveLength(1);
+    expect(Object.keys(w[0].patch).sort()).toEqual(['gallery_share_dm', 'gallery_updated_at']);
+    expect(w[0].patch.gallery_share_dm).toBe(false);
+    expect(sent.filter((c) => c.rpc)).toEqual([]);
+  });
+
+  test('(c) the switch shows what the row holds; not known, neither is chosen and the press is inert', async () => {
+    const { rerender } = render(<MakerSharing saveId="zq-save" save={sharedRow({ gallery_share_dm: undefined })} settlement={RECORD} auth={ME} />);
+    await act(async () => {});
+    const pressed = () => [SHARING.yes, SHARING.no].map((w) => screen.getByRole('button', { name: w }).getAttribute('aria-pressed'));
+    expect(pressed()).toEqual(['false', 'false']);
+    const press = screen.getByRole('button', { name: SHARING.update });
+    expect(press.disabled).toBe(true);
+    await act(async () => { fireEvent.click(press); });
+    expect(sent).toEqual([]);
+    await act(async () => { rerender(<MakerSharing saveId="zq-save" save={sharedRow({ gallery_share_dm: true })} settlement={RECORD} auth={ME} />); });
+    expect(pressed(), 'the row says No').toEqual(['false', 'true']);
+    expect(screen.getByRole('button', { name: SHARING.update }).disabled).toBe(false);
+    await act(async () => { rerender(<MakerSharing saveId="zq-save" save={sharedRow({ gallery_share_dm: false })} settlement={RECORD} auth={ME} />); });
+    expect(pressed(), 'the row changed elsewhere: Yes').toEqual(['true', 'false']);
+  });
+
+  test('(c) the read that gives the form the switch selects it: the library\'s list read (lib/saves.js)', () => {
+    const src = readFileSync(join(process.cwd(), 'src/lib/saves.js'), 'utf8');
+    const reads = [...src.matchAll(/\.select\('([^']*)'\)/g)].map((m) => m[1]);
+    const list = reads.find((r) => /\bdata\b/.test(r) && /\bunlisted_slug\b/.test(r));
+    expect(list, 'anchored: the list read is found').toBeTruthy();
+    expect(list.split(',').map((x) => x.trim())).toContain('gallery_share_dm');
   });
 });
 
 describe('G-P9: no browser storage', () => {
   test('the form, its words, its marks, its reads and its rule read and write no browser storage', () => {
     const files = ['src/components/gallery/MakerSharing.jsx', 'src/components/gallery/MakerCommunity.jsx', 'src/copy/sharing.js',
-      'src/components/editMode/marks.jsx', 'src/lib/sharedPage.js'];
+      'src/components/gallery/marks/CopyMark.jsx', 'src/lib/sharedPage.js', 'src/components/gallery/SharingPress.jsx'];
     for (const f of files) {
       const src = readFileSync(join(process.cwd(), f), 'utf8');
       expect(src.length, `${f} is read`).toBeGreaterThan(200);

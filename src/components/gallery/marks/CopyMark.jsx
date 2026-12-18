@@ -1,10 +1,11 @@
 /**
- * editMode/marks.jsx: THE MARKS OF EDIT MODE AND SHARING (EDIT PAGE 1). Outline marks on the 24 grid at the icon set's own
+ * gallery/marks/CopyMark.jsx: THE COPY MARK OF SHARING (EDIT PAGE 1; moved out of the Edit mode kit's folder by the chair's
+ * ruling of 17:10 UTC, to stand beside its one user, MakerSharing.jsx). An outline mark on the 24 grid at the icon set's own
  * line (stroke 2, round ends), drawn inline so that they show on every surface (the icons-off gate governs lucide's glyphs,
  * primitives/IconsContext.js, never these). A mark is never a control's only name: its host carries the spoken name and
  * the tooltip.
  *
- * Here: the copy mark (two boxes), beside a shared page's address.
+ * Two boxes, beside a shared page's address.
  */
 
 /** @param {{ children: import('react').ReactNode, size?: number }} p */

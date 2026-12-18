@@ -11,7 +11,8 @@
  *
  * NOTHING REACHES A READER BEFORE THE PRESS (225; Y-2 point 2, Y-5, Y-7 point 6). What the maker types and the switch are kept on
  * the row as they are set and reach readers only at the press (225 serves the shared copy, which only the press writes). The press
- * writes the fields, writes the frozen page's mode away, makes the share where the chosen way is not yet the way it is shared
+ * writes the typed Sharing fields alone (G-P10: THE PRESS OPENS NOTHING: it writes no eye, no hide and no switch; the frozen
+ * page's mode is the server's to write away inside its press), makes the share where the chosen way is not yet the way it is shared
  * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" acts at once
  * (`stop_sharing_settlement`), with no press.
  *
@@ -26,12 +27,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import GalleryDescriptionEditor from '../GalleryDescriptionEditor.jsx';
 import CoverImageField from './CoverImageField.jsx';
-import { CopyMark } from '../editMode/marks.jsx';
+import { CopyMark } from './marks/CopyMark.jsx';
 import { SHARING as W } from '../../copy/sharing.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { updateSharedPage } from '../../lib/sharedPage.js';
-import { readShareVeil, writeShareVeil } from '../../domain/display/galleryVeil.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
@@ -54,9 +54,15 @@ export function wayOf(save) {
   return 'none';
 }
 
-/** The frozen page's mode written away (225's choice: no new copy holds one), the hides and the share's marker kept. */
-export function withoutFrozenMode(overrides) {
-  return writeShareVeil(overrides, readShareVeil(overrides).deltas, { mode: null, at: null, snapshot: null });
+/**
+ * The secrets switch as the row holds it: true for Yes (secrets withheld), false for No, null where the row's value is not
+ * known (the form then shows neither choice black and its press is inert; "Yes" is never shown on a guess).
+ * The library's list read selects `gallery_share_dm` (lib/saves.js); 026 gives the column `not null default false`.
+ * @param {any} save
+ * @returns {boolean | null}
+ */
+export function switchOf(save) {
+  return typeof save?.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
 }
 
 /**
@@ -66,7 +72,11 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const updateSavedSettlement = useStore((s) => s.updateSavedSettlement);
   const way = wayOf(save);
   const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (way === 'private' ? 'private' : 'public'));
-  const [hideAll, setHideAll] = useState(save?.gallery_share_dm !== true);
+  const [hideAll, setHideAll] = useState(() => switchOf(save));
+  // the switch shows what the row holds, whenever the row changes
+  const held = switchOf(save);
+  const [heldSeen, setHeldSeen] = useState(held);
+  if (held !== heldSeen) { setHeldSeen(held); setHideAll(held); }
   const [title, setTitle] = useState(save?.gallery_title || '');
   const [summary, setSummary] = useState(save?.gallery_summary || '');
   const [description, setDescription] = useState(save?.gallery_description || '');
@@ -107,13 +117,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   /** "Hide all secrets": kept on the row at once, reaching readers at the press (Y-5). */
   const pickHideAll = async (yes) => {
     if (yes === hideAll) return;
+    const before = hideAll;
     setHideAll(yes); setError(null);
     try {
       await updateGalleryMetadata(saveId, { shareDm: !yes });
       try { updateSavedSettlement?.(saveId, { gallery_share_dm: !yes }); } catch { /* non-fatal */ }
       await refresh();
     } catch (e) {
-      setHideAll(!yes);
+      setHideAll(before);
       setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
     }
   };
@@ -130,14 +141,13 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           return;
         }
       }
-      const overrides = withoutFrozenMode(save?.gallery_member_overrides);
-      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, shareDm: !hideAll, memberOverrides: overrides });
+      // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields alone: no eye, no hide, no switch.
+      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl });
       setKept({ title, summary, description, imageUrl });
       try {
         updateSavedSettlement?.(saveId, {
           gallery_title: patch.gallery_title ?? null, gallery_summary: patch.gallery_summary ?? null,
           gallery_description: patch.gallery_description ?? null, gallery_image_url: patch.gallery_image_url ?? null,
-          gallery_share_dm: !hideAll, gallery_member_overrides: patch.gallery_member_overrides,
         });
       } catch { /* non-fatal */ }
       if (choice === 'public' && way !== 'public') {
@@ -214,8 +224,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <span id="ms-hide" className="ms-label">{W.hideAll}</span>
         <p className="ms-hint">{W.hideAllLine}</p>
         <div className="ms-picks">
-          <Button variant="secondary" size="sm" aria-pressed={hideAll} onClick={() => pickHideAll(true)}>{W.yes}</Button>
-          <Button variant="secondary" size="sm" aria-pressed={!hideAll} onClick={() => pickHideAll(false)}>{W.no}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={hideAll === true} onClick={() => pickHideAll(true)}>{W.yes}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={hideAll === false} onClick={() => pickHideAll(false)}>{W.no}</Button>
         </div>
       </div>
 
@@ -246,7 +256,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       {error && <p className="ms-error" role="alert">{error}</p>}
 
       <div className="ms-presses">
-        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy}>{way === 'none' ? W.share : W.update}</Button>
+        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || hideAll === null}>{way === 'none' ? W.share : W.update}</Button>
         {way !== 'none' && <Button variant="ghost" size="sm" onClick={stop} disabled={busy}>{W.stop}</Button>}
       </div>
     </div>

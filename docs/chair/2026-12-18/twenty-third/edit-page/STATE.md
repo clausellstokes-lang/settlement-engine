@@ -16,7 +16,11 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   card drawn by its name alone there and on the shared pages, G-P1 and G-P2 pinned on those pages, G-P5); then U4 and U5.
   U3 on the maker's own page is EDIT KIT 1's (`lane/edit-kit-2026-12-18`). In the bookmark's file the lines that go are this
   lane's; the "Edit" line and the "Full editor" line are EDIT KIT 1's.
-- (P1) U2 SHARING IN THE COMMUNITY TAB: BUILT (this push). See below.
+- (P1) U2 SHARING IN THE COMMUNITY TAB: BUILT, `d3f96142`, read whole by the chair at 17:10 UTC: the unit stands with four
+  changes, built as U2b (this push). See below.
+- NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
+  (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
+  or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
 - THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -31,7 +35,7 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - "Sharing" (`src/components/gallery/MakerSharing.jsx`, its sheet `makerSharing.css`, its words `src/copy/sharing.js`),
   top to bottom as the design gives it: "Who can see this", Public and Private (the shared Button's chosen black blot),
   Public chosen on a town never shared, the chosen one's hint; once shared, the chosen way's own address with a copy mark
-  (two boxes, `src/components/editMode/marks.jsx`), shortened with an ellipsis; "Hide all secrets", Yes and No, starting
+  (two boxes, `src/components/gallery/marks/CopyMark.jsx`, moved there in U2b out of the kit's folder), shortened with an ellipsis; "Hide all secrets", Yes and No, starting
   on Yes, with its ruled line; the title ("Gallery title" on Public, "Title" on Private); under Public only the Summary
   (two lines that grow), the Description (its own editor, unchanged) and the cover image (its own field, unchanged),
   folded away on Private with nothing typed lost; once shared, the status line; the gold press, "Share", then "Update
@@ -39,9 +43,30 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - Gone from the maker's page: the share panel as a panel of its own and the bookmark's "Share" line, in read mode and in
   the full editor (`src/components/SettlementDetail.jsx`, `src/components/organic/editModeVerbs.jsx`). A made draft's
   "Share" (`?share=open`) now opens the Community tab's Sharing once (`SettlementDossierHero.jsx`, `OutputContainer.jsx`).
-- NOT REMOVED, NAMED FOR THE CHAIR: `src/components/ShareToGallery.jsx` stays whole, still mounted on the Gallery page's
-  owner card (`GalleryDetail.jsx`) and in `DossierActionBand.jsx`; two security files read it by path
-  (`gallery_privacy.contract`, `playerFilesAtRest`). Whether the owner card's panel goes too is the chair's to rule.
+- U2b (the chair's ruling of 17:10 UTC):
+  1. G-P10, THE PRESS OPENS NOTHING: the press writes no eye, no hide and no switch; only an eye's own press and the switch's
+     own press change what is hidden. Its row write carries the typed Sharing fields alone. The frozen page's mode is the
+     server's to write away inside its press; the page writes it nowhere (`withoutFrozenMode` gone). THE SWITCH SHOWS WHAT
+     THE ROW HOLDS: the form reads `gallery_share_dm` from the save the library's list read gives (`lib/saves.js`, its
+     select names the column; pinned); it follows the row when the row changes; where the value is not known, neither
+     choice is chosen and the press is inert. The column's default: `supabase/migrations/026_gallery_share_dm.sql` line 16,
+     `add column if not exists gallery_share_dm boolean not null default false;` (a new town reads Yes).
+  2. THE OLD SHARE PANEL IS UNMOUNTED: the Gallery page's owner card (`GalleryDetail.jsx`) and the made page's band
+     (`DossierActionBand.jsx`, mounted only where the dossier is not read only, so never on the town's own page) each draw
+     one press in the word "Sharing" (`src/components/gallery/SharingPress.jsx`), which opens the town's own page with
+     Sharing open (`?share=open`). `ShareToGallery.jsx` STAYS, UNMOUNTED, because files still read it: the two security
+     files `tests/security/gallery_privacy.contract.test.js` (its chronicle line) and `tests/security/playerFilesAtRest.test.js`
+     (its row of the census (f)), whose assertions lose their subject in the live form and went to the chair by name before
+     any change; and these by path or import: `HowToUse.jsx` (words only), `ManageGallery.jsx`, `useGalleryShareControls.js`,
+     `GalleryMemberVisibility.jsx`, `UnlistedShareBar.jsx`, `CoverImageField.jsx` (comments or its own parts), and the
+     component tests listed by `grep -rl ShareToGallery tests`.
+  3. THE FLOORS AND THE HOUSE'S NAMES: every text of the form at 14 px or more; every colour by its house name with no
+     literal fallback; the error line in `--oc-rubric`, the ink of the site's alert lines (the sign-in's error note,
+     `src/styles/signinSheet.css`).
+  4. STATE's counts made true.
+- AFTER "Stop sharing" the page's memory holds what the row holds: 222's `stop_sharing_settlement` sets `is_public = false,
+  unlisted_slug = null, parked_unlisted_slug = null, visibility = 'public'` (`supabase/migrations/222_share_one_way.sql`,
+  line 367), and the page writes the same three it reads.
 
 ## The calls the page makes to the server, by name
 
@@ -49,13 +74,13 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 |---|---|
 | Share, Public | the Sharing fields by a row update (`updateGalleryMetadata`), then `publish_settlement`, then `update_shared_page` |
 | Share, Private | the same, with `share_settlement_unlisted` |
-| Update shared page | the Sharing fields, the switch and the hides with the frozen page's mode written away, by a row update; the share where the chosen way differs; then `update_shared_page` |
+| Update shared page | the typed Sharing fields alone, by a row update (G-P10); the share where the chosen way differs; then `update_shared_page` |
 | Stop sharing | `stop_sharing_settlement`, at once, no press |
 | a field typed | a row update of that Sharing field (kept as typed; readers see it at the press) |
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | none yet: the server's answer (Z-3 point 3), its read not yet standing; neither sentence shows |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 10 of 10
+## Cases (`tests/security/editPageSharing.test.jsx`): 14 of 14
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -65,8 +90,15 @@ Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` abs
 | G-P5 the answer not known | neither sentence shows, whatever the copy holds | the answer taken as known ("up to date") at first: red |
 | G-P5 no answer of the page's own | the form, the press and the tab read no shared copy | a read of the copy planted in the press: red |
 | G-P5 between presses | the switch and the fields are kept with no press; only Share and Update press; Stop sharing stops with no press | a press added after Stop sharing: red |
-| G-P5 the frozen mode | the press writes the frozen page's mode away and keeps every hide | the mode kept: red |
-| G-P9 | none of the five new files reads or writes browser storage | a storage write planted in the form: red |
+| G-P9 | none of the six new files reads or writes browser storage | a storage write planted in the form: red |
+| G-P10 (a) | the switch on No and an open eye in the page's memory: "Update shared page", and the first "Share" either way, write neither the switch nor the hides | red on `d3f96142`; the switch put back into the press: red |
+| G-P10 (b) | the switch's own press writes the switch alone | a pin on `d3f96142` (it held); the hides added to the switch's write: red |
+| G-P10 (c) | the switch shows what the row holds, follows it when it changes; not known, neither is chosen and the press is inert | red on `d3f96142`; a guess of Yes: red; the follow taken out: red |
+| G-P10 (c) the read | the library's list read selects `gallery_share_dm` | a pin |
+
+RE-AIMED BY THE CHAIR'S RULING (17:10 UTC), old beside new: "the press writes the frozen page's mode away and keeps every
+hide" (the press wrote the hides back, the mode taken out) becomes G-P10 (a) (the press writes no hide at all).
+Each plant was taken out with the file's sha256 shown equal.
 
 A first form of U2 computed the status on the page from the maker's row and its copy; Z-3 point 3 ruled the status the
 server's answer, so it was taken out before this push and never pushed.
@@ -79,12 +111,19 @@ server's answer, so it was taken out before this push and never pushed.
 | `tests/ui/makerCommunity.test.jsx` | the Save | the Description saved alone by its own Save | Sharing keeps the Description through the same function and sanitizer, with the Sharing fields |
 | `tests/ui/editModeVerbsInTheBox.test.jsx` | the order, the hints, the box | ends with "Share" | no "Share" line in any state |
 | `tests/components/partyLinkShareDialog.test.jsx` | the private link's line | "...as it changes." | "...as of your last update." (WORDS (a), ruled) |
+| `tests/ui/makerCommunity.test.jsx` (U2b) | the anchor on the Gallery page's imports | `ShareToGallery` imported | `SharingPress` imported |
+| `tests/ui/galleryDetailRestore.test.jsx` (U2b) | the owner card on a phone | the phone gate's words, no panel | no panel and no gate on either width; the one press "Sharing" |
 
 ## Words (U2), old beside new
 
 Built letter for letter as ruled: every line of the design's point (6), and WORDS (a) in `UnlistedShareBar.jsx`.
 DRAFTED, for the chair:
 - the press's error: (none) -> "Could not update the shared page. Try again."
+- STANDS AS DRAFTED, FOR THE OWNER (the chair, 17:10 UTC): the press's error. No word of the form changes until the chair
+  sends the owner's strikes.
+- U2b: the press "Sharing" on the owner card and the made page's band (the word ruled). Gone with the panel there: the owner
+  card's phone gate ("Edit your listing on a larger screen"), and the band's "Save first to share." (the press stands only
+  once saved and signed in).
 - dropped from the maker's form (they stay in `ShareToGallery.jsx`): the field notes "Blank uses the settlement name.",
   "Shown whole on its Gallery card.", "Shown in its Community tab.", the summary's count, and the notes on Reveal DM,
   import, per-member visibility, Snapshot or Live, the event chronicle line and the AI overlay line, as the design's
@@ -96,14 +135,18 @@ DRAFTED, for the chair:
 - A field typed is kept on the row on leaving it (the Description a moment after typing stops, the picture when chosen).
 - "Hide all secrets" is kept on the row at once and reaches readers at the press.
 - "Update open pages live" is not drawn in Sharing; its stored column stays.
-- The copy mark is the page's own outline mark, drawn inline (the icons-off gate governs lucide alone).
+- The copy mark is the page's own outline mark, drawn inline (the icons-off gate governs lucide alone); it stands beside its
+  one user. No icon roster test exists in the tree to tell (searched by name).
 - The address is shown only for the way the town is shared now; choosing the other way shows its hint alone until the press.
 - Look: labels in the kit's small capitals; fields drawn as an underline; the form at most 40rem wide.
 
 ## FOR THE MERGER
 
 - `src/components/OutputContainer.jsx`: two lines (the community group's ids; the first tab on arrival).
-- `src/components/organic/editModeVerbs.jsx`: the "Share" line out (EDIT KIT 1 changes the same file's "Edit" lines).
+- `src/components/organic/editModeVerbs.jsx`: the "Share" line out (the block after the export lines, and one clause of the
+  head comment); its first line, the paid editor's, untouched: the "Edit" and "Full editor" lines are EDIT KIT 1's.
+- `src/components/gallery/GalleryDetail.jsx`: the owner card's panel and its phone gate out, one press in; two imports.
+- `src/components/dossier/DossierActionBand.jsx`: the panel out, one press in.
 - `src/components/SettlementDetail.jsx`: the share panel and its import out; the arrival flag; `MUTED` out of its import.
 - `tests/lint/lucideTotality.test.js`: one row out (below).
 
@@ -116,6 +159,10 @@ DRAFTED, for the chair:
 
 `playerFilesAtRest` (f) (a row of another file), `aboutCurrent`, `errorCopyBaseline` (2), `loadingNarrationRatchet`,
 `oneList.walker`, `dossierRailLive`, `powerTabSwitch` (3), `sectionListLive`.
+
+## FOR THE WORDS PASS
+
+- The Guide's sharing entry (`src/components/HowToUse.jsx`) quotes the old panel; untouched here, by the chair's word.
 
 ## FOR THE OWNER'S SIGNING
 

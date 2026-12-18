@@ -78,7 +78,8 @@ describe('(55, U2) the Sharing form stands only on the maker\'s own saved settle
 
   test('the visitor\'s page mounts no editor of the description: GalleryDetail never imports MakerCommunity or the editor', () => {
     const src = readFileSync(join(process.cwd(), 'src/components/gallery/GalleryDetail.jsx'), 'utf8');
-    expect(src).toContain("import ShareToGallery from '../ShareToGallery.jsx';"); // anchored: the page's imports are read
+    // RE-AIMED (U2b): the old panel is no longer mounted there; the anchor is the one press that leads to Sharing
+    expect(src).toContain("import SharingPress from './SharingPress.jsx';"); // anchored: the page's imports are read
     expect(src).not.toMatch(/MakerCommunity|MakerSharing|GalleryDescriptionEditor/); // anchored: the import list above is read
   });
 });
