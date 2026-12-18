@@ -48,14 +48,21 @@ continue the table below from 37; its work is in the section CURES AFTER 8 below
 
 A successor on another account starts here alone.
 
+CURES AFTER 8 CLOSED at its line (the chair's word of 23:43 UTC on 2026-12-18), every commit pushed. THE SUCCESSOR'S FIRST UNIT IS
+NOT THE LIST'S: it is the owner's order of about 23:30 UTC on 2026-12-18 (the purple buttons of launch, hidden for now), given in the
+successor's seating message. THEN this lane's own next units, in this order: (1) `writerReach.walker`'s twelve shapes and
+`pageCensus.walker`'s P17, MEASURE AND SEND, re-record nothing (the plan's (b) below); (2) THE UNIT TABLE (the plan's (c)); (3) THE
+ENGINE'S FILES (the plan's (d)). THE LEGITIMACY WORD IS RULED (2), HELD FOR THE OWNER (the chair's word of 23:43 UTC): nothing of it
+is built; the census row `power-legitimacy-rating` stays REPORTED.
+
 CURES AFTER 8'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 22:09 UTC ON 2026-12-18 (in
 CURES AFTER 8's seating message): L32 YES (the closed lanes' files anchored here); L33 this seat's (that one case); L35 CLOSED; L40
 CURED on the Sharing page's lane; L41 the browser builder's; L42 not this seat's (waits for a ruling the server's builder builds); L43's
 five as each row of the section CURES AFTER 8 says. DONE: L32 (35 files), L33, L43 `galleryCountWords`, L43 `tuningRegister`'s two
 rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. DONE TOO
 (push 38): L43 `chartProportionCensus` as ruled (the walk widened, the rows, the rung pinned, the floors). NEXT, IN ORDER: (a) THE
-LEGITIMACY CURE, MEASURED AND SENT (rule (b): print, export and the narrator read the stored word; see the section CURES AFTER 8):
-WAIT FOR THE CHAIR'S WORD before building any of it. The ruling, for the record: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
+LEGITIMACY CURE, MEASURED AND SENT, RULED (2) BY THE CHAIR AT 23:43 UTC: HELD FOR THE OWNER, NOTHING BUILT (see FOR THE OWNER'S
+SIGNING). The ruling, for the record: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
 `.governanceFractured` outside the writers (file and line; pages, composed sentences, print, export, the narrator's context, the
 Realm), whether each reads otherwise on a town whose score has crossed a cut, and which stored copies the cure would move; THEN if
 every reader is a page or a sentence a page draws and no stored copy moves, build in one push: one domain helper answering, from
@@ -252,6 +259,7 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
+| 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
 | 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
 | 37 | `d2171278f`, `b9beebe24`, `742b28509`, `4c74b513d`, (this commit) | CURES AFTER 8: L32 (35 closed lanes' files anchored); L33 (the security case, that one); L43 `galleryCountWords` re-aimed and `tuningRegister`'s two rows banked; L35, L40 to L42 closed; the owner's four named; the census measured and sent; STATE |
 
@@ -1047,6 +1055,13 @@ server centres them on the base too (its style order differs), so no browser cas
   it reads is gone with "votes" becoming likes; to be read against the ruling that made it), `deepCraftKillList` green.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none (the record read at 20:16 and 20:47 UTC: nothing newer than Z-9).
 
+## CURES AFTER 8 CLOSED
+
+At its line (the chair's word of 23:43 UTC on 2026-12-18), after push 39 and this close, every commit pushed. Built: L32 (35 files,
+one vacuous case cured), L33 (the security case), L43 `galleryCountWords`, `tuningRegister`'s two rows, the chart census widened as
+ruled. Closed: L35, L40 to L42. Named: the owner's four stored records, the tuning register's five, the legitimacy word (held for the
+owner). Not reached: `writerReach`, `pageCensus`, the unit table, the engine's files. Scratch kept nowhere.
+
 ## CURES AFTER 7 CLOSED
 
 At its context line, after push 36, every commit pushed. Built: L31, L32 in part, L34, L36 with L11, L43's `lookSiteFiveSteps` and
@@ -1178,6 +1193,16 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 
 ## FOR THE OWNER'S SIGNING
 
+- (CURES AFTER 8, the chair's word (2) of 23:43 UTC on 2026-12-18) THE LEGITIMACY WORD, HELD FOR THE OWNER, NOTHING BUILT. The word
+  (`powerStructure.publicLegitimacy.label`, with `.governanceFractured`) is stored at birth as the band of the score. EIGHT WRITERS
+  MOVE THE SCORE AND KEEP THE WORD: `domain/worldPulse/momentum.js:1115`, `upswingKernel.js:888`, `commonsVoiceKernel.js:176`,
+  `generosityUpdates.js:103`, `traditionsKernel.js:438`, `religionState.js:789`, `assizeKernel.js:113`, `domain/events/mutateWorld.js:1203`.
+  ONE KEEPS IT TRUE: `domain/fortune/fortuneMerits.js:222` re-bands when the band changes. THE READERS, BY KIND: pages (PowerTab.jsx:455,
+  SubstrateTab.jsx:122); sentences a page draws (rulingAuthorityShown.js, governanceAccount.js, tensionCauseHolds.js, powerStateProse.js,
+  simulationSpine.js, hookEscalation.js, facts/legitimacyCrisis.js); print (pdf/sections/PowerStructure.jsx, pdf/lib/viewModel.js);
+  export (foundry/journalPages.js, lib/structuralFingerprint.js); the narrator's context (the edge bundles under
+  supabase/functions/_shared/); the engine (npcStructure.js, rulingStructure.js, governanceLedger.js, rulingPower.js). The cure is the
+  writers' or all the readers' together, the owner's to order. STORED COPIES NOT MEASURED.
 - (CURES AFTER 8, for the owner in plain words, the chair's ruling of 23:08 UTC) After time passes in the Realm, a town's
   legitimacy score can cross a band while its stored word stays the same: the simulator's own later writers do it (eight of them,
   each moving the score and keeping the word). The page will now read the true word from the score; whether the writers should
