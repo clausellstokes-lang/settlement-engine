@@ -8,139 +8,132 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Craft guilds (100-150+).
 
-Weights: Craft guilds (100-150+): 1 above, weight 25; road closed 25.
+Weights: Craft guilds (100-150+): 1 above, weight undefined; road closed 0.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| City Council | 27 | 27 | 22 | 22 | 18 |
-| Military/Guard | 14 | 14 | 11 | 11 | 24 |
-| Merchant Guilds | 14 | 14 | 31 | 31 | 5 |
-| Religious Authorities | 12 | 12 | 10 | 10 | 15 |
-| Noble Families | 10 | 10 | 8 | 8 | 7 |
-| Craft Guilds | 9 | 9 | 7 | 7 | 5 |
-| Arcane Orders | 8 | 8 | 6 | 6 | 7 |
-| Thieves' Guild | 6 | 6 | 5 | 5 | 5 |
-| War Council |  |  |  |  | 14 |
+| City Council | 27 | 27 | 22 | 22 | 14 |
+| Military/Guard | 14 | 14 | 11 | 11 | 19 |
+| Merchant Guilds | 14 | 14 | 31 | 31 | 24 |
+| Religious Authorities | 12 | 12 | 10 | 10 | 12 |
+| Noble Families | 10 | 10 | 8 | 8 | 6 |
+| Craft Guilds | 9 | 9 | 7 | 7 | 4 |
+| Arcane Orders | 8 | 8 | 6 | 6 | 6 |
+| Thieves' Guild | 6 | 6 | 5 | 5 | 4 |
+| War Council |  |  |  |  | 11 |
 
 INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 30 | 29 | 23 | 23 | 20 |
+| Market Taxes | 30 | 29 | 23 | 24 | 17 |
 | Guild Fees | 13 |  |  |  |  |
-| Banking Fees | 10 | 9 | 7 | 7 | 6 |
-| Property Rents | 10 | 9 | 7 | 7 | 6 |
-| Court Fees & Fines | 7 | 7 | 6 | 6 | 4 |
-| Gate Tolls | 7 | 7 | 6 | 6 | 4 |
+| Banking Fees | 10 | 9 | 7 | 8 | 5 |
+| Property Rents | 10 | 9 | 7 | 8 | 5 |
+| Court Fees & Fines | 7 | 7 | 6 | 6 | 3 |
+| Gate Tolls | 7 | 7 | 6 | 3 |  |
 | Iron & Metalwork | 6 | 5 | 4 | 4 | 3 |
-| Wool & Textile Trade | 6 | 5 | 4 | 4 | 3 |
+| Wool & Textile Trade | 6 | 5 | 4 | 4 | 2 |
 | Grain Sales | 4 | 4 | 3 | 3 | 2 |
-| Spellcasting Services | 4 | 4 | 3 | 3 | 2 |
-| Apothecary & Alchemy | 3 | 3 | 3 | 3 | 2 |
-| Guild Licensing |  | 18 | 14 | 14 | 11 |
-| Craft guilds (100-150+) |  |  | 20 | 20 |  |
-| Shadow Economy (untaxed) |  |  |  |  | 33 |
-| Church Tithes |  |  |  |  | 4 |
+| Spellcasting Services | 4 | 4 | 3 | 2 |  |
+| Apothecary & Alchemy | 3 | 3 | 3 | 2 | 2 |
+| Guild Licensing |  | 18 | 34 | 36 | 30 |
+| Shadow Economy (untaxed) |  |  |  |  | 28 |
+| Church Tithes |  |  |  |  | 3 |
 
-Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Struggling (the simulator's siege Struggling).
+Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Wealthy (the simulator's siege Struggling).
 
 ## Two institutions one size too big
 
 Craft guilds (100-150+); Dragon resident.
 
-Weights: Craft guilds (100-150+): 1 above, weight 25; road closed 25. Dragon resident: 1 above, weight 25; road closed 25.
+Weights: Craft guilds (100-150+): 1 above, weight undefined; road closed 0. Dragon resident: 1 above, weight undefined; road closed 0.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| City Council | 27 | 26 | 34 | 34 | 18 |
-| Military/Guard | 14 | 14 | 9 | 9 | 23 |
-| Merchant Guilds | 14 | 14 | 26 | 26 | 5 |
-| Religious Authorities | 12 | 12 | 8 | 8 | 15 |
-| Noble Families | 10 | 10 | 7 | 7 | 7 |
-| Craft Guilds | 9 | 9 | 6 | 6 | 5 |
-| Arcane Orders | 8 | 10 | 7 | 7 | 8 |
-| Thieves' Guild | 6 | 5 | 3 | 3 | 5 |
-| War Council |  |  |  |  | 14 |
+| City Council | 27 | 26 | 21 | 21 | 14 |
+| Military/Guard | 14 | 14 | 11 | 11 | 18 |
+| Merchant Guilds | 14 | 14 | 31 | 31 | 24 |
+| Religious Authorities | 12 | 12 | 10 | 10 | 12 |
+| Noble Families | 10 | 10 | 8 | 8 | 6 |
+| Craft Guilds | 9 | 9 | 7 | 7 | 4 |
+| Arcane Orders | 8 | 10 | 8 | 8 | 7 |
+| Thieves' Guild | 6 | 5 | 4 | 4 | 4 |
+| War Council |  |  |  |  | 11 |
 
 INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 30 | 29 | 19 | 19 | 20 |
+| Market Taxes | 30 | 29 | 23 | 24 | 17 |
 | Guild Fees | 13 |  |  |  |  |
-| Banking Fees | 10 | 9 | 6 | 6 | 6 |
-| Property Rents | 10 | 9 | 6 | 6 | 6 |
-| Court Fees & Fines | 7 | 7 | 5 | 5 | 4 |
-| Gate Tolls | 7 | 7 | 5 | 5 | 4 |
-| Iron & Metalwork | 6 | 5 | 3 | 3 | 3 |
-| Wool & Textile Trade | 6 | 5 | 3 | 3 | 3 |
+| Banking Fees | 10 | 9 | 7 | 8 | 5 |
+| Property Rents | 10 | 9 | 7 | 8 | 5 |
+| Court Fees & Fines | 7 | 7 | 6 | 6 | 3 |
+| Gate Tolls | 7 | 7 | 6 | 3 |  |
+| Iron & Metalwork | 6 | 5 | 4 | 4 | 3 |
+| Wool & Textile Trade | 6 | 5 | 4 | 4 | 2 |
 | Grain Sales | 4 | 4 | 3 | 3 | 2 |
-| Spellcasting Services | 4 | 4 | 3 | 3 | 2 |
-| Apothecary & Alchemy | 3 | 3 | 2 | 2 | 2 |
-| Guild Licensing |  | 18 | 12 | 12 | 11 |
-| Craft guilds (100-150+) |  |  | 17 | 17 |  |
-| Dragon resident |  |  | 16 | 16 |  |
-| Shadow Economy (untaxed) |  |  |  |  | 33 |
-| Church Tithes |  |  |  |  | 4 |
+| Spellcasting Services | 4 | 4 | 3 | 2 |  |
+| Apothecary & Alchemy | 3 | 3 | 3 | 2 | 2 |
+| Guild Licensing |  | 18 | 34 | 36 | 30 |
+| Shadow Economy (untaxed) |  |  |  |  | 28 |
+| Church Tithes |  |  |  |  | 3 |
 
-Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Struggling (the simulator's siege Struggling).
+Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Wealthy (the simulator's siege Struggling).
 
 ## Five institutions one size too big
 
 Craft guilds (100-150+); Banking district; Multiple theaters; Advanced water infrastructure; Mages' district.
 
-Weights: Advanced water infrastructure: 1 above, weight 25; road closed 25. Banking district: 1 above, weight 25; road closed 25. Craft guilds (100-150+): 1 above, weight 25; road closed 25. Mages' district: 1 above, weight 25; road closed 12.5. Multiple theaters: 1 above, weight 25; road closed 25.
+Weights: Advanced water infrastructure: 1 above, weight undefined; road closed 0. Banking district: 1 above, weight undefined; road closed 0. Craft guilds (100-150+): 1 above, weight undefined; road closed 0. Mages' district: 1 above, weight undefined; road closed 0. Multiple theaters: 1 above, weight undefined; road closed 0.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| City Council | 27 | 26 | 23 | 24 | 18 |
-| Military/Guard | 14 | 14 | 6 | 7 | 23 |
-| Merchant Guilds | 14 | 14 | 34 | 36 | 5 |
-| Religious Authorities | 12 | 12 | 5 | 6 | 15 |
-| Noble Families | 10 | 10 | 10 | 10 | 7 |
-| Craft Guilds | 9 | 9 | 4 | 4 | 5 |
-| Arcane Orders | 8 | 10 | 16 | 11 | 9 |
-| Thieves' Guild | 6 | 5 | 2 | 2 | 5 |
-| War Council |  |  |  |  | 13 |
+| City Council | 27 | 26 | 20 | 22 | 19 |
+| Military/Guard | 14 | 14 | 7 | 7 | 12 |
+| Merchant Guilds | 14 | 14 | 35 | 37 | 35 |
+| Religious Authorities | 12 | 12 | 6 | 6 | 8 |
+| Noble Families | 10 | 10 | 9 | 9 | 8 |
+| Craft Guilds | 9 | 9 | 4 | 5 | 3 |
+| Arcane Orders | 8 | 10 | 17 | 11 | 5 |
+| Thieves' Guild | 6 | 5 | 2 | 3 | 3 |
+| War Council |  |  |  |  | 7 |
 
 INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 30 | 28 | 12 | 13 | 18 |
+| Market Taxes | 30 | 28 | 15 | 16 | 11 |
 | Guild Fees | 13 |  |  |  |  |
 | Banking Fees | 10 |  |  |  |  |
-| Property Rents | 10 | 9 | 4 | 4 | 5 |
-| Court Fees & Fines | 7 | 6 | 3 | 3 | 4 |
-| Gate Tolls | 7 | 6 | 3 | 3 | 4 |
-| Iron & Metalwork | 6 | 5 | 2 | 2 | 3 |
-| Wool & Textile Trade | 6 | 5 | 2 | 2 | 3 |
-| Grain Sales | 4 | 4 | 2 | 2 | 2 |
-| Spellcasting Services | 4 | 4 | 2 | 2 | 2 |
-| Apothecary & Alchemy | 3 | 2 | 1 | 1 | 2 |
-| Guild Licensing |  | 17 | 8 | 8 | 11 |
-| Financial Services |  | 14 | 6 | 6 | 9 |
-| Advanced water infrastructure |  |  | 11 | 12 |  |
-| Banking district |  |  | 11 | 12 |  |
-| Craft guilds (100-150+) |  |  | 11 | 12 |  |
-| Mages' district |  |  | 11 | 6 |  |
-| Multiple theaters |  |  | 11 | 12 |  |
-| Shadow Economy (untaxed) |  |  |  |  | 33 |
-| Church Tithes |  |  |  |  | 4 |
+| Property Rents | 10 | 9 | 5 | 5 | 3 |
+| Court Fees & Fines | 7 | 6 | 3 | 4 | 3 |
+| Gate Tolls | 7 | 6 | 3 | 2 |  |
+| Iron & Metalwork | 6 | 5 | 3 | 3 | 2 |
+| Wool & Textile Trade | 6 | 5 | 3 | 3 | 2 |
+| Grain Sales | 4 | 4 | 2 | 2 | 1 |
+| Spellcasting Services | 4 | 4 | 15 | 9 |  |
+| Apothecary & Alchemy | 3 | 2 | 1 | 1 | 1 |
+| Guild Licensing |  | 17 | 22 | 25 | 23 |
+| Financial Services |  | 14 | 21 | 23 | 22 |
+| Multiple theaters |  |  | 7 | 7 | 8 |
+| Shadow Economy (untaxed) |  |  |  |  | 21 |
+| Church Tithes |  |  |  |  | 3 |
 
-Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Struggling (the simulator's siege Struggling).
+Prosperity: without them Prosperous; today Prosperous; by the rule Wealthy; road closed Wealthy; under siege Wealthy (the simulator's siege Struggling).
 
 ## Two institutions too small
 
 Adventurers' charter hall; Merchant guilds (3-8).
 
-Weights: Adventurers' charter hall: 1 below, weight 0; road closed 0. Merchant guilds (3-8): 1 below, weight 0; road closed 0.
+Weights: Adventurers' charter hall: 1 below, weight undefined; road closed 0. Merchant guilds (3-8): 1 below, weight undefined; road closed 0.
 
 POWERS
 
@@ -160,18 +153,18 @@ INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 30 | 30 | 30 | 30 | 20 |
-| Guild Fees | 13 | 13 | 13 | 13 | 8 |
-| Banking Fees | 10 | 10 | 10 | 10 | 6 |
-| Property Rents | 10 | 10 | 10 | 10 | 6 |
+| Market Taxes | 30 | 30 | 30 | 32 | 22 |
+| Guild Fees | 13 | 13 | 13 | 14 | 9 |
+| Banking Fees | 10 | 10 | 10 | 11 | 7 |
+| Property Rents | 10 | 10 | 10 | 11 | 6 |
 | Court Fees & Fines | 7 | 7 | 7 | 7 | 4 |
-| Gate Tolls | 7 | 7 | 7 | 7 | 4 |
+| Gate Tolls | 7 | 7 | 7 | 4 |  |
 | Iron & Metalwork | 6 | 6 | 6 | 6 | 3 |
 | Wool & Textile Trade | 6 | 6 | 6 | 6 | 3 |
 | Grain Sales | 4 | 4 | 4 | 4 | 3 |
-| Spellcasting Services | 4 | 4 | 4 | 4 | 3 |
+| Spellcasting Services | 4 | 4 | 4 | 2 |  |
 | Apothecary & Alchemy | 3 | 3 | 3 | 3 | 2 |
-| Shadow Economy (untaxed) |  |  |  |  | 33 |
+| Shadow Economy (untaxed) |  |  |  |  | 36 |
 | Church Tithes |  |  |  |  | 5 |
 
 Prosperity: without them Prosperous; today Prosperous; by the rule Prosperous; road closed Prosperous; under siege Struggling (the simulator's siege Struggling).

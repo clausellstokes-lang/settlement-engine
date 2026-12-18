@@ -12,8 +12,8 @@ sha256 `53c0eb74...2a01`, matched.
 | (W0) measure | DONE, pushed `052b5e181`: `MEASURE-W0.md` beside this file; sent to the chair at 19:34 UTC |
 | (W1) the rule as one function | DONE, pushed `0090e9acb` |
 | (W2) the tables | DONE, pushed `5362393d2`; AMENDED (this push) by the chair's message of 19:39 UTC: the black markets work in every state; the passing-trade list in the README; the two rows `slave_market`, `slave_market_district` by catalogue id alone; the towns as forged today in `own-size.md`; pushed `ebb672a4d` |
-| (W2b) the rule corrected by the chair's ruling of 21:05 UTC, points 1 to 6 and 9 | DONE (this push): the function and its cases |
-| (W2c) point 8's measure; point 10's tables again with OWNER.md | next; its push ends the turn |
+| (W2b) the rule corrected by the chair's ruling of 21:05 UTC, points 1 to 6 and 9 | DONE, pushed `900caba8a` |
+| (W2c) point 8's measure; point 10's tables again with OWNER.md | DONE (this push); the turn ends |
 | (W3) | waits for the owner |
 
 ## THE RULE AS CORRECTED AT 21:05 UTC (W2b), which governs where the section below differs
@@ -38,6 +38,23 @@ sha256 `53c0eb74...2a01`, matched.
   P17 every house stops (4 red); P18 plague ignored (4); P19 the higher of two (2); P20 income scaled by political
   weight (1); P21 no join (1); P22 income from every share (2); P23 the step from the record (1); P24 own-size lines
   ignore working (2); P25 "Harvest" off the list (the coverage case); P26 a default off (2).
+
+## (W2c) what was made
+
+- `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json>` (about a minute): the
+  golden master's 525 rows forged and the rule asked of each; 12 would change (incomes 12, powers 0, prosperity 0).
+  Kept as `tables/dry-run.json`. Re-recorded: none; no change to the simulator committed.
+- `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2-tables.mjs <dir>` then
+  `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-owner.mjs <dir> <dir>/dry-run.json`: the town
+  files, summary, alternatives, `own-size.md` (point 8: the measure and the proposed power rule) and `OWNER.md` (78
+  lines). Each run twice, equal.
+- POINT 8, THE MEASURE: pairs of a trade-dependent house not working in full and a power it backs, the power today
+  against as forged over the twelve towns: siege 111 lowered of 135; plague 119 of 137; occupied 74 of 120; cut off 35
+  of 103 (from the simulator's own isolated town, forged again). So the rule adds nothing to power under siege,
+  plague and occupation; the proposed power rule (a house that does not work backs no power, half works by half, each
+  power giving up that part of its houses' slices) is shown for the road closed. Not in the function: a proposal.
+- NEW FAULTS NAMED: A, defence houses, mills and granaries carry the mark of needing a traded good and stop under
+  siege; B, a market counts as self-supplied where grain grows.
 
 ## The rule and the function, in plain words (as first built, W1)
 
@@ -156,5 +173,6 @@ Run the W1 cases by name (above). W0, W1 and W2 are DONE and pushed. NEXT: wait 
 (`tables/README.md`: faults 1 to 5 and the settings it would turn on). (W3) is built ONLY after that word: the rule
 laid into the town editor's change for an institution (with its builder) and into the simulator's own run for a
 forged town with forced institutions, a siege or a closed road; the stored copies it moves are the owner's to sign.
-OPTIONAL FOLLOW-UPS, NOT BUILT: README faults 3 to 5 (the income joined to the simulator's line, income only for
-houses that trade, the prosperity step counted from the town without them); the own-size rule of `tables/own-size.md`.
+STATE AT CLOSE: W0 to W2c pushed; README faults 1 to 5 cured by the chair's ruling of 21:05 UTC. WAITING ON: the owner's
+reading of `tables/OWNER.md`; the chair on new faults A and B and on the proposed power rule for the road closed.
+OPTIONAL FOLLOW-UP, NOT BUILT: the proposed power rule in the function.

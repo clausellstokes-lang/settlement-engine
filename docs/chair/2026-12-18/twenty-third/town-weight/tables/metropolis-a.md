@@ -8,7 +8,7 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Adventurers' charter hall; Mine (open cast).
 
-Weights: Adventurers' charter hall: 2 below, weight 0; road closed 0. Mine (open cast): 4 below, weight 0; road closed 0.
+Weights: Adventurers' charter hall: 2 below, weight undefined; road closed 0. Mine (open cast): 4 below, weight undefined; road closed 0.
 
 POWERS
 
@@ -28,19 +28,19 @@ INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 26 | 26 | 26 | 26 | 15 |
-| Guild Licensing | 16 | 16 | 16 | 16 | 10 |
-| Financial Services | 13 | 13 | 13 | 13 | 8 |
-| Property Rents | 10 | 10 | 10 | 10 | 7 |
-| Arcane Industry | 6 | 6 | 6 | 6 | 4 |
+| Market Taxes | 26 | 26 | 26 | 28 | 16 |
+| Guild Licensing | 16 | 16 | 16 | 17 | 11 |
+| Financial Services | 13 | 13 | 13 | 14 | 9 |
+| Property Rents | 10 | 10 | 10 | 11 | 8 |
+| Arcane Industry | 6 | 6 | 6 | 3 |  |
 | Court Fees & Fines | 6 | 6 | 6 | 6 | 4 |
 | Iron & Metalwork | 5 | 5 | 5 | 5 | 3 |
 | Wool & Textile Trade | 5 | 5 | 5 | 5 | 3 |
-| Spellcasting Services | 4 | 4 | 4 | 4 | 3 |
+| Spellcasting Services | 4 | 4 | 4 | 2 |  |
 | Apothecary & Alchemy | 3 | 3 | 3 | 3 | 2 |
 | Grain Sales | 3 | 3 | 3 | 3 | 2 |
 | Stone Quarrying | 3 | 3 | 3 | 3 | 2 |
-| Criminal Syndicate Revenue |  |  |  |  | 33 |
+| Criminal Syndicate Revenue |  |  |  |  | 36 |
 | Church Tithes |  |  |  |  | 4 |
 
 Prosperity: without them Prosperous; today Prosperous; by the rule Prosperous; road closed Prosperous; under siege Struggling (the simulator's siege Struggling).

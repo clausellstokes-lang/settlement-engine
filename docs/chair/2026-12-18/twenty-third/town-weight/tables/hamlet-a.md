@@ -8,274 +8,263 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Apothecary.
 
-Weights: Apothecary: 1 above, weight 25; road closed 25.
+Weights: Apothecary: 1 above, weight undefined; road closed 0.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 32 | 32 | 23 |
-| Religious Authorities | 28 | 28 | 22 | 22 | 23 |
-| Military/Guard | 21 | 21 | 17 | 17 | 27 |
-| Manor Household | 11 | 11 | 9 | 9 | 7 |
-| Apothecary |  |  | 20 | 20 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 70 | 70 | 87 |
-| Local Trades | 13 | 13 | 10 | 10 | 13 |
-| Apothecary |  |  | 20 | 20 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## Two institutions one size too big
-
-Apothecary; Beekeeper.
-
-Weights: Apothecary: 1 above, weight 25; road closed 25. Beekeeper: 1 above, weight 25; road closed 25.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 43 | 43 | 23 |
-| Religious Authorities | 28 | 28 | 19 | 19 | 23 |
-| Military/Guard | 21 | 21 | 14 | 14 | 27 |
-| Manor Household | 11 | 11 | 7 | 7 | 7 |
-| Apothecary |  |  | 17 | 17 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 58 | 58 | 87 |
-| Local Trades | 13 | 13 | 9 | 9 | 13 |
-| Apothecary |  |  | 17 | 17 |  |
-| Beekeeper |  |  | 16 | 16 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## Five institutions one size too big
-
-Apothecary; Dyer; Woodcarver; Mine; Village elder.
-
-Weights: Apothecary: 1 above, weight 25; road closed 25. Dyer: 1 above, weight 25; road closed 25. Mine: 1 above, weight 25; road closed 25. Village elder: 1 above, weight 25; road closed 25. Woodcarver: 1 above, weight 25; road closed 25.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 |  |  |  |  |
-| Religious Authorities | 28 | 30 | 14 | 14 | 24 |
-| Military/Guard | 21 | 23 | 10 | 10 | 27 |
-| Manor Household | 11 | 12 | 11 | 11 | 7 |
-| Elder Council |  | 35 | 32 | 32 | 20 |
-| Apothecary |  |  | 11 | 11 |  |
-| Dyer |  |  | 11 | 11 |  |
-| Woodcarver |  |  | 11 | 11 |  |
-| War Council |  |  |  |  | 22 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 39 | 39 | 87 |
-| Local Trades | 13 | 13 | 6 | 6 | 13 |
-| Apothecary |  |  | 11 | 11 |  |
-| Dyer |  |  | 11 | 11 |  |
-| Mine |  |  | 11 | 11 |  |
-| Village elder |  |  | 11 | 11 |  |
-| Woodcarver |  |  | 11 | 11 |  |
-
-Prosperity: without them Moderate; today Comfortable; by the rule Prosperous; road closed Prosperous; under siege Struggling (the simulator's siege Struggling).
-
-## One institution two sizes too big
-
-Hired blades.
-
-Weights: Hired blades: 2 above, weight 75; road closed 75.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 23 | 23 | 23 |
-| Religious Authorities | 28 | 28 | 16 | 16 | 23 |
-| Military/Guard | 21 | 21 | 12 | 12 | 27 |
-| Manor Household | 11 | 11 | 6 | 6 | 7 |
-| Hired blades |  |  | 43 | 43 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 50 | 50 | 87 |
-| Local Trades | 13 | 13 | 7 | 7 | 13 |
-| Hired blades |  |  | 43 | 43 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## Two institutions two sizes too big
-
-Hired blades; Customs house.
-
-Weights: Customs house: 2 above, weight 75; road closed 75. Hired blades: 2 above, weight 75; road closed 75.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 16 | 16 | 23 |
-| Religious Authorities | 28 | 28 | 11 | 11 | 23 |
-| Military/Guard | 21 | 21 | 9 | 9 | 27 |
-| Manor Household | 11 | 11 | 4 | 4 | 7 |
-| Customs house |  |  | 30 | 30 |  |
-| Hired blades |  |  | 30 | 30 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 35 | 35 | 87 |
-| Local Trades | 13 | 13 | 5 | 5 | 13 |
-| Customs house |  |  | 30 | 30 |  |
-| Hired blades |  |  | 30 | 30 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## Five institutions two sizes too big
-
-Hired blades; Ropemaker; Warden's Lodge; Money changers; Town council.
-
-Weights: Hired blades: 2 above, weight 75; road closed 75. Money changers: 2 above, weight 75; road closed 37.5. Ropemaker: 2 above, weight 75; road closed 75. Town council: 2 above, weight 75; road closed 75. Warden's Lodge: 2 above, weight 75; road closed 75.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 |  |  |  |  |
-| Religious Authorities | 28 | 28 | 6 | 6 | 23 |
-| Military/Guard | 21 | 21 | 4 | 5 | 27 |
-| Manor Household | 11 | 11 | 2 | 3 | 7 |
-| Town Council |  | 40 | 8 | 9 | 23 |
-| Hired blades |  |  | 16 | 17 |  |
-| Money changers |  |  | 16 | 9 |  |
-| Ropemaker |  |  | 16 | 17 |  |
-| Town council |  |  | 16 | 17 |  |
-| Warden's Lodge |  |  | 16 | 17 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 82 | 17 | 19 | 82 |
-| Local Trades | 13 |  |  |  |  |
-| Banking Fees |  | 18 | 4 | 4 | 18 |
-| Hired blades |  |  | 16 | 17 |  |
-| Money changers |  |  | 16 | 9 |  |
-| Ropemaker |  |  | 16 | 17 |  |
-| Town council |  |  | 16 | 17 |  |
-| Warden's Lodge |  |  | 15 | 17 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## One institution three sizes too big
-
-Dungeon delving supply district.
-
-Weights: Dungeon delving supply district: 3 above, weight 150; road closed 150.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 16 | 16 | 23 |
-| Religious Authorities | 28 | 28 | 11 | 11 | 23 |
-| Military/Guard | 21 | 21 | 9 | 9 | 27 |
-| Manor Household | 11 | 11 | 4 | 4 | 7 |
-| Dungeon delving supply district |  |  | 60 | 60 |  |
-| War Council |  |  |  |  | 20 |
-
-INCOMES
-
-| Line | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Harvest | 87 | 87 | 35 | 35 | 87 |
-| Local Trades | 13 | 13 | 5 | 5 | 13 |
-| Dungeon delving supply district |  |  | 60 | 60 |  |
-
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
-
-## Two institutions three sizes too big
-
-Dungeon delving supply district; Major annual fairs.
-
-Weights: Dungeon delving supply district: 3 above, weight 150; road closed 150. Major annual fairs: 3 above, weight 150; road closed 150.
-
-POWERS
-
-| Power | Without them | Today | By the rule | Road closed | Under siege |
-|---|---|---|---|---|---|
-| Headman's Authority | 40 | 30 | 7 | 7 | 22 |
-| Religious Authorities | 28 | 21 | 5 | 5 | 21 |
-| Military/Guard | 21 | 16 | 4 | 4 | 25 |
-| Manor Household | 11 | 9 | 2 | 2 | 7 |
-| Merchant Guilds |  | 24 | 6 | 6 | 6 |
-| Dungeon delving supply district |  |  | 38 | 38 |  |
-| Major annual fairs |  |  | 38 | 38 |  |
+| Headman's Authority | 40 | 40 | 37 | 37 | 21 |
+| Religious Authorities | 28 | 28 | 26 | 26 | 21 |
+| Military/Guard | 21 | 21 | 19 | 19 | 25 |
+| Manor Household | 11 | 11 | 10 | 10 | 6 |
+| Apothecary |  |  | 8 | 8 | 8 |
 | War Council |  |  |  |  | 19 |
 
 INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Harvest | 87 | 75 | 19 | 19 | 75 |
-| Local Trades | 13 |  |  |  |  |
-| Market Taxes |  | 25 | 6 | 6 | 25 |
-| Dungeon delving supply district |  |  | 38 | 38 |  |
-| Major annual fairs |  |  | 37 | 37 |  |
+| Harvest | 87 | 87 | 70 | 70 | 70 |
+| Local Trades | 13 | 13 | 10 | 10 | 10 |
+| Apothecary |  |  | 20 | 20 | 20 |
 
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
 
-## Five institutions three sizes too big
+## Two institutions one size too big
 
-Dungeon delving supply district; Contract killer; Caravan masters' exchange; Bardic college; Aqueduct or water system.
+Apothecary; Beekeeper.
 
-Weights: Aqueduct or water system: 3 above, weight 150; road closed 150. Bardic college: 3 above, weight 150; road closed 150. Caravan masters' exchange: 3 above, weight 150; road closed 75. Contract killer: 3 above, weight 150; road closed 150. Dungeon delving supply district: 3 above, weight 150; road closed 150.
+Weights: Apothecary: 1 above, weight undefined; road closed 0. Beekeeper: 1 above, weight undefined; road closed 0.
 
 POWERS
 
 | Power | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Headman's Authority | 40 | 40 | 5 | 5 | 23 |
-| Religious Authorities | 28 | 28 | 3 | 4 | 23 |
-| Military/Guard | 21 | 21 | 2 | 3 | 27 |
-| Manor Household | 11 | 11 | 1 | 2 | 7 |
-| Aqueduct or water system |  |  | 18 | 19 |  |
-| Bardic college |  |  | 18 | 19 |  |
-| Caravan masters' exchange |  |  | 18 | 10 |  |
-| Contract killer |  |  | 18 | 19 |  |
-| Dungeon delving supply district |  |  | 17 | 19 |  |
-| War Council |  |  |  |  | 20 |
+| Headman's Authority | 40 | 40 | 41 | 41 | 27 |
+| Religious Authorities | 28 | 28 | 24 | 24 | 20 |
+| Military/Guard | 21 | 21 | 18 | 18 | 23 |
+| Manor Household | 11 | 11 | 10 | 10 | 6 |
+| Apothecary |  |  | 7 | 7 | 7 |
+| War Council |  |  |  |  | 17 |
 
 INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Harvest | 87 | 87 | 10 | 11 | 87 |
-| Local Trades | 13 | 13 | 1 | 2 | 13 |
-| Aqueduct or water system |  |  | 18 | 20 |  |
-| Bardic college |  |  | 18 | 19 |  |
-| Caravan masters' exchange |  |  | 18 | 10 |  |
-| Contract killer |  |  | 18 | 19 |  |
-| Dungeon delving supply district |  |  | 17 | 19 |  |
+| Harvest | 87 | 87 | 58 | 58 | 58 |
+| Local Trades | 13 | 13 | 9 | 9 | 9 |
+| Apothecary |  |  | 17 | 17 | 17 |
+| Beekeeper |  |  | 16 | 16 | 16 |
 
-Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Struggling (the simulator's siege Struggling).
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## Five institutions one size too big
+
+Apothecary; Dyer; Woodcarver; Mine; Village elder.
+
+Weights: Apothecary: 1 above, weight undefined; road closed 0. Dyer: 1 above, weight undefined; road closed 0. Mine: 1 above, weight undefined; road closed 0. Village elder: 1 above, weight undefined; road closed 0. Woodcarver: 1 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 |  |  |  |  |
+| Religious Authorities | 28 | 30 | 19 | 19 | 15 |
+| Military/Guard | 21 | 23 | 15 | 15 | 17 |
+| Manor Household | 11 | 12 | 13 | 13 | 10 |
+| Elder Council |  | 35 | 38 | 38 | 29 |
+| Apothecary |  |  | 5 | 5 | 5 |
+| Dyer |  |  | 5 | 5 | 5 |
+| Woodcarver |  |  | 5 | 5 | 5 |
+| War Council |  |  |  |  | 14 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 87 | 47 | 47 | 47 |
+| Local Trades | 13 | 13 | 14 | 14 | 14 |
+| Apothecary |  |  | 13 | 13 | 13 |
+| Dyer |  |  | 13 | 13 | 13 |
+| Woodcarver |  |  | 13 | 13 | 13 |
+
+Prosperity: without them Moderate; today Comfortable; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## One institution two sizes too big
+
+Hired blades.
+
+Weights: Hired blades: 2 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 | 40 | 32 | 32 | 18 |
+| Religious Authorities | 28 | 28 | 22 | 22 | 18 |
+| Military/Guard | 21 | 21 | 17 | 17 | 22 |
+| Manor Household | 11 | 11 | 9 | 9 | 6 |
+| Hired blades |  |  | 20 | 20 | 20 |
+| War Council |  |  |  |  | 16 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 87 | 67 | 67 | 67 |
+| Local Trades | 13 | 13 | 10 | 10 | 10 |
+| Hired blades |  |  | 23 | 23 | 23 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## Two institutions two sizes too big
+
+Hired blades; Customs house.
+
+Weights: Customs house: 2 above, weight undefined; road closed 0. Hired blades: 2 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 | 40 | 52 | 52 | 42 |
+| Religious Authorities | 28 | 28 | 16 | 16 | 13 |
+| Military/Guard | 21 | 21 | 12 | 12 | 15 |
+| Manor Household | 11 | 11 | 6 | 6 | 4 |
+| Hired blades |  |  | 14 | 14 | 14 |
+| War Council |  |  |  |  | 12 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 87 | 67 | 67 | 67 |
+| Local Trades | 13 | 13 | 10 | 10 | 10 |
+| Hired blades |  |  | 23 | 23 | 23 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## Five institutions two sizes too big
+
+Hired blades; Ropemaker; Warden's Lodge; Money changers; Town council.
+
+Weights: Hired blades: 2 above, weight undefined; road closed 0. Money changers: 2 above, weight undefined; road closed 0. Ropemaker: 2 above, weight undefined; road closed 0. Town council: 2 above, weight undefined; road closed 0. Warden's Lodge: 2 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 |  |  |  |  |
+| Religious Authorities | 28 | 28 | 10 | 11 | 9 |
+| Military/Guard | 21 | 21 | 8 | 8 | 11 |
+| Manor Household | 11 | 11 | 4 | 4 | 3 |
+| Town Council |  | 40 | 42 | 44 | 39 |
+| Hired blades |  |  | 9 | 10 | 10 |
+| Money changers |  |  | 9 | 5 |  |
+| Ropemaker |  |  | 9 | 9 | 10 |
+| Warden's Lodge |  |  | 9 | 9 | 10 |
+| War Council |  |  |  |  | 8 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 82 | 29 | 35 | 44 |
+| Local Trades | 13 |  |  |  |  |
+| Banking Fees |  | 18 | 33 | 20 |  |
+| Ropemaker |  |  | 27 | 32 | 40 |
+| Hired blades |  |  | 11 | 13 | 16 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## One institution three sizes too big
+
+Dungeon delving supply district.
+
+Weights: Dungeon delving supply district: 3 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 | 40 | 27 | 27 | 15 |
+| Religious Authorities | 28 | 28 | 19 | 19 | 15 |
+| Military/Guard | 21 | 21 | 14 | 14 | 18 |
+| Manor Household | 11 | 11 | 7 | 7 | 5 |
+| Dungeon delving supply district |  |  | 33 | 33 | 33 |
+| War Council |  |  |  |  | 14 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 87 | 35 | 35 | 35 |
+| Local Trades | 13 | 13 | 5 | 5 | 5 |
+| Dungeon delving supply district |  |  | 60 | 60 | 60 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## Two institutions three sizes too big
+
+Dungeon delving supply district; Major annual fairs.
+
+Weights: Dungeon delving supply district: 3 above, weight undefined; road closed 0. Major annual fairs: 3 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 | 30 | 12 | 15 | 15 |
+| Religious Authorities | 28 | 21 | 8 | 11 | 14 |
+| Military/Guard | 21 | 16 | 6 | 8 | 16 |
+| Manor Household | 11 | 9 | 4 | 4 | 5 |
+| Merchant Guilds |  | 24 | 10 | 12 | 4 |
+| Major annual fairs |  |  | 40 | 25 |  |
+| Dungeon delving supply district |  |  | 20 | 25 | 33 |
+| War Council |  |  |  |  | 13 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 75 | 19 | 24 | 33 |
+| Local Trades | 13 |  |  |  |  |
+| Market Taxes |  | 25 | 44 | 28 |  |
+| Dungeon delving supply district |  |  | 37 | 48 | 67 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
+
+## Five institutions three sizes too big
+
+Dungeon delving supply district; Contract killer; Caravan masters' exchange; Bardic college; Aqueduct or water system.
+
+Weights: Aqueduct or water system: 3 above, weight undefined; road closed 0. Bardic college: 3 above, weight undefined; road closed 0. Caravan masters' exchange: 3 above, weight undefined; road closed 0. Contract killer: 3 above, weight undefined; road closed 0. Dungeon delving supply district: 3 above, weight undefined; road closed 0.
+
+POWERS
+
+| Power | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Headman's Authority | 40 | 40 | 28 | 31 | 31 |
+| Religious Authorities | 28 | 28 | 6 | 6 | 6 |
+| Military/Guard | 21 | 21 | 4 | 5 | 7 |
+| Manor Household | 11 | 11 | 2 | 3 | 2 |
+| Bardic college |  |  | 20 | 22 | 25 |
+| Caravan masters' exchange |  |  | 20 | 11 |  |
+| Contract killer |  |  | 10 | 11 | 12 |
+| Dungeon delving supply district |  |  | 10 | 11 | 12 |
+| War Council |  |  |  |  | 5 |
+
+INCOMES
+
+| Line | Without them | Today | By the rule | Road closed | Under siege |
+|---|---|---|---|---|---|
+| Harvest | 87 | 87 | 15 | 17 | 19 |
+| Local Trades | 13 | 13 | 2 | 3 | 3 |
+| Contract killer |  |  | 27 | 29 | 33 |
+| Dungeon delving supply district |  |  | 26 | 29 | 32 |
+| Caravan masters' exchange |  |  | 19 | 10 |  |
+| Bardic college |  |  | 11 | 12 | 13 |
+
+Prosperity: without them Moderate; today Moderate; by the rule Comfortable; road closed Comfortable; under siege Comfortable (the simulator's siege Struggling).
 

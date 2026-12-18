@@ -4,83 +4,83 @@ GOVERNING: the governing power's share today and by the rule. OWN POWERS: the sh
 
 | Town | Scenario | Placed | Governing (today, rule) | Own powers (rule, road closed, siege) | Largest by the rule | Institutions' income | Largest line | Prosperity (without, today, rule) | Counted beside the simulator's own line |
 |---|---|---|---|---|---|---|---|---|---|
-| Unterwalde (thorp-a) | One institution one size too big | 1/1 | Elder Council 100, 90 | 10, 10, 0 | Elder Council 90 | 20 | Harvest 80 | Moderate, Moderate, Comfortable |  |
-| Unterwalde (thorp-a) | Two institutions one size too big | 2/2 | Elder Council 100, 75 | 25, 25, 0 | Elder Council 75 | 34 | Harvest 66 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | Five institutions one size too big | 5/5 | Elder Council 100, 72 | 28, 28, 0 | Elder Council 72 | 55 | Harvest 45 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | One institution two sizes too big | 1/1 | Elder Council 100, 57 | 43, 43, 0 | Elder Council 57 | 43 | Harvest 57 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | Two institutions two sizes too big | 2/2 | Elder Council 100, 40 | 60, 60, 0 | Elder Council 40 | 60 | Harvest 40 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | Five institutions two sizes too big | 5/5 | Elder Council 100, 21 | 79, 79, 0 | Elder Council 21 | 80 | Harvest 18 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | One institution three sizes too big | 1/1 | Elder Council 100, 40 | 60, 60, 0 | Hired blades 60 | 60 | Hired blades 60 | Moderate, Moderate, Comfortable |  |
-| Unterwalde (thorp-a) | Two institutions three sizes too big | 2/2 | Elder Council 100, 25 | 75, 75, 0 | Customs house 38 | 75 | Customs house 38 | Moderate, Comfortable, Prosperous |  |
-| Unterwalde (thorp-a) | Five institutions three sizes too big | 5/5 | Town Council 100, 12 | 88, 88, 0 | Hired blades 18 | 89 | Hired blades 18 | Moderate, Comfortable, Prosperous | Money changers beside Banking Fees |
-| Spitzbach (thorp-b) | One institution one size too big | 1/1 | Household Council 100, 90 | 10, 10, 0 | Household Council 90 | 20 | Harvest 71 | Comfortable, Comfortable, Prosperous |  |
-| Spitzbach (thorp-b) | Two institutions one size too big | 2/2 | Household Council 100, 75 | 25, 25, 0 | Household Council 75 | 34 | Harvest 59 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | Five institutions one size too big | 5/5 | Household Council 100, 72 | 28, 28, 0 | Household Council 72 | 55 | Harvest 40 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | One institution two sizes too big | 1/1 | Household Council 100, 57 | 43, 43, 0 | Household Council 57 | 43 | Harvest 51 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | Two institutions two sizes too big | 2/2 | Household Council 100, 40 | 60, 60, 0 | Household Council 40 | 60 | Harvest 36 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | Five institutions two sizes too big | 5/5 | Elder Council 100, 21 | 79, 79, 0 | Elder Council 21 | 80 | Harvest 18 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | One institution three sizes too big | 1/1 | Household Council 100, 40 | 60, 60, 0 | Hired blades 60 | 60 | Hired blades 60 | Comfortable, Comfortable, Prosperous |  |
-| Spitzbach (thorp-b) | Two institutions three sizes too big | 2/2 | Household Council 100, 25 | 75, 75, 0 | Customs house 38 | 75 | Customs house 38 | Comfortable, Prosperous, Wealthy |  |
-| Spitzbach (thorp-b) | Five institutions three sizes too big | 5/5 | Town Council 100, 12 | 88, 87, 0 | Hired blades 18 | 88 | Hired blades 18 | Comfortable, Prosperous, Wealthy | Money changers beside Banking Fees |
-| Warmmoor (hamlet-a) | One institution one size too big | 1/1 | Headman's Authority 40, 32 | 20, 20, 0 | Headman's Authority 32 | 20 | Harvest 70 | Moderate, Moderate, Comfortable |  |
-| Warmmoor (hamlet-a) | Two institutions one size too big | 2/2 | Headman's Authority 40, 43 | 17, 17, 0 | Headman's Authority 43 | 33 | Harvest 58 | Moderate, Moderate, Comfortable |  |
-| Warmmoor (hamlet-a) | Five institutions one size too big | 5/5 | Elder Council 35, 32 | 33, 33, 0 | Elder Council 32 | 55 | Harvest 39 | Moderate, Comfortable, Prosperous |  |
-| Warmmoor (hamlet-a) | One institution two sizes too big | 1/1 | Headman's Authority 40, 23 | 43, 43, 0 | Hired blades 43 | 43 | Harvest 50 | Moderate, Moderate, Comfortable |  |
-| Warmmoor (hamlet-a) | Two institutions two sizes too big | 2/2 | Headman's Authority 40, 16 | 60, 60, 0 | Customs house 30 | 60 | Harvest 35 | Moderate, Moderate, Comfortable |  |
-| Warmmoor (hamlet-a) | Five institutions two sizes too big | 5/5 | Town Council 40, 8 | 80, 77, 0 | Hired blades 16 | 79 | Harvest 17 | Moderate, Moderate, Comfortable | Money changers beside Banking Fees |
-| Warmmoor (hamlet-a) | One institution three sizes too big | 1/1 | Headman's Authority 40, 16 | 60, 60, 0 | Dungeon delving supply district 60 | 60 | Dungeon delving supply district 60 | Moderate, Moderate, Comfortable |  |
-| Warmmoor (hamlet-a) | Two institutions three sizes too big | 2/2 | Headman's Authority 30, 7 | 76, 76, 0 | Dungeon delving supply district 38 | 75 | Dungeon delving supply district 38 | Moderate, Moderate, Comfortable | Major annual fairs beside Market Taxes |
-| Warmmoor (hamlet-a) | Five institutions three sizes too big | 5/5 | Headman's Authority 40, 5 | 89, 86, 0 | Aqueduct or water system 18 | 89 | Aqueduct or water system 18 | Moderate, Moderate, Comfortable |  |
-| Langenfeld (hamlet-b) | One institution one size too big | 1/1 | Elder Council 35, 28 | 20, 20, 0 | Elder Council 28 | 20 | Harvest 71 | Comfortable, Comfortable, Prosperous |  |
-| Langenfeld (hamlet-b) | Two institutions one size too big | 2/2 | Elder Council 35, 40 | 17, 17, 0 | Elder Council 40 | 34 | Harvest 59 | Comfortable, Comfortable, Prosperous |  |
-| Langenfeld (hamlet-b) | Five institutions one size too big | 5/5 | Elder Council 38, 34 | 33, 33, 0 | Elder Council 34 | 55 | Harvest 36 | Comfortable, Prosperous, Wealthy |  |
-| Langenfeld (hamlet-b) | One institution two sizes too big | 1/1 | Elder Council 35, 20 | 43, 43, 0 | Hired blades 43 | 43 | Harvest 51 | Comfortable, Comfortable, Prosperous |  |
-| Langenfeld (hamlet-b) | Two institutions two sizes too big | 2/2 | Elder Council 35, 14 | 60, 60, 0 | Customs house 30 | 60 | Harvest 36 | Comfortable, Comfortable, Prosperous |  |
-| Langenfeld (hamlet-b) | Five institutions two sizes too big | 5/5 | Town Council 40, 8 | 80, 77, 0 | Hired blades 16 | 79 | Harvest 16 | Comfortable, Comfortable, Prosperous | Money changers beside Banking Fees |
-| Langenfeld (hamlet-b) | One institution three sizes too big | 1/1 | Elder Council 35, 14 | 60, 60, 0 | Dungeon delving supply district 60 | 60 | Dungeon delving supply district 60 | Comfortable, Comfortable, Prosperous |  |
-| Langenfeld (hamlet-b) | Two institutions three sizes too big | 2/2 | Elder Council 26, 7 | 76, 76, 0 | Dungeon delving supply district 38 | 75 | Dungeon delving supply district 38 | Comfortable, Comfortable, Prosperous | Major annual fairs beside Market Taxes |
-| Langenfeld (hamlet-b) | Five institutions three sizes too big | 5/5 | Elder Council 35, 4 | 89, 86, 0 | Aqueduct or water system 18 | 89 | Aqueduct or water system 18 | Comfortable, Comfortable, Prosperous |  |
-| Flachbrücke (village-a) | One institution one size too big | 1/1 | Feudal Stewardship 27, 22 | 8, 8, 0 | Military/Guard 29 | 20 | Agricultural Rents 80 | Poor, Poor, Moderate |  |
-| Flachbrücke (village-a) | Two institutions one size too big | 2/2 | Feudal Stewardship 32, 38 | 6, 6, 0 | Feudal Stewardship 38 | 34 | Agricultural Rents 66 | Poor, Moderate, Comfortable |  |
-| Flachbrücke (village-a) | Five institutions one size too big | 5/5 | Town Council 40, 51 | 4, 5, 0 | Town Council 51 | 55 | Harvest 37 | Poor, Moderate, Comfortable | Money changers beside Banking Fees |
-| Flachbrücke (village-a) | One institution two sizes too big | 1/1 | Feudal Stewardship 27, 15 | 43, 43, 0 | Dungeon delving supply district 43 | 43 | Agricultural Rents 57 | Poor, Poor, Moderate |  |
-| Flachbrücke (village-a) | Two institutions two sizes too big | 2/2 | Feudal Stewardship 21, 8 | 60, 60, 0 | Dungeon delving supply district 30 | 60 | Agricultural Rents 30 | Poor, Moderate, Comfortable | Major annual fairs beside Market Taxes |
-| Flachbrücke (village-a) | Five institutions two sizes too big | 5/5 | Feudal Stewardship 32, 6 | 80, 77, 0 | Aqueduct or water system 16 | 79 | Agricultural Rents 21 | Poor, Moderate, Comfortable |  |
-| Flachbrücke (village-a) | One institution three sizes too big | 1/1 | Feudal Stewardship 32, 13 | 60, 60, 0 | Craft guilds (100-150+) 60 | 60 | Craft guilds (100-150+) 60 | Poor, Moderate, Comfortable | Craft guilds (100-150+) beside Guild Licensing |
-| Flachbrücke (village-a) | Two institutions three sizes too big | 2/2 | Feudal Stewardship 32, 8 | 75, 75, 0 | Craft guilds (100-150+) 38 | 76 | Craft guilds (100-150+) 38 | Poor, Moderate, Comfortable | Craft guilds (100-150+) beside Guild Licensing |
-| Flachbrücke (village-a) | Five institutions three sizes too big | 5/5 | Feudal Stewardship 32, 4 | 89, 85, 0 | Advanced water infrastructure 18 | 88 | Advanced water infrastructure 18 | Poor, Moderate, Comfortable | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Unterwalde (thorp-a) | One institution one size too big | 1/1 | Elder Council 100, 96 | 4, 4, 0 | Elder Council 96 | 0 | Harvest 100 | Moderate, Moderate, Comfortable |  |
+| Unterwalde (thorp-a) | Two institutions one size too big | 2/2 | Elder Council 100, 89 | 11, 11, 4 | Elder Council 89 | 0 | Harvest 100 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | Five institutions one size too big | 5/5 | Elder Council 100, 85 | 15, 15, 12 | Elder Council 85 | 43 | Harvest 57 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | One institution two sizes too big | 1/1 | Elder Council 100, 80 | 20, 20, 20 | Elder Council 80 | 43 | Harvest 57 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | Two institutions two sizes too big | 2/2 | Elder Council 100, 66 | 34, 34, 33 | Elder Council 66 | 60 | Harvest 40 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | Five institutions two sizes too big | 5/5 | Elder Council 100, 55 | 45, 45, 45 | Elder Council 55 | 73 | Harvest 24 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | One institution three sizes too big | 1/1 | Elder Council 100, 67 | 33, 33, 33 | Elder Council 67 | 37 | Harvest 63 | Moderate, Moderate, Comfortable |  |
+| Unterwalde (thorp-a) | Two institutions three sizes too big | 2/2 | Elder Council 100, 80 | 20, 20, 20 | Elder Council 80 | 37 | Harvest 63 | Moderate, Comfortable, Comfortable |  |
+| Unterwalde (thorp-a) | Five institutions three sizes too big | 5/5 | Town Council 100, 56 | 44, 44, 44 | Town Council 56 | 46 | Banking Fees 36 | Moderate, Comfortable, Comfortable |  |
+| Spitzbach (thorp-b) | One institution one size too big | 1/1 | Household Council 100, 96 | 4, 4, 0 | Household Council 96 | 0 | Harvest 89 | Comfortable, Comfortable, Prosperous |  |
+| Spitzbach (thorp-b) | Two institutions one size too big | 2/2 | Household Council 100, 89 | 11, 11, 4 | Household Council 89 | 0 | Harvest 89 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | Five institutions one size too big | 5/5 | Household Council 100, 85 | 15, 15, 12 | Household Council 85 | 42 | Harvest 51 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | One institution two sizes too big | 1/1 | Household Council 100, 80 | 20, 20, 20 | Household Council 80 | 43 | Harvest 51 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | Two institutions two sizes too big | 2/2 | Household Council 100, 66 | 34, 34, 33 | Household Council 66 | 60 | Harvest 36 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | Five institutions two sizes too big | 5/5 | Elder Council 100, 55 | 45, 45, 45 | Elder Council 55 | 73 | Harvest 24 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | One institution three sizes too big | 1/1 | Household Council 100, 67 | 33, 33, 33 | Household Council 67 | 37 | Harvest 56 | Comfortable, Comfortable, Prosperous |  |
+| Spitzbach (thorp-b) | Two institutions three sizes too big | 2/2 | Household Council 100, 80 | 20, 20, 20 | Household Council 80 | 37 | Harvest 56 | Comfortable, Prosperous, Prosperous |  |
+| Spitzbach (thorp-b) | Five institutions three sizes too big | 5/5 | Town Council 100, 56 | 44, 41, 38 | Town Council 56 | 46 | Banking Fees 36 | Comfortable, Prosperous, Prosperous |  |
+| Warmmoor (hamlet-a) | One institution one size too big | 1/1 | Headman's Authority 40, 37 | 8, 8, 8 | Headman's Authority 37 | 20 | Harvest 70 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Two institutions one size too big | 2/2 | Headman's Authority 40, 41 | 7, 7, 7 | Headman's Authority 41 | 33 | Harvest 58 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Five institutions one size too big | 5/5 | Elder Council 35, 38 | 15, 15, 15 | Elder Council 38 | 39 | Harvest 47 | Moderate, Comfortable, Comfortable |  |
+| Warmmoor (hamlet-a) | One institution two sizes too big | 1/1 | Headman's Authority 40, 32 | 20, 20, 20 | Headman's Authority 32 | 23 | Harvest 67 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Two institutions two sizes too big | 2/2 | Headman's Authority 40, 52 | 14, 14, 14 | Headman's Authority 52 | 23 | Harvest 67 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Five institutions two sizes too big | 5/5 | Town Council 40, 42 | 36, 33, 30 | Town Council 42 | 38 | Banking Fees 33 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | One institution three sizes too big | 1/1 | Headman's Authority 40, 27 | 33, 33, 33 | Dungeon delving supply district 33 | 60 | Dungeon delving supply district 60 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Two institutions three sizes too big | 2/2 | Headman's Authority 30, 12 | 60, 50, 33 | Major annual fairs 40 | 37 | Market Taxes 44 | Moderate, Moderate, Comfortable |  |
+| Warmmoor (hamlet-a) | Five institutions three sizes too big | 5/5 | Headman's Authority 40, 28 | 60, 55, 49 | Headman's Authority 28 | 83 | Contract killer 27 | Moderate, Moderate, Comfortable |  |
+| Langenfeld (hamlet-b) | One institution one size too big | 1/1 | Elder Council 35, 32 | 8, 8, 8 | Elder Council 32 | 20 | Harvest 71 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Two institutions one size too big | 2/2 | Elder Council 35, 37 | 7, 7, 7 | Elder Council 37 | 34 | Harvest 59 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Five institutions one size too big | 5/5 | Elder Council 38, 40 | 15, 15, 15 | Elder Council 40 | 47 | Harvest 43 | Comfortable, Prosperous, Prosperous |  |
+| Langenfeld (hamlet-b) | One institution two sizes too big | 1/1 | Elder Council 35, 28 | 20, 20, 20 | Elder Council 28 | 23 | Harvest 69 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Two institutions two sizes too big | 2/2 | Elder Council 35, 49 | 14, 14, 14 | Elder Council 49 | 23 | Harvest 69 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Five institutions two sizes too big | 5/5 | Town Council 40, 42 | 36, 33, 30 | Town Council 42 | 38 | Banking Fees 32 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | One institution three sizes too big | 1/1 | Elder Council 35, 24 | 33, 33, 33 | Dungeon delving supply district 33 | 60 | Dungeon delving supply district 60 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Two institutions three sizes too big | 2/2 | Elder Council 26, 10 | 60, 50, 33 | Major annual fairs 40 | 38 | Market Taxes 43 | Comfortable, Comfortable, Prosperous |  |
+| Langenfeld (hamlet-b) | Five institutions three sizes too big | 5/5 | Elder Council 35, 27 | 60, 55, 50 | Elder Council 27 | 82 | Contract killer 26 | Comfortable, Comfortable, Prosperous |  |
+| Flachbrücke (village-a) | One institution one size too big | 1/1 | Feudal Stewardship 27, 25 | 3, 3, 3 | Religious Authorities 29 | 9 | Agricultural Rents 91 | Poor, Poor, Moderate |  |
+| Flachbrücke (village-a) | Two institutions one size too big | 2/2 | Feudal Stewardship 32, 39 | 3, 3, 3 | Feudal Stewardship 39 | 9 | Agricultural Rents 91 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | Five institutions one size too big | 5/5 | Town Council 40, 52 | 2, 2, 2 | Town Council 52 | 22 | Harvest 51 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | One institution two sizes too big | 1/1 | Feudal Stewardship 27, 22 | 20, 20, 20 | Religious Authorities 25 | 43 | Agricultural Rents 57 | Poor, Poor, Moderate |  |
+| Flachbrücke (village-a) | Two institutions two sizes too big | 2/2 | Feudal Stewardship 21, 12 | 43, 34, 20 | Major annual fairs 29 | 30 | Market Taxes 40 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | Five institutions two sizes too big | 5/5 | Feudal Stewardship 32, 27 | 50, 45, 40 | Feudal Stewardship 27 | 70 | Agricultural Rents 30 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | One institution three sizes too big | 1/1 | Feudal Stewardship 32, 13 | 60, 60, 60 | Craft guilds (100-150+) 60 | 0 | Guild Licensing 72 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | Two institutions three sizes too big | 2/2 | Feudal Stewardship 32, 13 | 60, 60, 60 | Craft guilds (100-150+) 60 | 0 | Guild Licensing 72 | Poor, Moderate, Moderate |  |
+| Flachbrücke (village-a) | Five institutions three sizes too big | 5/5 | Feudal Stewardship 32, 18 | 73, 66, 55 | Banking district 20 | 36 | Guild Licensing 28 | Poor, Moderate, Moderate |  |
 | Flachbrücke (village-a) | Two institutions too small | 2/2 | Feudal Stewardship 32, 32 | 0, 0, 0 | Feudal Stewardship 32 | 0 | Agricultural Rents 100 | Poor, Moderate, Moderate |  |
-| Großgasse (village-b) | One institution one size too big | 1/1 | Elder Council 47, 38 | 8, 8, 0 | Elder Council 38 | 20 | Harvest 71 | Moderate, Moderate, Comfortable |  |
-| Großgasse (village-b) | Two institutions one size too big | 2/2 | Elder Council 47, 48 | 6, 6, 0 | Elder Council 48 | 34 | Harvest 59 | Moderate, Comfortable, Prosperous |  |
-| Großgasse (village-b) | Five institutions one size too big | 5/5 | Town Council 53, 63 | 4, 5, 0 | Town Council 63 | 55 | Harvest 34 | Moderate, Comfortable, Prosperous | Money changers beside Banking Fees |
-| Großgasse (village-b) | One institution two sizes too big | 1/1 | Elder Council 47, 27 | 43, 43, 0 | Dungeon delving supply district 43 | 43 | Harvest 51 | Moderate, Moderate, Comfortable |  |
-| Großgasse (village-b) | Two institutions two sizes too big | 2/2 | Elder Council 27, 11 | 60, 60, 0 | Dungeon delving supply district 30 | 60 | Dungeon delving supply district 30 | Moderate, Comfortable, Prosperous | Major annual fairs beside Market Taxes |
-| Großgasse (village-b) | Five institutions two sizes too big | 5/5 | Elder Council 47, 10 | 80, 77, 0 | Aqueduct or water system 16 | 80 | Harvest 18 | Moderate, Comfortable, Prosperous |  |
-| Großgasse (village-b) | One institution three sizes too big | 1/1 | Elder Council 47, 19 | 60, 43, 0 | Craft guilds (100-150+) 60 | 60 | Craft guilds (100-150+) 60 | Moderate, Comfortable, Prosperous | Craft guilds (100-150+) beside Guild Licensing |
-| Großgasse (village-b) | Two institutions three sizes too big | 2/2 | Elder Council 47, 12 | 75, 69, 0 | Craft guilds (100-150+) 38 | 75 | Craft guilds (100-150+) 38 | Moderate, Comfortable, Prosperous | Craft guilds (100-150+) beside Guild Licensing |
-| Großgasse (village-b) | Five institutions three sizes too big | 5/5 | Elder Council 47, 5 | 89, 85, 0 | Advanced water infrastructure 18 | 88 | Advanced water infrastructure 18 | Moderate, Comfortable, Prosperous | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Großgasse (village-b) | One institution one size too big | 1/1 | Elder Council 47, 43 | 3, 3, 3 | Elder Council 43 | 9 | Harvest 81 | Moderate, Moderate, Comfortable |  |
+| Großgasse (village-b) | Two institutions one size too big | 2/2 | Elder Council 47, 51 | 3, 3, 3 | Elder Council 51 | 9 | Harvest 81 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | Five institutions one size too big | 5/5 | Town Council 53, 62 | 2, 2, 2 | Town Council 62 | 22 | Harvest 47 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | One institution two sizes too big | 1/1 | Elder Council 47, 38 | 20, 20, 20 | Elder Council 38 | 43 | Harvest 51 | Moderate, Moderate, Comfortable |  |
+| Großgasse (village-b) | Two institutions two sizes too big | 2/2 | Elder Council 27, 15 | 43, 34, 20 | Major annual fairs 29 | 30 | Market Taxes 39 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | Five institutions two sizes too big | 5/5 | Elder Council 47, 32 | 50, 45, 40 | Elder Council 32 | 70 | Harvest 27 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | One institution three sizes too big | 1/1 | Elder Council 47, 19 | 60, 43, 0 | Craft guilds (100-150+) 60 | 0 | Guild Licensing 71 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | Two institutions three sizes too big | 2/2 | Elder Council 47, 19 | 60, 43, 0 | Craft guilds (100-150+) 60 | 0 | Guild Licensing 71 | Moderate, Comfortable, Comfortable |  |
+| Großgasse (village-b) | Five institutions three sizes too big | 5/5 | Elder Council 47, 20 | 73, 66, 55 | Elder Council 20 | 36 | Guild Licensing 28 | Moderate, Comfortable, Comfortable |  |
 | Großgasse (village-b) | Two institutions too small | 2/2 | Elder Council 47, 47 | 0, 0, 0 | Elder Council 47 | 0 | Harvest 89 | Moderate, Comfortable, Comfortable |  |
-| Flachsteig (town-a) | One institution one size too big | 1/1 | Town Mayor 26, 21 | 0, 0, 0 | Merchant Guilds 36 | 20 | Market Taxes 23 | Comfortable, Comfortable, Prosperous |  |
-| Flachsteig (town-a) | Two institutions one size too big | 2/2 | Town Mayor 26, 17 | 0, 0, 0 | Merchant Guilds 47 | 33 | Market Taxes 19 | Comfortable, Comfortable, Prosperous | Major annual fairs beside Market Taxes |
-| Flachsteig (town-a) | Five institutions one size too big | 5/5 | Town Mayor 26, 27 | 11, 11, 0 | Merchant Guilds 28 | 55 | Market Taxes 13 | Comfortable, Comfortable, Prosperous |  |
-| Flachsteig (town-a) | One institution two sizes too big | 1/1 | Town Mayor 26, 15 | 43, 43, 0 | Craft guilds (100-150+) 43 | 43 | Craft guilds (100-150+) 43 | Comfortable, Comfortable, Prosperous | Craft guilds (100-150+) beside Guild Licensing |
-| Flachsteig (town-a) | Two institutions two sizes too big | 2/2 | Town Mayor 26, 10 | 60, 60, 0 | Craft guilds (100-150+) 30 | 60 | Craft guilds (100-150+) 30 | Comfortable, Comfortable, Prosperous | Craft guilds (100-150+) beside Guild Licensing |
-| Flachsteig (town-a) | Five institutions two sizes too big | 5/5 | Town Mayor 26, 5 | 80, 77, 0 | Advanced water infrastructure 16 | 80 | Advanced water infrastructure 16 | Comfortable, Comfortable, Prosperous | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Flachsteig (town-a) | One institution one size too big | 1/1 | Town Mayor 26, 24 | 0, 0, 0 | Merchant Guilds 26 | 20 | Market Taxes 23 | Comfortable, Comfortable, Prosperous |  |
+| Flachsteig (town-a) | Two institutions one size too big | 2/2 | Town Mayor 26, 21 | 0, 0, 0 | Merchant Guilds 36 | 17 | Market Taxes 35 | Comfortable, Comfortable, Prosperous |  |
+| Flachsteig (town-a) | Five institutions one size too big | 5/5 | Town Mayor 26, 30 | 5, 5, 5 | Town Mayor 30 | 44 | Market Taxes 16 | Comfortable, Comfortable, Prosperous |  |
+| Flachsteig (town-a) | One institution two sizes too big | 1/1 | Town Mayor 26, 15 | 43, 43, 43 | Craft guilds (100-150+) 43 | 0 | Guild Licensing 61 | Comfortable, Comfortable, Prosperous |  |
+| Flachsteig (town-a) | Two institutions two sizes too big | 2/2 | Town Mayor 26, 15 | 43, 43, 43 | Craft guilds (100-150+) 43 | 0 | Guild Licensing 61 | Comfortable, Comfortable, Prosperous |  |
+| Flachsteig (town-a) | Five institutions two sizes too big | 5/5 | Town Mayor 26, 18 | 65, 61, 56 | Town Mayor 18 | 10 | Guild Licensing 28 | Comfortable, Comfortable, Prosperous |  |
 | Flachsteig (town-a) | Two institutions too small | 2/2 | Town Mayor 26, 26 | 0, 0, 0 | Town Mayor 26 | 0 | Market Taxes 28 | Comfortable, Comfortable, Comfortable |  |
-| Breithafen (town-b) | One institution one size too big | 1/1 | Town Mayor 31, 25 | 0, 0, 0 | Merchant Guilds 34 | 20 | Port Duties 26 | Prosperous, Prosperous, Wealthy |  |
-| Breithafen (town-b) | Two institutions one size too big | 2/2 | Town Mayor 31, 21 | 0, 0, 0 | Merchant Guilds 45 | 32 | Port Duties 20 | Prosperous, Prosperous, Wealthy | Major annual fairs beside Market Taxes |
-| Breithafen (town-b) | Five institutions one size too big | 5/5 | Town Mayor 31, 29 | 11, 12, 0 | Town Mayor 29 | 55 | Port Duties 13 | Prosperous, Prosperous, Wealthy |  |
-| Breithafen (town-b) | One institution two sizes too big | 1/1 | Town Mayor 31, 18 | 43, 27, 0 | Craft guilds (100-150+) 43 | 43 | Craft guilds (100-150+) 43 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Breithafen (town-b) | Two institutions two sizes too big | 2/2 | Town Mayor 31, 12 | 60, 53, 0 | Craft guilds (100-150+) 30 | 60 | Craft guilds (100-150+) 30 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Breithafen (town-b) | Five institutions two sizes too big | 5/5 | Town Mayor 28, 6 | 80, 75, 0 | Advanced water infrastructure 16 | 80 | Advanced water infrastructure 16 | Prosperous, Prosperous, Wealthy | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Breithafen (town-b) | One institution one size too big | 1/1 | Town Mayor 31, 29 | 0, 0, 0 | Town Mayor 29 | 20 | Port Duties 26 | Prosperous, Prosperous, Wealthy |  |
+| Breithafen (town-b) | Two institutions one size too big | 2/2 | Town Mayor 31, 25 | 0, 0, 0 | Merchant Guilds 34 | 16 | Market Taxes 29 | Prosperous, Prosperous, Wealthy |  |
+| Breithafen (town-b) | Five institutions one size too big | 5/5 | Town Mayor 31, 33 | 5, 5, 0 | Town Mayor 33 | 44 | Port Duties 17 | Prosperous, Prosperous, Wealthy |  |
+| Breithafen (town-b) | One institution two sizes too big | 1/1 | Town Mayor 31, 18 | 43, 27, 0 | Craft guilds (100-150+) 43 | 0 | Guild Licensing 57 | Prosperous, Prosperous, Wealthy |  |
+| Breithafen (town-b) | Two institutions two sizes too big | 2/2 | Town Mayor 31, 18 | 43, 27, 0 | Craft guilds (100-150+) 43 | 0 | Guild Licensing 57 | Prosperous, Prosperous, Wealthy |  |
+| Breithafen (town-b) | Five institutions two sizes too big | 5/5 | Town Mayor 28, 18 | 66, 58, 45 | Town Mayor 18 | 10 | Guild Licensing 26 | Prosperous, Prosperous, Wealthy |  |
 | Breithafen (town-b) | Two institutions too small | 2/2 | Town Mayor 31, 31 | 0, 0, 0 | Town Mayor 31 | 0 | Port Duties 33 | Prosperous, Prosperous, Prosperous |  |
-| Kleinplatz (city-a) | One institution one size too big | 1/1 | City Council 27, 22 | 0, 0, 0 | Merchant Guilds 31 | 20 | Market Taxes 23 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Kleinplatz (city-a) | Two institutions one size too big | 2/2 | City Council 26, 34 | 0, 0, 0 | City Council 34 | 33 | Market Taxes 19 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Kleinplatz (city-a) | Five institutions one size too big | 5/5 | City Council 26, 23 | 0, 0, 0 | Merchant Guilds 34 | 55 | Market Taxes 12 | Prosperous, Prosperous, Wealthy | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Kleinplatz (city-a) | One institution one size too big | 1/1 | City Council 27, 22 | 0, 0, 0 | Merchant Guilds 31 | 0 | Guild Licensing 34 | Prosperous, Prosperous, Wealthy |  |
+| Kleinplatz (city-a) | Two institutions one size too big | 2/2 | City Council 26, 21 | 0, 0, 0 | Merchant Guilds 31 | 0 | Guild Licensing 34 | Prosperous, Prosperous, Wealthy |  |
+| Kleinplatz (city-a) | Five institutions one size too big | 5/5 | City Council 26, 20 | 0, 0, 0 | Merchant Guilds 35 | 7 | Guild Licensing 22 | Prosperous, Prosperous, Wealthy |  |
 | Kleinplatz (city-a) | Two institutions too small | 2/2 | City Council 27, 27 | 0, 0, 0 | City Council 27 | 0 | Market Taxes 30 | Prosperous, Prosperous, Prosperous |  |
-| Warmgasse (city-b) | One institution one size too big | 1/1 | Merchant oligarchy 28, 42 | 0, 0, 0 | Merchant oligarchy 42 | 20 | Market Taxes 25 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Warmgasse (city-b) | Two institutions one size too big | 2/2 | Merchant oligarchy 27, 51 | 0, 0, 0 | Merchant oligarchy 51 | 32 | Market Taxes 21 | Prosperous, Prosperous, Wealthy | Craft guilds (100-150+) beside Guild Licensing |
-| Warmgasse (city-b) | Five institutions one size too big | 5/5 | Merchant oligarchy 27, 51 | 0, 0, 0 | Merchant oligarchy 51 | 55 | Market Taxes 11 | Prosperous, Prosperous, Wealthy | Banking district beside Financial Services; Craft guilds (100-150+) beside Guild Licensing |
+| Warmgasse (city-b) | One institution one size too big | 1/1 | Merchant oligarchy 28, 42 | 0, 0, 0 | Merchant oligarchy 42 | 0 | Guild Licensing 35 | Prosperous, Prosperous, Wealthy |  |
+| Warmgasse (city-b) | Two institutions one size too big | 2/2 | Merchant oligarchy 27, 42 | 0, 0, 0 | Merchant oligarchy 42 | 0 | Guild Licensing 35 | Prosperous, Prosperous, Wealthy |  |
+| Warmgasse (city-b) | Five institutions one size too big | 5/5 | Merchant oligarchy 27, 49 | 0, 0, 0 | Merchant oligarchy 49 | 7 | Guild Licensing 22 | Prosperous, Prosperous, Wealthy |  |
 | Warmgasse (city-b) | Two institutions too small | 2/2 | Merchant oligarchy 28, 28 | 0, 0, 0 | Merchant oligarchy 28 | 0 | Market Taxes 35 | Prosperous, Prosperous, Prosperous |  |
 | Altholz (metropolis-a) | Two institutions too small | 2/2 | Ducal Governorship 26, 26 | 0, 0, 0 | Ducal Governorship 26 | 0 | Market Taxes 26 | Prosperous, Prosperous, Prosperous |  |
 | Langenstift (metropolis-b) | Two institutions too small | 2/2 | Grand Council 27, 27 | 0, 0, 0 | Grand Council 27 | 0 | Market Taxes 22 | Prosperous, Prosperous, Prosperous |  |

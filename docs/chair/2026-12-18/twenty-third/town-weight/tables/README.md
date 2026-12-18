@@ -13,7 +13,38 @@ run twice, equal. One file a town (`thorp-a.md` to `metropolis-b.md`), `summary.
 institution added, under siege and with the road closed: powers and incomes before the rule and after it, and a
 proposed rule for an institution of the town's own size that is not working).
 
-## Faults first
+## AFTER THE CHAIR'S RULING OF 21:05 UTC (read this first; the numbered faults below are as first measured)
+
+The tables are made again with the rule as corrected: only a house that depends on trade stops or is diminished
+(siege nothing; road closed, plague, occupied half; the lower where two hold); the defaults are by political weight
+(power only), public works to the seat, and houses of passers need the road; income joins the simulator's own line
+for a house's kind and is weighed by the share of the backing that trades; the prosperity step is counted from the
+town without the institutions. `OWNER.md` is the owner's page. WHERE THINGS STAND:
+
+- Faults 1 to 5 below are CURED in these tables: no public work is a power of its own; hired blades weigh a third;
+  income counted beside the simulator's own line: 0 of 80 scenarios (was 30); prosperity two steps: 0 of 80 (was 30).
+- Fault 6 as it now comes out: five houses three sizes too big leave the government 18 to 20 in the villages, 27 to 28
+  in the hamlets, 56 in the thorps (one of the forced houses is a town council, which the simulator seats as the
+  government).
+- Fault 7 as it now comes out: two houses one size too big carry Warmgasse's merchant oligarchy from 27 to 42.
+- Fault 9 has changed by the ruling: under siege a too-big house that does not depend on trade keeps its weight
+  (55 of 80 scenarios keep some own power under siege).
+- NEW FAULT A, THE FIRST TO SHOW THE OWNER: walls, the watch, garrisons, mills and granaries carry the simulator's mark
+  of needing a traded good (stone, iron, grain). By point 1 they stop under siege, just when they matter: in
+  Flachsteig as forged, the watch, the mills and the granary stop. A town's roster holds no farmland row, so its mill
+  is never self-supplied. Defence houses may want working in full under siege; the chair's to rule.
+- NEW FAULT B: a market counts as self-supplied wherever the town grows grain (its need is "trade access + grain"), so
+  a farming village's market keeps working under siege.
+- POINT 8, THE MEASURE (`own-size.md`, its head): under siege, plague and occupation the simulator already lowers the
+  powers that trade-dependent houses back (111 of 135, 119 of 137 and 74 of 120 pairs), so the rule adds nothing to
+  power there. Cut off, it lowers only 35 of 103 (read from the simulator's own isolated town, forged again with another
+  roster), so the proposed power rule is shown for the road closed: a house that does not work backs no power, one
+  that half works backs by half.
+- POINT 10 (iv), THE DRY RUN (`dry-run.json`, made by `scripts/w2c-dry-run.mjs`): of the 525 towns whose
+  fingerprints the stored golden master holds, 12 would change if the rule went into the simulator as it stands
+  (incomes in 12, powers in 0, prosperity in 0), all of them metropolises on an isolated road. Re-recorded: none.
+
+## Faults first (as first measured, before the ruling of 21:05 UTC)
 
 1. A POWER OF ITS OWN FOR A HOUSE THAT HOLDS NO POWER. Two sizes too big, every institution becomes a power named for
    itself. So an aqueduct, a water system, a customs house or an annual fair becomes one of the town's powers ("Aqueduct
@@ -60,7 +91,7 @@ WHAT I WOULD SET: keep 25, 75, 150, the ceiling 150 and the half; turn on "by po
 the seat"; cure the income by fault 3 and fault 4 before the rule goes into the simulator; count the prosperity step
 by fault 5. The last column of `alternatives.md` shows the first two together.
 
-## The towns as forged today, and an institution of the town's own size that is not working
+## The towns as forged today, and an institution of the town's own size that is not working (as first measured; `own-size.md` is now made by the corrected rule)
 
 FAULT FIRST: THE RULE OF WEIGHT AS RULED CHANGES NOTHING IN A TOWN AS FORGED. In all twelve towns no house stands
 above the town's size, so none weighs: by the rule, under siege and with the road closed, the powers and the incomes

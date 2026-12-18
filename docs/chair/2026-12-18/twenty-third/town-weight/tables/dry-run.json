@@ -1,0 +1,127 @@
+{
+ "rows": 525,
+ "moved": 12,
+ "powers": 0,
+ "incomes": 12,
+ "prosperity": 0,
+ "why": {
+  "good-road-poor": 12,
+  "road-poor": 12
+ },
+ "byTier": {
+  "thorp": {
+   "rows": 84,
+   "moved": 0
+  },
+  "hamlet": {
+   "rows": 84,
+   "moved": 0
+  },
+  "village": {
+   "rows": 84,
+   "moved": 0
+  },
+  "town": {
+   "rows": 105,
+   "moved": 0
+  },
+  "city": {
+   "rows": 84,
+   "moved": 0
+  },
+  "metropolis": {
+   "rows": 84,
+   "moved": 12
+  }
+ },
+ "examples": [
+  {
+   "key": "metropolis|germanic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|latin|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|celtic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|arabic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|norse|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|slavic|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|east_asian|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  },
+  {
+   "key": "metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3",
+   "reasons": [
+    "good-road-poor",
+    "road-poor"
+   ],
+   "powersBefore": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "powersAfter": "[[\"City-State Council\",23],[\"Military/Guard\",13],[\"Merchant Guilds\",12],[\"Religious Authorities\",11],[\"Arcane Orders\",10],[\"Noble Houses\",9],[\"Craft Guilds\",8],[\"The Independent Bloc\",8],[\"Thieves' Guild\",6]]",
+   "incomesBefore": "[[\"Property Rents\",23],[\"Arcane Industry\",14],[\"Court Fees & Fines\",14],[\"Iron & Metalwork\",11],[\"Wool & Textile Trade\",11],[\"Spellcasting Services\",10],[\"Timber Trade\",10],[\"Apothecary & Alchemy\",7]]",
+   "incomesAfter": "[[\"Property Rents\",26],[\"Court Fees & Fines\",16],[\"Iron & Metalwork\",13],[\"Wool & Textile Trade\",12],[\"Timber Trade\",11],[\"Arcane Industry\",8],[\"Apothecary & Alchemy\",8],[\"Spellcasting Services\",6]]"
+  }
+ ]
+}

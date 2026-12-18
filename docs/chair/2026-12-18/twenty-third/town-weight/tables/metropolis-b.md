@@ -8,7 +8,7 @@ Columns: WITHOUT THEM, the town as forged; TODAY, the same town forged with the 
 
 Adventurers' charter hall; Mine (open cast).
 
-Weights: Adventurers' charter hall: 2 below, weight 0; road closed 0. Mine (open cast): 4 below, weight 0; road closed 0.
+Weights: Adventurers' charter hall: 2 below, weight undefined; road closed 0. Mine (open cast): 4 below, weight undefined; road closed 0.
 
 POWERS
 
@@ -28,21 +28,21 @@ INCOMES
 
 | Line | Without them | Today | By the rule | Road closed | Under siege |
 |---|---|---|---|---|---|
-| Market Taxes | 22 | 22 | 22 | 22 | 16 |
-| Port Duties | 15 | 15 | 15 | 15 | 10 |
-| Guild Licensing | 12 | 12 | 12 | 12 | 8 |
-| International Commerce | 11 | 11 | 11 | 11 | 7 |
-| Financial Services | 10 | 10 | 10 | 10 | 6 |
-| Property Rents | 8 | 8 | 8 | 8 | 5 |
-| Arcane Industry | 4 | 4 | 4 | 4 |  |
-| Court Fees & Fines | 4 | 4 | 4 | 4 | 3 |
-| Fish & Maritime Produce | 3 | 3 | 3 | 3 | 2 |
-| Iron & Metalwork | 3 | 3 | 3 | 3 | 2 |
-| Spellcasting Services | 3 | 3 | 3 | 3 | 2 |
-| Wool & Textile Trade | 3 | 3 | 3 | 3 | 2 |
-| Apothecary & Alchemy | 2 | 2 | 2 | 2 | 1 |
-| Thieves' Guild Revenue |  |  |  |  | 33 |
-| Church Tithes |  |  |  |  | 3 |
+| Market Taxes | 22 | 22 | 22 | 15 |  |
+| Port Duties | 15 | 15 | 15 | 10 |  |
+| Guild Licensing | 12 | 12 | 12 | 16 | 12 |
+| International Commerce | 11 | 11 | 11 | 15 | 11 |
+| Financial Services | 10 | 10 | 10 | 7 |  |
+| Property Rents | 8 | 8 | 8 | 11 | 8 |
+| Arcane Industry | 4 | 4 | 4 | 3 |  |
+| Court Fees & Fines | 4 | 4 | 4 | 6 | 4 |
+| Fish & Maritime Produce | 3 | 3 | 3 | 4 | 3 |
+| Iron & Metalwork | 3 | 3 | 3 | 4 | 3 |
+| Spellcasting Services | 3 | 3 | 3 | 2 |  |
+| Wool & Textile Trade | 3 | 3 | 3 | 4 | 3 |
+| Apothecary & Alchemy | 2 | 2 | 2 | 3 | 1 |
+| Thieves' Guild Revenue |  |  |  |  | 50 |
+| Church Tithes |  |  |  |  | 5 |
 
 Prosperity: without them Prosperous; today Prosperous; by the rule Prosperous; road closed Prosperous; under siege Struggling (the simulator's siege Struggling).
 
