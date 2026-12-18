@@ -10,10 +10,11 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | Unit | State | Push |
 |---|---|---|
 | (F0) the measure | sent to the chair by message before 19:35 UTC; it does not end the turn | none (message only) |
-| (F1) the fit | built, cases green, plants shown | this push |
-| (F2) the sizes | built, cases green, plants shown | this push |
-| (F3) what it would take in | built, cases green, plants shown | this push |
-| (F4) the Compendium's line and filter | not begun; its words go to the chair before its push | |
+| (F1) the fit | built, cases green, plants shown | `2af192808fca` |
+| (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
+| (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
+| (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | this push |
+| (F4) the Compendium's line and filter | words SENT to the chair at about 19:46 UTC with the first push's sha; built on its answer | |
 | (F5) the list a maker picks from | not begun | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
@@ -54,8 +55,8 @@ record as the forge writes it: `tier`, `population`, `config` (the resolved sett
 | `resource-forbidden` | `resources` | `forbiddenResources` against the native nearby resources |
 | `excluded-by` | `institutions` | `exclusionConditions` |
 | `group-seat-held` | `group, holder` | one seat a group (`exclusiveGroup`), unless the row coexists (`exclusiveGroupCoexists`) |
-| `magic-absent` | | the world's law: no working magic (`generationContext.js :: allowsInstitution`); THE FORCE DOES NOT STEP OVER IT |
-| `sea-needed` | `route, terrain` | the world's law: a shipyard, a major port or a navy off the sea; THE FORCE DOES NOT STEP OVER IT |
+| `magic-absent` | `forgeRefuses: true` | the world's law: no working magic (`generationContext.js :: allowsInstitution`); THE FORCE DOES NOT STEP OVER IT |
+| `sea-needed` | `forgeRefuses: true, route, terrain` | the world's law: a shipyard, a major port or a navy off the sea; THE FORCE DOES NOT STEP OVER IT |
 | `theme` | `profile` | the theme profile (the content boundaries); the force steps over it |
 | `never-offered` | `cause` (`route`, `magic-level`, `settings`), `route, magic` | the row's chance is nought by the town's settings (`institutionProbability.js` 190 to 217, 342), asked of `getBaseChance` itself |
 | `land-withholds` | `terrain, route` | `landWithholding.js :: landWithholdsHouse` |
@@ -63,6 +64,9 @@ record as the forge writes it: `tier`, `population`, `config` (the resolved sett
 | `planar-needs-circle` | | planar traders and the planar embassy need a teleportation circle (`isolationGenerator.js :: cullPlanarWithoutCircle`) |
 | `absorbed-by` | `larger` | the town holds its larger form (`institutionLadders.js :: institutionLadderEvicts`) |
 
+- `forgeRefuses: true` stands on those two reasons alone (RULED by the chair, 19:39 UTC): nothing is refused in the town
+  editor, but the forge's own force does not step over these two, so the page warns hardest there. The forge's
+  refusal itself is untouched.
 - `townFacts(town)` gives the facts the fit reads, gathered once.
 
 RULES NOT ANSWERED (the institution FITS where only these would refuse it; each needs the forge's state, not the saved
@@ -108,6 +112,12 @@ PLANTS, each taken out with the file's sha256 shown equal (`plant.sh`, scratch):
 | the ladder's reason removed | institutionFit.js | 2 red | equal |
 | the ceiling made the floor | institutionSizes.js | 138 red | `d0ccfa30...` equal |
 | the ladder read backwards | institutionAbsorbs.js | 6 red | `0b5db5d3...` equal |
+| the mark taken off the sea's reason | institutionFit.js | 1 red | `067554c3...` equal |
+| the mark laid on the land's reason | institutionFit.js | 1 red | equal |
+
+The mark's case is red on the first push's `institutionFit.js` (1 failed of 45). THE TWO ROWS the chair named (ids
+`slave_market`, `slave_market_district`) are reached in the cases by catalogue id alone (`catalogIdForName`), by the
+standing rule; no pushed file of this lane names them otherwise.
 
 H4, forging untouched: no file under `src/generators/` or `src/data/` changes on this lane (`git diff --stat` from the
 base shows only new files under `src/domain/townEdit/`, `tests/domain/townEdit/` and this folder). No export was added.
@@ -136,7 +146,8 @@ None yet: the reasons are codes. The sentences a maker reads, and the one warnin
 ## FINDS
 
 - THE FORCE REFUSES TWO THINGS, NOT ONE: magic where magic does not work, and a shipyard, major port or navy off the
-  sea (`generationContext.js` 54 and 278). Sent to the chair in (F0)'s message.
+  sea (`generationContext.js` 54 and 278). Sent to the chair in (F0)'s message; RULED at 19:39 UTC: both are reasons
+  like the rest, each marked `forgeRefuses`.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -151,7 +162,8 @@ Nothing.
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
    after on the chair's record, then this STATE.
 2. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
-3. Next: (F4). Draft for the chair, old beside new: the "Size" span ("Village to city", "Town and larger", "Hamlet
+3. Next: (F4). Its words were SENT at about 19:46 UTC (the span, the seven presses, one sentence per code, the
+   warning line); build when the chair's answer is on the record or by message. What was drafted: the "Size" span ("Village to city", "Town and larger", "Hamlet
    only", with the population where the row asks one, from `institutionSizes`), the filter's seven words as the page
    draws its other filters, one short sentence per reason code of the table above, and the one warning line for a
    forced institution that does not fit. SEND THEM AND END THE TURN; build after the chair's answer. The Compendium's

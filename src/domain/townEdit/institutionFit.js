@@ -9,7 +9,9 @@
  * (the world's law, the hard noughts of a row's chance, the land and the ladders) only questions they answer without a
  * draw. A CHANCE IS NOT A REASON: an institution the simulator might or might not have seated FITS. Where a rule
  * cannot be answered from the saved town, the institution fits (STATE lists those rules). Nothing is excluded by this
- * function: a maker may force what does not fit, and the page says why.
+ * function: a maker may force what does not fit, and the page says why. Two reasons carry `forgeRefuses: true`: the
+ * forge's own force does not step over them (magic in a world with none; a sea-only house off the sea), so the page
+ * warns hardest there (the chair's ruling of 19:39 UTC on 2026-12-18).
  */
 import { institutionalCatalog, INSTITUTION_TIERS, institutionRowGuards } from '../../data/institutionalCatalog.js';
 import { institutionLadderEvicts } from '../../data/institutionLadders.js';
@@ -146,8 +148,8 @@ export function institutionFit(town, name, _options = {}) {
   if (!law.allowsInstitution({ ...candidate, source: 'forced', forcedByToggle: true })) {
     const magicOn = createGenerationWorldLaw({ ...facts.config, magicExists: true, priorityMagic: 100 }, { tradeRoute: facts.tradeRoute, terrainType: facts.terrainType });
     reasons.push(magicOn.allowsInstitution({ ...candidate, source: 'forced', forcedByToggle: true })
-      ? { code: 'magic-absent' }
-      : { code: 'sea-needed', route: facts.tradeRoute, terrain: facts.terrainType });
+      ? { code: 'magic-absent', forgeRefuses: true }
+      : { code: 'sea-needed', forgeRefuses: true, route: facts.tradeRoute, terrain: facts.terrainType });
   } else if (!law.allowsInstitution({ ...candidate, source: 'generated' })) {
     reasons.push({ code: 'theme', profile: String(facts.config.contentProfile || '') });
   }

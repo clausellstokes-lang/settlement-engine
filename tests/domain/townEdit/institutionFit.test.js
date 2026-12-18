@@ -6,6 +6,10 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { institutionFit, FIT_REASON_CODES } from '../../../src/domain/townEdit/institutionFit.js';
 import { allInstitutionSizes } from '../../../src/domain/townEdit/institutionSizes.js';
+import { catalogIdForName } from '../../../src/data/institutionalCatalog.js';
+
+/** A catalogue name found by its catalogue id (the standing rule: some rows are named by id alone). */
+const byId = (id) => allInstitutionSizes().find((s) => catalogIdForName(s.name) === id).name;
 
 const AMEND_TOWNS = [
   ['thorp', 'plains', 'road'], ['hamlet', 'forest', 'isolated'], ['village', 'hills', 'river'],
@@ -81,11 +85,11 @@ describe('each kind of reason, on a town built for it', () => {
     ['route-forbidden', town('town', 3000), 'Barge and river transport company'],
     ['terrain-needed', town('town', 3000), "Woodcutter's camp"],
     ['resource-forbidden', town('town', 3000, { nearbyResources: ['marshlands'], nearbyResourcesNative: ['marshlands'] }), 'Underground network'],
-    ['excluded-by', town('city', 20000, {}, ['Slave market']), 'Kidnapping ring'],
+    ['excluded-by', town('city', 20000, {}, [byId('slave_market')]), 'Kidnapping ring'],
     ['group-seat-held', town('town', 3000, {}, ['Tanners']), 'Tanner (established)'],
     ['magic-absent', town('city', 20000, { magicExists: false, priorityMagic: 0 }), 'Hedge wizard'],
     ['sea-needed', town('town', 3000), 'Shipyard'],
-    ['theme', town('town', 3000), 'Slave market'],
+    ['theme', town('town', 3000), byId('slave_market')],
     ['never-offered', town('city', 20000, { priorityMagic: 30 }), 'Golem workforce'],
     ['land-withholds', town('city', 20000, { terrainType: 'desert' }), "Woodcutter's camp"],
     ['deposit-withholds', town('town', 3000), 'Stone quarry'],
@@ -102,6 +106,12 @@ describe('each kind of reason, on a town built for it', () => {
   });
   it('a name the catalogue does not hold', () => {
     expect(institutionFit(town('town', 3000), 'No such house')).toEqual({ name: 'No such house', fits: false, reasons: [{ code: 'not-in-catalogue' }], sizeSteps: null });
+  });
+  it('the two the forge itself refuses carry the mark, and no other reason does', () => {
+    const marked = cases.flatMap(([, record, name]) => institutionFit(record, name).reasons).filter((r) => r.forgeRefuses === true).map((r) => r.code);
+    expect([...new Set(marked)].sort()).toEqual(['magic-absent', 'sea-needed']);
+    expect(institutionFit(town('town', 3000), 'Shipyard').reasons).toContainEqual({ code: 'sea-needed', forgeRefuses: true, route: 'road', terrain: 'plains' });
+    expect(institutionFit(town('city', 20000, { magicExists: false, priorityMagic: 0 }), 'Hedge wizard').reasons).toContainEqual({ code: 'magic-absent', forgeRefuses: true });
   });
   it('the facts a reason carries', () => {
     expect(institutionFit(town('town', 3000), "Furrier's district").reasons[0]).toMatchObject({ code: 'size-above', townSize: 'town', steps: 1 });
