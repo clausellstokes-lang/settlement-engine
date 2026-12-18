@@ -20,7 +20,10 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F4) the warning and its hard form, by one allow row of the style law (the chair's ruling of 20:45 UTC) | built, cases green, plants shown | this push |
 | (F5) the list a maker picks from | built, cases green, plants shown | `a387a07ee` (with the two retaken pictures) |
 | (F6) the crises a maker picks from (TOWN FIT 2) | built, cases green, plants shown, words drafted for the chair | `1ffa66977` |
-| (F7) the trade goods: A MEASURE FIRST | MEASURED: `MEASURE-F7.md` beside this file, with `scripts/f7-attr.mjs` and `scripts/f7-rerun.mjs`; WAITS FOR THE CHAIR'S WORD, nothing of it built | this push |
+| (F7) the trade goods: A MEASURE FIRST | MEASURED: `MEASURE-F7.md` beside this file, with `scripts/f7-attr.mjs` and `scripts/f7-rerun.mjs`; RULED by the chair at 22:27 UTC | `8c5617567` |
+| (F6) the crisis's warning and one sentence, as ruled at 22:06 UTC | built, cases green, plants shown | `d0df374f9` |
+| (F7) (a) `tradeGoodsHeld`, (b) `goodFit` as an export, (c) `goodChoices`, and the words drafted | built, cases green, plants shown | this push |
+| (F7) (d) the fit as an IMPORT | NOT BEGUN: the next unit | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -247,6 +250,136 @@ away by the town's houses for certain, so a crisis the maker adds is never refus
 9. The search of the list folds case and trims the typed words, as (F5) does; the page's own filter reads the words as
    the hub hands them.
 
+## (F7) THE TRADE GOODS (TOWN FIT 2), IN PLAIN WORDS (the chair's ruling of 22:27 UTC on 2026-12-18)
+
+The measure is `MEASURE-F7.md` beside this file. RULED: the universe is the 248 labels of the land and the chains,
+grouped by the chain's need as the flow cards group them; (a), (b), (c) built; (d), the fit as an IMPORT, is the next
+unit. Two new files in `src/domain/townEdit/`; none draws, none changes the town, no file of the simulator changes.
+
+### `goodFit.js`
+
+- `goodsUniverse()` gives the 248 goods, each `{ label, group, groupLabel, chains, resources }`: `chains` the chains that
+  make it (`{ chainId, label, need, houses, resource }`, as the flow card prints them), `resources` the land's resources
+  that give it. A good is placed in the need of the first chain that makes it; a good of the land alone, in the need of
+  the first chain that takes its resource, else with the raw materials. The groups come in `SUPPLY_CHAIN_NEEDS` order.
+- `goodFit(town, label)` gives `{ label, fits, reasons, facts }` for a good AS AN EXPORT. It asks the simulator's own
+  draw-free writer (`computeActiveChains.js :: deriveExportsFromChains`) again on the saved record, one source at a
+  time (each resource of the good alone, each chain alone), so that the cap of twelve never hides the answer; and the
+  house demand (`finishedGoodsDemand.js`, draw-free). It reads no state of the town a second time.
+- `GOOD_REASON_CODES` (each STOPS the good by the simulator's rule): `not-in-universe`, `already-held`,
+  `isolated-small` (`townSize`: an isolated thorp, hamlet or village sends nothing), `under-siege` (off the sea nothing
+  leaves), `theme` (the world's law and the theme profile, as the writer asks them), `no-resource` (`resources`),
+  `resource-spent` (`resources`), `no-house-digs` (`resource`: the resource sends nothing here and would with every
+  house), `no-house-finishes` (`resource` or `chain`: other goods of it go, this one wants a house), `eats-what-it-grows`
+  (the food record holds it back), `chain-not-at-work` (`chains`), `chain-sends-two` (`chain`: a chain sends its first
+  two outputs).
+- `GOOD_FACT_CODES` (NEVER stop the good): `cap` (`count, most`: the simulator already writes twelve here), `folded`
+  (`under`: the town already sends out another label of the same catalogue good, under which this one is counted),
+  `by-sea-only` (`most: 3`, a siege on a coast), `occupied` (`most: 5`).
+- `goodChoices(town, { search, group })` gives `{ count, groups }`: every good of the universe the town does not send
+  out, NOTHING LEFT OUT FOR NOT FITTING, each row the universe's entry with its `fit`. `group` one need's key; `search`
+  the good, a chain, a house or a resource holding the typed words (trimmed, case folded).
+- `exportWriterInputs(town)` gives what the writer read, from the record (`resolveNativeEconomicInputs`,
+  `resolveGenerationWorldLaw`, the record's chains and food record).
+
+### `tradeGoodsHeld.js`
+
+- `tradeGoodsHeld(town)` gives `{ exports, imports }`, each the record's own list in its order, each good `{ label,
+  sources }`, every source the record shows, the first the one a page names. A source is matched by its words or by
+  its catalogue good (the folding read backwards). A good with no source found is returned with `['unknown']`, never
+  dropped. `EXPORT_SOURCES`: `maker`, `transit`, `land`, `chain`, `service`, `military`, `house-demand`, `unknown`.
+  `IMPORT_SOURCES`: `maker`, `necessity`, `missing-resource`, `feeder-line`, `powers-want`, `house-demand`,
+  `house-input` (a house whose material is brought in, `houseKinds.js :: IMPORT_WORD`), `spent-land`, `size-lines`,
+  `unknown`. On the fourteen towns: 236 goods, none unknown (exports: land 56, chain 28, service 37, house demand 2;
+  imports: missing resource 35, feeder line 23, necessity 14, house demand 13, powers' wants 13, spent land 7, house
+  input 7, size lines 1).
+
+### FOR THE BUILDER OF THE GOODS' KINDS, IN PLAIN WORDS (the chair's point 3, binding)
+
+THE CAP AND THE FOLDING ARE FACTS, NOT REFUSALS. THE MAKER'S ADDED GOOD ALWAYS STANDS. The cap of twelve is the
+simulator's rule for what IT writes; a good the maker adds through the editor is kept beyond it and marked as the
+maker's, as a forced institution is. Where the folding would count the good under another label of the same good the
+town already sends out, the page says so; the add still stands. `goodFit` names both as `facts`, never as `reasons`.
+
+### WHICH FUNCTION ANSWERS WHICH QUESTION (goods)
+
+| The question | The function |
+|---|---|
+| Which goods can this town be given to send out, and why not each one? (the adding page's list) | `goodChoices(town, { search, group })` |
+| Could the simulator send this good out from this town, and if not, every reason; what facts stand beside an add? | `goodFit(town, label)` |
+| What does the town send out and bring in, and where does each come from? | `tradeGoodsHeld(town)` |
+| The words | `src/copy/townFit.js :: goodReasonSentence`, `goodFactSentence`, `goodForceWarning` |
+
+### (F7)'s cases, each red first, with plants
+
+Red first: `tests/domain/townEdit/goodFit.test.js` and `tests/copy/townFitGoods.test.js` run in a scratch worktree at
+`d0df374f9` fail to load ("Cannot find module '../../../src/domain/townEdit/goodFit.js'"): `Test Files 2 failed (2)`.
+Green now: 13 and 20. The universe pinned against the two sources (248, eleven groups in order); H2 over the fourteen
+towns (86 exports from the land or a chain, each fits the town without it); H1 (a deep-frozen town; chance and
+`Math.random` made to throw); H3 (every good not held is offered, misfits with reasons); every good the towns hold has a
+source; each reason and fact on a town that shows it; the cap and the folding never stop a good.
+
+| Plant | File | Result | sha256 before = after |
+|---|---|---|---|
+| the fit asks `Math.random` | goodFit.js | 1 red (H1) | `f25aebfbfd81` equal |
+| the cap made a reason | goodFit.js | 3 red | equal |
+| the folding made a reason | goodFit.js | 2 red | equal |
+| a misfit left out (H3) | goodFit.js | 4 red | equal |
+| the house demand forgotten | goodFit.js | 1 red (H2) | equal |
+| no house digs folded into finishes | goodFit.js | 1 red | equal |
+| the held list asks `Math.random` | tradeGoodsHeld.js | 1 red (H1) | `17057e4cc7aa` equal |
+| the house input source removed | tradeGoodsHeld.js | 1 red | equal |
+| an unknown good given no source | tradeGoodsHeld.js | 1 red | equal |
+| the warning's words moved | copy/townFit.js | 1 red | `ac1b4e016cc4` equal |
+| the two keys off the allow row | style-law-scan.mjs | 3 red (the ratchet, the row's case, the standing dead-key red) | `e75e81ea8cd1` equal |
+
+The strict-domain gate holds at its ceiling; the linter is clean on every file touched.
+
+### (F7) THE WORDS DRAFTED, FOR THE CHAIR'S RULING (there is no old; built into no page)
+
+| Code | Drafted sentence |
+|---|---|
+| `not-in-universe` | "No trade makes this good." |
+| `already-held` | "Eastwick already sends it out." |
+| `isolated-small` | "Eastwick is an isolated hamlet: nothing leaves it." |
+| `under-siege` | "Eastwick is under siege: nothing leaves it." |
+| `theme` | "Outside Eastwick's themes." |
+| `no-resource` | "Needs iron ore deposits or fishing grounds nearby." |
+| `resource-spent` | "Nothing is left of the marshlands near Eastwick." |
+| `no-house-digs` | "No institution in Eastwick works the iron ore deposits." |
+| `no-house-finishes` | "No institution in Eastwick finishes it." |
+| `eats-what-it-grows` | "Eastwick eats all the food it grows." |
+| `chain-not-at-work` | "Its trade is not at work in Eastwick." |
+| `chain-sends-two` | "Its trade in Eastwick sends out two goods, and this is not one of them." |
+| fact `cap` (the chair's form) | "Eastwick already exports twelve goods, the most the simulator writes." |
+| fact `folded` | "Counted under Grain surplus, which Eastwick already sends out." |
+| fact `by-sea-only` | "Under siege, Eastwick sends out three goods by sea at most." |
+| fact `occupied` | "Under occupation, Eastwick sends out five goods at most, taxed." |
+| the warning (the chair's form) | "You can add it anyway. The simulator would not send this out from here, so parts of Eastwick may stop adding up." |
+
+The warning and the cap name "the simulator": their two keys (`forceWarningGood`, `goodCapFull` of `FORCE_WARNING`) join
+the style law's allow row, FOR THE MERGER; the baseline is not re-recorded; the walker's case names five keys.
+
+### TO FIX AFTERWARDS: TWO ROWS FOR THE OWNER (the chair's point 5; changed by nobody now; both cures move births)
+
+- (a) A GOOD THE MAKER FORCES AT THE FORGE CAN VANISH. The forge pushes a forced good onto the exports, and the cap of
+  twelve (`deriveExportsFromChains`, its last line) or the goods catalogue's folding can then drop it: in AMEND 1's
+  measure the force took in 6 towns of 14.
+- (b) THE GOODS TABLE IS ASKED WITH A DRAW AND WRITES NO EXPORT. `GOODS_MODIFIERS_BY_TIER` (57 goods) is drawn in
+  `tradeGoods.js :: getGoodsModifiers`; its answer feeds the income lines and a list that `economicState.js` line 764
+  empties before the chains write the exports. On the fourteen towns 123 of 123 exports come from other writers.
+
+### (F7) CHOICES MADE, FOR STRIKING
+
+10. A siege on a coast and an occupation are FACTS (`by-sea-only`, `occupied`) like the cap: the simulator still sends
+    goods out there, only fewer. A siege off the sea is a REASON: nothing leaves.
+11. "No house digs it" and "no house finishes it" are told apart by the writer's own answer: where the resource sends
+    nothing here but would with every catalogue house, it is the house that digs; where it sends other goods, the
+    house that finishes. The writer's gate tables are private to its file, which this lane does not change.
+12. The size's structural imports and the military export's opening words are read as the writers write them inline
+    (`deriveImportsFromChains` step 4; `economicState.js` Stage 5); no other list is copied.
+13. The search of the goods' list reads the good, its chains, their houses and resources, and the land's resources.
+
 ## THE CASES, EACH RED FIRST, EACH WITH A PLANT
 
 Red first on the base: both test files run in a scratch worktree at `6a69553748aa` fail to load ("Cannot find module
@@ -397,7 +530,8 @@ search's first match stays as it was.
 
 ## FOR THE MERGER
 
-- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, three keys since TOWN FIT 2's warning) and
+- `scripts/lib/style-law-scan.mjs` (one row of `ALLOW`, for `src/copy/townFit.js`, five keys since TOWN FIT 2's crisis and goods words)
+- `src/domain/townEdit/goodFit.js`, `tradeGoodsHeld.js`, `tests/domain/townEdit/goodFit.test.js` and `tests/copy/townFitGoods.test.js` are new (F7). and
   `tests/lint/styleLaw.walker.test.js` (one case) are touched by this lane.
 - `src/components/compendium/CatalogTabs.jsx` (lines of `InstitutionsTab`, its imports, `printedCardText`,
   `InstitutionFacts`) and `tests/ui/compendiumGrammar.test.jsx` line 144 are touched by this lane. `src/copy/townFit.js`
@@ -434,7 +568,7 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 ## RESUME PLAN
 
 TOWN FIT 1 CLOSED at `a387a07ee` (21:13 UTC on 2026-12-18). TOWN FIT 2 was seated from that tip; (F1) to (F5) and the
-warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (`1ffa66977`); (F7)'s MEASURE IS PUSHED and waits for the chair's word. A
+warning STAND as built and TOWN FIT 2 changes none of them. (F6) IS BUILT AND PUSHED by TOWN FIT 2 (`1ffa66977`, the ruled words `d0df374f9`); (F7)'s measure `8c5617567` was ruled and (F7) (a) to (c) are built. A
 SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), START-SUCCESSOR.txt,
@@ -451,13 +585,15 @@ SUCCESSOR, ON THIS ACCOUNT OR ANOTHER, STARTS HERE:
    the chair; none ships as final.
 3. (F6)'s words are RULED (the chair, 22:06 UTC: as drafted, one sentence changed) and the crisis's warning is BUILT;
    both are for the owner's reading on the built page.
-4. (F7) THE TRADE GOODS: THE MEASURE STANDS in `MEASURE-F7.md` (its last section lists the three things the chair
-   rules first: the list's universe; whether to build `tradeGoodsHeld(town)` and a goods fit by asking the draw-free
-   writers again; whether the find goes on the list TO FIX AFTERWARDS). BUILD NOTHING OF (F7) BEFORE THE CHAIR'S WORD;
-   read the chair's file for it first (an entry after Z-10 naming TOWN FIT), then build as ruled, red first, as (F6).
-   THE FIND: the goods table (`GOODS_MODIFIERS_BY_TIER`) writes no export; the exports are written by the draw-free
-   `computeActiveChains.js :: deriveExportsFromChains` and `deriveServiceExports`, which asked again on the record find
-   121 of the 123 exports of the fourteen towns.
+4. (F7): THE CHAIR RULED AT 22:27 UTC (the universe of 248 by the chain's need; build (a) to (d); the cap and the folding
+   are facts; two rows for the list TO FIX AFTERWARDS; bounds: read only, no file of the simulator, no page, the crime
+   chains' two rows and their good out of every fixture and example). (a), (b), (c) and the words are BUILT (this push;
+   its message to the chair carries the words and ends the turn). NEXT, (d): THE FIT AS AN IMPORT, `importFit(town,
+   label)` beside `goodFit`, the same shape, ONLY where the import writers' rules answer it without a draw
+   (`deriveImportsFromChains`: a chain's missing resource, a necessity, a missing feeder line, the size's lines; the
+   spent land; the house demand and the house inputs). The powers' wants (`economyReconcilePass.js ::
+   computeDemandImports`) must be read for a draw first: if any writer draws, say so and stop there. Red first, H1, an
+   H2 over the fourteen towns' imports, plants; push alone with a message to the chair.
 5. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
    and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
    them in a pushed file. The crisis gated at "town" is reached in the cases by its gate (`requiresTier`), never by its

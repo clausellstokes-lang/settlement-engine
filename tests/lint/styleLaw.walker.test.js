@@ -178,11 +178,11 @@ describe('the scanner\'s rules, EXECUTED on planted source', () => {
     expect(count(en, 'src/copy/en.js')).toEqual({ 'the-engine': 1 });
   });
 
-  test('the town editor\'s allow row lets its three warning keys through and still counts another key of that file', () => {
-    const src = "export const FORCE_WARNING = Object.freeze({ forceWarningNotPlaced: 'The simulator would not place it.', forceWarningNeverPlaced: 'The simulator never places it.', forceWarningCrisis: 'The simulator would not bring it.', other: 'up to the simulator' });";
+  test('the town editor\'s allow row lets its five keys through and still counts another key of that file', () => {
+    const src = "export const FORCE_WARNING = Object.freeze({ forceWarningNotPlaced: 'The simulator would not place it.', forceWarningNeverPlaced: 'The simulator never places it.', forceWarningCrisis: 'The simulator would not bring it.', forceWarningGood: 'The simulator would not send it.', goodCapFull: 'the most the simulator writes', other: 'up to the simulator' });";
     const { counts, hits } = scanSource('src/copy/townFit.js', src);
     expect(counts).toEqual({ 'the-engine': 1 });
-    expect(hits.filter((h) => h.allowed).map((h) => h.key)).toEqual(['forceWarningNotPlaced', 'forceWarningNeverPlaced', 'forceWarningCrisis']);
+    expect(hits.filter((h) => h.allowed).map((h) => h.key)).toEqual(['forceWarningNotPlaced', 'forceWarningNeverPlaced', 'forceWarningCrisis', 'forceWarningGood', 'goodCapFull']);
     expect(hits.find((h) => !h.allowed).key).toBe('other');
   });
 
