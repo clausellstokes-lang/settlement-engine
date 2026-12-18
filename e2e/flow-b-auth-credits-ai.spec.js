@@ -75,9 +75,15 @@ async function openAuthModal(page) {
   const signInBtn = page.getByRole('button', { name: /^Sign[\s-]?In$/i }).first();
   await expect(signInBtn).toBeVisible();
   await signInBtn.click();
-  // Wait for modal content to render — "Sign in to save your work" is
-  // the canonical opening line.
-  await page.waitForSelector('text=/Sign in to save your work|Create a free .* account/i', { timeout: 5_000 });
+  // Wait for modal content to render. RE-AIMED (CURES BROWSER 1): the pop-up's band names its form, "Sign in" or
+  // "Create account" (SIGNIN 11 step 2, the chair's ruling (ii); held by e2e/signin-one-container.spec.js); the old
+  // opening lines "Sign in to save your work" and "Create a free ... account" are no longer printed.
+  await expect(modalHeading(page)).toHaveText(/^(Sign in|Create account)$/, { timeout: 5_000 });
+}
+
+/** The pop-up's band, which names its form (SIGNIN 11 step 2). */
+function modalHeading(page) {
+  return page.getByRole('dialog').locator('#auth-modal-title');
 }
 
 test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
@@ -99,15 +105,15 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
 
   test('clicking Sign In opens the AuthModal in the signin view', async ({ page }) => {
     await openAuthModal(page);
-    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
+    await expect(modalHeading(page)).toHaveText('Sign in');
     await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
   });
 
   test('AuthModal default view is signin (not signup)', async ({ page }) => {
     await openAuthModal(page);
     // Signin copy is present; signup copy isn't.
-    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
-    await expect(page.getByText(/Create a free .* account/i)).toHaveCount(0);
+    await expect(modalHeading(page)).toHaveText('Sign in');
+    await expect(page.getByRole('dialog').getByRole('heading', { name: 'Create account', exact: true })).toHaveCount(0);
   });
 
   test('AuthModal tab toggle switches to signup view + updates copy', async ({ page }) => {
@@ -117,7 +123,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // tab specifically.
     const signupTab = page.getByRole('button', { name: /^Create Account$/i }).first();
     await signupTab.click();
-    await expect(page.getByText(/Create a free .* account/i)).toBeVisible();
+    await expect(modalHeading(page)).toHaveText('Create account');
     // The primary CTA also reads "Create account" in signup view — SENTENCE case
     // (copy/en.js `createAcct`), distinct from the TITLE-case tab above
     // (AuthPanel.jsx's segmented control). A case-insensitive regex matched both
@@ -134,7 +140,9 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // password field and the "Sign in" CTA are visible immediately — no
     // disclosure to open, no method toggle. `exact` keeps the sentence-case
     // CTA ("Sign in") distinct from the tab, which reads the same and is pressed.
-    await expect(page.getByPlaceholder(/^Password$/)).toBeVisible();
+    // RE-AIMED (CURES BROWSER 1): each field is named once, by its visible label, with no placeholder (section g of the
+    // words-by-page digest, 2026-12-06; tests/ui/authLabelPlaceholderContract.test.jsx).
+    await expect(page.getByRole('dialog').getByLabel('Password', { exact: true })).toBeVisible();
     await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign in', exact: true, pressed: false })).toBeVisible();
   });
 
@@ -170,7 +178,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     await page.keyboard.press('Escape');
     // The modal MAY or MAY NOT close on Escape depending on
     // implementation. Try clicking the backdrop as fallback.
-    const stillOpen = await page.getByText('Sign in to save your work', { exact: false }).isVisible();
+    const stillOpen = await modalHeading(page).isVisible();
     if (stillOpen) {
       // Backdrop click — top-left corner outside the modal box.
       await page.mouse.click(2, 2);
@@ -187,7 +195,8 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create (free )?account/i });
     await expect(ctaBtn).toBeVisible();
     await ctaBtn.click();
-    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
+    // a button whose words promise a new account opens create account (SIGNIN 16, E-32 point 3)
+    await expect(modalHeading(page)).toHaveText('Create account');
   });
 
   test('after generation: anonymous Save attempt routes through auth (no silent save)', async ({ page }) => {
@@ -205,7 +214,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
       await saveToLibrary.click();
       // Either auth modal opens OR a sign-in nudge appears inline.
       await expect.poll(async () => {
-        const authOpened = await page.getByText('Sign in to save your work', { exact: false })
+        const authOpened = await modalHeading(page)
           .isVisible().catch(() => false);
         const nudgeShown = await page.getByText(/[Ss]ign in|free account/i).first()
           .isVisible().catch(() => false);
@@ -229,12 +238,13 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // disclosure clicks this test used to make no longer have subjects, so the
     // interaction it exercises is the live one: fill the inline form, then work
     // the tab toggle. The subject (no console errors while interacting) is intact.
-    await page.getByPlaceholder(/^Password$/).fill('test');
+    await page.getByRole('dialog').getByLabel('Password', { exact: true }).fill('test');
     await page.getByLabel('Email', { exact: true }).fill('test@example.com');
-    await page.getByRole('button', { name: /^Create Account$/ }).first().click();
+    // the tab reads "Create account" since the word pass (the pop-up's tabs, SIGNIN 14 P5); unpressed, it is the tab
+    await page.getByRole('dialog').getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
     // Non-vacuity floor: prove the interaction actually moved the modal, so an
     // inert click can never make this a green over nothing.
-    await expect(page.getByText(/Create a free .* account/i)).toBeVisible();
+    await expect(modalHeading(page)).toHaveText('Create account');
 
     const noise = [
       /credit_ledger write skipped/i,

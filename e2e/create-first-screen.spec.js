@@ -126,6 +126,10 @@ test.describe('Create\'s first screen: a visitor keeps the header\'s sign-in (Ch
 // stations' names alternate on two lines and every second one hangs from a gold drop line (HomeHero.jsx). At 390 and
 // at 360, every station's words (its name and its population band) stand 4 px or more clear of every drop line and of
 // each other station's words, and none is under 14 px. Measured in the browser, letter boxes against the lines' boxes.
+// RE-AIMED BY THE CHAIR'S RULING OF 22:06 UTC ON 2026-12-18 (CURES BROWSER 3) TO WHAT THE RULED UNIT LEFT: CURES LOOK B 1, unit (36)
+// (X-10 point 1 (s): "remove the line ...") took the drop lines, their dots, the leaders and the double rule away. The presence
+// control is what the phone draws now, six stations in two rows of three; the drop line, the dots, the leaders and the double rule
+// are asserted ABSENT by name. Kept as they were: every station's words 4 px clear of each other; none under 14 px.
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
   session: { access_token: 'mock-token' },
@@ -137,7 +141,7 @@ test.describe('Create\'s first screen: a member\'s gauge on a phone keeps every 
   test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium: the case sets its own viewports');
 
   for (const width of [390, 360]) {
-    test(`at ${width} px every station's words stand ${CLEAR} px clear of every drop line and of each other`, async ({ page }) => {
+    test(`at ${width} px six stations in two rows of three, no drop line, dot or rule; every station's words ${CLEAR} px clear of each other`, async ({ page }) => {
       await page.addInitScript((auth) => {
         try { localStorage.clear(); localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* sandboxed storage */ }
       }, MOCK_FREE_AUTH);
@@ -164,21 +168,39 @@ test.describe('Create\'s first screen: a member\'s gauge on a phone keeps every 
             }), { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity });
             words.push({ name: `${size} ${i === 0 ? 'name' : 'band'} "${el.textContent.trim()}"`, size, box, px: parseFloat(getComputedStyle(el).fontSize) });
           }
-          const leader = s.querySelector('div > span[aria-hidden="true"]');
-          if (leader) {
-            const r = leader.getBoundingClientRect();
-            lines.push({ name: `${size}'s drop line`, size, box: { left: r.left, right: r.right, top: r.top, bottom: r.bottom } });
+          // a drop line, a leader or a dot: a mark drawn inside the station that is no word (the old leader was an aria-hidden span)
+          for (const mark of s.querySelectorAll('span[aria-hidden="true"], svg')) {
+            const r = mark.getBoundingClientRect();
+            if (r.width > 0 || r.height > 0) lines.push({ name: `${size}'s drop line, leader or dot`, size });
           }
         }
+        // the rule through the sizes and the double rule above them: no edge on the stations' row or on anything between the
+        // hero's heading and that row, and no double line anywhere in the hero
+        const row = stations[0].parentElement;
+        const hero = row.closest('section') || document.body;
+        const ruled = [];
+        const edge = (el, label) => {
+          const cs = getComputedStyle(el);
+          for (const side of ['Top', 'Bottom']) {
+            if (parseFloat(cs[`border${side}Width`]) > 0 && cs[`border${side}Style`] !== 'none' && !/rgba\([^)]*,\s*0\)$/.test(cs[`border${side}Color`])) ruled.push(`${label}: a ${cs[`border${side}Style`]} rule on its ${side.toLowerCase()}`);
+          }
+          for (const pe of ['::before', '::after']) {
+            const ps = getComputedStyle(el, pe);
+            if (ps.content && ps.content !== 'none' && ps.content !== 'normal' && (parseFloat(ps.height) <= 4 || parseFloat(ps.borderTopWidth) > 0)) ruled.push(`${label}${pe}: a rule`);
+          }
+        };
+        edge(row, 'the stations\' row');
+        for (let a = row.previousElementSibling; a; a = a.previousElementSibling) edge(a, `above the row, ${a.tagName.toLowerCase()}`);
+        for (const el of hero.querySelectorAll('*')) {
+          const cs = getComputedStyle(el);
+          if (['Top', 'Bottom'].some((side) => cs[`border${side}Style`] === 'double' && parseFloat(cs[`border${side}Width`]) > 0)) ruled.push(`a double rule (${el.tagName.toLowerCase()})`);
+        }
+        const rows = [...new Set(stations.map((st) => Math.round(st.getBoundingClientRect().top)))].map((top) => stations.filter((st) => Math.round(st.getBoundingClientRect().top) === top).length);
         // The gap between two boxes: 0 or less where they meet, else the larger of the two axes' separations.
         const gap = (a, b) => Math.max(a.left - b.right, b.left - a.right, a.top - b.bottom, b.top - a.bottom);
         const faults = [];
         for (const w of words) {
           if (w.px < 14) faults.push(`${w.name} at ${w.px} px`);
-          for (const l of lines) {
-            const g = gap(w.box, l.box);
-            if (g < 4) faults.push(`${w.name} meets ${l.name} (gap ${g.toFixed(1)} px)`);
-          }
         }
         for (let i = 0; i < words.length; i += 1) {
           for (let j = i + 1; j < words.length; j += 1) {
@@ -187,10 +209,12 @@ test.describe('Create\'s first screen: a member\'s gauge on a phone keeps every 
             if (g < 4) faults.push(`${words[i].name} meets ${words[j].name} (gap ${g.toFixed(1)} px)`);
           }
         }
-        return { stations: stations.length, lines: lines.length, words: words.length, faults, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        return { stations: stations.length, rows, lines: lines.map((l) => l.name), ruled, words: words.length, faults, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       expect(m.stations, 'presence control: a member sees six stations').toBe(6);
-      expect(m.lines, 'presence control: three stations hang from a drop line').toBe(3);
+      expect(m.rows, 'presence control: six stations in two rows of three').toEqual([3, 3]);
+      expect(m.lines, 'ABSENT: no drop line, no leader, no dot (CURES LOOK B 1 (36))').toEqual([]);
+      expect(m.ruled, 'ABSENT: no rule through the sizes, no double rule above them (CURES LOOK B 1 (36))').toEqual([]);
       expect(m.words, 'presence control: a name and a band per station').toBe(12);
       expect(m.overflow, 'no sideways scroll').toBeLessThanOrEqual(0);
       expect(m.faults, `at ${width} px`).toEqual([]);

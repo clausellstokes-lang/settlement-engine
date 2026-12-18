@@ -236,7 +236,7 @@ test.describe('desktop (Chromium)', () => {
     }
     expect(seen).toEqual([
       'Skip to content', 'SettlementForge home',
-      'Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About',
+      'Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About',
       'Sign in',
     ]);
   });
@@ -248,7 +248,7 @@ test.describe('desktop (Chromium)', () => {
     await settleHeader(page);
     const routes = [
       ['Library', '/settlements'], ['Compendium', '/compendium'], ['Gallery', '/gallery'],
-      ['About', '/about/what-this-is'], ['Realm', '/realm'], ['Create', '/create'],
+      ['About', '/about/what-this-is'], ['Realm', '/realm'], ['Forge', '/forge'],
     ];
     for (const [label, path] of routes) {
       await page.locator('header nav button', { hasText: label }).click();
@@ -265,11 +265,11 @@ test.describe('desktop (Chromium)', () => {
     for (const sub of ['/compendium/institutions', '/compendium/custom', '/compendium/tier-thorp']) {
       await page.goto(sub, { waitUntil: 'domcontentloaded' });
       await settleHeader(page);
-      await expect(page.getByRole('button', { name: /^Back$/ })).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toBeVisible({ timeout: 15_000 });
       await page.locator('header nav button', { hasText: 'Compendium' }).click();
       await expect(page).toHaveURL(/\/compendium$/);
       await expect(page.getByRole('navigation', { name: 'Compendium sections' })).toBeVisible();
-      await expect(page.getByRole('button', { name: /^Back$/ })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toHaveCount(0);
     }
   });
 

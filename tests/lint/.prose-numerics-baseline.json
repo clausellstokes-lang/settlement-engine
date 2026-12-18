@@ -13,19 +13,19 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 930,
+    "line": 992,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Regenerating\\u2026'}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 160,
+    "line": 163,
     "category": "floatInterpolation",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 160,
+    "line": 163,
     "category": "twoDecimalScore",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
@@ -73,7 +73,7 @@
   },
   {
     "path": "src/components/compendium/CatalogHubs.jsx",
-    "line": 38,
+    "line": 40,
     "category": "multiplier",
     "snippet": "{b.scale}"
   },
@@ -109,7 +109,7 @@
   },
   {
     "path": "src/components/dossier/DossierNarrativeButtons.jsx",
-    "line": 118,
+    "line": 116,
     "category": "floatInterpolation",
     "snippet": "{regenerating ? (displayProgress || 'Regenerating\\u2026') : `Regenerate${costLabel}`}"
   },
@@ -133,31 +133,31 @@
   },
   {
     "path": "src/components/home/LandingArtifacts.jsx",
-    "line": 241,
+    "line": 238,
     "category": "floatInterpolation",
     "snippet": "{town.pressure}"
   },
   {
     "path": "src/components/howto/LivingWorldTab.jsx",
-    "line": 188,
+    "line": 151,
     "category": "floatInterpolation",
     "snippet": "{d.share}"
   },
   {
     "path": "src/components/howto/LivingWorldTab.jsx",
-    "line": 188,
+    "line": 151,
     "category": "floatInterpolation",
     "snippet": "{d.standing}"
   },
   {
     "path": "src/components/howto/LivingWorldTab.jsx",
-    "line": 188,
+    "line": 151,
     "category": "percentToken",
     "snippet": "{d.share}"
   },
   {
     "path": "src/components/howto/LivingWorldTab.jsx",
-    "line": 196,
+    "line": 160,
     "category": "percentToken",
     "snippet": "`${i > 0 ? ', ' : ''}${c.name} ${c.odds}%`"
   },
@@ -318,12 +318,6 @@
     "snippet": "{f.power}"
   },
   {
-    "path": "src/components/new/npcComponents.jsx",
-    "line": 173,
-    "category": "floatInterpolation",
-    "snippet": "{churchLineShown(rel.tension, settlement)}"
-  },
-  {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
     "line": 230,
     "category": "floatInterpolation",
@@ -451,13 +445,13 @@
   },
   {
     "path": "src/components/session/SessionMode.jsx",
-    "line": 361,
+    "line": 362,
     "category": "floatInterpolation",
     "snippet": "{n?.power || 0}"
   },
   {
     "path": "src/components/settlement/DeityAssignmentPanel.jsx",
-    "line": 304,
+    "line": 311,
     "category": "floatInterpolation",
     "snippet": "{cultCapacity}"
   },
@@ -625,7 +619,7 @@
   },
   {
     "path": "src/domain/region/discoverDependencyCandidates.js",
-    "line": 461,
+    "line": 463,
     "category": "floatInterpolation",
     "snippet": "`${larger.name} holds roughly ${Math.round(populationRatio)}x the population of ${smaller.name}.`"
   },
@@ -949,13 +943,13 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 338,
+    "line": 340,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 391,
+    "line": 393,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },

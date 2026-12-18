@@ -93,7 +93,10 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     await expect(hero).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toContainText(/Forge a settlement|The town is simulated/i);
-    await expect(hero.getByText(/Every street, every faction|each piece explains the others/i)).toBeVisible();
+    // RE-AIMED BY THE CHAIR'S RULING OF 22:06 UTC ON 2026-12-18 (CURES BROWSER 3): the subtitle went with PLAIN BUILD 1, unit 4
+    // (`84757e85e4`, 2026-12-13: the lead line under "Forge a settlement" cut); asserted ABSENT where it stood, as pinned-footer's cue
+    // was. The hero's heading, proven visible above, makes the absence real.
+    await expect(hero.getByText(/Every street, every faction|each piece explains the others/i), 'the subtitle is not printed').toHaveCount(0);
   });
 
   // MOVED BY CURES LOOK 3, unit (27) (the owner's word of about 10:07 UTC on 2026-12-16: for a signed-out visitor "remove both

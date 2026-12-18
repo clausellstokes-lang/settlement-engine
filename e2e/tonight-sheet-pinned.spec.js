@@ -19,6 +19,11 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { SESSION_VIEW_SHOWN } from '../src/config/sessionView.js';
+
+// RE-AIMED TO THE SWITCH (CURES AFTER 1, job (A); the owner's word of 2026-12-16 hides the session view behind
+// src/config/sessionView.js): while the switch is off the Overview draws no "Open Tonight", and each case below proves that
+// absence on the same page; turning the switch true runs the sheet's pinning proof exactly as it stood.
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium suite: it sets its own windows (the phone case is Chromium in a phone window)');
 
@@ -74,6 +79,14 @@ function expectInside(box, when) {
 }
 
 async function openSheetAndProve(page) {
+  if (!SESSION_VIEW_SHOWN) {
+    // the page stands (its tabs drawn), and the hidden way in is not on it
+    await expect(page.locator('[role="tabpanel"]').first()).toBeVisible({ timeout: 60_000 });
+    await arrivalPlayed(page);
+    await expect(page.getByRole('button', { name: 'Open Tonight' }), 'the session view is hidden: no press opens it').toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: /^Tonight: / })).toHaveCount(0);
+    return;
+  }
   const open = page.getByRole('button', { name: 'Open Tonight' }).first();
   await expect(open).toBeVisible({ timeout: 60_000 });
   await arrivalPlayed(page);
