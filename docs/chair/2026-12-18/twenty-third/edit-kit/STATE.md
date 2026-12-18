@@ -128,8 +128,10 @@ Nothing.
 ## WHAT THE KIT NEEDS OF THE SERVER (named to the chair at (K0))
 
 1. The maker's row as the page reads it (`src/lib/saves.js`'s select) does not carry `dossier_edits`; until it does the kit
-   shows no edit on the real page (its cases hand edits in directly). Adding the column before 225 is applied would break the
-   library's read, so it waits for the chair's word.
+   shows no edit on the real page (its cases hand edits in directly). RULED IN Z-5 POINT 3: the column is the kit's to add.
+   NOT YET BUILT (found on the record after K1 to K4 was pushed): OWED FIRST in the next unit, with the tests that pin the
+   select's columns run by name. FOR THE MERGER: the column read must ship only with 225 applied (a read of a column the
+   hosted table lacks fails the library's whole read).
 2. The server's refusal of an edit of a part that cannot be edited (Y-11 (f)) is not built.
 3. E3b (a secret's own eye) is not stated: no secret has an eye here.
 4. Section addresses for the eyes of sections (above).
@@ -137,6 +139,9 @@ Nothing.
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 1. Read the chair's record for Z entries newer than Z-5 naming EDIT KIT; the chair reads K1 to K4 whole and divides the tabs.
+   Z-5 point 2: THE EDITING PAGE is this lane's (K5), after K1 to K4 is read, by `drawings/EDITING-PAGE.md` beside the chair's
+   file. Z-5 point 3: a part whose words are composed as the page draws takes an eye and no quill; this STATE lists every such
+   part tab by tab (the table above lists them by tab; a part-by-part list is owed with each tab); the dossier_edits column (need 1).
 2. `npm ci`. By name: `tests/security/editKitInert.test.jsx` 9 of 9, `tests/components/editKitHistory.test.jsx` 9 of 9,
    `tests/components/editKitBookmarkLine.test.jsx` 3 of 3.
 3. OWED: the pictures of the pattern from the BUILT site (`vite build --mode e2e`, then `vite preview`), Edit mode on, a part
