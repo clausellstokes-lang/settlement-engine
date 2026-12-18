@@ -113,6 +113,11 @@ ro = body('209_party_link_independent_idempotent_veiled.sql', 'create or replace
 ro = swap(ro, "where id = target_id and user_id = auth.uid();\n  if has_link is null", "where id = target_id and user_id = auth.uid()" + TEST + ";\n  if has_link is null")
 
 head = open('docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql').read()
+# (the chair's ruling of 22:54 UTC, the stamped join) the catalogue's names with their ids, from the simulator's own functions
+import subprocess
+cat = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/catalogIds.mjs'], capture_output=True, text=True, check=True).stdout
+assert cat.count('),') > 200, 'the catalogue is read'
+head = swap(head, '/*@CATALOG_NAMES@*/', cat)
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
 out += "\n-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────\n"

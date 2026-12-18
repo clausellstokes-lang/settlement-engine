@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -866,7 +866,12 @@ begin
                      where not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
                                         where x = any(public._crime_house_spellings(i.v))
                                            or x = lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, '')))));
-    out := public._closed_houses_cut(out, hname, hspell, pwr);
+    out := public._closed_houses_cut(out, hname, hspell, pwr,
+      (select coalesce(jsonb_agg(i.v), '[]'::jsonb)
+         from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+        where jsonb_typeof(i.v) = 'object'
+          and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+          and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
   end if;
   if cardinality(pid) = 0 and cardinality(pname) = 0 then
     return out;
@@ -897,7 +902,8 @@ revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon
 -- A served record with the closed houses (`names`, each lower case) taken out of its economy and its copies: a chain named
 -- for one, or worked by them alone, leaves; every entry and every field anywhere whose words are one's name leaves; each kind of crime that only they give
 -- reads as absent, and the crime it alone gives leaves with it. Figures stand as served (the chair's word awaited).
-create or replace function public._closed_houses_cut(served jsonb, names text[], spellings text[] default '{}', power_closed boolean default false)
+create or replace function public._closed_houses_cut(served jsonb, names text[], spellings text[] default '{}', power_closed boolean default false,
+                                                    closed_houses jsonb default '[]'::jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -929,11 +935,13 @@ begin
        where not (jsonb_typeof(c.v) = 'object' and jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
                   and exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
                                where jsonb_typeof(x.v) = 'string'
-                                 and exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}')))
+                                 and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true))))
                   and not exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
                                    cross join jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
-                                   where jsonb_typeof(x.v) = 'string' and jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
-                                     and public._runs_pattern(i.v ->> 'name', x.v #>> '{}')))));
+                                   where jsonb_typeof(x.v) = 'string' and jsonb_typeof(i.v) = 'object'
+                                     and public._house_runs(i.v, x.v #>> '{}', false)))));
     -- (A2) in a chain that stays, a pattern a closed house runs and no open house runs leaves its list; a pattern no closed house
     -- runs is not touched
     es := jsonb_set(es, '{activeChains}', (
@@ -942,10 +950,12 @@ begin
                                             select coalesce(jsonb_agg(x.v order by x.n), '[]'::jsonb)
                                               from jsonb_array_elements(c.v -> 'processingInstitutions') with ordinality as x(v, n)
                                              where not (jsonb_typeof(x.v) = 'string'
-                                                        and exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                                        and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true)))
                                                         and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
-                                                                         where jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
-                                                                           and public._runs_pattern(i.v ->> 'name', x.v #>> '{}')))))
+                                                                         where jsonb_typeof(i.v) = 'object'
+                                                                           and public._house_runs(i.v, x.v #>> '{}', false)))))
                                      else c.v end order by c.n), '[]'::jsonb)
         from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)));
     -- a chain named for a closed house leaves
@@ -1022,7 +1032,7 @@ begin
   return public._closed_kinds_cut(public._closed_names_cut(jsonb_set(served, '{economicState}', es), names), gone, quarter, open_crime);
 end;
 $$;
-revoke all on function public._closed_houses_cut(jsonb, text[], text[], boolean) from public, anon, authenticated;
+revoke all on function public._closed_houses_cut(jsonb, text[], text[], boolean, jsonb) from public, anon, authenticated;
 
 -- Does a house of this name run a chain's pattern, as the engine joins them (processorMatch.js :: institutionMatchesProcessor, its
 -- name path; its id path is built from the same rule): the name, lower case, holds the pattern's first twelve letters, lower case.
@@ -1035,6 +1045,34 @@ as $$
   select position(left(lower(coalesce(pattern, '')), 12) in lower(coalesce(name, ''))) > 0;
 $$;
 revoke all on function public._runs_pattern(text, text) from public, anon, authenticated;
+
+-- (the chair's ruling of 22:54 UTC, the stamped join) The catalogue's names with their catalogue ids, written by the generator from
+-- the simulator's own functions (catalogIds.mjs: ALL_CATALOG_NAMES, catalogIdForName): a pattern's id set is every id one of whose
+-- names runs it by the twelve-letter rule (processorMatch.js :: processorPatternIdSet).
+create or replace function public._catalog_names()
+returns table (id text, name text)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select t.id, t.name from (values /*@CATALOG_NAMES@*/) as t(id, name);
+$$;
+revoke all on function public._catalog_names() from public, anon, authenticated;
+
+-- A house of materialized custom content, by the simulator's own marks (customContentSemanticAuthority.js ::
+-- isMaterializedCustomContent).
+create or replace function public._custom_house(h jsonb)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_typeof(h) = 'object'
+     and ((h -> 'isCustom') = 'true'::jsonb or (h -> 'custom') = 'true'::jsonb or (h -> 'source') = '"custom"'::jsonb
+          or jsonb_typeof(h -> 'customDefinitionId') = 'string' or jsonb_typeof(h -> 'customDefinitionCategory') = 'string'), false);
+$$;
+revoke all on function public._custom_house(jsonb) from public, anon, authenticated;
+
 
 -- The criminal income row's label and sentence over the safety list's labels (each lower case) and the capture share, as the
 -- engine writes them (domain/criminalIncome.js :: criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc).
@@ -1093,6 +1131,32 @@ as $$
               else lower(coalesce(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, '')) = t.canon end;
 $$;
 revoke all on function public._crime_house_spellings(jsonb) from public, anon, authenticated;
+
+-- Does this house run a chain's pattern (processorMatch.js :: institutionMatchesProcessor)? A stamped house (a catalogue id) by its
+-- id alone, where the id is in the pattern's id set; a house of custom content, none; any other by its stored name. WHERE THE SERVER
+-- CANNOT TELL IT TAKES AWAY: on the closed side (`closed`), a house runs a pattern also by its stored name and its catalogue
+-- spellings, so a closed house the maker renamed, or whose id the migration does not know, still takes its pattern away; on the
+-- open side an id the migration does not know runs nothing.
+create or replace function public._house_runs(h jsonb, pattern text, closed boolean)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case
+    when jsonb_typeof(h) is distinct from 'object' then false
+    when case jsonb_typeof(h -> 'catalogId') when 'string' then (h ->> 'catalogId') <> '' when 'number' then (h ->> 'catalogId')::numeric <> 0
+              when 'boolean' then (h -> 'catalogId') = 'true'::jsonb when 'object' then true when 'array' then true else false end
+      then (jsonb_typeof(h -> 'catalogId') = 'string'
+            and exists (select 1 from public._catalog_names() as c where c.id = (h ->> 'catalogId') and public._runs_pattern(c.name, pattern)))
+        or (closed and (public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+                        or exists (select 1 from unnest(public._crime_house_spellings(h)) as s(sp) where public._runs_pattern(s.sp, pattern))))
+    when public._custom_house(h)
+      then closed and public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+    else public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' else '' end, pattern)
+  end;
+$$;
+revoke all on function public._house_runs(jsonb, text, boolean) from public, anon, authenticated;
 
 -- The lines the closed houses alone decide (safetyProfile.js), as a town without them reads them, wherever the record holds
 -- them: with no thieves' guild left, the guild's lead and its row read "Organized crime", its hook names whoever holds the

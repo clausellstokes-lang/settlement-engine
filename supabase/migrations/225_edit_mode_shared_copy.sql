@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -866,7 +866,12 @@ begin
                      where not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
                                         where x = any(public._crime_house_spellings(i.v))
                                            or x = lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, '')))));
-    out := public._closed_houses_cut(out, hname, hspell, pwr);
+    out := public._closed_houses_cut(out, hname, hspell, pwr,
+      (select coalesce(jsonb_agg(i.v), '[]'::jsonb)
+         from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+        where jsonb_typeof(i.v) = 'object'
+          and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+          and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
   end if;
   if cardinality(pid) = 0 and cardinality(pname) = 0 then
     return out;
@@ -897,7 +902,8 @@ revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon
 -- A served record with the closed houses (`names`, each lower case) taken out of its economy and its copies: a chain named
 -- for one, or worked by them alone, leaves; every entry and every field anywhere whose words are one's name leaves; each kind of crime that only they give
 -- reads as absent, and the crime it alone gives leaves with it. Figures stand as served (the chair's word awaited).
-create or replace function public._closed_houses_cut(served jsonb, names text[], spellings text[] default '{}', power_closed boolean default false)
+create or replace function public._closed_houses_cut(served jsonb, names text[], spellings text[] default '{}', power_closed boolean default false,
+                                                    closed_houses jsonb default '[]'::jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -929,11 +935,13 @@ begin
        where not (jsonb_typeof(c.v) = 'object' and jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
                   and exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
                                where jsonb_typeof(x.v) = 'string'
-                                 and exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}')))
+                                 and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true))))
                   and not exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
                                    cross join jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
-                                   where jsonb_typeof(x.v) = 'string' and jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
-                                     and public._runs_pattern(i.v ->> 'name', x.v #>> '{}')))));
+                                   where jsonb_typeof(x.v) = 'string' and jsonb_typeof(i.v) = 'object'
+                                     and public._house_runs(i.v, x.v #>> '{}', false)))));
     -- (A2) in a chain that stays, a pattern a closed house runs and no open house runs leaves its list; a pattern no closed house
     -- runs is not touched
     es := jsonb_set(es, '{activeChains}', (
@@ -942,10 +950,12 @@ begin
                                             select coalesce(jsonb_agg(x.v order by x.n), '[]'::jsonb)
                                               from jsonb_array_elements(c.v -> 'processingInstitutions') with ordinality as x(v, n)
                                              where not (jsonb_typeof(x.v) = 'string'
-                                                        and exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                                        and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true)))
                                                         and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
-                                                                         where jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
-                                                                           and public._runs_pattern(i.v ->> 'name', x.v #>> '{}')))))
+                                                                         where jsonb_typeof(i.v) = 'object'
+                                                                           and public._house_runs(i.v, x.v #>> '{}', false)))))
                                      else c.v end order by c.n), '[]'::jsonb)
         from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)));
     -- a chain named for a closed house leaves
@@ -1022,7 +1032,7 @@ begin
   return public._closed_kinds_cut(public._closed_names_cut(jsonb_set(served, '{economicState}', es), names), gone, quarter, open_crime);
 end;
 $$;
-revoke all on function public._closed_houses_cut(jsonb, text[], text[], boolean) from public, anon, authenticated;
+revoke all on function public._closed_houses_cut(jsonb, text[], text[], boolean, jsonb) from public, anon, authenticated;
 
 -- Does a house of this name run a chain's pattern, as the engine joins them (processorMatch.js :: institutionMatchesProcessor, its
 -- name path; its id path is built from the same rule): the name, lower case, holds the pattern's first twelve letters, lower case.
@@ -1035,6 +1045,315 @@ as $$
   select position(left(lower(coalesce(pattern, '')), 12) in lower(coalesce(name, ''))) > 0;
 $$;
 revoke all on function public._runs_pattern(text, text) from public, anon, authenticated;
+
+-- (the chair's ruling of 22:54 UTC, the stamped join) The catalogue's names with their catalogue ids, written by the generator from
+-- the simulator's own functions (catalogIds.mjs: ALL_CATALOG_NAMES, catalogIdForName): a pattern's id set is every id one of whose
+-- names runs it by the twelve-letter rule (processorMatch.js :: processorPatternIdSet).
+create or replace function public._catalog_names()
+returns table (id text, name text)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select t.id, t.name from (values ('subsistence_farming', 'Subsistence farming'),
+                 ('communal_root_cellar', 'Communal root cellar'),
+                 ('fishing_community', 'Fishing community'),
+                 ('shepherd_collective', 'Shepherd collective'),
+                 ('woodcutter_s_camp', 'Woodcutter''s camp'),
+                 ('access_to_external_mill', 'Access to external mill'),
+                 ('wayside_shrine', 'Wayside shrine'),
+                 ('access_to_parish_church', 'Access to parish church'),
+                 ('burial_ground', 'Burial ground'),
+                 ('informal_elder_consensus', 'Informal elder consensus'),
+                 ('head_of_household_consensus', 'Head-of-household consensus'),
+                 ('lord_s_reeve', 'Lord''s reeve'),
+                 ('household_elder', 'Household elder'),
+                 ('dwellings_1_8', 'Dwellings (1-8)'),
+                 ('water_source', 'Water source'),
+                 ('palisade', 'Palisade'),
+                 ('household_levy', 'Household levy'),
+                 ('local_fence', 'Local fence'),
+                 ('outlaw_shelter', 'Outlaw shelter'),
+                 ('common_grazing_land', 'Common grazing land'),
+                 ('fisher_s_landing', 'Fisher''s landing'),
+                 ('shepherd', 'Shepherd'),
+                 ('dairy_farmer', 'Dairy farmer'),
+                 ('charcoal_burner', 'Charcoal burner'),
+                 ('peat_cutter', 'Peat cutter'),
+                 ('mine_open_cast', 'Mine (open cast)'),
+                 ('stone_quarry', 'Stone quarry'),
+                 ('salt_works', 'Salt works'),
+                 ('hunter_s_lodge', 'Hunter''s lodge'),
+                 ('periodic_market', 'Periodic market'),
+                 ('pawnbroker', 'Pawnbroker'),
+                 ('wayside_inn', 'Wayside inn'),
+                 ('alehouse', 'Alehouse'),
+                 ('caravanserai', 'Caravanserai'),
+                 ('pack_animal_trader', 'Pack animal trader'),
+                 ('stable_yard', 'Stable yard'),
+                 ('maltster', 'Maltster'),
+                 ('resident_smith_part_time', 'Resident smith (part-time)'),
+                 ('carpenter_part_time', 'Carpenter (part-time)'),
+                 ('lord_s_steward', 'Lord''s steward'),
+                 ('village_headman', 'Village headman'),
+                 ('dwellings_5_25', 'Dwellings (5-25)'),
+                 ('palisade_or_earthworks', 'Palisade or earthworks'),
+                 ('citizen_militia', 'Citizen militia'),
+                 ('traveling_hedge_wizard', 'Traveling hedge wizard'),
+                 ('adventurers_charter_hall', 'Adventurers'' charter hall'),
+                 ('fence_word_of_mouth', 'Fence (word of mouth)'),
+                 ('bandit_affiliate', 'Bandit affiliate'),
+                 ('smuggling_waypoint', 'Smuggling waypoint'),
+                 ('farmland', 'Farmland'),
+                 ('fishmonger', 'Fishmonger'),
+                 ('fish_market', 'Fish market'),
+                 ('beekeeper', 'Beekeeper'),
+                 ('wildfowler', 'Wildfowler'),
+                 ('mine', 'Mine'),
+                 ('weekly_market', 'Weekly market'),
+                 ('travelers_inn', 'Travelers'' inn'),
+                 ('ale_house', 'Ale house'),
+                 ('waystation', 'Waystation'),
+                 ('carriers_hiring_hall', 'Carriers'' hiring hall'),
+                 ('stable_master', 'Stable master'),
+                 ('river_ferry', 'River ferry'),
+                 ('river_boatyard', 'River boatyard'),
+                 ('toll_bridge', 'Toll bridge'),
+                 ('mill', 'Mill'),
+                 ('blacksmith', 'Blacksmith'),
+                 ('carpenter', 'Carpenter'),
+                 ('thatcher', 'Thatcher'),
+                 ('cooper', 'Cooper'),
+                 ('apothecary', 'Apothecary'),
+                 ('bowyer_fletcher', 'Bowyer & fletcher'),
+                 ('sawmill', 'Sawmill'),
+                 ('brewer', 'Brewer'),
+                 ('tannery', 'Tannery'),
+                 ('fuller', 'Fuller'),
+                 ('dyer', 'Dyer'),
+                 ('potter', 'Potter'),
+                 ('brickmaker', 'Brickmaker'),
+                 ('cobbler', 'Cobbler'),
+                 ('tailor', 'Tailor'),
+                 ('midwife', 'Midwife'),
+                 ('woodcarver', 'Woodcarver'),
+                 ('village_scribe', 'Village scribe'),
+                 ('cartographer_s_workshop', 'Cartographer''s workshop'),
+                 ('parish_church', 'Parish church'),
+                 ('graveyard', 'Graveyard'),
+                 ('priest_resident', 'Priest (resident)'),
+                 ('druid_circle', 'Druid Circle'),
+                 ('village_reeve', 'Village reeve'),
+                 ('village_elder', 'Village elder'),
+                 ('dwellings_15_100', 'Dwellings (15-100)'),
+                 ('multiple_water_sources', 'Multiple water sources'),
+                 ('village_watch', 'Village watch'),
+                 ('veteran_s_lodge', 'Veteran''s lodge'),
+                 ('hedge_wizard', 'Hedge wizard'),
+                 ('healer_divine_1st_level', 'Healer (divine, 1st level)'),
+                 ('underground_network', 'Underground network'),
+                 ('village_musician', 'Village musician'),
+                 ('market_square', 'Market square'),
+                 ('annual_fair', 'Annual fair'),
+                 ('merchant_guilds_3_8', 'Merchant guilds (3-8)'),
+                 ('money_changers', 'Money changers'),
+                 ('inn_multiple', 'Inn (multiple)'),
+                 ('taverns_5_20', 'Taverns (5-20)'),
+                 ('coaching_inn', 'Coaching inn'),
+                 ('caravaneer_s_post', 'Caravaneer''s post'),
+                 ('carriers_guild', 'Carriers'' guild'),
+                 ('stable_district', 'Stable district'),
+                 ('beast_trainers', 'Beast trainers'),
+                 ('post_relay_station', 'Post relay station'),
+                 ('shipyard', 'Shipyard'),
+                 ('barge_and_river_transport_company', 'Barge and river transport company'),
+                 ('docks_port_facilities', 'Docks/port facilities'),
+                 ('harbour_master_s_office', 'Harbour master''s office'),
+                 ('customs_house', 'Customs house'),
+                 ('town_granary', 'Town granary'),
+                 ('merchant_warehouses', 'Merchant warehouses'),
+                 ('public_bathhouse', 'Public bathhouse'),
+                 ('slave_market', 'Slave market'),
+                 ('auction_house', 'Auction house'),
+                 ('assay_office', 'Assay office'),
+                 ('mint', 'Mint'),
+                 ('listening_post', 'Listening post'),
+                 ('mills_2_5', 'Mills (2-5)'),
+                 ('blacksmiths_3_10', 'Blacksmiths (3-10)'),
+                 ('jeweller', 'Jeweller'),
+                 ('carpenters_5_15', 'Carpenters (5-15)'),
+                 ('apothecary_established', 'Apothecary (established)'),
+                 ('bowyers_fletchers_guild', 'Bowyers & fletchers (guild)'),
+                 ('sawmill_commercial', 'Sawmill (commercial)'),
+                 ('brewery', 'Brewery'),
+                 ('vintner', 'Vintner'),
+                 ('tanners', 'Tanners'),
+                 ('tanner_established', 'Tanner (established)'),
+                 ('weavers_textile_workers', 'Weavers/Textile workers'),
+                 ('cobbler_s_guild', 'Cobbler''s guild'),
+                 ('tailor_s_guild', 'Tailor''s guild'),
+                 ('butchers_3_8', 'Butchers (3-8)'),
+                 ('bakers_5_15', 'Bakers (5-15)'),
+                 ('smelter', 'Smelter'),
+                 ('chandler', 'Chandler'),
+                 ('glassblower', 'Glassblower'),
+                 ('ropemaker', 'Ropemaker'),
+                 ('printing_house', 'Printing house'),
+                 ('craft_guilds_5_15', 'Craft guilds (5-15)'),
+                 ('alchemist_shop', 'Alchemist shop'),
+                 ('parish_churches_2_5', 'Parish churches (2-5)'),
+                 ('parish_burial_grounds', 'Parish burial grounds'),
+                 ('monastery_or_friary', 'Monastery or friary'),
+                 ('small_hospital', 'Small hospital'),
+                 ('almshouse', 'Almshouse'),
+                 ('foundling_home', 'Foundling home'),
+                 ('elder_grove_council', 'Elder Grove Council'),
+                 ('lord_s_appointee', 'Lord''s appointee'),
+                 ('town_council', 'Town council'),
+                 ('mayor_and_council', 'Mayor and council'),
+                 ('guild_governance', 'Guild governance'),
+                 ('merchant_oligarchy', 'Merchant oligarchy'),
+                 ('town_crier', 'Town crier'),
+                 ('housing_75_650_households', 'Housing (75-650 households)'),
+                 ('town_hall', 'Town hall'),
+                 ('courthouse', 'Courthouse'),
+                 ('small_prison_stocks', 'Small prison/stocks'),
+                 ('workhouse', 'Workhouse'),
+                 ('town_walls', 'Town walls'),
+                 ('gates_if_walled', 'Gates (if walled)'),
+                 ('town_watch', 'Town watch'),
+                 ('barracks', 'Barracks'),
+                 ('citadel', 'Citadel'),
+                 ('free_company_hall', 'Free company hall'),
+                 ('warden_s_lodge', 'Warden''s Lodge'),
+                 ('wizard_s_tower', 'Wizard''s tower'),
+                 ('mages_guild', 'Mages'' guild'),
+                 ('scroll_scribe', 'Scroll scribe'),
+                 ('teleportation_circle', 'Teleportation circle'),
+                 ('hireling_hall', 'Hireling hall'),
+                 ('hired_blades', 'Hired blades'),
+                 ('smuggling_operation', 'Smuggling operation'),
+                 ('street_gang', 'Street gang'),
+                 ('front_businesses', 'Front businesses'),
+                 ('rookery', 'Rookery'),
+                 ('traveling_performers', 'Traveling performers'),
+                 ('theaters', 'Theaters'),
+                 ('gambling_den', 'Gambling den'),
+                 ('brothel', 'Brothel'),
+                 ('fighting_pits', 'Fighting pits'),
+                 ('gladiatorial_school', 'Gladiatorial school'),
+                 ('charlatan_fortune_tellers', 'Charlatan fortune tellers'),
+                 ('furrier_s_district', 'Furrier''s district'),
+                 ('daily_markets', 'Daily markets'),
+                 ('multiple_market_squares', 'Multiple market squares'),
+                 ('major_annual_fairs', 'Major annual fairs'),
+                 ('merchant_guilds_15_40', 'Merchant guilds (15-40)'),
+                 ('banking_houses', 'Banking houses'),
+                 ('inns_and_taverns_district', 'Inns and taverns (district)'),
+                 ('caravan_masters_exchange', 'Caravan masters'' exchange'),
+                 ('city_granaries', 'City granaries'),
+                 ('warehouse_district', 'Warehouse district'),
+                 ('slave_market_district', 'Slave market district'),
+                 ('mint_official', 'Mint (official)'),
+                 ('chroniclers_exchange', 'Chroniclers'' exchange'),
+                 ('specialized_metalworkers', 'Specialized metalworkers'),
+                 ('luxury_goods_quarter', 'Luxury goods quarter'),
+                 ('apothecary_district', 'Apothecary district'),
+                 ('glassmakers', 'Glassmakers'),
+                 ('cartographer_s_guild', 'Cartographer''s guild'),
+                 ('craft_guilds_30_80', 'Craft guilds (30-80)'),
+                 ('alchemist_quarter', 'Alchemist quarter'),
+                 ('parish_churches_10_30', 'Parish churches (10-30)'),
+                 ('burial_grounds_and_charnel_house', 'Burial grounds and charnel house'),
+                 ('multiple_monasteries', 'Multiple monasteries'),
+                 ('cathedral_10_000_only', 'Cathedral (10,000+ only)'),
+                 ('major_hospital', 'Major hospital'),
+                 ('noble_governor', 'Noble governor'),
+                 ('city_administration', 'City administration'),
+                 ('guild_consortium', 'Guild consortium'),
+                 ('city_state_government', 'City-state government'),
+                 ('democratic_assembly', 'Democratic assembly'),
+                 ('royal_seat', 'Royal seat'),
+                 ('housing_500_4000_households', 'Housing (500-4000 households)'),
+                 ('aqueduct_or_water_system', 'Aqueduct or water system'),
+                 ('city_hall', 'City hall'),
+                 ('multiple_courthouses', 'Multiple courthouses'),
+                 ('large_prison', 'Large prison'),
+                 ('sewage_system', 'Sewage system'),
+                 ('city_walls_and_gates', 'City walls and gates'),
+                 ('professional_city_watch', 'Professional city watch'),
+                 ('garrison', 'Garrison'),
+                 ('mercenary_quarter', 'Mercenary quarter'),
+                 ('enchanter_s_shop', 'Enchanter''s shop'),
+                 ('multiple_adventurers_guilds', 'Multiple adventurers'' guilds'),
+                 ('dungeon_delving_supply_district', 'Dungeon delving supply district'),
+                 ('sage_s_quarter', 'Sage''s quarter'),
+                 ('smuggling_network', 'Smuggling network'),
+                 ('multiple_criminal_factions', 'Multiple criminal factions'),
+                 ('thieves_guild_chapter', 'Thieves'' guild chapter'),
+                 ('whisper_market', 'Whisper market'),
+                 ('black_market', 'Black market'),
+                 ('contract_killer', 'Contract killer'),
+                 ('kidnapping_ring', 'Kidnapping ring'),
+                 ('human_trafficking_network', 'Human trafficking network'),
+                 ('bardic_college', 'Bardic college'),
+                 ('gambling_halls', 'Gambling halls'),
+                 ('brothel_red_light_district', 'Brothel (red light district)'),
+                 ('red_light_district', 'Red light district'),
+                 ('golem_workforce', 'Golem workforce'),
+                 ('undead_labor', 'Undead labor'),
+                 ('district_markets_5_10', 'District markets (5-10)'),
+                 ('international_trade_center', 'International trade center'),
+                 ('merchant_guilds_50_100', 'Merchant guilds (50-100+)'),
+                 ('banking_district', 'Banking district'),
+                 ('state_granary_complex', 'State granary complex'),
+                 ('craft_guilds_100_150', 'Craft guilds (100-150+)'),
+                 ('parish_churches_50_100', 'Parish churches (50-100+)'),
+                 ('cemetery_network', 'Cemetery network'),
+                 ('major_monasteries_5_10', 'Major monasteries (5-10)'),
+                 ('great_cathedral', 'Great cathedral'),
+                 ('hospital_network', 'Hospital network'),
+                 ('housing_3500_households', 'Housing (3500+ households)'),
+                 ('advanced_water_infrastructure', 'Advanced water infrastructure'),
+                 ('palace_government_complex', 'Palace/government complex'),
+                 ('multiple_court_buildings', 'Multiple court buildings'),
+                 ('massive_prison', 'Massive prison'),
+                 ('great_library', 'Great library'),
+                 ('massive_walls_and_fortifications', 'Massive walls and fortifications'),
+                 ('multiple_garrisons', 'Multiple garrisons'),
+                 ('mages_district', 'Mages'' district'),
+                 ('academy_of_magic', 'Academy of magic'),
+                 ('planar_embassy', 'Planar embassy'),
+                 ('thieves_guild_powerful', 'Thieves'' guild (powerful)'),
+                 ('underground_city', 'Underground city'),
+                 ('black_market_bazaar', 'Black market bazaar'),
+                 ('assassins_guild', 'Assassins'' guild'),
+                 ('multiple_theaters', 'Multiple theaters'),
+                 ('opera_house', 'Opera house'),
+                 ('gambling_district', 'Gambling district'),
+                 ('colosseum_arena', 'Colosseum/arena'),
+                 ('planar_traders', 'Planar traders'),
+                 ('dragon_resident', 'Dragon resident'),
+                 ('dream_parlors_high_magic', 'Dream parlors (high magic)'),
+                 ('airship_docking_high_magic', 'Airship docking (high magic)'),
+                 ('message_network_high_magic', 'Message network (high magic)')) as t(id, name);
+$$;
+revoke all on function public._catalog_names() from public, anon, authenticated;
+
+-- A house of materialized custom content, by the simulator's own marks (customContentSemanticAuthority.js ::
+-- isMaterializedCustomContent).
+create or replace function public._custom_house(h jsonb)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_typeof(h) = 'object'
+     and ((h -> 'isCustom') = 'true'::jsonb or (h -> 'custom') = 'true'::jsonb or (h -> 'source') = '"custom"'::jsonb
+          or jsonb_typeof(h -> 'customDefinitionId') = 'string' or jsonb_typeof(h -> 'customDefinitionCategory') = 'string'), false);
+$$;
+revoke all on function public._custom_house(jsonb) from public, anon, authenticated;
+
 
 -- The criminal income row's label and sentence over the safety list's labels (each lower case) and the capture share, as the
 -- engine writes them (domain/criminalIncome.js :: criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc).
@@ -1093,6 +1412,32 @@ as $$
               else lower(coalesce(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, '')) = t.canon end;
 $$;
 revoke all on function public._crime_house_spellings(jsonb) from public, anon, authenticated;
+
+-- Does this house run a chain's pattern (processorMatch.js :: institutionMatchesProcessor)? A stamped house (a catalogue id) by its
+-- id alone, where the id is in the pattern's id set; a house of custom content, none; any other by its stored name. WHERE THE SERVER
+-- CANNOT TELL IT TAKES AWAY: on the closed side (`closed`), a house runs a pattern also by its stored name and its catalogue
+-- spellings, so a closed house the maker renamed, or whose id the migration does not know, still takes its pattern away; on the
+-- open side an id the migration does not know runs nothing.
+create or replace function public._house_runs(h jsonb, pattern text, closed boolean)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case
+    when jsonb_typeof(h) is distinct from 'object' then false
+    when case jsonb_typeof(h -> 'catalogId') when 'string' then (h ->> 'catalogId') <> '' when 'number' then (h ->> 'catalogId')::numeric <> 0
+              when 'boolean' then (h -> 'catalogId') = 'true'::jsonb when 'object' then true when 'array' then true else false end
+      then (jsonb_typeof(h -> 'catalogId') = 'string'
+            and exists (select 1 from public._catalog_names() as c where c.id = (h ->> 'catalogId') and public._runs_pattern(c.name, pattern)))
+        or (closed and (public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+                        or exists (select 1 from unnest(public._crime_house_spellings(h)) as s(sp) where public._runs_pattern(s.sp, pattern))))
+    when public._custom_house(h)
+      then closed and public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+    else public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' else '' end, pattern)
+  end;
+$$;
+revoke all on function public._house_runs(jsonb, text, boolean) from public, anon, authenticated;
 
 -- The lines the closed houses alone decide (safetyProfile.js), as a town without them reads them, wherever the record holds
 -- them: with no thieves' guild left, the guild's lead and its row read "Organized crime", its hook names whoever holds the

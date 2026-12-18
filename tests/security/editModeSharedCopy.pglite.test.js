@@ -29,6 +29,8 @@ import { isCriminalInstitution } from '../../src/domain/corruption.js';
 import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 import { fnv1a32 } from '../../src/kernel/proseHash.js';
 import { institutionMatchesProcessor } from '../../src/domain/institutions/processorMatch.js';
+import { isMaterializedCustomContent } from '../../src/domain/content/customContentSemanticAuthority.js';
+import { ALL_CATALOG_NAMES } from '../../src/domain/institutions/institutionCategory.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../src/data/supplyChainData.js';
 import { RESOURCE_CHAINS } from '../../src/data/resourceChains.js';
 
@@ -2431,5 +2433,100 @@ describe("K6-S of 21:32 UTC: when a town's people are regenerated, what the make
     await w.owner('select public.set_dossier_eye($1, $2, false)', [T, SEC('p2')]);
     expect(await shown()).toEqual(['p2']);
     expect(readShareVeil(await hides()).deltas.filter((d) => d.address === SEC('p2'))).toEqual([{ address: SEC('p2'), hidden: false }]);
+  });
+});
+
+describe("the chair's ruling of 22:54 UTC: a stamped house joins a chain's pattern by its catalogue id alone, as the simulator joins it", () => {
+  let w;
+  const BAZAAR = { id: 'bz', name: 'Black market bazaar', catalogId: 'black_market_bazaar', category: 'criminal' };
+  const FENCE = { id: 'lf', name: 'Local fence', catalogId: 'local_fence', category: 'criminal' };
+  const chain = (chainId, procs) => ({ chainId, label: chainId, needKey: 'criminal_economy', status: 'operational', processingInstitutions: procs });
+  const BM = chain('black_market', ['Local fence', 'Black market']);
+  const TOWNS = {
+    // (1) a closed stamped house renamed: its pattern leaves a chain that stays; the chain it alone runs leaves
+    d1: { houses: [{ ...BAZAAR, name: 'The Inkwell' }, FENCE, { id: 'sg', name: 'The Lads', catalogId: 'street_gang', category: 'criminal' }],
+      chains: [BM, chain('guild_crime', ['Street gang'])], close: ['bz', 'sg'], want: { black_market: ['Local fence'] } },
+    // (2) an open stamped house renamed onto a pattern whose true runner is closed: the pattern leaves
+    d2: { houses: [BAZAAR, FENCE, { id: 'st', name: 'Black market stall', catalogId: 'blacksmith', category: 'economy' }],
+      chains: [BM], close: ['bz'], want: { black_market: ['Local fence'] } },
+    // (3) an open stamped house renamed away from its pattern: the chain it runs stays
+    d3: { houses: [BAZAAR, { ...FENCE, name: 'The Quiet Shop' }], chains: [BM], close: ['bz'], want: { black_market: ['Local fence'] } },
+    // (4) an open house of custom content whose name holds the pattern joins nothing (the simulator's mark: isCustom)
+    d4: { houses: [BAZAAR, { id: 'cx', name: 'Black market annex', isCustom: true, category: 'economy' }], chains: [chain('black_market', ['Black market'])],
+      close: ['bz'], want: {} },
+  };
+  const ID = { d1: '00000000-0000-0000-0000-000000002e01', d2: '00000000-0000-0000-0000-000000002e02', d3: '00000000-0000-0000-0000-000000002e03', d4: '00000000-0000-0000-0000-000000002e04' };
+  const addrOf = (houses, id) => `card:institution:${CARD_KINDS.institution.idOf(houses.find((h) => h.id === id))}`;
+  beforeAll(async () => {
+    w = await boot();
+    for (const [k, d] of Object.entries(TOWNS)) {
+      const rec = { name: `Town ${k}`, tier: 'town', config: { tier: 'town' }, institutions: d.houses, economicState: { activeChains: d.chains } };
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, 'town', $4::jsonb, true)`, [ID[k], OWNER, rec.name, JSON.stringify(rec)]);
+      await w.owner('select public.publish_settlement($1)', [ID[k]]);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const set = async (k, closed) => {
+    const d = TOWNS[k];
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [ID[k],
+      JSON.stringify(writeShareVeil({}, d.close.map((id) => ({ address: addrOf(d.houses, id), hidden: closed }))))]);
+    await w.owner('select public.update_shared_page($1)', [ID[k]]);
+  };
+  const chainsOf = async (k) => {
+    const pub = (await w.q('select public_slug from public.settlements where id = $1', [ID[k]]))[0].public_slug;
+    const g = (await w.gallery(pub))?.data;
+    const i = (await w.imported(pub))?.data;
+    await w.owner('select public.share_settlement_unlisted($1)', [ID[k]]);
+    const p = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [ID[k]]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [ID[k]]);
+    const of = (doc) => Object.fromEntries((doc?.economicState?.activeChains || []).map((x) => [x?.chainId, x?.processingInstitutions]));
+    return { listed: of(g), import: of(i), players: of(p) };
+  };
+  const every = (x) => ({ listed: x, import: x, players: x });
+
+  it('(5) all open: every town\'s chains as it holds them (the control)', async () => {
+    for (const k of Object.keys(TOWNS)) {
+      await set(k, false);
+      expect(await chainsOf(k), k).toEqual(every(Object.fromEntries(TOWNS[k].chains.map((c) => [c.chainId, c.processingInstitutions]))));
+    }
+  });
+
+  for (const [k, label] of [['d1', '(1) a closed stamped house renamed: its pattern leaves a chain that stays; the chain it alone runs leaves'],
+    ['d2', '(2) an open stamped house renamed onto a pattern whose true runner is closed: the pattern leaves'],
+    ['d3', '(3) an open stamped house renamed away from its pattern: the chain it runs stays'],
+    ['d4', '(4) an open house of custom content whose name holds the pattern joins nothing']]) {
+    it(label, async () => {
+      await set(k, true);
+      expect(await chainsOf(k)).toEqual(every(TOWNS[k].want));
+    });
+  }
+
+  it("parity: every pattern of the two chain tables (and the empty one) against every catalogue id on a stamped house, and every name on an unstamped one, equals institutionMatchesProcessor; custom content by the simulator's own marks", async () => {
+    const chains = [];
+    const walk = (v) => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === 'object') {
+        if (v.processingInstitutions || v.processingInstitutionsByResource) chains.push(v); else Object.values(v).forEach(walk);
+      }
+    };
+    walk(SUPPLY_CHAIN_NEEDS); walk(RESOURCE_CHAINS);
+    const patterns = [...new Set([...chains.flatMap((c) => [...(c.processingInstitutions || []), ...Object.values(c.processingInstitutionsByResource || {}).flat()]), ''])];
+    const ids = [...new Set(ALL_CATALOG_NAMES.map((n) => catalogIdForName(n)).filter(Boolean)), 'an_id_the_catalogue_lacks'];
+    const names = [...ALL_CATALOG_NAMES];
+    expect(patterns.length, 'positive control: every pattern').toBeGreaterThan(150);
+    expect(ids.length, 'positive control: every catalogue id').toBeGreaterThan(200);
+    const houses = [...ids.map((catalogId) => ({ name: 'A Name The Maker Chose', catalogId })), ...names.map((name) => ({ name }))];
+    const engine = houses.map((h) => patterns.map((p) => institutionMatchesProcessor(h, p)));
+    expect(engine.flat().filter(Boolean).length, 'positive control: some pairs join').toBeGreaterThan(200);
+    const rows = await w.q(`select array_agg(public._house_runs(h, p, false) order by po) as v
+      from jsonb_array_elements($1::jsonb) with ordinality as a(h, ho) cross join unnest($2::text[]) with ordinality as b(p, po) group by ho order by ho`,
+    [JSON.stringify(houses), patterns]);
+    const differ = houses.flatMap((h, i) => patterns.filter((p, j) => rows[i].v[j] !== engine[i][j]).map((p) => `${JSON.stringify(h)} / ${p}`));
+    expect(differ).toEqual([]);
+    // the marks of custom content the server reads are the simulator's own (isMaterializedCustomContent)
+    const marks = [{ isCustom: true }, { isCustom: 'true' }, { custom: true }, { custom: 1 }, { source: 'custom' }, { source: 'Custom' }, { customDefinitionId: 'x' },
+      { customDefinitionId: 3 }, { customDefinitionCategory: '' }, { customDefinitionCategory: null }, {}, { isCustom: false, custom: false }].map((m) => ({ name: 'Black market annex', ...m }));
+    const server = (await w.q('select public._custom_house(h) as v from jsonb_array_elements($1::jsonb) with ordinality as t(h, n) order by n', [JSON.stringify(marks)])).map((r) => r.v);
+    expect(server).toEqual(marks.map((m) => isMaterializedCustomContent(m)));
+    expect(server.filter(Boolean).length, 'positive control: some are custom').toBeGreaterThan(3);
   });
 });

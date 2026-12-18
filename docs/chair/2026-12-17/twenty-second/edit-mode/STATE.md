@@ -134,9 +134,14 @@ chair's record, and the rulings the chair gave by message (never pushed; a succe
      that stays, a pattern the closed houses alone run leaves its list; a pattern no closed house runs is not touched. A3, measured
      and sent to the chair by message, nothing built: no output a chain ties to one house, and no gate of a chain's outputs, is
      worked from a house the veil may hide whole. A FINDING WAS SENT TO THE CHAIR BY MESSAGE (security class); nothing built of it.
-     THE CUSTOM CONTENT CORNER (named, nothing built without the chair's word): the engine never joins a house of materialized custom
-     content; the served record carries the engine's own marks of it on the house as stored (`isCustom`, `custom`, `source`,
-     `customDefinitionId`, `customDefinitionCategory`), and the server's join does not read them.
+     THE CUSTOM CONTENT CORNER: ruled by the chair at 22:54 and 23:06 UTC and built in 6j2.
+  6j2. THE STAMPED JOIN (the chair's ruling of 22:54 UTC on EDIT MODE 9's find, with its word of 23:06 UTC; EDIT MODE 9): BUILT, red
+     first, with plants, pushed alone. The server joins a house to a chain's pattern as the simulator does: a house that carries a
+     catalogue id by its id alone (`_house_runs`, over the catalogue's names with their ids, `_catalog_names`, which the generator
+     writes from the simulator's own functions through `catalogIdForName`, `catalogIds.mjs`); a house of materialized custom content
+     joins nothing (`_custom_house`, the simulator's own marks); any other by its stored name. Where the server cannot tell, it takes
+     away: on the closed side a house also runs a pattern by its stored name and its catalogue spellings; on the open side an id the
+     migration does not know runs nothing. The empty pattern is run by every house, as in the simulator.
   6k. S3 WITH K6-S (3), ONE SECURITY UNIT (the chair's rulings of 22:01 and 21:32 UTC, sent again at 22:33 UTC; EDIT MODE 9): BUILT,
      red first, with plants. S3: THE OLD PER-PERSON REVEAL IS THE SECRET'S EYE WRITTEN SHOWN, AND NO MORE, FROM THE FIRST PRESS UNDER
      225. A copy section 10 took (a town shared before 225, no press since) is served as before 225; under a copy a press took, no
@@ -332,6 +337,11 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | the line whole: the chains (EDIT MODE 8) | a chain the closed houses alone run leaves, one an open house also runs stays; all closed: no chain and no network | red on `22058fb0` | the chains' rule out: red; sha256 equal after |
 | the line whole: every form (EDIT MODE 8) | each form beside a network, read from the engine's two writers and its enforcement cut, reads as the form without one where nothing counted is open, and stays where a house of crime is open | red on `22058fb0` | one form taken out of 225's list: red; sha256 equal after |
 | A1 parity: the join (EDIT MODE 9, the chair's find of 22:33 UTC) | over every pattern of the two chain tables (182) and every catalogue name, each with its catalogue id: the server's join equals the engine's `institutionMatchesProcessor` | red on `bb776621` (absent) | twelve letters made eleven: red; sha256 equal after |
+| the stamped join: the control (EDIT MODE 9) | four towns all open: every chain as held, on the three reads | a pin | - |
+| the stamped join (1): a closed stamped house renamed (EDIT MODE 9) | its pattern leaves a chain that stays; the chain it alone runs leaves | red on `90b19854` | the closed houses not passed to the cut: red; sha256 equal after |
+| the stamped join (2), (3): open stamped houses renamed (EDIT MODE 9) | renamed onto a pattern whose true runner is closed: the pattern leaves; renamed away from its pattern: the chain stays | red on `90b19854` | a stamped house joined by its stored name: red; sha256 equal after |
+| the stamped join (4): an open house of custom content (EDIT MODE 9) | its name holds the pattern: it keeps no chain alive | red on `90b19854` | the custom test off: red; sha256 equal after |
+| the stamped join: parity (EDIT MODE 9) | every pattern of the two chain tables and the empty one, against every catalogue id (and one the catalogue lacks) on a stamped house renamed and every catalogue name on an unstamped one: equal to `institutionMatchesProcessor`; the custom marks equal `isMaterializedCustomContent` over a table | red on `90b19854` (absent) | a stamped house joined by its stored name: red; sha256 equal after |
 | A1 and A2: the control (EDIT MODE 9) | all open: every chain and its list as held, on the listed, import and players' reads | a pin | - |
 | A1: the engine's join (EDIT MODE 9) | a closed hidden house shares a pattern's first word; an open house runs the pattern by the engine's join: the chain stays, its list whole, on the three reads | red on `bb776621` | the open side joined by the name alone: red; sha256 equal after |
 | A2: a pattern the closed houses alone run (EDIT MODE 9) | in a chain that stays, that pattern leaves its list and the open house's stays; a chain the closed houses alone run leaves; on the three reads | red on `bb776621` | the list's cut taken out: red; sha256 equal after |
@@ -357,7 +367,7 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | L5 of 20:44 UTC: parity (EDIT MODE 8) | each of the three equals its last writer's text (222, 222, 209) but for the test, once; the chain serves 225's; no end holds a test | red on `063f7e91` | (the same plants) |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 92 of 92. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 98 of 98. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -592,7 +602,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `trg_dossier_edits_guard`, `trg_dossier_edits_check`, `trg_dossier_carry_people`; functions `update_shared_page`, `save_dossier_part`, `set_dossier_eye`,
   `preview_shared_page`, `shared_page_status`, `_dossier_edits_guard`, `_dossier_edits_check`, `_edit_part_at`, `_edit_part_fields`,
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
-  `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut`, `_closed_houses_cut`, `_runs_pattern`,
+  `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
   `_closed_addresses_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
@@ -606,7 +616,10 @@ Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
-RULINGS THAT REACHED EDIT MODE 9 BY MESSAGE, in labels, by time: 22:33 UTC, the find on the chains (A1 the join as the engine's,
+RULINGS THAT REACHED EDIT MODE 9 BY MESSAGE, in labels, by time (22:54 and 23:06 UTC reached it at 23:36 UTC, after the second
+push): 22:54 UTC, the find on a renamed house ruled (the stamped join, both sides; the custom corner; where the server cannot tell
+it takes away); S3 (i)'s reading stands (the copy's mark: no press writes a mark of its own, so `before_225` stands); the order.
+23:06 UTC, `fc3a9814` read whole and standing; the custom corner and the empty pattern. 22:33 UTC, the find on the chains (A1 the join as the engine's,
 A2 a pattern the closed houses alone run, A3 a measure); S3 and K6 with K6-S as given to EDIT MODE 8 at 22:01 and 21:32 UTC, sent
 again; the page's carry as changed by the kit's builder at 22:04 UTC (C+); the order. Never pushed; a successor asks the chair for them.
 
@@ -665,7 +678,8 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 EDIT MODE 9 is at work; read the lane by name. THE CHAINS' UNIT (6j) IS DONE (EDIT MODE 9's first push); S3 WITH K6-S (3) (6k) IS
-DONE (its second push), so (a) below is done. Steps 5 to 6 and 6b's (1), (3) and (5) are done (below). WHAT IS NEXT, IN THE CHAIR'S ORDER, EACH RULED BY MESSAGE (THE CHAIR SENDS IT AGAIN): (a) S3 (the old per-person reveal read
+DONE (its second push), so (a) below is done; THE STAMPED JOIN (6j2) IS DONE (its third push, built after the second because
+the chair's word of 22:54 UTC reached it then). Steps 5 to 6 and 6b's (1), (3) and (5) are done (below). WHAT IS NEXT, IN THE CHAIR'S ORDER, EACH RULED BY MESSAGE (THE CHAIR SENDS IT AGAIN): (a) S3 (the old per-person reveal read
 as the secret's eye shown and no more, under a laid copy) WITH K6-S (3) (two rules in the guard when people or history are
 regenerated), ONE SECURITY UNIT, one push that ends the turn; (b) K6-S (4), a plan by message only; (c) point 7 below. Earlier
 history follows. The order before 20:24 UTC was the chair's of 19:47 UTC.
@@ -674,9 +688,10 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
    for entries newer than Z-9 naming EDIT MODE. The particulars of E1, G-P11, E11's served form, D1, L1 to L4, S1 to S6 were given
    by message only; a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 92 of 92,
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 98 of 98,
    `tests/security/closedPowerFigures.test.js` 3 of 3. `tests/security/hostedDefaultGrants.pglite.test.js` is red since 225 (step 7).
-3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
+3. 225 is built by the generator (it runs `catalogIds.mjs` with node for the catalogue's names and ids): change `head225.sql`,
+   `tail225.sql` or `gen225.py`, run
    `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a push's hook
    or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal. Cases lay edits
    as the server's own write (`w.q`), never as the maker's direct write, which S4 refuses.
