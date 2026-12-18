@@ -5,7 +5,7 @@ on the record. The build's measure is the drawing `docs/chair/2026-12-17/twenty-
 The words, The seal, THE ENDING), with Y-20 to Y-38, Y-42 and Y-43 of the twenty-second chair's file. Base: `89a60792`
 (the chair's commit placing `public/brand/seal-hot-wax.png` upon the twelfth merge `3dec08d4`).
 
-Written 16:21 UTC on 2026-12-18 (read from `date -u`).
+Written 16:21 UTC on 2026-12-18, brought up to date at 16:36 UTC (read from `date -u`). Pushes: 1 `8968df646`.
 
 ## WHAT IS BUILT
 
@@ -56,6 +56,18 @@ the outline `forging` is in any first-paint file.
   of the brush each clear 4.5 to 1; none is faded; the state is the blot's alone (no bold, no face, no ink of its own:
   Y-23 gives the step under way no ink of its own, so "the current step is the strongest ink" gives way); the step list
   is set in the serif token's own stack. The two face tests stand unchanged.
+- `tests/build/washOutlines.test.js`, BY THE CHAIR'S RULING of 16:30 UTC (the owner's order of Y-23 point 3, "in place of
+  the one profile"; not a row off a guard: the guard gains a second pinned profile), old beside new:
+  - "one profile: slope 0.7, amplitude 0.9 ..." over EVERY name -> over every name but `forging`, no figure loosened;
+  - NEW "forging: its own profile, the drawing's figures exactly": slope 1.5, amplitude 1.2, three octaves, side 56 to
+    64, head 44 to 50, foot 52 to 60, the frequency 0.28 over the mean side band within the seeded spread, and the
+    generator's own row equal;
+  - NEW "the names with a profile of their own are exactly `forging`: a second one reds here";
+  - "wash-<name>: the transfer follows the clamp, eased at both ends": the clamp's range read at 0.7 for every name ->
+    at the name's own slope (`forging` 1.5, where the range is the whole table), the steepest step bound by the same
+    smootherstep figure over that range.
+  Red first: the two old cases were red on the lane at push 1 (named in push 1's STATE). Plants: `terms` given slope 1.0
+  (6 red, among them "exactly `forging`"); `forging`'s amplitude 1.1 (red); the generator back to its sha256, equal.
 - The browser specs that pass through the screen: NOT yet run (F6 continues).
 
 ## CHOICES MADE, FOR STRIKING (the fast track)
@@ -87,17 +99,21 @@ the outline `forging` is in any first-paint file.
 
 ## FOR THE OWNER
 
+- (the chair's notes of 16:17 UTC, kept for F7: say in this file how many frames the recorded clip drops, if any.)
 - `tests/build/aiMediaProvenance.test.js`, by name: "every media file on disk is registered with an origin" is red for
   `public/brand/seal-hot-wax.png` (the register wants its maker and date: the owner's facts). Left. (Its other red on the
   base, "every file marked present carries every marker it declares", is not this lane's.)
-- `tests/build/washOutlines.test.js`, two cases red by the drawing's own order (Y-23 point 3: the outline `forging` takes
-  settings of its own "in place of the one profile"): "one profile: slope 0.7, amplitude 0.9, ... the side band about 95"
-  and "wash-forging: the transfer follows the clamp, eased at both ends" (its slope 1.5 spans the whole table). The hook
-  does not run them. Letting the file off that guard is a row the chair rules; NOT written. Sent to the chair.
 - No visible word changed but these, old beside new: the title "Forging <name>…" is drawn "Forging <name>" with its dots
   cycling in a box three dots wide (spoken "Forging <name>…", as before); the ticks "✓" and the bullet "•" are gone.
 
 ## FOR THE MERGER
+
+- THE POINTER'S WAVE AND THE STEPS (the chair's word of 16:30 UTC): `src/styles/a11y.css` is NOT changed by this lane.
+  The steps' ink rule in `src/components/generate/pipelineReveal.css` outweighs the blots' hover wave (a11y.css, LINK
+  REACH 1, six classes) by its count of classes (seven), and its mask is a shorthand. Another builder may soon change
+  what the pointer does to a button (the owner's proposal of about 16:23 UTC: a black blot under the pointer, a grey one
+  on the chosen thing of a set): if that rule's weight rises to seven or more, or it reaches `background-color` or the
+  mask's layers, the steps must still take none of it.
 
 - `src/config/pageBackgrounds.js` (one name added to `WASH_NAMES`, and its comment) and
   `scripts/generate-wash-outlines.mjs` (one row added to `SETTINGS`): a merge with another lane that adds a wash name
@@ -121,8 +137,7 @@ the start file, Z-1 and every Z entry after it that names FORGING or this lane, 
 
 1. `npm ci`. Check the lane's tip by name equals the last push named below.
 2. Run by name: `tests/components/forgingPlan.test.js tests/components/forgingScreen.test.jsx
-   tests/components/pipelineRevealSteps.test.jsx tests/build/washOutlines.test.js` (expect only the two washOutlines
-   reds named above).
+   tests/components/pipelineRevealSteps.test.jsx tests/build/washOutlines.test.js` (all green).
 3. Owed, in order: (F4) the wax's wet gloss along the lip, fading as it moulds; (F6) every browser spec that passes
    through the forging screen (`grep -rl "Forge a\|waitForDossier\|PipelineReveal" e2e`), run by name under a scratch
    config pointing at `/opt/pw-browsers/chromium`, traces off; re-aim any that waited on the old screen's length, ticks,
