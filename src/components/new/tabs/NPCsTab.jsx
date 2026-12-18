@@ -23,6 +23,10 @@ import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.j
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
+// words through the kit; inert on every other page (editKit/EditKitContext.jsx).
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
+import { cardPartAddress } from '../../../domain/editKit/partFields.js';
 
 /**
  * NPCsTab.jsx: THE PEOPLE TAB, REBUILT IN THE ORGANIC KIT (LOOK PEOPLE 2, 2026-12-12; switched in place by TABS SWITCH A 1 on
@@ -124,11 +128,17 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
       onAction={(e) => { e?.preventDefault?.(); e?.stopPropagation?.(); onTogglePin(pinKey); }}>{isPinned ? 'Pinned' : 'Pin'}</Verb></>
   ) : null;
   const ownWords = c.nativeRole || c.showRoleArchetype;
+  // THE PERSON'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:npc:<veil id>`); its fields the town's stored words
+  // (domain/editKit/kinds/npcs.js). Its marks stand on the lead's line, which always stands: they never leave with its words.
+  const address = cardPartAddress('npc', npc);
+  const stands = useFieldStands();
+  const titled = !c.cardDoor && npc.title && stands(address, ['title']);
+  const constrained = npc.activeConstraint && stands(address, ['activeConstraint']);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
-        <span className="lk-entry__name">{npc.name}</span>
-        {!c.cardDoor && npc.title ? <span className="lk-people-title">{npc.title}</span> : null}
+        <span className="lk-entry__name"><FieldWords part={address} field={['name']}>{npc.name}</FieldWords></span>
+        {titled ? <span className="lk-people-title"><FieldWords part={address} field={['title']}>{npc.title}</FieldWords></span> : null}
         {c.hasSubline && c.honorific ? <span className="lk-people-role">{c.honorific}</span> : null}
         {c.cardLineTail || ownWords ? (
           <span className="lk-people-parts">
@@ -141,6 +151,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
           </span>
         ) : null}
         {pin}
+        {address && <PartMarks address={address} label={npc.name || 'person'} eye quill />}
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
       {/* A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: the voice part is handed the page's own record */}
@@ -175,7 +186,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
             </p>
           )))}</div>}
           {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
-          {npc.activeConstraint && <Line label="Constraint"><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></Line>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
