@@ -111,3 +111,20 @@ describe('an eye that fails says so', () => {
     expect(container.querySelector('[data-edit-kit-failed]')).toBeNull();
   });
 });
+
+describe('K7: the failure line never moves the row it stands in', () => {
+  it('the line stands inside the part\'s own marks, out of the row\'s flow, under it, at desk and on a phone', async () => {
+    const { readFileSync } = await import('node:fs');
+    const write = vi.fn(async () => { throw new Error('refused'); });
+    const { container } = render(<Page record={town()} edits={[]} write={write} editing />);
+    await act(async () => { fireEvent.click(container.querySelector('[aria-label="Hide The Long Flood"]')); });
+    const line = container.querySelector('[data-edit-kit-failed]');
+    expect(line.parentElement.classList.contains('ek-marks')).toBe(true);
+    const sheet = readFileSync(`${process.cwd()}/src/styles/editKit.css`, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rule = sheet.match(/\.ek-failed\s*\{([^}]*)\}/)[1];
+    expect(rule).toMatch(/position:\s*absolute/);
+    expect(rule).toMatch(/top:\s*100%/);
+    // at a phone's width the marks float and stay the line's anchor (positioned), at desk they are absolute
+    expect(sheet).toMatch(/@container lkpage \(max-width: 40rem\)[\s\S]*\.ek-marks--edit \{ position: relative;/);
+  });
+});

@@ -403,7 +403,9 @@ I. NEXT, K6.1 AND K7 (the chair's ruling of 21:31 UTC; security by guarantee, it
       `tests/security/editKitCarry.test.js` 6 of 6, red first (the module absent); plants, each red, sha256 equal after: a showing
       passing to a replaced person, a kept person not carried, every key read as the same person, a new object where nothing
       moves, the old place dropped when a person moves.
-   2. K7: the failure line takes a line of its own under the row (never in a head; the NPCs tab's picture, the other tabs'
+   2. K7: BUILT (EDIT KIT 2): the line stands inside the part's marks, absolutely under the row at the marks' edge (editKit.css),
+      the marks positioned at both widths; case in `tests/components/editKitParts.test.jsx` (red on `9fe3cf16`: the line outside
+      the marks); pictures `pattern-eye-failed-*` retaken. WAS: the failure line takes a line of its own under the row (never in a head; the NPCs tab's picture, the other tabs'
       builder's `edit-tabs/pictures` README fault 2); a case at 1440 and 390; the picture retaken.
    3. THE FOLD'S FIFTH HOME: `foldRegeneratedRoster` (`src/store/settlementSliceHelpers.js`) calls the carry where it lands the
       roster, and the save writes it; MEASURE FIRST whether roster and overrides ride one row write of `persistSaveUpdate`.
