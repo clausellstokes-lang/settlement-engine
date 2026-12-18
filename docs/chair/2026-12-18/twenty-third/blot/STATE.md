@@ -94,8 +94,11 @@ THE FAMILIES OF PRESS, at rest, chosen and under the pointer:
 - (B2) `data-blot-set` on the element that holds the choices, on every set above marked "yes" (one attribute in each file, nothing
   else changed there). The chosen one is found by the mark it already carries (aria-pressed, aria-checked or aria-selected
   true on an `.sf-blot`; `.lk-tabs__sub.is-on`; `.lk-edit-tab[aria-selected="true"]`). The grey comes by `:has()`.
-- (B3) Black under the pointer on the families above: the chosen one's own patch (the tight outline and reach of the sub tabs; an
-  unchosen option of the shared Button wears the calm outline and reach of a chosen one), the words in the paper's colour,
+- (B3) Black under the pointer on the families above. Its reach: a tab wears the chosen tab's own patch (its box's height, the
+  tight reach at its sides); an unchosen option of the shared Button and a station of the gauge wear a chosen option's own (the
+  calm outline and reach); a line of words with no room round its words (a bookmark line, a verb, a ghost) takes the tight
+  outline past its box by the outline's own reach above and below and twice it at its sides, so its words stand on the full
+  ink (seen first in the seat's own pictures, where the line's words ran into the fade); the words in the paper's colour,
   `--sf-link-ink` re-pointed so the link's sign draws in the paper's colour too. Only where a pointer can hover, masks are drawn
   and colours are not forced. The fade: background colour over `--oc-motion-ink` on `--oc-ease-ink`, only under
   `prefers-reduced-motion: no-preference`. The chosen Button keeps the wave's own settling beside it.
@@ -141,6 +144,10 @@ From `npm run build` on this push's tree, by the same reader:
   the chosen sub tab "Overview"; the re-aim (the patch as the ground) cures that one.
 - `tests/components/createFirstScreen.guards.test.jsx`: 14 red on the base, the same 14 here.
 
+## (B5) PICTURES
+
+Ten pictures, old beside new, and a README in plain words: `docs/chair/2026-12-18/twenty-third/blot/pictures/`.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The grey's names live in a late file of their own, projected from the same source, not in `organicVars.css` (the first
@@ -154,6 +161,10 @@ From `npm run build` on this push's tree, by the same reader:
 5. The underline and the hair stroke of the link's sign stay on a word that wears the black blot, in the paper's colour.
 6. A multi-choice set (the stresses' chips) greys every chosen one while another choice is under the pointer.
 7. The main tabs, unchosen, take the black blot under the pointer although the chosen one is a box.
+8. A line of words takes a patch reaching past it above and below by the tight outline's reach (9 px) and at its sides by
+   twice it (16 px); the edge of that patch may lie faintly over a neighbouring line.
+9. The picture of a press that cannot be pressed is the prices page's "Subscribe" (it waits for launch): none other is
+   disabled on the pages a free maker sees at rest.
 
 ## FOR THE MERGER
 
@@ -178,6 +189,7 @@ Nothing.
 
 1. Fetch `lane/blot-2026-12-18`; it must stand at the tip this file was pushed with (the chair has the sha).
 2. Read the start file, COMMON and the Z entries newer than 17:00 UTC on 2026-12-18 that name BLOT 1.
-3. Open work, in order: (B5) the pictures (`vite build --mode e2e`, `vite preview`, 1440 px, pointer placed by script) under
-   `docs/chair/2026-12-18/twenty-third/blot/pictures/` with a README; then whatever the chair rules on (B0).
+3. Built and pushed: (B1) to (B5). The pictures stand under `docs/chair/2026-12-18/twenty-third/blot/pictures/` with their
+   README (made by a scratch script: build both trees in e2e mode, `vite preview` on two ports, 1440 px, pointer placed).
+   Open work: whatever the chair rules on (B0) and on the CHOICES MADE above; nothing else is owed.
 4. Browser cases run through a scratch config pointing at `/opt/pw-browsers/chromium`, traces off, never committed.

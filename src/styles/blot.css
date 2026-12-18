@@ -100,14 +100,21 @@
       position: absolute;
       z-index: -1;
       pointer-events: none;
-      inset: 0 calc(0px - var(--blot-tight-rx));
+      inset: calc(0px - var(--blot-tight-ry)) calc(0px - 2 * var(--blot-tight-rx));
       background-color: var(--blot-hover-ink);
       -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
       mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
     }
-    /* an unchosen option of the shared Button wears the chosen option's own patch (the calm outline, its reach) */
+    /* the patch's reach: a line of words (no room of its own round its words) takes the tight outline past its box above and
+       below by the outline's fade and at its sides by twice its reach, so the words stand on the full ink; a tab wears the
+       chosen tab's own patch (its box's height, the tight reach at its sides); an unchosen option of the shared Button and a
+       station of the gauge wear the chosen option's own (the calm outline and its reach) */
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
-      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *).sf-btn:is([aria-pressed], [aria-checked], [aria-selected])::before {
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):is(.lk-tabs__sub, .lk-tabs__group, .lk-edit-tab)::before {
+      inset: 0 calc(0px - var(--blot-tight-rx));
+    }
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):is(.sf-btn[data-sf-words]:is([aria-pressed], [aria-checked], [aria-selected]), .sf-gauge-station)::before {
       inset: calc(-1px - var(--blot-calm-ry)) calc(-1px - var(--blot-calm-rx));
       -webkit-mask-image: var(--blot-calm-17);
       mask-image: var(--blot-calm-17);
