@@ -172,6 +172,17 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
   // (the press wrote the hides back with the mode taken out); now the press writes no hide at all: G-P10 (a) below.
 });
 
+describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38 UTC)', () => {
+  test('shown while Public is chosen, letter for letter; not on Private, whose read sends no chronicle', async () => {
+    await mount({ id: 'zq-save', gallery_share_dm: false }, null);
+    expect(screen.getByText(SHARING.chronicleLine)).toBeTruthy();
+    expect(SHARING.chronicleLine).toBe('Your settlement\u2019s event chronicle (event titles and summaries) is publicly visible on the Gallery page.');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+    expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
+    expect(screen.queryByText(SHARING.chronicleLine)).toBeNull();
+  });
+});
+
 describe('G-P10: the press opens nothing', () => {
   const OPENED = { $veil: { v: 1, deltas: [{ address: 'field:npc:zq-a:secret', hidden: false }] } };
   const carriesHides = (c) => c.write === 'settlements' && ('gallery_share_dm' in c.patch || 'gallery_member_overrides' in c.patch);

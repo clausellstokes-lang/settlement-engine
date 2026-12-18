@@ -210,6 +210,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
           <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => setChoice('private')}>{W.private}</Button>
         </div>
         <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
+        {/* the chronicle's line (a line of privacy), while Public is chosen; shown always there, as the listed read sends the
+            chronicle and the page cannot know without a new read whether it is empty; the private link's read sends none */}
+        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
         {address && (
           <div className="ms-address">
             <span className="ms-address__text" title={address}>{address}</span>

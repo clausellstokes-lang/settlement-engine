@@ -18,6 +18,21 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   lane's; the "Edit" line and the "Full editor" line are EDIT KIT 1's.
 - (P1) U2 SHARING IN THE COMMUNITY TAB: BUILT, `d3f96142`, read whole by the chair at 17:10 UTC: the unit stands with four
   changes, built as U2b (this push). See below.
+- U2b `0fbd21ca` READ WHOLE AND STANDS (the chair, 17:38 UTC). U2c, by the chair's ruling of 17:38 UTC:
+  1. THE CHRONICLE'S LINE RETURNS (a line of privacy): under "Who can see this", in the hint's face, while Public is chosen:
+     "Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page." (the old
+     panel's second sentence, letter for letter; its first, "Your email stays private.", stays dropped). FOR THE OWNER with
+     the rest of Sharing. SHOWN ALWAYS on Public: the listed read (`get_gallery_dossier`) sends a chronicle, and whether it
+     is empty cannot be known on the page without a new read. ON PRIVATE NO LINE: the players' read (`get_unlisted_dossier`,
+     through `_party_link_served`, at the server lane's tip `19db6e16`) sends no chronicle. `gallery_privacy.contract`'s
+     assertion re-aimed BY PATH ALONE to `src/copy/sharing.js`, its pattern unchanged; red first (re-aimed, the line absent),
+     then green. BUILT (this push).
+  2. THE LISTING'S FACTS (E10 placed with the page): the helper is written and HELD, NOT PUSHED: making it in a file the
+     census of `playerFilesAtRest` (f) reads turns that security case red while `ShareToGallery.jsx` stays (a new row
+     beside the old one), so the re-aim "by path alone" cannot stand as ruled. SENT TO THE CHAIR as a STOP with the proposal.
+  3. `ShareToGallery.jsx` STAYS, UNMOUNTED: a dozen component tests mount it (the `shareToGallery*`, `shareSettings*`,
+     `galleryPostingFree`, `exportGalleryException`, `shareHid*`, `partyLinkShareDialog` files), `shareSettingsWords` imports
+     its `suggestedTagsFor`, and `HowToUse.jsx` names its path in code (its source map, line 210, 'Manage gallery').
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
   or long screen-reader form from the status read's answer, with cases both ways (the marks themselves are EDIT KIT 1's).
@@ -80,7 +95,7 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | none yet: the server's answer (Z-3 point 3), its read not yet standing; neither sentence shows |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 14 of 14
+## Cases (`tests/security/editPageSharing.test.jsx`): 15 of 15
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -95,6 +110,7 @@ Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` abs
 | G-P10 (b) | the switch's own press writes the switch alone | a pin on `d3f96142` (it held); the hides added to the switch's write: red |
 | G-P10 (c) | the switch shows what the row holds, follows it when it changes; not known, neither is chosen and the press is inert | red on `d3f96142`; a guess of Yes: red; the follow taken out: red |
 | G-P10 (c) the read | the library's list read selects `gallery_share_dm` | a pin |
+| the chronicle's line (U2c) | shown on Public letter for letter, not on Private | red on `0fbd21ca` (absent); the line taken out: red |
 
 RE-AIMED BY THE CHAIR'S RULING (17:10 UTC), old beside new: "the press writes the frozen page's mode away and keeps every
 hide" (the press wrote the hides back, the mode taken out) becomes G-P10 (a) (the press writes no hide at all).
@@ -112,6 +128,7 @@ server's answer, so it was taken out before this push and never pushed.
 | `tests/ui/editModeVerbsInTheBox.test.jsx` | the order, the hints, the box | ends with "Share" | no "Share" line in any state |
 | `tests/components/partyLinkShareDialog.test.jsx` | the private link's line | "...as it changes." | "...as of your last update." (WORDS (a), ruled) |
 | `tests/ui/makerCommunity.test.jsx` (U2b) | the anchor on the Gallery page's imports | `ShareToGallery` imported | `SharingPress` imported |
+| `tests/security/gallery_privacy.contract.test.js` (U2c, ruled) | discloses the public chronicle in the share flow | reads `ShareToGallery.jsx` | reads `src/copy/sharing.js`; the pattern unchanged |
 | `tests/ui/galleryDetailRestore.test.jsx` (U2b) | the owner card on a phone | the phone gate's words, no panel | no panel and no gate on either width; the one press "Sharing" |
 
 ## Words (U2), old beside new
@@ -173,7 +190,7 @@ Nothing.
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z entries
    newer than Z-1 naming EDIT PAGE, and this STATE. `git fetch origin lane/edit-mode-2026-12-17` and read its STATE's
    stored shapes and its newest commits' words: the server half moves beside this lane.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 14 of 14, `tests/ui/makerCommunity.test.jsx`,
+2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
    `tests/ui/editModeVerbsInTheBox.test.jsx`.
 3. U2 waits on the chair's reading. Then THE READERS' SIDE (Z-4 point 6): "Preview as reader" drawn from the server's read
    for the maker (Z-3 point 2: never a cut made on the page), a closed card drawn by its name alone, with no empty box, in

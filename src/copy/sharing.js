@@ -12,6 +12,9 @@ export const SHARING = Object.freeze({
   private: 'Private',
   publicHint: SHARE_SETTINGS.choicePublicNote,
   privateHint: SHARE_SETTINGS.choiceLinkNote,
+  /** Under "Who can see this" while Public is chosen (the chair's ruling of 17:38 UTC): the old panel's second sentence,
+   *  letter for letter, a line of privacy. FOR THE OWNER with the rest of Sharing. */
+  chronicleLine: 'Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.',
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',
