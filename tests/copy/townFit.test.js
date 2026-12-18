@@ -1,4 +1,4 @@
-// TOWN FIT 1 (F4, F5): THE WORDS OF AN INSTITUTION'S FIT (src/copy/townFit.js), as the chair ruled them at 20:24 UTC on
+// TOWN FIT 1 (F4, F5): THE WORDS OF AN INSTITUTION'S FIT (src/copy/townFit.js), as the chair ruled them at 20:19 UTC on
 // 2026-12-18. A case for every reason code; the size line in its three forms; and THE GUARANTEE:
 // for every catalogue name and every code, the sentence holds no "undefined", no empty place and no doubled space, and
 // ends with one full stop.

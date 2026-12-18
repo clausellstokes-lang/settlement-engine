@@ -5,7 +5,7 @@
  * population; the sentence of each reason `src/domain/townEdit/institutionFit.js` gives; the short note under a row in
  * a list; and what an institution would take in. Each is a function of the facts and
  * the town's name: a town is spoken of BY ITS NAME, an institution as the catalogue prints it (capitalised, no article).
- * The chair's ruling of 20:24 UTC on 2026-12-18; where the owner's drawing had words they are built as drawn.
+ * The chair's ruling of 20:19 UTC on 2026-12-18; where the owner's drawing had words they are built as drawn.
  */
 import { SIZE_LABEL } from '../config/tierFacts.js';
 import { formatCount } from '../domain/formatNumber.js';

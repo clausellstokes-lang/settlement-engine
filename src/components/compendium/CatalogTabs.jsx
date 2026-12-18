@@ -400,7 +400,7 @@ const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').sli
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's catalogue text (its description), read in one place for the search's two readers.
 const catalogText = (i) => i.desc || '';
-// TOWN FIT 1 (F4, the chair's ruling of 20:24 UTC on 2026-12-18): the row's "Size" prints the institution's span of
+// TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
 // sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
 // "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
 const spanOf = (inst) => { const s = institutionSizes(inst.name); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };

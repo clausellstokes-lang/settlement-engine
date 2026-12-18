@@ -14,7 +14,7 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F2) the sizes | built, cases green, plants shown | `2af192808fca` |
 | (F3) what it would take in | built, cases green, plants shown | `2af192808fca` |
 | (F1) the mark of the forge's own refusal (the chair's ruling of 19:39 UTC) | built, case green, plants shown | `6cfc7a8a1` |
-| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:24 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | `1372cef3e` |
+| (F4) the Compendium's size line, people line and filter, and the sentences' file (the chair's ruling of 20:19 UTC) | built, cases green, plants shown, pictures taken; THE WARNING HELD (a stop, below) | `1372cef3e` |
 | (F5) the list a maker picks from | built, cases green, plants shown | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
@@ -168,6 +168,8 @@ base shows only new files under `src/domain/townEdit/`, `tests/domain/townEdit/`
   the tags) holds the typed words, and only then narrows by the printed text; so a search for "and larger" finds no
   row by its span alone (measured: 0 rows). Nothing of the search's first match was changed; told to the chair.
 
+(The chair's word on (F4) was sent at 20:19 UTC; its first line said 20:24, corrected by the chair's message.)
+
 ## WORDS DRAFTED, OLD BESIDE NEW (there is no old)
 
 | Words | Mark |
@@ -256,7 +258,7 @@ Nothing.
 ## SIGNED BY THE SEAT (N-96)
 
 - `tests/ui/compendiumGrammar.test.jsx` line 144: the list of the fold's fact labels gains "People", re-aimed to the
-  label the chair ruled at 20:24 UTC (old `['Size', 'Priority slider', 'Backing', 'Services', 'Flows into']`, new the
+  label the chair ruled at 20:19 UTC (old `['Size', 'Priority slider', 'Backing', 'Services', 'Flows into']`, new the
   same with "People" first).
 
 ## REDS SEEN THAT ARE NOT THIS LANE'S

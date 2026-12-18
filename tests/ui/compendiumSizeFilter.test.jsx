@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * TOWN FIT 1 (F4), the chair's ruling of 20:24 UTC on 2026-12-18: the Institutions page's row "Size" prints each
+ * TOWN FIT 1 (F4), the chair's ruling of 20:19 UTC on 2026-12-18: the Institutions page's row "Size" prints each
  * institution's span of sizes (src/copy/townFit.js :: sizeSpan over src/domain/townEdit/institutionSizes.js); the fold's
  * first fact line "People" prints the population a row asks, on those rows alone; the page gains a filter by size
  * ("All sizes", then the six sizes), opening on "All sizes"; the search and the filter narrow together, and the count
