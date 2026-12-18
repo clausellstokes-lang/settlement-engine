@@ -27,7 +27,8 @@ written into the sections below where they bind).
   a plain merge, `13461adbe3b4` (no conflict, no file of the kit's changed), pushed alone. The six case files of the RESUME PLAN's
   point 1 green on the base and on the merge (50 of 50), with the kit's four new or changed case files (80 of 80 in all).
 - (5) Economics, Resources, Outlook, Defense: MEASURED AND BUILT AS NONE (below): no tab takes a mark; four case files hold it.
-- (6) Institutions, Services, Magic: NOT YET.
+- (6) Institutions: BUILT, pushed alone (an eye on each house, the fabric's included; no quill). Services, Magic and the composed
+  tabs: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -242,6 +243,40 @@ nothing written (no press reaches `toggleHide` or `openPart`, no storage, no sto
 tell, read from the forged town, printed in or out of Edit mode. A positive control in each (the tab's own words drawn). G-T5 and
 G-T7 hold by having no field.
 
+## THE INSTITUTIONS TAB (EDIT TABS 2, unit (6))
+
+Files: `src/components/new/tabs/InstitutionsTab.jsx` (each house's eye in its lead line; one import line at the end of the file, so
+no cited line moves). `institutionsView.js`, `institutionsHelpers.js` and `HousesBlock.jsx`: not changed. No kind file.
+
+| part | address | eye | quill |
+|---|---|---|---|
+| each house of the roll (`institutions`), the fabric's rows included (each is a house of the town's own roster) | `card:institution:<veil id>` (`entityIdFor('institution', card)`) | yes, in the house's name on its lead line: in Edit mode first in it, out of it last in the name (after the house's badge) | no, and no kind |
+| the head's help pill, the ordinary-times line, the fabric's label, the freshness note | none | no | no |
+| the old house card `InstitutionCard` (mounted by the dossier's search) | the same addresses | no: one eye a part, on the tab's own roll | no |
+
+NO QUILL: what is in an institution is never edited (Z-5 point 7; rule (c)): its description (the catalogue's line), its Backs, its
+services, its connection. The paid editor's Backs line stays as it is (`editMode`, the store's own), untouched.
+
+What the eye does: the page's hiding reads a house's card address as its depth (its description, its function, its services and
+its people, `CARD_KINDS.institution`), in both its homes (the roll and the defence profile's copies). A house held back to start with
+(a house of crime or a hidden house) keeps its eye as built, open before the maker has touched anything (the chair's ruling of 22:50
+UTC, point 4). Two houses of one name share one address, the veil's own: one eye closes both (named, not changed).
+
+Cases (`tests/security/editTabsInstitutions.test.jsx`, 8, on one forged city), red first on `2b18148bda03` (the file copied into a
+scratch worktree there: 4 red; the inert, equality, no-kind and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `InstitutionsTab.jsx` `70e39ad7fefbf985...`, `kinds/index.js` `de1634070364dc12...`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's and a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2) |
+| G-T2: the census (every house's eye, the roll and the fabric, on its lead line, first in it in Edit mode; no quill); out of Edit mode the closed lid last in the name; no kind of an institution | the marks never first: red; a kind of an institution in `kinds/index.js`: red |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold moved | (as on Power) |
+| G-T4: no person's look, voice or tell printed | (as on the four tabs of unit (5)) |
+
+G-T6: the 59 test files that name `InstitutionsTab` or `institutionsView`, by name: 23 reds in 11 files, the same 23 by name on
+`2b18148bda03` (not of this lane): bar2ServicesRows 1, crisisStoppedRows 2, forcedHouseNotes 1, institutionsFabricGroup 1,
+phoneChromeFloor.census 3, silentFamilyRenders 1, organicHousesTowns 2, rawColorLiteral 1, writerReach 9, houseDescReadCensus 1,
+dossierWordsHold 1. The name-list census: green. The linter: clean. Pictures: `pictures/institutions-*` (README, fault 6).
+
 ## Cases
 
 | file | case | red first on the base `20e09e08` (the new files copied into a scratch worktree there) | plant (each taken out, the file's sha256 shown equal after) |
@@ -396,8 +431,9 @@ no mark and no name):
 | a person | "Hide {name}", "Edit {name}" | NPCs |
 | a tie | "Hide {A} and {B}", "Edit {A} and {B}" | Relationships |
 | a power | "Hide {its row's name}" | Power |
+| a house | "Hide {its label as printed}" / "Show {...}" ("Hide Adventurers' charter hall") | Institutions (EDIT TABS 2: drafted by the kit's form, NEW, held for the owner) |
 
-Unit (5) drafts NO new name: its four tabs take no mark.
+Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the house's, above.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -420,6 +456,8 @@ Unit (5) drafts NO new name: its four tabs take no mark.
 - (EDIT TABS 2) Unit (5) pushed as ONE push of four case files and this STATE, not four: no tab file changed, so there is no tab to
   push alone, and each tab's file stands as on the base (COMMON point 16 (b): the order of the work).
 - (EDIT TABS 2) The Outlook's stored summary takes no quill (the engine builds it and the page prints a composed read of it).
+- (EDIT TABS 2) A house's marks out of Edit mode stand last in its name, after its badge and before its status word: the entry's
+  own particulars are the accent's, so the name is the lead line's last place this tab hands.
 - (EDIT TABS 2) A house of defence takes no eye on Defense: its one eye stands on the Institutions tab, as a power's on Power.
 - (EDIT TABS 2) The four tabs' cases draw one forged city (`edit-tabs-ledgers-city-1`) through the census births' own call, so
   each list the tab prints is drawn; the shared cases stand in `tests/helpers/editTabsNoMarks.jsx`.
@@ -450,19 +488,21 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-Done and pushed: (1) NPCs (with the chair's rulings of 19:39, 20:22 and 21:16 UTC: the constraint's quill, G-T7, the secret's own eye
+Done and pushed: (6) Institutions (EDIT TABS 2). Earlier: (1) NPCs (with the chair's rulings of 19:39, 20:22 and 21:16 UTC: the constraint's quill, G-T7, the secret's own eye
 after the kit's merge `5a6caddf`), (2) Relationships, (3) Power (read and stands), (4) Overview (not yet read by the chair), the kit's
 merge `13461adbe3b4` (EDIT TABS 2), (5) Economics, Resources, Outlook, Defense (no mark; four case files). Next: (6).
 
 1. `npm ci`. By name, all green: `tests/security/editTabsNpcs.test.jsx` 12, `editTabsNpcsWordsOneWay` 4, `editTabsNpcsSecretEye` 4,
    `editTabsRelationships` 12, `editTabsPower` 8, `editTabsOverview` 10, `editTabsEconomics` 7, `editTabsResources` 7,
-   `editTabsOutlook` 7, `editTabsDefense` 7.
+   `editTabsOutlook` 7, `editTabsDefense` 7, `editTabsInstitutions` 8.
 2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-10 that name EDIT TABS, in
    `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`. Binding by message so far and recorded here: rule (m); G-T7;
    no section or tab eye until the chair's one unit, each held-back section listed by heading; held-back cards keep their eyes as
    built; the kit's next commit taken by a plain merge only when the chair names it, no file of the kit's changed; the eye and
    quill names held for the owner and listed old beside new; nothing built on a choice of the Overview listed for striking.
-3. (6) Institutions, Services, Magic: eyes only (`card:institution`, by the veil's own id, `CARD_KINDS.institution.idOf`, on the
+3. (6) Institutions DONE. Services and Magic next: measured as NO MARK (a service row is no card of the veil; its house's eye stands on
+   Institutions; Magic's lines are the engine's), held by the shared none-cases; Criminal Services (`block:services.criminal`) listed
+   as held back. As first planned: eyes only (`card:institution`, by the veil's own id, `CARD_KINDS.institution.idOf`, on the
    house's own card on the Institutions tab, its lead line, first in it in Edit mode, last out of it; a house held back to start
    with keeps its eye as built and is listed); Services and Magic: an eye only where a row is a card of the veil (a copy of a house
    takes none where its one eye stands on Institutions); no quill and no kind (what is in an institution, Y-11, Z-5 point 7).

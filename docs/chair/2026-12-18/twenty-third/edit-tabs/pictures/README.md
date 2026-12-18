@@ -1,4 +1,4 @@
-# Pictures: Edit mode on the NPCs, Relationships, Power and Overview tabs (EDIT TABS 1)
+# Pictures: Edit mode on the NPCs, Relationships, Power, Overview and Institutions tabs (EDIT TABS 1 and 2)
 
 Taken from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 and 390 px wide, twice the pixels, as JPEG. A
 town is forged and saved by the site's own mock sign-in, then its own page is opened. Each tab has three pictures: Edit mode on;
@@ -21,6 +21,10 @@ one part hidden, in Edit mode (STAGED, below); and the page after Edit mode is t
 5. CURED: at 390 px a tie's eye fell below the tie's wrapped first line. In Edit mode a tie's marks now stand first in its line, so
    a phone floats them at the right of its FIRST line and the names wrap beside them (`relationships-390-*`).
 
+6. INSTITUTIONS (EDIT TABS 2, taken with a new script of its own on the same road; the one hidden house is STAGED as in fault 1): at
+   390 px a house's eye floats at the right a little below its name's line, not level with it (`institutions-390-*`). At 390 px
+   the site's own "Ask the Surveyor" tab stands over the top of the page in every picture; not of this lane.
+
 ## The pictures
 
 | file | what it shows |
@@ -41,3 +45,6 @@ one part hidden, in Edit mode (STAGED, below); and the page after Edit mode is t
 Counted on the built site beside the pictures: in Edit mode one closed lid on each tab (Power too); after Edit mode one mark on each tab, the
 hidden part's "Hidden from readers". An earlier census (two towns): every person one eye; a quill on exactly the people whose card
 prints a constraint (3 of 11 and 4 of 11).
+| `institutions-1440-1-edit-mode.jpg`, `institutions-390-1-edit-mode.jpg` | Edit mode on (the Institutions tab, under Systems): an eye on every house, the fabric's included; no quill |
+| `institutions-1440-2-one-hidden-staged.jpg`, `institutions-390-2-one-hidden-staged.jpg` | the first house hidden (staged): the closed lid |
+| `institutions-1440-3-after-edit-mode.jpg`, `institutions-390-3-after-edit-mode.jpg` | Edit mode off: the hidden house's closed lid after its name |
