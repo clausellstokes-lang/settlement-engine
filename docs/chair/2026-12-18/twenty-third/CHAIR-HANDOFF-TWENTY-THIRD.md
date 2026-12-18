@@ -397,3 +397,122 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     grey blot built, at desk, old beside new; the forging screen built, on the combined copy; a plan with sizes for
     the town editor; a person's page drawn with the bookmark and the options beside each line; the look moves listed
     for striking (the sizes grown to the floors among them).
+
+- **Z-7 THE OWNER ASKS WHETHER THE TOWN EDITOR CAN BE DONE, AND THE FIRST MEASURE ANSWERS. TWO BUILDERS CLOSED AT
+  THEIR LINES AND ARE SUCCEEDED: CURES AFTER 6, EDIT KIT 2. THE SMALL LABELS GO TO THE OWNER'S FLOORS. THE KIT'S FIRST
+  BUILD READ WHOLE: ONE GUARANTEE MORE, G-P11, AND E11's SERVED FORM RULED (written 17:30 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORD, at about 17:25 UTC, letter for letter: "So is it doable?" It asks of the town editor of Z-5
+    points 5 to 8 (a free account adds or removes an institution, a crisis, a trade good or a person on a town not yet
+    canon, and everything worked out from them follows). ANSWERED at once, from AMEND 1's first measure (point 2),
+    which the chair had not yet read line by line and said so: yes, all of it can be done, and not all of it with what
+    stands today. The simulator can rebuild a town; it cannot yet change one thing and hold the rest still. That is
+    the piece to build: one scoped operation for each kind of change, people first. Nothing of it is built until the
+    owner orders it; a plan with sizes is owed (Z-6 point 8).
+  - 2. AMEND 1's PUSH 1, `cb220842f6c5` on `lane/amend-2026-12-18`: (M1), (M2), its STATE and its scripts; no file of
+    the product changed, by its report; NOT YET READ BY THE CHAIR. ITS OUTCOME, AS REPORTED: fourteen towns, thorp to
+    metropolis, forged twice each and equal both times; the two paths there are today (a rebuild from the settings,
+    and the pinned re-working behind the full editor) cannot add an institution or a crisis and leave the rest alone:
+    under the rebuild an added institution dealt again 337 of 424 people the change does not name, an added crisis 476
+    of 486; names held under every change; adding a trade good took in 6 towns of 14 and removing one in none of 9,
+    the switch reaching one of several writers of an export; a person added by the pinned path leaves the rest still
+    (1 of 492 moved, as 1 moves when nothing is changed at all, a fault of its own to name), but is a bare row with no
+    detail and no tie. One question is announced with (M7): 225's edits name a part by numbered places, and the places
+    shift when a thing is added or removed.
+  - 3. CURES AFTER 5 CLOSED AT ITS LINE at `2eaac2c441be8c6316da7f1d9302e29d3dda9732` on
+    `lane/cures-after-2026-12-17`, read by name, every commit pushed. Its pushes 25 to 30 are READ WHOLE by the chair
+    in what they change of the product and its cases (ten files: the one circle and its ring read by both circles, the
+    ring in the house's named gold; the sample card's line of tags at 14 px at every width; two cases of the About
+    page re-aimed to the words STRICT H 1 built as ruled; comments that named a line by its number; one word of the
+    runbook) AND STAND.
+  - 4. THE SHEET ARM, MEASURED BY CURES AFTER 5 AND STOPPED FOR THE CHAIR'S WORD, AS RULED (Z-6 point 4): of 653 font
+    sizes in 70 sheets that a route reaches, 88 stand under the owner's floors. 77 are one name, the small label's
+    size (`--lk-t5`, which reads `--oc-type-uiS`, 12.5 px), at a desk's width, in seventeen sheets of the dossier; 4
+    are the eyebrow's size (`--oc-type-eyebrow`) on `.oc-eyebrow` and `.oc-rubric`, under 12 px at a phone's width and
+    12 px at a desk's; 4 are in the Gallery's visit sheet (a maker's mark on a comment under 11 px at both widths, a
+    pinned mark and a count under 14 px at a desk's); 1 is the error box's code line at 12 px at a desk's; 2 are
+    `.lk-houses-links` at size nought, a device of layout that draws no text.
+  - 5. RULED, THE CURE BY THE OWNER'S FLOORS (nothing under 14 px on a desk, nothing under 12 px on a phone: the
+    owner's ruling in the decision queue; the sheets were never held to it), TOLD TO THE OWNER AT ONCE, THE OWNER'S TO
+    STRIKE: (a) the arm is built as a guard of its own, red first, before any cure; (b) the two names move, in one
+    commit of their own that can be taken back alone: the small label's size reads 14 px at a desk's width and keeps
+    its size at a phone's where that clears 12 px; the eyebrow's reads 12 px at a phone's width and 14 px at a desk's;
+    (c) then the Gallery's three sizes and the error box's line, each to the smallest size that clears the floor; (d)
+    the layout device is named in the guard with a check that it draws no text, never excused by a size; (e) every
+    case of look, of order and of a phone's overflow that the dossier has is run by name after (b), and a red that the
+    larger labels cause is cured where it lies, never by a smaller label; (f) pictures of the dossier, old beside new,
+    at 1440 and 390 px, from the built site, for the owner, BEFORE the lane joins the combined copy; (g) only then is
+    the inline census banked exactly (Z-6 point 4), never before the arm.
+  - 6. CURES AFTER 6, the successor on that lane, IS SEATED ON THIS ENTRY'S PUSH; its seating message is filed with
+    the next entry. The chain's start file and the lane's STATE bind it; its first work is point 5, then the STATE's
+    RESUME PLAN from L31.
+  - 7. BLOT 1's MEASURE (B0) CAME AT 17:14 UTC AND STANDS, answered at 17:16 UTC: the pair of inks is kept beside the
+    house's other inks in the one source the late sheet is made from, so that the first paint carries not one byte
+    more (page, first sheet and entry closure measured equal); the grey is an ink of the house's ramp, warm, with
+    paper words above the words' contrast floor and told from the black and from the pale wash; its fade runs on the
+    house's own named time and curve for ink; about forty sets of presses are named with the sign each carries for
+    chosen. WHERE A SET'S CHOSEN ONE IS NOT THE BLACK BLOT (the main tabs' box, the dossier's verbs, the segmented
+    press, the Gallery's tabs, the ledger's filters), the unchosen take the black under the pointer and the chosen one
+    takes no grey: LISTED FOR THE OWNER'S STRIKING, with one picture. Fold heads, filter summaries and links keep the
+    sign they have.
+  - 8. THE EDIT KIT (EDIT KIT 1), SECURITY CLASS BY GUARANTEE: K1 TO K4 AND ITS LAST PUSH READ WHOLE BY THE CHAIR
+    (`e9b4497078`, `c467a9770d`, `9d16f66f96`, `2817de5f1d78` on `lane/edit-kit-2026-12-18`: the kit's six files, the
+    History tab as its pattern, the bookmark's "Edit" line, the paid editor's line renamed "Full editor" as ruled, the
+    maker's read carrying the edits, three case files, STATE). THE BUILD STANDS: the kit is inert on every page but
+    the maker's own, held by cases with their plants; Edit mode's on and off lives on the page alone; an eye writes
+    where hides are kept, by the address the server reads as closed; an eye opened takes its writing away, so nothing
+    the share's defaults hide opens with it; the maker's words are drawn through the Description's cleaner in fixed
+    classes; while the paid editor is open the marks are off. EDIT KIT 1 CLOSED AT ITS LINE at that tip, every commit
+    pushed, nothing of the editing page built, its pictures owed.
+  - 9. ITS THREE QUESTIONS, RULED: (a) SECTION EYES: the kit invents no address. A section takes an eye only where the
+    page's hiding and the server both withhold that section today by an address of its own (the design's words: "that
+    can be hidden"). History carries card eyes alone, as built. The lane's STATE lists, tab by tab, each section that
+    cannot be hidden today, by its heading, for the owner to see. (b) The long form of a mark's spoken name waits for
+    the server's status read (Z-6 point 3); the short form stands until the chair relays the read's name and shape.
+    (c) The drafted names "Hide {part}", "Show {part}" and "Edit {part}" stand as drafted, FOR THE OWNER: they are
+    words of what a page shows to others, which the owner reads before they ship.
+  - 10. SIX CHANGES RULED ON THE KIT, one unit, K4b, built first by its successor and pushed alone: (a) A PART'S MARKS
+    NEVER LEAVE WITH ITS WORDS: in Edit mode a part always stands with its marks, on its first standing line, or on a
+    line of its own where no line of it stands; today an event's marks hang in its description's paragraph and leave
+    with it when the description's words are all deleted (Y-10 point 3 (e)), and with them the way back; a case, red
+    first. (b) EVERY COLOUR BY THE HOUSE'S NAME: the four inks a maker may choose are "the dossier's own inks" by the
+    design's words, each read by the name the dossier's sheets already give it, the gold quill by the house's named
+    gold, no literal and no fallback literal of the kit's own; a named ink that falls under the words' contrast floor
+    on the paper is named to the chair with its numbers and nothing changed. (c) AN EYE NAMES ITS ACT AND CARRIES NO
+    PRESSED STATE: its name changes with what a press will do, so it does not also say "pressed". (d) AN EYE THAT
+    FAILS SAYS SO: the eye returns to what the row holds, as built, and one line by the part says what happened and
+    the one thing to do, in the house's form for an error; its words drafted FOR THE OWNER. (e) THE MAKER'S READ
+    SURVIVES A TABLE WITHOUT THE COLUMN: where the database answers that the edits' column does not exist, the library
+    is read again without it and carries no edits, so that the order of two acts of the owner's hands (225 applied,
+    the site deployed) can never darken a maker's library; a case, red first. The runbook still says 225 first. (f)
+    G-P11, point 11.
+  - 11. A NEW GUARANTEE, G-P11, ONE WRITE MOVES ONE THING: a press on one eye changes that eye alone; a part's Save
+    changes that part's words alone. Its particulars went by message only, to the server's builder at 17:28 UTC, and
+    go to the kit's successor at its seating. THE CURE IS THE SERVER'S (EDIT MODE 6), on 225: one function that moves
+    one eye and one that saves one part's words, each on the row as it stands; the kit's eye and the editing page's
+    Save and rewind each go through one door that calls them, and the kit's own writes of the two lists leave. THE
+    KIT'S LANE IS NOT TO MERGE WITHOUT G-P11.
+  - 12. E11's SERVED FORM, RULED (Y-4 point 2 (b), Y-9 point 3 (f), Y-10 point 3 (d)), sent to the server's builder at
+    17:28 UTC: PLACE, THEN CUT. Which parts are cut is decided on the generated record by its own ids and names, never
+    by the maker's words. In what remains the maker's words are put in place as plain words, the generated words of
+    that place gone before any read is computed, so that every reader of the record keeps working and never meets
+    them. Then every cut by words runs over the result, the maker's words judged as the generated are. Beside the
+    record the reads send the look by place (the cleaned markup, font, size, ink) for exactly the places that came
+    through the cuts letter for letter; the stored list of edits is served to no one. Y-6 holds on the page. THE
+    READER'S HALF OF THE DRAWING: one part of the kit draws a field's words on the maker's page and on a reader's
+    alike, through the cleaner, in the fixed classes, a place whose words are all deleted left out, lead and all; the
+    readers' pages (EDIT PAGE 1's files) hand it the look alone, and the kit still draws no mark, name or tooltip
+    there. Built when the chair relays the server's shape; a case, red first.
+  - 13. EDIT KIT 2, the successor on `lane/edit-kit-2026-12-18`, IS SEATED ON THIS ENTRY'S PUSH; its seating message
+    is filed with the next entry. K4b first; then (K5.0), the measure of the editing page, sent to the chair before
+    any of it is built; then K5, THE EDITING PAGE, by `drawings/EDITING-PAGE.md` beside this file and Z-5. THE OTHER
+    TABS ARE NOT ITS: a builder of their own hangs them from the pattern, seated from the tip that holds K4b; from K4b
+    on, what a tab hands the kit (a part's marks, a field's words, whether a field stands, a kind's fields) is FROZEN,
+    and a change of it comes to the chair first.
+  - 14. THE DEPLOY ORDER, FOR THE OWNER'S CHECKLIST, unchanged and now with a floor under it: migration 225 is applied
+    before the site that reads it is deployed (point 10 (e) keeps the library readable if the order is ever missed).
+  - 15. THE TIPS, read by name at 17:25 UTC: `lane/edit-mode-2026-12-17` `19db6e1698ee`; `lane/edit-page-2026-12-18`
+    `d3f96142c421`; `lane/edit-kit-2026-12-18` `2817de5f1d78`; `lane/cures-after-2026-12-17` `2eaac2c441be`;
+    `lane/cures-browser-2026-12-18` `1fa43108c786`; `lane/forging-2026-12-18` `87fda4a9cd15` (two pushes, not yet
+    read); `lane/amend-2026-12-18` `cb220842f6c5` (not yet read); `lane/blot-2026-12-18` had no push yet; the combined
+    copy `lane/fifth-join-2026-12-13` `3dec08d47583` (the twelfth merge). EIGHT OF THE TEN PLACES ARE FILLED once the
+    two successors sit; a ninth is meant for the tabs.
