@@ -91,3 +91,29 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     guard is green: the two Edit mode lanes, the two fix-list lanes and the forging lane, with one security run before
     its push; (5) pictures of every changed page from the combined copy, old beside new; (6) the wording lessons, the
     Guide's sharing entry among them; (7) the rest of N-145 in the owner's priority order; (8) the close, unchanged.
+
+- **Z-2 THE FIVE BUILDERS SEATED BY POINTER; EDIT MODE 6 HOLDS THE E1 RULINGS BY MESSAGE (written 16:03 UTC on
+  2026-12-18).**
+  - 1. SEATED, each by pointer, by its seating message in `seats/` beside this file, the record standing at
+    `5c11f8da0b1d` (Z-1). Every tip was read by name at 15:56 UTC and was equal to Z-1 point 4; the two new branches
+    did not yet exist.
+
+| builder | seated (UTC) | branch | from |
+|---|---|---|---|
+| EDIT MODE 6 | 15:58 | `lane/edit-mode-2026-12-17` | `05ab163e558e`, its tip |
+| EDIT PAGE 1 | 15:59 | `lane/edit-page-2026-12-18`, new | `05ab163e558e`, the Edit mode lane's tip |
+| FORGING 1 | 15:59 | `lane/forging-2026-12-18` | `89a607923e5a`, the chair's commit upon the twelfth merge |
+| CURES AFTER 5 | 16:00 | `lane/cures-after-2026-12-17` | `38128474a62f`, its tip |
+| CURES BROWSER 1 | 16:00 | `lane/cures-browser-2026-12-18`, new | `38128474a62f`, the fix-list lane's tip |
+
+  - 2. EDIT MODE 6 read in and ended its first turn at 16:00 UTC, as its seating message orders. THE E1 RULINGS went
+    to it BY MESSAGE at 16:02 UTC, by guarantee, whole, each marked built or owed, as Y-19 point 4 (a) says; they
+    stand in no pushed file. By that message its first push, the plant for the sweep's service pin, does not end its
+    turn: it goes on to the measure that the ruling of 12:37 UTC (4 (a)) wants first, and its turn ends at that unit's
+    push or at a choice the measure leaves.
+  - 3. FIVE OF THE TEN PLACES ARE FILLED. The wording lessons and the rest of N-145 wait for the look, as the owner
+    ordered, and they change files the look still changes. A place is filled sooner where a builder nears its line (a
+    successor, seated without a gap), or where a builder's first measure shows a part of the look whose files lie
+    apart from every other builder's: the chair reads each first measure for that.
+  - 4. TOLD THE OWNER at 16:02 UTC, in the chat: where the release stands, the five builders and why, the seal's
+    placing and the media register's open row, the five signings still waiting. Nothing was asked.
