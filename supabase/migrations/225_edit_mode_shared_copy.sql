@@ -26,7 +26,7 @@
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
--- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
+-- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
 -- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
@@ -2059,6 +2059,154 @@ begin
     'backdrop', public._gallery_map_backdrop(row.map_data)
   );
 end $$;
+
+-- ── 9c. L5: a locked town begins no share and changes no way of sharing; a share can always be ended ──────────────
+-- 222's and 209's bodies, each changed by the test of the town's access alone; the three that end a share take none.
+create or replace function public.publish_settlement(target_id uuid)
+returns text                                          -- the slug
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  existing_slug text;
+  new_slug      text;
+  state         jsonb;
+  taken         text;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  -- Trust-boundary gate (059): a banned/disabled/soft-deleted account cannot
+  -- publish, even with a still-valid JWT.
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  -- Owner check: the row must belong to the calling user.
+  select public_slug, campaign_state into existing_slug, state
+    from public.settlements
+    where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if not found then
+    raise exception 'Not found or not owned by caller';
+  end if;
+
+  -- Canon gate (018, restored by 105): a settlement with a campaign lifecycle
+  -- may only be shared once canonized. Mirrors the client's isCampaignCanonized:
+  -- NULL campaign_state = no lifecycle = publishable.
+  if state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = ''
+  then
+    raise exception 'Only canonized settlements can be shared publicly';
+  end if;
+
+  -- 222: one way at a time. A players' link is parked (it opens the public page), never ended.
+  if existing_slug is null then
+    -- Mint a fresh slug; retry on the (vanishingly rare) collision.
+    loop
+      new_slug := public._make_public_slug();
+      begin
+        update public.settlements
+          set is_public = true,
+              public_slug = new_slug,
+              published_at = now(),
+              parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+              unlisted_slug = null,
+              visibility = 'public'
+          where id = target_id;
+        existing_slug := new_slug;
+        exit;
+      exception when unique_violation then
+        -- 222: only a taken public slug is cured by a new one; any other collision is raised, never looped on
+        get stacked diagnostics taken = constraint_name;
+        if taken is distinct from 'settlements_public_slug_unique' then raise; end if;
+      end;
+    end loop;
+  else
+    -- Re-publish (was unshared, now sharing again): keep the existing
+    -- slug so old links continue to resolve.
+    update public.settlements
+      set is_public = true,
+          published_at = now(),
+          parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+          unlisted_slug = null,
+          visibility = 'public'
+      where id = target_id;
+  end if;
+
+  return existing_slug;
+end;
+$$;
+
+create or replace function public.share_settlement_unlisted(target_id uuid)
+returns text
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare new_slug text; existing_slug text; parked_slug text; owns boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select true, unlisted_slug, parked_unlisted_slug into owns, existing_slug, parked_slug
+    from public.settlements where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if owns is null then raise exception 'Not found or not owned by caller'; end if;
+
+  -- (c) The link the players hold stands: an existing slug is returned unchanged,
+  -- with no write (222: a settlement with a players' link is not Public, by the constraint).
+  if existing_slug is not null then return existing_slug; end if;
+
+  -- 222: from Public, the settlement leaves the Gallery and the link it had comes back.
+  if parked_slug is not null then
+    update public.settlements
+      set is_public = false, visibility = 'unlisted',
+          unlisted_slug = parked_slug, parked_unlisted_slug = null
+      where id = target_id and user_id = auth.uid();
+    return parked_slug;
+  end if;
+
+  -- 222: one way at a time; nothing else of the listing is touched (is_featured, public_slug and every
+  -- share choice stay). Mint, retrying on the (astronomically unlikely) unique collision.
+  loop
+    new_slug := public._make_unlisted_slug();
+    if exists (select 1 from public.settlements where parked_unlisted_slug = new_slug) then continue; end if;
+    begin
+      update public.settlements
+        set is_public = false, visibility = 'unlisted', unlisted_slug = new_slug,
+            published_at = coalesce(published_at, now())
+        where id = target_id and user_id = auth.uid();
+      exit;
+    exception when unique_violation then
+      -- retry with a new slug
+    end;
+  end loop;
+  return new_slug;
+end;
+$$;
+
+create or replace function public.rotate_settlement_unlisted_slug(target_id uuid)
+returns text
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare new_slug text; has_link boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select (unlisted_slug is not null) into has_link
+    from public.settlements where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if has_link is null then raise exception 'Not found or not owned by caller'; end if;
+  if not has_link then raise exception 'Settlement is not shared as unlisted'; end if;
+
+  loop
+    new_slug := public._make_unlisted_slug();
+    begin
+      update public.settlements set unlisted_slug = new_slug
+        where id = target_id and user_id = auth.uid();
+      exit;
+    exception when unique_violation then
+    end;
+  end loop;
+  return new_slug;
+end;
+$$;
 
 -- ── 10. a row shared before 225 keeps its page: its copy is taken once, from the row as it stands ────────────
 update public.settlements s

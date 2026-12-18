@@ -1380,6 +1380,93 @@ describe("S5 (2) of 19:47 UTC: the survival line stands on what readers are sent
   });
 });
 
+describe("L5 of 20:44 UTC: a locked town begins no share and changes no way of sharing; a share can always be ended", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002906';
+  const BEGIN = ['publish_settlement', 'share_settlement_unlisted', 'rotate_settlement_unlisted_slug'];
+  const END = ['unpublish_settlement', 'revoke_settlement_unlisted', 'stop_sharing_settlement'];
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Lock Ford', 'town', $3::jsonb)`,
+      [T, OWNER, JSON.stringify({ name: 'Lock Ford', tier: 'town' })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const row = async () => (await w.q(`select is_public, public_slug, unlisted_slug, parked_unlisted_slug, visibility, shared_copy, shared_at
+    from public.settlements where id = $1`, [T]))[0];
+  /** The town brought, while active, to a way of sharing ('none', 'public' with a parked link, or 'link'), then set to a state. */
+  const at = async (way, state) => {
+    await w.q("update public.settlements set access_state = 'active' where id = $1", [T]);
+    await w.owner('select public.stop_sharing_settlement($1)', [T]);
+    if (way !== 'none') await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    if (way === 'public') await w.owner('select public.publish_settlement($1)', [T]);
+    await w.q('update public.settlements set access_state = $2 where id = $1', [T, state]);
+  };
+  const call = (fn) => w.tryIt(() => w.owner(`select public.${fn}($1)`, [T]));
+
+  it('locked, each state: every function that begins a share or changes its way is refused as a town not found, and the row is unchanged', async () => {
+    for (const state of ['inactive_plan', 'pending_delete']) {
+      for (const [way, fns] of [['none', ['publish_settlement', 'share_settlement_unlisted']], ['link', ['publish_settlement', 'rotate_settlement_unlisted_slug']],
+        ['public', ['share_settlement_unlisted']]]) {
+        for (const fn of fns) {
+          await at(way, state);
+          const r0 = await row();
+          expect(String((await call(fn))?.message), `${state}, ${way}: ${fn}`).toBe('Not found or not owned by caller');
+          expect(await row(), `${state}, ${way}: ${fn} leaves the row`).toEqual(r0);
+        }
+      }
+    }
+  });
+
+  it('locked, each state: every function that ends a share still ends it', async () => {
+    for (const state of ['inactive_plan', 'pending_delete']) {
+      for (const [way, fn, after] of [['public', 'unpublish_settlement', { is_public: false, parked_unlisted_slug: null }],
+        ['link', 'revoke_settlement_unlisted', { unlisted_slug: null, parked_unlisted_slug: null }],
+        ['public', 'stop_sharing_settlement', { is_public: false, unlisted_slug: null, parked_unlisted_slug: null }],
+        ['link', 'stop_sharing_settlement', { is_public: false, unlisted_slug: null, parked_unlisted_slug: null }]]) {
+        await at(way, state);
+        expect(await call(fn), `${state}, ${way}: ${fn}`).toBeNull();
+        expect(await row(), `${state}, ${way}: ${fn} ended it`).toMatchObject(after);
+      }
+    }
+  });
+
+  it('active: each begins and changes as before (the positive control)', async () => {
+    await at('none', 'active');
+    expect(await call('share_settlement_unlisted')).toBeNull();
+    const link = (await row()).unlisted_slug;
+    expect(link).toBeTruthy();
+    expect(await call('rotate_settlement_unlisted_slug')).toBeNull();
+    expect((await row()).unlisted_slug).not.toBe(link);
+    expect(await call('publish_settlement')).toBeNull();
+    expect(await row()).toMatchObject({ is_public: true, unlisted_slug: null });
+    expect(await call('share_settlement_unlisted')).toBeNull();
+    expect(await row()).toMatchObject({ is_public: false });
+  });
+
+  it('parity: each of the three equals its last writer\'s text (222, 222, 209) but for the test, and the chain serves 225\'s', async () => {
+    const fnText = (file, name) => {
+      const txt = readFileSync(`supabase/migrations/${file}`, 'utf8');
+      const head = `create or replace function public.${name}(`;
+      const at0 = txt.lastIndexOf(head);
+      expect(at0, `${file}: ${name}`).toBeGreaterThan(-1);
+      return txt.slice(at0, txt.indexOf('\n$$;', at0) + 4);
+    };
+    const TEST = " and access_state = 'active'";
+    for (const [name, file] of [['publish_settlement', '222_share_one_way.sql'], ['share_settlement_unlisted', '222_share_one_way.sql'],
+      ['rotate_settlement_unlisted_slug', '209_party_link_independent_idempotent_veiled.sql']]) {
+      const mine = fnText('225_edit_mode_shared_copy.sql', name);
+      expect(mine.split(TEST).length - 1, `${name}: the test, once`).toBe(1);
+      expect(mine.replace(TEST, ''), `${name}: equal to its last writer but for the test`).toBe(fnText(file, name));
+      const live = (await w.q(`select prosrc from pg_proc where proname = $1`, [name]))[0].prosrc;
+      expect(live.includes(TEST), `${name}: the chain serves 225's`).toBe(true);
+    }
+    for (const name of END) {
+      const live = (await w.q(`select prosrc from pg_proc where proname = $1`, [name]))[0].prosrc;
+      expect(live.includes('access_state'), `${name}: an end takes no test`).toBe(false);
+    }
+    expect(BEGIN.length + END.length).toBe(6);
+  });
+});
+
 describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named by the part, with the refusal; one part's words saved", () => {
   let w;
   const R = '00000000-0000-0000-0000-000000002b01';

@@ -101,6 +101,16 @@ gs = swap(gs, "    from public.settlements s\n   where s.public_slug = any (p_sl
           "    " + SHARED.replace("_shared_row(s0)", "_shared_row(s0, false)") + "\n   where s.public_slug = any (p_slugs[1:200])\n"
           "     and s.is_public = true\n     and s0.shared_copy is not null; -- 225: the summary as it stood at the press")
 
+# L5 (the chair's message of 20:44 UTC): a locked town begins no share and changes no way of sharing; a share can always be ended.
+# The three that begin or change are their last writers' bodies, changed by the test alone (the refusal a town not found gives).
+TEST = " and access_state = 'active'"
+pb = body('222_share_one_way.sql', 'create or replace function public.publish_settlement(target_id uuid)')
+pb = swap(pb, "where id = target_id and user_id = auth.uid();\n  if not found then", "where id = target_id and user_id = auth.uid()" + TEST + ";\n  if not found then")
+su = body('222_share_one_way.sql', 'create or replace function public.share_settlement_unlisted(target_id uuid)')
+su = swap(su, "where id = target_id and user_id = auth.uid();\n  if owns is null", "where id = target_id and user_id = auth.uid()" + TEST + ";\n  if owns is null")
+ro = body('209_party_link_independent_idempotent_veiled.sql', 'create or replace function public.rotate_settlement_unlisted_slug(target_id uuid)')
+ro = swap(ro, "where id = target_id and user_id = auth.uid();\n  if has_link is null", "where id = target_id and user_id = auth.uid()" + TEST + ";\n  if has_link is null")
+
 head = open('docs/chair/2026-12-17/twenty-second/edit-mode/head225.sql').read()
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
@@ -120,6 +130,9 @@ out += "\n-- ── 9a. the summaries read: 222's body, through the copy ──�
 out += gs + "\n"
 out += "\n-- ── 9b. the shared campaign map's member read: 217's body, its closed cards cut ────────────────────────────────\n"
 out += mp + "\n"
+out += "\n-- ── 9c. L5: a locked town begins no share and changes no way of sharing; a share can always be ended ──────────────\n"
+out += "-- 222's and 209's bodies, each changed by the test of the town's access alone; the three that end a share take none.\n"
+out += pb + "\n\n" + su + "\n\n" + ro + "\n"
 out += tail
 out = out.replace(' \u2014 ', ': ')  # the copied comments' long dashes, as the record's rule asks
 assert '\u2014' not in out
