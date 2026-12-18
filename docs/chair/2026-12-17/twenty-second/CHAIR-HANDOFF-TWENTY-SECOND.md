@@ -886,3 +886,27 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 5. PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records them.
   - 6. Y-30 STANDS as this amends it, and Y-20 point 3 with it. TIPS, read by name at 02:48 UTC on 2026-12-18,
     unchanged but for the record's own: as Y-21 gives them.
+
+- **Y-32 THE CHAIR'S VIEW OF THE FORGING SCREEN WITH THE SEAL, ASKED FOR (written 03:00 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-31's clips: "What do you think of the full forge animation / screen now?" Nothing is
+    ordered; what follows is the owner's to take or leave.
+  - 2. WHAT WORKS: the screen now tells one small story from start to finish: the journey plays behind the sheet, the
+    charter is written line by line, it is sealed, and the settlement opens. It moves as one, with no dead wait: the
+    film and the writing end together, then the seal. It has an ending: before the seal the screen stopped; now it
+    finishes. Everything on it is the site's own and the owner's seal closes it, so a still now says whose screen it
+    is, which closes the gap Y-30 point 2 names. Cream, black and one crimson: the seal is the only colour, so the eye
+    lands on it at the end; and at a seal's true size it reads as part of a document, not as a badge.
+  - 3. WHAT THE CHAIR WOULD LOOK AT NEXT, in order. (a) THE HAND-OFF (Y-29 point 3 (a)), now the weakest moment: right
+    after the most careful beat the sheet goes at once, the settlement's page shows its painting with "Laying out
+    Cnocby..." for about a third of a second, and then draws its own paper; the finish makes the cut stand out more. A
+    short crossfade from the sealed sheet into the settlement's paper would mend most of it; the sealed sheet becoming
+    the settlement's paper would mend all of it. (b) THE TOTAL WAIT: the owner's ruling that the screen plays through
+    with no skip (the screen's own code notes it) stands and is not reopened. With the seal the screen takes about 3.8
+    to 10.8 s on every forge, rerolls included: on the largest settlements the lines come about one a second, slow to
+    watch, and on the smallest the film runs at up to about six times its own speed. If it ever feels long in use, one
+    window for every size (4 to 7 s, say) would even out both ends; that is the owner's pacing call. (c) THE MOULDING:
+    about a third of a second, so at its own speed it may read more as a red dot turning into the seal than as wax
+    taking the stamp; if so, only that step lengthens a little, to about half a second. Best judged on the built
+    screen, not the clip.
+  - 4. Y-31 STANDS, and Y-20 point 3 with it. TIPS, read by name at 02:59 UTC on 2026-12-18, unchanged but for the
+    record's own: as Y-21 gives them.
