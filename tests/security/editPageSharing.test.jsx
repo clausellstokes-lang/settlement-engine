@@ -5,9 +5,11 @@
  * What is guaranteed:
  *   G-P4  the Sharing form and its presses are offered to the maker alone: never on another person's settlement, never to a
  *         signed-out reader, never on a settlement not saved.
- *   G-P5  the status line is the server's answer (the chair's Z-3 point 3): while it is not known, neither "Your shared page
- *         is up to date." nor "You have changes your shared page doesn't show yet." shows; the page computes no answer of
- *         its own (no read of the shared copy, no second cut). Between presses the form promises nothing the server does
+ *   G-P5  the status line is the server's answer (the chair's Z-3 point 3; U2f: `shared_page_status`, read as `shared` and
+ *         `up_to_date` alone): "Your shared page is up to date." exactly when it answers so, the other line when it answers
+ *         not; while it is not known, or the read fails, neither shows; the page computes no answer of its own (no read of
+ *         the shared copy, no second cut). Asked when Sharing opens and once after each write, never on a timer, never while
+ *         typing; a field typed and not yet kept, or another way chosen, reads as a change whatever it answers. Between presses the form promises nothing the server does
  *         not do: the switch and the fields are kept on the row with no press; only "Share" and "Update shared page"
  *         press; "Stop sharing" stops with no press.
  *   E10   the Gallery's filters read only generated facts that readers can see: never an edited word, never a closed thing.
@@ -28,6 +30,9 @@ import { join } from 'node:path';
 const sent = [];
 /** The row the maker's own read returns (with its copy). */
 let ownRow = null;
+/** U2f: the status read, asked apart from the writes, and what it answers. */
+const asked = [];
+const statusRead = vi.hoisted(() => ({ answer: { data: null, error: null } }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (table) => {
     const b = { table };
@@ -41,7 +46,9 @@ vi.mock('../../src/lib/supabase.js', () => {
     isConfigured: true,
     supabase: {
       from: (t) => builder(t),
-      rpc: (name, args) => { sent.push({ rpc: name, args }); return Promise.resolve({ data: name === 'update_shared_page' ? '2026-12-18T00:00:00Z' : 'zq-slug', error: null }); },
+      rpc: (name, args) => {
+        if (name === 'shared_page_status') { asked.push(args); return Promise.resolve(statusRead.answer); }
+        sent.push({ rpc: name, args }); return Promise.resolve({ data: name === 'update_shared_page' ? '2026-12-18T00:00:00Z' : 'zq-slug', error: null }); },
       auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
     },
   };
@@ -70,7 +77,7 @@ function sharedRow(over = {}) {
   return { ...row, shared_copy: copy, shared_at: '2026-12-18T00:00:00Z', ...over };
 }
 
-beforeEach(() => { sent.length = 0; ownRow = null; });
+beforeEach(() => { sent.length = 0; ownRow = null; asked.length = 0; statusRead.answer = { data: null, error: null }; });
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 const status = () => document.querySelector('.ms-status')?.textContent ?? null;
@@ -132,6 +139,44 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
       expect(src.length, `${f} is read`).toBeGreaterThan(200);
       expect(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), f).not.toMatch(/shared_copy|shared_at/);
     }
+  });
+
+  test('U2f: the server answers up to date: the first line; answers not: the other; the read fails: neither', async () => {
+    statusRead.answer = { data: { shared: true, way: 'gallery', up_to_date: true }, error: null };
+    await mount(sharedRow(), null);
+    expect(status()).toBe(SHARING.upToDate);
+    cleanup();
+    statusRead.answer = { data: { shared: true, way: 'gallery', up_to_date: false }, error: null };
+    await mount(sharedRow(), null);
+    expect(status()).toBe(SHARING.changes);
+    cleanup();
+    statusRead.answer = { data: null, error: { message: 'refused' } };
+    await mount(sharedRow(), null);
+    expect(screen.getByRole('button', { name: SHARING.update }), 'anchored: the form is drawn').toBeTruthy();
+    expect(status()).toBeNull();
+    cleanup();
+    statusRead.answer = { data: { shared: false, way: null, up_to_date: null }, error: null };
+    await mount(sharedRow(), null);
+    expect(status(), 'the server says not shared').toBeNull();
+  });
+
+  test('U2f: asked once when Sharing opens, once after each write, never while typing; a field typed reads as a change', async () => {
+    statusRead.answer = { data: { shared: true, way: 'gallery', up_to_date: true }, error: null };
+    await mount(sharedRow(), null);
+    expect(asked).toEqual([{ target_id: 'zq-save' }]);
+    expect(status()).toBe(SHARING.upToDate);
+    fireEvent.change(document.getElementById('ms-title'), { target: { value: 'Zq typ' } });
+    fireEvent.change(document.getElementById('ms-title'), { target: { value: 'Zq typed' } });
+    expect(asked, 'never while typing').toHaveLength(1);
+    expect(status(), 'typed and not kept: a change').toBe(SHARING.changes);
+    await act(async () => { fireEvent.blur(document.getElementById('ms-title')); });
+    expect(asked, 'once after the field is kept').toHaveLength(2);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.no })); });
+    expect(asked, 'once after the switch').toHaveLength(3);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.update })); });
+    expect(asked, 'once after the press').toHaveLength(4);
+    await act(async () => { await new Promise((r) => setTimeout(r, 1200)); });
+    expect(asked, 'never on a timer').toHaveLength(4);
   });
 
   test('a town never shared: no line, and the press reads "Share"', async () => {

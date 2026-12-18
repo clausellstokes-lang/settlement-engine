@@ -59,6 +59,12 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   then green. Every returned line is held FOR THE OWNER.
 - U2e PICTURES: `docs/chair/2026-12-18/twenty-third/edit-page/pictures/` with its README (ten, at 1440 and 390 px, from the
   built site; the shared states drawn by staging the saved town's fields in the browser's own saves, no server written).
+- U2f THE STATUS, BUILT: one door, `src/lib/sharedPage.js :: fetchSharedPageStatus`, to 225's `shared_page_status(target_id)`
+  (the server lane's STATE, S2, at `197ab8da`), read as `shared` and `up_to_date` alone. The two sentences from that answer and
+  nothing else; asked when Sharing opens and once after each write the maker makes on the form (a field kept, a switch, the
+  press, a new link, Stop sharing), never on a timer, never while typing; while the answer is not known, or the read fails,
+  neither shows; a field typed and not yet kept, or another way chosen, reads as a change. Cases in EPS (21 of 21), red first on
+  `ee92dc2b`, five plants each red.
 - NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
@@ -120,9 +126,9 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | Stop sharing | `stop_sharing_settlement`, at once, no press |
 | a field typed | a row update of that Sharing field (kept as typed; readers see it at the press) |
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
-| the status | none yet: the server's answer (Z-3 point 3), its read not yet standing; neither sentence shows |
+| the status | `shared_page_status` (U2f), read as `shared` and `up_to_date` alone; asked on opening and after each write |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 19 of 19
+## Cases (`tests/security/editPageSharing.test.jsx`): 21 of 21
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -137,6 +143,7 @@ Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` abs
 | G-P10 (b) | the switch's own press writes the switch alone | a pin on `d3f96142` (it held); the hides added to the switch's write: red |
 | G-P10 (c) | the switch shows what the row holds, follows it when it changes; not known, neither is chosen and the press is inert | red on `d3f96142`; a guess of Yes: red; the follow taken out: red |
 | G-P10 (c) the read | the library's list read selects `gallery_share_dm` | a pin |
+| G-P5 the server's answer (U2f) | up to date as answered, the other line as answered; neither on failure or not shared; asked on opening and once after each write, never on a timer or while typing; typed reads as a change | red on `ee92dc2b`; five plants: red |
 | P1 (U2e) | on Private "Yes" shown chosen, "No" not pressable, nothing written; P1's sentence there and not the switch's line; back on Public the row's value and the line; on Private the press does not wait on the switch | red on `e1b56871`; three plants: red |
 | E10 (U2c) | the press writes the listing's facts, equal with and without edits and with every eye closed | red on `f76d0ab0` (none written); an edit handed to the helper: red |
 | the chronicle's line (U2c) | shown on Public letter for letter, not on Private | red on `0fbd21ca` (absent); the line taken out: red |
@@ -267,7 +274,7 @@ Nothing.
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z entries
    newer than Z-1 naming EDIT PAGE, and this STATE. `git fetch origin lane/edit-mode-2026-12-17` and read its STATE's
    stored shapes and its newest commits' words: the server half moves beside this lane.
-2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 19 of 19, `tests/ui/makerSharingLive.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
+2. `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 21 of 21, `tests/ui/makerSharingLive.test.jsx` 15 of 15, `tests/ui/makerCommunity.test.jsx`,
    `tests/ui/editModeVerbsInTheBox.test.jsx`.
 3. U2 waits on the chair's reading. Then THE READERS' SIDE (Z-4 point 6): "Preview as reader" drawn from the server's read
    for the maker (Z-3 point 2: never a cut made on the page), a closed card drawn by its name alone, with no empty box, in

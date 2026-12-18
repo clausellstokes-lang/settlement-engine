@@ -16,9 +16,9 @@
  * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" acts at once
  * (`stop_sharing_settlement`), with no press.
  *
- * THE STATUS (G-P5; the chair's Z-3 point 3): the server's answer alone, "up to date" exactly when a press now would change
- * nothing readers are sent. While the answer is not known, neither sentence shows; the server's read does not stand yet, so
- * none shows. Once it stands, a field typed and not yet kept, or another way chosen, reads as a change whatever it says. NO CANON BEFORE SHARING (point (7)): the check stays in ShareToGallery.jsx, unused here.
+ * THE STATUS (G-P5; the chair's Z-3 point 3; U2f): the server's answer alone (`shared_page_status`), "up to date" exactly
+ * when a press now would change nothing readers are sent. While the answer is not known, or the read fails, neither sentence
+ * shows. Once it stands, a field typed and not yet kept, or another way chosen, reads as a change whatever it says. NO CANON BEFORE SHARING (point (7)): the check stays in ShareToGallery.jsx, unused here.
  *
  * THE MAKER ALONE (G-P4): drawn only on the maker's own saved town for a signed-in maker (MakerCommunity.jsx :: makerSharingStands).
  * No browser storage is read or written (G-P9).
@@ -32,7 +32,7 @@ import { SHARING as W } from '../../copy/sharing.js';
 import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
-import { updateSharedPage } from '../../lib/sharedPage.js';
+import { updateSharedPage, fetchSharedPageStatus } from '../../lib/sharedPage.js';
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
@@ -91,7 +91,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
   const [newSlug, setNewSlug] = useState(/** @type {string | null} */ (null));
-  // the server's answer: true (up to date), false (changes), null (not known). No read gives it yet (Z-3 point 3).
+  // the server's answer: true (up to date), false (changes), null (not known): `shared_page_status`, asked when Sharing opens
+  // and once after each write the maker makes on the form; never on a timer, never while typing (U2f)
   const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(/** @type {string | null} */ (null));
@@ -99,10 +100,16 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const live = useRef(true);
   useEffect(() => () => { live.current = false; }, []);
 
+  const ask = useCallback(async () => {
+    const a = await fetchSharedPageStatus(saveId);
+    if (live.current) setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
+  }, [saveId]);
+  useEffect(() => { ask(); }, [ask]);
   const refresh = useCallback(async () => {
-    // after any write the old answer is stale: not known until the server's read gives it again
+    // after any write the old answer is stale: not known until the server answers again
     if (live.current) setAnswer(null);
-  }, []);
+    await ask();
+  }, [ask]);
 
   /** Keep what is typed on the row (it reaches readers only at the press). */
   const keepFields = async (over = {}) => {

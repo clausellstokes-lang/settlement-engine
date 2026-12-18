@@ -35,7 +35,8 @@ vi.mock('../../src/lib/supabase.js', () => {
     isConfigured: true,
     supabase: {
       from: (t) => builder(t),
-      rpc: (name) => { sent.push({ rpc: name }); return Promise.resolve({ data: 'zq-slug', error: null }); },
+      // the status read is a read, asked apart (U2f; its own cases stand in editPageSharing): it answers nothing here
+      rpc: (name) => { if (name === 'shared_page_status') return Promise.resolve({ data: null, error: null }); sent.push({ rpc: name }); return Promise.resolve({ data: 'zq-slug', error: null }); },
       auth: { getSession: () => Promise.resolve({ data: { session: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
     },
   };
