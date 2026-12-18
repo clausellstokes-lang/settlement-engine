@@ -1,0 +1,114 @@
+TOWN PEOPLE 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 19:20 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. On 2026-12-18 the owner ordered a TOWN EDITOR: on a saved town that is not yet canon, a maker on
+any plan adds and removes institutions, crises, trade goods and people, and for a person picks another option for each
+attribute the site prints, and everything that follows from the change follows, and nothing else moves. The owner's
+words are in Z-5, Z-7, Z-8 and Z-9 of this chair's file, letter for letter. A measure was made first: AMEND 1's
+`docs/chair/2026-12-18/twenty-third/amend/MEASURE.md`, which is on your branch. It found that a town editor cannot
+stand on a rebuild from the town's settings (four people in five who were not touched are drawn again), nor on today's
+pinned path alone: it needs its own SCOPED operations, one per kind of change. You build the first of them, the ones
+for PEOPLE, and the one door every such operation passes through.
+
+READ FIRST, WHOLE: `START-AMEND-1.txt` beside this file (the owner's words up to then and the nine rules R1 to R9);
+MEASURE.md, every section; Z-8 points 13 to 15 and Z-9 of this chair's file (the owner's later words and the chair's
+rulings D2 to D4). Then the code MEASURE.md names for people: `src/generators/npcGenerator.js`,
+`src/generators/people/representatives.js`, `src/generators/people/ties.js`, `src/generators/narrativeGenerator.js`
+(its `generateCoherence`), `src/generators/people/castPowers.js`, `src/domain/regenerationDelta.js`,
+`src/domain/campaign/canon.js`, `src/domain/edit/dmLayer.js` (to know the pinned path; you do not build on it).
+
+THE NINE RULES AS THEY STAND NOW. R1 nothing changes that the change does not cause. R2 a change is shown before it is
+applied (what it adds, changes and removes) and can be undone. R3 the maker's own words and hides survive a change;
+where the thing they sat on is gone they are told of, never dropped silently and never laid on another thing. R4 fit
+and reasons: by the owner's later word a thing that does not fit is OFFERED WITH A WARNING, never refused. R5 what is
+upstream decides, what is downstream follows only where it must: an option is offered only if it fits what is above
+it; what is below is kept where it still fits and dealt again where it does not. R6 a pick changes the town; typed
+words change only the text. R7 one change at a time, on a working copy that "Save" stores and "Cancel" throws away. R8
+before canon only. R9 the theme: every page from the site's own parts and words.
+
+THE CHAIR'S RULINGS YOU BUILD ON (Z-9). D2: no new id is minted on an institution or a power: they stay known by name,
+as the share veil knows them, and the town editor never makes two of one name. A PERSON'S ID IS FROZEN ON THE CARD: no
+scoped operation makes it again from the house's name; a person the maker adds takes a new id from a counter kept in
+the town's record, never used twice in that town, so that nothing addressed to a removed person can land on a new one.
+D3: "before canon only" holds at the one door below and on the page; no server rule is built. D4: the town editor
+stands behind Edit mode's own door (the maker's own saved town, signed in, any plan); you touch no gate, no word about
+money, and nothing in `src/lib/viewerAuthority.js`.
+
+WHAT YOU BUILD, in this order, each unit pushed alone with STATE current. All of it is DOMAIN AND STORE work: no page,
+no mark, no word on a screen is yours (the pages are another builder's, on the Edit kit's branch).
+
+(P0) THE ONE DOOR, pushed alone first, its full sha sent to the chair at once (another builder is seated on that
+commit). A new folder `src/domain/townEdit/`. In it one function that every town change passes through, and a table of
+the kinds of change that other builders add to by ONE import line each (name that line FOR THE MERGER). The door takes
+the saved town and one change and returns either the next town with the change's DELTA, or a refusal with a code; it
+never changes what it was handed (your cases hand it a deep-frozen town); it refuses a canon town (`isCanonSave`) with
+a typed refusal and writes nothing; the same town and the same change give the same result, every time. THE DELTA is
+the list of what the change adds, changes and removes, each line naming the thing (a person by id, an institution or a
+power by name), the field where one applies, and its cause. With the door, THE PROOF OF R1 as one helper for every
+builder's cases: it walks the town before and after and fails on any difference the delta does not list. Fit the
+shapes to what the store really holds and say them in STATE in plain words; the names are yours. Nothing in this
+folder reads the store, the browser, the network or a clock.
+
+(P1) ADD AND REMOVE A PERSON. ADD: the maker gives a name or asks the simulator for one of the town's culture, a role
+the simulator knows, and an institution of this town or none; the simulator fills the rest as it fills any person, on
+a stream of that person's own keyed by the new id, reading the lines the town's people have already taken so that none
+is used twice; then their tie is drawn with the new person alone as its source, their memberships are worked out, and
+their goal is dealt on their own stream. No other person's card changes except where the delta says so (the other end
+of the new tie). REMOVE: any person. What named them is cleaned: ties from and to them and the names inside those
+ties' words, a handler that pointed at them, a role they held in a crisis's cast, and any stored line that names them;
+a line that must be written again is written by the simulator's own writer for that line on that line's own stream,
+and the delta lists it. What is left without a person (an institution with no one to speak for it, an empty seat, an
+empty role) is LISTED in the delta, not hidden. Before you build a removal that would leave a page printing an empty
+line, measure which pages assume the person and send the chair the list: that ends your turn. A typed name passes the
+site's own civility guard before it is stored; say in STATE where it is asked.
+
+(P2) THE WORKING COPY (R7, R2), in the store: one town edit at a time in memory, never in browser storage: it begins
+from the saved town, takes one change at a time through the door, keeps each step so that one press steps back (down
+to the saved town), and ends by "Save" (ONE write of the town through the library's existing writer for a saved town;
+the maker's hides and words are not written by it) or by "Cancel" (thrown away, nothing written). A failed save keeps
+the working copy. After a save, what the maker's hides and words no longer sit on is given as a list for the page to
+show (R3); you find it by address, never by position. Name the functions in STATE for the pages' builder.
+
+(P3) A PERSON'S ATTRIBUTES, ANOTHER OPTION (the owner's word of Z-5: a person's page with every attribute on it). For
+each attribute THE SITE PRINTS, in the simulator's order (MEASURE.md (M5): gender and name; title; temperament and
+flaw; secret; standing; presentation; hooks; tie; goal): one function that lists the options that fit what is above
+it, drawing nothing, from the same pools the simulator draws from and filtered as the simulator filters; and one kind
+of change that sets the attribute to a chosen option or asks the simulator for another (its own draw on a stream keyed
+by the person, the attribute and the count of asks). What is below the changed attribute is kept where it still fits
+and dealt again where it does not, and the delta shows which before the change is applied. Where no other option fits,
+the function says so, and the maker is left with typed words (the Edit kit's quill, not yours). NEVER the looks, the
+tell or the speech: no function of yours lists, sets or returns them (X-48 on the record); your cases pin it.
+
+THE GUARANTEES YOU HOLD, each a case, red first on your base, with a plant that reds it, taken out with the file's
+sha256 shown equal. T1 (R1): on the fourteen towns of AMEND 1's scripts and one town of each size, every operation
+changes nothing its delta does not list. T2: the door never changes its input and gives the same result twice. T3
+(R8): a canon town is refused and nothing is written. T4: after a removal no id and no stored line in the town names
+the person, the listed lines aside. T5: a new person's id is never one the town has used. T6: no change of yours opens
+a hide, moves a hide or a maker's word to another thing, or writes one. T7 (X-48): as (P3) says. T8: no draw is taken
+from the town's own streams in an order that could move another person (the proof is T1 on every town). T9: forging is
+untouched: no file under `src/generators/` changes what a forged town holds; if a scoped operation needs a function
+there split so that it can be called alone, the split leaves every forged town equal, and you show it (the forge's own
+cases green by name; no stored copy re-recorded).
+
+WHAT IS ANOTHER BUILDER'S, NOT YOURS: the fit of an institution, the sizes, and the Compendium's page (TOWN FIT 1,
+`lane/town-fit-2026-12-18`); the weight of an institution that is too big for its town and the rule on institutions in
+operation (TOWN WEIGHT 1, `lane/town-weight-2026-12-18`); adding and removing an institution, a crisis and a trade
+good (builders seated on your (P0)); every page, mark and word (a builder on the Edit kit's branch); migration 225,
+the share veil, the Edit kit and the Sharing form (the Edit mode builders): you change none of their files. A file of
+the simulator outside what T9 allows, a gate, a golden or stored copy, a migration: not yours; stop and tell the
+chair.
+
+THE RULE ON TURNS. (P0)'s message does not end your turn; nor does (P1)'s or (P2)'s. Send one message at each push
+(what stands, what you chose, what you found) and go on. End your turn after (P3)'s push, at a stop, or at the measure
+named in (P1). A find of yours about what a page could give away goes to the chair BY MESSAGE ONLY; your pushed notes
+say only that a finding was sent.
+
+WORDS. You draw no page, but your refusals and your delta carry codes, not sentences: the sentences are the pages'
+builder's, drafted old beside new for the owner. Where you must name a thing in a comment or in STATE, use the site's
+words: "forge" for making a town, "regenerate" for making a part again, "the simulator" for what makes it,
+"institution", "size".
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/town-people/STATE.md` on your lane: the door and the delta in plain
+words, so that another builder can add a kind of change from STATE alone; what is built; each case with its red first
+and its plant; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME PLAN at its foot. Near your line, close as a
+successor's start file says: STATE whole, its RESUME PLAN current, every commit pushed, one message to the chair.

@@ -695,3 +695,158 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     on each NONE and each old test by name; read push 31 of the list and see its pictures; say to the owner in so many
     words the correction of point 4; show the owner the Sharing words old beside new with the drafted lines of Z-7
     point 9 (c) and Z-6.
+- **Z-9 THE OWNER ORDERS THE TOWN EDITOR BUILT ("Then do it") AND RULES THAT AN INSTITUTION COUNTS ONLY WHILE IT
+  WORKS. D2, D3 AND D4 RULED. FOUR START FILES: THREE TOWN EDITOR BUILDERS AND THE BUILDER OF EDIT MODE'S OTHER TABS.
+  TWO SUCCESSORS SEATED. THE SHARING FORM'S LINES RETURN, WITH ONE FIND AND ONE MORE CORRECTION OF THE CHAIR'S OWN
+  (written 19:20 UTC on 2026-12-18).**
+  - 1. THE TWO SEATINGS OF Z-8 point 17, DONE on that entry's push (`31f9fb916686`): EDIT MODE 7 at 18:44 UTC from
+    `0130dbfd65f44a196b74342dc1abd7fb0105a5bd` on `lane/edit-mode-2026-12-17`; CURES BROWSER 2 at 18:45 UTC from
+    `242bddda86c387f6d333ca85cd8542e1f957a01f` on `lane/cures-browser-2026-12-18`. Their seating messages are filed
+    with this entry: `seats/SEAT-EDIT-MODE-7.txt` and `seats/SEAT-CURES-BROWSER-2.txt`. A NEW RULE FOR A
+    SECURITY-CLASS SUCCESSOR, in its seat: after reading in it sends one line and ENDS ITS TURN, so that the chair's
+    private message starts its next turn; a message of the chair's reaches a builder only when its turn ends, and EDIT
+    MODE 6 closed with three rulings unread for that reason.
+  - 2. THE SERVER HALF. EDIT MODE 6 CLOSED AT ITS LINE at `0130dbfd65f4` having built the first step of its order
+    alone, `9b3eab285eeb`: READ WHOLE BY THE CHAIR (the migration's change against its generator's, the cases, the
+    helper, STATE) AND IT STANDS. What it guarantees, by label: the press takes the retiring frozen page away and
+    keeps every hide; S1, the preview for the signed-in maker alone, which writes nothing and equals what a reader is
+    sent after a press; S2, the status for the signed-in maker alone; the parity of the guarantees' sentences with the
+    simulator's own. Its four choices RULED by message at 18:57 UTC: three stand; the fourth stands only with a pin
+    that EDIT MODE 7 builds before anything else (label: the server's test for a house of crime answers as the
+    simulator's own does, row by row over the catalogue). EDIT MODE 7's ORDER: that pin; then the maker's words named
+    by the part (D1) with the two functions of G-P11; then its STATE's third step, after which it ends its turn; then
+    E11 in its served form; then its fifth step, where the chair placed two cures more, by label: a share that begins
+    takes the frozen page away as the press does; what is sent holds only what a page may draw (X-48 on the record).
+    The particulars went by message alone.
+  - 3. THE TWO FUNCTIONS OF G-P11, their WORKING NAMES AND CONTRACTS, told to the server's and the kit's builders:
+    `save_dossier_part` takes the town, a part's address and the list of that part's fields as they stand after the
+    save (each a field with its words and their look; a field put back is absent; an empty list puts the whole part
+    back), replaces exactly that part's entries on the row as it stands in one statement, and returns the row's whole
+    list of edits after the write. `set_dossier_eye` takes the town, one address and whether it is closed (never a
+    toggle), writes exactly what the kit's own writer writes for that eye, and returns the row's hides after the
+    write. Both are for the signed-in maker alone. The server's builder may rename them and tells the chair.
+  - 4. THE KIT. K4b (`b469c9fff938`, Z-8 point 16) READ WHOLE AND IT STANDS. (K5.0), the editing page's six open
+    points, RULED at about 18:46 UTC: (i) the page's Save has ONE writer, the server's function of point 3; its cases
+    stub that door. (ii) The leave question is asked on the site's own navigation too: `src/hooks/useRoute.js` is
+    granted for one named change, a leave guard that its two navigating functions ask, which changes nothing while no
+    guard is set; named FOR THE MERGER; no browser prompt on a reload or a closed tab (listed for striking). (iii)
+    Each kind of part gains the heading of its section and, where needed, the keys of its plain lines that are not
+    fields; pushed alone as `20e09e08c533efaf56854230e222b595a54f73e6`, from which the kit's hand-off is frozen again.
+    (iv) The page draws the section's heading, each field under its lead, and a kind's plain lines as plain words; a
+    bar, a badge or a figure is NOT drawn on the editing page in this build: A DIFFERENCE FROM
+    `drawings/EDITING-PAGE.md`, listed for striking and owed to the owner in so many words. (v) Drafted names, the
+    owner's to strike: "Editing {part}", "Name", "Description", "Lasting effect {n}". (vi) The refusal's line,
+    drafted: "Could not save this. Try again."; where the maker is no longer signed in, the site's existing line,
+    named to the chair before the push. One unit more is ruled after the page (K6): where a regeneration leaves a hide
+    or an edit holding no longer, the maker is told which. A SLIP OF THE CHAIR'S (rule 29): that message was stamped
+    18:50 by guess; the clock read 18:47 just after it went; corrected to the builder in the same turn.
+  - 5. THE SHARING FORM. EDIT PAGE 1's `8944a12895` (the listing's facts written by the press, E10) and `e1b56871ec`
+    (the old panel's guarantees set against the live form, thirty-one test files in one table, with eight live cases)
+    READ WHOLE AND BOTH STAND. RULED at 19:09 UTC, its ten open points and one find of the chair's. THE FIND, P1: the
+    private link's page is the players' page and never sends a secret, whatever the secrets switch holds and whatever
+    eye is open; that is built on purpose and stays; yet the live form drew "Hide all secrets" with "Yes" and "No" on
+    Private as on Public, promising there what the server does not do. RULED: with Private chosen the pair shows "Yes"
+    and "No" cannot be pressed, and under the label stands the old caption's sentence, letter for letter: "Players who
+    open this link do not see what the settlement hides by default, such as criminal institutions." Choosing Private
+    writes nothing. A private link that showed an opened secret to players would change what players can be sent: the
+    owner's own order, told to the owner as such at 19:10 UTC. WHAT RETURNS TO THE FORM, none of it on the owner's
+    list of what goes (EDIT MODE 1's start file, point (7)): the line that hiding is not protection, read from its one
+    entry; "New link" for a private link with its error, and the link's caption as ruled on 2026-12-16; the two notes
+    shown where the way of sharing changes; the narrated switch with its lines, each shown only where true. THE TEST
+    CENSUS of the old panel's mounts is carried to the live form by a new case, the old case left as it is until the
+    old panel goes; one lint walker is granted one additive change of its reach; the publish gate FAILS CLOSED where
+    no record is handed to it. Then, in order: the status drawn from the server's answer and asked sparingly (when
+    Sharing opens and once after each write the maker makes there, never on a timer); then the readers' side, "Preview
+    as reader" from the server's read for the maker.
+  - 6. A CORRECTION OF THE CHAIR'S OWN (rule 18), the second on this form after Z-8 point 4. The chair had ruled the
+    line "Your email stays private." dropped from the live form. A line that tells a maker what a page shows to others
+    is not dropped without the owner, and two tests pin it. WITHDRAWN: on Public the old sentence returns whole, "Your
+    email stays private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the
+    Gallery page." Told to the owner at 19:10 UTC.
+  - 7. THE OWNER'S WORDS SINCE Z-8, letter for letter. At about 18:40 UTC, on the chair's rule of Z-8 point 15, which
+    named "the largest" (the owner quotes the chair's three lines; the two bullet marks are written here as hyphens):
+    "Careful with this because they could put in multiple of higher or lower tiered: One size too big: the powers it
+    backs gain a strong share, and its trade becomes one of the town's main incomes. - Two sizes or more: it becomes a
+    power of its own, the largest, and the largest income. The town's government still governs, in name. - Too small
+    for the town: it keeps its services and its person, and adds almost nothing to income or power." The chair
+    answered at 18:43 UTC that its rule broke with more than one, and replaced it (point 8). At about 18:47 UTC: "Then
+    do it". THE TOWN EDITOR IS ORDERED AS A BUILD. At about 18:53 UTC, sent before a stop of the owner's: "And those
+    institutions as well as all institutions only have economic and political influence contributions when in
+    operation. So even if you have an institution, if it's in siege or isolated then that institution is either
+    contributing nothing or in appropriately diminished form. If trade dependent and without self sufficiency in
+    settlement". The owner stopped the chair twice (at about 18:49 and 18:52 UTC); the chair answered the last message
+    alone and did nothing else, as a stop requires. At about 18:56 UTC: "Please continue whatever I stopped".
+  - 8. THE RULE OF WEIGHT AS ANSWERED (the chair's position, the owner's to strike; NOTHING OF IT IS BUILT INTO THE
+    SIMULATOR). WEIGHT, NEVER RANK: the town's own powers hold 100 between them as today; each institution that is too
+    big carries a weight by how many sizes it stands above the town: one size 25, two sizes 75, three or more 150, the
+    ceiling. One size too big: the weight goes to the power it backs. Two sizes or more: a power of its own under its
+    own person. Then every share is worked out again to 100 by the largest remainder; income the same way with the
+    same weights. Too small: it keeps its services and its person and weighs nothing. THE STOPS ON PILING UP: in a
+    ladder only the larger form weighs; no institution weighs twice; prosperity moves one step at most, once; order
+    never matters; taking one out puts every figure back exactly. IN OPERATION (the owner's word of 18:53), for every
+    institution: its weight is its size weight times how far it works: in full where it needs no traded good or the
+    town supplies what it needs; by half where it needs a traded good the town does not supply and the road is poor or
+    closed; not at all under siege; the income line by the same factor; every figure returns exactly when the siege
+    lifts. Worked examples for a village at Council 45, Elders 30, Temple 25: one institution three sizes too big 60,
+    18, 12, 10; two 38, 38, 11, 7, 6; five about 18 each with the village's own powers 11 between them; one at two
+    sizes 43, 26, 17, 14; one a single size too big backing the Council 56, 24, 20; the first cut off from trade 43,
+    26, 17, 14, and under siege 45, 30, 25. TOLD TO THE OWNER AS NOT KNOWN: the simulator's "depends on trade" means
+    "needs a traded good", and an institution that lives on people passing through carries no mark; what a siege does
+    to power and income today is not measured; "half" and the three weights are first settings, to be tried on real
+    towns before anything is fixed; other crises that stop work are not in the rule.
+  - 9. D2, D3 AND D4 RULED (AMEND 1's MEASURE.md (M10) left them to the chair and the owner; each is the owner's to
+    strike). D2, IDS: NO NEW ID IS MINTED ON AN INSTITUTION OR A POWER. The measure proposed one; the chair measured
+    that the share veil on the page names a card by its own id where the card has one (the server's reading must agree
+    with the page's), so that a new id on an institution would move the address of every hide laid on it: a change of
+    the veil, security class, for no gain the first builds need. Institutions and powers stay known by name, the town
+    editor never makes two of one name, and a hide or a word whose thing is gone is told of, never laid on another
+    thing. A PERSON'S ID IS FROZEN ON THE CARD, and a person the maker adds takes a new id from a counter kept in the
+    town's record, never used twice in that town. The known limit stands as before: a renamed power's own address
+    breaks. D3, "BEFORE CANON ONLY" holds in two places: the one door every town change passes through, and the page
+    (the marks are not drawn on a canon town, and the door's refusal has its words). NO SERVER RULE IS BUILT: after
+    canon the simulation itself writes the town, so the server cannot tell an edit from a tick, and a maker who went
+    round the page would change only their own town; no migration. D4, THE FREE DOOR: the town editor stands behind
+    Edit mode's own door (the maker's own saved town, signed in, any plan); the paid editor's gate and everything that
+    hangs on it are not touched; no word about money is written by any builder. The owner's words of Z-5 are read as
+    making the pick of another option free as well; said to the owner for striking.
+  - 10. WHO BUILDS WHAT (the town editor; about forty-five builder turns by the measure with the owner's later words).
+    On branches made at AMEND 1's tip `6a69553748aaf114db7a1b3745195acfa27b1fc9`, which is the combined copy with the
+    measure and its scripts: TOWN PEOPLE 1 (`lane/town-people-2026-12-18`, `prompts/START-TOWN-PEOPLE-1.txt`): THE ONE
+    DOOR every town change passes through, with the list of what a change adds, changes and removes and the proof that
+    nothing else moved; adding and removing a person; the working copy that "Save" stores and "Cancel" throws away;
+    another option for each attribute of a person that the site prints. TOWN FIT 1 (`lane/town-fit-2026-12-18`,
+    `prompts/START-TOWN-FIT-1.txt`): whether an institution fits a town and why not, drawing nothing; its sizes from
+    the catalogue alone (the floor with the population a row asks, and the owner's suggested ceiling); what it would
+    take in; the Compendium's Institutions page with one line of sizes and a filter by size; the list a maker picks
+    from, nothing left out for not fitting. TOWN WEIGHT 1 (`lane/town-weight-2026-12-18`,
+    `prompts/START-TOWN-WEIGHT-1.txt`): what the simulator does today, measured; the rule of point 8 as one function
+    outside the simulator's run; THE TABLES THE OWNER READS, on two forged towns of each size, before the rule is
+    fixed; it proposes the list of institutions that live on people passing through. THEN, each seated on TOWN PEOPLE
+    1's first commit: the builder of institutions with the absorbing applied; then crises; then trade goods, which
+    first need one list with one writer. THEN THE PAGES, on the Edit kit's branch once its editing page stands: the
+    marks that add and remove in Edit mode's column, the adding pages, a person's page with its bookmark, the list of
+    a change's consequences drawn in the new look, "Save", "Cancel" and the step back. THE RULE OF WEIGHT GOES INTO
+    THE SIMULATOR ONLY AFTER THE OWNER HAS SEEN THE TABLES; the stored copies it moves are the owner's to sign.
+    Forging is untouched by every one of the three first builders, by guarantee.
+  - 11. EDIT MODE'S OTHER TABS: EDIT TABS 1, SECURITY CLASS BY GUARANTEE, on `lane/edit-tabs-2026-12-18` made at the
+    kit's `20e09e08c533efaf56854230e222b595a54f73e6`; `prompts/START-EDIT-TABS-1.txt`. One tab a unit, each pushed
+    alone, by the kit's own recipe: NPCs first, after which it ends its turn and the chair reads the first hang whole;
+    then Relationships, Power, Overview, the four tabs of stored words, and the three of eyes only. An eye only where
+    the veil and the server both withhold the part by an address of its own; a quill only on stored words the maker
+    may change; none on what is in an institution, what the simulator works out, the Compendium's foundations or a
+    line composed as the page draws; nothing of how a person looks, talks or fidgets; the eye of a secret waits for
+    the server's builder.
+  - 12. THE TIPS, read by name at 19:18 UTC: `lane/edit-mode-2026-12-17` `197ab8da1ebb` (EDIT MODE 7's first push, not
+    yet read); `lane/edit-page-2026-12-18` `e1b56871ec5a` (read); `lane/edit-kit-2026-12-18` `20e09e08c533` (read as
+    far as `b469c9fff938`; the heading's commit to be read); `lane/cures-browser-2026-12-18` `b66fc84eb048` (CURES
+    BROWSER 2's first push, not yet read); `lane/cures-after-2026-12-17` `3a1b75ebfc9c` (push 31, not yet read);
+    `lane/forging-2026-12-18` `531550125582` and `lane/blot-2026-12-18` `e1df7a8c6cf0` (both DONE, not yet read);
+    `lane/amend-2026-12-18` `6a69553748aa` (CLOSED); the combined copy `lane/fifth-join-2026-12-13` `3dec08d47583`,
+    the twelfth merge.
+  - 13. OWED BY THE CHAIR, in this order: seat the four builders of points 10 and 11 on this entry's push; read EDIT
+    MODE 7's first push whole; read the forging screen's and the grey blot's pushes, look at their pictures and show
+    the owner both built; read the fix-list's push 31 and the browser table's push; seat the builder of institutions
+    when TOWN PEOPLE 1's first commit stands; show the owner the weight's tables when they stand. OWED TO THE OWNER in
+    so many words: the Sharing form old beside new with what returns; the editing page's difference from its drawing
+    (point 4 (iv)); the chair's wrong acceptance of Z-8 point 4; the drafted lines and names of point 4; D2 to D4 in
+    plain words.

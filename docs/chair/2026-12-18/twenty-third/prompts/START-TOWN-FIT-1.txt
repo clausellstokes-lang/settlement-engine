@@ -1,0 +1,101 @@
+TOWN FIT 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 19:20 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. On 2026-12-18 the owner ordered a TOWN EDITOR: on a saved town that is not yet canon, a maker on
+any plan adds and removes institutions, crises, trade goods and people, and everything that follows from the change
+follows, and nothing else moves. The owner's words are in Z-5, Z-7, Z-8 and Z-9 of this chair's file, letter for
+letter. A measure was made first: AMEND 1's `docs/chair/2026-12-18/twenty-third/amend/MEASURE.md`, which is on your
+branch. You build what the adding page for INSTITUTIONS will read before anything is added: whether an institution
+fits the town and why not, its sizes, what it would take in, and the list a maker picks from; and you show the sizes
+on the Compendium's own page.
+
+THE OWNER'S WORD THAT BINDS YOU, of about 18:10 UTC, letter for letter: "In institutions tab add a row of what tier
+it's available to. You have the floor for each based on population but a suggested cieling as well and maybe a filter
+by tiers as well is suggested. Also to institutions and the likes, we aren't excluding anything. They can force it,
+but an appropriate warning should serve that it may break the system logic. And with any higher than tier institution
+or lower than tier institution, they affect economy and power disproportionately. If you have a village with a huge
+casino, then the casino likely has the most economic stranglehold and political influence in the settlement. Also
+don't forget subsumstion logic." The chair's reading, Z-8 points 14 and 15: NOTHING IS EXCLUDED: every institution of
+the catalogue is offered to a town of every size, and one that does not fit carries a warning with its reasons; the
+weight of one that is too big is another builder's; the absorbing (the code calls it subsumption) is yours to answer
+and another builder's to apply.
+
+READ FIRST, WHOLE: `START-AMEND-1.txt` beside this file (the nine rules R1 to R9; R4 as the owner's later word amends
+it: warn, never refuse); MEASURE.md, every section, (M3) twice; Z-8 points 13 to 15 and Z-9 of this chair's file. Then
+the code: `src/generators/steps/assembleInstitutions.js` and the five passes MEASURE.md (M3) names,
+`src/data/institutionalCatalog.js`, `src/data/institutionLadders.js`, `src/generators/steps/subsumptionPass.js`,
+`src/data/constants.js` (the sizes and their populations), `src/generators/lookups.js`, and the Compendium's files
+`src/components/compendium/CatalogTabs.jsx`, `CatalogHubs.jsx` and `institutionSearchEntries.js`.
+
+WHAT YOU BUILD, in this order, each unit pushed alone with STATE current. Your domain files go in a new folder
+`src/domain/townEdit/` (another builder, TOWN PEOPLE 1, makes the same folder on its own branch with other files: take
+file names that say "house" or "institution", and name FOR THE MERGER that the folder is shared).
+
+(F0) MEASURE. Send the chair ONE message, at most 300 words and one table: every guard that decides whether the
+simulator seats an institution, by file, and for each whether it is a RULE (it can be answered without a draw) or a
+CHANCE; which of them the forge's own force already steps over (Z-8 point 14 (a)); and how the Compendium's
+Institutions page is drawn today (its entries, its facts lines, its filters). The message does not end your turn.
+
+(F1) THE FIT OF AN INSTITUTION, one function that DRAWS NOTHING: for a town and an institution of the catalogue it
+answers whether the simulator could have seated it there by its rules, and where not, EVERY reason, each as a code
+with the facts it needs (the town's size and the institution's sizes, a population the row asks for, a route or
+terrain or resource it needs or forbids, a group in which the town already holds the one seat, the world's law on
+magic, the land). It also answers HOW MANY SIZES the institution stands above or below the town (nought where it is of
+the town's size), which the weight's builder reads. A chance is not a reason: an institution the simulator might or
+might not have seated FITS. Cases: over the fourteen towns of AMEND 1's scripts and one town of each size, every
+institution the simulator seated by its own rules fits; the function is handed a source of chance that fails when
+asked and never asks it; each kind of reason is shown on a town built for it, with a plant.
+
+(F2) THE SIZES of an institution, one source for every page: the smallest size at which the simulator offers it, with
+the population the row asks for where it asks one; and the largest size at which the catalogue lists it, which the
+owner calls the suggested ceiling. Read from the catalogue alone; no second list is kept by hand. A case pins the two
+against the catalogue for every row.
+
+(F3) WHAT IT WOULD TAKE IN: for a town and an institution, which institutions of the town it would absorb as the
+larger form of the same ladder, and which institution of the town would absorb it; read from the ladders the absorbing
+step reads, drawing nothing and changing nothing. Cases on a town with each rung of a ladder.
+
+(F4) THE COMPENDIUM'S INSTITUTIONS PAGE: each institution's entry gains ONE line of its sizes, with the other facts
+lines where they stand; and the page gains a filter by size, drawn as that page draws its other filters. Draft the
+words for the chair BEFORE you push this unit, old beside new (there is no old): the label is "Size" (the site says
+"size", never "tier"); the line reads as a span in the site's own size words, for example "Village to city", "Town and
+larger", "Hamlet only"; where the row asks a population, the line says it. The page's look stays as it is: no new box,
+no new colour, no text under 14 px on a desk or 12 px on a phone (MEASURE.md, THE PAGES' SKETCH). Pictures from the
+BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server: the page with the line, and the
+filter in use, at 1440 and 390 px, under `docs/chair/2026-12-18/twenty-third/town-fit/pictures/` with a README in
+plain words. The page's existing cases stay green by name; a line you move is told to the chair.
+
+(F5) THE LIST A MAKER PICKS FROM, as data only (the adding page is another builder's): for a town, every institution
+of the catalogue that the town does not hold, grouped as the Compendium groups them, each with its facts as the
+Compendium prints them, its sizes, its fit with its reasons, and what it would take in; with the size filter and the
+search the Compendium's page has. Nothing is left out for not fitting. What the Compendium's own page does not show to
+a reader is not offered here either; say in STATE which rule of the page you followed, by file and line.
+
+THE GUARANTEES YOU HOLD, each a case, red first on your base, with a plant that reds it, taken out with the file's
+sha256 shown equal. H1: no function of yours draws, and none changes the town it is handed (deep-frozen in your
+cases). H2: every institution the simulator seated by its rules fits. H3: nothing is excluded for not fitting. H4:
+forging is untouched: no file under `src/generators/` or `src/data/` changes what a forged town holds; you READ the
+guards, you do not move them, and where reading them needs a function exported, the export changes no behaviour (the
+forge's own cases green by name; no stored copy re-recorded). H5 (X-47 on the record): no line of yours prints the
+NAME of a district, a quarter or a tavern of a town; a kind of institution is not a name.
+
+WHAT IS ANOTHER BUILDER'S, NOT YOURS: the one door every town change passes through and the people (TOWN PEOPLE 1,
+`lane/town-people-2026-12-18`); the weight of an institution that is too big and the rule on institutions in operation
+(TOWN WEIGHT 1, `lane/town-weight-2026-12-18`); adding and removing an institution, with the absorbing applied (a
+builder seated later); the adding page, its marks and its words (a builder on the Edit kit's branch); the Edit mode
+builders' files. A gate, a golden or stored copy, a migration, a word about money: not yours; stop and tell the chair.
+
+THE RULE ON TURNS. (F0)'s message does not end your turn. Send one message at each push and go on. The words of (F4)
+go to the chair before that unit's push and end your turn; the chair's answer starts your next. End your turn also
+after (F5)'s push, and at a stop or a find. A find of yours about what a page could give away goes to the chair BY
+MESSAGE ONLY.
+
+WORDS. A reason is a code with its facts; the sentence a maker reads is drafted by you old beside new for the chair,
+one short sentence a reason, in the site's words ("size", "institution", "the simulator", "forge"), with no machinery
+word, and it is the owner's to strike. Draft also the ONE warning line the owner asked for, to stand where a maker
+forces an institution that does not fit.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/town-fit/STATE.md` on your lane: each function in plain words, so
+that the pages' builder and the institutions' builder can call it from STATE alone; what is built; each case with its
+red first and its plant; the words drafted, old beside new; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME
+PLAN at its foot. Near your line, close as a successor's start file says.

@@ -1,0 +1,82 @@
+EDIT TABS 1's START FILE (a builder of the twenty-third chair, SECURITY CLASS BY GUARANTEE; the text of point 5 of its
+seating message after the words that open it; written 19:20 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. Edit mode on the maker's own page is built as a KIT hung once and inert everywhere else, and its
+pattern stands on ONE tab, History (EDIT KIT 1 and EDIT KIT 2, `lane/edit-kit-2026-12-18`). You hang the kit on every
+other tab of the dossier, one tab at a time, by the kit's own recipe, on a branch of your own made at the kit's commit
+`20e09e08c533efaf56854230e222b595a54f73e6`, from which the kit's hand-off is frozen. EDIT KIT 2 goes on beside you on
+its own branch with the editing page (K5): it does not change what you are handed without the chair.
+
+READ FIRST, WHOLE: the kit's STATE on your branch, `docs/chair/2026-12-18/twenty-third/edit-kit/STATE.md`: THE KIT, IN
+PLAIN WORDS; TO HANG A TAB; FROZEN FROM K4b ON; "Every other tab, and the files it would touch"; the sections on what
+cannot be hidden today, on parts composed as the page draws, and on rows where a stored word sits beside a bar. Then
+`START-EDIT-KIT-1.txt` and `START-EDIT-PAGE-1.txt` beside this file, with what they name (EDIT MODE 1's start file
+with the owner's design points (1) to (7), Y-2 point 2 and Y-4 to Y-11 of the twenty-second chair's file), and Z-3 to
+Z-9 of this chair's file. Then the pattern itself, whole: History's tab as the kit left it, the kit's files, and the
+pattern's cases.
+
+WHAT YOU BUILD: EACH TAB HUNG, ONE TAB A UNIT, EACH PUSHED ALONE, in this order. (1) NPCs. (2) Relationships. (3)
+Power. (4) Overview. (5) Economics, Resources, Outlook and Defense: stored words only. (6) Institutions, Services and
+Magic: eyes only. The tabs whose words are composed as the page draws (Crisis, Foundations, Daily Life, Traditions,
+Rumors, Guidance, Plot Hooks) take no quill; give each the eyes its cards can take and say so in STATE. Notes,
+Chronicle, Versions and Community take nothing.
+
+THE RULES OF A HANG, each binding on every tab. (a) By the recipe: `PartMarks` on the part's first line that always
+stands; a single part's fixed address in its fold's head; every field's words through `FieldWords`; every lead's line
+kept only where `useFieldStands()` says so; the kind and its fields declared. (b) AN EYE ONLY WHERE BOTH THE VEIL AND
+THE SERVER WITHHOLD THE PART BY AN ADDRESS OF ITS OWN (`src/domain/display/galleryVeil.js`, its kinds of card and
+their ids). Where a part has no such address it takes no eye; list it in STATE under the kit's own heading for the
+owner, and invent no address. (c) A QUILL ONLY ON WORDS STORED IN THE TOWN'S RECORD THAT THE MAKER MAY CHANGE. NO
+QUILL, and no kind declared, on: what is in an institution; anything the simulator works out (shares, ratings,
+figures, status words, a bar); the Compendium's foundations; a line composed as the page draws (the owner's word of
+Z-5, point 7: "They cannot edit what's in an institution or derived calculations if the engine such as power and the
+likes or foundations from the compendium."). (d) NOTHING OF HOW A PERSON LOOKS, TALKS OR FIDGETS: no kind of yours
+declares such a field, and no line of yours prints one (X-48 on the record); the NPCs tab's cases pin it. (e) A PART
+IS NAMED BY ITS ADDRESS, NEVER BY ITS PLACE IN A LIST (Z-8 point 2); an item that is no card of the veil takes no
+quill until the chair relays how such an item is named. (f) THE EYE OF A SECRET waits: the server's builder has not
+yet stated its mark. Build every other eye; draw none on a secret, a goal or another private line; say in STATE which
+parts wait. (g) AN EYE'S PRESS GOES THROUGH THE KIT'S ONE DOOR ALONE (`toggleHide`), and a quill's through `openPart`:
+no tab of yours writes a hide or an edit by any other road, and none reads or writes browser storage. (h) THE KIT'S
+FROZEN HAND-OFF IS NOT CHANGED: `PartMarks`'s props, `FieldWords`'s props, `useFieldStands`, the shape of
+`PART_KINDS`. If a tab cannot be hung without a change, stop and tell the chair what the tab needs. (i) YOUR KINDS GO
+IN NEW FILES, one a tab, under `src/domain/editKit/kinds/`, joined into `PART_KINDS` by ONE import line in the kit's
+file, which you name FOR THE MERGER: the kit's builder is changing that file beside you. (j) A row whose bar sits
+beside a field drawn by `FieldWords` hides its bar where the field holds an edit. (k) The marks' names are the kit's:
+"Hide {part}", "Show {part}", "Edit {part}", the part named as the page prints it; you draft no new line without
+sending it to the chair old beside new. (l) At a phone's width the marks float as the pattern's do; no text under 14
+px on a desk or 12 px on a phone; no new colour, box or shadow.
+
+THE GUARANTEES YOU HOLD, each a case for each tab, red first on your base, with a plant that reds it, taken out with
+the file's sha256 shown equal. G-T1 (G-P1 in its kit form): with the kit inert, the tab draws no eye, no quill, no
+mark, no word, no tooltip and no accessible name of the kit, and its markup is equal to the tab's markup on your base:
+no shared page and no "Preview as reader" can show one. G-T2: in Edit mode every part that the rules give an eye or a
+quill carries it, and no part that the rules deny one carries it (a census over the tab's parts against your kinds,
+not a sample). G-T3: rule (g), by a census of the tab's writes. G-T4: rule (d). G-T5: a part's marks never leave with
+its words (an edit whose words are all deleted leaves the marks standing). G-T6: the tab's existing cases stay green
+by name; none is deleted, skipped, weakened or given more time. New cases that guard what a page shows to others go in
+new files under `tests/security/` named `editTabs` and the tab's name.
+
+WHAT IS ANOTHER BUILDER'S, NOT YOURS: the kit's own files and the editing page (EDIT KIT 2); the Sharing form, the
+readers' pages and "Preview as reader" (EDIT PAGE 1, `lane/edit-page-2026-12-18`); migration 225, the veil's server
+half and the two functions that write one eye and one part (EDIT MODE 7, `lane/edit-mode-2026-12-17`);
+`src/domain/display/galleryVeil.js` and `publicSafe.js`, which you read and never change; the town editor (the
+builders named TOWN on their own branches), whose marks will later stand in the same column: leave the column's order
+as the kit made it. A gate, a migration, a golden or stored copy, a word about money: not yours; stop and tell the
+chair.
+
+THE RULE ON TURNS. Push the NPCs tab alone, send the chair one message (what stands, every part with its marks in one
+table, what waits and why, what you chose), and END YOUR TURN: the chair reads the first hang whole before the pattern
+is repeated. After the chair's answer, each further tab is pushed alone with one message and you go on without
+waiting; end your turn after tab (6), at a stop, or at a find. A FIND OF YOURS about what a page could give away goes
+to the chair BY MESSAGE ONLY; your pushed notes say only that a finding was sent.
+
+PICTURES of each tab, from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server: Edit
+mode on, one part hidden, and the page after Edit mode, at 1440 and 390 px, under
+`docs/chair/2026-12-18/twenty-third/edit-tabs/pictures/` on your lane, with a README in plain words. The chair looks
+first, then shows the owner on the combined copy of the site.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/edit-tabs/STATE.md` on your lane: tab by tab, every part with its
+address, its marks and its fields; what waits and for whom; each case with its red first and its plant; the words
+drafted, old beside new; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME PLAN at its foot. Near your line,
+close as a successor's start file says: STATE whole, its RESUME PLAN current, every commit pushed, one message to the
+chair.

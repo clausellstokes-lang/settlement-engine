@@ -1,0 +1,111 @@
+TOWN WEIGHT 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 19:20 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. On 2026-12-18 the owner ordered a TOWN EDITOR: on a saved town that is not yet canon, a maker on
+any plan adds and removes institutions, crises, trade goods and people. The owner's words are in Z-5, Z-7, Z-8 and Z-9
+of this chair's file, letter for letter. Nothing is excluded: a maker may force an institution far too big or too
+small for the town, with a warning. The owner then ruled what such an institution must DO to the town, and that every
+institution counts only while it is working. The chair answered with a rule (Z-9, given whole below). It is the
+chair's position, the owner's to strike, and NOT YET TRIED ON REAL TOWNS. You try it: you measure what the simulator
+does today, you build the rule as one function outside the simulator's run, and you make the tables the owner will
+read before the rule is fixed. Until the chair's word after those tables, nothing of the simulator changes.
+
+THE OWNER'S WORDS THAT BIND YOU, letter for letter. At about 18:10 UTC: "And with any higher than tier institution or
+lower than tier institution, they affect economy and power disproportionately. If you have a village with a huge
+casino, then the casino likely has the most economic stranglehold and political influence in the settlement. Also
+don't forget subsumstion logic." At about 18:40 UTC, on the chair's first rule, which named "the largest": "Careful
+with this because they could put in multiple of higher or lower tiered". At about 18:53 UTC: "And those institutions
+as well as all institutions only have economic and political influence contributions when in operation. So even if you
+have an institution, if it's in siege or isolated then that institution is either contributing nothing or in
+appropriately diminished form. If trade dependent and without self sufficiency in settlement".
+
+THE RULE AS THE CHAIR ANSWERED IT (Z-9). (a) WEIGHT, NEVER RANK. The town's own powers hold 100 between them as the
+simulator gives them today. Each institution that is too big for the town carries a weight by how many sizes it stands
+above the town: one size 25, two sizes 75, three sizes or more 150, and 150 is the ceiling. (b) ONE SIZE TOO BIG: its
+weight goes to the power it backs (the backing the Compendium prints for it). TWO SIZES OR MORE: it is a power of its
+own, named for the institution, under the institution's own person. (c) Then every share is worked out again to 100,
+by the largest remainder; the simulator already holds such a function for a neighbour's powers
+(`src/generators/power/renormalizeFactionPower.js`). (d) INCOME the same way, with the same weights: the institution's
+trade takes its part among the town's incomes. (e) TOO SMALL for the town: it keeps its services and its person and
+weighs nothing, however many there are. (f) THE STOPS ON PILING UP: in a ladder only the larger form weighs; no
+institution weighs twice; the town's prosperity moves one step at most, once, whatever the number; the order in which
+institutions were added never matters; taking one out puts every figure back exactly. (g) IN OPERATION, for every
+institution: its weight is its size weight times how far it is working. An institution that needs no traded good works
+in full. One that needs a traded good which the town supplies itself works in full. One that needs a traded good the
+town does not supply, on a road that is poor or closed, works by half. Under siege it does not work at all. The income
+line follows the same factor. When the siege lifts or the road opens, every figure returns exactly. (h) THE WORKED
+EXAMPLES (a village whose powers stand at Council 45, Elders 30, Temple 25): one institution three sizes too big: 60,
+18, 12, 10. Two of them: 38, 38, 11, 7, 6. Five: about 18 each, the village's own powers 11 between them. One at two
+sizes: 43, 26, 17, 14. One a single size too big that backs the Council: 56, 24, 20. The first of these cut off from
+trade: 43, 26, 17, 14; under siege: 45, 30, 25. (i) WHAT THE CHAIR TOLD THE OWNER IT DID NOT KNOW: "depends on trade"
+in the simulator today means "needs a traded good" (`src/generators/economy/economicState.js`, its trade
+dependencies); an institution that lives on people passing through (an inn, a market, a house of games) carries no
+such mark; what a siege does to power and to income today was not measured; "half" is the chair's setting; other
+crises that stop work are not in the rule.
+
+READ FIRST, WHOLE: `START-AMEND-1.txt` beside this file (the nine rules; R1 above all: nothing changes that the change
+does not cause); AMEND 1's `docs/chair/2026-12-18/twenty-third/amend/MEASURE.md` on your branch; Z-8 points 13 to 15
+and Z-9 of this chair's file. Then the code: `src/generators/powerGenerator.js` and the folder
+`src/generators/power/`, `src/generators/economicGenerator.js` and the folder `src/generators/economy/`
+(`economicState.js` whole), `src/generators/steps/assembleInstitutions.js` (its part named "Out-of-tier forced
+institutions"), `src/generators/structuralValidator.js` (its marks for an institution of another size),
+`src/data/institutionLadders.js`, and the Compendium's facts for an institution
+(`src/components/compendium/CatalogTabs.jsx`, the lines "Backing" and "Flows into").
+
+WHAT YOU BUILD, in this order, each unit pushed alone with STATE current.
+
+(W0) MEASURE, reading only. Send the chair ONE message, at most 400 words and two tables. Table one: how each power's
+share and each income line is made today, by file and function, and what part an institution has in each (none, a
+count, a named row). Table two: what each of these does TODAY to the power shares and to the incomes of a real town,
+measured by running the simulator on towns of your choosing with the change and without it: an institution forced one,
+two and three sizes too big; one too small; a siege; a road that is poor or closed; a traded good the town does not
+supply. Say also how many of the catalogue's institutions the simulator marks as needing a traded good, and PROPOSE
+THE LIST of institutions that live on people passing through and carry no mark, by catalogue name, with one reason
+each: the owner sees that list. The message does not end your turn.
+
+(W1) THE RULE AS ONE FUNCTION THAT DRAWS NOTHING and changes nothing it is handed, in a new folder
+`src/domain/townEdit/` (two other builders make the same folder on their own branches with other files: take file
+names that say "weight", and name FOR THE MERGER that the folder is shared). A town in; out, for each institution, how
+many sizes it stands above or below the town, its size weight, how far it is working and the reason, and its weight;
+the powers after, to 100; the income lines after. The count of sizes is TOWN FIT 1's to answer on its own branch
+(`lane/town-fit-2026-12-18`); until the two meet, read it from the catalogue yourself in one small function and name
+it FOR THE MERGER. Cases, red first, each with a plant: the worked examples of (h), figure for figure; the stops of
+(f), one case each; order never matters; taking one out returns the town's own figures exactly; a town with nothing
+too big comes out as it went in.
+
+(W2) THE TABLES FOR THE OWNER. Try the rule on real towns: two forged towns of each of the six sizes, each with one,
+two and five institutions too big at one, two and three sizes, with institutions too small, and each again under siege
+and cut off from trade. For each: the powers and the incomes before and after, as tables a person can read, in plain
+words, under `docs/chair/2026-12-18/twenty-third/town-weight/tables/`, with a README that says, faults first and
+numbered: where the rule gives a town that reads wrong, and why; which setting you would change (25, 75, 150, half,
+the ceiling, the rule of (b) where the town holds no power of the backing's kind), with the table the other setting
+gives beside it; what the rule should do for an institution OF THE TOWN'S OWN SIZE that is not working (the owner's
+"all institutions": measure what the simulator does today under (W0), then propose the smallest rule that makes it
+true, and show its table); and which other crises stop an institution's work in the simulator's own data. Push, send
+the chair one message, and END YOUR TURN. The chair shows the owner.
+
+(W3) ONLY AFTER THE CHAIR'S WORD: the rule laid into the town editor's change for an institution (with the builder of
+that change) and into the simulator's own run for a forged town with forced institutions, a siege or a closed road.
+That changes what forged towns hold: the stored copies it moves are the owner's to sign, and you re-record none.
+
+THE GUARANTEES YOU HOLD, each a case with a plant. Q1: through (W0) to (W2) no file under `src/generators/` or
+`src/data/` changes: forging is untouched, no stored copy moves. Q2: your function draws nothing and changes nothing
+it is handed (deep-frozen in your cases). Q3: (f), each stop. Q4: the shares always sum to 100 and none is negative.
+
+WHAT IS ANOTHER BUILDER'S, NOT YOURS: the one door every town change passes through and the people (TOWN PEOPLE 1,
+`lane/town-people-2026-12-18`); the fit, the sizes and the Compendium's page (TOWN FIT 1); adding and removing an
+institution; every page, mark and word on a screen; the Edit mode builders' files. A gate, a golden or stored copy, a
+migration, a word about money: not yours; stop and tell the chair.
+
+THE RULE ON TURNS. (W0)'s message does not end your turn, nor does (W1)'s push. (W2)'s push ends it. A stop or a find
+ends it at once.
+
+WORDS. Draft, old beside new for the chair (there is no old), the lines a maker would read: the warning's count where
+several institutions do not fit ("3 institutions do not fit Kabahcoatl's size." is the chair's draft) and the line
+where institutions larger than the town hold most of its power ("Institutions larger than Kabahcoatl hold most of its
+power."). The site says "size", never "tier"; "institution"; "the simulator"; no machinery word.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/town-weight/STATE.md` on your lane: the rule and the function in
+plain words; what is measured, with the command for each figure; each case with its red first and its plant; the words
+drafted; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME PLAN at its foot. Near your line, close as a
+successor's start file says.
