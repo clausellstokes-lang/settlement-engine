@@ -1,0 +1,120 @@
+TOWN HOUSE 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 19:51 UTC on 2026-12-18)
+
+WHY YOU ARE SEATED. On 2026-12-18 the owner ordered a TOWN EDITOR: on a saved town that is not yet canon, a maker on
+any plan adds and removes institutions, crises, trade goods and people, and everything that follows from the change
+follows, and nothing else moves. The owner's words are in Z-5, Z-7, Z-8 and Z-9 of this chair's file, letter for
+letter. A measure was made first (AMEND 1's `docs/chair/2026-12-18/twenty-third/amend/MEASURE.md`, on your branch): a
+town editor cannot stand on a rebuild from the town's settings, so it stands on SCOPED operations, one per kind of
+change, each passing through ONE DOOR. The door is built: TOWN PEOPLE 1's unit (P0), the commit your branch is made
+at. You build the kinds of change for an INSTITUTION: adding one, removing one, and what the larger form of a ladder
+takes in.
+
+READ FIRST, WHOLE: `START-AMEND-1.txt` and `START-TOWN-PEOPLE-1.txt` beside this file (the owner's words, the nine
+rules R1 to R9 as they stand, the chair's rulings D2 to D4); MEASURE.md, every section, (M3), (M4), (M6) and (M10)'s
+unit U4 above all; `docs/chair/2026-12-18/twenty-third/town-people/STATE.md` on your own tip (the door and the delta
+in plain words: enough to add a kind); Z-8 points 13 to 15, Z-9 and Z-10 of this chair's file. Then the code:
+`src/domain/townEdit/` (the door, the delta, the table of kinds) and `tests/helpers/townEditProof.js` (the proof of
+R1); `src/generators/steps/assembleInstitutions.js` and the passes after it (subsumption, cascade, isolation, the
+confirm pass, faction correlation, coherence repair); the ladders the absorbing step reads; the steps that work out
+from the institutions (the economy and its two reconcile passes, the powers, the services, the defense, the town's
+layout, the resource reading); `src/generators/people/representatives.js`; and `src/domain/events/mutateEntities.js ::
+addInstitution`, to know it (it appends an institution with no person, services or goods; you do not build on it and
+do not change it).
+
+THE OWNER'S WORDS THAT BIND THIS UNIT, as Z-5, Z-8 and Z-9 hold them letter for letter. An added or removed
+institution "gets reflected in all derived systems including power, economics, NPCs, defense, etc"; "New NPCs are
+added as well or taken away accordingly with full detail and ties." A maker "cannot edit what's in an institution or
+derived calculations" of the simulator. "we aren't excluding anything. They can force it, but an appropriate warning
+should serve that it may break the system logic." "Also don't forget" the absorbing (the owner's word for it is in
+Z-8). So: NOTHING IS REFUSED FOR NOT FITTING (R4 as it stands); the warning is the page's, from the reasons another
+builder's function gives.
+
+WHAT YOU BUILD, in this order, each unit pushed alone with STATE current. All of it is DOMAIN work: kinds of change
+under `src/domain/townEdit/` in files whose names begin with `house`, each joined to the table by ONE line (FOR THE
+MERGER), each passing through the door and no other way. No page, no mark, no word on a screen is yours.
+
+(H0) MEASURE, reading and running only, sent to the chair in one message. (a) THE FLOOR. Every part of a town's record
+that is worked out from its institutions (MEASURE.md (M3)'s table by an institution's name, and (M4)): for each, the
+function that works it out, whether that function DRAWS, and whether it reads something taken before a later pass
+changed it ((M6) point 5). Then RUN it: on the fourteen towns of AMEND 1's scripts and one forged town of each size,
+work those parts out again over the town's roster AS IT STANDS, nothing added or removed, and table every figure and
+word that moves. R1 needs that table EMPTY: a re-working of an untouched town must change nothing. Where it is not
+empty, say which parts move and why. (b) Whether a forged town can hold two institutions of one name (D2 and the
+proof's key both stand on the name). (c) Which parts of the record carry an institution's name in stored words. IF THE
+FLOOR IS NOT EMPTY, THAT MESSAGE ENDS YOUR TURN: the chair rules how each moving part is held before you build on it.
+If it is empty, go on.
+
+(H1) ADD AN INSTITUTION. The change names one row of the catalogue; any row, of any size: a row the town's size does
+not list is seated as the catalogue's row of the nearest size that lists it. It is refused only where the town already
+holds an institution of that name (D2: never two of one name), with a code; never for not fitting. The row is seated
+as the simulator seats a forced institution, and marked in the record as the maker's own, by a mark you name in STATE,
+so that a later regeneration holds it. ITS PERSON: where the simulator gives such an institution a person, one is made
+by TOWN PEOPLE 1's own way of adding a person (their unit (P1): the chair sends you its commit when it is pushed, and
+you merge that commit into your branch with the chair's word; until then build the rest and leave the person's step
+for last), on the person's own stream, with an id from the town's counter and never the id the forge would make from
+the institution's name, so that nothing once addressed to a removed person can land on the new one. THEN WHAT FOLLOWS:
+the parts (H0) listed are worked out again over the held roster, with NO draw of the roster and none of any person the
+delta does not name; what a change of the powers causes (a membership, a goal that named a power) is listed and dealt
+again on that person's own stream; nothing else moves, and the proof holds it. THE DELTA lists every line.
+
+(H2) REMOVE AN INSTITUTION: any institution. Its name is cleaned from every stored field (H0) (c) found: the people's
+institution keys, the services, the trade dependencies and chains, the defense, the layout's landmarks, the resource
+gaps, a crisis's levers. Its own person, where the simulator made them for it, leaves with it by TOWN PEOPLE 1's own
+removal; a person the MAKER added and placed there stays, without a place; both are listed. Then what follows is
+worked out again as in (H1). What the town now lacks because of the removal (no market, no seat of government, a
+service no institution offers) is LISTED in the delta and is not mended: nothing is added back unasked. A hide or a
+maker's word that sat on the removed institution is given by its address in a list for the page (R3); it is never
+dropped silently and never laid on another thing.
+
+(H3) ABSORBING. Where the row added is the larger form of a ladder and the town holds a smaller form of it, the
+smaller is taken in: it leaves as (H2) removes an institution, its made person with it, and the delta says which
+institution took it in. Where the row added is a smaller form and the town holds the larger, the change answers with a
+code naming the larger and seats nothing, UNLESS the change says to seat it anyway: then it is seated beside the
+larger and marked as kept apart, as the simulator marks a forced institution that absorbing must leave alone. Removing
+the larger form brings no smaller form back. Read the ladders from the same source the absorbing step reads; TOWN FIT
+1 builds a function that answers "what would it take in" on `lane/town-fit-2026-12-18`, and the merger will join yours
+to it: name the one place.
+
+TWO SEAMS YOU LEAVE, each one named place in your code and in STATE, built as a plain pass-through today. THE REASONS
+IT DOES NOT FIT: the page's warning reads them from TOWN FIT 1's function; your kind neither computes nor checks them.
+THE WEIGHT of an institution too big or too small for its town, and the rule that an institution weighs only while it
+is in operation: TOWN WEIGHT 1's, and by the chair's ruling NOTHING of it is built into any figure until the owner has
+seen its tables; your re-working uses the simulator's reading as it is today.
+
+THE GUARANTEES YOU HOLD, each a case, red first on your base, with a plant that reds it, taken out with the file's
+sha256 shown equal. U1 (R1): on the fourteen towns and one of each size, an add and a removal change nothing their
+delta does not list (the proof helper). U2: no draw of the roster and no draw of a person the delta does not name:
+every other person's card is equal before and after. U3 (D2): never two institutions of one name; no id is minted on
+an institution or a power. U4 (R3): no change of yours opens a hide, moves a hide or a maker's word to another thing,
+or writes one; what sat on a removed institution is listed by address. U5: after a removal the institution's name
+stands in no stored field of the town, the listed lines aside. U6 (X-47 on the record): no line of yours prints the
+NAME of a district, a quarter or a tavern of a town; a kind of institution is not a name. U7: forging is untouched: no
+file under `src/generators/` or `src/data/` changes what a forged town holds; if you need a function there split so
+that it can be called alone, the split leaves every forged town equal and you show it (the forge's own cases green by
+name; no stored copy re-recorded). U8: every change of yours passes through the door: a canon town is refused there
+and nothing is written.
+
+A STANDING RULE: the catalogue's rows `slave_market` and `slave_market_district` and the trade good `enslaved_people`
+are named in every pushed file by their catalogue id alone, and are left out of every example and fixture you choose.
+
+WHAT IS ANOTHER BUILDER'S, NOT YOURS: the door, the delta's shape and the people (TOWN PEOPLE 1,
+`lane/town-people-2026-12-18`: where you need a new list in the delta's kinds or the proof's lists, add ONE row to
+each as their STATE says, and name both FOR THE MERGER); the fit, the sizes and the Compendium's page (TOWN FIT 1);
+the weight and the tables (TOWN WEIGHT 1); crises and trade goods (builders after you); every page, mark and word (a
+builder on the Edit kit's branch); migration 225, the share veil, the Edit kit and the Sharing form: you change none
+of their files. A gate, a golden or stored copy, a migration, a word about money: not yours; stop and tell the chair.
+
+THE RULE ON TURNS. Send one message at each push (what stands, what you chose, what you found) and go on. End your
+turn: at (H0)'s message if the floor is not empty; after (H3)'s push; or at a stop. A find of yours about what a page
+could give away goes to the chair BY MESSAGE ONLY; your pushed notes say only that a finding was sent.
+
+WORDS. Your refusals and your delta carry codes, never sentences: the sentences are the pages' builder's, drafted old
+beside new for the owner. Where you must name a thing in a comment or in STATE, use the site's words: "forge" for
+making a town, "regenerate" for making a part again, "the simulator" for what makes it, "institution", "size".
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/town-house/STATE.md` on your lane: (H0)'s tables; what is built;
+each kind's change and its codes in plain words, so that the pages' builder can call it from STATE alone; each case
+with its red first and its plant; the two seams; CHOICES MADE, FOR STRIKING; FOR THE MERGER; and the RESUME PLAN at
+its foot. Near your line, close as a successor's start file says: STATE whole, its RESUME PLAN current, every commit
+pushed, one message to the chair.

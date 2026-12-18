@@ -850,3 +850,245 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     so many words: the Sharing form old beside new with what returns; the editing page's difference from its drawing
     (point 4 (iv)); the chair's wrong acceptance of Z-8 point 4; the drafted lines and names of point 4; D2 to D4 in
     plain words.
+- **Z-10 THE OWNER STOPS AND RESTARTS THE WORK AND PUTS PLAGUE AND OCCUPATION INTO THE RULE OF WORKING. THE TOWN
+  EDITOR'S DOOR, FIT AND WEIGHT STAND BUILT OUTSIDE THE SIMULATOR; REMOVING A PERSON RULED. THE SERVER'S LOCKED-TOWN
+  TEST, THE SECRET'S OWN EYE, THE SHARING FORM'S TWO QUESTIONS. K6 RULED: WHAT A REGENERATION DOES TO THE MAKER'S
+  HIDES AND WORDS. FIVE BUILDERS CLOSED AT THEIR LINES AND ARE SUCCEEDED. THE CHAIR'S OWN CORRECTIONS (written 21:45
+  UTC on 2026-12-18).**
+  - 1. THE SEATINGS. The four of Z-9 point 13, DONE on that entry's push (`4724b1ed530e`): TOWN PEOPLE 1 at 19:25 UTC,
+    TOWN FIT 1 at 19:26 UTC and TOWN WEIGHT 1 at 19:26 UTC, each from `6a69553748aaf114db7a1b3745195acfa27b1fc9`; EDIT
+    TABS 1 at 19:27 UTC from `20e09e08c533efaf56854230e222b595a54f73e6`. FIVE SUCCESSORS SINCE, each by pointer from
+    its predecessor's tip: EDIT MODE 8 at 20:14 UTC from `c1f86296884c4db2a5a001dcc2e538e08fea0ec5`; CURES AFTER 7 at
+    20:15 UTC from `a6cd86060d56319bb2eaf2c89dbf40709a9fe75e`; EDIT PAGE 2 at 20:51 UTC from
+    `3a1914b146438ad957c9a5b4b736d929754b122e`; CURES BROWSER 3 at 20:52 UTC from
+    `7c1ef5f0bca9576614325cb5915d0601923259ed`; TOWN FIT 2 at 21:39 UTC from
+    `a387a07eed32c0cb201cf1f2f6c638045d51a3dd`. Their nine seating messages are filed with this entry under `seats/`.
+    OF THE TEN PLACES nine are held at this writing (EDIT MODE 8, EDIT PAGE 2, EDIT KIT 2, EDIT TABS 1, TOWN PEOPLE 1,
+    TOWN FIT 2, TOWN WEIGHT 1, CURES AFTER 7, CURES BROWSER 3); the tenth is TOWN HOUSE 1's, seated on this entry's
+    push (point 6).
+  - 2. THE OWNER'S WORDS SINCE Z-9, letter for letter. At about 19:24 UTC a stop with no words, while the four
+    seatings were in hand; with nothing to answer the chair went on. At 19:53 UTC a second stop; two messages of the
+    owner's, sent before it, were delivered after it. The first: "Yes:" and under it the chair's own line quoted back,
+    "You named siege and isolation. Other crises that stop work (plague, occupation) are not in this rule unless you
+    say so." READ AS THE OWNER'S WORD: PLAGUE AND OCCUPATION ARE IN THE RULE OF WORKING. The second: "What's out
+    progress?"; the chair answered where the work stood, in short lines, and did nothing else. At about 20:06 UTC:
+    "Continue everything that I stopped"; every piece of work was taken up again, and the chair's answers to its
+    builders went out from 20:22 UTC. At about 20:33 UTC, after a stop: "Why is the share page over the dossier. The
+    share page is its own." ANSWERED: as built, Sharing is a sub tab of its own under the Community tab and stands
+    over nothing; what the owner had seen was an old drawing that the chair had opened among its working files; the
+    chair showed the built form beside the old one. A RULE THE CHAIR TAKES FROM IT: a picture the chair opens in its
+    session can be seen by the owner, so an old drawing is not opened there without saying what it is. A last stop
+    with no words came at about 20:41 UTC. No word of the owner's has come since, to this writing.
+  - 3. THE RULE OF WORKING, WITH TWO CORRECTIONS OF Z-9 point 8 (rule 18). (a) That point told the owner, as not
+    known, that an institution that lives on people passing through carries no mark of the simulator's. WRONG IN PART,
+    by the weight's first measure: markets and taverns DO carry the simulator's mark of needing trade; the others that
+    live on passers (inns, carriers, ferries, fairs, gambling houses and their kin) carry none and are listed once as
+    data with a setting of their own. (b) That point and `prompts/START-TOWN-WEIGHT-1.txt` said that under siege an
+    institution does not work at all. TOO WIDE: the owner's sentence makes "If trade dependent and without self
+    sufficiency in settlement" the condition of all of it. THE RULE AS IT NOW STANDS (the chair's word to the builder
+    at 21:05 UTC, told to the owner old beside new with a line to strike): ONLY AN INSTITUTION THAT DEPENDS ON TRADE
+    STOPS OR IS DIMINISHED: one that needs a traded good the town does not supply itself, or one that lives on people
+    passing through. For those: under siege nothing; cut off from trade half; under plague half; occupied half; where
+    two hold, the lower. EVERY OTHER INSTITUTION WORKS IN FULL IN EVERY STATE, and the black markets work in full in
+    every state. RULED AT 21:36 UTC on the builder's finds: a house of defence or order (walls, the watch, a garrison,
+    a militia and their kin, read from the catalogue's own class and not from a list of names) works in full in every
+    state, its stone and iron being upkeep and not its work; a granary works in full in every state; a mill is
+    self-supplied where the simulator reads the town as growing its own grain, by the read the market takes. LEFT
+    STANDING and named to the owner as a line to strike: a market counts as self-supplied wherever the town grows
+    grain, so a farming village's market works on under siege.
+  - 4. THE WEIGHT. TOWN WEIGHT 1 measured what the simulator does today and built the rule as ONE FUNCTION OUTSIDE THE
+    SIMULATOR'S RUN (`src/domain/townEdit/townWeight.js :: weighTown`, with `weightWorking.js`, `weightSizes.js` and,
+    since `900caba8a`, `weightIncomeLines.js`), tried on twelve forged towns, two of each size. READ BY THE CHAIR: the
+    first tables and the three first source files whole at `ebb672a4d5d3`; the owner's page whole at `397e3b5299f8`;
+    the function as changed since is NOT yet read. ITS FIRST FIVE FAULTS RULED at 21:05 UTC: (1) a public work is no
+    power of its own, its weight goes to the seat; (2) the weight follows the political weight the backing catalogue
+    already gives each institution (the owner's own judgement calls of 2026-11-02), for POWER only: a gambling
+    district carries its full weight, hired blades a third; income is not scaled by it; (3) income was counted twice,
+    so the weight JOINS the simulator's own line for a house's kind, the lines listed once as data; (4) income weighs
+    by the share of the backing that trades; (5) the prosperity step is counted from the town without the
+    institutions. AS MEASURED AFTER: income beside the simulator's own line in none of eighty scenarios (thirty
+    before); two prosperity steps in none (thirty before). POWER IN THE FOUR STATES, measured: under siege, plague and
+    occupation the simulator already lowers the powers that trade-dependent houses back in most pairs (111 of 135, 119
+    of 137, 74 of 120), so the rule adds nothing to power there; cut off it lowers 35 of 103, so there, and there
+    alone, a house that does not work backs no power and one that half works backs by half (RULED at 21:36 UTC). THE
+    DRY RUN: of the 525 towns whose fingerprints the stored golden master holds, twelve would change if the rule went
+    in as it stands, incomes only, all of them metropolises on an isolated road; none is re-recorded, and re-recording
+    is the owner's to sign. THE OWNER'S PAGE is `docs/chair/2026-12-18/twenty-third/town-weight/tables/OWNER.md` on
+    that lane. Its first table, the owner's own example (a gambling district in a village, a hamlet and a thorp, in
+    seven states), WAS SHOWN TO THE OWNER at about 21:40 UTC, faults first; its second table names no house and is
+    being made again. THE BUILD INTO THE SIMULATOR WAITS FOR THE OWNER'S WORD. For the merger: `weightSizes.js` gives
+    way to the fit's `sizeSteps`, which holds the guard of the smallest size.
+  - 5. THE DOOR AND THE PEOPLE. TOWN PEOPLE 1's first unit, THE ONE DOOR (`src/domain/townEdit/door.js ::
+    applyTownChange` over the whole saved row; `kindTable.js` with one line a kind; `delta.js`; the proof's helper
+    `tests/helpers/townEditProof.js`), READ WHOLE with its first kind, `add-person`, at `650e57ebc1a2`: IT STANDS. The
+    door refuses with `no_settlement`, `canon_locked`, `bad_change`, `unknown_kind` and `bad_delta`. ORDERED AT 21:02
+    UTC AND PUSHED ALONE as `8093fd6356009c2da51f7ef6d8a0bc82bd659006` (not yet read): a kind that throws comes back
+    as a refusal (`kind_failed`) with what the door was handed unchanged; and beside the list of what changed stands a
+    second list, `left`, of what a change leaves empty, each line a thing, a cause and where. ADDING A PERSON STANDS,
+    WITH FOUR THINGS ORDERED: A1, FULL DETAIL (the owner's "with full detail and ties"): every line a born card
+    carries is dealt to the newcomer by its own writer, with a security case (a reader's page shows of the newcomer no
+    field it does not show of a born face). A2, the town's "How they deal" lines are held off the newcomer (built at
+    `8168816ea0cb`, with a find: the step after the first draw does not hold them; RULED at 21:36 UTC: `poolMap.js ::
+    settleTitleLines` takes one OPTIONAL argument used by the add alone, every forged town byte for byte as before,
+    proved by the forge's own stored copies; the forge's own reroll is left as it is and named for the list). A3, the
+    newcomer takes the rank after the last where the forge ranks every member. A4, a typed name is 1 to 60 visible
+    characters, trimmed, a run of spaces folded into one, no line break or control character (`name_too_long`,
+    `bad_name`), the bound one exported constant; the site held no bound, and Edit Names' missing bound is named for
+    the list. REMOVING A PERSON, RULED AT 21:02 UTC: NO NAME IS LEFT HANGING, AND NOTHING IS REFUSED. Whatever named
+    the removed person is made again BY THE FUNCTION THAT MADE IT, on a stream keyed by the removal: R-1 goals and
+    secrets by their own writers (the simulator's line under a maker's words is rewritten, the maker's words never);
+    R-2 ties to the person go, and a person whose own tie pointed there draws a new one; R-3 the prominent tie and the
+    pressure line by their writers; R-4 a handler by the allegiance's own rule, else none, listed; R-5 a crisis's cast
+    role by the crisis's own caster, else dropped, listed; R-6 a power's ranks close up with no draw; R-7 the seat
+    (below); R-8 an institution with no face is left so, listed; R-9 the maker's words and hides on or naming the
+    removed person are left untouched and listed, and the door never gives the removed person's key to another person;
+    R-10 the kind's own last walk finds no line that still names the person. R-7 MEASURED on the fourteen towns and
+    RULED at 21:36 UTC: the seat PASSES in twelve, to the governing power's next first (`seat_passed`, both names
+    listed); in the thorp and the hamlet, where the holder was the governing power's only member, it stands EMPTY,
+    with no holder and NO modifier (`seat_empty`). The simulator's own vacant mark belongs to a succession crisis
+    whose one writer moves figures and prints a crisis that did not happen; a removal writes none of it. The seat's
+    own reader already knows the state and says the seat is empty, once; an add into the governing power takes rank 1
+    and holds the seat again. Still to measure as cases: the lines the Overview, the Power tab and the Summary print
+    for the seat, and the record's own battery. TOWN PEOPLE 1 IS NEAR ITS LINE and closes on its next push; TOWN
+    PEOPLE 2 succeeds it from that commit.
+  - 6. THE INSTITUTIONS' BUILDER: TOWN HOUSE 1, `prompts/START-TOWN-HOUSE-1.txt`, filed with this entry (written at
+    19:51 UTC, before the door's later commits). ITS LANE, `lane/town-house-2026-12-18`, IS MADE AT THE DOOR'S COMMIT
+    `8093fd6356009c2da51f7ef6d8a0bc82bd659006`; where the start file says that the chair sends the commit, this point
+    is that word. NEWER THAN ITS START FILE AND BINDING: the door's `left` and `kind_failed`; what a change leaves
+    empty (no market, no seat of government, a service no institution offers) goes into `left` and is not mended; the
+    add of a person stands on that commit (the start file's P1), with A1 to A4 of point 5 still being built on the
+    people's lane; THE REMOVAL OF A PERSON IS NOT YET PUSHED, so the person's step of a house's removal and of the
+    absorbing is built last, on the removal's commit, which the chair names by message; the record's own battery as a
+    case after every add and every removal; the fit's functions (point 7), taken from `lane/town-fit-2026-12-18` by a
+    plain merge and never copied; the rule of working as point 3 corrects it; and NOTHING OF WEIGHT GOES INTO THE
+    SIMULATOR: power and income are worked out again by the simulator's own functions as they stand today, and the
+    rule of weight joins later, on the owner's word.
+  - 7. THE FIT. TOWN FIT 1's five units READ WHOLE at `8421f80812e8` (its four test files not yet): an institution's
+    sizes from the catalogue alone (`institutionSizes`, `sizeSteps`); whether it fits a town and why not, by reason
+    codes, two of them marked as refused even by the forge's own force (`institutionFit`); what it would take in and
+    what would take it in (`institutionAbsorbs`); the words, as drawn (`src/copy/townFit.js`); the choices a maker
+    picks from, every catalogue institution the town does not hold, nothing left out for not fitting
+    (`institutionChoices`); and the Compendium's Institutions page with its line of sizes, its People line and its
+    filter by size. THEY STAND. THE WARNING ON FORCING, as built and shown to the owner: "You can add it anyway. The
+    simulator would not place it here, so parts of {town} may stop adding up." and, where even the forge's force
+    refuses, "You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop
+    adding up." The style law took one row of its allow list for those two keys; its baseline was not re-recorded. Two
+    pictures carried a row that this program keeps out of its pictures; both were retaken (`a387a07eed32`). TOWN FIT 1
+    CLOSED AT ITS LINE there. TOWN FIT 2 holds (F6), the crises a maker picks from, and (F7), the trade goods, a
+    measure first: the Compendium has no list of trade goods, and a town's goods have more than one writer.
+  - 8. THE SERVER HALF, BY LABEL (its particulars went by message alone). EDIT MODE 7 built, and the chair READ WHOLE,
+    the pin of Z-9 point 2 (`197ab8da1ebb`), the maker's words named by the part with the two functions of G-P11
+    (`18de27cfa4`) and its third step (`2756b9119d0c`, `eb1d948f1bbc`): each STANDS with the cures below. ITS LATER
+    PUSHES `c713040665b9` AND `c1f86296884c`, AND EDIT MODE 8's `063f7e91c9c8`, `22058fb02ef2`, `3a8cb5a93b64` AND
+    `a08d31470daa`, ARE NOT YET READ, and nothing of that lane joins before they are. L1: a locked town takes no write
+    of Edit mode; its maker still reads it. L2: one field has one name: a key that is a string is a name, a position
+    is a number alone. L3: when a person's kind comes to the server, no edit within a person whose eye is closed is
+    sent by any read, pinned in the same push. L4, for the merger: the server's kinds and fields equal the kit's, name
+    for name, by one case. L5 (money class), built at `22058fb02ef2`: A LOCKED TOWN BEGINS NO SHARE AND CHANGES NO WAY
+    OF SHARING; A SHARE CAN ALWAYS BE ENDED. N1: no list of refused fields is built: a part of no kind applies nowhere
+    and is sent to no one. N2: a power's description takes an eye and never a quill until its two sentences are stored
+    apart. S1: the secret's mark stands. S2: a secret's own eye has three states (written shown, written hidden, and
+    not written, when it follows the switch); a secret is served by its own eye on the listed way alone and never on a
+    private link (built at `a08d31470daa`). S3: the old switch on one person, measured at 21:25 UTC; the chair's
+    position on it is not built and is ruled after the reading. S4: the edits are written by the save of a part alone.
+    S5, with three finds on one line of the served page: cured at `3a8cb5a93b64` under the label "the line whole". S6:
+    the eye's reach widens with the kit. THE REHEARSAL OF MIGRATIONS is red by its own guard, 225 standing beyond its
+    list of waves: the server's builder is granted that one row. THE CHAIR'S OWN MISS (rule 18): it read the press's
+    function whole at `9b3eab28` (Z-9 point 2) and did not see what L1 cures.
+  - 9. THE SHARING FORM. EDIT PAGE 1's U2e (`ee92dc2be6`) and U2f (`03f619d9c5`) READ WHOLE, BOTH STAND; it closed at
+    its line at `3a1914b14643` (U2g and its closing commit not yet read). EDIT PAGE 2, none of it read yet: U2h
+    `07bb8193766a`, the three field notes and the Summary's count put back (lines the chair had wrongly let go, Z-8
+    point 4); U2i `07c0a5e3eab7`, "STOP SHARING" AND "NEW LINK" EACH ASK THEIR OWN QUESTION IN PLACE, after the
+    Account page's own pattern, no call before the question's own press, the words built exactly and HELD FOR THE
+    OWNER; U2j `9836ed807e46`, the draft's "Share" line and the arrival ask re-aimed to the live form, with L40 cured.
+    A WORD OF THE CHAIR'S WITHDRAWN (rule 18): at 19:42 UTC it ruled "Stop sharing" built "to the drawing", as red
+    underlined words that act at one press; an act that ends a share for every reader asks its own question, and the
+    ruling of the two questions replaced it the same hour. THE BUILT FORM WAS SHOWN TO THE OWNER with its faults. A
+    FIND OF EDIT PAGE 2's MEASURE (21:29 UTC): the town's page opens for no locked town, so a maker whose shared town
+    the plan has locked had NO DOOR TO END ITS SHARE, and one press on the Gallery page led nowhere. RULED at 21:36
+    UTC: the Library's card of a town that is locked and shared carries "Stop sharing" with its question in place, by
+    the very component and words of U2i; nothing else of the form stands on a locked town; the Gallery page's press on
+    a locked town goes to the Library and leaves no ask in the address.
+  - 10. THE KIT, AND K6. EDIT KIT 2's editing page (K5) and its pushes `e9484aad9f39`, `61e557b816c5`, `56ba8fb48cfe`
+    and `50972d730073` are NOT YET READ. RULED BY MESSAGE: THE SIGNED-OUT SAVE HAS NO NEW WORDS: it opens the site's
+    own sign-in, the page and its typed words stay, and the maker presses Save again; a page evicted at sign-out is
+    not kept. THE TOOLS ARE MARKS, NOT WORDS: letters stay letters; lists, link, clear, apply and cancel are the kit's
+    own outline marks in one module (`src/components/editKit/toolMarks.jsx`, pushed at `56ba8fb48cfe`), and the
+    Description's toolbar reads them after the merge. THE SECRET'S OWN EYE on the kit's side (`50972d730073`): one
+    pure function; the card's eye wins; on a private link it is drawn closed and cannot be pressed; it draws nothing
+    outside Edit mode; the kit hangs it on no tab. Its lines are HELD FOR THE OWNER, drafted: "Secrets stay hidden on
+    a private link", "Show {Name}'s secret", "Hide {Name}'s secret", "Hidden from readers". K6.0, the measure of Z-9
+    point 4's last unit, came at 21:03 UTC (eight towns, through the site's own functions), and the chair read the
+    regeneration's own code beside it. K6 RULED AT 21:31 UTC, its particulars by message alone. THE GUARANTEE, in the
+    one sentence a pushed file may hold: WHEN A TOWN'S PEOPLE OR HISTORY ARE REGENERATED, WHAT THE MAKER HID STAYS
+    HIDDEN, AND WHAT THE MAKER SHOWED OR WROTE PASSES TO NO OTHER THING. The page's half (K6.1) is the kit's
+    builder's: a carry in the step that lands a regeneration, after the rule of the carry of a rename (K4, point
+    124b); a report to the maker of what its hides and words now stand on, drawn on the card that already says what a
+    regeneration changed, its lines HELD FOR THE OWNER; and a count of hidden things that counts only things that are
+    there. The server's half (K6-S) is the server's builder's, after its point 6. NO PERSON'S OR TIE'S WORDS ARE ADDED
+    TO THE SERVER BEFORE THE SERVER BINDS THEM TO THE PERSON OR THE TIE; a plan of that binding comes by message. K7:
+    an eye's failure line never moves the row it stands in.
+  - 11. THE OTHER TABS. EDIT TABS 1: NPCs (`bbb5ee62`, `0f14d8ea`) and Relationships (`ead937591ef3`, `0825a634818a`),
+    neither read yet. G-T7, THE WORDS READ ONE WAY (20:22 UTC): a field with a quill is printed through the kit in
+    every place a maker's page in Edit mode prints it, held by a census case for each field; a place outside the kit
+    is named to the chair before it is changed. Granted so far, each for the merger: one line of `NPCInlineCard`;
+    lines 172 and 173 of `npcComponents.jsx` (a tie's description and tension), after which a tie takes a quill. Ties
+    and conflicts take eyes by the veil's own ids; drafted names FOR THE OWNER: "Hide {A} and {B}" for a tie, and for
+    a conflict "Hide" with the conflict's own head as the tab prints it. At 390 px a tie's eye keeps the right end of
+    the tie's first line. Next: the secret's own eye hung on the NPCs tab from the kit's commit, then the Power tab.
+  - 12. THE BROWSER TABLE AND THE LIST. CURES BROWSER 2 closed at its line at `7c1ef5f0bca9` after its push 11; CURES
+    BROWSER 3 has pushed 12 to 14 (`ca6aab3c7f9a`, `bc65cc2dd`, `1100dab8a465`); none of pushes 9 to 14 is read yet.
+    RULED at 20:22 UTC: no case of `visual-polish` is deleted; its arm (b) is re-aimed to the plan's own section and
+    holds that no gap between the block's children passes 24 px but the one above a sub-head, which is exactly 32; the
+    arm "the CTAs stay level" IS RETIRED BY NAME, the plans no longer standing side by side; the phone control of
+    `dossier-ground` is re-aimed to the page's own figure, with a plant; each is signed by the seat under N-96 with
+    old beside new. One mend of the product on the fast track, look only (push 14): the draft bar's name takes the
+    saved bar's inset. CURES AFTER 6 closed at `a6cd86060d56`; CURES AFTER 7 has pushed 34 and 35 (`1607a5e41fea`);
+    pushes 31 to 35 are not read yet. NAMED TO THE CHAIR AND NOT YET RULED: L32's choice; L33; and of L43 the census
+    of chart proportions, the tuning register's two rows, the writer reach's count, the page census's row and the
+    landing fixture's freshness (the last is the owner's).
+  - 13. SHOWN TO THE OWNER, each from a builder's copy and said as such, faults first. At 21:06 to 21:12 UTC: THE
+    COMPENDIUM'S SIZES at desk and phone; THE FORGING SCREEN, two clips and five stills, checked by the chair frame by
+    frame against `docs/chair/2026-12-17/twenty-second/drawings/FORGING-BOX.md` (four faults named: the lying scroll's
+    end shows at the sheet's left edge before the fade; the whole runs about one second longer than drawn; the seal's
+    painting waits for the owner's artist's record; the clips show different towns); THE GREY BLOT old beside new,
+    with two decisions of the chair's for striking: the underline inside the black blot under the pointer goes, and a
+    main tab under the pointer takes the black blot while the chosen tab's box takes no grey. At about 21:40 UTC: the
+    weight's first table with its faults and the chair's decisions on them; K6 in plain words with its line to strike;
+    the locked town's "Stop sharing"; the empty seat of point 5. NOT YET SHOWN: the editing page's pictures with the
+    marks; the small labels old beside new; the secret's eye and its held lines; the Sharing form's two questions as
+    built; the removal's rules in full; that the Compendium has no page of trade goods; the weight's second table.
+  - 14. MORE CORRECTIONS OF THE CHAIR'S OWN (rule 18), beside those of points 3, 8 and 9. (a) A time label of 20:24
+    UTC in a message to TOWN FIT 1 was wrong; the builder dated its file by its own clock (20:19) at `223dd2b29`. (b)
+    Three time labels were written ahead of the clock in drafts (21:06 for 21:02 and again for 21:05; 21:40 for 21:38)
+    and corrected before they went out; the chair now stamps a message from the clock in the command that writes it.
+    (c) The chair once read a command's exit status through a pipe, which the project's rule forbids for gates; the
+    command was no gate of the product, and every status since is read from the command's own code. (d) A builder's
+    picture that carried a row this program keeps out of pictures passed the chair's first look; it was found at the
+    second and retaken on order.
+  - 15. FOR THE MERGER, as named to the chair so far (each lane's STATE holds its own list and governs): the fit's
+    `sizeSteps` in place of `weightSizes.js`; the lines of `kindTable.js`, one a kind, and the census counts they
+    move; the style law's allow row; the kit's two names of the way and the switch made one with the form's, by an
+    agreement case each; the Description's toolbar reading the kit's marks; the equality case of point 8, L4; the
+    agreement of the page's carry with the server's half of K6; one line of `NPCInlineCard` and two of
+    `npcComponents.jsx`; the fold of a regeneration and its card (`settlementSliceHelpers.js`,
+    `settlementRegenAction.js`, `RegenerationDeltaCard.jsx`); the Library's card and one line of the Gallery page
+    (point 9); the arrival ask's pure read with one line of `SettlementDetail.jsx`; the draft bar's inset; one swatch
+    key of `src/design/tokens.js`; one optional argument of `poolMap.js`; the rehearsal's one row.
+  - 16. THE TIPS, read by name at 21:35 UTC: `lane/edit-mode-2026-12-17` `a08d31470daa`; `lane/edit-page-2026-12-18`
+    `9836ed807e46`; `lane/edit-kit-2026-12-18` `50972d730073`; `lane/edit-tabs-2026-12-18` `0825a634818a`;
+    `lane/town-people-2026-12-18` `8168816ea0cb`; `lane/town-fit-2026-12-18` `a387a07eed32`;
+    `lane/town-weight-2026-12-18` `397e3b5299f8`; `lane/cures-after-2026-12-17` `1607a5e41fea`;
+    `lane/cures-browser-2026-12-18` `1100dab8a465`; `lane/forging-2026-12-18` `531550125582` and
+    `lane/blot-2026-12-18` `e1df7a8c6cf0` (both DONE, pictures looked at and shown, source not read);
+    `lane/amend-2026-12-18` `6a69553748aa` (CLOSED); the combined copy `lane/fifth-join-2026-12-13` `3dec08d47583`,
+    the twelfth merge, still the newest.
+  - 17. OWED BY THE CHAIR, in this order: seat TOWN HOUSE 1 on this entry's push, and TOWN PEOPLE 2 when its
+    predecessor closes; READ WHOLE the security-class pushes of point 8, then the kit's, the tabs', the Sharing form's
+    and the two lists'; rule S3 and the names of point 12; read the door's commit `8093fd635600` and the weight's
+    function; then plan THE THIRTEENTH MERGE (Edit mode's server, page, kit and tabs with the forging screen, the grey
+    blot and the two lists), made by a merger with one security run before its push, once the conditions of the
+    pick-up file's point 7 hold and every joining unit is read. OWED TO THE OWNER in so many words: everything point
+    13 lists as not yet shown; the chair's wrong acceptance of Z-8 point 4; D2 to D4 in plain words; the sixth item of
+    the signing list; that a locked town cannot be shared (L5), as a line to strike; the new stored counter of added
+    people in a town's record, as a line to strike.
