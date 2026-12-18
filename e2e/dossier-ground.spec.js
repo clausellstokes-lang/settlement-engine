@@ -173,13 +173,20 @@ function groundAt() {
   for (const x of [L + 40, Math.round((L + R) / 2), R - 40]) {
     for (let y = Math.ceil(last) + 6; y <= Math.min(B - 1, clearBottom); y += 1) if (inside(x, y)) under.push([x, y]);
   }
+  // THE GROUND THE PAGE ITSELF HAS UNDER THAT LINE (the chair's word of 20:22 UTC on 2026-12-18), from the page's own boxes:
+  // below the last line (and the read's own 6 px), below the foot of the tab's own painted page (a box of the panel that paints:
+  // the Outlook's page since it was drawn), down to the dossier's box's foot or the window's clear foot; three columns
+  let painted = 0;
+  panel.querySelectorAll('*').forEach((e) => { const b = e.getBoundingClientRect(); if (b.height && b.bottom > last && !bare(e)) painted = Math.max(painted, b.bottom); });
+  const underFrom = Math.max(Math.ceil(last) + 6, Math.ceil(painted));
+  const underWant = 3 * Math.max(0, Math.min(B - 1, clearBottom) - underFrom + 1);
   // THE FOURTH HEIGHT (unit 3; T-34 point 5 (b)): ten pixels under the dark bar's foot (found from the painted pixels,
   // readOnePaper), the band beside the box read where nothing else stands on it.
   window.__oneSide = (y4) => ({
     left: [outside(L - 2, y4) && outside(L - 3, y4), inside(L + 1, y4) && inside(L + 2, y4)],
     right: [outside(R + 1, y4) && outside(R + 2, y4), inside(R - 2, y4) && inside(R - 3, y4)],
   });
-  return { tone, L, R, B, left, right, footXs, footSeen, under, last: Math.round(last), top: Math.round(r.top) };
+  return { tone, L, R, B, left, right, footXs, footSeen, under, underWant, last: Math.round(last), top: Math.round(r.top) };
 }
 
 async function readOnePaper(page) {
@@ -273,7 +280,10 @@ for (const width of [1440, 390]) {
     expect(shortTab.g.left.length, 'presence control: three heights read on the left').toBe(3);
     expect(shortTab.g.right.length, 'presence control: three heights read on the right').toBe(3);
     expect(shortTab.g.footXs.length, 'presence control: three places read across the foot').toBe(3);
-    expect(shortTab.g.under.length, 'presence control: a stretch of ground under the short tab\'s last line').toBeGreaterThan(150);
+    // RE-AIMED (CURES BROWSER 2, the chair's word of 20:22 UTC on 2026-12-18; it was "more than 150"): (a) the read covers all the
+    // ground the page has under that line, to a pixel a column; (b) it is long enough to show a line by the file's own measure
+    expect(Math.abs(shortTab.g.under.length - shortTab.g.underWant), `presence control (a): the stretch read (${shortTab.g.under.length}) is all the ground under the short tab's last line (${shortTab.g.underWant})`).toBeLessThanOrEqual(3);
+    expect(shortTab.g.under.length, 'presence control (b): the stretch under the short tab\'s last line is long enough to show a line').toBeGreaterThan(RUN * 2);
     expect(shortTab.under, `${width} the Outlook: pixels under its last line off the page's paper`).toEqual([]);
     expect([...shortTab.sides, ...shortTab.foot], `${width} the Outlook: pixels across the box's sides and foot off the page's paper`).toEqual([]);
     await ctx.close();

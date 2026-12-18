@@ -16,7 +16,8 @@ A successor on another account starts here alone.
 
 1. Read the seating message (the chair's `seats/` folder on the record), the four COMMON files, the start file above
    and this file whole. Fetch the record and read the Z entries newer than 15:52 UTC on 2026-12-18 that name CURES
-   BROWSER or this lane.
+   BROWSER or this lane (Z-8 point 8 and Z-9 point 1 at least). The chair's rulings given by message to CURES BROWSER 2
+   (19:28 and 20:22 UTC) are written in the CURES table and SIGNED BY THE SEAT below, each where it was built.
 2. `git fetch origin lane/cures-browser-2026-12-18` and check the tip equals the last commit named under PUSHES.
 3. `npm ci`. Browser cases run through a scratch config OUTSIDE the repository (never committed) that imports
    `playwright.config.js` and overrides: `testDir` the checkout's `e2e`, `use.trace` and `use.video` `'off'`,
@@ -25,7 +26,10 @@ A successor on another account starts here alone.
 4. THE TABLE below is the measure of the base; each row's status says what is done. CURES BROWSER 1 CLOSED AT ITS LINE
    after push 5. CURES BROWSER 2 took Z-8 point 8's three rulings first (push 8), then the chair's rulings of 19:28 UTC
    (push 9): `box-action-lines` 6 of 6 and `create-search-echo` 4 of 4; the held capture stays FOR THE OWNER'S SIGNING.
-   Push 10: `visual-polish` 1 of 3 (2 NAMED), `footer-strip-fade` 3 of 3, `dossier-ground` 2 of 3 (1 NAMED).
+   Push 10: `visual-polish` 1 of 3 (2 NAMED), `footer-strip-fade` 3 of 3, `dossier-ground` 2 of 3 (1 NAMED). Push 11, by
+   the chair's word of 20:22 UTC: `dossier-ground` 3 of 3; `visual-polish` (b) re-aimed to the Surveyor's block, its CTA arm
+   retired, STOPPED on one assertion (the gap ceiling of 24 against a measured 32: WAITING ON THE CHAIR'S WORD; fetch the
+   record for it first; if ruled, build it with its plant). CURES BROWSER 2 CLOSED AT ITS LINE after push 11.
    NEXT, in the table's order, the rows with no status: `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls`,
    `flow-d-export`, `draft-bar-name`, `draft-bar-name-first`, `create-first-screen`, `change-settings-line`,
    `bookmarks-one-spot` (2 each); `war-tab-column` (to its switch, `src/config/dossierWorldTabs.js`),
@@ -56,7 +60,8 @@ A successor on another account starts here alone.
 | 7 | R2 commit and this STATE | `box-action-lines` R2 as ruled at 17:38 UTC, (a); its third line named |
 | 8 | `b66fc84eb0` | Z-8 point 8: (i) built (1280, 1440), 1920 named; (ii) and (iii) measured and named |
 | 9 | `c794e10a38` | the chair's rulings of 19:28 UTC: R2 per line (6 of 6); the echo's arm re-aimed, the move arm retired (4 of 4) |
-| 10 | this commit | `visual-polish` TABLET; `footer-strip-fade` 3; `dossier-ground` 2; two named |
+| 10 | `ea27c71d19` | `visual-polish` TABLET; `footer-strip-fade` 3; `dossier-ground` 2; two named |
+| 11 | this commit | the chair's word of 20:22 UTC: `dossier-ground` 3 of 3; `visual-polish` (b) re-aimed, one assertion stopped; CURES BROWSER 2 closed |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -80,9 +85,9 @@ New: `saved-bar-name-first` 1.
 | engine-remote-flagged | 4 | NOT MINE (the engine's flagged client): named, untouched | NAMED |
 | create-search-held | 4 | the road into Advanced; a stored capture | CURED 3 (push 5); 1 FOR THE OWNER'S SIGNING (its cause measured, push 8) |
 | create-search-echo | 4 | the road into Advanced; a premise of the list | CURED 3 (push 5); 1 RE-AIMED, its move arm RETIRED by ruling (push 9) |
-| visual-polish | 3 | the Surveyor card; the tablet landing | CURED 1 (push 10); 2 NAMED (the Surveyor card, gone) |
+| visual-polish | 3 | the Surveyor card; the tablet landing | CURED 1 (push 10); 2 RE-AIMED (push 11), STOPPED on the gap ceiling for the chair |
 | footer-strip-fade | 3 | the strip hit inside its ribbon | CURED 3 (push 10) |
-| dossier-ground | 3 | the bookmarks' box over the left band; the Outlook's own box | CURED 2 (push 10); 1 NAMED |
+| dossier-ground | 3 | the bookmarks' box over the left band; the Outlook's own box | CURED 3 (push 10, push 11) |
 | saved-head-strip | 2 | the phase chip | |
 | regional-causality | 2 | "Between Your Towns"; "Discover regional channels" | |
 | link-sign-census | 2 | the active tab's ink on its ground | |
@@ -124,6 +129,8 @@ New: `saved-bar-name-first` 1.
 | `e2e/visual-polish.spec.js` TABLET | 1 | `#forge > div` holds no grid: each cream scene of Home's lower part stands on one sheet of paper (CURES LOOK 4 (h1)(a), `e5991aa32d`), the two-column grid now inside the sheet | RE-AIMED: the first grid inside `#forge`. PLANT: the forge's grid track set to 2000 px (`siteWash.css`) reds it (2532 against 640); restored, sha256 equal (`78ed3737bbc40b5a`). 1 of 1 | push 10 |
 | `e2e/footer-strip-fade.spec.js` | 3 | "points of the strip round its links" counted only hits on the footer's own box; the links stand in the ribbon's row and list (`LegalRibbonRow.jsx`), which draw no ground, and since the words moved to the owner's floors (cures look 1, unit (12), `34141509f0`) most points 3 px out land in them (3, 0 and 3 points). The saved page at 390 was also red once in the first run, cold, and green in 15 runs since | RE-AIMED: a point is on the strip where it stands inside the footer and on no link or button of it; the darkness is still read from the painted pixels. PLANT: the ribbon's list given a grey ground (`siteWash.css`, `footer nav`) reds (b), "10 of 28 points round the links not on full dark"; restored, sha256 equal (`78ed3737bbc40b5a`). 6 of 6, then 12 of 12 | push 10 |
 | `e2e/dossier-ground.spec.js` | 2 | at 1440 the bookmarks' box (`aside.lk-dr`, 40 to 224 px) stands in the margin over the paper's left band: the fourth height found "nothing but the band beside the box" false on the left; the saved city's seam read its "flat ground beyond the band" on the box's paper (251,245,230) | RE-AIMED: the bookmarks' box out of sight for the paper's reads (a style of the case's own, as the seam's read lays its flat ground); the left band is then read where it stood unread. PLANT: a 3 px red outline round the dossier's ground (`siteWash.css`) reds "1440 the Overview at rest: pixels across the box's sides"; restored, sha256 equal (`78ed3737bbc40b5a`). 10 of 11 (one NAMED) | push 10 |
+| `e2e/visual-polish.spec.js` (b) at 1024 and 1440 | 2 | the Surveyor card is gone: since SITE-PAGE PRICING 4 (B) (`66d543bcfe`) the plans stand in one ruled table and the Surveyor is a block of its own | THE CHAIR'S WORD OF 20:22 UTC: RE-AIMED to `section[aria-labelledby="tier-surveyor-name"]`, the title re-worded to what it measures. KEPT: no paragraph box grows past its text (6; the block's paragraphs, which stand in its prose divisions, read 4); the block's children one gap apart (24). RETIRED BY THAT RULING, BY NAME: "the CTAs stay level" (the plans no longer stand side by side). WHERE EACH PLAN'S PRESS STANDS is pinned by `tests/ui/pricingPageBands.test.jsx`, "tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card" (one action row under the prices, one button alone in each plan's cell). PLANT (the paragraph ceiling): the block's paragraphs given 20 px under their text (`siteWash.css`) reds it (24); restored, sha256 equal (`78ed3737bbc40b5a`). STOPPED, as ruled, ON THE GAP ASSERTION ALONE: the block's gaps measure 24, 16, 32, 8, 16, 16, 32, 8 at both widths; the two of 32 stand above its two sub-heads (`h3.pr-h3-gap`, 32 px above them). Still red on that, for the chair's word; no plant for it until then | push 11 |
+| `e2e/dossier-ground.spec.js` "made at 390" | 1 | the presence control asked more than 150 px of bare ground under the Outlook's last line; the Outlook's own page (`article.lk-outlook-page`, which paints) ends 32 px under the line and the box 40 px under that: 123 px read | THE CHAIR'S WORD OF 20:22 UTC: the control is a figure measured in the page, at 390 and 1440 alike: (a) the stretch read equals the ground the page has under that line (below the last line and the read's 6 px, below the foot of the tab's own painted page, down to the box's foot or the window's clear foot; three columns), within a pixel a column; (b) it is longer than RUN * 2. PLANT: the read cut to half reds (a) at both widths ("135 ... 267", "61 ... 123"); restored, sha256 equal (`5eece98ea87eaa52`). 11 of 11 | push 11 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
 ## NAMED TO THE CHAIR
@@ -164,14 +171,11 @@ New: `saved-bar-name-first` 1.
   removed): `src/components/generate/LayeredConfigurationPanel.jsx`, `matchInWindow` and the layout effect under "SITE-PAGE
   CREATE T, cure (e)" that scrolls the first showing fold's head under the held field. Its browser arm is retired; whether a
   unit file holds it is not read here.
-- `e2e/visual-polish.spec.js` (b) at 1024 and 1440, "the Surveyor card reads straight down": the pricing page has drawn no
-  plan cards since SITE-PAGE PRICING 4 (B) (`66d543bcfe`, 2026-12-08: the plans, the ladder and the kept lines in one ruled
-  table; no `article[aria-labelledby="tier-surveyor-name"]`). A case that measures a thing a ruled unit took away: NAMED,
-  not deleted, for the chair's word.
-- `e2e/dossier-ground.spec.js` "made at 390", "a stretch of ground under the short tab's last line": 123 px read, the
-  presence control asks more than 150. The Outlook's own page (`article.lk-outlook-page`, an `oc-surface` that paints)
-  stands 32 px under its last line, and the dossier's box ends 40 px under that, so the bare ground under the line is 41 px
-  a column. The pixels read are all paper. Lowering the presence figure would loosen it: NAMED for the chair.
+- `e2e/visual-polish.spec.js` (b) and `e2e/dossier-ground.spec.js` "made at 390": named after push 10, RULED by the chair at
+  20:22 UTC, BUILT in push 11 (CURES), but for the one assertion below.
+- WAITING ON THE CHAIR: `e2e/visual-polish.spec.js` (b), "the block's children sit one gap apart" (ceiling 24): the
+  Surveyor's block measures 32 above each of its two sub-heads (24, 16, 32, 8, 16, 16, 32, 8 at 1024 and 1440). Stopped
+  there as ruled; red on that assertion alone.
 - `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": red on the base too (`HowToUse.jsx` imports the part);
   a unit file, not this lane's: named; the chair passes it to the list's builder (19:28 UTC).
 
@@ -211,6 +215,9 @@ New: `saved-bar-name-first` 1.
 
 - (push 8) The two lines of whole words drawn by the press shrinking and wrapping at its spaces, the mark after the words,
   centred on them (the line's own centring); no new size or colour.
+- (push 11) `dossier-ground` (b), "longer than RUN * 2", read of the whole stretch (its three columns together: 123 at 390),
+  not of each column (41 each, under 48): the cheaper of two honest readings (N-96 (b)), for the chair to strike.
+- (push 10) `dossier-ground`: the bookmarks' box hidden by a style of the case's own for the paper's reads.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -218,6 +225,10 @@ New: `saved-bar-name-first` 1.
 - `e2e/signin-one-container.spec.js`: SIGNIN 11 unit 0's test title "Start over" to "Use a different email"; cause: the chair's ruling of 17:03 UTC.
 - `e2e/phone-horizontal-overflow.spec.js`, `e2e/draft-actions-box.spec.js`, `e2e/box-action-lines.spec.js`: the re-aims of
   push 4 (CURES); the SIM-FOCUS block's title to "How it was made".
+- `e2e/dossier-ground.spec.js` "made at 1440" and "made at 390", the presence control under a short tab's last line: OLD
+  "more than 150" px; NEW (a) the stretch read equals the ground the page has under that line, within a pixel a column, and
+  (b) it is longer than RUN * 2 (48). WHY: the page has less bare ground under a short tab since the tab's own page was
+  drawn, which is the look as built, not a fault (the chair's word of 20:22 UTC).
 - `e2e/flow-b-auth-credits-ai.spec.js`: the pop-up's old opening lines to its band's "Sign in" / "Create account"; the
   password field by its label; the tab's word; cause: SIGNIN 11 step 2, E-32 point 3, the words digest's section g.
 
