@@ -36,12 +36,14 @@ point 4 and Z-7 points 3 to 5. Its pushes continue the table below from 31; its 
 
 A successor on another account starts here alone.
 
-CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). Z-7 point 5, in order: (a), (b), (c), (d)
-BUILT (push 31; (b) ruled YES by the chair at 18:02 UTC); (e) RUN (push 32: no red caused; the fixed box measured; the
-bookmark's lines FOR THE MERGER); (f) PICTURES FILED (push 32, `pictures/z7-*`), paths sent to the chair. NEXT: (g) the inline
-census banked exactly (see CURES AFTER 5'S PLACE (3): `phoneChromeFloor.census` ROUTE_BASELINE row by row to the live count,
-only down; its anti-vacuity floor to the live judged count; a case pinning the walk's reach), the owner may still strike (b)
-from the pictures. Then L31 onward as below.
+CURES AFTER 6'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 6 CLOSED at its line after push
+33. Z-7 point 5 IS BUILT WHOLE, (a) to (g): pushes 31 to 33 (see the section CURES AFTER 6). The owner may still strike (b) from
+the pictures (`pictures/z7-*`): taken back alone (`b574738d6`), the sheet arm reds 81 again. NEXT, IN ORDER (the seating's point 5): L31 (`doorSites.walker`), L32 (`negativeAssertionAnchor`: 49 files,
+many other lanes'), L33 (Rule 2 on a security file: name it to the chair), L34, L35, L36, L40 to L43 (THE LIST below), then (iii) for
+the UNIT AND DESIGN tables alone: their reds not on the list, by name, each re-run alone first, cured where its cause lies or
+named with its cause (an engine red, a golden, a stored fixture or the edge bundle is named and left). The browser table is CURES
+BROWSER 1's: an item of the list that is a browser spec is named in STATE and left. HELD (Y-15 point 4): (c) the packets and (e)
+L22. Not this seat's: `Button.jsx`, `blot.css`, the inks' source (BLOT 1's); `supabase/`, `tests/security/`.
 
 CURES AFTER 5'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 5 CLOSED at its line after push
 30. BUILT: Y-17 point 2 (a) L23 (push 21, and the chair's one word, push 28); (b) (push 20); (c) L28 the raw button (push 22);
@@ -188,8 +190,9 @@ point 5.
 | 28 | `e831034e17` | CURES AFTER 5: the chair's one word in `docs/DEPLOY.md` (16:13 UTC): "by his own hands" to "by hand"; STATE |
 | 29 | `de97797d82` | CURES AFTER 5: the chair's 17:03 UTC rulings: the two circles' gold is the house's named gold; SampleCard's tags at the floors |
 | 30 | `2eaac2c441` | CURES AFTER 5: STATE whole; the sheet arm's measure (88 reds) sent; the two measure tools kept beside STATE; CURES AFTER 5 closed |
-| 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, (this commit) | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
-| 32 | (this commit) | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
+| 31 | `14fe47726`, `0e8a054b5`, `b574738d6`, `3a1b75ebf` | CURES AFTER 6: Z-7 point 5 (a) the sheet arm, (d) the device, (c) the Gallery and the error box, (b) the two names in a commit of their own; STATE |
+| 32 | `ec9682862` | CURES AFTER 6: Z-7 point 5 (e) run, (f) the pictures old beside new filed, the bookmark's lines measured FOR THE MERGER; STATE |
+| 33 | `9cae431fd`, (this commit) | CURES AFTER 6: Z-7 point 5 (g), the inline census banked exactly; STATE whole; CURES AFTER 6 closed |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
 
@@ -730,6 +733,8 @@ server centres them on the base too (its style order differs), so no browser cas
 - (d) THE LAYOUT DEVICE (push 31): `.lk-houses-page .lk-houses-links` (`organicInstitutionsRoll.css`, font-size 0) is named in
   the guard's LAYOUT_DEVICES; a size of nought anywhere else reds; the device's `> *` rule must size its children above both
   floors, and the markup that carries the class (`InstitutionsTab.jsx`, parsed) must hold no words of its own (only spaces).
+- CHOICES MADE, FOR STRIKING (look moves): (b) and (c) above, pictured; the desk sizes start at 640 px (the line `useIsMobile`
+  and `chromeFontSize` turn on), not at the sheets' common 600 px.
 - (c) (push 31): `galleryVisit.css` `.gv-comment__maker` 0.68rem to 0.75rem, and 0.875rem from 640 px; `.gv-comments__count`
   0.85rem and `.gv-comment__pinned` 0.8rem kept on a phone, 0.875rem from 640 px; `index.css` `.root-error-boundary pre` 12px
   kept on a phone, 14px from 640 px. 86 to 81. LOOK MOVES FOR STRIKING, old beside new above.
@@ -789,8 +794,24 @@ server centres them on the base too (its style order differs), so no browser cas
   the maker's mark, the count, the pin, and the comments' Reply and Report presses, `.lk-act__press`, at 14 px on a desk). On a
   phone nothing of --lk-t5 moves; the eyebrow 11 to 12 px. The tools that made them stand beside this file
   (`tools/z7Pictures.shots.mjs`, `tools/z7Pictures.combine.mjs`; records, not tests).
+- (g) THE INLINE CENSUS BANKED EXACTLY (push 33, `9cae431fd`). RED, on the base table: `phoneChromeFloor.census` "the walk is
+  live" (1,341 judged against a floor of 2,000) and "each surface matches its registry row". BANKED to the live count, only down
+  but for two reaches named: `floored` fell by 1,229 and `ruled` by 26 on 27 rows (the inline sizes that left for style sheets,
+  now judged by the sheet arm); `files` fell on /terms, /privacy, /refunds (5 to 3), /roadmap and /first-hundred (6 to 4):
+  `primitives/Page.jsx` and `PageHeader.jsx` left those pages with the site grammar (`a9b4c56be`, `65574dfc3`, `2d19f7faa`),
+  measured by the closure at `45f4bc31a` (where the rows were set) beside the tip; `roots` ROSE on /realm and /map (2 to 3): the
+  closed door's page `UnderDevelopment.jsx` is a root of both. `bare` held on every row. The walk's reach, pinned in its own
+  case: routes 35, roots 26, the census tree 514 to 613 (the live count), sub-floor keys 10, judged 2,000 to 1,341. 9 of 9, with
+  the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 6 CLOSED
+
+At its context line, after push 33, every commit pushed. Built: Z-7 point 5 whole: (a) the sheet arm, (b) the two names in a
+commit of their own, (c) the Gallery's three sizes and the error box's stack, (d) the layout device named and checked, (e) the
+dossier's cases run (no red caused), (f) 25 pictures old beside new, (g) the inline census banked. Not reached: L31 onward, (iii).
+Scratch kept nowhere: the browser config (point 3), the base worktree, and the picture tools (kept beside this file).
 
 ## CURES AFTER 5 CLOSED
 
