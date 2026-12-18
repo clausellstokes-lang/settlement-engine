@@ -94,8 +94,15 @@ THE CENSUS OF THE PLACES THAT READ A PERSON'S SECRET (a case, `tests/security/ed
 | `src/components/session/SessionMode.jsx` | session mode prints a person's secret: the maker's table |
 | `src/components/settlement/eventComposer/editSeed.js`, `buildEvent.js` | the event composer's own field (an event's words, not a person's card) |
 
-NAMED TO THE CHAIR: the three places that print a secret on the maker's own page with no eye. The maker sees every secret there
-whatever its eye says; what readers are sent is the server's cut. Nothing changed in them.
+RULED (the chair, 22:06 UTC): NO EYE on the search's person card, the Chronicle panel or session mode: the eye stands where a person's
+card stands, once. FOR G-T7'S CENSUS, THE DAY A PERSON'S SECRET CAN BE REWRITTEN: each of the three (`NPCInlineCard` in
+`npcComponents.jsx`, `ChroniclePanel.jsx`, `SessionMode.jsx`) then prints the secret through the kit's one part, or the words would
+read two ways.
+
+COMING INTO THIS LANE'S TAB FILES, NOT FROM IT (the chair, 22:06 UTC): EDIT PAGE 2 adds one import line and one line at the head of
+each card's draw (a person, a power, an event, a tension, and one filter in the timeline's view) for the readers' pages. A card's
+first line is not moved without need; the merger joins the lines from the chair's list. The kit's reader of a secret's eye will
+change by the chair's ruling; when its commit is named, it is taken by a plain merge, nothing changed here for it.
 
 ## THE RELATIONSHIPS TAB
 
