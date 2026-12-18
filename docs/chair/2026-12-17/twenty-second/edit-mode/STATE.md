@@ -457,37 +457,26 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 6 closed at its line; its last push is the lane's tip; read the lane by name. The order is the chair's of 17:39 UTC.
-E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1), by the chair's message of 17:39 UTC.
+EDIT MODE 7 is at work; its last push is the lane's tip; read the lane by name. The order is the chair's message of 18:57 UTC.
+E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
-   for entries newer than Z-7 naming EDIT MODE (Z-8 records item 3). E1's rulings and the particulars of the 17:28 and 17:39
-   rulings were given by message only; a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 40 of 40, `tests/security/closedPowerFigures.test.js`
-   3 of 3; the whole-chain files as listed in the newest commit's message. `tests/security/hostedDefaultGrants.pglite.test.js`
-   is red since 225 (step 6).
+   for entries newer than Z-8 naming EDIT MODE. The particulars of E1, G-P11, E11's served form and D1 were given by message only;
+   a successor asks the chair for them.
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 50 of 50 (about three minutes),
+   `tests/security/closedPowerFigures.test.js` 3 of 3. `tests/security/hostedDefaultGrants.pglite.test.js` is red since 225 (step 5).
 3. 225 is built by the generator: change `head225.sql`, `tail225.sql` or `gen225.py`, run
-   `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a
-   push's hook or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal.
-4. (ii) ITEM 3 WITH THE REFUSAL: the entry's shape {part, field, html, font, size, ink}, as ruled above; the guard judges the
-   new shape (the part's grammar, the field's keys, the fixed sets, the tags); THE REFUSAL (Y-11 point 4 (f)) reads the part's
-   kind: an institution's card, the text of a power's kind and the Compendium's descriptions take no entry, and a field that is
-   not words in the generated record takes none; the short hash of an item with no id, held equal with the page's by a parity
-   case; cases red first with plants: a record whose list is reordered, and one whose list loses an item: every entry lands on
-   its own part or on none. THEN 1 (b), G-P11's second half: one function saves one part's words (the row's id, the part, that
-   part's edits; none is the rewind), replacing exactly that part's edits on the row as it stands, in one statement, the guard
-   judging the result; the two-writers case, red first. Then one message to the chair: each name, what it takes, what it
-   returns; state each under the stored shapes in plain words; go on in the same turn.
-5. (iii) 1 (a), G-P11's first half: one function moves one eye (the row's id, one address in the veil's grammar, close or open),
-   maker checked inside, changing the row as it stands in one statement, writing exactly what the kit's `overridesAfterEye`
-   writes (`src/components/editKit/editKitState.js` on `lane/edit-kit-2026-12-18` at `2817de5f1d78`); parity with it over a table
-   of rows and addresses, with a plant; the two-writers case, red first. E3b's eye goes through it: the mark a secret's own eye
-   writes, stated under the stored shapes in plain words the moment it is ruled. Measure whether the client's direct write of the
-   two columns can then be closed, closing nothing a form of the Gallery still writes, and name it to the chair. One message
-   with the names; go on.
-6. (iv) item 2, E11 as PLACE, THEN CUT, with the look by place, as ruled at 17:28 UTC (its cases are in that message). One
-   message with what the reads then send; go on.
-7. (v) `tests/security/hostedDefaultGrants.pglite.test.js`: class every function of 225 in `tests/security/functionGrantClasses.js`
-   by its grants (the press, `preview_shared_page`, `shared_page_status` and the new writers granted to signed-in accounts; every
-   helper revoked from everyone), THE CLASSES SENT TO THE CHAIR BEFORE THE PUSH; run it and `migration213AccessClosures`,
-   `galleryMakerIdentity` by name. Then E3 by kind, E6, E8, E9 at 225.
+   `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`, read 225 whole. Never write in the tree while a push's hook
+   or a test that boots the chain runs. Plants are made in 225 itself and the file restored, its sha256 shown equal.
+4. DONE BY EDIT MODE 7: the pin of B (4) (`197ab8da`); (ii) D1 with the refusal and `save_dossier_part` (`18de27cf`); (iii)
+   `set_dossier_eye` and a secret's own eye (`2756b911`). WAITING FOR THE CHAIR'S WORD on (ii) and (iii) before E11 is built upon
+   them, and on: the Compendium's refusal rows, the client's direct write of `dossier_edits`, two edges of B (4) sent by message.
+5. (iv) E11 as PLACE, THEN CUT, with the look by place, as the chair's message of 18:57 UTC (E) rules it, its cases named there;
+   `_served_edits` gives way to it, and the stored list of edits is served to no one. One message with what the reads then send;
+   go on.
+6. (v) `tests/security/hostedDefaultGrants.pglite.test.js`: class every function of 225 in `tests/security/functionGrantClasses.js`
+   by its grants (the press, `preview_shared_page`, `shared_page_status`, `save_dossier_part`, `set_dossier_eye` granted to
+   signed-in accounts; every helper revoked from everyone; the two trigger functions), THE CLASSES SENT TO THE CHAIR BEFORE THE
+   PUSH, which ends the turn; run it and `migration213AccessClosures`, `galleryMakerIdentity` by name. Then the two small cures of
+   (F): a share that begins takes the frozen page away as the press does; what is sent holds only what a page may draw (measure
+   first, the table to the chair). Then the status's cost measured on a town of the largest size. Then E3 by kind, E6, E8, E9 at 225.
