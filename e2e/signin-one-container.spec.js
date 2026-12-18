@@ -11,6 +11,7 @@
  * SIGNIN10_PLANT names one negative control (each arm's plant must turn it red): narrow.
  */
 import { test, expect } from '@playwright/test';
+import { ABOUT_UNITS, isPublished } from '../src/lib/aboutMapping.js';
 
 test.use({ baseURL: 'http://localhost:5174' });
 if (process.env.PW_CHROMIUM) test.use({ launchOptions: { executablePath: process.env.PW_CHROMIUM } });
@@ -405,7 +406,7 @@ test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the la
     expect(new URL(page.url()).pathname).toBe('/home');
   });
 
-  for (const [open, end] of [['/register?next=%2Faccount', '/account'], ['/signin', '/create'], ['/reset-password', '/create'], ['/reset-password?next=%2Ffounders', '/founders']]) {
+  for (const [open, end] of [['/register?next=%2Faccount', '/account'], ['/signin', '/forge'], ['/reset-password', '/forge'], ['/reset-password?next=%2Ffounders', '/founders']]) {
     test(`a member at ${open} ends on ${end} (no pop-up)`, async ({ page }) => {
       await wireSession(page, true);
       await page.goto(open);
@@ -584,6 +585,20 @@ test.describe('SIGNIN 15 P7 G3: the header\'s "Sign in", pressed on the Library,
 // form. (d) Nothing is stored: no stored value names the form. Plants (source, restored by sha256): `dropped` (the pop-up
 // ignores the form asked: it opens in sign in) reds (a); `sticks` (a close keeps the form) reds (b).
 const GUIDE = '/about/guide';
+// RE-AIMED TO THE REALM'S DOOR (CURES BROWSER 1; PLAIN LAST 3, section 3, the chair's ruling (iii) of 2026-12-14): the
+// Guide's ladder, which holds the road, stands in its living-world section, drawn only while the Realm's door is open
+// (`isPublished('living')`, lib/aboutMapping.js; the doors' one record, lib/underDevelopment.js). While the door is shut,
+// each case that presses the Guide's road proves on the same page that the road is not drawn; opening the door runs each
+// case exactly as it stood.
+const GUIDE_ROAD_OPEN = isPublished('living');
+const unitHeading = (id) => ABOUT_UNITS.find((u) => u.id === id).heading;
+async function guideRoadShut(page) {
+  await page.goto(GUIDE);
+  await expect(page.locator('main h1').first(), 'the Guide stands').toBeVisible({ timeout: 10000 });
+  await expect(page.locator('main').getByRole('heading', { name: unitHeading('ref'), exact: true }), 'the Guide is drawn past where the ladder stood').toBeVisible();
+  await expect(page.locator('main').getByRole('heading', { name: unitHeading('living'), exact: true }), 'the Realm\'s door is shut: its section is not drawn').toHaveCount(0);
+  await expect(page.locator('main').getByRole('button', { name: 'Create a free account', exact: true }), 'and the road is not drawn').toHaveCount(0);
+}
 async function pressGuideRoad(page) {
   await page.goto(GUIDE);
   const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
@@ -605,6 +620,7 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
   for (const [W, H] of WIDTHS) {
     test(`(a) at ${W}: the pop-up in create account over the Guide, the address unchanged`, async ({ page }) => {
       await page.setViewportSize({ width: W, height: H }); await wireSession(page);
+      if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
       await pressGuideRoad(page);
       const d = page.getByRole('dialog');
       await expect(d, 'the pop-up opens').toBeVisible();
@@ -618,6 +634,7 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
   for (const how of ['Close', 'Escape', 'the dim ground']) {
     test(`(a) closed by ${how}: the reader stays on the Guide where they were, the focus back on the button`, async ({ page }) => {
       await wireSession(page);
+      if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
       const { road, y } = await pressGuideRoad(page);
       const d = page.getByRole('dialog');
       await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
@@ -633,6 +650,7 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
 
   test('(b) the form does not stick: after the close the header\'s sign-in button opens sign in', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await pressGuideRoad(page);
     const d = page.getByRole('dialog');
     await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
@@ -647,6 +665,7 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
 
   test('(c) an address still shows its own form: after the Guide\'s road, /reset-password opens forgot password', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await pressGuideRoad(page);
     const d = page.getByRole('dialog');
     await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
@@ -656,19 +675,21 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
     await popUpAt(page, FORGOT);
   });
 
-  test('E-32 (ii): a signed-in person pressing the rung travels as before the lane (to /create, no pop-up)', async ({ page }) => {
+  test('E-32 (ii): a signed-in person pressing the rung travels as before the lane (to /forge, no pop-up)', async ({ page }) => {
     await wireSession(page, true);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await page.goto(GUIDE);
     await expect(page.locator('button', { hasText: /^Sign[\s-]?In$/i }), 'signed in').toHaveCount(0, { timeout: 8000 });
     const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
     await road.scrollIntoViewIfNeeded();
     await road.click();
-    await expect.poll(() => pathOf(page), { timeout: 8000 }).toBe('/create');
+    await expect.poll(() => pathOf(page), { timeout: 8000 }).toBe('/forge');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
   test('(d) nothing is stored: no stored value names the form asked for', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await pressGuideRoad(page);
     await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
     await page.waitForTimeout(500);
@@ -686,7 +707,9 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
 // not stick). The held case of the tier cards' "Sign in (free)" and the footnote's "Sign in" is RETIRED (the footnote's
 // "Sign in" is cut; the chair's ruling of 2026-12-15, signed): e2e/create-first-screen.spec.js holds the header's sign-in. Plants (source, restored by sha256): `cap` (the
 // cap button's call restored) reds the first; `save` (the save button's added call removed) reds the second.
-const CREATE_PAGE = '/create';
+// RE-AIMED (CURES BROWSER 1): Create's page is at /forge (STRICT L 1 unit (F), the owner's word of 2026-12-16; /create
+// still lands there).
+const CREATE_PAGE = '/forge';
 async function seedCap(page) {
   await page.addInitScript(() => {
     const n = new Date();
@@ -815,12 +838,12 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
     });
   }
 
-  test('control: a member at /reset-password with no reset link\'s session goes on to /create, as today', async ({ page }) => {
+  test('control: a member at /reset-password with no reset link\'s session goes on to /forge, as today', async ({ page }) => {
     await wireSession(page, true);
     await page.goto('/reset-password');
-    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/create');
+    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/forge');
     await page.waitForTimeout(800);
-    expect(pathOf(page), 'and stays there').toBe('/create');
+    expect(pathOf(page), 'and stays there').toBe('/forge');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
@@ -1005,7 +1028,7 @@ async function signInInOtherTab(a, b) {
   const d = b.getByRole('dialog');
   await expect(d).toBeVisible();
   await signInFrom(d);
-  await expect.poll(() => pathOf(b), { timeout: 10000 }).toBe('/create');
+  await expect.poll(() => pathOf(b), { timeout: 10000 }).toBe('/forge');
   await expect(headerSignIn(a), 'tab A hears the sign-in').toHaveCount(0, { timeout: 10000 });
 }
 /** Tab A opens the pop-up by a button: the header's "Sign In" over Create, or the Guide's "Create a free account". */
@@ -1025,6 +1048,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
     test(`two tabs, ${which} button: a sign-in in the other tab closes the pop-up, and a sign-out there brings nothing back`, async ({ context }) => {
       await wireTabs(context);
       const a = await context.newPage(); const b = await context.newPage();
+      if (which === 'the Guide\'s' && !GUIDE_ROAD_OPEN) return guideRoadShut(a);
       await openByButton(a, which);
       await signInInOtherTab(a, b);
       await expect(a.getByRole('dialog'), 'the sign-in made elsewhere closes it').toHaveCount(0);
@@ -1038,6 +1062,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
     test(`two tabs, ${which} button: signed out here at the Account page, the sign-in address shows sign in and a sign-in lands on the Account page`, async ({ context }) => {
       await wireTabs(context);
       const a = await context.newPage(); const b = await context.newPage();
+      if (which === 'the Guide\'s' && !GUIDE_ROAD_OPEN) return guideRoadShut(a);
       await openByButton(a, which);
       await signInInOtherTab(a, b);
       await moveInSite(a, '/account');
@@ -1051,6 +1076,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
 
   test('the guard\'s move under a showing pop-up: the Guide\'s pop-up open, a guarded page asked for, the sign-in address shows sign in and returns there', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await pressGuideRoad(page);
     await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
     await moveInSite(page, '/account');
@@ -1062,6 +1088,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
 
   test('Back under a showing pop-up: the Guide\'s pop-up open, Back to a sign-in address shows sign in and returns where it names', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await page.goto('/signin?next=%2Ffounders');
     await expect(page.getByRole('dialog')).toBeVisible();
     await moveInSite(page, GUIDE);
@@ -1077,6 +1104,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
 
   test('Forward under a showing pop-up: the Guide\'s pop-up open, Forward to a sign-in address shows sign in and returns where it names', async ({ page }) => {
     await wireSession(page);
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(page);
     await page.goto(GUIDE);
     await moveInSite(page, '/signin?next=%2Ffounders');
     await expect(page.getByRole('dialog')).toBeVisible();
@@ -1101,6 +1129,7 @@ test.describe('SIGNIN 18 unit 2: after the two tabs\' sequence, each address ope
   test('the three addresses, each in its form over the landing; closed, /home; signed in again elsewhere, a member at an address goes on', async ({ context }) => {
     await wireTabs(context);
     const a = await context.newPage(); const b = await context.newPage();
+    if (!GUIDE_ROAD_OPEN) return guideRoadShut(a);
     await openByButton(a, 'the Guide\'s');
     await signInInOtherTab(a, b);
     await b.goto('/account');
@@ -1129,7 +1158,7 @@ const CONTROL_CHARS = [...Array(32).keys(), 127].map((n) => String.fromCharCode(
 const errorScreen = (page) => page.locator('.root-error-boundary, [role=alert]:has-text("This page would not open.")');
 async function landsOnCreate(page, next) {
   await expect.poll(() => new URL(page.url()).origin, `${JSON.stringify(next)}: still this site`).toBe(new URL('http://localhost:5174').origin);
-  await expect.poll(() => pathOf(page), { timeout: 8000, message: `${JSON.stringify(next)}: where a refused link lands` }).toBe('/create');
+  await expect.poll(() => pathOf(page), { timeout: 8000, message: `${JSON.stringify(next)}: where a refused link lands` }).toBe('/forge');
   await expect(errorScreen(page), `${JSON.stringify(next)}: never the error screen`).toHaveCount(0);
 }
 
