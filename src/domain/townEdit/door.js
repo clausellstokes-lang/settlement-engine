@@ -106,9 +106,9 @@ export function runTownChange(kinds, save, change) {
   }
   if (!result || typeof result !== 'object') return { ok: false, code: 'bad_delta' };
   if (!result.ok) {
-    const refusal = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result)).code;
-    const code = typeof refusal === 'string' && refusal ? refusal : 'refused';
-    return { ok: false, code };
+    const refused = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (result));
+    const code = typeof refused.code === 'string' && refused.code ? refused.code : 'refused';
+    return refused.detail === undefined ? { ok: false, code } : { ok: false, code, detail: refused.detail };
   }
   if (!result.settlement || typeof result.settlement !== 'object' || Array.isArray(result.settlement)) {
     return { ok: false, code: 'bad_delta' };

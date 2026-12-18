@@ -13,7 +13,8 @@ screen.
 3. The measure before the removal: `650e57ebc1a28517b1529063af8cc2ffef91d90f`. RULED by the chair at 21:02 UTC: the add
    stands with A1 to A4; the removal ruled (R-1 to R-10); the door's two changes D-1 and D-2 first.
 4. D-1 AND D-2, the door's two changes: `8093fd6356009c2da51f7ef6d8a0bc82bd659006`, alone, sent to the chair.
-5. A2 and R-7's measure, with a STOP on R-7 (below): this push.
+5. A2 and R-7's measure, with a STOP on R-7 (below): `8168816ea0cbde427ac439171b543b2fd4a6f53f`.
+6. A4, as the chair ruled at 21:32 UTC (the site held no bound): this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -84,7 +85,10 @@ person carries drawn again; the memberships from the institution's backing, rank
 structural pass, the newcomer's card alone kept; the one tie by `drawTies` with the newcomer alone as source; the
 goal by `dealGoals` with every other person kept. Streams: the town's seed forked `town-edit`, `person`, the new id,
 then one label per step. THE DELTA: the person added, their tie added, the counter changed. Refusals:
-`unknown_role`, `unknown_institution`, `name_refused`, `name_taken`, `no_seed`. About 12 ms a change on a village.
+`unknown_role`, `unknown_institution`, `name_refused`, `name_taken`, `name_too_long` (detail: the bound), `bad_name`
+(a line break or a control character), `no_seed`. A4: a typed name is trimmed, a run of spaces folded into one, and
+held to 1 to `TYPED_NAME_MAX` (60, exported from `addPerson.js` for the adding page's field); empty after trimming is
+no name, and the simulator names the person. The door now hands a kind's refusal `detail` through. About 12 ms a change on a village.
 
 ## THE CASES
 
@@ -102,6 +106,7 @@ then one label per step. THE DELTA: the person added, their tie added, the count
 | T6: the maker's words and hides (`_userEdits`, `userCanon`) the same after; no line names them | same | as above | (held by T1: any write there is an unlisted difference) |
 | T7: a change carrying looks, a tell or speech sets none of them | same | as above | (the kind reads no such field) |
 | refusals, canon included | same | as above | |
+| A4: trim and fold; 60 passes, 61 is `name_too_long` with the bound; a line break and a control character are `bad_name`; empty is the drawn name | `tests/domain/townEdit/addPerson.test.js` | 1 of 7 red at `8168816e` with the new case | the bound, the fold, the refusal each taken out: 1 red each; sha `245b8c425357fb59` before and after (the last plant; the first two at the regex form, `9e66e0396607b1c3`, before lint asked for a code-point check) |
 | D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
 | D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
 
@@ -245,6 +250,9 @@ A successor on another account starts here alone.
    receipt calls it) finds nothing new after an add and after a removal; render cases of the People, Power,
    Institutions, Crisis, Overview and Summary tabs after each kind of removal, no throw and no hole; a page that
    prints a hole NAMED for the pages' builder. The measure `scripts/m-remove.mjs` lists what names a person.
+5b. R-9's PIN (the chair, 21:32 UTC): a case that after a removal and a later add, no person answers to the removed
+   person's key (an added id is never reused, a born id never reissued by a removal); the share's hides and the
+   secret's own writing on the removed person left as they are and listed (`hide_on_removed`).
 6. (P2) THE WORKING COPY, per the start file; then A1 (the full-detail table first, pushed; then each printed line
    dealt to the newcomer by its writer; the security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the
    newcomer's rank after the last held where the forge ranks every member); then (P3).

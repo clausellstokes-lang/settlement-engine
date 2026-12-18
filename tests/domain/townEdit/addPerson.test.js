@@ -12,7 +12,7 @@ vi.mock('../../../src/lib/civility.js', async (load) => {
 });
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
-const { addablePersonRoles } = await import('../../../src/domain/townEdit/addPerson.js');
+const { addablePersonRoles, TYPED_NAME_MAX } = await import('../../../src/domain/townEdit/addPerson.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { MANNERISMS, SPEECH_PATTERNS } = await import('../../../src/data/npcData.js');
@@ -115,5 +115,20 @@ describe('town editor: add a person', () => {
     expect(applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null, name: s.npcs[0].name }).code).toBe('name_taken');
     expect(applyTownChange(frozenSave(s, { phase: 'canon' }), { kind: 'add-person', role: 'the fishmonger', institution: null }).code).toBe('canon_locked');
     expect(addablePersonRoles()).toContain('the fishmonger');
+  });
+
+  test('A4: a typed name is trimmed and its spaces folded, 1 to TYPED_NAME_MAX characters; a line break or control character is refused; empty is no name', () => {
+    const s = towns[6].settlement;
+    const save = frozenSave(s);
+    const add = (name) => applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null, name });
+    const folded = add('   Hilde    Brook  ');
+    expect(folded.town.settlement.npcs.at(-1).name).toBe('Hilde Brook');
+    expect(add('x'.repeat(TYPED_NAME_MAX)).ok).toBe(true);
+    expect(add('x'.repeat(TYPED_NAME_MAX + 1))).toEqual({ ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX });
+    expect(add('Hilde\nBrook').code).toBe('bad_name');
+    expect(add('Hilde\u0007Brook').code).toBe('bad_name');
+    const drawn = applyTownChange(save, { kind: 'add-person', role: 'the fishmonger', institution: null });
+    expect(add('    ').town.settlement.npcs.at(-1)).toEqual(drawn.town.settlement.npcs.at(-1));
+    expect(TYPED_NAME_MAX).toBe(60);
   });
 });
