@@ -16,7 +16,7 @@ import '../../styles/editKitPage.css';
 
 /**
  * editKit/EditingPage.jsx: THE EDITING PAGE (EDIT KIT 2, unit K5), by `drawings/EDITING-PAGE.md` on the chair's record, Z-5 and
- * the chair's rulings of 18:50 UTC on 2026-12-18. Drawn in the dossier's place when the maker presses a quill in Edit mode
+ * the chair's rulings of 18:46 UTC on 2026-12-18. Drawn in the dossier's place when the maker presses a quill in Edit mode
  * (OutputContainer.jsx keeps the town's name bar and draws this instead of the rest); a state of the page, never a route.
  *
  * One part, found in the saved record by its address alone: the heading of its section (never editable), then each field under

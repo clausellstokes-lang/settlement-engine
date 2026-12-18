@@ -1,5 +1,5 @@
 /**
- * lib/dossierEdits.js: THE SAVE OF ONE PART'S WORDS (EDIT KIT 2, unit K5; G-P11, the chair's ruling of 18:50 UTC on
+ * lib/dossierEdits.js: THE SAVE OF ONE PART'S WORDS (EDIT KIT 2, unit K5; G-P11, the chair's ruling of 18:46 UTC on
  * 2026-12-18, point 1). The editing page's Save writes through the server's function alone; no other path stores an edit.
  *
  * `save_dossier_part(town id, part, entries)` replaces exactly that part's entries on the row as it stands and returns the

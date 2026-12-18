@@ -18,7 +18,7 @@ and its builder, nothing of the editing page is built here).
 - K4b (Z-7 point 10 (a) to (e), and the part-and-field ruling relayed at seating, recorded as Z-8): BUILT, EDIT KIT 2, pushed alone.
 - G-P11 (Z-7 point 11): THE EYE'S ONE DOOR stands (`toggleHide`, its writer handed in); the editing page's Save and rewind door is
   built with the page (K5). The server's two functions are not yet relayed. NOT TO MERGE WITHOUT G-P11 (FOR THE MERGER).
-- (K5.0): sent and ruled by the chair at 18:50 UTC (six points; recorded in RESUME PLAN D). Point 3 (`heading`, `fixed`) pushed
+- (K5.0): sent and ruled by the chair at 18:46 UTC (six points; recorded in RESUME PLAN D). Point 3 (`heading`, `fixed`) pushed
   alone at `20e09e08c533`.
 - K5, THE EDITING PAGE: BUILT (this push), with its cases and plants, and the PICTURES (the pattern and the editing page, 1440 and
   390 px, from the built site) under `pictures/` with a README. Save's writer is the server's function alone (`save_dossier_part`,
@@ -73,7 +73,7 @@ naming it is drawn nowhere. NO PLACE IN A LIST NAMES A PART.
 
 FROZEN FROM K4b ON (Z-7 point 13; a change of any of them comes to the chair first): `PartMarks`'s props `{ address, label, eye,
 quill }`; `FieldWords`'s props `{ part, field, children, as }`; `useFieldStands()(part, field)`; the shape of `PART_KINDS` above.
-THE ONE ADDITION RULED (the chair, 18:50 UTC, point 3): each kind of `PART_KINDS` gains `heading` (the heading of the section the
+THE ONE ADDITION RULED (the chair, 18:46 UTC, point 3): each kind of `PART_KINDS` gains `heading` (the heading of the section the
 part stands under) and, where a kind needs it, `fixed` (keys of the part's plain lines that are not fields, in reading order; no
 History kind needs one); `partFrame(record, address)` reads both. THE HAND-OFF IS FROZEN AGAIN FROM THAT COMMIT (pushed alone;
 the tabs' builder is seated on it).
@@ -229,7 +229,7 @@ clear; this lane's `dossier_edits` row is now registered, SIGNED below). The pus
 - `src/lib/saves.js`: `dossier_edits` in `supabaseList`'s select and one line in `saveEntryFromSupabaseRow`; K4b (e): on the
   database's own answer that the column does not exist, the library is read again without it (`LIST_COLUMNS_BEFORE_225`), so a
   site deployed before 225 is applied still reads every library. The runbook still applies 225 first (Z-7 point 14).
-- `src/hooks/useRoute.js` (GRANTED by the chair for this one change, 18:50 UTC): one leave guard (`setLeaveGuard`) that `navigate`
+- `src/hooks/useRoute.js` (GRANTED by the chair for this one change, 18:46 UTC): one leave guard (`setLeaveGuard`) that `navigate`
   and `navigatePath` ask before they move; with no guard set, both behave as before (a case holds it).
 - `src/components/OutputContainer.jsx`: the editing page in place of the body below the name bar, on the maker's page alone (one
   fork, joined onto existing lines to hold the file's line ceiling), and one lazy import.
@@ -327,7 +327,7 @@ C. G-P11 (Z-7 point 11; its particular by message alone): the eye keeps its one 
 D. (K5.0): SENT to the chair by message (18:5x UTC on 2026-12-18), with six questions: Save's writer (the server's function alone,
    recommended, or an interim row write); a leave guard in `src/hooks/useRoute.js` (not this lane's file) or the question on Cancel
    and Back alone; `heading` added to the frozen `PART_KINDS`; only fields and leads drawn; the drafted field names ("Name",
-   "Description", "Lasting effect {n}"); the server's shape, save function and refusal words. RULED at 18:50 UTC (all six as asked; nothing
+   "Description", "Lasting effect {n}"); the server's shape, save function and refusal words. RULED at 18:46 UTC (all six as asked; nothing
    other path stores an edit; the tools built inside `EditingPage.jsx`). The measure in brief: new `EditingPage.jsx`, `EditingField.jsx`, `editKitPage.css`;
    `OutputContainer.jsx` forks (name bar kept, the page in the body's place); motion from `--oc-motion-ink`/`--oc-ease-ink` (the
    fade) and `--oc-motion-settle`/`--oc-ease-settle` (the rise), none under reduced motion; the Description editor's helpers reused.
@@ -340,7 +340,7 @@ F. PICTURES: TAKEN, `pictures/` with its README (12, at 1440 and 390 px).
 G. NEXT: G-P11's eye: when the chair relays that `set_dossier_eye(town id, address, closed)` stands, the eye's door calls it with
    `closed` true or false, lays the row's hides it returns into the store, the kit's whole-row write of the overrides leaves, and a
    case, red first: a page holding old hides presses one eye, and no other eye moves. Save's writer likewise when its names are
-   relayed. The sign-in refusal's words (WORDS). Then K6 (the chair's 18:50 UTC message: where a regeneration leaves a hide or an
+   relayed. The sign-in refusal's words (WORDS). Then K6 (the chair's 18:46 UTC message: where a regeneration leaves a hide or an
    edit holding no longer, the maker is told which), its particulars by message; nothing of it built.
 Before each unit: fetch the chair's record and read the Z entries newer than Z-7 that name EDIT KIT; `git fetch origin
 lane/edit-mode-2026-12-17` and read its STATE's section on the stored shapes (225's shape of an edit: when it names part and field

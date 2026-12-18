@@ -47,7 +47,7 @@ function emit() {
   window.dispatchEvent(new Event(NAV_EVENT));
 }
 
-// THE LEAVE GUARD (EDIT KIT 2, K5; granted by the chair at 18:50 UTC on 2026-12-18 for this one change): a page with work
+// THE LEAVE GUARD (EDIT KIT 2, K5; granted by the chair at 18:46 UTC on 2026-12-18 for this one change): a page with work
 // not saved sets one guard, which navigate and navigatePath ask before they move. The guard is handed the move; it answers
 // false to hold it (and makes the move itself later, once its question is answered, after clearing itself), anything else
 // to let it go now. With no guard set, both behave exactly as before.

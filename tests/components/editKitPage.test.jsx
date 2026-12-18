@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * editKitPage.test.jsx: EDIT KIT 2's unit K5, THE EDITING PAGE (`drawings/EDITING-PAGE.md`, Z-5, the chair's rulings of 18:50 UTC
+ * editKitPage.test.jsx: EDIT KIT 2's unit K5, THE EDITING PAGE (`drawings/EDITING-PAGE.md`, Z-5, the chair's rulings of 18:46 UTC
  * on 2026-12-18). Through the kit's own state: a quill opens the page on its part alone; the fields under their leads; Save writes
  * that part's entries through the one door and returns; the circle arrow puts words back; Cancel and the leave question; a
  * refusal keeps every word; Font, Size and Color belong to the field; the writing mark on opening and on return; no eye.

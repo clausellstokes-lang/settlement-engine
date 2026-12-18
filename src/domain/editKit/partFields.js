@@ -22,7 +22,7 @@ import { CARD_KINDS } from '../display/galleryVeil.js';
  * fields in the order the page prints them: [key, lead]; `heading`, the heading of the section the part stands under (the
  * editing page draws it, never editable); and, where a kind needs it, `fixed`, the keys of the part's lines that are plain
  * words and not fields, in reading order (named only where the part cannot be told without them). `heading` and `fixed` were
- * added by EDIT KIT 2 as the chair ruled (18:50 UTC on 2026-12-18), additive; the hand-off is frozen again from that commit.
+ * added by EDIT KIT 2 as the chair ruled (18:46 UTC on 2026-12-18), additive; the hand-off is frozen again from that commit.
  * @typedef {{ address?: string, home?: string[], card?: string, lists?: string[][], heading: string, fixed?: string[],
  *   fields: Array<[string, string|null]> }} PartKind
  */
