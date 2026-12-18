@@ -53,6 +53,7 @@ import { t } from '../../src/copy/index.js';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { SHARING } from '../../src/copy/sharing.js';
+import { SHARE_SETTINGS, SUMMARY_LIMIT } from '../../src/copy/shareSettings.js';
 import * as consistency from '../../src/domain/validation/consistency.js';
 
 const TOWN = { name: 'Zq Town', tier: 'town', config: { culture: 'east_asian' } };
@@ -238,6 +239,59 @@ describe('U2e: the lines and controls returned', () => {
     for (const [f, props] of mounts) {
       expect(props, f).toMatch(/\bsaveId=\{/);
       expect(props, f).toMatch(/\bsave=\{/);
+    }
+  });
+});
+
+describe('U2h: the lines the form dropped, put back as drawn (the field notes and the Summary\'s count)', () => {
+  /** The label of a field, by its words; and the element drawn straight under it. */
+  const under = (words) => {
+    const label = [...document.querySelectorAll('[data-sharing-form] .ms-label')].find((n) => n.textContent === words);
+    expect(label, `anchored: the label "${words}" stands`).toBeTruthy();
+    return label.nextElementSibling;
+  };
+
+  test('under "Gallery title" on Public, and under "Title" on Private: the note, letter for letter', async () => {
+    await mount(NEW);
+    expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Blank uses the settlement name.');
+    expect(SHARE_SETTINGS.galleryTitleNote).toBe('Blank uses the settlement name.');
+    await press(SHARING.private);
+    expect(under(SHARING.title).textContent).toBe(SHARE_SETTINGS.galleryTitleNote);
+  });
+
+  test('under "Summary": its note, letter for letter', async () => {
+    await mount(NEW);
+    expect(under(SHARE_SETTINGS.summary).textContent).toBe('Shown whole on its Gallery card.');
+    expect(SHARE_SETTINGS.summaryNote).toBe('Shown whole on its Gallery card.');
+  });
+
+  test('the Summary\'s count at the field\'s right end: the figures typed, a slash, the limit; it follows the typing', async () => {
+    await mount({ ...NEW, gallery_summary: 'Zq' });
+    const area = document.getElementById('ms-summary');
+    const count = () => document.querySelector('[data-sharing-summary-count]');
+    expect(count(), 'anchored: the count stands').toBeTruthy();
+    expect(area.closest('.ms-field').contains(count()), 'in the Summary\'s own field').toBe(true);
+    expect(area.compareDocumentPosition(count()) & Node.DOCUMENT_POSITION_FOLLOWING, 'after the field').toBeTruthy();
+    expect(count().textContent).toBe(`2 / ${SUMMARY_LIMIT}`);
+    fireEvent.change(area, { target: { value: 'Zq town 🏰' } });
+    expect(count().textContent).toBe('9 / 160');
+    fireEvent.change(area, { target: { value: 'z'.repeat(200) } });
+    expect(count().textContent).toBe('160 / 160');
+    fireEvent.change(area, { target: { value: '' } });
+    expect(count().textContent).toBe('0 / 160');
+  });
+
+  test('under "Description": its note, letter for letter', async () => {
+    await mount(NEW);
+    expect(under(SHARE_SETTINGS.description).textContent).toBe('Shown in its Community tab.');
+    expect(SHARE_SETTINGS.descriptionNote).toBe('Shown in its Community tab.');
+  });
+
+  test('no other line of the old panel returns with them', async () => {
+    await mount(PUBLIC);
+    const text = document.querySelector('[data-sharing-form]').textContent;
+    for (const line of [SHARE_SETTINGS.imageDescriptionNote, SHARE_SETTINGS.choiceStopNote, SHARE_SETTINGS.editShareHint, SHARE_SETTINGS.saveFirst]) {
+      expect(text).not.toContain(line);
     }
   });
 });

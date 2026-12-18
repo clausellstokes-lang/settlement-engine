@@ -13,6 +13,7 @@
   padding: 0; border: 0; background: transparent; color: var(--oc-ink-deepest); cursor: pointer; }
 .ms-input { min-height: 2.25rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--oc-ink-hairline);
   background: transparent; color: var(--oc-ink-deepest); font: inherit; font-size: 15px; }
+.ms-count { justify-self: end; font-size: 14px; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums; }
 .ms-summary { resize: none; field-sizing: content; min-height: 3.2rem; }
 .ms-public { display: grid; gap: 1.25rem; }
 .ms-public[hidden] { display: none; }

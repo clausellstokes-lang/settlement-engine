@@ -73,6 +73,14 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   `src/components/gallery/SharingPreview.jsx`). The page cuts nothing itself; the preview writes nothing. Cases in EPS (24 of
   24), red first on `03f619d9`, four plants each red. G-P1 is pinned on the preview's drawing. NOT YET PINNED: G-P2 (a closed
   card drawn by its name alone, no empty box) on the preview and on the two shared pages, and G-P1 on the two shared pages.
+- EDIT PAGE 2 seated 2026-12-18 at the tip `3a1914b1` (the chair's seating message; U2g and EDIT PAGE 1's close with the chair
+  for reading).
+- U2h THE DROPPED LINES, BUILT (EDIT PAGE 2, its seating's work (1)): under the title (either way), the Summary and the
+  Description, each its note from `src/copy/shareSettings.js` (`galleryTitleNote`, `summaryNote`, `descriptionNote`), and
+  the Summary's count at the field's right end, the characters typed, a slash, the limit, following the typing. Cases in MSL
+  (`tests/ui/makerSharingLive.test.jsx`, 20 of 20): four red first on `3a1914b1` (the three notes and the count; the fifth,
+  no other old line returns, a pin); four plants each red (the count frozen at the kept value; each note taken out), taken
+  out with the file's sha256 equal.
 - NAMED FOR THE CHAIR: `e2e/draft-share-line.spec.js` (not this lane's file) still expects the old panel on the saved page.
 - NEXT, by the chair's word of 17:10 UTC: the two functions behind the working names in `src/lib/sharedPage.js`
   (`preview_shared_page`, `shared_page_status`), and the one pure function that gives a closed eye or a gold quill its short
@@ -186,8 +194,12 @@ DRAFTED, for the chair:
 - U2b: the press "Sharing" on the owner card and the made page's band (the word ruled). Gone with the panel there: the owner
   card's phone gate ("Edit your listing on a larger screen"), and the band's "Save first to share." (the press stands only
   once saved and signed in).
-- dropped from the maker's form (they stay in `ShareToGallery.jsx`): the field notes "Blank uses the settlement name.",
-  "Shown whole on its Gallery card.", "Shown in its Community tab.", the summary's count, and the notes on Reveal DM,
+- CORRECTED BY U2h (EDIT PAGE 2, by the chair's word in its seating): the field notes "Blank uses the settlement name."
+  (under "Gallery title", and under "Title" on Private), "Shown whole on its Gallery card." (under "Summary") and "Shown in
+  its Community tab." (under "Description"), and the Summary's count at the field's right end ("{typed} / 160"), are NOT
+  dropped: they stand on the form as the drawing has them, read from `src/copy/shareSettings.js`, unchanged. Old beside new:
+  (none) -> each of the three notes and the count.
+- dropped from the maker's form (they stay in `ShareToGallery.jsx`): the notes on Reveal DM,
   import, per-member visibility, Snapshot or Live, the event chronicle line and the AI overlay line, as the design's
   point (7) removes their controls.
 

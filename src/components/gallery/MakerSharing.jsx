@@ -5,9 +5,10 @@
  *
  * Top to bottom: "Who can see this" over Public and Private (the chosen one the black blot; Public on a town never shared, the
  * current way on a shared one) and the chosen one's hint; once shared, the chosen way's own address with a copy mark; "Hide all
- * secrets", Yes and No, with its line; the title ("Gallery title" on Public, "Title" on Private); under Public only the Summary,
- * the Description and the cover image (folded away on Private, nothing typed lost); once shared, the status line; then the gold
- * press, "Share" until the first share, then "Update shared page" with "Stop sharing" beside it.
+ * secrets", Yes and No, with its line; the title ("Gallery title" on Public, "Title" on Private); under Public only the Summary
+ * (with its count), the Description and the cover image (folded away on Private, nothing typed lost); under the title, the
+ * Summary and the Description each its note (U2h); once shared, the status line; then the gold press, "Share" until the
+ * first share, then "Update shared page" with "Stop sharing" beside it.
  *
  * NOTHING REACHES A READER BEFORE THE PRESS (225; Y-2 point 2, Y-5, Y-7 point 6). What the maker types and the switch are kept on
  * the row as they are set and reach readers only at the press (225 serves the shared copy, which only the press writes). The press
@@ -329,6 +330,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
       <label className="ms-field" htmlFor="ms-title">
         <span className="ms-label">{choice === 'public' ? W.galleryTitle : W.title}</span>
+        <span className="ms-hint" data-sharing-note="title">{SHARE_SETTINGS.galleryTitleNote}</span>
         <input id="ms-title" className="ms-input" aria-label={choice === 'public' ? W.galleryTitle : W.title} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} onBlur={() => keepFields()}
           placeholder={settlement?.name || ''} />
       </label>
@@ -336,11 +338,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       <div className="ms-public" hidden={choice !== 'public'}>
         <label className="ms-field" htmlFor="ms-summary">
           <span className="ms-label">{W.summary}</span>
+          <span className="ms-hint" data-sharing-note="summary">{SHARE_SETTINGS.summaryNote}</span>
           <textarea id="ms-summary" className="ms-input ms-summary" aria-label={W.summary} rows={2} value={summary} maxLength={SUMMARY_LIMIT}
             onChange={(e) => setSummary(Array.from(e.target.value).slice(0, SUMMARY_LIMIT).join(''))} onBlur={() => keepFields()} />
+          <span className="ms-count" data-sharing-summary-count="">{Array.from(summary).length} / {SUMMARY_LIMIT}</span>
         </label>
         <div className="ms-field">
           <span className="ms-label">{W.description}</span>
+          <span className="ms-hint" data-sharing-note="description">{SHARE_SETTINGS.descriptionNote}</span>
           <GalleryDescriptionEditor value={description} onChange={setDescription} />
         </div>
         <div className="ms-field">
