@@ -51,7 +51,12 @@ function cardsById(/** @type {unknown} */ record, /** @type {string} */ kind) {
 /** The last writing of each address that hides, in a row's overrides. @param {unknown} overrides @returns {Set<string>} */
 function hiddenAddresses(overrides) {
   const out = new Set();
-  for (const d of readShareVeil(overrides).deltas) { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  const veil = readShareVeil(overrides);
+  for (const d of veil.deltas) { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  // a member's entry that hides the person is a hide on every row, marked by the veil or not
+  if (!veil.marked && isRec(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) if (isRec(entry) && entry.revealDm === false) out.add(`card:npc:${key}`);
+  }
   return out;
 }
 

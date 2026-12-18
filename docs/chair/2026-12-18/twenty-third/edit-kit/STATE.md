@@ -245,8 +245,8 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 
 ## CHOICES MADE, FOR STRIKING
 
-- K6.1 (EDIT KIT 3): on a row the veil never marked, a regeneration marks nothing: what K6 takes out is taken out there, and
-  nothing is added there (which fails closed).
+- K6.1 (EDIT KIT 3): on a row the veil never marked, a regeneration marks nothing: a showing is taken out there and none is
+  added (which fails closed; STANDS by the chair's word of 23:49 UTC); a member's hide is carried in the entry's own spelling.
 
 - A SECRET'S OWN EYE draws nothing out of Edit mode (a secret closed by the switch would otherwise mark every person); an inert
   eye is a press with `aria-disabled`, its name saying why.
@@ -456,6 +456,10 @@ I. K6 (security by guarantee; a pushed file says only: "when a town's people or 
      by message; the card's block waits for the chair's word (`primitives/RegenerationDeltaCard.jsx`, granted for that block
      alone). Cases `tests/security/editKitRegenReport.test.js` 7 (one pins that the card draws the same with the report as
      without it, until the word), and three assertions more in `editKitCarryFold.test.js`.
+   - A MEMBER'S HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC, point 2 (a) to (c); security by guarantee): BUILT, EDIT KIT
+     3, one push: the carry, the kit's reader of closed cards and the report read a member's entry that hides the person on a row
+     the veil never marked as on a marked one; such a row stays unmarked. Case `tests/security/editKitUnmarked.test.jsx` 6, 4 red
+     first on `57bfeec5`; four plants, each red, sha256 equal after.
    - NOT BUILT, BY LABEL ONLY (each ruled by message; THE CHAIR SENDS IT AGAIN to the successor):
      * K6.1 point 3's block on the card, after the chair's word on the drafted lines (sent by message).
      * K6.1 point 4, THE COUNT OF HIDDEN THINGS (ruled at 21:31 UTC); its push ends the turn with the drafted lines and ONE
