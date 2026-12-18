@@ -1,4 +1,4 @@
-# The forging screen's box (Y-20 to Y-35)
+# The forging screen's box (Y-20 to Y-37)
 
 Ordered by the owner after the twenty-second chair's stop: the box that lists the forging steps fits the theme, is
 less opaque so the scene behind it shows, and has no straight edges (Y-20). The owner then said in full what was meant
@@ -12,10 +12,11 @@ lines' brushing ends with the film (Y-28); and then that the house seal forms at
 done, in hot wax, from the owner's own painting, at the size of a seal of the time on a page (Y-31); and that the
 finished sheet and its seal stand in full view for 0.8 s, then the paper fades out as the film reaches its
 destination, and the wash over the film lifts as the scroll there stands up (Y-33); and that the film holds still on
-arrival while the paper fades, then moves again as the wash lifts, the paper slower (Y-35). Ruled by the chair, the
-owner's to strike: D, as Y-23 to Y-35 refine it, is built. A, B and C, shown before the owner's full word, are
-dropped; one line each below records what was shown. The box is drawn in `src/components/generate/PipelineReveal.jsx`;
-its words stay as they are in the copy.
+arrival while the paper fades, then moves again as the wash lifts, the paper slower (Y-35); and a quarter second more
+at the end, the scroll standing clear (Y-36). Ruled by the chair, the owner's to strike: D, as Y-23 to Y-36 refine it,
+is built. A, B and C, shown before the owner's full word, are dropped; one line each below records what was shown. The
+box is drawn in `src/components/generate/PipelineReveal.jsx`; its words stay as they are in the copy. What the chair
+offered and the owner has not ordered is listed below (Y-37): build none of it unless the owner orders it.
 
 ## D: the pages' wash over the film, the pages' paper under the words (built)
 
@@ -72,25 +73,26 @@ its words stay as they are in the copy.
   gentle finish (`cubic-bezier(.37, 0, .63, 1)` in the mockup), and then stays. THE PACE (Y-28, refitted in Y-33 and
   Y-35): the lines are brushed one after another, each brush lasting one step and each step beginning as the one
   before ends, so the brush never pauses. The screen's length is the window it already rolls for its hold and 0.8 s
-  (Y-31), and longer where the lines would be rushed (Y-35). Counted back from the screen's end, the last quarter
-  second, the wash's lift (1 s), the paper's fade (the film held still), the full view's 0.8 s and the seal's moment
-  come last, and the lines share what is left, one step each. A step is at least about 333 ms where the screen can
-  grow by up to 1 s to give it, and never less than about 180 ms, the screen growing as that needs; screens whose
-  steps already have 333 ms do not grow. So the screen takes about 5.2 s at the least and still about 10.8 s at the
-  most; on the mockup's village (a 5.38 s window) 7.18 s, with about 333 ms a line (Y-33 gave it about 257 ms, Y-28
-  about 498 ms); about 650 ms a line at the largest tier's 10 s. The seal's moment and the fade keep their lengths on
-  a screen of 7.18 s and scale with the screen's length, from three quarters of them on the smallest screens to one
-  and a quarter times on the largest. Where the film does not play, the screen keeps Y-31's pace exactly: a step is
-  the window, less a rest of about 400 ms, over the number of steps; the seal forms as the last line's brush ends; and
-  the settlement opens 0.8 s after the window's end. The steps' fixed 280 ms interval and the dwell after them go. The
-  brush's leading edge is soft and uneven, about 32 px across, never a straight line: in the mockup, a band of full
-  ink and a narrow drawn edge that wanders a few px either way, the two together cut by the blot's own outline. The
-  words take the paper's tone exactly where the ink has passed, at one sharp line that moves with the middle of the
-  brush's edge, so every letter reads at every moment: dark on the paper ahead, light on the ink behind. One brush
-  position, run once as each step is reached, drives both the ink's mask and the words' colour, so the two cannot
-  drift apart. Under reduced motion the blot and its light words appear at once, whole. The site's hover wave for
-  blots (`src/styles/a11y.css`, LINK REACH 1) sets the size and place of every blot's mask and outweighs a plain rule
-  for the steps: the steps are not controls, take no wave, and are left out of that rule, or the brush is cut short.
+  (Y-31), longer where the lines would be rushed (Y-35), and then a quarter second more at the end (Y-36). Counted
+  back from the screen's end, the last half second, the wash's lift (1 s), the paper's fade (the film held still), the
+  full view's 0.8 s and the seal's moment come last, and the lines share what is left, one step each. A step is at
+  least about 333 ms where the screen can grow by up to 1 s to give it, and never less than about 180 ms, the screen
+  growing as that needs; screens whose steps already have 333 ms do not grow. So the screen takes about 5.45 s at the
+  least and about 11.05 s at the most; on the mockup's village (a 5.38 s window) 7.43 s, with about 333 ms a line
+  (Y-33 gave it about 257 ms, Y-28 about 498 ms); about 650 ms a line at the largest tier's 10 s. The seal's moment
+  and the fade keep their lengths on a screen of 7.18 s and scale with the screen's length, from three quarters of
+  them on the smallest screens to one and a quarter times on the largest. Where the film does not play, the screen
+  keeps Y-31's pace exactly: a step is the window, less a rest of about 400 ms, over the number of steps; the seal
+  forms as the last line's brush ends; and the settlement opens 0.8 s after the window's end. The steps' fixed 280 ms
+  interval and the dwell after them go. The brush's leading edge is soft and uneven, about 32 px across, never a
+  straight line: in the mockup, a band of full ink and a narrow drawn edge that wanders a few px either way, the two
+  together cut by the blot's own outline. The words take the paper's tone exactly where the ink has passed, at one
+  sharp line that moves with the middle of the brush's edge, so every letter reads at every moment: dark on the paper
+  ahead, light on the ink behind. One brush position, run once as each step is reached, drives both the ink's mask and
+  the words' colour, so the two cannot drift apart. Under reduced motion the blot and its light words appear at once,
+  whole. The site's hover wave for blots (`src/styles/a11y.css`, LINK REACH 1) sets the size and place of every blot's
+  mask and outweighs a plain rule for the steps: the steps are not controls, take no wave, and are left out of that
+  rule, or the brush is cut short.
 - The ticks and the bullet go: the blot is the mark of a step reached; a step to come carries none. The lines stand a
   little further apart (11px between them in the mockup), so each blot stands on its own and the ten do not run into
   one column. The contrast rule this screen already keeps stands.
@@ -135,17 +137,29 @@ its words stay as they are in the copy.
   again, from rest to its own speed in about 250 ms and then at its own speed: the scroll lifts, swings and stands
   upright in about a second, tied with its cord, its shadow on the map. As it moves, the wash over the whole film
   lifts, easing in and out, on the owner's curve of Y-33: half gone half a second after it starts, gone at one second
-  (in the mockup the wash layer's opacity, from whole to nothing). A quarter second after the wash is gone the
-  settlement opens. On the mockup's village: the last line's brush ends at about 3.33 s, the seal has formed by about
-  4.53 s, the full view ends and the film stops at about 5.33 s, the paper is gone and the film moves again at about
-  5.93 s, the wash is half gone at about 6.43 s and gone at about 6.93 s, the scroll stands by about 7 s, and the
-  settlement opens at about 7.18 s. Where the film does not play (phones, tablets, reduced motion) there is no scroll
-  and no wash to lift: the screen keeps Y-31's pace exactly, and the sealed sheet stays until the settlement opens.
+  (in the mockup the wash layer's opacity, from whole to nothing). Half a second after the wash is gone the settlement
+  opens (Y-36; a quarter second in Y-35), the film still moving at its own speed and the scroll standing upright and
+  clear. On the mockup's village: the last line's brush ends at about 3.33 s, the seal has formed by about 4.53 s, the
+  full view ends and the film stops at about 5.33 s, the paper is gone and the film moves again at about 5.93 s, the
+  wash is half gone at about 6.43 s and gone at about 6.93 s, the scroll stands by about 7 s, and the settlement opens
+  at about 7.43 s. Where the film does not play (phones, tablets, reduced motion) there is no scroll and no wash to
+  lift: the screen keeps Y-31's pace exactly, and the sealed sheet stays until the settlement opens.
 - UNDER REDUCED MOTION the seal stands formed at once, drips and all. It is decoration: hidden from screen readers, so
   the live region speaks only the words; it takes no pointer.
 
+## Offered by the chair, not ordered (Y-32, Y-37)
+
+- The hand-off: the settlement's paper unrolling out of the scroll, in place of the cut from the film's scroll to the
+  settlement page's painting (Y-37 point 4 (a); Y-32 point 3 (a) offered the like for the sealed sheet).
+- For phones, tablets and reduced motion, which get no film: two stills from the film, the arrival and the upright
+  scroll, with a fade between them (Y-37 point 4 (b)).
+- A shorter version for repeat forgings in one sitting, the whole ceremony kept for the first (Y-37 point 4 (c)); the
+  owner's ruling that the screen plays through stands (Y-32 point 3 (b)).
+
 ## Dropped (shown before the owner's full word)
 
+- The settlement opening a quarter second after the wash is gone (Y-35): the upright scroll showed for only about a
+  fifth of a second; Y-36 gives it a quarter second more.
 - The paper's fade ending as the film reached its destination, the film never stopping, the wash's lift starting at
   4.8 s on the mockup's village, the lines about 257 ms each (Y-33): Y-35 holds the film still on arrival while the
   paper fades, and slows the paper.
@@ -187,8 +201,10 @@ at twice the screen's resolution, the ending at its own speed and at a quarter o
 at about 03:32 UTC on 2026-12-18, the same hold again; and Y-35's ending (the film held still on arrival while the
 paper fades, then moving again as the wash lifts, the paper slower) beside Y-33's screen, whole at twice the screen's
 resolution, the ending at its own speed and at a quarter of it, and a still, at about 03:58 UTC on 2026-12-18, the
-same hold again. Once built, show the owner old beside new the same way, the clip included. In a still, stop the rows'
-colour change from easing, and show each brush either whole or stopped on purpose at a point the caption names: a
-frame otherwise catches a line half lit or a blot half brushed. Record a clip frame by frame, the page's clock held
-and stepped, every animation pinned to it, and the videos' own clock held too (a playing video moved on by its rate at
-each frame), so a recorder's dropped frames are not taken for a rough animation.
+same hold again; and Y-36's quarter second more at the end beside Y-35's screen, whole at twice the screen's
+resolution, the ending at its own speed and at a quarter of it, and a still of the upright scroll, at about 04:11 UTC
+on 2026-12-18, the same hold again. Once built, show the owner old beside new the same way, the clip included. In a
+still, stop the rows' colour change from easing, and show each brush either whole or stopped on purpose at a point the
+caption names: a frame otherwise catches a line half lit or a blot half brushed. Record a clip frame by frame, the
+page's clock held and stepped, every animation pinned to it, and the videos' own clock held too (a playing video moved
+on by its rate at each frame), so a recorder's dropped frames are not taken for a rough animation.

@@ -1006,3 +1006,51 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
   - 4. Y-33 point 2 (b) to (d) give way to this, its full view standing; Y-34 stands, its point 3 (b) met by this.
     PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records them. TIPS, read by name at 03:58
     UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives them.
+
+- **Y-36 THE OWNER'S WORD ON THE FORGING SCREEN'S ENDING: A QUARTER SECOND MORE AT THE END (written 04:05 UTC on
+  2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-35's pictures, in two messages: "We don't see the scroll stand up all the way
+    straight. Make sure it gets to that last frame and hold for half a second"; then "Ignore previous request but I do
+    want that quarter second more". The quarter second is the one the chair offered with Y-35's pictures: on the
+    mockup's village the scroll stood upright for only about a fifth of a second before the settlement opened.
+  - 2. RULED by the chair, the owner's to strike, and drawn in `drawings/FORGING-BOX.md` (THE PACE, THE ENDING): the
+    settlement opens half a second after the wash is gone, in place of a quarter second, so the screen is a quarter
+    second longer at every size and nothing before its last half second moves. The film keeps moving at its own speed
+    through it, the scroll standing upright and clear; the owner's first message, to run the film to its last frame
+    and hold it there, is withdrawn by the owner. On the mockup's village the scroll stands upright by about 7 s and
+    the settlement opens at about 7.43 s, so the upright scroll is seen clear for about 0.4 s; the screens take about
+    5.45 s at the least and about 11.05 s at the most.
+  - 3. Y-35 STANDS as this amends it. PICTURES, on the combined copy of the site, as `drawings/FORGING-BOX.md` records
+    them. TIPS, read by name at 04:18 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives them.
+
+- **Y-37 THE CHAIR'S VIEW OF THE FORGING SCREEN AS A WHOLE, AND OF HOW IT SITS WITH THE REST OF THE SITE, ASKED FOR;
+  THE PRIVATE HAND-OVER BROUGHT UP TO DATE (written 04:18 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-36's order: "Now tell me what you think about this holistically? And how well it
+    melds with the rest of the websites themes? Lastly, update the zip and hand it to me." The first two order
+    nothing; what points 2 to 4 say is the owner's to take or leave.
+  - 2. AS A WHOLE, as told to the owner: the best screen on the site now, and the one that most says the site is its
+    own. It tells a whole story in about seven seconds: the journey and the writing, then the seal, the arrival, the
+    reveal and the settlement, every beat with a reason to be there. It has rhythm: motion, then a held breath, then
+    motion again; the pause on arrival (Y-35) made it feel directed rather than merely timed. It has meaning: the
+    charter the visitor watches being written becomes the scroll standing at the road's end. It uses colour as story:
+    cream, black and one crimson while the charter is made, and the full colour only once it is done.
+  - 3. WITH THE REST OF THE SITE: it fits very well, because it is built only from the site's own pieces: the same
+    wash over a moving picture that every page lays over its painting; the same paper, with its uneven edge; the same
+    black ink blot as the buttons; the same book type; and the owner's seal, the mark in the logo, made real in wax. A
+    still from any moment reads as this site's; before, it was a dark box with a gold border that could have been any
+    site's.
+  - 4. WHERE IT IS WEAKEST, offers only, none ordered, listed in `drawings/FORGING-BOX.md` so that none is built by
+    mistake: (a) THE HAND-OFF: still a cut from the film's scroll to the settlement page's painting, which then draws
+    its own paper; softer now (Y-34 point 3 (d)), but two different pictures. The real cure is the settlement's paper
+    unrolling out of the scroll: a bigger piece of work, for later. (b) PHONES AND TABLETS, and reduced motion: they
+    get no film, so none of this ending (Y-33 point 2 (e)). A cheap cure: two stills from the film, the arrival and
+    the upright scroll, with a fade between them, giving them the same ending without the video. (c) THE LENGTH: every
+    forging now takes about 5.5 to 11 s, rerolls included; lovely the first few times, it may feel long on the
+    twentieth reroll. The owner's ruling that the screen plays through stands and is not reopened (Y-32 point 3 (b));
+    if it ever grates, a shorter version for repeat forgings in one sitting would keep the whole ceremony for the
+    first. (d) IT IS STILL A MOCKUP: the next chair builds it from `drawings/FORGING-BOX.md`, and stopping and
+    restarting the film is the part that needs the most care.
+  - 5. THE OWNER WAS GIVEN, in chat at about 04:19 UTC on 2026-12-18, the private hand-over for the next chair brought
+    up to date with all since the stop, and a short note in plain words. Nothing of either is on this record.
+  - 6. Y-36 STANDS. TIPS, read by name at 04:18 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
+    them.
