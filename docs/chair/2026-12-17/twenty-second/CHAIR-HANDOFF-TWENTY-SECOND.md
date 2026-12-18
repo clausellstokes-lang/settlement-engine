@@ -1157,3 +1157,21 @@ stands until an entry here rules otherwise. Entries are short; a ruling a seat w
     ordered; the PLAT is its own program.
   - 6. Y-40 STANDS. TIPS, read by name at 05:28 UTC on 2026-12-18, unchanged but for the record's own: as Y-21 gives
     them.
+
+- **Y-42 THE OWNER'S WORD ON THE PAPER'S EDGE: THE SOFT EMERGENCE STAYS, PAPER OR UNFINISHED CANVAS ACROSS EVERY
+  BACKGROUND (written 05:33 UTC on 2026-12-18).**
+  - 1. THE OWNER'S WORDS, after Y-41, quoting its point 3 (a) as told in chat: "I like the emergence of the paper to
+    be a mix of paper or unfinished canvas as it currently is. What are your thoughts? Because for some the background
+    is a desk, for others, it's a painting of a room or a market place. But it cuts across all backgrounds and as
+    painting or paper/desk."
+  - 2. THE CHAIR'S VIEW, as told to the owner: the owner is right. A crisp paper edge makes sense only where there is
+    a desk for a sheet to lie on; over a room or a marketplace a crisp sheet floats in the air. The soft emergence
+    works over any picture: on a desk it reads as paper, over a room or a market as canvas the painter left bare for
+    the words, as old books and atlases vignetted their pictures softly into the page. One device for every background
+    is better than a sharper one that suits only some; the Compendium's scribe, fading into the page, shows it best.
+  - 3. RULED by the owner's word: the pages' soft emergence stays as it is. Y-39 point 3 (c) is withdrawn as to the
+    paper's edge, and Y-41 point 3 (a) with it; its note on the blots' soft edges stays an offer, not ordered. The
+    forging screen keeps the tighter, still organic edge the owner ordered for it (Y-23): it lies over the journey's
+    map, where a sheet belongs, and `drawings/FORGING-BOX.md` is unchanged.
+  - 4. Y-41 STANDS as this amends it. TIPS, read by name at 05:33 UTC on 2026-12-18, unchanged but for the record's
+    own: as Y-21 gives them.
