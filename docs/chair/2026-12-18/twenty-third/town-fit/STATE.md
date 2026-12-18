@@ -284,8 +284,42 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 
 ## RESUME PLAN
 
+THE SEAT CLOSED NEAR ITS LINE at about 21:13 UTC on 2026-12-18, past two thirds of its context, after the chair's
+message of 21:09 UTC. (F1) to (F5) and the warning STAND (the chair, 21:09 UTC); the two pictures of the people line
+were retaken to begin at the head of their class, as ordered. A SUCCESSOR STARTS HERE:
+
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-1 and
-   after on the chair's record, then this STATE.
-2. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
-3. (F4) is pushed, the warning with it (each sha in the chair's messages).
-4. (F5) is pushed (its sha in the chair's message). ALL FIVE UNITS STAND. Nothing is open but what the chair rules at its reading. Read the chair's file for Z entries naming TOWN FIT 1 before anything.
+   after on the chair's record, then this STATE. Check out `lane/town-fit-2026-12-18` at its remote tip; `npm ci`.
+   The base figures of this STATE are yours (COMMON 16 (d)).
+2. NEXT, (F6) THE CRISES A MAKER PICKS FROM (the chair's message of 21:09 UTC; data and words only, no page, nothing of
+   the simulator changed, nothing written to a record). Read first AMEND 1's MEASURE.md (M3), (M4) and U5 of (M10)
+   (`docs/chair/2026-12-18/twenty-third/amend/MEASURE.md` on this branch). Then, in new files under
+   `src/domain/townEdit/` named for the crisis:
+   (a) `crisisFit(town, crisis)`: whether the simulator could have given the town that crisis by its rules and, where
+       not, EVERY reason as a code with its facts: the world's law and the content profile; what the confirm pass would
+       drop against the town's houses (`src/generators/steps/stressConfirmPass.js`); a crisis the town already has; the
+       one gate of size (slave revolt needs a town or larger, `src/generators/stressGenerator.js :: generateStress`). A
+       chance is not a reason; nothing is excluded.
+   (b) `crisisChoices(town, { search })`: every crisis of the catalogue (`src/data/stressTypes.js :: STRESS_TYPE_MAP`,
+       15) the town does not have, in the Compendium's order with the facts it prints
+       (`src/components/compendium/CatalogTabs.jsx :: StressTab`: label, `viabilityNote` or description, `crisisHook`),
+       each with its fit.
+   (c) `crisesHeld(town)`: the crises the town has (`town.stress`), each with whether the town's own state brings it
+       (a famine from its food: MEASURE.md (M2) point 4; `src/generators/isolationGenerator.js` adds one for an
+       isolated subsistence town) and so comes back if removed, with the reason as a code.
+   (d) The sentences of the reasons in `src/copy/townFit.js`, a town spoken of by its name, in the house's words, each
+       old beside new in STATE for the owner's striking.
+   Cases red first with plants, over the fourteen towns of AMEND 1's scripts (the seeds and settings are in
+   `tests/domain/townEdit/institutionFit.test.js :: AMEND_TOWNS`) and a deep-frozen town unchanged, as (F1) did.
+   Push, send the chair one message with the sha, and go on.
+3. THEN (F7) THE TRADE GOODS: A MEASURE FIRST, pushed as a table in this folder; it ENDS THE TURN; build nothing of it
+   before the chair's word. Measure: (a) what in a saved town's record holds its trade goods (exports, imports, what
+   else), which function wrote each, and what the Economy tab prints from each; (b) whether ONE read-only function can
+   answer "the town's trade goods, each with its source" (the goods table, a resource, a chain, the route) from the
+   record alone, on the fourteen towns; (c) what decides that a good fits a town (the size's table, an institution it
+   needs, the route: `src/generators/economy/tradeGoods.js :: getGoodsModifiers`); (d) the list a maker would pick
+   from: how many goods, grouped how, with which facts, given that no Compendium page prints them. Start from AMEND
+   1's (M2) point 3 and (M3)'s table of goods.
+4. The standing rules of this lane: the two rows the chair named are reached by catalogue id alone in every pushed file
+   and kept out of every picture; ask the chair by message which other rows its pictures leave out, and never name
+   them in a pushed file.
