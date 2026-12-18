@@ -28,7 +28,9 @@ TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seat
    roads no case reached (one of them found a fault, cured): `c0ed184556cd`.
 10. THE RENDER CASES (5 (b)): `7d29248a1bbe`; the seat's printed lines sent to the chair by message.
 11. 5c, THE SETTLE'S HOLD, with what its red first found: `21e1160ecf4d`.
-12. THE MEASURE 5d (what the simulator works out from the people), nothing built: this push; the table sent to the chair.
+12. THE MEASURE 5d (what the simulator works out from the people), nothing built: `959e9eac2c3a`; the table sent to
+    the chair. RULED at 23:45 UTC: four parts follow, the receipt stands as the birth's record, THE QUARRELS BY Q-1 to Q-5.
+13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -323,7 +325,19 @@ of the 492 removals and one add a town, against what the record stores; the floo
 | quarrels (on their own stream) | 0 | 63 | 0 | 0 | 0 |
 | generation receipt (checks, judgments) | 1 | 4 | 2 | 1 | 1 |
 
-READ: four parts follow already (nothing owed). THE QUARRELS ARE OWED: on 63 removals the simulator, asked again on its
+THE CHAIR'S WORD (23:45 UTC): nothing owed on the four parts nor on the receipt. THE QUARRELS, Q-1 to Q-5: only a
+quarrel that NAMES the person who leaves is touched, dealt again once on a fork of the removal or else gone
+(`quarrel_gone`). FOUND: NO QUARREL NAMES A PERSON. The dealer (`power/conflicts.js :: generateConflicts`) writes the
+two powers' names alone (`parties`, `desc`, `stakes`, `plotHooks`); the people only choose which pairs are rivals. On
+the fourteen towns no stored quarrel holds a person's id or name. So Q-1 touches nothing, nothing is dealt, nothing
+goes, and no red first can be built (no removal can leave a quarrel naming one who is gone); the 492 sweep pins that
+every quarrel stays letter for letter and names none of them. NOT MEASURED, named as the chair rules (the institutions'
+builder's paired working can reach them once the lanes are joined): the allegiance and population entries of
+`simulationTrace`, the density law's resize of the powers, the arrival scene, and what is reached through a fact that
+may read the people (the historical character, a crisis's late lines, the institutions' late descriptions, the powers'
+closing labels, the recent conflict).
+
+READ AT THE MEASURE: four parts follow already (nothing owed). THE QUARRELS ARE OWED: on 63 removals the simulator, asked again on its
 own stream, would print other quarrels (55 the same number with another pair or issue, 6 one fewer, 2 one more; on the
 thorp, the one quarrel goes when either of its two people is removed). Asked whole it would deal every quarrel again,
 those the removal does not touch among them (R1), so what is owed is a narrower rule (the quarrels whose rival pair the
@@ -423,34 +437,29 @@ None.
 
 ## RESUME PLAN
 
-A successor on another account starts here alone.
+TOWN PEOPLE 2 CLOSED at its line on this push. A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
-   (51 green, about 30 s); and `tests/components/townEditRemoveRender.test.jsx` (about 45 s).
+   (51 green, about 30 s); and `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
-   for entries after Z-10 naming TOWN PEOPLE: the word on THE EMPTY SEAT AND THE BATTERY (above) stands there or in
-   the chair's message. Its words govern this plan.
-4. DONE: D-1, D-2, A2, A4 (held as worded, the format class), THE REMOVAL (5, 5a, 5b; the STOP ruled: `seat_unfilled`
-   accepted as built), the three things owed on it (T4's pin, the table, the two roads).
-5. NEXT, IN THE CHAIR'S ORDER (22:42 UTC): (b) DONE (no page prints a hole): RENDER CASES (5's last item, not yet built): the People, Power, Institutions, Crisis, Overview and Summary tabs
-   rendered after each kind of removal (a goal's target, a handler, a tie's other end, a cast role, the seat passed,
-   the seat empty, a house's only face): no throw and no hole; a page that prints a hole NAMED for the pages' builder;
-   and the lines those tabs print for the seat on the thorp, the hamlet and two towns where it passes, quoted to the
-   chair BY MESSAGE (that message does not end the turn unless a page prints a hole). (c) 5a's last line: who fills an empty seat: an add into the governing power takes rank 1 there, by A3;
-   today's case pins that, A3 not built, the seat stays empty after such an add.
-5c. DONE (see the section 5c above). Was: A2's FIND RULED: BUILD IT. `src/generators/people/poolMap.js :: settleTitleLines` takes one more OPTIONAL
-   argument, the lines it must hold off (the town's "How they deal" lines), used by the add alone; with it absent
-   every forged town is byte for byte as before, proved by the forge's own stored copies and gates, run by name and
-   read with the gate reader (T9). The forge's reroll is NOT changed: name it under CHOICES for the list of things to
-   fix. Then the T1 assertion in `addPerson.test.js`: an added person repeats no line the town holds (the "How they
-   deal" line included).
-5d. DONE (the section 5d above; the chair's word on the quarrels asked). Was: A MEASURE, NOTHING BUILT (the chair's 6 (iii)): every part of the record a function of the simulator works out by
-   reading the people (who reads `npcs`: each function and the part it writes, the hall capture among them); for each
-   of the 492 removals and an add on each of the fourteen towns, each such function asked again on the town after:
-   where it answers other than the record stores, and where it ALREADY did before the change (the floor). The table
-   to the chair by message; that message ends the turn.
-6. (P2) THE WORKING COPY, per the start file; then A1 (the full-detail table first, pushed; then each printed line
-   dealt to the newcomer by its writer; the security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the
-   newcomer's rank after the last held where the forge ranks every member; then the seat case of 5 (c) flips); then
-   (P3).
+   for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message to TOWN PEOPLE 2 stand in this STATE: the
+   removal read whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the
+   measure 5d ruled and the quarrels' rule Q-1 to Q-5 (23:45 UTC), found empty by construction. Newer words govern.
+4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 (the format class) and 5c; THE REMOVAL (R-1 to R-10, the
+   seat, R-9's pin, T4's pin at 0, the rare road, the handler rule and its cure, the render cases of eight kinds); the
+   measure 5d and the quarrels' pin.
+5. NEXT: (P2) THE WORKING COPY (R7, R2), per `START-TOWN-PEOPLE-1.txt` on the chair's record: in the store, one town edit
+   at a time in memory, never in browser storage; it begins from the saved town, takes one change at a time through
+   the door (`applyTownChange`), keeps each step so that one press steps back down to the saved town, and ends by
+   "Save" (ONE write of the town through the library's existing writer for a saved town; the maker's hides and words
+   not written by it) or "Cancel" (thrown away, nothing written); a failed save keeps the working copy; after a save,
+   what the maker's hides and words no longer sit on is given as a list for the page (the door's `left`, by address,
+   never by position). Name the functions in STATE for the pages' builder. A new stored setting or shape is the
+   owner's: stop and name it.
+6. THEN: A1 (the full-detail table first, pushed; then each printed line dealt to the newcomer by its writer; the
+   security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where
+   the forge ranks every member; then the empty seat's case in `removePerson.test.js` (A3's first half) flips: an add
+   into the governing power holds the seat again); then (P3), a person's attributes, another option.
+7. Every push's full sha goes to the chair at once. Messages to the chair only, by `send_message`, to the chair's
+   session that the successor's seating message names.
