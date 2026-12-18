@@ -31,3 +31,6 @@
 .lk-act[data-two] { flex-wrap: wrap; }
 .lk-act[data-two] > .lk-act__help { order: 1; }
 .lk-act[data-two] > .lk-act__state { order: 2; flex-basis: 100%; padding: 0.3rem 0; white-space: normal; }
+/* A LINE WITH NO QUIET WORD that one line cannot hold (the part marks it `data-wrap`): its words stand on two lines of whole words,
+   never cut, the mark after them (the chair's ruling Z-8 point 8 (i) on 2026-12-18; at the box's full width every line holds one). */
+.lk-act[data-wrap] > .lk-act__press { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: normal; }

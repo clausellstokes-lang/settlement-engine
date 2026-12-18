@@ -152,10 +152,14 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
         const ul = src.closest('ul');
         const fits = four.map(([w, st, mk]) => {
           const li = document.createElement('li'); li.className = 'lk-dr__act'; const line = src.cloneNode(true); li.appendChild(line); ul.appendChild(li);
-          line.removeAttribute('data-two'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
+          line.removeAttribute('data-two'); line.removeAttribute('data-wrap'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
           if (st) { const e = document.createElement('span'); e.className = 'lk-act__state'; e.textContent = st; line.querySelector('.lk-act__press').after(e); }
           if (!mk) line.querySelector('.lk-act__help')?.remove();
-          const one = line.scrollWidth <= line.clientWidth + 0.5;
+          // the lines the words stand on, read from the words' own text (one rect per line box), so a line that wraps inside the
+          // box is never read as one line
+          const wordsEl = line.querySelector('.lk-act__words');
+          const rows = () => { const r = document.createRange(); r.selectNodeContents(wordsEl); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size; };
+          const one = line.scrollWidth <= line.clientWidth + 0.5 && rows() === 1;
           // R3's form, where one line does not hold it: the part marks the line `data-two` and only its quiet word goes under
           let two = false;
           if (!one && st) {
@@ -164,8 +168,20 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
             const m = line.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null;
             two = line.scrollWidth <= line.clientWidth + 0.5 && q.top >= p.bottom - 1 && (!m || m.top < p.bottom);
           }
+          // THE CHAIR'S RULING Z-8 point 8 (i): a line with no quiet word that one line cannot hold (the part marks it `data-wrap`)
+          // stands on two lines of whole words: nothing passes the line, no word is cut (each word's text on one line box) and none
+          // is clipped (the press holds all its words)
+          let wrapped = false;
+          if (!one && !st) {
+            line.setAttribute('data-wrap', '');
+            const press = line.querySelector('.lk-act__press'); const text = wordsEl.firstChild; let at = 0;
+            const whole = w.split(' ').every((word) => { const r = document.createRange(); const i = w.indexOf(word, at); at = i + word.length;
+              r.setStart(text, i); r.setEnd(text, at); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size === 1; });
+            wrapped = rows() === 2 && whole && line.scrollWidth <= line.clientWidth + 0.5 && press.scrollWidth <= press.clientWidth + 0.5
+              && press.scrollHeight <= press.clientHeight + 0.5;
+          }
           li.remove();
-          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : two ? 'the quiet word under' : 'does not fit'}`;
+          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : two ? 'the quiet word under' : wrapped ? 'two lines of whole words' : 'does not fit'}`;
         });
         return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits,
           spill: parseFloat(getComputedStyle(box).getPropertyValue('--wash-box-dl')) || 0 };
@@ -177,12 +193,13 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
       expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
       // THE CHAIR'S RULING OF 17:38 UTC ON 2026-12-18, (a): the four lines whole on one line where the box reaches 13.5rem; under
-      // it R3's second line is the designed form, so a line that one line cannot hold carries its quiet word under the words
+      // it R3's second line is the designed form, so a line that one line cannot hold carries its quiet word under the words; and
+      // (THE CHAIR'S RULING Z-8 point 8 (i)) a line with no quiet word that one line cannot hold stands on two lines of whole words
       const wide = m.box[2] >= 13.5 * m.rem - 1;
       expect(m.fits, `at ${width} (the box ${m.box[2]}, ${wide ? 'at' : 'under'} 13.5rem)`).toEqual(FOUR.map(([w, st, mk], i) => {
         const name = `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}`;
         if (wide) return `${name}: one line`;
-        return m.fits[i] === `${name}: one line` ? m.fits[i] : `${name}: the quiet word under`;
+        return m.fits[i] === `${name}: one line` ? m.fits[i] : `${name}: ${st ? 'the quiet word under' : 'two lines of whole words'}`;
       }));
     }
   });

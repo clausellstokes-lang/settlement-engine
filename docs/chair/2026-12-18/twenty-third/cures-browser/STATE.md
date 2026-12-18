@@ -1,5 +1,8 @@
 # CURES BROWSER 1: STATE (lane `lane/cures-browser-2026-12-18`)
 
+CURES BROWSER 2 (seated on Z-8's push, 2026-12-18, at `242bddda86c3`; start file `START-SUCCESSOR.txt` at the record's
+`31f9fb916686`, sha256 `53f5e946...47f2` matched) succeeds CURES BROWSER 1 on this lane. CURES BROWSER 1's own head follows.
+
 Seated by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy) on 2026-12-18, Z-1 point 5 (d). Start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-CURES-BROWSER-1.txt` on the record at `5c11f8da0b1d`, sha256
 `ec1fe01cd4b3a30f9386ed78a8cd2ac0b1515d862879ebfa38bbe7cac12dd7f6` (matched at seating). Base: the tip of
@@ -20,7 +23,10 @@ A successor on another account starts here alone.
    `use.launchOptions.executablePath` `/opt/pw-browsers/chromium`, each `webServer` entry's `cwd` the checkout, and a
    json reporter beside `list`. Run a spec by name with `--project=chromium`.
 4. THE TABLE below is the measure of the base; each row's status says what is done. CURES BROWSER 1 CLOSED AT ITS LINE
-   after push 5. NEXT, in the table's order, the rows with no status: `visual-polish`, `footer-strip-fade`,
+   after push 5. CURES BROWSER 2 took Z-8 point 8's three rulings first (push 8): (i) BUILT at 1280 and 1440, its plant
+   shown; at 1920 RED, NAMED (the box's lines need 175 px where the full-width box holds 168); (ii) MEASURED, NAMED: the
+   ruled premise already holds and the case stays red (NAMED TO THE CHAIR); (iii) MEASURED, under FOR THE OWNER'S
+   SIGNING. Each waits on the chair's word; fetch the record for it first. NEXT, in the table's order, the rows with no status: `visual-polish`, `footer-strip-fade`,
    `dossier-ground` (3 each); `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls`,
    `flow-d-export`, `draft-bar-name`, `draft-bar-name-first`, `create-first-screen`, `change-settings-line`,
    `bookmarks-one-spot` (2 each); `war-tab-column` (to its switch, `src/config/dossierWorldTabs.js`),
@@ -49,6 +55,7 @@ A successor on another account starts here alone.
 | 4 | `43ac8c5282`, `b88499156e`, `7eb09f5d06`, `343ad5bf4a` | `phone-horizontal-overflow` 7 of 7; `draft-actions-box` 5 of 5; `box-action-lines` 4 of 5 (R2's fit named) |
 | 5 | `b8aaa28145`, `705df2c534`, `3d1e3d820f` (pushed at `3d1e3d820f`), then this STATE commit | `pinned-footer` 3 of 4; `gallery-card-foot` 4 of 4; `create-search-held` 3 of 4 and `create-search-echo` 3 of 4; CURES BROWSER 1 closed at its line |
 | 7 | R2 commit and this STATE | `box-action-lines` R2 as ruled at 17:38 UTC, (a); its third line named |
+| 8 | CURES BROWSER 2's first commit (the cure, the pictures and this STATE) | Z-8 point 8: (i) built (1280, 1440), 1920 named; (ii) and (iii) measured and named |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -66,12 +73,12 @@ New: `saved-bar-name-first` 1.
 | flow-b-auth-credits-ai | 10 | the pop-up's old opening lines | CURED 10 (push 2) |
 | phone-horizontal-overflow | 7 | accepted rulings (CURES) | CURED 7 (push 4) |
 | draft-actions-box | 5 | the visitor's forge; the purchase line hidden by its switch | CURED 5 (push 4) |
-| box-action-lines | 5 | hidden lines; the box's width; the sign's fade | CURED 4 (push 4); R2's fit NAMED |
+| box-action-lines | 5 | hidden lines; the box's width; the sign's fade | CURED 4 (push 4); R2 BUILT at 1280 and 1440 (push 8, Z-8 point 8 (i)); at 1920 NAMED |
 | pinned-footer | 4 | the landing's scroll cue gone; the forging reveal | CURED 3 (push 5); 1 NAMED (FORGING 1's) |
 | gallery-card-foot | 4 | the like's mark read as a line | CURED 4 (push 5) |
 | engine-remote-flagged | 4 | NOT MINE (the engine's flagged client): named, untouched | NAMED |
-| create-search-held | 4 | the road into Advanced; a stored capture | CURED 3 (push 5); 1 FOR THE OWNER'S SIGNING |
-| create-search-echo | 4 | the road into Advanced; a premise of the list | CURED 3 (push 5); 1 NAMED |
+| create-search-held | 4 | the road into Advanced; a stored capture | CURED 3 (push 5); 1 FOR THE OWNER'S SIGNING (its cause measured, push 8) |
+| create-search-echo | 4 | the road into Advanced; a premise of the list | CURED 3 (push 5); 1 NAMED (measured again, push 8) |
 | visual-polish | 3 | the Surveyor card; the tablet landing | |
 | footer-strip-fade | 3 | | |
 | dossier-ground | 3 | | |
@@ -110,6 +117,7 @@ New: `saved-bar-name-first` 1.
 | `e2e/pinned-footer.spec.js` | 3 of 4 | the landing's three cases read the hero's "Follow the road" cue, gone: a page leaves out a cue to scroll (T-49 point 5; the strict pass, ruled line 6; `HomeLanding.jsx`) | THE CHECK WENT WITH ITS THING: asserted absent where it stood; every other assertion kept. 20 of 21 (the reveal's case named) | `b8aaa28145` |
 | `e2e/gallery-card-foot.spec.js` | 4 | every card's vote read as two lines: the vote carries the shared thumbs-up mark since GALLERY VISITOR 1 (c), a 14 px picture beside a 19 px number, and the whole-contents range counted the mark's top as a line | RE-AIMED to the spec's own promise ("one line of its own words"): the lines read from the control's text alone. PLANT: a foot control's words held to 3ch (`galleryPage.css`) reds it; restored, sha256 equal (`e3392279283a6770`). 4 of 4 | `705df2c534` |
 | `e2e/create-search-held.spec.js`, `e2e/create-search-echo.spec.js` | 6 of 8 | every case pressed an "Advanced" on Create's first screen, which draws none now | RE-AIMED to the road the Guide gives (STRICT I 1): "Designer mode" (the owner's name, SITE-PAGE CREATE FIRST 6 unit 1), then "Advanced". 6 of 8 | `3d1e3d820f` |
+| `e2e/box-action-lines.spec.js` (R2) | 1 | at 1280 "Apply your first event + mark" has no quiet word to carry under and one line of the 184 px box cannot hold it; the part held every line to one line (`white-space: nowrap`), so it ran past the box | THE CHAIR'S RULING Z-8 point 8 (i): A LINE WITH NO QUIET WORD that one line cannot hold stands on two lines of whole words, no word cut and none clipped. THE PART (`ActionLine.jsx`): where the line cannot hold itself it marks `data-wrap` when it has no quiet word (`data-two` as before when it has one); THE SHEET (`actionLine.css`): `.lk-act[data-wrap] > .lk-act__press` shrinks and wraps at its spaces. THE CASE: "one line" now read from the words' own line boxes (a line that wraps inside the box is never read as one line); under 13.5rem a line with no quiet word may read "two lines of whole words" (two line boxes, each word on one, nothing past the line, the press holding all its words). PLANT (the full-width side): at 1900 px and over the press wraps at 6em (`actionLine.css`), and "Buy this dossier + At launch", one line without it, reads as not one line at 1920 (red); restored from a scratch copy, sha256 equal (`cec74ed9f03a0175`). PICTURES from the built site (`vite build --mode e2e`, `vite preview`), 1280 px, the box held at 9rem by a sheet of the probe's own, a real line: `pictures/box-wrap-before.png` ("How it was made" cut at the box's edge), `pictures/box-wrap-after.png` (on two lines, whole). The spec: 5 of 6; at 1920 RED, NAMED | push 8 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
 ## NAMED TO THE CHAIR
@@ -142,20 +150,51 @@ New: `saved-bar-name-first` 1.
   no longer holds for the list as it draws today. Not a ruling: for the chair (the premise asserted first and depths
   chosen where it holds, or another reading). Untouched.
 
+## NAMED TO THE CHAIR BY CURES BROWSER 2
+
+- `e2e/box-action-lines.spec.js` (R2) AT 1920: the box stands at its full width, 216 px (13.5rem), and the four lines
+  must stand on one line there (Z-8 point 8 (i)). Its inner line is 168 px (the box's gutter, `--lk-sl-gutter`, 24 px each
+  side); "Narrate again + 5 credits + mark" needs 175 and "Apply your first event + mark" needs 175 ("Buy this dossier +
+  At launch" 166 and "Export + Save first + mark" 132 fit). The case stopped at 1280 before, so no one had read 1920 since
+  the box's width and the lines' size moved. All four lines are hidden today. For the chair: a look cure (the box's
+  gutter or the lines' size), or the full-width assertion read as at 1440, or the case left red.
+- `e2e/create-search-echo.spec.js` (4), MEASURED AGAIN: the ruled premise (the query's matches outside the window before
+  typing) ALREADY HOLDS for "temple" at all three depths (its three matching rows at 16185, 48337 and 66489 px; the
+  windows at 22183, 42080 and 61978). The case is red for another cause: under a text the list draws only its matches, the
+  document shrinks from about 70,000 px to 3,930, and the browser's own clamp of the scroll brings the matches into the
+  window ("tem" at 9480, "temple" at 3030) with no move of the page's: from any depth of the long list the page needs no
+  move, for any query that narrows the list. A query re-aimed as ruled cannot make the move arm stand. For the chair.
+- `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": red on the base too (`HowToUse.jsx` imports the part);
+  a unit file, not this lane's: named.
+
 ## FOR THE OWNER'S SIGNING
 
 - `e2e/create-search-held.spec.js` (4) "at rest every box of the section is where the base drew it": the stored capture
   `e2e/fixtures/createSearchHeldRest.json`, the section's box OLD `248 2392.94 944 297.5`, NEW `248 2079.48 944 297.5`
-  (the section stands 313 px higher on the page today; its width and height equal). NOT RE-RECORDED; the cause above
-  the section not yet measured.
+  (the section stands 313 px higher on the page today; its width and height equal). NOT RE-RECORDED. THE SIXTH ITEM OF
+  THE OWNER'S SIGNING LIST (Z-8 point 8 (iii)). THE CAUSE, MEASURED by CURES BROWSER 2 (the section's top at 1440 by 900,
+  scroll 0, Designer mode then Advanced, a dev server at each commit; the capture was made at `89571cab14` on 2026-12-11
+  and its section line never moved since): FOUR MOVES above the section, summing to -313.47 px:
+  (1) PLAIN BUILD 1, unit 4 (`84757e85e4`, 2026-12-13), words cut on Create: the lead line under "Forge a settlement"
+  (-89.0), the Character section's opening line (-72.9), Foundations' lines (-137.8): -299.67;
+  (2) DOSSIER GROUND 4, step (i) (`1f09049d98`, 2026-12-15, joined by `ea4ed5e0e2`): Create's paper head band 115 to 59 px
+  (`src/styles/wash/wash-create.css`, `--wash-dt`): -56.0;
+  (3) STRICT C (`3a2a288059`, 2026-12-16): the folds' hints and the lines that describe the screen gone in Character and
+  Foundations: -80.6;
+  (4) CURES LOOK B 1, unit (33) (`ef8c76362b`, 2026-12-16): the paper's headroom on first load at the desk
+  (`src/styles/siteWash.css`, `--wash-band` from `--sf-page-room`): +122.8.
+  Every box inside the section moves with it by the same amount; nothing of the section itself moved.
 
 ## FOR THE MERGER
 
-(none yet)
+- `src/components/organic/ActionLine.jsx`: the fit's three lines in `ActionLine` (`data-wrap` beside `data-two`) and the
+  two comment lines above them (push 8).
+- `src/components/organic/actionLine.css`: three lines at its end, the `data-wrap` rule (push 8).
 
 ## CHOICES MADE, FOR STRIKING
 
-(none yet)
+- (push 8) The two lines of whole words drawn by the press shrinking and wrapping at its spaces, the mark after the words,
+  centred on them (the line's own centring); no new size or colour.
 
 ## SIGNED BY THE SEAT (N-96)
 
