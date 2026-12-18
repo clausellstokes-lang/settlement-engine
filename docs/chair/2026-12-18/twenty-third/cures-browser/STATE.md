@@ -37,11 +37,13 @@ A successor on another account starts here alone.
    7 of 7. Push 13: `saved-head-strip` 2 of 2, `regional-causality` 4 of 4, `link-sign-census` 5 of 5,
    `library-phone-controls` 2 of 2. Push 14: `flow-d-export` 2 of 2, `draft-bar-name` 2 of 2, `draft-bar-name-first` 2 of 2 (a
    product mend: the made draft's bar's left inset, `WizardOutputToolbar.jsx`), `saved-bar-name-first` green alone (3 of 3).
-   NEXT, in the table's order, the rows with no status: `create-first-screen`, `change-settings-line`,
-   `bookmarks-one-spot` (2 each); `war-tab-column` (to its switch, `src/config/dossierWorldTabs.js`),
-   `notes-tab-column`, `look-buttons-guarantees`, `frame-floating-panel`, `flow-f-single-dossier`,
-   `flow-c-save-journey`, `flow-a-generate-save-export`, `dossier-bookmarks`, `dossier-bookmarks-box` (1 each).
-   LEADS SEEN, NOT YET RE-RUN ALONE: `frame-floating-panel` and `dossier-bookmarks` press "Forge a town" as a visitor
+   Push 15 (`3f1563d4d`, its STATE in push 16): `change-settings-line` 2 of 2, `war-tab-column` 1 of 1 (to its switch),
+   `frame-floating-panel` 2 of 2, `dossier-bookmarks` 3 of 3, `flow-c-save-journey` 1 of 1, `flow-f-single-dossier` 2 of 2;
+   `dossier-bookmarks-box` green alone (9 of 9). NAMED TO THE CHAIR FOR ITS WORD (see NAMED TO THE CHAIR BY CURES BROWSER 3):
+   `create-first-screen` (2), `bookmarks-one-spot` (1), `notes-tab-column` (1), `look-buttons-guarantees` (1),
+   `flow-a-generate-save-export` (1). EVERY ROW OF THE TABLE NOW HAS A STATUS. NEXT: fetch the record and build each ruling the
+   chair gives on the five named rows (a plant for each); nothing else is ordered on this lane.
+   (CURES BROWSER 2's leads, all now taken, kept for the record:) `frame-floating-panel` and `dossier-bookmarks` press "Forge a town" as a visitor
    (signed out the title is "Forge a settlement", CURES LOOK 3 unit (27), as cured in `draft-actions-box`);
    `change-settings-line` reads a tip "Back to the start of Create" where the page prints "... of Forge" (STRICT L 1 unit
    (F)) and presses a "Basic" that stands only after "Designer mode"; `create-first-screen` measures the gauge's drop
@@ -73,7 +75,10 @@ A successor on another account starts here alone.
 
 | 13 | `bc65cc2dd` | `saved-head-strip`, `regional-causality`, `link-sign-census`, `library-phone-controls` |
 
-| 14 | this commit | `flow-d-export`, `draft-bar-name`, `draft-bar-name-first` (the draft bar's inset mended), `saved-bar-name-first` green |
+| 14 | `1100dab8a` | `flow-d-export`, `draft-bar-name`, `draft-bar-name-first` (the draft bar's inset mended), `saved-bar-name-first` green |
+
+| 15 | `3f1563d4d` | six specs re-aimed; one green alone; five named to the chair |
+| 16 | this commit | push 15's STATE |
 
 ## (B0) THE MEASURE ON THE BASE
 
@@ -108,19 +113,19 @@ New: `saved-bar-name-first` 1.
 | edit-mode-verbs-in-the-box | 2 | NOT MINE (EDIT PAGE 1 rebuilds the bookmark's Edit line; Y-3 point 5): named, untouched | NAMED |
 | draft-bar-name | 2 | the name in the bar | CURED 2 (push 14) |
 | draft-bar-name-first | 2 | the name's left edge 33 px off the search line | CURED 2 (push 14), A PRODUCT MEND |
-| create-first-screen | 2 | three stations on a drop line | |
-| change-settings-line | 2 | "Create" to "Forge" in a pill's tip; "Basic" | |
-| bookmarks-one-spot | 2 | | |
-| war-tab-column | 1 | the War tab hidden by the owner's word: to re-aim to its switch | |
+| create-first-screen | 2 | three stations on a drop line | NAMED TO THE CHAIR (push 15): the drop lines went with CURES LOOK B 1 (36) |
+| change-settings-line | 2 | "Create" to "Forge" in a pill's tip; "Basic" | CURED 2 (push 15) |
+| bookmarks-one-spot | 2 | | 1 green alone; 1 NAMED TO THE CHAIR (push 15): at 1440 by 360 the box's head and actions alone pass its room |
+| war-tab-column | 1 | the War tab hidden by the owner's word: to re-aim to its switch | CURED 1 (push 15), to its switch |
 | saved-bar-name-first | 1 | the search line | GREEN WHEN RE-RUN ALONE (3 of 3, push 14's tree): falls out |
-| notes-tab-column | 1 | | |
-| look-buttons-guarantees | 1 | `/pricing` G3, a blot cut by `div.sg-table-wrap` | |
-| frame-floating-panel | 1 | "Forge a town" | |
-| flow-f-single-dossier | 1 | "Still confirming your purchase" | |
-| flow-c-save-journey | 1 | "Export dossier" | |
-| flow-a-generate-save-export | 1 | the hero's words | |
-| dossier-bookmarks | 1 | "Forge a town" | |
-| dossier-bookmarks-box | 1 | | |
+| notes-tab-column | 1 | | NAMED TO THE CHAIR (push 15): 33 px at 1280, the kit page's own inset; the box stands outside the sheet |
+| look-buttons-guarantees | 1 | `/pricing` G3, a blot cut by `div.sg-table-wrap` | NAMED TO THE CHAIR (push 15): a real cut, on the pricing page |
+| frame-floating-panel | 1 | "Forge a town" | CURED 1 (push 15) |
+| flow-f-single-dossier | 1 | "Still confirming your purchase" | CURED 1 (push 15) |
+| flow-c-save-journey | 1 | "Export dossier" | CURED 1 (push 15), to the switch |
+| flow-a-generate-save-export | 1 | the hero's words | NAMED TO THE CHAIR (push 15): the lead line went with PLAIN BUILD 1 unit 4 |
+| dossier-bookmarks | 1 | "Forge a town" | CURED 1 (push 15) |
+| dossier-bookmarks-box | 1 | | GREEN WHEN RE-RUN ALONE (9 of 9): falls out |
 
 ## CURES (each red by name, its cause, its cure, its commit)
 
@@ -150,6 +155,11 @@ New: `saved-bar-name-first` 1.
 | `e2e/flow-d-export.spec.js` | 2 | (a) both cases sought Create's hero by `section[aria-label*="generator"]`: the hero is labelled "Make a settlement" (`HomeHero.jsx`), as flow-c and dossier-wheel read it; (b) the premium non-staff case pressed "Export dossier" on its saved page: on a maker's page what cannot be used yet is hidden (CURES LOOK 4 unit (k), `DossierRail.jsx` `hideNotYetUsable`), and a non-staff account's export is closed before launch (`exportLaunchGate.js` `exportsOpenFor`) | RE-AIMED: (a) the hero by its label; (b) TO THE SWITCH, as `box-action-lines` reads it: closed, the saved page's box is drawn (positive control), no "Export dossier" is drawn, no export sheet, no download; open, as it stood. The staff journey (a real .pdf download) unchanged and green. PLANT: the export's line shown with exports closed (`DossierRail.jsx`, the gate's line made `false &&`) reds (b) ("not drawn": 1 against 0); restored, sha256 equal (`af0882c0e00e0084`). 2 of 2 | push 14 |
 | `e2e/draft-bar-name.spec.js` | 2 | the case found the name's block by "Pop.": the made draft's line reads "Town · population N" in sentence case, no spacing (CURES LOOK 3 unit (27) w12, accepted 12:07 UTC on 2026-12-16); the seal stands at the name's right on its line, so the block's first child holds the name and the seal | RE-AIMED: the block found by "· population"; the name the innermost element holding the name's whole words; the line's capitals and 0.08em spacing to w12's sentence case and normal spacing (its words matched as a capitalised kind then "· population"); size, weight, gold and quiet ink kept. PLANT: the line put back in capitals spaced 0.08em (`WizardOutputToolbar.jsx`) reds both widths ("uppercase" against "none"); restored, sha256 equal (`a4046fcc43c0efc2`). 2 of 2 | push 14 |
 | `e2e/draft-bar-name-first.spec.js` | 2 | THE PRODUCT, NOT THE CASE: the made draft's bar kept a left padding of 0.5rem when CURES REDS 1 moved the saved bar's to the search row's inset (`organic/dossierBar.css`, `clamp(1rem, 4%, 2.5rem)`), so the name stood 33 px left of the search line at 1440 (232 against 265) and at 1920 (368 against 401); the saved page's name stands on it (`saved-bar-name-first` green) | MENDED: `src/components/generate/WizardOutputToolbar.jsx`, the bar's `paddingLeft` `'0.5rem'` to `'calc(1px + clamp(1rem, 4%, 2.5rem))'`: the saved bar's inset and the card's one-pixel edge, which the draft's bar stands outside of (with the inset alone it read 263.7 against 265). RED FIRST: the base, as above. PICTURES from the built site (`vite build --mode e2e`, `vite preview`), 1440: `pictures/draft-name-before.png`, `pictures/draft-name-after.png`. `draft-bar-name`, `saved-bar-name-first` green beside it; the phone's width keeps the same rule as the saved bar's. 2 of 2 | push 14 |
+| `e2e/change-settings-line.spec.js` | 2 | (a) the case pressed Create's "Basic", which the first screen draws no more: its one way to the form is "Designer mode", the old "Basic" button's act (SITE-PAGE CREATE FIRST 6 unit 1, `WizardEmptyState.jsx`); (b) "Start over"'s tip reads "Back to the start of Forge." ("Create" is "Forge", STRICT L 1 unit (F)) | RE-AIMED: (a) "Designer mode", as `create-search-held` was; (b) the tip's word. Every other assertion kept (the line's place, its hint, the confirm, the settings kept). Words: red first released. 2 of 2 | push 15 |
+| `e2e/war-tab-column.spec.js` | 1 | the War tab is held off a settlement's page while `WAR_TAB_SHOWN` is false (CURES LOOK 2 unit (29), the owner's word; `src/config/dossierWorldTabs.js`, `OutputContainer.jsx`) | RE-AIMED TO ITS SWITCH, as the session view's spec (Y-3): off, the World group is opened (positive control: it shows a chosen tab) and no `#sf-tab-war` and no `#sf-panel-war` are drawn; on, the case runs as it stood. PLANT: the tab registered with the switch off (`OutputContainer.jsx`, `true \|\| WAR_TAB_SHOWN`) reds it ("no tab is drawn": 1 against 0); restored, sha256 equal (`1b8eca0b01887700`). 1 of 1 | push 15 |
+| `e2e/frame-floating-panel.spec.js`, `e2e/dossier-bookmarks.spec.js` | 2 | a signed-out visitor's case pressed "Forge a town"; signed out the forge is the one gold button "Forge a settlement" (CURES LOOK 3 unit (27)) | RE-AIMED, as `draft-actions-box` was by CURES BROWSER 1. 2 of 2, 3 of 3 | push 15 |
+| `e2e/flow-c-save-journey.spec.js` | 1 | a free maker's saved page drew no "Export dossier": hidden while it cannot be used (CURES LOOK 4 unit (k), `hideNotYetUsable`) | RE-AIMED TO THE SWITCH: closed, the box's actions drawn (positive control) and no export; open, as it stood. PLANT: every line of the box shown (`DossierRail.jsx`, `hideNotYetUsable` passing all) reds it (1 against 0); restored, sha256 equal (`af0882c0e00e0084`). (A plant on the export's gate line alone did not red it: a free account's export is held by the launch lines, not by the gate.) 1 of 1 | push 15 |
+| `e2e/flow-f-single-dossier.spec.js` | 1 | the retry's heading: STRICT B row 184, ruled by the chair's message of 05:35 UTC on 2026-12-16 and built (STRICT B unit 5): OLD "Still confirming your purchase", NEW "The payment is not confirmed yet" (`SingleDossierSuccessPage.jsx`) | RE-AIMED to the ruled heading; every other step kept (the "Try again", the stash kept, the dossier after). Words: red first released. 2 of 2 | push 15 |
 | `e2e/dossier-ground.spec.js` "made at 390" | 1 | the presence control asked more than 150 px of bare ground under the Outlook's last line; the Outlook's own page (`article.lk-outlook-page`, which paints) ends 32 px under the line and the box 40 px under that: 123 px read | THE CHAIR'S WORD OF 20:22 UTC: the control is a figure measured in the page, at 390 and 1440 alike: (a) the stretch read equals the ground the page has under that line (below the last line and the read's 6 px, below the foot of the tab's own painted page, down to the box's foot or the window's clear foot; three columns), within a pixel a column; (b) it is longer than RUN * 2. PLANT: the read cut to half reds (a) at both widths ("135 ... 267", "61 ... 123"); restored, sha256 equal (`5eece98ea87eaa52`). 11 of 11 | push 11 |
 | `e2e/flow-b-auth-credits-ai.spec.js` | 10 | every case waited for the pop-up's old opening lines "Sign in to save your work" and "Create a free ... account", which no page prints; two read the password field by a placeholder the words digest took out; one pressed the tab by its old word "Create Account" | RE-AIMED to the pop-up's ruled form: its band `#auth-modal-title` reads "Sign in" or "Create account" (SIGNIN 11 step 2, the chair's ruling (ii), held by `signin-one-container`); the cap's "Create account" opens create account (SIGNIN 16, E-32 point 3); the password field by its one visible label (section g of the words-by-page digest, 2026-12-06); the tab "Create account" unpressed. Every other assertion kept; no word on a page changed. 12 of 12 (2 skipped: the live money suite) | `4177c3c5a` |
 
@@ -206,6 +216,34 @@ New: `saved-bar-name-first` 1.
   is `display: none` on a phone (its actions stand in the phone's own row); no picture at 390 is made.
 - `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": red on the base too (`HowToUse.jsx` imports the part);
   a unit file, not this lane's: named; the chair passes it to the list's builder (19:28 UTC).
+
+## NAMED TO THE CHAIR BY CURES BROWSER 3 (push 15), EACH FOR ITS WORD; NONE TOUCHED
+
+- `e2e/create-first-screen.spec.js` (2), "at 390/360 px every station's words stand 4 px clear of every drop line": its presence
+  control "three stations hang from a drop line" reads 0. THE THING WENT WITH A RULED UNIT: CURES LOOK B 1, unit (36) (X-10 point 1
+  (s); the lane taken at `09f4667ae5`, `HomeHero.jsx`): the gauge's rule, its dots, its leaders and the double rule went; the
+  phone draws two rows of three. CURES LOOK B 1 re-aimed three cases of the old layout and missed these two. Not deleted. FOR THE
+  CHAIR: retire the drop-line arm by name and keep the rest (six stations; every station's words 4 px clear of each other; none
+  under 14 px), or another reading.
+- `e2e/flow-a-generate-save-export.spec.js` (1), "homepage renders the HomeHero with eyebrow / title / subtitle": the subtitle
+  ("Every street, every faction ..." / "each piece explains the others") is not printed. THE THING WENT WITH A RULED UNIT: PLAIN
+  BUILD 1, unit 4 (`84757e85e4`, 2026-12-13: the lead line under "Forge a settlement" cut). The hero and its heading stand. FOR THE
+  CHAIR: the subtitle's line retired by name (or asserted absent, as `pinned-footer`'s cue was), the rest kept.
+- `e2e/bookmarks-one-spot.spec.js` (1), "a short window": at 1440 by 360 on a made draft the box is given 183 px (header's foot
+  to the footer strip); its head takes 44 and its actions block 176 (four lines at the links' pitch), so the actions' foot stands
+  61 px past the box and the box scrolls inside itself, whatever its list does (the list is already down to 24 px). At 560 it fits;
+  the saved page fits at both. No ruled unit names this. FOR THE CHAIR: (a) the actions scroll with the list in one body when even
+  a list of nought leaves no room; (b) the case's short window set where head and actions fit; (c) left red.
+- `e2e/notes-tab-column.spec.js` (1): at 1280 both notes tabs begin their text 33.2 px inside the panel (36 owed); at 1440, 39.6.
+  It is the kit page's own side padding (`clamp(1rem, 4cqi, 2.5rem)`, LOOK CHROME 1), the Overview's too. The case's reason, "the
+  hidden bookmarks' ribbon stands 24 px inside the sheet's edge", is not what stands at 1280: the box stands open in the margin
+  (40 to 224 px) and the sheet begins at 225. FOR THE CHAIR: the floor asserted only where the ribbon stands inside the sheet; or
+  re-aimed to the kit page's inset; or a look cure to 36 at 1280.
+- `e2e/look-buttons-guarantees.spec.js` (1), `/pricing` at 1440, G3: "Forge a settlement" in the plans' table is a blot whose
+  reach (17 px) passes the table's scroll box (`div.sg-table-wrap`, `overflow-x: auto`, `src/styles/siteGrammar.css`): its left
+  end is cut flat where the right end is ragged. A REAL CUT, a look fault; it lies on the pricing page, which this seat was told
+  to leave unchanged, and the blot's reach is BLOT 1's: NOT MENDED HERE. FOR THE CHAIR: the table's wrap given room for the
+  reach (padding with a like negative margin), or the blot's reach held inside it, by whose lane.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -276,6 +314,10 @@ New: `saved-bar-name-first` 1.
   cause: LIBRARY SHEET 1 (L4).
 - `e2e/flow-d-export.spec.js`: the hero's label "Make a settlement"; the non-staff case to the purchases' switch.
 - `e2e/draft-bar-name.spec.js`: "Pop." to "· population"; capitals and spacing to w12's sentence case; cause: CURES LOOK 3 (27) w12.
+- `e2e/change-settings-line.spec.js`: "Basic" to "Designer mode"; the tip's "Create" to "Forge".
+- `e2e/frame-floating-panel.spec.js`, `e2e/dossier-bookmarks.spec.js`: the visitor's "Forge a town" to "Forge a settlement".
+- `e2e/flow-f-single-dossier.spec.js`: the retry's heading to STRICT B row 184's words.
+- `e2e/war-tab-column.spec.js`, `e2e/flow-c-save-journey.spec.js`: re-aimed to their switches.
 - `e2e/flow-b-auth-credits-ai.spec.js`: the pop-up's old opening lines to its band's "Sign in" / "Create account"; the
   password field by its label; the tab's word; cause: SIGNIN 11 step 2, E-32 point 3, the words digest's section g.
 
