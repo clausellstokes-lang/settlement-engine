@@ -78,3 +78,5 @@
   --oc-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
   --oc-ease-press: cubic-bezier(0.4, 0, 0.6, 1);
 }
+:root { --oc-type-eyebrow: 0.75rem; }
+@media (min-width: 640px) { :root { --oc-type-eyebrow: 0.875rem; --oc-type-uiS: 0.875rem; } }

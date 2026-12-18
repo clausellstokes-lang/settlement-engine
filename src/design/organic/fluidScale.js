@@ -69,6 +69,18 @@ export const TYPE = Object.freeze({
   displayXL: step(36, 68),
 });
 
+// ── THE OWNER'S FLOORS ON THE TWO SMALLEST STEPS (Z-7 point 5 (b)) ───────────────
+// Nothing under 14 px on a desk, nothing under 12 px on a phone (ODQ §934.24). The
+// eyebrow and uiS steps above stay as they are, for the stored samples that inline
+// them (organicCssRootBlock); the live sheet (scripts/gen-organic-vars.mjs) appends
+// these sizes after them. The line is the house's own, where the chrome's sizes
+// turn (hooks/useIsMobile.js, 640): a phone below it, a desk from it.
+export const TYPE_FLOORS = Object.freeze({
+  line: 640,
+  phone: Object.freeze({ eyebrow: 12 }),
+  desk: Object.freeze({ eyebrow: 14, uiS: 14 }),
+});
+
 // ── SPACE scale — fluid, scales with the type (8-pt spine, opened fluidly) ─────
 export const SPACE = Object.freeze({
   xs:   step(4, 5),

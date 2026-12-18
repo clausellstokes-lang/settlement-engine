@@ -9,7 +9,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { organicCssRootBlock } from '../src/design/organic/index.js';
+import { organicCssRootBlock, organicCssFloorsBlock } from '../src/design/organic/index.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const VARS_FILE = resolve(ROOT, 'src', 'styles', 'organicVars.css');
@@ -23,7 +23,7 @@ export const HEADER = `/* GENERATED — do not hand-edit. The organic token vars
 `;
 
 export function varsFileContent() {
-  return `${HEADER}${organicCssRootBlock()}\n`;
+  return `${HEADER}${organicCssRootBlock()}\n${organicCssFloorsBlock()}\n`;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
