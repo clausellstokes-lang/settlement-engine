@@ -432,3 +432,45 @@ A successor on another account starts here alone.
 7. ANSWER IN STATE: what differs on city/coastal/port when the town is worked over its own roster, and why, by part
    and unit (see FOUND under (H2): the parts are named, the units and the cause are not yet measured).
 8. Then (H3) as step 6 of the RESUME PLAN.
+
+## THE CHAIR'S WORD ON (H1), 23:04 UTC (read after the close; for the successor, after the join above and BEFORE (H3))
+
+(H1) STANDS, with FIVE things owed in ONE push of their own; send the chair the sha.
+1. `houseWorking.js :: takeKeyed`, the loop over the second working's new items, writes `late: false`. It must read
+   `late: am.has(k)`. Red first: a constructed `takeUnits` case (the stored record lacks the item, the first working
+   has it one way, the second another) that reads late true. Plant: the old line.
+2. `addPick` (in `houseAdd.test.js` and `h1-report.mjs`) leaves rows out by a lower-case pattern that matches no
+   catalogue name. Leave the rows `slave_market` and `slave_market_district` out BY CATALOGUE ID, and assert that no
+   town's pick is one of them.
+3. Cases of adds that do NOT fit, through the door, each with U1, U2, (iii), (iv) and the receipt held:
+   (a) one the fit says does not fit at the town's own size, its reason a missing need (`institutionFit`), on a floor
+   town;
+   (b) one two sizes above the town's, on village/hills/river, seated `outOfTier`;
+   (c) one on a ladder with an institution the town holds, pinning what (H1) does today; (H3) will change it, and
+   STATE says so in one line.
+   For these the battery MAY find new things: each case pins the SET of new finding codes it may raise, and STATE
+   names them by code with the town.
+4. A MEASURE by a script beside `h1-report.mjs` (not a gate), sent by message as counts only. It adds every catalogue
+   name the town does not hold, on the three floor towns and four more (one of each remaining size), and counts:
+   - adds the door answers ok;
+   - adds where R1 fails or anything throws: these are FAULTS; STOP and name them;
+   - adds that change the SET of powers;
+   - adds that leave `power_without_member`, `membership_power_gone`, or `face_not_made` (with the people's code);
+   - the battery's new findings by code, split by fits, does not fit, and out of size;
+   - the most units one add took, and of which part.
+5. CUSTOM CONTENT, choice 4, IS STRUCK. The kind REFUSES a town that holds custom content, with `custom_content_held`,
+   and writes nothing. Read the record's own marks: `isMaterializedCustomContent` on the roster, and the marks for
+   custom goods, powers and crises; name each mark here. Red first with the simulator's own custom-content fixture,
+   if one exists. Then a measure by message, nothing built: what the run reads from `customContent`, whether the
+   record holds enough to hand it back, and what carrying it would take.
+THE OTHER CHOICES:
+- 1, 2, 5, 6 STAND.
+- 3 stands for now, with a case owed, SEAT PARITY. For three rows (one in size, one out of size, and one house of
+  crime that is not one of the two ids), forge a town with the row forced by the forge's own setting. Compare the
+  forge's institution object with `seatInstitution`'s, key by key, allowing the mark and what STATE names (the desc's
+  variant). A key the forge writes and the seat does not is a fault of the seat: cure it.
+- 7 stands until measure 4 says how often a power arises or goes; build no dealing yet.
+- 8: name, by the pages' own button words, every act that forges or regenerates over a saved town, and whether an
+  added institution stands after each. Where one drops it, send the function and line by message; build nothing.
+ORDER: the join and (H2)'s person step; then the push of points 1, 2, 3, 5 and the seat parity; then the measures
+(4, custom content, choice 8) by message; then (H3) on the chair's word.
