@@ -52,10 +52,19 @@ CURES AFTER 8'S PLACE (read first; it supersedes what follows where they differ)
 CURES AFTER 8's seating message): L32 YES (the closed lanes' files anchored here); L33 this seat's (that one case); L35 CLOSED; L40
 CURED on the Sharing page's lane; L41 the browser builder's; L42 not this seat's (waits for a ruling the server's builder builds); L43's
 five as each row of the section CURES AFTER 8 says. DONE: L32 (35 files), L33, L43 `galleryCountWords`, L43 `tuningRegister`'s two
-rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. SENT TO THE
-CHAIR AND WAITING: L43 `chartProportionCensus` (three charts drawn today escape the census; the floors NOT set). NEXT, IN ORDER: (a) the
-chair's word on the census's escapes, then build it (the walk widened to the kit's JSX Rating and the timeline's ticks, a row each, red
-first with a plant, and only then the floors set to the live counts with a dated note and the lost rows listed); (b) `writerReach`'s
+rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. DONE TOO
+(push 38): L43 `chartProportionCensus` as ruled (the walk widened, the rows, the rung pinned, the floors). NEXT, IN ORDER: (a) THE
+LEGITIMACY CURE, by the chair's ruling of 23:08 UTC: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
+`.governanceFractured` outside the writers (file and line; pages, composed sentences, print, export, the narrator's context, the
+Realm), whether each reads otherwise on a town whose score has crossed a cut, and which stored copies the cure would move; THEN if
+every reader is a page or a sentence a page draws and no stored copy moves, build in one push: one domain helper answering, from
+the stored score alone, the band's word and the fractured flag by the band's own rule (the ladder in `data/bandLadders.js` read,
+never copied), each such reader swapped to it, red first (a constructed town at score 44 with the word of 46's band reads 44's band
+on the Power tab's own case; upward 61 under 59's word), a plant (the stored read back), a town with no score reads as today; and
+the census row `power-legitimacy-rating` turned from REPORTED to its true verdict with a case that the word and the run come from
+one read (REPORTED_DISAGREEMENTS back to 1). If a reader is print, export or the narrator's context, or a stored copy moves: build
+nothing of that reader, send the chair the list, and build the pages alone only if they stand without it. The writers are never
+touched; (b) `writerReach`'s
 twelve shapes with the unit that brought each, and `pageCensus`'s P17 (what it read, what it reads now, which unit changed it): MEASURE
 AND SEND, re-record nothing (`writerReach`: the corpus holds 1,758 shapes against a frozen 1,746, digest `3fc81f1c...` against
 `e5a7c99d...`; the frozen file keeps the count and digest, not the list: run the corpus builder at the commit that froze it and at the
@@ -242,6 +251,7 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
+| 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
 | 37 | `d2171278f`, `b9beebe24`, `742b28509`, `4c74b513d`, (this commit) | CURES AFTER 8: L32 (35 closed lanes' files anchored); L33 (the security case, that one); L43 `galleryCountWords` re-aimed and `tuningRegister`'s two rows banked; L35, L40 to L42 closed; the owner's four named; the census measured and sent; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
@@ -900,6 +910,12 @@ server centres them on the base too (its style order differs), so no browser cas
   dependents moved: a refreeze, never by hand); P3 bare decimals (`listEntryGoods.js` 0 to 1, `roots.js` 0 to 2); P2 named constants
   (`publicProse.js`, `wholeShares.js`, `personGrounds.js` 0 to 1, `roots.js` 0 to 3); the ceiling `UNREGISTERED_NAMED_CEILING` 541 to
   547 (a ceiling that would rise: a kept stop); VOICES's new `place.*` leaves with no unit.
+  EACH OF THE FIVE, WHETHER ITS CURE MOVES A STORED COPY OR A CEILING (the chair's ruling of 22:55 UTC, point 3): (1) the inventory's
+  EXACT arm: its cure is a refreeze of the committed inventory, a STORED COPY: the owner's, not built; (2) P3 and (3) P2: the cure
+  is a name and a register row for each new constant in the engine's source, or a DECLARED_GROWTH ledger entry, each a banked
+  ceiling moving up: the owner's, not built; (4) `UNREGISTERED_NAMED_CEILING` 541 to 547: a CEILING that would rise: the owner's,
+  not built; (5) VOICES's `place.*` leaves with no unit: units on its register row move neither a stored copy nor a ceiling, but
+  the row's keys stand on the inventory's refreeze (1), so it waits with it.
 - L43 `chartProportionCensus.walker`: MEASURED, THE FLOORS NOT SET (escapes found). THE LOST ROWS, each with the unit that took it:
   `history-timeline-dot` and `history-timeline-year-label` (both derived): LOOK WORLD A 1, `d09b37a12` (2026-12-14, "History set in the
   kit's devices, in place"), joined at merge 56 (`405f2dd96`); `power-standing-rung` (one-source): TABS SWITCH F 1, `76976ceea`
@@ -913,6 +929,19 @@ server centres them on the base too (its style order differs), so no browser cas
   each tick placed by `--lk-at` from `historyView.js :: timelineOf` (`at: te.pct / 100`, `words: ${te.yearsAgo}y`). Sent to the chair
   with the form proposed (the walk widened to the kit's JSX Rating with a non-null word, and to the timeline's `{ at, label }`
   ticks; (i) and (iii) a row each; (ii) named as a run with no figure); nothing built.
+  THE CHAIR'S RULINGS (22:55 and 23:08 UTC): the proposal stands with four conditions; on (i), where the word and the run part,
+  (A) REPORTED now and the page's read cured as its own unit next. BUILT (`80162a644`): ARM 1's walk reads the kit's Rating in JSX
+  (a computed `level` beside a `word` that is not a literal null) and the timeline's ticks (a computed `at` beside a `label`). RED
+  FIRST: the widened walk discovered exactly the two escapes, `PowerTab.jsx|level|leg.score` and `HistoryTab.jsx|at|p.at`, and not
+  the rung. ROWS: `power-legitimacy-rating` REPORTED (the word stored at birth as the band of the score; eight tick writers move
+  the score and keep the word; born 46 "Tolerated", a tick of -2 draws 44 beside "Tolerated" where 44's band is "Contested"),
+  REPORTED_DISAGREEMENTS 1 to 2 by the ruling; `history-timeline-tick` derived via `historyView.js :: timelineOf` (place and label
+  both from `yearsAgo`, the place pinned by `through`). THE RUNG: named in the census's notes as a run that prints no figure and
+  PINNED (THE RUNG ARM: the row hands rank, name and the measure alone, word null; a word there is discovered, so ARM 1 would red).
+  PLANTS, each widening taken out: the JSX rule out reds ARM 1, its own arm and the rung arm; the tick rule out reds ARM 1 and its
+  own arm; sha256 equal after (`059ed948...`). FLOORS, set only after: ARM 1b 20 to 19, ARM 4 derived 3 to 2, each with a dated
+  note naming the rows lost, the commit that took each, and the rows brought back; ARM 3's floor (12, live 12) untouched. The
+  file's census line made true: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported. 14 of 14.
 - `writerReach.walker` and `pageCensus.walker`: NOT YET MEASURED past STATE's figures (see the RESUME PLAN (b)).
 - `tests/config/viewPages.test.js` and the design table's three stored records: FOR THE OWNER'S SIGNING (below); nothing re-recorded.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: the seating's word of 22:09 UTC (above); the record read at 22:36 UTC: nothing
@@ -1134,6 +1163,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 
 ## FOR THE OWNER'S SIGNING
 
+- (CURES AFTER 8, for the owner in plain words, the chair's ruling of 23:08 UTC) After time passes in the Realm, a town's
+  legitimacy score can cross a band while its stored word stays the same: the simulator's own later writers do it (eight of them,
+  each moving the score and keeping the word). The page will now read the true word from the score; whether the writers should
+  also write it is the owner's to order.
 - (CURES AFTER 8) `tests/config/viewPages.test.js` "the table covers every exact path of the routes table": the stored base
   `tests/config/viewPages.today.json` is keyed by the old address. OLD `/create`; NEW `/forge` (STRICT L 1 unit (F), the Forge page's
   address). Red "/forge: expected false to be true". Not re-keyed: a stored base is the owner's to sign.
