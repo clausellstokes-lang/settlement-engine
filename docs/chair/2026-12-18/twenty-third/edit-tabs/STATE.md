@@ -15,7 +15,8 @@ matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of t
   conflict's eye named by its head (point 5).
 - THE KIT MERGED IN (the chair's order of 21:16 UTC, point 6): `lane/edit-kit-2026-12-18` at `50972d730073` merged by a plain
   merge, `5a6caddf5b73` (no conflict). A SECRET'S OWN EYE hung on the NPCs tab after it, pushed alone.
-- (3) Power, (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
+- (3) Power: BUILT, pushed alone (an eye on each power of the roster; no quill, no kind).
+- (4) Overview, (5) Economics, Resources, Outlook, Defense, (6) Institutions, Services, Magic: NOT YET.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -132,6 +133,24 @@ them: the chair's K6 of 21:31 UTC):
 |---|---|---|---|---|
 | `tie` | `relationship` | `relationships` | `description` (none), `tension` (none) | `card:relationship:` + the veil's id: the tie's own `id` where it has one, else the veil's slug of `relationship` with its two ends and its type (`ownIdOr`, `galleryVeil.js`) |
 
+## THE POWER TAB
+
+Files: `src/components/new/tabs/PowerTab.jsx` (each power's eye; one import line at the end of the file, so no cited line moves).
+`power/*` and `powerView.js`: not changed. No kind file: no field of a power takes a quill.
+
+| part | address | eye | quill |
+|---|---|---|---|
+| each power of "The Powers" (`powerStructure.factions`) | `card:faction:<veil id>` | yes, on its lead line: in Edit mode first in the line (a phone floats it at the right of the first line), out of it last | no, and no kind |
+| the seat list ("Who holds and who contests the seat"): the same powers again | (the same addresses) | no: one eye a part, on the roster's row, the power's own card | no |
+| "Crime and the hall" (`block:power.criminalUnderside`) | a section address the veil holds | NOT HUNG: the kit's eye reads a hidden part from the card addresses alone (`closedCardAddresses`), so an eye on a section address would never show closed; named to the chair (the kit's) | no |
+| the ruling chain, legitimacy, stability, the web, the desk's blocks, "Who really runs this town", the ladder | none (worked out, composed, or no address) | no | no |
+
+NO QUILL on a power: its name stands in the people's cards, the ties, the seat list and the prose (rule (m)); its description holds
+the catalogue's sentence and the town's own in one field (the chair's word of 19:39 UTC, point 6); its share, label and archetype
+are worked out (Z-5 point 7). G-T5 and G-T7 hold by having no field.
+
+What the eye does: the page's hiding reads a power's card address as its depth (description, goals, conflicts, members, capture).
+
 ## Cases
 
 | file | case | red first on the base `20e09e08` (the new files copied into a scratch worktree there) | plant (each taken out, the file's sha256 shown equal after) |
@@ -202,10 +221,25 @@ The NPCs cases re-aimed (SIGNED below): the census of G-T2 counts the card eyes 
 stand-in of the kit gains `SecretEye`. After the merge, by name (37 files: the kit's cases, these lanes' cases and every test that
 names `NPCsTab`): reds only as before (silentFamilyRenders 1, phoneChromeFloor.census 3, organicPeopleTowns 2, peopleRollProves 1).
 
+Power (`tests/security/editTabsPower.test.jsx`, 8), red first on `0e7dfa47` (the file and the fixture copied there: 4 red; the
+inert, equality and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `PowerTab.jsx` `36a0307c...e525`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's page, a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2) |
+| G-T2: the census (every power's eye, on its lead line, first in it in Edit mode; no quill); out of Edit mode the closed lid after the line; no kind of a power | the marks not first: red (3); a kind of a power added (`kinds/index.js` `36adeaf4...cc0e`): red. (A quill asked of the eye with no kind draws none: the kit's own guard, so that plant stayed green, as it should.) |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold moved | a storage write: red |
+| G-T4: no look, voice or tell printed | (as on NPCs) |
+
+G-T6 for the tab: the 60 test files that name `PowerTab` or `powerView`: reds only as on `0e7dfa47` (phoneChromeFloor.census 3,
+proseNumerics 2, rawColorLiteral 1, silentFamilyRenders 1, dossierPhoneFloorAllViews 2, styleShorthandLonghand 1,
+organicHousesTowns 2, powerTabSwitch 3). The fixture gained two powers; the NPCs and Relationships cases re-run: green.
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
+- Power: a power named as its row prints it ("Hide Guild"). FOR THE OWNER: the kit's drafted names.
 - A secret's own eye: the kit's names, "Hide {name}'s secret" / "Show {name}'s secret" and its inert reasons (the kit's, drafted, FOR
   THE OWNER); nothing new here.
 - Relationships: a tie named by its two people as its press names them, "{A} and {B}" ("Hide Alda Reeve and Bran Smith"); a
@@ -239,6 +273,7 @@ proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e20
 - The person's marks stand at the end of the lead's line, after the pin, as History's stand at the end of their line.
 - A tie's marks stand in its lead line, never inside the role line's press (a press inside a press is not one control): in Edit
   mode first (ruled, point 2), out of it after the second person and the emergent mark; a conflict's at the end of its head.
+- Power: one eye a power, on the roster's row ("The Powers"), not again on the seat list, which names the same powers.
 - Every tab's kinds are gathered in `kinds/index.js`, so the kit's file takes one import and one spread once, for every tab.
 
 ## FOR THE MERGER

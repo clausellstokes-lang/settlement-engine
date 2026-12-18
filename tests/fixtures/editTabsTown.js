@@ -1,6 +1,6 @@
 /**
  * A small hand-made town for EDIT TABS 1's cases (three ties between its people and one conflict of its powers, for the
- * Relationships tab): four people of the town's roster (one with no id, one with no constraint, one
+ * Relationships tab, and two powers for the Power tab): four people of the town's roster (one with no id, one with no constraint, one
  * with no title), each with a secret, and the look, voice and tell the page never prints (X-48), with marked words so a case can see them.
  */
 export const LOOK_WORDS = Object.freeze(['Broad-shouldered', 'mud-hemmed coat', 'clipped and dry', 'taps a ring', 'measures every word']);
@@ -31,6 +31,15 @@ export function editTabsTown() {
         npc2Name: 'Cora Vane', description: 'Bran owes Cora for a winter of iron.', strength: 'strained' },
       { id: 'tie_cora_alda', from: 'npc_cora', to: 'npc_alda', type: 'respect', typeName: 'Respect', npc1Name: 'Cora Vane', npc2Name: 'Alda Reeve' },
     ],
+    powerStructure: {
+      stability: 'Stable',
+      factions: [
+        { faction: 'Council', power: 60, powerLabel: 'Dominant', isGoverning: true, category: 'government',
+          desc: 'The Council sits in the toll house and keeps the ford.' },
+        { faction: 'Guild', power: 40, powerLabel: 'Strong', category: 'economy', desc: 'The Guild holds the market stalls.' },
+      ],
+      conflicts: [],
+    },
     conflicts: [
       { parties: ['Council', 'Guild'], issue: 'Who sets the ford toll', stakes: 'Custom', intensity: 'moderate',
         desc: 'The Council and the Guild are in moderate conflict over who sets the ford toll.' },
