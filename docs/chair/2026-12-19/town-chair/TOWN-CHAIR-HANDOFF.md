@@ -123,3 +123,35 @@ town chair's bounds rules otherwise.
     removePerson.js, townEditSession.js, the fit's functions. houseWorking.js is read whole with the goods kinds.
   - 8. NO UNIT HAS GONE TO THE CHAIR for the combined copy yet: the institutions' unit goes when its roster rows are
     in and the people's push it stands on is read.
+- **TC-3 A CORRECTION OF THE TOWN CHAIR'S OWN: THE RARE SECRET'S SHARE WITHDRAWN. THE OVERLAY READ. THE THREE
+  CHANNELS MEASURED; THE TOGGLES ORDERED; THE GOODS KINDS RELEASED** (written 02:32 UTC on 2026-12-19)
+  - 1. A CORRECTION (rule 18). TC-1 point 2 read the cause of the very rare secret's rate as the families counted by
+    the place and ruled a share of one in N. THE MEASURE REFUTES IT (TOWN PEOPLE 4, its STATE at
+    d96799741060de3b7251adf9341cf61460b575e5): of 7 newcomers dealt over 336 chained adds, 6 fell under families
+    counted by the person and 1 by the place. Newcomers stand at the writer's own per-person odds (about 5 expected,
+    6 dealt); the born people of the fourteen towns fall under those odds (about 6 expected, 1 dealt), so the gap is
+    the born sample's shortfall. THE SHARE IS WITHDRAWN AND NOTHING IS BUILT. The pass stands as built: a newcomer is
+    dealt at the rate one born person is, which is THE CHAIR's leaning; the one by-the-place deal (a hamlet whose only
+    eligible person is the newcomer) is the place's own pass, at most once a town, and stands. Choice 22 stands as
+    the builder wrote it.
+  - 2. PEOPLE, PUSH 20, 86d2c87b5a4bc7b7280a4ab41652a70d82103be6: the overlay's step in addPerson.js, its case and the
+    goods roster's row READ WHOLE: STANDS, with the two things of TC-2 point 6 still owed in one push. The security
+    case of that push (addPersonReader.test.js) is THE CHAIR's to read; a finding was sent to THE CHAIR by message.
+    NOT RUN by the town chair: the cases.
+  - 3. INSTITUTIONS, STATE pushes to 09ed225d629d4c09109563a5bfad769fc6c2c9af (accepted on the builder's word, not
+    read): none of the absorbing's cases changes the set of powers, choice 7 STANDS; the weight will arrive through
+    houseWorking.js :: UNIT_RULES for powerStructure.factions and economicState.incomeSources, both whole; no case
+    names a kept-out catalogue id. THE GOODS ROSTER asks of that lane only the fit's src/copy/townFit.js: RULED, the
+    institutions' builder adds that row, the fit's lane being closed.
+  - 4. THE MEASURE OF THE THREE CHANNELS (by run, one village). An institution the editor adds to the roster alone
+    stands through Reroll and the narrative and is LOST at Regenerate and at the tick after canon; a removal RETURNS
+    at both; with the settings' forced row written as well it stands through all four, the forge's own face in the
+    editor's person's place at Regenerate. A crisis in stressorEdits and a good in customTradeGoods stand through
+    all four. Regenerate and the tick read the stored settings and the seed and draw the roster again.
+  - 5. RULED, UNIT (T) THE TOGGLES, on the institutions' lane, no simulator file: an add writes the settings' forced
+    row, a removal the settings' exclusion, each takes out the other's, so an add and its removal leave the settings
+    as they were; the delta lists the settings' line; LEFT says by code that Regenerate puts the forge's face in the
+    editor's person's place. Measure first that the working's units do not move with the toggle written. Choice 8 is
+    so answered. NAMED TO THE CHAIR: a forced row moves the forge's draws at Regenerate.
+  - 6. RELEASED after (T): the plain merge of the fit's lane, then the goods kinds by TC-1 point 6 (a) to (c); their
+    push ends the builder's turn.
