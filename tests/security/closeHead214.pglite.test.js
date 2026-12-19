@@ -21,7 +21,7 @@ import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { toPublicSafe, publicVeiledRecordOf, recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
 import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
-import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
 import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
@@ -210,6 +210,23 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   expect(files.filter((f) => f.startsWith('204_'))).toEqual(['204_bare_user_edit_ledgers_public.sql']);
 });
 
+// RE-AIMED (EDIT MODE 16, the chair's ruling of 14:41 UTC; the cure ruled at 15:07 UTC): a row stored shared is a copy pressed under the new rules (225), so the
+// server holds back what the share holds back to start with ((B), EDIT MODE 15): the expected is the page's own veil of the record
+// as pressed (toPublicSafe, then the default set applied, before the page's printed figures), the default set's rows leaving as
+// 217 (17) part B has them. Where the server holds back more than the page, the expected comes up to it: a town's flags of crime
+// present read false, and each is held to false.
+const CRIME_FLAGS = ['hasGangInfra', 'hasBlackMarket', 'hasCriminalInst'];
+function pageHolds(rec, served) {
+  const pub = toPublicSafe(rec, { pressed: true });
+  const exp = veilFieldsOf(JSON.parse(JSON.stringify(applyVeil(pub, resolveVeil(defaultVeilFor(pub), [])))), rec, null);
+  for (const home of [exp?.economicState?.compound?.inst, exp?.economicState?.safetyProfile?.compound?.inst]) {
+    const was = home === exp?.economicState?.compound?.inst ? served?.economicState?.compound?.inst : served?.economicState?.safetyProfile?.compound?.inst;
+    if (!home || !was) continue;
+    for (const k of CRIME_FLAGS) if (k in home && home[k] !== was[k]) { expect(was[k], `the server holds ${k} back`).toBe(false); home[k] = false; }
+  }
+  return exp;
+}
+
 describe('214 on the whole chain, as anon (the chain cut at 213 as the control)', () => {
   let cut;
   let whole;
@@ -329,7 +346,7 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       const plain = JSON.parse(JSON.stringify(toPublicSafe(whole.born[i])));
       const served = await whole.dossier(`close-edit-${i}`);
       // 217 (17), part B: the default set's rows leave the served copy as the page withholds them
-      expect(sorted(served), `born ${i}`).toBe(sorted(veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(edited))), edited, null)));
+      expect(sorted(served), `born ${i}`).toBe(sorted(pageHolds(edited, served))); // RE-AIMED (EDIT MODE 16, the chair's ruling of 14:41 UTC; 15:07 UTC)
       for (const c of served.npcs) {
         const was = plain.npcs.find((p) => p.id === c.id);
         const own = whole.born[i].npcs.find((p) => p.id === c.id);
@@ -372,12 +389,13 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {
     // 217 (17), part B: the default set's rows leave the served copy as the page withholds them
-    const client = (rec) => veilFieldsOf(JSON.parse(JSON.stringify(toPublicSafe(rec))), rec, null);
-    expect(sorted(await whole.dossier('close-ford'))).toBe(sorted(client(TOWN)));
-    expect(sorted(await whole.dossier('close-mere'))).toBe(sorted(client(VEILED_ROW_TOWN)));
-    expect(sorted(await whole.dossier('close-weir'))).toBe(sorted(client(EDIT_TOWN)));
+    // RE-AIMED (EDIT MODE 16, the chair's ruling of 14:41 UTC; 15:07 UTC): the page's own veil of the record as pressed, as above
+    const check = async (slug, rec, label) => { const served = await whole.dossier(slug); expect(sorted(served), label).toBe(sorted(pageHolds(rec, served))); };
+    await check('close-ford', TOWN);
+    await check('close-mere', VEILED_ROW_TOWN);
+    await check('close-weir', EDIT_TOWN);
     for (const [i, born] of whole.born.entries()) {
-      expect(sorted(await whole.dossier(`close-born-${i}`)), `born ${i}`).toBe(sorted(client(born)));
+      await check(`close-born-${i}`, born, `born ${i}`);
     }
   });
 });
