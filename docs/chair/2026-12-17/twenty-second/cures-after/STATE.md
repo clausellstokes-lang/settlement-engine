@@ -50,9 +50,29 @@ for now) as its first unit; start file `START-SUCCESSOR.txt` at the record's `bb
 took the lane at `deadeb0db73509db01bb6e34551aafbfd2ff37ac` (read by name; checkout equal). Its pushes continue the table below
 from 40.
 
+CURES AFTER 10 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `a6bcd31e8cfa`, sha256 `53f5e946...6647f2`, matched) took the lane at `a83a5bb8beaab7f2a22c3e7555562299b0468608` (read by name;
+checkout equal). Its pushes continue the table below from 45.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
+(pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
+45: the two browser cases re-pointed to absence hold TWO branches (see the section CURES AFTER 10). NEXT, IN ORDER: (3) P2's remains,
+ONE push: (a) THE PICTURES, before (the merged base `ad37110a916b`) beside after (this lane), at 1440 and 390, the nine scenes of CURES
+AFTER 9'S PLACE (1) below, AND ONE CONTACT SHEET PER WIDTH (each scene's before and after side by side, labelled), all in
+`pictures/launch-p2/`; no picture carries the two rows known by their catalogue ids nor any row of that kind; (b) first paint once on
+that build beside the merged base's, no ceiling raised, a rise FOR THE OWNER'S SIGNING; (c) THE TABLE OF FORTY ROWS written into
+`LAUNCH-CENSUS-P1.md` as one column more (what a reader sees now: hidden; drawn in its own kind; unchanged; not reachable), NOT sent.
+Send the push's full sha and go on. (4) THE LIST: the merger's items (21) and (22) of TO FIX AFTERWARDS
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on `lane/fifth-join-2026-12-13`, at its tip by name): (21) the style law's
+allow list's two dead keys: MEASURE which sentences they allowed and what stands there now, cure by the walker's own rule, red first; a
+sentence about prices or plans goes to the chair; (22) the arrow strip's declared marker: MEASURE AND SEND what the register declares,
+what the file holds and which commit moved it; change no picture and no register row. Then CURES AFTER 8'S NEXT (b), MEASURE AND
+SEND: THAT MESSAGE ENDS THE TURN; (c) and (d) on the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER.
 
 CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 9 CLOSED AT ITS LINE after push 43.
 THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18): "For now we can hide the purple buttons because that's for launch". P1 (the census,
@@ -281,7 +301,9 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 43 | (this commit) | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
+| 45 | (this commit) | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
+| 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
+| 43 | `f2c7d3e76` | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
 | 42 | `6ceff6f3bba6` | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
 | 41 | `8efb294e9b16` | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
 | 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
@@ -904,6 +926,26 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 10
+
+PUSH 45, THE CHAIR'S WORD (2): THE BROWSER CASES RE-POINTED TO ABSENCE KEEP THEIR OLD ASSERTIONS FOR A BUILD THAT SHOWS THE LAUNCH
+CONTROLS.
+- HOW THE BRANCH IS READ: `e2e/support/launchControls.js` (new) exports `launchControlsShownInBuild()`: Vite's own `loadEnv` for the
+  mode the browser cases' servers run (`e2e`, every `webServer` of `playwright.config.js`; `E2E_VITE_MODE` names another), prefix
+  `VITE_`, which merges the mode's env files with `process.env` taking precedence exactly as the build does, handed to the site's own
+  `launchControlsShown` (`src/lib/launchGate.js`). Never read from the page. A server already running and reused with other settings
+  than the runner's would not be seen: the scratch configs set `reuseExistingServer: false`.
+- `e2e/look-buttons-guarantees.spec.js`: `if (LAUNCH_SHOWN) test('the launch skin: its letters are painted above its ground, ...')`
+  with its comment and body as at `8efb294e9^` (push 41's parent); `if (!LAUNCH_SHOWN) test('the launch skin, hidden until launch:
+  ...')` as at push 42. `e2e/visual-polish.spec.js`: in the loop, `if (LAUNCH_SHOWN) test('(a) ... holds its label and pill at ...')`
+  as at `0294a9bba` (before push 43) and `if (!LAUNCH_SHOWN) test('(a) ... draws no launch-locked button until launch at ...')` as at
+  push 43; the constant `EPS` returns (the shown branch reads it). Each branch's lines, from its title line to its closing line, were
+  compared by a script with the old commit's: EQUAL, all four (43, 21, 46 and 29 lines). One test registers per place; none skipped.
+- PROVED, by name, through the scratch browser config (the container's chromium, traces off, the one LOCAL server, not reused):
+  HIDDEN (the e2e build as it is): 3 of 3 green (the absence case; (a) at 1024 and 1440). SHOWN (`VITE_LAUNCH_CONTROLS_SHOWN=true`
+  for the runner and its server, once): 3 of 3 green (the paint case; (a) at 1024 and 1440), the old assertions whole. CROSS (the
+  runner reading shown, its server forced hidden): 3 of 3 red, so the branches assert different things and the reading decides.
 
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
