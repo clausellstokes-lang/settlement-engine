@@ -1083,7 +1083,12 @@ None.
 
 TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28, `1842658445ba`);
 (B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30, READ, STANDS); THE WORKING COPY ARMS THE PAYLOADS (push 31, READ, STANDS); THE WALKER'S ROW AND THE FILES BY NAME
-(push 32). NEXT: the town chair's word. OPEN: the walker's ordering half (FOR THE MERGER: its consumer list, not this
+(push 32). TOWN HOUSE 5 CLOSED (the twenty-third chair's word of 08:19 UTC, by the town chair). NOT BUILT, each on a
+chair's word only: a mint's add (a raised power only a mint faces keeps `power_faces_not_made`; needs a power-face
+branch in the people's add); a typed title (the people's: the title stands read-only); the import writer's own
+vocabulary gathered as one list (then `importChoices` may take it); the two walkers' rows FOR THE MERGER (the density
+boundary's ordering half, the bound card lines' HELD row). A SUCCESSOR reads COMMON, this STATE whole and the town
+chair's record (`lane/town-chair-2026-12-19`, TC entries) first. NEXT: the town chair's word. OPEN: the walker's ordering half (FOR THE MERGER: its consumer list, not this
 lane's file); the bound card lines' walker's HELD row (FOR THE MERGER, named, not built); the four reds of other
 lanes in THE LINT AND SECURITY FILES BY NAME. OPEN, NOTHING BUILT: a mint's add for a raised
 power only a mint faces (`power_faces_not_made`, one case on the fourteen towns), which needs a power-face branch in the
