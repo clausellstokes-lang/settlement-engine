@@ -20,6 +20,26 @@ answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S 
 town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The order's
 particulars came by message only; a successor asks the chair. STATUS: (4) pushed and standing; CLOSED at (3b)'s start. See the RESUME PLAN at the foot.
 
+Seat: EDIT MODE 16, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `08caa363e9fea77d2cf3c8f829376b53a3a99806` (read by name, equal; no newer commit); its start file's sha256 matched. Its
+order: THREE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (3b) THE COST OF A PLAIN READ, CURED: a read of one row computes one row, and
+every read's answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a
+house from a town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS.
+The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
+and before (5). STATUS: see the RESUME PLAN at the foot.
+
+## (3b) THE COST OF A PLAIN READ, CURED (EDIT MODE 16)
+
+THE GUARANTEE: a read of one row computes one row. Built in 225 through the generator: the listed read, the players' read and the
+import read each filter on the row's own columns beside the laid ones; the tiles select the row's own id. THE LAW, AS THE CHAIR
+READ IT (14:41 UTC): "each row unchanged, and the order unchanged wherever the read's own order fixes it". Checked by running every
+read of 36 security files twice on the same state, with the new bodies and (in a savepoint) the old ones; a plant in the old bodies
+showed the check sees a change. Every read equal but for the order of rows the read's own order leaves tied (ruled (1) by the chair;
+no tie-break built). The measure's table went to the chair by message. Plant: (a) out, the cost case red. 225's sha256
+`87f2df639591...` before, `7a354c149747...` after. Run by name on the unit's tree: servedReadCost 6 of 6 (red 1 on the base); the
+36 files under the check 900 green, the reds being servedReadCost under the doubled counts of the check itself and closeHead214's
+two cases, red the same on the base (the next unit); and nine page files with servedReadCost, 119 of 119.
+
 ## (4) THE SERVER'S HELD UNIT (B) (EDIT MODE 15)
 
 THE GUARANTEE: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is
@@ -1064,6 +1084,14 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) (this push; the chair reads it). NEXT, BY THE CHAIR'S WORD OF 14:41 UTC, FIRST:
+closeHead214 (`tests/security/closeHead214.pglite.test.js`, two cases red on this lane, green on merge 17 `e194d5ee`): find by message
+which of the lane's commits beyond merge 17 turns them red and what differs; the bound: nothing the server holds back today is sent
+again; if the server holds back more than the case expects, the expected comes up to the server's rule, every other assertion kept,
+with a note naming the ruling; if the server sends anything the client's projection holds back, STOP by message, build nothing.
+Measure and proposed cure in one message; build in the tree, push nothing until the chair rules. THEN (5), THEN (7), each red
+first, plants, 225's sha256 equal after each, one push, one message. The lane joins at merge 19 only with closeHead214 cured.
 
 EDIT MODE 15 (seated at `0d358930d882`, on `fcfc832ca1a8`), CLOSED at (3b)'s start by the chair's word (this STATE's commit). DONE:
 (4) THE SERVER'S HELD UNIT (B) at `13796e3dc073`, read whole by the chair and standing; the lane joins the combined copy at `13796e3d` in

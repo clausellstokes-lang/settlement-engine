@@ -2815,6 +2815,7 @@ as $$
   ) fin
   where s.public_slug = dossier_slug
     and s.is_public = true
+    and s0.public_slug = dossier_slug and s0.is_public -- 225 (3b): the row's own columns beside the laid ones, so a read of one row computes one row
     and s0.shared_copy is not null -- 225: nothing is served before the first press
   limit 1;
 $$;
@@ -2891,6 +2892,7 @@ as $$
   cross join lateral public._shared_row(s0) s
   left join public.profiles ap on ap.id = s.user_id
   where s.unlisted_slug = p_slug
+    and s0.unlisted_slug = p_slug -- 225 (3b): the row's own column beside the laid one, so a read of one row computes one row
     and s0.shared_copy is not null -- 225: nothing is served before the first press
   limit 1;
 $$;
@@ -3010,6 +3012,7 @@ as $$
   where s.public_slug = dossier_slug
     and s.is_public = true
     and s.gallery_importable = true
+    and s0.public_slug = dossier_slug and s0.is_public -- 225 (3b): the row's own columns beside the laid ones, so a read of one row computes one row
     and s0.shared_copy is not null -- 225: nothing is served before the first press
     and auth.uid() is not null
     -- ── mig 120: IMPORT is premium (server-authoritative). Free/anon → 0 rows. ──
@@ -3058,7 +3061,7 @@ language sql
 stable
 as $$
   select
-    s.id,
+    s0.id as id, -- 225 (3b): the row's own id, which a reader's join reaches by its index
     s.public_slug,
     -- 148: the sharer's display title (147), falling back to the settlement
     -- name: the ONE fallback chokepoint for every gallery surface.
