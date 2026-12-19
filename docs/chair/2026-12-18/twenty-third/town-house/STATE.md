@@ -61,7 +61,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 25. TOWN HOUSE 4, STATE: (T2) paused by the owner's order of 03:48 UTC: `186485be0c8e`.
 27. TOWN HOUSE 5, (A) THE CRISIS'S SECOND UNIT MEASURED, by message (below). 28. TOWN HOUSE 5, (B1) THE PLAIN MERGE of
     `lane/town-people-2026-12-18` at `12cd8b0fd8cddcdc39c59c530d9438dc005c1503` (below, THE SECOND JOIN): `1842658445ba`.
-    29. TOWN HOUSE 5, (B2) THE CRISIS'S SECOND UNIT (below): this push.
+    29. TOWN HOUSE 5, (B2) THE CRISIS'S SECOND UNIT (below): `950a5bc96452`. READ BY THE TOWN CHAIR: STANDS, choices 38 to
+    41 stand. 30. TOWN HOUSE 5, THE APP'S TOWNS EDITABLE (below, the town chair's word of 06:09 UTC): this push.
 26. TOWN HOUSE 4 CLOSED (the town chair's word of 03:49 UTC; the crisis kinds and the goods unit read and standing): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
@@ -374,6 +375,25 @@ CORRECTS (i) above in two places, by run on village/hills/river through the real
 carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and still obeyed), a local save and list,
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
+
+## THE APP'S TOWNS EDITABLE (TOWN HOUSE 5, the town chair's word of 06:09 UTC), as built
+
+THE FAULT: every town forged in the app was refused `custom_content_held`. MEASURED: the store's generate action
+(`settlementGenerateAction.js`) asks the generation core (`workers/generationRequest.js :: runGenerationRequest`, op
+`settlement`) with `settlementContentRuntime.js :: loadSettlementContentRuntimeOptions(state)`; while the custom
+content page is closed it projects the vanilla runtime, so `buildSettlementContentProvenance` stamps a plain town
+(environment `system:vanilla`, `materializedDefinitions` empty, scope standalone, no binding). The fourteen specs forged
+that way equal the bare pipeline's towns in every key but the stamp (14 of 14; vanilla tunables empty): NO SECOND
+FAULT. A town truly holding custom content: the reference pack unidentified carries no stamp but custom land; the
+identified pack stamped by the app's road lists its definitions in `materializedDefinitions` (the one writer,
+`settlementContentProvenance.js :: materializedDefinitions`). CURE, `houseWorking.js :: holdsCustomContent` alone: a
+provenance counts only where `materializedDefinitions` is not empty; the custom land and the materialized walk stand.
+CASES, `tests/domain/townEdit/houseAppTown.test.js`, 4: the fourteen app's towns (the stamp, no definition, not custom,
+equal to the bare pipeline's but for the stamp); add-institution, remove-institution, add-export, add-crisis and
+add-person through the door on two app's towns, R1; the custom fixture (plain and identified) still refused by the four
+kinds that ask; a stamp alone that names a definition is custom. RED FIRST: 3 of 4 (the custom case is the guard,
+green before and after). PLANTS at sha256 `03e2624d...fced`, restored equal: the old read (3 red); the provenance
+unread (1 red). All 37 named files: 634 passed, 28 skipped.
 
 ## THE SECOND JOIN (TOWN HOUSE 5, (B1), the town chair's word of 04:50 UTC), as built
 
@@ -929,12 +949,19 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## FOR THE MERGER
 
+- TOWN HOUSE 5, THE APP'S TOWNS: `houseWorking.js :: holdsCustomContent` reads `customContentProvenance` as custom
+  content only where its `materializedDefinitions` is not empty (the app stamps every town, a plain one with the vanilla
+  environment and none); the combined copy must carry this line with every kind that asks it. New test files of this
+  lane: `tests/domain/townEdit/houseAppTowns.js` (the fourteen specs forged as the app forges them: the store's
+  content runtime, `generationRequest.js :: runGenerationRequest`) and `houseAppTown.test.js`. `townEditTowns.js` (the
+  people's) is not changed: a fifteenth town there would move the counts of both lanes' cases; instead the app's
+  fourteen are pinned equal to the bare pipeline's but for the stamp, so every case over the bare towns stands for them.
 - TOWN HOUSE 5, A LINE TO RE-READ (the town chair, 05:18 UTC): `houseCrisis.js :: mintOnly` repeats the forge's own
   reading of which power a mint alone faces (`castPowers.js :: landMemberships`, its `sentFaced` and `lordless`, with
   `isNobleBody` and `landedMemberOf`); if that reading moves in `castPowers.js`, the LEFT line `power_faces_not_made`
-  drifts: re-read `mintOnly` against it at every join that moves `castPowers.js`. The lane is named to the twenty-third
-  chair at `950a5bc9645261598af9f1ac0fe26d67107ec23a` for the combined copy; nothing pushed after it until the town
-  chair's word (this line waits, uncommitted, for the next push).
+  drifts: re-read `mintOnly` against it at every join that moves `castPowers.js`. The lane was named to the twenty-third
+  chair at `950a5bc9645261598af9f1ac0fe26d67107ec23a`; the town chair's word of 06:09 UTC moves the named sha to the
+  push of THE APP'S TOWNS EDITABLE.
 - TOWN HOUSE 4, THE CRISIS KINDS: `delta.js` (the people's): `THING_KINDS` row `crisis: 'type'`, the type's `'type'`,
   `DeltaThing.type`, one comment line; `tests/helpers/townEditProof.js` (the people's): `COLLECTIONS` rows `stress` and
   `stressors`, kind `crisis`, key `type`; `kindTable.js`: ONE line, `export { addCrisis, removeCrisis } from
@@ -996,12 +1023,12 @@ None.
 ## RESUME PLAN
 
 TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28, `1842658445ba`);
-(B2) THE CRISIS'S SECOND UNIT (push 29). NEXT: the town chair's word. OPEN, NOTHING BUILT: a mint's add for a raised
+(B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30). NEXT: the town chair's word. OPEN, NOTHING BUILT: a mint's add for a raised
 power only a mint faces (`power_faces_not_made`, one case on the fourteen towns), which needs a power-face branch in the
 people's add (their file); the role_empty roles of an added crisis (4) are the cast's own absences, not measured
-further. Cases to run first, by name: every file under `tests/domain/townEdit/` (31 files) with
+further. Cases to run first, by name: every file under `tests/domain/townEdit/` (32 files) with
 `tests/store/townEditSession.test.js`, `tests/build/townEditSessionLazy.test.js`, `tests/build/vendorPdfLazy.test.js`
-and `tests/lint/entropyRootCensus.walker.test.js`: 630 passed, 28 skipped.
+and `tests/lint/entropyRootCensus.walker.test.js`: 634 passed, 28 skipped.
 
 TOWN HOUSE 4 CLOSED near its line (the town chair's word of 03:49 UTC). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE:
 1. (T) AND (T2) ARE PAUSED. (T) stands as pushed (`4af6b4d38fc0`). THE TWENTY-THIRD CHAIR'S RULING OF 03:36 UTC, as
