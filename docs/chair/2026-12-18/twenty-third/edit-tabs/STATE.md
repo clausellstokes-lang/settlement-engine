@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 5, closed after merge 16 was merged in; (a) to (e) for the successor)
+# EDIT TABS: STATE (EDIT TABS 6 at work: units (0), (a) to (e) by the chair's word of 11:44 UTC)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -29,6 +29,12 @@ one commit of EDIT TABS 4's STATE beyond the expected `a5ca24391bda`, the except
 on the chair's record at `6e1819c1` (sha256 `53f5e946...47f2`, matched), with the chain before it and the chair's word of 07:26 UTC:
 four units in order, (M2) the server's lane at `fd678155438f` with the text case and the parity import, (C) the census line, (R)
 three reds, (READY). After READY only on the chair's word: (M3), unit P's pictures, the agreement row T2p.
+
+EDIT TABS 6, the successor (security class by guarantee), seated 2026-12-19 at about 11:45 UTC from `043fa3e727d2` (read by name,
+equal), by `START-SUCCESSOR.txt` on the chair's record at `75450085` (sha256 `53f5e946...47f2`, matched), with the chain before it,
+Z-20 and Z-21, and the chair's word of 11:44 UTC (its seating message): unit (0) (item (28) of the merger's list), then (a) to (e)
+in order, each pushed alone; with (a) a measure by message only; with (c) the check (ix) of "Exit preview" on every page of the
+preview; pictures last. THE OWNER'S RULE stands: nothing built beside what is written; a gap closed by the smallest thing, FOR STRIKING.
 
 ## Where the lane stands
 
@@ -801,6 +807,9 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 6, unit (0)) `editKitHistory`'s founding case reads `fold.open ?? true` on the section's wrapper in place of `fold.open`
+  on the removed fold: the wrapper has no `open`; a closed fold drawn there still reds it.
+
 - A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
   there too would be two parts and take no quill.
 - A person whose record holds no constraint takes its eye and no quill (nothing of it the maker may change), as History's tension
@@ -955,6 +964,15 @@ describe('L4: the server finds the parts the kit names, name for name', () => {
 Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT TABS 6 (the chair's word of 11:44 UTC, newer than everything below where they differ). ORDER: (0), (a), (b), (c), (d), (e), each
+pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` beside new, one contact sheet); then "DONE" to the chair.
+  (0) DONE (this push): `tests/components/editKitHistory.test.jsx`, the founding's quill case: anchor `closest('details')` re-aimed to
+      `closest('.lk-secfold')`, note "RE-AIMED (the chair's word of 11:44 UTC)". Red on `043fa3e727d2` (null `.open`), green after;
+      plant (Devices.jsx's SectionFold wrapper drawn as a closed `details`) reds it; sha256 equal after. ONE CHOICE FOR STRIKING: the
+      two `expect(fold.open).toBe(true)` lines read `expect(fold.open ?? true).toBe(true)`, since the wrapper is no fold and has no
+      `open` (letter for letter could not hold); a section drawn as a closed fold still reds it (the plant).
+  NEXT: (a), by THE MEASURE OF (a) below, the hook from `lane/town-pages-2026-12-19` at `dc4f592dc2b0`.
 
 EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
   (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.

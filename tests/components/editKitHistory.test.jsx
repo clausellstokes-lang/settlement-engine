@@ -34,10 +34,12 @@ describe('Edit mode on', () => {
   it('a press on the founding\'s quill opens its part by address and never folds the section; the eye hands its card address', () => {
     const kit = kitOf({ editing: true });
     const { container } = draw(kit);
-    const fold = container.querySelector('#history-founding').closest('details');
-    expect(fold.open).toBe(true);
+    // RE-AIMED (the chair's word of 11:44 UTC): the section fold was removed; it read closest('details'). The section's own
+    // wrapper is no fold, so it has no `open`: `?? true` reads that as standing open, and a fold drawn closed still reds it.
+    const fold = container.querySelector('#history-founding').closest('.lk-secfold');
+    expect(fold.open ?? true).toBe(true);
     fireEvent.click(container.querySelector('[aria-label="Edit Founding"]'));
-    expect(fold.open).toBe(true);
+    expect(fold.open ?? true).toBe(true);
     expect(kit.openPart).toHaveBeenCalledWith('part:history.founding');
     fireEvent.click(container.querySelector('[aria-label="Hide The Long Flood"]'));
     expect(kit.toggleHide).toHaveBeenCalledWith(FLOOD);
