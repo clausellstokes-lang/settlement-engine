@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, closing at its line after unit P)
+# EDIT TABS: STATE (EDIT TABS 4, closed at its line after unit P)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -875,7 +875,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 4 AT WORK. Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
+EDIT TABS 4 CLOSED AT ITS LINE after unit P (`2c7260fcc609`). A SUCCESSOR STARTS AT POINT 5's PICTURES, THEN POINT 6 (R). Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
 `docs/chair/2026-12-18/twenty-third/seats/SEAT-EDIT-TABS-4.txt` on the chair's record once filed): THIS LANE IS THE ONE BRANCH OF EDIT
 MODE. Build what is ordered and nothing beside it (the owner's rule); a gap is closed by the smallest thing, named FOR STRIKING here.
 DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b part one, J5, J6 (above).
