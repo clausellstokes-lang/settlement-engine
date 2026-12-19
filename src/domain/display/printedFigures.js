@@ -62,6 +62,11 @@ function powersWithShares(list) {
   /** @type {unknown[]} */
   const all = Array.isArray(list) ? list : [];
   const closed = all.filter(isClosedPower);
+  // F2-B (EDIT MODE 11): while any power's card is closed, the read sends no power's share, and a card sent by its name alone
+  // stands after the others in its list. The page prints such a read's powers as they were sent.
+  if (closed.length && all.every((row) => isClosedPower(row) || (isRec(row) && !('power' in row) && !('rawPower' in row)))) {
+    return all.map((row) => ({ .../** @type {Record<string, unknown>} */ (row) }));
+  }
   const rows = rowsWithShares(closed.length ? all.filter((row) => !closed.includes(row)) : list, 'power', BORN_POWER_FIGURES);
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));

@@ -17,6 +17,7 @@ import { chainDb } from './migrationChainPglite.js';
 import { writeShareVeil, CARD_KINDS, readShareVeil, clampVeilDeltas, parseVeilAddress } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -2810,5 +2811,156 @@ describe("B4 of 03:25 UTC: the crossing; 225's step closes every old opening onc
     expect(await status(), 'a copy from before: not up to date until the press').toMatchObject({ pressed: false, up_to_date: false });
     await w.owner('select public.update_shared_page($1)', [T]);
     expect((await status()).pressed, 'after the press').toBe(true);
+  });
+});
+
+// F2-B (EDIT MODE 11; the chair's order by message of 04:02 UTC on 2026-12-19): while any power's card is closed, the read sends
+// no power's share, and a card sent by its name alone stands after the others in its list. Every road: the listed read, the import
+// read, the players' read, the preview of each way; a copy from before as it stands (B3); then the page's twin.
+describe("F2-B of 04:02 UTC: while any power's card is closed, the read sends no power's share, and a card sent by its name alone stands after the others in its list", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-00000000f2b1';
+  const HALL = { faction: 'Town Council', category: 'government', power: 50, rawPower: 45, powerLabel: 'Dominant', isGoverning: true, desc: 'HALL WORDS' };
+  const RING = { faction: 'Salt Ring', category: 'guild', power: 30, rawPower: 28, powerLabel: 'Strong', desc: 'RING WORDS' };
+  const ARK = { faction: 'Ark Wardens', category: 'religious', power: 20, rawPower: 19, powerLabel: 'Significant', desc: 'ARK WORDS' };
+  const PEOPLE = [{ id: 'f2a', name: 'Cy Moss', role: 'Reeve' }, { id: 'f2b', name: 'Ada Moss', role: 'Smith' }, { id: 'f2c', name: 'Bo Moss', role: 'Miller' }];
+  const EVENTS = [{ name: 'The Flood', description: 'FLOOD WORDS' }, { name: 'Ash Fair', description: 'FAIR WORDS' }, { name: 'The Burning', description: 'BURN WORDS' }];
+  const TENSIONS = [{ name: 'Mill dues', description: 'DUES WORDS' }, { name: 'Bridge toll', description: 'TOLL WORDS' }, { name: 'Ale tax', description: 'ALE WORDS' }];
+  const HOUSES = [{ id: 'f2h1', name: 'Wool Hall', category: 'economy' }, { id: 'f2h2', name: 'Bakery', category: 'economy' }, { id: 'f2h3', name: 'Chapel', category: 'religious' }];
+  const CONFLICTS = [{ parties: ['Town Council', 'Salt Ring'], issue: 'Tolls', intensity: 'low' }, { parties: ['Ark Wardens', 'Salt Ring'], issue: 'Tithes', intensity: 'low' },
+    { parties: ['Town Council', 'Ark Wardens'], issue: 'Bells', intensity: 'low' }];
+  const SHARE_NOTE = { type: 'power_economic', severity: 'notable', tab: 'economics', note: 'The Salt Ring holds 30% of power in this transit hub.' };
+  const PLAIN_NOTE = { type: 'history', severity: 'minor', tab: 'overview', note: 'The ford moved upstream.' };
+  const TOWN = { name: 'Share Ford', tier: 'town', npcs: PEOPLE, institutions: HOUSES, conflicts: CONFLICTS,
+    history: { historicalEvents: EVENTS, currentTensions: TENSIONS },
+    powerStructure: { factions: [HALL, RING, ARK], governingName: 'Town Council',
+      factionRelationships: [{ pair: ['Town Council', 'Salt Ring'], type: 'tense', direction: 'stable', ratio: 0.6, narrative: 'They quarrel.' }] },
+    coherenceNotes: [SHARE_NOTE, PLAIN_NOTE] };
+  const card = (kind, c) => `card:${kind}:${kind === 'npc' ? galleryMemberKey(c) : CARD_KINDS[kind].idOf(c)}`;
+  const pageDraws = (row, { partyLink = false } = {}) => {
+    const dmFull = !partyLink && row.gallery_share_dm === true;
+    const overrides = row.gallery_member_overrides && typeof row.gallery_member_overrides === 'object' ? row.gallery_member_overrides : null;
+    const veil = !readShareVeil(overrides).marked ? writeShareVeil(overrides, []) : overrides;
+    const pressed = row.pressed === true;
+    return projectShareVeil(toPublicSafe(row.data, { full: dmFull, memberOverrides: partyLink ? null : overrides, pressed }), veil, { pressed, full: dmFull });
+  };
+  const slugs = async () => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [T]))[0];
+  const setCopy = async (sql) => {
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    try { await w.q(`update public.settlements set shared_copy = ${sql} where id = $1`, [T]); } finally { await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard'); }
+  };
+  // every road, each as the page is handed it
+  const roads = async ({ preview = true } = {}) => {
+    const out = {};
+    out.listed = await w.gallery((await slugs()).public_slug);
+    out.import = await w.imported((await slugs()).public_slug);
+    if (preview) {
+      out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+      const link = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'link']))[0].v;
+      out.previewLink = { ...link, data: link.dossier };
+    }
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const p = await w.players((await slugs()).unlisted_slug);
+    out.players = { ...p, data: p.dossier };
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return out;
+  };
+  const set = async (closedCards) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
+      JSON.stringify(writeShareVeil({}, closedCards.map((address) => ({ address, hidden: true }))))]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  };
+  const facs = (rec) => rec.data.powerStructure.factions;
+  const names = (list, key = 'name') => (list || []).map((c) => c[key] ?? c.faction);
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Share Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN)]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('(1) one power of three closed, on every road', async () => {
+    await set([card('faction', RING)]);
+    const all = await roads();
+    expect(Object.keys(all).sort()).toEqual(['import', 'listed', 'players', 'previewGallery', 'previewLink']);
+    for (const [road, rec] of Object.entries(all)) {
+      if (road !== 'import') expect(rec.pressed, `${road}: a pressed copy`).toBe(true);
+      expect(facs(rec).map((f) => Object.keys(f).filter((k) => k === 'power' || k === 'rawPower')), `${road} (1a)`).toEqual([[], [], []]);
+      expect(facs(rec).map((f) => [f.faction, f.powerLabel ?? null]), `${road} (1b)`)
+        .toEqual([['Ark Wardens', 'Significant'], ['Salt Ring', null], ['Town Council', 'Dominant']]);
+      expect(facs(rec)[1], `${road} (1c)`).toEqual({ faction: 'Salt Ring' });
+      expect(rec.data.powerStructure.factionRelationships.map((r) => 'ratio' in r), `${road} (1d)`).toEqual([false]);
+      expect(rec.data.powerStructure.factionRelationships[0].narrative, `${road} (1e)`).toBe('They quarrel.');
+      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|ratio)":|% of power/);
+    }
+  });
+
+  it('(2) two powers closed, on every road', async () => {
+    await set([card('faction', RING), card('faction', HALL)]);
+    for (const [road, rec] of Object.entries(await roads())) {
+      expect(facs(rec).map((f) => [f.faction, Object.keys(f).sort()]), road).toEqual([
+        ['Ark Wardens', ['category', 'desc', 'faction', 'powerLabel']], ['Salt Ring', ['faction']], ['Town Council', ['faction']]]);
+      expect(facs(rec)[0].powerLabel, road).toBe('Significant');
+    }
+  });
+
+  it('(3) no power closed (none closed; a person closed): the pin, to the byte', async () => {
+    for (const closed of [[], [card('npc', PEOPLE[0])]]) {
+      await set(closed);
+      const now = await roads({ preview: false });
+      await setCopy("shared_copy - 'pressed'");
+      const before = await roads({ preview: false });
+      await w.owner('select public.update_shared_page($1)', [T]);
+      for (const road of Object.keys(now)) {
+        if (road !== 'import') expect(now[road].pressed, road).toBe(true);
+        expect(JSON.stringify(now[road].data.powerStructure), `${closed.length} closed, ${road} (3a)`).toBe(JSON.stringify(before[road].data.powerStructure));
+        expect(JSON.stringify(now[road].data.coherenceNotes), `${closed.length} closed, ${road} (3b)`).toBe(JSON.stringify(before[road].data.coherenceNotes));
+        if (!closed.length) expect(JSON.stringify(now[road].data), `${road} (3c)`).toBe(JSON.stringify(before[road].data));
+      }
+      expect(facs(now.listed).map((f) => [f.faction, f.power, f.rawPower]), `${closed.length} closed (3d)`).toEqual([['Town Council', 50, 45], ['Salt Ring', 30, 28], ['Ark Wardens', 20, 19]]);
+    }
+  });
+
+  it('(4) a closed card of each other kind, on every road', async () => {
+    const want = {
+      npcs: [['npc', PEOPLE[0], ['Ada Moss', 'Bo Moss', 'Cy Moss']], ['npc', PEOPLE[1], ['Cy Moss', 'Bo Moss', 'Ada Moss']]],
+      event: [['event', EVENTS[0], ['Ash Fair', 'The Burning', 'The Flood']], ['event', EVENTS[1], ['The Flood', 'The Burning', 'Ash Fair']]],
+      tension: [['tension', TENSIONS[0], ['Bridge toll', 'Ale tax', 'Mill dues']]],
+      house: [['institution', HOUSES[0], ['Bakery', 'Chapel', 'Wool Hall']], ['institution', HOUSES[1], ['Wool Hall', 'Chapel', 'Bakery']]],
+    };
+    const listOf = { npc: (d) => names(d.npcs), event: (d) => names(d.history.historicalEvents), tension: (d) => names(d.history.currentTensions), institution: (d) => names(d.institutions) };
+    for (const cases of Object.values(want)) for (const [kind, c, order] of cases) {
+      await set([card(kind, c)]);
+      for (const [road, rec] of Object.entries(await roads())) expect(listOf[kind](rec.data), `${kind} ${c.name}, ${road}`).toEqual(order);
+    }
+    await set([card('event', EVENTS[0]), card('event', EVENTS[1])]);
+    for (const [road, rec] of Object.entries(await roads())) expect(listOf.event(rec.data), `(4b) ${road}`).toEqual(['The Burning', 'Ash Fair', 'The Flood']);
+    await set([card('conflict', CONFLICTS[0])]);
+    for (const [road, rec] of Object.entries(await roads())) expect(rec.data.conflicts.map((c) => c.issue), `(4c) ${road}`).toEqual(['Tithes', 'Bells']);
+  });
+
+  it('(5) a copy from before, as it stands', async () => {
+    await set([card('faction', RING), card('event', EVENTS[0])]);
+    await setCopy("(shared_copy - 'pressed') || '{\"before_225\": true}'::jsonb");
+    const all = await roads({ preview: false });
+    await w.owner('select public.update_shared_page($1)', [T]);
+    for (const [road, rec] of Object.entries(all)) {
+      if (road !== 'import') expect(rec.pressed, road).toBe(false);
+      expect(facs(rec).map((f) => [f.faction, f.power ?? null, f.rawPower ?? null]), road).toEqual([['Town Council', 50, 45], ['Salt Ring', null, null], ['Ark Wardens', 20, 19]]);
+      expect(names(rec.data.history.historicalEvents), road).toEqual(['The Flood', 'Ash Fair', 'The Burning']);
+      expect('ratio' in rec.data.powerStructure.factionRelationships[0], road).toBe(true);
+    }
+  });
+
+  it('(6) the page\'s twin, from each read', async () => {
+    for (const closed of [[card('faction', RING)], [card('faction', RING), card('faction', HALL)], [card('faction', RING), card('npc', PEOPLE[0])]]) {
+      await set(closed);
+      for (const [road, rec] of Object.entries(await roads())) {
+        const drawn = withPrintedFigures(pageDraws(rec, { partyLink: road === 'players' || road === 'previewLink' }));
+        expect(drawn.powerStructure.factions, `${closed.length} closed, ${road} (6a)`).toEqual(facs(rec));
+        expect(drawn.powerStructure.factionRelationships, `${road} (6b)`).toEqual(rec.data.powerStructure.factionRelationships);
+        expect(names(drawn.npcs), `${road} (6c)`).toEqual(names(rec.data.npcs));
+      }
+    }
   });
 });

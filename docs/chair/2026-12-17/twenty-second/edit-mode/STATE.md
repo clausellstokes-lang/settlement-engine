@@ -1,4 +1,37 @@
-# EDIT MODE: STATE (EDIT MODE 10, closed at the chair's word; succeeding EDIT MODE 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 11; succeeding EDIT MODE 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 11, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 at
+about 04:02 UTC by pointer at `68b71cbb04608269a80034b6eaae8de9fed40225`, where EDIT MODE 10 closed (the lane read by name, equal; no
+newer commit); its start file's sha256 matched. Its order (the seating message, point 5): (1) F2-B, one security unit, one push, which
+ends its turn; (2) on the chair's word, the RESUME PLAN's (A), K6-S (4); (3) on the chair's word, (B), a plan by message; then (C); (D)
+throughout. RULINGS THAT REACHED EDIT MODE 11 BY MESSAGE, in labels, by time: 04:02 UTC, F2-B (the read's cure), its order whole.
+Never pushed; a successor asks the chair for them.
+STATUS: F2-B BUILT AND PUSHED (this STATE's commit); the turn ends with its message to the chair. Next: the RESUME PLAN at the foot.
+
+## F2-B, THE READ'S CURE (EDIT MODE 11; the chair's order by message of 04:02 UTC)
+
+THE GUARANTEE: while any power's card is closed, the read sends no power's share, and a card sent by its name alone stands after the
+others in its list. On a copy pressed under the new rules (B1's mark), on the listed read, the import read, the players' read and the
+preview of each way; a copy from before is served as it stands (B3). Built in 225 through the generator (`_closed_cards_cut` takes
+the copy's mark from `_shared_veil_now` and `_shared_veil_frozen`; its two-argument form, which the shared campaign map's member read
+calls, is the cut as before), and in the page's twin (`src/domain/display/printedFigures.js`).
+Cases (`editModeSharedCopy`, "F2-B of 04:02 UTC", (1) to (6)), red first at `68b71cbb`, plants made in 225 itself, the file's sha256
+equal after (`dc7baa85...` at the plants; comments alone changed after):
+| case | red first on `68b71cbb` | plant(s), each red |
+|---|---|---|
+| (1) one power of three closed, every road | red | P1, P2, P4 |
+| (2) two closed, every road | red | P1, P2 |
+| (3) no power closed (none; a person closed): the pin, to the byte | a pin | P6 |
+| (4) a closed card of each other kind, every road | red | P3 |
+| (5) a copy from before, as it stands | a pin | P5 |
+| (6) the page's twin, from each read | red (and red on the cured server with the twin off) | P1 |
+Run by name on the unit's tree: editModeSharedCopy 116 of 116; servedVeilWhole 73 of 73 (one assertion moved, below); ledgerLeakSql;
+hostedDefaultGrants 53 of 53; hiddenPowerAnyCase; partyLiveVersion; galleryUnlisted; servedHeldCopies; servedStaleAddresses; shareOneWay;
+servedUnmarkedShare; capturedHiddenPowerIds; migration213AccessClosures; galleryMakerIdentity; servedVeilAddresses; servedFormerNames;
+servedRefsKept; galleryMapMemberCount; gallerySanitizer; closedPowerFigures 3 of 3; printedFiguresOnPlayersPage;
+playersRowsCarryOnlyPrintedShare; fractionalRosterPrints: green (23 files, 535 cases, one red before the move, green after).
+`tests/domain/events/rulingPowerWordFollowsShare.test.js` green; `tests/components/silentFamilyRenders.test.jsx` red with the same case
+on `68b71cbb` (not this lane's).
 
 Seat: EDIT MODE 10, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-19 at about 01:05 UTC by pointer at `692726430abe37c2f7229e439dec9a39249e5e33`, where EDIT MODE 9 closed; its start
@@ -13,7 +46,7 @@ older cases, their assertions to the chair before any change); the order.
 RULINGS, CONTINUED: 02:21 UTC, unit A read whole and standing; the moved assertion stands. 03:25 UTC, B1 to B3 received, B1's shape
 stands; B4's step ruled in (every row that holds it, shared or not); B5 both re-aims stand as written; the 14 red unit files named in
 STATE; one push; then close.
-STATUS: CLOSED by the chair's order of 03:25 UTC after its last push (this STATE's commit). Built: A (the grants' classes), B1 to B3
+STATUS: CLOSED by the chair's order of 03:25 UTC after its last push (`68b71cbb`). Built: A (the grants' classes), B1 to B3
 (the read's signal; the page's twin), B4 (the crossing's step, the status's signal), B5 (the two older cases, green on this lane).
 Next, for a successor: the RESUME PLAN at the foot.
 
@@ -606,6 +639,12 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 11, F2-B) `servedVeilWhole` R13 (c), (e), its helper `lessClosed`: old, a closed person kept by name in its own place;
+  new, on the pressed copy the case reads, the closed person after the others in its list (the rule of F2-B). Told to the chair
+  old beside new in the push's message.
+- (EDIT MODE 11, F2-B) `tests/security/functionGrantClasses.js`: two rows, NOBODY, `_closed_cards_cut(jsonb,text[],boolean)` and
+  `_name_order_key(text)`, the two functions 225 adds.
+
 - (EDIT MODE 10, B5, the chair's word of 03:25 UTC) `servedVeilWhole`, the twin (R13): old, one read with the owner's old reveal and the
   client's call without the signal, goal and secret equal; new, (i) on a copy marked before 225 the old call and its two assertions
   letter for letter, (ii) on a pressed copy the same two assertions with the read's own signal.
@@ -641,6 +680,14 @@ their red cases had stopped early at the base, so the base times were short. One
   servedStaleAddresses, servedVeilAddresses, capturedHiddenPowerIds, servedUnmarkedShare. Cause: Y-4 point 4.
 
 ## CHOICES MADE, FOR STRIKING
+
+- (EDIT MODE 11, F2-B) The figures of the rule bear while the closed cards name any power; the order bears on every pressed copy; with
+  no power closed the powers are as today to the byte, and with nothing closed the whole read is.
+- (EDIT MODE 11, F2-B) A closed card that has no name (a conflict, a tie) is not sent today; it stands nowhere, and the others keep
+  their order.
+- (EDIT MODE 11, F2-B) The shared campaign map's member read (tabled) keeps the cut as before.
+- (EDIT MODE 11, F2-B) The order's key follows the page's order of names; a capital letter outside plain Latin may sort apart from the
+  page's where the database folds letters by the C rules (the page orders its own lists again as it draws).
 
 - (EDIT MODE 5) A closed house's name leaves the served record wherever it is copied, in any case.
 - (EDIT MODE 5) A kind of crime that only closed houses give reads as in a town without it.
@@ -739,7 +786,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `trg_dossier_edits_guard`, `trg_dossier_edits_check`, `trg_dossier_carry_people`; functions `update_shared_page`, `save_dossier_part`, `set_dossier_eye`,
   `preview_shared_page`, `shared_page_status`, `_dossier_edits_guard`, `_dossier_edits_check`, `_edit_part_at`, `_edit_part_fields`,
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
-  `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
+  `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
   `_closed_addresses_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
@@ -824,7 +871,15 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 10 CLOSED at the chair's order of 03:25 UTC; its last push (this STATE's commit) is the lane's tip; read the lane by name.
+EDIT MODE 11: F2-B BUILT AND PUSHED (this STATE's commit is the lane's tip; read the lane by name). The chair names that tip to the
+merger. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE: (A) below (whether it is still built as planned is the chair's to say, since the
+owner has ordered a button of the regeneration family off the page); then (B), a plan by message, which ends the turn; then (C); (D)
+throughout. Base figures on this tip (run by name): editModeSharedCopy 116 of 116; servedVeilWhole 73 of 73; hostedDefaultGrants 53 of
+53; the other files as listed under F2-B. A DEPLOY MUST NOT GO BEFORE: migration 225 applied (after 224); and the site that reads it
+carrying this lane's twin (`printedFigures.js`) with the page builder's hand-off of the read's `pressed` (`src/lib/gallery.js`).
+EDIT MODE 10's plan, as it stood:
+
+EDIT MODE 10 CLOSED at the chair's order of 03:25 UTC at `68b71cbb`.
 DONE BY EDIT MODE 10: A, the grants' classes (`8ef0265d1dc553623b3ebb900605e5122a74c4ed`, read whole by the chair and standing); B1 to B3,
 the read's signal and the page's twin (`be32844b97e089c5cd130ae823adccddc8cccb04`); B4, the crossing's step and the status's signal, and
 B5, the two older cases re-pointed (the last push). The chair reads B1 to B5 whole before the merge round. WHAT IS NEXT, IN THE CHAIR'S
