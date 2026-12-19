@@ -34,6 +34,8 @@ export default function SettlementDossierHero({
   openSessionMode, exportImage, openShare, galleryPublished = false, exportAllowed = false, editVerbs = null,
   // (55): the live saved row, whose listing gives the maker's own Community tab
   listing = null,
+  // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once (settlementDetail/shareOnArrival.js)
+  arriveAt = null,
 }) {
   // NextActionRail inputs — reuse existing selectors; no new store fields.
   const canonize = useStore(s => s.canonize);
@@ -63,7 +65,7 @@ export default function SettlementDossierHero({
   });
 
   if (!settlement) return null;
-  const community = editMode ? null : makerCommunityPages({ save: listing, saveId, auth });
+  const community = editMode ? null : makerCommunityPages({ save: listing, saveId, auth, settlement });
 
   // THE FRAME'S SWITCH (LOOK FRAME 8, the nineteenth chair, 2026-12-14): the dossier's own rail (organic/DossierRail.jsx,
   // mounted by OutputContainer round the tab's page) carries the actions in read mode and edit mode's two paid verbs in
@@ -72,7 +74,7 @@ export default function SettlementDossierHero({
     save: detail.saveData || detail, handlers: railHandlers, simulated, canEdit, galleryPublished, editMode,
     editVerbs: editMode ? editVerbs : null, // the head strip's verbs in edit mode (organic/editModeVerbs.jsx)
     // (55, GALLERY VISITOR 1): a listed settlement's own Community tab, Description and Comments (gallery/MakerCommunity.jsx)
-    ...(community ? { visit: { community } } : null),
+    ...(community ? { visit: { community, ...(arriveAt ? { arrive: arriveAt } : null) } } : null),
   } : null;
   const body = (
     <div style={{ marginBottom: 12 }}>

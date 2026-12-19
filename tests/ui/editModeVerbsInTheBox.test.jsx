@@ -14,6 +14,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+// THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
+// below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
+const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+}));
 // THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
 // below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
 const SW = vi.hoisted(() => ({ on: true }));
@@ -41,10 +47,10 @@ beforeAll(async () => {
 afterEach(() => cleanup());
 
 describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own words', () => {
-  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export dossier; the Gallery\'s verb', () => {
+  test('THE RULED ORDER: Stop Editing first and heaviest; the narrative\'s verb; Revert to Raw on a narrated page; the phase badge\'s verb; Session mode; Export dossier (RE-AIMED, EDIT PAGE 1 U2: no Gallery verb, the owner\'s design point (7))', () => {
     // the phase badge's verbs (Mark Canon or Reset) after Revert to Raw, by the badge's own prop of form (X-2 point 3 (d); unit (c))
     expect(words(editModeActs(base({ narrated: true }), NARRATIVE))).toEqual(
-      ['Stop Editing', 'Narrate again', 'Revert to Raw', 'edit-phase', 'Session mode', 'Export dossier', 'Share']);
+      ['Stop Editing', 'Narrate again', 'Revert to Raw', 'edit-phase', 'Session mode', 'Export dossier']);
     const phase = editModeActs(base(), []).find((a) => a.id === 'edit-phase');
     expect(phase.node.type.name).toBe('PhaseBadge');
     expect(phase.node.props.verbs?.name).toBe('BoxVerb');
@@ -54,19 +60,19 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
     // the hints are the strip's titles, word for word, but the two the chair ruled (FRAME WORDS 1, W4 and W11)
     expect(acts.map((a) => a.hint)).toEqual([
       'Stop editing. Fields return to read-only display.', '3 credits', 'Removes the narrative.', undefined,
-      'Shows this dossier for play at the table.', 'Export',
-      'List it in the Gallery, or make a link for your players.']);
+      'Shows this dossier for play at the table.', 'Export']);
   });
   test('EACH ARM BY ITS OWN CONDITION: no Revert unnarrated; no Session mode with its flag off; no Gallery verb without a save; Export Image never', () => {
     expect(words(editModeActs(base({ sessionModeEnabled: false, saveId: null }), []))).toEqual(['Stop Editing', 'edit-phase', 'Export dossier']);
     expect(words(editModeActs(base(), [])).some((w) => /Export Image/.test(w))).toBe(false);
   });
-  test('THE GALLERY\'S VERB BY ITS STATE, pressed while open; THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
-    const share = (o) => editModeActs(base(o), []).at(-1);
-    // the one word in every state (FRAME WORDS 1, W11); open, it is pressed
-    expect(share({}).words).toBe('Share');
-    expect(share({ galleryPublished: true }).words).toBe('Share');
-    expect(share({ shareOpen: true, galleryPublished: true })).toMatchObject({ words: 'Share', pressed: true });
+  test('NO GALLERY VERB IN ANY STATE (RE-AIMED, EDIT PAGE 1 U2: sharing is the Community tab\'s); THE EXPORT busy with its own words; the launch teaser\'s gate kept', () => {
+    // was: the one word "Share" in every state, pressed while open. The owner's design, point (7): no "Share" line in the bookmark.
+    for (const o of [{}, { galleryPublished: true }, { shareOpen: true, galleryPublished: true }]) {
+      const acts = editModeActs(base(o), []);
+      expect(acts.length, 'anchored: the verbs are read').toBeGreaterThan(3);
+      expect(acts.some((a) => a.id === 'edit-share' || a.words === 'Share')).toBe(false);
+    }
     const exp = editModeActs(base({ exporting: true }), []).find((a) => a.id === 'edit-export');
     expect(exp).toMatchObject({ words: 'Building PDF…', busy: true, gate: true });
   });
@@ -87,7 +93,7 @@ describe('edit mode\'s verbs: the ruled order and each arm, in the strip\'s own 
   });
   test('THE EDIT TOGGLE\'S OWN GATE: no right to edit before launch, "Edit dossier" locked with the launch note; after launch it opens the pricing', () => {
     const locked = editModeActs(base({ canEdit: false }), [])[0];
-    expect(locked).toMatchObject({ words: 'Edit dossier', disabled: true, launch: true, hint: 'Cartographer' });
+    expect(locked).toMatchObject({ words: 'Full editor', disabled: true, launch: true, hint: 'Cartographer' });
     const v = base({ canEdit: false, purchasesAreOpen: true });
     const open = editModeActs(v, [])[0];
     expect(open).toMatchObject({ disabled: false, launch: false });
@@ -113,13 +119,15 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
     const buttons = [...group.querySelectorAll('.lk-dr__act .lk-act__press')];
     // RE-AIMED (CURES LOOK 4, unit (k)): "Export dossier" is hidden while it would say "At launch" (purchases closed, not staff);
     // was ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']. It is back with purchases on (below).
+    // RE-AIMED (EDIT PAGE 1, U2): no "Share" line (the owner's design, point (7)).
     expect(buttons.map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Share']);
+      ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode']);
     const press = (w) => fireEvent.click(buttons.find((b) => b.textContent.startsWith(w)));
     press('Stop Editing'); expect(v.toggleEditMode).toHaveBeenCalledTimes(1);
     press('Revert to Raw'); expect(v.onRevertToRaw).toHaveBeenCalledTimes(1);
     press('Session mode'); expect(v.onOpenSession).toHaveBeenCalledTimes(1);
-    press('Share'); expect(v.onToggleShare).toHaveBeenCalledTimes(1);
+    expect(buttons.some((b) => b.textContent.startsWith('Share'))).toBe(false);
+    expect(v.onToggleShare).not.toHaveBeenCalled();
   });
   test('(unit (k)) with purchases switched on, "Export dossier" is back in its place, unchanged', async () => {
     vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
@@ -134,7 +142,7 @@ describe('mounted in the box: each verb pressed reaches its own handler', () => 
       });
       const group = view.container.querySelector('.lk-dr__actions') || view.container.querySelector('.lk-dr-row__menu');
       expect([...group.querySelectorAll('.lk-dr__act .lk-act__press')].map((b) => b.querySelector('.lk-act__words')?.textContent)).toEqual(
-        ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier', 'Share']);
+        ['Stop Editing', 'Revert to Raw', 'Mark Canon', 'Session mode', 'Export dossier']);
     } finally { vi.unstubAllEnvs(); }
   });
 });

@@ -88,10 +88,11 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
   it('every SIGNED_IN_ONLY function is a USER row that a signed-in user can execute and a visitor cannot (213)', () => {
     const listed = Object.keys(SIGNED_IN_ONLY).sort();
     // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)']);
+    // EDIT MODE 10 (225): the five functions of Edit mode's maker join, each revoked from anon and public by 225
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(4);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(9);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -238,7 +239,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         'rule storage.objects [SELECT]: Avatar images are publicly readable',
         'rule storage.objects [SELECT]: gallery images are publicly readable',
         'rule storage.objects [SELECT]: map backdrops are publicly readable',
-        ...Object.keys(SIGNED_IN_ONLY).filter((k) => !k.startsWith('_')).sort(),
+        // EDIT MODE 10: 225's five are not on the chain to 212; the three staff functions of 213, by name, as this list's own subject
+        'set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)',
         'trigger public.support_messages: trg_support_ticket_number is not in its 213 form',
       ]);
     } finally {

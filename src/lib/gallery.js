@@ -485,7 +485,9 @@ export async function setPartyLiveUpdates(settlementId, on) {
  * unlisted read reuses the SAME server sanitizer, so it leaks no more than a
  * public read.
  */
-export async function fetchPublicDossier(slug) {
+export async function fetchPublicDossier(slug, { answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
+  if (answer) return sanitizeDossier(answer);
   if (!isConfigured) return null;
   if (!slug || typeof slug !== 'string') return null;
 
@@ -526,11 +528,12 @@ export async function fetchPublicDossier(slug) {
  * already sanitized the dossier; sanitizeDossier's party-link road applies the projection and the
  * veil. No votes / reactions / view-bump (public-gallery features an unlisted world is absent from).
  * @param {string} slug the unlisted slug
- * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
+ * @param {{ throwOnError?: boolean, answer?: any }} [options] `answer`: the preview's payload (U2g), mapped with no read; `throwOnError`: a failed read throws instead of
  *   reading as a missing link (a live refresh keeps the page on a failure)
  */
-export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {}) {
-  const unlisted = await fetchUnlistedDossier(slug, { throwOnError });
+export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
+  // "Preview as reader" (EDIT PAGE 1, U2g): the preview's payload, mapped here as this page maps its own
+  const unlisted = answer || await fetchUnlistedDossier(slug, { throwOnError });
   if (!unlisted) return null;
   return {
     ...sanitizeDossier({
@@ -547,6 +550,7 @@ export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {})
       // — no full mode by "Reveal DM content", no per-member revealDm restore — so
       // the server's gallery_share_dm is not read here at all.
       gallery_member_overrides: unlisted.gallery_member_overrides,
+      pressed: unlisted.pressed === true, // G1: the players' read's signal (225, B1)
     }, { partyLink: true }),
     unlisted: true,
     // The players' page names who shared the town (SW-B7 row (b)); the author's
@@ -907,10 +911,14 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
   // migration and the owner's hand; until it lands the stored payload still carries the
   // veiled facts, and this projection is what keeps them off the page.
+  // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
+  // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
+  const pressed = row.pressed === true;
   const settlement = projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
-  }), veilOverrides);
+    pressed,
+  }), veilOverrides, { pressed, full: dmFull });
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,

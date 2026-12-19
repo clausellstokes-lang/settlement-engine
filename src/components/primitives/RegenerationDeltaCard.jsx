@@ -32,6 +32,7 @@ import { causalBandWord } from '../../domain/causalState.js';
 import { FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { HAND_LABEL, handLines } from '../../domain/editKit/regenerationReportLines.js';
 
 // THE NEW LOOK (LOOK PANELS 5, unit 1): the card is drawn as the kit draws a group of entries, on the paper: its head a
 // label, each section a group label (the kit's `.lk-group`: small capitals in the rubric), each change a line ruled off
@@ -67,7 +68,8 @@ function countItems(delta) {
     (delta.preservedCanon?.length || 0) +
     (delta.newEntities?.length || 0) +
     (delta.removedEntities?.length || 0) +
-    (delta.brokenDependencies?.length || 0)
+    (delta.brokenDependencies?.length || 0) +
+    handLines(delta.hand).length
   );
 }
 
@@ -230,6 +232,14 @@ export function RegenerationDeltaCard({ delta, onDismiss, heading = 'What change
             items={delta.dmFields?.worldFacts}
             describe={d => d.configKey}
             detail={d => formatBandChange(d.engineValue, d.dmValue)}
+          />
+
+          {/* K6.1 point 3 (EDIT KIT 3): what the maker's hides and words stand on now, one line a thing, shown only where a
+              list holds a thing; its lines HELD FOR THE OWNER (the chair's ruling of 23:49 UTC on 2026-12-18) */}
+          <Section title={HAND_LABEL}
+            items={handLines(delta.hand)}
+            describe={line => line}
+            detail={() => ''}
           />
 
           {/* Summary lines from the derivation, if any */}

@@ -15,7 +15,7 @@
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { recordCaptureTransitionsIntoHistory, captureTransitionNewsEntries } from '../../src/domain/worldPulse/factionCapture.js';
@@ -118,6 +118,7 @@ async function serve(rec, { news = [], overrides = null, narrated } = {}) {
   const r = await served.roads(rec, news, narrated === undefined ? {} : { narrated });
   const slug = r.gallery.public_slug;
   if (overrides) await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  if (opensAny(overrides)) await served.press(slug); // 225 (Y-4 point 4): an opening reaches readers at the press; a hide acts at once
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const pages = [await fetchPublicDossier(slug), await fetchPartyLinkDossier(`${slug}-link`)];

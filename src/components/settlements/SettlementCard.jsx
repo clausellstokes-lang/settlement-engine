@@ -18,6 +18,7 @@ import { settlementSignals, healthPip } from './livingWorldSignals.js';
 import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
+import { useLockedShareStop, LockedSharePress, LockedShareQuestion } from '../gallery/LockedShareStop.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
@@ -31,6 +32,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
@@ -257,6 +259,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // Column count for the full-width confirmation / recovery rows. The tally column
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
   const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
+  const door = useLockedShareStop(s); // EDIT PAGE 2 (4a): a locked, shared town's share can be ended here
 
   // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
   // 2026-12-06: a bin drawn alone, its word only in the aria-label; no icon stands alone), in the danger ink the menu's
@@ -372,6 +375,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
               </div>
             )}
+            {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
+            <LockedSharePress door={door} />
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}
             {exportError && (
               <div role="alert" style={{ fontSize:chromeFontSize(FS.xs, mobile), color:swatch.danger, fontFamily:sans }}>{exportError}</div>
@@ -581,13 +586,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   {menuOpen && (
                     <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                       {/* Canonize (draft → canon) or a static Canon marker. */}
-                      {!isCanon ? (
+                      {/* HIDDEN WHILE THE CANONIZE SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1b)) */}
+                      {!isCanon ? (CANONIZE_LINE_SHOWN && (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
                           icon={<BookMarked size={13} color={GOLD}/>}
                           style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                           Canonize
                         </Button>
-                      ) : (
+                      )) : (
                         <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'6px 8px', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:GOLD_TXT }}>
                           <BookMarked size={12}/> Canon. Names locked
                         </div>
@@ -669,6 +675,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           </div>
         </td>
       </tr>
+
+      {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
+      {door.asking && <tr><td colSpan={colCount} style={{ padding: 0 }}><LockedShareQuestion door={door} /></td></tr>}
 
       {/* Delete confirmation — a full-width ledger row. DeleteConfirmation carries
           its own frame + confirm/cancel controls. */}

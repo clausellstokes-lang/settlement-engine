@@ -17,7 +17,7 @@ import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { servedRoads, opensAny } from './servedRecordPglite.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { unseenVeilAddresses, veilCardsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -158,6 +158,7 @@ async function serve(rec, overrides) {
   const r = await served.roads(rec, []);
   const slug = r.gallery.public_slug;
   await served.q('update public.settlements set gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  if (opensAny(overrides)) await served.press(slug); // 225 (Y-4 point 4): an opening reaches readers at the press; a hide acts at once
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   return { slug, gallery, link };
@@ -243,7 +244,8 @@ describe('(r) a key is an address: an entry whose key names no person the served
         const s = await serve(after, ov);
         for (const [road, o, rec] of [['gallery', s.gallery.gallery_member_overrides, s.gallery.data], ['link', s.link.gallery_member_overrides, s.link.dossier]]) {
           expect(strayKeys(o, rec), `${label} ${marked ? 'marked' : 'unmarked'} ${road}`).toEqual([]);
-          if (label.startsWith('unchanged')) expect(Object.keys(o).filter((k) => k !== '$veil').sort(), `${label} ${road}: the control keeps its keys`).toEqual(['npc.tob_lark', 'npc_1']);
+          // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): a closed person's own id is not sent, so its key leaves
+          if (label.startsWith('unchanged')) expect(Object.keys(o).filter((k) => k !== '$veil').sort(), `${label} ${road}: the control keeps its keys`).toEqual(['npc.tob_lark']);
         }
         const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [s.slug]))[0];
         expect(row.o, `${label}: the maker's overrides`).toEqual(ov);

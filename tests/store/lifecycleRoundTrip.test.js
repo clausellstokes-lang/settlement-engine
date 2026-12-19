@@ -264,6 +264,7 @@ const SAVE_ENVELOPE_LOCAL_KEYS = Object.freeze([
  *  (union of the .select() strings in src/lib/saves.js). */
 const SETTLEMENTS_DB_READ_COLUMNS = Object.freeze([
   'access_state', 'ai_data', 'campaign_state', 'config', 'created_at', 'data',
+  'dossier_edits', // EDIT MODE (225): the maker's own read carries the edits (EDIT KIT 1; registered by EDIT KIT 2)
   'gallery_description', 'gallery_image_alt', 'gallery_image_url',
   'gallery_importable', 'gallery_member_overrides', 'gallery_share_dm',
   'gallery_share_narrated', 'gallery_tags', 'gallery_title', 'id',

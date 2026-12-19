@@ -552,6 +552,7 @@ describe('the guards', () => {
       'src/domain/display/galleryVeil.js': ['if (ov.revealDm === false) cardDeltas.push({ address: `card:npc:${key}`, hidden: true });'],
       'src/domain/people/allegiance.js': ['return { power: a.power, rank: null, share: a.share, hidden: true };'],
       'src/domain/display/unseenCaptureIds.js': ['return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };'],
+      'src/components/editKit/editKitState.js': [': [...rest, { address, hidden: true }];'],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;
     const found = [];
