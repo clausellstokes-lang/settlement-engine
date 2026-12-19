@@ -175,3 +175,8 @@ by itself; the next chair rules on each step.
    green on merge 17, red with the edit-mode lane) and is being made again without that lane (point 6); the server
    builder cures that case first, and its lane joins at merge 19 (point 7). The fix builders' first classes stand
    (points 8 and 9). The Compendium's Operations section is hidden by one switch, for striking (point 10).
+28. SINCE Z-28 (2026-12-19): READ Z-28 FIRST, THEN Z-27 AND Z-26. A correction by name: the marks of writing take the
+   curly form, not the straight one (point 2). Merge 18 landed without the edit-mode lane (point 3); merge 19 is named
+   to FIFTH JOIN 18, the edit-mode lane first, its case that stopped merge 18 now following the server's rule (points
+   4 and 7). The sign-in sheet's actions stand as blots with their gap (point 6); a fresh save reaches its own page at
+   once (point 8); the joint of the bar and the box stands (point 9).

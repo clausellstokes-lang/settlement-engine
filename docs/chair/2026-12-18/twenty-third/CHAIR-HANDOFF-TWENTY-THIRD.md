@@ -3529,3 +3529,90 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     work); master `813e14228b42`.
   - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-28 A CORRECTION BY NAME: THE MARKS TAKE THE CURLY FORM; MERGE 18 LANDED AND MERGE 19 NAMED; FIXES 2 CLOSED; THE
+  SIGN-IN SHEET'S ACTIONS STAND AS BLOTS WITH THEIR GAP; THE CASE THAT STOPPED MERGE 18 FOLLOWS THE SERVER'S RULE; THE
+  CHEAPER READ STANDS; A FRESH SAVE REACHES ITS OWN PAGE AT ONCE; THE JOINT OF THE BAR AND THE BOX STANDS (written
+  15:35 UTC on 2026-12-19).**
+  - 1. Z-27 IS PUSHED: the record stood at `0a1c2589ac9c8ad1acf04162bbaf1294b89c341a` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-27 AND Z-26. No word of the owner's has come since Z-20.
+  - 2. A CORRECTION, BY NAME. Z-24 point 7 says class (iv) of the census's table was taken with the straight marks FOR
+    STRIKING, and Z-27 point 8 says the same. THAT WAS WRONG, and the chair said so to the owner at 14:52 UTC. The
+    census counts the curly form in 106 rows and the straight form in 31, and its own row names the more common form,
+    the curly one. RULED (14:52 UTC): the 31 straight marks become curly (the closing single mark for an apostrophe,
+    as in the Founders' Hall's name); no curly mark turns straight; FOR STRIKING. The site's words written with the
+    curly mark are left as they stand.
+  - 3. MERGE 18 LANDED (15:24 UTC) at `2836fee819a9a7c885772688fa79d7ec7b88c6df`, made again without the edit-mode
+    lane upon `f57be2a5b556`: edit-tabs `6cecf537`, words `151d8037`, cures-after `16679644`, paper `2ada639a`, none
+    meeting. Nothing under `supabase/` changed against merge 17. Its one security run shows the seventeenth merge's
+    four known reds alone, and the case that stopped the first try is green. Read by the chair. The owner's pictures
+    47 to 49 are taken from it, old beside new: the bookmark's section links by their names alone, the current section
+    black under the pointer, the sign-in sheet's new words. FIFTH JOIN 17 closes at its line, its context spent, its
+    STATE and RESUME PLAN current at that tip.
+  - 4. MERGE 19, NAMED (15:33 UTC) upon merge 18, to FIFTH JOIN 18, seated after this entry: edit-mode
+    `76e7c24aaa0e51035705504074d7e8e58f34a4b7`, edit-tabs `feaa470b85ae39bd79b59838036bf33ed3126819`, cures-after
+    `25e2a6957f9079c9ae78e30e0ee19db986ba1dbe`, paper `5b14aee0cbb9db27d9e3381f05e633830250b843`, fixes
+    `5e13543f0585b54f1f099857c7c44764e55e9b44`, fixes-2 `3fd49673dfdcd7bceecb551d90f856a90719267d`, in that order. By
+    the chair's own trial of git's merge of trees, none meets. Under the guarded paths: under `supabase/`, migration
+    225 alone, the edit-mode lane's, read whole by the chair; under `src/components/auth`, the sign-in sheet's one
+    line, read whole; under `tests/security`, six files, all the edit-mode lane's. The fast track binds it: one
+    security run on the merged copy before its push.
+  - 5. FIXES 2 CLOSED at its line (`3fd49673dfdcd7bceecb551d90f856a90719267d`). Class (iv): push 2
+    (`68483706cd4a12f6ac6af7ca11cc31f27377653b`) turned the straight marks curly in the Guide's three lines, one
+    preset's name and one page's name; push 3 (`74ea900b87d1b03841fd07874cbd0d3b4a9aef19`) took them back on the
+    chair's wrong word, the two messages having crossed; push 4 put push 2 back by a revert of push 3 (no force) and
+    turned the Founders' Hall's mark curly in three more places (a spoken name, a search description and a letter's
+    subject). Read: IT STANDS, FOR STRIKING. One row needing a guard's register row: NOT NOW. No British spelling is
+    left in its rows outside a settlement's page; the Pricing card's "neighbours linked" is the owner's own words on a
+    money page: left as it is, noted for the owner.
+  - 6. FIXES 1. Class (v) at `82e8a72f102f814f451a4483bbd3cd71c04ecaa3`: the sign-in sheet's actions lose their square
+    corners and are drawn as the site's blot; one line of a sign-in file, read whole by the chair: IT STANDS. Its one
+    fault, stacked blots touching, ordered cured (14:49 UTC), is cured at `e05e50980cad8bd5799e067f7378cce996436005`
+    (STATE `5e13543f0585`): IT STANDS (15:29 UTC): two stacked actions stand 12 px further apart, the smallest gap at
+    which no two meet on the dialog and the three sign-in pages at 1440 and 390; one rule of the sheet's own
+    stylesheet; the shared button unchanged; its case, red first, and its plant come with the next push. NOT A FIX:
+    two census rows misread (a dark bar under the gold wash); the hairline after the working pair, the owner's order
+    (decision queue 934.26). The chrome: `8d11a9a984abc13633f485fe5687b4d5910b067c`, the footer ribbon's two legal
+    lines at 14px, size only: IT STANDS. `b87edc25603bf9321d47221d3ef8dfd2addf15ad`: the Gallery's lone tab line taken
+    off: IT STANDS; the phone bar's current seat drawn as the gold blot: IT STANDS WITH ONE FAULT (15:14 UTC): at 390
+    the blot leaves its seat (under the flow chevron on one page; above and below the bar on another); it is kept
+    inside the bar's band and its own seat, red first, a plant. The two switches on Data and privacy are consent: NOT
+    NOW, held for the owner.
+  - 7. THE SERVER HALF (EDIT MODE 16). (3b) at `ab533afa611bcfb8cf90c884fd45d73fd6cbd8a7`: READ WHOLE, IT STANDS
+    (14:57 UTC): a read of one row computes one row, and every read's answer stays the same letter for letter (each
+    row unchanged, and the order unchanged wherever the read's own order fixes it); its conditions only narrow; 225
+    matches its generator. THE CASE THAT STOPPED MERGE 18, at `76e7c24aaa0e51035705504074d7e8e58f34a4b7`: READ WHOLE,
+    IT STANDS (15:15 UTC): the case that stopped merge 18 follows the server's rule; the server sends nothing more.
+    Test only; 225 untouched; its plant turns both cases red. Next, (5) and (7), each read whole by the chair, with
+    measures by message between them.
+  - 8. THE LIST TO FIX AFTERWARDS. CURES AFTER 16 CLOSED at its line (`98d49014baa2fefede5d59bbebec05236c11ea5d`).
+    Push 83, (32b), at `32e0c37c865d67fdb08601be64af31d7f556b64d`: IT STANDS (14:51 UTC): the About page's paragraph
+    that names the Operations section is drawn only while that section's switch is on; no word moved. Push 82
+    (`6ef6d503f323d752d22dbefba254c45ce46bef77`), (31) measured: a plain fault, no more. CURES AFTER 17 SEATED (15:04
+    UTC) in its place, from `98d49014`, on the same lane; its seating message is filed beside this entry. Push 85,
+    (31), at `25e2a6957f9079c9ae78e30e0ee19db986ba1dbe`, read whole by the chair: IT STANDS (15:29 UTC): a settlement
+    saved during a visit reaches its own page at once; the rows are the Library's own read; the first paint unchanged.
+    FOR STRIKING: the new file's home and name, a failed read silent, no guard for a signed-out reader, one case
+    pinning the three places by their source. One path left out, its first-paint rise held for the owner's signing.
+    Next, (33): the cases left red by the merges, on merge 18.
+  - 9. THE PAPER (PAPER 6). (2) THE JOINT OF THE BAR AND THE BOX at `5b14aee0cbb9db27d9e3381f05e633830250b843`: IT
+    STANDS (15:22 UTC): no straight row beyond the sheet where the dark bar meets the bookmark's box (the joint's case
+    8 of 8, twice); the page's head strip and the box's top strip drawn shorter; the box's top band 20 px higher, FOR
+    STRIKING. Next, (3) the grain, then (4) the contact sheet.
+  - 10. THE ONE BRANCH OF EDIT MODE (EDIT TABS 7). The pictures pushed at `feaa470b85ae39bd79b59838036bf33ed3126819`,
+    old beside new, from its built site; the check (ix) seen: "Exit preview" stands on every page of the preview, both
+    ways; nothing cured. Next, the phone's jump field (13:52 UTC) and the one-spot case's first case re-aimed (14:17
+    UTC), each its own push.
+  - 11. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 17 (closing at its line); EDIT
+    MODE 16; EDIT TABS 7; PAPER 6; FIXES 1; CURES AFTER 17; TOWN CHAIR 2 (waiting): seven. FIFTH JOIN 18 is seated
+    after this entry. Closed since Z-27: FIXES 2 and CURES AFTER 16.
+  - 12. THE TIPS at 15:35 UTC: the record `0a1c2589ac9c` before this entry; the combined copy `2836fee819a9` (merge
+    18; merge 19 named); edit-mode `76e7c24aaa0e` (EDIT MODE 16 at work; joins at merge 19); edit-page `074ab3f8402e`
+    (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `aa57d7cca5e7` (EDIT TABS 7 at work); cures-after
+    `25e2a6957f90` (CURES AFTER 17 at work); paper `5b14aee0cbb9` (PAPER 6 at work); blot-each `41e7e358c532` (done;
+    merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages
+    `a590b400c229` (TOWN PAGES 4 closed); town-chair `ee3b03840869` (TOWN CHAIR 2, waiting); town-weight
+    `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed; taken in merge 18); census
+    `46e94ce55622` (CENSUS 1 closed); fixes `5e13543f0585` (FIXES 1 at work); fixes-2 `3fd49673dfdc` (FIXES 2 closed);
+    master `813e14228b42`.
+  - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
