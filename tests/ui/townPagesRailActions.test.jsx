@@ -106,6 +106,24 @@ describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
   }, 120_000);
 });
 
+describe('a blocked adding page lists Cancel alone (the twenty-third chair, 12:41 UTC)', () => {
+  test.each(['institution', 'crisis', 'trade'])('%s: on a canon town the bookmark\'s actions hold Cancel alone', async (kind) => {
+    const settlement = forge();
+    watch.store.setState((d) => {
+      d.savedSettlements = [{ id: 's1', name: settlement.name, timestamp: '2026-12-19T00:00:00.000Z', settlement, phase: 'canon' }];
+      d.activeSaveId = 's1';
+      d.settlement = settlement;
+      d.townEdit = null;
+      d.updateSavedSettlement = () => ({ ok: true });
+    });
+    const { container } = render(
+      <DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>,
+    );
+    await waitFor(() => expect(container.querySelector('[data-town-page] [role="status"]')?.textContent).toContain('is canon and cannot be changed here.'));
+    expect(railWords(container)).toEqual(['Cancel']);
+  }, 60_000);
+});
+
 describe('one line a fact', () => {
   test('the size\'s line names the people needed: the population\'s line of the same number is not drawn', () => {
     const reasons = [{ code: 'size-above', smallest: 'city' }, { code: 'population', population: 1133, needs: 10000 }];

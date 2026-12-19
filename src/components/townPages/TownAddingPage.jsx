@@ -277,11 +277,12 @@ function AddingPage({ kind, saveId, onClose }) {
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S (TOWN PAGES 2, (B1) to (B3)): "Save", then "Cancel", each a line like every other action;
   // their words, states and handlers as they stood on the page's own row, which is gone.
   const saveOff = working || !count || !!blocked;
+  // a page the door refuses lists Cancel alone: the bookmark lists only what works on its page (the twenty-third chair, 12:41 UTC)
   const acts = useMemo(() => [
-    { id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff },
+    ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held]);
+  ], [saving, saveOff, working, count, held, blocked]);
   useHandRailActions(acts);
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
