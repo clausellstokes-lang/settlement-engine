@@ -1,8 +1,8 @@
 # Pick up here: the town chair (rewritten 08:20 UTC on 2026-12-19; a RESUME PLAN for a SUCCESSOR TOWN CHAIR)
 
 THE FIRST TOWN CHAIR CLOSED ON THE CHAIR'S WORD OF 08:19 UTC ON 2026-12-19, its context near its line. The program
-goes on: the owner moved the week's stop (THE CHAIR, 08:19 UTC: "do more until we hit 98% then prepare to switch to
-another account"). You are seated by THE CHAIR, on this account or another; you hold none of the first town chair's
+goes on: the owner moved the week's stop and told THE CHAIR to do more on this account and then prepare to switch
+to another (THE CHAIR, 08:19 UTC). You are seated by THE CHAIR, on this account or another; you hold none of the first town chair's
 messages. EVERY BUILDER OF THE FIRST TOWN CHAIR IS CLOSED: seat your own on the lanes' tips; send no order to a
 closed builder. The newest TC entry of TOWN-CHAIR-HANDOFF.md beside this file (the entry written at the close) names
 the lanes' final tips: read it first, then this file whole.
