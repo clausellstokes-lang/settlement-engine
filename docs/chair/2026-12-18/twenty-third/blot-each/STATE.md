@@ -300,6 +300,10 @@ Nothing yet. No stored picture or figure was moved.
 
 ## RESUME PLAN (for a builder on another account)
 
+FOR THE NEXT CHAIR'S WORD, BUILD NONE OF IT (the chair, 07:57 UTC): (i) the key may take a second name that a caller gives,
+used once, on the landing's second "Forge a settlement"; (ii) run (U1)'s measure on a Library that holds cards, and on the
+Sharing form of a saved town, which the measure did not reach.
+
 NOTED, NOT ORDERED (the chair, 07:23 UTC): where two buttons stand close, their inked patches run together.
 
 
