@@ -801,8 +801,9 @@ at 1440 and 1920): 249,243,228 on every pixel.
   (277 px at 390, 741 at 1024); 12 px drawn 128 px long reads 127 (64 px long: 277); 12 px wholly past the row pales the sub tabs'
   chosen blot at its foot by up to 6 levels (rows 299 to 305 at 390); 8 px wholly inside lets the column's words show through under
   the header when the row is docked (seen). Half and half: the blot's rows equal to the tip's; docked, clean in the pictures.
-- THE ROW'S LONGEST STRAIGHT RUN (the inker, the layer alone): old, the flat band's own box (its full width: 364 px at 390, 974 at
-  1024, straight by its nature); new 127 px (head at 15 per cent) at 390 and at 1024; sides 41 and 40 (the row is 52 px tall).
+- THE ROW'S LONGEST STRAIGHT RUN (the inker, the layer alone): old, the flat band (inked by its own ground), straight over the whole
+  read width (277 px at 390, 741 at 1024, the corners' 12 per cent left out); new 127 px (head at 15 per cent) at 390 and at 1024;
+  sides 41 and 40 (the row is 52 px tall).
 - CASES, RED FIRST: `tests/build/paperEdge.test.js` one case (the ground and the hairline given way, the hairline's width kept, the
   bands' depths, the layer's place, grain, strips, sizes and composite, no filter): red on the tip (no block), green on the cure.
   PLANT: `border-bottom-color: transparent` taken out: red; put back, `src/styles/siteWash.css` sha256 `296665ec...3d2120` equal. By
@@ -810,6 +811,62 @@ at 1440 and 1920): 249,243,228 on every pixel.
   `dossier-bookmarks` 3; `section-list-top` 2; `dossier-wheel` 3 of 4 on both (THE WALK red on both: not this unit's).
 - Picture: `pictures/paper7-jump-row/CONTACT-SHEET-JUMP-ROW.jpg` (390 and 1024, at rest and docked 900 px down, the tip left, the cure
   right; each load forges its own town). At 1440 and wider the row is not drawn (the box stands): nothing there moves.
+
+### PAPER 7, (4): EVERY PAGE'S PAPER, OLD (MERGE 19) BESIDE NEW, EACH WITH ITS LONGEST STRAIGHT RUN (the RESUME PLAN's (0))
+
+- OLD: merge 19, `50766d2305f39dc80220a2dde8e16ba398fc9975` (the chair's word of 17:15 UTC). NEW: this lane's final tree,
+  `324565f1b09f` ((3c) pushed). Both e2e builds served by `vite preview`, at 1440 wide (a page's sheet in a window 2,000 tall, the
+  landing and the forging screen 1,200, a pop-up 1,000, a settlement's page 900), the "Jump to" row at 390 and 1024 (where it is
+  drawn). THE INKER (PAPER 7's tools): every box hidden but the one paper, its layer turned black by `filter: brightness(0)` on the
+  pseudo (or the box's own ground set black where the layer inherits it: the pop-ups, the sign-in band, the bookmark's box, and the
+  old row's flat band), on white; per side the contour at 15, 50 and 85 per cent strength from outside, the corners' 12 per cent
+  left out; THE FIGURE the longest stretch inside a band 4 px wide (THE MEASURE OF STRAIGHTNESS). A side that joins another paper is
+  not read: the box's near side (it meets the sheet), the sign-in band's foot (it meets the dialog's paper).
+- NO PAINTING made, altered, resized, re-encoded or moved; the parchment and every outline come from the script alone. No stored
+  picture or size re-recorded; nothing FOR THE OWNER'S SIGNING moves.
+
+| paper | old: longest run | new: longest run |
+|---|---|---|
+| `landing-sheet-1` | 224 px (foot@0.85) | 224 px (foot@0.85) |
+| `landing-sheet-2` | 189 px (foot@0.85) | 189 px (foot@0.85) |
+| `landing-sheet-3` | 184 px (foot@0.85) | 184 px (foot@0.85) |
+| `landing-sheet-4` | 257 px (foot@0.85) | 257 px (foot@0.85) |
+| `page_terms` | 145 px (head@0.15) | 145 px (head@0.15) |
+| `page_privacy` | 187 px (head@0.15) | 187 px (head@0.15) |
+| `page_first-hundred` | 157 px (foot@0.15) | 157 px (foot@0.15) |
+| `page_about` | 180 px (head@0.15) | 180 px (head@0.15) |
+| `page_roadmap` | 151 px (head@0.15) | 151 px (head@0.15) |
+| `page_about_guide` | 234 px (head@0.15) | 234 px (head@0.15) |
+| `page_forge` | 183 px (left@0.85) | 183 px (left@0.85) |
+| `page_pricing` | 186 px (head@0.15) | 186 px (head@0.15) |
+| `page_compendium` | 162 px (foot@0.15) | 162 px (foot@0.15) |
+| `page_compendium_economy` | 150 px (head@0.85) | 150 px (head@0.85) |
+| `page_gallery` | 180 px (head@0.15) | 180 px (head@0.15) |
+| `page_settlements` | 156 px (right@0.15) | 156 px (right@0.15) |
+| `page_screen` | 156 px (right@0.15) | 156 px (right@0.15) |
+| `forging-screen` | 178 px (left@0.85) | 174 px (left@0.85) |
+| `gallery-gone` | 180 px (head@0.15) | 180 px (head@0.15) |
+| `pop-feedback` | 152 px (foot@0.15) | 152 px (foot@0.15) |
+| `pop-go-to` | 155 px (foot@0.15) | 155 px (foot@0.15) |
+| `pop-sign-in` | 174 px (right@0.85) | 174 px (right@0.85) |
+| `pop-sign-in-band` | 84 px (head@0.15) | 84 px (head@0.15) |
+| `pop-how-it-was-made` | 150 px (left@0.15) | 150 px (left@0.15) |
+| `jump-row-390` | 277 px (head@0.15) | 127 px (head@0.15) |
+| `jump-row-1024` | 741 px (head@0.15) | 127 px (head@0.15) |
+| `dossier-page` | 183 px (left@0.85) | 183 px (left@0.85) |
+| `dossier-box` | 95 px (foot@0.85) | 95 px (foot@0.85) |
+
+- THE SAME ON BOTH TREES but the forging screen (178 and 174 px: each load forges its own town under the reveal) and the row ((3c):
+  its old flat band straight over the whole read width, 277 px at 390 and 741 at 1024; new 127). What this lane changed after merge
+  19 besides the row (the box's top strip 128 px, the grain) moves no figure of this measure.
+- AT OR OVER 200 PX BY THIS TOOL, ON BOTH TREES, NAMED AND NOT BUILT (the owner's rule: nothing beside the order): the landing's
+  first and fourth sheets at their foot at 85 per cent (224 and 257 px: a slow, shallow wander of the inner contour), and the Guide's
+  page sheet at its head at 15 per cent (234 px). This tool reads a little longer than PAPER 2's (its corners and window differ:
+  PAPER 2 read the Guide at 198 px and the landing at 141 to 184), so its figures compare old with new by one tool, not with PAPER
+  2's table. FOR THE CHAIR.
+- `/settlements` and `/screen` read the same sheet (the same 156 px).
+- Picture: `pictures/paper6-sheet/CONTACT-SHEET-EVERY-PAPER.jpg` (28 papers, old left and new right, each run on its label, a red
+  label at or over 200 px). The directory's name is the one the RESUME PLAN gave.
 
 ## RED ON THE BASE, NOT MINE
 
@@ -961,8 +1018,8 @@ Nothing.
    lane at its tip. The specs need e2e builds served by `vite preview` and the scratch config (tools above); the shared faces of
    `dossier-sheet-head` and `dossier-ground` need the configured server on :5174 (PAPER 5's line for it).
    (3c) DONE BY PAPER 7 (see "PAPER 7, (3c)" above; ordered at 17:54 UTC, Z-33 point 6, before (4)).
-   (4) THEN, LAST, NOT BEGUN (a successor starts HERE; PAPER 7 had run the inker on both trees before (3c) was ordered and holds it
-   for the final tree: add the "Jump to" row at 390 and 1024 to the papers; PAPER 7's seating, the chair's word of 17:15 UTC, names the old as merge 19,
+   (4) DONE BY PAPER 7 (see "PAPER 7, (4)" above). NOTHING OF THE ORDERS OF 14:18, 17:15 OR 17:54 UTC IS LEFT ON THIS LANE; a
+   successor waits for the chair's next order and reads the chair's file first. WAS: (PAPER 7's seating, the chair's word of 17:15 UTC, names the old as merge 19,
    `50766d2305f39dc80220a2dde8e16ba398fc9975`, NOT merge 17; NO PAINTING made, altered, resized, re-encoded or moved; re-record no
    stored picture; what moves goes FOR THE OWNER'S SIGNING; then one line "DONE" with the tip): (0) of the RESUME PLAN on the final tree, old being merge 17
    `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
@@ -984,7 +1041,11 @@ Nothing.
    detached worktree of the tip (`node_modules` linked) by a copy of that config whose testDir is the worktree's `e2e`; scratch specs
    in a folder with `node_modules` linked, importing `e2e/support/pageProof.js` by its absolute path (the grain's spread: the paper
    layer alone, `body *` hidden, `.dossier-ground` shown, on black, channel quantiles inside the card); plants appended to
-   `src/styles/siteWash.css` only for a scratch build, the file copied back and its sha256 shown equal.
+   `src/styles/siteWash.css` only for a scratch build, the file copied back and its sha256 shown equal; `tools/ink.cjs` (every paper
+   of (4) by a table of path, target, pseudo and preparation; plain playwright with `executablePath`; mock auth but for the sign-in
+   papers; a paper's `w` resizes after a made draft is forged at 1440; `EXTRA` injects a candidate sheet; `OLDROW=1` inks the old
+   row by its own ground; writes each inked clip and merges `runs.json`) and `tools/sheet.cjs` (the contact sheet from two such
+   folders, by sharp); `tools/phone.cjs` (a made draft forged at 1440, then the window set to `W`, shot at rest or scrolled).
 
 000. PAPER 5'S ORDER (the chair's word of 12:20 UTC on 2026-12-19, newer than point 00; the owner's words and rule as point 00
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed,
