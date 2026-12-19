@@ -113,7 +113,26 @@ named FOR STRIKING. UNITS IN ORDER, EACH ITS OWN PUSH: (3) `wordsBuildC.pins` RE
 AFTER 18): one row moved, traced to `e474954e03`. (R18) MEASURED (the section CURES AFTER 18) and IN PART BUILT, push 92: the two
 test-only re-aims (`settlementQuickGuide` 1, `foundingWorlds` 2), each traced to a ruled commit. `evictedSaveRenewalOrder` (5): a stale
 probe of the sign-in banner, measured and sent to the chair; RULED at 16:44 UTC (BUILD IT as named) and BUILT, push 93. THE CHAIR'S
-WORDS: push 91 STANDS (16:37 UTC); push 92 STANDS (16:44 UTC). (R18) IS DONE. NEXT: (M19), WAIT FOR MERGE 19'S SHA from the chair.
+WORDS: push 91 STANDS (16:37 UTC); push 92 STANDS (16:44 UTC); push 93 STANDS (16:54 UTC). (R18) IS DONE. (M19): MERGE 19 IS
+`50766d2305f39dc80220a2dde8e16ba398fc9975` (the chair, 16:54 UTC). The plain merge met in two files on visible words (the Guide's Share
+lines: push 90 against EDIT TABS 7's (c2)): a STOP, aborted; RULED at 17:19 UTC: the lane's side in all four places, merge 19's comment
+over 'Share' kept, a note in `doorsGuideHowToUse`. MERGED, push 94 `b8242f6aae52` (the merge alone). THE M19 TABLE, MEASURED (push 95,
+the section CURES AFTER 18): NO CASE IS RED ON THE MERGED TIP THAT WAS GREEN ON THE LANE BEFORE IT; sent to the chair. NOTHING TO CURE; A
+SUCCESSOR WAITS FOR THE CHAIR'S NEXT WORD. THE CHAIR'S WORDS: push 94 STANDS (17:29 UTC); push 95 STANDS (18:06 UTC).
+TWO UNITS MOVED TO THIS LANE FROM FIXES 4 (the chair, 18:06 UTC), each its own push, red first, a plant, pictures old (merge 19) beside
+new: (LD) THE LIBRARY'S DATE on one line at 390 with the floor kept (if it cannot, the time and its "PM" never part, and the measure
+goes to the chair first); no word and no date format changes: BUILT IN PUSH 96, THEN WITHDRAWN BY PUSH 98: the chair's correction
+of 18:09 UTC (reaching this seat after push 96): (LD) was already built by FIXES 4 (`ed4980b037` on `lane/fixes-2026-12-19`, 18:01 UTC);
+do not build it. Push 98 puts the product file, the test file and the pictures back as they stood at `c04138678743`; nothing of (LD)
+stays on this lane but its record in STATE. (GT) THE GALLERY'S LONE TAB:
+the owner's word, verbatim, "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
+page"; RULED: while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
+label not drawn); when the switch shows the other tabs, the row comes back as it was; drawn only, no route, no word, no other control
+moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: DONE, push 97. (GT) STANDS ALONE ON THIS LANE. NOTHING ELSE IS OWED; THE SEAT CLOSES AT ITS LINE UNLESS THE CHAIR SENDS MORE. If FIXES 4 had built either,
+the chair stops this copy by message. After both, close at the line with STATE and the RESUME PLAN current, unless the chair sends more. HELD, NOT THIS LANE'S, besides the four below: `playerFilesAtRest` and
+`houseDescReadCensus` (for the owner's signing). THE OWNER'S WORD OF ABOUT 17:00 UTC, verbatim: "Do British spelling everywhere: American
+spelling everywhere." BY THE CHAIR'S CORRECTION OF 18:06 UTC it STRIKES "American spelling everywhere": BRITISH SPELLING EVERYWHERE (the
+-ize ending kept); SPELLING 1 moves the words; this lane moves no word for spelling.
 The unit as the seating message gave it:
 (R18) the three files red on merge 18 that are no lane's own:
 `settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). MEASURE FIRST, by name, on `2836fee819a9` and on merge
@@ -781,7 +800,12 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 93 | (this commit) | CURES AFTER 18: (R18) `evictedSaveRenewalOrder`: the notice read by its ruled start, "You were signed out", in its two probes, as the chair ruled at 16:44 UTC (test file alone, red first, a plant); STATE |
+| 98 | (this commit) | CURES AFTER 18: (LD) withdrawn by the chair's correction of 18:09 UTC (FIXES 4 built it at `ed4980b037`): `SettlementCard.jsx`, `libraryRowDateAndDelete.test.jsx` and `pictures/ld/` put back as at `c04138678743`; STATE |
+| 97 | `17c18a7bc057` | CURES AFTER 18: (GT) the Gallery draws no tab row while the switch hides Maps and Campaigns (red first, a plant, pictures at 390 and 1440 old beside new); STATE |
+| 96 | `cb9233bada42` | CURES AFTER 18: (LD) the Library's date on one line at 390, the 14 px floor kept (red first, a plant, pictures old beside new); STATE (the spelling line corrected) |
+| 95 | `c04138678743` | CURES AFTER 18: STATE: push 94 recorded; the M19 table: no case red on merge 19 that was green before it |
+| 94 | `b8242f6aae52` | CURES AFTER 18: (M19) merge 19 `50766d2305f3` taken by one plain merge; the Guide's two meetings resolved to the lane's side by the chair's ruling of 17:19 UTC |
+| 93 | `fcc9fa93c485` | CURES AFTER 18: (R18) `evictedSaveRenewalOrder`: the notice read by its ruled start, "You were signed out", in its two probes, as the chair ruled at 16:44 UTC (test file alone, red first, a plant); STATE |
 | 92 | `818ed0524e11` | CURES AFTER 18: (R18) the measure of the three files red on merge 18; `settlementQuickGuide` and `foundingWorlds` re-aimed to their ruled commits (test files alone, plants); `evictedSaveRenewalOrder` sent to the chair, not built; STATE |
 | 91 | `85b7a720e062` | CURES AFTER 18: (3) `wordsBuildC.pins`: the one stale hand-banked row re-pinned to merge 18's hash, with a note naming `e474954e03` (the chair's ruling of 16:16 UTC); STATE |
 | 90 | `5a16d34ff36a` | CURES AFTER 17: (33) (5) the Guide's Share and Gallery listing lines name the Sharing page in the Community tab, "Share" then "Update shared page"; the entry's sentences from the Sharing page's words; STATE: CURES AFTER 17 closed at its line |
@@ -1485,6 +1509,55 @@ PUSH 93, (R18) `evictedSaveRenewalOrder`, RULED BY THE CHAIR AT 16:44 UTC ("BUIL
 read "Signed out": the banner probe and the filter that keeps the notice out of what the page says; one const with a note naming
 `2a4e0474ba` (STRICT J 1). Every other assertion as it was. Red first: 5 of 5 red on merge 18 with the old probe. After: 5 of 5; lint
 clean. Plant: the notice not mounted in the harness, 5 of 5 red; the file's sha256 equal after (`1b8102119b964095`). No product file moves.
+
+PUSH 94, (M19): merge 19 `50766d2305f39dc80220a2dde8e16ba398fc9975` taken by one plain merge, commit `b8242f6aae52`. Two meetings, both
+visible words of the Guide (push 90 against EDIT TABS 7's unit (c2)): a STOP by message, the merge aborted; RULED at 17:19 UTC: the
+lane's side in all four places (the Share entry, the Gallery listing, `GUIDE_CONTROLS` with merge 19's comment over 'Share' kept,
+`doorsGuideHowToUse`'s `SHARE_LEAD` with a note naming the ruling). The 20 test files that read the Guide: 195 of 196, the one red the
+held citations arm (76 past-end citations now, 80 before).
+
+PUSH 95, THE M19 TABLE. Run by name on the merged tip and on the lane before it (`fcc9fa93c485`, a scratch worktree): the 39 test files
+the merge changed and every test file that imports a source file it changed (297 files, 7 of them under `tests/security/`; 4,173 cases on
+the tip, 4,147 before). Red on the tip: 21 cases in 14 files; EVERY ONE RED BEFORE THE MERGE ALIKE; NONE CAME WITH MERGE 19; no file
+failed to load. The lane's own list's files not in that set, run by name on the tip (`settlementQuickGuide`, `foundingWorlds`,
+`deepCraftKillList`, `sourceCitationIntegrity`, `launchLock.account`): 56 of 57, the one red the held citations arm. The 14 files red on
+both: `vendorPdfLazy` 1, `viewPages` 1, `foundersHallGrammar` 3, `organicSamples` 1, `routeSheetFloors` 1, `architectureFreshness` 2,
+`enforcement-claims` 2, `phoneChromeFloor.census` 2 (held), `finalLinesPrintGate` 1, `institutionLabelSeam.census` 1, `proseCorpusBytes`
+2, `compendiumSearch` 1, `sectionListLive` 2, `houseNameCallers.scan` 1. Not this unit's to cure (none came with merge 19).
+
+PUSH 98, (LD) WITHDRAWN: the chair's correction of 18:09 UTC reached this seat after push 96: FIXES 4 had built (LD) at 18:01 UTC
+(`ed4980b037` on `lane/fixes-2026-12-19`, the same `nowrap` with its own comment and a browser case). Push 98 puts back, as they stood at
+`c04138678743`, `src/components/settlements/SettlementCard.jsx` and `tests/components/libraryRowDateAndDelete.test.jsx`, and removes
+`pictures/ld/`. No rewrite and no force: a plain commit. The record of push 96 below stays as history; nothing of it is on the lane.
+
+PUSH 96, (LD), THE LIBRARY'S DATE (moved from FIXES 4 by the chair at 18:06 UTC; WITHDRAWN BY PUSH 98). MEASURED in Chromium on the dev server (`--mode e2e`,
+a signed-in maker, three saves dated Dec 1, 2026, 12:00 PM) at 390 by 844 and 1440 by 900. Merge 18 (`fcc9fa93c485`): the date at 12 px,
+one line, its box 125 px in a 151 px cell, rows 109 px. Merge 19 (the lane at `c04138678743`): the date at 14 px, the same 125 px box, TWO
+lines ("PM" alone), rows 109 px (the date's two lines inside the row's two-control height) and 149 px for a name that wraps (124 on merge
+18). WHAT MOVED IT: FIXES 1, row i-41 (the census's floors, ruled at 12:59 UTC), the line from `chromeFontSize(FS.xs)` to `FS['14']` in
+`src/components/settlements/SettlementCard.jsx`. THE CURE: `whiteSpace:'nowrap'` on the date's line, the floor kept, no word and no format
+moved; the name cell widens from 151 to 172 px and takes the room from the Health column, at 390 nothing scrolls sideways (scroll width
+390). The widest date tried, "Dec 22, 2026, 12:59 PM": one line, a 179 px cell, scroll width 390. At 1440 the picture is byte-equal before
+and after. `e2e/library-phone-controls.spec.js` and `e2e/phone-horizontal-overflow.spec.js` (a scratch config on the container's browser,
+traces off, never committed): 53 of 53. CASE: `tests/components/libraryRowDateAndDelete.test.jsx`, "its saved-on line keeps the 14 px
+floor and stands on one line": red on the uncured tree (1 of 4), green after (4 of 4); plant `whiteSpace:'normal'`, red; sha256 equal
+after. The Library's other unit files run by name: green but `libraryLivingSurface` (1, BulkActionBar), red on the uncured tree alike.
+Pictures, old above new, at 390: `pictures/ld/library-date-390-old-merge19.png`, `pictures/ld/library-date-390-new.png`, and merge 18's
+for reference `pictures/ld/library-date-390-merge18.png` (the dev server's "flags" box is the dev build's own, not the site's).
+FOR STRIKING: the Health column stands about 21 px further right at 390 (the date's room).
+
+PUSH 97, (GT), THE GALLERY'S LONE TAB (moved from FIXES 4 by the chair at 18:06 UTC). The owner's word, verbatim: "And in the gallery
+you can hide the settlements label at the top as it is redundant with the rest of the page". BUILT as ruled: in
+`src/components/GalleryPage.jsx` the view switch (`GalleryTabs`) draws nothing while `galleryMapsCampaignsShown()` is off (no group
+"Gallery view", no lone "Settlements", no `.gx-tabs` row with its hairline); on, the three tabs stand as before. The tab state still
+starts on Settlements, so the list is drawn as before. No route, no word, no other control moves. CASES MOVED WITH A NOTE NAMING THE
+RULING: `tests/components/galleryTabsSwitch.test.jsx` (the switch-off arms: no tab row; red on the uncured tree, 6 of 8; green after;
+plant: the row drawn again, 6 red; sha256 equal after); `tests/design/galleryListGuards.test.jsx` (the composition's anchor: the group is
+absent while the switch is off; 2 cases, red after the cure until re-aimed). The 100 Gallery test files run by name: green but
+`shareToGalleryReloadSeed` (1) and `galleryCommentsTombstone` (1), red on the uncured tree alike. Measured on the dev server (`--mode e2e`):
+merge 19 draws the row, the search 293 px from the top at 390 and 398 at 1440; after, no row, the search at 225 and 330 (the row's 68 px
+given back). Pictures, old (merge 19 `50766d2305f3`) beside new: `pictures/gt/gallery-390-old-merge19.png`, `pictures/gt/gallery-390-new.png`,
+`pictures/gt/gallery-1440-old-merge19.png`, `pictures/gt/gallery-1440-new.png` (the dev build's "flags" box is not the site's).
 
 ## CURES AFTER 17
 
@@ -2869,6 +2942,8 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- ((GT), CURES AFTER 18, by the chair's ruling of 18:06 UTC) `galleryTabsSwitch`'s switch-off arms and `galleryListGuards`' tab-group
+  anchor re-aimed to the row's absence, each with a note.
 - ((R18), CURES AFTER 18, by the chair's ruling of 16:44 UTC) `tests/ui/evictedSaveRenewalOrder.test.jsx`: the notice's probe
   "Signed out" to "You were signed out" in its two places (`2a4e0474ba`).
 - ((R18), CURES AFTER 18) `tests/domain/settlementQuickGuide.test.js`: two Norse expectations "the Town hall" to "the Assembly

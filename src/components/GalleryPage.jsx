@@ -55,8 +55,11 @@ const TABS = [
  */
 function GalleryTabs({ value, onChange }) {
   // THE OWNER (2026-12-19): "Oh in the gallery hide the maps and campaigns tab for the time being": while the switch
-  // (lib/launchGate.js galleryMapsCampaignsShown) is off, "Settlements" stands alone; nothing behind the two is removed.
-  const tabs = galleryMapsCampaignsShown() ? TABS : TABS.filter(o => o.id === 'settlements');
+  // (lib/launchGate.js galleryMapsCampaignsShown) is off, nothing behind the two is removed. THE OWNER (about 17:17 UTC on
+  // 2026-12-19): "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
+  // page": so while the switch is off no tab row is drawn (the chair's ruling of 18:06 UTC); on, the three stand as before.
+  if (!galleryMapsCampaignsShown()) return null;
+  const tabs = TABS;
   return (
     <div className="gx-tabs" role="group" aria-label="Gallery view">
       {tabs.map(o => {
