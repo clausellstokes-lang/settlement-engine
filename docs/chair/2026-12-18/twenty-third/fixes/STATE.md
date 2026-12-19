@@ -261,6 +261,22 @@ Pictures (`pictures/bk/`, merge 19 old beside new, each with a three-times crop)
 the pointer on another link, on a settlement's page and on the Sharing page; the jump row at 390 (the field shut: the
 browser's open list is not drawn into a page's picture). 12 files.
 
+## UNIT (LD), FIXES 4: THE LIBRARY'S DATE ON ONE LINE AT 390 (the chair's order of 17:12 UTC)
+
+Measured first, on merge 19 at 390 by 844, `/settlements`, three saves on UTC: the widest dates ("Dec 11, 2026, 11:59 AM",
+"Nov 28, 2026, 10:45 AM") need 155 px at 14 px; the phone's name cell gives the line 150 px, so "AM" broke alone onto a second
+line and each such row grew 25 px. WHAT MOVED IT: FIXES 1's floor, row i-41 (12 px to 14 px; at 12 px the same date needs 133
+px). The cure keeps the floor: the date's line does not break (`whiteSpace: 'nowrap'` on it, in
+`src/components/settlements/SettlementCard.jsx`), and the table gives the name cell 5 px more (176 to 181 px; the Health and
+Delete cells keep their words whole). No sideways scroll at 390 or at 360 (the page's width equals the window's). No word and
+no date form moved.
+
+The case `e2e/library-date-one-line.spec.js` (new): RED on `0e0b2ffe1b21` (2 lines), GREEN here, PLANT (`whiteSpace:
+'normal'`) RED, the file's sha256 `db2e1612...4aa6` equal after. By name on the tip and here alike, the same 6 reds of
+"WHAT FAILS ON THE BASE TOO" (libraryMobile 2, libraryRowDateAndDelete 1, phoneChromeFloor 2, settlementCardSignals 1);
+lookSiteLibraryList, lookSiteLibraryFinds, settlementCardRealmName, publicChromeFloor green. Pictures: `pictures/ld/` (merge
+19 beside new at 390, and three times).
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - The patch's reach above and below each bookmark link is 8 px (`--blot-list-ry`; was the tight outline's 9 px): measured,
@@ -297,6 +313,9 @@ FIXES 2 changes the term's spoken name. Different lines.
 and phase, the date, the size cell, "Saved"); WORDS NEW 2 (merge 18) changes one other line ("Canon: names locked").
 No line is touched by both.
 
+`src/components/settlements/SettlementCard.jsx` (FIXES 4, (LD)): the saved-on date's line takes `whiteSpace: 'nowrap'` (one
+line, beside FIXES 1's size there).
+
 `src/styles/blot.css` (FIXES 4, (BK)): one new block before the hover block (the bookmark's current section link at rest), the
 hover block's first rule's `--blot-hover-ink` now `var(--blot-rest-ink, transparent)`, its patch's reach above and below now
 `var(--blot-list-ry, var(--blot-tight-ry))`, and one grey rule at the hover block's end. Equal to merge 19's file before (BK).
@@ -309,11 +328,17 @@ hover block's first rule's `--blot-hover-ink` now `var(--blot-rest-ink, transpar
    entries naming FIXES. A ruling there comes before anything else.
 2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, then (BK) pushed in one commit with its case, plant
    and pictures (section UNIT (BK) above). Gap (2) of that section (the phone's field is the browser's own) was sent to the
-   chair: build nothing there until it rules.
-3. NEXT, in order, each its own push, red first, a plant, pictures old (merge 19) beside new: (LD) the phone Library's date
-   breaks after the time, its "PM" alone on a second line (one line on merge 18); (SC) the sign-in sheet's "Close" still
-   shows its box (Z-31 point 7). Their files and order came to FIXES 4 by the chair's message of 16:54 UTC; read the record
-   for the chair's words on them, and send the chair one line naming each file before it is touched.
+   chair: build nothing there until it rules. (LD) DONE (section UNIT (LD)).
+3. NEXT, in order, each its own push, red first, a plant, pictures old (merge 19) beside new at 1440 and 390 (the chair's
+   messages of 17:12, 17:19 and 17:37 UTC): (SC) at 390 the sign-in sheet's "Close" still shows its box: draw it as the
+   site's blot by its name, its own outline, its words and place as they are. (SI) the sign-in sheet's "Sign in" and
+   "Create account" drawn by the same rule as (BK): the chosen one wears the black blot at rest, grey while the pointer is
+   on the other, nothing grey with the pointer on the chosen one or off both, black at rest on a touch screen; each its own
+   outline, no box, no gold; look alone, no word, order, behaviour or line of sign-in moves (this replaces the 17:12 line
+   that the tabs keep their folder shape). (GT) while the one switch hides the Gallery's Maps and Campaigns tabs, the
+   Gallery draws no tab row (the lone "Settlements" label is not drawn); with the switch showing them, the row as it was;
+   the cases that pin the lone tab move with a note naming the ruling. ANY FILE UNDER `src/components/auth/` OR OF THE
+   SIGN-IN SHEET'S OWN: ITS OWN COMMIT, named in STATE FOR THE CHAIR'S READING before it merges.
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
