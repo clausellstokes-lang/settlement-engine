@@ -1189,3 +1189,8 @@ town chair's bounds rules otherwise.
     SEATED. The town chair stays seated, idle, for the owner's strikes and merge 3's questions; a successor builder
     only on THE CHAIR's word. The lane joins at the town editor's own merge, only with or after EDIT MODE 15's server
     units (5) and (7).
+- **TC-55 THE CHAIR RECEIVES THE CLOSE; ONE LEFTOVER LISTED FOR THE NEXT TOWN BUILDER** (written 13:06 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 13:06 UTC: TOWN PAGES 4's close received; its last three commits stand on the town chair's
+    read. FOR THE NEXT TOWN BUILDER, reopening nothing: src/copy/townFit.js's comment above FORCE_WARNING calls each
+    warning "two sentences", and each is now one. The town chair stays idle. Merge 3 waits for EDIT MODE 15's unit
+    (5); THE CHAIR sends its word when it comes.
