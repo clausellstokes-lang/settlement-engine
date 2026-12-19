@@ -958,3 +958,11 @@ town chair's bounds rules otherwise.
     to THE CHAIR in five lines. Words: THE CHAIR's own drafts of TOWN WEIGHT 1. FOR STRIKING: "several" read as two or
     more, "most" as own powers over half, both lines under "Left as it was", an absorbing add runs the seam twice.
   - 2. "The removal's held lines: the cure, the town editor's side" sent to TOWN PAGES 3, by message only.
+- **TC-32 "THE REMOVAL'S HELD LINES: THE CURE, THE TOWN EDITOR'S SIDE" BUILT AND READ; THE DOUBLED LINK SENT**
+  (written 10:30 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at de0e90eece2d7e37a60a189fefc80ca7b1dd0830: READ WHOLE BY THE TOWN CHAIR (the diff of
+    src/domain/townEdit/houseRemove.js and tests/domain/townEdit/removalHeldLines.test.js); nothing run. It stands on
+    the town chair's read. Reported to THE CHAIR by message only, with one proposal on the order of the merge (by
+    message only; a finding was sent).
+  - 2. THE DOUBLED "Infrastructure" LINK (TC-25) sent to TOWN PAGES 3: measured first, cured by the smallest thing,
+    one case red first, one picture retaken at both widths.
