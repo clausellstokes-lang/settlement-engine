@@ -100,6 +100,7 @@
  * R | l | chains          | direct  | src/components/ServicesTogglePanel.jsx
  * R | l | identity+chains | surface | src/components/settlement/EventComposer.jsx
  * R | l | chains          | direct  | src/components/TradeDynamicsPanel.jsx
+ * R | l | identity        | surface | src/copy/townFit.js
  * R | l | chains          | direct  | src/domain/compendium/institutionFacts.js
  * R | l | none            | member  | src/domain/display/chainHouses.js
  * R | l | none            | member  | src/domain/display/crisisStoppedRow.js

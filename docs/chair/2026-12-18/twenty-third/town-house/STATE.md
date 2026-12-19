@@ -209,7 +209,9 @@ THE TOWN CHAIR'S WORD OF 02:03 UTC, answered (push 12):
 - THE GOODS ROSTER: `tests/build/vendorPdfLazy.test.js` run by name: red, and the rows it asks for are
   `src/copy/townFit.js` (the fit's file) and `src/domain/townEdit/addPerson.js` (the people's). It asks no row for a
   file of this lane (`houseAdd.js`, `houseRemove.js`, `houseWorking.js`), so `src/domain/goods.schema.js` is not
-  changed here.
+  changed here. RULED BY THE TOWN CHAIR (02:25 UTC): the fit's lane is closed and its files join through this lane,
+  so THIS lane adds the row for `src/copy/townFit.js` (`R | l | identity | surface`), built in push 15; the case now
+  names `addPerson.js` alone, whose row comes with the people's next join (at `86d2c87b5a4b` on their lane).
 - THE ROWS THE STANDING RULE KEEPS OUT (the town chair, 02:20 UTC, (b)): checked by catalogue id, every row the cases
   of `houseAbsorb.test.js` and `houseLimits.test.js` name is none of the three ids; the second absorbing case's rows
   are `thieves_guild_powerful`, `black_market_bazaar` and `contract_killer`. The case stands as written.
@@ -596,6 +598,9 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 - `houseWorking.js` imports the forge's entry (`generateSettlementPipeline`) into the domain; no page imports the door
   yet, so no chunk of the build moves; when a page does, the engine comes with it.
 - The fit's commit `a387a07eed32` came by a plain merge, none of its files changed.
+- `src/domain/goods.schema.js`: ONE row, `R | l | identity | surface | src/copy/townFit.js` (for the fit's file, by the
+  town chair's ruling of 02:25 UTC), after the `src/components` rows. The people's `addPerson.js` row comes from
+  their lane; `tests/build/vendorPdfLazy.test.js` is green only when both are joined.
 - `houseAdd.js` and `houseRemove.js` import each other (the absorbing calls the removal; the removal reads the add's
   `unitLines`, `powersLeft` and `FACE_MARK`). Neither reads the other at load, so the cycle is safe; no rule of the
   lint forbids it.
