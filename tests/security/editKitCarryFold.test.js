@@ -87,6 +87,12 @@ describe('the people regenerated: the fold carries the share\'s hides and showin
     expect(trues(out)).toEqual([]);
     expect(out[other]).toEqual({ allowImport: false });
     expect(out[third]).toEqual({ allowImport: true, revealDm: false });
+    // K6.1 (3): the report rides the regeneration's delta, the things by their own names
+    const hand = store.getState().lastRegenerationDelta.hand;
+    const nowAt = (key) => store.getState().settlement.npcs.find((n) => galleryMemberKey(n) === key);
+    expect(hand.showingsTaken).toEqual([{ name: town.npcs[0].name }]);
+    expect(hand.hidden).toContainEqual({ kind: 'npc', name: nowAt(third).name });
+    expect(hand.hidden).not.toContainEqual({ kind: 'npc', name: survivor.name });
     // the save writes it: the share's own writer, once, with what the store holds
     expect(updateGalleryMetadata).toHaveBeenCalledTimes(1);
     expect(updateGalleryMetadata.mock.calls[0]).toEqual([SAVE_ID, { memberOverrides: out }]);
@@ -108,8 +114,14 @@ describe('(c) history regenerated: every writing on a person stays as it was', (
     const overrides = { ...writeShareVeil(null, [{ address: `field:npc:${a}:secret`, hidden: false }, { address: `card:npc:${b}`, hidden: true }]) };
     overrides[a] = { revealDm: true };
     seat(overrides);
+    store.setState((s) => { s.savedSettlements[0].dossier_edits = [{ part: 'part:history.founding', field: ['reason'], html: '<p>mine</p>' }]; });
     await store.getState().regenSection('history');
     expect(row().gallery_member_overrides).toBe(overrides);
+    // K6.1 (3): the founding's words stand and are told; no person is told of
+    const hand = store.getState().lastRegenerationDelta.hand;
+    expect(hand.wordsStand).toEqual([{ part: 'part:history.founding', name: 'Founding' }]);
+    expect(hand.showingsTaken).toEqual([]);
+    expect(hand.hidden).toEqual([]);
     expect(updateGalleryMetadata).not.toHaveBeenCalled();
   }, 90_000);
 });

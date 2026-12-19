@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from '../../domain/display/galleryVeil.js';
+import { CARD_KINDS, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from '../../domain/display/galleryVeil.js';
+import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
 import { saveDossierPart, setDossierEye } from '../../lib/dossierEdits.js';
@@ -25,20 +26,44 @@ import { isSaveActive } from '../../lib/saveAccess.js';
 /** The last writing of each card address in a row's overrides, read as the server reads it: true where it hides. */
 export function closedCardAddresses(overrides) {
   const out = new Set();
-  for (const d of readShareVeil(overrides).deltas) {
+  const veil = readShareVeil(overrides);
+  for (const d of veil.deltas) {
     const p = parseVeilAddress(d.address);
     if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  }
+  // A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC on 2026-12-18): on a row the
+  // veil never marked, the reader above reads no entry, so the entries are read here; the server enforces them on both
+  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) {
+      if (entry && typeof entry === 'object' && /** @type {any} */ (entry).revealDm === false) out.add(`card:npc:${key}`);
+    }
   }
   return out;
 }
 
 /**
  * THE EYES' STATE, FOR "HIDE ALL SECRETS" (U4, EDIT PAGE 1's): the set of every part whose eye is closed on this row.
+ * A COUNT OF HIDDEN THINGS COUNTS THINGS THAT ARE THERE (EDIT KIT 3, K6.1 point 4): handed the saved record, the set holds only
+ * the parts the record holds; a hide whose thing is gone stays stored on the row (it hides again if the thing returns) and is
+ * in no number a page shows. Handed no record, the set is the row's stored hides, as before.
  * @param {unknown} overrides  the row's `gallery_member_overrides`
+ * @param {unknown} [record]  the saved record (the settlement)
  * @returns {Set<string>}
  */
-export function kitHiddenAddresses(overrides) {
-  return closedCardAddresses(overrides);
+export function kitHiddenAddresses(overrides, record) {
+  const closed = closedCardAddresses(overrides);
+  if (record === undefined) return closed;
+  /** @type {Map<string, Set<string>>} */
+  const ids = new Map();
+  const there = (/** @type {string} */ kind, /** @type {string} */ id) => {
+    if (!CARD_KINDS[kind]) return false;
+    if (!ids.has(kind)) ids.set(kind, new Set(veilCardsOf(record, kind).map((c) => CARD_KINDS[kind].idOf(c)).filter(Boolean)));
+    return /** @type {Set<string>} */ (ids.get(kind)).has(id);
+  };
+  return new Set([...closed].filter((address) => {
+    const p = parseVeilAddress(address);
+    return !!p && p.type === 'card' && there(p.kind, String(p.id));
+  }));
 }
 
 /**
