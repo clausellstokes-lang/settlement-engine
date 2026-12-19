@@ -6,6 +6,8 @@ merge's third round). Seated by the twenty-third chair; start file
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
 PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 07:09 UTC: P6 (the parchment on every paper) in this push; unit (3) pushed at `9e02bd5a1fb9`. Before: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
 `3d0ebb35b75c`; the combined copy merged at `3c42b4742b95` and P5 (the long fade on reading pages) in this push.
+PAPER 3 CLOSED at its line, 10:30 UTC on 2026-12-19 (units (2), (3), (4), Forge's head, (4b) pushed and read by the chair;
+(4c), (5) and (6) open: RESUME PLAN point 0).
 PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating message's point 5 is its order: units (2) to
 (6), see RESUME PLAN). Unit (2): ONE PLAIN MERGE of the combined copy at `8b5130350a1a`: the lane's tip was its ancestor,
 so the merge is a fast-forward; no file met.
@@ -452,8 +454,8 @@ BUILT:
   placing, its mark); green. PLANT: its offset `1813` made `1814` in `paperPop.css`: the placing case red; taken out,
   sha256 `8295bc28...10802` equal. Green by name also: `authModalKeyGuard`, `signinRoadsInPlace`, `signinPromisesAccount`,
   `signInNextReason`, `authMobileReflow`, `signinSheet`, `pinnedFooter`, `arrowHeader` (109 cases).
-- SEEN, FOR STRIKING: the dark head band now stands inside the paper as a dark block with straight sides (the paper runs
-  on round it); it is the dialog's head, not its edge.
+- SEEN: the dark head band now stands inside the paper as a dark block with straight sides. NOT ACCEPTED by the chair
+  (10:24 UTC): it is (4c) in the RESUME PLAN.
 - Pictures: `pictures/p4b/CONTACT-SHEET-P4b.jpg`.
 
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
@@ -566,6 +568,20 @@ Nothing.
    a painting): the census by the measure of straightness in one table, then each that shows a straight run takes an
    edge of its own (long fade, soft tear, no two alike, words never on thinned paper, contrast held). A paper on a
    settlement's page and the bookmark's box wait for (5).
+   (4b) DONE at `d9cd16ef0a33`, READ WHOLE BY THE CHAIR (10:24 UTC): it stands, the two lines beyond its word included.
+   (4c) NEXT, NOT BEGUN (the chair's word of 10:24 UTC; PAPER 3 closed at its line before it): THE SIGN-IN DIALOG'S DARK
+   HEAD BAND. Its FOR STRIKING item was not accepted: the band's straight sides and top inside the torn paper break the
+   owner's rule. DRAWING ONLY: the band's two sides and its top take a tear of the paper's own (its own number), the band
+   keeping its height, its words, its Close and every behaviour letter for letter; one case in
+   `tests/build/paperEdge.test.js` red first, a plant, the sha256 equal after; pictures at 1440 and 390 old beside new
+   (old = `d9cd16ef0a33`); pushed alone; the chair reads its diff whole. A WAY (untried, PAPER 3's): the header is the
+   first child `<div>` of the dialog in `src/components/AuthModal.jsx` (inline `background: linear-gradient(to right,
+   ${INK}, ${INK_DEEP})`, padding `SP.lg`/`SP.xl`); give it one class (e.g. `paper-pop__head`) and in
+   `src/styles/paperPop.css` mask it by the solid less three of the pages' strips (`--paper-strip-l`, `-r`, `-t`, already
+   on `.paper-pop` from `paperPopStrips.css`), drawn over bands narrower than its padding (about 16 px at the sides, 12 at
+   the top, so the title and the Close stand on full dark), placed by numbers of its own (`paperOffsets('pop:sign-in:head')`
+   as constants, held by the case). The paper's own layer (::before) lies under it, so where the band thins the cream
+   shows. Measure the band's longest run with the inking tool (paint the header black alone) before and after.
    (5) AFTER EDIT MODE STANDS IN THE COMBINED COPY (the chair names the sha after merge 16 by message): one plain merge;
    then, if (3) allowed, a settlement's page its own edge and the bookmark's box its own edge
    (`src/components/OutputContainer.jsx` and `src/components/organic/dossierRail.css` by the smallest lines, FOR THE
@@ -573,6 +589,13 @@ Nothing.
    (one saved settlement at 1440 and 390, two side by side, a made draft at `/forge`); MEASURE ONLY the two inline
    grounds of `OutputContainer.jsx`.
    (6) LAST: every page's paper, old (`8b5130350a1a`) beside new, each with its longest straight run, one contact sheet.
+   PAPER 3's TOOLS (scratch, lost with its container; rebuild from this description): an e2e build per tree
+   (`vite build --mode e2e --outDir <dir>`, served by `vite preview --outDir <dir> --port <n>`); a made draft reached by
+   pressing "Forge this exact" on `/home` at 1440 (at 390 open at 1440, then resize); the inker: inject a sheet that hides
+   `body *`, shows the one paper, paints it (or its ::before) black on white, screenshot; the run: per side the first pixel
+   at 15/50/85 per cent strength from outside, the longest stretch inside 4 px (corners left out); the scroll measure as in
+   unit (3); e2e cases under a scratch config (`testDir` the repo's `e2e`, `baseURL` the preview, `executablePath`
+   `/opt/pw-browsers/chromium`, traces off), never committed.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file
    (`prompts/START-PAPER-1.txt`), Z-14 and every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to
