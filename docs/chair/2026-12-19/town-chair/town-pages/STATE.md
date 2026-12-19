@@ -695,8 +695,12 @@ Cases: the two person files 18 of 18; the moved copy cases green; files equal af
 
 ## RESUME PLAN
 
-TOWN PAGES 4 (about 12:00 UTC): THE PERSON'S PAGE IS BUILT AND PUSHED (above); it waits on the town chair's read and the
-twenty-third chair's read of the kit lines. A successor: read as point 1 below, stand at the tip, `npm ci`; nothing of this lane's
+TOWN PAGES 4 IS CLOSED (about 13:10 UTC on 2026-12-19, on the chair's word of 12:59 UTC). Everything ordered of this seat is
+built, pushed and read by the twenty-third chair: the person's page and a new person ((A) to (D)), the three things of 12:11 UTC,
+the force warnings and the style law's row, the dossierRailLive re-aim, a refused page's Cancel alone (person and adding pages),
+the name field's limit, the comment nits of 12:56 UTC, and the refused page's gap (style, after the comments), with the canon
+picture retaken (`person-{1440,390}-7-canon-constraint`). The kit lines, NPCsTab.jsx's lines, NpcLifecycleControls.jsx's lines and
+the style law's two files are FOR THE MERGER (named above). NOTHING OF THIS LANE'S ORDER IS LEFT UNBUILT. A successor: read as point 1 below, stand at the tip, `npm ci`; nothing of this lane's
 order is left unbuilt; build only what a chair's word names. Cases to run by name now include
 `tests/ui/townPagesPersonQuill.test.jsx` and `tests/security/townPagesPersonOneDoor.test.jsx`. The picture script is not kept in
 the tree: the recipe below, then the NPCs page under "World" (`#sf-group-world`, `#sf-tab-npcs`), the quill `.ek-mark--quill`,
