@@ -4,7 +4,7 @@
  * night: "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which
  * shoots it to the very top", "Tabs should be renamed to pages"). On the real dossier of two stored test towns, as the maker's page,
  * a private link's reader's page and a Gallery settlement's page: Institutions lists one entry a category run, by the word the page
- * prints on the run's first card; NPCs one entry a group, by its printed label and count; a page that draws no heading (Outlook)
+ * prints on the run's first card; NPCs one entry a group, by its printed label (its count not drawn, unit (d)); a page that draws no heading (Outlook)
  * lists "Pages" alone. The list names nothing the page does not draw: every entry is a run or a group that very page draws, and a
  * group the page stops drawing (the filter) takes its entry with it.
  */
@@ -82,11 +82,15 @@ describe('J6: THE LIST ON THE PAGES THAT HAD NONE', () => {
         expect(drawn.length, 'the page draws its runs').toBeGreaterThan(3);
         expect(listOf(c)).toEqual([['#top', TOP_LABEL], ...drawn]);
       }, 120000);
-      test(`${seed}, ${face}: NPCs lists each group the page draws, by its printed label and count`, async () => {
+      // RE-AIMED (EDIT TABS 7, unit (d), the owner's order of about 08:15 UTC on 2026-12-19: "Please remove the 3 active in the
+      // bookmark. Economic flows is section header. Please do this for all counterparts accross the dossier."): a group's entry is
+      // its printed label alone; its printed count stands on the page and is not drawn in the link (was: the label and the count).
+      test(`${seed}, ${face}: NPCs lists each group the page draws, by its printed label alone (its count not drawn)`, async () => {
         const c = await open(seed, face, 'world', 'npcs');
         const drawn = [...column(c).querySelectorAll('h3.lk-group')].map((g) => {
           const label = g.querySelector('.lk-group__text [id]');
-          return [`#${label.id}`, `${label.textContent} ${g.querySelector('.lk-group__count').textContent}`];
+          expect(g.querySelector('.lk-group__count').textContent, 'the page keeps the count').toMatch(/\d/);
+          return [`#${label.id}`, label.textContent];
         });
         expect(drawn.length, 'the page draws its groups').toBeGreaterThan(0);
         expect(listOf(c)).toEqual([['#top', TOP_LABEL], ...drawn]);

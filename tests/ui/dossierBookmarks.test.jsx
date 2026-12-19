@@ -62,11 +62,13 @@ const Page = ({ n }) => <div className="lk-page">{Array.from({ length: n }, (_, 
  * `bar`: the dossier's dark bar pinned above the frame at the header's foot (41), carrying the one hook (organic/DossierBar.jsx). */
 // RE-AIMED (CURES LOOK 4, unit (k)): the owner's page is handed Share too, a line that stands while Export and Edit wait for launch
 // (hidden now); was Export and Edit alone.
+// RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages; the owner's page is handed Session mode in
+// its place, a line that stands now (was Share).
 const inCard = ({ owner = true, n = 5, bar = false } = {}) => (
   <div className="lk-dossier-card" style={{ borderTopWidth: '1px', borderLeftWidth: '1px', borderStyle: 'solid' }}>
     {bar && <div data-dark-bar="" style={{ position: 'sticky', top: '41px' }} />}
     <DossierRail name="Hand" settlement={{ name: 'Dunham', tier: 'town', population: 2400, config: {} }}
-      save={owner ? { id: 'bm-save', name: 'Dunham', aiData: {} } : null} handlers={owner ? { onExport: vi.fn(), onEdit: vi.fn(), onShare: vi.fn() } : null}><Page n={n} /></DossierRail>
+      save={owner ? { id: 'bm-save', name: 'Dunham', aiData: {} } : null} handlers={owner ? { onExport: vi.fn(), onEdit: vi.fn(), onSessionMode: vi.fn() } : null}><Page n={n} /></DossierRail>
   </div>
 );
 async function mount(el) {
