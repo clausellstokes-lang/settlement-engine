@@ -138,6 +138,23 @@ The dealing rides the late chunk. Not measured: the browser's raster time per ma
 
 RE-AIMED for (B2): none. `blotOutlines.test.js` still holds the set and its place-dealing, which are now the fallback.
 
+## THE CHAIR'S BOUNDS OF 05:04 UTC ON (B1)'s SCRIPT (they reached this lane after (B2) was pushed)
+
+- (c) PLANT RUN: in `lib/blotReach.js` the halfway cut was switched off (areas left at their full patch). Both "(1)(2)" cases
+  of `e2e/blot-reach.spec.js` went red: the neighbour's area took the corner ("blot: the pointer at 714,348 wakes it"; "act:
+  the pointer at 46,541 wakes it"). The plant is out; the file's sha256 is equal before and after
+  (4b696adbdb8348771483cd41fcaf9dbdc2a9c4f131b7db104b71a3425f7ad172).
+- (b) HOLDS: the script reads layout only on a frame after a change of the page's tree or of a control's state, a resize, the
+  fonts settling, or a sheet loading. It reads nothing while the pointer moves or the page scrolls. It is in the late chunk.
+- (a) NOT YET MET, PUT TO THE CHAIR: the script draws every kind's area, including the kinds whose gap is constant. Also
+  put to the chair: where two patches overlap (sub tabs edge to edge, 16 px of patch between them), "each area holds its
+  whole patch" and "no two areas overlap" cannot both hold. The lane cuts at the halfway line.
+- `blot-inks.css` (PAPER 1's find): a real fault. Since BLOT 1, two generators write one folder: `scripts/gen-organic-vars.mjs`
+  writes `src/styles/blot/blot-inks.css`, and this lane's generator claims the whole folder. Two cures are put to the chair:
+  (i) move the inks file out of the folder, which touches `gen-organic-vars.mjs`, two tests and two comments, none of them
+  this lane's; or (ii) the blot generator names the inks file as the other generator's, which is a row that lets a file off a
+  guard (a KEPT stop). Not cured.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. Before the late sheet, a blot's words stand in the BODY'S ink, not in the ink's own colour. The gold and the sepia fall
@@ -178,7 +195,9 @@ Nothing yet. No stored picture or figure was moved.
    `E2E_BASE_URL=http://localhost:4301 npx playwright test -c <scratch config> e2e/blot-reach.spec.js`. The scratch config
    points `launchOptions.executablePath` at `/opt/pw-browsers/chromium`, sets traces off, and has no webServer. Never commit
    it.
-2. (B1) is whole. The hook runs the unit gates at the push. The browser cases are run by name only.
+2. (B1) and (B2) are built. OPEN: the chair's bound (a) (a sheet alone for the constant-gap kinds), the (a)/(c) conflict, and
+   the cure for `blot-inks.css`. Each waits on the chair's word (see THE CHAIR'S BOUNDS above). The hook runs the unit
+   gates at the push. The browser cases are run by name only.
 3. (B2) IS BUILT (above). What was planned for it is kept below for the record:
    - Move the recipe into one module that both the generator and the page import.
    - `lib/blotReach.js` (or a sibling) deals each blot a 32-bit number: fnv of the page's path, the blot's words and its
