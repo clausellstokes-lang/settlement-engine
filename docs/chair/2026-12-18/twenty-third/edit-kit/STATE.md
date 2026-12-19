@@ -189,6 +189,8 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 
 ## WORDS, old beside new
 
+- THE SWITCH AS DRAWN (EDIT KIT 3), NEW, the chair's words, FOR THE OWNER to strike: a card's eye the share holds back to start
+  with is named "Hidden from readers to start with".
 - K6.1 (3), THE REPORT (EDIT KIT 3), every line NEW (old: none; the card had no such block), RULED BY THE CHAIR at 23:49 UTC AND
   HELD FOR THE OWNER: the label "Your hides and words"; "Still hidden: {name}, new here"; "Still hidden: {A} and {B}, a new tie";
   "Still hidden: {issue}, a new conflict"; "Still hidden: {name}, regenerated" (an event, a tension); "No longer shown: {name}'s
@@ -243,10 +245,20 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 
 ## SIGNED BY THE SEAT (N-96), EDIT KIT 3
 
+- `tests/security/editKitSwitch.test.jsx`, re-aimed by the chair's ruling of 01:41 UTC, OLD beside NEW: the No case, OLD "every
+  secret's own writing taken out, shown and hidden, with every old true", NEW "only the secrets' own writings that read hidden go;
+  every shown writing and every old true stand, deep-equal; nothing else moves; twice equals once", with one case more (No then
+  Yes takes the kept shown writings and old trues out); the last close's cases, OLD the store's writer called, NEW the server's
+  writer called once with the row and Yes and the store laid only after it resolves, a rejecting writer laying nothing, and no
+  call from a card's eye, at a stored Yes, while a secret reads open, or on a private link.
 - `tests/store/updateSavedSettlementAllowlist.test.js`: its census `CENSUS_KEYS` gains `dossier_edits`, the row this lane's
   own key adds (the chair's word of 23:49 UTC).
 
 ## CHOICES MADE, FOR STRIKING
+
+- THE SWITCH AS DRAWN (EDIT KIT 3): the kit's `cardEye` reads the same rule as `cardEyeState` from the veil's defaults resolved
+  once a row (memoized), not by calling it for every card; the kit's `isHidden` reads a held-back card as closed, so it keeps its
+  closed mark out of Edit mode too.
 
 - K6.1 (3) (EDIT KIT 3): the report's block opens the card by itself where a regeneration changed nothing else (unlike the DM's
   fields, which never summon the card): the maker is told where the hand stands; the header's count of changes is unmoved.
@@ -334,6 +346,14 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
   branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.
 - K6.1 (3) (EDIT KIT 3): `src/components/primitives/RegenerationDeltaCard.jsx`, GRANTED for the block alone: one import, the
   block's lines added to `countItems`, and one `Section` before the summary lines.
+- THE SWITCH AS DRAWN (EDIT KIT 3): the Sharing form (`MakerSharing.jsx`, the page's) draws "Hide all secrets" by `switchDrawn`
+  and writes the switch with `overridesAfterSwitch`'s overrides in one update of the row; the kit's own eyes keep reading the
+  stored switch (`secretsSwitchOf`).
+- RED ON THE BASE, NOT THE KIT'S (EDIT KIT 3, measured by name on the tip `f7886f48` and on the combined copy `3dec08d4`, the
+  same assertion on both, nothing changed): `tests/store/lifecycleRoundTrip.test.js` "settlements DB: read columns, writer
+  columns, and no orphaned write" (the read column `gallery_summary` not in its register) and "a clear retires this tab's own
+  draft, and only its own"; `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE" (`HowToUse.jsx` imports the part
+  beside `OutputContainer.jsx`).
 - K6.1 (4) (EDIT KIT 3): EDIT PAGE's "Hide all secrets" reads the eyes through `kitHiddenAddresses`: where it shows a number,
   it hands the saved record as the second argument, so the number counts only things that are there.
 - K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
@@ -419,7 +439,16 @@ J. DONE, each pushed alone, in this order: K6.1 (1) (a) to (d) with K6.1 (2) (`5
    `dossier_edits` in the store's patch list (`57bfeec5`); a member's hide on every row (`517256a1`); the report's block drawn
    (`4ad0e00f`); K6.1 (4), the count (this push). The one measure more and the answer on the first press of an eye on an
    unmarked row went to the chair by message only.
-K. NEXT: nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
+K. (ii) THE SWITCH AS DRAWN (the chair's ruling of 01:13 UTC on 2026-12-19): BUILT, EDIT KIT 3, one push: `switchDrawn`,
+   `overridesAfterSwitch`, the last close in the eye's door, and `cardEyeState` with the kit's `cardEye` (editKitState.js) and its
+   drawing in PartMarks.jsx. Case `tests/security/editKitSwitch.test.jsx` 13, red first on `2f7ebf42`; eight plants, each red,
+   sha256 equal after. TWO CHANGES (the chair's ruling of 01:41 UTC), one push: (A) the last close writes the server's row
+   first, through `writeSwitchToRow(saveId, hideAll)` (`src/lib/dossierEdits.js`, the switch alone by the Sharing form's own
+   path), the hook's writer `setSwitch`, and lays the store only once it has resolved; (B) a press of No takes nothing from
+   readers before the update. Cases `editKitSwitch.test.jsx` 14 and `editKitSwitchWriter.test.js` 2, red first on `5cd86f03`;
+   six plants, each red, sha256 equal after. STILL ON THE CHAIR'S WORD AND NOT BEFORE (BY LABEL ONLY): (i) THE NAME RULE FOR THE MAKER'S WORDS, when
+   the server's shape stands.
+   Nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
    chair's message; it runs first, by name, all green at this push: tests/security/editKitCarry.test.js, editKitCarryFold.test.js,
    editKitSecretTrue.test.jsx, editKitRegenReport.test.js, editKitUnmarked.test.jsx, editKitHiddenCount.test.js,
    editKitSecretEye.test.jsx, editKitSignedOut.test.jsx, editKitOneEye.test.jsx, editKitPage.test.jsx, editKitInert.test.jsx;
