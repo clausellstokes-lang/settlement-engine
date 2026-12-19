@@ -134,7 +134,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
         {hasFoundry && (
           <div style={{ padding: '0 12px 8px' }}>
             <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Format</div>
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div data-blot-set style={{ display: 'flex', gap: 6 }}>
               {[{ id: 'pdf', label: 'PDF Dossier' }, { id: 'foundry', label: 'Foundry VTT Module' }].map(opt => (
                 <Button
                   key={opt.id}
@@ -159,7 +159,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
         {hasAi && (
           <div style={{ padding: '0 12px 4px' }}>
             <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Source</div>
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div data-blot-set style={{ display: 'flex', gap: 6 }}>
               {[{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }].map(opt => (
                 <Button
                   key={opt.label}

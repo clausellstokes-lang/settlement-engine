@@ -86,34 +86,44 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900
     expect(box.wrap).toBe('wrap');
   });
 
-  test(`(b) the Surveyor card reads straight down, its CTA level with the Wanderer's, at ${viewport.width}px`, async ({ page }) => {
+  // RE-AIMED (CURES BROWSER 2, the chair's word of 20:22 UTC on 2026-12-18): since SITE-PAGE PRICING 4 (B) (`66d543bcfe`) the
+  // plans stand in one ruled table and the Surveyor is a block of its own, `section[aria-labelledby="tier-surveyor-name"]`. KEPT
+  // the two assertions that still have a subject: no paragraph box grows past its text; the block's own children sit one gap
+  // apart (the old ceiling of 24). RETIRED BY THAT RULING, BY NAME: "the CTAs stay level" (the Surveyor's against the
+  // Wanderer's): the plans no longer stand side by side, so there is no level to hold; where each plan's press stands is
+  // pinned by tests/ui/pricingPageBands.test.jsx, "tier-row cards: the CTA is last ...".
+  test(`(b) the Surveyor's block reads straight down: no paragraph grows past its text, its children one gap apart, at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/pricing');
     await settleRoute(page);
-    const surveyor = page.locator('article[aria-labelledby="tier-surveyor-name"]');
+    const surveyor = page.locator('section[aria-labelledby="tier-surveyor-name"]');
     await expect(surveyor).toBeVisible({ timeout: 20_000 });
     const m = await page.evaluate(() => {
-      const card = (id) => document.querySelector(`article[aria-labelledby="${id}"]`);
-      const s = card('tier-surveyor-name');
+      const s = document.querySelector('section[aria-labelledby="tier-surveyor-name"]');
       const kids = [...s.children];
       const rect = (el) => el.getBoundingClientRect();
-      const paragraphSlack = kids.filter((k) => k.tagName === 'P').map((k) => {
+      const paragraphSlack = [...s.querySelectorAll('p')].map((k) => {
         const range = document.createRange();
         range.selectNodeContents(k);
         return rect(k).height - range.getBoundingClientRect().height;
       });
-      const contentGaps = kids.slice(1, -1).map((k, i) => rect(k).top - rect(kids[i]).bottom);
-      const cta = (el) => el.children[el.children.length - 1];
-      return {
-        paragraphSlack,
-        contentGaps,
-        surveyorCtaBottom: rect(cta(s)).bottom,
-        wandererCtaBottom: rect(cta(card('tier-wanderer-name'))).bottom,
-      };
+      const contentGaps = kids.slice(1).map((k, i) => ({
+        gap: rect(k).top - rect(kids[i]).bottom,
+        subHead: k.matches('h3.pr-h3-gap'),
+      }));
+      return { paragraphSlack, contentGaps };
     });
+    expect(m.paragraphSlack.length, 'presence control: the block\'s paragraphs').toBeGreaterThan(1);
+    expect(m.contentGaps.length, 'presence control: the block\'s children').toBeGreaterThan(2);
     for (const slack of m.paragraphSlack) expect(slack, 'no paragraph box grows past its text').toBeLessThanOrEqual(6);
-    for (const gap of m.contentGaps) expect(gap, 'the lead, body and key note sit one gap apart').toBeLessThanOrEqual(24);
-    expect(Math.abs(m.surveyorCtaBottom - m.wandererCtaBottom), 'the CTAs stay level').toBeLessThanOrEqual(2);
+    // RULED (the chair, seating CURES BROWSER 3, 2026-12-18): the block's gaps measure 24, 16, 32, 8, 16, 16, 32, 8 px, and
+    // the two of 32 stand above its two sub-heads, which the sheet gives that gap by name (`.sg .pr-h3-gap`, 32 px). OLD: every
+    // gap at most 24. NEW: every gap at most 24, BUT the gap above a sub-head of that class, which is exactly 32.
+    expect(m.contentGaps.filter((g) => g.subHead).length, 'presence control: the block\'s sub-heads').toBeGreaterThan(0);
+    for (const { gap, subHead } of m.contentGaps) {
+      if (subHead) expect(Math.round(gap), 'the gap above a sub-head is the sheet\'s 32').toBe(32);
+      else expect(gap, 'the block\'s children sit one gap apart').toBeLessThanOrEqual(24);
+    }
   });
 }
 
@@ -194,7 +204,9 @@ test('the TABLET landing keeps the below fold, and its two-column track never ex
   const widths = await page.evaluate(() => ({
     scroll: document.documentElement.scrollWidth,
     client: document.documentElement.clientWidth,
-    forgeTrack: getComputedStyle([...document.querySelectorAll('#forge > div')].find((d) => getComputedStyle(d).display === 'grid')).gridTemplateColumns,
+    // RE-AIMED (CURES BROWSER 2): each cream scene of Home's lower part stands on one sheet of paper (CURES LOOK 4 (h1)(a),
+    // `e5991aa32d`), so the two-column grid is the first grid inside the scene's sheet, no longer the scene's own child
+    forgeTrack: getComputedStyle([...document.querySelectorAll('#forge div')].find((d) => getComputedStyle(d).display === 'grid')).gridTemplateColumns,
   }));
   expect(widths.scroll).toBeLessThanOrEqual(widths.client);
   expect(Number.parseFloat(widths.forgeTrack)).toBeLessThanOrEqual(widths.client);

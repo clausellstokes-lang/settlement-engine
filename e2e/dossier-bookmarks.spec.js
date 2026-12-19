@@ -202,7 +202,9 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
   // show; the box stands for its actions (old: `expect(m.pin).toBe(false)`, for the chair's signing).
   test('a signed-out visitor\'s draft: the box stands for its actions; the column the frame\'s whole width', async ({ page }) => {
     await page.goto('/create');
-    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    // RE-AIMED (CURES BROWSER 3), as e2e/draft-actions-box.spec.js was: signed out the forge is the one gold button "Forge a
+    // settlement" (CURES LOOK 3, unit (27)); a member's forge reads "Forge a town"
+    await page.getByRole('button', { name: 'Forge a settlement', exact: true }).click();
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
     for (const [width, height] of WINDOWS) {
       await page.setViewportSize({ width, height });

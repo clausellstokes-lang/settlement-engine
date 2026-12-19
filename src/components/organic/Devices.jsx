@@ -440,7 +440,7 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
             <a key={g.id} role="tab" aria-selected={g.id === active} className={cx('lk-tabs__group', g.id === active && 'is-on')} href={`#${g.id}`}>{g.label}</a>
           ))}
         </div>
-        <div className="lk-tabs__subs" role="tablist">
+        <div data-blot-set className="lk-tabs__subs" role="tablist">
           {tabs.map((t) => (
             <a key={t.id} role="tab" aria-selected={t.id === activeTab} className={subClass(t)} href={`#${t.id}`}>{t.label}</a>
           ))}
@@ -463,7 +463,7 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
           onGroup ? () => onGroup(g.id) : undefined, g.label))}
       </div>
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
-      <div className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
+      <div data-blot-set className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
         onKeyDown={onTab ? onTabKeys(tabs.map((t) => t.id), activeTab, onTab, tabId) : undefined}>
         {tabs.map((t) => tab(t.id, t.id === activeTab, subClass(t), tabId(t.id), onTab ? () => onTab(t.id) : undefined,
           t.label, `${idPrefix}-panel-${t.id}`))}

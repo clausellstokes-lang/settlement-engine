@@ -32,7 +32,7 @@ import {
 // dim); the decorative hairline is pinned as a negative control (fails as text).
 import { INK as OINK, FIELD_INK, INK_TEXT_STEPS, FIELD_TEXT_STEPS } from '../../src/design/organic/ink.js';
 import { RUBRIC, FIELD_RUBRIC } from '../../src/design/organic/rubrication.js';
-import { INSTRUMENT, FIELD_INSTRUMENT } from '../../src/design/organic/instruments.js';
+import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from '../../src/design/organic/instruments.js';
 // THE LANTERN TABLE (C14) — the four lamp-tone kind accents (moss/gold/slate/ember)
 // worn by TableView on its umber field ground; pinned per-state below.
 import { LAMP_ACCENTS } from '../../src/design/organic/lampTones.js';
@@ -485,6 +485,39 @@ describe('THE INK BLOTS: each ink carries the boundary, each word reads on its i
   });
   test('not pressable: the words on the faint wash >= 4.5:1', () => {
     expect(ratio(INSTRUMENT.blotWashInk, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+});
+
+// THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18, "Black means chosen but let's add grey"; point (3) of the
+// chair's six). While the pointer is on another choice of its set, the chosen one turns grey: the chosen black thinned
+// upon the paper. Its words read on it like every other pair; it carries the boundary as every ink does; and the three
+// states of a choice never read alike: lighter than the black, darker than the wash of a press that cannot be pressed,
+// each by 3:1 at least, and set apart from the sepia of an ordinary press by its words, the paper's where the sepia's
+// are the deepest ink.
+describe('THE GREY BLOT: the chosen black thinned, its words readable, never like its neighbours (BLOT 1)', () => {
+  const G = LATE_INSTRUMENT.blotGrey;
+  const W = LATE_INSTRUMENT.blotGreyInk;
+  test(`its words on it >= ${AA_TEXT}:1`, () => {
+    expect(ratio(W, G)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+  test(`the grey against CARD and PARCH >= ${AA_UI}:1`, () => {
+    expect(ratio(G, CARD)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+  });
+  test('lighter than the chosen black and darker than the wash, by 3:1 from each; its words the black\'s', () => {
+    expect(ratio(G, INSTRUMENT.blotChosen)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(G, PARCH)).toBeLessThan(ratio(INSTRUMENT.blotChosen, PARCH));
+    expect(ratio(G, PARCH)).toBeGreaterThan(ratio(INSTRUMENT.blotWash, PARCH));
+    expect(W).toBe(INSTRUMENT.blotChosenInk);
+    expect(W).not.toBe(INSTRUMENT.blotSepiaInk);
+  });
+  test('it is the black thinned, warm: its channels lie on the line from the chosen black to the paper', () => {
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [k, p, g] = [rgb(INSTRUMENT.blotChosen), rgb(INSTRUMENT.blotChosenInk), rgb(G)];
+    const t = (g[0] - p[0]) / (k[0] - p[0]);
+    for (let c = 0; c < 3; c += 1) expect(Math.abs(Math.round(k[c] * t + p[c] * (1 - t)) - g[c])).toBeLessThanOrEqual(1);
+    expect(g[0]).toBeGreaterThan(g[2]); // warm: more red than blue, as the paper and the ink are
   });
 });
 

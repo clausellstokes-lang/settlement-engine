@@ -113,6 +113,11 @@ export const SETTINGS = Object.freeze({
   // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
   // dark bars' own noise and head band. It has no ends and no foot.
   strip: Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [0, 0], head: [34, 34], foot: [0, 0], strip: true, every: true }),
+  // THE FORGING SCREEN'S PAPER (FORGING 1; the twenty-second chair's Y-23 point 3 and drawings/FORGING-BOX.md, "THE EDGE,
+  // TIGHTER"): the paper under the forging screen's words over the journey film dissolves in about half the distance the
+  // pages' paper does and still wanders, by a steeper slope and a third octave inside shorter bands, in place of the one
+  // profile; the frequency by this script's own rule, 0.28 over the mean side band (60 px). A mask, as the pages' own.
+  forging: Object.freeze({ ...FINAL, slope: 1.5, amp: 1.2, oct: 3, f: +(0.28 / 60).toFixed(5), side: [56, 64], head: [44, 50], foot: [52, 60] }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.

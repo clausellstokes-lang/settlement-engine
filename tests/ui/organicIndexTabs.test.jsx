@@ -42,7 +42,7 @@ describe('the kit\'s tabs (unit K2)', () => {
     expect(out).toBe('<nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist">'
       + '<a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#summary">Summary</a>'
       + '<a role="tab" aria-selected="false" class="lk-tabs__group" href="#systems">Systems</a></div>'
-      + '<div class="lk-tabs__subs" role="tablist">'
+      + '<div data-blot-set="true" class="lk-tabs__subs" role="tablist">' // RE-AIMED (BLOT 1): the row is marked as a set of choices
       + '<a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#overview">Overview</a>'
       + '<a role="tab" aria-selected="false" class="lk-tabs__sub is-crisis" href="#crisis">Crisis</a>'
       + '<a role="tab" aria-selected="false" class="lk-tabs__sub is-launch" href="#war">War</a></div></nav>');
