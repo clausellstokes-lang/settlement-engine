@@ -262,3 +262,40 @@ town chair's bounds rules otherwise.
     three rows for the fit's files.
   - 6. NEXT: the crisis kinds on the town chair's word, narrowed by the owner's: the settlement as it stands, no tick,
     history held. The attributes go on (presentation next).
+- **TC-7 THE CHAIR RULES THE BOUND: REGENERATE HOLDS, THE FORGE'S OWN SHAPE, THE LAST HAND WINS, THE DOOR MIRRORS THE
+  ROW'S TOGGLES. THE GOODS TAKE THE SIMULATOR'S OWN WORDS ONLY. THE CRISIS KINDS: THE POWERS AS THE WORKING GIVES THEM**
+  (written 03:37 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 03:36 UTC. (1) The town chair's reading of the owner's two words stands. (2) AN EDITOR'S
+    CHANGE HOLDS THROUGH THE PAGE'S REGENERATE; nothing a maker added by hand is replaced silently; LEFT says by code
+    what Regenerate gives back. (3) THE FORGE'S OWN SHAPE AND NOTHING NEW: the editor writes the institution's
+    setting in exactly the three fields the forge page writes; THE LAST HAND WINS; no mark, no former value; the
+    proposal of TC-5 point 3 is REFUSED (no new stored shape). (4) THE ROW'S KEY: allowed, not now and not on a town
+    lane (the store's helper file is the editing kit's lane's). NOW: the door mirrors the record's changed toggles
+    into the returned town's own institutionToggles, in the domain code alone, with cases. AFTER EDIT MODE'S ROUND IS
+    MERGED, on THE CHAIR's word, on a lane holding the combined copy: the allow list's line, the Save's write of the
+    key, the durable write passing the other toggle bags unchanged, each with a case; and then the editor's Save must
+    leave the maker's words and the share's hides on the row equal. (5) The find that is not the editor's is THE
+    CHAIR's; nothing is built toward it. A CORRECTION OF THE TOWN CHAIR'S: TC-5 called that store file "of no lane";
+    it is another lane's.
+  - 2. ORDERED: UNIT (T2) on the institutions' lane after the crisis kinds: writeToggles writes the forge's three
+    fields, the last hand wins, the "letter for letter" case re-aimed (an add then its removal leaves the row
+    excluded). UNIT (D-3) on the people's lane: the door's mirror of the one key, measured first against the row's
+    real shape, the other bags untouched. OWED AFTER EDIT MODE'S ROUND (collected here): the Save's write and the
+    allow list's line; the case that the Save leaves the kit's words and hides equal.
+  - 3. THE GOODS, RULED AFTER A STOP: the catalogue of goods names few of a forged town's own labels (22 of 123
+    exports, 60 of 113 imports). NO TYPED WORDS, THE SIMULATOR'S OWN ONLY: an added export is a label of the fit's
+    goods universe; an added import one of that universe or one the catalogue names; any other is refused bad_good;
+    a removal takes any label the list holds. Built at dd51fe35daaf032c96faf95185ca720ff6807d31 (houseGoods.js ::
+    importChoices lists the import side for the page), READ (the diff): STANDS; choice 24 STANDS. Owed: an alias is
+    stored as the catalogue's own label, not as typed. The tick's LEFT line is out (c3c0a74a86f0, on the builder's
+    word). FOR LATER, nothing built: the import writer's own vocabulary gathered as one list.
+  - 4. THE CRISIS KINDS, RELEASED AND RULED AFTER A STOP. Measured on the fourteen towns: a siege raises a power
+    holding 12 to 37 of 100 and the simulator re-weighs every other power around it; held out, the rest sum to 63 to
+    88. RULED: the powers are taken as the working gives them, raised and dropped alike, the whole unit, listed by
+    power; the people are held in this unit; LEFT by code: power_without_member, power_faces_not_made,
+    membership_power_gone, seat_empty; power_not_raised is dropped from TC-1 point 6 (d). THE SECOND UNIT, on a later
+    word: the raised power's faces by the people's own add, and what becomes of a dropped power's members.
+  - 5. PEOPLE, READ (the diffs of personAttribute.js) AND STANDING: the presentation at
+    3e0a02e224c528f0a101bcc7cb76b576e99253dc (choices 33, 34 stand) and the tie at
+    1cbd0943d5fa9b10bf2489f71a0c2d186d3ea4f3 (choices 35, 36 stand). NOT RUN by the town chair: the cases. Five
+    attributes remain (secret, standing, temperament, title, name); the builder is past half its line.
