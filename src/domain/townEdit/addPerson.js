@@ -54,10 +54,12 @@ import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../gen
 import { RANKS } from '../../generators/people/castPowers.js';
 import { assignHandlers, criminalHousesOf, dealAllegiances } from '../people/allegiance.js';
 import { RUNG_KEYS, rungBandsForTier } from '../density/densityRungs.js';
-import { heldCardLine } from '../../data/people/personMention.js';
+import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
 import { drawTies } from '../../generators/people/ties.js';
-import { dealGoals } from '../../generators/people/goals.js';
+import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
+import { dealRareSecrets } from '../../generators/people/rareSecrets.js';
+import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -263,8 +265,20 @@ function apply(settlement, change) {
 
   // 6. THE GOAL, every other person kept
   const kept = new Set(people.map((p) => String(p.id)));
-  const dealt = list(dealGoals(settlement, cast, relationships, stream.fork('goals'), { keep: kept })).find((c) => c.id === id);
+  const goaled = list(dealGoals(settlement, cast, relationships, stream.fork('goals'), { keep: kept }));
+  const dealt = goaled.find((c) => c.id === id);
   if (dealt) card = dealt;
+
+  // 7. A1, THE FORGE'S PASSES AFTER THE GOALS, every other person kept (generateSettlementPipeline.js, the regeneration's
+  // tail): the very rare secret (people/rareSecrets.js :: dealRareSecrets, a family the town has not filled), a want its
+  // secret refuses (goals.js :: refuseWantsBesideSecrets), the reflexives bound (personMention.js :: boundReflexives), and
+  // the town's pass of the "How they deal" pairs (people/dealingLinesOfTown.js); keyed on the town's seed and the card's id
+  const after = [...people, card];
+  const rare = list(dealRareSecrets(settlement, after, relationships, { seed: String(seed), keep: kept, worldLaw }));
+  const refused = list(refuseWantsBesideSecrets(settlement, rare, relationships, { keep: kept, receiptsOf: goaled }));
+  const bound = refused.map((c) => (c.id === id ? rec(boundReflexives(c)) : c));
+  const paired = list(dealingLinesOfTown(bound, String(seed), { keep: kept }));
+  card = paired.find((c) => c.id === id) || card;
 
   settlement.npcs = [...people, card];
   settlement.relationships = relationships;

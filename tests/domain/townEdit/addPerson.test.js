@@ -21,6 +21,7 @@ const { birthFactsOf } = await import('../../../src/domain/facts/factsOf.js');
 const { resolveGenerationContentProfile } = await import('../../../src/domain/generationContentProfile.js');
 const { resolveGenerationWorldLaw } = await import('../../../src/generators/generationContext.js');
 const { RUNG_KEYS, rungBandsForTier } = await import('../../../src/domain/density/densityRungs.js');
+const { heldCardLine } = await import('../../../src/data/people/personMention.js');
 
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
@@ -59,10 +60,12 @@ describe('town editor: add a person', () => {
         // none of its lines is one another person of the town already holds
         const others = s.npcs;
         // a tell or speech repeats only where the town already holds every line of its pool (as the forge does)
-        const tells = new Set(others.map((n) => n.personality?.tell));
-        const speech = new Set(others.map((n) => n.personality?.speech));
-        if (MANNERISMS.some((l) => !tells.has(l))) expect(tells.has(card.personality.tell), town.label).toBe(false);
-        if (SPEECH_PATTERNS.some((l) => !speech.has(l))) expect(speech.has(card.personality.speech), town.label).toBe(false);
+        // (TOWN PEOPLE 3) read in the HELD form (personMention.js :: heldCardLine): a printed line is bound to its person
+        // ("himself"), the pool's is not, so a printed comparison misses a repeat and counts a spent pool as unspent
+        const tells = new Set(others.map((n) => heldCardLine(n.personality?.tell)));
+        const speech = new Set(others.map((n) => heldCardLine(n.personality?.speech)));
+        if (MANNERISMS.some((l) => !tells.has(heldCardLine(l)))) expect(tells.has(heldCardLine(card.personality.tell)), town.label).toBe(false);
+        if (SPEECH_PATTERNS.some((l) => !speech.has(heldCardLine(l)))) expect(speech.has(heldCardLine(card.personality.speech)), town.label).toBe(false);
         expect(others.map((n) => n.plotHooks?.[0])).not.toContain(card.plotHooks[0]);
         if (card.secret) expect(others.map((n) => n.secret?.what)).not.toContain(card.secret.what);
         expect(others.map((n) => n.goal?.short)).not.toContain(card.goal.short);

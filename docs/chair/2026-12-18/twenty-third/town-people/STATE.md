@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3 from that commit)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line on push 19 below)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -40,7 +40,8 @@ and (P3).
 15. CHOICE 14's TWO BOUNDS: `3f00253521ea803d00bed6c14f1b5a5e100ef174`, sent to the chair.
 16. A1's TABLE, alone: `e77aec52acf300720f331bc86fcfaf8ad0751e1b`, sent to the chair.
 17. A3, THE NEWCOMER'S RANK, with the importance band: `f47d66b0f7665f452556505b108f8fb8a6f24910`, sent to the chair.
-18. A1's FIRST LINE, THE HIDDEN ALLEGIANCE: this push.
+18. A1's FIRST LINE, THE HIDDEN ALLEGIANCE: `dc9a015b28e7ed24e6d8496aaada8cd495d44656`, sent to the chair.
+19. A1's PASSES AFTER THE GOALS, with one find for the chair; THE CLOSE OF TOWN PEOPLE 3: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -267,6 +268,8 @@ receipt's page prints its checks and counts, never a finding's evidence.
 
 | CHOICE 14 (a): the first birth forced to a held line, so a re-birth is drawn (births counted by a wrapped `generateSingleNPC`); the typed name, the role (or its holder's form) and the institution stand | `tests/domain/townEdit/addPersonRebirth.test.js` (one forged village, `amend-m2-2`) | GREEN at `703b62e494d1` (the bound held by construction; the case pins it) | the institution dropped on a re-birth: red; the typed name not kept on a re-birth: red; sha `9b55c52631c15618` before and after |
 | CHOICE 14 (b): every birth forced to a held line: eight births, the add stands, the line kept, `left` the newcomer under `dealing_repeated`, R1 holds | same | RED at `703b62e494d1` (the add handed no `left`) | `left` never written: red; sha equal |
+| A1, THE PASSES AFTER THE GOALS: 24 chained adds on each of the fourteen towns: R1 at every add; some newcomer dealt a very rare secret; never of a family another person of the town holds | `tests/domain/townEdit/addPersonPasses.test.js` (about 20 s) | RED at `dc9a015b28e7` (no newcomer dealt one) | the keep set dropped from the rare pass: red (a second `masters` on the hamlet); sha `d4678edd298c881d` before and after. NOT PINNED: the pairs pass's keep set (dropping it reds nothing, the add taking the newcomer's card alone) |
+| T1's guard of a repeated tell or speech read in the held form (a correction of the case, stricter) | `tests/domain/townEdit/addPerson.test.js` | the printed comparison went red on the riverside town once the newcomer was bound (the pool spent in held form) | |
 | A1, THE ALLEGIANCE: on the towns whose born people hold allegiances, 24 chained adds each: some dealt, each in the born shape (the same eight keys, veiled, covert, a criminal house), each handed a handler on the roster; R1 at every add; THE PUT-BACK: an agent whose handler stands off the roster keeps it when a newcomer is dealt | `tests/domain/townEdit/addPersonAllegiance.test.js` | RED at `f47d66b0f766` (no newcomer dealt) | the criminal faces not handed to the roll: red; the handler rule not asked: red (the case first passed it, as it took `handler_none` for an answer; tightened); the put-back dropped: red; sha `b4e45a3fe43eba94` before and after |
 | A3: on the fourteen towns, six faced houses each: the newcomer's rank in each power is the one after the last where every member holds a rank and they number fewer than three (1 where none is left), else none; its importance the band of its best rank, `minor` with none; R1 holds; some ranked and some not | `tests/domain/townEdit/addPerson.test.js` | RED at `e77aec52acf3` (no rank written) | no rank written: red; a fourth rank allowed: red; the band not read: red; sha `bc805b6b9b0b0115` before and after (taken before the one type cast the strict gate asked; no behaviour) |
 | R-7, A3: after the seat stands empty, a person added into the governing power's house holds it again (the case flipped, as the RESUME PLAN said) | `tests/domain/townEdit/removePerson.test.js` | RED at `e77aec52acf3` | no rank written: red; sha equal |
@@ -445,10 +448,26 @@ standing) IS CARRIED ALIKE. The fields that differ:
 | `generatedAs`, `legitimacyContribution`, `stabilityContribution`, `status` | 0 | 5 | 0 | 0 | `factionRoles.js`: the powers' minted office holders, a kind of person of its own | not owed: an added person is no minted office holder |
 | `crisisIds`, `temporary`, `temporaryKind` | 0 | 1 | 0 | 0 | `steps/resolveCrisisCast.js`: a crisis's temporary person | not owed: an added person is no crisis's temporary person |
 
-NOT SEEN BY A FIELD COUNT, to be measured as A1 is built (choice 6's other three): a very rare secret (the forge's
-`dealRareSecrets` writes it into `secret`, a field every card carries); the political overlay of the forge's whole cast
-enrichment; and the "How they deal" pass of the pairs. Each is dealt to the newcomer by its writer where the writer can
-deal one card with every other kept, or named to the chair where it cannot.
+NOT SEEN BY A FIELD COUNT (choice 6's other three). BUILT (TOWN PEOPLE 3): THE FORGE'S PASSES AFTER THE GOALS, as its
+regeneration's tail runs them (`generateSettlementPipeline.js`), each with every other person kept: the very rare
+secret (`rareSecrets.js :: dealRareSecrets`, with the town's seed and `worldLaw`), a want its secret refuses
+(`goals.js :: refuseWantsBesideSecrets`, `receiptsOf` the goals' deal), the reflexives bound
+(`personMention.js :: boundReflexives`, the newcomer's card), and the town's pass of the "How they deal" pairs
+(`dealingLinesOfTown.js`); the add takes the newcomer's card alone from each, so R1 holds by construction. NOT BUILT,
+NOT YET MEASURED: "the political overlay of the forge's whole cast enrichment" (`narrativeGenerator.js ::
+buildPoliticalNarrative`, called from the cast's enrichment with the roster's held secrets and lines): whether it can
+write one card with the rest held is the next measure.
+
+A FIND, SENT TO THE CHAIR (its word asked, the pass kept meanwhile): over 336 chained adds (24 a town, the fourteen
+towns) 8 newcomers are dealt a very rare secret, while the same reader (`rareRowOf`) finds 1 among the 492 born people,
+and the writer asked again on each born cast with no one kept deals exactly that 1. So the birth agrees with itself and
+the newcomer is dealt by the same rule; the rate differs because of whom the writer finds eligible and standing (not
+measured; a newcomer with no institution is one road to look at first). The chair may strike the pass.
+
+A FIND OF THE T1 CASE'S OWN (TOWN PEOPLE 3): once the newcomer's lines are bound (`boundReflexives`, "himself" for
+"themselves"), the T1 case's guard of a repeated tell or speech compared PRINTED lines, which counts a spent pool as
+unspent and misses a repeat. It now reads both sides in the HELD form (`heldCardLine`); on the riverside town the 30
+tells are all held among 35 people, so the newcomer's repeat there is the forge's own rule. The binding had hidden it.
 
 THE SECURITY CASE A1 OWES (a reader's page shows of the newcomer no field it does not show of a born face) is built with
 the lines; a find goes to the chair by message only.
@@ -523,6 +542,9 @@ battery already found at birth) and nothing else. Told to the chair.
     reader reads it by rank alone.
 21. (TOWN PEOPLE 3) A3 built before A1's lines (N-96 (b), a choice of order): `importance` and the structural lines
     read the rank.
+22. (TOWN PEOPLE 3, A1) The forge's passes after the goals run for the newcomer with every other person kept, and the
+    newcomer's card alone is taken from each; the very rare secret is kept in spite of the rate the find above names,
+    until the chair's word.
 
 ## FOR THE MERGER
 
@@ -557,6 +579,13 @@ battery already found at birth) and nothing else. Told to the chair.
 - `townEditCounters` on the town's record: `{ person: <the next number> }`, the counter of D2. Nothing else is
   added to the record's shape.
 
+## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 3
+
+- `tests/domain/townEdit/addPerson.test.js`, T1's guard of a repeated tell or speech: old, printed lines compared; new,
+  held lines (`heldCardLine`) on both sides; cause, the newcomer's lines are now bound as a born card's are.
+- `tests/domain/townEdit/removePerson.test.js`, the empty seat's case: old, the seat stays empty after an add (A3 not
+  built); new, the newcomer holds it; cause, A3, as the RESUME PLAN of TOWN PEOPLE 2 said it would flip.
+
 ## FOR THE OWNER
 
 - THE ROLE-NAMED FACE (the chair, 22:42 UTC; nothing built, a cure moves what is forged): the simulator names some
@@ -570,29 +599,36 @@ None.
 
 ## RESUME PLAN
 
-TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
+TOWN PEOPLE 3 CLOSED at its line on push 19. A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
-   tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
-   (51 green, about 30 s); `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s);
-   `tests/store/townEditSession.test.js` (12 green, about 5 s); `tests/build/townEditSessionLazy.test.js` (2 green);
-   `tests/domain/townEdit/addPersonRebirth.test.js` (3 green); `tests/domain/townEdit/addPersonAllegiance.test.js` (1
-   green, about 10 s).
+   tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
+   tests/domain/townEdit/addPersonRebirth.test.js tests/domain/townEdit/addPersonAllegiance.test.js
+   tests/domain/townEdit/addPersonPasses.test.js tests/store/townEditSession.test.js tests/build/townEditSessionLazy.test.js`
+   (all green, about a minute); `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
    for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message stand in this STATE: the removal read
-   whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the measure 5d ruled
-   and the quarrels' rule Q-1 to Q-5 (23:45 UTC), found empty by construction; THE WORD OF 23:58 UTC: the close
-   received, choice 14 stands with two bounds, the order (P2) then A1, A3, (P3). Newer words govern.
-4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 (the format class) and 5c; THE REMOVAL (R-1 to R-10, the
-   seat, R-9's pin, T4's pin at 0, the rare road, the handler rule and its cure, the render cases of eight kinds); the
-   measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
-   the pages' builder.
-5. DONE: CHOICE 14's TWO BOUNDS (`addPersonRebirth.test.js`, `dealing_repeated`).
-6. A1's TABLE PUSHED (above); A3 DONE (rank and importance; the empty seat's case flipped); A1's ALLEGIANCE DONE. NEXT:
-   measure and deal choice 6's other three (the very rare secret by `dealRareSecrets` with every other
-   card kept; the political overlay; the pairs' "How they deal" pass), each named to the chair where its writer cannot
-   deal one card; then THE SECURITY CASE (a reader's page shows of the newcomer no field it does not show of a born
-   face; a find BY MESSAGE ONLY). Then (P3), a person's attributes, another option (a re-birth there never draws again an attribute the maker chose).
-   End the turn after (P3)'s push, at a STOP, or at a find that needs the chair's word.
+   whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the measure 5d and the
+   quarrels' rule (23:45 UTC); THE WORD OF 23:58 UTC (choice 14 with two bounds; (P2) with five words; then A1, A3,
+   (P3)). Newer words govern. ASKED OF THE CHAIR AND NOT YET ANSWERED at the close: the very rare secret's rate (A1's
+   find above).
+4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
+   measure 5d and the quarrels' pin; (P2) THE WORKING COPY (functions named above for the pages' builder); choice 14's
+   two bounds; A1's table; A3 (rank, importance, the seat held again); A1's hidden allegiance; A1's passes after the
+   goals.
+5. NEXT, A1's REST: (a) MEASURE the political overlay (`narrativeGenerator.js :: buildPoliticalNarrative`, from the
+   cast's enrichment): which field it writes, on how many born cards, and whether it can write the newcomer's alone
+   with the roster's held secrets and lines; build it so if it can, name it to the chair if it cannot. (b) THE SECURITY
+   CASE A1 OWES: a reader's page shows of the newcomer no field it does not show of a born face (the reader's
+   projection lives in the share's files, `src/lib/sharedPage.js` and `src/domain/display/`, which are other lanes':
+   read them, change none; the case sits in `tests/domain/townEdit/`); a find goes to the chair BY MESSAGE ONLY, and
+   pushed notes say only that a finding was sent. Push A1's rest.
+6. THEN (P3), a person's attributes, another option, per `START-TOWN-PEOPLE-1.txt` on the chair's record: for each
+   attribute the site prints, in the simulator's order (MEASURE.md (M5)), one function that lists the options that fit
+   what is above it, drawing nothing, and one kind of change through the door that sets it to a chosen option or asks
+   the simulator for another; what is below kept where it still fits and dealt again where it does not, shown in the
+   delta first; never the looks, the tell or the speech (X-48), pinned; a re-birth never draws again an attribute the
+   maker chose (choice 14's bound (a)). End the turn after (P3)'s push, at a STOP, or at a find that needs the chair's
+   word.
 7. Every push's full sha goes to the chair at once. Messages to the chair only, by `send_message`, to the chair's
    session that the successor's seating message names.
