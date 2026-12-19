@@ -15,8 +15,9 @@ or `public/` changes on this lane before that ruling.
 
 ## WHERE IT STANDS
 
-- THE WHOLE TABLE STANDS: S1, S3, S2, S4, S5 and THE LETTERS, 138 rows (66 kept, 25 rewritten, 1 gone, 40 held, 6
-  moving), each part with its second pen answered in TABLE.md. Pictures at 1440 and 390 under `pictures/`.
+- THE WHOLE TABLE STANDS: S1, S3, S2, S4, S5 and THE LETTERS, 147 rows (71 kept, 28 rewritten, 1 gone, 40 held, 7
+  moving), with a person's page added as S3-G by the chair's word of 12:12 UTC (read at
+  `bc755f85563c4c08e0247c392d8c905430731560` on `lane/town-pages-2026-12-19`), each part with its second pen answered in TABLE.md. Pictures at 1440 and 390 under `pictures/`.
 - S1 pushed at `7a9481c17c8956df45a5e775ade71c63f284a8fa`; S3 at `ec3d069d4871ec8ec1d34df8d40d79e39952d775`; S2, S4,
   S5 and THE LETTERS in the push after it (its sha in the chair's message).
 - THE CHAIR RULED S1 at 11:58 UTC (Z-22 point 7): rows 1 to 3, 15, 16, 19 kept; 4, 5, 7 to 14 rewritten; 6 gone; 18
@@ -27,8 +28,8 @@ or `public/` changes on this lane before that ruling.
 
 - EDIT TABS 5 (`DossierRail.jsx`, `SectionList.jsx`, the Sharing form's presses): rows 20 to 27a, 61, 62 (MOVING
   where marked).
-- TOWN PAGES 4 (`lane/town-pages-2026-12-19`, read at `1398195effaa`): rows 84 to 99; a person's page not built there
-  when read.
+- TOWN PAGES 4 (`lane/town-pages-2026-12-19`, read at `1398195effaa`): rows 84 to 99 (read at `1398195effaa`) and
+  150 to 158, a person's page (read at `bc755f85563c`).
 - The Compendium's labels (CURES AFTER 15, the town fit's lanes): rows 90, 100 to 109.
 - EDIT PAGE 6's and EDIT KIT 3's closed files (Sharing, the preview, the marks, the editing page): rows 28 to 83.
 - Create's form (rows 15 to 18), the Library's and the Gallery's pages (rows 111 to 121), the header (row 110), the

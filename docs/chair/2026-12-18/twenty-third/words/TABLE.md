@@ -22,11 +22,11 @@ Compendium's new lines; S4 the lines the hide orders left; S5 the sign-in dialog
 | Part | Lines | Kept | Rewritten | Gone | Held | Moving | App words before | App words after |
 |---|---|---|---|---|---|---|---|---|
 | S1 the forging screen | 19 | 7 | 10 | 1 | 1 | 0 | 39 | 37 |
-| S3 Edit mode's app words | 82 | 44 | 12 | 0 | 21 | 5 | 1,217 | 1,149 |
+| S3 Edit mode's app words, with the town editor's pages | 91 | 49 | 15 | 0 | 21 | 6 | 1,348 | 1,280 |
 | S2 the Compendium's new lines | 10 | 8 | 2 | 0 | 0 | 0 | 47 | 46 |
 | S4 the lines the hide orders left | 12 | 7 | 1 | 0 | 3 | 1 | 106 | 105 |
 | S5 the sign-in dialog (every row held; the drafts' figure) | 15 | 0 | 0 | 0 | 15 | 0 | 287 | 275 |
-| THE WHOLE | 138 | 66 | 25 | 1 | 40 | 6 | 1,696 | 1,612 |
+| THE WHOLE | 147 | 71 | 28 | 1 | 40 | 7 | 1,827 | 1,743 |
 
 (S4's app words do not count the Gallery's two tabs that CURES AFTER 15 hides by its own order. S5's figures are its drafts', which build nothing until ruled. S3's kept count holds its RULED rows; a row with a held note counts as held; a row that is MOVING counts as moving. S3's app words are counted over the table's own line columns, each placeholder one word, the measured lists in parentheses not counted; its change is counted over the changed lines alone, 395 words to 327.
 
@@ -218,6 +218,24 @@ Read from the source: the marks draw only while Edit mode is on, and the measure
 | 98 | A crisis's reasons and its returns | `townFit.js` 199 to 219 | state (a reason) | {town} already faces this crisis.; Needs a {size} or larger. ...; {town}'s crises were chosen when it was forged.; {town} already has {n} crises, the most a settlement is forged with.; Outside {town}'s themes.; This crisis is not in the Compendium.; Chosen in {town}'s settings.; Added by an event.; An isolated {size} can fall into famine. | KEPT | the same | Each one fact in the present, the one list's "forged". "can fall" is the true modal: an isolated town may or may not. |
 | 99 | A trade good's reasons and facts, an export and an import | `townFit.js` 247 to 315 | state (a reason) | No trade produces this.; {town} already exports it.; {town} is an isolated {size}: nothing leaves it.; {town} is under siege: nothing leaves it.; Needs {resources} nearby.; Nothing is left of the {resources} near {town}.; No institution in {town} works the {resource}.; No institution in {town} makes it.; {town} eats all the food it grows.; Its trade is not at work in {town}.; Its trade in {town} exports two goods, and this is not one of them.; Counted under {good}, which {town} already exports.; Under siege, {town} exports at most three goods, by sea.; Under occupation, {town} exports at most five goods, taxed.; and the imports' four ("already imports it", "imports nothing", "Nothing in {town} needs it.", "Counted under ...") | KEPT | the same | Each one fact in the present. The colon in "{town} is under siege: nothing leaves it." gives the cause, not a reveal (W5 not met). |
 
+### S3-G. A person's page (read on `lane/town-pages-2026-12-19` at `bc755f85563c4c08e0247c392d8c905430731560`, TOWN PAGES 4's files)
+
+Added by the chair's word of 12:12 UTC on 2026-12-19. Read by name: `src/copy/townPages.js` and
+`src/components/townPages/TownPersonPage.jsx` at that sha. Its "What changes" lines for a person are being remade on
+that lane ("{name}: {part}", "{name}, {role}"); they are tabled as drafted (row 157).
+
+| # | Where | File (on that lane) | Kind | As it stands | Verdict | As it will stand | Reason |
+|---|---|---|---|---|---|---|---|
+| 150 | The plus mark and a new person's heading; an existing person's heading | `townPages.js` (`addPerson`); `TownPersonPage.jsx` 197, 254 | action; label | Add a person; {the person's name} | KEPT | the same | A verb and its object, as rows 84 and 69. |
+| 151 | The sections, by the card's own labels | `townPages.js`; `TownPersonPage.jsx` 58 to 64, 281, 282 | label | Name; Temperament, with Flaw; Goal, with This season and In life; Secret; Presentation; Hook; Tie; Standing; Title | KEPT | the same | Each the label the person's card already prints (the chair's ruling (A) for this page, Z-21 point 8), so one word for one thing (T49-4). |
+| 152 | Presentation's two notes | `TownPersonPage.jsx` 231, 232 | label | Disposition: {value}; How they deal: {value} | KEPT | the same | Labels before the town's own values, each the label the person's card prints (as row 151); tested, and "Disposition" kept as the card's word. |
+| 153 | A new person: the role, the institution, the name | `townPages.js` (`role`, `institution`, `none`, `name`); `TownPersonPage.jsx` 262 to 277 | label | Role (and its empty choice "Role"); Institution, with None; Name | REWRITTEN (the empty choice) | Role (its empty choice "Choose a role"); Institution, with None; Name | C7: the empty choice says its label again; it names the act it waits for instead. The labels pass both tests; their order is ruled (Z-21 point 8 (C)). |
+| 154 | The page's presses | `townPages.js` (`rename`, `reroll`, `add`); `TownPersonPage.jsx` 222, 240, 277 | action | Rename; Reroll; Add | KEPT | the same | Each one verb. "Reroll" is the table's own word for a fresh roll. "Add" stands alone at the foot of a page headed "Add a person", the page's one add. |
+| 155 | The constraint's press, where the person has one | `townPages.js` (`editConstraint`); `TownPersonPage.jsx` 286 | action | Edit the constraint | REWRITTEN | Edit {its heading} | C8: "constraint" is the engine's word, not the reader's, and the section above the press is headed by the field's own lead; the quill names the same act "Edit {part}" (row 69), so the same form. "Its heading" is the section's own head, the first field's lead of the person's part (`TownPersonPage.jsx` 202, 285; `src/domain/editKit/partFields.js`), which the page already prints above the press. |
+| 156 | A person's refusals | `townPages.js` `refusalLine` | error with its remedy | This role is not in the Compendium.; This name cannot be used. Try another.; Someone in {town} already has this name.; A name can be at most {n} characters.; This name holds a character that cannot be used.; This person is no longer in {town}.; This no longer fits. Pick another.; Nothing else fits here.; This cannot be changed here. | REWRITTEN | the same, but "This name cannot be used. Pick another." and "This name has a character that cannot be used." | What happened, then the act where there is one (T48-3(j)); C8: one verb for one remedy ("Pick another", as the next line), and the short common word "has". "here" kept: the town editor's page is one of the places a town is changed, and the line is true of it. NAMED FOR THE CHAIR, NOT A WORD: the name's field takes 80 characters (`maxLength={80}`, lines 221 and 276) while the refusal's limit is 60 where the server gives none, so a limit the field does not keep is said only after it is broken (T48-3(d)); a builder's matter. |
+| 157 | What changes, for a person (as drafted) | the town lane (being remade) | label | {name}: {part}; {name}, {role} | MOVING | (as TOWN PAGES 4 remakes them) | Being remade on the town lane when read, with no pushed form: listed as drafted, not judged (C9). |
+| 158 | The page's state, presses and question | `townPages.js` (`adding`, `save`, `saving`, `cancel`, `leaveTitle`, `leaveBody`, `keep`, `discard`) | state; action; a question | Adding; Save / Saving...; Cancel; Leave this edit?; This edit is not saved and will be lost.; Keep editing; Discard and go back | KEPT | the same | As rows 76 and 85, one form on every page of the kind; the second pen's marks on it ("This edit is not saved and will be lost.", "Discard and go back") are answered at row 76 and stand for the chair. "Saving" ends in the ellipsis character in the source; the table writes three dots. |
+
 ## S2. THE COMPENDIUM'S NEW LINES SINCE THE STRICT PASS
 
 The Compendium's Institutions page (`src/components/compendium/CatalogTabs.jsx`, `InstitutionsTab`, with the roll's
@@ -391,3 +409,22 @@ count true and made 18 marks. Each answered:
 
 AFTER THE CHAIR'S RULING OF S1 (Z-22 point 7, 11:58 UTC): row 17 is KEPT, the strict pass having ruled its line
 (strict C, row X2); S1's counts moved to 7 kept and 10 rewritten.
+
+### Over S3-G (a person's page)
+
+One read-only helper, given S3-G and the counts' S3 row with sections C to E alone, made 13 marks. Each answered:
+
+| Mark | Row | The mark | Answer |
+|---|---|---|---|
+| 1 | 153 | The empty choice "Role" says its label again. | TAKEN: "Choose a role". |
+| 2 | 154 | The bare "Add" beside "Add a person". | KEPT: the page's one add, under that heading; the reason says so. |
+| 3 | 156 | "Try another." and "Pick another." | TAKEN: "Pick another." for both. |
+| 4 | 156 | "holds" for "has". | TAKEN. Naming the character is a new line: not proposed. |
+| 5 | 156 | "here" hints at another place. | KEPT: true; the reason says why. |
+| 6, 7 | 158 | The leaving question's body and "go back". | KEPT: one form with row 76 on every page of the kind; for the chair. |
+| 8 | 158 | "Saving..." in which form. | ANSWERED: the source prints the ellipsis character. |
+| 9 | 152 | "Disposition" untested. | TAKEN: the reason says it is the card's own label, tested. |
+| 10 | 155 | "its heading" unproven. | TAKEN: its source cited (the first field's lead, `partFields.js`, printed above the press). |
+| 11 | 157 | Drafted lines cannot be KEPT. | TAKEN: MOVING, listed as drafted and not judged. |
+| 12 | 153 | KEPT rested on the order, not the words. | TAKEN: the reason now tests the labels apart from their order. |
+| 13 | counts | The S3 label is narrower than its rows. | TAKEN: renamed; the counts moved (S3: 49 kept, 15 rewritten, 6 moving; the whole: 71, 28, 1, 40, 7). |
