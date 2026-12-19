@@ -1,4 +1,53 @@
-# EDIT MODE: STATE (EDIT MODE 11; succeeding EDIT MODE 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 12; succeeding EDIT MODE 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 12, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `63dfe94199d273850a94c4d7b342cf59ed998194`, where EDIT MODE 11 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): TWO SECURITY UNITS, EACH ONE PUSH, IN THIS ORDER: (1) E-R, the
+eye's reading; (2) L4, the server's kinds brought to the kit's. The particulars of (1) came by message only; a successor asks the chair.
+STATUS: (1) E-R pushed at `0bff32d82ac1`, read whole by the chair and standing. (2) L4 pushed (this STATE's commit), on the chair's
+word by message after the stop; the chair reads it whole before it is merged. Next: the RESUME PLAN at the foot.
+
+## L4, THE SERVER'S KINDS BROUGHT TO THE KIT'S (EDIT MODE 12; the chair's order and its word by message)
+
+THE GUARANTEE: a part written by the maker is held back from readers exactly as the forged words at the same place are held back;
+writing a part opens nothing. Built in 225 through the generator, in `_edit_part_at` and `_edit_part_fields` alone, in the spelling
+of the three: a person (`card:npc:`, list `npcs`, field `activeConstraint`), a tie (`card:relationship:`, list `relationships`,
+fields `description`, `tension`), the arrival (`part:overview.arrival`, home the record itself, field `arrivalScene`), the origin
+(`part:overview.origin`, home the record itself, field `settlementReason`). The four go through the one path the three go through:
+an edit is served only where the served record holds the replaced words unchanged (`_served_edits`, unmoved); the reads' list
+carries it; nothing is laid into the record on the server; no read's answer changes its shape; `save_dossier_part` and
+`set_dossier_eye` keep their names, parameters and answers.
+Cases (`editModeSharedCopy`, "L4 (EDIT MODE 12)"), as the chair re-aimed them: (a) the tie's description, the arrival and the origin:
+the read's list carries the entry; (b) a person closed, and a person sent by the name alone: no written word anywhere in the answer;
+(c) a person's line and a tie's tension, which no read carries forged or written: never sent, on each road, the person open and
+nothing hidden; (d1) a tie the read cuts: no written word; (d2) a tie with one end closed that the read still sends: its written
+description sent exactly where its forged twin is (parity, road by road); (e) the arrival and the origin with the planted tab and
+block addresses hidden: by parity; (f) the copy 225's section 10 takes is served as before with no new press; (g) the refusals and
+limits answered as for the three; (h) no new address, no new eye. "(e) holds by parity; the cut of what a share holds back to start
+with is the held unit (B)." The import read carries no list of the maker's edits, for the three kinds as for the four: on that road
+the cases assert that no written word is sent (named to the chair).
+Red first: on `0bff32d82` (the kinds out: plant P-A) (a), (d2), (e), (g) red; P-B (the served-record test taken out of
+`_served_edits`): (b), (c), (d1) red; P-C (the forged arrival and origin cut from the served record): the entries leave with them,
+(e) green, and with P-B (e) red; P-F (the edits laid from the row, not the copy): (f) red; P-H (an eye accepted on the arrival; a
+tie's eye written as a person's): (h) red. 225's sha256 equal after every plant (`c20a0556dcf1...`).
+Run by name on the unit's tree: editModeSharedCopy 129 of 129; servedVeilWhole 73 of 73. The text case
+(`tests/security/editTabsServerKinds.test.js`, EDIT TABS 4's), in a scratch worktree of that lane at `a8febcd7f58b` with this 225
+laid over it, never pushed: red on one line alone (the home of a part that is the record itself), green with that line changed in
+its own file; the line was sent to the chair.
+
+## E-R, THE EYE'S READING (EDIT MODE 12; the chair's order by message)
+
+THE GUARANTEE: the server reads a card's eye as the maker's page reads it, on every row. Built in 225 through the generator, in the
+card branch of `_eye_after` alone (`_veil_read` and `_veil_write` unmoved). MEASURED FIRST and sent to the chair by message before
+anything was built. Cases (`editModeSharedCopy`, "E-R (EDIT MODE 12)", (a) to (d)), each red first on `63dfe942` (the cure taken out:
+the plant P1, which is the base's 225), (c) red also with a second plant (P2) in 225's writer; 225's sha256 equal after the plants
+(`129bb604658c...`). The case file's copy of the kit's `closedCardAddresses` now stands letter for letter as the kit's at
+`a8febcd7f58b` on lane/edit-tabs-2026-12-18; with it the existing parity case ("the server writes exactly what the kit's
+overridesAfterEye writes") was red on the base and is green on the cure. (d), the crossing, is a new case (no existing case held it).
+Run by name on the unit's tree: editModeSharedCopy 120 of 120; servedVeilWhole 73 of 73. THE CHECK ALSO ORDERED (the function that
+writes every eye at once) was read and its answer sent to the chair by message; nothing of it changed.
+
+Before E-R, EDIT MODE 11's head:
 
 Seat: EDIT MODE 11, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 at
 about 04:02 UTC by pointer at `68b71cbb04608269a80034b6eaae8de9fed40225`, where EDIT MODE 10 closed (the lane read by name, equal; no
@@ -646,6 +695,11 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 12, L4) `editModeSharedCopy` "E1 E3 E7": old, an entry of a person's secret laid with the other entries and never
+  sent; new, that entry is refused at the write (a person is now a kind the server holds, and its kind lists no secret), asserted
+  alone, and the other three entries laid as before; every other assertion kept. Named to the chair in the push's message.
+- (EDIT MODE 12, E-R) `editModeSharedCopy`: the copy of the kit's `closedCardAddresses` now as the kit's at `a8febcd7f58b`.
+
 - (EDIT MODE 11, F2-B2, the chair's order of 05:29 UTC) `editModeSharedCopy` F2-B (1b): old, the open rows keep their standing word
   (`[['Ark Wardens', 'Significant'], ['Salt Ring', null], ['Town Council', 'Dominant']]`); new, no row carries one
   (`[['Ark Wardens', null], ['Salt Ring', null], ['Town Council', null]]`); (1f) adds the word to the keys no served record holds.
@@ -885,6 +939,14 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 12 (seated at `63dfe942`). DONE: (1) E-R at `0bff32d82ac1` (read whole by the chair, standing); (2) L4 (the lane's tip;
+the chair reads it whole before the merge). Both are named to EDIT TABS 4 for plain merges at the shas the chair gives. NOTHING MORE
+IS ORDERED for this seat; a successor asks the chair. Still held, as EDIT MODE 11 left them: K6-S (4), (A) below; the defaults' cut,
+(B) below (it is also what would cut the arrival and the origin when a tab or block holding them is hidden: (e) holds by parity until
+then). L3 (Open, above) is met by L4's (b). Base figures on this tip (run by name): editModeSharedCopy 129 of 129; servedVeilWhole 73
+of 73.
+EDIT MODE 11's plan, as it stood:
 
 EDIT MODE 11 CLOSED at the chair's order of 05:29 UTC: F2-B (`64798db5c118`, read whole and standing) and F2-B2 (this STATE's commit,
 the lane's tip; read the lane by name). For a successor on another account:
