@@ -202,9 +202,8 @@ export default function GalleryDetail({
   // doesn't already own. A non-premium viewer still sees an "Import (premium)"
   // upgrade next-step (not a dead-end) that routes to pricing.
   const importEligible = dossier.importable && auth?.user && !ownedSave;
-  // Purchases stay closed until launch (lib/launchGate.js): the non-premium
-  // "Import (premium)" step toward pricing is inert and says it waits for launch.
-  // A premium viewer's Import is not a purchase and is unchanged.
+  // Purchases stay closed until launch (lib/launchGate.js): while they are, no Import line is drawn at all (U5 (A), below), so
+  // the non-premium "Import (premium)" step toward pricing stands only once they open.
   const purchasesAreOpen = purchasesOpen();
   const signedIn = !!auth?.user;
   // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
@@ -213,11 +212,13 @@ export default function GalleryDetail({
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
   // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
-  const first = importEligible && isPremium
+  // IMPORT HIDDEN WHILE PURCHASES ARE CLOSED (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4): the Import line, in every form,
+  // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
+  const first = !purchasesAreOpen ? null : importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
     : importEligible
-      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'), disabled: !purchasesAreOpen, launch: !purchasesAreOpen,
+      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'),
         hint: 'Cartographer can import settlements.' }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }

@@ -202,6 +202,18 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   first on `ba1c9441`, a plant each (the least height on one class; `outline: none` put back), the sheet's sha256 equal after.
 - (6) THE PICTURES RETAKEN: twenty-four window captures at 1440 and 390 (`pictures/desk-*`, `pictures/phone-*`), the Description's
   six among them; README section.
+- U4 WAITS FOR THE CHAIR'S WORD (the chair, 00:37 UTC): BUILD NOTHING OF IT. A measure on another lane, and likely one unit of the
+  server's and one of the kit's, come first, each to this lane by a plain merge at a sha the chair names (as UNIT M). The owner's
+  rule and the rulings that stand were given by message; S1 to S6 and the particulars stay out of every pushed file. The one
+  reading: an eye and the switch are read only through the kit's `secretEyeState`, `sharingWayOf`, `secretsSwitchOf`.
+- U5 (A) IMPORT HIDDEN ON A GALLERY SETTLEMENT'S PAGE, BUILT: `GalleryDetail.jsx`'s Import line in Actions, in every form (a plan's
+  Import, the free reader's "Import (premium)", the signed-out reader's Import), is not drawn while purchases are closed and
+  comes back by itself when they open, read from `purchasesOpen()` alone (one line; the open branch's dead launch lock and its
+  comment taken out). The Gallery's Maps tab (and the Campaigns tab's map imports) keep their own. Cases
+  `tests/ui/galleryImportHidden.test.jsx` (3 of 3), red first on `5b3f9328` (each form drawn while closed); a plant (the line put
+  back to draw while closed): red, sha256 equal after. The first-paint cases (`tests/build/firstPaintNonJs.test.js`) skip without a
+  built tree here; the push's hook builds and verifies the tree. `launchLock.upsells` "GalleryDetail ... locked" was red on the
+  base and stays red (it cannot find the press either way). U5 (B) THE CENSUS of the words that say editing is paid: below.
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -356,6 +368,10 @@ DRAFTED, for the chair:
   full-width row before the delete confirmation's (`<LockedShareQuestion door={door} />`).
 - `src/components/settlementDetail/shareOnArrival.js` (EDIT PAGE 2, L40): the read made pure, `forgetShareAsk` added.
 - `e2e/draft-share-line.spec.js`: re-aimed here (SIGNED above).
+- `src/components/gallery/GalleryDetail.jsx` (U5 (A)): THE IMPORT LINE JOINS, AT THE MERGE, THE ONE SWITCH ANOTHER LANE IS BUILDING
+  FOR EVERY CONTROL THAT ONLY LAUNCH OPENS; until then it reads `purchasesOpen()` itself (the `first` line of the box's actions).
+- `src/components/gallery/MakerSharing.jsx` (UNIT D): its Description import and its one line; `src/components/gallery/makerSharing.css`
+  (the `.ms-desc` rules); `src/components/gallery/DescriptionOnPaper.jsx` new.
 - `tests/lint/lucideTotality.test.js`: one row out (below).
 - THE TAB FILES (EDIT TABS 1's, `lane/edit-tabs-2026-12-18`), EDIT PAGE 3's lines, by file and place (the list went to the chair
   with U3r's push):
@@ -402,6 +418,12 @@ DRAFTED, for the chair:
   more (the groups made of the open people) and `HistoryTab.jsx` one more (the strip made of the open events), each changed in
   place, and the annals' and the Overview's map lines are changed in place rather than a line added. Every line is named under
   FOR THE MERGER.
+- EDIT PAGE 3, U5 (A): `tests/ui/galleryVisitorGuarantee.test.jsx`, its three cases that read the Import line ("signed in on a plan,
+  the actions in order", "signed out, Import, Vote and Report open the sign-in pop-up", "V4 STRUCK BY THE OWNER ... the first
+  Actions line"): old, read with purchases as the environment left them (closed); new, read with purchases open
+  (`VITE_PURCHASES_OPEN` stubbed true for the case alone). Every assertion kept. Cause: U5 (A) (the line stands only while
+  purchases are open). `tests/lint/launchPillHostWrap.walker.test.js`: `GalleryDetail.jsx: 1` out of WRAPS (its one launch-locked
+  press is gone: no Import line is drawn while purchases are closed).
 - `tests/lint/lucideTotality.test.js`: `src/components/SettlementDetail.jsx` out of FROZEN_DIRECT_IMPORTERS. Cause: its one
   lucide import (the share panel's mark) left with the panel.
 
@@ -464,6 +486,31 @@ THE GATE'S LIMITS: a first public share with no record handed to the form FAILS 
   other mention is a path string in the Guide's source map, `HowToUse.jsx`, which its 'Share' line also outlives). Nothing of
   them is removed now.
 
+## U5 (B): THE CENSUS OF THE WORDS THAT SAY EDITING IS PAID (no draft, no change; the chair, 00:37 UTC)
+
+Searched: Pricing (`src/copy/pricingPage.js`, `src/components/pricing/`, `src/config/pricing.js`, `src/config/entitlementLadder.js`),
+Home's plans (`src/copy/landing.js`), the Guide (`src/components/HowToUse.jsx`), the Compendium (`src/components/compendium/`), the
+upgrade moments and the rest of `src/copy/en.js`, the Account (`src/components/account/`), and the presses that name a plan.
+
+| file | key or line | the line today | says or implies editing needs a paid plan |
+|---|---|---|---|
+| `src/copy/en.js` | `moments.first_canonize.body` (l.1403) | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | SAYS |
+| `src/components/HowToUse.jsx` | l.293 (the Guide, Library) | "With Cartographer, rename any NPC or power under Edit Names on a saved settlement. ..." | SAYS (renaming) |
+| `src/components/HowToUse.jsx` | l.345 (the Guide's page line, settlements) | "Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit." | SAYS |
+| `src/components/organic/editModeVerbs.jsx` | l.23 to 24 (the bookmark) | "Full editor", its hint "Cartographer" where the reader cannot edit | IMPLIES |
+| `src/components/settlement/NextActionRail.jsx` | l.228 to 234 | "Full editor", its hint "Cartographer" where the reader cannot edit | IMPLIES |
+| `src/components/settlementDetail/SettlementDetailActions.jsx` | l.54 | "Edit (Cartographer)" where the reader cannot edit | SAYS |
+| `src/copy/en.js` | `edit.shell.refusalGated` (l.1880) | "The settlement editor is not open on this account." | IMPLIES (by account) |
+| `src/copy/landing.js` | `tiers[Cartographer].body` (l.300) | "Unlimited saved settlements and exports. Copy from the Gallery. The Realm:" | NO |
+| `src/copy/pricingPage.js` | `band4.rows`, the plans' comparison | no row names editing | NO |
+| `src/config/entitlementLadder.js` | its rows (Pricing's comparison) | map editing is a Cartographer row by its comment; no row label names settlement editing | NO (map editing only) |
+| `src/components/compendium/`, `src/components/account/` | every line naming an edit | "Edit item", "Edit name", "Edit" (questions), "Auto-save map edits in campaigns" | NO |
+| `src/components/HowToUse.jsx` | l.498 | "Custom items appear in the Settlement Editor catalog and sync to your account." | NO |
+
+WORDS (d), the names a screen reader hears for an eye: they stand in the kit (`PartMarks`, `SecretEye`: "Hidden from readers",
+"Edited: readers see your words", the secret's "Show {Name}'s secret" and "Hide {Name}'s secret"), drafted there and HELD FOR THE
+OWNER (Z-10 point 10); nothing of them is left to this lane.
+
 ## FOR THE WORDS PASS
 
 - The Guide's sharing entry (`src/components/HowToUse.jsx`) quotes the old panel; untouched here, by the chair's word.
@@ -487,7 +534,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 3 AT WORK: U3r `97cf7092`, UNIT M `500c79ac`, UNIT D `ba1c9441`, its cures and (6) the pictures (this push), with the chair for reading; the ask before U4 sent with this push. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
+EDIT PAGE 3 AT WORK: U3r `97cf7092`, UNIT M `500c79ac`, UNIT D `ba1c9441`, its cures and (6) `5b3f9328`, U5 (A) and (B) (this push), with the chair for reading. U5 (B)'s words are the owner's: none built. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
 U2k `ce72eb40` and its two cures `385828f2` (U2g, U2h, U2k and its cures with the chair for reading). EDIT PAGE 3: U3r, the readers'
 side with G-P1's pin (this push), with the chair for reading.
 
@@ -502,7 +549,7 @@ side with G-P1's pin (this push), with the chair for reading.
 2. DONE: (6) the pictures retaken (this push). The picture scripts were scratch and are lost with the container; the staging is as
    the README says (local-data build, `settlement_mock_auth`, a town forged and saved, fields staged in `dnd_settlement_saves`, the
    plan's lock as both `accessState` and `access_state`, the narration as `aiData.narrativeMode = 'narrated'`).
-3. NEXT: U4 (the switch in step with the eyes): the chair was ASKED for the particulars with this push; wait for its answer. FIRST ask the chair, by message, for the particulars of a secret's own eye, and end
+3. U4 WAITS FOR THE CHAIR'S ORDER (00:37 UTC): build nothing of it before a merge at the sha the chair names and its order. Then U4 (the switch in step with the eyes). The particulars came by message; a successor asks the chair, by message, for the particulars of a secret's own eye, and end
    the turn. A secret's eye is read by ONE reading on the server and in the kit (ruled after EDIT PAGE 2 closed); U4 reads the eyes
    through the kit's one function alone (`secretEyeState`, `sharingWayOf`, `secretsSwitchOf` in `editKitState.js` on the kit's
    lane, read at its tip by name), never by a reading of its own. Then U5 (Import hidden on a Gallery settlement's page while
