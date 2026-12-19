@@ -13,3 +13,4 @@
  */
 export { default as addPerson } from './addPerson.js';
 export { default as removePerson } from './removePerson.js';
+export { default as setPersonAttribute } from './personAttribute.js';

@@ -802,7 +802,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
   });
 
-  test('`createPRNG(` sites: 37 in src/domain, 49 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
+  test('`createPRNG(` sites: 38 in src/domain, 50 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -839,7 +839,10 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // RE-RECORDED 2026-12-18 BY TOWN PEOPLE 2 (signed by the seat under N-96 (a)): 36 -> 37 in src/domain and 48 -> 49
     // whole-src, ONE site and nothing else: src/domain/townEdit/removePerson.js, the root of a removal's own streams,
     // createPRNG of the town's seed, forked 'town-edit', 'remove-person' and the removed id. Re-read from this file's own red run.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(37);
+    // RE-RECORDED 2026-12-19 BY TOWN PEOPLE 4 (signed by the seat under N-96 (a)): 37 -> 38 in src/domain and 49 -> 50
+    // whole-src, ONE site and nothing else: src/domain/townEdit/personAttribute.js, the root of an ask for another option,
+    // createPRNG of the town's seed, forked 'town-edit', 'attribute', the attribute, the person and the ask's count.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(38);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -856,7 +859,8 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // file by file at the join before merge 15 (b595eb48f1) beside this tree differs in that one file alone, 0 → 1.
     // 47 -> 48 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 1).
     // 48 -> 49 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 2).
-    expect(count(() => true, /createPRNG\(/)).toBe(49);
+    // 49 -> 50 on 2026-12-19 for the SAME single site as the domain figure above (TOWN PEOPLE 4).
+    expect(count(() => true, /createPRNG\(/)).toBe(50);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

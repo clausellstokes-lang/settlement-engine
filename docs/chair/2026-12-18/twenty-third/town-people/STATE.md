@@ -57,7 +57,9 @@ looks like.
 21. TC-1 point 2's MEASURE FIRST (the very rare secret's share), with a STOP for the town chair:
     `d96799741060de3b7251adf9341cf61460b575e5`. RULED by the town chair (02:26 UTC): the share WITHDRAWN, NOTHING BUILT.
 22. THE TWO THINGS OWED ON THE OVERLAY (the town chair, 02:06 and 02:26 UTC): the rate explained; the merge's secret
-    lines and the misfit settle measured and run for the newcomer: this push, its sha sent to the town chair.
+    lines and the misfit settle measured and run for the newcomer: `48b8ecf36a1e7f59e09676599891c84bf0bb54f2`, sent.
+23. (P3), FIRST PART: the framework of a person's attributes and THE HOOK: this push, its sha sent to the town chair;
+    it ends the turn.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -161,6 +163,25 @@ written; R-9 `makers_words_on_removed` (the card's own `_userEdits`, by field; t
 from `leftOnRow`: the per person override key and every `$veil` delta addressed to the person or to one of their ties,
 the row carried as it was); R-10 a last walk, `still_names` with the path (it finds nothing on the fourteen towns).
 A namesake still in the town turns the reading by name off; only the id is read. About 10 ms a removal.
+
+(P3) A PERSON'S ATTRIBUTES, ANOTHER OPTION (TOWN PEOPLE 4, FIRST PART), `src/domain/townEdit/personAttribute.js`, the
+kind `set-person-attribute`, one line in `kindTable.js`. FOR THE PAGES' BUILDER: `PERSON_ATTRIBUTES` (the order the
+site prints them, MEASURE.md (M5): `name`, `title`, `temperament`, `secret`, `standing`, `presentation`, `hook`,
+`tie`, `goal`); `NEVER_OFFERED` (the looks and their four parts, the tell, the speech: X-48); and
+`personAttributeOptions(settlement, id, attribute)`, drawing nothing: `{ ok: true, options, current }` or `{ ok:
+false, code }`. THE CHANGE: `{ kind: 'set-person-attribute', id, attribute, value?, ask? }`: `value` one the lister
+gives (else `not_an_option`); absent, an ask for another, drawn on the stream of the town's seed forked `town-edit`,
+`attribute`, the attribute, the person and `ask-<n>` (`ask` the count of asks the page has made, 0 when absent: NO
+COUNT IS STORED, so no key is added to the record), from the same list. Refusals: `unknown_person`,
+`unknown_attribute`, `never_offered`, `not_built`, `not_an_option`, `no_option` (none other fits: typed words are the
+maker's road), `no_seed`, and the door's own (canon included). BUILT: THE HOOK. Its options: the lines of the person's
+hook pool (`poolMap.js :: hookPoolFor`, keyed as the birth keys it: the face's title and its house's shelf; a minted
+face by its category) that the place admits, read by the simulator's own walk (`representatives.js :: spareHookLine`,
+handed a collecting test that refuses every line, so the walk reads every row), none another person holds, the
+person's own left out. The delta: the person's `plotHooks` changed, `attribute_set`. Below the hook: a very rare secret
+whose holder's words read the hook (`notHookWords`), asked again by the writer's own reading (`rareRowsStandingFor`);
+one that no longer stands is listed in `left` as `secret_unfit`, not dealt again. NOT YET BUILT (`not_built`): the
+other eight, in the order above.
 
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
@@ -300,6 +321,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P2) (b) the working copy and the door are no eager modules; the door asked for by a dynamic import alone | `tests/build/townEditSessionLazy.test.js` | the file does not load at `6088c08e74be` (no module) | a static import of the door planted: 1 red; sha `49f144efc71f1a07` before and after |
 | A1's REST, THE POLITICAL OVERLAY (TOWN PEOPLE 4): 24 chained adds on each of the fourteen towns: R1 at every add; some newcomer carries the overlay's secret, its frame naming a person of the town; some its presentation; no newcomer's secret one another holds | `tests/domain/townEdit/addPersonOverlay.test.js` (about 6 s) | RED at `2ec480bfdc5d` (no newcomer carries the frame) | the secret not written: red; the presentation not written: red; the held secrets emptied: red (a repeated secret on the thorp); sha `65c08ebbda6b8341` before and after |
 | THE MERGE'S SECRET LINES AND THE MISFIT SETTLE, for the newcomer: over the same 336 adds, each asked again of the newcomer moves nothing; `secret_repeated` listed once, pinned | `tests/domain/townEdit/addPersonOverlay.test.js` (its second case, and the pin in its first) | RED at push 20's tree (`86d2c87b5a4b`): 2 moved (the misfit settle, the hills village; the merge, the riverside town) | the merge's secret not kept: red (the pin); the settle not run: red; `secret_repeated` not listed: red (a repeated secret); sha `c922e87db92a2974` before and after |
+| (P3) THE HOOK: on the fourteen towns, every fifth person: listed drawing nothing (twice the same, the town frozen), none another holds, none the person's own; a chosen option and an ask through the door change only the hook (R1), the delta one line; the same ask twice the same, one the lister gives; X-48 (each of the looks, the tell, the speech: `never_offered`, from the lister and the kind); refusals; canon | `tests/domain/townEdit/personAttribute.test.js` (about 10 s) | the file does not load at `48b8ecf36a1e` (no module) | the others' hooks not held: red; the person's own not left out: red; no delta line: red; sha `f1524d68aa312e01` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -657,6 +679,14 @@ battery already found at birth) and nothing else. Told to the chair.
 26. (TOWN PEOPLE 4) A secret held once the merge has rewritten it is a clash, and after the last try is kept and listed
     (`secret_repeated`), never refused; the forge itself has no such hold on its rewrite.
 
+27. (TOWN PEOPLE 4, P3) An ask carries its count in the change (`ask`), read from the page, so no count is stored; the
+    same count gives the same option. An ask draws among the options the lister gives (the same pool, filtered as the
+    simulator filters), rather than running the birth's draw again.
+28. (TOWN PEOPLE 4, P3) What is below a changed attribute and no longer fits is listed in `left` where the simulator
+    has no writer for that one line alone (the very rare secret after a hook: `secret_unfit`).
+29. (TOWN PEOPLE 4, P3) The attributes are built one by one, not in the order of the list: the hook first (the
+    shortest reach below it; N-96 (b), a choice of order).
+
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
 22 ALL STAND (22 as TC-1 point 2 amended it; that amendment WITHDRAWN at 02:26 UTC, so 22 stands as written).
 
@@ -667,6 +697,7 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 - `tests/lint/entropyRootCensus.walker.test.js`, the `createPRNG(` counts (lines near 830 and 850): every lane that
   adds a root moves them; the merger adds the moves.
 - This lane's second line: `export { default as removePerson } from './removePerson.js';`.
+- This lane's third line: `export { default as setPersonAttribute } from './personAttribute.js';`.
 - `src/generators/narrativeGenerator.js` line 117: one word, `export`, on `genSettSummary`.
 - `src/generators/people/poolMap.js :: settleTitleLines`: one optional argument and its fallback (5c), in two lines and
   the doc comment.
@@ -693,6 +724,10 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 
 - `src/domain/goods.schema.js`: the roster's row for `src/domain/townEdit/addPerson.js`, a register's row counting a
   file of this lane, worded as the roster's reader derives it (ruled).
+
+- (TOWN PEOPLE 4) `tests/lint/entropyRootCensus.walker.test.js`: the `createPRNG(` count 37 -> 38 in src/domain and
+  49 -> 50 whole-src, one site: `src/domain/townEdit/personAttribute.js`, the root of an ask for another option; the
+  title moved with them.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -736,17 +771,22 @@ TOWN PEOPLE 4 AT WORK. A successor on another account starts here alone.
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY; choice 14's two bounds; A1 WHOLE (the table; the hidden
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
-4a. DONE since: TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
+4a. DONE since: (P3)'s FIRST PART (the framework and the hook); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
    and the misfit settle, built).
-5. NEXT, (P3), a person's attributes, another option, per `START-TOWN-PEOPLE-1.txt` on the chair's record: for each
-   attribute the site prints, in the simulator's order (MEASURE.md (M5): gender and name; title; temperament and flaw;
-   secret; standing; presentation; hooks; tie; goal), one function that lists the options that fit what is above it,
-   drawing nothing, from the pools the simulator draws from, filtered as it filters; and one kind of change through the
-   door that sets it to a chosen option or asks the simulator for another (its own draw on a stream keyed by the
-   person, the attribute and the count of asks); what is below kept where it still fits and dealt again where it does
-   not, shown in the delta first; where no other option fits, the function says so; never the looks, the tell or the
-   speech (X-48), pinned; a re-birth never draws again an attribute the maker chose (choice 14's bound (a)). Nothing of
-   it changes a newly forged town. (P3)'s push ENDS THE TURN, with its full sha sent.
+5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
+   `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
+   pools: MEASURE.md (M5) and `npcGenerator.js :: generateSingleNPC`, `poolMap.js :: titleLinesFor`,
+   `factionLeaderSecret.js`, `goals.js`, `ties.js`) added to `LISTERS`, and its step in `apply`; what is below kept
+   where it still fits and dealt again by the simulator's own writer where it does not, each in the delta; where the
+   simulator has no writer for one line alone, listed in `left`; NEVER the looks, the tell or the speech; a re-birth
+   never draws again what the maker chose (choice 14's bound (a)). SUGGESTED ORDER by reach below: `goal` (nothing
+   below), `presentation` (below: the very rare secret's exclusion, the pairs' pass), `tie` (below: the goal; the
+   prominent tie), `secret` (below: the presentation drawn from it, the want refusal, the rare pass), `standing`,
+   `temperament` (below: the secret's fit, the presentation's line), `title`, `name` (every line naming the person:
+   the removal's own walk of names shows the reach). Each attribute pushed alone with its case (red first: the
+   lister answering `not_built`; a plant), its full sha to the town chair. The last one's push ends the turn.
+2a. Before each unit read the town chair's record (`lane/town-chair-2026-12-19`,
+   `docs/chair/2026-12-19/town-chair/TOWN-CHAIR-HANDOFF.md`) and the twenty-third chair's file for newer entries.
 6. Every push's full sha goes to the town chair at once. A find about what a reader's or a player's page could give
    away, or about money, sign-in or consent, is for the twenty-third chair: sent to the town chair by message only,
    saying whom it is for; pushed notes say only that a finding was sent.
