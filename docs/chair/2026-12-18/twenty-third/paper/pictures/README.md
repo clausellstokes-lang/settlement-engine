@@ -44,3 +44,15 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 
 - `CONTACT-SHEET-P4b.jpg`: `/signin` at 1440 and 390, the combined copy at `8b5130350a1a` left, new right.
 - `signin-<width>-old.jpg`, `signin-<width>-new.jpg`: each shot alone.
+
+## paper7-jump-row/ : the "Jump to" row on the page's own paper (PAPER 7, (3c))
+
+- `CONTACT-SHEET-JUMP-ROW.jpg`: at 390 and 1024 wide, at rest and docked under the site's header (900 px down); left the lane's tip
+  before (3c) (`c170c9409a1b`), right (3c). Each load forges its own town.
+
+## paper6-sheet/ : every paper, old beside new (PAPER 7, the RESUME PLAN's (0))
+
+- `CONTACT-SHEET-EVERY-PAPER.jpg`: 28 papers (the landing's four sheets, thirteen pages' sheets, the forging screen, the Gallery's
+  gone page, four pop-ups and the sign-in band, the "Jump to" row at 390 and 1024, a settlement's page and the bookmark's box), each
+  inked black on white; left old (merge 19, `50766d2305f3`), right new (this lane at `324565f1b09f`); each label carries the longest
+  straight run (STATE: THE MEASURE OF STRAIGHTNESS), red at or over 200 px.

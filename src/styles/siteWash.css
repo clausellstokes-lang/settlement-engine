@@ -478,6 +478,40 @@
     border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
   }
 }
+/* ── PAPER 7, (3c): THE "JUMP TO" ROW ON THE PAGE'S OWN PAPER ───────────────────────────────────────────────────────────
+   (the twenty-third chair's order of 17:54 UTC on 2026-12-19, from its look at a phone's width: the row sat on a flat band of
+   the page tone, without the grain, with straight edges and a hairline under it). Where the row stands (a phone, a desk under
+   80rem), its own ground and its hairline give way (the hairline transparent, its width kept: no box moves), and a layer of its
+   own under its words carries the page's paper with its grain (the same tiles, placed 2,048 px from the page's own, as the box's
+   are placed 1,024 px from it), cut by the pages' strips drawn 128 px long: its sides fade inward over bands narrower than its
+   padding, so its words stand on full paper; its top fades over 12 px, half past the row and half inside it (measured: a band
+   of 6 px reads straight by the measure; past the row by 12 it pales the sub tabs' chosen blot at its foot; inside it by 8 the
+   column's words show through under the site's header when the row is docked); its foot runs on past the row over a band of its
+   own, so the column's words that pass under the docked row come in through a tear. It docks as before. */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { background-color: transparent; border-bottom-color: transparent; --jump-dt: 12px; --jump-ds: 12px; --jump-db: 16px; }
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(0px - var(--jump-dt) / 2);
+  left: 0;
+  right: 0;
+  bottom: calc(0px - var(--jump-db));
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--jump-ds) 128px, var(--jump-ds) 128px, 128px var(--jump-dt), 128px var(--jump-db);
+  mask-position: 0 0, left 0 top calc(2048px - var(--paper-ol)), right 0 top calc(2048px - var(--paper-or)),
+    left calc(2048px - var(--paper-ot)) top 0, left calc(2048px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+/* its grain in a rule of its own, as the page's layer's (the parchment's law: no parchment rule lays a gradient) */
+.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::before {
+  background:
+    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px)) calc(2048px - var(--paper-ol, 0px)) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }
