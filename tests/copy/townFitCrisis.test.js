@@ -28,7 +28,7 @@ describe('a sentence for every reason of a crisis', () => {
 
 describe('the warning beside "Add anyway" for a crisis (the chair\'s word of 22:06 UTC)', () => {
   it('reads as drafted, the town named', () => {
-    expect(crisisForceWarning('Eastwick')).toBe('You can add it anyway. The simulator would not bring this crisis here, so parts of Eastwick may stop adding up.');
+    expect(crisisForceWarning('Eastwick')).toBe('Eastwick would not be forged with this crisis, so parts of the town may stop adding up.');
   });
 });
 

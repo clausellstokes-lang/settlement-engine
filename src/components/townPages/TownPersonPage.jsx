@@ -12,7 +12,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -280,7 +280,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   // THE CONSTRAINT (the twenty-third chair, (A)): the field the quill opened, a link to the kit's editing page as before; only while
   // no step waits, so a step is never thrown away by leaving for that page
   const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
-    <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{W.editConstraint}</Button></p>
+    <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{editPartLine(field.lead)}</Button></p>
   )) : null;
   const institutions = Array.isArray(base?.institutions) ? base.institutions.filter((i) => i && i.name) : [];
 
@@ -301,7 +301,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
           <div className="tp-list">
             {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{roleWords(role)}</p> : (
               <select className="lk-search" aria-label={W.role} value={role} disabled={working || !domain} onChange={(e) => setRole(e.target.value)}>
-                <option value="" disabled>{W.role}</option>
+                <option value="" disabled>{W.chooseRole}</option>
                 {(domain?.roles || []).map((r) => <option key={r} value={r}>{roleWords(r)}</option>)}
               </select>
             ))}

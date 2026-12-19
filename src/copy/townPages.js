@@ -51,9 +51,9 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   standing: 'Standing',
   title: 'Title',
   role: 'Role',
+  chooseRole: 'Choose a role',
   institution: 'Institution',
   none: 'None',
-  editConstraint: 'Edit the constraint',
   rename: 'Rename',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   goalShortPart: 'Goal, this season',
@@ -89,6 +89,8 @@ export function partPage(part) {
 }
 
 /** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
+/** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
+export const editPartLine = (heading) => `Edit ${heading}`;
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
 export const newPersonLine = (name, role) => `${name}, ${role}`;
@@ -139,10 +141,10 @@ export function refusalLine(code, town, detail) {
   switch (code) {
     // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
     case 'unknown_role': return 'This role is not in the Compendium.';
-    case 'name_refused': return 'This name cannot be used. Try another.';
+    case 'name_refused': return 'This name cannot be used. Pick another.';
     case 'name_taken': return `Someone in ${town} already has this name.`;
     case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
-    case 'bad_name': return 'This name holds a character that cannot be used.';
+    case 'bad_name': return 'This name has a character that cannot be used.';
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Pick another.';
     case 'no_option': return 'Nothing else fits here.';

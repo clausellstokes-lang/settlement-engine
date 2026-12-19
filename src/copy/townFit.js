@@ -155,16 +155,16 @@ export const ADD_ANYWAY = 'Add anyway';
  * (`scripts/lib/style-law-scan.mjs :: ALLOW`, the chair's ruling of 20:45 UTC on 2026-12-18).
  */
 export const FORCE_WARNING = Object.freeze({
-  forceWarningNotPlaced: 'You can add it anyway. The simulator would not place it here, so parts of {town} may stop adding up.',
-  forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
+  forceWarningNotPlaced: '{town} would not be forged with it, so parts of the town may stop adding up.',
+  forceWarningNeverPlaced: '{town} is never forged with it, even when it is forced, so parts of the town may stop adding up.',
   // TOWN FIT 2 (the chair's word of 22:06 UTC on 2026-12-18): a crisis's warning, the institution's but for its verb.
-  forceWarningCrisis: 'You can add it anyway. The simulator would not bring this crisis here, so parts of {town} may stop adding up.',
+  forceWarningCrisis: '{town} would not be forged with this crisis, so parts of the town may stop adding up.',
   // TOWN FIT 2 (F7; the chair's form, ruled at 22:55 UTC on 2026-12-18): a trade good's warning.
-  forceWarningGood: 'You can add it anyway. The simulator would not export this from here, so parts of {town} may stop adding up.',
-  // The cap of what the simulator writes, a fact beside an add that never stops it (the chair's form).
-  goodCapFull: '{town} already exports twelve goods, the most the simulator writes.',
+  forceWarningGood: '{town} would not be forged with exporting this, so parts of the town may stop adding up.',
+  // The cap of what a settlement is forged with, a fact beside an add that never stops it (the chair's form).
+  goodCapFull: '{town} already exports twelve goods, the most a settlement is forged with.',
   // An import's warning, parallel to the export's (the chair's form of 23:11 UTC on 2026-12-18).
-  forceWarningImport: 'You can add it anyway. The simulator would not import this here, so parts of {town} may stop adding up.',
+  forceWarningImport: '{town} would not be forged with importing this, so parts of the town may stop adding up.',
 });
 
 /**
