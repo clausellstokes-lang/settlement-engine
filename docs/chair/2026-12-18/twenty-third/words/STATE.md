@@ -53,8 +53,24 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   quality 72, deviceScaleFactor 1; the old tree in a detached worktree of the base, each served by `npx vite --mode e2e
   --port <n> --strictPort`.
 
+- S4 WITH THE LIBRARY'S LETTERS, BUILT (the push after S2): row 118, "Canon: names locked"
+  (`src/components/settlements/SettlementCard.jsx`); THE LETTERS: the Library's two sentences at 14 px at every width
+  ("Save up to 3 settlements with a free account." in `SaveQuotaMeter.jsx`, its span alone; the empty Library's line
+  in `SampleDashboard.jsx`), the samples' label "Samples" (`SampleDashboard.jsx`) and each sample's size and terrain
+  line (`SampleCard.jsx`) in `swatch['#6B5340']`. Rows 111, 112, 116 the owner's, their words unchanged; the rest of
+  S4 kept, row 120 CURES AFTER 15's. MEASURED in the browser, old to new: the two sentences 12 px (14 at 390 for the
+  empty line alone) to 14 px at 1440 and 390; the label and the facts `#9C8068` (3.25 to 1 on `#F7F0E4`) to `#6B5340`
+  (6.31 to 1). Cases re-aimed, each with a note: `tests/ui/bookmarkLinesSwitch.test.jsx` (row 118),
+  `tests/components/lookSiteLibrarySample.test.jsx` (the label's ink). Run by name (32 files): every red but those two
+  is red on the base too (wordsBuildC.pins 1, deepCraftKillList 3, libraryRowDateAndDelete 1, sellingDoors 2,
+  settlementCardSignals 1, libraryLivingSurface 1). Pictures old beside new, the Library signed out and in, at 1440
+  and 390: `pictures/s4-{old,new}-library-{out,in}-{1440,390}.jpg`. Row 118 is reached only by a town made canon
+  before the switch closed: no picture.
+
 ## FOR THE MERGER (WORDS NEW 2)
 
+- `src/components/settlements/SettlementCard.jsx` (one line), `SaveQuotaMeter.jsx` (one span's style),
+  `SampleDashboard.jsx` and `SampleCard.jsx` (a size and two inks, their imports).
 - `src/components/compendium/CatalogTabs.jsx` (CURES AFTER 15's and the town fit's lanes touch it): one label in
   `InstitutionFacts` with a comment line above it, and the no-match line.
 - `src/copy/sharing.js` (keys `chronicleLine`, `linkCaption`, `narrated`, `narratedOnWithheld`, `narratedOnOpen`,
@@ -139,6 +155,9 @@ or `public/` changes on this lane before that ruling.
   (rows 33, 34, 35, 37, 49, 58, 59, 80, 81, 82); the cause: the chair's ruling of 12:18 UTC on 2026-12-19.
 - WORDS NEW 2, S2: `tests/ui/compendiumInstitutionsPage.test.jsx` and `tests/ui/compendiumGrammar.test.jsx`, old
   "Priority slider", new "Priority"; the cause: row 104 of the same ruling.
+- WORDS NEW 2, S4: `tests/ui/bookmarkLinesSwitch.test.jsx` (old "Canon. Names locked", new "Canon: names locked") and
+  `tests/components/lookSiteLibrarySample.test.jsx` (the label's ink, old MUTED, new `swatch['#6B5340']`); the cause:
+  row 118 and the Library's letters of the same ruling.
 - `tests/components/forgingScreen.test.jsx` and `tests/components/pipelineRevealSteps.test.jsx`: `STEP_IDS`, old
   `resolveNeighbour`, new `generateEconomy`; the cause: the ruled row 6 takes that step's label away.
 
@@ -163,10 +182,8 @@ stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 
 1. DONE: S1 (`f19d826ccf20`).
 2. DONE: S3 but its town rows (`191a71f0bfdd`); row 71 kept as it stands by the chair's word of 12:52.
-3. DONE: S2 (the push after S3; its sha in the chair's message).
-4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); THE LIBRARY'S LETTERS: its two sentences at 14 px, its
-   samples' label and facts in `#6B5340` (by the swatch, no colour written by hand). Rows 111, 112, 116 are the owner's
-   and stay unchanged.
+3. DONE: S2 (`4e18e86f03a7`).
+4. DONE: S4 with the Library's letters (the push after S2; its sha in the chair's message).
 5. THE SIGN-IN TABS' INK, its own push, SIGN-IN CLASS (read whole by the chair before it joins): in the tab lines of
    `src/components/auth/AuthPanel.jsx` alone, ink only: the current tab's letters take `GOLD_DEEP` (gold-700,
    `#8C6F32`), the other tab's take `swatch['#6B5340']`; underline, weights, sizes, words and boxes unchanged. Measure by
