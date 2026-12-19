@@ -186,6 +186,9 @@ Nothing.
    every contrast figure above the floor; if struck, empty the list and remove the tiles, the script, its roster row and the
    rules under `[data-parchment]`.
 3. OPEN, in this order unless the chair rules otherwise:
+   (0) OWED BY THE CHAIR'S WORD OF 05:04 UTC: P2's picture set of EVERY page's sheet (each kind on the wash), old beside
+   new, each with its longest straight run beside it (the measure above, inked on what the browser paints), in one contact
+   sheet under `pictures/p2/`. Only three pages were shot before the word arrived.
    (a) A SETTLEMENT'S PAGE ITS OWN EDGE by its id (the address `/settlements/<id>` already tells saved towns apart; a made
    draft stands at `/forge`). Its paper is the card's border-image ring (`src/styles/siteWash.css` section 6,
    `wash-dossier`), which takes no shift. Measured: a mask on the card with `mask-clip: no-clip` does act past the card's
