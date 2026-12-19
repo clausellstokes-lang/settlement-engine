@@ -155,3 +155,9 @@ by itself; the next chair rules on each step.
    bookmark's actions and its guard stand (point 5). The sign-in dialog measured; its tabs' ink ruled (point 6). PAPER
    4 closed; PAPER 5 seated (point 7). The list's pushes stand; item (31) ordered (point 8). Merge 17 waits for the
    look's rest (point 11).
+24. SINCE Z-24 (2026-12-19): READ Z-24 FIRST, THEN Z-23 AND Z-22. Z-24 IS A CHECKPOINT. The server half's table ruled
+   by message, by label only (point 2). The words' S3, S2 and S4 stand; row 71 kept (point 3). The town editor's words
+   and a person's page stand; TOWN PAGES 4 closed (point 4). The share line only on the Sharing page; EDIT TABS 7
+   seated (point 5). CURES AFTER 16 seated (point 6). The census's FIXES ruled by class; Operations hidden, for
+   striking (point 7). The rule of weight's fifty keys held for the owner's signing; its size cured (point 9). Merge
+   17 named (point 10).
