@@ -1125,3 +1125,8 @@ town chair's bounds rules otherwise.
     SENT BACK: on a blocked person's page the bookmark holds "Cancel" alone; on an open page Save stays as built; case
     red first. ORDER: (A) with (C), then (B), then (F), then (D); then pictures retaken. Ordered to TOWN PAGES 4 as
     commits, pushed only on the town chair's word with THE CHAIR's answer on the style law.
+- **TC-47 THE CHAIR: THE STYLE LAW'S DEAD ROW GOES** (written 12:31 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:32 UTC, having read the row on the combined copy: YES; TOWN PAGES 4 deletes the townFit.js
+    row of scripts/lib/style-law-scan.mjs (it allowed "the-engine" wording in exactly the six keys) in push 1 and no
+    other line, FOR THE MERGER (the style law's file); the walker goes green by name. Then (F), then (D). Sent to TOWN
+    PAGES 4 to arrive at its turn's end: the four commits pushed in order, then the pictures retaken.
