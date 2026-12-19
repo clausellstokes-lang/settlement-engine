@@ -26,6 +26,10 @@
  * THE DELTA: the person added, the tie added, and the counter's change. No other person's card changes: the tie is
  * stored in the town's list of ties, not on the card at its other end.
  *
+ * WHAT IT LEAVES (`left`): the newcomer, under `dealing_repeated`, where every one of the eight births repeated a "How
+ * they deal" line another person prints (choice 14's bound (b), the chair, 23:58 UTC on 2026-12-18): the add stands.
+ * A re-birth never draws again what the maker gave: the typed name, the role, the institution (bound (a)).
+ *
  * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
  * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break, a control
  * character or one that does not show), `no_seed`.
@@ -117,7 +121,7 @@ export function nextAddedPersonId(settlement, people) {
 
 /**
  * @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[] } | { ok: false, code: string, detail?: number }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: import('./delta.js').LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
   const seed = settlement._seed ?? settlement.id;
@@ -196,6 +200,8 @@ function apply(settlement, change) {
   for (let attempt = 1; clash(card) && attempt < NAME_TRIES; attempt += 1) card = birth(attempt);
   if (!typed && names.has(text(card.name))) return { ok: false, code: 'name_taken' };
   if (typed) card.name = typed;
+  // choice 14's bound (b) (the chair, 23:58 UTC): a line still held after the last try stands, and is listed
+  const repeated = dealingHeld.has(heldCardLine(text(rec(card.presentation).behaviour)));
 
   // 3. THE MEMBERSHIPS (castPowers.js :: landMemberships, one face, rank not dealt)
   if (house && !isNoPowerInstitution(house)) {
@@ -230,7 +236,7 @@ function apply(settlement, change) {
   const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
   for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
   delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
-  return { ok: true, settlement, delta };
+  return { ok: true, settlement, delta, left: repeated ? [{ thing: { kind: 'person', id }, cause: 'dealing_repeated' }] : [] };
 }
 
 export default { kind: ADD_PERSON, apply };

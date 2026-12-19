@@ -36,7 +36,8 @@ and (P3).
 12. THE MEASURE 5d (what the simulator works out from the people), nothing built: `959e9eac2c3a`; the table sent to
     the chair. RULED at 23:45 UTC: four parts follow, the receipt stands as the birth's record, THE QUARRELS BY Q-1 to Q-5.
 13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: `6088c08e74be`.
-14. TOWN PEOPLE 3: (P2) THE WORKING COPY: this push, its sha sent to the chair.
+14. TOWN PEOPLE 3: (P2) THE WORKING COPY: `703b62e494d1c847cf55b8760061af341536cba7`, sent to the chair.
+15. CHOICE 14's TWO BOUNDS: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -261,6 +262,8 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
 | D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
 
+| CHOICE 14 (a): the first birth forced to a held line, so a re-birth is drawn (births counted by a wrapped `generateSingleNPC`); the typed name, the role (or its holder's form) and the institution stand | `tests/domain/townEdit/addPersonRebirth.test.js` (one forged village, `amend-m2-2`) | GREEN at `703b62e494d1` (the bound held by construction; the case pins it) | the institution dropped on a re-birth: red; the typed name not kept on a re-birth: red; sha `9b55c52631c15618` before and after |
+| CHOICE 14 (b): every birth forced to a held line: eight births, the add stands, the line kept, `left` the newcomer under `dealing_repeated`, R1 holds | same | RED at `703b62e494d1` (the add handed no `left`) | `left` never written: red; sha equal |
 | (P2) the copy begins, shows open, is not in the persist projection; one at a time; an unknown row, a frozen row (`settlement: null`) and a canon row refused | `tests/store/townEditSession.test.js` | the file does not load at `6088c08e74be` (no module) | (held by the cases below) |
 | (P2) THE DOOR ALONE: a kind the copy never heard of carried through `runTownChange`, step by step, refusals handed through, stepped back down to the saved town, the saved row never changed | same | as above | |
 | (P2) a second change while one is worked is refused | same | as above | the in-flight check taken out: red; sha `49f144efc71f1a07` before and after |
@@ -463,7 +466,7 @@ battery already found at birth) and nothing else. Told to the chair.
 13. (TOWN PEOPLE 2) A4's visible characters read as: no character of the Unicode format class (`\p{Cf}`), on top of
     the control characters already refused.
 
-14. (TOWN PEOPLE 2, 5c; STANDS by the chair's word of 23:58 UTC, with two bounds: (a) a re-birth never draws again what the maker gave (a typed name, the role, the institution, later a chosen attribute); (b) where every try repeats a line the add stands, never refused, and `left` lists it with the newcomer's address; NOT YET BUILT, next after (P2)) An added person whose "How they deal" line another prints is born again (up to eight tries),
+14. (TOWN PEOPLE 2, 5c; STANDS by the chair's word of 23:58 UTC, with two bounds, BUILT by TOWN PEOPLE 3: (a) a re-birth never draws again what the maker gave (a typed name, the role, the institution; later a chosen attribute): it held by construction (role and institution are the birth's inputs, the typed name is set after the last birth), now pinned; (b) where every try repeats a line the add stands, never refused, and its `left` lists the newcomer, `{ thing: { kind: 'person', id }, cause: 'dealing_repeated' }`) An added person whose "How they deal" line another prints is born again (up to eight tries),
     not settled to another row in place: the first draw's guard cannot see a twin's words, and a re-birth is the add's
     one road for a clash, as for a name. A name and its line clash together on one loop.
 
@@ -531,7 +534,8 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
    (51 green, about 30 s); `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s);
-   `tests/store/townEditSession.test.js` (12 green, about 5 s); `tests/build/townEditSessionLazy.test.js` (2 green).
+   `tests/store/townEditSession.test.js` (12 green, about 5 s); `tests/build/townEditSessionLazy.test.js` (2 green);
+   `tests/domain/townEdit/addPersonRebirth.test.js` (3 green).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
    for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message stand in this STATE: the removal read
    whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the measure 5d ruled
@@ -541,14 +545,8 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
    seat, R-9's pin, T4's pin at 0, the rare road, the handler rule and its cure, the render cases of eight kinds); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
    the pages' builder.
-5. NEXT: CHOICE 14's TWO BOUNDS (the chair, 23:58 UTC (2)): (a) a re-birth never draws again what the maker gave (a
-   typed name, the role, the institution; later a chosen attribute): ONE CASE if none pins it (the plan: a case file
-   that wraps `generateSingleNPC` to count births, so a re-birth is seen to happen, with a typed name, a role and an
-   institution given, and all three stand on the newcomer); (b) where every try repeats a "How they deal" line, the
-   add stands, never refused, and its `left` lists the newcomer (`{ thing: { kind: 'person', id }, cause: <a code> }`):
-   ONE CASE, RED FIRST (the plan: the same file forces every birth's line to a held one, the settle step held as it
-   is or wrapped to pass it through).
-6. THEN, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
+5. DONE: CHOICE 14's TWO BOUNDS (`addPersonRebirth.test.js`, `dealing_repeated`).
+6. NEXT, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
    pushed ALONE; then each printed line dealt to the newcomer by its writer; the security case on the reader's page, a
    find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where the forge ranks every member; then the
    empty seat's case in `removePerson.test.js` flips: an add into the governing power holds the seat again); then
