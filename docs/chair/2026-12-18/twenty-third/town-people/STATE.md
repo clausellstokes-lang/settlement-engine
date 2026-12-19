@@ -37,7 +37,8 @@ and (P3).
     the chair. RULED at 23:45 UTC: four parts follow, the receipt stands as the birth's record, THE QUARRELS BY Q-1 to Q-5.
 13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: `6088c08e74be`.
 14. TOWN PEOPLE 3: (P2) THE WORKING COPY: `703b62e494d1c847cf55b8760061af341536cba7`, sent to the chair.
-15. CHOICE 14's TWO BOUNDS: this push.
+15. CHOICE 14's TWO BOUNDS: `3f00253521ea803d00bed6c14f1b5a5e100ef174`, sent to the chair.
+16. A1's TABLE, alone: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -419,6 +420,34 @@ removal breaks), for the chair to rule. THE RECEIPT: the 2 new are the removal o
 the receipt's dramatic tension judgment going from pass to pass with tension; the receipt is the forge's record of the
 birth and is not rebuilt by an edit.
 
+## A1: THE FULL-DETAIL TABLE (TOWN PEOPLE 3; a measure, nothing built)
+
+`node docs/chair/2026-12-18/twenty-third/town-people/scripts/m-detail.mjs`: every field a born card carries against what
+an added person carries, on the fourteen towns (477 born faces of an institution, 15 born people with none; one add of
+each kind a town, as the T1 case adds: the face of an institution the town holds, and "the fishmonger" with none). A
+field is a card's top key and, for a key holding an object, each of its own keys; CARRIED where not absent, null, an
+empty string, an empty list or an empty object; `memberships[].rank` is a rank on any membership. EVERY OTHER FIELD
+(the name, gender, title, role, category, the institution and its five keys, the memberships, the personality's five
+keys, the looks' four, the presentation's three, the secret, the goal and its intent, the hooks, influence, power,
+standing) IS CARRIED ALIKE. The fields that differ:
+
+| field | born faces (of 477) | born, none (of 15) | added face (of 14) | added, none (of 14) | the forge's writer | what A1 does |
+|---|---|---|---|---|---|---|
+| `importance` | 477 | 15 | 0 | 0 | `castPowers.js :: rankPowers`, its last loop: the tier's band (`rungBandsForTier`) from the card's best rank, `minor` where it holds none; draw-free | dealt by that rule, with A3 |
+| `memberships[].rank` | 175 | 14 | 0 | 0 | `rankPowers`: three per power, under its floors and a draw | A3: the rank after the last where the forge ranks every member of the power |
+| `structuralPosition`, `activeConstraint`, `settlementCondition` | 49 | 4 | 0 | 0 | `npcStructure.js :: enrichNPCsWithStructure`: the cards in the top cut by a relevance score that reads the standing | ALREADY dealt by that writer in the add (the newcomer's card alone kept); with A3's rank the newcomer is weighed as the forge weighs a card |
+| `allegiance` (its eight keys: power, house, vector, via, handler, share, veiled, covert) | 19 | 0 | 0 | 0 | `domain/people/allegiance.js :: dealAllegiances` (a roll per card on a fork keyed by its id, among the town's criminal houses with a face), then `assignHandlers`; the seam rewrites the dealt card's short goal | dealt to the newcomer alone on its own stream (the criminal faces beside it never draw), the handler by `assignHandlers` with every other allegiance put back as the removal does; the receipts not written (the birth's record). Choice 6 struck for it |
+| `generatedAs`, `legitimacyContribution`, `stabilityContribution`, `status` | 0 | 5 | 0 | 0 | `factionRoles.js`: the powers' minted office holders, a kind of person of its own | not owed: an added person is no minted office holder |
+| `crisisIds`, `temporary`, `temporaryKind` | 0 | 1 | 0 | 0 | `steps/resolveCrisisCast.js`: a crisis's temporary person | not owed: an added person is no crisis's temporary person |
+
+NOT SEEN BY A FIELD COUNT, to be measured as A1 is built (choice 6's other three): a very rare secret (the forge's
+`dealRareSecrets` writes it into `secret`, a field every card carries); the political overlay of the forge's whole cast
+enrichment; and the "How they deal" pass of the pairs. Each is dealt to the newcomer by its writer where the writer can
+deal one card with every other kept, or named to the chair where it cannot.
+
+THE SECURITY CASE A1 OWES (a reader's page shows of the newcomer no field it does not show of a born face) is built with
+the lines; a find goes to the chair by message only.
+
 ## THE EMPTY SEAT AND THE BATTERY (a STOP sent to the chair, TOWN PEOPLE 2)
 
 5a's measure, as cases: where the seat stands empty (the thorp `amend-m2-0`, the hamlet `amend-m2-1`), the record's
@@ -546,7 +575,7 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
    the pages' builder.
 5. DONE: CHOICE 14's TWO BOUNDS (`addPersonRebirth.test.js`, `dealing_repeated`).
-6. NEXT, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
+6. A1's TABLE PUSHED (above). NEXT, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
    pushed ALONE; then each printed line dealt to the newcomer by its writer; the security case on the reader's page, a
    find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where the forge ranks every member; then the
    empty seat's case in `removePerson.test.js` flips: an add into the governing power holds the seat again); then
