@@ -21,7 +21,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 4. TOWN HOUSE 2, THE JOIN (the plain merge of TOWN PEOPLE 2's `c0ed1845`, the made person's step, the seat and the
    words of the chair's word of 23:45 UTC): `76f10ef0302a979cf9f98be9b98ed8c748d723d8`, sent to the chair.
 5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
-6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2): this push.
+6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
+   `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
+7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
 
 ## (H0) THE MEASURE (reading and running; no file of the product changed)
 
@@ -420,6 +422,16 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 - (e) the count of `name_still_stands` by kind of field: a measure by message, step (iv) of the plan.
 - (f) choice 9 stands.
 
+## (iv) THE MEASURES (each sent to the chair by message; counts there; scripts, not gates)
+
+- Measure 4 of the word on (H1): `scripts/h1-measure4.mjs`. 1,694 adds on seven towns, every one ok, no fault (R1
+  held in all, nothing threw). Sent: the set of powers moved, the left lines, the battery's new findings by fit.
+- (H2) (e), the `name_still_stands` lines by kind of field: `scripts/h2-names-left.mjs` (590 removals, 157 lines).
+- Custom content: what the run reads, what the record holds, what carrying it would take (by message alone).
+- Choice 8: the acts that forge or regenerate over a saved town and whether an added institution stands after each
+  (by message alone; one act after canon was found by reading, not run).
+- The join's (3) (d): `scripts/join-words.mjs`. The cause on city/coastal/port: `scripts/cause-own-roster.mjs`.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
@@ -493,8 +505,8 @@ A successor on another account starts here alone.
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
    tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
-4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii) (this push). NEXT: (iv) the measures by message, then (v)
-   (H3) on the chair's word. THE ORDER AS SEATED, for the record of the chair's word of 23:12 UTC (in the seating message of
+4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message). NEXT: (v) (H3) THE
+   ABSORBING, ON THE CHAIR'S WORD AND NOT BEFORE (step 5), and whatever the chair rules on the measures. THE ORDER AS SEATED, for the record of the chair's word of 23:12 UTC (in the seating message of
    TOWN HOUSE 2, repeated here):
    (ii) THE CAUSE ON city/coastal/port, A MEASURE BY MESSAGE, nothing built: the town worked over its own roster in
    its stored order must come back as its record but for the receipt; it does not. Find the first step after which
