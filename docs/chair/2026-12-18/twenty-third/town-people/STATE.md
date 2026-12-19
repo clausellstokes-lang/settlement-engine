@@ -94,7 +94,8 @@ name measured first and the count sent; an attribute's change writes no history,
 32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW:
     `e74bb43df01f0880e8c43a3b8876d27d03e6441d`, sent to the town chair.
 33. (P3) THE TITLE (no option fits): `a27843cb16e19e913e9a58b22c7f7d19cc94b90c`, sent to the town chair.
-34. (P3) THE NAME, its measure sent first: this push, sent to the town chair.
+34. (P3) THE NAME, its measure sent first: `fd72dc01066826714a3c91aa812b01508f2fc2eb`, sent to the town chair.
+35. STANDING AND THE TITLE into ENGINE_WORKED (the town chair, 03:55 and 04:12 UTC): this push, sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -319,13 +320,25 @@ stream (`dealGoalPart`; a long sharing a re-dealt short's family too; its crisis
 (`temperament_goal_redealt`); the very rare secret asked again (`secret_unfit`). FOUND: THE TIE DOES NOT READ THE
 PERSONALITY (`ties.js`, `tieKind.js`: no trait is read; 5a's note was wrong), so no tie moves.
 
-BUILT (TOWN PEOPLE 6): THE TITLE (`title`), MEASURED FIRST: THE TITLE IS NOT DRAWN. A house's face is its one face
+ENGINE_WORKED (TOWN PEOPLE 6, push 35; the town chair's rulings of 03:55 and 04:12 UTC on 2026-12-19, on the owner's word:
+"They cannot edit what's in an institution or derived calculations if the engine such as power and the likes"): THE
+STANDING AND THE TITLE ARE NOT ATTRIBUTES THE EDITOR SETS. `personAttribute.js :: ENGINE_WORKED` (exported,
+`['standing', 'title']`) names them for the page to show read-only; they are out of `PERSON_ATTRIBUTES`; the lister and
+the kind answer `engine_worked` for each, value or ask. THE STANDING, MEASURED: the band (`influence`) is fixed by the
+role (`powerBandOfRole`) and raised by an office (`castPowers.js :: raiseToBand`), not drawn; the one roll is the 1 to 10
+figure inside the band, printed nowhere as words; the card's standing row ("first of <power>, <its weight here>",
+`cardStandingRead.js`) is worked from the ranks. READING (c), who stands first of a power, would be A KIND OF ITS OWN (a
+re-rank inside the power, moving the seat where the power governs): NOT BUILT, NOT ORDERED. A TYPED TITLE: NOT ORDERED
+(it would print on pages others read). THE SAME TEST ON THE PERSONALITY'S KEYS: `dominant`, `flaw`, `modifier`, `tell`
+and `speech` are each DRAWN from a pool (`generateReligionType`), none worked out from others (the temperament's yield to
+the flaw and the secret is a draw-free working ON a drawn key, so it stays an attribute's writer below); so none is
+ENGINE_WORKED; the modifier is printed nowhere (not offered), the tell and the speech never offered (X-48).
+THE TITLE, MEASURED (push 33, kept for the reason): A house's face is its one face
 (`representatives.js :: faceOfInstitution`; one person, one face), the seat's its governing power's (`seatMintTitleFor`),
 a cultural title the culture's one word for the role (`npcGenerator.js :: pickCulturalTitle`, a lookup, the world law's
 neutral fallback the role), each in its holder's form by the gender (`titleForHolder`). What stands above the title (the
-house, the seat, the role, the gender) leaves exactly one, the person's own. So by the town chair's rule (2) the lister
-gives NO OPTION (`options: []`, the current beside) and a change is refused: a value `not_an_option`, an ask `no_option`;
-the maker is left with typed words (the Edit kit's quill). Nothing below is reached (choice 42).
+house, the seat, the role, the gender) leaves exactly one, the person's own. Push 33 answered `no_option`; STRUCK (choice
+42): the title is ENGINE_WORKED (push 35).
 
 THE NAME'S MEASURE (TOWN PEOPLE 6; sent to the town chair before the build): on the fourteen towns, 492 people, no
 namesakes, 3,934 stored strings name a person by whole name (the removal's walk, `wholeNameTest`): ties' `description`
@@ -494,7 +507,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
 | (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
 | (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
-| (P3) THE TITLE: on the fourteen towns, every fifth person: the lister `{ ok: true, options: [], current }`; another person's title as a value refused `not_an_option`; an ask refused `no_option` | `tests/domain/townEdit/personAttributeTitle.test.js` | RED at `e74bb43df01f` (`not_built`) | the town's other titles offered: red; sha `8418484b50eedda9` before and after |
+| ENGINE_WORKED: standing and the title each in `ENGINE_WORKED`, out of `PERSON_ATTRIBUTES`; on the fourteen towns, every fifth person, the lister, a value and an ask each answered `engine_worked` | `tests/domain/townEdit/personAttributeEngineWorked.test.js` (the title's file of push 33, moved and rewritten) | RED at `fd72dc010668` (no `ENGINE_WORKED`: standing `not_built`, the title listed) | the answer taken out: 2 red; the title out of the list: 1 red; sha `26301c2f7bcb1294` before and after (then a comment's word, to `b2ab4d3cb1198ad2`) |
 | (P3) THE NAME: a typed name's refusals (a line break, an unseen character, too long, another's name, blank) and one taken folded; A RECORD MADE FOR IT: the history, the receipt, the assistant's and the maker's words naming the person held equal and each listed by its code and address; on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the bare name, the born name of the pool, no carried name offered; an option, an ask and a typed name through the door: R1, the id kept, the first delta line `attribute_set` on `name`, no present string names the old name, every string that did now names the new one, the held lines listed one for one, history equal; the same ask twice the same | `tests/domain/townEdit/personAttributeName.test.js` | RED at `a27843cb16e1` (`not_built`) | the follow not run: red; the held keys rewritten: red; a carried name offered: red; A4's character check off: red; the pool's slice wrong: red; the maker's words rewritten: red; sha `1e6eff2e17c346f8` before and after (then a lint cleanup, an unused argument, to `10a9c55cf67541eb`) |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
@@ -899,9 +912,7 @@ battery already found at birth) and nothing else. Told to the chair.
     old traits (a line some other writer made is not read as the traits'), and a PERSONALITY goal off the new cluster is
     dealt again by an even draw among that part's options of every family (choice 31's draw), not within the family.
 
-42. (TOWN PEOPLE 6, P3) The title is built as an attribute that offers nothing (rule (2)'s `no_option`), not left
-    `not_built` nor offered from another role's or another house's titles: another title is another face, which is
-    the add's and the removal's, not an attribute's.
+42. STRUCK by the town chair (04:12 UTC): the title is ENGINE_WORKED, answered `engine_worked`; no typed title.
 
 43. (TOWN PEOPLE 6, P3) The name follows by SUBSTITUTION of the whole name in each present string (the removal's walk
     run in reverse), not by asking each line's writer again: a line's other words stay as forged. The given name alone
@@ -965,7 +976,9 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 ## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 6
 
 - `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: `temperament` added beside the five built;
-  cause, the temperament built. Then `title`; cause, the title built. Then `name`; cause, the name built.
+  cause, the temperament built. Then `title`; cause, the title built. Then `name`; cause, the name built. Then (push
+  35) the sweep re-aimed: old, the words not yet built answer `not_built`; new, no word of `PERSON_ATTRIBUTES` answers
+  `not_built`; cause, every attribute built, standing and the title ENGINE_WORKED.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -1034,8 +1047,14 @@ successor on another account starts here alone, at 5a.
    about 04:00 UTC: the band is fixed by the role and the office, not drawn; the one roll is the figure inside the band,
    printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
    (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). THE NAME (push
-   34, the measure sent first). NEXT: STANDING on the town chair's word, the last attribute still `not_built`. Add
-   `tests/domain/townEdit/personAttributeTemperament.test.js`, `personAttributeTitle.test.js` and
+   34, the measure sent first). STANDING AND THE TITLE ENGINE_WORKED (push 35). NEXT, IN ORDER (the town chair, 04:24
+   UTC): (2) OWED ON THE NAME: a case that the hides and words keyed by the person's id are untouched by a rename, and
+   `leftOnRow` listing any hide or word on the row keyed by NAME; in STATE, by symbol, the site's own rename of a person
+   if one exists and how this kind differs (STOP and send the facts if the two write one field by two rules); (3) ONE
+   NEW COMMIT UNDOING the mirror's commit `4d56382fa235` (git revert; the mirror DROPPED by the twenty-third chair,
+   04:19 UTC); then END THE TURN with the list of kinds, codes and symbols a person's page needs (at most 250 words),
+   the lane's cases by name with any red known, and the context. Add
+   `tests/domain/townEdit/personAttributeTemperament.test.js`, `personAttributeEngineWorked.test.js` and
    `personAttributeName.test.js` (same folder) to step 2's list.
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the

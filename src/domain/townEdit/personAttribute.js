@@ -21,12 +21,12 @@
  * its words; `rows` beside the options with the stakes, `pool`, and for the category's pool the holder's class) and
  * `temperament` (TOWN PEOPLE 6: its two printed parts, the temperament (`personality.dominant`) and the flaw, each chosen
  * alone by the change's `part`, 'temperament' when absent; the modifier is printed nowhere and is not offered) and
- * `title` (TOWN PEOPLE 6: not drawn, fixed by what stands above it: no option, a change refused `no_option`) and
  * `name` (TOWN PEOPLE 6: the culture's pool, `namePoolOf`, or a typed name under A4 and the civility guard; every stored
- * line of the present naming the person follows, the history and the words not the simulator's held and listed). The
- * other attributes of the order answer `not_built` until they are built, each by its own step here.
+ * line of the present naming the person follows, the history and the words not the simulator's held and listed). So
+ * every attribute of `PERSON_ATTRIBUTES` is built. The standing and the title are the engine's working (`ENGINE_WORKED`),
+ * answered `engine_worked` (TOWN PEOPLE 6, the town chair's ruling).
  *
- * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `unknown_part` (a goal's part that is
+ * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `engine_worked`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long', or a temperament's that is neither 'temperament' nor 'flaw'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
  * the maker is left with typed words), `no_seed`; for a typed name, the add's own: `bad_name`, `name_too_long` (detail:
  * TYPED_NAME_MAX), `name_refused` (the civility guard), `name_taken`.
@@ -68,7 +68,15 @@ import { boundReflexives, heldCardLine, reflexiveOf } from '../../data/people/pe
 export const SET_PERSON_ATTRIBUTE = 'set-person-attribute';
 
 /** The attributes the site prints, in the simulator's order (MEASURE.md (M5)). */
-export const PERSON_ATTRIBUTES = Object.freeze(['name', 'title', 'temperament', 'secret', 'standing', 'presentation', 'hook', 'tie', 'goal']);
+export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret', 'presentation', 'hook', 'tie', 'goal']);
+/**
+ * What the site prints of a person that THE ENGINE WORKS OUT, never set by the editor (the town chair, 03:55 and 04:12 UTC
+ * on 2026-12-19, on the owner's word: no editing of "derived calculations of the engine such as power"): the standing
+ * (the band the role and the office give, the card's row worked from the ranks) and the title (a house's one face, the
+ * seat's from the governing power, the culture's one word for the role, the gender's form). The page shows them
+ * read-only; the lister and the kind answer `engine_worked`, as `never_offered` answers the looks.
+ */
+export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
 /** What is never offered (X-48): how a person looks, talks or fidgets. */
 export const NEVER_OFFERED = Object.freeze(['looks', 'physical', 'age', 'build', 'feature', 'clothes', 'tell', 'speech']);
 
@@ -376,14 +384,6 @@ function traitDealingOf(settlement, card, personality) {
   return text(b.behaviour) || null;
 }
 
-/**
- * THE TITLE'S OPTIONS: NONE. The title is not drawn: a house's face is its one face (`representatives.js ::
- * faceOfInstitution`), the seat's its governing power's (`seatMintTitleFor`), a cultural title the culture's one word for
- * the role (`npcGenerator.js :: pickCulturalTitle`, a lookup), each in its holder's form by the gender (`titleForHolder`).
- * What stands above leaves one title, the person's own; another is the maker's typed words. @returns {string[]}
- */
-const titleOptions = () => [];
-
 /** A person's name without the display pass's qualifier. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
 /** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). */
@@ -496,7 +496,7 @@ function followName(settlement, oldName, newName) {
 }
 
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, title: titleOptions, name: nameOptions };
+const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, name: nameOptions };
 
 /** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @param {Rec} settlement @returns {string | null} */
 function currentOf(attribute, card, opts, settlement) {
@@ -504,7 +504,6 @@ function currentOf(attribute, card, opts, settlement) {
   if (attribute === 'goal') return text(rec(card.goal)[String(opts.part)]) || null;
   if (attribute === 'presentation') return text(rec(card.presentation).impression) || null;
   if (attribute === 'secret') return text(rec(card.secret).what) || null;
-  if (attribute === 'title') return text(card.title) || null;
   if (attribute === 'name') return bareName(card.name) || null;
   if (attribute === 'temperament') return text(rec(card.personality)[TEMPERAMENT_PARTS[String(opts.part)]]) || null;
   if (attribute === 'tie') { const to = rec(list(settlement.relationships).find((t) => t.id === `tie_${card.id}`)).to; return to == null ? null : String(to); }
@@ -521,6 +520,7 @@ function currentOf(attribute, card, opts, settlement) {
 export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const word = typeof attribute === 'string' ? attribute : '';
   if (NEVER_OFFERED.includes(word)) return { ok: false, code: 'never_offered' };
+  if (ENGINE_WORKED.includes(word)) return { ok: false, code: 'engine_worked' };
   if (!PERSON_ATTRIBUTES.includes(word)) return { ok: false, code: 'unknown_attribute' };
   const card = list(rec(settlement).npcs).find((p) => p.id != null && String(p.id) === String(id));
   if (!card) return { ok: false, code: 'unknown_person' };
