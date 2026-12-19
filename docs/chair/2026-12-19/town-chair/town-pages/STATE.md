@@ -304,6 +304,28 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### THE PERSON'S PAGE: ORDERED (the twenty-third chair's word of 10:56 UTC), STOPPED AT ITS FIRST CONDITION
+
+THE ORDER (A) to (D), as the town chair gave it: (A) no new kind of mark: the quill on a person's card is the one way in and opens
+the person's one page (the maker alone, the one reading); the constraint the quill opens today becomes one section, a link to the
+kit's editing page for that field as today, drawn only while no step waits; the plus in the NPCs page's head and in its early
+return, one import; the quill's target on a person's card moved by ONE LINE IN ONE PLACE (a kit line, security class), else STOP;
+readers and the preview as today, held by a case red first. (B) one page, several steps, one Save: each pick or ask its own step
+through the door; "What changes" shows the whole; the bookmark Save then Cancel and the sections Name, Temperament, Goal, Secret,
+Presentation, Hook, Tie, Standing, Title (the last two read-only); ENGINE_WORKED read-only, NEVER_OFFERED never; the name by
+set-person-attribute (the site's own rename). (C) a new person is the same page: the plus opens it with Role and Institution (and
+the name) first; the add the first step. (D) NpcLifecycleControls not drawn on the maker's saved page where the person's page
+stands, one line in its own file, a case red first. Words: "Add a person", the section names, every refusal line of add-person and
+set-person-attribute. Pictures as for the other pages, no secret written in a picture.
+
+THE MEASURE THAT STOPS IT (nothing built): the quill's target is `src/components/editKit/PartMarks.jsx` line 65,
+`kit.openPart(address)`, shared by every part of every page; PartMarks takes no target of its own, and the adding pages' door
+(`townPages/townPagesOpen.js`) is not read there. Moving the target for a person alone needs, in PartMarks, the door's hook and its
+import beside the changed line (three lines), or a new member of the kit's value (`EditKitContext.jsx` and its provider in
+`SettlementDetail.jsx`). ALSO: the quill stands on a person's card only where the person has a constraint
+(`NPCsTab.jsx` line 137, `editable`) and the record holds the part (`kit.hasPart`), so most cards carry no quill to open the page
+by. Sent to the town chair, FOR THE TWENTY-THIRD CHAIR.
+
 ### BUILT: THE SEAM'S FOUR THINGS (unit 8; the twenty-third chair's order of 10:33 UTC, before the doubled link)
 
 1. ONE SEAM A CHANGE: `houseRemove.js` exports its own apply unweighed at its end (`removeUnweighed`); the absorbing step in
@@ -545,17 +567,23 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 
 ## RESUME PLAN
 
-TOWN PAGES 3 (current at its seam of weight push, about 10:20 UTC on 2026-12-19): DONE: the crises' page (stands), "Changed"
-naming pages, the trade goods' page, a measure of the removal's held lines (by message only), the seam of weight, the removal's held lines: the cure, the town
-editor's side (above). STOPPED: the doubled "Infrastructure" link (above): not on the adding page; the town chair rules. Then the seam's four things
-(above). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
-first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
-town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
-preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
-a new person and a person's one page with its bookmark. PICTURE RECIPE as below, with: Edit and Save pressed by script
-(`el.click()` on the button whose text is the word; on a phone they sit in the docked "Actions"); the Crisis page is
-`#sf-tab-crisis` under the "Summary" group; a crisis town is found by forging in fresh browser contexts until `stress` holds one.
-
+TOWN PAGES 3 (current at about 11:05 UTC on 2026-12-19; ITS CONTEXT NEARS ITS LINE): DONE, each pushed and read by the town chair:
+the crises' page, "Changed" naming pages, the trade goods' page, the seam of weight and its four things, the removal's held lines:
+the cure, the town editor's side; a measure of the removal's held lines (by message only); the doubled "Infrastructure" link
+measured (off this lane: Edit mode's builder's). STOPPED: THE PERSON'S PAGE (above): its order and the measure that stops it; the
+town chair rules. A SUCCESSOR starts there:
+1. Read the four COMMON files, SEAT-TOWN-PAGES-1.txt (binds whole), the town chair's file TC-11 to the newest, this STATE whole.
+2. `git fetch origin lane/town-pages-2026-12-19`, stand at its tip, `npm ci` (the hook: `git config core.hooksPath` reads
+   `.husky/_`); push only `git push origin HEAD:refs/heads/lane/town-pages-2026-12-19`; never force, never `--no-verify`, never a
+   pull request.
+3. On the town chair's ruling of the quill's target: build (A) to (D) of the person's page on the frame of the other adding pages:
+   `TownAddingPage.jsx` gains `kind === 'person'` (with the person's id) and `'new-person'`; the working copy keeps every step
+   (do not step back before a pick on this page: each pick or ask is a step; `stepBackTownEdit` stays for Cancel); the lists from
+   `personAttributeOptions(base, id, attribute, { part })`, an ask `{ kind: 'set-person-attribute', id, attribute, part, ask: n }`
+   with n counted per attribute; the add `{ kind: 'add-person', role, institution, name? }` with `addablePersonRoles()`.
+4. PICTURES: the recipe below (`npm run dev -- --mode e2e --port 5199`; a free mock maker in `settlement_mock_auth`; forge in
+   fresh browser contexts, "Save to Library", `/settlements/<id>`, the bookmark's "Edit" pressed by script; the NPCs page under
+   "World", `#sf-tab-npcs`).
 THE RESUME PLAN OF TOWN PAGES 2, kept:
 FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this push (about 08:15 UTC on 2026-12-19).
 1. Read TOWN PAGES 2's seating message (the town chair's; filed on `lane/town-chair-2026-12-19` beside SEAT-TOWN-PAGES-1.txt
