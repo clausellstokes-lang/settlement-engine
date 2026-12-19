@@ -16,7 +16,9 @@ pushed). No file met. THE ONE COPY FILE OF THE PAGES: `src/copy/townPages.js`.
 2. `80752bf431b898fdbae4419862b2354ea79001b2` the institutions' adding page (hook green); pictures then staged.
 3. A plain merge of `lane/town-house-2026-12-18` at `54f21f6507e54813b80ba4a7cc84d38789536885` (the cure of FINDS 1, the
    town chair's word of 06:20 UTC): merge `b2e39b258273b293249fef77d0bdbeb8f08ae0f5`, no file met; then the pictures
-   retaken UNSTAGED and the staged ones taken out (this push).
+   retaken UNSTAGED and the staged ones taken out (`b475ef98c6ff52da61e4072930dcccc2c886629a`).
+4. The twenty-third chair's word of 07:03 UTC (through the town chair): one word changed ("house" to "institution"), the
+   wording lessons' pass run over the page's lines, STATE and the RESUME PLAN current (this push).
 
 ## BUILT: THE INSTITUTIONS' ADDING PAGE (unit 1)
 
@@ -52,6 +54,14 @@ FROM THE PLUS TO SAVE, on the maker's own saved page in Edit mode:
 CASES (run by name, green, again after push 3's merge): `tests/security/townPagesOneDoor.test.jsx` (1; THE GUARANTEE'S FIRST CLAUSE; red with a plant:
 a direct write of the saved row in the page's Save, red "expected length 1 but got 2", taken out, sha256 of
 `TownAddingPage.jsx` equal before and after, f9ee16cd...ac6), `tests/ui/townPagesAddMark.test.jsx` (6).
+
+## THE REDS MET IN A WIDE RUN (139 files touching my two changed files and the walkers; 23 red, each red alike on the merged tip `8e0948a6` without my change)
+
+Three by name and parent, run on each parent's own tree: `tests/docs/docCounts.test.js` (red on `c6a8740e`, the edit page's
+lane, and on `950a5bc9`, the town house's), `tests/lint/oneList.walker.test.js` (red on both parents; Z-13 item 26),
+`tests/lint/densityCreateBoundary.walker.test.js` (red on `950a5bc9` alone: `houseWorking.js` reaches the pipeline
+unclassed; green on `c6a8740e`). One red was mine and is cured: `tests/lint/houseDescReader.walker.test.js` (the page now
+reads a description through `institutionDescShown`).
 
 ## FINDS (sent to the town chair)
 
@@ -93,7 +103,7 @@ a direct write of the saved row in the page's Save, red "expected length 1 but g
 | The seat of government in {town} stands empty. | - |
 | Some services are no longer offered. | - |
 | Some words still name what was taken in. | - |
-| {person} worked for a house that is gone. | - |
+| {person} worked for an institution that is gone. (was "a house"; the twenty-third chair: an institution is never called a house on a page) | - |
 | No person was made for {institution}. | - |
 | One more thing is left as it was. | - |
 | {town} already has this institution. | "{town} already exports it." (townFit) |
@@ -107,6 +117,25 @@ a direct write of the saved row in the page's Save, red "expected length 1 but g
 | Could not add this. Try again. | the same |
 | Leave this edit? / This edit is not saved and will be lost. / Keep editing / Discard and go back | the editing page's own |
 
+## THE WORDING LESSONS' PASS ("the apple pass", Z-11 point 7: the pass of the wording lessons over the new pages)
+
+Run by me at 07:15 UTC over every line of `src/copy/townPages.js` and every fit line the page prints, against
+`WORDS-RULES.md` on the record (rule 3's table W1 to W13 and A8 to A13; rule 4's word standard) and COMMON 15 (no line
+about the screen, no machinery's name in the app's own words). One line changed: "a house" to "an institution" (the
+twenty-third chair's word). Kept, each named: the fit's own warning names "The simulator" (townFit.js, ruled by the chair
+before this seat; not mine to change); "One more thing is left as it was." (a fog count by W7, kept as the fallback of
+a code with no line, choice 4, FOR STRIKING). No browser-engine pass was run: this container holds no phone browser
+engine but the desk one.
+
+## NOTE FOR THE TWENTY-THIRD CHAIR'S READ
+
+`InstitutionsTab.jsx` is a page readers also see (the Gallery's page, the private link's page, "Preview as reader"). My one
+line there draws the plus through `AddMark.jsx`, which draws NOTHING (no mark, no name) unless the edit kit says the maker
+owns the page and Edit mode is on AND the dossier provides the adding pages' door (`OutputContainer.jsx` provides it only
+with a save id, not on the players' view, and only for the kit's owner) AND the saved row is held and not canon. Held by
+`tests/ui/townPagesAddMark.test.jsx`, "draws nothing on a reader's page (the inert kit)", with the four other arms (out of
+Edit mode, no door, canon, no row).
+
 ## FOR THE MERGER
 
 - `src/components/OutputContainer.jsx`: line 66 (one lazy import added inside the line, before its comment), line 75 (one
@@ -115,6 +144,9 @@ a direct write of the saved row in the page's Save, red "expected length 1 but g
   adding page, else the tab inside the door's provider).
 - `src/components/new/tabs/InstitutionsTab.jsx`: the head line (`lk-houses-head`, the plus after the help mark) and one
   import line at the end of the file.
+- THE AWAIT (find 2): `TownAddingPage.jsx` awaits `loadGenerationLawPayloads()` before each change. That await belongs in
+  the working copy (`src/store/townEditSession.js`, not my file; nothing changed there); ordered to the domain's lane by the
+  town chair. Mine is dropped when the town chair names that sha.
 - Every other file is new and mine: `src/copy/townPages.js`, `src/components/townPages/` (AddMark.jsx, townPagesOpen.js,
   TownAddingPage.jsx, townPages.css), the two case files, this STATE.
 
@@ -128,17 +160,33 @@ forced house). The "flags" chip is the dev server's own.
 
 ## RESUME PLAN
 
-1. Read the seating message (the town chair's), COMMON (four files), this STATE. Fetch the branch; `npm ci`; check
-   `git config core.hooksPath` reads `.husky/_` (else `npx husky`).
-2. NEXT UNITS, in order, each pushed alone with STATE, each push ending the turn: (2) CRISES: a plus on the Crisis page,
-   the same page with `kind="crisis"`: `crisisChoices`, `crisisFit` (`crisisReasonSentence`, `crisisForceWarning`), the
-   change `{ kind: 'add-crisis', type }`; (3) TRADE GOODS: a plus on the Economics page's exports and imports: `goodChoices`
-   (goodFit.js), `importChoices`/`importFit` (houseGoods.js), `goodReasonSentence`, `goodFactSentence`, `goodForceWarning`,
-   `importReasonSentence`, `importFactSentence`, `importForceWarning`, the changes `add-export` / `add-import` `{ label }`;
-   (4) A NEW PERSON: the person's one page with its bookmark (`add-person`, then `set-person-attribute` per attribute with
-   `personAttributeOptions`, `PERSON_ATTRIBUTES`; `ENGINE_WORKED` read-only; `NEVER_OFFERED` never offered).
-   `TownAddingPage.jsx` holds the institution kind; a new kind adds its list and its change beside it (or a file of its own
-   beside it, lazy).
-3. Pictures: `scripts` were scratch (`shots.cjs`, Playwright on the dev server `npm run dev -- --mode e2e`): forge on
-   /create with `settlement_mock_auth` tier free, Save to Library, open `/settlements/<id>`, the bookmark's "Edit", the
-   Institutions page, the plus. Nothing staged.
+FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
+1. Read the seating message of TOWN PAGES 1 (the town chair's, session in the record; it governs), then COMMON (the four
+   files on `lane/chair-2026-11-08`: twentieth, twenty-first, twenty-second, twenty-third), the town chair's file on
+   `lane/town-chair-2026-12-19` (TC entries, newest last), and this STATE whole.
+2. `git fetch origin lane/town-pages-2026-12-19` and stand at its tip; `npm ci` (this also sets the hooks: check `git config
+   core.hooksPath` reads `.husky/_`). Push only by `git push origin HEAD:refs/heads/lane/town-pages-2026-12-19`; never
+   force, never `--no-verify`, never a pull request.
+3. WHERE IT STANDS: unit 1 (the institutions' adding page) is built, pushed and read by the town chair; it waits on the
+   twenty-third chair's read. THE CRISES' PAGE WAITS until the owner has seen unit 1 (the town chair's word of 07:04 UTC).
+   When the town chair names the domain's sha that puts the payload await into the working copy: merge
+   `lane/town-house-2026-12-18` at that sha by a plain merge and take my own await out of `TownAddingPage.jsx` (`take`).
+4. NEXT UNITS on the town chair's word, in order, each pushed alone with STATE and pictures, each push ending the turn:
+   (2) CRISES: a plus on the Crisis page (`CrisisTab.jsx`, one line, as on the Institutions page), the same page with
+   `kind="crisis"`: `crisisChoices.js`, `crisisFit.js` (`crisisReasonSentence`, `crisisForceWarning` in townFit.js), the
+   change `{ kind: 'add-crisis', type }`; (3) TRADE GOODS: a plus by the Economics page's exports and imports:
+   `goodFit.js :: goodChoices`, `houseGoods.js :: importChoices`, `importFit.js`, `goodReasonSentence`,
+   `goodFactSentence`, `goodForceWarning`, `importReasonSentence`, `importFactSentence`, `importForceWarning`, the changes
+   `add-export` / `add-import` `{ label }`; (4) A NEW PERSON: the person's one page with its bookmark (`add-person`, then
+   `set-person-attribute` per attribute with `personAttributeOptions` and `PERSON_ATTRIBUTES`; `ENGINE_WORKED` shown read
+   only; `NEVER_OFFERED` never offered). `TownAddingPage.jsx` holds the institution kind in `institutionChoices` and
+   `take`; a new kind adds its list and its change beside it. Every new sentence goes in `src/copy/townPages.js`; never call
+   an institution a house.
+5. PICTURES: Playwright from the dev server (`npm run dev -- --mode e2e --port 5199`), a scratch script outside the tree:
+   localStorage `settlement_mock_auth` a free maker (tier `free`), /create, "Forge a town", the bookmark's "Save to
+   Library", `/settlements/<id>` (the id from `dnd_settlement_saves`), the bookmark's "Edit", the Institutions page, the plus
+   (`[data-town-add="institution"]`), rows `[data-town-choice]`, the press in `.tp-act`, the panel `.tp-changes`, then
+   Save. 1440 by 900 and 390 by 844, device scale 2. Nothing staged.
+6. CASES to run by name after any change: `tests/security/townPagesOneDoor.test.jsx`, `tests/ui/townPagesAddMark.test.jsx`,
+   `tests/lint/houseDescReader.walker.test.js`, `tests/domain/display/houseNameCallers.scan.test.js` (red on the base for
+   two domain files only), `tests/lint/loadingNarrationRatchet.test.js` (37 on the base; the page adds no boundary).

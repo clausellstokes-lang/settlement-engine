@@ -82,7 +82,7 @@ export function leftLine(cause, thing, town) {
     case 'seat_empty': return `The seat of government in ${town} stands empty.`;
     case 'service_gone': return 'Some services are no longer offered.';
     case 'name_still_stands': return 'Some words still name what was taken in.';
-    case 'handler_house_gone': return `${thing} worked for a house that is gone.`;
+    case 'handler_house_gone': return `${thing} worked for an institution that is gone.`;
     case 'face_not_made': return `No person was made for ${thing}.`;
     default: return 'One more thing is left as it was.';
   }
