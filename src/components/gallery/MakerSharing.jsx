@@ -37,7 +37,8 @@ import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/share
 import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
 import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
 import { updateSharedPage, fetchSharedPageStatus, fetchSharedPagePreview } from '../../lib/sharedPage.js';
-import SharingPreview from './SharingPreview.jsx';
+import { enterPreview, peekForm, takeForm } from './readerPreview.js';
+import { navigate } from '../../hooks/useRoute.js';
 import Ask from './ShareAsk.jsx';
 import { wayOf } from './shareWay.js';
 
@@ -65,7 +66,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const campaign = useStore((s) => (s.campaigns || []).find((c) => (c.settlementIds || []).map(String).includes(String(saveId))) || null);
   const saves = useStore((s) => s.savedSettlements);
   const way = wayOf(save);
-  const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (way === 'private' ? 'private' : 'public'));
+  // AFTER "EXIT PREVIEW" (EDIT PAGE 6, (V4)): the form as the maker left it, every field typed or chosen, letter for letter
+  const [back] = useState(() => peekForm(saveId));
+  const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (back ? back.choice : (way === 'private' ? 'private' : 'public')));
   // "Hide all secrets" BY THE KIT'S ONE READING (U4-P): the form reads the stored switch, an eye or an entry's old true only
   // through the kit's functions, over the store's row as it stands at this render (an eye pressed in Edit mode, or the kit's
   // last close, shows here with no reload), for the way chosen on the form. Not known: neither drawn, both inert.
@@ -74,15 +77,15 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // while the switch's one update runs, the pressed option is drawn chosen and both options are inert
   const [pending, setPending] = useState(/** @type {boolean | null} */ (null));
   const hideAll = pending !== null ? pending : drawn;
-  const [title, setTitle] = useState(save?.gallery_title || '');
-  const [summary, setSummary] = useState(save?.gallery_summary || '');
-  const [description, setDescription] = useState(save?.gallery_description || '');
-  const [imageUrl, setImageUrl] = useState(save?.gallery_image_url || '');
-  const [kept, setKept] = useState(() => ({ title, summary, description, imageUrl }));
+  const [title, setTitle] = useState(back ? back.title : (save?.gallery_title || ''));
+  const [summary, setSummary] = useState(back ? back.summary : (save?.gallery_summary || ''));
+  const [description, setDescription] = useState(back ? back.description : (save?.gallery_description || ''));
+  const [imageUrl, setImageUrl] = useState(back ? back.imageUrl : (save?.gallery_image_url || ''));
+  const [kept, setKept] = useState(() => (back ? back.kept : { title, summary, description, imageUrl }));
   // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
   const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
   // a new private link made on this page (the address shown changes to it at once)
-  const [newSlug, setNewSlug] = useState(/** @type {string | null} */ (null));
+  const [newSlug, setNewSlug] = useState(/** @type {string | null} */ (back ? back.newSlug : null));
   // the server's answer: true (up to date), false (changes), null (not known): `shared_page_status`, asked when Sharing opens
   // and once after each write the maker makes on the form; never on a timer, never while typing (U2f)
   const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
@@ -91,9 +94,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(/** @type {string | null} */ (null));
   const [copied, setCopied] = useState(false);
-  // "Preview as reader": the server's answer for the way chosen, drawn by that way's own page (U2g); null while not asked
-  const [preview, setPreview] = useState(/** @type {{ way: 'gallery'|'link', dossier: any } | null} */ (null));
-  const [previewing, setPreviewing] = useState(false);
+  // "Preview as reader" (EDIT PAGE 6, (V1)): busy while the server is asked; its answer makes the settlement's page the preview
+  const [previewBusy, setPreviewBusy] = useState(false);
+  const previewRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   // the question "Stop sharing" or "New link" asks (one at a time), its failure line, and where the focus goes back (U2i)
   const [asking, setAsking] = useState(/** @type {'stop'|'newLink'|null} */ (null));
   const [askFailed, setAskFailed] = useState(/** @type {string | null} */ (null));
@@ -103,6 +106,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const backTo = useRef(/** @type {'stop'|'newLink'|null} */ (null));
   const live = useRef(true);
   useEffect(() => () => { live.current = false; }, []);
+  // the form left by "Exit preview" is taken once it stands again, and the focus goes to "Preview as reader"
+  useEffect(() => { if (back) { takeForm(saveId); previewRef.current?.focus(); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // opened, the focus goes to the question's safe press (the Account page's pattern); closed by Cancel or Escape, back to the
   // press it stood in place of
   useEffect(() => {
@@ -267,14 +272,18 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
-  /** Asks the server what a reader on the way chosen would be sent if the maker pressed now; a second press hides it. */
-  const togglePreview = async () => {
-    if (previewing) { setPreviewing(false); setPreview(null); return; }
-    setPreviewing(true); setError(null);
+  /** Asks the server what a reader on the way chosen would be sent if the maker pressed now (EDIT PAGE 6, (V1)). Its answer
+   *  becomes the settlement's own page, at the preview address (pushed, so Back leaves it); no answer, the form stays. */
+  const openPreview = async () => {
+    if (previewBusy) return;
+    setPreviewBusy(true); setError(null);
     const pw = choice === 'private' ? 'link' : 'gallery';
     const dossier = await fetchSharedPagePreview(saveId, pw);
     if (!live.current) return;
-    setPreview(dossier ? { way: pw, dossier } : null);
+    setPreviewBusy(false);
+    if (!dossier) return;
+    enterPreview({ saveId, way: pw, dossier, form: { choice, title, summary, description, imageUrl, kept, newSlug } });
+    navigate('settlements', { params: { id: saveId, preview: true } });
   };
 
   // the Description is kept a moment after the maker stops typing (its editor has no blur of its own to read)
@@ -414,9 +423,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         {way !== 'none' && asking === 'stop' && (
           <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
         )}
-        <Button variant="ghost" size="sm" aria-pressed={previewing} onClick={togglePreview}>{W.preview}</Button>
+        <Button ref={previewRef} variant="ghost" size="sm" onClick={openPreview} busy={previewBusy} disabled={previewBusy}>{W.preview}</Button>
       </div>
-      {previewing && preview && <SharingPreview way={preview.way} dossier={preview.dossier} auth={auth} />}
     </div>
   );
 }

@@ -57,3 +57,7 @@
   .lk-db__side { align-items: flex-start; }
   .lk-db__side .lk-db__end { align-self: flex-start; justify-content: flex-start; }
 }
+/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word "Preview", in the name's letters (size and weight) and the bar's own ink, at
+   the bar's right end on a desk and on its first line on a phone; whole, never cut, never on two lines */
+.lk-db__word { flex: none; margin-left: auto; align-self: center; overflow-wrap: normal; word-break: keep-all; hyphens: none; font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-ink); }
+@media (max-width: 640px) { .lk-db__word { order: -1; flex-basis: 100%; } }

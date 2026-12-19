@@ -64,3 +64,7 @@ export const SHARING = Object.freeze({
   /** DRAFTED (EDIT PAGE 1), sent to the chair old beside new: the press's own error, with its remedy. */
   updateFailed: 'Could not update the shared page. Try again.',
 });
+
+/** THE PREVIEW ON THE SETTLEMENT'S OWN PAGE (EDIT PAGE 6, unit (V), (V8)): the owner's own two words, and no other. */
+export const PREVIEW_WORD = 'Preview';
+export const EXIT_PREVIEW = 'Exit preview';
