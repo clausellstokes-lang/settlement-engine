@@ -1298,3 +1298,9 @@ town chair's bounds rules otherwise.
     STANDS ON THE TOWN CHAIR'S READ; sent to THE CHAIR with two notes: the widened name pool for any stored card with
     no gender (not measured); an import cycle between addPerson.js and personAttribute.js (checked: it exists), the
     builder asked to confirm no top-level read or break it. Next: (PT) as re-ruled, (PC), the spelling.
+- **TC-66 A QUESTION ON THE PRESENT GOAL AND SECRET, PUT TO THE CHAIR** (written 17:45 UTC on 2026-12-19)
+  - 1. TOWN PAGES 6 asks: the re-ruled line holds the present words, goal and secret included, against TOWN PAGES 4's
+    accepted choice 1 (none printed). (1) the goal through npcInteriorityRead.js :: npcGoalShownOf with one THROUGH row in
+    tests/lint/goalPrintSites.walker.test.js, and the secret's line on the maker's page with one class row in
+    tests/security/editTabsNpcsSecretEye.test.jsx, both FOR THE MERGER; or (2) the two lines start empty. PUT TO THE
+    CHAIR (security class); the town chair proposes (1). The builder builds every other line meanwhile.
