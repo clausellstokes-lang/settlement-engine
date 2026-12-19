@@ -27,7 +27,10 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
 
   test('a draft made from the form: the line stands between "Forge again" and "Start over"; confirmed, the form returns with its settings and the draft is gone', async ({ page }) => {
     await page.goto('/create');
-    await page.getByRole('button', { name: /^Basic/ }).click();
+    // RE-AIMED (CURES BROWSER 3): Create's first screen draws no "Basic" now; its one way to the form is "Designer mode", which opens
+    // the form in Basic, the old "Basic" button's act (SITE-PAGE CREATE FIRST 6, unit 1; WizardEmptyState.jsx), as
+    // e2e/create-search-held.spec.js was re-aimed
+    await page.getByRole('button', { name: 'Designer mode', exact: true }).click();
     // THE SETTINGS: an archetype, a size, a name
     await page.getByRole('button', { name: 'Mining colony', exact: true }).click();
     const size = page.getByRole('combobox', { name: 'Size' });
@@ -67,6 +70,6 @@ test.describe('"CHANGE SETTINGS" ON A MADE DRAFT (S4 (i), ruling (A))', () => {
     expect(lines).not.toContain('Change settings');
     expect(lines[lines.length - 1]).toBe('Start over');
     await expect(page.locator('aside.lk-dr .lk-dr__verbs--draft .lk-act', { hasText: 'Start over' }).locator('.lk-pill__tip'))
-      .toHaveText('Back to the start of Create. The current draft is discarded.');
+      .toHaveText('Back to the start of Forge. The current draft is discarded.'); // RE-AIMED: "Create" is "Forge" (STRICT L 1, unit (F))
   });
 });

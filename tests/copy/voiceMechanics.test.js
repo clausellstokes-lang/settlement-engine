@@ -449,14 +449,81 @@ if (UPDATE) {
 // literals (the recorded gap — E2 scans registries + data, not components)."
 const JSX_SCAN = scanJsxTree(join(ROOT, 'src'), ROOT);
 
+// L17 (the twenty-second chair's Y-15 point 4 (a), 2026-12-17): WORKING CODE IS NOT REWRITTEN TO SUIT A GUARD OF
+// WORDS, AND NO FILE IS LET OFF IT. Two things in the look's samples carry a bang that no reader reads:
+//   (1) STRUCTURAL: A DOCTYPE IS NEVER A WORD. The `!` of a `<!doctype` declaration is markup, so it alone is not
+//       counted; every other character of the same string still is.
+//   (2) DECLARED: an inline script's source, handed to a `<script>` element, is code. ONE row names its file and its
+//       string (the const whose template is the script, with the consts it carries verbatim), pins the exact number
+//       of bangs it holds, and gives its reason; the honesty arm reds a row whose const is gone or whose count moved.
+// Neither counts against the Tier-3 budget, so the budget stays at a hard zero and no baseline row moves.
+const DOCTYPE_BANG = /<!(?=doctype\b)/gi;
+const JSX_INLINE_SCRIPTS = Object.freeze({
+  'src/components/organic/samples/look/LookSectionList.jsx': Object.freeze({
+    script: 'SECTION_LIST_SCRIPT',
+    carries: Object.freeze(['MARK_SOURCE']),
+    bang: 5,
+    reason: "the section list's inline script, set as a <script> element's source (its `!` are JavaScript's not), "
+      + 'carrying MARK_SOURCE verbatim; code, never a line a reader reads',
+  }),
+});
+
+/**
+ * The text segments of the named consts' initializers in one source (a template's quasis, a string's value), as the
+ * JSX reader extracts them. Empty when a name is not declared.
+ * @param {string} src @param {string[]} names
+ */
+function constSegments(src, names) {
+  /** @type {string[]} */
+  const out = [];
+  let ast;
+  try {
+    ast = parse(src, { ecmaVersion: 2024, sourceType: 'module', ecmaFeatures: { jsx: true } });
+  } catch {
+    return out;
+  }
+  const stack = [ast];
+  while (stack.length) {
+    const n = /** @type {any} */ (stack.pop());
+    if (!n || typeof n !== 'object') continue;
+    if (n.type === 'VariableDeclarator' && n.id?.type === 'Identifier' && names.includes(n.id.name) && n.init) {
+      const init = n.init;
+      if (init.type === 'TemplateLiteral') for (const q of init.quasis) out.push(String(q.value.cooked));
+      else if (init.type === 'Literal' && typeof init.value === 'string') out.push(init.value);
+    }
+    for (const k in n) {
+      if (k === 'loc' || k === 'range' || k === 'parent') continue;
+      const v = n[k];
+      if (Array.isArray(v)) { for (const x of v) if (x && typeof x.type === 'string') stack.push(x); }
+      else if (v && typeof v.type === 'string') stack.push(v);
+    }
+  }
+  return out;
+}
+
+/**
+ * The em dashes and bangs one file's JSX strings carry, a doctype's `!` and a declared inline script's text excepted.
+ * @param {string} rel @param {string[]} strings @param {string} src
+ * @param {typeof JSX_INLINE_SCRIPTS} [scripts] the declared table (a test may plant one)
+ */
+function jsxDebtOf(rel, strings, src, scripts = JSX_INLINE_SCRIPTS) {
+  const row = scripts[rel];
+  const declared = row ? constSegments(src, [row.script, ...row.carries]) : [];
+  const left = [...declared];
+  let em = 0, bang = 0;
+  for (const text of strings) {
+    const at = left.indexOf(text);
+    if (at > -1) { left.splice(at, 1); continue; }
+    em += (text.match(/—/g) || []).length;
+    bang += (text.replace(DOCTYPE_BANG, '<').match(/!/g) || []).length;
+  }
+  return { em, bang };
+}
+
 /** @type {Record<string, { em: number, bang: number }>} */
 const currentJsx = {};
 for (const { rel, strings } of JSX_SCAN) {
-  let em = 0, bang = 0;
-  for (const text of strings) {
-    em += (text.match(/—/g) || []).length;
-    bang += (text.match(/!/g) || []).length;
-  }
+  const { em, bang } = jsxDebtOf(rel, strings, readFileSync(join(ROOT, rel), 'utf8'));
   if (em > 0 || bang > 0) currentJsx[rel] = { em, bang };
 }
 
@@ -856,6 +923,45 @@ describe('E-E voiceMechanics JSX extension — src/**/*.jsx component ratchet (s
     const bang = /** @type {string[]} */ (strings).reduce((s, t) => s + ((t.match(/!/g) || []).length), 0);
     expect(em).toBe(2);   // 'The town grows — quietly' + the template-literal ' text — with a dash!' segment
     expect(bang).toBe(2); // title="Loud!" + the template-literal bang (the ${x} hole itself is not counted)
+  });
+
+  it('a doctype is never a word: its `!` alone is not counted, every other character of the string still is', () => {
+    const src = [
+      "const a = new Dom('<!doctype html><html><body></body></html>');",
+      "const b = new Dom('<!DOCTYPE html><p>Loud!</p>');",
+      "export const P = () => <p title=\"Stop!\">Halt</p>;",
+    ].join('\n');
+    const strings = /** @type {string[]} */ (extractJsxProseStrings(src));
+    expect(jsxDebtOf('src/planted.jsx', strings, src, {})).toEqual({ em: 0, bang: 2 });
+  });
+
+  it('a declared inline script passes in its own file only, and only its named consts', () => {
+    const src = [
+      'const MARK = `function m(a) { return !a; }`;',
+      'const SCRIPT = `(function () { if (!x) { var m = ${MARK}; } })();`;',
+      "const LINE = 'Halt!';",
+    ].join('\n');
+    const strings = /** @type {string[]} */ (extractJsxProseStrings(src));
+    const planted = { 'src/planted.jsx': { script: 'SCRIPT', carries: ['MARK'], bang: 2, reason: 'a planted script' } };
+    expect(jsxDebtOf('src/planted.jsx', strings, src, planted)).toEqual({ em: 0, bang: 1 });
+    expect(jsxDebtOf('src/other.jsx', strings, src, planted)).toEqual({ em: 0, bang: 3 });
+    const notCarried = { 'src/planted.jsx': { ...planted['src/planted.jsx'], carries: [] } };
+    expect(jsxDebtOf('src/planted.jsx', strings, src, notCarried)).toEqual({ em: 0, bang: 2 });
+  });
+
+  it('honesty: every declared inline script is a live const holding exactly its declared bangs, with a reason', () => {
+    const problems = [];
+    for (const [rel, row] of Object.entries(JSX_INLINE_SCRIPTS)) {
+      if (!existsSync(join(ROOT, rel))) { problems.push(`${rel}: gone; remove its row`); continue; }
+      const src = readFileSync(join(ROOT, rel), 'utf8');
+      for (const name of [row.script, ...row.carries]) {
+        if (constSegments(src, [name]).length === 0) problems.push(`${rel} :: ${name}: no such const; remove or re-aim its row`);
+      }
+      const bang = constSegments(src, [row.script, ...row.carries]).join('').replace(/[^!]/g, '').length;
+      if (bang !== row.bang) problems.push(`${rel}: declared bang:${row.bang}, measured bang:${bang}`);
+      if (!(row.reason.length > 20)) problems.push(`${rel}: a row without its reason`);
+    }
+    expect(problems).toEqual([]);
   });
 
   it('the JSX extractor returns null (not a throw) on unparseable source, so one bad file cannot crash the ratchet', () => {

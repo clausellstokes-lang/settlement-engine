@@ -1123,6 +1123,7 @@ export const en = Object.freeze({
     persistFail:         'That change could not be saved. The Library is back as it was.',
     libraryPdfFail:      'The PDF could not be made. Try again.',
     worldBookFail:       'The world book could not be made. Try again.',
+    feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
     mapPlaceFail:        'That placement could not be saved. Try once more.',

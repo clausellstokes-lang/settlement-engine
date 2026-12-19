@@ -122,7 +122,8 @@ describe('InterpretApplyPanel', () => {
     expect(res.textContent).toMatch(/1 blocked/i);
     // the reproducibility receipt
     const receipt = screen.getByTestId('surveyor-receipt');
-    expect(receipt.textContent).toMatch(/engine gen-.*\/sim-/i);
+    // RE-AIMED (PLAIN DOSSIER 1, OLD-NEW.md row "the Surveyor's receipt"): was /engine gen-.*\/sim-/, the word is "version"
+    expect(receipt.textContent).toMatch(/Reproducible: version gen-.*\/sim-/);
     // Point 129: the receipt prints no seed (the seed is shown to no one).
     expect(receipt.textContent).not.toMatch(/seed/i);  // anchored: the receipt is asserted to name the engine version just above
   });

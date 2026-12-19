@@ -17,6 +17,13 @@
  * than four heads, four are laid into its column as e2e/dossier-bookmarks-box.spec.js lays them, so the links stand to be measured.
  */
 import { test, expect } from '@playwright/test';
+import { purchasesOpen } from '../src/lib/launchGate.js';
+
+// RE-AIMED TO THE SWITCH (CURES BROWSER 1): on a maker's page what cannot be used yet is hidden, not shown with a hint (CURES LOOK
+// 4, unit (k), the owner's word of 2026-12-16: "Edit dossier" and "Export dossier" while they would say "At launch", and "Narrate
+// with AI" while purchases are not switched on; src/components/organic/DossierRail.jsx `hideNotYetUsable`), each returning when
+// `purchasesOpen()` (src/lib/launchGate.js) turns on. The dev servers take the runner's environment, so the switch is read from it.
+const PURCHASES_OPEN = purchasesOpen({ VITE_PURCHASES_OPEN: process.env.VITE_PURCHASES_OPEN });
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -118,13 +125,14 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       await layHeads(page);
       await page.mouse.move(0, 0);
       const saved = await read('its saved page');
-      expect(saved.lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
+      if (PURCHASES_OPEN) expect(saved.lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
+      else expect(saved.lines.map((l) => l.words), 'positive control: the saved page draws its open action (the rest hidden till purchases open)').toContain('Share');
       expect(given, 'no action\'s words are cut').toEqual([]);
       expect(faults).toEqual([]);
     });
   }
 
-  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; the four named lines whole on one line', async ({ page }) => {
+  test('(R2) the box takes up to 13.5rem where the margin beside the sheet holds it, covering nothing of the sheet; each named line on one line where the box holds it, else in its designed second form', async ({ page }) => {
     await page.addInitScript((auth) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ } }, MOCK_FREE_AUTH);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/create');
@@ -144,19 +152,60 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
         const ul = src.closest('ul');
         const fits = four.map(([w, st, mk]) => {
           const li = document.createElement('li'); li.className = 'lk-dr__act'; const line = src.cloneNode(true); li.appendChild(line); ul.appendChild(li);
-          line.removeAttribute('data-two'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
+          line.removeAttribute('data-two'); line.removeAttribute('data-wrap'); line.querySelector('.lk-act__words').textContent = w; line.querySelector('.lk-act__state')?.remove();
           if (st) { const e = document.createElement('span'); e.className = 'lk-act__state'; e.textContent = st; line.querySelector('.lk-act__press').after(e); }
           if (!mk) line.querySelector('.lk-act__help')?.remove();
-          const one = line.scrollWidth <= line.clientWidth + 0.5; li.remove();
-          return `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: ${one ? 'one line' : 'does not fit'}`;
+          // the lines the words stand on, read from the words' own text (one rect per line box), so a line that wraps inside the
+          // box is never read as one line
+          const wordsEl = line.querySelector('.lk-act__words');
+          const rows = () => { const r = document.createRange(); r.selectNodeContents(wordsEl); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size; };
+          // what the line needs on one line against the room the box gives it, both measured in the page (never a typed number)
+          const need = line.scrollWidth; const room = line.clientWidth;
+          const one = line.scrollWidth <= line.clientWidth + 0.5 && rows() === 1;
+          // R3's form, where one line does not hold it: the part marks the line `data-two` and only its quiet word goes under
+          let two = false;
+          if (!one && st) {
+            line.setAttribute('data-two', '');
+            const p = line.querySelector('.lk-act__press').getBoundingClientRect(); const q = line.querySelector('.lk-act__state').getBoundingClientRect();
+            const m = line.querySelector('.lk-act__help')?.getBoundingClientRect() ?? null;
+            two = line.scrollWidth <= line.clientWidth + 0.5 && q.top >= p.bottom - 1 && (!m || m.top < p.bottom);
+          }
+          // THE CHAIR'S RULING Z-8 point 8 (i): a line with no quiet word that one line cannot hold (the part marks it `data-wrap`)
+          // stands on two lines of whole words: nothing passes the line, no word is cut (each word's text on one line box) and none
+          // is clipped (the press holds all its words)
+          let wrapped = false;
+          if (!one && !st) {
+            line.setAttribute('data-wrap', '');
+            const press = line.querySelector('.lk-act__press'); const text = wordsEl.firstChild; let at = 0;
+            const whole = w.split(' ').every((word) => { const r = document.createRange(); const i = w.indexOf(word, at); at = i + word.length;
+              r.setStart(text, i); r.setEnd(text, at); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size === 1; });
+            wrapped = rows() === 2 && whole && line.scrollWidth <= line.clientWidth + 0.5 && press.scrollWidth <= press.clientWidth + 0.5
+              && press.scrollHeight <= press.clientHeight + 0.5;
+          }
+          li.remove();
+          const name = `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}`;
+          const form = need <= room + 0.5 ? 'one line' : st ? 'the quiet word under' : 'two lines of whole words';
+          return { drawn: `${name}: ${one ? 'one line' : two ? 'the quiet word under' : wrapped ? 'two lines of whole words' : 'does not fit'}`,
+            owed: `${name}: ${form}`, need, room };
         });
-        return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits };
+        return { margin: s.left, box: [b.left, b.right, b.width], sheetLeft: s.left, rem, fits,
+          spill: parseFloat(getComputedStyle(box).getPropertyValue('--wash-box-dl')) || 0 };
       }, FOUR);
-      const want = Math.min(13.5 * m.rem, Math.max(12 * m.rem, m.margin));
+      // RE-AIMED (CURES BROWSER 1): the box's painted edge stands 0.5rem off the window's edge, the room taken out of the box's own
+      // width, never the sheet's (CURES LOOK 2, unit (30), the owner's word of 2026-12-16; DossierRail.jsx `BM_EDGE_GAP_REM`)
+      const want = Math.min(13.5 * m.rem, Math.max(12 * m.rem, m.margin) - m.spill - 0.5 * m.rem);
       expect(Math.abs(m.box[2] - want), `at ${width}: the box ${m.box[2]}, the ruled ${want}`).toBeLessThanOrEqual(1);
       expect(m.box[1], `at ${width}: the box covers nothing of the sheet`).toBeLessThanOrEqual(m.sheetLeft + 0.5);
       expect(m.box[0], `at ${width}: the box inside the window`).toBeGreaterThanOrEqual(-0.5);
-      expect(m.fits, `at ${width}`).toEqual(FOUR.map(([w, st, mk]) => `${w}${st ? ` + ${st}` : ''}${mk ? ' + mark' : ''}: one line`));
+      // THE CHAIR'S RULING OF 19:28 UTC ON 2026-12-18 (on Z-8 point 8 (i), (b), per line, not per box; the lines grew when the small
+      // labels moved to the owner's floors, and the floors outrank one line at the box's full width): AT EVERY WIDTH a line the box
+      // can hold stands on one line (a line that fits drawn on two fails, the full width included); a line it cannot hold takes its
+      // designed second form: its quiet word under the words (R3), or, with no quiet word, two lines of whole words. Which form each
+      // line owes is read from what it needs against the room the box gives, both measured in the page; nothing passes the line, no
+      // word is cut and none is clipped (each form's own reading above)
+      expect(m.fits.map((f) => f.drawn), `at ${width} (the box ${m.box[2]}; needs against room: ${m.fits.map((f) => `${f.need}/${f.room}`).join(', ')})`)
+        .toEqual(m.fits.map((f) => f.owed));
+      expect(m.fits.filter((f) => f.drawn.endsWith('does not fit')), `at ${width}: no line passes the box, is cut or clipped`).toEqual([]);
     }
   });
 
@@ -185,6 +234,12 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
           under: st.top >= p.bottom - 1, pitch: st.height, left: Math.abs(st.left - p.left), markOnFirst: mark ? mark.top < p.bottom : true };
       }) };
     });
+    if (!PURCHASES_OPEN) {
+      // the lines that carry a quiet word on a maker's saved page (the narration's price, the export's launch word) are hidden
+      // while purchases are closed (above): none stands to be measured; opened, the case runs as it stood
+      expect(m.lines.map((l) => l.words), 'purchases closed: no line with a quiet word is drawn on the saved page').toEqual([]);
+      return;
+    }
     expect(m.lines.length, 'positive control: lines with a quiet word').toBeGreaterThan(0);
     for (const l of m.lines) {
       expect(l, l.words).toMatchObject({ two: true, cut: false, under: true, markOnFirst: true });
@@ -203,7 +258,9 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await page.locator('.lk-dr__verbs--draft .lk-act__press', { hasText: /^Save to Library$/ }).click();
     const saved = page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press');
     await expect(saved).toHaveText('Saved to Library', { timeout: 10_000 });
-    const deco = (el) => { const cs = getComputedStyle(el); return { line: cs.textDecorationLine, color: cs.textDecorationColor, offset: cs.textUnderlineOffset }; };
+    // RE-AIMED (CURES BROWSER 1): the link's sign fades in over 120 ms (LINK REACH 1, the owner's word of 2026-12-15, src/styles/a11y.css),
+    // so each reading is taken once the element's own transitions have ended, never mid-fade
+    const deco = async (el) => { await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {}))); const cs = getComputedStyle(el); return { line: cs.textDecorationLine, color: cs.textDecorationColor, offset: cs.textUnderlineOffset }; };
     const link = page.locator('aside.lk-dr nav.lk-sl-list li:not(.lk-sl-list__top) a:not([aria-current])').first();
     const forge = page.locator('.lk-dr__actions .lk-act', { hasText: 'Forge again' }).locator('.lk-act__press');
     const words = (press) => press.locator('.lk-act__words');

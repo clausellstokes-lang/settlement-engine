@@ -146,13 +146,15 @@ export function ActionLine({ words, hint = null, state = null, launch = false, q
   const mark = launch || quiet ? null : split.hint;
   const by = [described, said ? stateId : null].filter(Boolean).join(' ') || undefined;
   // THE QUIET WORD'S SECOND LINE, the last resort: measured as the line's room changes; a mark of the part's own (`data-two`), so a
-  // render of the line does not take it away.
+  // render of the line does not take it away. A LINE WITH NO QUIET WORD that one line cannot hold (`data-wrap`) stands on two lines
+  // of whole words (the chair's ruling Z-8 point 8 (i) on 2026-12-18: only where the box is narrower than its full width).
   useLayoutEffect(() => {
     const el = lineRef.current;
     if (!el) return undefined;
     const fit = () => {
       el.removeAttribute('data-two');
-      if (said && el.scrollWidth > el.clientWidth + 0.5) el.setAttribute('data-two', '');
+      el.removeAttribute('data-wrap');
+      if (el.scrollWidth > el.clientWidth + 0.5) el.setAttribute(said ? 'data-two' : 'data-wrap', '');
     };
     fit();
     const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;

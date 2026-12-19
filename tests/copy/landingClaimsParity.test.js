@@ -77,6 +77,8 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     // free account, every size and every dial." The line as printed names the counter's cap of full forges and the enforced size
     // label, both read here from their sources, never typed.
     expect(forgeCeiling()).toBe(`Without an account, ${DEFAULT_DAILY_FULL_CAP} ${ANON_MAX_SIZE_LABEL.toLowerCase()} a day. With a free account, every size and every dial.`);
+    expect(landing.forge.ceiling).toContain('With a free account, every size and every dial.');
+    // anchored: the key's own words are asserted on the line above (the key was read)
     expect(landing.forge.ceiling).not.toMatch(/\b1\b|\bone\b/); // the number is never typed in the key; the line above reads it filled
   });
 
@@ -117,6 +119,8 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     const { en } = await import('../../src/copy/en.js');
     const plans = en.pricing.tiers;
     const listed = (tier) => plans[tier].features.join(' | ').toLowerCase();
+    expect(tierByName('Cartographer').body).toContain('Unlimited saved settlements');
+    // anchored: the card's body is asserted on the line above (the card was read)
     expect(tierByName('Cartographer').body).not.toMatch(/wars/);
     expect(tierByName('Wanderer').body).toBe('Every size, {freeSaves} saved settlements, sharing to the Gallery.');
     expect(listed('wanderer')).toMatch(/forge any size/);
@@ -145,6 +149,7 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
   it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
     // anchored: the AI note is asserted beside it, word for word
     expect(landing.voice.body).toBeUndefined();
+    // anchored: the same voice is asserted just below to hold the AI note, word for word
     expect(JSON.stringify(landing.voice)).not.toMatch(/never invents/);
     expect(landing.voice.aiNote).toBe('AI writes the narration. You can remove it at any time.');
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);

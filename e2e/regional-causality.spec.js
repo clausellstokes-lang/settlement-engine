@@ -318,16 +318,24 @@ test.describe('regional causality campaign UI', () => {
     await expect(page.getByText('Trade Belt', { exact: true })).toBeVisible();
     // Legibility wave (2026-07-22): "Regional graph" -> "Between Your Towns";
     // the settlement badge "N queued" -> "N changes queued".
-    await expect(page.getByText('Between Your Towns')).toBeVisible();
-    await expect(page.getByText('Causal chains')).toBeVisible();
+    // RE-AIMED (CURES BROWSER 3) to the words STRICT K 1 ruled for the regional system (its table,
+    // `docs/chair/2026-12-14/twentieth/strict/K/TABLE.md`): row 138 the heading "Between your settlements";
+    // row 152 "All changes"; row 139 the "{a}/{q} ready" fraction gone, the ready count said by the glance
+    // (row 137, "{n} change(s) ready to apply.") and the rest as "{w} waiting"; row 158 the details' control
+    // "Show details"; rows 159 and 161 the details' "Cause" and "Condition" (the condition's id gone, its
+    // archetype printed).
+    await expect(page.getByText('Between your settlements', { exact: true })).toBeVisible();
+    await expect(page.getByText('All changes', { exact: true })).toBeVisible();
     await expect(page.getByText('Millcross', { exact: true })).toBeVisible();
     await expect(page.getByText('2 changes queued')).toBeVisible();
-    await expect(page.getByText(/1\/2 ready/)).toBeVisible();
+    await expect(page.getByText(/1 change ready to apply\./)).toBeVisible();
+    await expect(page.getByText(/· 1 waiting ·/)).toBeVisible();
 
-    await page.getByTitle('Show causal details').first().click();
-    await expect(page.getByText('Source event')).toBeVisible();
-    await expect(page.getByText('Target condition')).toBeVisible();
-    await expect(page.getByText(/condition\.regional_import_shortage/)).toBeVisible();
+    await page.getByTitle('Show details').first().click();
+    await expect(page.getByText('Cause', { exact: true })).toBeVisible();
+    await expect(page.getByText('Condition', { exact: true })).toBeVisible();
+    await expect(page.getByText('regional import shortage', { exact: true })).toBeVisible();
+    await expect(page.getByText(/condition\.regional_import_shortage/), 'the condition\'s id is not printed (row 161)').toHaveCount(0);
 
     // RE-KEYED BY IDENTITY (LIBRARY-SIMPLE, 2026-11-10). The delayed impact used to mature
     // through the Library folder's "Advance regional impacts 1 tick". The owner removed every
@@ -366,12 +374,14 @@ test.describe('regional causality campaign UI', () => {
     // re-seeds storage on every document load, which would put the pre-advance world back.
     await page.getByRole('button', { name: 'Library', exact: true }).first().click();
     await settleLibrary(page);
-    await expect(page.getByText(/2\/2 ready/)).toBeVisible();
+    await expect(page.getByText(/2 changes ready to apply\./)).toBeVisible();
+    await expect(page.getByText(/· 0 waiting ·/)).toBeVisible();
 
-    await page.getByTitle('Apply regional impact').first().click();
+    // STRICT K rows 149 and 158: "Apply change", "Resolve change"
+    await page.getByTitle('Apply change').first().click();
     await expect(page.getByText(/1 applied/).first()).toBeVisible();
 
-    await page.getByTitle('Resolve applied regional impact').first().click();
+    await page.getByTitle('Resolve change').first().click();
     await expect(page.getByText(/1 resolved/).first()).toBeVisible();
   });
 
@@ -379,12 +389,15 @@ test.describe('regional causality campaign UI', () => {
     await page.goto('/settlements');
     await settleLibrary(page);
 
-    await page.getByTitle('Discover regional channels').click();
+    // RE-AIMED (CURES BROWSER 3) to STRICT K 1's ruled words: row 142 the control "Suggest links" (its hover
+    // note "Discover regional channels" gone, row 143); row 146 "Confirm link"; rows 135 and 136 the glance's
+    // "{n} confirmed link(s) between your settlements."
+    await page.getByRole('button', { name: 'Suggest links', exact: true }).click();
     await expect(page.getByText(/suggested/).first()).toBeVisible();
-    await expect(page.getByTitle('Confirm channel').first()).toBeVisible();
+    await expect(page.getByTitle('Confirm link').first()).toBeVisible();
 
-    await page.getByTitle('Confirm channel').first().click();
-    await expect(page.getByText(/2 confirmed|3 confirmed/).first()).toBeVisible();
+    await page.getByTitle('Confirm link').first().click();
+    await expect(page.getByText(/(2|3) confirmed links between your settlements\./).first()).toBeVisible();
   });
 
   test('world map campaign workspace can switch to Wizard News', async ({ page }) => {

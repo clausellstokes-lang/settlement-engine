@@ -433,7 +433,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
             loading="lazy"
           />
         )}
-        <div
+        <div data-blot-set
           role="group"
           aria-label={t('generate.gauge.label')}
           style={{

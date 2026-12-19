@@ -52,6 +52,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expectAbsentWithAnchor(container.textContent, PLAIN_ONLY, STEPS, 'flag OFF: the plain essay has left the Guide');
     expectAbsentWithAnchor(container.textContent, 'Every institution, NPC secret', STEPS, 'flag OFF: the plain essay has left the Guide');
     expectAbsentWithAnchor(container.textContent, CODA, STEPS, 'flag OFF: its heading too');
+    // anchored: the steps' section is asserted present in this same text by the three lines above
     expect(container.textContent).not.toContain(VOICED_ONLY);
   });
 
@@ -74,6 +75,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expect(off.container.textContent).toContain(STEPS);
     expect(off.container.textContent).toContain(LIFELINE);
     // STRICT I 1: the essay left the Guide in both registers, so nothing tells the two renders apart but the flag.
+    // anchored: the steps and the lifeline are asserted in this same text just above
     expect(off.container.textContent).not.toContain(PLAIN_ONLY);
     off.unmount();
 
@@ -82,6 +84,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expandHandbook(on.container);
     expect(on.container.textContent).toContain(STEPS);   // action steps unchanged
     expect(on.container.textContent).toContain(LIFELINE); // findability preserved
+    // anchored: the steps and the lifeline are asserted in this same text just above
     expect(on.container.textContent).not.toContain(VOICED_ONLY); // the voiced essay left too
   });
 });

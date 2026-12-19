@@ -1,5 +1,78 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 16: STATE (kept current at every push; FIFTH JOIN 15's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 16, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:
+session_01FE9mEuo8TmnKw5cAqkMM5H. Seated 2026-12-18 at the lane's tip `3dec08d4758393696e4a9768750d8d9b81c29c67`
+(checkout equal, read by name); start file `prompts/START-SUCCESSOR.txt` on the record at `bb9f9209bb69`, sha256
+`53f5e946...47f2`, matched. Under X-7 (the fast track) and Z-1 to Z-10. This seat merges and reads; it writes no cure,
+takes no picture and moves no word.
+
+## THE THIRTEENTH MERGE, THE FIRST BATCH (the chair's order of 23:16 UTC and word of 23:34 UTC on 2026-12-18): made upon `3dec08d4758393696e4a9768750d8d9b81c29c67`
+
+Each lane read by name first; the sha named merged, never a lane's tip (`lane/cures-after-2026-12-17` stood at
+`5e42e9c0fd2c` when read; `1c1d9ba3896c` merged as named).
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 1 | `lane/blot-2026-12-18` (the grey blot and the black under the pointer) | `e1df7a8c6cf0e0872381307b4d0c7baf223b82c4` | `9d49ea25811e` | NONE |
+| 2 | `lane/forging-2026-12-18` (the forging screen) | `531550125582fae4b5725eeba5f5c0244a193081` | `d0d95a5204b7` | NONE |
+| 3 | `lane/cures-browser-2026-12-18` (the fixes of the browser table) | `4c0eb39904d2abcd91457c8c92a79979bcecc692` | `703fb9629110` | NONE |
+| 4 | `lane/cures-after-2026-12-17` (the list TO FIX AFTERWARDS to that push) | `1c1d9ba3896c44ac2dde9646b7c623c0d6bbdfa5` | `bd351b2f7393` | TWO, below |
+
+MERGE 4's MEETINGS. (A) `scripts/gen-organic-vars.mjs` line 12, ONE LINE CHANGED TWO WAYS: a STOP at 23:20 UTC, the
+merge undone; the chair's word at 23:34 UTC. Base: `import { organicCssRootBlock } from '../src/design/organic/index.js';`
+The join's side (BLOT 1): `import { organicCssRootBlock, organicLateCssRootBlock } from '../src/design/organic/index.js';`
+The fix list's side: `import { organicCssRootBlock, organicCssFloorsBlock } from '../src/design/organic/index.js';`
+WRITTEN: `import { organicCssRootBlock, organicLateCssRootBlock, organicCssFloorsBlock } from '../src/design/organic/index.js';`
+(B) `src/design/organic/index.js`, two lines, each changed by one side: the join's line 16
+`import { INSTRUMENT, FIELD_INSTRUMENT, LATE_INSTRUMENT } from './instruments.js';` then the fix list's line 17
+`import { TYPE, SPACE, TYPE_FLOORS } from './fluidScale.js';`. Both sides' blocks kept whole in both files (the join's
+late inks file and `lateVarsFileContent`; the fix list's floors block in `varsFileContent` and `organicCssFloorsBlock`).
+THE GENERATOR, run after the merge (`node scripts/gen-organic-vars.mjs`, exit 0): it writes `src/styles/organicVars.css`
+and `src/styles/blot/blot-inks.css` EQUAL to what is committed, no line moved.
+
+GUARDED PATHS, `git diff --stat 3dec08d47583 bd351b2f7393`: under `tests/security` exactly the two files the order names
+(`openingPanelsReadThePage.test.jsx` +44, `simulationRailReadsThePage.test.jsx` +24 -2); under `supabase` nothing;
+under `src/components/auth` (the sign-in pop-up) nothing.
+
+THE ONE SECURITY RUN at `bd351b2f7393`: `tests/security` whole, by name (239 test files), `--maxWorkers=1`, through
+`sh scripts/gate-tail.sh`, 23:35 to 00:52 UTC: 236 green, 1 skipped, 2 red; 3,062 of 3,065: THE JOIN'S OWN TWO ALONE,
+neither cured by the cures' lanes: `houseDescReadCensus` 1 ("the census's pinned total, a recorded figure the owner
+signs"), `playerFilesAtRest` 1 ("(f) every feed a players' audience reads passes through the players' feed: the census,
+with its count pin").
+
+BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm run build` exit 0 (231 route documents
+prerendered). `tests/build/aiMediaProvenance.test.js` RED, 2 of 29: (1) `public/brand/seal-hot-wax.png` has no row
+in the register: THE FORGING SCREEN'S SEAL PICTURE, RED BY NAME FOR THE OWNER (its record is the owner's to give;
+nothing made up, the picture untouched); (2) `public/brand/arrow/arrow-strip.webp` lost a declared marker: RED ON THE
+BASE `3dec08d47583` TOO, the same line, not the merge's own; the file is not changed by the batch.
+`tests/lint/appVoice.walker.test.js` GREEN, 4 of 4. `tests/lint/styleLaw.walker.test.js` RED, 1 of 20, "the allow-list
+holds no dead key": file `src/copy/en.js`, rule `the-engine`, dead allowances `pricingPitch.wanderer.lineWorldbuilder`
+and `accountFaq.aiOrSim.a`: RED ON THE BASE TOO, the same two keys, so not the merge's own. No row added, no word
+changed. No other batch run (X-7).
+
+## TO FIX AFTERWARDS (the thirteenth merge's additions; none cured at the merge)
+
+(21) `tests/lint/styleLaw.walker.test.js`: two dead keys of the allow list for `the-engine` in `src/copy/en.js`
+(`pricingPitch.wanderer.lineWorldbuilder`, `accountFaq.aiOrSim.a`), red on the twelfth merge already. (22)
+`tests/build/aiMediaProvenance.test.js`: `public/brand/arrow/arrow-strip.webp` lost a declared marker, red on the
+twelfth merge already. (23) FOR THE OWNER, not to be fixed by a builder: the seal picture's register row. (24) Unit,
+design and browser batches not run on the merged tree (X-7).
+
+## RESUME PLAN (FIFTH JOIN 16; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A full clone, `npm ci`. Read the four COMMON files and the chair's file
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after) on `lane/chair-2026-11-08`.
+2. PUSHED: THE THIRTEENTH MERGE, ITS FIRST BATCH (four lanes, above), its security run read (the join's own two alone).
+3. NEXT: THE SECOND BATCH (Edit mode's server half, its kit, its tabs, its Sharing page, and the cures' lane again),
+   named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
+   read by name, the sha named merged, meetings settled only by the chair's ruling, the guarded paths checked against
+   the chair's order, one security run of `tests/security` whole by name with `--maxWorkers=1` before the push (about
+   77 minutes), lint and the build and the tests the order names, push by
+   `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the merged tip's full
+   sha to the chair; end the turn.
+
 # FIFTH JOIN 15: STATE (kept current at every push; FIFTH JOIN 14's and earlier sections below are left as they were)
 
 Seat: FIFTH JOIN 15, a joiner (SECURITY CLASS) of the TWENTY-FIRST chair (session_019yED1Q88q87QZZumdG6rAK). Session:

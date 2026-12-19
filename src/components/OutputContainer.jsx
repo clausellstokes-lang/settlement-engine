@@ -7,7 +7,7 @@ import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
-import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js';
+import { WAR_TAB_SHOWN, FAITH_TAB_SHOWN } from '../config/dossierWorldTabs.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
@@ -740,7 +740,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={SESSION_VIEW_SHOWN && flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -1053,8 +1053,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         readOnly={readOnly && (!mapCanEdit || !npcAuthoringAllowed)} />
       {/* P142 / D-6 — Table View overlay. Rendered as a sibling of the dossier
           card so it takes over the full viewport. Gated on flag + the
-          tableViewOpen pref so the lazy chunk only loads when actually opened. */}
-      {flag('tableView') && tableViewOpen && (
+          tableViewOpen pref so the lazy chunk only loads when actually opened. CURES AFTER 1 (A): held off the page,
+          whatever the store holds, while the session view's switch (config/sessionView.js) is false. */}
+      {SESSION_VIEW_SHOWN && flag('tableView') && tableViewOpen && (
         <Suspense fallback={null}>
           <TableView
             settlement={activeSettlement} audience={publicDossier || playerView ? 'reader' : 'owner'}

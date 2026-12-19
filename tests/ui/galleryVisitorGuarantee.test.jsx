@@ -55,6 +55,7 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
 
 import { useStore } from '../../src/store/index.js';
 import { listedMakerOf } from '../../src/lib/publicIdentity.js';
+import { swatch } from '../../src/components/theme.js';
 
 const FIXTURE = Object.freeze({
   id: 'zqid-0001', slug: 'zqslug-town', name: 'Zqtitle Listing',
@@ -160,6 +161,7 @@ describe('each control the ruling moves or renames', () => {
   test('the bar carries no living world\'s figure (51), and at its right end the day it was shared, the count of views and (53) the count of comments', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
+    // anchored: the bar's whole text is asserted exactly below, day, views and comments
     expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
     const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
@@ -192,7 +194,7 @@ describe('each control the ruling moves or renames', () => {
     expect(line.querySelector('.lk-db__makername').textContent).toBe('Zqmaker Name');
     const circle = line.querySelector('[data-testid="public-avatar-letter"]');
     expect(circle.getAttribute('aria-hidden')).toBe('true');
-    expect(circle.style.boxShadow).toContain('#c8a44a'); // PublicAvatar's gold ring
+    expect(circle.style.boxShadow).toContain(swatch['#C9A24C']); // PublicAvatar's gold ring: the house's named gold (the chair, 17:03 UTC on 2026-12-18)
     expect(line.querySelector('img')).toBeNull();
     // the facts line beneath it, at the same right end
     expect(line.nextElementSibling.classList.contains('lk-db__end')).toBe(true);
@@ -280,6 +282,7 @@ describe('each control the ruling moves or renames', () => {
     for (const auth of [SIGNED_IN, SIGNED_OUT]) {
       const c = await page(auth, { ...FIXTURE, importable: false });
       expect(actionWords(c)).toEqual(['Like', 'Copy link', 'How it was made', 'Report']);
+      // anchored: the actions are asserted exactly on the line above
       expect(c.container.textContent).not.toMatch(/forge your own/i);
       cleanup();
     }
@@ -308,6 +311,7 @@ describe('each control the ruling moves or renames', () => {
     expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
     expect(sheet.textContent).toContain('zqtagone');
+    // anchored: the sheet's description and tag are asserted present just above
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');
     expect(comments).not.toBeNull();
@@ -350,6 +354,8 @@ describe('each control the ruling moves or renames', () => {
   test('(51) no Gallery view and no visitor\'s page prints "Living world"', async () => {
     for (const auth of [SIGNED_OUT, SIGNED_IN]) {
       const c = await page(auth);
+      expect(actionWords(c)).toContain('Like');
+      // anchored: the page's actions are asserted drawn on the line above
       expect(c.container.textContent).not.toMatch(/Living world/i);
       expect(c.container.querySelector('[aria-label^="Aliveness"]')).toBeNull();
       cleanup();
@@ -359,6 +365,8 @@ describe('each control the ruling moves or renames', () => {
     const { join } = await import('node:path');
     const dir = join(process.cwd(), 'src/components/gallery');
     const files = [...readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).map((f) => join(dir, f)), join(process.cwd(), 'src/components/GalleryPage.jsx')];
+    expect(files.length).toBeGreaterThan(1);
+    // anchored: the files are read from disk and counted on the line above; readFileSync throws on a missing one
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/Living world|AlivenessBadge/);
   });
 

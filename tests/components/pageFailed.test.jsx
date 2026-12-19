@@ -27,6 +27,7 @@ describe('(i) the route\'s screen', () => {
     expect(screen.getByRole('alert')).toBeTruthy();
     // CONTROL: the heading is present; and no second line (the chair's ruling of 13:11 UTC on 2026-12-16)
     expect(container.querySelector('.sg > .sg-sheet.sg-sheet--reading > .sg-head h1').textContent).toBe(PAGE_FAILED_COPY.heading);
+    // anchored: the heading is asserted in this same container on the line above
     expect(container.textContent).not.toContain('Reload the page');
     const [first, second] = screen.getAllByRole('button');
     expect([first.textContent, second.textContent]).toEqual(['Reload', 'Try again']);
@@ -61,6 +62,7 @@ describe('(ii) the whole-site screen', () => {
     const root = container.querySelector('.root-error-boundary');
     expect(root.style.background).toContain('--sem-page-bg');
     expect(root.querySelector('h1').textContent).toBe(PAGE_FAILED_COPY.heading);
+    // anchored: the heading is asserted in this same root on the line above
     expect(root.textContent).not.toContain('Reload the page'); // no second line; the heading above is the control
     const buttons = screen.getAllByRole('button');
     expect(buttons.map(b => b.textContent)).toEqual(['Reload']);
@@ -74,6 +76,7 @@ describe('(ii) the whole-site screen', () => {
   test('main.jsx\'s root boundary mounts it on the ground, with no retry', () => {
     const src = readFileSync(resolve(process.cwd(), 'src/main.jsx'), 'utf-8');
     expect(src).toMatch(/<PageFailed ground>/);
+    // anchored: the same source is asserted on the line above to mount PageFailed on the ground
     expect(src).not.toMatch(/<PageFailed[^>]*onRetry/);
   });
 

@@ -242,7 +242,10 @@ export function CampaignFolder({
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
         {!editing && (
-          <div style={{ display:'flex', gap:2, alignItems:'center' }}>
+          // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
+          // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the
+          // row and the fold fell to a third line).
+          <div style={{ display:'flex', gap:2, alignItems:'center', order: isMobile ? 1 : undefined }}>
             {/* Books and export — one disclosure folds the four sibling export/
                 import doors (World Book / Player Book / Campaign PDF / Import).
                 Each row carries a one-line description so the differences read on

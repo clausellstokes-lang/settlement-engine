@@ -50,9 +50,10 @@ import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refu
 
 /** The mounts that draw the sample towns' cards and run their act. */
 // Each mount with the word its button prints: Create's cards say "Open" (STRICT C, row R4; one list (f)); the landing's
-// old component keeps "Visit" until its own unit moves it.
+// old component says "Forge your own <name>" (RE-AIMED, CURES AFTER 2, L14: the chair's ruling on the strict pass's
+// unit A, row 33, built at 371316b30; was "Visit").
 const CARD_MOUNTS = [
-  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Visit'],
+  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds, 'Forge your own'],
   ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards, 'Open'],
 ];
 
@@ -107,12 +108,15 @@ function controlNames(root) {
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe('the census of the first screen\'s controls, by name', () => {
-  test('a visitor: the hero\'s station and its action, and the three "Open <name>" (five: the trailing "Sign in" is cut; STRICT C, row R4)', () => {
+  // RE-AIMED (CURES AFTER 2, L14): CURES LOOK 3 unit (27), accepted for the ninth merge: a visitor's title is the one
+  // gold button and the station and "Forge a town" left; its words (w3, w9): the note's "Sign in" is a link. Was: the
+  // station "Town300–2,500" and "Forge a town" (the trailing "Sign in" of STRICT C, row R4, stays cut).
+  test('a visitor: the title\'s one button, the note\'s "Sign in", and the three "Open <name>" (five)', () => {
     S.state = state(VISITOR);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
-      'Town300–2,500',
-      'Forge a town',
+      'Forge a settlement',
+      'Sign in',
       ...SAMPLE_SETTLEMENTS.map((s) => `Open ${s.name}`),
     ]);
   });
@@ -298,7 +302,8 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
       expect(root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBeTruthy();
       const { visited, boxes } = boxesOverWords(root);
-      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Sample settlements',
+      // RE-AIMED (CURES AFTER 2, L14): a visitor's one forge is the title's button (unit (27)); a member's is "Forge a town".
+      const must = ['A save was interrupted', 'Restore', 'Discard', who === MEMBER ? 'Forge a town' : 'Forge a settlement', 'Sample settlements',
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Open ${s.name}`])];
       // "Set the details yourself." is no longer printed (the owner struck it, 2026-12-16; CURES LOOK B 1 unit (26)).
       if (who === MEMBER) must.push('Designer mode');
@@ -365,7 +370,9 @@ describe('one gold action on the first screen, with and without the note of an i
   afterEach(() => { try { localStorage.removeItem(KEY); } catch { /* jsdom */ } });
 
   for (const who of [VISITOR, MEMBER]) {
-    test(`${who.tier}: "Forge a town" is the one gold action, and the note's "Restore" is plain`, () => {
+    // RE-AIMED (CURES AFTER 2, L14): a visitor's one gold action is the title's button (CURES LOOK 3 unit (27)).
+    const forge = who === MEMBER ? 'Forge a town' : 'Forge a settlement';
+    test(`${who.tier}: "${forge}" is the one gold action, and the note's "Restore" is plain`, () => {
       localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() }));
       S.state = state(who);
       const { container, getByRole } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
@@ -379,7 +386,7 @@ describe('one gold action on the first screen, with and without the note of an i
       expect(restore.style.minHeight).toBe('44px');
       expect(restore.style.fontWeight).toBe('800');
       expect(getByRole('button', { name: 'Discard' }).style.fontWeight).not.toBe('800');
-      expect(gold(container)).toEqual(['Forge a town']);
+      expect(gold(container)).toEqual([forge]);
     });
   }
 });
@@ -404,9 +411,11 @@ describe('the first screen stands on the wash by its own line in the ground\'s t
     const basic = resolveViewBackground({ view: 'generate', wizardMode: 'basic', settlement: null }, FORMS);
     expect(basic.ground).toBe('wash');
   });
-  test('the product\'s own table lists `first` by its pages, on the outline `create` at the working width, and not `settlement`', () => {
+  // RE-AIMED (CURES AFTER 2, L14): a made settlement left today's ground for the dossier's own wash (the owner's word of
+  // 2026-12-14; T-30 point 3 (a)), so the table lists `settlement` on the dossier's row. Was: `settlement` not listed.
+  test('the product\'s own table lists `first` by its pages, on the outline `create` at the working width, and `settlement` on the dossier\'s', () => {
     expect(VIEW_GROUNDS.generate?.pages, 'the view is listed by its pages, never whole').toBeTruthy();
     expect(VIEW_GROUNDS.generate.pages.first).toEqual({ wash: 'create', width: 'working' });
-    expect(Object.hasOwn(VIEW_GROUNDS.generate.pages, 'settlement')).toBe(false);
+    expect(VIEW_GROUNDS.generate.pages.settlement).toEqual({ wash: 'dossier', width: 'dossier' });
   });
 });

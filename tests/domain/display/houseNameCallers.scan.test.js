@@ -62,7 +62,7 @@ const PENDING = Object.freeze([
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
 /**
  * PRINT SITES BEYOND THE SEAM: a file that prints a house's name WITHOUT the label seam, so the import scan cannot see it.
- * Each joins by the chair's word (08:19 UTC on 2026-12-13, on `MagicTab.jsx:176`: "Every site that prints a house's name
+ * Each joins by the chair's word (08:19 UTC on 2026-12-13, on the magic tab's house line in `MagicTab.jsx`: "Every site that prints a house's name
  * goes through the door"), each with its site; it counts in the pending figure and leaves when it reads the door.
  */
 const PENDING_BEYOND = Object.freeze({

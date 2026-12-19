@@ -146,6 +146,21 @@
 
 /* ------------------------------------------------------------------ 5. THE RULED TABLE */
 .sg .sg-table-wrap { overflow-x: auto; }
+/* ROOM FOR A BLOT'S REACH (the twenty-third chair's ruling of 22:06 UTC on 2026-12-18, CURES BROWSER 3; e2e/look-buttons-guarantees.spec.js
+   G3): the wrap's scroll box clips, so a blot inside it (a button whose ink reaches past its box, styles/blot.css) was cut flat at
+   the wrap's edge. The wrap is given the blot's own reach as padding and takes it back by a like negative margin, so the table stands
+   where it stood and the clip lies past the reach. The reach is read from the blot sheet's own measure (blot/blot-outlines.css: the
+   calm reach at the desk, the tight one at a phone's width, as blot.css gives a button there); before that sheet arrives no blot
+   reaches past its box, and the fallbacks are the same figures. */
+.sg .sg-table-wrap {
+  --sg-wrap-rx: var(--blot-calm-rx, 17px); --sg-wrap-ry: var(--blot-calm-ry, 10px);
+  padding: var(--sg-wrap-ry) var(--sg-wrap-rx);
+  margin-inline: calc(0px - var(--sg-wrap-rx));
+  margin-block: calc(0px - var(--sg-wrap-ry));
+}
+@media (max-width: 600px) {
+  .sg .sg-table-wrap { --sg-wrap-rx: var(--blot-tight-rx, 8px); --sg-wrap-ry: var(--blot-tight-ry, 9px); }
+}
 .sg .sg-table { border-collapse: collapse; width: 100%; max-width: 44rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; }
 .sg .sg-table th, .sg .sg-table td {
   padding: var(--space-3) var(--space-4) var(--space-3) 0;
