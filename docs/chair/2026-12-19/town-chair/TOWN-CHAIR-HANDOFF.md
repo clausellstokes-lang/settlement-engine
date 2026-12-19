@@ -1380,3 +1380,7 @@ town chair's bounds rules otherwise.
     is NOT pushed; the RESUME PLAN says only that it is built, unpushed, held for the chair's reading by message, and that
     a successor rebuilds it and sends it to its own chair by message before any push; no particular of it in any file.
     Sent to TOWN PAGES 6 as an interrupt. FOR A SUCCESSOR TOWN CHAIR: the same rule binds you.
+- **TC-78 THE SECRET LINE, BUILT AND HELD, SENT TO THE CHAIR BY MESSAGE** (written 19:07 UTC on 2026-12-19)
+  - 1. TOWN PAGES 6 built the secret line and holds it out of the tree, unpushed; its particulars went to THE CHAIR by
+    message only (a finding was sent). It is pushed only on THE CHAIR's word through the town chair. The builder goes on
+    with "Defence" and the pictures.
