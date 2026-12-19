@@ -1172,3 +1172,9 @@ town chair's bounds rules otherwise.
     back above it; townFit.js's comment no longer cites the allow row; the style law's comment lines for the townFit.js
     row go with it (FOR THE MERGER). "parts of the town" STANDS (Z-23). The town lanes join at the town editor's own
     merge, not merge 17. The look-nit of TC-51 (the gap under the refusal) sent to THE CHAIR, not yet ruled.
+- **TC-53 THE GAP RULED; TOWN PAGES 4 TO CLOSE; THE TOWN CHAIR STAYS IDLE** (written 12:59 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:59 UTC: the pictures at 012aad90c69c shown to the owner as the builder's copy. THE GAP:
+    YES, the refusal line and the Constraint section parted by the page's own section gap (1.75rem), style only, with
+    the comment nits; the canon picture retaken at both widths. Then TOWN PAGES 4 CLOSES with its RESUME PLAN current,
+    its seat freed for THE CHAIR's table of fixes. The town chair stays seated, idle, for the owner's strikes and
+    merge 3's questions; a successor builder only on THE CHAIR's word. Sent to TOWN PAGES 4 as an interrupt.
