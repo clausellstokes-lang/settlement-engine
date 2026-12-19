@@ -1,0 +1,3229 @@
+{
+ "startedUtc": "2026-12-19T12:00:32.277Z",
+ "head": "f3ae7b029160aeb61be317c4ff56032ce4948952",
+ "states": [
+  {
+   "state": "landing",
+   "page": "landing",
+   "width": 1440,
+   "rows": 174,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 254
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 30,
+     "words": 138
+    }
+   },
+   "ms": 1182
+  },
+  {
+   "state": "landing",
+   "page": "landing",
+   "width": 390,
+   "rows": 33,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 1
+    }
+   },
+   "ms": 989
+  },
+  {
+   "state": "forge",
+   "page": "forge",
+   "width": 1440,
+   "rows": 92,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1063
+  },
+  {
+   "state": "forge",
+   "page": "forge",
+   "width": 390,
+   "rows": 61,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 725
+  },
+  {
+   "state": "forge-anon-cap",
+   "page": "forge-anon-cap",
+   "width": 1440,
+   "rows": 106,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 33
+    }
+   },
+   "ms": 1091
+  },
+  {
+   "state": "forge-anon-cap",
+   "page": "forge-anon-cap",
+   "width": 390,
+   "rows": 75,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 33
+    }
+   },
+   "ms": 1015
+  },
+  {
+   "state": "forge-member",
+   "page": "forge-member",
+   "width": 1440,
+   "rows": 99,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 762
+  },
+  {
+   "state": "forge-member",
+   "page": "forge-member",
+   "width": 390,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 88
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 720
+  },
+  {
+   "state": "forge-member-back",
+   "page": "forge-member-back",
+   "width": 1440,
+   "rows": 99,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1064
+  },
+  {
+   "state": "forge-member-back",
+   "page": "forge-member-back",
+   "width": 390,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 88
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 982
+  },
+  {
+   "state": "forge-paid",
+   "page": "forge-paid",
+   "width": 1440,
+   "rows": 99,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1047
+  },
+  {
+   "state": "forge-paid",
+   "page": "forge-paid",
+   "width": 390,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1041
+  },
+  {
+   "state": "forge-basic",
+   "page": "forge-basic",
+   "width": 1440,
+   "rows": 153,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 3,
+     "words": 10
+    }
+   },
+   "ms": 1608
+  },
+  {
+   "state": "forge-basic",
+   "page": "forge-basic",
+   "width": 390,
+   "rows": 121,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 3,
+     "words": 10
+    }
+   },
+   "ms": 1469
+  },
+  {
+   "state": "forge-advanced",
+   "page": "forge-advanced",
+   "width": 1440,
+   "rows": 99,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 716
+  },
+  {
+   "state": "forge-advanced",
+   "page": "forge-advanced",
+   "width": 390,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 88
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 706
+  },
+  {
+   "state": "library-anon",
+   "page": "library-anon",
+   "width": 1440,
+   "rows": 83,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 73
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 18
+    }
+   },
+   "ms": 1319
+  },
+  {
+   "state": "library-anon",
+   "page": "library-anon",
+   "width": 390,
+   "rows": 52,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 73
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 18
+    }
+   },
+   "ms": 1392
+  },
+  {
+   "state": "library-empty",
+   "page": "library-empty",
+   "width": 1440,
+   "rows": 85,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 73
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 21
+    }
+   },
+   "ms": 1387
+  },
+  {
+   "state": "library-empty",
+   "page": "library-empty",
+   "width": 390,
+   "rows": 53,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 4,
+     "words": 74
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 21
+    }
+   },
+   "ms": 1350
+  },
+  {
+   "state": "library",
+   "page": "library",
+   "width": 1440,
+   "rows": 85,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 2
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 12
+    }
+   },
+   "ms": 2083
+  },
+  {
+   "state": "library~open-1",
+   "page": "library",
+   "width": 1440,
+   "rows": 94,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 2
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 6
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 12
+    }
+   },
+   "ms": 2094
+  },
+  {
+   "state": "library",
+   "page": "library",
+   "width": 390,
+   "rows": 52,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 2
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 12
+    }
+   },
+   "ms": 1890
+  },
+  {
+   "state": "library~open-1",
+   "page": "library",
+   "width": 390,
+   "rows": 61,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 2
+    },
+    "catalogue": {
+     "rows": 2,
+     "words": 7
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 12
+    }
+   },
+   "ms": 1900
+  },
+  {
+   "state": "screen",
+   "page": "screen",
+   "width": 1440,
+   "rows": 85,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 73
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 21
+    }
+   },
+   "ms": 1434
+  },
+  {
+   "state": "screen",
+   "page": "screen",
+   "width": 390,
+   "rows": 53,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 9
+    },
+    "catalogue": {
+     "rows": 4,
+     "words": 74
+    },
+    "unsureHeld": {
+     "rows": 5,
+     "words": 21
+    }
+   },
+   "ms": 1380
+  },
+  {
+   "state": "realm",
+   "page": "realm",
+   "width": 1440,
+   "rows": 61,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1024
+  },
+  {
+   "state": "realm",
+   "page": "realm",
+   "width": 390,
+   "rows": 29,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 990
+  },
+  {
+   "state": "map",
+   "page": "map",
+   "width": 1440,
+   "rows": 6,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 778
+  },
+  {
+   "state": "map",
+   "page": "map",
+   "width": 390,
+   "rows": 6,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 736
+  },
+  {
+   "state": "workshop",
+   "page": "workshop",
+   "width": 1440,
+   "rows": 99,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1465
+  },
+  {
+   "state": "workshop",
+   "page": "workshop",
+   "width": 390,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 88
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1175
+  },
+  {
+   "state": "compendium",
+   "page": "compendium",
+   "width": 1440,
+   "rows": 91,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1145
+  },
+  {
+   "state": "compendium",
+   "page": "compendium",
+   "width": 390,
+   "rows": 60,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1005
+  },
+  {
+   "state": "compendium-tiers",
+   "page": "compendium-tiers",
+   "width": 1440,
+   "rows": 117,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 42
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 43
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 9
+    }
+   },
+   "ms": 1026
+  },
+  {
+   "state": "compendium-tiers",
+   "page": "compendium-tiers",
+   "width": 390,
+   "rows": 86,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 42
+    },
+    "catalogue": {
+     "rows": 3,
+     "words": 43
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 9
+    }
+   },
+   "ms": 778
+  },
+  {
+   "state": "compendium-economy",
+   "page": "compendium-economy",
+   "width": 1440,
+   "rows": 123,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 18,
+     "words": 203
+    },
+    "unsureHeld": {
+     "rows": 3,
+     "words": 6
+    }
+   },
+   "ms": 1824
+  },
+  {
+   "state": "compendium-economy~folds-open",
+   "page": "compendium-economy",
+   "width": 1440,
+   "rows": 154,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 479
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 19
+    }
+   },
+   "ms": 1859
+  },
+  {
+   "state": "compendium-economy",
+   "page": "compendium-economy",
+   "width": 390,
+   "rows": 92,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 18,
+     "words": 203
+    },
+    "unsureHeld": {
+     "rows": 3,
+     "words": 6
+    }
+   },
+   "ms": 1159
+  },
+  {
+   "state": "compendium-economy~folds-open",
+   "page": "compendium-economy",
+   "width": 390,
+   "rows": 123,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 479
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 19
+    }
+   },
+   "ms": 1193
+  },
+  {
+   "state": "compendium-powers",
+   "page": "compendium-powers",
+   "width": 1440,
+   "rows": 188,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 31,
+     "words": 193
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1259
+  },
+  {
+   "state": "compendium-powers~folds-open",
+   "page": "compendium-powers",
+   "width": 1440,
+   "rows": 288,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 12
+    },
+    "catalogue": {
+     "rows": 115,
+     "words": 705
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1380
+  },
+  {
+   "state": "compendium-powers",
+   "page": "compendium-powers",
+   "width": 390,
+   "rows": 157,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 31,
+     "words": 193
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1349
+  },
+  {
+   "state": "compendium-powers~folds-open",
+   "page": "compendium-powers",
+   "width": 390,
+   "rows": 257,
+   "counted": {
+    "town": {
+     "rows": 2,
+     "words": 12
+    },
+    "catalogue": {
+     "rows": 115,
+     "words": 705
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1457
+  },
+  {
+   "state": "compendium-institutions",
+   "page": "compendium-institutions",
+   "width": 1440,
+   "rows": 454,
+   "counted": {
+    "town": {
+     "rows": 18,
+     "words": 74
+    },
+    "catalogue": {
+     "rows": 2,
+     "words": 2
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 43
+    }
+   },
+   "ms": 3356
+  },
+  {
+   "state": "compendium-institutions~folds-open",
+   "page": "compendium-institutions",
+   "width": 1440,
+   "rows": 2708,
+   "counted": {
+    "town": {
+     "rows": 292,
+     "words": 2940
+    },
+    "catalogue": {
+     "rows": 238,
+     "words": 3384
+    },
+    "unsureHeld": {
+     "rows": 37,
+     "words": 276
+    }
+   },
+   "ms": 4225
+  },
+  {
+   "state": "compendium-institutions",
+   "page": "compendium-institutions",
+   "width": 390,
+   "rows": 423,
+   "counted": {
+    "town": {
+     "rows": 18,
+     "words": 74
+    },
+    "catalogue": {
+     "rows": 2,
+     "words": 2
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 43
+    }
+   },
+   "ms": 3240
+  },
+  {
+   "state": "compendium-institutions~folds-open",
+   "page": "compendium-institutions",
+   "width": 390,
+   "rows": 2677,
+   "counted": {
+    "town": {
+     "rows": 292,
+     "words": 2940
+    },
+    "catalogue": {
+     "rows": 238,
+     "words": 3384
+    },
+    "unsureHeld": {
+     "rows": 37,
+     "words": 276
+    }
+   },
+   "ms": 4028
+  },
+  {
+   "state": "compendium-magic-and-religion",
+   "page": "compendium-magic-and-religion",
+   "width": 1440,
+   "rows": 125,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 35
+    },
+    "catalogue": {
+     "rows": 20,
+     "words": 231
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 1
+    }
+   },
+   "ms": 1946
+  },
+  {
+   "state": "compendium-magic-and-religion~folds-open",
+   "page": "compendium-magic-and-religion",
+   "width": 1440,
+   "rows": 151,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 35
+    },
+    "catalogue": {
+     "rows": 36,
+     "words": 380
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 10
+    }
+   },
+   "ms": 1968
+  },
+  {
+   "state": "compendium-magic-and-religion",
+   "page": "compendium-magic-and-religion",
+   "width": 390,
+   "rows": 94,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 35
+    },
+    "catalogue": {
+     "rows": 20,
+     "words": 231
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 1
+    }
+   },
+   "ms": 1182
+  },
+  {
+   "state": "compendium-magic-and-religion~folds-open",
+   "page": "compendium-magic-and-religion",
+   "width": 390,
+   "rows": 120,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 35
+    },
+    "catalogue": {
+     "rows": 36,
+     "words": 380
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 10
+    }
+   },
+   "ms": 1220
+  },
+  {
+   "state": "compendium-stress",
+   "page": "compendium-stress",
+   "width": 1440,
+   "rows": 137,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 14,
+     "words": 118
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1587
+  },
+  {
+   "state": "compendium-stress~folds-open",
+   "page": "compendium-stress",
+   "width": 1440,
+   "rows": 192,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 16
+    },
+    "catalogue": {
+     "rows": 45,
+     "words": 562
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1639
+  },
+  {
+   "state": "compendium-stress",
+   "page": "compendium-stress",
+   "width": 390,
+   "rows": 106,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 14,
+     "words": 118
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1089
+  },
+  {
+   "state": "compendium-stress~folds-open",
+   "page": "compendium-stress",
+   "width": 390,
+   "rows": 161,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 16
+    },
+    "catalogue": {
+     "rows": 45,
+     "words": 562
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1135
+  },
+  {
+   "state": "compendium-calamity",
+   "page": "compendium-calamity",
+   "width": 1440,
+   "rows": 93,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 4,
+     "words": 8
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1443
+  },
+  {
+   "state": "compendium-calamity~folds-open",
+   "page": "compendium-calamity",
+   "width": 1440,
+   "rows": 107,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 22
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1462
+  },
+  {
+   "state": "compendium-calamity",
+   "page": "compendium-calamity",
+   "width": 390,
+   "rows": 62,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 4,
+     "words": 8
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1046
+  },
+  {
+   "state": "compendium-calamity~folds-open",
+   "page": "compendium-calamity",
+   "width": 390,
+   "rows": 76,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 22
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1056
+  },
+  {
+   "state": "compendium-neighbours",
+   "page": "compendium-neighbours",
+   "width": 1440,
+   "rows": 81,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1075
+  },
+  {
+   "state": "compendium-neighbours~folds-open",
+   "page": "compendium-neighbours",
+   "width": 1440,
+   "rows": 93,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 8,
+     "words": 120
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1085
+  },
+  {
+   "state": "compendium-neighbours",
+   "page": "compendium-neighbours",
+   "width": 390,
+   "rows": 50,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1023
+  },
+  {
+   "state": "compendium-neighbours~folds-open",
+   "page": "compendium-neighbours",
+   "width": 390,
+   "rows": 62,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 8,
+     "words": 120
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1034
+  },
+  {
+   "state": "compendium-operations",
+   "page": "compendium-operations",
+   "width": 1440,
+   "rows": 165,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1384
+  },
+  {
+   "state": "compendium-operations~folds-open",
+   "page": "compendium-operations",
+   "width": 1440,
+   "rows": 323,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1399
+  },
+  {
+   "state": "compendium-operations",
+   "page": "compendium-operations",
+   "width": 390,
+   "rows": 134,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1245
+  },
+  {
+   "state": "compendium-operations~folds-open",
+   "page": "compendium-operations",
+   "width": 390,
+   "rows": 292,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1261
+  },
+  {
+   "state": "compendium-living-world",
+   "page": "compendium-living-world",
+   "width": 1440,
+   "rows": 158,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 145
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 8
+    }
+   },
+   "ms": 1413
+  },
+  {
+   "state": "compendium-living-world~folds-open",
+   "page": "compendium-living-world",
+   "width": 1440,
+   "rows": 326,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 171,
+     "words": 1658
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 8
+    }
+   },
+   "ms": 1517
+  },
+  {
+   "state": "compendium-living-world",
+   "page": "compendium-living-world",
+   "width": 390,
+   "rows": 127,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 145
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 8
+    }
+   },
+   "ms": 1308
+  },
+  {
+   "state": "compendium-living-world~folds-open",
+   "page": "compendium-living-world",
+   "width": 390,
+   "rows": 295,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 171,
+     "words": 1658
+    },
+    "unsureHeld": {
+     "rows": 4,
+     "words": 8
+    }
+   },
+   "ms": 1400
+  },
+  {
+   "state": "compendium-a-z",
+   "page": "compendium-a-z",
+   "width": 1440,
+   "rows": 419,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 93
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 6
+    }
+   },
+   "ms": 1085
+  },
+  {
+   "state": "compendium-a-z",
+   "page": "compendium-a-z",
+   "width": 390,
+   "rows": 388,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 38,
+     "words": 93
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 6
+    }
+   },
+   "ms": 845
+  },
+  {
+   "state": "compendium-custom",
+   "page": "compendium-custom",
+   "width": 1440,
+   "rows": 92,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 721
+  },
+  {
+   "state": "compendium-custom",
+   "page": "compendium-custom",
+   "width": 390,
+   "rows": 60,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 696
+  },
+  {
+   "state": "compendium-entry",
+   "page": "compendium-entry",
+   "width": 1440,
+   "rows": 192,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 31,
+     "words": 193
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 6
+    }
+   },
+   "ms": 1239
+  },
+  {
+   "state": "compendium-entry",
+   "page": "compendium-entry",
+   "width": 390,
+   "rows": 160,
+   "counted": {
+    "town": {
+     "rows": 1,
+     "words": 3
+    },
+    "catalogue": {
+     "rows": 31,
+     "words": 193
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1081
+  },
+  {
+   "state": "gallery-empty",
+   "page": "gallery-empty",
+   "width": 1440,
+   "rows": 83,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 2
+    }
+   },
+   "ms": 1054
+  },
+  {
+   "state": "gallery-empty",
+   "page": "gallery-empty",
+   "width": 390,
+   "rows": 46,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 2
+    }
+   },
+   "ms": 961
+  },
+  {
+   "state": "gallery",
+   "page": "gallery",
+   "width": 1440,
+   "rows": 163,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 16,
+     "words": 40
+    }
+   },
+   "ms": 1743
+  },
+  {
+   "state": "gallery~folds-open",
+   "page": "gallery",
+   "width": 1440,
+   "rows": 280,
+   "counted": {
+    "town": {
+     "rows": 27,
+     "words": 100
+    },
+    "catalogue": {
+     "rows": 27,
+     "words": 27
+    },
+    "unsureHeld": {
+     "rows": 16,
+     "words": 40
+    }
+   },
+   "ms": 1801
+  },
+  {
+   "state": "gallery",
+   "page": "gallery",
+   "width": 390,
+   "rows": 126,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 16,
+     "words": 40
+    }
+   },
+   "ms": 1617
+  },
+  {
+   "state": "gallery~folds-open",
+   "page": "gallery",
+   "width": 390,
+   "rows": 249,
+   "counted": {
+    "town": {
+     "rows": 27,
+     "words": 100
+    },
+    "catalogue": {
+     "rows": 27,
+     "words": 27
+    },
+    "unsureHeld": {
+     "rows": 16,
+     "words": 40
+    }
+   },
+   "ms": 1650
+  },
+  {
+   "state": "gallery-hub-war",
+   "page": "gallery-hub-war",
+   "width": 1440,
+   "rows": 163,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1426
+  },
+  {
+   "state": "gallery-hub-war",
+   "page": "gallery-hub-war",
+   "width": 390,
+   "rows": 132,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1114
+  },
+  {
+   "state": "gallery-hub-terrain",
+   "page": "gallery-hub-terrain",
+   "width": 1440,
+   "rows": 163,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1160
+  },
+  {
+   "state": "gallery-hub-terrain",
+   "page": "gallery-hub-terrain",
+   "width": 390,
+   "rows": 132,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1129
+  },
+  {
+   "state": "gallery-hub-tier",
+   "page": "gallery-hub-tier",
+   "width": 1440,
+   "rows": 163,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1470
+  },
+  {
+   "state": "gallery-hub-tier",
+   "page": "gallery-hub-tier",
+   "width": 390,
+   "rows": 132,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 94
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 15,
+     "words": 38
+    }
+   },
+   "ms": 1459
+  },
+  {
+   "state": "pricing",
+   "page": "pricing",
+   "width": 1440,
+   "rows": 193,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 6,
+     "words": 19
+    }
+   },
+   "ms": 1154
+  },
+  {
+   "state": "pricing",
+   "page": "pricing",
+   "width": 390,
+   "rows": 162,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 6,
+     "words": 19
+    }
+   },
+   "ms": 1086
+  },
+  {
+   "state": "checkout-success",
+   "page": "checkout-success",
+   "width": 1440,
+   "rows": 64,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1021
+  },
+  {
+   "state": "checkout-success",
+   "page": "checkout-success",
+   "width": 390,
+   "rows": 33,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 970
+  },
+  {
+   "state": "auth-modal",
+   "page": "auth-modal",
+   "width": 1440,
+   "rows": 115,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 2025
+  },
+  {
+   "state": "auth-modal",
+   "page": "auth-modal",
+   "width": 390,
+   "rows": 84,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1690
+  },
+  {
+   "state": "signin",
+   "page": "signin",
+   "width": 1440,
+   "rows": 197,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 254
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 19,
+     "words": 70
+    }
+   },
+   "ms": 1188
+  },
+  {
+   "state": "signin",
+   "page": "signin",
+   "width": 390,
+   "rows": 56,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 991
+  },
+  {
+   "state": "signin-next",
+   "page": "signin-next",
+   "width": 1440,
+   "rows": 198,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 254
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 19,
+     "words": 70
+    }
+   },
+   "ms": 1131
+  },
+  {
+   "state": "signin-next",
+   "page": "signin-next",
+   "width": 390,
+   "rows": 57,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 977
+  },
+  {
+   "state": "register",
+   "page": "register",
+   "width": 1440,
+   "rows": 192,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 254
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 19,
+     "words": 70
+    }
+   },
+   "ms": 1074
+  },
+  {
+   "state": "register",
+   "page": "register",
+   "width": 390,
+   "rows": 51,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 934
+  },
+  {
+   "state": "reset-password",
+   "page": "reset-password",
+   "width": 1440,
+   "rows": 182,
+   "counted": {
+    "town": {
+     "rows": 21,
+     "words": 254
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 19,
+     "words": 70
+    }
+   },
+   "ms": 1058
+  },
+  {
+   "state": "reset-password",
+   "page": "reset-password",
+   "width": 390,
+   "rows": 41,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 941
+  },
+  {
+   "state": "set-new-password",
+   "page": "set-new-password",
+   "width": 1440,
+   "rows": 76,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 973
+  },
+  {
+   "state": "set-new-password",
+   "page": "set-new-password",
+   "width": 390,
+   "rows": 45,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 954
+  },
+  {
+   "state": "verify-email",
+   "page": "verify-email",
+   "width": 1440,
+   "rows": 66,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 944
+  },
+  {
+   "state": "verify-email",
+   "page": "verify-email",
+   "width": 390,
+   "rows": 35,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 937
+  },
+  {
+   "state": "confirm-email",
+   "page": "confirm-email",
+   "width": 1440,
+   "rows": 66,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1030
+  },
+  {
+   "state": "confirm-email",
+   "page": "confirm-email",
+   "width": 390,
+   "rows": 35,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 977
+  },
+  {
+   "state": "account-menu",
+   "page": "account-menu",
+   "width": 1440,
+   "rows": 104,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1997
+  },
+  {
+   "state": "account-menu",
+   "page": "account-menu",
+   "width": 390,
+   "rows": 72,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 11,
+     "words": 88
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1824
+  },
+  {
+   "state": "account-profile",
+   "page": "account-profile",
+   "width": 1440,
+   "rows": 83,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 868
+  },
+  {
+   "state": "account-profile",
+   "page": "account-profile",
+   "width": 390,
+   "rows": 51,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 2,
+     "words": 2
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 790
+  },
+  {
+   "state": "account-security",
+   "page": "account-security",
+   "width": 1440,
+   "rows": 93,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1181
+  },
+  {
+   "state": "account-security",
+   "page": "account-security",
+   "width": 390,
+   "rows": 61,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1087
+  },
+  {
+   "state": "account-subscription",
+   "page": "account-subscription",
+   "width": 1440,
+   "rows": 92,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 2
+    }
+   },
+   "ms": 1192
+  },
+  {
+   "state": "account-subscription",
+   "page": "account-subscription",
+   "width": 390,
+   "rows": 60,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 2
+    }
+   },
+   "ms": 1118
+  },
+  {
+   "state": "account-messages",
+   "page": "account-messages",
+   "width": 1440,
+   "rows": 76,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1161
+  },
+  {
+   "state": "account-messages",
+   "page": "account-messages",
+   "width": 390,
+   "rows": 44,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1035
+  },
+  {
+   "state": "account-support",
+   "page": "account-support",
+   "width": 1440,
+   "rows": 87,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1147
+  },
+  {
+   "state": "account-support",
+   "page": "account-support",
+   "width": 390,
+   "rows": 55,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1361
+  },
+  {
+   "state": "account-data",
+   "page": "account-data",
+   "width": 1440,
+   "rows": 110,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1034
+  },
+  {
+   "state": "account-data",
+   "page": "account-data",
+   "width": 390,
+   "rows": 78,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1028
+  },
+  {
+   "state": "account-preferences",
+   "page": "account-preferences",
+   "width": 1440,
+   "rows": 87,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1034
+  },
+  {
+   "state": "account-preferences",
+   "page": "account-preferences",
+   "width": 390,
+   "rows": 55,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 999
+  },
+  {
+   "state": "account-ai",
+   "page": "account-ai",
+   "width": 1440,
+   "rows": 111,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1221
+  },
+  {
+   "state": "account-ai",
+   "page": "account-ai",
+   "width": 390,
+   "rows": 79,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1077
+  },
+  {
+   "state": "admin-refusal",
+   "page": "admin-refusal",
+   "width": 1440,
+   "rows": 63,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 18
+    }
+   },
+   "ms": 1059
+  },
+  {
+   "state": "admin-refusal",
+   "page": "admin-refusal",
+   "width": 390,
+   "rows": 31,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 1,
+     "words": 1
+    },
+    "unsureHeld": {
+     "rows": 2,
+     "words": 18
+    }
+   },
+   "ms": 1041
+  },
+  {
+   "state": "about",
+   "page": "about",
+   "width": 1440,
+   "rows": 116,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 70
+    }
+   },
+   "ms": 1100
+  },
+  {
+   "state": "about",
+   "page": "about",
+   "width": 390,
+   "rows": 85,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 70
+    }
+   },
+   "ms": 1062
+  },
+  {
+   "state": "guide",
+   "page": "guide",
+   "width": 1440,
+   "rows": 227,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 10,
+     "words": 82
+    }
+   },
+   "ms": 1127
+  },
+  {
+   "state": "guide",
+   "page": "guide",
+   "width": 390,
+   "rows": 196,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 10,
+     "words": 82
+    }
+   },
+   "ms": 883
+  },
+  {
+   "state": "founders",
+   "page": "founders",
+   "width": 1440,
+   "rows": 73,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1059
+  },
+  {
+   "state": "founders",
+   "page": "founders",
+   "width": 390,
+   "rows": 42,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 968
+  },
+  {
+   "state": "first-hundred",
+   "page": "first-hundred",
+   "width": 1440,
+   "rows": 67,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 955
+  },
+  {
+   "state": "first-hundred",
+   "page": "first-hundred",
+   "width": 390,
+   "rows": 36,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 933
+  },
+  {
+   "state": "roadmap",
+   "page": "roadmap",
+   "width": 1440,
+   "rows": 80,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 8,
+     "words": 111
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1059
+  },
+  {
+   "state": "roadmap",
+   "page": "roadmap",
+   "width": 390,
+   "rows": 49,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 8,
+     "words": 111
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 928
+  },
+  {
+   "state": "terms",
+   "page": "terms",
+   "width": 1440,
+   "rows": 105,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1086
+  },
+  {
+   "state": "terms",
+   "page": "terms",
+   "width": 390,
+   "rows": 74,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 975
+  },
+  {
+   "state": "refunds",
+   "page": "refunds",
+   "width": 1440,
+   "rows": 111,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 1,
+     "words": 3
+    }
+   },
+   "ms": 1512
+  },
+  {
+   "state": "refunds",
+   "page": "refunds",
+   "width": 390,
+   "rows": 76,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1019
+  },
+  {
+   "state": "privacy",
+   "page": "privacy",
+   "width": 1440,
+   "rows": 95,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 1361
+  },
+  {
+   "state": "privacy",
+   "page": "privacy",
+   "width": 390,
+   "rows": 64,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 993
+  },
+  {
+   "state": "palette",
+   "page": "palette",
+   "width": 1440,
+   "rows": 116,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1716
+  },
+  {
+   "state": "palette",
+   "page": "palette",
+   "width": 390,
+   "rows": 85,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1450
+  },
+  {
+   "state": "feedback",
+   "page": "feedback",
+   "width": 1440,
+   "rows": 104,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1862
+  },
+  {
+   "state": "feedback",
+   "page": "feedback",
+   "width": 390,
+   "rows": 75,
+   "counted": {
+    "town": {
+     "rows": 3,
+     "words": 5
+    },
+    "catalogue": {
+     "rows": 10,
+     "words": 87
+    },
+    "unsureHeld": {
+     "rows": 8,
+     "words": 26
+    }
+   },
+   "ms": 1524
+  },
+  {
+   "state": "not-found",
+   "page": "not-found",
+   "width": 1440,
+   "rows": 63,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 962
+  },
+  {
+   "state": "not-found",
+   "page": "not-found",
+   "width": 390,
+   "rows": 32,
+   "counted": {
+    "town": {
+     "rows": 0,
+     "words": 0
+    },
+    "catalogue": {
+     "rows": 0,
+     "words": 0
+    },
+    "unsureHeld": {
+     "rows": 0,
+     "words": 0
+    }
+   },
+   "ms": 933
+  }
+ ],
+ "unreached": [
+  {
+   "name": "The wait while a settlement is forged",
+   "reason": "a moving overlay that lasts while a town is made; the census takes the page before it and after it"
+  },
+  {
+   "name": "The purchase dialog",
+   "reason": "every purchase control is closed until launch in this build, so no visitor or member can open it"
+  },
+  {
+   "name": "The Admin panel",
+   "reason": "staff only; the census takes the refusal a member meets"
+  },
+  {
+   "name": "The session-evicted banner and the campaign-sync banner",
+   "reason": "they rise only on a server's word that the local build cannot give without a hook in the product"
+  },
+  {
+   "name": "The closed doors' pages behind their doors (the Realm, the map, custom content, the Gallery's Maps and Campaigns)",
+   "reason": "the production build carries no way to open a door (src/lib/underDevelopment.js); the census takes each door as a visitor meets it"
+  },
+  {
+   "name": "The town editor's adding pages (institution, crises, trade goods, a person)",
+   "reason": "TOWN PAGES 4 builds them on lane/town-pages-2026-12-19, which is not in the sixteenth merge; the script takes them when a later tip holds them, by the same Edit mode walk"
+  },
+  {
+   "name": "Every Compendium entry but one",
+   "reason": "the catalogue's entries are counted, not listed; one entry stands for the entry page's frame"
+  }
+ ],
+ "endedUtc": "2026-12-19T12:03:21.085Z"
+}
