@@ -4,7 +4,8 @@ Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
-PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:37 UTC: P3b pushed at `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) built at `1efd809965b0`; P3c pushed (this push).
+PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:52 UTC: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
+`3d0ebb35b75c`; the combined copy merged at `3c42b4742b95` and P5 (the long fade on reading pages) in this push.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -196,6 +197,53 @@ page's size. CHOSEN: (b).
 - The landing at 1440 changes little beyond the grain: its words begin at its padding (as P3b found). The landing at 390
   shows its dark first scene.
 
+### P5, EVERY NARROW READING PAGE TAKES THE LONG FADE (PAPER 2; the chair's order of 06:44 UTC, upon the combined copy)
+
+- TAKEN IN FIRST, BY ONE PLAIN MERGE: `lane/fifth-join-2026-12-13` at `3c42b4742b95` (round four; it holds P1 and P2 at
+  `2cb1ef8fac9e`), merged without a meeting file (merge commit `5dd195dc7`).
+- THE MEASURE, inked (the sheet's paper alone, black on white), 1440, five heights down each side: the fade's width in px
+  from 2 to 98 per cent of the paper's strength; the last column the gap from where the paper is full to the nearest word
+  (the words never on thinned paper). `/refunds` reads two heights only (a short page). OLD is the combined copy as it
+  stands; NEW is P5.
+
+| page | sheet | left, old | left, new | right, old | right, new | words from the full paper, old / new (L, R) |
+|---|---|---|---|---|---|---|
+| `/terms` | reading | 65, 58, 62, 61, 67 | 241, 214, 230, 226, 247 | 78, 76, 62, 67, 54 | 269, 266, 218, 230, 189 | 49, 51 / 64, 67 |
+| `/privacy` | reading | 78, 69, 66, 64, 63 | 267, 235, 224, 221, 213 | 64, 67, 57, 66, 61 | 234, 246, 209, 242, 223 | 51, 51 / 69, 68 |
+| `/refunds` | reading | -, -, -, 69, 54 | -, -, -, 254, 198 | -, -, -, 53, 76 | -, -, -, 183, 267 | 52, 57 / 73, 85 |
+| `/about` | reading | 57, 62, 61, 54, 69 | 203, 224, 222, 193, 249 | 63, 60, 45, 69, 73 | 233, 220, 166, 252, 265 | 54, 51 / 81, 66 |
+| `/about/guide` | reading | 58, 65, 75, 70, 63 | 211, 233, 269, 250, 229 | 68, 54, 70, 61, 58 | 248, 197, 255, 225, 213 | 50, 48 / 67, 63 |
+| `/roadmap` | reading | 70, 59, 55, 74, 67 | 252, 211, 197, 264, 239 | 61, 66, 72, 76, 62 | 206, 224, 243, 257, 210 | 52, 54 / 72, 76 |
+| `/first-hundred` | reading | 58, 64, 62, 74, 57 | 205, 229, 222, 262, 204 | 71, 73, 70, 71, 71 | 258, 266, 254, 257, 258 | 53, 53 / 75, 76 |
+| `/founders` | reading | 61, 55, 58, 63, 57 | 218, 193, 206, 224, 206 | 72, 67, 71, 55, 63 | 262, 245, 261, 201, 230 | 53, 51 / 76, 74 |
+| `/set-new-password` | reading | 71, 81, 80, 64, 67 | 241, 279, 274, 217, 231 | 74, 79, 79, 78, 76 | 254, 271, 271, 264, 263 | 99, 98 / 117, 116 |
+| `/verify-email` | reading | 75, 68, 68, 70, 78 | 257, 230, 232, 240, 268 | 60, 45, 46, 58, 62 | 207, 155, 158, 204, 214 | 99, 104 / 120, 137 |
+| `/checkout/success` | reading | 82, 70, 62, 64, 68 | 280, 236, 213, 218, 234 | 75, 75, 72, 65, 70 | 265, 266, 251, 226, 247 | 52, 50 / 70, 69 |
+| `/no-such-page` | reading | 60, 60, 62, 65, 73 | 216, 215, 224, 233, 263 | 70, 65, 59, 63, 67 | 256, 237, 215, 230, 244 | 50, 49 / 65, 64 |
+| `/screen` | working | 59, 45, 63, 78, 60 | 59, 45, 63, 78, 60 | 73, 72, 45, 60, 72 | 73, 72, 45, 60, 72 | 55, 57 / 55, 57 |
+| `/compendium/economy` | reading | 71, 67, 67, 64, 68 | 240, 224, 226, 216, 233 | 56, 75, 59, 60, 75 | 198, 266, 208, 211, 263 | 51, 50 / 66, 69 |
+
+- THE CURE (`src/styles/siteWash.css`, one block before the parchment's): at the desk (601 px and up), a reading sheet under
+  its number draws its two sides over bands 240 px wider than its outline's own (`--paper-dl`, `--paper-dr`), OUTWARD: its
+  inner side stays where it stood, so the words stand farther from the fade than before (gaps 49 to 57 px became 63 to 85),
+  and each page's four strips, shifted by its own number, are drawn on the wider bands (each page keeps its own edge). Every
+  reading page's side now fades over 155 to 280 px (was 45 to 82). No box moves and no width scrolls (the first heading's box
+  and the page's scroll width measured equal, old and new, at 390, 700, 1024, 1280, 1440 and 1920). The head and the foot
+  are as they were. At a phone nothing changes (the paper runs past the window's edges).
+- NOT REACHED, FOR THE CHAIR: the DM screen with no settlement (`/screen`) stands on a WORKING sheet (wide, the Library's
+  wash), not a reading one: its paper stands 106 px from the window at 1440, so a fade of the Compendium's kind would run off
+  the window; and a rule for it alone would also take the Library's pages. Its sides still fade over 45 to 78 px.
+- THE PARCHMENT on Economy (now a reading page by the merge): its margins' strips now reach `--paper-dl` plus 40 px (the
+  merge narrowed Economy: the strips' old reach, the band plus 200 px, would have passed under its words). P3c's pictures
+  were shot before the merge.
+- Cases: `tests/design/paperEdgeLaw.test.js` gains two (the reading rule at the desk widens both bands by at least 200 px; the
+  sheet, its inner side fixed, and the strips drawn on the wider bands), RED FIRST on the merge (both red), green.
+  `e2e/paper-edge-straightness.spec.js` gains the browser's floor: on Terms, Privacy, Economy and Powers each side fades
+  over at least 150 px at five heights (the old figures, 45 to 82, sit under it); the five cases green under the scratch
+  config. Also green by name: `tests/build/paperEdge.test.js`, `tests/design/siteGrammarSheet.test.js`,
+  `tests/build/washOutlines.test.js`.
+- Pictures: `pictures/p5/CONTACT-SHEET-P5.jpg`: Terms, Privacy and the Guide at 1440 and 390, the combined copy beside P5.
+
 ### (4) A SETTLEMENT'S PAGE ITS OWN EDGE: MEASURED, NOT BUILT (PAPER 2, by the chair's order: "If the scroll measure says
 ### the page would drag, build nothing of it, send the measure and go on")
 
@@ -264,6 +312,8 @@ page's size. CHOSEN: (b).
 8. P3's trial on two pages (the landing's first scene and Economy), not three: see the settlement's page above.
 10. P3c: the stains' peak 30 and their rise over the band; the grain's three strengths (5, 9, 14) and its share (40 per
    cent); the grain file keeping the name `parchment-hair.png`.
+11. P5: 240 px added to each side band (the floor in the law case 200, in the browser 150 px of fade); outward, the inner side
+   fixed; the phone unchanged; `/screen` left (a working sheet).
 9. P3b (PAPER 2): the margins' peak 60 of 255 and their umber (140 96 36); the reach (band plus 200 px on a page, band plus
    36 px on the landing); the phone left with the faint layer alone; the clouds tile re-made by a mixed hash (FOR STRIKING:
    the smallest mend of the upright streaks; the order did not name it).
@@ -283,6 +333,8 @@ page's size. CHOSEN: (b).
 - `src/styles/siteWash.css`: one block appended at the foot.
 - Every `src/styles/wash/wash-*.css`: generated; regenerate rather than merge by hand.
 - No line of `src/config/pageBackgrounds.js` changed.
+- P5: one block added to `src/styles/siteWash.css` before the parchment's ("PAPER 2, unit P5"); the parchment's desk rule's
+  two reach lines changed.
 - P3b: the P3 parchment block of `src/styles/siteWash.css` rewritten (its comment, one rule, one new desk media block);
   the P3 rule of `src/styles/siteLate.css` rewritten in place; `scripts/gen-parchment.mjs`; the tiles under
   `public/textures/parchment-*` are generated: regenerate rather than merge by hand.
@@ -300,6 +352,9 @@ Nothing.
    and the owner (it does not spread before the owner has seen it); then (0) after ONE PLAIN MERGE of the combined copy at
    the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above);
    RULED: it waits until Edit mode stands in the combined copy, then is built upon that copy. (b) IS BUILT (see (5) above).
+   THE COMBINED COPY IS MERGED (round four, `3c42b4742b95`) AND P5 IS PUSHED. NEXT: UNIT (3), every page's sheet old beside
+   new with its longest straight run, on this merged tree (old: the wrapper's `data-paper` removed in the browser shows the
+   page's own outline before P2; new as built; the inking tool and the measure in point 4 below). /screen awaits the chair.
    P3c (the parchment's third try) IS PUSHED: it waits for the chair's look and the owner's; nothing of the parchment spreads
    before that. LEFT: (0) on the chair's sha; (c), the papers
    inside pages, on the chair's word; the parchment's fate on the owner's look.

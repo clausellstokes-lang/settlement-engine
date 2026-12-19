@@ -9,6 +9,8 @@
  * sides' bands left out), the contour of the paper's strength at 15, 50 and 85 per cent is read row by row (column by column
  * for the head). THE FIGURE is the longest run, in px, in which one contour stays inside a band 4 px wide. A run of 200 px
  * or more reads as a straight line: every figure stays under it.
+ * THE LONG FADE (PAPER 2, P5; the chair's order of 06:44 UTC): on these reading pages each side fades from 2 to 98 per cent
+ * of the paper's strength over at least 150 px, at five heights.
  * THE RELOAD CASE: the same page loaded again paints the same edge, pixel for pixel; two pages paint different edges.
  * Each read carries its presence control. The desk only: at a phone a page's paper runs edge to edge past the window.
  */
@@ -19,10 +21,12 @@ import { makeSettlement, prepare, settle } from './support/pageProof.js';
 
 const PAGES = ['/terms', '/privacy', '/compendium/economy', '/compendium/powers'];
 const LEVELS = [0.15, 0.5, 0.85];
+const FADE_LEVELS = [0.02, 0.98];
 const BAND = 4;
 const STRAIGHT = 200;
 const W = 1440;
 const H = 2000;
+const FADE_FLOOR = 150;
 
 const INK = `
   html, body, .page-wash, main#main-content { background: #fff !important; }
@@ -47,13 +51,15 @@ async function inked(browser, path) {
     const sg = document.querySelector('.page-wash main#main-content .sg:not(.sg .sg)');
     if (!wrap || !sg) return null;
     const b = sg.getBoundingClientRect(), cs = getComputedStyle(sg, '::before');
-    const px = (v) => parseFloat(v) || 0;
+    // a custom property keeps its calc() unresolved: a sum of px is added up here
+    const px = (v) => (/^calc\(/.test(v.trim()) ? (v.match(/-?[\d.]+px/g) || []).reduce((a, n) => a + parseFloat(n), 0) : parseFloat(v) || 0);
     const left = b.left + px(cs.left), top = b.top + px(cs.top);
     return {
       paper: wrap.hasAttribute('data-paper'),
       offsets: ['--paper-ol', '--paper-or', '--paper-ot', '--paper-ob'].map((k) => wrap.style.getPropertyValue(k).trim()),
       box: { l: left, t: top, r: left + px(cs.width), b: top + px(cs.height) },
-      dl: px(cs.getPropertyValue('--wash-dl')), dr: px(cs.getPropertyValue('--wash-dr')),
+      dl: px(cs.getPropertyValue('--paper-dl')) || px(cs.getPropertyValue('--wash-dl')),
+      dr: px(cs.getPropertyValue('--paper-dr')) || px(cs.getPropertyValue('--wash-dr')),
       dt: px(cs.getPropertyValue('--wash-dt')), db: px(cs.getPropertyValue('--wash-db')),
     };
   });
@@ -87,7 +93,7 @@ function figures({ g, data, info }) {
   const out = {};
   const y0 = Math.ceil(g.box.t + g.dt), y1 = Math.floor(Math.min(g.box.b - g.db, IH - 1));
   const x0 = Math.ceil(g.box.l + g.dl), x1 = Math.floor(g.box.r - g.dr);
-  for (const L of LEVELS) {
+  for (const L of [...LEVELS, ...FADE_LEVELS]) {
     const left = [], right = [], head = [];
     for (let y = y0; y <= y1; y++) {
       let xl = null, xr = null;
@@ -100,8 +106,8 @@ function figures({ g, data, info }) {
       for (let y = Math.max(0, Math.floor(g.box.t)); y <= y0; y++) if (strength(x, y) >= L) { yt = y; break; }
       head.push(yt);
     }
-    out[`left@${L}`] = { run: longestRun(left), read: left.filter((v) => v != null).length };
-    out[`right@${L}`] = { run: longestRun(right), read: right.filter((v) => v != null).length };
+    out[`left@${L}`] = { run: longestRun(left), read: left.filter((v) => v != null).length, contour: left };
+    out[`right@${L}`] = { run: longestRun(right), read: right.filter((v) => v != null).length, contour: right };
     out[`head@${L}`] = { run: longestRun(head), read: head.filter((v) => v != null).length };
   }
   return out;
@@ -114,10 +120,18 @@ for (const path of PAGES) {
     expect(a.g, 'presence control: the page has its sheet').not.toBeNull();
     expect(a.g.paper, 'presence control: the page carries its own number').toBe(true);
     const f = figures(a);
-    for (const [k, v] of Object.entries(f)) {
+    for (const [k, v] of Object.entries(f).filter(([key]) => LEVELS.some((L) => key.endsWith(`@${L}`)))) {
       expect(v.read, `presence control: ${path} ${k} is read along most of its length`).toBeGreaterThan(300);
       expect(v.run, `${path} ${k}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
     }
+    // the long fade: at five heights, from 2 to 98 per cent on each side
+    const fade = (L0, L1) => [0, 1, 2, 3, 4].map((i) => {
+      const at = Math.floor(f[`left@${L0}`].contour.length * (i + 0.5) / 5);
+      return [Math.abs(f[`left@${L1}`].contour[at] - f[`left@${L0}`].contour[at]), Math.abs(f[`right@${L0}`].contour[at] - f[`right@${L1}`].contour[at])];
+    }).flat();
+    const widths = fade(0.02, 0.98);
+    expect(widths.every(Number.isFinite), `presence control: ${path} fade read at five heights`).toBe(true);
+    for (const w of widths) expect(w, `${path}: each side fades over at least ${FADE_FLOOR} px (${widths.join(', ')})`).toBeGreaterThanOrEqual(FADE_FLOOR);
     const b = await inked(browser, path);
     expect(b.g.offsets, `${path}: the reload takes the same number`).toEqual(a.g.offsets);
     expect(b.hash, `${path}: the reload paints the same edge, pixel for pixel`).toBe(a.hash);
