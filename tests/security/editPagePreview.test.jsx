@@ -225,7 +225,55 @@ describe('(g) where no answer comes the page does not become the preview', () =>
     expect(document.querySelector('[data-reader-preview]')).toBeNull();
     expect(window.location.pathname).toBe('/settlements/zq-save');
     expect(screen.getByRole('button', { name: SHARING.preview }).disabled, 'the press is free again').toBe(false);
-  });
+    // (V9) 3: the press's own error, where the form draws its other press errors; cleared at the next press
+    expect(SHARING.previewFailed).toBe('Could not open the preview. Try again.');
+    expect(document.querySelector('.ms-error[role="alert"]')?.textContent).toBe(SHARING.previewFailed);
+    statusRead.preview = { data: ROW, error: null };
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
+    await previewStands();
+    expect(document.body.textContent).not.toContain(SHARING.previewFailed);
+  }, 30000);
+});
+
+describe('(V9) "Exit preview" leaves in one press; the preview never stands from an older answer', () => {
+  test('after two steps of history inside the preview (as the bookmark\'s section links add), one press of "Exit preview" leaves it', async () => {
+    await page();
+    await enter('gallery');
+    // the section links' fragment navigation, twice
+    await act(async () => { window.history.pushState(null, '', '/settlements/zq-save/preview#zq-1'); window.history.pushState(null, '', '/settlements/zq-save/preview#zq-2'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    expect(document.querySelector('[data-reader-preview]'), 'anchored: the preview stands after the steps').not.toBeNull();
+    await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: EXIT_PREVIEW })[0]); await new Promise((r) => setTimeout(r, 50)); });
+    await waitFor(() => expect(document.querySelector('[data-sharing-form]')).not.toBeNull());
+    expect(document.querySelector('[data-reader-preview]')).toBeNull();
+    expect(window.location.pathname + window.location.hash).toBe('/settlements/zq-save');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: SHARING.preview }));
+  }, 30000);
+
+  test('the settlement\'s page left while the preview stands: coming back to the preview address opens the Sharing form, not the older answer', async () => {
+    await page();
+    await enter('gallery');
+    cleanup(); // the page is left (the top bar, another town)
+    expect(window.location.pathname, 'anchored: the address was the preview\'s').toBe('/settlements/zq-save/preview');
+    let p = null;
+    await act(async () => { render(<PreviewHost saveId="zq-save">{(pp) => { p = pp; return <MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} />; }}</PreviewHost>); });
+    await waitFor(() => expect(window.location.pathname).toBe('/settlements/zq-save'));
+    expect(document.querySelector('[data-reader-preview]')).toBeNull();
+    expect(document.querySelector('[data-sharing-form]')).not.toBeNull();
+    expect(p.toSharing).toBe(true);
+  }, 30000);
+
+  test('another town\'s page standing lets the answer go', async () => {
+    await page();
+    await enter('gallery');
+    cleanup();
+    window.history.replaceState(null, '', '/settlements/zq-other');
+    await act(async () => { render(<PreviewHost saveId="zq-other"><p>other</p></PreviewHost>); });
+    cleanup();
+    window.history.replaceState(null, '', '/settlements/zq-save/preview');
+    await act(async () => { render(<PreviewHost saveId="zq-save"><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></PreviewHost>); });
+    await waitFor(() => expect(window.location.pathname).toBe('/settlements/zq-save'));
+    expect(document.querySelector('[data-reader-preview]')).toBeNull();
+  }, 30000);
 });
 
 describe('(h) no two elements share an id while the preview stands', () => {

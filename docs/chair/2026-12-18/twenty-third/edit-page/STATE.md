@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 6 seated 2026-12-19 at `6e73d5e8`; EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
+# EDIT PAGE: STATE (EDIT PAGE 6 CLOSED 2026-12-19, seated at `6e73d5e8`; EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -297,7 +297,22 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - `e2e/edit-mode-verbs-in-the-box.spec.js` enters the paid editor by the dev server's store seam (`window.__store`), since no line
   of the bookmark enters it while the switch is closed (SIGNED below).
 
-## UNIT (V) (EDIT PAGE 6, SECURITY CLASS BY GUARANTEE): "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (the chair's word of 04:58 UTC)
+## UNIT (V9) (EDIT PAGE 6, SECURITY CLASS BY GUARANTEE; the chair's word of 06:40 UTC, which read (V) whole and let it stand)
+
+- BUILT. (1) "EXIT PREVIEW" LEAVES THE PREVIEW IN ONE PRESS, whatever was pressed inside it: the answer goes from memory and the
+  settlement's own address is put in place of the present one; the form stands as it was left, the focus on "Preview as reader".
+  The browser's Back stays its own (landing on the preview address with no preview standing opens the Sharing form, as a load does).
+  (2) THE PREVIEW NEVER STANDS FROM AN OLDER ANSWER: when the settlement's page is left, or another town's page stands, the answer
+  goes from memory (`usePreviewPage.js`); the form as it was left may still wait. (3) WORDS, passed by the chair: where no answer
+  comes, the press's own error "Could not open the preview. Try again." (`src/copy/sharing.js` `previewFailed`), drawn where the
+  form draws its other press errors, cleared at the next press.
+- Cases in `tests/security/editPagePreview.test.jsx`, now 17 of 17: (g) gains the line (both answers); three new cases: one press
+  of "Exit preview" after two steps of history inside the preview; the page left and the preview address come back to; another
+  town's page standing. Red first (five red before the cure). Three plants, each red, each file's sha256 equal after: Exit by one
+  step back; the leaving's cleanup taken out; the error not set.
+- STRUCK by the chair: "Exit preview" as one step back in history (it was listed for striking under (V)).
+
+: "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (the chair's word of 04:58 UTC)
 
 THE GUARANTEE, one sentence: the preview is drawn only from what the server would send a reader, for the maker alone, and nothing
 of the maker's own save is in the document while it stands.
@@ -337,7 +352,7 @@ of the maker's own save is in the document while it stands.
   this dossier") and, on Private, the players' page's own "How it was made", which opens the record of the town's making.
 - On Private the preview keeps the players' page's line over the dossier and its band "How it was made"; on Public, as the Gallery's
   page, neither.
-- "Exit preview" goes back one step in the browser's history (the step entering pushed), so it and Back are one road.
+- STRUCK (the chair, 06:40 UTC; cured by (V9)): "Exit preview" as one step back in history.
 - On the phone the word stands alone on the bar's first line, above the name.
 - "Preview as reader" is no longer a pressed toggle (its pressed state is gone; its words unchanged).
 
@@ -522,6 +537,8 @@ DRAFTED, for the chair:
 
 ## FOR THE MERGER
 
+- (EDIT PAGE 6, unit (V9)) `src/components/settlementDetail/usePreviewPage.js` (this lane's): the leaving's cleanup and Exit;
+  `src/components/gallery/MakerSharing.jsx`: one line where no answer comes; `src/copy/sharing.js`: one entry.
 - (EDIT PAGE 6, unit (V)) `src/lib/routes.js`: one param route after the settlement's own, and one line in `viewToPath`'s
   settlement branch. `src/components/SettlementDetail.jsx`: two imports on the arrival import's line, one hook line under `saveId`,
   two lines before the final return, the `arriveAt` condition. `src/components/OutputContainer.jsx`: the `barWord` prop, handed to
@@ -792,7 +809,11 @@ the chair names once the server's next unit stands, and no other merge without t
 3. NEXT (EDIT PAGE 6, seated 2026-12-19 at `6e73d5e8`; the chair's word of 04:58 UTC, in its seating message on the record,
    `seats/SEAT-EDIT-PAGE-6.txt`, binding): UNIT (A) BUILT AND PUSHED (see its section; cases `tests/ui/bookmarkLinesSwitch.test.jsx`
    4 with (A1b), `e2e/edit-mode-verbs-in-the-box.spec.js` 2); the merge of the combined copy and (A1b) pushed. UNIT (V), "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (security class by
-   guarantee), V1 to V10 of that message: BUILT AND PUSHED (see its section). Then (M) on the chair's word alone: wait for it.
+   guarantee), V1 to V10 of that message: BUILT AND PUSHED, read whole by the chair and STANDING (06:40 UTC); (V9) BUILT AND PUSHED.
+   (M) IS NOT THIS LANE'S (the chair, 06:40 UTC): EDIT TABS 4's lane takes this lane by a plain merge at a sha the chair names;
+   this lane merges nothing. EDIT PAGE 6 CLOSED: nothing is ordered; a successor waits for the chair's word. Cases by name, all
+   green at the close: `tests/security/editPagePreview.test.jsx` 17, `tests/security/editPageSharing.test.jsx` 25,
+   `tests/ui/bookmarkLinesSwitch.test.jsx` 4, `e2e/edit-mode-verbs-in-the-box.spec.js` 2, and the files of point 1.
 4. PICTURES: staged from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and 390 by 844, twice the
    pixels; a local-data build, a test maker by `settlement_mock_auth`, a town forged and saved, its sharing fields set in the
    browser's own saves (`dnd_settlement_saves`: `is_public`, `public_slug`, `unlisted_slug`, `gallery_share_dm`,

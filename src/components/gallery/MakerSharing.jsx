@@ -281,7 +281,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     const dossier = await fetchSharedPagePreview(saveId, pw);
     if (!live.current) return;
     setPreviewBusy(false);
-    if (!dossier) return;
+    if (!dossier) { setError(W.previewFailed); return; } // (V9) 3: the press's own error, cleared at the next press
     enterPreview({ saveId, way: pw, dossier, form: { choice, title, summary, description, imageUrl, kept, newSlug } });
     navigate('settlements', { params: { id: saveId, preview: true } });
   };
