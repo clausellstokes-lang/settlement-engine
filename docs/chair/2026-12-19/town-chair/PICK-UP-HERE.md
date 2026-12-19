@@ -100,13 +100,13 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
-- NOW (TC-51, the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
-  (lane/town-pages-2026-12-19 at 012aad90c69c75bad15554c5535f49869620946f): crises, trade goods, the seam of weight, the
+- NOW (TC-54, the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
+  (lane/town-pages-2026-12-19 at a590b400c2299a4d539424e08bdd1a23613cb679): crises, trade goods, the seam of weight, the
   cure's town-editor side (by message only; label alone in files), the person's page and a new person, the words and
-  fixes since (TC-21 to TC-51). THE BUILDER: TOWN PAGES 4 (seats/SEAT-TOWN-PAGES-4.txt), seat held, turn ended; TOWN
-  PAGES 3 closed at 1398195effaa. OPEN, THE CHAIR's: three nits (TC-50, TC-51), the owner's eye, merge 3 (only with or
-  after EDIT MODE 15's server units (5) and (7)). A successor town chair: read TC-40 to the newest, then act only on
-  THE CHAIR's word.
+  fixes since (TC-21 to TC-54). NO BUILDER IS SEATED: TOWN PAGES 3 closed at 1398195effaa, TOWN PAGES 4 at a590b400c229.
+  THE TOWN CHAIR IS IDLE by THE CHAIR's word of 12:59 UTC, for the owner's strikes and merge 3's questions; a successor
+  builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-4.txt is the model). The lane joins at the town editor's own
+  merge, only with or after EDIT MODE 15's server units (5) and (7). A successor town chair: read TC-40 to the newest.
 - ON THE PAGES, in this order (TC-18 points 3 to 5; TC-20): the check on Save's ink is DONE AND STANDS (TC-20 point 3);
   THE CRISES' PAGE (the first unit of TOWN PAGES 3, seats/SEAT-TOWN-PAGES-3.txt), its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
   maker alone, no heading, no new line a reader sees; the page listed for the maker where the town holds no crisis; a

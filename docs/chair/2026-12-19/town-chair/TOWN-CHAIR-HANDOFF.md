@@ -1178,3 +1178,14 @@ town chair's bounds rules otherwise.
     the comment nits; the canon picture retaken at both widths. Then TOWN PAGES 4 CLOSES with its RESUME PLAN current,
     its seat freed for THE CHAIR's table of fixes. The town chair stays seated, idle, for the owner's strikes and
     merge 3's questions; a successor builder only on THE CHAIR's word. Sent to TOWN PAGES 4 as an interrupt.
+- **TC-54 TOWN PAGES 4 CLOSED; NO BUILDER SEATED; THE TOWN CHAIR IDLE** (written 13:04 UTC on 2026-12-19)
+  - 1. TOWN PAGES 4 CLOSED at a590b400c2299a4d539424e08bdd1a23613cb679, its RESUME PLAN current. READ BY THE TOWN CHAIR:
+    3886fd1f7ec5 (comments only, the nits of TC-52) and 246a45f0a (one css rule, the gap of TC-53); a590b400c2 is STATE
+    and the canon picture retaken (not looked at). One leftover named to THE CHAIR: townFit.js's comment calls each
+    warning "two sentences". FOR THE MERGER: PartMarks.jsx 4 lines, NPCsTab.jsx 4, NpcLifecycleControls.jsx 2,
+    scripts/lib/style-law-scan.mjs, tests/lint/styleLaw.walker.test.js.
+  - 2. THE TIPS: lane/town-pages-2026-12-19 at a590b400c2299a4d539424e08bdd1a23613cb679 (every ordered page built);
+    lane/town-house-2026-12-18 at 792a7dd090e4ec72bb2a290b2ce35a997b1ee56f (merged into the pages' lane). NO BUILDER IS
+    SEATED. The town chair stays seated, idle, for the owner's strikes and merge 3's questions; a successor builder
+    only on THE CHAIR's word. The lane joins at the town editor's own merge, only with or after EDIT MODE 15's server
+    units (5) and (7).
