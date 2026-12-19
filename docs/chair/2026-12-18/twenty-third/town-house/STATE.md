@@ -48,7 +48,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
     for TOWN HOUSE 4.
 19. TOWN HOUSE 4, (A1) AND (A2) MEASURED BY RUN, by message (below, THE ROW'S HOMES BY RUN).
 20. TOWN HOUSE 4, THE GOODS KINDS (the town chair's word of 02:59 UTC): `f001e5bb816c`.
-21. TOWN HOUSE 4, THE GOODS KINDS NARROWED by the owner's word of 03:02 UTC (no line about the tick): this push.
+21. TOWN HOUSE 4, THE GOODS KINDS NARROWED by the owner's word of 03:02 UTC (no line about the tick): `c3c0a74a86f0`.
+22. TOWN HOUSE 4, THE SIMULATOR'S OWN WORDS ONLY (the town chair's ruling of 03:26 UTC on the stop): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -366,7 +367,17 @@ drops them. Such fields would be a new stored shape: the owner's to grant (sent 
 THE KINDS, for the pages' builder (codes, never sentences), `src/domain/townEdit/houseGoods.js`, ONE line in
 `kindTable.js` (four named kinds):
 - `{ kind: 'add-export' | 'remove-export' | 'add-import' | 'remove-import', label }`.
-- REFUSALS: `bad_good` (no words after trimming, or over 80 characters), `good_held` (an add whose list holds the
+- THE SIMULATOR'S OWN WORDS ONLY (the town chair's ruling of 03:26 UTC, on the measure: the catalogue's `exactGoodId`
+  names 22 of 123 forged export labels and 60 of 113 import labels of the fourteen towns; the fit's `goodsUniverse`
+  91 and 13): `add-export` takes a label of the fit's goods universe (`goodFit.js :: goodsUniverse`, the list
+  `goodChoices` offers), case aside, written as the universe spells it; `add-import` takes a label of that universe or
+  one the catalogue of goods names (`exactGoodId`). FOR THE PAGE: `houseGoods.js :: importChoices()` lists what
+  `add-import` takes (the universe, then each catalogue good by its own label the universe does not hold; 261 today),
+  beside the fit's own `goodChoices` for exports. An add that puts back a good the settings' `removed` holds takes it
+  as written there. A removal takes any label the list holds. Case: the simulator's own words only (typed words
+  refused both ways; a catalogue-only import taken; an export spelled in other case written as the universe spells
+  it); its plant (the words' check off) reds it, sha256 equal after.
+- REFUSALS: `bad_good` (no words after trimming, over 80 characters, or words the simulator does not hold), `good_held` (an add whose list holds the
   label, case aside), `good_not_held` (a removal whose list does not), `custom_content_held` (as the institutions'
   kinds: the working cannot carry custom content), and the door's own. Nothing is refused for not fitting.
 - THE DELTA: `add` / `remove` of thing `{ kind: 'export' | 'import', label }`, cause `added_by_maker` /
@@ -728,6 +739,8 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 21. (TOWN HOUSE 4) A label is held case aside, as the forge's own re-apply matches; the longest label is 80 characters.
 22. (TOWN HOUSE 4) A removal of a good the working cannot see takes it out of the list itself, listed as any removal.
 23. (TOWN HOUSE 4) The arrival scene is taken by units as a worked part of the goods kinds alone (`GOODS_PARTS`).
+24. (TOWN HOUSE 4) An add that puts back a good the settings' `removed` holds is taken whatever its words (the
+    simulator gave them), so a removal and its add back still leave the settings letter for letter.
 
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
    roster), not by calling each function alone: it runs every function in its order on its own stream, so a part
@@ -823,7 +836,8 @@ None.
 ## RESUME PLAN
 
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
-(push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). NEXT, ON THE TOWN
+(push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). FOR LATER, NOTHING
+BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). NEXT, ON THE TOWN
 CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
 maker's toggle (the town chair's proposal is with the twenty-third chair; build none of it unasked). Cases to run
 first, by name: the six of step 3 below with `houseToggles.test.js` and `houseGoods.test.js`.

@@ -4,7 +4,11 @@
  *
  * THE CHANGES: `{ kind: 'add-export', label }`, `{ kind: 'remove-export', label }`, `{ kind: 'add-import', label }`,
  * `{ kind: 'remove-import', label }`. A label is a trade good's words as a list of the town holds them. Refused with
- * `bad_good` (no words, or more than 80 characters), `good_held` (an add whose list already holds the label, case
+ * `bad_good` (no words, more than 80 characters, or words the simulator does not hold: THE SIMULATOR'S OWN WORDS ONLY,
+ * the town chair's ruling of 03:26 UTC: an export is a label of the fit's goods universe, `goodFit.js ::
+ * goodsUniverse`, the list `goodChoices` offers; an import is a label of that universe or one the catalogue of goods
+ * names, `goodsCatalog.js :: exactGoodId`; `importChoices` below lists the import side for the page; an add that puts
+ * back a good the settings' `removed` holds takes it as written there), `good_held` (an add whose list already holds the label, case
  * aside) or `good_not_held` (a removal whose list does not), and with the door's own codes. NEVER for not fitting: the
  * fit's reasons are the page's (TOWN FIT's `goodFit`, `importFit`).
  *
@@ -34,7 +38,8 @@
  */
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
 import { unitLines } from './houseAdd.js';
-import { exactGoodId } from '../region/goodsCatalog.js';
+import { exactGoodId, GOOD_CATALOG } from '../region/goodsCatalog.js';
+import { goodsUniverse } from './goodFit.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -97,6 +102,39 @@ export function writeGoods(settlement, spec, label) {
   return lines;
 }
 
+/** The fit's universe by folded label: the label as the universe spells it. @returns {Map<string, string>} */
+function universeByKey() {
+  return new Map(goodsUniverse().map((e) => [low(e.label), e.label]));
+}
+
+/**
+ * WHAT ADD-IMPORT TAKES, for the page (beside the fit's own `goodChoices` for exports): the fit's goods universe, then
+ * every good of the catalogue of goods by its own label that the universe does not already hold. Any other words a
+ * catalogue alias names are taken too (`exactGoodId`).
+ * @returns {string[]}
+ */
+export function importChoices() {
+  const byKey = universeByKey();
+  const out = [...byKey.values()];
+  for (const entry of Object.values(GOOD_CATALOG)) {
+    const e = /** @type {{ kind?: string, label?: string }} */ (entry);
+    if (e.kind === 'good' && e.label && !byKey.has(low(e.label))) out.push(e.label);
+  }
+  return out;
+}
+
+/**
+ * The label an add takes, as the simulator spells it, or null where the simulator does not hold the words.
+ * @param {GoodsSpec} spec @param {string} label
+ * @returns {string | null}
+ */
+export function simulatorLabel(spec, label) {
+  const known = universeByKey().get(low(label));
+  if (known) return known;
+  if (spec.thing === 'import' && exactGoodId(label)) return label;
+  return null;
+}
+
 /** Does `held` name the same catalogue good as `label` (the folding's sibling)? @param {string} label @param {string[]} held */
 function foldedUnder(label, held) {
   const bare = (/** @type {string} */ s) => s.replace(/\s*\([^)]*\)$/, '');
@@ -112,8 +150,12 @@ const namesIt = (v, key) => low(JSON.stringify(v ?? '')).includes(key);
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
  */
 function applyGood(spec, settlement, change) {
-  const label = typeof change.label === 'string' ? change.label.trim() : '';
-  if (!label || label.length > LABEL_MAX) return { ok: false, code: 'bad_good' };
+  const typed = typeof change.label === 'string' ? change.label.trim() : '';
+  if (!typed || typed.length > LABEL_MAX) return { ok: false, code: 'bad_good' };
+  // an add that puts back a good the settings' removals hold takes the words the simulator gave it
+  const removed = labels(rec(rec(settlement.config)[GOODS]).removed).find((l) => low(l) === low(typed));
+  const label = spec.add ? (removed ?? simulatorLabel(spec, typed)) : typed;
+  if (!label) return { ok: false, code: 'bad_good' };
   if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
   const key = low(label);
   const eco = rec(settlement.economicState);
