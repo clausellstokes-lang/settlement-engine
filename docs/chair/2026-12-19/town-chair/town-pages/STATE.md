@@ -168,6 +168,69 @@ the Institutions page's head), `2-at-rest`, `3-pick-fits` (a Crafts row opened, 
 `5-forced-warning` (Great temple in a town: its reasons, the warning, "Add anyway"), `6-before-save-forced`,
 `7-after-save` (the Institutions page framed on the new institution's entry).
 
+
+## TOWN PAGES 2 (seated 2026-12-19 at about 07:35 UTC; succeeds TOWN PAGES 1 at `bf02adacafcf731b4cfd30998274e10927804077`, read by name, equal)
+
+### UNIT B: THE PAGE'S ACTIONS IN THE BOOKMARK (the owner's order of about 07:30 UTC; (B1) to (B4), (B6), (B7), the one-fact line)
+
+- (B1) On an adding page the bookmark's "Actions" lists exactly "Save", then "Cancel"; no "Edit", nothing else. The page's own
+  top row (the state word "Adding", Cancel, Save) is removed; nothing takes its place at the head (the heading stands first). The
+  word `adding` stays in `townPages.js`, read by nothing now (FOR STRIKING: take it out with the row).
+- (B2) THE GENERAL WAY, in `src/components/organic/DossierRail.jsx`: a context the rail provides round its page and a hook
+  `useHandRailActions(acts)`; a page drawn inside the rail hands its actions, and while it stands the rail's actions are EXACTLY
+  those, in the order handed (they replace every other line: the rungs, "Edit", edit mode's verbs); when the page closes the
+  rail's own lines return. One act `{ id, words, onAction, disabled?, busy?, commit? }`. The quill's editing page and the
+  Sharing form can hand theirs the same way. SectionList.jsx is NOT changed.
+- (B3) `commit: true` draws the act as the house button's main ink (`Button variant="primary"`: the gold blot), one a page;
+  "Cancel" a plain line. Words, states and handlers to the letter: Save rests until a pick stands, "Saving..." while it runs;
+  Cancel asks once with a change taken (the leave guard as before).
+- (B4) A failure of Save is drawn on the page, at its head under the heading (`data-town-save-fault`, `role="alert"`, the
+  drafted `refusalLine`), never in the bookmark; before, it stood in the pick's panel. Save asks no question; Cancel's question
+  is the page's own dialog.
+- THE ONE-FACT LINE (A DRAFT): `TownAddingPage.jsx :: oneLinePerFact`: where the size's line already names the people needed,
+  the population's line of the same number is not drawn (the first line stands). No word of `townFit.js` changed.
+
+CASES (run by name, green): `tests/ui/townPagesRailActions.test.jsx` (3, NEW; RED FIRST on `bf02adac`: 3 failed, then green:
+the general way, the adding page's Save then Cancel in the bookmark alone with Save's rest and its gold, one line a fact);
+`tests/security/townPagesOneDoor.test.jsx` (2) RE-AIMED BY PLACE ONLY: the page now stands inside the rail, and Save is found in
+the bookmark's actions; every assertion as before (one press, one write through the one door); `tests/ui/townPagesAddMark.test.jsx` (6).
+
+PICTURES (from my own dev copy, the dev control hidden before each shot, a town forged and saved in the browser, no picture framed
+on the criminal class's rows), `pictures/`: NEW `1440-` and `390-` `2-at-rest`, `3-pick-fits`, `4-before-save-fit`,
+`5-forced-warning`; THE OLD THREE kept as `old-1440-` and `old-390-` `2-at-rest`, `3-pick-fits`, `5-forced-warning`. On the
+phone pictures the docked row's "Actions" stands open (Save, Cancel inside it), the menu covering the list's head.
+
+### POINT 2'S TABLE: every file under tests/lint and tests/security naming a town page's file or a file this lane changed (71 files, 722 cases, 38 red, in 13 files), each red file run also on the lane's prior tip `bf02adac` and on the two parents (`c6a8740e` the edit page's lane, `627ea8a0` the town house's)
+
+| file | cases | red now | prior tip | edit page | town house | whose |
+|---|---|---|---|---|---|---|
+| lint/boundCardLinesReaders.walker | 4 | 1 | 1 | 0 | 1 | the town house's (red on its tip) |
+| lint/finalLinesPrintGate.walker | 8 | 1 | 1 | 1 | 1 | both parents |
+| lint/guideControls.guard | 9 | 1 | 1 | 1 | 1 | both parents |
+| lint/institutionLabelSeam.census | 30 | 1 | 1 | 1 | 1 | both parents |
+| lint/loadingNarrationRatchet | 6 | 1 | 1 | 1 | 1 | both parents |
+| lint/observedShapeReaders.walker | 47 | 6 | 6 | 6 | 6 | both parents |
+| lint/oneList.walker | 5 | 1 | 1 | 1 | 1 | both parents (Z-13 item 26) |
+| lint/presumptionClasses.walker | 18 | 2 | 2 | 2 | 2 | both parents |
+| lint/proseNumerics | 30 | 3 | 3 | 3 | 2 | the edit page's lane |
+| lint/proseWiringCensus.walker | 79 | 9 | 9 | 9 | 9 | both parents |
+| lint/writerReach.walker | 52 | 9 | 9 | 9 | 9 | both parents |
+| security/houseDescReadCensus | 2 | 1 (was 2) | 2 | 1 | 1 | ROW: THIS LANE'S, CURED by the register's own row (`TownAddingPage.jsx institutionDescShown`, 1, its reason). TOTAL: red on both parents (their merged rows sum 20 against the owner's pinned 19); with the row it reads 21. The owner's figure is not mine to move: named to the town chair |
+| security/playerFilesAtRest | 9 | 1 | 1 | 1 | 1 | both parents |
+
+No red is this unit's: each stands alike on the prior tip.
+
+### FOR THE MERGER (TOWN PAGES 2)
+
+- `src/components/organic/DossierRail.jsx`: line 1 (`createContext`, `useContext` added to the react import); line 12 (the
+  house `Button` imported); lines 69 to 85 (the context `HandRailActs` and `useHandRailActions`, with their comment, before
+  `const ACTIONS`); lines 307 to 313 in `Verbs` (a `commit` act drawn as `Button variant="primary"` in an
+  `lk-dr__act--commit` line); lines 405 to 407 (the `handed` state: handed acts replace the actions); line 410 (`drafted`
+  is false while a page has handed); lines 502 and 504 (`HandRailActs.Provider` round `SectionList`).
+- `src/components/townPages/TownAddingPage.jsx` (mine): the top row gone, the acts handed, `saveFault` at the head,
+  `oneLinePerFact`.
+- `tests/security/houseDescReadCensus.test.js`: one row added (the page's read).
+
 ## THE CRISES' PAGE: NOT BEGUN (TOWN PAGES 1 closed at its line before starting it; the town chair's word of 07:13 UTC
 let it start)
 
@@ -188,6 +251,35 @@ file a crisis arm. PICTURES as for the institutions. Every refusal code of house
 (read its head comment for the codes).
 
 ## RESUME PLAN
+
+FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 is at work (seated about 07:35 UTC on 2026-12-19).
+1. Read TOWN PAGES 2's seating message (the town chair's; filed on `lane/town-chair-2026-12-19` beside SEAT-TOWN-PAGES-1.txt
+   if the chair files it), SEAT-TOWN-PAGES-1.txt (it binds whole), the town chair's file (TC entries, newest last) and this STATE.
+2. `git fetch origin lane/town-pages-2026-12-19`, stand at its tip, `npm ci` FIRST (sets the hook: `git config core.hooksPath`
+   reads `.husky/_`). Push only by `git push origin HEAD:refs/heads/lane/town-pages-2026-12-19`; never force, never
+   `--no-verify`, never a pull request.
+3. DONE: unit 1 (the institutions' adding page) and UNIT B (its actions in the bookmark, above).
+4. OPEN, IN ORDER:
+   (B5) THE PHONE AND THE SHORT SCREEN: on the phone's docked row draw the committing act by name ("Save") beside "Actions"
+   (one tap): the `more` node handed to SectionList in DossierRail.jsx may become a fragment of the commit's button and the
+   `details`, so SectionList is not changed (another builder is changing it); on a desk window too short for the whole
+   bookmark, the section links scroll inside it so the actions never fall below the window's edge (measure first:
+   `holdWholeLines` and `--lk-bm-least` in DossierRail.jsx, `dossierRail.css`). Pushed alone.
+   (4) THE CRISES' PAGE, by the design below, on the same frame (it hands Save and Cancel by `useHandRailActions` as the
+   institutions' page does). THE OPEN QUESTION IS RULED (for striking): on the maker's own page with Edit mode on (nowhere
+   else), the Crisis page is listed also where the town holds no crisis, showing its head with the plus and nothing else new;
+   measure first how the page draws with no crisis (`hasCrisisTab` in OutputContainer.jsx); if it cannot be drawn without a new
+   line of words or a change in a file of the readers' pages, STOP and send the facts. Its push ends the turn, with its words'
+   table and its pictures' paths.
+   Then trade goods, a new person, a person's one page, on the town chair's word.
+5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
+   Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
+   the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
+6. CASES to run by name after any change: `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+   `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
+
+THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:
+
 
 FOR A BUILDER ON ANOTHER ACCOUNT, starting alone (TOWN PAGES 1 IS CLOSED at its line, at this push):
 1. Read the seating message of TOWN PAGES 1 (the town chair's, session in the record; it governs), then COMMON (the four

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
@@ -40,6 +41,19 @@ const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''
 /** The store's own reader and writer, as the working copy takes them (immer drafts). */
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
+
+/**
+ * ONE LINE A FACT (TOWN PAGES 2; the twenty-third chair's eye on a forced pick; A DRAFT): where two reasons state the same fact,
+ * the first is drawn. The size's line already names the people the institution needs ("...: 10,000 people or more. {town} is a
+ * town of 1,133."), so the population's line that states the same number ("... needs 10,000 people. {town} has 1,133.") is not
+ * drawn after it.
+ * @param {Array<{ code: string } & Record<string, any>>} reasons @param {{ needs: number | null }} ctx
+ */
+export function oneLinePerFact(reasons, ctx) {
+  const sizeSaysPeople = reasons.some((r) => r.code === 'size-above') && typeof ctx.needs === 'number';
+  return reasons.filter((r) => !(sizeSaysPeople && r.code === 'population' && r.needs === ctx.needs
+    && reasons.findIndex((x) => x.code === 'size-above') < reasons.indexOf(r)));
+}
 
 /**
  * One institution's facts, as the Compendium's fold prints them (its order and its labels), each with a value.
@@ -111,6 +125,7 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
   const [picked, setPicked] = useState(/** @type {null | string} */ (null));
   const [shown, setShown] = useState(/** @type {null | ReturnType<typeof summary>} */ (null));
   const [refused, setRefused] = useState(/** @type {null | string} */ (null));
+  const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
   const [working, setWorking] = useState(false);
   const [saving, setSaving] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
@@ -163,11 +178,11 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     if (working || !count) return;
     setWorking(true);
     setSaving(true);
-    setRefused(null);
+    setSaveFault(null);
     const result = await saveTownEdit(get, set);
     setWorking(false);
     setSaving(false);
-    if (!result.ok) { setRefused(result.code); return; }
+    if (!result.ok) { setSaveFault(result.code); return; }
     clearGuard.current();
     closedRef.current = true;
     onClose();
@@ -180,17 +195,20 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     institution: choice.name, needs: choice.sizes?.population ?? null });
 
   const blocked = openFault || (custom ? 'custom_content_held' : null);
+  // THE PAGE'S ACTIONS ARE THE BOOKMARK'S (TOWN PAGES 2, (B1) to (B3)): "Save", the one committing action in its gold blot, then
+  // "Cancel"; their words, states and handlers as they stood on the page's own row, which is gone.
+  const saveOff = working || !count || !!blocked;
+  const acts = useMemo(() => [
+    { id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff, commit: true },
+    { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
+  ], [saving, saveOff, working, count, held]);
+  useHandRailActions(acts);
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={W.addInstitution} data-town-page={kind}>
       <div className="ek-page__top">
-        <div className="ek-page__row">
-          <span className="ek-page__state">{W.adding}</span>
-          <span className="ek-page__acts">
-            <Button variant="ghost" onClick={onCancel} disabled={working}>{W.cancel}</Button>
-            <Button variant="primary" onClick={onSave} disabled={working || !count || !!blocked}>{saving ? W.saving : W.save}</Button>
-          </span>
-        </div>
         <h2 className="ek-page__heading">{W.addInstitution}</h2>
+        {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
         <div className="tp-body">
@@ -228,7 +246,7 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
                               <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, false)}>{W.add}</Button></p>
                             ) : (
                               <div className="tp-warn" role="note">
-                                {choice.fit.reasons.map((r) => reasonSentence(r, fitContext(choice))).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
+                                {oneLinePerFact(choice.fit.reasons, fitContext(choice)).map((r) => reasonSentence(r, fitContext(choice))).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
                                 <p className="tp-warning">{forceWarning(town, choice.fit.reasons.some((r) => r.forgeRefuses))}</p>
                                 <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, true)}>{ADD_ANYWAY}</Button></p>
                               </div>

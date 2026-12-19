@@ -41,6 +41,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { livingContentRosterLoaded } from '../../src/domain/content/livingContentSeam.js';
 
 beforeAll(() => {
@@ -77,7 +78,8 @@ async function addAndSave(settlement) {
     let last = watch.store.getState().savedSettlements;
     const stop = watch.store.subscribe((s) => { if (s.savedSettlements !== last) { rowChanges.push(watch.writes.length); last = s.savedSettlements; } });
     const onClose = vi.fn();
-    const { container } = render(<TownAddingPage kind="institution" saveId="s1" onClose={onClose} />);
+    // the page stands inside the dossier's bookmark, which holds its Save (TOWN PAGES 2, (B1))
+    const { container } = render(<DossierRail name="Institutions" settlement={settlement}><TownAddingPage kind="institution" saveId="s1" onClose={onClose} /></DossierRail>);
 
     // positive control: the list stands, with a pick that fits
     const choice = [...container.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
@@ -86,7 +88,7 @@ async function addAndSave(settlement) {
     await waitFor(() => expect(container.querySelector('.tp-changes')).toBeTruthy(), { timeout: 60_000 });
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
 
-    const save = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Save');
+    const save = [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save');
     fireEvent.click(save);
     await waitFor(() => expect(onClose).toHaveBeenCalled(), { timeout: 30_000 });
     stop();
