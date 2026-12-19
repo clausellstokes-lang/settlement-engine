@@ -671,18 +671,24 @@ Cases now 18 of 18 green. New words (drafts, for THE CHAIR's table WORDS NEW 1):
 Pictures retaken: `person-{1440,390}-3-picks-what-changes`, `-5-new-person`, and new `-7-canon-constraint` (a canon town, a
 constrained person's page: the refusal and the link; the town marked canon in my copy's own browser storage).
 
-### THE TWENTY-THIRD CHAIR'S ORDERS OF 12:19 TO 12:31 UTC (through the town chair): FOUR COMMITS, HELD UNPUSHED UNTIL THE WORD
+### THE TWENTY-THIRD CHAIR'S ORDERS OF 12:19 TO 12:31 UTC (through the town chair): SIX COMMITS, PUSHED ON THE WORD
 
 `1434a10a5a78` read whole by the twenty-third chair: it stands.
 - (A)+(C): the six force warnings of `src/copy/townFit.js` replaced whole as ruled ("You can add it anyway." and "the simulator"
   gone; the goodCapFull comment too), the three copy cases that pin them moved; the person page's words: "Choose a role",
   "Edit {heading}" (the constraint's link), "This name cannot be used. Pick another.", "This name has a character that cannot be
-  used.". OPEN, PUT TO THE CHAIR: `tests/lint/styleLaw.walker.test.js` "the allow-list holds no dead key" now reds: the style
-  law's allow list (`scripts/lib/style-law-scan.mjs`, its townFit.js row) names six allowances no line needs. Neither file is mine.
+  used.".
+- THE STYLE LAW (the chair's word of 12:41 UTC), FOR THE MERGER, both files the style law's: the townFit.js allow row deleted from
+  `scripts/lib/style-law-scan.mjs`; the walker's self-test re-aimed to prove no row stands (seven keys counted, none allowed);
+  `tests/lint/styleLaw.walker.test.js` 21 of 21 green.
 - (B): `tests/ui/dossierRailLive.test.jsx` re-aimed by copying EDIT TABS 6's change (`a75f2ade`) letter for letter: green by name.
 - (F): a person's page the door refuses lists "Cancel" alone in the bookmark's actions; an open page keeps Save as built. Case red
   first, a plant reds it. The other adding pages (TownAddingPage.jsx's own acts list) have the same blocked state in a separate
-  list: not changed (no one line covers both).
+  list; by the chair's word of 12:41 UTC the same cure there (institutions, crises, goods), in its own commit after (D): a canon
+  town's adding page lists Cancel alone; `tests/ui/townPagesRailActions.test.jsx` 3 cases red first, a plant reds them.
+PUSHED in order at `ffc284e1`: (A)+(C) `b0beb8d0`, the style law `4c17f4d7`, (B) `3b97291b`, (F) person `c704745e`, (D) `b7541666`,
+(F) adding pages `ffc284e1`. Pictures retaken after the push: `person-{1440,390}-3-picks-what-changes`, `-5-new-person`,
+`-7-canon-constraint` (Cancel alone in the bookmark; "Edit Constraint").
 - (D): both name fields take `maxLength` from `addPerson.js :: TYPED_NAME_MAX` (the constant of the refusal's {n}), loaded with the
   page's listers; was 80. Case red first (2), a plant reds it.
 Cases: the two person files 18 of 18; the moved copy cases green; files equal after each plant.
