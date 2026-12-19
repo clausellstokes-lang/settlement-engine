@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 7 CLOSED at its line; two units of Z-26 and Z-27 left for the successor: (P45) and (R1s))
+# EDIT TABS: STATE (EDIT TABS 8 at work: (P45) DONE; (R1s) next)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -40,6 +40,37 @@ EDIT TABS 7, the successor (security class by guarantee), seated 2026-12-19 at a
 equal), by `START-SUCCESSOR.txt` on the chair's record at `85f62dc2` (sha256 `53f5e946...47f2`, matched), with the chain before it,
 Z-20 to Z-23, and the chair's word of 13:02 UTC (its seating message): unit (d), then (e), then (c2) (the Guide's one line), then the
 pictures with the check (ix) seen; each pushed alone. None of these units is security class.
+
+EDIT TABS 8, the successor (not security class in its units; security class by guarantee as a seat), seated 2026-12-19 at about 15:46
+UTC from `aa57d7cca5e7` (read by name, equal, no newer commit), by `START-SUCCESSOR.txt` on the chair's record at `371ab33a` (sha256
+`53f5e946...47f2`, matched), with the chain before it, Z-26 to Z-28, and the chair's word of 15:46 UTC (its seating message): (P45),
+then (R1s), each pushed alone, then one line "DONE". The owner's standard of the bookmark (i) to (x) of 2026-12-19 binds it. Merge
+nothing unless the chair names a sha (merge 19 takes this lane at `feaa470b85ae`; what EDIT TABS 8 builds joins a later merge).
+
+## UNIT (P45): THE PHONE'S "Jump to" FIELD ON THE SHARING PAGE (EDIT TABS 8; Z-26 point 6, the owner's picture 45)
+
+THE MEASURE (the built site, a free maker, a town forged and saved, its page at 390 by 844, the Community tab and Sharing pressed,
+"Actions" closed): on this lane at `aa57d7cca5e7` and on merge 17 (`e194d5ee`) the field 93 px of a 364 px row, "Who can see this"
+cut; the closed "Actions" control (`summary.lk-dr-row__ctl.lk-secfold__summary`) 164 px, of which 104 px (6.5rem) is a right padding.
+On merge 16 (`f3ae7b029160`) the field 197 px, the control 60 px. THE CAUSE: Edit mode, always on for the maker since EDIT TABS 6's
+unit (b), gives every section fold's summary `padding-right: 6.5rem` for the marks' column (`src/styles/editKit.css`,
+`[data-edit-kit="on"] .lk-secfold__summary`); the row's "Actions" is a section fold by its two classes and holds no marks; its phone
+rule (`@container lkpage (max-width: 40rem)`) does not reach the row, which stands in the `lksl` and `lkdr` containers alone. The
+mark (the fold's own `::after`) stands old and new. (A visit opened by the address `?share=open` drew the field whole before the cure;
+not measured further.)
+
+AS BUILT: one rule in `src/components/organic/dossierRail.css`, after the control's mark:
+`.lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }` with a two-line note. No word, colour or size of
+letters changes; the open menu as it was; the kit's sheet unchanged.
+
+CASE: NEW `e2e/sharing-jump-field-phone.spec.js` (1): the field shows its chosen words whole (its width at least the words' width
+and its own padding) and the closed "Actions" is no wider than its words and a mark's room (1.5em). RED on this lane's base (field 93
+of 150 needed) and on merge 17 (93); GREEN after; PLANT (the rule taken out, rebuilt) red (93); sha256 of the sheet equal after
+(`dc5aec9d...64ae`). Run on the built site by a scratch config (traces off). BY NAME, GREEN after: every `tests/security/editPage*`,
+`editTabs*`, `editKit*` test file, and the four files that read the sheet (`frameFloatingPanel`, `dossierRailLive`,
+`dossierBookmarks`, `dossierBookmarksSide`): 50 files, 417 of 417.
+
+PICTURES: `pictures/edit-tabs-8/sharing-jump-row-390.jpg`, old (`f3ae7b029160`) beside new, with a README.
 
 ## UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE (EDIT TABS 7; the owner's order of about 08:15 UTC on 2026-12-19)
 
@@ -975,6 +1006,10 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 8, unit (P45)) The rule names the row's control by its place and both its classes, not Edit mode's attribute, so it holds
+  whether or not the kit is on; the case is a new end-to-end file of its own; it presses the Community tab and Sharing (the road on
+  which the fault shows) as a free maker; "as wide as its words and its mark" is read as no wider than the words plus 1.5em.
+
 - (EDIT TABS 7, unit (d)) A question mark ends a name too: "Who runs this settlement?" is drawn "Who runs this settlement" in the
   link (the chair's line of 09:29 UTC: "a full stop or other closing mark").
 - (EDIT TABS 7, unit (d)) "Reliance on magic, as judged at the first survey" (Magic) is kept whole: no count, no colon, no mark; its
@@ -1036,6 +1071,9 @@ The Overview at `1adaf12cab8a` is not yet read by the chair: nothing on this lan
 for striking.
 
 ## FOR THE MERGER
+
+- (EDIT TABS 8, unit (P45)) `src/components/organic/dossierRail.css`: one rule and its two-line note after `.lk-dr-row__ctl::after`.
+  New `e2e/sharing-jump-field-phone.spec.js`.
 
 - (EDIT TABS 7, unit (d)) `src/components/organic/SectionList.jsx`: the R1 note in the header; `headText` and `nameOf` after `text`;
   `headText` in `headsIn` and `partsIn`; `labelledGroupsIn` by its label alone; `named` before `same`; `named(...)` round the entries
@@ -1167,6 +1205,14 @@ describe('L4: the server finds the parts the kit names, name for name', () => {
 Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT TABS 8 (the chair's word of 15:46 UTC, newer than everything below where they differ). ORDER: (P45), then (R1s), each pushed
+alone, red first, a plant each; at each push one line to the chair (full sha, context used); then one line "DONE" with the tip.
+  (P45) DONE (this push): see UNIT (P45) above.
+  (R1s) NEXT: as worded under (R1s) below. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
+      `npx vite preview --mode e2e --outDir <scratch>/site --port 4601 --strictPort`; a scratch Playwright config outside the tree
+      (testDir the repo's `e2e`, baseURL `http://localhost:4601`, `launchOptions.executablePath` `/opt/pw-browsers/chromium`, trace
+      off, one worker), node_modules symlinked beside it.
 
 EDIT TABS 7 CLOSED AT ITS LINE (about 260,000 of 300,000) at this push. Its seating order is built and pushed: (d) `6cecf5370352`,
 (e) `3bb6b09e1d1c`, (c2) `3ff5bffeb27b`, (f) measured and sent (`8ef017752fde`), the pictures (`feaa470b85ae`). The chair has read

@@ -39,6 +39,9 @@
    field's right end and no longer reads as a mark before "Actions". */
 .lk-dr-row__more.lk-secfold { padding: 0 0 0 1.25rem; border: 0; }
 .lk-dr-row__ctl::after { margin-left: 0.35em; font-weight: 400; }
+/* AS WIDE AS ITS WORDS AND ITS MARK (EDIT TABS 8, unit (P45); the owner's picture 45): Edit mode's room for the marks' column at a
+   section fold's right (styles/editKit.css) is not this control's: it holds no marks, and the room took the "Jump to" field's. */
+.lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }
 .lk-dr-row__menu {
   position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
