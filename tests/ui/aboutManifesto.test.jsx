@@ -18,6 +18,12 @@
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, (32b); the chair's ruling of 14:43 UTC on 2026-12-19): the mechanism band's paragraph that names the
+// Compendium's Operations, its count and its link is drawn only while the Compendium draws that section
+// (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands; its HIDDEN branch is held by
+// tests/ui/compendiumOperationsHidden.test.jsx. This file reads the section drawn (the switch set on before the modules load);
+// every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
 import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';

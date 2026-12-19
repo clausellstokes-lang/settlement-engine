@@ -239,6 +239,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // own persist rejection and reports it, so the promise it returns cannot
         // reject and the discarded return value is not a leak.
         if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+        // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
+        import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       } catch (e) {
         console.error('[SettlementsPanel] fork auto-save failed:', e);
       }

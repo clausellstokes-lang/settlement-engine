@@ -1,0 +1,7 @@
+tiles: Size and region | Economy | Powers | Institutions | Magic and religion | Stress and stability | Calamity | Neighbors | Living world | A-Z index (the tile reads with an en dash)
+/compendium/operations -> /compendium; front page drawn: true; #operations: 0
+/compendium/op-load-state -> /compendium; front page drawn: true; #operations: 0
+/compendium?tab=operations -> /compendium; front page drawn: true; #operations: 0
+/compendium#operations -> /compendium#operations; front page drawn: true; #operations: 0
+a-z: 69 entries; Operation rows: 0 ; links to operations: 0
+search "Load": (no list)

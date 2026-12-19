@@ -1,0 +1,32 @@
+old 1440 rest
+institutions @1440: All sizes 0/318, Thorpe 0/275, Hamlet 0/299, Village 2/310, Town 0/201, City 0/166, Metropolis 0/447
+powers @1440: All 0/130, Economic 0/361, Military 0/326, Religious 0/402, Magic 4/248, Criminal 0/340, Balanced 0/378
+operations @1440: All 0/130, Canon 0/241, Macro 0/240, Mechanical 0/441
+old 1440 grey
+institutions @1440: All sizes 0/318, Thorpe 0/275, Hamlet 0/299, Village 2/310, Town 0/201, City 0/166, Metropolis 0/447
+powers @1440: All 0/125, Economic 0/339, Military 0/316, Religious 3/387, Magic 13/235, Criminal 0/315, Balanced 9/360
+operations @1440: All 0/125, Canon 0/229, Macro 0/231, Mechanical 0/431
+old 1440 pointer
+institutions @1440: All sizes 0/437, Thorpe 0/373, Hamlet 0/408, Village 3/405, Town 0/272, City 0/215, Metropolis 0/606
+powers @1440: All 0/169, Economic 0/500, Military 0/438, Religious 0/526, Magic 9/349, Criminal 0/471, Balanced 1/518
+operations @1440: All 0/169, Canon 0/329, Macro 0/328, Mechanical 0/609
+old 390 rest
+institutions @390: All sizes 0/317, Thorpe 1/273, Hamlet 0/299, Village 0/310, Town 0/199, City 0/165, Metropolis 8/439
+powers @390: All 0/129, Economic 10/357, Military 0/325, Religious 0/402, Magic 22/239, Criminal 0/331, Balanced 0/373
+operations @390: All 0/130, Canon 0/241, Macro 0/240, Mechanical 0/441
+new 1440 rest
+institutions @1440: All sizes 0/318, Thorpe 0/275, Hamlet 0/299, Village 0/310, Town 0/199, City 0/165, Metropolis 0/441
+powers @1440: All 0/130, Economic 0/365, Military 0/333, Religious 0/399, Magic 0/253, Criminal 0/333, Balanced 0/373
+operations @1440: All 0/130, Canon 0/241, Macro 0/240, Mechanical 0/441
+new 1440 grey
+institutions @1440: All sizes 0/318, Thorpe 0/275, Hamlet 0/299, Village 0/310, Town 0/199, City 0/165, Metropolis 0/441
+powers @1440: All 0/125, Economic 0/342, Military 0/321, Religious 0/391, Magic 0/245, Criminal 0/322, Balanced 0/364
+operations @1440: All 0/125, Canon 0/229, Macro 0/231, Mechanical 0/431
+new 1440 pointer
+institutions @1440: All sizes 0/437, Thorpe 0/373, Hamlet 0/408, Village 0/406, Town 0/260, City 0/222, Metropolis 0/608
+powers @1440: All 0/169, Economic 0/501, Military 0/427, Religious 0/536, Magic 0/338, Criminal 0/451, Balanced 0/512
+operations @1440: All 0/169, Canon 0/329, Macro 0/328, Mechanical 0/609
+new 390 rest
+institutions @390: All sizes 0/317, Thorpe 0/274, Hamlet 0/299, Village 0/310, Town 0/199, City 0/165, Metropolis 0/441
+powers @390: All 0/130, Economic 0/365, Military 0/333, Religious 0/399, Magic 0/253, Criminal 0/332, Balanced 0/373
+operations @390: All 0/130, Canon 0/241, Macro 0/240, Mechanical 0/441

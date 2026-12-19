@@ -78,6 +78,16 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 10:57 UTC ON 2026
 record's `714cc30b969d`, sha256 `53f5e946...6647f2`, matched) took the lane at `d42104eefd765370f18385717e1080f5a7d24625` (read by name;
 checkout equal). Its pushes continue the table below from 76; its work is in the section CURES AFTER 15 below.
 
+CURES AFTER 16 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 13:02 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `85f62dc2f1cb`, sha256 `53f5e946...6647f2`, matched) took the lane at `16679644d98d650a31f6d38a2e9605e358473de1` (read by name;
+checkout equal). Its pushes continue the table below from 80; its work is in the section CURES AFTER 16 below.
+
+CURES AFTER 17 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 15:03 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `0a1c2589ac9c`, sha256 `53f5e946...6647f2`, matched) took the lane at `98d49014baa2fefede5d59bbebec05236c11ea5d` (read by name;
+checkout equal). Its pushes continue the table below from 85; its work is in the section CURES AFTER 17 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -89,6 +99,80 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 17'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 15:03 UTC ON
+2026-12-19 (the seating message): pushes 80, 81, 83 stand; push 82 holds (31)'s measure; merge 18 takes the lane at `16679644d98d`; DO NOT
+REBASE OR REWRITE THE LANE; build what is written and nothing beside it, a gap closed by the smallest thing and named FOR STRIKING. UNITS
+IN ORDER, EACH PUSHED ALONE: (2) (31), SECURITY CLASS, THE CURE IN ITS SMALLEST WORKING FORM: DONE, push 85 (the section CURES AFTER
+17): one new lazy file `src/store/freshSaveListRead.js`, called right after the stamp in the three places; the chair reads it whole
+before it joins. THE SIGN-UP SAVE PATH (`src/store/index.js`) IS LEFT OUT, FOR THE OWNER'S SIGNING (build nothing of it). NEXT: (3)
+(33), ONLY ONCE THE CHAIR SENDS MERGE 18'S SHA (fetch `lane/fifth-join-2026-12-13` by name): run by name on merge 18 `libraryMobile`,
+`libraryRowDateAndDelete`, `settlementCardSignals`, `publicIdentitySingleRender`, `sellingDoors`, `aboutCurrent`, `phoneChromeFloor.census`,
+`wordsBuildC.pins`, `deepCraftKillList`, `sourceCitationIntegrity`, the `presumedThings` walker and the `guideControls` guard; for each find
+what turned it red and cure what a merge broke, in as few pushes as the causes allow. A case pinning what the owner struck or holds stays
+red by name with a note: `aiMediaProvenance` stays red FOR THE OWNER, untouched. A cure needing a guard's register or allow row, a stored
+copy re-recorded or a size raised is a STOP: name it, build nothing of it. HELD FOR THE OWNER, BUILD NOTHING: THE LEGITIMACY WORD and (22);
+the `neighbourMirrorLine` golden (stays red); the Gallery switch's first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the
+unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5); the Guide's line naming Custom content under a plan;
+Mossgate's painting and the "Narrate" colour. If merge 18's sha has not come after push 85, the seat ends its turn and waits for it.
+vitest with `--maxWorkers=3`, one heavy run at a time.
+
+CURES AFTER 16 CLOSED AT ITS LINE after push 84 (read this first; it supersedes everything below where they differ). BUILT AND STANDING
+(the chair's words of 14:17, 14:43 and 14:51 UTC): (5c) push 80; (32) push 81; (32b) push 83. (31): MEASURED (push 82, by message); THE
+CHAIR RULED THE CURE AT 14:45 UTC (by message: the Library's own read right after each fresh save's stamp, in the three save places,
+the sign-up save path only if it stamps the same way, no new read and no new shape, the store slice untouched, the first paint
+unchanged and measured, a failed read drawing what it draws today, red first, security class read whole by the chair). BUILDING IT
+FOUND A STOP (kept stop (8) and (4)), SENT TO THE CHAIR BY MESSAGE; NOTHING OF THE CURE IS PUSHED (the tree's attempt was taken out).
+In STATE (31) is "a plain fault, no more"; the rest stays by message. A SUCCESSOR BUILDS (31)'S CURE ONLY AS THE CHAIR RULES IT AFTER
+THAT STOP. THEN (33), FOR THE SUCCESSOR, as the chair queued it at 14:43 UTC: once MERGE 18 lands on `lane/fifth-join-2026-12-13` (the
+chair names its sha; on this close the merger's tip was still `f57be2a5b`, merge 18 being made again), run each of these by name on it,
+find what turned it red, and cure what a merge broke; a case that pins something the owner struck or holds stays red by name with a
+note; one push, then one message: the chair's five, `libraryMobile`, `libraryRowDateAndDelete`, `settlementCardSignals`,
+`publicIdentitySingleRender`, `sellingDoors` (three not in the merger's notes: `libraryMobile`, `settlementCardSignals`,
+`publicIdentitySingleRender`); and BESIDE THEM, the About files this seat found red before and after (32b), the same on the lane's tip
+`6ef6d503f323` and after, none (32b)'s: `tests/build/aiMediaProvenance.test.js` (2 cases: the markers; every media file registered),
+`tests/components/aboutCurrent.test.jsx` (1: the sharing entry's sentences in the share panel), `tests/components/phoneChromeFloor.census.test.js`
+(2: each surface matches its row; the walk is live), `tests/copy/wordsBuildC.pins.test.js` (1: `after-base: site-library-2026-12`): six
+cases in four files. vitest with `--maxWorkers=3`. HELD FOR THE OWNER, unchanged: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine`
+golden; the Gallery switch's +94 bytes.
+
+CURES AFTER 16'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 13:02 UTC ON
+2026-12-19 (the seating message): pushes 76 to 79 received and standing; merge 17 takes the lane at `40e84d21b212` (push 78), push 79
+joins the next merge; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are adding things that were not requested"): build what
+is written and nothing beside it, a gap closed by the smallest thing and named FOR STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST
+TRACK (one message with each push's full sha and the context used, asking nothing, then go on), cases red first, plants (sha256 equal
+after), pictures old beside new at 1440 and 390 from the BUILT site where a page's drawing changes (OLD the lane's tip before the unit,
+NEW after; say under each that the lane does not hold everything of the combined copy):
+(2) (5c), as the chair's words of 12:15 and 12:32 UTC below give it; the chair's word on the plan's question: if Powers cannot stay on
+one line at 30 px with every letter on dark ink, THE LETTERS WIN: Powers wraps evenly, no option alone on a line, as Institutions does;
+named FOR STRIKING, no stop. Change only `compendiumPage.css`; cases `tests/ui/compendiumFiltersOneLine.test.jsx` (and the title of a row
+that wraps) held at the measured floor. DONE, push 80 (the section CURES AFTER 16).
+(3) (32) THE COMPENDIUM'S OPERATIONS, HIDDEN (the chair's word closing a gap; FOR STRIKING): the Compendium's Operations section and its
+A to Z entries print the store's operation manifest (`OPERATIONS` in `src/store/operationRegistry.js`) under the store's own names. Hide
+them by ONE switch, as the Gallery's Maps and Campaigns tabs are hidden (`galleryMapsCampaignsShown`): no tile, no section page, no A to
+Z entry, no search hit; the section's address draws what the Compendium draws for a section it does not have. DRAWN ONLY: the manifest,
+its generator (`scripts/generate-compendium-data.mjs`), the generated data and the store's completeness test stay unchanged. Red first;
+a plant; pictures old beside new of the Compendium's front page and its A to Z. DONE, push 81 (the section CURES AFTER 16).
+(4) (31), SECURITY CLASS, MEASURE FIRST, BY MESSAGE: a settlement saved during this visit shows no Sharing page until the Library's list
+is read. Measure on the built site and by the code: what the Sharing page draws for such a save before and after the Library is read,
+and whether "Hide all secrets" then starts on Yes; the file and the line that decide it. The smallest cure to name, not to build: after
+a save, the store's list holds the row as a Library read would. SEND THE MEASURE AND THE CURE BY MESSAGE; THAT MESSAGE ENDS THE TURN.
+Build nothing of (31) before the chair's word. MEASURED, push 82: the measure and the cure SENT TO THE CHAIR BY MESSAGE (security
+class: by guarantee, its particulars in the message alone); NOTHING OF (31) BUILT. A SUCCESSOR WAITS FOR THE CHAIR'S WORD ON (31) and builds
+only what it rules (tool `tools/c31Sharing.measure.mjs` re-measures on the built site).
+THE CHAIR'S WORDS OF 14:17 AND 14:43 UTC (by message): push 80 STANDS (its three choices for striking); push 81 STANDS (the whole unit for
+striking). (32b) THE ABOUT BAND: the mechanism band's paragraph naming the Compendium's Operations, its count and its link
+(`AboutManifesto.jsx`) drawn only while `compendiumOperationsShown()` is on; no word moves; cases moved with a note; pictures of the band
+old beside new at 1440 and 390; with it the JSDoc slip in `legacyCompendiumTarget` (the switch is in `lib/compendiumOperationsGate.js`).
+DONE, push 83. THEN (31)'s measure by message (ALREADY SENT with push 82, before the 14:43 word). THEN (33), QUEUED: five cases red on merge
+17's tip, run by name (`libraryMobile`, `libraryRowDateAndDelete`, `settlementCardSignals`, `publicIdentitySingleRender`, `sellingDoors`;
+three not in the merger's notes: `libraryMobile`, `settlementCardSignals`, `publicIdentitySingleRender`): ONCE MERGE 18 LANDS (the chair
+names it; fetch `lane/fifth-join-2026-12-13` by name), run each by name on it, find what turned it red, cure what a merge broke; a case
+that pins something the owner struck or holds stays red by name with a note. One push, then one message.
+HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine` golden (stays red); the Gallery switch's
+first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded"
+banner (C5); the Guide's line naming Custom content under a plan; Mossgate's painting and the "Narrate" colour. vitest with
+`--maxWorkers=3`, one heavy run at a time.
 
 CURES AFTER 15'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 10:57 UTC ON
 2026-12-19 (the seating message): pushes 68 to 74 received and standing; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are
@@ -637,7 +721,13 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 79 | (this commit) | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
+| 85 | (this commit) | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
+| 84 | `98d49014baa2` | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
+| 83 | `32e0c37c865d` | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
+| 82 | `6ef6d503f323` | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
+| 81 | `50898f3c27d0` | CURES AFTER 16: (32): the Compendium's Operations hidden by one switch (`compendiumOperationsShown`, `VITE_COMPENDIUM_OPERATIONS_SHOWN`): no tile, no section page, no A to Z entry, no search hit, no prerendered page or sitemap row; a half-row group of one tile takes one column; drawn only; cases red first, plants; 12 cases re-aimed; pictures old beside new |
+| 80 | `69c04bef4f31` | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
+| 79 | `3ce4ae7e5c59` | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
 | 78 | `3574aa340` (merge 16), `40e84d21b212` | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
 | 77 | `fc5e5781fd4e` | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
 | 76 | `288fdb188e20` | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
@@ -1297,6 +1387,139 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 17
+
+PUSH 85, (31), SECURITY CLASS: a plain fault, no more. BY GUARANTEE: built as the chair ruled it at 15:03 UTC (the seating message, point
+5 (2)). WHAT IS GUARANTEED: a settlement saved during a visit reaches its own page, with its Community tab and its Sharing page, without
+leaving the page; the rows the store holds are the server's rows exactly as a Library read gives them; a failed read draws what is drawn
+today. THE CURE: one new lazy file, `src/store/freshSaveListRead.js` (`readListAfterFreshSave(freshId)`), loaded by `import()` right after
+the stamp (`setActiveSaveId`) in `src/components/generate/SaveToLibraryButton.jsx`, `src/components/SettlementsPanel.jsx` and
+`src/components/BuyThisDossier.jsx`, two lines each (the call and a one-line note). Where the store's owner of the saved list is not the
+reader, it first calls `clearSavedSettlements(reader, { keepActiveSaveId: freshId })`, as the Library does at its boundary; then the
+hydration capture, `savesService.list()` and `setSavedSettlements(rows, hydration)`, as `useEnsureSavedSettlementsLoaded` does. No new read,
+no new shape, the store slice unchanged. THE FIRST PAINT: 1,348,621 bytes on the built tip and after, unchanged (the files `index.html`
+names, summed; the lazy file is its own chunk, reached from `OutputContainer` and `SettlementsPanel`, both lazy).
+RED FIRST: `tests/components/freshSaveSharingPage.test.jsx`, 4 cases: on the tip `98d49014baa2` (a scratch worktree, the test copied in)
+4 red; after, 4 green: the save returns an id and the Sharing page appears beside it, the page read from the store as the settlement's own
+page reads it (the list's owner the reader; the list's owner not the reader, the fresh id kept); the read fails and nothing else moves; each
+of the three places calls the read right after the stamp. PLANTS, each red, then taken out, sha256 equal after
+(`src/store/freshSaveListRead.js` `533fecf75fde...`, `src/components/BuyThisDossier.jsx` `dbd961eb5204...`): (a) the boundary drops the
+fresh id (1 red); (b) no boundary when the owner is not the reader (1 red); (c) `BuyThisDossier.jsx`'s call taken out (1 red).
+RUN BY NAME: every test file that names the three components or the new file (78) with four store and lint walkers: green but for reds the
+same on the tip before: `tests/ui/evictedSaveRenewalOrder.test.jsx` (5), `tests/components/foundingWorlds.test.jsx` (2), and the known
+`phoneChromeFloor.census` (2) and `wordsBuildC.pins` (1); none of them this unit's. Lint clean on the five files.
+THE CHECK ON THE BUILT SITE (`vite build --mode e2e`, `vite preview`, the mock account; tool `tools/c31Check.mjs`, OLD the tip on 4301,
+NEW on 4302): after a save on the made page, without leaving it, the new lazy file loads once on NEW (never on OLD), with no error in the
+console; the tabs and the bookmark's lines are the same on both; "Share" then opens the settlement's own page with Community, Sharing and
+Comments and the Sharing form, on both. NO PICTURE OWED: nothing the built site draws differs. THIS LANE DOES NOT HOLD EVERYTHING OF THE
+COMBINED COPY: the chair takes the owner's pictures there. The rest of (31) stays by message.
+
+## CURES AFTER 16
+
+PUSH 80, (5c), EVERY LETTER ON THE INK (the chair's words of 12:15, 12:32 and 13:02 UTC, word for word in the RESUME PLAN). ALL ON THE
+BUILT SITE (`vite build --mode e2e`, `vite preview`; OLD the lane's tip `16679644d98d` on 4320, NEW the tree after on 4321).
+(1) THE GROUND CAPTURE MADE RIGHT FIRST (`tools/n5bLegible.measure.mjs`). The cause of the pointer mode's false counts: the words wear a
+stroke (`-webkit-text-stroke` 0.35 px of their own light colour) and an underline, both set `!important` by the a11y sheet; the old
+ground capture hid only the fill (by a sheet, which lost to those rules), so the stroke and the underline stood in the ground and counted
+as letters off the ink; it also moved the pointer away and back between its two captures. Now the ground hides fill, stroke, underline
+and shadow inline with `!important` on the option alone, the pointer stays put, and the row is scrolled to the viewport's middle (a
+wrapped row's second line stood under the dark band at the foot of a 900 px viewport). A third mode, `MODE=grey`: the option pressed and
+the pointer on its neighbour (the pressed one thins to the grey, `blot.css` (b), `#706A5C`, darker than mid grey). The underline counts
+with the letters (stricter). CHECK, 0 ON THE TIP'S 8 px ROWS (the rows forced to 8 px a side by a test sheet on the built tip, every
+mode at 1440): 0 on every option of Institutions and Powers; Operations (8 px on the tip) 0 in every mode.
+(2) THE SEARCH, ROW BY ROW, EACH SIDE APART (LT 384, mid grey; files `pictures/n5c-letters/legible-old-new.txt`):
+
+| floor found | 1440 pressed | 1440 grey | 1440 pointer | 390 pressed |
+|---|---|---|---|---|
+| Institutions (no grey: its row is no blot set) | 1 left, 2 right (1/1: "Village" 2; 0/2: "Thorpe" 1 under the pointer) | as pressed | 1 / 2 | 2 left, 4 right (2/3: "Metropolis" 1; 1/5: "Thorpe" 1) |
+| Powers | 1 / 2 (1/1: "Magic" 2) | 4 / 4 (4/3: "Magic" 2; 5/2: "Magic" 6) | 1 / 2 (0/2: "Balanced" 1) | 4 left, 2 right (4/1: "Military" 3; 3/4: "Magic" 8) |
+
+The padding is one for both widths (the Button's inline style cannot change by width), so each row takes the larger of its floors per
+side: INSTITUTIONS 2 px LEFT, 4 px RIGHT; POWERS 4 px A SIDE. OLD BESIDE NEW, every option, the count of the word's pixels on ground lighter
+than mid grey:
+
+| row | OLD 1440 pressed / grey / pointer | NEW 1440 pressed / grey / pointer | OLD 390 | NEW 390 |
+|---|---|---|---|---|
+| Institutions | "Village" 2 / 2 / 3 | 0 / 0 / 0 | "Thorpe" 1, "Metropolis" 8 | 0 |
+| Powers | "Magic" 4 / 13 / 9, "Religious" - / 3 / -, "Balanced" - / 9 / 1 | 0 / 0 / 0 | "Economic" 10, "Magic" 22 | 0 |
+| Operations (8 px, unchanged) | 0 / 0 / 0 | 0 / 0 / 0 | 0 | 0 |
+
+(3) ONE LINE CANNOT HOLD: Powers at 4 px a side needs 404.6 px for five options and far more than the row's 554 px for seven (at 0 px it
+needed 547.9); Institutions likewise. THE LETTERS WIN, as the chair ruled: both rows wrap EVENLY, four options above three, none alone.
+Flex wraps greedily (six above one), so a row of seven options is held to 340 px (`compendiumPage.css`, `.sg .cx-filters:has(> :nth-child(7):last-child)`):
+four need 322.9 px (Institutions) and 325.5 px (Powers), five 397.1 and 404.6; at 390 the row is 350 px and wraps the same 4 + 3.
+`tools/n5Rows.measure.mjs`, NEW: Institutions 2/4 px and Powers 4/4 px, 4 + 3 at 1440 and at 390; Operations 4 on one line; "Show keys"
+alone in its row as before; the gap 30 by 18 everywhere.
+(4) NO TWO BLOTS SHARE A PIXEL (`tools/n5Pairs.measure.mjs`, NEW, `pictures/n5c-letters/pairs-new.txt`): Institutions 20 pairs, Powers 22
+(side by side and on neighbouring lines), Operations 6: worst 0 at 1440 and at 390. EACH REACTING AREA MEETS ITS PAINT
+(`tools/n5Reach.measure.mjs`, env H=1400 added so the second line stands clear of the viewport's foot; `reach-new-1440.txt`): the hit
+layer's edge within 1.4 px inside the paint's or beyond it on every side of every option at 1440 (at 390 nothing paints under a finger).
+FILES: `src/styles/compendiumPage.css` (the one rule above and its comment); `src/components/compendium/CatalogTabs.jsx` (the two
+constants' numbers, `SIZE_OPTION_SIDES` 2/4, `POWER_OPTION_SIDES` 4/4, and their comment: THE PADDING LIVES THERE since push 77, the
+Button setting it inline, so "change only `compendiumPage.css`" could not move it: FOR STRIKING). CASES: `tests/ui/compendiumFiltersOneLine.test.jsx`
+re-aimed (its title "keep every letter on the ink and wrap evenly at 1440"; the two rows' pads; one case added: the row of seven held to
+340 px; a RE-AIMED note): RED FIRST on the tip (a worktree of `16679644d98d` with the case file copied in), 3 of 3; green after with
+`tests/design/compendiumFiltersGap.test.js` (unchanged), 4 of 4. PLANTS (one run): the cap 360 px and Powers' right side 3 px: 2 red
+(those two cases); both taken out, sha256 equal after (`compendiumPage.css` `d5ea6c14715f...`, `CatalogTabs.jsx` `4038d26a6e2e...`).
+THE 32 TEST FILES THAT NAME `CatalogTabs`, `.cx-filters` OR `compendiumPage.css`, by name on the tip (worktree) and after: the same 4 red on
+both, none this unit's (`houseNameCallers.scan`, `finalLinesPrintGate.walker` ARM 4, `institutionLabelSeam.census`, `houseDescReadCensus`,
+as named at pushes 68 and 77). Lint clean. PICTURES `pictures/n5c-letters/n5c-{institutions,powers}-{1440,390}.png` (OLD above the rule,
+the lane's tip built; NEW below, after, built; at 1440 the tip's worst option pressed, "Village" or "Magic", and the pointer on its right
+neighbour; at 390 at rest with the tip's worst pressed, "Metropolis" or "Magic"; tool `tools/n5cLegible.pictures.mjs`). THIS LANE DOES
+NOT HOLD EVERYTHING OF THE COMBINED COPY: the chair takes the owner's pictures there.
+
+PUSH 81, (32), THE COMPENDIUM'S OPERATIONS, HIDDEN (the chair's word of 13:02 UTC, word for word in the RESUME PLAN; FOR STRIKING).
+THE SWITCH: `compendiumOperationsShown` in a file of its own, `src/lib/compendiumOperationsGate.js` (no imports), true only when the build
+carries `VITE_COMPENDIUM_OPERATIONS_SHOWN=true`, as `galleryMapsCampaignsShown` (outside a Vite build, the prerender and the sitemap, it
+reads `process.env`). A file of its own and not `launchGate.js`, because `launchGate.js` is in the first paint: the first paint's files
+measure 1,348,621 bytes on the built tip and after, unchanged. READERS: `src/components/CompendiumPanel.jsx` (the front page's tiles
+without Operations; `/compendium/operations` lands on the front page with its address replaced, as `/compendium/custom` does hidden;
+`?tab=operations` and `#operations` read as a removed tab or an unknown anchor); `src/components/compendium/CompendiumDashboard.jsx` (no
+operation in the A to Z; the loop's head kept as the store's walker reads it); `src/domain/compendium/searchIndex.js` (no operation entry:
+no search hit and no entry page, an operation's own address landing on the front page as an unknown entry does);
+`scripts/prerender-routes.mjs` and `scripts/generate-sitemap.mjs` (the section listed only while drawn); `public/sitemap.xml` regenerated
+by its own generator (80 rows out: the section and its 79 operations). A GAP CLOSED BY THE SMALLEST THING, FOR STRIKING: with the tile
+gone, "How it works" held "Living world" alone in a half-row of two columns, leaving an empty column before the A to Z at 1440;
+`src/styles/compendiumPage.css` (at 901 px and wider) gives a half-row group of ONE tile one column. DRAWN ONLY: the manifest, its
+generator, the generated data and the store's completeness test unchanged (asserted: the generated data still holds every operation).
+MEASURED ON THE BUILT SITE (`tools/c32Operations.measure.mjs`; `pictures/c32-operations-hidden/measure-{old,new}.txt`): OLD 11 tiles,
+`/compendium/operations` draws the section, the A to Z 148 entries of which 79 operations, a search for "Load" lists three operations;
+NEW 10 tiles, every address of the section lands on the front page, the A to Z 69 entries and none an operation, no search hit.
+THE CASE `tests/ui/compendiumOperationsHidden.test.jsx` (9 cases: the switch; hidden: no tile, the one-tile group's column, the section's
+address, an operation's address and the older forms, the A to Z, the search with the prerender and the sitemap, drawn only; shown:
+everything as it was): RED FIRST on the tip (the file does not load there: the switch's module is absent); green after, 9 of 9. PLANTS
+(one run): the index, the tiles, the A to Z and the one-tile rule each put back: 5 red; taken out, the four files' sha256 equal after.
+RE-AIMED (each with a RE-AIMED note, every other assertion kept): the Operations section read DRAWN (the switch set on before the modules
+load, and before each case where the file clears its stubs): `tests/ui/compendiumGrammar.test.jsx`, `compendiumHubNavigation`,
+`compendiumHubs`, `compendiumInstitutionSearch`, `compendiumOneOrder`, `compendiumPanel.smoke`, `compendiumEntryCensus`,
+`tests/components/compendiumShutDoorOperations.test.jsx`; the counts (SIGNED BY THE SEAT): `tests/ui/compendiumCustomHidden.test.jsx`,
+`tests/build/prerenderRoutes.test.js`, `tests/build/sitemap.test.js`, `tests/lib/doorsCuresSearchLines.test.js`. THE 134 TEST FILES THAT
+NAME THE PANEL, THE DASHBOARD, THE HUBS, THE INDEX, THE SEARCH, THE SITEMAP, THE PRERENDER, THE GATES, THE OPERATIONS OR THE SHEET, by name
+on the tip (worktree) and after: the same reds on both, none this unit's (`launchLock.upsells`, `compendiumSearch`, `houseNameCallers.scan`,
+`guideControls.guard`, `observedShapeReaders.walker` x6, and the four of push 80). Lint clean; the type ratchet holds. PICTURES
+`pictures/c32-operations-hidden/c32-{front,a-z}-{1440,390}-old-new.png` (OLD left, the lane's tip built; NEW right, after, built; tool
+`tools/c32Operations.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY. NAMED, NOT BUILT (a word, the chair's): the
+About page's mechanism band says the Compendium's "Operations" lists them all, its count and a link to `/compendium?tab=operations`, which
+now lands on the front page (`src/components/howto/AboutManifesto.jsx`).
+
+PUSH 83, (32b), THE ABOUT BAND (the chair's ruling of 14:43 UTC). `src/components/howto/AboutManifesto.jsx`: the mechanism band's
+paragraph "The Compendium's Operations lists all {n}, each with its class and whether it can be undone." (its link
+`/compendium?tab=operations`) drawn only while `compendiumOperationsShown()` (`lib/compendiumOperationsGate.js`) is on; no word moves,
+nothing else of the band changes. `src/components/CompendiumPanel.jsx`: `legacyCompendiumTarget`'s JSDoc names
+`lib/compendiumOperationsGate.js`. CASES: `tests/ui/compendiumOperationsHidden.test.jsx` one case added (hidden: the band drawn, the
+paragraph and its link absent) and its SHOWN case extended (the link drawn): RED FIRST on the lane's tip before the unit (1 red, the new
+case), green after, 10 of 10; PLANT (the paragraph drawn always): 1 red; taken out, the file's sha256 equal after. MOVED WITH A NOTE
+naming the ruling (the switch set on before the modules load, every assertion kept): `tests/ui/aboutManifesto.test.jsx` (3 cases read
+the paragraph), `tests/components/aboutSplit.test.jsx` (1 case reads its link). THE 26 TEST FILES NAMING THE ABOUT PAGES, by name on the
+tip before and after: the same 6 red, none this unit's. The first paint's files: 1,348,621 bytes, unchanged. PICTURES
+`pictures/c32b-about-band/c32b-about-band-{1440,390}-old-new.png` (OLD left, built; NEW right, built; tool
+`tools/c32bAboutBand.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
+
+PUSH 82, (31), MEASURED FIRST, BY MESSAGE (security class; the chair's word of 13:02 UTC). The measure (on the built site and by the
+code: the Sharing page of a save made during the visit, before and after the Library's list is read, and the "Hide all secrets"
+options) and the smallest cure this seat would build were SENT TO THE CHAIR BY MESSAGE; that message ends the turn. NOTHING OF (31) IS
+BUILT. Tool: `tools/c31Sharing.measure.mjs`.
+
 ## CURES AFTER 15
 
 PUSH 76, (5b) MEASURED; THE CURE STOPPED BY THE MEASURE (kept stop (8): a measure that refutes the order). The chair's word of 10:47 UTC,
@@ -1421,6 +1644,11 @@ name after: 4 red, the same 4 red on the tree before (`powerTabSwitch` x3, `sect
 built; tool `tools/p9CurrentLink.pictures.mjs`): at 1440 the pointer on the link; AT 390 THE LIST OF LINKS IS NOT DRAWN ON THE PAGE (the
 current link is not visible there, and nothing hovers on a phone): the picture shows the page as it stands, unchanged. THIS LANE DOES NOT
 HOLD EVERYTHING OF THE COMBINED COPY.
+
+## CURES AFTER 16 CLOSED
+
+CURES AFTER 16 CLOSED after push 84. BUILT: (5c) push 80; (32) push 81; (32b) push 83; (31) measured, push 82. NOT BUILT: (31)'s cure
+(stopped by message); (33) (waits for merge 18). CHOICES FOR STRIKING: in CHOICES MADE, FOR STRIKING ((5c), (32)).
 
 ## CURES AFTER 15 CLOSED
 
@@ -2419,6 +2647,21 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- ((31), CURES AFTER 17) The lazy file's home and name, `src/store/freshSaveListRead.js` (beside the store's hydration helpers). A failed
+  read is silent (no new line, no console line), as the order's "no new line". No guard for a signed-out reader (no fresh save is
+  stamped signed out). The fourth case pins, by the source, that each of the three places calls the read right after its stamp (the two
+  places other than the Library's button have no component case of their own here).
+- ((32), CURES AFTER 16) The whole unit (the chair's word closing a gap). The switch in its own file, not `launchGate.js` (the first
+  paint). The prerender and the sitemap drop the section while hidden (a served page of it would be a section page). A half-row group of
+  one tile takes one column at 901 px and wider (the gap the hidden tile left). Twelve cases re-aimed: eight read the section drawn,
+  four counts.
+
+- ((5c), CURES AFTER 16) THE LETTERS WIN: Powers and Institutions no longer stand on one line at 1440; both wrap 4 + 3, a row of seven
+  options held to 340 px (`compendiumPage.css`). The padding's two numbers changed in `CatalogTabs.jsx` (where push 77 put them), not in
+  `compendiumPage.css` as the order named: a sheet cannot beat the Button's inline padding without `!important`. A pressed option turned
+  grey by the pointer on another of its set counted as a pressed option (Powers 4 px a side rather than 4 left, 2 right). One padding per
+  row for both widths, the larger floor per side (the phone's floor is higher). The underline counted with the letters.
+
 - (C8 (b), CURES AFTER 13) The menu is a fixed box kept in its place in the document, not a portal to the body, so its lines keep their
   order after the button; it closes on any scroll or resize.
 
@@ -2462,6 +2705,11 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- ((32), CURES AFTER 16) Counts moved by exactly the rows the hidden section takes out: the Compendium's tiles 11 to 10 hidden and 12 to
+  11 with custom content shown (`compendiumCustomHidden`); the prerendered section pages 11 to 10 (`prerenderRoutes`); the sitemap's
+  section pages 11 to 10 (`sitemap`); the baked pages' anchor 200 to 140 (151 baked, 80 fewer: `doorsCuresSearchLines`);
+  `public/sitemap.xml` regenerated by its generator (80 rows out).
 
 - (CURES AFTER 11, C5) `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored OLD 481, NEW 480; the walk's floor
   OLD 1341, NEW 1340: the Library detail's one sized line left with its button.
@@ -2531,6 +2779,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- ((31), CURES AFTER 17) THE SIGN-UP SAVE PATH (`src/store/index.js`, the save after sign-up that stamps through `setActiveSaveId`): LEFT
+  OUT by the chair's word of 15:03 UTC: the same read there would raise the first paint by 183 bytes, a size the owner signs. Nothing of
+  it is built.
 
 - (G, CURES AFTER 13) FIRST PAINT: the configured build's first-paint files OLD 1,553,631 bytes (the lane at `b197c29c93e4`), NEW
   1,553,725 (+94 raw; the Gallery's tabs switch in `src/lib/launchGate.js`). Held by `tests/build/vendorPdfLazy.test.js` (already red
