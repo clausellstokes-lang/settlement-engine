@@ -231,10 +231,8 @@ export const ALLOW = Object.freeze({
       'guidance.notes.dossier.first.a',
       'guidance.notes.dossier.onward.a',
       'guidance.notes.simulation.onward.a',
-      'pricingPitch.wanderer.lineWorldbuilder',
       'aboutLiving.headerEyebrow',
       'aboutLiving.systems.chronicle.coherence',
-      'accountFaq.aiOrSim.a',
     ]),
   }),
 });

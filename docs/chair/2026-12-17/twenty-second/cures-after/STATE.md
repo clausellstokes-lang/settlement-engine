@@ -295,7 +295,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 46 | (this commit) | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
+| 47 | (this commit) | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
+| 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
 | 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
 | 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
 | 43 | `f2c7d3e76` | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
@@ -968,6 +969,25 @@ PUSH 46, THE CHAIR'S WORD (3): P2'S REMAINS.
   raised. The rise is FOR THE OWNER'S SIGNING. (`CampaignFolder.jsx` is not in first paint; the rise is part 1's switch and Button.)
 - (c) THE TABLE OF FORTY ROWS: `LAUNCH-CENSUS-P1.md` carries one column more, "what a reader sees now (P2, pushes 41 to 44)", on all
   41 rows (40 and 27a). Not sent by message.
+
+PUSH 47, THE MERGER'S (21) AND (22) OF TO FIX AFTERWARDS (`lane/fifth-join-2026-12-13` at `ad37110a916b`).
+- (21) `tests/lint/styleLaw.walker.test.js` "the allow-list holds no dead key": red on this lane's tip (2 dead, `src/copy/en.js ::
+  the-engine`). MEASURED: `pricingPitch.wanderer.lineWorldbuilder` allowed "Try the simulator, full size. Three saves is enough to see
+  if the coherence holds." (since PLAIN BUILD 4, `db6a525f16`, 2026-12-14); strict B 1 (`448845b6bd`, 2026-12-16) made it "For a
+  worldbuilder trying it out.", which carries no such phrase. `accountFaq.aiOrSim.a` allowed "... spends credits to turn the
+  simulation into prose ..."; PLAIN LAST 3 (`32553d2d32`, 2026-12-14) made it "the simulated settlement", and strict G 2
+  (`0974f4a3e4`, 2026-12-16) "Not unless you narrate it. A settlement's population, powers, supply chains, and hooks are worked out
+  without AI. ...": neither carries the phrase. CURED BY THE WALKER'S OWN RULE ("a dead entry cannot sit here"): the two keys out of
+  `ALLOW` in `scripts/lib/style-law-scan.mjs`. No sentence changed, none worded; the baseline and its counts untouched (an allowance
+  that matches nothing counts nothing). Green after: the walker 20 of 20. PLANT: `accountFaq.aiOrSim.a` put back reds the case; out
+  again, the file's sha256 equal. `tests/lint/oneList.walker.test.js` ("THE REGISTER ONLY SHRINKS") is red 1 of 9 with the cure and
+  without it alike: not of this change, left; `appVoice.walker` green.
+- (22) `tests/build/aiMediaProvenance.test.js` "every file marked present carries every marker it declares": MEASURED, NOTHING
+  CHANGED (no picture, no register row). The register (`scripts/ai-media-provenance.json`) declares for
+  `public/brand/arrow/arrow-strip.webp` `markers: present` with five required markers; the file holds NONE of the five (all five
+  lost, not one). The file at `56e99bbcc7^` (70,230 bytes) held all five; the commit that moved it is `56e99bbcc7` (2026-12-16, "The
+  header's painted \"Create\" becomes \"Forge\"", the owner's repaint), after it 69,618 bytes with none. It is the same cause as
+  L16 (a) (the credit chunk the committed injector adds is gone), held for the owner. Sent to the chair by message.
 
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
