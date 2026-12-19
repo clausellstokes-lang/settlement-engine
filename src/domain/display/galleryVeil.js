@@ -1348,12 +1348,26 @@ export function curateModelFor(publicSettlement, deltas) {
  * stored deltas, applied. An unmarked (pre-veil) share is returned unchanged.
  * @param {Rec} publicSettlement  toPublicSafe's output
  * @param {unknown} memberOverrides  the share row's gallery_member_overrides
+ * @param {{ pressed?: boolean, full?: boolean }} [opts] B2: the read's `pressed` and the switch at No (the page's `full`)
  * @returns {Rec}
  */
-export function projectShareVeil(publicSettlement, memberOverrides) {
+export function projectShareVeil(publicSettlement, memberOverrides, { pressed = false, full = false } = {}) {
   const { marked, deltas } = readShareVeil(memberOverrides);
   if (!marked) return withVeilMarksOf(publicSettlement, withoutPowersWants(withPrintedFigures(publicSettlement))); // FIGURES: every share a players' page prints is a share of its rows; JOIN CURES 3: no powers' wants
-  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+  // B2 (EDIT MODE 10): on a copy pressed under the new rules with the switch at No, the default rows that hold back what the switch
+  // governs give way (isSwitchGovernedDefault); every other default row stands; a written hide still hides. Else, as it stands.
+  const defaults = pressed && full ? defaultVeilFor(publicSettlement).filter((d) => !isSwitchGovernedDefault(d.address)) : defaultVeilFor(publicSettlement);
+  const veiled = applyVeil(publicSettlement, resolveVeil(defaults, deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
+}
+
+/**
+ * B2 (EDIT MODE 10): the default rows that hold back what the secrets switch governs, and no other: people's secrets
+ * (`class:npc:secret`), their corruption (`class:npc:corruption`), the hooks of every kind (`class:<kind>:hooks`) and the plot
+ * hooks' tab (`tab:plot_hooks`). @param {string} address @returns {boolean}
+ */
+export function isSwitchGovernedDefault(address) {
+  return address === 'class:npc:secret' || address === 'class:npc:corruption' || address === 'tab:plot_hooks'
+    || /^class:[a-z]+:hooks$/.test(String(address));
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
 

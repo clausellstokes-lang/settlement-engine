@@ -550,6 +550,7 @@ export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer
       // — no full mode by "Reveal DM content", no per-member revealDm restore — so
       // the server's gallery_share_dm is not read here at all.
       gallery_member_overrides: unlisted.gallery_member_overrides,
+      pressed: unlisted.pressed === true, // G1: the players' read's signal (225, B1)
     }, { partyLink: true }),
     unlisted: true,
     // The players' page names who shared the town (SW-B7 row (b)); the author's
@@ -910,10 +911,14 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
   // migration and the owner's hand; until it lands the stored payload still carries the
   // veiled facts, and this projection is what keeps them off the page.
+  // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
+  // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
+  const pressed = row.pressed === true;
   const settlement = projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
-  }), veilOverrides);
+    pressed,
+  }), veilOverrides, { pressed, full: dmFull });
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,

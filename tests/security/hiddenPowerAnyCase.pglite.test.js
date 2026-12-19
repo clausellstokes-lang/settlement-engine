@@ -202,8 +202,9 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     const [was, now] = [await base.roads(PLAIN(), [line('p1', 'The QUIET HAND is sung.')]), await head.roads(PLAIN(), [line('p1', 'The QUIET HAND is sung.')])];
     // RE-AIMED BY ADDING ONE KEY (GALLERY VISITOR 1, unit (53); migration 220): `maker_name` set aside beside `author_name`
     // (was: published_at, updated_at, author_name, id, public_slug); and (54), migration 223: `maker_avatar` beside them; and
-    // EDIT MODE 2, migration 225: `dossier_edits`, the maker's edited words, which the 225 case pins (a town with none serves [])
-    const untimed = ({ published_at: _p, updated_at: _u, author_name: _n, maker_name: _m, maker_avatar: _a, dossier_edits: _e, id: _i, public_slug: _s, ...rest }) => rest;
+    // EDIT MODE 2, migration 225: `dossier_edits`, the maker's edited words, which the 225 case pins (a town with none serves []);
+    // and EDIT MODE 10 (B1), migration 225: `pressed`, whether the copy was taken under the new rules, which the 225 case pins
+    const untimed = ({ published_at: _p, updated_at: _u, author_name: _n, maker_name: _m, maker_avatar: _a, dossier_edits: _e, pressed: _b, id: _i, public_slug: _s, ...rest }) => rest;
     expect(JSON.stringify(untimed(now.gallery))).toBe(JSON.stringify(untimed(was.gallery)));
     expect(JSON.stringify({ ...now.member, old_id: 0, public_slug: 0 })).toBe(JSON.stringify({ ...was.member, old_id: 0, public_slug: 0 }));
     expect(JSON.stringify(now.link.dossier)).toBe(JSON.stringify(was.link.dossier));

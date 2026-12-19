@@ -110,3 +110,25 @@ Description, Cover image) and on Private (Top, Who can see this, Hide all secret
 and the page after a pick of "Description". Measured in the same run after the pick: the label's top 53 px against the site's
 header foot 41 px at 1440; the label's top 88 px against the docked row's foot 75 px at 390; the focus on the Description part
 both times. Both contact sheets are rebuilt with these three.
+
+## A picked part takes the focus as a tab's head does (EDIT PAGE 5, the second unit; 19 December 2026): STAGED
+
+`g2-<old|new>-<phone|desk>-<tab|sharing>-pick-staged.jpg`, window captures from the BUILT site at 390 by 844 and 1440 by 900
+(twice the pixels), old (the lane at `889d5c74`) beside new: a dossier tab after a pick of its third section head in the
+bookmark's "Jump to" list, and the Sharing page after a pick of "Description". Staged as above (a local-data build, a test maker,
+a town forged and saved; each run forges its own town). Measured in the same run, after the pick: on the phone the tab's head
+holds the focus and draws the site's ring round its own words (205 by 25 px); old, the Sharing page's whole Description part
+held it and drew the ring round the whole part (332 by 235 px); new, the part's label holds it and draws the same ring round its
+own words (105 by 22 px). At 1440 neither a head nor a part draws a ring after a pick, old or new. The page stands where it stood.
+
+## The line for a share from before (EDIT PAGE 5, U5-C; 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. The server's status is STAGED: the local build has no server, so a scratch build setting, never committed, answers the
+   status read with a town shared and its served copy taken before the new rules (`pressed` false, `up_to_date` false). The
+   town's sharing fields are set in the browser's own saves (Public: listed, its switch read as Yes; Private: shared by link).
+2. Each page is scrolled so the status line stands mid-window. The address and slug are staged; no server was written to.
+
+`u5c-<old|new>-<desk|phone>-<public|private>-staged.jpg`, window captures from the BUILT site at 1440 by 900 and 390 by 844
+(twice the pixels): old, the form's own line "You have changes your shared page doesn’t show yet." on both ways; new, in its
+place and its look, the line for a share from before on the way chosen. The switch, the presses and every other line unchanged.
