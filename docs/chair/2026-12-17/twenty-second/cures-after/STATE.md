@@ -99,9 +99,13 @@ that the lane does not hold everything of the combined copy:
 - (4) M, STRUCK BY THE OWNER (about 08:44 UTC, letter for letter: "These are not errors: Faults 3 and 5 go on the fix list."; the
   chair's message of 08:45 UTC): Mossgate's shared painting and the "Narrate" blot's colour are NOT measured and NOT changed:
   nothing of Mossgate's painting, `tierStockImage.js`, the "Narrate" button or its colours moves. Go from (3) to (5).
-- (5) C8, as CURES AFTER 12'S PLACE below words it. MEASURED, BOTH PARTS STOPPED, SENT TO THE CHAIR, NOTHING BUILT (push 62, the
-  section CURES AFTER 13): (a) the switch that hides the Canonize line is not on this lane or the combined copy (it is Edit mode's);
-  (b) the smallest cure is not small (the menu needs a layer of its own). NEXT ON THE CHAIR'S WORD; meanwhile (6).
+- (5) C8, as CURES AFTER 12'S PLACE below words it. MEASURED, BOTH PARTS STOPPED, SENT TO THE CHAIR (push 62). RULED BY THE CHAIR AT
+  09:01 UTC (by message): (b) BUILD IT, A LAYER OF ITS OWN: DONE, push 64 (the section CURES AFTER 13). (a) THE EMPTY MENU: AFTER
+  MERGE 16 (Edit mode's branch) lands on the combined copy, merge that tip into this lane and build the smallest: the Actions control
+  is drawn only when at least one of its lines would draw; red first with the switch off on a card whose every line is hidden. If
+  this seat closes before merge 16, (a) is the FIRST UNIT AFTER IT.
+- THE CHAIR'S ORDER OF 09:01 UTC: (b); then (27) when merge 15 lands (the word of 08:55 below); then (6), (7), (8); (a) after merge
+  16. At the line, push STATE with the RESUME PLAN and end.
 - (6) C3 PART TWO, THE BUILD, as CURES AFTER 12'S PLACE below words it, from push 59's table, NO WORD CHANGES; then (26), as CURES
   AFTER 10'S PLACE words it.
 - THE CHAIR'S WORD OF 08:55 UTC (by message): G STANDS; first paint +94 taken for the owner's signing, the lone tab for striking.
@@ -531,7 +535,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 63 | (this commit) | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
+| 64 | (this commit) | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
+| 63 | `351d2d4e1cce` | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
 | 62 | `91192520f079` | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
 | 61 | `6aea0160d479` | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
 | 60 | `b197c29c93e4` | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
@@ -1176,6 +1181,32 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 13
+
+PUSH 64, C8 (b), THE LIBRARY CARD'S MENU STANDS WHOLE (the chair's ruling of 09:01 UTC: "A new maker with one saved settlement cannot
+see the card's menu whole; that is a fault at launch").
+- WHAT THE SITE HAD (one line): no anchored layer; `createPortal` is used once, by `AvailableAtLaunchDialog.jsx` (a dialog), and no
+  floating library is installed.
+- THE CURE, in `src/components/settlements/SettlementCard.jsx` alone: the open menu is `position: fixed`, placed from its button
+  before paint (`useLayoutEffect`): below it where there is room, above it where there is not, right edges aligned, held 4 px inside
+  the window. It stays IN ITS PLACE in the document (no portal): a fixed box is not cut by the scroll wrapper's overflow, and its lines
+  keep their order after the button for the keyboard and a screen reader. It closes on a press outside (as before), on Escape (as
+  before, and now focus goes back to its button), on a resize and on the scroll of any box (a capture listener on the window). The
+  menu's lines, words, order, roles and which lines show: untouched.
+- CASE: `e2e/library-card-menu.spec.js` (new; Chromium, as its neighbours): one card and the last of six, at 1440 and 390, the open
+  menu stands inside the window and the element at each inset corner is the menu; and the four ways it closes. Run through a scratch
+  config pointing the runner at the container's browser (not committed), against `vite preview` of `vite build --mode e2e`. RED FIRST
+  on the lane before the unit: 5 of 5 (cut 79 px at 1440 and 53 at 390; it did not close on resize or scroll). GREEN after: 5 of 5.
+  PLANT: the menu `absolute` again, rebuilt: 4 red (the placement cases); taken out, sha256 equal.
+- UNIT FILES that draw the card (25 files naming `SettlementCard` or "Actions for", and the lint walkers that read fixed boxes) run by
+  name: 5 red, EACH RED ON THE BASE TOO (run on the base worktree): `libraryRowDateAndDelete` (frozen save), `settlementCardSignals`
+  (frozen card's export), `wordsBuildC.pins` (site-library), `deepCraftKillList` (rgbaLiterals), `libraryLivingSurface` (BulkActionBar).
+  Not this unit's; listed, left.
+- PICTURES: `pictures/c8-menu-whole/c8-menu-{1440,390}-{1,6}-old-new.png`, the last card's menu open, OLD the lane at `351d2d4e1cce`
+  beside NEW, built. THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY (the paper's last work and BLOT EACH's blots among others).
+- CHOICES, FOR STRIKING: a fixed box kept in place rather than a portal to the body (the keyboard and reading order stay as they were;
+  works on every browser of the table unless an ancestor takes a transform, filter or containment, none does on the Library).
+- NAMED, NOT BUILT: at phone width the site's fixed bottom bar is not counted as outside the window; a button standing just above that
+  bar could open its menu under it (not met in the four measured cases).
 
 PUSH 62, (3) (27) AND C8, MEASURED; NOTHING BUILT; EACH SENT TO THE CHAIR.
 - (27), `tests/ui/homeLanding.test.jsx`: on this lane's tip 48 of 48 green; on the combined copy `8b5130350a1a` 2 of 48 red (the two
@@ -1963,6 +1994,9 @@ L27, L37, L38 done by CURES AFTER 1) and the reds of the three tables not on the
 browser config and the probes are described in the RESUME PLAN (point 3) and in each row, so a successor remakes them.
 
 ## CHOICES MADE, FOR STRIKING
+
+- (C8 (b), CURES AFTER 13) The menu is a fixed box kept in its place in the document, not a portal to the body, so its lines keep their
+  order after the button; it closes on any scroll or resize.
 
 - (G, CURES AFTER 13) The lone "Settlements" tab stands (the owner may strike it); the switch filters the tabs' rows alone and does not
   also force the chosen tab (only a press sets it).

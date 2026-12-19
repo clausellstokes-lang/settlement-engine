@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
+import { lazy, Suspense, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
@@ -74,6 +74,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
+  const menuBoxRef = useRef(null);
+  const [menuPos, setMenuPos] = useState(null);
   // Pre-launch lockout (lib/launchGate.js): the two upgrade routes on this row
   // render disabled and wear the pill until purchases open.
   const purchasesAreOpen = purchasesOpen();
@@ -184,10 +186,47 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   useEffect(() => {
     if (!menuOpen) return;
     const onDoc = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
-    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuRef.current?.querySelector('button')?.focus();
+    };
+    // C8 (b): the open menu is placed in the window from its button, so a resize or the scroll of any box holding the
+    // button would leave it standing apart: either closes it (scroll does not bubble, so it is heard in the capture phase).
+    const onMove = () => setMenuOpen(false);
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+    window.addEventListener('resize', onMove);
+    window.addEventListener('scroll', onMove, true);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onMove);
+      window.removeEventListener('scroll', onMove, true);
+    };
+  }, [menuOpen]);
+
+  // C8 (b), A LAYER OF ITS OWN (the chair's ruling of 09:01 UTC on 2026-12-19): the open menu stands fixed in the window,
+  // so the register's scroll wrapper (UnassignedLedger, overflow-x auto) no longer cuts it; it stays in its place in the
+  // document, so its lines keep their order after the button for the keyboard and a screen reader. Placed from the button
+  // before paint: below it where there is room, above it where there is not, right edges aligned, held inside the window.
+  useLayoutEffect(() => {
+    if (!menuOpen) { setMenuPos(null); return; }
+    const button = menuRef.current?.querySelector('button');
+    const box = menuBoxRef.current;
+    if (!button || !box) return;
+    const r = button.getBoundingClientRect();
+    const h = box.offsetHeight;
+    const w = box.offsetWidth;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = window.innerHeight;
+    const GAP = 4;
+    const below = r.bottom + GAP;
+    const top = below + h <= vh - GAP ? below : r.top - GAP - h;
+    setMenuPos({
+      top: Math.max(GAP, Math.min(top, vh - h - GAP)),
+      left: Math.max(GAP, Math.min(r.right - w, vw - w - GAP)),
+    });
   }, [menuOpen]);
 
   // Living-world signal model — REUSES the dossier's read-models (settlementSignals
@@ -579,7 +618,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       MoreMenu popover's ruled treatment (WorldMapToolbar, C5-a·iii).
                       Print has no z-axis; the drop shadow and its rgba went with it. */}
                   {menuOpen && (
-                    <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
+                    <div role="menu" ref={menuBoxRef} style={{ position:'fixed', top:menuPos?.top ?? 0, left:menuPos?.left ?? 0, visibility:menuPos ? undefined : 'hidden', zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                       {/* Canonize (draft → canon) or a static Canon marker. */}
                       {!isCanon ? (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
