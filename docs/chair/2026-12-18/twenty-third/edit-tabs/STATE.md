@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 8: (P45) and (R1s) DONE; its order built)
+# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19) DONE; (A11) next, then (TW))
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1226,8 +1226,20 @@ Nothing.
 EDIT TABS 8 (the chair's word of 15:46 UTC, newer than everything below where they differ). ORDER: (P45), then (R1s), each pushed
 alone, red first, a plant each; at each push one line to the chair (full sha, context used); then one line "DONE" with the tip.
   (P45) DONE (`db163bb0993c`): see UNIT (P45) above.
-  (R1s) DONE (this push): see UNIT (R1s) above. THEN one line "DONE" with the tip to the chair. NOTHING MORE IS ORDERED: a successor
-      waits for the chair's word. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
+  (R1s) DONE (`b61ae1c57405`): see UNIT (R1s) above. Both READ WHOLE by the chair: EACH STANDS (16:16 and 16:27 UTC).
+  THE CHAIR'S ORDER OF 16:27 AND 16:54 UTC, each its own push with one line to the chair:
+  (M19) DONE (this push): merge 19 (`50766d2305f39dc80220a2dde8e16ba398fc9975`, on `lane/fifth-join-2026-12-13`) taken by one plain
+      merge, no file met. Run by name after: every `tests/security/editPage*`, `editTabs*`, `editKit*` file (the agreement cases among
+      them), `editModeSharedCopy.pglite`, and the merge's changed files of this lane's ground (`tests/components/editKitPage`,
+      `freshSaveSharingPage`, `lookPanelsEditFace`, `tests/design/blotCurrentSectionLink`, `tests/ui/bookmarkLinesSwitch`,
+      `makerSharingFromBefore`, `makerSharingLive`) with the four files that read the rail's sheet: 58 files, 628 of 628 green.
+  (A11) NEXT: the agreement case's held row (the table's T11), in `tests/security/editTabsAgreement.pglite.test.jsx`, all three arms
+      green on the merged tree; red first in scratch on a tree from before the server's unit (B) (`13796e3dc073`), e.g. the edit-mode
+      lane at `08caa363e9fe`; a plant ((B)'s cut taken out in scratch) reds its server arm; never pushed red. Its label and its one
+      line here are the chair's sentence: "what a share holds back to start with is not sent by the server, on any road, exactly as
+      what the page holds back is not drawn". The particulars came by message only (16:27 UTC); a successor asks the chair for them.
+  (TW) THEN: "a finding sent by message, cured under the line rule's guarantee" (the chair's message of 16:54 UTC): a measure by
+      message first, the cure only on the chair's word. Its particulars come by message only; a successor asks the chair for them. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
       `npx vite preview --mode e2e --outDir <scratch>/site --port 4601 --strictPort`; a scratch Playwright config outside the tree
       (testDir the repo's `e2e`, baseURL `http://localhost:4601`, `launchOptions.executablePath` `/opt/pw-browsers/chromium`, trace
       off, one worker), node_modules symlinked beside it.
