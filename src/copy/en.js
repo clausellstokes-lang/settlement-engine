@@ -1501,16 +1501,17 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveResources:       'Reading the land…',
-    resolveStress:          'Reading the pressure…',
-    resolveNeighbour:       'Binding neighbors…',
-    assembleInstitutions:   'Founding the institutions…',
-    generateEconomy:        'Building the market…',
-    generatePower:          'Naming the powers…',
-    factionCorrelationPass: 'Finding alliances…',
-    generatePopulation:     'Casting the people…',
-    generateNarratives:     'Knotting hooks…',
-    assembleSettlement:     'Assembling the dossier…',
+    // WORDS NEW 1, ruled by the twenty-third chair at 11:58 UTC on 2026-12-19: no trailing ellipsis (the title's dots carry
+    // the wait), and no label for resolveNeighbour, which runs on every forge and binds a neighbor only where one is linked.
+    resolveResources:       'Reading the land',
+    resolveStress:          'Reading the pressure',
+    assembleInstitutions:   'Founding the institutions',
+    generateEconomy:        'Building the market',
+    generatePower:          'Naming the powers',
+    factionCorrelationPass: 'Finding alliances',
+    generatePopulation:     'Casting the people',
+    generateNarratives:     'Knotting hooks',
+    assembleSettlement:     'Assembling the dossier',
   },
 
   // ── Dossier surfaces (P102 / D-1, D-3) ───────────────────────────────────
