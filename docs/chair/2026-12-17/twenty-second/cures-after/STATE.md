@@ -66,6 +66,13 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 08:34 UTC ON 2026
 record's `e1535774baae`, sha256 `53f5e946...6647f2`, matched) took the lane at `b197c29c93e4d39748ad13efdba4cba861b0c50c` (read by name;
 checkout equal). Its pushes continue the table below from 61; its work is in the section CURES AFTER 13 below.
 
+CURES AFTER 14 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 09:30 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `4ca23689c6ca`, sha256 `53f5e946...6647f2`, matched) took the lane at `9afec40aa3e6f606f45e91f48e0344519f4f8b91` (read by name;
+checkout equal), then by the chair's word of 09:35 UTC fast-forwarded to `1263396bc9962a56720bdbdd79ceeb3b01df5b0e` (push 67, (8), its
+predecessor's; this seat's own (8) work thrown away unpushed). Its pushes continue the table below from 68; its work is in the
+section CURES AFTER 14 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -77,6 +84,13 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 09:30 UTC (the
+seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
+BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
+that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
+DONE, push 68 (the section CURES AFTER 14). NEXT: (26) as CURES AFTER 10'S PLACE below words it. (4), (5) and (7) as the section
+CURES AFTER 14 repeats the seating message's words. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
 (push 66), and (8) RULED (below), DONE (push 67). (8) AS RULED AT 09:09: the
@@ -554,7 +568,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 67 | (this commit) | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
+| 68 | (this commit) | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
+| 67 | `1263396bc996` | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
 | 66 | `9afec40aa3e6` | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
 | 65 | `85403541f230` | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
 | 64 | `5ef5acdb8f57` | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
@@ -1201,6 +1216,57 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 14
+
+THE SEATING MESSAGE'S UNITS, its words kept for a successor: (3) (8) the re-aim of `galleryPage.test.jsx` (DONE by CURES AFTER 13,
+push 67); (4) (27) AFTER MERGE 15: merge that tip; in `tests/ui/homeLanding.test.jsx` the two cases red on the merged tree by name;
+the `fill` helper reads `--blot-ink` first, then `--sf-btn-bg`, then the inline `background`; case 2 reads `--blot-ink` and still
+expects exactly 'var(--oc-btn-blotsepia)' on all three buttons; sets and tokens letter for letter; a RE-AIMED note above each naming
+f06cdb496 (BLOT EACH 1 (B1)) and what each read before; two plants (the gold `--blot-ink` on a third landing button reds case 1; the
+gold on one "Forge your own" reds case 2); sha256 equal after; the whole file and BLOT EACH's own blot files run by name. (5) AFTER
+MERGE 15, MEASURE FIRST, THE NEIGHBOURS' BLOTS (the rule: no two ink blots that stand side by side overlap): on the merged tree
+built, on `/`, `/forge`, `/compendium/institutions`, `/pricing` and `/about`, at 1440 and 390, the measure of CURES AFTER 13's (7): no
+two painted patches meet where their boxes do not; the table here; none meet, change nothing; any meet, cure by the smallest thing in
+that blot's own outline, a case red first holding the two apart, a plant, pictures old beside new. (6) C3 part two, then (26). (7) C8
+(a) after merge 16: merge that tip; a card's Actions control drawn only when at least one of its lines would draw; red first with the
+switch off on a card whose every line is hidden; a plant; pictures old beside new of such a card.
+
+PUSH 68, (6) C3 PART TWO, ONE ORDER ON EVERY SECTION PAGE (from push 59's table; NO WORD CHANGES: every moved sentence keeps every
+letter). WHAT MOVED, BY PAGE:
+
+| page | before | after |
+|---|---|---|
+| Economy | the line "How prosperity is made, traded, and stressed." italic in the head (`.sg-deck`) | the same line first among the opening lines (`div.sg-prose.cx-note`, the body's size and face); then the index, the list |
+| Institutions | the line italic in the head; the count and the opening line in one block (count first); the size filter; the index; the list | the line, then the opening line (both `cx-note`); the count line (`cx-lead`, number bold); the index; the size filter directly above the list (it also stands where a search leaves no row, the notice under it) |
+| Operations | two notes; the count; the class filter "Canon (5)", "Macro (14)", "Mechanical (60)"; the legend; "Show keys"; the index; the list | two notes and the legend (the opening lines); the count; the index (each class's count beside its link, as before); the class filter "All", "Canon", "Macro", "Mechanical" with no figure, then "Show keys", directly above the list |
+| Living world | the note; "Show keys"; the index; the list | the note; the index; "Show keys" directly above the list |
+| Size and region | its three headings `h2.cx-sec` (room above 48 px) | the bare `h2` every other section page uses, the room above it 32 px, the roll's (`.sg .sg-fields.cx-side { margin-bottom: var(--space-7) }` in place of `.sg h2.cx-sec { margin-top: var(--space-8) }`) |
+| Powers, Magic and religion, Stress, Calamity, Neighbors, A to Z | already in the order | unchanged |
+
+THE MEASURE BEFORE THE HEADING (each section page's `h2` at 1440, built): all 22 px Lora; the room above 32 px between sections on
+every roll page, 48 px on Size and region alone: the kit's is the bare `h2` with the roll's room, taken. Push 59's table named Stress
+and A to Z as drawing their categories in a plain `div`: the source draws both with `SectionIndex` (`nav.sg-index`) already; nothing
+moved there. FILES: `src/components/CompendiumPanel.jsx` (the line out of the head, into the body's opening lines),
+`src/components/compendium/CatalogTabs.jsx` (Institutions' order; the tiers' headings), `src/components/compendium/RegistryHubs.jsx`
+(Operations' and Living world's order; no figure in the class filter), `src/styles/compendiumPage.css` (the one rule swapped).
+THE CASE `tests/ui/compendiumOneOrder.test.jsx`, 5 cases: RED FIRST on the lane's tip `1263396bc996` (5 of 5, run in a worktree of
+that tip with the file copied in); green after (5 of 5). PLANTS (one run): the Institutions index put back after the filter and the
+threat's heading given `cx-sec` again: 2 red (the Institutions case and the heading case); both taken out, `CatalogTabs.jsx` and the
+case's sha256 equal after. RE-AIMED, each with a RE-AIMED note naming what it read before, in `tests/ui/compendiumGrammar.test.jsx`:
+the Economy and Institutions cases (the line in the body, not the head), the Operations case (the filter's words with no figure),
+the entry page's tiers case (`:scope > h2:not([class])`), its stylesheet case (the swapped rule): 47 of 47 for the two files. THE
+FILES THAT NAME THE CHANGED FILES, 57 run by name on the tip and after: the same 11 cases red on both, in six files none of this
+unit's (`houseNameCallers.scan`, `finalLinesPrintGate.walker`, `guideControls.guard`, `institutionLabelSeam.census`,
+`observedShapeReaders.walker` 6, `houseDescReadCensus`); after the change nothing else red. Lint clean on the five files.
+PICTURES `pictures/c3-one-order/` (old left: the lane's tip before the unit, built; new right: after, built; `vite build --mode e2e`,
+`vite preview` on 4301 and 4302; tool `tools/c3Pictures.shots.mjs`, a window 1800 px tall so no fixed foot or bar crosses the frame):
+`c3-{tiers,economy,institutions,operations,living-world}-{1440,390}.png`. THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY
+(merge 15's blots and what the merger joined since round six are not in it): the chair takes the owner's pictures there.
+CHOICES MADE, FOR STRIKING (gaps closed by the smallest thing): (a) Operations' legend (the three class lines and the Scope line)
+counted among its opening lines, before the count; (b) the Institutions size filter drawn also where a search leaves no row (as
+before; the notice under it); (c) "the rule" of the order (a ruled line after the search) is NOT added: the chair has not ruled it
+(push 59); (d) on Size and region the room above a heading moves from 48 to 32 px with the kit's heading.
 
 ## CURES AFTER 13
 

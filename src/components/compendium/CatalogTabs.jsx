@@ -44,7 +44,8 @@ const THREATS = [['Safe heartland','Monsters are rumor. Civilian institutions do
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
 // grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
-// headings `h2.cx-sec` keeping their anchors; the words as the page printed them.
+// headings keeping their anchors (C3, ONE ORDER: the bare `h2` every section page uses, the room above it the roll's);
+// the words as the page printed them.
 export function TiersTab({ _search='' }) {
   return <>
     <div id="tiers" className="sg-prose cx-note"><p>A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.</p></div>
@@ -59,16 +60,16 @@ export function TiersTab({ _search='' }) {
           <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">{pop} pop.</span></dt><dd>{meta.desc}</dd></div>);
       })}
     </dl>
-    <h2 className="cx-sec" id="trade-routes">Trade routes</h2>
+    <h2 id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 className="cx-sec" id="threat">Monster threat</h2>
+    <h2 id="threat">Monster threat</h2>
     <div className="sg-prose cx-note"><p>Chosen in Forge under Regional threat, or rolled when a settlement is forged.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 className="cx-sec" id="terrain">Terrain</h2>
+    <h2 id="terrain">Terrain</h2>
     <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
     <dl className="sg-fields cx-side">
       {CD.terrain.map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
@@ -508,16 +509,19 @@ export function InstitutionsTab({ _config, search }) {
     );
   }
   return <>
-    {/* The load-bearing fact (the counts) reads loud in bold; the page's one line on how an
-        entry is chosen under it. */}
+    {/* C3, ONE ORDER ON EVERY SECTION PAGE (CURES AFTER 14): the opening line, then the count line (the load-bearing
+        fact, its number bold), then the index by class, then the filter directly above its list. */}
+    <div className="sg-prose cx-note">
+      <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
+    </div>
     <div className="sg-prose cx-lead">
       <p>
         {search
           ? <><strong>{shown.length}</strong> results</>
           : <><strong>{pool.length}</strong> institutions</>}
       </p>
-      <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
     </div>
+    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />}
     <div className="cx-filters">
       {[null, ...FILTER_SIZES].map((id) => (
         <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
@@ -527,7 +531,6 @@ export function InstitutionsTab({ _config, search }) {
         No institution matches this search. Clear it to see them all.
       </p>
     ) : (<>
-      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
       {classes.map((k) => (
         <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}

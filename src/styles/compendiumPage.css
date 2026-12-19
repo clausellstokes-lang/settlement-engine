@@ -119,7 +119,8 @@
 .sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
   letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
 .sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
-.sg h2.cx-sec { margin-top: var(--space-8); }
+/* C3, ONE ORDER (CURES AFTER 14): a section's heading is the bare h2 on every page; above it the room the roll leaves (space-7) */
+.sg .sg-fields.cx-side { margin-bottom: var(--space-7); }
 .sg .sg-fields.cx-side > div[id] { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 /* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
    about 112 px, as today's page set it); a longer label (`cx-long`) stays above */

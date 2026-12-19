@@ -119,11 +119,14 @@ describe('the Institutions section in the sample\'s form', () => {
   afterEach(() => cleanup());
   const page = () => render(<CompendiumPanel standalone routeSection="institutions" />).container;
 
-  it('stands on the reading sheet with the product\'s deck in the head', () => {
+  // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the product's line leaves the head and stands first
+  // among the opening lines, every letter kept. Before, it read the line as the head's deck (`.sg-head .sg-deck`).
+  it('stands on the reading sheet with the product\'s line first among the opening lines', () => {
     const c = page();
     const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
     expect(sheet, 'the reading sheet').toBeTruthy();
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent)
+    expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
+    expect(sheet.querySelector('[data-compendium-filter-root] > .cx-note')?.textContent)
       .toBe('Every institution a settlement can hold, and what selects it.');
   });
 
@@ -284,7 +287,9 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
       expect(dt.querySelector(':scope > span.cx-pop')?.textContent, t.id).toBe(`${band} pop.`);
       expect(tiers[i].querySelector(':scope > dd')?.textContent.length, t.id).toBeGreaterThan(0);
     });
-    expect([...root.querySelectorAll(':scope > h2.cx-sec')].map((h) => [h.id, h.textContent]))
+    // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): a section's heading is the bare h2 every section
+    // page uses. Before, it read `:scope > h2.cx-sec`.
+    expect([...root.querySelectorAll(':scope > h2:not([class])')].map((h) => [h.id, h.textContent]))
       .toEqual([['trade-routes', 'Trade routes'], ['threat', 'Monster threat'], ['terrain', 'Terrain']]);
     expect([...lists[1].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
       .toEqual(['Road', 'Crossroads', 'Port', 'River', 'Mountain Pass', 'Isolated']);
@@ -329,7 +334,10 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     expect(css).toMatch(/\.sg \.cx-pop \{[^}]*display: block;[^}]*color: var\(--oc-ink-secondary\)/);
     expect(css).toMatch(/\.sg \.cx-note \{[^}]*max-width: 34\.5rem;/);
-    expect(css).toMatch(/\.sg h2\.cx-sec \{[^}]*margin-top: var\(--space-8\);/);
+    // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the heading is the bare h2 and the room above it is
+    // the roll's, left by the field list. Before, it read `.sg h2.cx-sec { margin-top: var(--space-8); }`.
+    expect(css).not.toMatch(/h2\.cx-sec/);
+    expect(css).toMatch(/\.sg \.sg-fields\.cx-side \{[^}]*margin-bottom: var\(--space-7\);/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div\[id\] \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
     const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\.sg \.sg-fields\.cx-side > div\.cx-long \{([^}]*)\}/);
     expect(phone, 'the 390 rule').toBeTruthy();
@@ -355,8 +363,11 @@ describe('the Economy section on the Institutions page\'s pattern', () => {
     const c = page();
     const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
     expect(sheet, 'the reading sheet').toBeTruthy();
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How prosperity is made, traded, and stressed.');
+    // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the section's line leaves the head and stands first
+    // among the opening lines, every letter kept. Before, it read the line as the head's deck (`.sg-head .sg-deck`).
+    expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull();
     const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelector(':scope > .cx-note')?.textContent).toBe('How prosperity is made, traded, and stressed.');
     expect(root.querySelectorAll('[id="economy"]'), 'the section\'s landing anchor').toHaveLength(1);
     const ix = root.querySelector('nav.sg-index');
     expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
@@ -760,7 +771,10 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     const root = c.querySelector('[data-compendium-filter-root]');
     expect(root.querySelectorAll('[id="operations"]')).toHaveLength(1);
     expect(root.querySelector('.cx-lead p').textContent).toBe(`${OPS.length} operations`);
-    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon (5)', 'Macro (14)', 'Mechanical (60)', 'Show keys']); // STRICT E 2, signed by the chair 07:17 UTC: 59 to 60, the one regenerated entry op-setbookmarksside (mechanical)
+    // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): a filter carries no figure; each class's count
+    // stands in the index beside its link (asserted below). Before, it read 'Canon (5)', 'Macro (14)', 'Mechanical (60)' (STRICT E 2,
+    // signed by the chair 07:17 UTC: 59 to 60, the one regenerated entry op-setbookmarksside (mechanical)).
+    expect([...root.querySelectorAll('.cx-filters button')].map((b) => b.textContent)).toEqual(['All', 'Canon', 'Macro', 'Mechanical', 'Show keys']);
     const ix = root.querySelector('nav.sg-index');
     expect(ix.getAttribute('aria-label')).toBe('Operations by class');
     const heads = [...root.querySelectorAll('section > h2')];
