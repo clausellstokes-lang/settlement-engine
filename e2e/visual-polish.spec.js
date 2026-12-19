@@ -24,9 +24,6 @@ import { DOOR, openDoors } from './support/openDoors.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium suite: it sets its own viewports');
 
-/** Sub-pixel slack for comparisons between independently rounded boxes. */
-const EPS = 1;
-
 async function settleRoute(page) {
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
   await page.evaluate(() => document.fonts.ready);
@@ -39,7 +36,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900 }]) {
-  test(`(a) the Realm sidebar's locked gate holds its label and pill at ${viewport.width}px`, async ({ page }) => {
+  test(`(a) the Realm sidebar's locked gate draws no launch-locked button until launch at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     // The Realm stands behind its door (src/lib/underDevelopment.js): this arm opens that one
     // door for its own page (e2e/support/openDoors.js); every other door stays closed.
@@ -59,31 +56,14 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900
     // RealmLockedGate in the census" — so the arm follows it, to the live locked control in
     // the same 240px sidebar, with the same label, pill and wrap to measure. The card's own
     // contract stays pinned in jsdom (tests/components/launchLock.upsells.test.jsx).
+    // RE-POINTED BY THE OWNER'S ORDER OF 2026-12-18 ("For now we can hide the purple buttons because that's for launch"; the
+    // chair's ruling of 00:08 UTC on 2026-12-19, (ii)): the site ships with the launch-locked controls hidden, so the locked
+    // card's "See Cartographer" with its pill (whose wrap inside the 240px sidebar this arm measured) is not drawn. The arm
+    // reads the same card at the same width and holds that it stands with no launch-locked button and no launch skin in it.
     const card = page.getByTestId('realm-palette-locked');
     await expect(card).toBeVisible({ timeout: 20_000 });
-    const button = card.getByRole('button', { name: /See Cartographer/i });
-    await expect(button).toBeVisible();
-    await expect(button.locator('[data-launch-pill]')).toHaveCount(1);
-    const box = await button.evaluate((el) => {
-      const b = el.getBoundingClientRect();
-      const card_ = el.closest('[data-testid="realm-palette-locked"]').getBoundingClientRect();
-      // The label is a text node, so the content box is a Range over the button's contents.
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const rects = [...range.getClientRects()].filter((r) => r.width > 0);
-      return {
-        left: b.left, right: b.right,
-        contentLeft: Math.min(...rects.map((r) => r.left)),
-        contentRight: Math.max(...rects.map((r) => r.right)),
-        cardLeft: card_.left, cardRight: card_.right,
-        wrap: getComputedStyle(el).flexWrap,
-      };
-    });
-    expect(box.contentLeft, 'the label starts inside the button').toBeGreaterThanOrEqual(box.left - EPS);
-    expect(box.contentRight, 'the pill ends inside the button').toBeLessThanOrEqual(box.right + EPS);
-    expect(box.left).toBeGreaterThanOrEqual(box.cardLeft - EPS);
-    expect(box.right).toBeLessThanOrEqual(box.cardRight + EPS);
-    expect(box.wrap).toBe('wrap');
+    await expect(card.getByRole('button', { name: /See Cartographer/i })).toHaveCount(0);
+    await expect(card.locator('[data-skin="launch"], [data-launch-pill]')).toHaveCount(0);
   });
 
   // RE-AIMED (CURES BROWSER 2, the chair's word of 20:22 UTC on 2026-12-18): since SITE-PAGE PRICING 4 (B) (`66d543bcfe`) the

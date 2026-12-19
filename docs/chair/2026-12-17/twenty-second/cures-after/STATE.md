@@ -54,24 +54,21 @@ from 40.
 
 A successor on another account starts here alone.
 
-CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18):
-"For now we can hide the purple buttons because that's for launch". RULED by the chair (23:50 UTC): every control in the launch skin
-is drawn no more until launch, by ONE switch in `src/lib/launchGate.js` (no import added), false unless the build carries one named
-value; the purchase gate and the checkout's refusal unchanged. UNIT P1 (THE CENSUS) DONE, push 40; RULED at 00:08 UTC on 2026-12-19 (see the section CURES AFTER 9: UNIT P2, which supersedes the plan below where they differ); P2 PART 1 BUILT, push 41; P2 PART 2 WAITS FOR THE MERGER'S TIP: `LAUNCH-CENSUS-P1.md` beside
-this file, sent to the chair; it names six questions for the chair's ruling (the AI pass that wears the skin and works; the
-unskinned "At launch" lines; the Rumors tab; what stands round a hidden control; the pill on an unskinned host; the switch's name)
-and the test seam (a setup file and a line of `.env.e2e`). NEXT: UNIT P2, ON THE CHAIR'S RULING OF THE CENSUS AND ONLY UPON A PLAIN
-MERGE OF THE MERGER'S MERGED TIP AT A SHA THE CHAIR NAMES (`lane/fifth-join-2026-12-13`, merging `lane/blot-2026-12-18` at
-`e1df7a8c6cf0` and `lane/cures-browser-2026-12-18` at `4c0eb39904d2`). P2's fixed rules, from the seating message: (a) the fewest
-places: the shared Button (a launch-locked Button draws nothing while the switch is off) and the few skinned things that are no
-Button; (b) a sentence, card or row there only for a hidden control is hidden by the same switch; (c) no word changes or is added;
-(d) the gate not weakened, its cases and the checkout's untouched and green; (e) the pill and skin cases run with the switch ON by
-the seam and assert what they assert today, letter for letter; new cases prove, control by control, nothing drawn with it off; red
-first, plants, sha256 equal after; (f) a stored picture or size that would move is FOR THE OWNER'S SIGNING; (g) pictures before
-beside after at 1440 and 390: the Library with a frozen settlement at its limit, Pricing, the Account's Subscription, a dossier's
-Actions, a Gallery settlement's page; (h) money lines: the chair reads P2 before it is merged. AFTER P2: CURES AFTER 8'S NEXT below
-((b) the writers' reach and the page census, (c) the unit table, (d) the engine's files). THE LEGITIMACY WORD stays HELD FOR THE
-OWNER: build nothing of it.
+CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 9 CLOSED AT ITS LINE after push 43.
+THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18): "For now we can hide the purple buttons because that's for launch". P1 (the census,
+`LAUNCH-CENSUS-P1.md`) done, push 40, RULED by the chair at 00:08 UTC on 2026-12-19 (the ruling is set out in the section CURES AFTER 9:
+UNIT P2 below). P2 BUILT: part 1 (push 41, on the lane's own tip), the first browser re-point (push 42), the merge of the merger's
+`ad37110a916b` and part 2 (push 43). WHAT REMAINS OF P2, IN ORDER, FOR A SUCCESSOR: (1) THE PICTURES, with the switch off, before
+beside after at 1440 and 390 (before: the merged base `ad37110a916b`; after: this lane's tip), from the built site (`vite build --mode
+e2e`, `vite preview`), each scene: the Library with a frozen settlement at its limit; Pricing; the Account's Subscription; a dossier's
+Actions; a Gallery settlement's page; a dossier with the narrative buttons; the Rumors tab on both strips (drawn plain before and
+after: the census's row 27 was wrong); the launch dialog open (from a plain "At launch" line); the campaign's menu place. NO PICTURE
+CARRIES THE TWO ROWS KNOWN BY THEIR CATALOGUE IDS (the chair holds which). Put them in `pictures/launch-p2/` beside this file. (2) First
+paint measured once on that build (`VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js`, beside the merged base's); no
+ceiling raised; a rise named FOR THE OWNER'S SIGNING. (3) THEN SEND THE CHAIR the unit's full sha with ONE TABLE: every row of the
+census (40), what a reader sees now (hidden; drawn in its own kind; unchanged; not reachable). THAT MESSAGE ENDS THE TURN: the chair
+reads the unit (money and plans) before it is merged. AFTER P2: CURES AFTER 8'S NEXT below ((b) the writers' reach and the page census,
+(c) the unit table, (d) the engine's files). THE LEGITIMACY WORD stays HELD FOR THE OWNER: build nothing of it.
 
 CURES AFTER 8 CLOSED at its line (the chair's word of 23:43 UTC on 2026-12-18), every commit pushed. THE SUCCESSOR'S FIRST UNIT IS
 NOT THE LIST'S: it is the owner's order of about 23:30 UTC on 2026-12-18 (the purple buttons of launch, hidden for now), given in the
@@ -284,7 +281,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 42 | (this commit) | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
+| 43 | (this commit) | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
+| 42 | `6ceff6f3bba6` | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
 | 41 | `8efb294e9b16` | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
 | 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
 | 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
@@ -970,15 +968,28 @@ box). NEW: "the launch skin, hidden until launch: Pricing at 1440 draws no launc
 (the same page, width and two readings; anchored on the packs table's rows; `[data-skin="launch"]` counts 0). Red on the base (4
 skinned buttons, sheet refused), green on the tip. Not deleted, not skipped, no more time.
 
-PART 2, WAITING FOR THE MERGER'S TIP (the chair's word: a plain merge of `lane/fifth-join-2026-12-13` once its tip lies beyond
-`3dec08d47583` and its STATE says the thirteenth merge's first batch is pushed; at 00:25 UTC it stood at `3dec08d47583`): row 4 (the
-campaign's menu: its export rows' `ExportItem` marks itself `launchSkinned`; a menu left with one row is not drawn and "Import notes"
-stands in its place in the menu button's kind, `CampaignFolder.jsx`); the browser cases re-pointed (ii) (`look-buttons-guarantees`,
-`flow-d-export`, `visual-polish`, `box-action-lines`, and any of `draft-actions-box`, `flow-b-auth-credits-ai`,
-`phone-horizontal-overflow` that waits for a hidden control), each run first on the merged tree with the switch off; the pictures
-(1440 and 390, before beside after: the Library with a frozen settlement at its limit, Pricing, the Account's Subscription, a
-dossier's Actions, a Gallery settlement's page, a dossier with the narrative buttons, the Rumors tab on both strips, the launch
-dialog open, the campaign's menu place; no picture carries the two rows known by their catalogue ids); then the table to the chair.
+PART 2, BUILT UPON THE MERGER'S TIP (push 43). THE MERGE: `lane/fifth-join-2026-12-13` at `ad37110a916b9d0fc6362393e0f13a53a3991b1c`
+(beyond `3dec08d47583`; its STATE: the thirteenth merge's first batch made and pushed), merged plainly at 01:03 UTC with no file met.
+- ROW 4 (`CampaignFolder.jsx`, as merged): for a viewer whose exports are closed, while the launch controls are hidden, the "Books and
+  export" menu is not drawn and "Import notes" stands in its place: the same act (opens the import), the same word, a `secondary`
+  `sm` Button as the menu's button was (its icon the row's own, drawn only where icons are on). A staff account (exports open) and a
+  build with the switch on keep the menu with its four rows as before. `ExportItem` marks itself `launchSkinned`, so the teaser never
+  draws its skin while the switch is off. Case `tests/components/launchControlsHidden.library.test.jsx` (3): red on the merged base (1
+  of 3: the off case), green after; plant (`menuOfOne` held false) red; sha256 equal after.
+- BROWSER, (ii), THE SECOND RE-POINT (`e2e/visual-polish.spec.js`, as merged). The seven specs that read a launch control were run on
+  the merged tree with P2 and on the merged base (`ad37110a916b`): base 8 red (`box-action-lines` 4, `draft-actions-box` 4: the
+  merger's TO FIX AFTERWARDS), with P2 the same 8 plus `visual-polish` (a) at 1024 and 1440. OLD: "(a) the Realm sidebar's locked gate
+  holds its label and pill at {1024,1440}px" (opened the Realm's door for its page, found the locked card's "See Cartographer" and
+  measured its label and pill inside the button and the 240px card, `flex-wrap: wrap`). NEW: "(a) the Realm sidebar's locked gate
+  draws no launch-locked button until launch at {1024,1440}px" (the same door, page, card and widths; the card visible; its "See
+  Cartographer" and any launch skin or pill in it count 0). Red on the merged base (both widths), green after. The constant `EPS`, read
+  by that arm alone, went with it. `flow-d-export`, `flow-b-auth-credits-ai`, `phone-horizontal-overflow`, `box-action-lines`,
+  `draft-actions-box`: no case of theirs went red by P2; untouched. None deleted, skipped or given more time.
+- THE UNIT FILES ON THE MERGED TREE: the 68 files plus the five new ones: exactly the base's 4 reds (on THE LIST); the merged base
+  shows the same 4.
+- NOT DONE AT THIS SEAT'S LINE: THE PICTURES and THE TABLE TO THE CHAIR (see the RESUME PLAN). First paint was measured on the lane's
+  own tip (part 1), not on the merged tree; `CampaignFolder.jsx` is not in first paint (the Library is lazy): a successor measures it
+  once with the pictures' build.
 
 ## CURES AFTER 8
 
@@ -1155,6 +1166,15 @@ dialog open, the campaign's menu place; no picture carries the two rows known by
   stored records), `organicSamples` (1, a committed fixture against a fresh render: stored), `galleryCountWords` (1: the vote box
   it reads is gone with "votes" becoming likes; to be read against the ruling that made it), `deepCraftKillList` green.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none (the record read at 20:16 and 20:47 UTC: nothing newer than Z-9).
+
+## CURES AFTER 9 CLOSED
+
+CURES AFTER 9 CLOSED at its line after push 43. BUILT: P1, the census (push 40); P2 part 1 (push 41), the first browser re-point (push
+42), the merge of `ad37110a916b` and P2 part 2 (push 43), each in the section CURES AFTER 9: UNIT P2. NOT BUILT: P2's pictures, the
+first paint on the merged build and the table to the chair (the RESUME PLAN (1) to (3)). CHOICES FOR STRIKING: the auto-reload panel
+kept for an account whose stored setting is on (its own one-way rule); the census's row 27 corrected, nothing built; "Import notes"
+standing alone carries the row's own icon; `ExportItem` marked `launchSkinned`; the unused `EPS` of `visual-polish` removed with the arm
+that read it. FOR THE OWNER'S SIGNING: first paint +112 raw, +11 gzip, +63 Brotli bytes over a closure already over its ceilings (L25).
 
 ## CURES AFTER 8 CLOSED
 
