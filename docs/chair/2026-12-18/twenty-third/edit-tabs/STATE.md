@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19), (A11) DONE; (TW) next)
+# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19), (A11), (MC1) DONE; (TW) next)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1233,18 +1233,22 @@ alone, red first, a plant each; at each push one line to the chair (full sha, co
       them), `editModeSharedCopy.pglite`, and the merge's changed files of this lane's ground (`tests/components/editKitPage`,
       `freshSaveSharingPage`, `lookPanelsEditFace`, `tests/design/blotCurrentSectionLink`, `tests/ui/bookmarkLinesSwitch`,
       `makerSharingFromBefore`, `makerSharingLive`) with the four files that read the rail's sheet: 58 files, 628 of 628 green.
-  (A11) DONE (this push): the agreement case's held row, A11 in `tests/security/editTabsAgreement.pglite.test.jsx`: "what a share
+  (A11) DONE (`af25c1a419a9`, READ WHOLE by the chair, IT STANDS, 17:25 UTC): the agreement case's held row, A11 in `tests/security/editTabsAgreement.pglite.test.jsx`: "what a share
       holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn". All three
       arms GREEN on the merged tree (9 of 9). RED FIRST in scratch on this tree with migration 225 as it stood before the server's unit
       (B) (`fcfc832ca`, the parent of `13796e3dc073`; the chair's example `08caa363e9fe` already holds (B)): the server arm red, the
       other eight rows green. PLANT in scratch ((B)'s cut taken out of today's 225 by its own diff reversed): the server arm red.
       Nothing of the tree changed by either; sha256 of 225 and of the case equal after. By name after: every `editPage*`, `editTabs*`,
       `editKit*` file, 46 files, 368 of 368 green. Test only.
-  (TW) THEN: "a finding sent by message, cured under the line rule's guarantee" (the chair's message of 16:54 UTC): a measure by
-      message first, the cure only on the chair's word. Its particulars come by message only; a successor asks the chair for them. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
-      `npx vite preview --mode e2e --outDir <scratch>/site --port 4601 --strictPort`; a scratch Playwright config outside the tree
-      (testDir the repo's `e2e`, baseURL `http://localhost:4601`, `launchOptions.executablePath` `/opt/pw-browsers/chromium`, trace
-      off, one worker), node_modules symlinked beside it.
+  (TW) MEASURED and sent by message (17:2x UTC); RULED by the chair by message at 17:25 UTC. Label: "the page twin of a finding sent
+      by message, cured under the line rule's guarantee". The ruling opens `src/domain/display/galleryVeil.js` for this unit alone (one
+      drop of prose, or one helper beside it); `publicProseCompose.js` and `saves.js` are NOT touched; `src/lib/gallery.js` only if
+      the drop needs one more argument, named here. Red first after (MC1), a plant, one agreement row. Its particulars are in the
+      chair's message only: a successor on another account asks the chair for them before building.
+  (MC1) DONE (this push): one plain merge of `lane/edit-mode-2026-12-17` at `19cb25f6f5de832390cff6f1af3d1cac7925a0c7` (the server
+      half's unit read and standing), no file met. By name after: `editModeSharedCopy.pglite`, `galleryMapMemberCount.pglite`, and the
+      two agreement cases: 4 files, 176 of 176 green.
+  CONTEXT: EDIT TABS 8 passed two thirds of its line at (MC1); this plan is current for a successor.
 
 EDIT TABS 7 CLOSED AT ITS LINE (about 260,000 of 300,000) at this push. Its seating order is built and pushed: (d) `6cecf5370352`,
 (e) `3bb6b09e1d1c`, (c2) `3ff5bffeb27b`, (f) measured and sent (`8ef017752fde`), the pictures (`feaa470b85ae`). The chair has read
