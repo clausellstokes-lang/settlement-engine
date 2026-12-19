@@ -1,0 +1,99 @@
+// src/design/paperEdge.js: THE PAPER'S EDGE, ONE RECIPE FOR EVERY PAPER (PAPER 1; the owner's orders of 2026-12-19,
+// "For the entire website no straight edges in the paper. Make it a mixture of fade and torn as we have done. Also no
+// paper's fade or tear should look the same as another's" and "make sure every paper organically fades into the filter
+// it's over, seamlessly, not rushed"; the twenty-third chair's Z-14 point 3).
+//
+// One module, read by the generator (scripts/generate-wash-outlines.mjs, which writes the sheets the pages import) and by
+// any page that must feed a paper's own number into it. Nothing about an edge is typed by hand: a paper gives its KEY
+// (what it is: a scene, a page's address, a box's name), the key gives a number, the number gives every figure below.
+//
+// The outline is a mask image, an SVG the browser rasters once for a box's size: NO LIVE FILTER ON ANY ELEMENT (the
+// material law, src/design/organic/material.js). Inside the image:
+//   field  = (horizontal profile) x (vertical profile): 0 at the image's edge, rising linearly to 1 at the band's inner
+//            end, which lies at or outside the paper's content box (its padding), so words never stand on thinned paper.
+//   wander = two noises of different sizes (a long wave and a short one), mixed, so the edge wanders at more than one
+//            size and an eye finds no straight run in it.
+//   env    = min(1, 6 * field * (1 - field)): the wander is whole across the band's middle and falls to nothing only at
+//            the band's two ends, so even the faintest part of the fade wanders, the image's own edge is exactly nothing
+//            and the content's box exactly full paper.
+//   alpha  = smootherstep( field + amp * env * (2 * wander - 1) ): THE LONG, UNHURRIED FADE, eased at both ends.
+//   tear   = along stretches picked by a third, slow noise (the share of torn stretches differs paper to paper), the
+//            paper's strength steps down by `step` outside a ragged line that follows the fade's own half-strength
+//            contour, softened over a few px: a torn deckle's fibres inside the fade, never a cut.
+
+/** FNV-1a, as the wash's generator seeds its outlines. */
+export function fnv(s) { let h = 0x811c9dc5; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+
+/** THE RECIPE'S RANGES: each paper draws its own figures inside them from its number. */
+export const PAPER_EDGE = Object.freeze({
+  amp: [0.5, 0.62],            // how far the wander moves the fade, in shares of the band
+  long: [0.0034, 0.0046],      // the long wave's frequency (about 220 to 300 px a period)
+  short: [0.016, 0.022],       // the short wave's (about 45 to 60 px)
+  mix: [0.66, 0.78],           // the long wave's share of the wander
+  gate: [0.0024, 0.0034],      // the slow noise that picks the torn stretches
+  torn: [0.42, 0.58],          // the gate's threshold: the higher, the fewer torn stretches
+  fibre: [0.045, 0.06],        // the ragged line's own noise
+  step: [0.12, 0.18],          // how much strength the paper loses outside the tear's line
+  at: [0.42, 0.55],            // where the tear's line lies, as the fade's strength
+});
+
+const smoother = (t) => t * t * t * (t * (6 * t - 15) + 10);
+/** The ease after the clamp: smootherstep sampled at 33 points, exactly nothing at 0 and exactly full at 1. */
+export const PAPER_EASE = Array.from({ length: 33 }, (_, i) => +smoother(i / 32).toFixed(4)).join(' ');
+
+/** A paper's figures from its key and its bands: `bands` = { l, r, t, b }, the depth of each side's band in the image's
+ *  px (a side of 0 has no band: the paper runs on past the image there). */
+export function paperParams(key, bands) {
+  const seed = fnv(`${key}:paper`);
+  const r = rng(seed);
+  const pick = ([a, b], d = 5) => +(a + (b - a) * r()).toFixed(d);
+  return {
+    key, seed: seed % 100000, ...bands,
+    amp: pick(PAPER_EDGE.amp, 3), long: pick(PAPER_EDGE.long), short: pick(PAPER_EDGE.short), mix: pick(PAPER_EDGE.mix, 3),
+    gate: pick(PAPER_EDGE.gate), torn: pick(PAPER_EDGE.torn, 3), fibre: pick(PAPER_EDGE.fibre), step: pick(PAPER_EDGE.step, 3),
+    at: pick(PAPER_EDGE.at, 3),
+  };
+}
+
+/** The SVG of one paper's outline: a white mask, full over the core, sized 100% of the box it is drawn on. */
+export function paperSvg(p) {
+  const f4 = (v) => +v.toFixed(4);
+  const g = (id, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+  // the alpha before the ease: field + amp * env * (2 * wander - 1), held in [0, 1] by the composite's own clamp
+  const kt = 5, aj = 0.6;      // the tear's line: its softness (a few px of the fade) and the fibres' reach
+  const kg = 7;                // the gate's softness: a torn stretch comes and goes over a long run
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
+    + (p.l ? g('l', p.l, 0) : '') + (p.r ? g('r', -p.r, 0) : '') + (p.t ? g('t', 0, p.t) : '') + (p.b ? g('b', 0, -p.b) : '')
+    + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
+    + (p.l ? `<rect width="${p.l}" height="100%" fill="url(#l)"/>` : '')
+    + (p.r ? `<svg x="100%" overflow="visible"><rect x="-${p.r}" width="${p.r}" height="100%" fill="url(#r)"/></svg>` : '') + `</mask>`
+    + `<mask id="y" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>`
+    + (p.t ? `<rect width="100%" height="${p.t}" fill="url(#t)"/>` : '')
+    + (p.b ? `<svg y="100%" overflow="visible"><rect y="-${p.b}" width="100%" height="${p.b}" fill="url(#b)"/></svg>` : '') + `</mask>`
+    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.long}" numOctaves="2" seed="${p.seed}" result="nl"/>`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.short}" numOctaves="2" seed="${(p.seed + 7) % 100000}" result="ns"/>`
+    + `<feComposite in="nl" in2="ns" operator="arithmetic" k1="0" k2="${p.mix}" k3="${f4(1 - p.mix)}" k4="0" result="n"/>`
+    // env = min(1, 6 f (1 - f))
+    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-6" k2="6" k3="0" k4="0" result="e"/>`
+    // q = env * wander - env / 2 + 1/2  (the wander about its middle, held to the band)
+    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
+    // a0 = field + 2 amp (q - 1/2)
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="1" k3="${f4(2 * p.amp)}" k4="${f4(-p.amp)}" result="a0"/>`
+    + `<feComponentTransfer in="a0" result="m"><feFuncA type="table" tableValues="${PAPER_EASE}"/></feComponentTransfer>`
+    // THE TEAR: u = 1 inside the ragged line (toward the content), 0 outside it, softened by the same ease
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.fibre}" numOctaves="3" seed="${(p.seed + 13) % 100000}" result="j"/>`
+    + `<feComposite in="m" in2="j" operator="arithmetic" k1="0" k2="${kt}" k3="${f4(kt * aj)}" k4="${f4(0.5 - kt * (p.at + aj / 2))}" result="u0"/>`
+    + `<feComponentTransfer in="u0" result="u"><feFuncA type="table" tableValues="${PAPER_EASE}"/></feComponentTransfer>`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.gate}" numOctaves="1" seed="${(p.seed + 29) % 100000}" result="g0"/>`
+    + `<feComponentTransfer in="g0" result="g"><feFuncA type="linear" slope="${kg}" intercept="${f4(0.5 - kg * p.torn)}"/></feComponentTransfer>`
+    // w = gate * (1 - u); the paper outside the line keeps 1 - step of its strength where the gate is open
+    + `<feComposite in="g" in2="u" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="w"/>`
+    + `<feComposite in="m" in2="w" operator="arithmetic" k1="${-p.step}" k2="1" k3="0" k4="0" result="o"/>`
+    + `<feFlood flood-color="white"/><feComposite in2="o" operator="in"/></filter></defs>`
+    + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="white" mask="url(#x)"/></g></g></svg>`;
+}
+
+/** The outline as a CSS image. */
+export const paperUrl = (p) => `url("data:image/svg+xml,${encodeURIComponent(paperSvg(p))}")`;

@@ -1,0 +1,13 @@
+# PAPER 1's pictures
+
+Every picture is taken from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900, in the
+container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`; "new" is this lane.
+
+## p1/ : the landing's four sheets (unit P1)
+
+- `CONTACT-SHEET-P1.jpg`: look here first. For each scene (forge, voice, realm, commons) old and new side by side, then
+  the top part of each sheet's outline inked.
+- `<scene>-old-1440.jpg`, `<scene>-new-1440.jpg`: the scene as a visitor sees it, the sheet in the middle of the window.
+- `<scene>-old-ink.png`, `<scene>-new-ink.png`: the sheet's outline (the mask its paper is cut by) painted black on
+  white at the size the browser paints it. All four old ones are the same picture, because every sheet wore one
+  outline; the four new ones all differ.
