@@ -50,6 +50,8 @@ const CENSUS_KEYS = [
   'gallery_description', 'gallery_summary', 'gallery_title', 'gallery_image_url', 'gallery_image_alt',
   'gallery_tags', 'gallery_share_dm', 'gallery_share_narrated', 'gallery_importable',
   'gallery_member_overrides',
+  // EDIT KIT 3 (the chair's word of 23:49 UTC on 2026-12-18): the editing page's Save lays the row's list of the maker's words
+  'dossier_edits',
 ];
 
 describe('updateSavedSettlement allowlist (VI.12 #163b)', () => {
@@ -106,6 +108,16 @@ describe('updateSavedSettlement allowlist (VI.12 #163b)', () => {
     expect(result.ok).toBe(false);
     expect(result.before.unknownKeys).toEqual(['mystery']);
     expect(store.getState().savedSettlements[0].timestamp).toBeUndefined();
+  });
+
+  test('the maker\'s words (dossier_edits) land, and still do not land beside a key not on the list', () => {
+    const list = [{ part: 'part:history.founding', field: ['reason'], html: '<p>mine</p>' }];
+    const refused = store.getState().updateSavedSettlement('save-1', { dossier_edits: list, mystery: true });
+    expect(refused.ok).toBe(false);
+    expect(refused.before.unknownKeys).toEqual(['mystery']);
+    expect(store.getState().savedSettlements[0].dossier_edits).toBeUndefined();
+    store.getState().updateSavedSettlement('save-1', { dossier_edits: list });
+    expect(store.getState().savedSettlements[0].dossier_edits).toEqual(list);
   });
 
   test('a JSON-shaped proto key is refused like any other unknown key', () => {

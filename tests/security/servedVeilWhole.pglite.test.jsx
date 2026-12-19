@@ -25,7 +25,7 @@
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads, SERVED_OWNER } from './servedRecordPglite.js';
+import { servedRoads, SERVED_OWNER, opensAny } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, isHideableTie, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -33,6 +33,7 @@ import { withFactionRenamed } from '../../src/components/settlements/helpers.js'
 import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -93,13 +94,17 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 /** The town written with the maker's overrides, read on both roads as anon, and the maker's row. */
-async function serve(rec, overrides, { narrated, raw, dm } = {}) {
+async function serve(rec, overrides, { narrated, raw, dm, before225 } = {}) {
   const r = await served.roads(rec, [], narrated === undefined ? {} : { narrated });
   const slug = r.gallery.public_slug;
   // D5: a record stored as JSON text
   if (raw !== undefined) await served.q('update public.settlements set data = $2::jsonb where public_slug = $1', [slug, raw]);
   if (dm) await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [slug]); // the maker's Reveal DM switch
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
+  // 225 (Y-4 point 4): a change of the record, Reveal DM and an opening reach readers at the press; a hide acts at once
+  if (raw !== undefined || dm || opensAny(overrides)) await served.press(slug);
+  // S3 (i), the chair's word of 00:19 UTC (A4): a copy 225's section 10 took for a town shared before it carries its mark, and is served as before 225
+  if (before225) await served.q(`update public.settlements set shared_copy = shared_copy || '{"before_225": true}'::jsonb where public_slug = $1`, [slug]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [slug]))[0].o;
@@ -125,7 +130,11 @@ describe('R1: a key is an address, by the one rule', () => {
         const drawn = drawnKeys(rec);
         expect(keysOf(o).filter((k) => !drawn.has(k)), `${label}: every key names a person the page draws`).toEqual([]);
         // each person the page draws under a key the maker did not write carries the entry the maker wrote for it
+        // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): but a closed person sent without its own id, whose
+        // entry is no longer sent
+        const unkeyed = TOWN(true).npcs.filter((n) => n.id).map((n) => galleryMemberKey({ name: n.name }));
         for (const k of [...drawn].filter((d) => !(d in ov))) {
+          if (unkeyed.includes(k)) { expect(o[k], `${label}: ${k} is sent without its entry`).toBeUndefined(); continue; }
           expect(o[k], `${label}: ${k} takes its entry`).toEqual({ revealDm: false });
           taken += 1;
         }
@@ -135,12 +144,17 @@ describe('R1: a key is an address, by the one rule', () => {
     expect(taken, 'the case set holds a key taken').toBeGreaterThan(0);
   }, 600_000);
 
+  // RE-AIMED (E1 card by card, the chair's ruling by message, D.3): as written, less the key of each closed person no read
+  // holds: one sent without its own id, and one never sent (covert)
   it('the control: a town that hides no power serves its keys as the maker wrote them, on both roads', async () => {
+    const gone = TOWN(false).npcs.filter((n) => n.id || n.covert).map((n) => galleryMemberKey(n));
+    expect(gone.sort(), 'the closed people no read holds').toEqual(['npc.hob_tanner', 'npc_1']);
     for (const marked of [true, false]) {
       const ov = ENTRIES(marked);
+      const want = Object.fromEntries(Object.entries(ov).filter(([k]) => !gone.includes(k)));
       const s = await serve(TOWN(false), ov);
-      expect(s.gallery.gallery_member_overrides, 'gallery').toEqual(ov);
-      expect(keysOf(s.link.gallery_member_overrides).sort(), 'link').toEqual(keysOf(ov).sort());
+      expect(s.gallery.gallery_member_overrides, 'gallery').toEqual(want);
+      expect(keysOf(s.link.gallery_member_overrides).sort(), 'link').toEqual(keysOf(want).sort());
     }
   }, 600_000);
 
@@ -236,6 +250,19 @@ const REVEALED = (hidden, p = POWER) => {
   return t;
 };
 const REVEAL = (snapshot) => writeShareVeil({ npc_1: { revealDm: true } }, [], snapshot ? { mode: 'snapshot', at: AT, snapshot } : undefined);
+/** A served record less what the closed people (by key) no longer send (E1 card by card): a closed person is sent by its
+ * name alone in every home, and not at all where it has no name. */
+// F2-B (EDIT MODE 11): on a copy pressed under the new rules, in every other list a card sent by its name alone stands after the others
+const lessClosed = (rec, keys) => {
+  if (!keys.length) return rec;
+  const cut = (l) => (Array.isArray(l) ? [...l.filter((c) => !(c && typeof c === 'object' && keys.includes(galleryMemberKey(c)))),
+    ...orderByName(l.flatMap((c) => (c && typeof c === 'object' && keys.includes(galleryMemberKey(c))
+      && typeof c.name === 'string' && c.name.trim() ? [{ name: c.name }] : [])), (c) => c.name)] : l);
+  const out = clone(rec);
+  if (Array.isArray(out.npcs)) out.npcs = cut(out.npcs);
+  for (const f of out.powerStructure?.factions || []) if (f && Array.isArray(f.members)) f.members = cut(f.members);
+  return out;
+};
 
 describe('R13: a name the town hides is hidden in a revealed person\'s fields as in every other text of the served copy, on every road', () => {
   it('the gallery read, the import and both pages carry no form of the hidden name; the link and the map\'s member reveal nothing; the control carries none', async () => {
@@ -256,12 +283,22 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
   it('a share\'s frozen copy taken while the power was public: its revealed person is served masked on the gallery read and its page; the copy taken after the hide carries none', async () => {
     const forms = formsOf([POWER]);
     const mo = { npc_1: { revealDm: true } };
+    // RE-POINTED TO BOTH HALVES (the chair's word of 00:19 UTC, A4, on S3): (i) on a copy that carries the mark of before 225, the
+    // old assertion letter for letter; (ii) under a copy a press took, S3's guarantee: the secret alone, in its own field, and no
+    // other withheld word
     for (const [label, copyOf] of [['taken while public', REVEALED(false)], ['taken after the hide', REVEALED(true)]]) {
       const snap = galleryPayloadFor(copyOf, { shareDm: false, memberOverrides: mo });
-      const s = await serve(REVEALED(true), REVEAL(snap));
+      const s = await serve(REVEALED(true), REVEAL(snap), { before225: true });
       expect(s.gallery.gallery_member_overrides?.$veil?.snapshot?.npcs?.[0]?.secret, `${label}: the copy reveals the person`).toBeTruthy();
       const roads = [['the overrides', s.gallery.gallery_member_overrides], ['the gallery page', s.pages[0]], ['the link', s.link], ['the link page', s.pages[1]]];
       expect(roads.filter(([, v]) => hitsOf(v, forms).length).map(([l]) => l), label).toEqual([]);
+      const p = await serve(REVEALED(true), REVEAL(snap));
+      const mara = p.gallery.data.npcs.find((n) => n.id === 'npc_1');
+      expect(mara?.secret, `${label}, pressed: the secret, in its own field`).toBeTruthy();
+      expect(mara?.goal, `${label}, pressed: no other withheld word`).toBeUndefined();
+      expect(p.gallery.gallery_member_overrides?.$veil?.snapshot?.npcs?.[0]?.goal, `${label}, pressed: the frozen copy restores no person whole`).toBeUndefined();
+      const proads = [['the overrides', p.gallery.gallery_member_overrides], ['the gallery page', p.pages[0]], ['the link', p.link], ['the link page', p.pages[1]]];
+      expect(proads.filter(([, v]) => hitsOf(v, forms).length).map(([l]) => l), `${label}, pressed`).toEqual([]);
     }
   }, 600_000);
 
@@ -310,6 +347,7 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       // 217 (17), part B: the default set's rows leave every share, a Reveal DM share included, as the page withholds them
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
       await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
+      await served.press(s.slug); // 225 (Y-4 point 4): Reveal DM reaches readers at the press
       const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
       expect(g, 'Reveal DM: the gallery read').toEqual(await veiled(await asBuilt(true, ov, false)));
       await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
@@ -318,11 +356,12 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       expect(imp, 'Reveal DM: the import').toEqual(await veiled(await asBuilt(true, ov, true)));
     }
     // (e) no person revealed: an entry that reveals nobody, and none
-    for (const ov of [writeShareVeil({ npc_1: { revealDm: false } }, []), writeShareVeil({}, []), {}]) {
+    // RE-AIMED by the chair's ruling by message (E1 card by card): read as before, less what a closed card no longer sends
+    for (const [ov, closed] of [[writeShareVeil({ npc_1: { revealDm: false } }, []), ['npc_1']], [writeShareVeil({}, []), []], [{}, []]]) {
       const s = await serve(rec, ov);
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
-      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(await veiled(await asBuilt(false, ov, false)));
-      expect(s.imported.data, 'no person revealed: the import').toEqual(await veiled(await asBuilt(false, ov, true)));
+      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(lessClosed(await veiled(await asBuilt(false, ov, false)), closed));
+      expect(s.imported.data, 'no person revealed: the import').toEqual(lessClosed(await veiled(await asBuilt(false, ov, true)), closed));
     }
   }, 600_000);
 
@@ -330,12 +369,17 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     const forms = formsOf([POWER]);
     const rec = REVEALED(true);
     const mo = { npc_1: { revealDm: true } };
-    const s = await serve(rec, mo);
-    const client = toPublicSafe(clone(rec), { memberOverrides: mo });
-    const chainNpc = s.gallery.data.npcs.find((n) => n.id === 'npc_1');
-    const clientNpc = client.npcs.find((n) => n.id === 'npc_1');
-    expect(hitsOf(clientNpc, forms), 'the client').toEqual([]);
-    expect({ goal: clientNpc.goal, secret: clientNpc.secret }, 'chain against client').toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
+    // RE-POINTED TO BOTH HALVES (the chair's word of 03:25 UTC, B5): (i) on a copy that carries the mark of before 225, the old call and
+    // its two assertions letter for letter; (ii) under a copy a press took, the same two assertions, the client reading the read's own
+    // signal that its copy was pressed under the new rules (B1, B2)
+    for (const [label, opts, pressed] of [['a copy from before', { before225: true }, false], ['a pressed copy', {}, true]]) {
+      const s = await serve(rec, mo, opts);
+      const client = pressed ? toPublicSafe(clone(rec), { memberOverrides: mo, pressed: true }) : toPublicSafe(clone(rec), { memberOverrides: mo });
+      const chainNpc = s.gallery.data.npcs.find((n) => n.id === 'npc_1');
+      const clientNpc = client.npcs.find((n) => n.id === 'npc_1');
+      expect(hitsOf(clientNpc, forms), `${label}: the client`).toEqual([]);
+      expect({ goal: clientNpc.goal, secret: clientNpc.secret }, `${label}: chain against client`).toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
+    }
     expect(toPublicSafe(clone(rec), { full: true, memberOverrides: mo }).npcs[0].secret, 'Reveal DM: the whole share as written').toBe(rec.npcs[0].secret);
     expect(toPublicSafe(clone(REVEALED(false)), { memberOverrides: mo }).npcs[0].secret, 'a town that hides nothing').toBe(REVEALED(false).npcs[0].secret);
   }, 600_000);
@@ -1489,11 +1533,19 @@ describe('THE DOOR\'S SPELLING: the record\'s mask meets a withheld name in the 
     const rec = await dMade();
     expect(dHouse(rec).name, 'the door\'s label respells the name').toBe('Vesper Cartel Hall');
     const ov = dOv(rec);
-    const s = await serve(rec, ov);
+    // RE-POINTED TO BOTH HALVES (the chair's word of 00:19 UTC, A4, on S3): (i) a copy marked before 225, the old assertions letter
+    // for letter; (ii) a copy a press took, the secret alone, in its own field, and no other withheld word
+    const s = await serve(rec, ov, { before225: true });
     const twin = toPublicSafe(clone(rec), { memberOverrides: ov });
     const roads = [...dRoads(s), ['the twin', twin], ['the twin\'s overrides', unseenVeilAddresses(clone(ov), rec, toPublicSafe(clone(rec))).out]];
     expect(roads.map(([l, v]) => [l, said(v, DFORMS)]).filter(([, w]) => w.length), 'by road').toEqual([]);
     expect(s.gallery.data.npcs.find((n) => n.id === 'npc_1')?.goal, 'the person revealed').toBeTruthy();
+    const p = await serve(rec, ov);
+    expect([...dRoads(p)].map(([l, v]) => [l, said(v, DFORMS)]).filter(([, w]) => w.length), 'pressed, by road').toEqual([]);
+    const one = p.gallery.data.npcs.find((n) => n.id === 'npc_1');
+    expect(one?.secret, 'pressed: the secret alone, as the record holds it (this record holds none)').toEqual(rec.npcs.find((n) => n.id === 'npc_1')?.secret);
+    expect(one?.name, 'pressed: the person stays').toBe('Mara Quell');
+    expect(one?.goal, 'pressed: no other withheld word').toBeUndefined();
   }, 600_000);
 
   it('S5 holds for the row: the house\'s name is masked exactly where its id is, and the page\'s key of its served name is its served id', async () => {
@@ -1690,12 +1742,14 @@ describe('UNIT 2: a tie of debt or of leverage, and every tie\'s line of tension
     expect(await expectServed(UTOWN('u3'), lifts, { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true })).toEqual([]);
   }, 600_000);
 
-  it('a hide stored before on such a tie withholds more, never less: the tie leaves whole; on any other tie a card hide reads as its depth', async () => {
+  // RE-AIMED by the chair's ruling by message (E1 card by card): a card's hide wins over any opening inside it, and a tie
+  // has no name, so a closed tie is not sent; every other tie reads as before
+  it('a hide stored before on such a tie withholds more, never less: the tie leaves whole; on any other tie a card hide wins over the opening inside it', async () => {
     const found = [
       ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u1', hidden: true }],
         { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
       ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u4', hidden: true }],
-        { ties: ['u3+tension', 'u4'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
+        { ties: ['u3+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
     ];
     expect(found).toEqual([]);
   }, 600_000);

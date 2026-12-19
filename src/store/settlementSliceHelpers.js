@@ -325,6 +325,8 @@ export const SAVED_SETTLEMENT_PATCH_KEYS = Object.freeze([
   'gallery_description', 'gallery_summary', 'gallery_title', 'gallery_image_url', 'gallery_image_alt',
   'gallery_tags', 'gallery_share_dm', 'gallery_share_narrated', 'gallery_importable',
   'gallery_member_overrides',
+  // the editing page's Save lays the row's list of the maker's words (EDIT KIT 3, the chair's word of 23:49 UTC on 2026-12-18)
+  'dossier_edits',
 ]);
 
 /**
@@ -606,10 +608,48 @@ export async function foldRegenIdentityAfterRegen(get, set, preservation) {
  *   world-identity fold have both landed; resolves to the pin persist's own result
  */
 export function foldRegeneratedRoster(get, set, parts, preservation) {
+  const before = get().settlement;
   set(s => { Object.assign(s.settlement, parts); remapLocksAfterRegen(s, preservation); });
   const pins = remapPinnedNpcsAfterRegen(get, set, preservation);
   const identity = foldRegenIdentityAfterRegen(get, set, preservation);
-  return Promise.all([pins, identity]).then(([pinned]) => pinned);
+  const veil = carryShareVeilAfterRegen(get, before, preservation);
+  return Promise.all([pins, identity, veil]).then(([pinned]) => pinned);
+}
+
+/**
+ * THE FIFTH HOME: THE SHARE'S HIDES AND SHOWINGS (EDIT KIT 3, K6.1 point 2; the chair's rulings of 21:31 and 22:04 UTC on
+ * 2026-12-18). When a town's people or history are regenerated, what the maker hid stays hidden, and what the maker showed or
+ * wrote passes to no other thing. The save row's `gallery_member_overrides` are keyed by the people's keys like the four homes
+ * above, so the roster fold carries them too, by the pure leaf `domain/display/veilRegeneration.js`, from the report of who was
+ * kept. Called by THE PEOPLE'S regeneration alone (a regeneration of history changes no person, and the leaf takes every showing
+ * out where no one was kept).
+ *
+ * THE WRITE, MEASURED: `persistSaveUpdate` cannot carry this column (its row write, `saves.js :: supabaseUpdate`, and the
+ * outbox's column set name no `gallery_member_overrides`), so the roster and the overrides do not ride one row write. They are
+ * written as the rename's carry writes them (`settlementRenameHelpers.js :: carryShareVeil`): the store's row at once, then the
+ * owner's row in the cloud through the share's own writer; a refusal is reported in the console and the store keeps the carried
+ * overrides. A dynamic import, as the identity step's: the leaf pulls the veil, which is no first-paint byte.
+ *
+ * Dormant by construction: no active save, no overrides, or nothing to carry, and neither the draft nor the network is touched.
+ * @param {() => any} get
+ * @param {unknown} before the settlement before the roster landed
+ * @param {{ preserved?: Array<{id?: string, fromId?: string}> }|null|undefined} preservation
+ * @returns {Promise<boolean>} true when the overrides moved
+ */
+export async function carryShareVeilAfterRegen(get, before, preservation) {
+  const saveId = get().activeSaveId;
+  if (!saveId) return false;
+  const entry = (get().savedSettlements || []).find((/** @type {any} */ e) => String(e.id) === String(saveId));
+  const overrides = entry?.gallery_member_overrides;
+  if (!overrides || typeof overrides !== 'object') return false;
+  const { carryVeilAcrossRegeneration } = await import('../domain/display/veilRegeneration.js');
+  const next = carryVeilAcrossRegeneration(overrides, before, get().settlement, /** @type {any} */ (preservation));
+  if (next === overrides) return false;
+  get().updateSavedSettlement?.(saveId, { gallery_member_overrides: next });
+  import('../lib/gallery.js')
+    .then(({ updateGalleryMetadata }) => updateGalleryMetadata(saveId, { memberOverrides: next }))
+    .catch((e) => { if (!/not configured/i.test(String(e?.message || ''))) console.warn('[regenerate] the share\'s carried hides were not written to the cloud:', e?.message || e); });
+  return true;
 }
 
 /**
