@@ -31,6 +31,26 @@ not a stored word; words -ise in every spelling stay; analyse and paralyse keep 
 afterward become towards and afterwards; draft animals become draught animals; a written draft stays. (g) No edge
 bundle is built (FOR THE OWNER); the engine bundle's replay case is red on merge 19 already (three of seven).
 
+## THE CHAIR'S RULINGS BY MESSAGE AFTER THE CLOSE (18:08 UTC; they bind the successor)
+
+- (S1a) and (S2) READ: THEY STAND. The legal pin is a literal text file (`tests/copy/pins/legal-privacy.txt`, the
+  Privacy page's printed lines, compared character for character by `tests/copy/legalTextPin.test.jsx`), not a hash.
+- "Defense": the stored category stays "Defense" letter for letter in every save, catalogue row and comparison. Where
+  it is PRINTED it prints "Defence" through ONE print-step map keyed by the stored value, used at every place it
+  prints (the dossier's pages, the readers' pages and the preview alike). No save, served answer or stored list
+  changes. A case, red first on the lane's tree: the printed label reads "Defence" at each place it prints, and each
+  comparison still reads "Defense"; a plant (the map taken out, the case reds), sha256 equal after. A place that
+  prints it from served data the one map cannot reach without a server file: STOP, by message. (The view key
+  `'Systems/Defense'` of section (a) moves with the printed tab label.)
+- THE ONE LIST'S RULE `british`: YES. Narrow it to the -ise forms (the -ize ending kept, the owner may strike that);
+  the -our and -re rows leave `tests/lint/oneList.register.json` with a note naming the owner's word of about 17:00
+  UTC; the case of the one spelling (S4) takes the American side. A rule re-aimed by the owner's order, not weakened:
+  say so here when built; keep the -ise arm green with its plant.
+- Order: each its own push, the one list's rule and the "Defense" map first, then (S1b), (S3), (S4), pictures. Before
+  building any of (b)'s print steps, send the chair the counts by kind (catalogue names, pool roles, categories,
+  schema values) where a stored name becomes printed words. Goldens, fixtures, the landing fixture and the edge
+  bundles are not re-recorded; each red by name FOR THE OWNER'S SIGNING.
+
 ## (a) MEASURED, NOT BUILT: THE LABEL "Defense" IS ALSO A VIEW'S KEY
 
 The four label places are `src/components/OutputContainer.jsx`:162 (the tab), `src/components/HowToUse.jsx`:372 (the
