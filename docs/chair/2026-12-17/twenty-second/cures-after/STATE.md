@@ -89,7 +89,16 @@ CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
 that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
-DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. (5) MEASURED, push 71: ONE PAIR MEETS (the section CURES AFTER 14); THE CURE IS STOPPED AND SENT TO THE CHAIR (it lies in BLOT EACH 1's files, and no small form of it exists): BUILD NOTHING OF (5) BEFORE THE CHAIR'S WORD. Then (7) as the section
+DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. (5) MEASURED, push 71: ONE PAIR MEETS (the section CURES AFTER 14); THE CURE IS STOPPED AND SENT TO THE CHAIR (it lies in BLOT EACH 1's files, and no small form of it exists): BUILD NOTHING OF (5) BEFORE THE CHAIR'S WORD. Then (7) (merge 16 DELAYED, the chair sends its sha). THEN, LAST, (9), THE CHAIR'S WORD OF 09:54 UTC (by message): THE BOOKMARK'S CURRENT
+SECTION LINK: measure first, then the smallest fix. Seen: in the bookmark's section links the link of the section one is in
+(`aria-current`) is drawn bold and under the pointer takes no blot, while every other link turns black (a settlement's page at 1440,
+combined copy `b2a7eba2b900`); the cause in `src/styles/blot.css`: the hover rules leave out `[aria-current]`. THE RULE: black under the
+pointer says a thing can be pressed; this link can (it takes one to the section's head). BUILD: the current link turns black under the
+pointer like the others; at rest it stays bold as today; no grey added. SCOPE: the bookmark's list (`.lk-sl-list`) alone; every other
+`aria-current` (the Account's list, the top bar) stays. PROOF: a case red first, a plant, sha256 equal after; pictures old beside new
+with the pointer on the link at 1440 and 390. THE CHAIR'S WORDS OF 09:59 AND 10:25 UTC: pushes 68, 69, 70 read and STAND; push 68's four
+choices (a) to (d) stand ((c) the rule line stays unbuilt); (26)'s word change goes to the owner for striking. CURES AFTER 14 IS PAST
+TWO THIRDS OF ITS CONTEXT at push 72: a successor may start here as the section
 CURES AFTER 14 repeats the seating message's words. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
@@ -568,7 +577,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 71 | (this commit) | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
+| 72 | (this commit) | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
+| 71 | `4bc12e1f2b8a` | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
 | 70 | `f211ce071` (merge of `b2a7eba2b900`), `10d97efb4c` | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
 | 69 | `51d95eb10b7c` | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
 | 68 | `98f5ab837f8f` | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
