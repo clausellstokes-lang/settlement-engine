@@ -401,14 +401,20 @@
     z-index: -1;
     pointer-events: none;
     top: calc(0px - var(--wash-box-dt));
-    bottom: calc(0px - var(--wash-box-db));
+    /* THE FOOT BY THE LAYER'S OWN BORDER IMAGE (PAPER 5): a layer reaching past the box's foot made the box overflow
+       itself (a second scroll inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own border
+       image (the page tone, outset by the foot's band) paints the band, which adds no scroll, and the mask reaches past the
+       box (no-clip) over it. The same pixels. */
+    bottom: 0;
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 fill / 0 / 0 0 var(--wash-box-db) 0;
     left: calc(0px - var(--wash-box-dl));
     right: 0;
     background-color: var(--sem-page-bg);
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-t), var(--paper-strip-b);
-    mask-size: 100% 100%, var(--wash-box-dl) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-clip: no-clip;
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, left 0 top calc(1024px - var(--paper-ol)), left calc(1024px - var(--paper-ot)) top 0,
-      left calc(1024px - var(--paper-ob)) bottom 0;
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
     mask-repeat: no-repeat, repeat-y, repeat-x, repeat-x;
     mask-composite: subtract, add, add;
   }
@@ -416,9 +422,9 @@
     left: 0;
     right: calc(0px - var(--wash-box-dr));
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
-    mask-size: 100% 100%, var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, right 0 top calc(1024px - var(--paper-or)), left calc(1024px - var(--paper-ot)) top 0,
-      left calc(1024px - var(--paper-ob)) bottom 0;
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
   }
 }
 @media print {
