@@ -435,7 +435,8 @@ function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
     [PEOPLE_LABEL, peopleOf(inst)],
-    ['Priority slider', f.priority && cap(f.priority)],
+    // "Priority": the apple pass, row 104, ruled by the chair at 12:18 UTC on 2026-12-19 (the search's text above keeps its words)
+    ['Priority', f.priority && cap(f.priority)],
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
@@ -535,7 +536,7 @@ export function InstitutionsTab({ _config, search }) {
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">
-        No institution matches this search. Clear it to see them all.
+        No institution matches this search. Clear it to see the list.
       </p>
     ) : (<>
       {classes.map((k) => (

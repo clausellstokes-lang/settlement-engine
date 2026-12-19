@@ -646,7 +646,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                         </Button>
                       )) : (
                         <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'6px 8px', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:GOLD_TXT }}>
-                          <BookMarked size={12}/> Canon. Names locked
+                          <BookMarked size={12}/> Canon: names locked
                         </div>
                       )}
                       {/* Free tier (no campaign management): campaigns

@@ -146,9 +146,10 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     await expect(page.getByRole('dialog').getByRole('button', { name: 'Sign in', exact: true, pressed: false })).toBeVisible();
   });
 
-  test('signin shows "Remember me on this device" with no clicks', async ({ page }) => {
+  // RE-AIMED to the ruled line (row 134 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+  test('signin shows "Stay signed in on this device" with no clicks', async ({ page }) => {
     await openAuthModal(page);
-    await expect(page.getByText(/Remember me on this device/i)).toBeVisible();
+    await expect(page.getByText(/Stay signed in on this device/i)).toBeVisible();
   });
 
   test('the email sign-in link is an explicit alternative below the form', async ({ page }) => {

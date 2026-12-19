@@ -91,7 +91,8 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade }) {
           // pinned to TIER_GATE.free.maxSaves by the contract test), never a
           // hand-typed 3. `max` is this viewer's own cap and is 0 for anon, so it
           // cannot be the source of the promise being made about an account.
-          <span data-testid="quota-label" style={{ color: BODY }}>
+          // THE LIBRARY'S LETTERS (the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the sentence at 14 px at every width.
+          <span data-testid="quota-label" style={{ color: BODY, fontSize: FS['14'] }}>
             Save up to {FREE_SAVE_LIMIT} settlements with <strong style={{ color: INK }}>a free account</strong>.
           </span>
         ) : isPremium ? (

@@ -23,9 +23,18 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   (marked so in TABLE.md). The old share dialog (`ShareToGallery.jsx`, `UnlistedShareBar.jsx`,
   `GalleryDescriptionEditor.jsx`) carries its own written copies of some old lines; they are not the ruled rows' files
   and are not changed; where the old dialog reads a shared word (`toLinkNote`), it now reads the ruled line.
-- ROW 71 IS A STOP (`PartMarks.jsx`, "Edited: readers see your words" to "Edited"): the ruled word takes away the mark's
-  statement that readers see the edit, which the chair's word of 12:34 lists as a STOP (a line that weakens what a page
-  tells a maker about what it shows). Sent to the chair; nothing of row 71 is built until the chair rules.
+- ROW 71 WAS A STOP, RULED (the chair's word of 12:52 UTC on 2026-12-19): KEPT AS IT STANDS, "Edited: readers see your
+  words", spoken name and hover alike; written into TABLE.md as kept, pushed with S2. Nothing of `PartMarks.jsx` changes.
+- S2, BUILT (the push after S3): row 104, the fold's label "Priority" in `InstitutionFacts` of
+  `src/components/compendium/CatalogTabs.jsx` (the search's own text, `printedCardText`, keeps "Priority slider": it is
+  what a search matched before the rebuild, not a printed line, and moving it would change which rows a search shows);
+  row 109, "No institution matches this search. Clear it to see the list." Row 90 is the town lane's (the adding page).
+  Rows 100 to 103, 105 to 108 kept. THE CHOICE, FOR STRIKING: "small counts in words in those sentences" read as the
+  town lane's rows 95 to 97; row 107 "{n} institutions" kept as ruled. Cases re-aimed, each with a note:
+  `tests/ui/compendiumInstitutionsPage.test.jsx`, `tests/ui/compendiumGrammar.test.jsx`. Run by name (39 Compendium
+  files): 233 pass, 1 red, `tests/domain/compendiumSearch.test.js` "matches tiers, routes and threats on the tiers tab",
+  red on the base too. Pictures old beside new (the Mill's fold opened by its address; a search with no match), at 1440
+  and 390: `pictures/s2-{old,new}-{fold,nomatch}-{1440,390}.jpg`.
 - The cases moved to the ruled lines, each with a note "RE-AIMED to the ruled line (row N of the apple pass, ruled by
   the chair at 12:18 UTC on 2026-12-19)", no assertion's sense changed: `tests/components/shareSettingsWords.test.js`,
   `tests/components/partyLinkShareDialog.test.jsx`, `tests/security/editPageSharing.test.jsx`,
@@ -44,8 +53,71 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   quality 72, deviceScaleFactor 1; the old tree in a detached worktree of the base, each served by `npx vite --mode e2e
   --port <n> --strictPort`.
 
+- S4 WITH THE LIBRARY'S LETTERS, BUILT (the push after S2): row 118, "Canon: names locked"
+  (`src/components/settlements/SettlementCard.jsx`); THE LETTERS: the Library's two sentences at 14 px at every width
+  ("Save up to 3 settlements with a free account." in `SaveQuotaMeter.jsx`, its span alone; the empty Library's line
+  in `SampleDashboard.jsx`), the samples' label "Samples" (`SampleDashboard.jsx`) and each sample's size and terrain
+  line (`SampleCard.jsx`) in `swatch['#6B5340']`. Rows 111, 112, 116 the owner's, their words unchanged; the rest of
+  S4 kept, row 120 CURES AFTER 15's. MEASURED in the browser, old to new: the two sentences 12 px (14 at 390 for the
+  empty line alone) to 14 px at 1440 and 390; the label and the facts `#9C8068` (3.25 to 1 on `#F7F0E4`) to `#6B5340`
+  (6.31 to 1). Cases re-aimed, each with a note: `tests/ui/bookmarkLinesSwitch.test.jsx` (row 118),
+  `tests/components/lookSiteLibrarySample.test.jsx` (the label's ink). Run by name (32 files): every red but those two
+  is red on the base too (wordsBuildC.pins 1, deepCraftKillList 3, libraryRowDateAndDelete 1, sellingDoors 2,
+  settlementCardSignals 1, libraryLivingSurface 1). Pictures old beside new, the Library signed out and in, at 1440
+  and 390: `pictures/s4-{old,new}-library-{out,in}-{1440,390}.jpg`. Row 118 is reached only by a town made canon
+  before the switch closed: no picture.
+
+- THE SIGN-IN TABS' INK, BUILT (the push after S4; SIGN-IN CLASS, read whole by the chair before it joins): in the tab
+  lines of `src/components/auth/AuthPanel.jsx` alone, the current tab's letters `GOLD_DEEP` (gold-700, `#8C6F32`), the
+  other tab's `swatch['#6B5340']`; the underline (the gold), weights, sizes, words and boxes unchanged. MEASURED BY
+  PIXELS on the dev server (e2e mode, signed out), each word's own ground (its text box, the letters made transparent),
+  the ink against its worst pixel, each tab current in turn, at 1440 and 390, old and new alike on every ground pixel
+  255 251 245: OLD the current tab 2.33 to 1, the other 3.57; NEW the current tab 4.59 to 1, the other 6.94. Both reach
+  4.5 to 1. The 38 files that name the sign-in panel, run by name: 359 pass. No case pinned the tabs' ink. Pictures old
+  beside new, each tab current: `pictures/ink-{old,new}-tabs-{signin,create}-{1440,390}.jpg`. The scratch measure: a
+  Playwright script opens "Sign in" from the header, presses each tab, reads the word's text box by a Range, sets its
+  colour transparent, screenshots that box, decodes it in a canvas, and takes the lowest WCAG ratio of the computed ink
+  against every pixel.
+
+- S5'S CHANGED ROWS, BUILT BUT ROWS 143 AND 144 (the push after the ink; SECURITY CLASS): row 134, "Stay signed in on
+  this device" (`src/copy/en.js` `auth.rememberMe`); row 140, MEASURED FIRST: the dialog's one submit press
+  (`AuthPanel.jsx`) runs the sign-in or the account's creation by its mode, so its wait is named, "Signing in..." under
+  Sign in and "Creating account..." under Create account (two new keys of `auth.button`); the presses of the reset
+  flow (`ForgotPasswordFlow.jsx`) and of the new password page (`SetNewPasswordPage.jsx`) cannot be named by this row
+  and keep "Working..."; "Sending..." kept. Row 139 the owner's, unchanged. ROWS 143 AND 144 ARE A STOP SENT TO THE
+  CHAIR, NOTHING OF THEM BUILT: their ruled "Too many attempts. Try again later." is a retired form of the one list
+  (T-49 point 4), and `tests/lint/oneList.walker.test.js` "every retired word in the reach is a row of the register"
+  goes red on it; building it would need a register row that lets the file off that guard (a kept stop). Cases moved:
+  `tests/copy/copy.test.js` and `e2e/flow-b-auth-credits-ai.spec.js` (row 134), each with a note. Run by name (the
+  sign-in panel's 38 files, the copy tests and the files that read `auth.*` of `en.js`): every red is red on the base
+  too (vendorPdfLazy 1, wordsBuildC.pins 1, docCounts 1, aboutCurrent 1, galleryPage 2, oneList.walker's "only
+  shrinks" 1, sourceCitationIntegrity 2). Pictures, the dialog at the base beside it now:
+  `pictures/s5-{old,new}-signin-{1440,390}.jpg` (the old is the base, so its tabs' ink is the old ink too). The waits
+  are not pictured: the local build holds no server, so its presses do not wait.
+
+- THE CHAIR'S READINGS: S3 (`191a71f0bfdd`) STANDS (12:56) and joins merge 17; S2 and S4 STAND (13:12), row 107 as
+  chosen; the tabs' ink STANDS (13:16). Its two small things of 12:56, pushed after S5: the comment above
+  `chronicleLine` names the ruling of row 35; TABLE.md rows 95 and 96 carry the built form "parts of the town".
+
+- ROWS 143 AND 144, RULED (a) BY THE CHAIR AT 13:23 UTC AND BUILT (the last push): every line as ruled in `src/copy/en.js`
+  but "Too many attempts. Try again in a few minutes.", kept in both (no register row granted; the one list's guard
+  unchanged). By the same word, the one literal "Sign-in failed. Please try again." in `src/lib/auth.js` and
+  `src/lib/authSecurity.js` is now "Sign-in did not complete. Try again."; nothing else in either file. Run by name (the
+  32 files that name either module, the sign-in panel's 38, the copy tests, the files that read `auth.*`): every red is
+  red on the base too (adding forgotPasswordFlow 5, publicIdentitySingleRender 1, lifecycleRoundTrip 2,
+  evictedSaveRenewalOrder 5 to the list above). S5 (`3ad1d73b4b52`) STANDS (13:23).
+
 ## FOR THE MERGER (WORDS NEW 2)
 
+- `src/lib/auth.js` and `src/lib/authSecurity.js`: one returned literal each.
+
+- `src/copy/en.js` (`auth.button`: two keys and a comment; `auth.rememberMe`).
+- `src/components/auth/AuthPanel.jsx` (PAPER 5 works on the sign-in dialog's checks): the theme import and the tab
+  button's `color` line, with two comment lines above it.
+- `src/components/settlements/SettlementCard.jsx` (one line), `SaveQuotaMeter.jsx` (one span's style),
+  `SampleDashboard.jsx` and `SampleCard.jsx` (a size and two inks, their imports).
+- `src/components/compendium/CatalogTabs.jsx` (CURES AFTER 15's and the town fit's lanes touch it): one label in
+  `InstitutionFacts` with a comment line above it, and the no-match line.
 - `src/copy/sharing.js` (keys `chronicleLine`, `linkCaption`, `narrated`, `narratedOnWithheld`, `narratedOnOpen`,
   `narratedOff`, `changes`) and `src/copy/shareSettings.js` (keys `choicePublicNote`, `choiceLinkNote`, `toLinkNote`,
   `galleryTitleNote`): the closed EDIT PAGE 6's files, which EDIT TABS 6 may touch for the Sharing form's presses; only
@@ -126,6 +198,13 @@ or `public/` changes on this lane before that ruling.
 
 - WORDS NEW 2, S3: the eight case files named under WORDS NEW 2: THE BUILD, each pinned line moved to its ruled line
   (rows 33, 34, 35, 37, 49, 58, 59, 80, 81, 82); the cause: the chair's ruling of 12:18 UTC on 2026-12-19.
+- WORDS NEW 2, S2: `tests/ui/compendiumInstitutionsPage.test.jsx` and `tests/ui/compendiumGrammar.test.jsx`, old
+  "Priority slider", new "Priority"; the cause: row 104 of the same ruling.
+- WORDS NEW 2, S4: `tests/ui/bookmarkLinesSwitch.test.jsx` (old "Canon. Names locked", new "Canon: names locked") and
+  `tests/components/lookSiteLibrarySample.test.jsx` (the label's ink, old MUTED, new `swatch['#6B5340']`); the cause:
+  row 118 and the Library's letters of the same ruling.
+- WORDS NEW 2, S5: `tests/copy/copy.test.js` and `e2e/flow-b-auth-credits-ai.spec.js`, old "Remember me on this
+  device", new "Stay signed in on this device"; the cause: row 134 of the same ruling.
 - `tests/components/forgingScreen.test.jsx` and `tests/components/pipelineRevealSteps.test.jsx`: `STEP_IDS`, old
   `resolveNeighbour`, new `generateEconomy`; the cause: the ruled row 6 takes that step's label away.
 
@@ -149,24 +228,13 @@ beside new at 1440 and 390 under `pictures/`; one message to the chair a push wi
 stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 
 1. DONE: S1 (`f19d826ccf20`).
-2. DONE but row 71: S3 but its town rows (this push; its sha in the chair's message). ROW 71 IS A STOP SENT TO THE
-   CHAIR: build it only as the chair rules (`src/components/editKit/PartMarks.jsx` line 79, its `aria-label` and
-   `title`; its pins: `tests/components/editKitHistory.test.jsx` 74, `tests/security/editTabsNpcs.test.jsx` 196,
-   `tests/security/editPageNameOnly.test.jsx` 252). Read the chair's file (Z entries newer than 12:34) for the ruling.
-3. S2 (`src/components/compendium/CatalogTabs.jsx`): the fold's label "Priority" (rows 90 and 104, the display in
-   `InstitutionFacts`), and row 109's line as drafted; words for small counts.
-4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); THE LIBRARY'S LETTERS: its two sentences at 14 px, its
-   samples' label and facts in `#6B5340` (by the swatch, no colour written by hand). Rows 111, 112, 116 are the owner's
-   and stay unchanged.
-5. THE SIGN-IN TABS' INK, its own push, SIGN-IN CLASS (read whole by the chair before it joins): in the tab lines of
-   `src/components/auth/AuthPanel.jsx` alone, ink only: the current tab's letters take `GOLD_DEEP` (gold-700,
-   `#8C6F32`), the other tab's take `swatch['#6B5340']`; underline, weights, sizes, words and boxes unchanged. Measure by
-   pixels (each word's own ground, its worst pixel, at 1440 and 390, old beside new; old: the current tab 2.33 to 1,
-   the other 3.57 to 1). Each must reach 4.5 to 1 on its worst pixel; if either does not, push nothing and send the
-   measure.
-6. S5's changed rows (134, 140 measured first: each press's wait names its step, "Signing in..." under Sign in,
-   "Creating account..." under Create account, a press that cannot be named keeps "Working..."; 143, 144 in
-   `src/copy/en.js` `auth`). Row 139 is the owner's, unchanged. SECURITY CLASS.
+2. DONE: S3 but its town rows (`191a71f0bfdd`); row 71 kept as it stands by the chair's word of 12:52.
+3. DONE: S2 (`4e18e86f03a7`).
+4. DONE: S4 with the Library's letters (`ef63a0b8c005`).
+5. DONE: THE SIGN-IN TABS' INK (`563f331606a8`): 4.59 and 6.94 to 1.
+6. DONE: S5 (`3ad1d73b4b52`), and rows 143 and 144 as ruled (a) at 13:23, with the two lib literals (the last push).
+   NOTHING IS LEFT OF THIS LANE'S BUILD. WORDS NEW 2 CLOSED at its last push; the lane joins only at the sha the chair
+   names. Open for the owner: the choices in this file for striking.
 7. S3-G and rows 95 to 97 are the town lane's; nothing of them here.
 8. A STOP (a ruled word that would claim a protection, move a line of a plan, price, money, legal text or consent, or
    weaken what a page tells a maker about what it shows): send it to the chair and end the turn.

@@ -89,9 +89,11 @@ describe('NextActionRail — the "Actions" panel census', () => {
     // Share may sit under "Show more" (5-item cap) — reveal it.
     const more = screen.queryByRole('button', { name: /show \d+ more/i });
     if (more) fireEvent.click(more);
-    expect(screen.getByRole('button', { name: 'Share' })).toBeTruthy();
+    // RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages: it stands only in the bookmark of the Sharing
+    // page; was `getByRole('button', { name: 'Share' })` present
+    expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
     // Export Image is WITHHELD (the owner, 2026-09-19): its map is still being made.
-    // anchored: Share is proven present on the line above, so this rail rendered.
+    // anchored: Session mode and Full editor are proven present above, so this rail rendered.
     expect(screen.queryByRole('button', { name: 'Export Image' })).toBeNull();
   });
 

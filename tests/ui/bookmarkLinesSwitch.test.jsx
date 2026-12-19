@@ -137,7 +137,8 @@ describe('the bookmark\'s two switches', () => {
       if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
       cleanup();
       const canon = menu(save('canon'), vi.fn());
-      expect(canon.some((w) => /Canon\. Names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
+      // RE-AIMED to the ruled line (row 118 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+      expect(canon.some((w) => /Canon: names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
       expect(canon.includes('Canonize')).toBe(false);
       cleanup();
     }
