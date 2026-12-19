@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19) DONE; (A11) next, then (TW))
+# EDIT TABS: STATE (EDIT TABS 8: (P45), (R1s), (M19), (A11) DONE; (TW) next)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1228,16 +1228,18 @@ alone, red first, a plant each; at each push one line to the chair (full sha, co
   (P45) DONE (`db163bb0993c`): see UNIT (P45) above.
   (R1s) DONE (`b61ae1c57405`): see UNIT (R1s) above. Both READ WHOLE by the chair: EACH STANDS (16:16 and 16:27 UTC).
   THE CHAIR'S ORDER OF 16:27 AND 16:54 UTC, each its own push with one line to the chair:
-  (M19) DONE (this push): merge 19 (`50766d2305f39dc80220a2dde8e16ba398fc9975`, on `lane/fifth-join-2026-12-13`) taken by one plain
+  (M19) DONE (`16278783d24b`): merge 19 (`50766d2305f39dc80220a2dde8e16ba398fc9975`, on `lane/fifth-join-2026-12-13`) taken by one plain
       merge, no file met. Run by name after: every `tests/security/editPage*`, `editTabs*`, `editKit*` file (the agreement cases among
       them), `editModeSharedCopy.pglite`, and the merge's changed files of this lane's ground (`tests/components/editKitPage`,
       `freshSaveSharingPage`, `lookPanelsEditFace`, `tests/design/blotCurrentSectionLink`, `tests/ui/bookmarkLinesSwitch`,
       `makerSharingFromBefore`, `makerSharingLive`) with the four files that read the rail's sheet: 58 files, 628 of 628 green.
-  (A11) NEXT: the agreement case's held row (the table's T11), in `tests/security/editTabsAgreement.pglite.test.jsx`, all three arms
-      green on the merged tree; red first in scratch on a tree from before the server's unit (B) (`13796e3dc073`), e.g. the edit-mode
-      lane at `08caa363e9fe`; a plant ((B)'s cut taken out in scratch) reds its server arm; never pushed red. Its label and its one
-      line here are the chair's sentence: "what a share holds back to start with is not sent by the server, on any road, exactly as
-      what the page holds back is not drawn". The particulars came by message only (16:27 UTC); a successor asks the chair for them.
+  (A11) DONE (this push): the agreement case's held row, A11 in `tests/security/editTabsAgreement.pglite.test.jsx`: "what a share
+      holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn". All three
+      arms GREEN on the merged tree (9 of 9). RED FIRST in scratch on this tree with migration 225 as it stood before the server's unit
+      (B) (`fcfc832ca`, the parent of `13796e3dc073`; the chair's example `08caa363e9fe` already holds (B)): the server arm red, the
+      other eight rows green. PLANT in scratch ((B)'s cut taken out of today's 225 by its own diff reversed): the server arm red.
+      Nothing of the tree changed by either; sha256 of 225 and of the case equal after. By name after: every `editPage*`, `editTabs*`,
+      `editKit*` file, 46 files, 368 of 368 green. Test only.
   (TW) THEN: "a finding sent by message, cured under the line rule's guarantee" (the chair's message of 16:54 UTC): a measure by
       message first, the cure only on the chair's word. Its particulars come by message only; a successor asks the chair for them. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
       `npx vite preview --mode e2e --outDir <scratch>/site --port 4601 --strictPort`; a scratch Playwright config outside the tree
@@ -1443,7 +1445,7 @@ name and why, and the context used; that line ends the turn; STATE and this plan
   (e) L4 (the text under FOR THE SERVER'S NEXT UNIT): stays unpushed until the chair names the server's unit (2); THE CHAIR'S 06:33
       POINT 2: make the case read a home that is the record itself (`rec #> '{}'`) as an empty list, as the kit says it (not one empty
       string); keep the changed text there. If L4 is not read by the chair by about 07:50 UTC, the lane goes to the merger without it.
-  T11: one row of the table is held for the server's held unit (B); it went to the chair by message.
+  T11: one row of the table was held for the server's held unit (B); it went to the chair by message. BUILT as A11 by EDIT TABS 8.
 The order as it stood: Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
 `docs/chair/2026-12-18/twenty-third/seats/SEAT-EDIT-TABS-4.txt` on the chair's record once filed): THIS LANE IS THE ONE BRANCH OF EDIT
 MODE. Build what is ordered and nothing beside it (the owner's rule); a gap is closed by the smallest thing, named FOR STRIKING here.
