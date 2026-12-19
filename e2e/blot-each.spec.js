@@ -3,8 +3,9 @@
  * the ink blot buttons, every single one is unique to each other"; the twenty-third chair's Z-14 point 3 (e)).
  *
  * On the built site, at 1,440:
- *   (1) every control on three busy pages (the landing, Create, a made draft) wears its own outline, and the same one after a
- *       reload;
+ *   (1) on three busy pages (the landing, Create, a made draft) every control's name has its own outline (two controls of one
+ *       name wear one, by the chair's rule of 07:23 UTC: a function of the control's own stable name and nothing else), and the
+ *       same after a reload;
  *   (2) the outlines differ in what is painted, not in their strings alone: six of them, each painted as a mask of one size,
  *       give six different pictures;
  *   (3) NO JUMP: the outline a blot shows on the first frame its ink appears is its own, final one.
@@ -31,21 +32,27 @@ async function open(page, path) {
 /** Each dealt control's words and its two outlines, in the page's order. */
 const outlines = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({
   words: el.textContent.trim().slice(0, 30), calm: el.style.getPropertyValue('--blot-own-calm'), tight: el.style.getPropertyValue('--blot-own-tight'),
+  // the control's own stable name (lib/blotDeal.js nameOf): its kind and its words, figures taken out
+  name: `${[...el.classList].filter((c) => !/^(is-|oc-m-)/.test(c)).sort().join('.')}|${((el.textContent || '').trim() || el.getAttribute('aria-label') || '').replace(/[0-9][0-9.,:%]*/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80)}`,
 })), DEALT);
 
 test.describe('every blot its own outline', () => {
   test.beforeEach(({ page: _page }, testInfo) => { test.skip(testInfo.project.name === 'mobile-safari', 'at 1,440'); });
 
   for (const path of ['/', '/create', '/forge']) {
-    test(`(1) ${path === '/forge' ? 'a made draft' : path}: every control its own outline, the same after a reload`, async ({ page }) => {
+    test(`(1) ${path === '/forge' ? 'a made draft' : path}: every name its own outline, the same after a reload`, async ({ page }) => {
       test.setTimeout(150_000);
       await page.setViewportSize({ width: 1440, height: 900 });
       await open(page, path);
       const first = await outlines(page);
       expect(first.length, 'presence control: the page holds dealt controls').toBeGreaterThan(5);
       for (const o of first) { expect(o.calm, o.words).toMatch(/^url\("data:image\/svg\+xml,/); expect(o.tight, o.words).toMatch(/^url\("data:image\/svg\+xml,/); }
-      expect(new Set(first.map((o) => o.calm)).size, 'no two calm outlines alike').toBe(first.length);
-      expect(new Set(first.map((o) => o.tight)).size, 'no two tight outlines alike').toBe(first.length);
+      // THE CHAIR'S RULE OF 07:23 UTC: an outline is a function of the control's own stable name and nothing else, so two
+      // controls of one name wear one outline, and controls of different names wear different ones
+      const names = new Set(first.map((o) => o.name));
+      expect(new Set(first.map((o) => o.calm)).size, 'one calm outline a name').toBe(names.size);
+      expect(new Set(first.map((o) => o.tight)).size, 'one tight outline a name').toBe(names.size);
+      for (const o of first) expect(first.filter((q) => q.name === o.name).every((q) => q.calm === o.calm), o.name).toBe(true);
       // the painted patch reads the control's own outline (a blot's, or a press's under the pointer)
       const worn = await page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((el) => getComputedStyle(el, '::before').maskImage.startsWith('url('))
         .map((el) => [getComputedStyle(el, '::before').maskImage, el.style.getPropertyValue('--blot-own-calm'), el.style.getPropertyValue('--blot-own-tight')])

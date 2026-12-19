@@ -11,6 +11,7 @@ ee7fc9ed...9357, matched). Base: the combined copy `lane/fifth-join-2026-12-13` 
 |---|---|---|
 | (B0) measure | sent to the chair by message | n/a |
 | (B1) the area that reacts, and no box | BUILT, pushed | see the push message (this commit) |
+| (B5) a blot's outline depended on the store's state on five guarded pages; cured at its root (the chair's order of 07:23 UTC) | BUILT, pushed | the commit after 7c4345f786a9 |
 | (B4) the inks file moved out of the outlines' folder (the chair's ruling (i) of 06:02 UTC) | BUILT, pushed | the commit after a3a8ea7d58de |
 | (B3) the hand-written buttons draw no box before the late sheet (the chair's word of 05:48 UTC) | BUILT, pushed | the commit after 1ab8a63aafaf |
 | (B2) every blot its own outline | BUILT, pushed | see the push message (the commit after 7fa4b9305c9d) |
@@ -165,6 +166,35 @@ Unit files of the touched components: 385 green, and 3 red that are red on the (
 FIRST PAINT, before and after (B3): html 7,257 / 7,257; blocking CSS 22,907 / 22,907; entry and preload JS 1,323,125 /
 1,323,125. No ceiling raised.
 
+## (B5) THE STORE-STATE FINDING (the chair's order of 07:23 UTC; by label only)
+
+FINDING: a blot's outline depended on the store's state on five guarded pages. Cured at its root.
+THE RULE (the chair's): A BLOT'S OUTLINE IS A FUNCTION OF THE CONTROL'S OWN STABLE NAME AND NOTHING ELSE. It never depends on
+how many controls were drawn before it, on what the store holds, on a measured size, on a label's live text where that text
+carries a count or a name from the store, or on time. On every page the markup with a filled store equals the markup with an
+empty store, letter for letter.
+WHAT MOVED (measured): the deal's key held a running counter that lived as long as the page did (a control's place among
+earlier dealt controls of the same words, and the set of noises already worn). A second drawing of the same controls on one
+page therefore dealt them other numbers.
+CURE, in the one place the number is made (`src/lib/blotDeal.js`): `nameOf(el)` is the control's kind (its classes, less
+the state classes) and its words with every figure taken out (or its label where it has no words). The deal reads that alone.
+The page's address, the counter and the page's set of worn noises are gone. The recipe's re-deal for the words' cover reads
+the name alone. No guard and no security file was touched.
+CONSEQUENCE, FOR STRIKING: two controls of one name now wear one outline. `e2e/blot-each.spec.js` (1) was re-aimed. Old: no
+two controls on a page alike. New: one outline per name, and different names wear different outlines.
+RESIDUAL, NAMED: a control whose words carry a NAME from the store (for example a town's name in a button) still takes that
+name into its key. No generic way to tell such a name from a fixed label was built. The five guarded pages are green.
+CASES: the five security files, run by name with one worker. On 7c4345f786a9: dailyLife 3 of 4 red, sessionNotices 2 of 3,
+cardFocus 3 of 7, campaignParts 3 of 5, openingPanels 3 of 8. After the cure: 4/4, 3/3, 7/7, 5/5, 8/8 green. New case
+`tests/components/blotDealStable.test.jsx`: the same controls dealt with an empty store and after other controls (a
+filled store, with a count in a label), and the markup is equal. It is red with a plant that restores the running counter
+(2 of 2 red). The plant is out, and the file's sha256 is equal before and after
+(b7ce723cd4bf1800311a065d9ea08872d6f855a2453b1609dae5a1ad22ff0d50).
+Green by name: blotRecipe, blotOutlines (the generator's check), blotNoBoxBeforeSheet, buttonInkBlot (60); blot-each,
+blot-reach, look-buttons-guarantees (31 browser cases).
+PICTURES: every outline took a new number, so each blot's shape moved, within the same family. The (B2) pictures and their
+contact sheet were taken again at this tip.
+
 ## (B4) WHAT IS BUILT (the chair's ruling of 06:02 UTC, cure (i))
 
 `src/styles/blot/blot-inks.css` moved to `src/styles/blot-inks.css` (git mv, content unchanged). One line each in:
@@ -241,6 +271,9 @@ its mask block), `src/styles/organicEditStack.css` (`.lk-edit-tab[aria-selected=
 Nothing yet. No stored picture or figure was moved.
 
 ## RESUME PLAN (for a builder on another account)
+
+NOTED, NOT ORDERED (the chair, 07:23 UTC): where two buttons stand close, their inked patches run together.
+
 
 1. `git fetch origin lane/blot-each-2026-12-19` and check out its tip. Run `npm ci`. Build with
    `npx vite build --mode e2e --outDir <scratch>/dist`, serve it with
