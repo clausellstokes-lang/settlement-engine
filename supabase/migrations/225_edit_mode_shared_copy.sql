@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -753,11 +753,25 @@ as $$
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
 
+-- (EDIT MODE 14, THE CHRONICLE WIDENED) The page's own letter folding (a regular expression with the `i` flag compares each code
+-- unit by its upper case where that is one code unit, never folding a letter past ASCII into ASCII), as one map read from the
+-- page's own runtime by the generator (pageFold.mjs): the database's own letter rules never change what is withheld.
+create or replace function public._page_fold(t text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select translate(t, 'abcdefghijklmnopqrstuvwxyzµàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿāăąćĉċčďđēĕėęěĝğġģĥħĩīĭįĳĵķĺļľŀłńņňŋōŏőœŕŗřśŝşšţťŧũūŭůűųŵŷźżžƀƃƅƈƌƒƕƙƚƛƞơƣƥƨƭưƴƶƹƽƿǅǆǈǉǋǌǎǐǒǔǖǘǚǜǝǟǡǣǥǧǩǫǭǯǲǳǵǹǻǽǿȁȃȅȇȉȋȍȏȑȓȕȗșțȝȟȣȥȧȩȫȭȯȱȳȼȿɀɂɇɉɋɍɏɐɑɒɓɔɖɗəɛɜɠɡɣɤɥɦɨɩɪɫɬɯɱɲɵɽʀʂʃʇʈʉʊʋʌʒʝʞͅͱͳͷͻͼͽάέήίαβγδεζηθικλμνξοπρςστυφχψωϊϋόύώϐϑϕϖϗϙϛϝϟϡϣϥϧϩϫϭϯϰϱϲϳϵϸϻабвгдежзийклмнопрстуфхцчшщъыьэюяѐёђѓєѕіїјљњћќѝўџѡѣѥѧѩѫѭѯѱѳѵѷѹѻѽѿҁҋҍҏґғҕҗҙқҝҟҡңҥҧҩҫҭүұҳҵҷҹһҽҿӂӄӆӈӊӌӎӏӑӓӕӗәӛӝӟӡӣӥӧөӫӭӯӱӳӵӷӹӻӽӿԁԃԅԇԉԋԍԏԑԓԕԗԙԛԝԟԡԣԥԧԩԫԭԯաբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքօֆაბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰჱჲჳჴჵჶჷჸჹჺჽჾჿᏸᏹᏺᏻᏼᏽᲀᲁᲂᲃᲄᲅᲆᲇᲈᲊᵹᵽᶎḁḃḅḇḉḋḍḏḑḓḕḗḙḛḝḟḡḣḥḧḩḫḭḯḱḳḵḷḹḻḽḿṁṃṅṇṉṋṍṏṑṓṕṗṙṛṝṟṡṣṥṧṩṫṭṯṱṳṵṷṹṻṽṿẁẃẅẇẉẋẍẏẑẓẕẛạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹỻỽỿἀἁἂἃἄἅἆἇἐἑἒἓἔἕἠἡἢἣἤἥἦἧἰἱἲἳἴἵἶἷὀὁὂὃὄὅὑὓὕὗὠὡὢὣὤὥὦὧὰάὲέὴήὶίὸόὺύὼώᾰᾱιῐῑῠῡῥⅎⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿↄⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⰰⰱⰲⰳⰴⰵⰶⰷⰸⰹⰺⰻⰼⰽⰾⰿⱀⱁⱂⱃⱄⱅⱆⱇⱈⱉⱊⱋⱌⱍⱎⱏⱐⱑⱒⱓⱔⱕⱖⱗⱘⱙⱚⱛⱜⱝⱞⱟⱡⱥⱦⱨⱪⱬⱳⱶⲁⲃⲅⲇⲉⲋⲍⲏⲑⲓⲕⲗⲙⲛⲝⲟⲡⲣⲥⲧⲩⲫⲭⲯⲱⲳⲵⲷⲹⲻⲽⲿⳁⳃⳅⳇⳉⳋⳍⳏⳑⳓⳕⳗⳙⳛⳝⳟⳡⳣⳬⳮⳳⴀⴁⴂⴃⴄⴅⴆⴇⴈⴉⴊⴋⴌⴍⴎⴏⴐⴑⴒⴓⴔⴕⴖⴗⴘⴙⴚⴛⴜⴝⴞⴟⴠⴡⴢⴣⴤⴥⴧⴭꙁꙃꙅꙇꙉꙋꙍꙏꙑꙓꙕꙗꙙꙛꙝꙟꙡꙣꙥꙧꙩꙫꙭꚁꚃꚅꚇꚉꚋꚍꚏꚑꚓꚕꚗꚙꚛꜣꜥꜧꜩꜫꜭꜯꜳꜵꜷꜹꜻꜽꜿꝁꝃꝅꝇꝉꝋꝍꝏꝑꝓꝕꝗꝙꝛꝝꝟꝡꝣꝥꝧꝩꝫꝭꝯꝺꝼꝿꞁꞃꞅꞇꞌꞑꞓꞔꞗꞙꞛꞝꞟꞡꞣꞥꞧꞩꞵꞷꞹꞻꞽꞿꟁꟃꟈꟊꟍ꟏ꟑꟓꟕꟗꟙꟛꟶꭓꭰꭱꭲꭳꭴꭵꭶꭷꭸꭹꭺꭻꭼꭽꭾꭿꮀꮁꮂꮃꮄꮅꮆꮇꮈꮉꮊꮋꮌꮍꮎꮏꮐꮑꮒꮓꮔꮕꮖꮗꮘꮙꮚꮛꮜꮝꮞꮟꮠꮡꮢꮣꮤꮥꮦꮧꮨꮩꮪꮫꮬꮭꮮꮯꮰꮱꮲꮳꮴꮵꮶꮷꮸꮹꮺꮻꮼꮽꮾꮿａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ', 'ABCDEFGHIJKLMNOPQRSTUVWXYZΜÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞŸĀĂĄĆĈĊČĎĐĒĔĖĘĚĜĞĠĢĤĦĨĪĬĮĲĴĶĹĻĽĿŁŃŅŇŊŌŎŐŒŔŖŘŚŜŞŠŢŤŦŨŪŬŮŰŲŴŶŹŻŽɃƂƄƇƋƑǶƘȽꟜȠƠƢƤƧƬƯƳƵƸƼǷǄǄǇǇǊǊǍǏǑǓǕǗǙǛƎǞǠǢǤǦǨǪǬǮǱǱǴǸǺǼǾȀȂȄȆȈȊȌȎȐȒȔȖȘȚȜȞȢȤȦȨȪȬȮȰȲȻⱾⱿɁɆɈɊɌɎⱯⱭⱰƁƆƉƊƏƐꞫƓꞬƔꟋꞍꞪƗƖꞮⱢꞭƜⱮƝƟⱤƦꟅƩꞱƮɄƱƲɅƷꞲꞰΙͰͲͶϽϾϿΆΈΉΊΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΣΤΥΦΧΨΩΪΫΌΎΏΒΘΦΠϏϘϚϜϞϠϢϤϦϨϪϬϮΚΡϹͿΕϷϺАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏѠѢѤѦѨѪѬѮѰѲѴѶѸѺѼѾҀҊҌҎҐҒҔҖҘҚҜҞҠҢҤҦҨҪҬҮҰҲҴҶҸҺҼҾӁӃӅӇӉӋӍӀӐӒӔӖӘӚӜӞӠӢӤӦӨӪӬӮӰӲӴӶӸӺӼӾԀԂԄԆԈԊԌԎԐԒԔԖԘԚԜԞԠԢԤԦԨԪԬԮԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔՕՖᲐᲑᲒᲓᲔᲕᲖᲗᲘᲙᲚᲛᲜᲝᲞᲟᲠᲡᲢᲣᲤᲥᲦᲧᲨᲩᲪᲫᲬᲭᲮᲯᲰᲱᲲᲳᲴᲵᲶᲷᲸᲹᲺᲽᲾᲿᏰᏱᏲᏳᏴᏵВДОСТТЪѢꙊᲉꝽⱣꟆḀḂḄḆḈḊḌḎḐḒḔḖḘḚḜḞḠḢḤḦḨḪḬḮḰḲḴḶḸḺḼḾṀṂṄṆṈṊṌṎṐṒṔṖṘṚṜṞṠṢṤṦṨṪṬṮṰṲṴṶṸṺṼṾẀẂẄẆẈẊẌẎẐẒẔṠẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸỺỼỾἈἉἊἋἌἍἎἏἘἙἚἛἜἝἨἩἪἫἬἭἮἯἸἹἺἻἼἽἾἿὈὉὊὋὌὍὙὛὝὟὨὩὪὫὬὭὮὯᾺΆῈΈῊΉῚΊῸΌῪΎῺΏᾸᾹΙῘῙῨῩῬℲⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯↃⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⰀⰁⰂⰃⰄⰅⰆⰇⰈⰉⰊⰋⰌⰍⰎⰏⰐⰑⰒⰓⰔⰕⰖⰗⰘⰙⰚⰛⰜⰝⰞⰟⰠⰡⰢⰣⰤⰥⰦⰧⰨⰩⰪⰫⰬⰭⰮⰯⱠȺȾⱧⱩⱫⱲⱵⲀⲂⲄⲆⲈⲊⲌⲎⲐⲒⲔⲖⲘⲚⲜⲞⲠⲢⲤⲦⲨⲪⲬⲮⲰⲲⲴⲶⲸⲺⲼⲾⳀⳂⳄⳆⳈⳊⳌⳎⳐⳒⳔⳖⳘⳚⳜⳞⳠⳢⳫⳭⳲႠႡႢႣႤႥႦႧႨႩႪႫႬႭႮႯႰႱႲႳႴႵႶႷႸႹႺႻႼႽႾႿჀჁჂჃჄჅჇჍꙀꙂꙄꙆꙈꙊꙌꙎꙐꙒꙔꙖꙘꙚꙜꙞꙠꙢꙤꙦꙨꙪꙬꚀꚂꚄꚆꚈꚊꚌꚎꚐꚒꚔꚖꚘꚚꜢꜤꜦꜨꜪꜬꜮꜲꜴꜶꜸꜺꜼꜾꝀꝂꝄꝆꝈꝊꝌꝎꝐꝒꝔꝖꝘꝚꝜꝞꝠꝢꝤꝦꝨꝪꝬꝮꝹꝻꝾꞀꞂꞄꞆꞋꞐꞒꟄꞖꞘꞚꞜꞞꞠꞢꞤꞦꞨꞴꞶꞸꞺꞼꞾꟀꟂꟇꟉꟌ꟎Ꟑ꟒꟔ꟖꟘꟚꟵꞳᎠᎡᎢᎣᎤᎥᎦᎧᎨᎩᎪᎫᎬᎭᎮᎯᎰᎱᎲᎳᎴᎵᎶᎷᎸᎹᎺᎻᎼᎽᎾᎿᏀᏁᏂᏃᏄᏅᏆᏇᏈᏉᏊᏋᏌᏍᏎᏏᏐᏑᏒᏓᏔᏕᏖᏗᏘᏙᏚᏛᏜᏝᏞᏟᏠᏡᏢᏣᏤᏥᏦᏧᏨᏩᏪᏫᏬᏭᏮᏯＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ');
+$$;
+revoke all on function public._page_fold(text) from public, anon, authenticated;
+
 -- (EDIT MODE 13, the chair's ruling of 09:26 UTC) ONE MORE CONSEQUENCE THE SERVER MATCHES, THE CHRONICLE: a read's chronicle drops
--- each line naming a house the cut removes, by the page's own rule (galleryVeil.js :: veilChronicle over applyVeil's hidden houses):
--- each such house of the record's list of houses gives its name and its id, and each as the event registry prints it
--- (printedAsTarget); a line whose summary holds one of them as whole words, in any case, is withheld. `rec` is the record before the
--- cut, `closed` the read's closed cards.
+-- each line naming a house the cut removes. (EDIT MODE 14, THE CHRONICLE WIDENED) On every road the server drops at least every line
+-- the page drops (galleryVeil.js :: veilChronicle): the spellings are read from THE ONE GATHERING the house cut also reads
+-- (_closed_house_forms), over every list of houses of every record the read serves or forges from (`rec`, a record or an array of
+-- them: the stored record or the pressed copy, and the narrated copy where the share is narrated); a line whose summary holds one of
+-- them as whole words, in any case by the page's own folding (_page_fold), is withheld. `closed` is the read's closed cards.
 create or replace function public._closed_chronicle_cut(chron jsonb, rec jsonb, closed text[])
 returns jsonb
 language plpgsql
@@ -770,17 +784,11 @@ begin
   if jsonb_typeof(chron) is distinct from 'array' or cardinality(closed) = 0 then
     return chron;
   end if;
-  select coalesce(array_agg(distinct n.t), '{}'::text[]) into names
-    from jsonb_array_elements(case when jsonb_typeof(rec -> 'institutions') = 'array' then rec -> 'institutions' else '[]'::jsonb end) as i(v)
-   cross join lateral (values (public._gallery_veil_card_id('institution', i.v))) as k(id)
-   cross join lateral unnest(array[case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' else '' end,
-                                   case when jsonb_typeof(i.v -> 'id') = 'string' then i.v ->> 'id' else '' end]) as f(x)
-   cross join lateral (values (regexp_replace(f.x, '^.*\.', ''))) as l(last)
-   cross join lateral unnest(array[f.x, btrim(replace(case when l.last ~ '^[a-z]' then upper(left(l.last, 1)) || substr(l.last, 2) else l.last end,
-                                                       '_', ' '))]) as n(t)
-   where jsonb_typeof(i.v) = 'object'
-     and ('whole:institution:' || coalesce(k.id, '')) = any(closed) and ('institution:' || coalesce(k.id, '')) = any(closed)
-     and btrim(n.t) <> '';
+  select coalesce(array_agg(distinct public._page_fold(f.t)), '{}'::text[]) into names
+    from jsonb_array_elements(case jsonb_typeof(rec) when 'array' then rec when 'object' then jsonb_build_array(rec) else '[]'::jsonb end) as r(j)
+   cross join lateral public._closed_house_forms(r.j, closed) as f
+   where jsonb_typeof(r.j) = 'object' and f.t is not null and btrim(f.t) <> ''
+     and (f.form <> 'slug' or char_length(f.t) >= 3);
   if cardinality(names) = 0 then
     return chron;
   end if;
@@ -788,8 +796,8 @@ begin
             from jsonb_array_elements(chron) with ordinality as e(v, n)
            where not (jsonb_typeof(e.v) = 'object' and jsonb_typeof(e.v -> 'narrativeSummary') = 'string'
                       and exists (select 1 from unnest(names) as m(t)
-                                   where (e.v ->> 'narrativeSummary')
-                                         ~* ('(^|[^A-Za-z0-9])(' || regexp_replace(m.t, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || ')($|[^A-Za-z0-9])'))));
+                                   where public._page_fold(e.v ->> 'narrativeSummary')
+                                         ~ ('(^|[^A-Za-z0-9])(' || regexp_replace(m.t, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || ')($|[^A-Za-z0-9])'))));
 end;
 $$;
 revoke all on function public._closed_chronicle_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
@@ -862,30 +870,14 @@ begin
                    cross join lateral jsonb_array_elements(case when jsonb_typeof(f.v -> 'members') = 'array' then f.v -> 'members' else '[]'::jsonb end) as m(v)) as h(c)
            where jsonb_typeof(h.c) = 'object' and ('npc:' || coalesce(public._gallery_veil_card_id('npc', h.c), '')) = any(closed)) as x;
   -- (G, the chair's ruling by message) the ids withheld with a closed house of crime or hidden house leave as a closed
-  -- person's do
-  select coalesce(array_agg(distinct s.slug) filter (where char_length(s.slug) >= 3), '{}'::text[]),
-         coalesce(array_agg(distinct s.lname) filter (where s.lname <> ''), '{}'::text[])
-    into hslug, hname
-    from (select lower(btrim(regexp_replace(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end,
-                                                     case when jsonb_typeof(i.v -> 'label') = 'string' then i.v ->> 'label' end, ''),
-                                            '[^a-zA-Z0-9]+', '_', 'g'), '_')) as slug,
-                 lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, ''))) as lname
-            from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
-                                      || coalesce((select jsonb_agg(b.value) from jsonb_each(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object'
-                                                                                                 then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
-                                                    where jsonb_typeof(b.value) = 'array'), '[]'::jsonb)) as i0(v)
-           cross join lateral (select x.v from jsonb_array_elements(case when jsonb_typeof(i0.v) = 'array' then i0.v else jsonb_build_array(i0.v) end) as x(v)) as i
-           where jsonb_typeof(i.v) = 'object'
-             and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-             and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)) as s;
-  -- (the chair's ruling by message of 16:02 UTC on 2026-12-18) the other spellings of a closed house of crime: its catalogue
-  -- name and its label in the safety list, which a maker's rename does not change
-  select coalesce(array_agg(distinct x.sp), '{}'::text[]) into hspell
-    from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
-   cross join lateral unnest(public._crime_house_spellings(i.v)) as x(sp)
-   where jsonb_typeof(i.v) = 'object'
-     and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
-     and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed);
+  -- person's do; (the chair's ruling by message of 16:02 UTC on 2026-12-18) the other spellings of a closed house of crime: its
+  -- catalogue name and its label in the safety list, which a maker's rename does not change. (EDIT MODE 14) All read from THE ONE
+  -- GATHERING (_closed_house_forms), which the chronicle cut reads too.
+  select coalesce(array_agg(distinct f.t) filter (where f.form = 'slug' and char_length(f.t) >= 3), '{}'::text[]),
+         coalesce(array_agg(distinct f.t) filter (where f.form = 'lname' and f.t <> ''), '{}'::text[]),
+         coalesce(array_agg(distinct f.t) filter (where f.form = 'crime' and f.home = 'roster'), '{}'::text[])
+    into hslug, hname, hspell
+    from public._closed_house_forms(served, closed) as f;
   if cardinality(hslug) > 0 then
     select pid || coalesce(array_agg(distinct x.id), '{}'::text[]) into pid
       from (select h.c ->> 'id' as id
@@ -1530,6 +1522,53 @@ as $$
               else lower(coalesce(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, '')) = t.canon end;
 $$;
 revoke all on function public._crime_house_spellings(jsonb) from public, anon, authenticated;
+
+-- (EDIT MODE 14, THE CHRONICLE WIDENED) THE ONE GATHERING: every spelling of each house of a record that the cut removes whole (its
+-- eye closed and the veil may hide it whole), read by the house cut (_closed_cards_cut) and the chronicle cut (_closed_chronicle_cut)
+-- alike, so the two cannot drift. The houses: the record's list of houses (`roster`; a house inside an array inside it, `nested`)
+-- and its defence lists (`defense`). The forms: `lname` the name in lower case and `slug` the name (else the label) as a slug, which
+-- the house cut withholds; `crime` the catalogue's spellings (_crime_house_spellings); `print` the stored name, the name less a
+-- trailing bracket (veilWithheld.js :: nameLessTier) and the id, each also as the event registry prints it (galleryVeil.js ::
+-- printedAsTarget: after the last full stop, the first letter raised by an explicit map from a to z, underscores to spaces).
+create or replace function public._closed_house_forms(rec jsonb, closed text[])
+returns table (home text, form text, t text)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  with h as (
+    select case when jsonb_typeof(i0.v) = 'array' then 'nested' else 'roster' end as home, i.v
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'institutions') = 'array' then rec -> 'institutions' else '[]'::jsonb end) as i0(v)
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(i0.v) = 'array' then i0.v else jsonb_build_array(i0.v) end) as i(v)
+    union all
+    select 'defense', i.v
+      from jsonb_each(case when jsonb_typeof(rec #> '{defenseProfile,institutions}') = 'object' then rec #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(b.value) = 'array' then b.value else '[]'::jsonb end) as i(v)
+  ), c as (
+    select h.home, h.v,
+           case when jsonb_typeof(h.v -> 'name') = 'string' then h.v ->> 'name' end as nm,
+           case when jsonb_typeof(h.v -> 'label') = 'string' then h.v ->> 'label' end as lb,
+           case when jsonb_typeof(h.v -> 'id') = 'string' then h.v ->> 'id' end as id
+      from h
+     where jsonb_typeof(h.v) = 'object'
+       and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed)
+       and ('institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed)
+  )
+  select c.home, 'lname', lower(btrim(coalesce(c.nm, ''))) from c
+  union all
+  select c.home, 'slug', lower(btrim(regexp_replace(coalesce(c.nm, c.lb, ''), '[^a-zA-Z0-9]+', '_', 'g'), '_')) from c
+  union all
+  select c.home, 'crime', x.sp from c cross join lateral unnest(public._crime_house_spellings(c.v)) as x(sp)
+  union all
+  select c.home, 'print', p.t
+    from c
+   cross join lateral unnest(array[c.nm, regexp_replace(c.nm, '\s*\([^)]*\)\s*$', ''), c.id]) as b(x)
+   cross join lateral (values (regexp_replace(b.x, '^.*\.', ''))) as l(last)
+   cross join lateral (values (replace(translate(left(l.last, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') || substr(l.last, 2), '_', ' '))) as r(pr)
+   cross join lateral unnest(array[b.x, btrim(r.pr), regexp_replace(r.pr, '^\s+|\s+$', '', 'g')]) as p(t)
+   where b.x is not null;
+$$;
+revoke all on function public._closed_house_forms(jsonb, text[]) from public, anon, authenticated;
 
 -- Does this house run a chain's pattern (processorMatch.js :: institutionMatchesProcessor)? A stamped house (a catalogue id) by its
 -- id alone, where the id is in the pattern's id set; a house of custom content, none; any other by its stored name. WHERE THE SERVER
@@ -2258,9 +2297,10 @@ as $$
     r.threat_level,
     r.net_votes,
     r.comment_count,
-    -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule
+    -- 225 (EDIT MODE 13; EDIT MODE 14, THE CHRONICLE WIDENED): the chronicle drops each line naming a house the cut removes, over the
+    -- served record and the narrated copy where the share is narrated
     public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end),
-      s.data, public._closed_cards(s)) as chronicle,
+      jsonb_build_array(s.data, base.j), public._closed_cards(s)) as chronicle,
     ap.external_name as author_name,
     r.aliveness,
     -- 220: the maker's public name, only when the maker has opted in to a public identity; only the public name

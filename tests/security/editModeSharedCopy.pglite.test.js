@@ -3292,10 +3292,91 @@ describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches;
     await w.owner('select public.update_shared_page($1)', [T]);
   });
 
-  it('parity: the lines the server drops are the lines the page\'s veilChronicle hides when it is given the whole record', async () => {
+  // (EDIT MODE 14, THE CHRONICLE WIDENED: the parity case becomes inclusion) every line the page hides, the server drops; the lines
+  // naming no closed house stay
+  it('inclusion: every line the page\'s veilChronicle hides, given the whole record, the server drops', async () => {
     const listed = await w.gallery((await slugs()).public_slug);
     const pageVeiled = applyVeil(toPublicSafe(TOWN), resolveVeil([], [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }]));
     const pageKeeps = veilChronicle(pageVeiled, LOG).map((e) => e.narrativeSummary);
-    expect(lines(listed.chronicle)).toEqual(pageKeeps);
+    const pageHides = LOG.map((e) => e.narrativeSummary).filter((s) => !pageKeeps.includes(s));
+    expect(pageHides.length, 'the page hides some line').toBeGreaterThan(0);
+    expect(pageHides.filter((s) => lines(listed.chronicle).includes(s))).toEqual([]);
+    expect(lines(listed.chronicle), 'the lines naming no closed house').toEqual(['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.']);
+  });
+});
+
+describe('THE CHRONICLE WIDENED (EDIT MODE 14): on every road the server drops at least every line of the chronicle the page drops', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-0000000014c1';
+  const H = {
+    market: { id: 'c14h1', name: 'Night Market', category: 'criminal' },
+    rook: { id: 'c14h2', name: 'Rook+Crown [Ltd] $1.*', category: 'criminal' },
+    cafe: { id: 'c14h3', name: 'Café Noir', category: 'criminal' },
+    dock: { id: 'inst.smugglers_cove', name: 'The Quiet Dock', category: 'criminal' },
+    lords: { id: 'c14h5', name: 'Gutter Lords (powerful)', category: 'criminal' },
+    lamp: { id: 'c14h7', name: 'Lamp Exchange', category: 'criminal' },
+  };
+  const SHADOW = { id: 'c14h6', name: 'Shadow Watch', category: 'criminal' };
+  const OPEN = { id: 'c14o', name: 'Wool Hall', category: 'economy' };
+  const TOWN = { name: 'Widened Ford', tier: 'town', npcs: [{ id: 'c14n', name: 'Ada', role: 'Reeve' }],
+    institutions: [...Object.values(H), OPEN], defenseProfile: { institutions: { watch: [SHADOW] } } };
+  // the narrated copy: the same houses, one renamed by the narration
+  const NARRATED = { ...TOWN, institutions: TOWN.institutions.map((h) => (h.id === H.lamp.id ? { ...h, name: 'Moth Exchange' } : h)) };
+  // one row each (the order's (d)); `server: true` where the server drops the line
+  const ROWS = [
+    { row: 'a name inside a longer word (kept by both)', line: 'The Night Marketeers sang.', server: false },
+    { row: 'a name holding characters a pattern treats specially', line: 'Rook+Crown [Ltd] $1.* paid its dues.', server: true },
+    { row: 'an accented name, the line in another case', line: 'CAFÉ NOIR burned at dawn.', server: true },
+    { row: 'the house printed from its id', line: 'Smugglers cove went dark.', server: true },
+    { row: 'the house\'s name less its bracket', line: 'The Gutter Lords struck.', server: true },
+    { row: 'a house in a defence list only', line: 'Shadow Watch marched at night.', server: true },
+    { row: 'a narrated copy whose house name differs from the stored record\'s', line: 'The Moth Exchange closed its doors.', server: true, narrated: true },
+  ];
+  const CONTROL = ['The Wool Hall held a fair.', 'Rain fell for a week.'];
+  const LOG = [...ROWS.map((r) => r.line), ...CONTROL].map((s, i) => ({ id: `c14e${i}`, appliedAt: `2026-02-${String(i + 1).padStart(2, '0')}T00:00:00.000Z`, narrativeSummary: s }));
+  const HIDES = [...Object.values(H), SHADOW].map((h) => ({ address: `card:institution:${CARD_KINDS.institution.idOf(h)}`, hidden: true }));
+  const lines = (chron) => (chron || []).map((e) => e.narrativeSummary);
+  const pageDrops = (rec) => {
+    const keeps = veilChronicle(applyVeil(toPublicSafe(rec), resolveVeil([], HIDES)), LOG).map((e) => e.narrativeSummary);
+    return LOG.map((e) => e.narrativeSummary).filter((s) => !keeps.includes(s));
+  };
+  const roads = async () => {
+    const slug = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    const listed = await w.gallery(slug);
+    const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    const map = ((await w.anon("select public.get_gallery_map('c14-realm') as out"))[0].out?.members || [])[0];
+    return { listed: lines(listed.chronicle), 'the preview of the Gallery\'s page': lines(preview.chronicle), "the map's member": lines(map?.chronicle) };
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, ai_data, gallery_share_narrated, gallery_member_overrides, campaign_state)
+      values ($1, $2, 'Widened Ford', 'town', $3::jsonb, $4::jsonb, true, $5::jsonb, $6::jsonb)`,
+      [T, OWNER, JSON.stringify(TOWN), JSON.stringify({ aiSettlement: NARRATED }), JSON.stringify(writeShareVeil({}, HIDES)),
+        JSON.stringify({ phase: 'canon', eventLog: LOG })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+    await w.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+      values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'c14-realm')`, [OWNER, JSON.stringify({ campaign: { settlementIds: [T] } })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('each row: the server drops its line on every road that serves the record it names; the controls stay, in order', async () => {
+    for (const [road, got] of Object.entries(await roads())) {
+      // the map's member read serves the stored record alone, never the narrated copy
+      const served = road === "the map's member" ? ROWS.filter((r) => !r.narrated) : ROWS;
+      for (const r of served) expect.soft(got.includes(r.line), `${road}: ${r.row}`).toBe(!r.server);
+      expect(got.filter((s) => CONTROL.includes(s)), `${road}: the controls`).toEqual(CONTROL);
+    }
+  });
+
+  it('inclusion: every line the page hides, given each record the road serves or forges from, the server drops', async () => {
+    const byRoad = { listed: [TOWN, NARRATED], 'the preview of the Gallery\'s page': [TOWN, NARRATED], "the map's member": [TOWN] };
+    const got = await roads();
+    for (const [road, recs] of Object.entries(byRoad)) {
+      const hidden = [...new Set(recs.flatMap(pageDrops))];
+      expect(hidden.length, `${road}: the page hides some line (the control of the case)`).toBeGreaterThan(0);
+      expect(hidden.filter((s) => got[road].includes(s)), `${road}: a line the page hides is sent`).toEqual([]);
+    }
+    // the row both keep: the page keeps it too
+    expect(pageDrops(TOWN).concat(pageDrops(NARRATED)).includes(ROWS[0].line), 'the page keeps a name inside a longer word').toBe(false);
   });
 });

@@ -40,9 +40,10 @@ gd = swap(gd, "    public._gallery_unseen_veil_addresses(fin.ov, case when s.gal
           "    public._closed_addresses_cut(public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),\n"
           "      public._closed_cards(s), fin.data),\n")
 gd = swap(gd, "    public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end) as chronicle,\n",
-          "    -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule\n"
+          "    -- 225 (EDIT MODE 13; EDIT MODE 14, THE CHRONICLE WIDENED): the chronicle drops each line naming a house the cut removes, over the\n"
+          "    -- served record and the narrated copy where the share is narrated\n"
           "    public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end),\n"
-          "      s.data, public._closed_cards(s)) as chronicle,\n")
+          "      jsonb_build_array(s.data, base.j), public._closed_cards(s)) as chronicle,\n")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
           "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
@@ -129,6 +130,10 @@ import subprocess
 cat = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/catalogIds.mjs'], capture_output=True, text=True, check=True).stdout
 assert cat.count('),') > 200, 'the catalogue is read'
 head = swap(head, '/*@CATALOG_NAMES@*/', cat)
+# (EDIT MODE 14, THE CHRONICLE WIDENED) the page's own letter folding, from the page's own runtime
+fold = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/pageFold.mjs'], capture_output=True, text=True, check=True).stdout
+assert len(fold) > 2000, 'the folding is read'
+head = swap(head, '/*@PAGE_FOLD@*/', fold)
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
 out += "\n-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────\n"

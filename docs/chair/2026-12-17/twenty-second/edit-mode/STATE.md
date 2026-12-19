@@ -1,4 +1,35 @@
-# EDIT MODE: STATE (EDIT MODE 13; succeeding EDIT MODE 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 14; succeeding EDIT MODE 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 14, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `842f42ac159adce5232ed2950cb115d781890c50`, where EDIT MODE 13 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): FIVE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (1) THE CHRONICLE
+WIDENED: on every road the server drops at least every line of the chronicle the page drops. (2) THE CENSUS OF SERVER-OWNED COLUMNS
+(the RESUME PLAN's (i)). (3) THE COST OF A PLAIN READ (the RESUME PLAN's (ii)): a measure only, by message; no bound is ever raised.
+(4) THE SERVER'S HELD UNIT (B), THE DEFAULTS' CUT. THE LAW OF (4): what a share holds back to start with is not sent by the server, on
+any road, exactly as what the page holds back is not drawn. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5):
+removing a house from a town frees nothing that was held back while it stood. The order of the units came by message only; a
+successor asks the chair for it. STATUS: see the RESUME PLAN at the foot.
+
+## (1) THE CHRONICLE WIDENED (EDIT MODE 14)
+
+THE GUARANTEE: on every road the server drops at least every line of the chronicle the page drops. Built in 225 through the
+generator: THE ONE GATHERING (`_closed_house_forms`, new, NOBODY), which the house cut (`_closed_cards_cut`, its three gatherings
+of spellings replaced by reads of it, behaviour unchanged) and the chronicle cut (`_closed_chronicle_cut`) both read; the page's
+own letter folding (`_page_fold`, new, NOBODY; its map written by the generator from `pageFold.mjs`); the listed read and its
+preview pass every record the read serves or forges from. Cases (`editModeSharedCopy`, "THE CHRONICLE WIDENED (EDIT MODE 14)"):
+seven rows, one line each, on the listed read, its preview and the map's member read; and inclusion (every line the page hides,
+given each record the road serves or forges from, the server drops). EDIT MODE 13's parity case becomes inclusion, as ordered.
+Red first on `842f42ac`: three rows red on every road that serves them, inclusion red; plants (a) out: its row red on three roads;
+(b) out: its two rows red, inclusion red; 225's sha256 equal after each (`1f6a008e4bf1...`). The particulars of the rows went to
+the chair by message.
+Run by name on the unit's tree: editModeSharedCopy 133 of 133; and, one run, 456 of 456 over servedVeilWhole, hostedDefaultGrants,
+galleryMapMemberCount, capturedHiddenPowerIds, galleryMakerIdentity, hiddenPowerAnyCase, hiddenPowerAnyCaseOnHistoryTab,
+oldRosterShapeOnPlayersPage, partyLiveVersion, servedFormerNames, servedHeldCopies, servedRefsKept, servedStaleAddresses,
+servedUnmarkedShare, servedVeilHelperGrants, veilNamesInCampaignRecord, servedVeilAddresses, ledgerLeakSql, shareOneWay,
+galleryUnlisted, gallerySanitizer, migration213AccessClosures, closedPowerFigures (23 files).
+
+Before EDIT MODE 14, EDIT MODE 13's head:
+
 
 Seat: EDIT MODE 13, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
 pointer at `fd678155438ff9b95fbcf72e715b7a254270f8eb`, where EDIT MODE 12 closed (the lane read by name, equal; no newer commit); its
@@ -715,6 +746,12 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 14, (1)) `tests/security/functionGrantClasses.js`: two rows, NOBODY, `_closed_house_forms(jsonb,text[])` and
+  `_page_fold(text)`, the functions 225 adds. `editModeSharedCopy` "THE CHRONICLE (EDIT MODE 13)": its parity case made inclusion, as
+  the order says, with the lines naming no closed house asserted kept. 225's @rollback list names `_closed_house_forms`, `_page_fold`
+  and `_closed_chronicle_cut` (the last was missing). `_closed_chronicle_cut` keeps its signature; its second argument may be an array
+  of records.
+
 - (EDIT MODE 13, the chronicle) `tests/security/functionGrantClasses.js`: one row, NOBODY, `_closed_chronicle_cut(jsonb,jsonb,text[])`, the
   function 225 adds. `tests/security/galleryMapMemberCount.pglite.test.js`: one stub, `_closed_chronicle_cut`, as the file stubs every
   helper the map's read calls, pointing at its own test.
@@ -881,7 +918,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
   `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
-  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
+  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
   re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
@@ -963,6 +1000,15 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 14 (seated at `842f42ac159a`). DONE: (1) THE CHRONICLE WIDENED (its push). NEXT, IN ORDER, EACH ITS OWN PUSH, by the
+order the chair sent by message (a successor asks the chair for it): (2) THE CENSUS: 225's two refusals also carry 212's words,
+`serverOwnedColumns`'s `changed()` gains a jsonb arm, and 225's three columns are classed SERVER; plant the guard's clause out; push,
+message, END THE TURN. (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
+before the chair's word; never raise the bound. (4) THE HELD UNIT (B): measure first by message, then build, cases labelled
+"(B) (EDIT MODE 14)", re-aims noted "RE-AIMED (B) (EDIT MODE 14)"; push, message, END THE TURN. (5) THE REMOVAL'S HELD LINES. Still
+held: K6-S (4); (C) and (D) wait for the chair's word. Base figures on this tip (run by name): editModeSharedCopy 133 of 133; the 23
+files above 456 of 456.
 
 EDIT MODE 13 (seated at `fd678155438f`), CLOSED at its line. DONE: (1) THE CHRONICLE at `d87a7bf19a96` (the chair reads it whole before the merge).
 NEXT, BEFORE (B) (the chair's order by message of 09:58 UTC), ONE PUSH OF ITS OWN: two cases red on `fd678155438f`, red the same at this
