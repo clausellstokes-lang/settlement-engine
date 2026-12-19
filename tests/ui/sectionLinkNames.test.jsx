@@ -121,3 +121,31 @@ describe('UNIT (d): A SECTION LINK SHOWS THE SECTION\'S NAME AND NOTHING ELSE', 
     for (const [href, words] of links) expect(headOf(c, href).textContent.startsWith(words), href).toBe(true);
   }, 120000);
 });
+
+/**
+ * UNIT (e) (the chair, 10:38 UTC; EDIT TABS 7): on the dossier's own Institutions page the bookmark named "Infrastructure" twice (a
+ * run's first card printing its category, and the roll "The fabric of the settlement" printing its first card's class again). Each
+ * name once; the link goes to the first place that name heads, in page order. No word changed.
+ */
+describe('UNIT (e): EACH NAME ONCE ON THE INSTITUTIONS PAGE, THE LINK TO THE FIRST PLACE IT HEADS', () => {
+  for (const seed of ['dp-town-36', 'dp-thorp-2']) {
+    for (const face of ['maker', 'link']) {
+      test(`${seed}, ${face}: every category the page prints is named once, its link the first card that prints it`, async () => {
+        const c = await open(seed, face, 'systems', 'institutions');
+        const col = c.querySelector('.lk-sl-column');
+        const firsts = new Map();
+        for (const card of col.querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')) {
+          const words = card.id.startsWith('institutions-run-')
+            ? card.parentElement.previousElementSibling.querySelector('.lk-group__text').textContent
+            : (card.querySelector(':scope > .lk-entry__key')?.textContent || '').trim();
+          if (words && !firsts.has(words)) firsts.set(words, `#${card.id}`);
+        }
+        expect(firsts.size, 'the page prints its categories').toBeGreaterThan(3);
+        const links = listOf(c);
+        expect(new Set(links.map(([, w]) => w)).size, 'each name once').toBe(links.length);
+        expect(links).toEqual([...firsts].map(([w, href]) => [href, w]));
+        expect(fieldOf(c)).toEqual(links);
+      }, 120000);
+    }
+  }
+});
