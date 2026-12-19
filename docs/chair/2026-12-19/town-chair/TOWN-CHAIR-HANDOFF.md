@@ -606,3 +606,49 @@ town chair's bounds rules otherwise.
     lint and build files that name the town editor's paths, two exist and are green by name (the session's lazy pin,
     the entropy census); the goods roster is green; the walker of point 4 is red. Running the directories whole is
     the merger's run, and THE CHAIR is told that it, not the builders' named cases, proves the lane before it joins.
+- **TC-15 THE OWNER SAW THE FIRST ADDING PAGE AND ORDERED THE PAGE'S ACTIONS INTO THE BOOKMARK. THE FIRST PAGE'S FIX PUSH
+  READ. TOWN PAGES 1 CLOSED, TOWN PAGES 2 SEATED. THE STOP COMES AT ABOUT 09:10 UTC** (written 07:38 UTC on 2026-12-19)
+  - 1. THE CHAIR showed the owner the first adding page (07:13 UTC) and ruled on what the town chair had named: the
+    bookmark's class links STAY (they are the section links the owner asked for); the page's width is no fault; no
+    picture is framed on the criminal class's rows; the dev control is hidden before every shot; the after-Save
+    picture is framed on the new row; EVERY LINE UNDER "Left as it was" NAMES A THING THAT STILL STANDS, a line that
+    reports a change moves under Changed or Removed; "Changed" NAMES ONLY WHAT A MAKER CAN OPEN, by the label its page
+    carries, read from the dossier's own list and never typed by hand. Not the town lanes' to cure: a doubled link on
+    the Institutions page's own section links; the fit's line with a plural name (the wording pass).
+  - 2. THE FIX PUSH, lane/town-pages-2026-12-19 at 23d11911ff5636a57d6596235df572701d812304, READ BY THE TOWN CHAIR (the
+    diff of the page and its words; the pictures not looked at, nothing run): the domain at 627ea8a07a60 merged
+    (a77e43bc86abedd407a894ac7625ee08afe46214) and the page's own await taken out, with a case on a town under the
+    living-content law opened by its address; pictures retaken; the LEFT lines placed by meaning and redrafted (the
+    seat passing and the services line moved under Changed). THE CHAIR PASSED THE LEFT LINES AS DRAFTS with one
+    change ("{person} is still listed with an institution that is gone."), and confirmed "Crisis" as the page's label.
+  - 3. THE OWNER'S ORDER, said to THE CHAIR at about 07:30 UTC on a picture of the first page, as THE CHAIR gave it
+    letter for letter: "So all major actions in edit mode or the dossier should exist in the actions of the
+    bookmark. In the case above, save and cancel should be in the action of the bookmark and removed from the page.
+    Edit should be removed because it has no purpose on this page." And: "Choosing options like ink blots for sharing
+    configurations remain on the page but the major actions move to the bookmark." THE CHAIR's RULE: THE PAGE HOLDS
+    CHOICES; THE BOOKMARK HOLDS THE PAGE'S ACTIONS (a row's own action stays on its row; the bookmark lists only what
+    works on this page; the committing action first, the leaving one last). ITS ORDER (B1) to (B7): Save then Cancel
+    in the bookmark's Actions and nothing else there; the page's own row removed; built as ONE general way in
+    src/components/organic/DossierRail.jsx; Save keeps its gold blot; a failure line and a question stay on the page;
+    the phone's docked row and the short window (B5) if time allows, else open in the RESUME PLAN; cases red first;
+    pictures old beside new. Also: where two reasons of a forced pick state one fact, one line is drawn, the first.
+  - 4. TOWN PAGES 1 CLOSED at its line at bf02adacafcf731b4cfd30998274e10927804077 BEFORE that order reached it; the
+    crises' page was not started; its STATE holds that page's design. The town chair's order crossed its close; it
+    wrote nothing after it. TOWN PAGES 2 SEATED by the town chair at 07:35 UTC on that tip (told to THE CHAIR); its
+    seating message's home is this entry and the filed seat of TOWN PAGES 1 (its start file), plus: npm ci first so
+    the hook is set; the lint and security files run by name with a table in STATE (THE CHAIR's order: the hook runs
+    no test on a lane); FIRST UNIT (B1) to (B4), (B6), (B7), the one-fact line and the changed LEFT line, in one
+    push, its sha to THE CHAIR in one line; then (B5); then THE CRISES' PAGE to the same frame; trade goods, a new
+    person and a person's one page after it.
+  - 5. A CHOICE OF THE TOWN CHAIR'S, NOT STRUCK BY THE CHAIR (07:38 UTC): the Crisis page is drawn today only where a
+    town holds a crisis; on the maker's own page with Edit mode on, and nowhere else, it is listed also where the town
+    holds none, its head with the plus and nothing else new; measured first; the builder stops if it needs a new
+    sentence or touches a file a reader's page draws. THE CHAIR tells the owner when that page is shown.
+  - 6. THE CHAIR's word of 07:28 UTC: YES to the one row for the red walker, added by TOWN HOUSE 5 on the domain's
+    lane and named FOR THE MERGER (ORDERED; not yet pushed at this writing); each builder runs the lint and security
+    files by name and keeps a table; THE STOP COMES AT ABOUT 09:10 UTC; NOTHING OF THE DOMAIN OR THE PAGES JOINS THE
+    COMBINED COPY ON THIS ACCOUNT: that merge is the next account's, after THE CHAIR has read the one door and the
+    first page whole, which it has not.
+  - 7. THE TIPS AT THIS WRITING, read by name: lane/town-house-2026-12-18 at 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8;
+    lane/town-pages-2026-12-19 at bf02adacafcf731b4cfd30998274e10927804077. PICK-UP-HERE.md beside this file is the
+    RESUME PLAN for a town chair on another account.
