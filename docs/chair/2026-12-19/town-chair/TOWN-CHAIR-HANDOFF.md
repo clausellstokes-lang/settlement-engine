@@ -201,3 +201,31 @@ town chair's bounds rules otherwise.
   - 7. SEATING A SUCCESSOR, as done here: the model is THE CHAIR's SEAT-TOWN-HOUSE-3.txt under seats/ on its record,
     with point 0 changed (the builder's chair is the town chair; the twenty-third chair's STOP governs) and the order
     written as newer than STATE.
+- **TC-5 A SECOND CORRECTION: THE CRISIS AND THE GOOD ARE LOST AT THE TICK. THE ROW'S HOMES AND THE MAKER'S OWN CHOICE
+  MEASURED AND PUT TO THE CHAIR. TOWN PEOPLE 5 SEATED. THE GOODS KINDS RELEASED** (written 03:00 UTC on 2026-12-19)
+  - 1. A CORRECTION (rule 18). TC-3 point 4 said a crisis in stressorEdits and a good in customTradeGoods stand through
+    the tick after canon. REFUTED by run on a row as the editor's own Save saves it (TOWN HOUSE 4): both stand at the
+    page's Regenerate and are LOST at the tick; an added institution is lost and a removed one returns at both.
+  - 2. THE ROW'S HOMES, MEASURED. The page's Regenerate takes its toggles from the store's, which come from the row's
+    institutionToggles alone; the tick reads the row's config first. A first save copies the record's request into
+    the row's config; the editor's Save writes the record and the timestamp only. With the row's homes written, all
+    four changes stand at both. PROPOSED TO THE CHAIR (a bound: the store's saved row, a file of no lane), nothing
+    built: the door mirrors the changed settings into the returned town's config and institutionToggles; the editor's
+    Save persists the two keys with the record, the other toggle bags passed with them.
+  - 3. THE MAKER'S OWN CHOICE (THE CHAIR's condition (c)), MEASURED. The forge page writes the key with three fields;
+    the editor writes one; nothing names the writer; an undo of the editor's change returns "no choice". PROPOSED TO
+    THE CHAIR, no second key: the editor writes the forge's own shape and, inside the same value, its mark and the
+    maker's former value, so an undo restores it. Being measured first: that the forge, the form's loader and the
+    save keep extra fields in a toggle's value.
+  - 4. A find that is not the editor's was named to THE CHAIR by message (the store's toggles at Regenerate).
+  - 5. TOWN PEOPLE 4 CLOSED near its line at f294b11e82ed81644e9c4c5a50df1ca750fdb1c9 (STATE alone upon push 23).
+    TOWN PEOPLE 5 SEATED by the town chair on that tip (told to THE CHAIR at once). Its order: the other eight
+    attributes, each pushed alone, by the three words of TC-4 point 6. The people's choices 23, 25, 26, 27, 28, 29
+    STAND; 24 (the security case) is THE CHAIR's.
+  - 6. TOWN HOUSE 3's last commit, d603f9cbcd41a36fe4df352a3782c0ab48ce61f1 (STATE alone upon the merge), holds its
+    facts on the row's homes and the maker's choice. TOWN HOUSE 4 holds THE GOODS KINDS' word: through the record's
+    customTradeGoods in both homes, the two lists set back after the narratives step, history held and listed, LEFT
+    saying by code that the tick does not yet hold a good, the custom-content case, and (T)'s owed case (b). Its
+    push ends its turn.
+  - 7. OWED TO THE PAGES (collected here): the line shown before the Regenerate press where a forged face would
+    replace the editor's person (TC-4 point 1 (a)).
