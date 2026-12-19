@@ -18,7 +18,8 @@ UTC, is its order: units (2) to (6), see RESUME PLAN point 000). PAPER 5 CLOSED 
 
 PAPER 6 seated on 2026-12-19 at about 14:20 UTC at `8f0beaee69e4` (its seating message's point 5, the chair's word of 14:18
 UTC, is its order: units (2) the joint, (3) the grain under a settlement's page and the box, (4) the last contact sheet; see
-RESUME PLAN point 0000). Unit (2), THE JOINT, pushed with a follow-up; unit (3), THE GRAIN, pushed (see PAPER 6 below).
+RESUME PLAN point 0000). Unit (2), THE JOINT, pushed (`5b14aee0cbb9`, then `afd6b8d70e75`); unit (3), THE GRAIN, pushed
+(`51b89b481263`). PAPER 6 CLOSED NEAR ITS LINE at about 16:55 UTC: (4), the last contact sheet, NOT BEGUN: RESUME PLAN point 0000 (4).
 
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
@@ -868,8 +869,15 @@ Nothing.
    moves; the scroll measured again (PAPER 4's measure): p95 or frames over 33 ms past the base's by more than a tenth: push
    nothing, send the measure. Every moved line of `OutputContainer.jsx` FOR THE MERGER. Pictures: a saved page and a made draft
    at `/forge`, 1440 and 390.
-   (4) NEXT, LAST: (0) of the RESUME PLAN on the final tree, old being `e194d5ee4a66`, one contact sheet with each longest run.
-   Then the close (START-SUCCESSOR point 7).
+   (4) NEXT, LAST, NOT BEGUN (a successor starts HERE): (0) of the RESUME PLAN on the final tree, old being merge 17
+   `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
+   run (THE MEASURE OF STRAIGHTNESS at this file's head; PAPER 2's unit (3) table is the pattern; the inker of PAPER 3's tools:
+   inject a sheet that hides `body *`, shows the one paper and paints it, or its pseudo, black on white, screenshot, read the
+   contours at 15, 50 and 85 per cent per side, corners left out). The papers: the landing's four sheets; every page's sheet (14
+   kinds); the forging screen; Forge's head; the Gallery's gone page; the pop-ups (`.paper-pop`) and the sign-in dialog's band;
+   a settlement's page (`.dossier-ground::after`) and the bookmark's box (`.lk-dr::before` and its own ground). Under
+   `pictures/paper6-sheet/`. Then the close (START-SUCCESSOR point 7). Base figures for the dossier specs are in PAPER 6, (2) and
+   (3) above (which look cases the grain reds, and why).
    PAPER 6's TOOLS (scratch; rebuild): `pw.scratch.config.cjs` as PAPER 5's; `tools/vrows.cjs` (one load, the joint's (v) and
    (iv) read for several page numbers forced by `--paper-ot:<n>px!important` on `.page-wash[data-paper]`, a candidate sheet
    injected); `tools/prof.cjs` (per row, the count of stepping columns with the bar's, the box's or the page's layer hidden);
