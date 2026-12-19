@@ -846,6 +846,9 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 6, unit (b)) `toggleEditing` stays in the kit's shape and turns nothing on or off; `bookmarkLinesSwitch` (A1) opens the
+  paid editor's line so that its anchor has a line to read; (A2) no longer reads "Full editor"'s place beside "Edit".
+
 - (EDIT TABS 6, unit (a)) The quill's editing page is drawn inside the bookmark (OutputContainer.jsx), so that its Save and Cancel
   can be the bookmark's; before, it stood in place of the bookmark too.
 - (EDIT TABS 6, unit (a)) The focus after the stop question's Cancel, and after the preview, goes to the bookmark's own line
@@ -1031,7 +1034,19 @@ pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` bes
       ACCEPTED FOR STRIKING by the chair: the editing page inside the bookmark's frame; the stop question at the form's head.
       The measure: no finding; on the list TO FIX AFTERWARDS (a save made in this visit draws no Sharing page until the
       Library's list is read), not this lane's.
-  NEXT: (b), (c) with the check (ix), (d) (measure first, the chair's line of 09:29 UTC), (e); then the pictures; then DONE.
+      THE GUARD'S RE-AIM PUSHED ALONE at `a75f2ade24f8`.
+  (b) DONE (this push): "Edit" left the bookmark (organic/DossierRail.jsx: the 'edit-mode' line and the kit read it alone used,
+      gone); the kit's one reading `editing` is the maker's ownership itself (editKit/editKitState.js: on from the first drawing on
+      the maker's own saved page, for no one else; the open part still belongs to one page and one viewer); `toggleEditing` kept
+      in the kit's frozen shape, now turning nothing on or off (it closes an open part and a failed eye's line, as before) (FOR
+      STRIKING). NEW CASE `tests/security/editTabsAlwaysOn.test.jsx` (4): red on `a75f2ade24f8` (3 of 4), green after; plants:
+      `editing` false (2 red), an "Edit" line put back (1 red); sha256 equal after. RE-AIMED BY NAME (note "RE-AIMED (EDIT TABS 6,
+      unit (b) ...)"): `tests/components/editKitBookmarkLine` (its first case: no "Edit" line; "Full editor" stands),
+      `tests/ui/bookmarkLinesSwitch` (A1: "Edit" gone, the paid editor's line opened in that case as the anchor's line; A2: "Edit"
+      gone, "Full editor" drawn as before, its place no longer read beside "Edit"). RUN BY NAME: 90 files, 1063 of 1073; red only
+      the known seven of unit (a) (`wordsBuildC.pins`, `powerTabSwitch` 3, `sectionListLive` 1, `dossierFrameSwitch` 2) and the
+      three cases re-aimed above before their re-aim.
+  NEXT: (c) with the check (ix), (d) (measure first, the chair's line of 09:29 UTC), (e); then the pictures; then DONE.
 
 EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
   (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.

@@ -13,7 +13,6 @@ import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
-import { useEditKit } from '../editKit/EditKitContext.jsx';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -323,7 +322,6 @@ function Verbs({ acts, place }) {
  */
 export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, editVerbs = null, draft = null, visit = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
-  const kit = useEditKit();
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
   const aiSettlement = useStore(s => s.aiSettlement);
@@ -379,13 +377,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: busy && displayProgress ? displayProgress : (it.hint ?? null), gate: !!it.exportGate };
     });
-    // EDIT MODE'S LINE (EDIT KIT 1, unit K1; the design's point (1)): on the maker's own saved page, "Edit" turns Edit mode on
-    // and off and is pressed (the shared line's black blot) while on; free, so never "At launch". Before the paid editor's line.
-    if (kit.owner) {
-      const at = acts.findIndex((a) => a.id === 'edit');
-      const line = { id: 'edit-mode', words: 'Edit', onAction: kit.toggleEditing, pressed: kit.editing };
-      acts.splice(at >= 0 ? at : Math.min(1, acts.length), 0, line);
-    }
+    // EDIT MODE'S LINE "Edit" LEFT THE BOOKMARK (EDIT TABS 6, unit (b); the owner's standard (vii)): on the maker's own saved
+    // page Edit mode is always on (editKit/editKitState.js), so no line turns it on or off.
     // THE PAID EDITOR'S LINE, "Full editor", HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)): taken
     // out after "Edit" took its place, so that nothing else moves.
     if (!FULL_EDITOR_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'edit');

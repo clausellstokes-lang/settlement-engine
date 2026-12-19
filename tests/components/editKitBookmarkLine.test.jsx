@@ -27,20 +27,16 @@ const rail = (kit) => render(
   </EditKitContext.Provider>);
 
 describe('the bookmark\'s "Edit" line', () => {
-  it('on the maker\'s page: "Edit" before "Full editor"; a press turns Edit mode on; pressed while on', () => {
-    const toggleEditing = vi.fn();
-    rail({ ...INERT_KIT, owner: true, toggleEditing });
-    const edit = screen.getAllByRole('button', { name: /^Edit$/ })[0];
-    expect(edit.getAttribute('aria-pressed')).not.toBe('true');
-    fireEvent.click(edit);
-    expect(toggleEditing).toHaveBeenCalledTimes(1);
+  // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere; on the maker's own saved page Edit mode is always
+  // on (editKit/editKitState.js). It read: "Edit" before "Full editor"; a press turns Edit mode on; pressed while on.
+  it('on the maker\'s page: no "Edit" line, Edit mode on or off in the kit; "Full editor" stands', () => {
+    rail({ ...INERT_KIT, owner: true, toggleEditing: vi.fn() });
+    expect(screen.queryAllByRole('button', { name: /^Edit$/ }).length).toBe(0);
     const words = [...document.querySelectorAll('.lk-dr__act')].map((li) => li.textContent);
-    const at = words.findIndex((w) => /^Edit/.test(w) && !/Full/.test(w));
-    expect(at).toBeGreaterThanOrEqual(0);
-    expect(words.findIndex((w) => w.startsWith('Full editor'))).toBe(at + 1);
+    expect(words.findIndex((w) => w.startsWith('Full editor'))).toBeGreaterThanOrEqual(0);
     cleanup();
-    rail({ ...INERT_KIT, owner: true, editing: true, toggleEditing });
-    expect(screen.getAllByRole('button', { name: /^Edit$/ })[0].getAttribute('aria-pressed')).toBe('true');
+    rail({ ...INERT_KIT, owner: true, editing: true, toggleEditing: vi.fn() });
+    expect(screen.queryAllByRole('button', { name: /^Edit$/ }).length).toBe(0);
   });
   it('on any other page, no "Edit" line', () => {
     rail(INERT_KIT);
