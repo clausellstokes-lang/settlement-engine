@@ -229,3 +229,36 @@ town chair's bounds rules otherwise.
     push ends its turn.
   - 7. OWED TO THE PAGES (collected here): the line shown before the Regenerate press where a forged face would
     replace the editor's person (TC-4 point 1 (a)).
+- **TC-6 THE OWNER'S TWO WORDS IN THE TOWN CHAIR'S CHAT: NO CANON, NO ADVANCING TIME. THE TICK'S WORK STOPPED. THE
+  GOAL AND THE GOODS KINDS READ AND STANDING** (written 03:21 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS, letter for letter, in the town chair's own chat. At about 03:02 UTC on 2026-12-19: "First we
+    do not require canon. We are not working on the simulator. Free version is editing only the settlement without
+    advancing time." At about 03:05 UTC: "Advancing time has the implication of progression. We are not progressing a
+    settlement but changing its base elements. Certainly, users can emulate an advancement in time. But they have to
+    manually do it for everything whereas the simulator does it for them and through other progressions." Answered in
+    that chat (rule 41) and sent to THE CHAIR letter for letter.
+  - 2. READ SO, inside the town chair's bounds: the free town editor changes a settlement's base elements and works
+    out the present from them; it writes no progression (no history, no event, no tick) and has no business with
+    canon. DONE: every measure, case and LEFT code aimed at the tick after canon is stopped on both lanes; the
+    request to THE CHAIR for the tick's half of the row's homes is WITHDRAWN. The toggles' two tick cases stand as
+    pushed; none is added. STILL WITH THE CHAIR: whether an editor's change must hold through the page's Regenerate
+    (the row's own toggles), and the maker's own choice at the forge (a new stored shape inside a stored setting:
+    the owner's to grant, by COMMON's kept stop). Nothing of either is built.
+  - 3. MEASURED before the owner's word, for the record: extra fields inside a toggle's value are kept and the toggle
+    honoured through the forge, a local save, the loader, Regenerate and the tick; the forge page's own click on the
+    key writes its three fields whole.
+  - 4. PEOPLE, THE GOAL, at 3e2a0a336bbd37188bfae71c20a667338b0750de, READ (personAttribute.js's diff): STANDS. One
+    attribute with two parts; the options are the deal's own lines filtered as it filters; a life's goal that no
+    longer fits under a new season's goal is dealt again and shown, else listed goal_unfit. Choices 30, 31, 32
+    STAND. The builder's sha by message did not match the tip; the tip read by name governs. NOT RUN by the town
+    chair: the cases. TOWN PEOPLE 5 first took its predecessor's last STATE commit (92ffe27f3ecd) by fast-forward.
+  - 5. INSTITUTIONS' LANE, THE GOODS KINDS, f001e5bb816c95efaebc5e6d70de342be4a23765, READ WHOLE (houseGoods.js; the
+    diffs of houseWorking.js, houseAdd.js, delta.js; the cases' titles; houseWorking.js now read whole): STAND, with
+    two things owed in one push: the LEFT line of the tick taken out (the owner's word); an add takes only a label
+    the catalogue of goods knows, any other refused bad_good (typed words would print on pages others read, and
+    custom content stays refused). Choices 19, 20, 22, 23 STAND; 21 for the case rule. Measured: a hand-added good
+    does not trip the custom-content refusal. (T)'s case (b) is in. FOR THE MERGER: delta.js and the proof's helper
+    (the people's files) carry the export and import rows on this lane; kindTable.js one line; the goods roster
+    three rows for the fit's files.
+  - 6. NEXT: the crisis kinds on the town chair's word, narrowed by the owner's: the settlement as it stands, no tick,
+    history held. The attributes go on (presentation next).
