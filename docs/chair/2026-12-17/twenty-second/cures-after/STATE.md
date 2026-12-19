@@ -89,7 +89,7 @@ CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
 that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
-DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). NEXT: (4) and (5) on merge 15, then (7) as the section
+DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. NEXT: (5) the neighbours' blots, measure first on this merged tree built; then (7) as the section
 CURES AFTER 14 repeats the seating message's words. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
@@ -568,7 +568,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 69 | (this commit) | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
+| 70 | `f211ce071` (merge of `b2a7eba2b900`), (this commit) | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
+| 69 | `51d95eb10b7c` | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
 | 68 | `98f5ab837f8f` | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
 | 67 | `1263396bc996` | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
 | 66 | `9afec40aa3e6` | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
@@ -1294,6 +1295,21 @@ it (measured at `22fca51922ae`), so the line merges clean. PICTURES `pictures/on
 Guide's step, old (built before C3, the Guide unmoved by it) beside new, built; tool `tools/oneList26Pictures.shots.mjs`); the
 settlement's own control is not pictured (it stands on a saved settlement's edit face; its case above holds its words). THIS LANE
 DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
+
+PUSH 70, MERGE 15 AND (4) (27). THE MERGE: `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (merge 15, the
+blots at `41e7e358c532` upon `8b5130350a1a`, with the merger's STATE), by one plain merge into this lane: CLEAN (`f211ce071`; it also
+brings round six's paper, which this lane did not hold). (27) ON THE MERGED TREE, by name: RED, 2 of 48 (`desk, signed out: the gold
+fill is on the two "Forge your first settlement" buttons and nothing else`; `desk: the three "Forge your own" buttons (was "Visit")
+wear the plain face ("Advance time" left with (h1)(c))`). THE RE-AIM, the chair's ruling of 08:55 UTC, in `tests/ui/homeLanding.test.jsx`
+alone: the `fill` helper reads `--blot-ink` first, then `--sf-btn-bg`, then the inline `background`; case 2 reads `--blot-ink` and
+still expects exactly `var(--oc-btn-blotsepia)` on all three; the sets and tokens letter for letter; a RE-AIMED note above each naming
+f06cdb496 (BLOT EACH 1 (B1)) and what each read before. GREEN 48 of 48. PLANTS: (1) the gold `--blot-ink` on a third landing button
+(`src/components/home/LandingArtifacts.jsx` line 198, the landing's "secondary" button made "primary"): case 1 red alone; (2) the gold
+on one "Forge your own" (`src/components/generate/FoundingWorlds.jsx`, the first sample's button "primary" on the landing): case 2
+red (and case 1, which counts gold too); each taken out, the two source files' and the case's sha256 equal after (a first try at plant
+(2) on a Gallery tile's "Open" button reddened nothing: that button is not a "Forge your own"; noted, not counted). THE WHOLE FILE AND
+BLOT EACH'S OWN BLOT FILES BY NAME (`blotRecipe`, `blotDealStable`, `buttonInkBlot`, `buttonPickList`, `designPrimitives`, `blotGrey`,
+`blotNoBoxBeforeSheet`, `organicVars`): 125 of 125. No picture: nothing a page draws moves.
 
 ## CURES AFTER 13
 
