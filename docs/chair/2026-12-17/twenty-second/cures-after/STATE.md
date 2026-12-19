@@ -93,11 +93,15 @@ that the lane does not hold everything of the combined copy:
   out: the gold fill is on the two "Forge your first settlement" buttons and nothing else"; "desk: the three "Forge your own"
   buttons ... wear the plain face"), red on the combined copy since round four. MEASURE FIRST on the lane's tip by name; find the
   commit that turned it red and why. If the code broke a ruled look, cure by the smallest thing; if the case pins a look a later
-  ruling changed, CHANGE NOTHING and send the chair the measure (the commit, the ruling, the two lines), then go on.
+  ruling changed, CHANGE NOTHING and send the chair the measure (the commit, the ruling, the two lines), then go on. MEASURED, NOTHING
+  CHANGED, SENT TO THE CHAIR (the section CURES AFTER 13): the case pins a look a later ruling changed (BLOT EACH 1's B1); THE
+  CHAIR RULES.
 - (4) M, STRUCK BY THE OWNER (about 08:44 UTC, letter for letter: "These are not errors: Faults 3 and 5 go on the fix list."; the
   chair's message of 08:45 UTC): Mossgate's shared painting and the "Narrate" blot's colour are NOT measured and NOT changed:
   nothing of Mossgate's painting, `tierStockImage.js`, the "Narrate" button or its colours moves. Go from (3) to (5).
-- (5) C8, as CURES AFTER 12'S PLACE below words it.
+- (5) C8, as CURES AFTER 12'S PLACE below words it. MEASURED, BOTH PARTS STOPPED, SENT TO THE CHAIR, NOTHING BUILT (push 62, the
+  section CURES AFTER 13): (a) the switch that hides the Canonize line is not on this lane or the combined copy (it is Edit mode's);
+  (b) the smallest cure is not small (the menu needs a layer of its own). NEXT ON THE CHAIR'S WORD; meanwhile (6).
 - (6) C3 PART TWO, THE BUILD, as CURES AFTER 12'S PLACE below words it, from push 59's table, NO WORD CHANGES; then (26), as CURES
   AFTER 10'S PLACE words it.
 - (7) LAST, MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (not on the lane), each written here with a picture where one
@@ -513,7 +517,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 61 | (this commit) | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
+| 62 | (this commit) | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
+| 61 | `6aea0160d479` | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
 | 60 | `b197c29c93e4` | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
 | 59 | `49fea46d7148` | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
 | 58 | `3b03fd31a835` | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
@@ -1156,6 +1161,32 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 13
+
+PUSH 62, (3) (27) AND C8, MEASURED; NOTHING BUILT; EACH SENT TO THE CHAIR.
+- (27), `tests/ui/homeLanding.test.jsx`: on this lane's tip 48 of 48 green; on the combined copy `8b5130350a1a` 2 of 48 red (the two
+  cases the plan names). THE COMMIT: `f06cdb496` (BLOT EACH 1, B1, "no button shows its box"): at its parent the file is 48 green, at
+  it the two are red (both run by name). THE RULING: the owner, about 03:56 UTC on 2026-12-19 ("the buttons still have the box border
+  ... not to show those borders"), built as B1 (Z-17 point 1). WHY: `src/components/primitives/Button.jsx` (its ink branch) now sets
+  inline `--sf-btn-bg: var(--blot-fill, transparent)` and carries the ink in `--blot-ink` (gold `var(--oc-btn-blotgold)` on a primary,
+  sepia `var(--oc-btn-blotsepia)` on the plain face); the two cases read the inline `--sf-btn-bg`: (1) the gold case received [] where
+  it expected the two "Forge your first settlement"; (2) the plain face case received `var(--blot-fill, transparent)` where it
+  expected `var(--oc-btn-blotsepia)`. The look holds; its carrier moved. THE CASE PINS A LOOK A LATER RULING CHANGED: NOTHING CHANGED
+  (the file is not this lane's to re-aim); the smallest re-aim, if the chair rules it, is that both read `--blot-ink`.
+- C8 (a), A CARD'S MENU THAT WOULD HOLD NO LINE: the switch that hides the Canonize line (`CANONIZE_LINE_SHOWN`,
+  `src/config/bookmarkLines.js`, EDIT PAGE 6 (A1b)) stands only on Edit mode's branches (`lane/edit-page-2026-12-18`,
+  `lane/edit-tabs-2026-12-18`); `src/components/settlements/SettlementCard.jsx` is the same on this lane and on the combined copy, and
+  there a draft's menu always holds "Canonize" and a canon's the marker "Canon. Names locked": the menu is never empty here and the
+  case cannot be red first on this lane. STOPPED (kept stops 7 and 8: the switch is another branch's file; the measure refutes the
+  brief's red first here). The smallest cure where the switch lives: the menu's control is drawn only when one of its lines would draw
+  (with the switch closed and the card a draft with no campaign line, none does).
+- C8 (b), THE MENU CLIPPED (`tools/c8Menu.measure.mjs`, the e2e build of this lane, a paid mock account, six saved settlements): THE
+  BOX THAT CLIPS is the Library register's scroll wrapper, `src/components/settlements/UnassignedLedger.jsx` `<div style={{
+  overflowX:'auto', position:'relative' }}>` (its `overflow-x: auto` makes its `overflow-y` auto too), as tall as its table. At 1440
+  the first card's menu stands whole; the LAST card's is cut 79 px at its foot (menu 97 px). At 390 the first stands whole, the last
+  is cut 53 px (menu 105 px). With ONE card the wrapper is 87 px tall at 1440 (133 at 390) and the menu 97 (105): the menu fits neither
+  below nor above its button inside the wrapper. The wrapper's horizontal scroll is in use (scroll width 949 against 944 at 1440, 297
+  against 280 at 320), so taking it off would cut the table. THE SMALLEST THING IS NOT SMALL: the menu needs a layer of its own
+  (standing outside the scroll box). STOPPED, sent to the chair; nothing changed.
 
 PUSH 61, G, THE GALLERY'S MAPS AND CAMPAIGNS TABS HIDDEN (the owner, about 08:24 UTC on 2026-12-19: "Oh in the gallery hide the maps
 and campaigns tab for the time being"; the chair's word of 08:34 UTC, point (2)).
