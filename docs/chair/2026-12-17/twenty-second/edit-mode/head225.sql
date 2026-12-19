@@ -51,8 +51,8 @@ alter table public.settlements add column if not exists shared_at timestamptz;
 -- address and no other attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an
 -- entry, 500 entries.
 --
--- THE PARTS THE RECORD IS SEARCHED FOR (the kit's `PART_KINDS`, src/domain/editKit/partFields.js on lane/edit-kit-2026-12-18,
--- name for name): a single part at its home; a card in its home list, by the veil's id, found only where exactly one answers.
+-- THE PARTS THE RECORD IS SEARCHED FOR (the kit's `PART_KINDS`, src/domain/editKit/partFields.js and its `kinds/` on
+-- lane/edit-tabs-2026-12-18, name for name: the founding, an event, a tension, a person, a tie, the arrival, the origin): a single part at its home; a card in its home list, by the veil's id, found only where exactly one answers.
 -- Returns the part's path in the record, or null.
 create or replace function public._edit_part_at(rec jsonb, part text)
 returns text[]
@@ -71,11 +71,20 @@ begin
   if part = 'part:history.founding' then
     return case when jsonb_typeof(rec #> '{history,founding}') = 'object' then array['history', 'founding'] end;
   end if;
-  kind := case when part like 'card:event:_%' then 'event' when part like 'card:tension:_%' then 'tension' end;
+  -- (L4, EDIT MODE 12) the arrival and the origin: single parts whose home is the record itself
+  if part = 'part:overview.arrival' then
+    return case when jsonb_typeof(rec #> '{}') = 'object' then array[]::text[] end;
+  end if;
+  if part = 'part:overview.origin' then
+    return case when jsonb_typeof(rec #> '{}') = 'object' then array[]::text[] end;
+  end if;
+  kind := case when part like 'card:event:_%' then 'event' when part like 'card:tension:_%' then 'tension'
+               when part like 'card:npc:_%' then 'npc' when part like 'card:relationship:_%' then 'relationship' end;
   if kind is null then
     return null;
   end if;
-  home := case kind when 'event' then array['history', 'historicalEvents'] else array['history', 'currentTensions'] end;
+  home := case kind when 'event' then array['history', 'historicalEvents'] when 'npc' then array['npcs']
+                    when 'relationship' then array['relationships'] else array['history', 'currentTensions'] end;
   select array_agg(t.n) into found
     from jsonb_array_elements(case when jsonb_typeof(rec #> home) = 'array' then rec #> home else '[]'::jsonb end) with ordinality as t(v, n)
    where jsonb_typeof(t.v) = 'object' and ('card:' || kind || ':' || coalesce(public._gallery_veil_card_id(kind, t.v), '')) = part;
@@ -93,7 +102,11 @@ set search_path = public, pg_temp
 as $$
   select case when part = 'part:history.founding' then array['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote']
               when part like 'card:event:_%' then array['name', 'description', 'lastingEffects']
-              when part like 'card:tension:_%' then array['description'] end;
+              when part like 'card:tension:_%' then array['description']
+              when part like 'card:npc:_%' then array['activeConstraint']
+              when part like 'card:relationship:_%' then array['description', 'tension']
+              when part = 'part:overview.arrival' then array['arrivalScene']
+              when part = 'part:overview.origin' then array['settlementReason'] end;
 $$;
 revoke all on function public._edit_part_fields(text) from public, anon, authenticated;
 

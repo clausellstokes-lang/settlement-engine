@@ -171,8 +171,11 @@ describe('225 on the whole chain', () => {
 
   it('E1 E3 E7 a secret and the notes are never sent, nor an edit of them or within a closed eye, by any read', async () => {
     const pub = (await w.q('select public_slug from public.settlements where id = $1', [S]))[0].public_slug;
+    // (L4, EDIT MODE 12) a person is now a kind the server holds, and its kind lists no secret: the secret's edit is refused at the
+    // write (as any field a kind does not list), so it is never stored and never sent
+    const secretEdit = { part: `card:npc:${galleryMemberKey(TOWN.npcs[0])}`, field: ['secret'], html: 'EDITED SECRET DELTA' };
+    expect(String((await w.tryIt(() => w.edit([secretEdit])))?.message), "the secret's edit refused at the write").toMatch(/holds no words/);
     await w.edit([
-      { part: `card:npc:${galleryMemberKey(TOWN.npcs[0])}`, field: ['secret'], html: 'EDITED SECRET DELTA' },
       { part: TOLL, field: ['description'], html: 'EDITED HIDDEN ECHO' },
       { part: 'part:notes', field: ['notes'], html: 'EDITED NOTE FOXTROT' },
       { part: FLOOD, field: ['description'], html: 'Ferry mistress' },
@@ -2183,6 +2186,196 @@ describe("E-R (EDIT MODE 12): the server reads a card's eye as the maker's page 
       await w.owner('select public.update_shared_page($1)', [r.id]);
       const after = await served(r);
       expect(asBo(after), `${tag}: after the update, sent as an open person is`).toEqual(onlyBo(after));
+    }
+  });
+});
+
+describe("L4 (EDIT MODE 12): a part written by the maker is held back from readers exactly as the forged words at the same place are held back; writing a part opens nothing", () => {
+  let w;
+  // the four kinds the kit holds beside the three: a person, a tie, the arrival, the origin. F- the forged words, W- the written
+  const ANA = { id: 'l4a', name: 'Ana Fen', role: 'Reeve', activeConstraint: 'F-ANA-LINE' };
+  const BO = { id: 'l4b', name: 'Bo Fen', role: 'Smith', activeConstraint: 'F-BO-LINE' };
+  const CY = { id: 'l4c', name: 'Cy Fen', role: 'Miller', activeConstraint: 'F-CY-LINE' };
+  const DEE = { id: 'l4d', name: 'Dee Fen', role: 'Carter' };
+  const tie = (id, a, b, type, tag) => ({ id, from: a.name, to: b.name, npc1Id: a.id, npc2Id: b.id, npc1Name: a.name, npc2Name: b.name, type,
+    description: `F-${tag}-DESC`, tension: `F-${tag}-TENSION` });
+  const T1 = tie('l4t1', ANA, DEE, 'rivals', 'T1'); // both ends open
+  const T2 = tie('l4t2', ANA, BO, 'rivals', 'T2'); // one end (Bo) closed, the tie still sent
+  const T3 = tie('l4t3', ANA, DEE, 'rivals', 'T3'); // its own card closed: the read cuts its depth
+  const T4 = tie('l4t4', CY, DEE, 'debtor_creditor', 'T4'); // its own card closed: the read cuts it whole
+  const TOWNL = { name: 'Fen Ford', tier: 'town', npcs: [ANA, BO, CY, DEE], relationships: [T1, T2, T3, T4],
+    arrivalScene: 'F-ARRIVAL', settlementReason: 'F-ORIGIN' };
+  const card = (kind, c) => `card:${kind}:${CARD_KINDS[kind].idOf(c)}`;
+  const PERSON = (c) => card('npc', c);
+  const TIE = (c) => card('relationship', c);
+  const ARRIVAL = 'part:overview.arrival';
+  const ORIGIN = 'part:overview.origin';
+  // every part written, each field with its own marker
+  const WRITES = [
+    ...[ANA, BO, CY].map((c) => [PERSON(c), [{ field: ['activeConstraint'], html: `W-${c.name.split(' ')[0].toUpperCase()}-LINE` }]]),
+    ...[['T1', T1], ['T2', T2], ['T3', T3], ['T4', T4]].map(([tag, c]) => [TIE(c), [{ field: ['description'], html: `W-${tag}-DESC` }, { field: ['tension'], html: `W-${tag}-TENSION` }]]),
+    [ARRIVAL, [{ field: ['arrivalScene'], html: 'W-ARRIVAL' }]],
+    [ORIGIN, [{ field: ['settlementReason'], html: 'W-ORIGIN' }]],
+  ];
+  // the plants of (e): the tab and block addresses written hidden (no address holds the arrival or the origin today)
+  const PLANTED = ['tab:overview', 'tab:settlement', 'block:overview.arrival', 'block:overview.origin', 'block:settlement.origin'];
+  const HIDDEN = writeShareVeil({}, [{ address: PERSON(BO), hidden: true }, { address: TIE(T3), hidden: true }, { address: TIE(T4), hidden: true },
+    ...PLANTED.map((address) => ({ address, hidden: true }))]);
+  const rows = {};
+  const has = (v, m) => JSON.stringify(v ?? null).includes(m);
+  const save = (id, part, entries) => w.owner('select public.save_dossier_part($1, $2, $3::jsonb) as v', [id, part, JSON.stringify(entries)]);
+  // the whole answer of each road
+  const answers = async (r) => (r.way === 'gallery'
+    ? { listed: await w.gallery(r.slug), import: await w.imported(r.slug) }
+    : { players: await w.players(r.slug) });
+  beforeAll(async () => {
+    w = await boot();
+    let n = 0;
+    for (const [shape, ov] of [['clean', {}], ['hidden', HIDDEN]]) for (const way of ['gallery', 'link']) {
+      n += 1;
+      const id = `00000000-0000-0000-0000-0000000${String(7400 + n).padStart(5, '0')}`;
+      const slug = `l4-${n}`;
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides, gallery_share_dm, is_public, public_slug, unlisted_slug, visibility)
+        values ($1, $2, 'Fen Ford', 'town', $3::jsonb, true, $4::jsonb, false, $5, $6, $7, $8)`,
+      [id, OWNER, JSON.stringify(TOWNL), JSON.stringify(ov), way === 'gallery', way === 'gallery' ? slug : null, way === 'link' ? slug : null, way === 'gallery' ? 'public' : 'unlisted']);
+      for (const [part, entries] of WRITES) await save(id, part, entries);
+      await w.owner('select public.update_shared_page($1)', [id]);
+      rows[`${shape} ${way}`] = { id, slug, way, shape };
+    }
+    // a person sent by the name alone: Cy's card closed after the press, on the hidden rows (a closed eye acts at once)
+    for (const r of Object.values(rows)) if (r.shape === 'hidden') await w.owner('select public.set_dossier_eye($1, $2, true)', [r.id, PERSON(CY)]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('(a) the tie\'s description, the arrival and the origin, written on a thing sent whole: the read\'s list carries the entry, on every road', async () => {
+    for (const r of Object.values(rows).filter((x) => x.shape === 'clean')) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        for (const [forged, written, part, field] of [['F-T1-DESC', 'W-T1-DESC', TIE(T1), 'description'], ['F-ARRIVAL', 'W-ARRIVAL', ARRIVAL, 'arrivalScene'], ['F-ORIGIN', 'W-ORIGIN', ORIGIN, 'settlementReason']]) {
+          expect(has(v, forged), `${road}: positive control, the forged words are sent`).toBe(true);
+          // the import read carries no list of the maker's edits, for the three kinds as for the four: it sends no written word
+          if (road === 'import') { expect(has(v, written), `${road}: no list, no written word`).toBe(false); continue; }
+          expect((v?.dossier_edits || []).filter((e) => e.part === part && e.field?.[0] === field).map((e) => e.html), `${road} ${part}`).toEqual([written]);
+        }
+      }
+    }
+  });
+
+  it('(b) a person whose card is closed, and a person sent by the name alone: no word of what the maker wrote is anywhere in the answer', async () => {
+    for (const r of Object.values(rows).filter((x) => x.shape === 'hidden')) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        expect(has(v, 'Bo Fen') && has(v, 'Cy Fen'), `${road}: positive control, both sent by name`).toBe(true);
+        expect(['W-BO-LINE', 'W-CY-LINE'].filter((m) => has(v, m)), `${road} ${r.way}`).toEqual([]);
+      }
+    }
+  });
+
+  it("(c) where a reader's copy never carries the field (a person's line, a tie's tension), the written words are not sent either: the person open and nothing hidden", async () => {
+    for (const r of Object.values(rows)) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        expect(has(v, 'Ana Fen'), `${road}: positive control, the person sent`).toBe(true);
+        expect(['F-ANA-LINE', 'F-T1-TENSION'].filter((m) => has(v, m)), `${road} ${r.shape}: no road carries the forged field`).toEqual([]);
+        expect(['W-ANA-LINE', 'W-T1-TENSION', 'W-T2-TENSION'].filter((m) => has(v, m)), `${road} ${r.shape} ${r.way}`).toEqual([]);
+      }
+    }
+  });
+
+  it('(d1) a tie the read cuts (its own card closed: its depth, or whole): no word of what was written on it anywhere in the answer', async () => {
+    for (const r of Object.values(rows).filter((x) => x.shape === 'hidden')) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        expect(['F-T3-DESC', 'F-T4-DESC'].filter((m) => has(v, m)), `${road}: positive control, the forged words cut`).toEqual([]);
+        expect(['W-T3-DESC', 'W-T3-TENSION', 'W-T4-DESC', 'W-T4-TENSION'].filter((m) => has(v, m)), `${road} ${r.way}`).toEqual([]);
+      }
+    }
+  });
+
+  it('(d2) a tie one of whose ends is closed and which the read still sends: its written description is sent on exactly the roads its forged description is', async () => {
+    let sent = 0;
+    for (const r of Object.values(rows)) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        if (road === 'import') { expect(has(v, 'W-T2-DESC'), `${road}: the import read carries no edit`).toBe(false); continue; }
+        if (has(v, 'F-T2-DESC')) sent += 1;
+        expect(has(v, 'W-T2-DESC'), `${road} ${r.shape} ${r.way}: as the forged twin`).toBe(has(v, 'F-T2-DESC'));
+      }
+    }
+    expect(sent, 'positive control: the forged description is sent on some road').toBeGreaterThan(0);
+  });
+
+  it('(e) the arrival and the origin, the tab and block addresses written hidden: the written words are sent exactly where the forged words are, on every road', async () => {
+    for (const r of Object.values(rows).filter((x) => x.shape === 'hidden')) {
+      for (const [road, v] of Object.entries(await answers(r))) {
+        for (const [forged, written] of [['F-ARRIVAL', 'W-ARRIVAL'], ['F-ORIGIN', 'W-ORIGIN']]) {
+          if (road === 'import') { expect(has(v, written), `${road}: the import read carries no edit`).toBe(false); continue; }
+          expect(has(v, written), `${road} ${r.way} ${written}: as the forged words`).toBe(has(v, forged));
+        }
+      }
+    }
+  });
+
+  it('(f) a copy from before the new rules (225\'s section 10) is served as before, with no new press, whatever parts are written', async () => {
+    const SQL = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+    const S10 = (() => { const at = SQL.indexOf('-- ── 10.'); return SQL.slice(at, SQL.indexOf(';\n', at) + 1); })();
+    const olds = [];
+    for (const way of ['gallery', 'link']) {
+      const id = `00000000-0000-0000-0000-0000000${String(7450 + olds.length).padStart(5, '0')}`;
+      const slug = `l4-old-${way}`;
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides, gallery_share_dm, is_public, public_slug, unlisted_slug, visibility)
+        values ($1, $2, 'Fen Old', 'town', $3::jsonb, true, '{}'::jsonb, false, $4, $5, $6, $7)`,
+      [id, OWNER, JSON.stringify(TOWNL), way === 'gallery', way === 'gallery' ? slug : null, way === 'link' ? slug : null, way === 'gallery' ? 'public' : 'unlisted']);
+      olds.push({ id, slug, way });
+    }
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q("update public.settlements set shared_copy = null where name = 'Fen Old'");
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(S10);
+    for (const r of olds) {
+      expect((await w.q("select shared_copy ? 'before_225' as b from public.settlements where id = $1", [r.id]))[0].b, 'a copy from before').toBe(true);
+      const before = await answers(r);
+      for (const [part, entries] of WRITES) await save(r.id, part, entries);
+      const after = await answers(r);
+      const moved = Object.entries(after).flatMap(([road, v]) => Object.keys({ ...v, ...before[road] }).filter((k) => JSON.stringify(v?.[k]) !== JSON.stringify(before[road]?.[k])).map((k) => `${road}.${k}`));
+      // the row's own time moves at any save of the row, a part of the three kinds as of the four (the listed read serves it as today)
+      expect(moved.filter((k) => k !== 'listed.updated_at'), `${r.way}: as before`).toEqual([]);
+      for (const [road, v] of Object.entries(before)) expect(has(v, 'W-'), `${road}: nothing written is sent`).toBe(false);
+    }
+  });
+
+  it('(g) save_dossier_part answers the four kinds as the three: a field the kind does not list, a part not in the record, words past the limits', async () => {
+    const id = rows['clean gallery'].id;
+    const refusal = async (part, entries) => String((await w.tryIt(() => save(id, part, entries)))?.message ?? 'kept');
+    const ev = { name: 'The Fen Flood', description: 'FEN FLOOD' };
+    await w.q("update public.settlements set data = jsonb_set(data, '{history}', $2::jsonb) where id = $1", [id, JSON.stringify({ historicalEvents: [ev] })]);
+    const EV = card('event', ev);
+    const long = 'x'.repeat(4001);
+    const want = {
+      unlisted: await refusal(EV, [{ field: ['yearsAgo'], html: 'W' }]),
+      missing: await refusal('card:event:nobody', [{ field: ['description'], html: 'W' }]),
+      long: await refusal(EV, [{ field: ['description'], html: long }]),
+      markup: await refusal(EV, [{ field: ['description'], html: '<script>W</script>' }]),
+    };
+    expect(want.unlisted, 'positive control: the three refuse a field their kind does not list').toMatch(/holds no words/);
+    expect(want.long, 'positive control: the limit').toMatch(/4,000/);
+    for (const [part, unlisted] of [[PERSON(ANA), 'name'], [TIE(T1), 'type'], [ARRIVAL, 'name'], [ORIGIN, 'tier']]) {
+      expect(await refusal(part, [{ field: [unlisted], html: 'W' }]), `${part}: a field the kind does not list`).toBe(want.unlisted);
+      const field = part === ARRIVAL ? 'arrivalScene' : part === ORIGIN ? 'settlementReason' : part.startsWith('card:npc') ? 'activeConstraint' : 'description';
+      expect(await refusal(part, [{ field: [field], html: long }]), `${part}: past the limit`).toBe(want.long);
+      expect(await refusal(part, [{ field: [field], html: '<script>W</script>' }]), `${part}: markup`).toBe(want.markup);
+    }
+    for (const part of ['card:npc:nobody', 'card:relationship:nobody']) {
+      expect(await refusal(part, [{ field: ['description'], html: 'W' }]), `${part}: a part not in the record`).toBe(want.missing);
+    }
+    // the record's tail restored for the other cases
+    await w.q("update public.settlements set data = $2::jsonb where id = $1", [id, JSON.stringify(TOWNL)]);
+    for (const [part, entries] of WRITES) await save(id, part, entries);
+  });
+
+  it('(h) the eyes act on these cards as on any card: no new address, no new eye', async () => {
+    const E = rows['clean gallery'].id;
+    for (const a of [ARRIVAL, ORIGIN]) {
+      expect(await w.tryIt(() => w.owner('select public.set_dossier_eye($1, $2, true)', [E, a])), `${a}: no eye`).not.toBeNull();
+    }
+    for (const a of [PERSON(ANA), TIE(T1)]) for (const closed of [true, false]) {
+      const before = (await w.q('select gallery_member_overrides as o from public.settlements where id = $1', [E]))[0].o;
+      const got = (await w.owner('select public.set_dossier_eye($1, $2, $3) as v', [E, a, closed]))[0].v;
+      expect(sortKeys(got), `${a} ${closed}`).toEqual(sortKeys(JSON.parse(JSON.stringify(kitMove(before, a, closed)))));
     }
   });
 });
