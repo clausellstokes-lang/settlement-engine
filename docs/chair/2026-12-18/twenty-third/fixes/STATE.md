@@ -261,6 +261,45 @@ Pictures (`pictures/bk/`, merge 19 old beside new, each with a three-times crop)
 the pointer on another link, on a settlement's page and on the Sharing page; the jump row at 390 (the field shut: the
 browser's open list is not drawn into a page's picture). 12 files.
 
+## UNIT (BK3), FIXES 4: NOTHING INSIDE THE BOOKMARK DRAWS AN INK BLOT (the owner's word of about 18:02 UTC, "no bookmark ink blots at all"; the chair's order of that hour)
+
+THE OWNER'S WORD: "no bookmark ink blots at all". The chair had misread the owner's line of 16:48 UTC ("Bookmark has no ink
+block in it") as a fault to fix; (BK) is WITHDRAWN (the section UNIT (BK) above is history). TAKEN OUT: (BK) by a revert
+commit of `0f23b368b2cb` (no history rewritten): its blot rules in `blot.css` (the file equal to merge 19's again) and its
+spec `e2e/bookmark-current-section-blot.spec.js`, which tested the withdrawn rule and leaves with it; its pictures
+(`pictures/bk/`) and its STATE stay as history.
+
+BUILT: in `src/styles/blot.css`, the black under the pointer leaves out everything inside the bookmark's own containers (its
+desk box `.lk-dr`, its phone row `.lk-dr-frame .lk-sl-jump`), so a press added there later draws none; a blot of the family
+(`.sf-blot`, the grammar's two) inside them draws no patch, its words in its ink's own colour. In
+`src/components/organic/sectionList.css`, the current section link's one mark (the names' ink, bold) is taken out: the current
+section gets NO visible mark; `aria-current` stays and draws nothing. Kept: the words, the hand pointer, the keyboard's ring,
+the link sign under the pointer (a11y.css's stroke and underline, not a blot). Presses outside the bookmark as they were.
+Probed before the build on every bookmark (a draft, a saved page, Sharing, 1440 and 390): no blot inside it at rest; under the
+pointer every section link, "Pages" and every action drawn as a line or as words ("Save to Library", "How it was made",
+"Forge again", "Start over", "Preview as reader") drew the black.
+
+The case `e2e/bookmark-no-blot.spec.js` (new): at 1440 on a made draft, its saved page and its Sharing page, and on a phone
+(the draft, its actions menu open): no ink blot inside the bookmark at rest, nor with each press pointed at in turn; the
+current link drawn as another; a second arm: a sub tab outside the bookmark still turns black under the pointer. RED on the
+tree before (BK3) (the revert's tree; 2 of 3: a section link and an action under the pointer, the bold mark), GREEN after (3
+of 3); the second arm green before and after. PLANT (the hover rule's container exclusion renamed, putting the black back
+inside the desk box): RED, `blot.css` sha256 `f11efd8b...b667c` equal after. Not reached by the case: the preview's
+bookmark (the same containers, so the same rule).
+
+MOVED WITH A NOTE NAMING THIS RULING (no assertion deleted, skipped or weakened; each turned to the new rule):
+`tests/design/blotCurrentSectionLink.test.js` (the hover rule now reaches no link of the bookmark's list, current or other);
+`e2e/blot-reach.spec.js` (a kind drawn only inside the bookmark: its area is its box, each side within 1 px, it still wakes at
+each corner, and it draws no patch there); `tests/ui/sectionListLive.test.jsx` R4 (the current entry still marked by
+`aria-current` and the select, and no rule of the sheet names it). Green by name: blotGrey, blotCurrentSectionLink, buttonInkBlot,
+organicVars, blotNoBoxBeforeSheet, draftActionsInTheBox, dossierRailLive, organicSectionList; e2e blot-reach, blot-grey,
+blot-each. RED ON THE TREE BEFORE (BK3) TOO, the same: `tests/ui/sectionListLive.test.jsx` R5 and R8 (2);
+`e2e/box-action-lines.spec.js` (5 on the tree before, 3 after, each a box not shown in this container's run).
+
+Pictures (`pictures/bk3/`, device scale 3, on this lane's tree): `bk3-rest-1440-dpr3.png` (the bookmark at rest),
+`bk3-section-1440-dpr3.png` (the pointer on a section link), `bk3-action-1440-dpr3.png` (the pointer on "Preview as reader"),
+`bk3-phone-390-dpr3.png` (the Sharing page at 390, the actions menu open).
+
 ## UNIT (LD), FIXES 4: THE LIBRARY'S DATE ON ONE LINE AT 390 (the chair's order of 17:12 UTC)
 
 Measured first, on merge 19 at 390 by 844, `/settlements`, three saves on UTC: the widest dates ("Dec 11, 2026, 11:59 AM",
@@ -278,6 +317,9 @@ lookSiteLibraryList, lookSiteLibraryFinds, settlementCardRealmName, publicChrome
 19 beside new at 390, and three times).
 
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
+
+- (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
+  inside them draws its words in its ink's own colour (none stands there today). The two (BK) lines below are WITHDRAWN with it.
 
 - The patch's reach above and below each bookmark link is 8 px (`--blot-list-ry`; was the tight outline's 9 px): measured,
   9 px puts patch pixels on a neighbour's words, 6 px leaves letters on the fade; 8 px over 7 px keeps the hover underline
@@ -316,9 +358,12 @@ No line is touched by both.
 `src/components/settlements/SettlementCard.jsx` (FIXES 4, (LD)): the saved-on date's line takes `whiteSpace: 'nowrap'` (one
 line, beside FIXES 1's size there).
 
-`src/styles/blot.css` (FIXES 4, (BK)): one new block before the hover block (the bookmark's current section link at rest), the
-hover block's first rule's `--blot-hover-ink` now `var(--blot-rest-ink, transparent)`, its patch's reach above and below now
-`var(--blot-list-ry, var(--blot-tight-ry))`, and one grey rule at the hover block's end. Equal to merge 19's file before (BK).
+`src/styles/blot.css` (FIXES 4, (BK3); (BK) reverted): the hover block's five selector chains each end with
+`:not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *)`, one new block before the fallbacks (a family blot inside the bookmark draws no
+patch), and the hover block's comment names the bookmark among the NOTs.
+
+`src/components/organic/sectionList.css` (FIXES 4, (BK3)): the rule `.lk-sl-list a[aria-current]` (the names' ink, bold) taken
+out, a comment in its place; `SectionList.jsx` is not touched.
 
 ## RESUME PLAN (for a builder on another account, alone)
 
@@ -326,9 +371,9 @@ hover block's first rule's `--blot-hover-ink` now `var(--blot-rest-ink, transpar
    files (START-SUCCESSOR.txt, then START-FIXES-1.txt), the seats' messages under `docs/chair/2026-12-18/twenty-third/seats/`
    (FIXES 1, 3 and 4), this STATE's head, CHOICES MADE, FOR THE MERGER and this plan, then the chair's file from Z-29 on for
    entries naming FIXES. A ruling there comes before anything else.
-2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, then (BK) pushed in one commit with its case, plant
-   and pictures (section UNIT (BK) above). Gap (2) of that section (the phone's field is the browser's own) was sent to the
-   chair: build nothing there until it rules. (LD) DONE (section UNIT (LD)).
+2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, (BK) at `0f23b368b2cb` (WITHDRAWN by the owner's word
+   of 18:02 UTC and reverted), (LD) at `ed4980b03763` (section UNIT (LD)), then the revert of (BK) and (BK3) (section UNIT
+   (BK3)). Nothing of (BK)'s gaps is owed: nothing inside the bookmark draws a blot.
 3. NEXT, in order, each its own push, red first, a plant, pictures old (merge 19) beside new at 1440 and 390 (the chair's
    messages of 17:12, 17:19 and 17:37 UTC): (SC) at 390 the sign-in sheet's "Close" still shows its box: draw it as the
    site's blot by its name, its own outline, its words and place as they are. (SI) the sign-in sheet's "Sign in" and
