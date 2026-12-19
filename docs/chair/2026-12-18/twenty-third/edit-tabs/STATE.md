@@ -963,6 +963,8 @@ EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below wh
   THE LANE IS READY FOR THE MERGER: it merges this lane at its tip with FOR THE MERGER in hand.
   (M3) NOT BUILT (the chair's word of 09:09 UTC; merge 16 takes this lane at `22fca51922ae`). Unit P's pictures: the chair's, not this lane's.
   T2p: DONE, no row (the server's S1 case holds it; see T2p above).
+  MERGE 16 LANDED (the chair, 11:30 UTC): `lane/fifth-join-2026-12-13` at `f3ae7b029160` merged into this lane by one plain merge,
+      no file met (EDIT TABS 5). NEXT: (a) to (e) below, in order, each pushed alone, red first.
   NEXT, ON THE CHAIR'S WORD OF 09:09 UTC: wait for merge 16's push on `lane/fifth-join-2026-12-13`; when it lands, ONE PLAIN MERGE of
       that tip into this lane (a conflict STOPS: one line to the chair). Then FIRST AFTER THE MERGE (a) to (d) below, in order, each
       pushed alone, red first. (a): the hook `useHandRailActions` taken letter for letter from `lane/town-pages-2026-12-19` at
