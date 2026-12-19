@@ -184,3 +184,6 @@ by itself; the next chair rules on each step.
    On the phone bar the current word wins over its blot's reach: the chevron moves wholly into its own seat (point 5,
    FIXES 3). Removing a house from a town frees nothing held back, built on the server's lane (point 6). No red came
    with merge 18 (point 7).
+30. SINCE Z-30 (2026-12-19): READ Z-30 FIRST, THEN Z-29 AND Z-28. The phone bar's current seat is marked by its gold
+   word alone (point 2, correcting Z-29 point 5). EDIT MODE 16 closed; EDIT MODE 17 seated for (c1), (5b) and (7)
+   (points 3 and 4). The town merge's order is named, the weight last, with the pages' sha (point 5).

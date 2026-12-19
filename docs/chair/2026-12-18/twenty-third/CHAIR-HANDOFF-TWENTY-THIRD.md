@@ -3681,3 +3681,75 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     closed); master `813e14228b42`.
   - 11. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-30 THE PHONE BAR'S CURRENT SEAT MARKED BY ITS GOLD WORD ALONE (Z-29 POINT 5 CORRECTED BY NAME); EDIT MODE 16
+  CLOSED AND EDIT MODE 17 SEATED; THE TOWN MERGE'S ORDER NAMED, THE WEIGHT LAST; THE PAGES' SHA FOR THE TOWN MERGE
+  (written 16:18 UTC on 2026-12-19).**
+  - 1. Z-29 IS PUSHED: the record stood at `587787731114f57ae561c5ead8edd010fdaa496e` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-29 AND Z-28. No word of the owner's has come since Z-20.
+  - 2. A CORRECTION, BY NAME, OF Z-29 POINT 5. That point ruled that the current word on the phone bar wins over its
+    blot's reach by moving the flow chevron wholly into its own seat (FIXES 3, unit (L)). FIXES 3 MEASURED that this
+    alone does not carry the word: the blot's outline fades long from its edges, so at 360 and 390 the first and last
+    letters of each current word still stood on the fade (a build made locally, never pushed). THE CHAIR'S RULING OF
+    16:01 UTC, FOR STRIKING: (A) the site's tight outline, as the chosen tabs wear it, only if every glyph pixel of
+    the current word stands on full ink at 360, 390 and 800; (B) otherwise the current seat is marked by its word
+    alone at every width: gold ink, bold, as merge 18 drew it; no fill, no box, no straight rule, no blot; the chevron
+    as at merge 18. FIXES 3 measured (A): equal at 360 and 390, but at 800 one word kept glyph pixels on the fade. So
+    (B), pushed at `ad5f058dd3f1a2521caaccdbb48a88258fd43961` with its case re-aimed (red first, a plant) and pictures
+    at 390 and 800, old beside new, on its lane: READ WHOLE, IT STANDS (16:16 UTC). Its two choices stand for the
+    owner's striking: the top line kept at 2 px transparent; the case also run on the tablet bar. The seat's earlier
+    reach (`497ea44940db152fe169ea9979d3134d9d55188e`) stays out of every merge; a later merge takes the lane at
+    `ad5f058dd3f1`. The chair told the owner in plain words that its line of 15:45 UTC on the chevron's move was
+    wrong, and then that (B) was built. FIXES 3 is told to close: nothing waits on its lane.
+  - 3. THE SERVER HALF. EDIT MODE 16 CLOSED at its line at `249356b9b058779a8a4cab29d8921cb237da6fb4` (STATE alone),
+    with a note after its close, on its RESUME PLAN alone, at `5a0e201038436c6366287fa2c8e2d7840db80d53`. Its pushes
+    stand as Z-28 and Z-29 record them: (3b) at `ab533afa611b`; the case that stopped merge 18, re-aimed, at
+    `76e7c24aaa0e`; (5) at `4787ec6bb5cc`. It stopped on a unit ruled by message, and the chair ruled again by
+    message. Two units are named on the record by their labels alone: (c1) "a finding sent by message, cured under the
+    line rule's guarantee"; (5b) "a finding sent by message, cured under the guarantee of the server's held unit (B)".
+    Its choices for striking stand as choices, by STATE's labels.
+  - 4. EDIT MODE 17 SEATED (16:14 UTC) in EDIT MODE 16's place from `5a0e201038436c6366287fa2c8e2d7840db80d53`. Its
+    seating message is filed beside this entry without the order sent below it, which went by message only. It read in
+    at 16:15 UTC: sha matched, no newer commit. Its work, each its own push, in this order: (c1); (5b); (7) WHAT THE
+    RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. A CORRECTION, BY NAME: point 5 of that seating message names
+    (5)'s commit with one letter dropped after its first twelve; the commit is
+    `4787ec6bb5cca4ec2d5457a4cde13c3c5c4a6817`, as Z-29 point 6 names it. The chair sent the builder the correction by
+    message at 16:18 UTC. The filed copy stands as it was sent.
+  - 5. THE TOWN EDITOR. TOWN CHAIR 2 seated TOWN PAGES 5 on `lane/town-pages-2026-12-19` from `a590b400c229`. It
+    pushed and CLOSED at `dcc4ea25d0fabcee735d1e6aeace12e176272400`: the adding page's fold label "Priority slider"
+    reads "Priority", and one comment is reworded; TOWN CHAIR 2 read it whole. THIS IS THE PAGES' SHA FOR THE TOWN
+    MERGE. FOR STRIKING: no case pins the word "Priority". THE TOWN MERGE'S ORDER, RULED at 16:14 UTC on TOWN CHAIR
+    2's trial (objects only, nothing pushed): merge 19; edit-mode at (7); town-house `792a7dd090e4`; town-pages
+    `dcc4ea25d0fa`; town-weight `b958f360e5eb` LAST. The weight is the one step that changes what a newly forged town
+    looks like, so it stands as its own cause; the adding pages' seam needs only the four domain files it shares with
+    the pages byte for byte. Two meetings, each taken both ways: the output container's function head, and one line of
+    the rail's section list. Under `tests/security/`: one census and two cases, all the pages' own; nothing under
+    `supabase/` or the sign-in family. The golden case goes red by name at the last step alone, and its rows stay held
+    for the owner's one signing. TOWN CHAIR 2 tries the whole order again upon merge 19 when it lands.
+  - 6. THE LIST TO FIX AFTERWARDS (CURES AFTER 17). Push 87 at `e0f2dcfd44dfdc05b82c59d46ba662912f031517` (merge 18
+    taken into the lane, then the cure: two keys set to nothing taken out of the editing kit's two style objects, and
+    the rgba ceiling lowered from 118 to 115): READ, IT STANDS. Push 88 at `8f5973cb9fe18cf123683391c27df1608f5e4345`
+    (two self-view rows in the single-render manifest: the signed-in member's own circle in their own menu): READ
+    WHOLE, IT STANDS; both serve only the signed-in member. Push 89 at `cce23cb28daa70e6454d37b66420462976821667` (one
+    cleared row deleted from the citations baseline, none added): READ, IT STANDS. The words build's pins: STOPPED for
+    want of proof. The chair named the proof at 16:16 UTC: `e474954e03` (STRICT F 1, 2026-12-16), whose table rewrote
+    the line. Rows traced to a words table are pinned again to their strings at merge 18; any other row stays red by
+    name. Then the Guide's words, old beside new.
+  - 7. THE ONE BRANCH OF EDIT MODE (EDIT TABS 8). (P45) at `db163bb0993cf9286c994146cc427f9d116859e1`: the phone's
+    jump field on the Sharing page shows its words whole. One rule gives the field back the room that Edit mode's
+    marks column took, scoped to the one control that holds no marks; a browser case red on the old copy, a plant, and
+    pictures. READ WHOLE, IT STANDS. (R1s) at work.
+  - 8. MERGE 19: FIFTH JOIN 18 at work; nothing pushed since Z-29.
+  - 9. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 18; EDIT MODE 17; EDIT TABS 8;
+    PAPER 6; CURES AFTER 17; TOWN CHAIR 2 (waiting for merge 19); FIXES 3 (closing): seven. Closed since Z-29: EDIT
+    MODE 16 and TOWN PAGES 5.
+  - 10. THE TIPS at 16:18 UTC: the record `587787731114` before this entry; the combined copy `2836fee819a9` (merge
+    18; merge 19 being made); edit-mode `5a0e20103843` (EDIT MODE 17 at work; merge 19 takes it at its named sha);
+    edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `db163bb0993c` (EDIT TABS 8 at
+    work); cures-after `5a16d34ff36a` (CURES AFTER 17 at work); paper `5b14aee0cbb9` (PAPER 6 at work); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `dcc4ea25d0fa` (TOWN PAGES 5 closed; the pages' sha for the town merge); town-chair
+    `d57dc49280d1` (TOWN CHAIR 2, waiting for merge 19); town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words
+    `151d80378df4` (WORDS NEW 2 closed; taken in merge 18); census `46e94ce55622` (CENSUS 1 closed); fixes
+    `ad5f058dd3f1` (FIXES 3 closing); fixes-2 `3fd49673dfdc` (FIXES 2 closed); master `813e14228b42`.
+  - 11. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
