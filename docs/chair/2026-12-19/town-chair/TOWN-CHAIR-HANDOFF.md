@@ -1130,3 +1130,12 @@ town chair's bounds rules otherwise.
     row of scripts/lib/style-law-scan.mjs (it allowed "the-engine" wording in exactly the six keys) in push 1 and no
     other line, FOR THE MERGER (the style law's file); the walker goes green by name. Then (F), then (D). Sent to TOWN
     PAGES 4 to arrive at its turn's end: the four commits pushed in order, then the pictures retaken.
+- **TC-48 FOUR COMMITS HELD; THE STYLE LAW'S ROW ALSO HOLDS A WALKER'S SELF-TEST; PUT TO THE CHAIR** (written 12:34 UTC on 2026-12-19)
+  - 1. TOWN PAGES 4's four commits, made and unpushed: (A)+(C) b0beb8d0c0fc5c1e35d83ce18b25772e61b40673; (B)
+    51e18760fdcbd51c61d2f1a27e261b9e8c7e87de (dossierRailLive green by name); (F) 7b740c274c7e0e129379eed6a0636180ce108c66
+    (a refused person's page lists Cancel alone); (D) 5aef8d757e3343d4c278a3adacfc3a579ecb50ea (the name fields read
+    addPerson.js :: TYPED_NAME_MAX). The other adding pages carry the same blocked Save in their own acts list: PUT TO
+    THE CHAIR (the town chair proposes the same rule there, one commit, case red first).
+  - 2. Deleting the style law's townFit.js row (THE CHAIR's yes of 12:32) turns red a different case: the walker's own
+    self-test, which plants a townFit.js fixture and expects that row to let the six keys through. Undone. PUT TO THE
+    CHAIR: delete the row and that self-test together, FOR THE MERGER, or push with "no dead key" red by name.
