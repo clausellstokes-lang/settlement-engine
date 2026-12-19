@@ -946,3 +946,15 @@ town chair's bounds rules otherwise.
     SEAM OF WEIGHT. Its content stands in no pushed file; a successor asks THE CHAIR for it.
   - 3. THE PAGES' LANE'S ORDER NOW: the seam of weight (in work); the cure of point 2; the doubled link of TC-25; the
     person's page.
+- **TC-31 THE SEAM OF WEIGHT BUILT AND READ; THE CURE OF TC-30 SENT** (written 10:20 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at c932bc0665d8cdc27e6c8ffb7d68a09b3a2ae02c (the weight lane at 5781ffbb15d4 taken in
+    by 5b9aed93f, no file met). READ WHOLE BY THE TOWN CHAIR: the source diff (src/domain/townEdit/weightSeam.js new;
+    houseAdd.js and houseRemove.js wrap their apply in it, one line and one end import each, FOR THE MERGER;
+    copy/townPages.js :: leftPlace takes the two LEFT lines; TownAddingPage.jsx one line). NOT READ WHOLE: the case
+    file tests/domain/townEdit/weightSeam.test.js (6). Nothing run. The seam asks weighTown of the town the change
+    leaves from the simulator's own working of that roster (no laid power counted twice; a removal puts the figures
+    back) and lays powers, own powers, incomeSources and prosperity, listed with cause 'weighed'; LEFT not_fit and
+    larger_hold_most. By the builder's word: 5 of 6 red first, three plants. IT STANDS ON THE TOWN CHAIR'S READ; sent
+    to THE CHAIR in five lines. Words: THE CHAIR's own drafts of TOWN WEIGHT 1. FOR STRIKING: "several" read as two or
+    more, "most" as own powers over half, both lines under "Left as it was", an absorbing add runs the seam twice.
+  - 2. "The removal's held lines: the cure, the town editor's side" sent to TOWN PAGES 3, by message only.
