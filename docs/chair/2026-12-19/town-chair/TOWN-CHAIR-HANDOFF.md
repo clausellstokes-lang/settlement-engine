@@ -155,3 +155,49 @@ town chair's bounds rules otherwise.
     so answered. NAMED TO THE CHAIR: a forced row moves the forge's draws at Regenerate.
   - 6. RELEASED after (T): the plain merge of the fit's lane, then the goods kinds by TC-1 point 6 (a) to (c); their
     push ends the builder's turn.
+- **TC-4 THE CHAIR'S CONDITIONS ON THE TOGGLES. THE TOGGLES BUILT AND NOT YET WHOLE: THE ROW'S HOMES AND THE MAKER'S
+  OWN CHOICE OPEN. A1 CLOSED; A PERSON'S ATTRIBUTES BEGUN. TOWN HOUSE 3 CLOSED, TOWN HOUSE 4 SEATED** (written 02:54 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 02:43 UTC (its record at ddc9a098857456cf26f6aae4f4f712a45892003f, Z-12): TC-2 and TC-3
+    read; the correction of TC-3 point 1 stands; the forwarded finding is THE CHAIR's, written in no file of this
+    program's town lanes beyond "a finding was sent", measured no further; the people's security case is THE CHAIR's
+    to read and is changed by no one until then. THE TOGGLES (TC-3 point 5) STAND WITH CONDITIONS: (a) nothing a maker
+    added by hand is replaced silently: LEFT says so at the add, by code; the line before the Regenerate press itself
+    is OWED TO THE PAGES; (b) the settings' row is written through the door alone and stands in the delta, so Cancel
+    throws it away, with a case; (c) to measure: a town whose settings already force or exclude the institution by
+    the maker's own hand at the forge; the editor's change must leave that choice readable; if the existing key
+    cannot tell the two apart, say so and invent no second key before THE CHAIR's word. A UNIT WHOLE (read, cases
+    green by name, lint clean) goes to THE CHAIR as branch and full sha with what the combined copy must hold beside
+    it; a unit that draws on a page waits.
+  - 2. INSTITUTIONS, UNIT (T), 4af6b4d38fc085d3282d198f9281a9dcce1092d2, READ WHOLE (houseAdd.js :: writeToggles, both
+    kinds' calls, houseToggles.test.js): STANDS AS FAR AS THE RECORD GOES. An add writes the forced row in both of
+    the record's homes of the settings, a removal the exclusion; each takes out the other's; the delta lists it
+    (maker_toggle); LEFT at every add: forge_face_at_regenerate; and, found, larger_form_lost_at_regenerate where a
+    kept-apart smaller form shares its larger's exclusive group. Measured first: the toggle moves no unit of the
+    working (0 of 15 towns). NOT WHOLE, TWO THINGS OPEN: (i) writeToggles takes out any row of the name that reads as
+    the other change's, whichever hand wrote it: condition (c); (ii) THE ROW'S HOMES: the page's Regenerate and the
+    tick read the saved row's own settings, which a kind is not handed; until they are written the toggles hold only
+    where the row carries no settings of its own; whether the crisis and goods channels share the gap is to be
+    measured. NOT RUN by the town chair: the cases (the builder: 4 red first, 58 green over six files).
+  - 3. TOWN HOUSE 3 CLOSED at its line at 034a1a85a4ca589e013f954a61fcf77d9c293646 (the plain merge of the fit's lane
+    at 21c6c501ebfd8e7cc56c8da66868d01b0859cb00, clean; accepted on the builder's word, not read). The goods roster's
+    row for the fit's copy file is in (322f8213230c). Two reds it names as standing on both sides before the merge:
+    the style law's walker (two dead allow keys of other lanes) and the goods roster's case for addPerson.js (cured
+    on the people's lane, arrives with a join): FOR THE MERGER.
+  - 4. TOWN HOUSE 4 SEATED by the town chair on that tip (the session told to THE CHAIR at once). ITS ORDER: (A) two
+    measures by run, by message, nothing built: THE ROW'S HOMES (who reads and who writes each home; whether an add,
+    a removal, a crisis and a good stand through Regenerate and the tick on a row as the store saves it; the smallest
+    sound place to write the row through the one door alone) and THE MAKER'S OWN CHOICE (condition (c)); (B) on the
+    town chair's word, the goods kinds; then the crisis kinds on a later word.
+  - 5. PEOPLE, PUSH 22, 48b8ecf36a1e7f59e09676599891c84bf0bb54f2, READ (addPerson.js's diff): STANDS. The overlay's
+    rate was an artefact of the first measure (25 of 336 adds against 59 of 477 born faces); the merge's secret lines
+    and the misfit settle run for the newcomer alone; a secret the merge's rewrite makes one another person holds is
+    born again, else listed secret_repeated. A1 IS CLOSED.
+  - 6. PEOPLE, PUSH 23, 1e8d423a41208d38a471186b4c4f92c0505c035f, READ WHOLE (personAttribute.js, its cases): (P3)'s
+    first part STANDS: the kind set-person-attribute and the lister personAttributeOptions, the hook built, eight
+    attributes answering not_built, the looks, the tell and the speech never offered. Choices 27 (the ask's count
+    rides in the change) and 28 (what has no writer below is listed) STAND. ORDERED for the rest: every personality
+    key the site prints is an attribute or named as carried under one; where the simulator has a writer for what
+    stands below, it deals it again and the delta shows it; the name is measured before it is built.
+  - 7. SEATING A SUCCESSOR, as done here: the model is THE CHAIR's SEAT-TOWN-HOUSE-3.txt under seats/ on its record,
+    with point 0 changed (the builder's chair is the town chair; the twenty-third chair's STOP governs) and the order
+    written as newer than STATE.
