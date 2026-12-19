@@ -147,6 +147,17 @@ folded by their own line. Sent to the chair by message (about 14:10 UTC):
   reason: on the saved face it presses the actions part's head, and the free maker's saved page now draws no actions part (unit (b)).
   Its Power case passes. Named to the chair; nothing in the case or the product changed.
 
+## THE PICTURES AND THE CHECK (ix) (EDIT TABS 7)
+
+`pictures/edit-tabs-7/contact-sheet.jpg` with its `README.md`: the built site, old (`f3ae7b029160`) beside new (`3ff5bffeb27b`), a
+paid maker by the mock sign-in: the bookmark on the Economy page at 1440 (unit (d)), on the Institutions page at 1440 (unit (e)), a
+dossier page at 390 with its row and its "Actions", the Sharing page not shared at 1440 and 390 and on Private, the quill's editing
+page at 1440 and 390. LIMITS, said in the README: the e2e build has no server, so "Share" and "Preview as reader" end in their failure
+lines at the page's head (pictured); the shared state and a page of the preview could not be pictured; nothing was staged.
+THE CHECK (ix): SEEN in the preview's own component in the test runner (scratch, not committed): two stored test towns, both ways
+(the Gallery's, the private link's), every tab of every group, 68 pages: the bookmark holds "Exit preview" and nothing else on each.
+ALL HOLD IT; nothing was cured.
+
 ## Where the lane stands
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
@@ -1157,6 +1168,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT TABS 7 DONE: every unit of its order pushed; the lane waits for the chair's word (the next merge takes (c) with (d), (e), (c2)).
 EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where they differ). ORDER: (d), (e), (c2), then THE PICTURES
 with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
 "DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
@@ -1176,7 +1188,7 @@ with the check (ix) seen; each pushed alone; at each push one line to the chair 
       bookmark's one spot (`e2e/bookmarks-one-spot.spec.js`) is red at a short window, on the paper's base and tip alike; the owner
       struck the short screen's scrolling (Z-18 point 12); so (f) asks one thing: with the section links folded, can every action be
       seen and pressed, and does the case pin the struck refinement (if so, name it; the chair rules; nothing in it changes).
-  NEXT THE PICTURES (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
+  PICTURES DONE (this push; see THE PICTURES AND THE CHECK (ix) above). As ordered: (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
       Library"), old (`f3ae7b029160`) beside new, one contact sheet: the bookmark at 1440 and 390 on a dossier page (the Economy page's
       links among them), the Sharing page shared and not shared, the quill's editing page, a page of the preview; the check (ix) SEEN on
       every tab of the preview (a tab lacking "Exit preview": the smallest cure in the pictures' push, FOR STRIKING; all holding it:
