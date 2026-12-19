@@ -936,3 +936,13 @@ town chair's bounds rules otherwise.
   - 2. THE SEAM OF WEIGHT (TC-27 point 2) sent to TOWN PAGES 3: the plain merge of lane/town-weight-2026-12-18 at
     5781ffbb15d43b607d96ebc112ddd633a7c4f822 exactly, that lane's STATE read first, measured first; the seam on the
     working copy alone; the cases as THE CHAIR set them; no new words without THE CHAIR's pass. Its push ends its turn.
+- **TC-30 THE CHAIR PASSES THE TRADE GOODS' PAGE AND ITS WORDS; A CURE ORDERED BY MESSAGE ONLY** (written 10:18 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 10:17 UTC: the trade goods' page (592eb5d078a4) stands on the town chair's read; THE CHAIR
+    reads it whole before its merge 3. WORDS PASSED: "Add a trade good"; "Exports" / "Imports"; "{town} already has
+    this trade good." / "{town} does not have this trade good."; "This trade good is not in the Compendium."; the need
+    labels are the domain's own. The four choices for striking accepted. TradeMarkFold takes the combined copy's
+    section, which does not fold.
+  - 2. BY MESSAGE ONLY: "the removal's held lines: the cure, the town editor's side", for TOWN PAGES 3 NEXT AFTER THE
+    SEAM OF WEIGHT. Its content stands in no pushed file; a successor asks THE CHAIR for it.
+  - 3. THE PAGES' LANE'S ORDER NOW: the seam of weight (in work); the cure of point 2; the doubled link of TC-25; the
+    person's page.
