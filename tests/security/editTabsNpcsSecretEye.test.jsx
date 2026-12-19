@@ -93,6 +93,7 @@ const PLACES = Object.freeze({
   'src/components/session/SessionMode.jsx': 'session mode, the maker\'s table',
   'src/components/settlement/eventComposer/editSeed.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
   'src/components/settlement/eventComposer/buildEvent.js': 'the event composer\'s own field (an event\'s, not a person\'s card)',
+  'src/components/editKit/editKitState.js': 'the kit\'s switch as drawn: which people hold a secret, read to draw "Hide all secrets"; prints nothing',
 });
 
 describe('the census of the places that read a person\'s secret', () => {

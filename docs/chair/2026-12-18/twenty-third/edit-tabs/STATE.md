@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 2, at work)
+# EDIT TABS: STATE (EDIT TABS 2, closed at its line after J4a)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -37,6 +37,12 @@ written into the sections below where they bind).
   head on the entry; both import lines) and `PowerTab.jsx` (both import lines); no line of either side dropped or reworded; the
   tree equals git's own merge tree but at those two places. By name green: every case of these tabs and `editPageNameOnly` (174),
   the kit's fifteen case files (111); lint clean. FOR THE MERGER: those two files as settled here.
+- UNIT J4a (the chair, 02:21 UTC on 2026-12-19): the kit's CLOSING tip `72840eba0ea9` (the kit's lane is closed there) merged by a
+  plain merge, no file met by hand, no file of the kit's changed. ONE RED ON THE MERGE, RED ON NEITHER PARENT, CURED BY A ROW: this
+  lane's census of the places that read a person's secret (`editTabsNpcsSecretEye.test.jsx`) found the kit's new switch as drawn
+  (`src/components/editKit/editKitState.js` reads which people hold a secret to draw "Hide all secrets"; it prints nothing); the
+  file is classed by one row (SIGNED BY THE SEAT below, named to the chair). Then by name green: every case of these tabs,
+  `editPageNameOnly`, every kit case file (`editKitSwitch` 14 and `editKitSwitchWriter` 2 among them): 38 files, 301 cases; lint clean.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -482,6 +488,10 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
   own eye apart (the secret's eye is the kit's contract 6a, hung by the chair's order); the markup case's stand-in of the kit gains
   `SecretEye`. Every assertion kept.
 
+- (EDIT TABS 2, J4a) `tests/security/editTabsNpcsSecretEye.test.jsx`: the census of the places that read a person's secret gains one
+  row, `src/components/editKit/editKitState.js` ("the kit's switch as drawn: which people hold a secret, read to draw 'Hide all
+  secrets'; prints nothing"), the file the kit's closing tip changed. Every assertion kept.
+
 ## CHOICES MADE, FOR STRIKING
 
 - A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
@@ -531,33 +541,24 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-NEXT: after J3 (a ruling of the chair's received by message at 01:13 UTC on 2026-12-19, and a measure sent by message), on the
-chair's word: one plain merge each of the kit's and the page's next commits, and one agreement case over the three layers (the
-maker's eye, the read, the reader's page), as the chair's message gives them (a successor asks the chair for its text).
+EDIT TABS 2 CLOSED AT ITS LINE (its context past two thirds; the chair's word of 02:21 UTC: J4a alone, then close, the chair seating
+a successor for J4b). DONE AND PUSHED: every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
+`20779f458d80` and its closing tip by J4a; the page at `71682996059e` (J1). J2 and J3, measures by message only: sent; nothing of them
+is in any pushed file and none goes into one.
 
-DONE AND PUSHED, EVERY TAB OF THE START FILE'S LIST: (1) NPCs, (2) Relationships, (3) Power (read and stands), (4) Overview (not yet
-read by the chair), (5) Economics, Resources, Outlook, Defense (no mark), (6) Institutions (eyes), Services, Magic, Crisis,
-Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks (no mark). The kit merged at `5a6caddf` and at `13461adbe3b4`.
-
-1. `npm ci`. By name, all green: `tests/security/editTabsNpcs.test.jsx` 12, `editTabsNpcsWordsOneWay` 4, `editTabsNpcsSecretEye` 4,
-   `editTabsRelationships` 12, `editTabsPower` 8, `editTabsOverview` 10, `editTabsInstitutions` 8, and 7 each for
-   `editTabsEconomics`, `Resources`, `Outlook`, `Defense`, `Services`, `Magic`, `Crisis`, `Foundations`, `DailyLife`, `Traditions`,
-   `Rumors`, `Guidance`, `PlotHooks`.
+1. `npm ci`. By name, all green (38 files, 301 cases): every `tests/security/editTabs*.test.jsx`, `tests/security/editPageNameOnly.test.jsx`,
+   every `tests/security/editKit*` and `tests/components/editKit*` file.
 2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-10 that name EDIT TABS, in
-   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`. Binding by message so far and recorded here: rule (m); G-T7;
-   no section or tab eye until the chair's one unit, each held-back section listed by heading; held-back cards keep their eyes as
-   built; the kit's next commit taken by a plain merge only when the chair names it, no file of the kit's changed; the eye and
-   quill names held for the owner and listed old beside new; nothing built on a choice of the Overview listed for striking.
-3. WHAT WAITS: the chair's reading of the Overview and of units (5) and (6); the chair's one unit of section and tab eyes (the
-   held-back sections above are its list); the kit's next commit, when named; whatever the chair rules on the War and Faith tabs
-   (not in the start file's list). A tab with marks is hung by the recipe as on Power (`PartMarks` first in a card's line in Edit
-   mode, last out of it; a case file `tests/security/editTabs<Tab>.test.jsx`, red first on the last tip in a scratch worktree, each
-   plant red with the sha256 equal); a tab with none, by the shared none-cases of `tests/helpers/editTabsNoMarks.jsx`.
-4. Pictures from the BUILT site: `vite build --mode e2e --outDir <scratch>/dist`, `vite preview --mode e2e --outDir <scratch>/dist
-   --port 4173`, then a Playwright script (mock sign-in in `settlement_mock_auth` with a paid user; `/create`; "Forge a town";
-   "Save to Library" in `.lk-dr__verbs--draft`; open `/settlements/<id>` from `dnd_settlement_saves[0].id`; the "Systems" group tab
-   then the tab; the bookmark's "Edit" button (inside `.lk-dr-row__more` where that menu shows) by a dispatched click; then a hide
-   STAGED in the saved entry's `gallery_member_overrides` as `{ $veil: { deltas: [{ address, hidden: true }] } }` and a reload),
-   JPEG at 1440 and 390 px, twice the pixels, under `pictures/` with the README's faults first.
-5. Each unit pushed alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`), its full sha sent to the chair at once,
-   never leaving the lane mid-tab at a push.
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`. Binding so far, recorded above: rule (m); G-T7; no section or
+   tab eye; held-back cards keep their eyes as built; the War and Faith tabs stay as they are; names held for the owner.
+3. J4b, ON THE CHAIR'S WORD ONLY (its message names two shas): one plain merge of the page's commit (the Sharing form's last piece)
+   and one of the server's commit (the readers' page following the server) into this lane, each a merge commit of its own. A file
+   of the server's lane met by hand: STOP, name it to the chair, change nothing. A file of the page met by hand: settled so both
+   sides' lines stand, as J1 did, named FOR THE MERGER. Then ONE AGREEMENT CASE over the three layers (the maker's eye, the read,
+   the readers' page), by the table the chair sends by message with the two shas, red first with a plant; nothing of J2 or J3 goes
+   into a pushed file (security class by guarantee: a pushed file says WHAT is guaranteed, never HOW). By name green as in point 1,
+   with the two lanes' own cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the
+   chair the full sha pasted from the command's output.
+4. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
+   forge; "Save to Library"; the town's page; the tab's group then the tab; the bookmark's "Edit" by a dispatched click, inside
+   `.lk-dr-row__more` where that menu shows; a hide STAGED in the saved entry's `gallery_member_overrides`), from the built site.
