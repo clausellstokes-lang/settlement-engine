@@ -8,6 +8,7 @@
  *   AR6: a failed load of the auto-reload settings says so, and the form with its defaults is not shown.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen, waitFor } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 

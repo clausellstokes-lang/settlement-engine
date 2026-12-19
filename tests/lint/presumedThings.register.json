@@ -586,7 +586,7 @@
    ["mill", "after-release", "Mill sites require river access.", "6861b81689ccaa75"]
   ],
   "src/data/roadmapLedger.js": [
-   ["temple", "after-release", "The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two siz", "0eed353b9d78474b"]
+   ["temple", "after-release", "The town map keeps its history: a burned quarter stays scarred, a boom district rises, and a temple grows after a plague", "ef92a1ec955b5a5a"]
   ],
   "src/data/roadsProse.js": [
    ["walls", "after-release", " is back within the walls of ", "315f8e54e068eee9"],

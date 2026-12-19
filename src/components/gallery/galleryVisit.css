@@ -57,6 +57,8 @@
 .gv-comments__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.85rem; font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
+/* The owner's floors (Z-7 point 5 (c)): 14 px on a desk, from the house's line where the chrome's sizes turn. */
+@media (min-width: 640px) { .gv-comments__count { font-size: 0.875rem; } }
 .gv-comments__head .lk-act { margin-left: 0.6rem; }
 .gv-comments__write { display: grid; gap: 0.6rem; }
 /* one ruled line to write on */
@@ -101,11 +103,13 @@
 .gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
 .gv-comments__write--reply { margin-top: 0.6rem; }
 /* (c) THE MAKER'S MARK: a small gold uppercase word beside the maker's name */
-.gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em;
+.gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--color-gold-500); }
+@media (min-width: 640px) { .gv-comment__maker { font-size: 0.875rem; } }
 /* THE PIN: "Pinned" (and a pinned reply's "Reply to {name}") above the comment, in the quiet ink */
 .gv-comment__pinned { display: flex; gap: 0.6rem; margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.8rem; font-weight: 800;
   color: var(--oc-ink-secondary, #6B5340); }
+@media (min-width: 640px) { .gv-comment__pinned { font-size: 0.875rem; } }
 .gv-comment__answering { font-weight: 600; }
 .gv-comments__order { display: inline-flex; gap: 0.8rem; }
 .gv-comments__order [aria-pressed="true"] .lk-act__words { font-weight: 900; color: var(--oc-ink-deepest, #1B1408); }

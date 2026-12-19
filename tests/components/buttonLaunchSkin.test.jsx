@@ -15,6 +15,7 @@
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import Button from '../../src/components/primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';

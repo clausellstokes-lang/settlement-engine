@@ -8,6 +8,12 @@
  * its launch teaser, the face every new maker meets.
  */
 import { test, expect } from '@playwright/test';
+import { WAR_TAB_SHOWN } from '../src/config/dossierWorldTabs.js';
+
+// RE-AIMED TO THE TAB'S SWITCH (CURES BROWSER 3), as the session view's spec was re-aimed to its switch (Y-3): the War tab is held off
+// a settlement's page while `WAR_TAB_SHOWN` is false (CURES LOOK 2, unit (29), the owner's word of about 03:03 UTC on 2026-12-16:
+// "hide the war and faith tabs as they are not ready yet"; src/components/OutputContainer.jsx). While it is off, the case proves the
+// saved page stands and draws no War tab and no War panel; turned on, the case runs exactly as it stood.
 
 const MOCK_FREE_AUTH = {
   user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
@@ -60,6 +66,15 @@ test.describe('THE WAR TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/settlements/${encodeURIComponent(id)}`);
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+      if (!WAR_TAB_SHOWN) {
+        // the World group open (its tabs are drawn only while it is chosen), its own tabs drawn: then no War among them
+        await page.click('#sf-group-world');
+        await expect(page.locator('[id^="sf-tab-"][aria-selected="true"]').first(), `${width}: positive control: the World group shows a tab`).toBeVisible();
+        await expect(page.locator('#sf-tab-war'), `${width}: the War tab's switch is off: no tab is drawn`).toHaveCount(0);
+        await expect(page.locator('#sf-panel-war'), `${width}: and no War panel`).toHaveCount(0);
+        found.push(`${width} war: held off`);
+        continue;
+      }
       await page.click('#sf-group-world');
       await page.click('#sf-tab-war');
       await expect(page.locator('#sf-panel-war article.lk-war-page[data-testid="war-tab"]')).toBeVisible();
@@ -67,7 +82,7 @@ test.describe('THE WAR TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
       expect(boxes, `${width}: the tab prints words`).toBeGreaterThan(0);
       found.push(`${width} war: ${inside}`);
     }
-    expect(found.filter((line) => Number(line.split(': ')[1]) < LEAST)).toEqual([]);
+    expect(found.filter((line) => !line.endsWith('held off') && Number(line.split(': ')[1]) < LEAST)).toEqual([]);
     expect(found).toHaveLength(2);
   });
 });

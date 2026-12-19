@@ -181,7 +181,9 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     expect(signInUnlocksClause(), 'the clause lost the customize promise').toContain('to customize');
     expect(text).toContain(`Sign in to unlock ${signInUnlocksClause()}.`);
     // the chair's words of 10:18 UTC (unit (27)): no "(free)", no price sentence here, the button "Create account"
+    // anchored: the same text is asserted above to hold the unlock sentence
     expect(text).not.toContain('Sign in (free) to unlock');
+    // anchored: the same text is asserted above to hold the unlock sentence
     expect(text).not.toMatch(/Keep any dossier/);
     expect(screen.getByRole('button', { name: 'Create account' })).toBeTruthy();
     // (w9, the chair's words of 11:05 UTC): the sentence's "Sign in" is the link, bold, and the note is not shown at the cap.
@@ -189,6 +191,7 @@ describe('HomeHero — the free-today line tells the truth about the two buckets
     expect(link.getAttribute('href')).toBe('/signin');
     expect(link.parentElement.tagName).toBe('B');
     expect(screen.getAllByRole('link')).toHaveLength(1);
+    // anchored: the same text is asserted above to hold the unlock sentence
     expect(text).not.toContain('to choose any size');
     // anchored: the spent line and the unlock sentence are both asserted PRESENT on this same render above, so a block that failed to render reds there first
     expect(text).not.toMatch(/thorp through metropolis/);

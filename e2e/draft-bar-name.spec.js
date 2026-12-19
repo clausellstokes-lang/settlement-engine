@@ -25,9 +25,13 @@ async function madeDraft(page, viewport) {
 function measure(page) {
   return page.evaluate(() => {
     const bar = document.querySelector('[data-dark-bar]');
-    // the block that holds the name and its line: the bar's child whose words carry the line's "Pop."
-    const id = bar && [...bar.children].find((c) => / Pop\./.test(c.textContent));
-    const [name, line] = id ? [...id.children] : [];
+    // the block that holds the name and its line: the bar's child whose words carry the line's population. RE-AIMED (CURES
+    // BROWSER 3): CURES LOOK 3, unit (27) w12 (accepted at 12:07 UTC on 2026-12-16) made the line "Town · population N", and the
+    // town's seal stands at the name's right on its line, so the name is the innermost element that holds the name's whole words
+    const id = bar && [...bar.children].find((c) => /·\s*population\s/.test(c.textContent));
+    const [head, line] = id ? [...id.children] : [];
+    let name = head;
+    while (name && name.firstElementChild && name.firstElementChild.textContent === name.textContent) name = name.firstElementChild;
     const probe = (css) => {
       const p = document.createElement('span');
       Object.assign(p.style, css);
@@ -60,17 +64,19 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(m.name, 'the name is found in the bar').not.toBeNull();
     expect(m.line, 'the line under the name is found in the bar').not.toBeNull();
     expect(m.name.text.length).toBeGreaterThan(0);
-    expect(m.line.text).toMatch(/·\s*Pop\./);
+    expect(m.line.text).toMatch(/·\s*population\s/);
     if (viewport.width === 1440) expect(m.look.reading, 'the look\'s reading size at 1,440 is the mock\'s').toBe('18px');
     // the name: the look's reading size, 700, the bar's gold
     expect(m.name.size).toBe(m.look.reading);
     expect(m.name.weight).toBe('700');
     expect(m.name.color).toBe(m.look.gold);
-    // the line: the look's label size (never under the 12 px floor), capitals spaced 0.08em, the bar's quiet ink
+    // the line: the look's label size (never under the 12 px floor), the bar's quiet ink. RE-AIMED (CURES BROWSER 3), w12: OLD
+    // capitals spaced 0.08em ("TOWN · POP. 2,193"); NEW sentence case, no spacing ("Town · population 550"); face, size and ink kept
     expect(m.line.size).toBe(m.look.label);
     expect(parseFloat(m.line.size)).toBeGreaterThanOrEqual(12);
-    expect(m.line.caps).toBe('uppercase');
-    expect(parseFloat(m.line.spacing)).toBeCloseTo(parseFloat(m.line.size) * 0.08, 1);
+    expect(m.line.caps).toBe('none');
+    expect(m.line.spacing).toBe('normal');
+    expect(m.line.text, 'sentence case: the kind\'s word capitalised, the rest as written').toMatch(/^[A-Z][a-z]+ · population [\d,?]/);
     expect(m.line.color).toBe(m.look.quiet);
   });
 }

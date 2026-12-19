@@ -238,8 +238,8 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
    *
    * ⛔ NO NEW INTERPOLATED FIGURE REACHES THIS PROSE, and no frozen row moved to
    * build it: the prose-numerics law refuses a new numeral in reader prose, and
-   * `tests/lint/.prose-numerics-baseline.json` pins EconomicsTab.jsx:542/544/545/546
-   * by path + line + category + snippet. The magic clauses are number-free and land
+   * `tests/lint/.prose-numerics-baseline.json` pins EconomicsTab.jsx's figures by path,
+   * line, category and snippet. The magic clauses are number-free and land
    * past the 237-character truncation on 542 and 544, and the balanced branch wraps
    * the surplus template without touching its bytes, so the live census is 224 rows
    * at base and 224 at tip with 0 added and 0 removed — measured, not assumed.

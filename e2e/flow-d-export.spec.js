@@ -41,6 +41,13 @@
 
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
+import { purchasesOpen } from '../src/lib/launchGate.js';
+
+// RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
+// hidden, not shown with a hint (CURES LOOK 4, unit (k), the owner's word of 2026-12-16; src/components/organic/DossierRail.jsx
+// `hideNotYetUsable`): a non-staff account's "Export dossier" is not drawn while exports are closed to it
+// (src/lib/exportLaunchGate.js `exportsOpenFor`: staff, or `purchasesOpen()`). The dev servers take the runner's environment.
+const PURCHASES_OPEN = purchasesOpen({ VITE_PURCHASES_OPEN: process.env.VITE_PURCHASES_OPEN });
 
 const MOCK_EXPORT_AUTH = {
   user: { id: 'mock-premium-e2e', email: 'cartographer@example.test', user_metadata: {} },
@@ -66,8 +73,10 @@ const MOCK_STAFF_EXPORT_AUTH = {
 
 const SAVES_KEY = 'dnd_settlement_saves';
 
+// RE-AIMED (CURES BROWSER 3): Create's hero is labelled "Make a settlement" (HomeHero.jsx), as
+// e2e/flow-c-save-journey.spec.js and e2e/dossier-wheel.spec.js read it; no section of the page is named a generator.
 function hero(page) {
-  return page.locator('section[aria-label*="generator"]').first();
+  return page.locator('section[aria-label="Make a settlement"]').first();
 }
 function sizeButton(scope, label) {
   return scope.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
@@ -93,8 +102,9 @@ function seedAuth(page, auth) {
   }, auth);
 }
 
-/** Generate a village through the real hero, save it, open its detail view; returns the export button. */
-async function savedDossierExportButton(page) {
+/** Generate a village through the real hero, save it, open its detail view; returns the export button (`hidden`: the saved page
+ * is reached and the button is returned unawaited, for a case that proves it is not drawn). */
+async function savedDossierExportButton(page, { hidden = false } = {}) {
   await page.goto('/create');
 
   // Generate a complete settlement via the real hero (guarantees every field
@@ -118,6 +128,11 @@ async function savedDossierExportButton(page) {
 
   await page.goto(`/settlements/${encodeURIComponent(savedId)}`);
   const openExport = page.getByRole('button', { name: /Export dossier|Building PDF/i });
+  if (hidden) {
+    // positive control: the saved page and its box's actions are drawn
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    return openExport;
+  }
   await expect(openExport).toBeVisible({ timeout: 15_000 });
   return openExport;
 }
@@ -133,6 +148,15 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     const downloads = [];
     page.on('download', (d) => downloads.push(d));
 
+    if (!PURCHASES_OPEN) {
+      // CLOSED: the export is hidden on the maker's page (unit (k)), so nothing can start a download
+      const openExport = await savedDossierExportButton(page, { hidden: true });
+      await expect(openExport, 'before launch a non-staff account\'s export is not drawn').toHaveCount(0);
+      await expect(page.getByRole('dialog', { name: 'Export dossier' })).toHaveCount(0);
+      await page.waitForTimeout(1_500);
+      expect(downloads.length, 'no download starts before launch for a non-staff account').toBe(0);
+      return;
+    }
     const openExport = await savedDossierExportButton(page);
     await openExport.click();
 

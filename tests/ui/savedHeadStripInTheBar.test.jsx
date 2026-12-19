@@ -25,6 +25,7 @@ describe('the head strip\'s two states, in the bar', () => {
     // positive control: the bar holds the name; the owner's face (the band) is proved by "Edited · 2" below. No way back is drawn
     // (X-2 point 3 (a); re-aimed, DRAFT ACTIONS 6)
     expect(container.textContent).toContain('Erdenkul');
+    // anchored: the bar's name is asserted on the line above
     expect(container.textContent).not.toContain('Library');
     const raw = byText(container, 'Raw');
     expect(raw).toHaveLength(1);
@@ -39,6 +40,7 @@ describe('the head strip\'s two states, in the bar', () => {
     const n = byText(container, 'Narrated');
     expect(n).toHaveLength(1);
     expect(n[0].getAttribute('title')).toBe('Narrative added');
+    // anchored: 'Narrated' is asserted once in this container above
     expect(container.textContent).not.toContain('Edited');
   });
 
@@ -46,6 +48,7 @@ describe('the head strip\'s two states, in the bar', () => {
     const { container } = render(<DossierBar settlement={TOWN} stressObj={null} narrated={false} editedCount={2} chip={<span>Draft</span>} />);
     expect(container.textContent).toContain('Erdenkul');
     expect(byText(container, 'Raw')).toHaveLength(0);
+    // anchored: the bar's name is asserted printed two lines above
     expect(container.textContent).not.toContain('Edited');
     expect(byText(container, 'Draft'), 'nor the phase\'s chip').toHaveLength(0);
   });

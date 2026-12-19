@@ -53,7 +53,7 @@ describe('SetNewPasswordPage', () => {
     const [pw, confirm] = fields();
     fireEvent.change(pw, { target: { value: 'abc' } });
     fireEvent.change(confirm, { target: { value: 'abc' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /set new password/i })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
     expect(screen.getByText(/at least six characters/i)).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
   });
@@ -63,7 +63,7 @@ describe('SetNewPasswordPage', () => {
     const [pw, confirm] = fields();
     fireEvent.change(pw, { target: { value: 'hunter2' } });
     fireEvent.change(confirm, { target: { value: 'hunter3' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /set new password/i })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
     expect(screen.getByText(/do not match/i)).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
   });
@@ -73,7 +73,7 @@ describe('SetNewPasswordPage', () => {
     const [pw, confirm] = fields();
     fireEvent.change(pw, { target: { value: 'hunter2' } });
     fireEvent.change(confirm, { target: { value: 'hunter2' } });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /set new password/i })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
     expect(authUpdatePassword).toHaveBeenCalledWith('hunter2');
     expect(await screen.findByText(/^password set\.$/i)).toBeTruthy();
   });
@@ -144,7 +144,7 @@ describe('SetNewPasswordPage — configured authorization gating', () => {
     await renderConfigured({ url: '#' });
     // No recovery signal: settle to no-session, never the form.
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
-    expect(screen.queryByRole('button', { name: /set new password/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^set password$/i })).toBeNull();
     expect(screen.getByRole('button', { name: /send a reset link/i })).toBeTruthy();
   });
 
@@ -153,27 +153,27 @@ describe('SetNewPasswordPage — configured authorization gating', () => {
     // The forgeable marker must NOT authorize — only the event/flag may.
     await renderConfigured({ url: '#access_token=abc&type=recovery' });
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
-    expect(screen.queryByRole('button', { name: /set new password/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^set password$/i })).toBeNull();
     expect(screen.getByRole('button', { name: /send a reset link/i })).toBeTruthy();
   });
 
   it('authorizes on the live PASSWORD_RECOVERY event', async () => {
     await renderConfigured({ url: '#', emitRecovery: true });
-    expect(await screen.findByRole('button', { name: /set new password/i })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^set password$/i })).toBeTruthy();
   });
 
   it('authorizes on a pre-latched recovery flow (event fired before mount)', async () => {
     await renderConfigured({ url: '#', recoveryFlow: true });
-    expect(await screen.findByRole('button', { name: /set new password/i })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^set password$/i })).toBeTruthy();
   });
 
   it('latches: a late no-session timer never downgrades a genuine recovery', async () => {
     // Authorize via the event, then let the 1.2s fallback timer fire with no
     // session present. The form must remain authorized (no downgrade).
     await renderConfigured({ url: '#', emitRecovery: true });
-    expect(await screen.findByRole('button', { name: /set new password/i })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^set password$/i })).toBeTruthy();
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
-    expect(screen.getByRole('button', { name: /set new password/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^set password$/i })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /send a reset link/i })).toBeNull();
   });
 });

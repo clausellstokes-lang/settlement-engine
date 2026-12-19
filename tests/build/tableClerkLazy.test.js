@@ -27,8 +27,10 @@
  *      the entry's transitive static closure. `npm run verify:dist` (VERIFY_DIST=1, run
  *      post-build by ci.yml) is the run that enforces it against a fresh dist; a stale
  *      dist can only under-report, never invent a leak.
- *   5. ANTI-VACUITY PRESENCE (VERIFY_DIST=1 only) — the fingerprint IS present in some
- *      emitted chunk, so layer 4's absence means laziness and not tree-shaking.
+ *   5. ANTI-VACUITY PRESENCE (VERIFY_DIST=1 only), BY ITS WORLD (L25, Y-17 point 2 (f)): once the
+ *      clerk is offered, the fingerprint IS present in some emitted chunk, so layer 4's absence means
+ *      laziness and not tree-shaking; while it is not offered (TABLE_CLERK_OFFERED false), the
+ *      fingerprint is in NO chunk of the build.
  *
  * Layers 1–3 are why a plain `npm run test` still bites: they read source, never dist.
  */
@@ -36,6 +38,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { TABLE_CLERK_FINGERPRINT } from '../../src/lib/tableClerk.js';
+import { TABLE_CLERK_OFFERED } from '../../src/lib/tableClerkOffered.js';
 
 const ROOT = process.cwd();
 const SRC = resolve(ROOT, 'src');
@@ -196,7 +199,20 @@ describe.runIf(distExists)('R-1 table clerk — absent from the first-paint stat
     ).toEqual([]);
   });
 
-  it.skipIf(!requireDist)('anti-vacuity: the fingerprint IS present in some emitted chunk (absence is not tree-shaking)', () => {
+  // THE WORLD THIS PRESENCE CHECK STANDS IN (L25, the chair's ruling Y-17 point 2 (f)). The clerk ships only while the
+  // Session Ledger offers it (TABLE_CLERK_OFFERED, src/lib/tableClerkOffered.js): while it is not offered, the control's
+  // one dynamic import is unreachable and the transport is in no chunk. So the check is split by that world, never a
+  // bare "if present": not offered, the fingerprint is in NO chunk of the build; offered, it is present, as it stood.
+  it.skipIf(!requireDist || TABLE_CLERK_OFFERED)('while the clerk is not offered: the fingerprint is in NO emitted chunk (the transport does not ship)', () => {
+    const hosting = readdirSync(assetsDir)
+      .filter((f) => f.endsWith('.js') && readFileSync(join(assetsDir, f), 'utf-8').includes(TABLE_CLERK_FINGERPRINT));
+    expect(
+      hosting,
+      'the clerk transport ships while TABLE_CLERK_OFFERED is false: something reaches lib/tableClerk.js besides the withheld control',
+    ).toEqual([]);
+  });
+
+  it.skipIf(!requireDist || !TABLE_CLERK_OFFERED)('once the clerk is offered: the fingerprint IS present in some emitted chunk (absence is not tree-shaking)', () => {
     const hosting = readdirSync(assetsDir)
       .filter((f) => f.endsWith('.js') && readFileSync(join(assetsDir, f), 'utf-8').includes(TABLE_CLERK_FINGERPRINT));
     expect(

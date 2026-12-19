@@ -1,7 +1,12 @@
 import { FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+
+// THE AI PASS wears the launch skin (X-39) only while the launch controls are drawn: it works today, so while the switch is
+// off (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18) it is drawn as the AI kind, its words unchanged.
+const AI_PASS_VARIANT = () => (launchControlsShown() ? 'launch' : 'ai');
 
 // ── Button group state ─────────────────────────────────────────────────────
 // Three distinct buttons replace the old single action so view-toggling
@@ -52,7 +57,7 @@ export default function DossierNarrativeButtons({
           {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39); the
               free view toggle below keeps the AI register. */}
           <Button
-            variant="launch"
+            variant={AI_PASS_VARIANT()}
             size="sm"
             onClick={runNarrativeLayer}
             title="Narrative Layer. Uses credits."
@@ -106,7 +111,7 @@ export default function DossierNarrativeButtons({
             rail owns the paid Regenerate rung); the free view toggle stays. */}
         {!suppressNarrativeCta && (
         <Button
-          variant="launch"
+          variant={AI_PASS_VARIANT()}
           size="sm"
           onClick={runNarrativeLayer}
           disabled={regenerating}

@@ -34,6 +34,21 @@ export function purchasesOpen(env = import.meta.env) {
 }
 
 /**
+ * Whether the launch-locked controls are drawn in this build. THE OWNER (2026-12-18): "For now we
+ * can hide the purple buttons because that's for launch". So while purchases are closed a control
+ * that only launch opens is not drawn, and the launch skin is drawn nowhere, unless the build
+ * carries VITE_LAUNCH_CONTROLS_SHOWN=true (a missing, empty or misspelled value hides them). Once
+ * purchases are open it hides nothing: at launch the one value of purchasesOpen opens everything.
+ * This changes what is drawn and nothing else: purchasesOpen and the checkout's refusal stand.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function launchControlsShown(env = import.meta.env) {
+  const flags = /** @type {{ VITE_LAUNCH_CONTROLS_SHOWN?: unknown } | null | undefined} */ (env);
+  return purchasesOpen(env) || (Boolean(flags) && flags?.VITE_LAUNCH_CONTROLS_SHOWN === 'true');
+}
+
+/**
  * The refusal startCheckout throws while purchases are closed.
  * @returns {Error & { code: string }}
  */

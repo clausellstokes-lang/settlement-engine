@@ -29,6 +29,7 @@ vi.mock('../../src/lib/launchGate.js', () => ({
   purchasesOpen: () => gate.open,
   PURCHASES_CLOSED_CODE: 'purchases_not_open',
   purchasesClosedError: () => new Error('closed'),
+  launchControlsShown: () => true, // the launch-locked controls drawn (the owner's word of 2026-12-18)
 }));
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),

@@ -21,6 +21,7 @@ describe('the shared card sets the site\'s faces', () => {
       const kicker = v.getByText('Seed');
       expect(title.style.fontFamily).toMatch(/^["']?Lora["']?,/);
       expect(kicker.style.fontFamily).toMatch(/^["']?Nunito["']?,/);
+      // anchored: each face is asserted above to read Lora or Nunito first
       for (const el of [title, kicker]) expect(el.style.fontFamily, 'no system face').not.toMatch(/^(system-ui|-apple-system)/);
       expect(v.getByTestId('c').textContent).toBe('SeedProvenanceBody');
     });
