@@ -2027,7 +2027,7 @@ begin
   way := case when r.is_public then 'gallery' when r.unlisted_slug is not null then 'link' end;
   if way is null or r.shared_copy is null then
     return jsonb_build_object('shared', false, 'way', null, 'shared_at', r.shared_at, 'up_to_date', null,
-                              'unsent_edits', '[]'::jsonb, 'switch_differs', false);
+                              'unsent_edits', '[]'::jsonb, 'switch_differs', false, 'pressed', null);
   end if;
   -- what readers are sent now, and what they would be sent after a press now, times aside
   if way = 'gallery' then
@@ -2061,7 +2061,9 @@ begin
     'up_to_date', (now_read - 'updated_at' - 'published_at') is not distinct from (next_read - 'updated_at' - 'published_at')
                   and jsonb_array_length(unsent) = 0 and not switch_differs and not fields_differ,
     'unsent_edits', unsent,
-    'switch_differs', switch_differs);
+    'switch_differs', switch_differs,
+    -- (B4 (f), EDIT MODE 10) whether the copy readers are served was taken under the new rules; false: a copy from before
+    'pressed', (r.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
 end;
 $$;
 revoke all on function public.shared_page_status(uuid) from public, anon;
@@ -2865,6 +2867,31 @@ update public.settlements s
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;
+
+-- ── 10b. THE CROSSING (B4; EDIT MODE 10): what a share's readers could not see before the new rules, they cannot see after them
+-- until the maker, on the new site, opens it and then updates the shared page. Once, after section 10, on every row that holds
+-- it, shared or not: the secrets switch goes to Yes, every entry's old reveal is taken out and every written show of a secret is
+-- taken out. Every hide stays; no word, card or other column is touched (the time of the row's last change included); the copy
+-- section 10 took is not touched. Run again, it finds no row.
+alter table public.settlements disable trigger set_updated_at_settlements;
+with closed as (
+  select s.id,
+         case when jsonb_typeof(r.o #> '{$veil,deltas}') = 'array'
+              then jsonb_set(r.o, '{$veil,deltas}', coalesce((
+                     select jsonb_agg(t.d order by t.n)
+                       from jsonb_array_elements(r.o #> '{$veil,deltas}') with ordinality as t(d, n)
+                      where not (jsonb_typeof(t.d) = 'object' and (t.d ->> 'address') ~ '^field:npc:.+:secret$'
+                                 and (t.d -> 'hidden') = 'false'::jsonb)), '[]'::jsonb))
+              else r.o end as o
+    from public.settlements s
+   cross join lateral (select public._reveals_off(s.gallery_member_overrides) as o) as r)
+update public.settlements s
+   set gallery_share_dm = false,
+       gallery_member_overrides = c.o
+  from closed c
+ where c.id = s.id
+   and (s.gallery_share_dm is true or s.gallery_member_overrides is distinct from c.o);
+alter table public.settlements enable trigger set_updated_at_settlements;
 
 comment on column public.settlements.dossier_edits is
   '225: the maker''s edited words, a list of {part, field, html, font, size, ink}, named by the part; checked on every write by _dossier_edits_check; one part saved by save_dossier_part. Also the mark of which parts were edited.';
