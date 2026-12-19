@@ -16,8 +16,9 @@ or `public/` changes on this lane before that ruling.
 ## WHERE IT STANDS
 
 - S1 the forging screen: tabled (19 rows: 6 kept, 11 rewritten, 1 gone, 1 held), pictures at 1440 and 390 under `pictures/`; its second pen made 10 marks, each answered in TABLE.md.
-- S3 Edit mode's app words: next.
-- S2, S4, S5, THE LETTERS: after S3, in that order.
+- S3 Edit mode's app words: tabled (82 rows: 44 kept, 12 rewritten, 21 held, 5 moving), the town editor's words read on `lane/town-pages-2026-12-19` at `1398195effaa` (a person's page not built there yet); pictures under `pictures/s3-*`; its second pen made 28 marks, each answered. Measured with the dev server in e2e mode and the e2e suite's mock seam (no real account).
+- S2 the Compendium's new lines: next.
+- S4, S5, THE LETTERS: after S2, in that order.
 
 ## BASE FIGURES
 
