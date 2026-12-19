@@ -219,7 +219,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     const h = box.offsetHeight;
     const w = box.offsetWidth;
     const vw = document.documentElement.clientWidth || window.innerWidth;
-    const vh = window.innerHeight;
+    // Where the phone's fixed bottom bar stands, the window ends at the bar's top (the chair's ruling of 09:17 UTC).
+    const bar = document.querySelector('[data-sf-bottom-nav]');
+    const barTop = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : Infinity;
+    const vh = Math.min(window.innerHeight, barTop);
     const GAP = 4;
     const below = r.bottom + GAP;
     const top = below + h <= vh - GAP ? below : r.top - GAP - h;

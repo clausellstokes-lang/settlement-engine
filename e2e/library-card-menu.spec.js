@@ -11,7 +11,9 @@ import { test, expect } from '@playwright/test';
  * THE PIN: the open menu is a layer of its own placed from its button (below it where there is room, above it where there is
  * not, held inside the window): for one card and for the last of six, at 1440 and at 390, the menu stands whole inside the
  * window and the element at each of its inset corners is the menu. It closes on a press outside, on Escape (focus back to its
- * button), on a resize and on the scroll of a box that holds the button.
+ * button), on a resize and on the scroll of a box that holds the button. Where the phone's fixed bottom bar stands
+ * (`[data-sf-bottom-nav]`), the window ends at the bar's top (the chair's ruling of 09:17 UTC): a menu opened just above the bar
+ * stands whole above it.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -84,6 +86,39 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test('390: the last card standing just above the bottom bar opens its menu whole above the bar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seat(page, 6);
+  const button = page.getByRole('button', { name: /^Actions for / }).last();
+  await button.scrollIntoViewIfNeeded();
+  // The button's foot set about 100 px above the bar's top: room below it inside the window, none above the bar.
+  await page.evaluate(() => {
+    const barTop = document.querySelector('[data-sf-bottom-nav]').getBoundingClientRect().top;
+    const b = [...document.querySelectorAll('button')].filter((e) => /^Actions for /.test(e.getAttribute('aria-label') || '')).pop();
+    window.scrollBy(0, b.getBoundingClientRect().bottom - (barTop - 100));
+  });
+  await page.waitForTimeout(300);
+  const placed = await page.evaluate(() => {
+    const barTop = document.querySelector('[data-sf-bottom-nav]').getBoundingClientRect().top;
+    const b = [...document.querySelectorAll('button')].filter((e) => /^Actions for /.test(e.getAttribute('aria-label') || '')).pop();
+    return { barTop, foot: b.getBoundingClientRect().bottom, vh: window.innerHeight };
+  });
+  expect(placed.barTop).toBeLessThan(placed.vh); // the bar stands (presence)
+  expect(placed.barTop - placed.foot).toBeGreaterThan(60);
+  expect(placed.barTop - placed.foot).toBeLessThan(140);
+  await button.click();
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const m = await menu.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const barTop = document.querySelector('[data-sf-bottom-nav]').getBoundingClientRect().top;
+    const corners = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3]];
+    return { bottom: r.bottom, barTop, cornersAreMenu: corners.map(([x, y]) => { const hit = document.elementFromPoint(x, y); return !!hit && el.contains(hit); }) };
+  });
+  expect(m.bottom).toBeLessThanOrEqual(m.barTop);
+  expect(m.cornersAreMenu).toEqual([true, true, true, true]);
+});
 
 test('1440: the menu closes on Escape (focus back to its button), a press outside, a resize and a scroll', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

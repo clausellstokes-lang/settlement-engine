@@ -78,8 +78,14 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
-CURES AFTER 13 CLOSED AT ITS LINE after push 65. A SUCCESSOR STARTS HERE, IN THIS ORDER (the chair's order of 09:01 UTC, with (7) done):
-(i) (27), the re-aim of `tests/ui/homeLanding.test.jsx`, AS THE CHAIR'S WORD OF 08:55 UTC BELOW WORDS IT, the moment FIFTH JOIN 17
+CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
+(push 66), and (8) RULED (below), built in push 67 if it stands in the table, else FIRST FOR A SUCCESSOR. (8) AS RULED AT 09:09: the
+re-aim of `tests/components/galleryPage.test.jsx` as drawn, the test file only: case 1 waits for the visitor's page (the stub's
+`public-dossier`); case 2's PublicDossierView stub draws the rail's report line (`rail.visit.acts` id `gv-report`, its `node`) and the
+case presses "Report"; every other assertion letter for letter; a RE-AIMED note above each naming `3d3b80d515` and what each read
+before; one plant each (the detail page not opened reds case 1; the report not sent reds case 2); sha256 equal after. MERGE 16 FOLLOWS
+MERGE 15 AT ONCE: take both into the lane together if both have landed. A SUCCESSOR STARTS HERE, IN THIS ORDER (the chair's order of
+09:17 UTC, with (7) done): (8) if not built; (i) (27), the re-aim of `tests/ui/homeLanding.test.jsx`, AS THE CHAIR'S WORD OF 08:55 UTC BELOW WORDS IT, the moment FIFTH JOIN 17
 pushes merge 15 on `lane/fifth-join-2026-12-13` (fetch it by name; on this seat's close its tip was still `8b5130350a1a`, round six:
 merge 15 had NOT landed); merge that tip into this lane by a plain merge (a conflict STOPS: one line to the chair). (ii) (6) C3 PART
 TWO, then (26), as CURES AFTER 12'S PLACE and CURES AFTER 10'S PLACE below word them (NOT STARTED). (iii) (8): the chair's ruling on the
@@ -548,7 +554,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 65 | (this commit) | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
+| 66 | (this commit) | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
+| 65 | `85403541f230` | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
 | 64 | `5ef5acdb8f57` | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
 | 63 | `351d2d4e1cce` | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
 | 62 | `91192520f079` | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
@@ -1245,8 +1252,12 @@ see the card's menu whole; that is a fault at launch").
   beside NEW, built. THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY (the paper's last work and BLOT EACH's blots among others).
 - CHOICES, FOR STRIKING: a fixed box kept in place rather than a portal to the body (the keyboard and reading order stay as they were;
   works on every browser of the table unless an ancestor takes a transform, filter or containment, none does on the Library).
-- NAMED, NOT BUILT: at phone width the site's fixed bottom bar is not counted as outside the window; a button standing just above that
-  bar could open its menu under it (not met in the four measured cases).
+- THE BOTTOM BAR (the chair's ruling of 09:17 UTC, by message after this seat's close; push 66): where the phone's fixed bottom bar
+  stands (`nav[data-sf-bottom-nav]`, its top at 799 in an 844 px window at 390), the window ends at the bar's top: its top is read
+  when the menu opens and the menu is held above it as inside the window. CASE: `e2e/library-card-menu.spec.js` "390: the last card
+  standing just above the bottom bar opens its menu whole above the bar" (the button's foot set about 100 px above the bar: room
+  below it inside the window, none above the bar). RED FIRST on push 64's build (the menu's foot at 808 under the bar's 799); GREEN
+  after (the file 6 of 6). PLANT: the bar not read, rebuilt: that case alone red; taken out, sha256 equal.
 
 PUSH 62, (3) (27) AND C8, MEASURED; NOTHING BUILT; EACH SENT TO THE CHAIR.
 - (27), `tests/ui/homeLanding.test.jsx`: on this lane's tip 48 of 48 green; on the combined copy `8b5130350a1a` 2 of 48 red (the two
