@@ -405,6 +405,11 @@ blotCurrentSectionLink, blotNoBoxBeforeSheet (192 of 192 with the moved ones). N
 Pictures (`pictures/sg/`, merge 19 `50766d2305f3` beside the cure, over `/forge`, device scale 1, and the dialog at three
 times): `sg-<signin|create>-<1440|390>-<old-m19|new>.jpg` and the same with `-x3`.
 
+THE CHAIR'S READING (its message of 19:15 UTC on 2026-12-19): (SG) at `1fd69839af2b` READ, IT STANDS: the two sign-in family
+commits (`19e4cf33de`, `f1336fd2b3`) drawing only, no word, behaviour, field, check or line of sign-in or consent moved; then
+`1fe46c553e` and the pictures. Close's 1 px gold line at rest: FOR STRIKING, ADOPTED. `e2e/signin-one-container.spec.js`, not
+run here, goes FOR THE MERGER by name.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -476,6 +481,9 @@ the phone's media rule) and the sign-in selector in the print rule taken out, a 
 before it merges. `tests/build/paperEdge.test.js`, `e2e/paper-edge-straightness.spec.js`, `tests/design/signinBlotGap.test.jsx`,
 `tests/components/lookSiteIconWords.test.jsx`: moved with a note.
 
+`e2e/signin-one-container.spec.js` (FIXES 5, (SG); the chair's word of 19:15 UTC): not run in this lane's container (it needs the
+configured dev server with its dummy sign-in service); run it by name on the joined tree.
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -487,11 +495,11 @@ before it merges. `tests/build/paperEdge.test.js`, `e2e/paper-edge-straightness.
    (BK3)). Nothing of (BK)'s gaps is owed: nothing inside the bookmark draws a blot.
 3. (SG) BUILT by FIXES 5 (section UNIT (SG)): the measure in STATE first, then the cure, one commit per file of the sign-in
    family (`src/components/auth/sheetControls.jsx`, `src/components/AuthModal.jsx`), then the sheets and the cases, then the
-   pictures and this STATE; pushed together. The chair reads the family's two commits before it merges. (SC) and (SI) were
+   pictures and this STATE; pushed together at `1fd69839af2b`. READ BY THE CHAIR at 19:15 UTC: IT STANDS. (SC) and (SI) were
    WITHDRAWN by the owner's word of about 18:16 UTC and nothing of either was built. (GT) MOVED TO CURES AFTER 18 by the chair's
    message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of
    18:47 UTC); CURES AFTER 18's copy of it was taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3).
-   NEXT: (M20) when the chair sends merge 20's sha by message: a plain merge of it into this lane (no rebase, no rewrite), pushed
+   NEXT: build nothing until the chair sends merge 20's sha by message; then (M20): a plain merge of it into this lane (no rebase, no rewrite), pushed
    alone, then (SG)'s cases by name again on that tree: `e2e/signin-boxes.spec.js`, the band case of
    `e2e/paper-edge-straightness.spec.js` (`-g "head band"`), and the unit files `tests/build/paperEdge.test.js`,
    `tests/design/signinBlotGap.test.jsx`, `tests/components/lookSiteIconWords.test.jsx`, `tests/design/signinSheet.test.jsx`,
