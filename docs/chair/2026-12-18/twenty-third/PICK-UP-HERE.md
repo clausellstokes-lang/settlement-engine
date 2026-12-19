@@ -92,3 +92,11 @@ by itself; the next chair rules on each step.
    seated and one closed (point 6); the first pushes of the night's orders (point 7); where the work is held up and
    the chair's plan for the next merge (point 9); the tips (point 10); what the chair owes and what the owner has seen
    (point 11).
+16. SINCE Z-16 (2026-12-19): READ Z-16 FIRST, THEN Z-15. The owner ordered the adding pages built (point 2: TOWN PAGES
+   1 under the town chair, the institutions' page first, shown to the owner built before the next). The owner asked
+   for one merge at the end; the chair answered with THREE MERGES, the owner's to strike (point 1): merge 1 is round
+   four, the look batch without the parchment trial (points 6, 7 and 9); merge 2 is Edit mode, which is being made ONE
+   BRANCH, lane/edit-tabs-2026-12-18 (points 3, 4, 8 and 10); merge 3 is the town editor with the adding pages (point
+   11). The fix list's successor builds the section folds' removal first (point 5). How a chair's message reaches a
+   builder (point 12). The tips and what is not yet read (point 13); what the chair owes, in order, and the state for
+   a takeover (point 14).
