@@ -34,6 +34,8 @@ import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { proseFontSize } from '../design/proseScale.js';
+// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
+import '../styles/paperPop.css';
 
 export default function FeedbackWidget({ visible = true }) {
   const mobile = useIsMobile();
@@ -133,12 +135,13 @@ export default function FeedbackWidget({ visible = true }) {
       role="dialog"
       aria-label="Feedback & support"
       tabIndex={-1}
+      className="paper-pop" data-paper-pop="feedback"
       style={{
         ...anchor,
         width: isMobile ? 'calc(100vw - 32px)' : 340,
         maxWidth: 'calc(100vw - 32px)',
         background: CARD,
-        border: `1px solid ${BORDER}`,
+        border: '1px solid transparent',
         padding: SP.lg,
         display: 'flex', flexDirection: 'column', gap: SP.md,
       }}

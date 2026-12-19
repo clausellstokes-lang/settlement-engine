@@ -26,6 +26,8 @@ import { Funnel, EVENTS } from '../../lib/analytics.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
+// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
+import '../../styles/paperPop.css';
 
 const PipelineRail = lazy(() => import('../PipelineRail.jsx'));
 
@@ -118,12 +120,13 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
             role="dialog"
             aria-modal="true"
             aria-label="How it was made"
+            className="paper-pop" data-paper-pop="how-it-was-made"
             style={{
               position: 'fixed', top: 0, right: 0, bottom: 0,
               width: 'min(520px, 92vw)',
               background: swatch.white,
-              borderLeft: `1px solid ${BORDER}`,
-              boxShadow: '-12px 0 36px rgba(0,0,0,0.30)',
+              borderLeft: '1px solid transparent',
+              boxShadow: 'none',
               zIndex: 100,
               display: 'flex', flexDirection: 'column',
               animation: 'sf-sim-slide 0.22s ease-out',

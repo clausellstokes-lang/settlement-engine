@@ -29,6 +29,8 @@ import { captureSavedSettlementsHydration } from '../store/savedSettlementsHydra
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
+import '../styles/paperPop.css';
 
 // Routes surfaced as jump targets: the primary nav plus a few deep pages a DM
 // reaches often. Elevated-only (admin) is withheld; navigation's own guards still
@@ -173,8 +175,9 @@ export default function CommandPalette({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t('palette.dialogLabel')}
+        className="paper-pop" data-paper-pop="go-to"
         style={{
-          background: CARD, border: `1px solid ${BORDER}`,
+          background: CARD, border: '1px solid transparent',
           width: '92%', maxWidth: 560, marginTop: '12vh',
           display: 'flex', flexDirection: 'column', maxHeight: '70vh',
         }}
