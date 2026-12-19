@@ -81,7 +81,7 @@ function factRows(choice) {
  * and what is left as it was. A part of the record is named by the dossier page that shows it.
  * @param {{ delta: any[], left: any[] }} step @param {any} before the town before @param {any} after the town after
  */
-function summary(step, before, after) {
+export function summary(step, before, after) {
   const personName = (id) => {
     const find = (town) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id));
     return (find(after) || find(before))?.name || null;
@@ -99,12 +99,25 @@ function summary(step, before, after) {
       default: return thing?.name || thing?.label || null;
     }
   };
+  // "CHANGED" NAMES PAGES (the twenty-third chair, 09:22 UTC): a changed person, institution, power, good or crisis is named by
+  // the label of the page that shows it, never by its own name; an added or removed one keeps its own name.
+  const pageOf = (thing) => {
+    switch (thing?.kind) {
+      case 'person': return 'NPCs';
+      case 'institution': return partPage('institutions');
+      case 'power': return partPage('powerStructure');
+      case 'export': case 'import': return partPage('economicState');
+      case 'crisis': return partPage('stress');
+      default: return named(thing);
+    }
+  };
   const lists = { add: [], change: [], remove: [] };
   let ties = false;
   for (const line of step.delta) {
     if (line.thing?.kind === 'tie') { ties = true; continue; }
-    const words = named(line.thing);
-    const list = lists[line.thing?.kind === 'part' ? 'change' : line.op];
+    const changed = line.thing?.kind === 'part' || line.op === 'change';
+    const words = changed ? pageOf(line.thing) : named(line.thing);
+    const list = lists[changed ? 'change' : line.op];
     if (words && list && !list.includes(words)) list.push(words);
   }
   if (ties && !lists.change.includes('NPCs')) lists.change.push('NPCs');

@@ -304,6 +304,21 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### THE TWENTY-THIRD CHAIR'S WORD OF 09:22 UTC (through the town chair): THE CRISES' PAGE STANDS; ITS WORDS PASSED; THE THREE CHOICES STAND
+
+- "CHANGED" NAMES PAGES: `TownAddingPage.jsx :: summary` (now exported for its case): a line with op `change` (or a part) is
+  named by the label of the page that shows it: a person "NPCs", an institution "Institutions", a power "Power", an export or
+  an import "Economics", a crisis "Crisis" (each label read from `PART_PAGE` but "NPCs", as before); an added or removed thing
+  keeps its own name. Both adding pages take it. CHOICE FOR STRIKING: powers, goods and crises fold too (the chair named people
+  and institutions; TC-15's rule "Changed names only what a maker can open, by the label its page carries" covers them).
+  CASE `tests/ui/townPagesChanged.test.jsx` (1, NEW): RED FIRST on the crises' tip (the summary exported alone: received the
+  people's and the institution's own names); PLANT (a person named again): red, taken out, sha256 equal.
+- PICTURES RETAKEN, same names, both widths: `5-before-save` (Changed now names pages alone); `4-forced-warning` NOW ON
+  "Politically Fractured" in a town whose crises were chosen in its settings (Hakonberg, Famine chosen): only Slave Revolt is
+  ever outside a town's themes (the content profile's one crisis topic), so the forced pick is shown by the other reason;
+  `2-at-rest` and `3-pick-fits` retaken too, framed so that no row about slavery stands in any crisis picture (checked by the
+  row's place in the window at each shot; at 390 at rest it lies under the docked bar).
+
 ### THE MEASURE BEFORE THE CRISES' PAGE (taken on `dc4f592d` before any change)
 
 1. LISTED: `OutputContainer.jsx` line 568, `hasCrisisTab = !playerView && !publicDossier && some stress entry with a type or a
@@ -399,8 +414,10 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 
 ## RESUME PLAN
 
-TOWN PAGES 3 (current at its crises' push, about 09:15 UTC on 2026-12-19): DONE: the crises' page (above), its push ending the
-turn for the town chair's word and the twenty-third chair's read. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+TOWN PAGES 3 (current at its "Changed" push, about 09:45 UTC on 2026-12-19): DONE: the crises' page (stands, read by the
+twenty-third chair) and "Changed" naming pages. THE TRADE GOODS' MEASURE IS SENT (one plus above the two rolls in
+EconomicsTab.jsx :: LedgerTrade, one page with two sections, the fold drawn for the maker where absent; a readers' file):
+wait for the town chair's word. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
 first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
 town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
 preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
@@ -450,7 +467,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
    Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
    the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
-6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
    `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
 
 THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:
