@@ -9,8 +9,14 @@ pushed). No file met. THE ONE COPY FILE OF THE PAGES: `src/copy/townPages.js`.
 ## Pushes
 
 1. `8e0948a6b30bdf9918337e3a2fcbf7e857450edd` the two merges (this checkout had no hooks path then; that push ran no hook,
-   said to the town chair; every later push runs it).
-2. The institutions' adding page (this push): see below.
+   said to the town chair). THE HOOKS SET by `npm ci` (the repository's own install: its `prepare` runs `husky`, which sets
+   `core.hooksPath` to `.husky/_`); every later push runs the hook. WHAT THE HOOK WOULD HAVE RUN on `8e0948a6`, run after by
+   name through `sh scripts/gate-tail.sh` in a worktree of that tip: typecheck:ratchet exit 0 (167, ceiling 167),
+   typecheck:domain:strict exit 0 (1113, ceiling 1113), lint exit 0 (0 errors, 45 warnings): GREEN.
+2. `80752bf431b898fdbae4419862b2354ea79001b2` the institutions' adding page (hook green); pictures then staged.
+3. A plain merge of `lane/town-house-2026-12-18` at `54f21f6507e54813b80ba4a7cc84d38789536885` (the cure of FINDS 1, the
+   town chair's word of 06:20 UTC): merge `b2e39b258273b293249fef77d0bdbeb8f08ae0f5`, no file met; then the pictures
+   retaken UNSTAGED and the staged ones taken out (this push).
 
 ## BUILT: THE INSTITUTIONS' ADDING PAGE (unit 1)
 
@@ -43,15 +49,15 @@ FROM THE PLUS TO SAVE, on the maker's own saved page in Edit mode:
   navigation asks once while a change is taken. Closing the page any other way throws the working copy away.
 - REFUSALS: each code a line (`refusalLine`); a town that holds custom content shows the drafted line in place of the list.
 
-CASES (run by name, green): `tests/security/townPagesOneDoor.test.jsx` (1; THE GUARANTEE'S FIRST CLAUSE; red with a plant:
+CASES (run by name, green, again after push 3's merge): `tests/security/townPagesOneDoor.test.jsx` (1; THE GUARANTEE'S FIRST CLAUSE; red with a plant:
 a direct write of the saved row in the page's Save, red "expected length 1 but got 2", taken out, sha256 of
 `TownAddingPage.jsx` equal before and after, f9ee16cd...ac6), `tests/ui/townPagesAddMark.test.jsx` (6).
 
 ## FINDS (sent to the town chair)
 
 1. THE APP'S TOWNS ARE REFUSED `custom_content_held`: the app's forge writes `customContentProvenance` on a vanilla town and
-   `houseWorking.js :: holdsCustomContent` answers true for any provenance object. Sent 06:10 UTC. Nothing changed by me;
-   the pictures are STAGED (that one field taken off the browser's saved row).
+   `houseWorking.js :: holdsCustomContent` answered true for any provenance object. Sent 06:10 UTC. CURED by TOWN HOUSE 5 at
+   `54f21f65` and merged here (push 3); nothing of the domain changed by me.
 2. THE WORKING COPY DOES NOT ARM THE SIMULATOR'S LAZY PAYLOADS: on a saved town opened by its address, every kind threw
    `kind_failed` ("roster payload not loaded") until the page awaited `loadGenerationLawPayloads()`, as every module that
    can reach the simulator does. Cured in the page (one await); named for the domain's owner.
@@ -112,13 +118,13 @@ a direct write of the saved row in the page's Save, red "expected length 1 but g
 - Every other file is new and mine: `src/copy/townPages.js`, `src/components/townPages/` (AddMark.jsx, townPagesOpen.js,
   TownAddingPage.jsx, townPages.css), the two case files, this STATE.
 
-## PICTURES (from my own dev copy, a free mock maker; STAGED as FINDS 1 says)
+## PICTURES (from my own dev copy, a free mock maker; NOT STAGED, taken after the merge of push 3)
 
 `docs/chair/2026-12-19/town-chair/town-pages/pictures/`, at 1440 by 900 and 390 by 844, twice the pixels, the dev server
-(`--mode e2e`), each `-staged`: `1-plus` (the plus at the Institutions page's head), `2-at-rest`, `3-pick-fits` (a row
-opened, its "Add"), `4-before-save-fit`, `5-forced-warning` (Gambling halls in a town: its reason, the warning, "Add
-anyway"), `6-before-save-forced`, `7-after-save` (the Institutions page holding the forced house). The "flags" chip is the
-dev server's own. Taken before one sheet line (on a phone, the panel's scroll margin under the docked row) was added.
+(`--mode e2e`), a town forged and saved in the browser as the app does it: `1-plus` (the plus at the Institutions page's
+head), `2-at-rest`, `3-pick-fits` (a row opened, its "Add"), `4-before-save-fit`, `5-forced-warning` (Gambling halls in a
+town: its reason, the warning, "Add anyway"), `6-before-save-forced`, `7-after-save` (the Institutions page holding the
+forced house). The "flags" chip is the dev server's own.
 
 ## RESUME PLAN
 
@@ -134,6 +140,5 @@ dev server's own. Taken before one sheet line (on a phone, the panel's scroll ma
    `TownAddingPage.jsx` holds the institution kind; a new kind adds its list and its change beside it (or a file of its own
    beside it, lazy).
 3. Pictures: `scripts` were scratch (`shots.cjs`, Playwright on the dev server `npm run dev -- --mode e2e`): forge on
-   /create with `settlement_mock_auth` tier free, Save to Library, take `customContentProvenance` off the saved row in
-   `dnd_settlement_saves` (STAGED, until FINDS 1 is cured), open `/settlements/<id>`, the bookmark's "Edit", the
-   Institutions page, the plus.
+   /create with `settlement_mock_auth` tier free, Save to Library, open `/settlements/<id>`, the bookmark's "Edit", the
+   Institutions page, the plus. Nothing staged.
