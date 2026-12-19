@@ -1393,3 +1393,10 @@ town chair's bounds rules otherwise.
     the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the chair by
     message". Checked by the town chair against THE CHAIR's conditions: the label alone in pushed prose. Told to THE
     CHAIR. Next and last: "Defence" with the pictures.
+- **TC-81 TOWN PAGES 6's ORDER WHOLE: "Defence" AND THE PICTURES** (written 19:21 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at f55417f997917629eddf7aabc0226f0a44555d44 (TOWN PAGES 6, push 7): copy/townPages.js
+    PART_PAGE "Defence" (one line); pictures newperson-* and connections-* at 1440 and 390; the town chair looked at
+    connections-1440 ("Connections:" with three names after the face). Its whole order pushed: (PB) 0a1d18e21c76, (PT)
+    d19a5c9514e6, (PC) 0da4757998f6, the cycle 7ff00f42776d, the goal lines and hook d35759b945b9, the secret line
+    881ce3fcf846, "Defence" f55417f99791. Seen, not the town lanes': the dossier's bookmark's "Defense", its doubled
+    "Infrastructure", "Edit" under Actions. Told to THE CHAIR, with the close of TOWN PAGES 6 proposed.
