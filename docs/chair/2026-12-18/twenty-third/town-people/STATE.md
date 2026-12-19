@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4 at work)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -58,8 +58,9 @@ looks like.
     `d96799741060de3b7251adf9341cf61460b575e5`. RULED by the town chair (02:26 UTC): the share WITHDRAWN, NOTHING BUILT.
 22. THE TWO THINGS OWED ON THE OVERLAY (the town chair, 02:06 and 02:26 UTC): the rate explained; the merge's secret
     lines and the misfit settle measured and run for the newcomer: `48b8ecf36a1e7f59e09676599891c84bf0bb54f2`, sent.
-23. (P3), FIRST PART: the framework of a person's attributes and THE HOOK: this push, its sha sent to the town chair;
-    it ends the turn.
+23. (P3), FIRST PART: the framework of a person's attributes and THE HOOK: `1e8d423a41208d38a471186b4c4f92c0505c035f`,
+    sent. The town chair read push 22 whole (02:39 UTC): IT STANDS; A1 IS CLOSED.
+24. THE CLOSE OF TOWN PEOPLE 4, near its line: STATE only, this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -754,7 +755,7 @@ None.
 
 ## RESUME PLAN
 
-TOWN PEOPLE 4 AT WORK. A successor on another account starts here alone.
+TOWN PEOPLE 4 CLOSED near its line on push 24. A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
