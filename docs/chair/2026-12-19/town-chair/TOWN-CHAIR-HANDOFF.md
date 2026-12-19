@@ -917,3 +917,15 @@ town chair's bounds rules otherwise.
     2's, seated by THE CHAIR after its merge 16, for forging alone; it does not touch the seam.
   - 3. THE PAGES' LANE'S ORDER NOW: the trade goods' page (in work); the measure of TC-26 (by message only); the seam
     of weight; the doubled link of TC-25; the person's page. One unit sent at a time by the town chair.
+- **TC-28 THE TRADE GOODS' PAGE BUILT AND READ; THE MEASURE OF TC-26 SENT, BY MESSAGE ONLY** (written 09:57 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 592eb5d078a471a6b4ac62d2d6ff00273ca57d8a, READ WHOLE BY THE TOWN CHAIR (the diff
+    of EconomicsTab.jsx, the new TradeMarkFold.jsx, TownAddingPage.jsx, copy/townPages.js; the new
+    tests/ui/townPagesTradeMark.test.jsx; picture trade-1440-2-at-rest looked at; nothing run): EconomicsTab.jsx in its
+    three opened lines; TradeMarkFold draws the Trade Profile's own section holding the plus alone for the maker where
+    none is drawn; the page's Exports (goodChoices by need) and Imports (importChoices with importFit, held ones left
+    out); the bookmark names Exports and Imports alone, then Save and Cancel. 12 cases: 2 maker cases red first, 10
+    reader and preview cases green with two plants, by the builder's word. IT STANDS ON THE TOWN CHAIR'S READ. Sent to
+    THE CHAIR in five lines with the words' table and the pictures' paths; THE CHAIR reads it before it merges.
+    FOR STRIKING: no picture of the plus without goods (none forged unstaged; the case holds it); held imports not
+    listed; a good's row shows the fit's facts only; need labels over the rows, not bookmark sections.
+  - 2. THE MEASURE OF TC-26 SENT TO TOWN PAGES 3, BY MESSAGE ONLY, with THE CHAIR's line of 09:34 UTC; nothing built.
