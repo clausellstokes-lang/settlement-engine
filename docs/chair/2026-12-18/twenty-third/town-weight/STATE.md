@@ -189,9 +189,9 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 
 | Step | State |
 |---|---|
-| (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE (this push): no conflict; 44 cases green by name; Q1 holds |
-| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | next |
-| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | not built |
+| (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
+| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE (this push): 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | next |
 | (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built |
 | (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
 
