@@ -220,6 +220,12 @@ Read from the source: the marks draw only while Edit mode is on, and the measure
 
 ### S3-G. A person's page (read on `lane/town-pages-2026-12-19` at `bc755f85563c4c08e0247c392d8c905430731560`, TOWN PAGES 4's files)
 
+RULED AS TABLED by the chair at 12:29 UTC on 2026-12-19: row 153 "Choose a role"; row 155 "Edit {its heading}";
+row 156 "Pick another." and "has"; every other row kept; row 157 the forms TOWN PAGES 4 built at
+`1434a10a5a786785388cbbd718f7182540b9d7e7` stand ("{name}: {part}", "{name}, {role}", "Goal, this season", "Goal, in
+life"). TOWN PAGES 4 builds them on the town lane; this lane builds none of S3-G. The name field's limit went to that
+builder.
+
 Added by the chair's word of 12:12 UTC on 2026-12-19. Read by name: `src/copy/townPages.js` and
 `src/components/townPages/TownPersonPage.jsx` at that sha. Its "What changes" lines for a person are being remade on
 that lane ("{name}: {part}", "{name}, {role}"); they are tabled as drafted (row 157).

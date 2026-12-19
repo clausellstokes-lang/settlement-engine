@@ -101,4 +101,12 @@ words and nothing else in them moved, red first where a case can be; pictures ol
    `InstitutionFacts`), and row 109's line.
 4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); the Library's letters as ruled.
 5. S5's changed rows (134, 140 measured first, 143, 144 in `src/copy/en.js` `auth`). SECURITY CLASS.
-6. Each push: the three gates run in the hook; send the chair the full sha.
+6. AFTER S4, ITS OWN PUSH (the chair's word of 12:29 UTC on 2026-12-19; SIGN-IN CLASS, read whole by the chair before
+   it joins): THE SIGN-IN TABS' INK, in the tab lines of `src/components/auth/AuthPanel.jsx` alone, ink only: the current
+   tab's letters take `GOLD_DEEP` (gold-700, `#8C6F32`), the other tab's take `swatch['#6B5340']`; no colour written by
+   hand; underline, weights, sizes, words and boxes unchanged. Measure by pixels as PAPER 4 did (each word's own ground,
+   its worst pixel, at 1440 and 390, old beside new; old: the current tab 2.33 to 1, the other 3.57 to 1). Each must
+   reach 4.5 to 1 on its worst pixel; if either does not, push nothing and send the measure. Pictures old beside new.
+7. S3-G (rows 150 to 158) is RULED and is TOWN PAGES 4's to build; nothing of it here.
+8. Each push: the three gates run in the hook; send the chair the full sha.
+WORDS NEW 1 CLOSED AT ITS CONTEXT LINE after S1's build (`f19d826ccf2045f72d623fa166ad0b96d7ea322c`); the next unit is 2.
