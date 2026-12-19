@@ -20,12 +20,18 @@
  * Overview dashboard, whose stable artifact-rendered copy we assert on.
  */
 
-import { describe, test, expect, afterEach, vi } from 'vitest';
+import { describe, test, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { existsSync } from 'node:fs';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 

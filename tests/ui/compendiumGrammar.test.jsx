@@ -15,13 +15,19 @@
  * Inline styles are read from the page's own elements; a shared primitive (a button, the launch
  * pill) is drawn by its own file and is skipped.
  */
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 import { SIZE_LABEL } from '../../src/config/tierFacts.js';
 import { formatCount } from '../../src/domain/formatNumber.js';
+
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
 

@@ -9,7 +9,7 @@ import PageHeader from './primitives/PageHeader.jsx';
 import DesktopOnlyGate from './primitives/DesktopOnlyGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { navigate } from '../hooks/useRoute.js';
-import { purchasesOpen } from '../lib/launchGate.js';
+import { purchasesOpen, customContentShown } from '../lib/launchGate.js';
 import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
@@ -75,6 +75,10 @@ const SECTION_LOOK = {
 };
 const SECTIONS = COMPENDIUM_SECTIONS.map((s) => ({ ...s, ...SECTION_LOOK[s.tab] }));
 const SECTION_BY_TAB = Object.freeze(Object.fromEntries(SECTIONS.map((s) => [s.tab, s])));
+// THE OWNER (2026-12-19): "Hide the custom content button and page". While the build hides it
+// (lib/launchGate.js customContentShown) the front page draws no Custom content tile, its addresses
+// land on the front page, and the section is no section of the panel's.
+const SECTIONS_WITHOUT_CUSTOM = SECTIONS.filter((s) => s.tab !== 'custom');
 
 // P127 / CP-3 — Anchor → tab map. HelpPopover and external deep-links
 // land at URL hashes like `#trade-routes` or `#magic`. The hash maps
@@ -110,14 +114,17 @@ const ANCHOR_TO_TAB = Object.freeze({
  * address is already the landing's own. Pure (exported for the pin).
  * @param {string} search  location.search
  * @param {string} hash    location.hash
+ * @param {boolean} [customShown] whether the build draws the custom content page (lib/launchGate.js)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
-export function legacyCompendiumTarget(search, hash) {
+export function legacyCompendiumTarget(search, hash, customShown = customContentShown()) {
   const params = new URLSearchParams(search || '');
   const anchor = String(hash || '').replace(/^#/, '');
   const cat = params.get('cat');
   const validCat = cat && CUSTOM_CAT_KEYS.has(cat) ? cat : null;
   if (params.get('mode') === 'custom' || validCat) {
+    // Hidden, the two older forms land on the front page as an unknown tab does.
+    if (!customShown) return { search: '', hash: '' };
     return { section: 'custom', search: validCat ? `?cat=${encodeURIComponent(validCat)}` : '', hash: '' };
   }
   const tab = params.get('tab');
@@ -158,8 +165,11 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     : null;
   // Outside the standalone page (no router props) the panel keeps its own section.
   const [localTab, setLocalTab] = useState(null);
+  const customShown = customContentShown();
+  // Hidden, the custom content page's own address is no section: it lands on the front page.
+  const customHiddenRoute = standalone && routeSection === 'custom' && !customShown;
   const activeTab = standalone
-    ? (routeSection ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
+    ? (routeSection && !customHiddenRoute ? tabForSectionSlug(routeSection) || null : (entryFromRoute ? entryFromRoute.tab : null))
     : localTab;
   const section = activeTab ? SECTION_BY_TAB[activeTab] || null : null;
 
@@ -167,6 +177,11 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     if (!standalone || !routeEntry || (entryFromRoute && !REMOVED_ENTRY_IDS.has(routeEntry))) return;
     navigate('compendium', { replace: true, scroll: false });
   }, [standalone, routeEntry, entryFromRoute]);
+  // Hidden, `/compendium/custom` is replaced by the front page's address, as an unknown entry's is.
+  useEffect(() => {
+    if (!customHiddenRoute) return;
+    navigate('compendium', { replace: true, scroll: false });
+  }, [customHiddenRoute]);
   // OLD LINKS KEEP WORKING (ruling H5). Before the owner's word of 2026-11-10 a
   // section was `/compendium?tab=<id>` (or a bare `#anchor` that ANCHOR_TO_TAB maps to a
   // tab) and custom content was `?mode=custom` (a valid `?cat=` implied it). Each is
@@ -269,7 +284,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   // entry page its entry head (the effect after this one).
   useEffect(() => {
     if (!standalone || entryFromRoute) return;
-    if (routeSection) { setCompendiumSectionMeta(routeSection); return; }
+    if (routeSection && !customHiddenRoute) { setCompendiumSectionMeta(routeSection); return; }
     if (activeTab) return;
     document.title = LANDING_META.title;
     let descEl = document.querySelector('meta[name="description"]');
@@ -279,7 +294,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       document.head.appendChild(descEl);
     }
     descEl.setAttribute('content', LANDING_META.desc);
-  }, [standalone, routeSection, entryFromRoute, activeTab]);
+  }, [standalone, routeSection, entryFromRoute, activeTab, customHiddenRoute]);
 
   // V-19 long tail: arriving via /compendium/<id> refines the head to THAT entry
   // (so a JS-rendering crawler's DOM matches the prerendered page — bar 14) and
@@ -389,7 +404,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-          <CompendiumHubGrid sections={SECTIONS} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={customShown ? SECTIONS : SECTIONS_WITHOUT_CUSTOM} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
       </>
     );
   } else if (activeTab !== 'custom') {
