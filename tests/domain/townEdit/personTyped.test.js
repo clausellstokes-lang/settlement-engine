@@ -101,6 +101,20 @@ describe('(PT) the maker\'s own words on a person\'s lines', () => {
     expect(typedBound('flaw', ['y'.repeat(44)])).toBe(44);
   });
 
+  test('the hook: words typed or an option picked replace only the hook the line shows (the first); the others stay (the twenty-third chair, 18:13 UTC)', () => {
+    const born = s.npcs.find((n) => n.plotHooks?.length && (personAttributeOptions(s, n.id, 'hook').options || []).length);
+    const two = structuredClone(s);
+    const held = two.npcs.find((n) => n.id === born.id);
+    held.plotHooks = [born.plotHooks[0], 'A second hook the line does not show'];
+    const typed = step(two, { kind: 'set-person-attribute', id: born.id, attribute: 'hook', typed: 'Owes the miller a favour' });
+    expect(card(typed.town.settlement, born.id).plotHooks).toEqual(['Owes the miller a favour', 'A second hook the line does not show']);
+    const option = personAttributeOptions(two, born.id, 'hook').options[0];
+    const picked = step(two, { kind: 'set-person-attribute', id: born.id, attribute: 'hook', value: option });
+    expect(card(picked.town.settlement, born.id).plotHooks).toEqual([option, 'A second hook the line does not show']);
+    const emptied = step(two, { kind: 'set-person-attribute', id: born.id, attribute: 'hook', typed: '' });
+    expect(card(emptied.town.settlement, born.id).plotHooks).toEqual(['A second hook the line does not show']);
+  });
+
   test('the tie has no line of words: its other end stays a choice of person', () => {
     const { town, id } = withBlank();
     expect(step(town, { kind: 'set-person-attribute', id, attribute: 'tie', typed: 'anyone' }).code).toBe('not_an_option');

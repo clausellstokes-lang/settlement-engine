@@ -80,7 +80,6 @@ export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret',
  * read-only; the lister and the kind answer `engine_worked`, as `never_offered` answers the looks.
  */
 export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
-/** What is never offered (X-48): how a person looks, talks or fidgets. */
 /**
  * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
  * on 2026-12-19): `{ kind: 'set-person-attribute', id, attribute, part?, typed }` writes the maker's words on the line of one
@@ -91,6 +90,7 @@ export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
 export const TYPED_ATTRIBUTES = Object.freeze(['temperament', 'secret', 'presentation', 'hook', 'goal']);
 /** The options that need a known role (a typed role's card has no category): not offered under a typed role. */
 const NEEDS_A_ROLE = Object.freeze(['hook', 'presentation', 'secret']);
+/** What is never offered (X-48): how a person looks, talks or fidgets. */
 export const NEVER_OFFERED = Object.freeze(['looks', 'physical', 'age', 'build', 'feature', 'clothes', 'tell', 'speech']);
 
 /** @param {unknown} v @returns {Rec} */
@@ -582,7 +582,8 @@ function apply(settlement, change) {
   // a very rare secret is read beside the hook and the wants (rareSecrets.js): asked again after the change
   const rare = rareRowOf(card.secret);
   if (attribute === 'hook') {
-    card.plotHooks = [value];
+    // the hook the line shows (the first) replaced, the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
+    card.plotHooks = [value, ...(Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [])];
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'plotHooks', cause: 'attribute_set' });
   }
   if (attribute === 'presentation') {
@@ -801,7 +802,9 @@ function writeTyped(settlement, change, attribute, id, bound, raw) {
     card.presentation = presentation;
   } else if (attribute === 'hook') {
     field = 'plotHooks';
-    if (words) card.plotHooks = [words]; else delete card.plotHooks;
+    // only the hook the line shows (the first); the others kept (the twenty-third chair, 18:13 UTC on 2026-12-19)
+    const rest = Array.isArray(card.plotHooks) ? card.plotHooks.slice(1) : [];
+    if (words) card.plotHooks = [words, ...rest]; else if (rest.length) card.plotHooks = rest; else delete card.plotHooks;
   }
   return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'person', id }, field, cause: 'attribute_typed' }], left: [] };
 }

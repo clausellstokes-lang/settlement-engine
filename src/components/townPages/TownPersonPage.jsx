@@ -12,6 +12,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine, editPartLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -56,8 +57,11 @@ const REFUSED_TOWN = new Set(['canon_locked', 'custom_content_held']);
 const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
   'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie });
 /** The parts whose present words this page does not print until a step of this sitting writes them (TOWN PAGES 4, choice 1;
- * the town chair's question of (PT) open). */
-const UNPRINTED = new Set(['goal-short', 'goal-long', 'secret']);
+ * the secret's line held for THE CHAIR's read). */
+const UNPRINTED = new Set(['secret']);
+/** THE GOAL'S TWO LINES (THE CHAIR's yes of 17:47 UTC on 2026-12-19): the person's present goal, read through the one door every
+ * goal print site reads (npcInteriorityRead.js :: npcGoalShownOf); a half the crossed pair's rule withholds starts empty. */
+const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
 /** THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part but
  * the tie is ONE LINE, on paper with no box; a pool option chosen is written into it and its words can be changed there. Each
  * part's key in the domain's bounds (addPerson.js :: TYPED_BOUNDS). */
@@ -288,7 +292,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const listed = lists[key];
     const words = (option) => (key === 'tie' ? nameOf(option) : option);
     // what stands now; a person's goal and secret only once a step of this sitting writes them (STATE, FOR STRIKING)
-    const shown = listed && (!UNPRINTED.has(key) || writtenNow(key)) ? listed.current : null;
+    const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
+    const shown = goalPart ? (listed && card ? String(npcGoalShownOf(town, card).goal?.[goalPart] || '') || null : null)
+      : listed && (!UNPRINTED.has(key) || writtenNow(key)) ? listed.current : null;
     const standing = shown ? String(words(shown)) : '';
     const held = picked[key] && shown === picked[key].option && !(listed?.options || []).includes(shown) ? picked[key] : null;
     const rows = listed && Array.isArray(listed.rows) ? (held ? [held.row, ...listed.rows] : listed.rows) : null;

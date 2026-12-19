@@ -771,9 +771,9 @@ THE CHAIR'S WORD OF 17:25 UTC passed the measure: (PB), (PT) with bounds and wor
   cases RE-AIMED (each with a note): the options are the house's picks, the role and the name are lines.
 - RUN BY NAME: the 46 files of push 1 with personTyped, goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay and
   styleLaw: 52 files, 763 of 763 green (townPagesTradeMark green this time: its red of push 1 is not steady).
-- OPEN, ASKED OF THE TOWN CHAIR: whether the goal's and the secret's lines show the person's present words (a goal print site
-  reads through `npcGoalShownOf` by another lane's walker; the secret's print places are classed by another lane's census).
-  UNTIL ANSWERED: TOWN PAGES 4's choice 1 stands: those three lines start empty and show only words written in this sitting.
+- ANSWERED BY THE CHAIR at 17:47 UTC: the goal's lines through npcGoalShownOf (push 5); the secret's line on the maker's own
+  page alone, SECURITY CLASS, built and held for THE CHAIR's read by message. Until it is pushed, the secret's line starts
+  empty and shows only words written in this sitting.
 
 FOR STRIKING (PT): the blot marks an option chosen in this sitting (a lister leaves the option a person holds out of its list,
 so a forged person's present option is on the line but no row of it wears the blot); a typed presentation writes the first
@@ -826,6 +826,21 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
   1087 of 1090 green; the 3 reds red alike on `d19a5c95` (layerBoundaries' baseline, powerKindNameReads, townPagesTradeMark,
   the last not steady).
 
+### BUILT: THE GOAL'S LINES THROUGH THE DOOR, THE HOOK'S FIRST ONLY, THE COMMENT (push 5; THE CHAIR's yes of 17:47 and word of 18:13 UTC)
+
+- `TownPersonPage.jsx`: both goal lines show the person's present goal, read through `npcInteriorityRead.js :: npcGoalShownOf`
+  (the one door every goal print site reads); a half the crossed pair's rule withholds starts empty and a choice replaces it.
+  `tests/lint/goalPrintSites.walker.test.js`: ONE THROUGH row (`src/components/townPages/TownPersonPage.jsx`) and its pinned
+  count with it, 16 to 17 (the count moves by exactly that row), FOR THE MERGER, on THE CHAIR's yes of 17:47 UTC; walker green.
+- `personAttribute.js`: a hook typed or picked replaces only the hook the line shows (the first); the others stay; empty words
+  take the first away. The misplaced doc comment moved: TYPED_ATTRIBUTES' block now stands above NEVER_OFFERED's own comment.
+- CASES: `tests/ui/townPagesPersonGoalLine.test.jsx` (1; the door's withholding stood in for by a wrap of the real reader that
+  withholds one half while it holds its line): red on push 4's tip; plant (the line reads the raw goal) reds it.
+  `personTyped.test.js` "the hook ... only the first": red on push 4's tip; plant (the pick writes one hook) reds it; sha256
+  equal after each.
+- RUN BY NAME: the town pages, the door, personNamingRefusal, goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay:
+  714 of 715 green; the one red townPagesTradeMark (not steady; red alike on the base before).
+
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
 1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
@@ -839,7 +854,7 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
 
 TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
 (push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
-"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (built, held for THE CHAIR's read by message), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), push 5: the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (built, held for THE CHAIR's read by message), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
 secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
 "These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
 one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows
