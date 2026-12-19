@@ -128,7 +128,7 @@ beforeAll(async () => {
       cleanup();
       const twin = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...f.props} />, rec, f.voices);
       await openEverything(twin.container);
-      const twinText = nodesText(twin.container.querySelector('#economics-flows')?.closest('details'));
+      const twinText = nodesText(twin.container.querySelector('#economics-flows')?.closest('.lk-secfold')) // C7 (CURES AFTER 12): the section is no disclosure; found by its class;
       cleanup();
       pages.push({ at: `${seed} / ${face}`, face, settType, rec, liveText, twinText });
     }

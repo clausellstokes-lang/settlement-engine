@@ -61,14 +61,17 @@
 .lk-block:first-of-type { border-top: 0; }
 .lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
 .lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
-/* THE SECTION FOLD (unit K5; E-67 point 3 as E-68 point 2 amends it): a section whose head is its control, drawn by the
-   kit wherever it stands: its rule above, its room, its marker shut and open (the small fold's two marks), its pointer and its
-   target of 44 px. */
+/* THE SECTION (unit K5; E-67 point 3 as E-68 point 2 amends it): its rule above and its room, drawn by the kit wherever it
+   stands. A SETTLEMENT'S SECTION DOES NOT FOLD (CURES AFTER 12, unit C7; Z-15 point 5): its head is a plain heading, no pointer
+   and no mark; the head keeps its height of 44 px, so nothing moves but the mark. THE FOLD'S MARK, POINTER AND TARGET stand on
+   a disclosure alone: the bookmark's own two folds, "Jump to" and "Actions" (organic/DossierRail.jsx), which keep them to the
+   pixel. */
 .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
-.lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
-.lk-secfold__summary::-webkit-details-marker { display: none; }
-.lk-secfold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
-.lk-secfold[open] > .lk-secfold__summary::after { content: '▾'; }
+.lk-secfold__summary { min-height: 2.75rem; margin: 0; }
+details.lk-secfold > .lk-secfold__summary { list-style: none; cursor: pointer; }
+details.lk-secfold > .lk-secfold__summary::-webkit-details-marker { display: none; }
+details.lk-secfold > .lk-secfold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+details.lk-secfold[open] > .lk-secfold__summary::after { content: '▾'; }
 .lk-secfold__body { padding-top: 0.4rem; }
 .lk-prose { max-width: var(--lk-measure); }
 .lk-prose p + p { margin-top: 0.6em; }
@@ -305,12 +308,13 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   @media not (forced-colors: active) {
     /* the blot: exactly the tab's 2.75rem press box in height, past it at the sides by the tight reach alone, the tight outline */
     .lk-tabs__sub.is-on { position: relative; isolation: isolate; }
-    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; }
+    /* until the outline arrives (blot.css) no patch and no box: the words in the chosen ink on the paper (BLOT EACH 1) */
+    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
     .lk-tabs__sub.is-on::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
       inset: 0 calc(0px - var(--blot-tight-rx, 0px));
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
     }
   }
 }

@@ -156,7 +156,8 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     expect(container.querySelector('[data-testid="overview-place-arrival"]')).toBeNull();
     expect(container.textContent).not.toContain('A ford on the salt road.');
     expect(container.textContent).toContain('The drovers stopped here and stayed.');
-    expect(container.querySelector('#overview-origin').closest('details').querySelectorAll('blockquote p').length).toBe(1);
+    // RE-AIMED (merge 16, the chair's word of 10:20 UTC): C7 (bc20ce6939a9) removed the fold; it read closest('details')
+    expect(container.querySelector('#overview-origin').closest('.lk-secfold').querySelectorAll('blockquote p').length).toBe(1);
     expect(container.textContent).not.toContain('The ferrymen and the toll-keeper both claim the ford.');
     for (const a of [ARRIVAL, ORIGIN, TENSION]) expect(container.querySelector(`[data-edit-kit-part="${a}"] [data-mark="quill"]`)).not.toBeNull();
   });

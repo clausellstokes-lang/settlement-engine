@@ -78,6 +78,12 @@ vi.mock('../../src/store/index.js', () => ({ useStore: (selector) => selector(st
 import EventComposer from '../../src/components/settlement/EventComposer.jsx';
 import { EventComposerTargetField } from '../../src/components/settlement/eventComposer/EventComposerTargetField.jsx';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds what is drawn when the build shows that page, its assertions as they were; the hidden
+// branch is held by tests/ui/compendiumCustomHidden.test.jsx and tests/components/eventComposerAuthorDeityHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 // The catalog's category pills: the row that holds its pressed 'All' pill.
 const filterPills = () => [...screen.getByRole('button', { name: 'All', pressed: true }).parentElement.children]
   .map((b) => b.textContent);

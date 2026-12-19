@@ -29,8 +29,8 @@ const rule = (css, sel) => {
   return m ? m[1] : '';
 };
 const mark = (r) => (r.match(/content: '([^']*)'/) || [])[1];
-const KIT_SHUT = mark(rule(KIT, '.lk-secfold__summary::after'));
-const KIT_OPEN = mark(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after'));
+const KIT_SHUT = mark(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after'));
+const KIT_OPEN = mark(rule(KIT, 'details.lk-secfold[open] > .lk-secfold__summary::after'));
 
 // RE-AIMED (SITE-PAGE GALLERY 12, unit C): the page's rules one step more particular than the kit's summary rule.
 const SUMMARY = '.sg .sg-filters details > summary';

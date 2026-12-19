@@ -269,3 +269,76 @@
 @media (max-width: 600px) {
   .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, 26px); }
 }
+
+/* ── PAPER 1, unit P2 ───────────────────────────────────────────────────────────────────────────────────────────────
+   EVERY PAGE'S SHEET ITS OWN EDGE (the owner's orders of 2026-12-19, "no paper's fade or tear should look the same as
+   another's"; the twenty-third chair's Z-14 point 3). Where App.jsx hands the wrapper its page's number (`data-paper`, and
+   `--paper-ol`, `--paper-or`, `--paper-ot`, `--paper-ob`, px along each strip, from the page's address), the sheet's paper is
+   cut by the four strips of edge its file carries (`--paper-strip-l` and the rest, generated from the one recipe,
+   src/design/paperEdge.js), each shifted along its side by the page's own offset and drawn as deep as the page's own band:
+   the solid paper less the four strips, which is the product of the four sides' strengths. Each strip is a fixed image,
+   rastered once; no box moves (the bands are the page's own). Without the number, the page's own outline as before. */
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+  -webkit-mask: none;
+          mask: none;
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+
+/* ── PAPER 2, unit P5: EVERY NARROW READING PAGE TAKES THE LONG FADE ──────────────────────────────────────────────────
+   (the owner's order of 2026-12-19, "make sure every paper organically fades into the filter it's over, seamlessly, not
+   rushed"; the twenty-third chair's order of 06:44 UTC: Terms and the other reading pages faded over 45 to 82 px, too
+   short). At the desk a reading sheet's two sides are drawn over bands 240 px wider than its outline's own, outward: the
+   sheet's inner side (where its band ends and the solid paper begins) stays where it stood, so no word stands nearer the
+   fade than before and no box moves; each page's four strips, shifted by its own number, are drawn on the wider bands, so
+   each page keeps its own edge, now faded over some 150 to 270 px. The head and the foot are as they were. */
+@media (min-width: 601px) {
+  .page-wash[data-paper][data-sheet="reading"] main#main-content .sg:not(.sg .sg)::before {
+    --paper-dl: calc(var(--wash-dl) + 240px);
+    --paper-dr: calc(var(--wash-dr) + 240px);
+    left: calc(50% - var(--core-half) - var(--paper-dl));
+    width: calc(2 * var(--core-half) + var(--paper-dl) + var(--paper-dr));
+    mask-size: 100% 100%, var(--paper-dl) var(--paper-strip-len), var(--paper-dr) var(--paper-strip-len),
+      var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+    mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+      left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  }
+}
+
+/* ── PAPER 1, unit P3, PAPER 2, units P3b, P3c and P6: THE PARCHMENT ON EVERY PAPER ───────────────────────────────────
+   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's Z-14 point 3
+   (h), its ruling of 05:45 UTC, and its order of 06:46 UTC that the third try spreads to every paper). Every page's sheet
+   under its number (`data-paper`) is calf skin: a fine grain and soft clouds under the words (tiles made ahead of time,
+   scripts/gen-parchment.mjs; never a filter), and at the desk soft stains in its margins; every tile placed by the page's
+   own number, so no two papers carry the same clouds. Under words they are faint (the clouds at most 9 of 255, the grain
+   at most 14), so every word keeps its contrast. The edge takes no tone of its own: the torn outline alone shapes it.
+   A settlement's page and the papers inside pages are not on it. */
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+  background:
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+    var(--sem-page-bg);
+}
+/* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
+   words' column (its band and 40 px: the words stand some 50 px inside the band on a wide sheet, 60 on a reading sheet's
+   long one, P5), each tile easing to nothing along a wandering line before its inner side. At a phone the words
+   fill the paper side to side, so it keeps the faint layer alone. */
+@media (min-width: 601px) {
+  .page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    --parch-reach-l: calc(var(--paper-dl, var(--wash-dl)) + 40px);
+    --parch-reach-r: calc(var(--paper-dr, var(--wash-dr)) + 40px);
+    background:
+      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+      url('/textures/parchment-margin-l.png') left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 768px repeat-y,
+      url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
+      var(--sem-page-bg);
+  }
+}

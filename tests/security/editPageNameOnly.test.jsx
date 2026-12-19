@@ -213,7 +213,8 @@ const KINDS = {
   },
   'a tension: its name where it has one, nothing where it has none (History)': async (c) => {
     const history = await openTab(c, 'History', '.lk-history-page');
-    const tensions = history.querySelector('#history-tensions')?.closest('details');
+    // RE-AIMED (merge 16, the chair's word of 10:20 UTC): C7 (bc20ce6939a9) removed the fold; it read closest('details')
+    const tensions = history.querySelector('#history-tensions')?.closest('.lk-secfold');
     expect(tensions, 'anchored: the tensions stand').not.toBeNull();
     const te = entriesNamed(tensions, TENSION_NAMED);
     expect(te, 'the named tension: drawn once').toHaveLength(1);
@@ -223,7 +224,8 @@ const KINDS = {
   },
   'a tension: its name where it has one, nothing where it has none (Overview)': async (c) => {
     const overview = await openTab(c, 'Overview', '.lk-overview-page');
-    const ot = overview.querySelector('#overview-tensions')?.closest('details');
+    // RE-AIMED (merge 16, the chair's word of 10:20 UTC): C7 (bc20ce6939a9) removed the fold; it read closest('details')
+    const ot = overview.querySelector('#overview-tensions')?.closest('.lk-secfold');
     expect(ot, 'anchored: the Overview\'s tensions stand').not.toBeNull();
     const ote = entriesNamed(ot, TENSION_NAMED);
     expect(ote, 'the named tension on the Overview: drawn once').toHaveLength(1);

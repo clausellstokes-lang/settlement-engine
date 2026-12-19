@@ -68,6 +68,12 @@ import { expect, test } from '@playwright/test';
 import { staticUrls } from '../scripts/generate-sitemap.mjs';
 import { BOTTOM_NAV_ATTR } from '../src/lib/chromeInsets.js';
 import { ABOUT_UNITS } from '../src/lib/aboutMapping.js';
+import { surveyorButtonShownInBuild } from './support/launchControls.js';
+
+// THE OWNER (2026-12-19): "Hide the ask the surveyor button for now" (src/lib/launchGate.js surveyorButtonShown). The
+// Surveyor's cases below run their old bodies, letter for letter, where the build shows the tab; where it hides it, the one
+// case at the file's end holds that no tab is drawn. The branch is read from the build's own settings.
+const SURVEYOR_SHOWN = surveyorButtonShownInBuild();
 
 /** The narrowest common phone. Narrower than the 391px the walk used, deliberately. */
 test.use({ viewport: { width: 375, height: 812 } });
@@ -581,7 +587,7 @@ test.describe('phone layout — every route reaches its last control at 375px', 
 test.describe('phone layout: the Surveyor chat\'s send control takes its own tap at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('P41: the element at the send control\'s centre and inset corners is the send control', async ({ page }) => {
+  if (SURVEYOR_SHOWN) test('P41: the element at the send control\'s centre and inset corners is the send control', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -646,7 +652,7 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
    * at P41's parent. A headless browser draws no keyboard, so the lift is set here exactly
    * as the shell sets it; the keyboard's upper edge is then `innerHeight - lift`.
    */
-  test('P41b: with a keyboard lift the grown log stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+  if (SURVEYOR_SHOWN) test('P41b: with a keyboard lift the grown log stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -698,7 +704,7 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
    * d417ad267 its row's foot stood at 790 at every lift, so 96 px under a 150 px keyboard
    * and 246 px under a 300 px one. The lift is set here exactly as the shell sets it.
    */
-  test('P43: with a keyboard lift the first-open composer row stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+  if (SURVEYOR_SHOWN) test('P43: with a keyboard lift the first-open composer row stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -753,7 +759,7 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
 test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('P44: the chat opened by touch closes by touch, and the page beneath takes a tap again', async ({ page }) => {
+  if (SURVEYOR_SHOWN) test('P44: the chat opened by touch closes by touch, and the page beneath takes a tap again', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -810,7 +816,7 @@ test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => 
 test.describe('phone layout: the Surveyor tab shows its own words at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test('P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide', async ({ page }) => {
+  if (SURVEYOR_SHOWN) test('P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide', async ({ page }) => {
     await page.addInitScript(() => {
       try {
         localStorage.setItem('settlement_mock_auth', JSON.stringify({
@@ -896,7 +902,7 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
   test.describe(`phone layout: the Surveyor tab meets no page's control at ${w}x${h}`, () => {
     test.use({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
 
-    test(`P42-B: at ${w}x${h} the tab meets no control, a page's Back goes back, and the tab opens the chat`, async ({ page }) => {
+    if (SURVEYOR_SHOWN) test(`P42-B: at ${w}x${h} the tab meets no control, a page's Back goes back, and the tab opens the chat`, async ({ page }) => {
       test.setTimeout(240_000);
       await page.addInitScript(() => {
         try {
@@ -1095,4 +1101,38 @@ test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 3
       expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How it was made');
     }
   });
+});
+
+/**
+ * THE SURVEYOR'S TAB, HIDDEN (the owner, 2026-12-19: "Hide the ask the surveyor button for now"; the chair's unit C6). While
+ * the build hides it, a session the door admits (the mock staff session the cases above seed) meets no "Ask the Surveyor"
+ * tab at 390 or at the desk, and no chat can be opened.
+ */
+if (!SURVEYOR_SHOWN) test.describe('the Surveyor tab is not drawn while the build hides it', () => {
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    test(`at ${w}x${h} an admitted session meets no Surveyor tab`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('settlement_mock_auth', JSON.stringify({
+            user: { id: 'mock-staff-c6', email: 'staff-c6@example.test', user_metadata: {} },
+            session: { access_token: 'mock-token' },
+            tier: 'premium',
+            role: 'admin',
+            displayName: 'Staff',
+            isFounder: false,
+            needsVerification: false,
+            emailNotifications: true,
+          }));
+        } catch { /* private mode */ }
+      });
+      await page.goto('/create');
+      await settle(page, '/create');
+      await expect(page.locator('header')).toBeVisible();
+      await page.waitForTimeout(1500);
+      await expect(page.getByRole('button', { name: 'Ask the Surveyor', exact: true })).toHaveCount(0);
+      await expect(page.locator('button.sf-door-tab')).toHaveCount(0);
+      await expect(page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' })).toHaveCount(0);
+    });
+  }
 });

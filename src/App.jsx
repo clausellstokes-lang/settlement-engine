@@ -36,6 +36,7 @@ import {
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
+import { paperOffsets } from './design/paperNumber.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
@@ -595,6 +596,10 @@ export default function App() {
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
   const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
+  // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
+  // the same edge every time.
+  const paper = pageBg.ground === 'wash' && typeof window !== 'undefined' ? paperOffsets(window.location.pathname) : null;
 
   return (
     <>
@@ -616,13 +621,13 @@ export default function App() {
           // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
           // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
           pageBg.ground === 'wash' ? 'page-wash' : '',
-        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-paper={paper ? '' : undefined}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
         // `none` until the route settles (routeSettled above): `.page-bg` already
         // falls back to none, so the gradient still paints and only the IMAGE waits.
-        style={{ '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
+        style={{ ...(paper && { '--paper-ol': `${paper.l}px`, '--paper-or': `${paper.r}px`, '--paper-ot': `${paper.t}px`, '--paper-ob': `${paper.b}px` }), '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
       >
 
         {/* ── The header: the owner's arrow painting (components/nav/ArrowHeader.jsx),

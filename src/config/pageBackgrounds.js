@@ -187,6 +187,18 @@ export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hu
  *  whose paper is the dossier's own and whose box is its host's (styles/siteWash.css, section 6). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working', 'dossier']);
 
+/*
+ * THE RULE FOR NARROW AND WIDE (the owner, 2026-12-19: "I would ask that you set consistent rules on what pages get narrow
+ * layout/format vs wide"; the twenty-third chair's rule, Z-14 point 5). Each row of VIEW_GROUNDS below takes its width by it.
+ * (a) NARROW, `reading`: a page that is READ: one column of words, one form, one entry, one roll of names.
+ * (b) WIDE, `working`: a page WORKED ON OR LOOKED ACROSS: cards in a grid, a table of several columns, a tool with a panel beside it.
+ * (c) THE TEST: at desk width, does anything on the page need to stand side by side? Yes, wide; no, narrow.
+ * (d) A wide paper is filled side to side; narrow text never stands on wide paper.
+ * (e) One page, one width, top to foot, never by how much stands on it. (f) All pages of one kind take one width.
+ * (g) A settlement's page keeps its own width (`dossier`), the landing its own; at a phone's width the two are the same.
+ * Held on the site at 1,440 by e2e/page-widths-rule.spec.js.
+ */
+
 /**
  * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' } (the whole view), or, for a view that
  * renders more than one page, { pages: { <page>: { wash, width }, ... } }: the pages it names take the wash and
@@ -196,64 +208,66 @@ export const WASH_WIDTHS = Object.freeze(['reading', 'working', 'dossier']);
  */
 const DOSSIER = Object.freeze({ wash: 'dossier', width: 'dossier' });
 export const VIEW_GROUNDS = Object.freeze({
-  terms: Object.freeze({ wash: 'terms', width: 'reading' }),
-  refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
-  privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+  terms: Object.freeze({ wash: 'terms', width: 'reading' }), // narrow: one column
+  refunds: Object.freeze({ wash: 'terms', width: 'reading' }), // narrow: one column
+  privacy: Object.freeze({ wash: 'privacy', width: 'reading' }), // narrow: one column
   // /signin, /register and /reset-password left this list with SITE-PAGE SIGNIN 12, step 3: they draw the landing under
   // the sign-in pop-up, and App resolves their ground as the landing's (`home`). The mail pages keep the sign-in wash.
-  'set-new-password': Object.freeze({ wash: 'signin', width: 'reading' }),
-  'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }),
-  'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),
-  'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
+  'set-new-password': Object.freeze({ wash: 'signin', width: 'reading' }), // narrow: one form
+  'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }), // narrow: one form
+  'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }), // narrow: one form
+  'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }), // narrow: one roll
   // The Founders' Hall (CURES LOOK B 3, unit (60), the owner's word "The founders hall needs to be redesigned"): on the
   // house's paper over its painting, as its sister roll stands, under that roll's outline (no new outline generated).
-  founders: Object.freeze({ wash: 'first-hundred', width: 'reading' }),
-  'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
+  founders: Object.freeze({ wash: 'first-hundred', width: 'reading' }), // narrow: one roll
+  'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }), // narrow: one column
   // The page not found (NOT FOUND 1, unit (n1)): About's paper outline at the reading width.
-  'not-found': Object.freeze({ wash: 'about', width: 'reading' }),
-  roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
-  'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
+  'not-found': Object.freeze({ wash: 'about', width: 'reading' }), // narrow: one column
+  roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }), // narrow: one column
+  'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }), // narrow: one column
   // Create's pages, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): the two forms, `basic`
   // and `advanced`, stand on the wash; and `first`, the first screen (no mode, no settlement), takes the paper ground
   // like the forms (the owner's ruling of 2026-12-09 on the pictures, SITE-PAGE CREATE FIRST 4). `settlement` (the
   // wait and a made settlement) keeps today's ground; the painting under a form stays the mode's scene.
   generate: Object.freeze({ pages: Object.freeze({
-    first: Object.freeze({ wash: 'create', width: 'working' }),
-    basic: Object.freeze({ wash: 'create', width: 'working' }),
-    advanced: Object.freeze({ wash: 'create', width: 'working' }),
+    first: Object.freeze({ wash: 'create', width: 'working' }), // wide: cards side by side
+    basic: Object.freeze({ wash: 'create', width: 'working' }), // wide: fields in columns
+    advanced: Object.freeze({ wash: 'create', width: 'working' }), // wide: fields in columns
     settlement: DOSSIER,
   }) }),
   // A SETTLEMENT'S PAGE (DOSSIER GROUND 1, the twentieth chair's T-30): every page that shows a dossier, the made
   // settlement above, a saved one, and the public frame (a shared page and the players' link).
   // The Library's shelf (LIBRARY SHEET 1; the twenty-first chair's X-5 point 2 (i)): one sheet at the working width.
   settlements: Object.freeze({ pages: Object.freeze({
-    list: Object.freeze({ wash: 'library', width: 'working' }),
+    list: Object.freeze({ wash: 'library', width: 'working' }), // wide: a grid of cards
     settlement: DOSSIER,
   }) }),
-  pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
+  pricing: Object.freeze({ wash: 'pricing', width: 'working' }), // wide: plans side by side, tables of columns
   // The Account on the paper sheet (ACCOUNT SHEET 1): its own outline at the working width, on its own painting.
-  account: Object.freeze({ wash: 'account', width: 'working' }),
+  account: Object.freeze({ wash: 'account', width: 'working' }), // wide: its parts' list beside its content
   // The Compendium by its pages (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the front page, a
-  // section and an entry; the custom content page (`custom`) is not named and keeps today's ground.
+  // section and an entry; the custom content page (`custom`) is not named and keeps today's ground. Each page is long
+  // or narrow, never narrow text on wide paper (the owner, 2026-12-19: "We should have each page in long format or
+  // narrow"): the front page stays long; a section and an entry stand on the reading sheet, as About and Terms do.
   compendium: Object.freeze({ pages: Object.freeze({
-    hub: Object.freeze({ wash: 'compendium', width: 'working' }),
-    section: Object.freeze({ wash: 'compendium', width: 'working' }),
-    entry: Object.freeze({ wash: 'compendium', width: 'working' }),
+    hub: Object.freeze({ wash: 'compendium', width: 'working' }), // wide: a grid of tiles
+    section: Object.freeze({ wash: 'compendium', width: 'reading' }), // narrow: one roll
+    entry: Object.freeze({ wash: 'compendium', width: 'reading' }), // narrow: one entry
   }) }),
   // The Gallery's list (SITE-PAGE GALLERY 3) and its hubs (SITE-PAGE GALLERY 10, the hubs' form: the list's outline at
   // the working width); the public frame on the dossier's wash (DOSSIER GROUND 1, above). One row for both sides' pages.
   gallery: Object.freeze({ pages: Object.freeze({
-    list: Object.freeze({ wash: 'gallery', width: 'working' }),
-    hub: Object.freeze({ wash: 'gallery', width: 'working' }),
+    list: Object.freeze({ wash: 'gallery', width: 'working' }), // wide: a grid of tiles
+    hub: Object.freeze({ wash: 'gallery', width: 'working' }), // wide: a grid of tiles
     frame: DOSSIER,
   }) }),
   // CURES LOOK B 3, units (57) and (58): the purchase's result page (every state it has) and the DM screen with no
   // settlement open stand on the house's reading sheet. Each borrows an outline the list already holds (no new outline
   // generated): the purchase Create's, whose painting it shows; the screen the Library's, where its one line sends the
   // reader. The screen with a settlement open (`settlement`) keeps today's ground.
-  'dossier-success': Object.freeze({ wash: 'create', width: 'reading' }),
+  'dossier-success': Object.freeze({ wash: 'create', width: 'reading' }), // narrow: one column
   screen: Object.freeze({ pages: Object.freeze({
-    empty: Object.freeze({ wash: 'library', width: 'reading' }),
+    empty: Object.freeze({ wash: 'library', width: 'reading' }), // narrow: one line
   }) }),
 });
 
