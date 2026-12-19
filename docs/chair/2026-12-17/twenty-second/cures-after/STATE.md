@@ -88,6 +88,16 @@ PUSHED ALONE, FAST TRACK (one message with each push's full sha, asking nothing,
   CHAIR PRICING OLD BESIDE NEW IN THE SAME MESSAGE AS THE PUSH'S SHA, before anything else of C4 is pushed. The Gallery's list measured
   WITH TILES before anything of it changes; the DM screen with no settlement measured SIGNED IN; where a measure cannot be had on the
   local build, say so and change nothing there. DONE, push 58 (the section CURES AFTER 12).
+- C8, NEXT, BEFORE C3'S BUILD (THE CHAIR'S WORD OF 06:57 UTC ON 2026-12-19, by message, received after this seat's close; two finds of the
+  Sharing page's builder; ONE SMALL UNIT, ONE PUSH): (a) A CARD'S MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL: in the Library, a
+  draft's card opens an empty "Actions" menu because the Canonize line is hidden by its switch; where the menu's lines, as the switches
+  stand, are none, the menu's control is not drawn; nothing else of the card moves; no switch changes; who may do what stays to the
+  letter. A case red first on a draft's card, green after; a plant. (b) THE LIBRARY CARD'S "Actions" MENU IS CLIPPED by the Library's
+  scrolling list at 1440: MEASURE FIRST (which box clips it, at 1440 and 390, first card and last card); cure by the smallest thing that
+  lets the open menu stand whole over the list; IF THE SMALLEST THING IS NOT SMALL (the menu needs a layer of its own), STOP, write the
+  measure here and send it to the chair: it rules. Pictures old beside new of both at 1440 and 390; one message with the sha. ALSO BY
+  THAT WORD: push 57 (C7) received and stands; C7 joins the combined copy at the sha the chair names, so DO NOT REBASE OR REWRITE THE
+  LANE; the `neighbourMirrorLine` golden stays red for the owner's signing, re-record nothing; each message says the context used.
 - C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it. PART ONE, THE MEASURE, DONE (push 59: the table in
   the section CURES AFTER 12; the tool `tools/c3Order.measure.mjs`, addresses as the front page links them). NEXT, FOR A SUCCESSOR:
   PART TWO, THE BUILD, from that table: the heads stand alike already; move Economy's and Institutions' italic line out of the head
@@ -466,7 +476,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 59 | (this commit) | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
+| 60 | (this commit) | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
+| 59 | `49fea46d7148` | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
 | 58 | `3b03fd31a835` | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
 | 57 | `bc20ce6939a9` | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
 | 56 | `2390f3e0ee95` | STATE alone: the chair's C7 (04:55 UTC, received after the close) written into the RESUME PLAN |
