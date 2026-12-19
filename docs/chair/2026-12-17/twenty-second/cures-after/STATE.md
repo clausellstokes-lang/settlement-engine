@@ -284,7 +284,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 41 | (this commit) | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
+| 42 | (this commit) | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
+| 41 | `8efb294e9b16` | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
 | 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
 | 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
 | 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
@@ -960,6 +961,14 @@ PART 1, BUILT ON THE LANE'S OWN TIP (before the merger's tip; push 41):
   OVER its ceilings on the base (L25 of THE LIST): raw 1,322,866 B against 1,175,492; gzip 415,779 against 373,999; Brotli 348,366
   against 313,994. With part 1: raw 1,322,978 (+112), gzip 415,790 (+11), Brotli 348,429 (+63). The switch did not put first paint
   over (it stood over); no ceiling raised; the rise is FOR THE OWNER'S SIGNING beside L25.
+
+BROWSER, (ii), THE FIRST RE-POINT (push 42; `e2e/look-buttons-guarantees.spec.js` is not changed by the merger's lanes): run on
+the lane's tip with the switch off: 2 red of 15. "/pricing at 1440: G3 no ancestor cuts a blot" is THE LIST's (red on the base,
+untouched). OLD: "the launch skin: its letters are painted above its ground, its ground the same purple, its box unmoved" (waited
+for `[data-skin="launch"]` on Pricing at 1440, the late sheet applied and refused, and read the letters' gold, the ground and the
+box). NEW: "the launch skin, hidden until launch: Pricing at 1440 draws no launch-skin button, the late sheet applied or refused"
+(the same page, width and two readings; anchored on the packs table's rows; `[data-skin="launch"]` counts 0). Red on the base (4
+skinned buttons, sheet refused), green on the tip. Not deleted, not skipped, no more time.
 
 PART 2, WAITING FOR THE MERGER'S TIP (the chair's word: a plain merge of `lane/fifth-join-2026-12-13` once its tip lies beyond
 `3dec08d47583` and its STATE says the thirteenth merge's first batch is pushed; at 00:25 UTC it stood at `3dec08d47583`): row 4 (the
