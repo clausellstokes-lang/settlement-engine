@@ -1289,3 +1289,12 @@ town chair's bounds rules otherwise.
     downstream, guarded as a name; the chosen blot while unchanged; a bound never cuts a pool option (rises to the
     longest, named in STATE); the same on both pages; the typed secret and the readers' side as ruled.
   - 2. Sent to TOWN PAGES 6 as an interrupt, before it builds (PT).
+- **TC-65 (PB) THE BLANK ADD BUILT AND READ** (written 17:45 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 0a1d18e21c7646e53b4b5fa7e6639b265292968e (TOWN PAGES 6, push 1). READ WHOLE BY THE
+    TOWN CHAIR (the source diff of addPerson.js, houseAdd.js, personAttribute.js; the cases by diff; nothing run): the
+    door's add-person blank but for name, role, title, category, institution, memberships, rank and band; the drawn birth
+    kept as addPerson.js :: addDrawnPerson for an institution's face; namePoolOf draws from both lists for a card with no
+    gender; moved cases run the drawn birth through the door with the same assertions; a new blank case red first. IT
+    STANDS ON THE TOWN CHAIR'S READ; sent to THE CHAIR with two notes: the widened name pool for any stored card with
+    no gender (not measured); an import cycle between addPerson.js and personAttribute.js (checked: it exists), the
+    builder asked to confirm no top-level read or break it. Next: (PT) as re-ruled, (PC), the spelling.
