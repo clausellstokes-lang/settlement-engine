@@ -28,9 +28,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
-/** A forged town of the given size, as the census births make one. @param {string} tier @param {string} seed */
-export const forgedTown = (tier, seed) =>
-  generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: tier }), null, { seed, customContent: {} });
+/** A forged town of the given size, as the census births make one (a stress forced where `stress` is named, as they force one).
+ * @param {string} tier @param {string} seed @param {string|null} [stress] */
+export const forgedTown = (tier, seed, stress = null) =>
+  generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: tier,
+    ...(stress ? { selectedStressesRandom: false, selectedStresses: [stress] } : {}) }), null, { seed, customContent: {} });
 
 const SAYS = /hidden from readers|edited|readers see|hide |show |edit |could not|secret/i;
 function kitTrace(container) {
@@ -59,12 +61,12 @@ const lookWordsOf = (s) => (s?.npcs || []).flatMap((n) => [
 ]).filter((w) => typeof w === 'string' && w.trim().length >= 12);
 
 /**
- * @param {{ name: string, files: string[], recordKeys: string[], tier: string, seed: string, control: RegExp,
+ * @param {{ name: string, files: string[], recordKeys: string[], tier: string, seed: string, stress?: string, control: RegExp,
  *   draw: (settlement: any, props: Record<string, unknown>) => React.ReactElement }} spec
  */
-export function noMarksCases({ name, files, recordKeys, tier, seed, control, draw }) {
+export function noMarksCases({ name, files, recordKeys, tier, seed, stress = null, control, draw }) {
   let town;
-  beforeAll(async () => { await loadGenerationLawPayloads(); town = await forgedTown(tier, seed); }, 180_000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); town = await forgedTown(tier, seed, stress); }, 180_000);
   afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
   const drawn = (kit, props = {}) => render(kit ? <EditKitContext.Provider value={kit}>{draw(town, props)}</EditKitContext.Provider> : draw(town, props));
