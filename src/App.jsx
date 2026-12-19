@@ -32,7 +32,7 @@ import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
@@ -674,6 +674,7 @@ export default function App() {
               return (
                 <PhoneBarSeat
                   key={id}
+                  className={active ? 'sf-blot' : undefined}
                   onClick={() => handleNavClick(id)}
                   aria-current={active ? 'page' : undefined}
                   style={{
@@ -696,16 +697,21 @@ export default function App() {
                     alignItems: 'center', justifyContent: 'center', gap: SP.xs,
                     minHeight: 44,
                     padding: `${SP.sm + 2}px 2px`,
-                    background: active ? GOLD_BG : 'transparent',
+                    // THE BOXES (FIXES 1, row v-3; the census's table, ruled by the chair at 12:59 UTC and its word of 14:20 UTC on
+                    // 2026-12-19, the chrome is one): the current seat is drawn as the site's blot, in the main action's gold,
+                    // its fill and its line off (the line kept transparent, so nothing moves); its words take the blot's own.
+                    background: active ? 'var(--blot-fill, transparent)' : 'transparent',
+                    ...(active ? { '--blot-ink': 'var(--oc-btn-blotgold)', '--blot-words': 'var(--oc-btn-blotgoldink)' } : null),
                     // LONGHANDS ONLY (design/edgedBox.js's law, ODQ §934.22 item 4a): the
                     // retired `border: 'none'` sat beside a varying `borderTop`, and the
                     // left edge now varies too. Four sides, each written once.
-                    borderTop: active ? `2px solid ${GOLD}` : '2px solid transparent',
+                    borderTop: '2px solid transparent',
                     borderRight: 'none',
                     borderBottom: 'none',
                     borderLeft: opensReference ? BAR_RULE : 'none',
                     cursor: 'pointer',
-                    color: active ? GOLD : PARCH_100,
+                    // THE BOXES (row v-3): the current seat's words are the blot's own.
+                    color: active ? 'var(--blot-on, var(--oc-btn-blotgoldink))' : PARCH_100,
                     // ⭐ THE CHROME FLOOR REACHES THE PRIMARY NAV (ODQ §934.22 item 2).
                     // Below 1024px the painted words leave the header and THIS bar is the
                     // whole of the primary nav — and it drew its destinations at 10px, the
