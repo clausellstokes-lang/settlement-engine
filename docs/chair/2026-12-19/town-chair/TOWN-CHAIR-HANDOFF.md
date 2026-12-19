@@ -1374,3 +1374,9 @@ town chair's bounds rules otherwise.
     npcGoalShownOf (a withheld half empty); one THROUGH row in goalPrintSites with its pinned count 16 to 17 (FOR THE
     MERGER, the count named to THE CHAIR); a hook replaces plotHooks[0] alone; the comment moved. Stands on the town
     chair's read; told to THE CHAIR. Next: the secret line, held for THE CHAIR by message.
+- **TC-77 THE CHAIR PASSES PUSH 5; THE SECRET LINE'S RULE AT A STOP** (written 19:07 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 19:06 UTC: d35759b945b9 STANDS; the goalPrintSites count 16 to 17 signed with the THROUGH row;
+    "empty words take the first hook away" adopted, for striking. AT A STOP before the secret line reaches THE CHAIR: it
+    is NOT pushed; the RESUME PLAN says only that it is built, unpushed, held for the chair's reading by message, and that
+    a successor rebuilds it and sends it to its own chair by message before any push; no particular of it in any file.
+    Sent to TOWN PAGES 6 as an interrupt. FOR A SUCCESSOR TOWN CHAIR: the same rule binds you.
