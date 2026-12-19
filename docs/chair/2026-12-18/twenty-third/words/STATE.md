@@ -99,7 +99,17 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   chosen; the tabs' ink STANDS (13:16). Its two small things of 12:56, pushed after S5: the comment above
   `chronicleLine` names the ruling of row 35; TABLE.md rows 95 and 96 carry the built form "parts of the town".
 
+- ROWS 143 AND 144, RULED (a) BY THE CHAIR AT 13:23 UTC AND BUILT (the last push): every line as ruled in `src/copy/en.js`
+  but "Too many attempts. Try again in a few minutes.", kept in both (no register row granted; the one list's guard
+  unchanged). By the same word, the one literal "Sign-in failed. Please try again." in `src/lib/auth.js` and
+  `src/lib/authSecurity.js` is now "Sign-in did not complete. Try again."; nothing else in either file. Run by name (the
+  32 files that name either module, the sign-in panel's 38, the copy tests, the files that read `auth.*`): every red is
+  red on the base too (adding forgotPasswordFlow 5, publicIdentitySingleRender 1, lifecycleRoundTrip 2,
+  evictedSaveRenewalOrder 5 to the list above). S5 (`3ad1d73b4b52`) STANDS (13:23).
+
 ## FOR THE MERGER (WORDS NEW 2)
+
+- `src/lib/auth.js` and `src/lib/authSecurity.js`: one returned literal each.
 
 - `src/copy/en.js` (`auth.button`: two keys and a comment; `auth.rememberMe`).
 - `src/components/auth/AuthPanel.jsx` (PAPER 5 works on the sign-in dialog's checks): the theme import and the tab
@@ -222,11 +232,9 @@ stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 3. DONE: S2 (`4e18e86f03a7`).
 4. DONE: S4 with the Library's letters (`ef63a0b8c005`).
 5. DONE: THE SIGN-IN TABS' INK (`563f331606a8`): 4.59 and 6.94 to 1.
-6. DONE but rows 143 and 144: S5's rows 134 and 140 (the push after the ink). ROWS 143 AND 144 ARE A STOP SENT TO THE
-   CHAIR: build them only as the chair rules (their words in TABLE.md's row; the guard that refuses "Try again later.":
-   `tests/lint/oneList.walker.test.js`, its register `tests/lint/oneList.register.json`). Read the chair's file (Z
-   entries newer than 12:34) for the ruling. After that: nothing is left of this lane's build; close by
-   START-SUCCESSOR point 7.
+6. DONE: S5 (`3ad1d73b4b52`), and rows 143 and 144 as ruled (a) at 13:23, with the two lib literals (the last push).
+   NOTHING IS LEFT OF THIS LANE'S BUILD. WORDS NEW 2 CLOSED at its last push; the lane joins only at the sha the chair
+   names. Open for the owner: the choices in this file for striking.
 7. S3-G and rows 95 to 97 are the town lane's; nothing of them here.
 8. A STOP (a ruled word that would claim a protection, move a line of a plan, price, money, legal text or consent, or
    weaken what a page tells a maker about what it shows): send it to the chair and end the turn.
