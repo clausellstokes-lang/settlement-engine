@@ -28,7 +28,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
 8. (vi) (a) THE CRISES AS THE RECORD HOLDS THEM: `f0f9a64a62e67a7047376f3412b538f6526a60c4`. (b) rests (the chair, 01:24).
 9. TOWN HOUSE 2 CLOSED AT ITS LINE: `139b75a3f2d5` (STATE alone).
-10. TOWN HOUSE 3, THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (the word of 01:24 UTC, point 1): this push.
+10. TOWN HOUSE 3, THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (the word of 01:24 UTC, point 1):
+    `49ecbae4cf0d9e3c33063391fadc01ed4dda6be3`, sent to the town chair.
+11. TOWN HOUSE 3, (H3) THE ABSORBING: this push; its message ends the turn.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -152,6 +154,63 @@ stored quarrel stands letter for letter at both addresses, no remove line for it
 add above lists `seat_empty` once. RED FIRST on `139b75a3f`: (1) and (3) red; (2) green there, as the measure found.
 PLANTS, both at once, each taken out, sha256 of `houseWorking.js` and `houseAdd.js` equal after: the two quarrel rules
 set back to `'whole'` reds (1); the seat line skipped reds (3).
+
+## (H3) THE ABSORBING (TOWN HOUSE 3), as built
+
+THE ONE PLACE THE LADDERS ARE READ: `houseAdd.js :: apply` calls TOWN FIT 1's `institutionAbsorbs(town, name)`
+(merged on this lane at `442bb6869`); nothing of the ladders is copied. MEASURED FIRST over the fourteen towns: every
+town has rows that would take in one it holds (3 to 28), many of whose smaller forms the forge protects (0 to 12 a
+town: a market or a farm the town's size requires), rows that would be taken in (0 to 79), a few that take in two
+(0 to 2), and none that is both.
+THE KIND `add-institution`, as it now reads (the codes for the pages' builder):
+- A LARGER FORM ADDED: each smaller form the town holds that the forge does not protect (`protected: false`, which is
+  `isProtectedGenerationEntity`: required, forced, a maker's own, locked or pinned) is TAKEN IN before the add: it
+  leaves by `remove-institution` itself (houseRemove.js: the paired working, the cleaning, its made person by the
+  people's removal, its `left`). THE DELTA'S REMOVE LINE FOR AN ABSORBED FORM:
+  `{ op: 'remove', thing: { kind: 'institution', name: <smaller> }, cause: 'absorbed', by: <the name added> }`; the
+  removal's other lines and its `left` follow as given, after the add's own lines (the add's line stays first). A
+  smaller form the forge protects is NOT taken in and stays: `left: { thing: { kind: 'institution', name: <smaller> },
+  cause: 'not_taken_in', where: <the name added> }`. A refusal of the removal (`no_seed`) refuses the change.
+- A SMALLER FORM ADDED where the town holds the larger: refused, `{ ok: false, code: 'larger_form_held', detail:
+  [<the larger forms' names>] }` (the door hands `detail` through), nothing seated. WITH `keepApart: true` in the
+  change it is seated beside the larger, LAST, and THE KEPT-APART MARK is `townEditKeptApart: true` (exported as
+  `KEPT_APART_MARK`), beside `townEditAdded` and the forced marks; `forcedByToggle` is what keeps the forge's own
+  absorbing off it.
+- REMOVING THE LARGER FORM brings no smaller form back: `remove-institution` adds nothing (a case).
+- The people's `no_face` for an institution that STAYS and loses a person is kept as the people give it; only the one
+  for the institution that leaves is dropped (the removal's rule, unchanged).
+- The seat: `seat_empty` is written once over the whole change (a removal's own, or the add's).
+CASES, `tests/domain/townEdit/houseAbsorb.test.js`, 6, over the fourteen towns:
+- village/hills/river, "Taverns (5-20)" takes in "Ale house": gone, its made people gone with their lines, the
+  absorbed line, no `no_face` for it; R1 by the proof, the receipt, the same change twice, every other person equal.
+  THE BATTERY'S NEW FINDING: `battery.tier-noun` alone (the simulator's own note "a town-tier institution in a village
+  settlement", read as a tier word), which point 2 of the word of 01:24 UTC sends to the words pass; pinned.
+- metropolis/riverside/port, "Thieves' guild (powerful)" takes in its two smaller forms, each by its own line.
+- town/riverside/road, "Daily markets": "Weekly market" is protected and stays, `not_taken_in`.
+- hamlet/forest/isolated, "Lord's reeve": `larger_form_held`, detail "Lord's steward", the save untouched.
+- the same with `keepApart: true`: seated last, marked, the larger form equal.
+- the taverns removed again: no "Ale house" back, R1.
+`houseAdd.test.js` (c) RE-AIMED (it pinned "seated beside, nothing taken in", which (H3) changes by design): the
+first row by name on town/riverside/road that takes in: each smaller form gone unless protected, R1, no new finding.
+RED FIRST on `49ecbae4c`: all 6 red. PLANTS, three at once, taken out, sha256 of `houseAdd.js` equal after: the
+refusal skipped, the protection skipped, the taking in skipped: 5 of 6 red (the kept-apart case is no plant's
+target).
+
+WHAT A LATER KIND (A CRISIS, A TRADE GOOD) NEEDS OF THIS LANE'S FILES:
+- `houseWorking.js :: takeUnits(stored, first, second)` works for any change; `pairedWorking` takes two ROSTERS, so a
+  kind that changes the settings and not the roster calls `workTown` twice itself (the record, then a copy that holds
+  the change) and `takeUnits` on the two. `workTown` reads the record's own `stress` and `config.stressTypes` and sets
+  them back at every crisis step (the hold of 00:39 UTC): a crisis kind writes its crisis where that hold reads it in
+  the copy for the second working, or adds its channel (`stressorEdits`) to the hold, ONE place, named here.
+- THE GOODS (TC-1 point 6 (b)): the two lists set back after the narratives step are a new hold in `workTown`'s
+  `hold` (step `generateNarratives`); `economicState`'s export and import lists have no rule in `UNIT_RULES` and are
+  one unit each: a key by label is one row there. `holdsCustomContent` must be read again against a hand-added good
+  (TC-1 point 6 (c), a case owed).
+- `houseAdd.js :: unitLines` (the delta's lines for the units, the powers by power) and `powersLeft` serve any kind;
+  the seat check (`seatCandidatesOf` before and after) is three lines to copy into a kind's own file or to lift into
+  `houseWorking.js` when a second kind needs it.
+- `delta.js :: THING_KINDS` and the proof's `COLLECTIONS` take one row each (crisis, export, import): the people's
+  files, FOR THE MERGER.
 
 ## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
 
@@ -493,6 +552,13 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
    (the trace, the receipt, the request and keys with `_` aside); none found, `@unplaced`.
 10. (H2) A word of a person or a held part that still names the removed institution is listed, not rewritten (the
    goals that AIM at it are dealt again; a goal's words that only mention it are left and listed).
+15. (THE LIMIT) The seat check of an add compares before and after the WHOLE add, the people's add included.
+16. (H3) A smaller form the forge protects is not taken in (the forge's own absorbing leaves it so), listed
+   `not_taken_in`. The owner's word (Z-8 point 13, "Also don't forget subsumstion logic") reads either way.
+17. (H3) An added form that is both taken in and takes in (none in the fourteen towns) is refused as a smaller form;
+   kept apart, it still takes in its own smaller forms.
+18. (H3) The absorbed form leaves BEFORE the add's working (the add works over the town without it); its removal's
+   lines come after the add's own in the delta.
 8. A later regeneration holds the added institution by the forge's own protection of a forced one
    (`forcedByToggle`); a full forge from the settings alone, which reads no record, would not hold it.
 
@@ -506,6 +572,9 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 - `houseWorking.js` imports the forge's entry (`generateSettlementPipeline`) into the domain; no page imports the door
   yet, so no chunk of the build moves; when a page does, the engine comes with it.
 - The fit's commit `a387a07eed32` came by a plain merge, none of its files changed.
+- `houseAdd.js` and `houseRemove.js` import each other (the absorbing calls the removal; the removal reads the add's
+  `unitLines`, `powersLeft` and `FACE_MARK`). Neither reads the other at load, so the cycle is safe; no rule of the
+  lint forbids it.
 
 ## FOR THE OWNER (two finds, in plain words; changed by nobody now; the chair tells the owner)
 
@@ -538,10 +607,11 @@ A successor on another account starts here alone.
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
    tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js
-   tests/domain/townEdit/houseWorking.test.js tests/domain/townEdit/houseLimits.test.js` (green).
+   tests/domain/townEdit/houseWorking.test.js tests/domain/townEdit/houseLimits.test.js
+   tests/domain/townEdit/houseAbsorb.test.js` (green).
 4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a); BY TOWN HOUSE 3,
-   the limit on quarrels with the unfilled seat (push 10). NEXT, BY THE TOWN CHAIR'S ORDER (TC-1 point 9): (H3), step
-   5 below, its push's message ENDS THE TURN; then, ON THE TOWN CHAIR'S WORD, the measure of TC-1 point 7 (the three
+   the limit on quarrels with the unfilled seat (push 10); (H3) THE ABSORBING (push 11). NEXT, ON THE TOWN CHAIR'S
+   WORD AND NOT BEFORE (TC-1 point 9): the measure of TC-1 point 7 (the three
    channels through Reroll, Regenerate, the assistant's narrative and the tick after canon; by message); then a plain
    merge of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`; the goods kinds (TC-1 point 6
    (a) to (c)); the crisis kinds (point 6 (d)); the crisis's second unit. FOR THE RECORD, THE CHAIR'S WORD
@@ -595,7 +665,7 @@ A successor on another account starts here alone.
    sentences; (f) choice 9 stands.
    (iv) the measures by message (measure 4 of the word on (H1), custom content, choice 8).
    (v) (H3) THE ABSORBING, ON THE CHAIR'S WORD AND NOT BEFORE (plan below).
-5. (H3) THE ABSORBING, by the start file. Use the fit's `institutionAbsorbs(town, name)`, the one reading of the
+5. DONE (push 11; kept for the record). (H3) THE ABSORBING, by the start file. Use the fit's `institutionAbsorbs(town, name)`, the one reading of the
    ladders; copy nothing. In `houseAdd.js` before the working: where `takesIn` is not empty, each smaller form leaves
    as `remove-institution` removes one (its made person by the people's removal), the delta's remove line carrying the
    cause `absorbed` and the taker's name; keep the people's `no_face` where an institution that STAYS loses a person.

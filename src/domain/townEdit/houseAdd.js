@@ -21,6 +21,20 @@
  *   5. THE UNFILLED SEAT IS TOLD (the chair, 01:24 UTC on 2026-12-19): where the seat of government had a holder before
  *      the add and has none after it, `left` carries `seat_empty`, once, as the removal writes it (thing: the governing
  *      power after the change).
+ *
+ * THE ABSORBING (H3; the start file's (H3), the chair's word of 01:24 UTC point 3), read from the ladders by the ONE
+ * place that reads them for the town editor, TOWN FIT 1's `institutionAbsorbs`:
+ *   - where the row added is the larger form and the town holds a smaller form, the smaller is TAKEN IN before the
+ *     add: it leaves as `remove-institution` removes one (houseRemove.js, its made person by the people's removal),
+ *     its remove line carrying the cause `absorbed` and `by`, the name that took it in. A smaller form the forge
+ *     protects from its own absorbing step (required, forced, a maker's own, locked or pinned:
+ *     `isProtectedGenerationEntity`) is not taken in: it stays, and `left` carries `not_taken_in` (thing: it; where:
+ *     the name added);
+ *   - where the row added is a smaller form and the town holds the larger, the change is refused with
+ *     `larger_form_held` (`detail`: the larger forms' names) and nothing is seated, UNLESS the change says
+ *     `keepApart: true`: then it is seated beside the larger, marked `townEditKeptApart: true` (its `forcedByToggle`
+ *     is what keeps the forge's absorbing off it);
+ *   - removing the larger form brings no smaller form back (houseRemove.js adds nothing).
  * No id is minted on an institution or a power. Nothing here reads the store, the browser, the network or a clock.
  */
 import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
@@ -29,6 +43,8 @@ import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from '.
 import addPerson from './addPerson.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { institutionAbsorbs } from './institutionAbsorbs.js';
+import houseRemove from './houseRemove.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -40,6 +56,8 @@ export const ADD_INSTITUTION = 'add-institution';
 export const ADDED_MARK = 'townEditAdded';
 /** On an added institution: the id of the person the town editor made for it, who leaves with it. */
 export const FACE_MARK = 'townEditFace';
+/** On an added institution seated beside the larger form of its ladder at the maker's word (`keepApart: true`). */
+export const KEPT_APART_MARK = 'townEditKeptApart';
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
@@ -172,18 +190,41 @@ export function powersLeft(settlement) {
 
 /**
  * @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: unknown }}
  */
 function apply(settlement, change) {
   const name = typeof change.name === 'string' ? change.name : '';
   if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
-  const roster = list(settlement.institutions);
-  if (roster.some((i) => String(i.name ?? '') === name)) return { ok: false, code: 'institution_held' };
-  const seat = seatInstitution(name, String(settlement.tier || 'town'));
-  if (!seat) return { ok: false, code: 'unknown_institution' };
+  if (list(settlement.institutions).some((i) => String(i.name ?? '') === name)) return { ok: false, code: 'institution_held' };
+  const found = seatInstitution(name, String(settlement.tier || 'town'));
+  if (!found) return { ok: false, code: 'unknown_institution' };
+  const ladder = institutionAbsorbs(settlement, name);
+  if (ladder.takenInBy.length && change.keepApart !== true) {
+    return { ok: false, code: 'larger_form_held', detail: ladder.takenInBy.map((n) => n.name) };
+  }
+  const seat = ladder.takenInBy.length ? { ...found, [KEPT_APART_MARK]: true } : found;
 
   const leftBefore = powersLeft(settlement);
   const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
+  // THE ABSORBING: each smaller form the forge does not protect leaves first, as a removal
+  /** @type {(DeltaLine & { by?: string })[]} */
+  const absorbedDelta = [];
+  /** @type {LeftLine[]} */
+  const absorbedLeft = [];
+  for (const smaller of ladder.takesIn) {
+    if (smaller.protected) {
+      absorbedLeft.push({ thing: { kind: 'institution', name: smaller.name }, cause: 'not_taken_in', where: name });
+      continue;
+    }
+    const taken = houseRemove.apply(settlement, { kind: 'remove-institution', name: smaller.name });
+    if (!taken.ok) return taken;
+    for (const line of taken.delta) {
+      absorbedDelta.push(line.op === 'remove' && line.thing.kind === 'institution' && line.thing.name === smaller.name
+        ? { ...line, cause: 'absorbed', by: name } : line);
+    }
+    absorbedLeft.push(...taken.left);
+  }
+  const roster = list(settlement.institutions);
   const [firstRoster, secondRoster] = addRosters(roster, seat);
   const { parts, units } = pairedWorking(settlement, firstRoster, secondRoster);
   const late = lateInstitutions(settlement);
@@ -197,8 +238,9 @@ function apply(settlement, change) {
   delta.push(...unitLines(stored, parts, units, 'institution_added', late));
 
   // THE PERSON, by TOWN PEOPLE 1's own add, where the simulator gives such an institution one
+  delta.push(...absorbedDelta);
   /** @type {LeftLine[]} */
-  const left = [];
+  const left = [...absorbedLeft];
   const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
   if (face) {
     const made = addPerson.apply(settlement, { kind: 'add-person', role: face, institution: name });
@@ -209,9 +251,9 @@ function apply(settlement, change) {
     }
     else left.push({ thing: { kind: 'institution', name }, cause: 'face_not_made', where: 'code' in made ? made.code : 'refused' });
   }
-  const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
+  const known = new Set([...leftBefore, ...left].map((l) => JSON.stringify(l)));
   for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
-  if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id) {
+  if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id && !left.some((l) => l.cause === 'seat_empty')) {
     const power = nameOf(governingFactionOf(settlement));
     if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
   }

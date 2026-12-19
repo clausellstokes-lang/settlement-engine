@@ -224,12 +224,16 @@ describe('add-institution: the chair\'s word on (H1) of 23:04 UTC', () => {
     expect(paths).toEqual([]);
   });
 
-  it('(c) an add on a ladder with an institution the town holds: today it is seated beside it and nothing is taken in', () => {
+  it('(c) an add on a ladder with an institution the town holds: since (H3) the smaller form is taken in, unless protected', () => {
     const t = towns.find((x) => x.label === 'town/riverside/road');
     const row = offered(t.settlement, 'all').filter((x) => x.absorbs.takesIn.length).sort(byName)[0];
-    const { r, paths } = heldAdd(t, row.name);
-    for (const held of row.absorbs.takesIn) expect(r.town.settlement.institutions.some((i) => i.name === held.name), held.name).toBe(true);
-    expect(paths).toEqual([]);
+    const r = applyTownChange(t.save, { kind: 'add-institution', name: row.name });
+    expect(r.ok, row.name).toBe(true);
+    expect(unlistedDifferences(t.save.settlement, r.town.settlement, r.delta), row.name).toEqual([]);
+    for (const held of row.absorbs.takesIn) {
+      expect(r.town.settlement.institutions.some((i) => i.name === held.name), held.name).toBe(held.protected);
+    }
+    expect(newFindingPaths(t.save.settlement, r.town.settlement)).toEqual([]);
   });
 
   it('custom content: a town that holds custom content is refused with custom_content_held, and nothing is written', () => {
