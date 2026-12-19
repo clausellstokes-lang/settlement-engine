@@ -1139,3 +1139,11 @@ town chair's bounds rules otherwise.
   - 2. Deleting the style law's townFit.js row (THE CHAIR's yes of 12:32) turns red a different case: the walker's own
     self-test, which plants a townFit.js fixture and expects that row to let the six keys through. Undone. PUT TO THE
     CHAIR: delete the row and that self-test together, FOR THE MERGER, or push with "no dead key" red by name.
+- **TC-49 THE CHAIR: THE WALKER'S SELF-TEST RE-AIMED, NOT DELETED; THE ADDING PAGES TAKE "Cancel" ALONE WHEN BLOCKED**
+  (written 12:41 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:41 UTC. THE STYLE LAW: neither deletion nor a red push; the townFit.js row goes, and
+    the walker's self-test in tests/lint/styleLaw.walker.test.js is RE-AIMED on its fixture to prove the row is gone
+    (counts { 'the-engine': 7 }, no hit allowed; its title and a note naming the word); the en.js allow-row case
+    unchanged; both files FOR THE MERGER; TC-17's rule answered for this change alone. (F) ON THE ADDING PAGES: YES,
+    Cancel alone on a blocked institutions', crises' or goods' page, one commit after (D), case red first.
+  - 2. Ordered to TOWN PAGES 4: the six commits pushed in order, then the pictures.
