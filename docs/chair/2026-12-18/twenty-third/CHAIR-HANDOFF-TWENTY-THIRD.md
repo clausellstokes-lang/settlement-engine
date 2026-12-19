@@ -1435,3 +1435,139 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     weight rule's builder once the look is joined; the consistency pass's census; one ordered list of the release's
     steps that are the owner's. OWED TO THE OWNER: pictures from the combined copy of everything this entry and Z-11
     name as built; the Sharing form's switch in pictures; and everything Z-11 point 15 lists that is not yet shown.
+
+- **Z-13 THE THIRTEENTH MERGE'S SECOND AND THIRD ROUNDS PUSHED; THE OWNER'S ORDERS OF THE NIGHT: SECTION LINKS ON
+  EVERY DOSSIER PAGE WITH A FIRST ENTRY "PAGES", EVERY COMPENDIUM PAGE LONG OR NARROW AND IN ONE ORDER, THE CUSTOM
+  CONTENT TILE AND PAGE HIDDEN; THE CROSSING'S STEP RULED IN; THE TOWN CHAIR'S BOUND RULED; TWO SEATINGS FILED
+  (written 03:44 UTC on 2026-12-19).**
+  - 1. THE SECOND ROUND IS PUSHED. The merger (FIFTH JOIN 16) pushed `lane/fifth-join-2026-12-13` at
+    `4cf14df5cc637e15f865f209fa1b4c5b3701a8d9` at 02:42 UTC: merge 5, the fix list at `a83a5bb8beaa` (the launch
+    controls hidden), and merge 6, the fit at `21c6c501ebfd` (the Compendium's folds and its size filter); nothing
+    settled by hand; the tree after merge 6 `c2370fa6c7a7`, equal to the chair's trial. THE ONE SECURITY RUN, in three
+    shards on that one tree (Z-12 point 5): 239 files and 3,065 cases; 3,062 green, 1 skipped, 2 red, and the two are
+    the join's own census pins that wait for the owner's signing (`playerFilesAtRest` and `houseDescReadCensus`), each
+    red alone on the same case. Lint and build exit 0; the appVoice walker green; `aiMediaProvenance` red on its two
+    known lines, FOR THE OWNER; the styleLaw walker red on two dead keys, cured in the third round. THE CHAIR TOOK
+    PICTURES FROM THAT COMBINED COPY, old beside new, AND SHOWED THE OWNER SIX at about 02:52 UTC: the Library's
+    frozen row, the Account's Subscription, Pricing's plans and its credit packs without the launch controls (prices
+    and words unchanged), and the Compendium's Institutions page with its row of categories, its size filter and its
+    folds' arrows pointing up.
+  - 2. THE THIRD ROUND IS PUSHED. Named at 02:46 UTC: (a) `lane/cures-after-2026-12-17` at
+    `3ba307a74d4bb1a9cb57ae743787e7f7b42b0f3d` (pushes 45 to 47: the two browser cases on both branches of the launch
+    switch, the pictures and the census's last column, the style law's two dead keys), (b)
+    `lane/landing-fog-2026-12-19` at `a5b9e865b47bc3f91007b2332b85248e8f1eb434`. The chair's trial merge met no file
+    by hand (trees `c98403f80622` then `e9b969ba4c72`) and its shard was green whole (79 files, 1,253 cases, 1
+    skipped). The merger pushed at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` at 03:26 UTC, its trees equal to the
+    chair's: the security run's sum as in point 1, the join's own two reds and no other; lint and build exit 0; the
+    styleLaw walker green whole; the appVoice walker green; `aiMediaProvenance` as before. ONE NEW ITEM, (26):
+    `tests/lint/oneList.walker.test.js`, "THE REGISTER ONLY SHRINKS", is red on the merged tree and on its base alike
+    (a spelling in the Guide counted once and met twice); ordered to the fix list's builder. Items (21) and (25) of TO
+    FIX AFTERWARDS are struck as cured; (22) stays FOR THE OWNER. THE FOG AS MERGED WAS SHOWN TO THE OWNER, old beside
+    new from the combined copy at desk width, at about 03:36 UTC: three pairs (the first scene's head and foot, the
+    last scene's head). The fog's builder is closed at its lane's tip.
+  - 3. THE OWNER'S WORDS OF 03:00 TO 03:32 UTC ON 2026-12-19, letter for letter, AND WHAT THE CHAIR DECIDED ON EACH,
+    each decision the owner's to strike. (a) On the chair's picture of the Compendium's Institutions page: "Is the
+    margins appropriate?"; then "Well make sure all the compendium pages are formatted and laid out consistently.";
+    then, on the chair's check sheet of the thirteen Compendium pages, "See here, the text is still narrow compared to
+    the margins. We should have each page in long format or narrow". MEASURED by the chair on the combined copy at
+    1440: each of the eleven section pages sets its text in the reading sheet's column while its paper is cut for the
+    wide sheet, so wide blank paper stands on each side; and the pages' heads differ (an opening line under the title
+    on two sections only; the count line in three places; the row of categories before the filter on one page and
+    after it on another; counts in brackets in one filter). DECIDED: every Compendium page is long or narrow, never
+    narrow text on wide paper: the front page stays long, every section page and every entry page takes the reading
+    sheet's paper; and one order stands on every section page (the stamp back, the crumb, the title, the search field,
+    the rule, the opening lines, the count line, the row of categories with numbers, the filter directly above its
+    list, the list), with no word changed. The row of categories with numbers stays and the Compendium gets no
+    bookmark (Z-11 point 6). (b) "Hide the custom content button and page". DECIDED: hidden, not removed, behind one
+    switch: the front page draws no Custom content tile, the page's address lands on the Compendium's front page, a
+    control elsewhere whose one job is to open that page is hidden with it, and a link in a sentence loses the link
+    and keeps its words where the sentence stays true; a line about a plan or a price is not touched. (c) On a picture
+    of the Sharing form: "Also this is missing the section links bookmarks:"; then "So every dossier page should have
+    the section links in the bookmark as well"; then "And a common section link called Tabs which shoots it to the
+    very top"; then "Tabs should be renamed to pages". DECIDED: the list's rule of four (its law R9) goes on the
+    dossier: the bookmark's list stands on every dossier page that prints any part, the maker's pages and the readers'
+    alike; where the old rule listed, nothing changes; the list still reads only what the page prints, so a withheld
+    part has no entry and no address; and the list's first entry reads "Pages" in place of "Top" and goes to the
+    page's very top.
+  - 4. WHO BUILDS POINT 3. The Compendium's three units (C1 the paper, C2 the Custom content page hidden, C3 the one
+    order) and item (26): CURES AFTER 10, ordered at 03:33 UTC, each unit pushed alone with pictures old beside new at
+    1440 and 390; its own (c) and (d) wait behind them. The Sharing page's section links: built by EDIT PAGE 4 as unit
+    U4-B at `6f4a3406ef492b0fd2f87a4b0b4d42c8621357e7` (the form's parts carry addresses and the list's marks; no
+    label's look, no word and no control changed), read by the chair, and shown to the owner old beside new from the
+    builder's copy at about 03:27 UTC. Every other dossier page and the first entry's word: EDIT TABS 3, as unit J5,
+    ordered at 03:14, 03:29 and 03:32 UTC, measure first (one table of every dossier page), look work on the fast
+    track.
+  - 5. THE SHARING PAGE'S BUILDER. EDIT PAGE 4 pushed, and the chair read: unit A at
+    `4dfeb87c6026e06dc01e424612749e9674d42fd0` (an event known by its name alone stands after every dated event in the
+    annals, which cures the fault the chair struck), its pictures at `74fb349ab7c3f66728511c7a6dec436e4f62869d`, unit
+    U4-W at `e3a5be187528d21c83a88567313ba20c653227a5` (on Private, under "Hide all secrets", one new line above the
+    sentence that stood there: "A private link shows no secrets, even one whose eye is open."; the chair's words, a
+    held line approved under the owner's deferral, told to the owner at about 03:02 UTC, the owner's to strike), and
+    U4-B (point 4). It closed near its line at `6f4a3406ef49`. EDIT PAGE 5 IS SEATED at 03:28 UTC on that tip
+    (`seats/SEAT-EDIT-PAGE-5.txt`): first unit G1, the readers' pages follow the server's signal (its order by message
+    only), which begins with one plain merge of the server's lane at `be32844b97e089c5cd130ae823adccddc8cccb04`; then
+    the fault its predecessor named (on the phone a picked part shows the focus ring round the whole part). THE
+    GUARANTEE OF G1, by one sentence: the readers' pages follow the server's rule on a copy pressed under the new
+    rules, and draw an older copy as before.
+  - 6. THE SERVER'S BUILDER. EDIT MODE 10's unit A (the grants' classes) stands at
+    `8ef0265d1dc553623b3ebb900605e5122a74c4ed`, read whole. It pushed its unit B1 to B3 at
+    `be32844b97e089c5cd130ae823adccddc8cccb04` (STATE at `75fc41d0a820d4762e66334d3e85fde46a472da4`): the read says
+    whether its copy was pressed under the new rules, and on such a copy the twin follows the server's rule. NOT YET
+    READ WHOLE BY THE CHAIR, which reads it before the round. Its measure of the crossing came by message and confirms
+    that the crossing's guarantee (Z-12 point 7) needs one step of data in migration 225: RULED IN by message at 03:25
+    UTC, wider than the chair first proposed; it deletes marks only and no word of a maker's; nothing may widen at the
+    step; the maker is told on the form by one line of the chair's, which goes to the owner. The two older cases that
+    were red on its lane are re-aimed with nothing of the old arm dropped (the old assertions letter for letter on a
+    copy from before, the new ones on a pressed copy): approved. It closes after that unit; a successor takes what
+    follows.
+  - 7. THE OTHER TABS. EDIT TABS 3 IS SEATED at 02:42 UTC (`seats/SEAT-EDIT-TABS-3.txt`); it pushed part one of J4b at
+    `939ea3d941df17d821e93ff387d658cb09216e0d` (a plain merge of the page's lane at `56336a0c0b40`; 45 files, 392
+    cases green). Part two, the agreement case over three layers, waits for the server's next sha and the chair's
+    table by message. Meanwhile it builds J5 (point 4).
+  - 8. THE TOWN CHAIR. Its record stands at TC-5 and after (`lane/town-chair-2026-12-19`); it seated TOWN HOUSE 4 and
+    TOWN PEOPLE 5 as successors. THE OWNER WROTE IN ITS CHAT at about 03:02 and 03:05 UTC, as it passed on letter for
+    letter: "First we do not require canon. We are not working on the simulator. Free version is editing only the
+    settlement without advancing time." and "Advancing time has the implication of progression. We are not progressing
+    a settlement but changing its base elements. Certainly, users can emulate an advancement in time. But they have to
+    manually do it for everything whereas the simulator does it for them and through other progressions." It answered
+    the owner only what it did, and stopped every measure aimed at the tick. ITS BOUND, RULED BY THE CHAIR at 03:36
+    UTC: an editor's change holds through the page's Regenerate (an added institution is forged again, a removed one
+    stays out; LEFT says by code what Regenerate gives back); the editor writes the institution's setting in exactly
+    the forge page's own three fields, the last hand wins, and NO NEW STORED SHAPE is made (its proposal B refused);
+    the one row key the Save must persist is allowed, but only after Edit mode's round and on a lane that then holds
+    the combined copy, because the editing kit's lane changes the same list in `src/store/settlementSliceHelpers.js`;
+    until then the door mirrors the changed settings in the working copy alone. A FIND THAT IS NOT THE EDITOR'S goes
+    on the chair's list TO FIX AFTERWARDS, measure first: at Regenerate a Library row may be handed the institution
+    settings of whatever town was loaded last.
+  - 9. WHAT EDIT MODE'S ROUND STILL NEEDS before the chair names its four lanes: the server's step and its two
+    re-aimed cases pushed and read (point 6); the chair's reading of B1 to B3 and of the units Z-12 named as not yet
+    read; G1 on the page's lane (point 5); the agreement case green over three layers (point 7); the two census cases
+    green in the merged tree by name; and ONE CURE MORE, ruled by message for the server's next builder (by label
+    only: the read's cure F2-B; its rule and its particulars go by message). Two older finds, F1 and F2-A, are ruled
+    by message for after the look and are owed to the owner in plain words.
+  - 10. THE FIX LIST. CURES AFTER 10's pushes 45 to 49 are received: 46 at `14d2a5bed9119aa84cc1c66828ac3bf495e3aca7`
+    (the pictures, first paint beside the merged base, the census's last column), 47 at
+    `3ba307a74d4bb1a9cb57ae743787e7f7b42b0f3d` (read whole, stands), 48 at `c609ae9f72a3f11896b7bffa07a808b73aca2ef8`
+    (two frozen figures measured, nothing re-recorded), 49 at `e6d49a7a81406c7ad29ced20a25ff4a1ca686d01` (the rows no
+    picture carries). RULED: the two frozen figures (`writerReach`'s count and digest, `pageCensus` P17) go FOR THE
+    OWNER'S SIGNING as they stand; the first paint's rise by the launch switch stays FOR THE OWNER'S SIGNING with no
+    ceiling raised; the arrow strip's marker, item (22), is held for the owner.
+  - 11. WHERE EVERYTHING STANDS at 03:44 UTC, each tip read by name: the chair's record `ddc9a0988574` before this
+    entry; the combined copy `lane/fifth-join-2026-12-13` `5c76a110ed2d`, the thirteenth merge's third round;
+    `lane/edit-mode-2026-12-17` `75fc41d0a820`; `lane/edit-page-2026-12-18` `6f4a3406ef49`; `lane/edit-kit-2026-12-18`
+    `72840eba0ea9` (CLOSED); `lane/edit-tabs-2026-12-18` `939ea3d941df`; `lane/cures-after-2026-12-17` `9870b1013e2e`
+    (push 49 and a STATE commit); `lane/landing-fog-2026-12-19` `a5b9e865b47b` (CLOSED, joined);
+    `lane/town-people-2026-12-18` `f3a7edbd0198`; `lane/town-house-2026-12-18` `840b18b819a1`;
+    `lane/town-chair-2026-12-19` `5bd56bc880a9`; `lane/town-fit-2026-12-18` `21c6c501ebfd` (CLOSED, joined);
+    `lane/town-weight-2026-12-18` `5781ffbb15d4` (CLOSED); master `813e14228b42`. IN WORK: the merger (idle until Edit
+    mode's lanes are named), EDIT MODE 10, EDIT PAGE 5, EDIT TABS 3, CURES AFTER 10, and the town chair with TOWN
+    HOUSE 4; TOWN PEOPLE 5 closed at its line at 03:39 UTC (a STATE commit only) and its successor is the town chair's
+    to seat and to name to the chair: seven live, eight with that successor, of the ten.
+  - 12. OWED BY THE CHAIR, in this order: read B1 to B3 whole and the server's next unit when it is pushed; seat the
+    server's successor with the cure of point 9; name the shas and the agreement table to EDIT TABS 3; when the fix
+    list's builder pushes C1 to C3, take pictures from the combined copy once joined and show the owner; show the
+    owner the line for a share older than the new rules and say in plain words what the crossing does to towns already
+    shared; the two older finds in plain words; the held words in one table old beside new; the fifty stored towns'
+    list; one ordered list of the release's steps that are the owner's; then the weight rule's builder once the look
+    is joined, stage two, and N-145. THE OWNER HAS SEEN, in pictures: the six of point 1, the Sharing page's links
+    (point 4), the fog's three pairs (point 2).

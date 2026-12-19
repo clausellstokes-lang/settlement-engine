@@ -14,13 +14,15 @@ by itself; the next chair rules on each step.
    beside new.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    builder of another account cannot be reached: seat a successor from its lane's tip.
-5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole (what remains at Z-12: Edit mode with the
-   Community tab's Sharing; the second and third rounds of the thirteenth merge, which carry the purple buttons
-   hidden, the Compendium's folds and the landing's fog; and the list TO FIX AFTERWARDS; the forging screen and the
-   grey blot are joined; Z-12 points 4 to 8); then the wording lessons over every surface but a settlement's page,
-   WIDENED BY THE OWNER ON 2026-12-19 to one visual and linguistic consistency pass over the whole site, a
-   settlement's page's own labels and instructions included and the town's own prose excluded (Z-11 point 4); then
-   everything else of N-145, in the owner's priority order. THE SESSION VIEW IS HIDDEN (Y-1 point 2).
+5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole (what remains at Z-13: Edit mode with the
+   Community tab's Sharing, whose round is not yet named; the owner's three orders of the night of 2026-12-19, in
+   building: the bookmark's section links on every dossier page, every Compendium page long or narrow and in one
+   order, the Custom content tile and page hidden; and the list TO FIX AFTERWARDS; the forging screen, the grey blot,
+   the purple buttons hidden, the Compendium's folds and the landing's fog are joined; Z-13 points 1 to 4 and 9); then
+   the wording lessons over every surface but a settlement's page, WIDENED BY THE OWNER ON 2026-12-19 to one visual
+   and linguistic consistency pass over the whole site, a settlement's page's own labels and instructions included and
+   the town's own prose excluded (Z-11 point 4); then everything else of N-145, in the owner's priority order. THE
+   SESSION VIEW IS HIDDEN (Y-1 point 2).
 6. WHERE THE WORK STANDS: the newest Z entry, its table of tips and its list of what is owed. The combined copy of the
    site is `lane/fifth-join-2026-12-13`; the newest accepted merge is named in the newest Z entry.
 7. THE LANES IN WORK, DONE OR RULED (Z-1 point 5, Z-4, Z-5, Z-7, Z-8, Z-9, Z-10). What each must hold before it joins:
@@ -72,3 +74,11 @@ by itself; the next chair rules on each step.
    MERGE's rounds: Z-12 points 4 and 5 (the one security run may be split in three on one tree checked by its hash).
    EDIT MODE's parts, the rule of the switch and what its round still needs: Z-12 point 7. THE LANDING'S FOG is built
    and shown: Z-12 point 8. What the chair owes: Z-12 point 13.
+14. SINCE Z-13 (2026-12-19): THE THIRTEENTH MERGE'S SECOND AND THIRD ROUNDS ARE PUSHED (Z-13 points 1 and 2); the
+   combined copy's tip and its one new item, (26), are named there. THE OWNER'S THREE ORDERS OF THE NIGHT, letter for
+   letter, with the chair's decisions and who builds each: Z-13 points 3 and 4. THE SHARING PAGE'S BUILDER, its new
+   line on Private and its successor's first unit: Z-13 point 5. THE SERVER'S BUILDER and the crossing's step: Z-13
+   point 6; a successor is owed for it, with one cure more that goes by message only (Z-13 point 9), and that order
+   reaches a next chair in the owner's private hand-over, like point 8 above. THE TOWN CHAIR'S BOUND as ruled, and the
+   owner's two words in its chat: Z-13 point 8. What Edit mode's round still needs: Z-13 point 9. What the chair owes
+   and what the owner has seen: Z-13 point 12.
