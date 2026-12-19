@@ -89,7 +89,7 @@ CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
 that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
-DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. (5) MEASURED, push 71: ONE PAIR MEETS (the section CURES AFTER 14); THE CURE IS STOPPED AND SENT TO THE CHAIR (it lies in BLOT EACH 1's files, and no small form of it exists): BUILD NOTHING OF (5) BEFORE THE CHAIR'S WORD. Then (7) (merge 16 DELAYED, the chair sends its sha). THEN, LAST, (9), THE CHAIR'S WORD OF 09:54 UTC (by message): THE BOOKMARK'S CURRENT
+DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. (5) MEASURED, push 71; RULED (B) BY THE CHAIR AT 10:34 UTC; BUILT, push 73: the rows of options' gap 27 px (the section CURES AFTER 14). NEXT, FOR THIS SEAT OR A SUCCESSOR: (7) (merge 16 DELAYED, the chair sends its sha). THEN, LAST, (9), THE CHAIR'S WORD OF 09:54 UTC (by message): THE BOOKMARK'S CURRENT
 SECTION LINK: measure first, then the smallest fix. Seen: in the bookmark's section links the link of the section one is in
 (`aria-current`) is drawn bold and under the pointer takes no blot, while every other link turns black (a settlement's page at 1440,
 combined copy `b2a7eba2b900`); the cause in `src/styles/blot.css`: the hover rules leave out `[aria-current]`. THE RULE: black under the
@@ -577,7 +577,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 72 | (this commit) | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
+| 73 | (this commit) | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
+| 72 | `23c0aac44481` | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
 | 71 | `4bc12e1f2b8a` | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
 | 70 | `f211ce071` (merge of `b2a7eba2b900`), `10d97efb4c` | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
 | 69 | `51d95eb10b7c` | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
@@ -1350,6 +1351,23 @@ THE CURE IS STOPPED AND SENT TO THE CHAIR, nothing built: (i) every place that d
 outline itself: the two patches stand 5 px apart and reach 18 px; holding them apart means cutting both reaches to about 2.5 px on the
 facing sides (the chosen one's at rest as well, or under the pointer of a neighbour), which squeezes each outline's fade onto its
 words. The candidates, and the measure, went to the chair by message.
+
+PUSH 73, (5) BUILT, THE CHAIR'S RULING (B) OF 10:34 UTC: in `src/styles/compendiumPage.css` alone, the rule of a row of options
+(`.sg .cx-filters`) takes `gap: 27px` in place of `gap: 5px`, on both axes. Nothing in `blot.css`, `styles/blot/` or the generator.
+THE GAP FOUND BY MEASURE (the pixel method of `tools/n5Blots.measure.mjs`, on the built site with the row's gap set from 5 px up, the
+pointer on each option beside its row's chosen one, on every `.cx-filters` row with a chosen option: Institutions, Powers, Operations;
+Living world's row holds only "Show keys"): pixels painted by both at 5 px 563 (Institutions), 355 (Powers), 216 (Operations); falling
+by about 35 a pixel of gap; at 26 px 5 (Institutions); AT 27 PX 0 ON EVERY ROW; 28 px 0. TAKEN: 27 px. WRAPPING: at 1440 the
+Institutions and Powers rows now wrap to two lines (they were one), at 390 they wrap to two as before; the gap holds on both axes (a blot
+reaches 11 px above and below, 22 px with its neighbour's, under 27); the whole measure covers the wrapped lines (every pair whose
+patches' rectangles meet is decided by pixels). THE WHOLE MEASURE AGAIN after (`pictures/n5-blots/n5-after.json`), 5 pages at 1440 and
+390, at rest and under the pointer: NOTHING MEETS ANYWHERE (on Institutions at 1440 two pairs' rectangles still meet, 0 pixels each).
+THE CASE `tests/design/compendiumFiltersGap.test.js`: the row's gap no less than 27 px on both axes; RED FIRST on the lane's tip
+(`gap 5px`), green after; PLANT (26 px): red; taken out, the sheet's sha256 equal after. The nine files that read the sheet or the row
+by name: 102 passed, 2 skipped (as before). PICTURES `pictures/n5-blots/n5-gap-institutions-filter-{1440,390}.png` (old above: the
+lane's tip before the unit, built, on 4310; new below: after, built, on 4311; 1440 with the pointer on "Thorpe", 390 at rest; tool
+`tools/n5Gap.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY. FOR STRIKING: the rows of options on Institutions
+and Powers wrap to two lines at 1440, the consequence of the ruled gap.
 
 ## CURES AFTER 13
 

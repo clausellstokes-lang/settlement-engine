@@ -101,7 +101,9 @@
 .sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
 .sg .cx-body { padding: 0 0 var(--space-4); }
 .sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
-.sg .cx-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 var(--space-4); }
+/* a row of options: 27 px between options on both axes, the smallest gap at which the chosen option's blot and the blot under
+   the pointer share no pixel (CURES AFTER 14, unit (5), measured on the built site; the chair's ruling (B)) */
+.sg .cx-filters { display: flex; flex-wrap: wrap; gap: 27px; margin: 0 0 var(--space-4); }
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }
