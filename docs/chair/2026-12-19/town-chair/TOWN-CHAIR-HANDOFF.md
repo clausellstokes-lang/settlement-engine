@@ -1021,3 +1021,17 @@ town chair's bounds rules otherwise.
     first, the add the first step; (D) the old overlay editor named to THE CHAIR, nothing built on it. Sections, names
     only: Name, Temperament, Goal, Secret, Presentation, Hook, Tie, Standing, Title (the last two read-only). THE
     BUILDER WAITS on THE CHAIR's word.
+- **TC-38 THE CHAIR PASSES THE SEAM; THE PERSON'S PAGE RULED AND ORDERED** (written 10:56 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 10:56 UTC: 417e697fc165 read whole by THE CHAIR (the source and the domain case); IT STANDS;
+    the two items for striking ACCEPTED; the warnings in the pick's panel above "What changes": right.
+  - 2. THE PERSON'S PAGE: (A) YES WITH ONE CHANGE: NO NEW KIND OF MARK; the quill on a person's card is the one way in
+    and opens the person's one page; the field it opens today becomes a section that links to the kit's editing page
+    as today (no new writer, drawn only while no step waits). Opened lines: NPCsTab.jsx's two pluses and one import;
+    the quill's target on a person's card, a KIT LINE, SECURITY CLASS, THE CHAIR reads it, FOR THE MERGER; if it
+    cannot move by one line in one place, the builder stops with the measure. (B) YES: one page, several steps, one
+    Save. (C) YES: a new person on the same page, Role and Institution first. (D) the old overlay editor
+    (NpcLifecycleControls) NOT DRAWN on the maker's saved page wherever the person's page stands; its code stays; one
+    line in its own file, case red first; THE CHAIR shows the owner old beside new. Merge 3's agreement case gains a
+    row: a changed attribute is held back on every road as the forged one at the same place, the secret above all.
+    Words as drafts with the build.
+  - 3. ORDERED TO TOWN PAGES 3 whole, with pictures (no secret written in a picture).
