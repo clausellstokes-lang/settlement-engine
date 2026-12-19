@@ -50,24 +50,99 @@ and not re-recorded.
 TO FIX AFTERWARDS, NOTHING NEW. Item (27) is measured by the fix list (Z-19 point 15: red since the blots moved a
 button's colour to `--blot-ink`) and its re-aim is ruled on that lane, not here.
 
-## THE SIXTEENTH MERGE: NOT BEGUN
+## THE SIXTEENTH MERGE, EDIT MODE'S ONE BRANCH (the chair's orders of 09:09 and 10:20 UTC on 2026-12-19): made upon `b2a7eba2b9000efd08c98dbb1fd98d650263af9b`
 
-Edit mode's one branch, `lane/edit-tabs-2026-12-18`, at the sha the chair names once EDIT TABS 5 has brought it to READY
-and merged the combined copy into it. Nothing of that lane is merged before the chair's message names the sha. The
-chair's trial (Z-19 point 13): one conflict, the import lines of `src/components/SettlementDetail.jsx` (Z-18 point 9:
-neither side's import lines kept in either place, lint with no error on that file the check); any meeting goes to the
-chair with both sides, settled by no choice of the seat's own.
+A FIRST MAKING at `22fca51922ae` (the 09:09 order) is ABANDONED, pushed nowhere: its security run found four files red
+beyond the two the order named, and the merge stopped (the chair told at 09:59 UTC). Two were from the merge: C7
+(`bc20ce6939a9`) removed a section's fold, and two security files read `closest('details')`. Two were the server lane's
+own, red on `22fca51922ae` alone. The chair's 10:20 order: merge afresh, the re-aim made here, then the run.
+
+The lane read by name first: its tip equal to the sha named (STATE alone beyond `22fca51922ae`).
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 16 | `lane/edit-tabs-2026-12-18` (Edit mode's one branch at EDIT TABS 5's READY: the page's lane, the kit, the tabs, the server's lane with migration 225, the preview, the Sharing form) | `0c83870d1682501ef4508783312ff4bf71130857` | `66b642440af2` | ONE, the ruled one |
+
+THE MEETING, `src/components/SettlementDetail.jsx`, two import places, as the chair's trial and EDIT TABS 5's FOR THE
+MERGER give them. In the combined copy: `import {Share2} from 'lucide-react';` with `import ShareToGallery from
+'./ShareToGallery.jsx';`, and `import { MUTED, FS } from './theme';`. In Edit mode: `import Button from
+'./primitives/Button.jsx';` and `import { SECOND, BORDER, CARD, FS } from './theme';`. Measured on the merged body:
+none of the eight names is used. WRITTEN: NEITHER SIDE'S LINES KEPT IN EITHER PLACE. Lint shows 0 errors on the file.
+
+THE GUARDED PATHS, `git diff --stat b2a7eba2b900 66b642440af2`:
+- Under `supabase`: one file, `supabase/migrations/225_edit_mode_shared_copy.sql` (+2,977). This is the server's lane,
+  which the chair's order names as part of Edit mode's branch.
+- Under `src/components/auth`: nothing.
+- Under `tests/security`: 39 files, the lane's own cases and its re-aimed guards.
+
+THE RE-AIM, `aefaa260893c`, after the merge commit, test files only, by the chair's word of 10:20 UTC:
+- `tests/security/editPageNameOnly.test.jsx`, two anchors serving 8 cases: `#history-tensions` and `#overview-tensions`.
+- `tests/security/editTabsOverview.test.jsx`, one anchor for its G-T5 case: `#overview-origin`.
+- Each anchor moves from `closest('details')` to `closest('.lk-secfold')`. That is the section's own wrapper on the
+  combined copy (C7 kept the class and dropped the `<details>`), holding that section's head and body and no other
+  section's.
+- Each carries the chair's note. Every assertion is kept letter for letter; no case dropped, loosened, skipped or given
+  more time.
+- Both files by name, green: 39 of 39.
+- ONE PLANT PER CASE on the merged tree, each taking away the thing asserted, each red on exactly its cases:
+  - History's named tension not drawn: 4 of 4.
+  - The Overview's name-only tension not drawn: 4 of 4.
+  - A deleted origin line kept: 1 of 1 ("expected 2 to be 1").
+- The plants restored. sha256 equal for the two sources and for the two files as committed: `33342ad8...411ec`
+  (editPageNameOnly) and `acb2b040...d451d` (editTabsOverview).
+
+THE ONE SECURITY RUN on `aefaa260893c`, three shards on this machine, each `--maxWorkers=1` through `sh
+scripts/gate-tail.sh`, 10:23 to about 11:09 UTC:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 95: 93 passed, 2 red | 1,106: 1,104 passed, 2 red | `playerFilesAtRest` 1 ((f) the census, with its count pin); `servedReadCost` 1 ("a read of a record that hides nothing calls no mask, and its answer is the record's own") |
+| 2/3 | 95: 94 passed, 1 red | 1,057: 1,056 passed, 1 red | `houseDescReadCensus` 1 (the census's pinned total) |
+| 3/3 | 94: 92 passed, 1 skipped, 1 red | 1,389: 1,387 passed, 1 skipped, 1 red | `serverOwnedColumns` 1 ("settlements: each column has a class, and each class names a column") |
+| sum | 284 (the whole) | 3,552: 3,547 passed, 1 skipped, 4 red | THE FOUR KNOWN ALONE |
+
+KNOWN REDS, BY NAME, none of this merge's making:
+- `playerFilesAtRest` and `houseDescReadCensus`: the owner's two pins.
+- `servedReadCost` and `serverOwnedColumns`: the server's lane, red on `22fca51922ae` alone. The chair sent them to
+  EDIT MODE 13 to cure.
+
+BY NAME AFTER THE MERGE:
+- `npm run lint` exit 0 (0 errors); `npm run build` exit 0.
+- Red on the same lines as merge 15: `aiMediaProvenance` 2 of 29 (the owner's two), `oneList` item (26),
+  `homeLanding.test.jsx` 2 of 48 (item (27)).
+- Green: `appVoice` 4 of 4; `styleLaw` 21 of 21.
+
+THE LANE'S NAMED FILES (EDIT TABS 5's RESUME PLAN point 1, with `editPagePreview`, `editPageSharing` and
+`sectionListJumpId`): 71 test files by name, 897 of 905, 8 red.
+- Seven are named by the chair as not that lane's units: `powerTabSwitch` 3, `sectionListLive` R8 "mounted by",
+  `wordsBuildC.pins` "after-base: site-library-2026-12", `dossierFrameSwitch` 2.
+- ONE NOT NAMED, outside the security files, so it does not stop the merge: `tests/components/editKitHistory.test.jsx`,
+  "Edit mode on > a press on the founding's quill opens its part by address and never folds the section; the eye hands
+  its card address". It reads `#history-founding`'s `closest('details')`, which is null since C7. Item (28) below;
+  nothing changed for it.
+
+## FOR THE FIX LIST (merge 16; none cured here)
+
+(28) `tests/components/editKitHistory.test.jsx`, 1 case (above): a section's fold read by `closest('details')`, removed
+by C7. The same kind of re-aim the chair ruled for the two security files is for the fix list's builder.
+(29) The red cases of the lane's named files that the chair named, by file and case: `tests/ui/powerTabSwitch.test.jsx`,
+the three cases "THE BOOKMARKS LIST POWER'S SECTIONS: each head the Power page prints carries its address", for A SHARED
+PAGE, THE MAKER'S SAVED PAGE and THE PLAYER VIEW. `tests/ui/sectionListLive.test.jsx`, "R8 · not printed; and MOUNTED BY
+NOTHING: no file of the app imports the component". `tests/copy/wordsBuildC.pins.test.js`, "after-base:
+site-library-2026-12". `tests/ui/dossierFrameSwitch.test.jsx`, "A SHARED PAGE mounts the bar and the rail, and holds
+none of the owner's verbs" and "THE PLAYER VIEW mounts the bar and the rail, and holds none of the owner's verbs".
+(30) Security, for the server's lane (EDIT MODE 13): `servedReadCost` 1, `serverOwnedColumns` 1 (above).
 
 ## RESUME PLAN (FIFTH JOIN 17; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. A full clone, `npm ci`. Read the four COMMON files and the chair's file
-   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after, Z-19 last at this writing) on
-   `lane/chair-2026-11-08`.
-2. PUSHED: THE FIFTEENTH MERGE (the blots, above), its five files and its security run read (the join's own two alone).
-3. NEXT: THE SIXTEENTH MERGE (above), on the chair's message with the sha. Same method: the lane read by name, the sha
-   named merged, the guarded paths checked (a file under `supabase` or `src/components/auth` is a STOP unless the
-   chair's order names it), one security run of `tests/security` whole by name in three shards of one worker each
-   (about 30 minutes side by side), lint, the build and the files the order names, push by `git push origin
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after) on `lane/chair-2026-11-08`.
+2. PUSHED: THE FIFTEENTH MERGE (the blots). PUSHED: THE SIXTEENTH MERGE (Edit mode's one branch at `0c83870d1682`), its
+   re-aim commit, its security run read (the four known reds alone).
+3. NEXT: whatever the chair names, by message with a sha. Same method: the lane read by name, the sha named merged, any
+   meeting beyond a ruled one a STOP to the chair with both sides, the guarded paths checked against the order, one
+   security run of `tests/security` whole by name in three shards of one worker each (about 45 minutes side by side
+   now, 284 files), lint, the build and the files the order names, push by `git push origin
    HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the merged tip's full sha to the chair;
    end the turn.
 
