@@ -23,7 +23,10 @@
       --blot-line: transparent;
       --blot-fill: transparent; /* a hand-written button draws its fill through it (U7) */
       --blot-ground-layer: linear-gradient(transparent, transparent);
+      --blot-on: var(--blot-words); /* the words take the ink's own colour with the patch (BLOT EACH 1, (B1)) */
     }
+    /* a chosen tab's words take the paper's colour with its patch; until then they stand in the chosen ink (BLOT EACH 1) */
+    :root { --blot-chosen-on: var(--oc-btn-blotchosenink); }
     /* the family, at one class's weight, so the tight and the phone's rules below outrank it */
     :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-calm-rx); --blot-ry: var(--blot-calm-ry); --blot-shape: var(--blot-calm); }
     .sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled),
@@ -67,6 +70,32 @@
       .sf-blot--full, .sg .sg-actions > .sg-btn { --blot-rx: 0px; }
     }
   }
+}
+
+/* G4, WHERE MASKS NEVER DRAW OR COLOURS ARE FORCED: the plain box of the ink, its line and its words' colour (BLOT EACH 1: the
+   shared Button now draws no line and no fill until this sheet says which). */
+@supports not ((mask-image: none) or (-webkit-mask-image: none)) {
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) { --blot-line: var(--blot-ink); --blot-fill: var(--blot-ink); --blot-on: var(--blot-words); }
+}
+@media (forced-colors: active) {
+  :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) { --blot-line: var(--blot-ink); --blot-fill: var(--blot-ink); --blot-on: var(--blot-words); }
+}
+
+/* ==== THE AREA THAT TURNS BLACK IS THE AREA THAT REACTS (BLOT EACH 1, (B1); the owner's words of 2026-12-19: "when the mouse
+ * comes into that area do the animations take effect ... in the reasonable area around it"; the twenty-third chair's Z-14
+ * point 3 (f)) ==== Every control this sheet names answers the pointer in a HIT LAYER, its own ::after, sized by
+ * lib/blotReach.js to the patch painted behind it (its ::before) and cut at the halfway line between neighbours, so two areas
+ * never overlap; at a phone's width a finger's area is 44 by 44 px where the room allows. The layer paints nothing, takes no
+ * room and moves no box: a press, a hover and a tap on it are the control's own. Until the script has measured, the layer is
+ * the control's own box. */
+:where([data-blot-hit]) { position: relative; }
+:where([data-blot-hit])::after {
+  content: '';
+  position: absolute;
+  top: calc(0px - var(--blot-hit-t, 0px));
+  right: calc(0px - var(--blot-hit-r, 0px));
+  bottom: calc(0px - var(--blot-hit-b, 0px));
+  left: calc(0px - var(--blot-hit-l, 0px));
 }
 
 /* ==== THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18: "Black means chosen but let's add grey. The point of grey is that

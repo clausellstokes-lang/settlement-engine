@@ -102,6 +102,12 @@ import CompendiumPanel from '../../src/components/CompendiumPanel.jsx';
 import { DOOR, CLOSED_DOORS } from '../../src/lib/underDevelopment.js';
 import { en } from '../../src/copy/en.js';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 const WORDS = 'Under development';
 
 function resetCounts() {

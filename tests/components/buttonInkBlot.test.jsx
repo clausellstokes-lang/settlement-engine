@@ -39,9 +39,12 @@ describe('the inks (B2)', () => {
       const b = one(<Button {...props}>Act</Button>);
       expect(b.classList.contains('sf-blot')).toBe(true);
       expect(b.style.getPropertyValue('--blot-ink')).toBe(ink);
-      expect(b.style.getPropertyValue('--sf-btn-bg'), 'the plain box\'s fill is the ink').toBe(ink);
-      expect(b.style.border, 'the plain box\'s line is the ink, through --blot-line').toBe(`1px solid var(--blot-line, ${ink})`);
-      expect(b.style.color).toBe(asColour(words));
+      // BLOT EACH 1 (B1): no box at any moment; until the late sheet no fill and no line, the words in the body's ink, and
+      // the sheet turns on the ink's own words (--blot-on) with the patch (G4 gives the plain box back where masks fail)
+      expect(b.style.getPropertyValue('--sf-btn-bg'), 'no fill until the late sheet').toBe('var(--blot-fill, transparent)');
+      expect(b.style.border, 'no line until the late sheet; the width stays').toBe('1px solid var(--blot-line, transparent)');
+      expect(b.style.getPropertyValue('--blot-words')).toBe(words);
+      expect(b.style.color).toBe(asColour('var(--blot-on, var(--oc-ink-body))'));
       expect(b.style.opacity).toBe('1');
     });
   }
@@ -73,7 +76,7 @@ describe('what stays as it is (B1)', () => {
       const b = one(<Button variant={variant}>V</Button>);
       expect(b.classList.contains('sf-blot'), variant).toBe(true);
       expect(b.style.getPropertyValue('--blot-ink'), variant).toBe(`var(--oc-btn-blot${key})`);
-      expect(b.style.color, variant).toBe(asColour(`var(--oc-btn-blot${key}ink)`));
+      expect(b.style.getPropertyValue('--blot-words'), variant).toBe(`var(--oc-btn-blot${key}ink)`);
       cleanup();
     }
   });
@@ -87,9 +90,11 @@ describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
   const src = () => readFileSync(join(ROOT, 'src/components/primitives/Button.jsx'), 'utf8');
   const sheet = () => readFileSync(join(ROOT, 'src/styles/blot.css'), 'utf8');
   it('is asked for by the Button\'s own module, by a dynamic import, and nothing imports it statically', () => {
-    expect(src()).toContain("import('../../styles/blot.css')");
+    // BLOT EACH 1 (B1): through the late chunk's one module, which brings the sheet and the hit layers' measuring
+    expect(src()).toContain("import('../../lib/blotLate.js')");
+    expect(readFileSync(join(ROOT, 'src/lib/blotLate.js'), 'utf8')).toContain("import('../styles/blot.css')");
     // anchored: the same source is asserted on the line above to hold the dynamic import (the module was read)
-    expect(src()).not.toMatch(/^import\s+['"][^'"]*blot\.css['"]/m);
+    expect(src()).not.toMatch(/^import\s+['"][^'"]*(blot\.css|blotLate\.js)['"]/m);
   });
   it('pulls in the generated shapes and turns the line and the fill, never the box', () => {
     expect(sheet()).toContain("@import './blot/blot-outlines.css';");
@@ -115,10 +120,12 @@ describe('the kit\'s .sg-btn, the main and the plain (U5)', () => {
     const plain = rule(kit, '.sg .sg-btn--plain');
     expect(main).toContain('--blot-ink: var(--color-gold-500);');
     expect(plain).toContain('--blot-ink: var(--oc-btn-blotsepia);');
-    expect(plain).toContain('color: var(--oc-btn-blotsepiaink);');
+    expect(plain).toContain('--blot-words: var(--oc-btn-blotsepiaink);');
+    // BLOT EACH 1 (B1): no line and no fill until the late sheet; the words in the body's ink until it turns them
     for (const r of [main, plain]) {
-      expect(r).toContain('background: var(--blot-ink);');
-      expect(r).toContain('border: 1px solid var(--blot-line, var(--blot-ink));');
+      expect(r).toContain('background: var(--blot-fill, transparent);');
+      expect(r).toContain('border: 1px solid var(--blot-line, transparent);');
+      expect(r).toContain('color: var(--blot-on, var(--oc-ink-body));');
     }
   });
   it('the late sheet draws them as it draws the shared Button, and the shapes are theirs by place', () => {

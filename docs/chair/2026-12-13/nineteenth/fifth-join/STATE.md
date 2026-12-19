@@ -116,6 +116,42 @@ BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm ru
 GREEN WHOLE, 21 of 21. `tests/lint/oneList.walker.test.js` red, 1 of 5, "THE REGISTER ONLY SHRINKS", on the merged tree
 AND on the base `4cf14df5cc63` alike, the same row: item (26) below; nothing changed for it.
 
+## THE THIRTEENTH MERGE, ROUND FOUR, THE LOOK BATCH (the chair's order of 05:36 UTC and change of 05:40 UTC on 2026-12-19): made upon `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
+
+Each lane read by name first. `lane/paper-2026-12-19` stood at `83c0c2f958fe` when read; by the chair's change of 05:40
+UTC it joins at its second unit `2cb1ef8fac9e` (P1 and P2) and NOT at `3b52acbedb1c` (P3, the parchment trial, which
+does not join). A first making had merged the paper at `3b52acbedb1c`; it was undone before any push (the three shards
+begun on it stopped) and made again as below. No file of P3 stands in the tree (`PARCHMENT_TRIAL` found nowhere).
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 9 | `lane/cures-after-2026-12-17` (pushes 52 to 55: C2 the Compendium's Custom content behind a switch; C6 "Ask the Surveyor" behind a switch; C5 the Library detail's control that loaded saved settings, removed; C4 part one, a measure) | `472d12205dada87b7efb79f4f075fd6a4e5d85d3` | `a3c47a33eeea` | NONE |
+| 10 | `lane/paper-2026-12-19` (P1 the landing's four sheets each its own edge; P2 every page's sheet its own edge) | `2cb1ef8fac9eff160b68c548eeae5de8c7f2a6a5` | `209ba4fa60a6` | NONE |
+| 11 | `lane/blot-each-2026-12-19` (B1: a button answers the pointer in its black patch; no box before the late sheet) | `7fa4b9305c9d4d5d5055de5262332485462197de` | `6b8145a8187a` | NONE |
+
+The tree after merge 11: `507fde141dcb1df3b8301cc392cde98be842d7ef`. `git diff --stat 5c76a110ed2d 6b8145a8187a` under
+`tests/security`, `supabase` and `src/components/auth`: empty.
+
+THE ONE SECURITY RUN, SPLIT IN THREE, ALL THREE SHARDS ON THIS SEAT'S MACHINE (the order named no shard of the chair's),
+side by side, each `--maxWorkers=1` through `sh scripts/gate-tail.sh`, every file once, 05:48 to 06:18 UTC:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 80: 79 passed, 1 red | 940: 939 passed, 1 red | `playerFilesAtRest` 1: "(f) every feed a players' audience reads passes through the players' feed: the census, with its count pin" |
+| 2/3 | 80: 79 passed, 1 red | 872: 871 passed, 1 red | `houseDescReadCensus` 1: "the census's pinned total, a recorded figure the owner signs" |
+| 3/3 | 79: 78 passed, 1 skipped | 1,253: 1,252 passed, 1 skipped | none |
+| sum | 239 (the whole) | 3,065: 3,062 passed, 1 skipped, 2 red | THE JOIN'S OWN TWO ALONE |
+
+RUN AGAIN ALONE, one worker each, their verdict: `playerFilesAtRest` red, the same case, 1 of 9; `houseDescReadCensus`
+red, the same case, 1 of 2.
+
+BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm run build` exit 0.
+`tests/build/aiMediaProvenance.test.js` red, 2 of 29, the same two lines (the seal picture's row and
+`arrow-strip.webp`'s marker, both the owner's). `tests/lint/appVoice.walker.test.js` green, 4 of 4.
+`tests/lint/styleLaw.walker.test.js` green, 21 of 21. `tests/lint/oneList.walker.test.js` red, 1 of 5, item (26),
+unchanged. `src/lib/blotReach.js` (a body observer and resize): no budget or perf case is run on a merged copy (X-7),
+so none was read here; no ceiling raised.
+
 ## TO FIX AFTERWARDS (the thirteenth merge's additions; none cured at the merge)
 
 (21) CURED by the fix list's push 47 (`3ba307a74`), joined at merge 7; the walker green whole after it. WAS: `tests/lint/styleLaw.walker.test.js`: two dead keys of the allow list for `the-engine` in `src/copy/en.js`
@@ -140,7 +176,9 @@ merged tree and on its base `4cf14df5cc63` alike. Nothing changed for it by this
    own two alone).
    PUSHED: THE THIRTEENTH MERGE, THE THIRD ROUND (two lanes, above), its security run read in three shards (the
    join's own two alone).
-3. NEXT: THE NEXT ROUND (Edit mode's four lanes), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
+   PUSHED: THE THIRTEENTH MERGE, ROUND FOUR (three look lanes, the paper at `2cb1ef8fac9e` and never its P3), its
+   security run in three shards on this machine (the join's own two alone).
+3. NEXT: THE NEXT ROUND (Edit mode, from one branch, `lane/edit-tabs-2026-12-18`), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
    read by name, the sha named merged, meetings settled only by the chair's ruling, the guarded paths checked against
    the chair's order, one security run of `tests/security` whole by name with `--maxWorkers=1` before the push (about
    77 minutes), lint and the build and the tests the order names, push by
