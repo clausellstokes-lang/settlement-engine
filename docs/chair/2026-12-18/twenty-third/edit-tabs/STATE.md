@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 3, J6 in work)
+# EDIT TABS: STATE (EDIT TABS 3, after J6)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -567,6 +567,48 @@ No other case changed; none deleted, skipped or given more time. RED ON THE BASE
 
 Pictures: `pictures/section-links/` with its README (old is this lane's base `939ea3d941df`).
 
+## UNIT J6: THE LIST ON EVERY DOSSIER PAGE (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19)
+
+By the owner's words of that night ("So every dossier page should have the section links in the bookmark as well"; "And a common
+section link called Tabs which shoots it to the very top"; "Tabs should be renamed to pages").
+
+THE MEASURE (on the two stored test towns, maker and reader, the pages J5 left without a list): Institutions draws no section head
+and no addressed group, but each category run's first card prints the category's word in its margin (`.lk-entry__key`) and carries
+its own address; the thorp's page also draws the fabric's roll under its own label, which carries a run's address. NPCs draws one
+section head with no address ("95 key NPCs") and one group label a group, its address already standing on the span inside the label
+(`people-group-*`), its count printed beside it. Outlook, Daily Life, Traditions, Chronicle (empty) and the thorp's Relationships
+draw no heading at all.
+
+AS BUILT (`src/components/organic/SectionList.jsx` alone; no page changed, no address added, no word worded):
+- On a dossier page the list stands always: "Pages" first, and alone where the page draws no other part (the phone's row too, its
+  menu then reading "Pages").
+- After J5's steps: the houses' runs as the Institutions page draws them (`houseRunsIn`: each card that prints its category's word,
+  by that word and its own address, and each run that carries a run's address, by R12's words), in page order; then the group
+  labels whose address stands inside the label (`labelledGroupsIn`), each by its label and its printed count, in page order.
+- What the page does not draw has no entry: the readers' pages list only the runs and groups they draw; the filter on NPCs takes a
+  group's entry away with the group.
+
+CHOICES MADE, FOR STRIKING: a group's entry carries its printed count ("Merchant Guilds (3)"), since the page's other lists print
+counts ("NPC relationships (27)"). FIND, NAMED TO THE CHAIR: the Institutions page prints "Infrastructure" on two runs, so the list
+holds it twice.
+
+CASES. NEW, `tests/ui/dossierSectionLinksPages.test.jsx` (14, on the real dossier of the two stored towns): Institutions and NPCs on
+the maker's page, the link's reader's and the Gallery's, each list equal to "Pages" and the runs or groups that very page draws; the
+filter takes a group's entry; Outlook lists "Pages" alone on the maker's page and a reader's. RED FIRST on `9e145d683`: 14 of 14 red.
+PLANTS (each taken out, the file's sha256 equal after), over this file and `dossierSectionLinks.test.jsx`: the house runs removed (7
+red); the labelled groups removed (7 red); the list held to one entry (3 red); the count dropped (6 red); every card read as a run (6
+red). RE-AIMED AGAIN, OLD BESIDE NEW (each note in place, the owner's three words cited): every case J5 left on "a page that prints
+no part has no list" now reads "Pages" alone there: `draftActionsInTheBox` (the box: "Jump to" over "Pages", then the actions; was
+"Actions" alone), `dossierBookmarks` (g) (the box holds "Pages"; was no pin), `dossierRailLive` (the kinds' row; the visitor's tab:
+the rail and the row stand with "Pages"; THE HEAD LINES: 0 heads now "Jump to" and "Actions", the select always; F1, F2: the owner's
+tab of no part has both parts; F5: the remembered fold of the sections is read, `['sections']`, was `[]`), `frameFloatingPanel` (three
+faces and the reader's page: the panel holds "Pages", no action; was the column alone), `sectionListLive` R9 IN THE RAIL ("Pages"
+alone with actions or without; was no list), `dossierSectionLinks` R2 (a page left with no part lists "Pages" alone). By name green:
+the twenty files that name the rail or the list, the two J5 and J6 files, `makerSharingBookmark`; red only where red on the base
+(`wordsBuildC`, `powerTabSwitch` three, the two "mounted by"). Lint clean.
+
+Pictures: `pictures/section-links/j6/` with its README and two contact sheets (old is `9e145d683`).
+
 ## WORDS, old beside new
 
 - (J5, the chair's DECIDED of Z-13 point 3, the owner's words of 2026-12-19 "And a common section link called Tabs which shoots it to
@@ -683,10 +725,10 @@ Nothing.
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 EDIT TABS 3 at work. DONE AND PUSHED: J5 whole (the law `b0178717f`, "Pages" `26bda93e9`, the Sharing page's U4-B merged `191749ffd`,
-the measure after a pick `13b11fcdf`), the Guide's line (the chair's words of 04:19 UTC). IN WORK: J6 (below). Earlier: every tab of
+the measure after a pick `13b11fcdf`), the Guide's line (the chair's words of 04:19 UTC). J6 too (below). WAITING: J4b part two (the server's sha and the chair's table, by message). Earlier: every tab of
 the start file's list; the kit and the page merged (J1, J4a, J4b part one). J2 and J3: measures by message only, in no pushed file.
 
-0. J6, THE CHAIR'S ORDER OF 04:19 UTC (fast track; pictures old beside new; one message with the sha, asking nothing):
+0. J6: BUILT AND PUSHED (its section above). WHAT IT WAS, THE CHAIR'S ORDER OF 04:19 UTC (fast track; pictures old beside new; one message with the sha, asking nothing):
    (a) on every dossier page the list stands, "Pages" first, even where the page draws no other part ("Pages" alone);
    (b) Institutions: one entry a category run, by the category word the page already prints on the run's first card
        (`section.lk-entry[id^="dossier-institution-"]` carrying `:scope > .lk-entry__key`), the card's own address, page order;

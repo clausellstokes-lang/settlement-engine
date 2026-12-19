@@ -77,14 +77,17 @@ describe('R9 ON A DOSSIER PAGE: THE LIST STANDS WHEREVER THE PAGE PRINTS ANY PAR
     expect(listed(c)).toEqual([['#institutions-run-crafts', 'Crafts'], ['#institutions-run-economy', 'Economy'], ['#institutions-run-magic', 'Magic']]);
   });
 
-  test('R2 STANDS: a part taken off the page takes its entry; a page left with no part has no list and no row', async () => {
+  // J6 (the chair's order of 04:19 UTC): a page left with no part lists "Pages" alone (was: no list and no row)
+  test('R2 STANDS: a part taken off the page takes its entry; a page left with no part lists "Pages" alone', async () => {
     const view = await mount(reader(<Heads n={2} />));
     expect(listed(view.container)).toEqual([['#sl-head-a', 'Head a'], ['#sl-head-b', 'Head b']]);
     await act(async () => { view.rerender(reader(<Heads n={1} from={1} />)); });
     expect(listed(view.container), 'the head withheld has no entry and no address').toEqual([['#sl-head-b', 'Head b']]);
     expect(view.container.querySelector('a[href="#sl-head-a"], option[value="#sl-head-a"]')).toBeNull();
     await act(async () => { view.rerender(reader(<p>No part.</p>)); });
-    expect(view.container.querySelector('.lk-dr, .lk-dr-pin, .lk-sl-list, .lk-sl-jump'), 'a page that prints no part').toBeNull();
+    expect(listed(view.container), 'a page that prints no part').toEqual([]);
+    expect([...view.container.querySelectorAll('.lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
+    expect(view.container.querySelector('.lk-sl-jump select').value).toBe('#top');
   });
 
   test('a page the rule of four listed is listed entry for entry as before: four heads and more, four group labels, the category runs over their floors', async () => {

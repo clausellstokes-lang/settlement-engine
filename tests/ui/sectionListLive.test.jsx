@@ -231,17 +231,19 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
   // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
   // section links in the bookmark as well"): the rail is the dossier's, where a page of three heads now lists them
   // (tests/ui/dossierSectionLinks.test.jsx); the page with no list prints no part. Was: "under four, no list", a page of three heads.
-  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): a page that prints no part, no list; but where actions stand the rail and the row stand for them; with none, neither', async () => {
+  // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: a page of no part had no list, the rail and the row standing for actions alone, and with none, neither.
+  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): a page that prints no part lists "Pages" alone, with actions or without', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
     const page = <div className="lk-page"><Heads n={0} /></div>;
     // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
     const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
-    expect(withActions.querySelectorAll('nav.lk-sl-list, select').length).toBe(0);
+    expect([...withActions.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
     expect(withActions.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
     cleanup();
     const none = (await mount(<Rail name="Hand" save={null} handlers={{}} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
-    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump, nav.lk-sl-list').length).toBe(0);
+    expect([...none.querySelectorAll('nav.lk-sl-list a')].map((a) => a.textContent)).toEqual([TOP_LABEL]);
+    expect(none.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'the rail and the row').toBe(2);
   });
 
   test('R11 · the rule is general: on every look page the live readers find what the sample\'s readers find', () => {

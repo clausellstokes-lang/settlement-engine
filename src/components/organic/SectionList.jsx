@@ -33,7 +33,9 @@ import './sectionList.css';
  *     page should have the section links in the bookmark as well"; EDIT TABS 3, unit J5) THE LIST STANDS WHEREVER THE PAGE
  *     PRINTS ANY PART: where the rule of four lists, the same entries in the same order; else the page's parts in page order
  *     (its section heads and its marked parts, as `partsIn` reads them), however few; where it prints none, its group labels,
- *     however few; where none, the houses' category runs, however few. A page that prints no part has no list (`dossierEntriesIn`).
+ *     however few; where none, the houses' category runs, however few (`dossierEntriesIn`). J6 (the chair's order of 04:19 UTC):
+ *     the houses' runs as the Institutions page prints them in place of the runs alone, then the group labels that carry their
+ *     address inside the label; and the list stands on every dossier page, its first entry alone where the page draws no other part.
  *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
  *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
  *     fourth condition).
@@ -123,7 +125,35 @@ export function dossierEntriesIn(page, names = null) {
   if (parts.length) return parts;
   const groups = groupsIn(page);
   if (groups.length) return groups;
-  return runsIn(page).runs;
+  // J6: the houses' category runs as the Institutions page draws them (the category's word on a run's first card, and the runs that
+  // carry a run's address), then the group labels that carry their address inside the label (the NPCs page)
+  const runs = houseRunsIn(page);
+  return runs.length ? runs : labelledGroupsIn(page);
+}
+
+/**
+ * J6 (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19, by the owner's words of that night): the group labels whose address
+ * stands inside the label (`h3.lk-group .lk-group__text [id]`, as the NPCs page prints its groups), each by its printed label and
+ * its printed count, in page order.
+ */
+export function labelledGroupsIn(page) {
+  return [...page.querySelectorAll('h3.lk-group .lk-group__text [id]')].map((el) => {
+    const g = el.closest('h3.lk-group');
+    const count = text(g.querySelector('.lk-group__count'));
+    return { id: el.id, words: count ? `${text(el)} ${count}` : text(el) };
+  });
+}
+
+/**
+ * J6: the houses' category runs as the Institutions page draws them, in page order: each run that carries a run's address (R12's
+ * reading, its words R12's), and each house card that prints its category's word in its margin (`.lk-entry__key`, printed on a
+ * run's first card), by that word and the card's own address.
+ */
+export function houseRunsIn(page) {
+  const named = new Map(runsIn(page).runs.map((r) => [r.id, r.words]));
+  return [...page.querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
+    .map((card) => ({ id: card.id, words: named.has(card.id) ? named.get(card.id) : text(card.querySelector(':scope > .lk-entry__key')).trim() }))
+    .filter((r) => r.words);
 }
 
 /**
@@ -163,7 +193,8 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
   // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
   // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
-  const listed = entries.length >= (few || dossier ? 1 : LIST_MIN);
+  // J6: on a dossier page the list stands always, "Pages" alone where the page draws no other part
+  const listed = dossier || entries.length >= (few ? 1 : LIST_MIN);
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
@@ -334,7 +365,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
               <label className="lk-sl-jump__row" htmlFor={selectId}>
                 <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
                 <span className="lk-sl-jump__field">
-                  <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
+                  <select id={selectId} className="lk-sl-select" value={entries.length ? `#${entries[at].id}` : TOP_HREF} onChange={onChoose}>
                     <option value={TOP_HREF}>{TOP_LABEL}</option>
                     {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
                     {tail && <option value={tail.href}>{tail.words}</option>}

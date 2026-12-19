@@ -178,11 +178,12 @@ describe('(b), (f), (g): THE PART SAYS WHERE ITS MARGIN STANDS', () => {
   // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
   // section links in the bookmark as well"): a reader's page of three heads now lists them, so nothing to show is a reader's page
   // that prints no part; was three heads.
-  test('(g) NOTHING TO SHOW: no pin, no margin, nothing handed to the card', async () => {
+  // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: no pin and no box on a reader's page that prints no part.
+  test('(g) A PAGE THAT PRINTS NO PART: the box holds "Pages" alone; no margin, nothing handed to the card', async () => {
     laidOut();
     device();
     const { container: c } = await mount(inCard({ owner: false, n: 0 }));
-    expect(c.querySelector('.lk-dr-pin, .lk-dr')).toBeNull();
+    expect([...c.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
     expect(frame(c).classList.contains('lk-dr-frame--margin')).toBe(false);
     expect(painted(c)).toEqual(['', '']);
   });
