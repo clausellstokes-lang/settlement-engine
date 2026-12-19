@@ -449,3 +449,42 @@ town chair's bounds rules otherwise.
     nothing more); the people's lane is not written again.
   - 5. THE NEXT UNITS: (i) the merge and the crisis's second unit; (ii) the town chair reads the merge and the unit and
     names the lane's sha to THE CHAIR with its cases and reds; (iii) the pages, on THE CHAIR's word only.
+- **TC-11 THE TWO LANES JOINED; THE CRISIS'S SECOND UNIT BUILT AND READ; THE DOMAIN NAMED TO THE CHAIR FOR THE COMBINED
+  COPY. THE OWNER ORDERS THE ADDING PAGES BUILT: PUT TO THE CHAIR** (written 05:18 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS in the town chair's chat, letter for letter. At about 05:05 UTC on 2026-12-19: "What are adding
+    pages?" (answered: the pages of a town's Edit mode that the plus marks open, where a maker picks an institution,
+    a crisis, a trade good or a new person to add, and a person's one page; none built, only the functions under
+    them; they wait on Edit mode being merged and on THE CHAIR's word). At about 05:08 UTC: "Build the adding pages".
+    Both sent to THE CHAIR letter for letter at once.
+  - 2. THE ORDER IS PUT TO THE CHAIR (bound 9 makes the pages THE CHAIR's to release; the owner's order is newer). THE
+    TOWN CHAIR'S PROPOSAL: THE CHAIR names the base (the editing kit's lane where its editing page stands, or the
+    combined copy once Edit mode's round is in); a branch lane/town-pages-2026-12-19 is made there with
+    lane/town-house-2026-12-18 taken in by a plain merge; TOWN PAGES 1 is seated on it (the town chair's second seat
+    is free); first the institutions' adding page behind the plus mark, its push ending its turn for THE CHAIR's read
+    and the owner's eye; then crises, trade goods, a new person, a person's one page with its bookmark; every
+    sentence in one copy file, drafts, sent old beside new; the dossier's bookmark and no row of classes. ASKED OF
+    THE CHAIR: the base sha, its yes to the branch and the seat, whether the seat is security class by guarantee, and
+    what of the owner's guide of look and words the builder is given. NOTHING OF THE PAGES IS BUILT.
+  - 3. THE JOIN: lane/town-house-2026-12-18 took lane/town-people-2026-12-18 at
+    12cd8b0fd8cddcdc39c59c530d9438dc005c1503 by a plain merge, 1842658445ba2c256ee432b047f7ce20cf0e61e9. CHECKED BY THE
+    TOWN CHAIR: each lane's own source files equal to their parent, file for file; kindTable.js holds every kind;
+    delta.js and the proof's helper hold the people's file plus the export, import and crisis rows. ONE CASE MOVED BY
+    THE JOIN, ruled: on the thorp the add's own person now holds the seat (the people's newer rank rule, ruled by THE
+    CHAIR on 2026-12-18), so seat_empty is not listed there; an add that leaves the seat empty with no person made is
+    NOT REACHED on the fourteen towns (524 adds tried), the constructed cases stay.
+  - 4. THE CRISIS'S SECOND UNIT, 950a5bc9645261598af9f1ac0fe26d67107ec23a, READ (houseCrisis.js's diff): STANDS. Counts
+    on the fourteen towns: 14 adds move 37 memberships and close 14 ranks, 3 minted people leave, 7 powers stand with
+    no member (6 the forge leaves faceless, 1 whose house the landing moves away), no membership names a gone power;
+    4 removals move 11 memberships, 2 people leave, 2 memberships of structural people still name a gone power, 1
+    power would be faced by a mint alone (power_faces_not_made). Choices 38 to 41 STAND. NAMED: houseCrisis.js ::
+    mintOnly repeats the forge's own reading; a line to re-read if that reading moves. FOR LATER: a mint's add.
+  - 5. NAMED TO THE CHAIR FOR THE COMBINED COPY (its point (5) of 04:19 UTC): lane/town-house-2026-12-18 at
+    950a5bc9645261598af9f1ac0fe26d67107ec23a, the whole domain of the town editor on one branch, drawing on no page.
+    Said with it: what the town chair read whole, what by diff, what not at all (houseRemove.js and removePerson.js
+    whole, townEditSession.js, the fit's functions, most case files); that the town chair RAN NO CASE; the cases by
+    the last builder's word (all 31 files under tests/domain/townEdit, the session's two, the goods roster, the
+    census: 630 passed, 28 skipped, no red known); the one red from before that is not the lane's (the style law's
+    walker); THE CHAIR's own read owed (addPersonReader.test.js); the files FOR THE MERGER. TOWN HOUSE 5 holds its
+    seat, turn ended, told to push nothing to the lane until the town chair's word.
+  - 6. THE NEXT UNITS: (i) the pages, on THE CHAIR's answer to point 2; (ii) a mint's add, if ordered; (iii) whatever
+    THE CHAIR's read of the lane sends back.
