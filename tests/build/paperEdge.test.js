@@ -122,10 +122,50 @@ describe('the parchment, on trial', () => {
   it('the sheets lay the tiles only under the mark, and run no filter', () => {
     for (const f of ['siteWash.css', 'siteLate.css']) {
       const css = readFileSync(join(OUT_DIR, '..', f), 'utf8');
-      const rules = [...css.matchAll(/([^{}]+)\{[^}]*parchment-(?:clouds|hair)\.png[^}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
+      const rules = [...css.matchAll(/([^{}]+)\{[^{}]*parchment-(?:clouds|hair|margin-[lr])\.png[^{}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
       expect(rules.length, f).toBeGreaterThan(0);
       for (const r of rules) expect(r).toContain('[data-parchment]');
       expect(css).not.toMatch(/filter\s*:/);
+    }
+  });
+  /* P3b (PAPER 2; the chair's ruling of 05:45 UTC on 2026-12-19). */
+  const parchmentRules = (f) => [...readFileSync(join(OUT_DIR, '..', f), 'utf8').matchAll(/([^{}]+)\{([^{}]*parchment-[a-z-]+\.png[^{}]*)\}/g)];
+  it('no toning parallel to a side: no parchment rule lays a gradient', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const rules = parchmentRules(f);
+      expect(rules.length, f).toBeGreaterThan(0);
+      for (const [, sel, body] of rules) expect(body, `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/);
+    }
+  });
+  it('the margins\' clouds: two tiles under the ceiling, seen at their outer side, nothing before the words, their end wandering', async () => {
+    const sharp = (await import('sharp')).default;
+    for (const side of ['l', 'r']) {
+      const file = join(TEX, `parchment-margin-${side}.png`);
+      expect(statSync(file).size).toBeLessThanOrEqual(4200);
+      const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const W = info.width, H = info.height, alpha = (x, y) => data[(y * W + x) * 4 + 3];
+      const across = (x) => (side === 'l' ? x : W - 1 - x);
+      let outerPeak = 0, innerPeak = 0; const ends = [];
+      for (let y = 0; y < H; y++) {
+        let end = 0;
+        for (let x = 0; x < W; x++) {
+          const a = alpha(x, y), t = across(x) / (W - 1);
+          if (t < 0.2) outerPeak = Math.max(outerPeak, a);
+          if (t >= 0.9) innerPeak = Math.max(innerPeak, a);
+          if (a >= 16) end = Math.max(end, across(x));
+        }
+        ends.push(end);
+      }
+      expect(outerPeak, `${side}: the clouds are strong at the paper's side`).toBeGreaterThanOrEqual(60);
+      expect(innerPeak, `${side}: nothing at the words' side`).toBe(0);
+      expect(Math.max(...ends) - Math.min(...ends), `${side}: the clouds' end wanders`).toBeGreaterThanOrEqual(W * 0.15);
+    }
+  });
+  it('the margins are laid on the trial\'s sheets, one strip at each side, sized short of the words', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const bodies = parchmentRules(f).map((m) => m[2]).join('\n');
+      expect(bodies, f).toMatch(/parchment-margin-l\.png'\) left 0 top .*?\/ var\(--parch-reach-l\) 768px repeat-y/);
+      expect(bodies, f).toMatch(/parchment-margin-r\.png'\) right 0 top .*?\/ var\(--parch-reach-r\) 768px repeat-y/);
     }
   });
 });

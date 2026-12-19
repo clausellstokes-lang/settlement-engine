@@ -291,21 +291,34 @@
   mask-composite: subtract, add, add, add, add;
 }
 
-/* ── PAPER 1, unit P3: THE PARCHMENT, ON TRIAL ───────────────────────────────────────────────────────────────────────
+/* ── PAPER 1, unit P3, and PAPER 2, unit P3b: THE PARCHMENT, ON TRIAL ─────────────────────────────────────────────────
    (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's Z-14 point 3
-   (h)). On the pages the trial's one list names (src/design/paperNumber.js :: PARCHMENT_TRIAL, which sets `data-parchment`
-   on the wrapper), the paper is calf skin: soft clouds of uneven tone and tiny hair specks in patches (two tiles made ahead
-   of time, scripts/gen-parchment.mjs; never a filter), each placed by the page's own number, and its edges a little darker
-   and yellowed, the darkening strongest in the bands and gone 60 px inside them. The tiles are faint (the clouds
-   at most 7 per cent of a warm brown, the hairs single pixels at 9 per cent), so every word keeps its contrast. */
+   (h), and its ruling of 05:45 UTC: no toning parallel to a side, the parchment seen outside the words' column). On the
+   pages the trial's one list names (src/design/paperNumber.js :: PARCHMENT_TRIAL, which sets `data-parchment` on the
+   wrapper), the paper is calf skin: soft clouds of uneven tone and tiny hair specks in patches (tiles made ahead of time,
+   scripts/gen-parchment.mjs; never a filter), each placed by the page's own number. Under words they are faint (the clouds
+   at most 9 of 255 of a warm brown, as made), so every word keeps its contrast. The edge
+   takes no tone of its own: the paper's torn outline alone shapes it. */
 .page-wash[data-parchment]:not([data-sheet="dossier"]) main#main-content::before,
 .page-wash[data-parchment]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
   background:
     url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 512px 512px repeat,
     url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
-    linear-gradient(to right, color-mix(in srgb, var(--oc-field-entry) 22%, transparent) var(--wash-dl), transparent calc(var(--wash-dl) + 60px)),
-    linear-gradient(to left, color-mix(in srgb, var(--oc-field-entry) 22%, transparent) var(--wash-dr), transparent calc(var(--wash-dr) + 60px)),
-    linear-gradient(to bottom, color-mix(in srgb, var(--oc-ink-strong) 5%, transparent) var(--wash-dt), transparent calc(var(--wash-dt) + 60px)),
-    linear-gradient(to top, color-mix(in srgb, var(--oc-ink-strong) 5%, transparent) var(--wash-db), transparent calc(var(--wash-db) + 60px)),
     var(--sem-page-bg);
+}
+/* AT THE DESK, THE MARGINS (P3b): one strip of stronger clouds down each side of the paper, from its edge to short of the
+   words' column (the paper's band and 200 px of the margin; the words stand about 240 px inside the band on a Compendium
+   page from 1024 px up), each tile easing to nothing along a wandering line before its inner side. At a phone the words
+   fill the paper side to side, so it keeps the faint layer alone. */
+@media (min-width: 601px) {
+  .page-wash[data-parchment]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+    --parch-reach-l: calc(var(--wash-dl) + 200px);
+    --parch-reach-r: calc(var(--wash-dr) + 200px);
+    background:
+      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 512px 512px repeat,
+      url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+      url('/textures/parchment-margin-l.png') left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 768px repeat-y,
+      url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
+      var(--sem-page-bg);
+  }
 }
