@@ -7,6 +7,11 @@ A builder of the twenty-third chair (session of the chair: session_01FE9mEubYxA8
 FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` on `lane/census-2026-12-19` (never changed). Only rows marked
 TAKEN (FIXES 1) are this lane's: classes (i) and (v).
 
+FIXES 3 (seated by the chair's word of 15:51 UTC on 2026-12-19, from FIXES 1's closing tip `301fd17bb0ce`; start file
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` at `371ab33a8da6`, sha256 `53f5e946...47f2`, matched) is
+the lane's one writer now. FIXES 1's start file and seating bind it, with the chair's word of 15:51 and its ruling of
+16:01 UTC. Its unit (L) is the section below of that name.
+
 ## THE INTAKE (the measure first)
 
 The census's own `fixes.mjs`, run in scratch with one line added to write each row's elements, gives the same TAKEN
@@ -105,6 +110,69 @@ PICTURES: `pictures/class-v/` (8 files).
 STOPS of class (v), sent: v-11 and v-13 (the Data and privacy page's two switches: a switch's fill is its state);
 v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order).
 
+## THE CURRENT SEAT'S BLOT KEEPS TO ITS SEAT (the chair's word of 15:14 UTC: v-3 STANDS as a gold blot, ONE FAULT)
+
+Also read at 15:14: the footer ribbon (`8d11a9a9`) STANDS; v-12 (`b87edc25`) STANDS.
+
+The fault: at 390 the seat's blot left its seat (under the flow chevron beside "Library"; above the bar's top edge and
+below its foot on the Gallery page). The cure, in `src/App.jsx`, on the current seat alone: the patch's reach
+(`--blot-rx` -6px, `--blot-ry` -1px), so the patch's box is the seat's box at head and foot and 5 px inside it at each
+side (the chevron, a 6 px square turned 45 degrees on the seam, reaches about 4.25 px past it). The word does not move.
+THE CASE, red first: `tests/components/navFlowArrows.test.jsx`, "the current seat holds its blot inside its own box,
+clear of the chevron": red on the tip before the cure (no reach set), green with it; a plant of a 4 px side inset reds
+it, taken out, the file's sha256 shown equal. THE MEASURE, by pixels (a scratch tool of this lane: the seat's region
+captured with its patch hidden and shown; a pixel is the patch's where the two differ), at 390 and at 800 (where the
+bar is drawn; at 1440 it is not) on Forge, the Library, the Compendium, the Gallery and About:
+
+| page | old: patch pixels outside the seat / under the chevron (390; 800) | new (390; 800) |
+|---|---|---|
+| Forge | 257 / 55; 736 / 64 | 0 / 0; 0 / 0 |
+| Library | 708 / 81; 1,696 / 153 | 0 / 0; 0 / 0 |
+| Compendium | 694 / 0; 1,288 / 0 | 0 / 0; 0 / 0 |
+| Gallery | 531 / 0; 1,301 / 0 | 0 / 0; 0 / 0 |
+| About | 790 / 0; 1,120 / 0 | 0 / 0; 0 / 0 |
+
+FOR THE CHAIR'S EYE (sent): held inside the seat, the patch is about half its old size, and on the two narrowest seats
+the word's first and last letters stand on the patch's faded edge ("L" and "y" of "Library", "F" and "e" of "Forge"):
+`pictures/class-v-seat/` (old beside new at 390, the bar cropped; two crops of the new at three times).
+
+## UNIT (L), FIXES 3: B. THE CURRENT SEAT IS MARKED BY ITS WORD ALONE (the chair's word of 15:51 UTC, its ruling of 16:01 UTC)
+
+THE ORDER (15:51): the current word whole on its blot, the room taken from the flow chevron. BUILT AND MEASURED, NOT
+PUSHED: the chevron wholly inside the seat it leaves from (right 2, its tip about 0.5 px inside the seam), the blot inset 0
+at its sides and at head and foot, its own chevron in the words' ink. Measured on a build (360, 390, 800 by 844, each
+destination current): 0 blot pixels outside the seat or the band, 0 pixels of a neighbour's chevron in the seat, but glyph
+pixels on less than 0.98 of the ink's full alpha on every word at 360 (Forge 48 of 180, the lowest 0.18; Gallery the lowest
+0.16) and at 390, and on Forge, Realm, Compendium and About at 800. Sent to the chair; nothing more built.
+
+RULED (16:01, FOR STRIKING): (A) the chosen tabs' tight outline on the seat, inset 0, the chevron as built; pushed if every
+glyph pixel stands on 0.98 or more. TRIED AND MEASURED: at 360 and 390 the figures are the same to the pixel (the seat
+already wore its own tight outline there, by the phone's rule of `styles/blot.css`); at 800 Forge still has 12 glyph pixels
+on the fade (the lowest 0.90). A FAILS. (B) THEREFORE BUILT: at every width the bar is drawn, the current seat draws no
+fill, no box, no straight rule and no blot; its word stands in the gold ink, bold, as merge 18 drew it; the chevron back
+where merge 18 had it, gold on the current seat (`src/components/nav/NavFlowArrow.jsx` is again as at merge 18, letter for
+letter). In `src/App.jsx`: the seat's blot class and its blot properties off, its background transparent, its colour GOLD.
+The words do not move and no seat's width changes: every seat's box and every word's box measured old (merge 18) and new
+at 390 and 800 with Forge and with Library current, equal to the hundredth of a pixel. Neither A nor the unbuilt order was
+pushed: the lane goes from `301fd17b` to (B) in one commit.
+
+THE CASE, re-aimed by the ruling: `tests/components/navFlowArrows.test.jsx`, "the current seat is marked by its gold word
+alone: no fill, no rule, no blot", on the phone's bar and the tablet's: no blot class and no blot ink, no fill, no top,
+right or bottom rule, the word in GOLD and bold, its chevron in GOLD. It replaces FIXES 1's "the current seat holds its blot
+inside its own box, clear of the chevron", whose subject (the blot) the ruling takes away. Red first on `301fd17b` ("no
+blot: expected 'sf-blot' not to match"); green with the cure; a plant (the gold top rule put back on the current seat)
+reds it ("no top rule"), taken out, `src/App.jsx`'s sha256 shown equal. `tests/lint/arrowHeaderRetirement.test.js` and
+`tests/components/appShellResilience.test.jsx` green by name.
+
+FOR STRIKING (gaps closed by the smallest thing): the seat's top line kept at 2 px transparent (merge 18 drew it gold), so
+nothing moves; the case run on the tablet's bar beside the phone's.
+
+PICTURES: `pictures/unit-L/`: the bar at 390 and 800, old (merge 18, `2836fee819a9`) beside new, Forge then Library
+current (`<width>-<page>-old-new.png`), and three-times crops of the current seat, old and new (`<width>-<page>-<old|new>-x3.png`).
+Device scale 1. The tools (scratch, never committed): a seat measure that captures the bar with the current word, its
+patch and the chevrons hidden in turn (a glyph pixel is where the word's removal changes it; a patch pixel where the
+patch's removal does; alpha read against the ink #AE8222), and a picture script over two previews (merge 18 and the tip).
+
 ## THE SIGN-IN FORM'S GAP (the chair's word of 14:49 UTC: v-4 and v-6 at `82e8a72f` read whole, IT STANDS, ONE FAULT)
 
 The fault: the stacked actions' blots touched their neighbours. The measure: CURES AFTER 14's `n5Blots.measure.mjs`
@@ -117,6 +185,9 @@ two stacked actions is the smallest at which no two rectangles meet, at either w
 can touch its neighbour. After the cure, on a build of it: no pair of the form's actions meets, by rectangle or by
 pixel. One rule of `src/styles/signinSheet.css` (the sheet's own stylesheet); the shared Button is not touched, no word
 moves. Sign-in family: for the chair's reading whole. Pictures: `pictures/class-v-gap/` (8 files).
+READ WHOLE at 15:29 UTC: IT STANDS. THE CASE OWED, built after: `tests/design/signinBlotGap.test.jsx` holds (1) the
+sheet's actions are drawn as blots and (2) the rule stands at every width for both columns, at 12 px or more. Red on
+`b87edc25` (the rule absent), green at the tip; a plant of 11 px reds it, taken out, the stylesheet's sha256 shown equal.
 
 ## THE CHROME AND THE GALLERY, CLASS (v): v-3 AND v-12 BUILT; v-1 STOPPED (pushed with this STATE)
 
@@ -139,6 +210,10 @@ the blot's class (old ['type', 'aria-current', 'style'], new ['type', 'class', '
 Pictures: `pictures/class-v-chrome/` (8 files).
 
 ## SIGNED BY THE SEAT (N-96)
+
+- FIXES 3: `tests/components/navFlowArrows.test.jsx`, the seats' attribute pin: the current seat's attributes back to
+  ['type', 'aria-current', 'style'] (FIXES 1 had moved it to ['type', 'class', 'aria-current', 'style'] for the blot class);
+  cause: the chair's ruling of 16:01 UTC, (B), takes the class off. A note in the file names the ruling.
 
 - `tests/components/publicChromeFloor.census.test.js`: the roster row of `src/components/AnonTierTeaser.jsx`, chrome 2
   to 1 and prose 2 to 0, and the walk's lower bound 8 to 5: the three sites (i-16, i-23, i-37) that now draw at 14 px
@@ -166,12 +241,15 @@ No line is touched by both.
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
-   file, this STATE, then the chair's file from Z-26 on for entries naming FIXES 1. A ruling there on a STOP above
-   comes before anything else.
-2. Classes (i) and (v) are pushed, every row not stopped. What is left is the chair's rulings on the STOPS above:
-   build a stopped row only where the chair's file or message rules it taken, as written, and nothing more.
-3. The measure: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same path (it
-   imports `src/lib/` by a relative path), `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take
-   --only <pages>`; the same for a worktree of the lane's tip. A screenshot was taken after each page's walk by one
-   added line in scratch (env `SHOTS`). Never committed.
-4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`.
+   files (START-SUCCESSOR.txt, then START-FIXES-1.txt), this STATE, then the chair's file from Z-26 on for entries naming
+   FIXES. A ruling there comes before anything else.
+2. DONE by FIXES 3 (16:07 UTC on 2026-12-19): unit (L), answered by (B), pushed in one commit with its case, its plant and
+   its pictures (section UNIT (L) above). Nothing of unit (L) is left to build. FIXES 1's classes (i) and (v), the
+   sign-in form's gap and its case stand as before. Row i-3 and v-1 wait on nothing unless ruled. The nineteenth merge
+   takes this lane at `5e13543f0585` (named before unit (L)); the chair names any later sha.
+3. Nothing waits on the lane. A new unit comes only by the chair's word.
+4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: Playwright
+   with `executablePath: '/opt/pw-browsers/chromium'`, traces off, device scale 1; `npm run build` then `npx vite preview`
+   for a built site; a second checkout as a worktree outside the tree with `node_modules` linked (same lockfile).
+5. The measure of the census: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same
+   path, `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take --only <pages>`. Never committed.
