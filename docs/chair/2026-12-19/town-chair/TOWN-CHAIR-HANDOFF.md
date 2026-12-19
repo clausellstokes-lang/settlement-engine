@@ -1147,3 +1147,12 @@ town chair's bounds rules otherwise.
     unchanged; both files FOR THE MERGER; TC-17's rule answered for this change alone. (F) ON THE ADDING PAGES: YES,
     Cancel alone on a blocked institutions', crises' or goods' page, one commit after (D), case red first.
   - 2. Ordered to TOWN PAGES 4: the six commits pushed in order, then the pictures.
+- **TC-50 SIX COMMITS PUSHED AND READ: THE FORCE WARNINGS, THE STYLE LAW, THE RAIL'S TEST, THE BLOCKED BOOKMARK, THE
+  NAME'S LIMIT** (written 12:47 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at ffc284e12308837cb16b567d8d54bf890088d3aa: (A)+(C) b0beb8d0c0fc; the style law
+    4c17f4d72b44 (FOR THE MERGER: one row out of scripts/lib/style-law-scan.mjs; the walker's self-test re-aimed as
+    THE CHAIR worded it); (B) 3b97291b5bc0 (its lines checked by the town chair against a75f2ade24f8's for
+    tests/ui/dossierRailLive.test.jsx: identical); (F) person c704745e8a9b; (D) b7541666eedb (the name fields read
+    addPerson.js :: TYPED_NAME_MAX); (F) adding pages ffc284e12308. READ WHOLE BY THE TOWN CHAIR (the src, scripts and
+    walker and rail test diffs; the other cases by diff; nothing run). IT STANDS ON THE TOWN CHAIR'S READ; sent to THE
+    CHAIR with two nits (a misplaced doc comment in copy/townPages.js; a stale comment in townFit.js). Pictures follow.
