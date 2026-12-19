@@ -508,9 +508,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Save metadata — the LEAST table-relevant fact, pushed below.
                 Dropped entirely when no parseable timestamp exists, so an absent
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
-            {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+            {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only.
+                ON ONE LINE (FIXES 4, unit (LD); the chair's order of 17:12 UTC): at 14 px the widest date outgrew the phone's name cell
+                and its "AM" or "PM" broke onto a line alone; it no longer breaks, and the table gives the cell the few px it needs. */}
             {savedWhen && (
-              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6 }}>
+              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
                 {savedWhen}
               </div>
             )}

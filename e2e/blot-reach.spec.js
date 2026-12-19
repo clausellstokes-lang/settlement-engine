@@ -18,6 +18,7 @@
 import { test, expect } from '@playwright/test';
 
 const BLACK = 'rgb(27, 20, 8)';
+const CLEAR = 'rgba(0, 0, 0, 0)';
 const FREE = {
   user: { id: 'mock-blot-reach', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
   tier: 'free', role: 'user', displayName: 'Maker', isFounder: false, needsVerification: false, emailNotifications: true,
@@ -91,6 +92,16 @@ async function wakesAtCorners(page, kind, sel) {
   const n = await all.count();
   expect(n, kind).toBeGreaterThan(0);
   let loc = null; let g = null;
+  // RE-AIMED BY FIXES 4, unit (BK3): inside the bookmark nothing is painted past a control's box, so its area is its box (each side
+  // within 1 px), read on every control of the kind there; a kind drawn outside the bookmark keeps the rule that one reaches past it
+  const boxed = await all.evaluateAll((els) => els.map((el) => !!el.closest('.lk-dr, .lk-dr-frame .lk-sl-jump')));
+  if (boxed.every(Boolean)) {
+    for (let i = 0; i < n; i++) {
+      const c = await areaOf(all.nth(i));
+      expect(c.area.map((v, k) => Math.abs(v - c.box[k]) <= 1), `${kind} ${i}: inside the bookmark its area is its box`).toEqual([true, true, true, true]);
+    }
+    loc = all.first();
+  }
   for (let i = 0; i < n && !loc; i++) {
     const c = await areaOf(all.nth(i));
     if (c.area[0] < c.box[0] - 1 || c.area[1] < c.box[1] - 1 || c.area[2] > c.box[2] + 1 || c.area[3] > c.box[3] + 1) { loc = all.nth(i); g = c; }
@@ -99,11 +110,14 @@ async function wakesAtCorners(page, kind, sel) {
   await loc.scrollIntoViewIfNeeded();
   await page.mouse.move(1, 1);
   g = await areaOf(loc);
+  const inBox = await loc.evaluate((el) => !!el.closest('.lk-dr, .lk-dr-frame .lk-sl-jump'));
   for (const [x, y] of g.corners) {
     await page.mouse.move(x, y);
     await page.waitForTimeout(250); // past the ink's fade
     expect(await loc.evaluate((el) => el.matches(':hover')), `${kind}: the pointer at ${Math.round(x)},${Math.round(y)} wakes it`).toBe(true);
-    if (kind !== 'blot') expect(await patch(loc), `${kind}: black at ${Math.round(x)},${Math.round(y)}`).toBe(BLACK);
+    // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all"): a control
+    // inside the bookmark (a line of it, a section link) still wakes at each corner of its area, and draws no patch there
+    if (kind !== 'blot') expect(await patch(loc), `${kind}: ${inBox ? 'no patch (inside the bookmark)' : 'black'} at ${Math.round(x)},${Math.round(y)}`).toBe(inBox ? CLEAR : BLACK);
   }
   await page.mouse.move(1, 1);
 }
