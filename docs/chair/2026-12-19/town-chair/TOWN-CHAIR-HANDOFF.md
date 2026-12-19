@@ -1242,3 +1242,22 @@ town chair's bounds rules otherwise.
     takes the byte reading after the last step; the golden red by name at that step alone, its rows held for the
     owner's one signing. WHEN MERGE 19 LANDS: the town chair tries the whole order on it and sends THE CHAIR the one
     order with the meetings and the security files. The merge is THE CHAIR's merger's.
+- **TC-61 THE OWNER'S WORD ON THE ADDED PERSON; THE CHAIR'S RULINGS; TOWN PAGES 6 SEATED; THE ORDER TRIED ON MERGE 19**
+  (written 17:09 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS, by THE CHAIR (17:08 UTC), verbatim: about 16:58 UTC "The add a person page, where does it add
+    traits and personality and goals and the likes? Also, they can remain unaffiliated, anything not filled in are
+    simply blank. They can also type anything in. When they get an affiliation or connection to an institution, they
+    show in that institution's connection card in the institution tab what are your thoughts?"; about 17:00 UTC "Do
+    British spelling everywhere: American spelling everywhere." THE CHAIR'S RULINGS OF 17:05 UTC, for striking: (PB) a
+    hand-added person starts blank but for a name; (PN) no institution, as built; (PT) a typed line under each trait and
+    the role, guarded, bounds proposed and passed; a typed secret held back as a drawn one; (PC) the Institutions page's
+    "Connection:" row names every person the maker gives that institution ("Connections:" from two), a hidden person on
+    no reader's row and in no reader's answer. SECURITY CLASS: (PC)'s readers' side and the typed secret, measured first
+    by message only. British spelling for the town lanes' own words, -ize kept. Joins a later merge.
+  - 2. TOWN PAGES 6 SEATED at 17:09 UTC on lane/town-pages-2026-12-19 at dcc4ea25d0fabcee735d1e6aeace12e176272400 by
+    seats/SEAT-TOWN-PAGES-6.txt: first a measure only (M), then (PB), (PT), (PC) and the spelling on the town chair's
+    word. Nine seats in the program with it and THE CHAIR's spelling builder.
+  - 3. THE ORDER TRIED ON MERGE 19 (lane/fifth-join-2026-12-13 at 50766d2305f39dc80220a2dde8e16ba398fc9975), objects only:
+    edit-mode at its tip 19cb25f6f5de clean; town-house clean; town-pages dcc4ea25d0fa the same two meetings; town-weight
+    b958f360e5eb CLEAN, no auto-merge, no file under tests/security, supabase or src/components/auth. TOWN PAGES 5 (closed)
+    reported 23 meetings for the weight step on THE CHAIR's direct order: a different result, named to THE CHAIR.
