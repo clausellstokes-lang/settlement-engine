@@ -1,0 +1,308 @@
+/**
+ * townEditSession.js: THE WORKING COPY of a town edit (TOWN PEOPLE, unit P2; rules R7 and R2 of the town editor).
+ *
+ * One town edit at a time, held in memory under the store key `townEdit` and never in browser storage (the
+ * store's persist projection is an allowlist that does not name it). It begins from a saved town of the
+ * library, takes one change at a time through THE ONE DOOR (`domain/townEdit/door.js :: applyTownChange`),
+ * keeps every step so that one press steps back (down to the saved town), and ends by "Save" (one write of
+ * the town through the library's own writer for a saved row) or by "Cancel" (thrown away, nothing written).
+ *
+ * WRITTEN AGAINST THE DOOR ALONE. Nothing here names a kind of change: a kind another builder adds to the
+ * door's table reaches the working copy with no change here. The door can be handed in (`opts.door`), which
+ * is how a case proves that with a kind the working copy has never heard of.
+ *
+ * LAZY BY CONSTRUCTION. `src/store/index.js` does not compose this file and no eager module imports it, so
+ * it rides no first-paint byte (`tests/build/townEditSessionLazy.test.js`). The door, which brings the
+ * simulator with it, is not even imported here statically: it is asked for when the first change is made.
+ * The functions take the store's own `get` and `set` (bind them with `useStore.getState` and
+ * `useStore.setState`), as `editSlice.js` does.
+ *
+ * THE SAVED TOWN MAY MOVE UNDERNEATH (a regeneration, another tab's save, a tick of the Realm). The working
+ * copy remembers the saved town it began from by the mark the store already keeps of a save: the row's
+ * `timestamp` (the revision the canon commands compare and swap on), and the row's record itself, since
+ * two writers move the record without the timestamp (a draft's rename; the public prose stamp). "Save"
+ * writes only while both still hold; otherwise it writes nothing, keeps the working copy and refuses with
+ * `saved_town_moved`.
+ *
+ * WHAT "SAVE" WRITES: the record (`settlement`) and the row's `timestamp`, into the library's cached row by
+ * its writer `updateSavedSettlement` (whose allow list holds both keys), then the record alone durably by
+ * `persistSaveUpdate`, the order every writer of a saved row follows. Neither the share's hides
+ * (`gallery_member_overrides`) nor any other column is written. Where the town is the one open in the
+ * dossier, the live record follows, so that the dossier shows the saved town and no later write of the
+ * live record puts the old town back.
+ *
+ * CODES (never sentences): `edit_open`, `no_edit`, `no_save`, `no_settlement`, `canon_locked`,
+ * `change_in_flight`, `door_unavailable`, `no_step`, `saved_town_moved`, `save_refused`, `save_failed`, and
+ * every code of the door and of its kinds, handed through as they are.
+ */
+import { isCanonSave } from '../domain/campaign/canon.js';
+import { persistSaveUpdate } from './campaignSliceShared.js';
+
+/** The store key of the working copy. Absent (or null) is "no town edit open". */
+export const TOWN_EDIT_KEY = 'townEdit';
+
+/** @typedef {import('../domain/townEdit/delta.js').DeltaLine} DeltaLine */
+/** @typedef {import('../domain/townEdit/delta.js').LeftLine} LeftLine */
+/** @typedef {(save: unknown, change: unknown) => any} TownDoor the door (it may answer by a promise) */
+
+/**
+ * One step of the working copy: the change, the town after it, and what the door said of it.
+ * @typedef {{change: Record<string, unknown>, town: Record<string, any>, delta: DeltaLine[], left: LeftLine[]}} TownEditStep
+ */
+
+/**
+ * The working copy as the store holds it.
+ * @typedef {Object} TownEdit
+ * @property {string} saveId the saved row's id, as a string
+ * @property {Record<string, any>} base the saved row as it stood when the edit began (or after this copy's own write)
+ * @property {TownEditStep[]} steps every change taken, oldest first
+ * @property {boolean} inFlight a change or a save is being worked
+ */
+
+/** @type {Promise<{applyTownChange: TownDoor}>|null} */
+let doorPromise = null;
+/** The door, asked for at the first change; a failed load is asked for again at the next. */
+function loadDoor() {
+  if (!doorPromise) {
+    doorPromise = import('../domain/townEdit/door.js').catch((fault) => {
+      doorPromise = null;
+      throw fault;
+    });
+  }
+  return doorPromise;
+}
+
+/**
+ * @param {any} state
+ * @returns {TownEdit|null}
+ */
+function editOf(state) {
+  const edit = state ? state[TOWN_EDIT_KEY] : null;
+  return edit && typeof edit === 'object' ? edit : null;
+}
+
+/** @param {any} state @param {string} saveId @returns {Record<string, any>|null} */
+function rowOf(state, saveId) {
+  const rows = Array.isArray(state?.savedSettlements) ? state.savedSettlements : [];
+  return rows.find((row) => row && String(row.id) === saveId) || null;
+}
+
+/** @param {unknown} value @returns {value is Record<string, unknown>} */
+const isRecord = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+
+/**
+ * Is a town edit open? For a page that must keep every other editing closed while one is.
+ * @param {any} state
+ */
+export function selectTownEditOpen(state) {
+  return editOf(state) !== null;
+}
+
+/**
+ * The working copy for a page: the saved row's id, the town as it now stands (the last step's, or the saved
+ * town's when no change is taken), every step's delta and `left`, the count of steps, and whether a change
+ * or a save is being worked. Null when no town edit is open.
+ * @param {any} state
+ */
+export function selectTownEdit(state) {
+  const edit = editOf(state);
+  if (!edit) return null;
+  const last = edit.steps.length ? edit.steps[edit.steps.length - 1] : null;
+  return {
+    saveId: edit.saveId,
+    town: last ? last.town : edit.base,
+    steps: edit.steps.map((step) => ({ change: step.change, delta: step.delta, left: step.left })),
+    count: edit.steps.length,
+    inFlight: edit.inFlight,
+  };
+}
+
+/**
+ * Begin a town edit on a saved town of the library. One at a time.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {string|number} saveId
+ * @returns {{ok: true} | {ok: false, code: string}}
+ */
+export function beginTownEdit(get, set, saveId) {
+  const state = get();
+  if (editOf(state)) return { ok: false, code: 'edit_open' };
+  if (saveId == null) return { ok: false, code: 'no_save' };
+  const id = String(saveId);
+  const row = rowOf(state, id);
+  if (!row) return { ok: false, code: 'no_save' };
+  // A row the library holds frozen comes with no record (lib/saves.js, an inactive row): nothing to edit.
+  if (!isRecord(row.settlement)) return { ok: false, code: 'no_settlement' };
+  if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
+  set((draft) => {
+    draft[TOWN_EDIT_KEY] = { saveId: id, base: row, steps: [], inFlight: false };
+  });
+  return { ok: true };
+}
+
+/**
+ * Take one change through the door, on the town as the working copy now stands.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {unknown} change `{ kind, ...the kind's own fields }`
+ * @param {{door?: TownDoor}} [opts] the door, for a case; the real one is loaded at the first change
+ * @returns {Promise<{ok: true, delta: DeltaLine[], left: LeftLine[], count: number} | {ok: false, code: string, detail?: unknown}>}
+ */
+export async function applyTownEditChange(get, set, change, opts) {
+  const edit = editOf(get());
+  if (!edit) return { ok: false, code: 'no_edit' };
+  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
+  const last = edit.steps.length ? edit.steps[edit.steps.length - 1] : null;
+  const town = last ? last.town : edit.base;
+  const count = edit.steps.length;
+  set((draft) => { draft[TOWN_EDIT_KEY].inFlight = true; });
+  /** @type {any} */
+  let result;
+  try {
+    let door = opts && typeof opts.door === 'function' ? opts.door : null;
+    if (!door) {
+      try {
+        door = (await loadDoor()).applyTownChange;
+      } catch {
+        return { ok: false, code: 'door_unavailable' };
+      }
+    }
+    result = await door(town, change);
+  } finally {
+    // The copy may have been thrown away while the door was loading: write only into the edit that asked.
+    set((draft) => {
+      const held = editOf(draft);
+      if (held && held.saveId === edit.saveId && held.steps.length === count) held.inFlight = false;
+    });
+  }
+  if (!result || !result.ok) {
+    const code = result && typeof result.code === 'string' ? result.code : 'refused';
+    return result && result.detail !== undefined ? { ok: false, code, detail: result.detail } : { ok: false, code };
+  }
+  const now = editOf(get());
+  if (!now || now.saveId !== edit.saveId || now.steps.length !== count) return { ok: false, code: 'no_edit' };
+  const step = {
+    change: /** @type {Record<string, unknown>} */ (change),
+    town: result.town,
+    delta: Array.isArray(result.delta) ? result.delta : [],
+    left: Array.isArray(result.left) ? result.left : [],
+  };
+  set((draft) => { draft[TOWN_EDIT_KEY].steps.push(step); });
+  return { ok: true, delta: step.delta, left: step.left, count: count + 1 };
+}
+
+/**
+ * One step back. With no step taken there is nothing to step back from (`no_step`): the working copy is the
+ * saved town.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @returns {{ok: true, count: number} | {ok: false, code: string}}
+ */
+export function stepBackTownEdit(get, set) {
+  const edit = editOf(get());
+  if (!edit) return { ok: false, code: 'no_edit' };
+  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
+  if (!edit.steps.length) return { ok: false, code: 'no_step' };
+  set((draft) => { draft[TOWN_EDIT_KEY].steps.pop(); });
+  return { ok: true, count: edit.steps.length - 1 };
+}
+
+/**
+ * "Cancel": the working copy is thrown away and nothing is written.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @returns {{ok: true} | {ok: false, code: string}}
+ */
+export function cancelTownEdit(get, set) {
+  if (!editOf(get())) return { ok: false, code: 'no_edit' };
+  set((draft) => { draft[TOWN_EDIT_KEY] = null; });
+  return { ok: true };
+}
+
+/**
+ * The lines of `left` of every step that stands, each once, found by its address (the thing, the cause, the
+ * where), never by its place. Among them are those on the maker's hides and words (for the people's kinds:
+ * `hide_on_removed`, `makers_words_on_removed`, `makers_words_name_removed`).
+ * @param {TownEditStep[]} steps
+ * @returns {LeftLine[]}
+ */
+function leftOfSteps(steps) {
+  const seen = new Set();
+  /** @type {LeftLine[]} */
+  const lines = [];
+  for (const step of steps) {
+    for (const line of step.left) {
+      const address = JSON.stringify([line.thing, line.cause, line.where ?? null]);
+      if (seen.has(address)) continue;
+      seen.add(address);
+      lines.push(line);
+    }
+  }
+  return lines;
+}
+
+/**
+ * Is the saved row still the one the working copy began from (by its timestamp and its record)?
+ * @param {Record<string, any>|null} row @param {Record<string, any>} base
+ */
+function stillTheSavedTown(row, base) {
+  if (!row) return false;
+  if (String(row.timestamp ?? '') !== String(base.timestamp ?? '')) return false;
+  if (row.settlement === base.settlement) return true;
+  return JSON.stringify(row.settlement) === JSON.stringify(base.settlement);
+}
+
+/**
+ * "Save": one write of the town through the library's writer for a saved row, while the saved town is still
+ * the one the working copy began from. After a save the edit is closed and `left` lists what the steps left
+ * (the lines on the maker's hides and words among them). With no step taken nothing is written and the edit
+ * is closed (`written: false`). A save whose durable write fails keeps the working copy (`save_failed`);
+ * the library's cached row already holds the town, and the store's outbox tries the write again as it does
+ * for every saved row.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
+ */
+export async function saveTownEdit(get, set) {
+  const state = get();
+  const edit = editOf(state);
+  if (!edit) return { ok: false, code: 'no_edit' };
+  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
+  if (!edit.steps.length) {
+    set((draft) => { draft[TOWN_EDIT_KEY] = null; });
+    return { ok: true, written: false, left: [] };
+  }
+  const row = rowOf(state, edit.saveId);
+  if (!stillTheSavedTown(row, edit.base)) return { ok: false, code: 'saved_town_moved' };
+  if (isCanonSave(row)) return { ok: false, code: 'canon_locked' };
+  const settlement = edit.steps[edit.steps.length - 1].town.settlement;
+  const timestamp = new Date().toISOString();
+  const write = state.updateSavedSettlement;
+  if (typeof write !== 'function') return { ok: false, code: 'save_refused' };
+  const refused = write(row.id, { settlement, timestamp });
+  if (refused && typeof refused === 'object' && refused.ok === false) return { ok: false, code: 'save_refused' };
+  const written = rowOf(get(), edit.saveId);
+  set((draft) => {
+    if (draft.activeSaveId != null && String(draft.activeSaveId) === edit.saveId) draft.settlement = settlement;
+    const held = editOf(draft);
+    if (held && held.saveId === edit.saveId) {
+      held.inFlight = true;
+      // This copy's own write moves the mark: the saved town is now the one it wrote.
+      if (written) held.base = written;
+    }
+  });
+  const ok = await persistSaveUpdate(row.id, { settlement });
+  const left = leftOfSteps(edit.steps);
+  if (!ok) {
+    set((draft) => {
+      const held = editOf(draft);
+      if (held && held.saveId === edit.saveId) held.inFlight = false;
+    });
+    return { ok: false, code: 'save_failed' };
+  }
+  set((draft) => {
+    const held = editOf(draft);
+    if (held && held.saveId === edit.saveId) draft[TOWN_EDIT_KEY] = null;
+  });
+  return { ok: true, written: true, left };
+}

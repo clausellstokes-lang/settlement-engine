@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2 from that commit)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3 from that commit)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -9,6 +9,11 @@ screen.
 TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seating message, start file
 `START-SUCCESSOR.txt` at the record's `bb9f9209bb69`, sha256 `53f5e946...47f2`, matched), took the lane at
 `a6a31880bb68bec78c2d1b8e85eee1f3175fba05`, read by name and equal.
+
+TOWN PEOPLE 3 (seated 2026-12-19 by the twenty-third chair's seating message, the same start file, sha256 matched)
+took the lane at `6088c08e74be7e29acc3136c94584ec711956c02`, read by name and equal. The chair's word of 23:58 UTC on
+2026-12-18 binds it: choice 14 stands with two bounds; then (P2) as five words of the chair's give it; then A1, A3
+and (P3).
 
 ## Pushes
 
@@ -30,7 +35,8 @@ TOWN PEOPLE 2, the successor (seated 2026-12-18 by the twenty-third chair's seat
 11. 5c, THE SETTLE'S HOLD, with what its red first found: `21e1160ecf4d`.
 12. THE MEASURE 5d (what the simulator works out from the people), nothing built: `959e9eac2c3a`; the table sent to
     the chair. RULED at 23:45 UTC: four parts follow, the receipt stands as the birth's record, THE QUARRELS BY Q-1 to Q-5.
-13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: this push.
+13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: `6088c08e74be`.
+14. TOWN PEOPLE 3: (P2) THE WORKING COPY: this push, its sha sent to the chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -143,6 +149,54 @@ record in place, and hands back `{ ok: true, settlement, delta, left }` (the add
 code, detail? }`. Join its `delta` and its `left` to your own. What the removal's `leftOnRow` lists (the share's hides)
 only the door adds, and only for the door's own kind: name it in your own `leftOnRow` if your change removes a person.
 
+(P2) THE WORKING COPY (TOWN PEOPLE 3), `src/store/townEditSession.js`. FOR THE PAGES' BUILDER, every function takes
+the store's own `get` and `set` (bind `useStore.getState`, `useStore.setState`, as `EditModeShell.jsx` binds
+`editSlice.js`), and none throws:
+- `beginTownEdit(get, set, saveId)`: `{ ok: true }` or `{ ok: false, code }`, codes `edit_open` (one at a time),
+  `no_save` (no such row in `savedSettlements`), `no_settlement` (the row carries no record: a row the library holds
+  frozen comes so from `lib/saves.js`), `canon_locked` (`isCanonSave` on the row).
+- `applyTownEditChange(get, set, change, opts?)` (async): one change through the door on the town as it now stands;
+  `{ ok: true, delta, left, count }` or `{ ok: false, code, detail? }`, codes `no_edit`, `change_in_flight` (a change
+  or a save is being worked), `door_unavailable` (the door's chunk did not load; asked again at the next change), and
+  every code of the door and its kinds handed through. `opts.door` hands in a door (for cases).
+- `stepBackTownEdit(get, set)`: one step back; `{ ok: true, count }`, or `no_edit`, `change_in_flight`, `no_step`
+  (none taken: the copy is the saved town).
+- `cancelTownEdit(get, set)`: thrown away, nothing written; `{ ok: true }` or `no_edit`.
+- `saveTownEdit(get, set)` (async): `{ ok: true, written, left }` (with no step taken: nothing written, `written:
+  false`) or `{ ok: false, code }`, codes `no_edit`, `change_in_flight`, `saved_town_moved` (nothing written, the copy
+  kept), `canon_locked`, `save_refused` (the writer refused), `save_failed` (the durable write failed; the copy kept;
+  "Save" can be pressed again). `left`: every `left` line of the steps that stand, once each, by address (thing,
+  cause, where); the lines on the maker's hides and words are those with the causes `hide_on_removed`,
+  `makers_words_on_removed`, `makers_words_name_removed`.
+- `selectTownEditOpen(state)`: is a town edit open (for keeping every other editing closed while it is). A page that
+  must not import this lazy module reads the store key alone: `state.townEdit` (the exported `TOWN_EDIT_KEY`) is
+  absent or null when none is open.
+- `selectTownEdit(state)`: null, or `{ saveId, town, steps, count, inFlight }`: `town` the saved row as the copy now
+  stands (`town.settlement` the record), `steps` each `{ change, delta, left }`.
+
+HOW IT IS BUILT. THE DOOR ALONE (the chair's (a)): no kind is named; the case carries a kind the copy has never heard
+of (`paint-sign`) through the door's own seam for cases, `runTownChange(kindsByWord(...))`, handed in as `opts.door`.
+LAZY (the chair's (b)): `src/store/index.js` does not compose the file and no eager module imports it (the precedent is
+`editSlice.js`); its state rides the store key `townEdit`, set by its own functions, absent from the store's first
+state and from the persist projection (an allowlist), so never in browser storage; the door is asked for by a dynamic
+import at the first change. THE SAVED TOWN MOVING (the chair's (c)): MEASURED, the mark the store keeps of a save is
+the row's `timestamp` (the revision the canon commands compare and swap on, `canonEventCommandTransaction.js`
+`expectedRevision`; from the server's `updated_at`, set again by every lifecycle, regeneration and Realm writer), and
+TWO WRITERS MOVE THE RECORD WITHOUT IT: a draft's rename (`settlementRenameHelpers.js`, the row's `settlement` with no
+`timestamp` where the town is not canon) and the public prose stamp (`adoptPublicProseAck`). So the copy remembers the
+row as it began and "Save" writes only while the row's `timestamp` AND its record (by reference, else by content) are
+unchanged; no mark is added. A row read again with the same of both (a hydration) is still the saved town. THE ALLOW
+LIST (the chair's (d)): MEASURED, "Save" writes `settlement` and `timestamp` into the cached row by
+`updateSavedSettlement`, both on `SAVED_SETTLEMENT_PATCH_KEYS`, then `settlement` alone by `persistSaveUpdate` (the
+cloud columns `data` and `neighbour_links`): NO KEY IS ADDED. The share's hides (`gallery_member_overrides`) and every
+other column are not written. A FROZEN ROW (the chair's (e)): MEASURED, the library's client writer refuses no row
+itself; a row the library holds frozen (`access_state` not active) is handed to the store with `settlement: null`
+(`lib/saves.js :: saveEntryFromSupabaseRow`), so the copy refuses it at the begin (`no_settlement`), as the door
+would; a canon town is refused at the begin and again at "Save". The server's own refusal of a frozen row is not
+measured here (the server half is EDIT MODE 9's). THE ORDER OF "SAVE" follows every writer of a saved row: the cached
+row first (so the public prose ack finds the record it wrote), then the durable write; where the town is the one open
+in the dossier (`activeSaveId`), the live `settlement` takes the saved record too.
+
 THE TABLE OF WHAT A REMOVAL LEAVES, over the 492 removals of the fourteen towns (the chair's 5 (b)):
 
 | cause of `left` | count |
@@ -207,6 +261,16 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | D-1: a kind that throws is `kind_failed` with its message, the town unchanged | `tests/domain/townEdit/door.test.js` | 7 of 23 red at `650e57eb` with the new cases | the catch rethrowing: 1 red; sha `80d68a9cf38601b7` before and after |
 | D-2: `left` handed through; none given is `[]`; five malformed shapes are `bad_left` | same | as above | the check taken out: 5 red; no empty list given: 2 red; sha equal |
 
+| (P2) the copy begins, shows open, is not in the persist projection; one at a time; an unknown row, a frozen row (`settlement: null`) and a canon row refused | `tests/store/townEditSession.test.js` | the file does not load at `6088c08e74be` (no module) | (held by the cases below) |
+| (P2) THE DOOR ALONE: a kind the copy never heard of carried through `runTownChange`, step by step, refusals handed through, stepped back down to the saved town, the saved row never changed | same | as above | |
+| (P2) a second change while one is worked is refused | same | as above | the in-flight check taken out: red; sha `49f144efc71f1a07` before and after |
+| (P2) "Cancel" writes nothing | same | as above | |
+| (P2) "Save": one durable write carrying `settlement` alone, the cached row by keys of the allow list, the hides untouched, the edit closed, `left` by address once; the live record follows only for the open town; no step, no write | same | as above | |
+| (P2) (c) THE SAVED TOWN MOVED (its timestamp; its record alone; the row gone): `saved_town_moved`, nothing written, the copy kept; a row read again equal still saves | same | RED with the check not yet in place (its body `return true`) | the check taken out: red; the record's comparison taken out: red; sha equal |
+| (P2) a failed durable write keeps the copy; "Save" again writes | same | as above | the copy closed on failure: red; sha equal |
+| (P2) the real door, loaded at the first change: a person of the forged thorp removed and saved once | same | as above | |
+| (P2) (b) the working copy and the door are no eager modules; the door asked for by a dynamic import alone | `tests/build/townEditSessionLazy.test.js` | the file does not load at `6088c08e74be` (no module) | a static import of the door planted: 1 red; sha `49f144efc71f1a07` before and after |
+
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
 person's allegiance, and the rare secret's renaming.
 
@@ -218,6 +282,13 @@ forge's cases run by name after it (below). The kinds call the forge's own funct
 GATES BY NAME, red on the base and not this lane's (COMMON: no repair of unrelated gate failures):
 `tests/lint/domainAnyCastBaseline.test.js` and `tests/lint/domainStrictBaseline.test.js`, 4 red on
 `6a69553748aa` and the same 4 here; no file of this lane is named in them.
+THE FIRST-PAINT BUDGET'S OWN CASES BY NAME (the chair's (b)): `tests/build/vendorPdfLazy.test.js` under `VERIFY_DIST=1`
+over a fresh `npm run build`, and `tests/build/townEditSessionLazy.test.js`. The first: 49 green, 6 red (the raw, gzip
+and Brotli closure budgets, the engine chunk's band, the guidance sentinel, and the goods roster's row for
+`addPerson.js`), the SAME 6 by name on `6088c08e74be` built in a scratch worktree, with the same closure to the byte
+(raw 1,322,746 against 1,175,492; gzip 415,716; Brotli 348,272) and the same list of emitted files: the working copy
+moves no first-paint byte. Those 6 are the combined copy's, signed at the merge, not this lane's; the goods roster's
+row for `addPerson.js` (TOWN PEOPLE 1's add) is named FOR THE MERGER.
 THE FORGE'S CASES BY NAME after the one word of T9 (TOWN PEOPLE 2): `tests/generators/assemblyCoherenceRngIsolation.test.js`
 and `tests/lint/entropyRootCensus.walker.test.js` green; `tests/generators/pipelinePinnedMode.test.js`,
 `generationForkCensus.test.js` and `nameHeldThroughAssembly.test.js`: 6 red (the golden corpus cases) at
@@ -392,9 +463,22 @@ battery already found at birth) and nothing else. Told to the chair.
 13. (TOWN PEOPLE 2) A4's visible characters read as: no character of the Unicode format class (`\p{Cf}`), on top of
     the control characters already refused.
 
-14. (TOWN PEOPLE 2, 5c) An added person whose "How they deal" line another prints is born again (up to eight tries),
+14. (TOWN PEOPLE 2, 5c; STANDS by the chair's word of 23:58 UTC, with two bounds: (a) a re-birth never draws again what the maker gave (a typed name, the role, the institution, later a chosen attribute); (b) where every try repeats a line the add stands, never refused, and `left` lists it with the newcomer's address; NOT YET BUILT, next after (P2)) An added person whose "How they deal" line another prints is born again (up to eight tries),
     not settled to another row in place: the first draw's guard cannot see a twin's words, and a re-birth is the add's
     one road for a clash, as for a name. A name and its line clash together on one loop.
+
+15. (TOWN PEOPLE 3, P2) The working copy is a lazy module with its own store key, not a slice composed in
+    `src/store/index.js`: a composed slice, however thin, rides first paint, whose byte budget stands at its measured
+    figure.
+16. (TOWN PEOPLE 3, P2) "Save" writes the cached row first, then the durable write (the order of every writer of a
+    saved row, so the public prose ack lands); so a FAILED durable write leaves the cached row holding the saved town
+    while the store's outbox tries the write again, as for every saved row. The copy is kept and marked as that row,
+    so "Save" can be pressed again; "Cancel" after it leaves the library holding the written town.
+17. (TOWN PEOPLE 3, P2) Where the town is the one open in the dossier, "Save" sets the live `settlement` too, or a
+    later write of the live record would put the old town back.
+18. (TOWN PEOPLE 3, P2) "Save" with no step taken writes nothing and closes the edit (`written: false`).
+19. (TOWN PEOPLE 3, P2) The mark compared is the row's `timestamp` AND its record (measured: two writers move the
+    record without the timestamp). A public prose stamp landing during an edit counts as a move (the safe side).
 
 ## FOR THE MERGER
 
@@ -409,6 +493,11 @@ battery already found at birth) and nothing else. Told to the chair.
 - The share's hides: `removePerson.js :: leftOnRow` reads the row's `gallery_member_overrides` (the per person key and
   `$veil.deltas`). Where the Edit mode lanes move hides or the maker's words to other columns (225, D1), the merger
   points `leftOnRow` at them and the R-9 case with it.
+- `src/domain/goods.schema.js`, the goods roster: `tests/build/vendorPdfLazy.test.js` (WEAVE ST-2) asks a row for
+  `src/domain/townEdit/addPerson.js` (`R | l | none | member`), red since TOWN PEOPLE 1's add; not this lane's file to
+  write without the chair's word.
+- `src/store/townEditSession.js` is composed by no store file; a page imports it from a lazy chunk only
+  (`tests/build/townEditSessionLazy.test.js`).
 - `src/domain/townEdit/delta.js :: THING_KINDS` and `tests/helpers/townEditProof.js :: COLLECTIONS`: a builder whose
   change touches a new list adds one row to each.
 
@@ -437,29 +526,33 @@ None.
 
 ## RESUME PLAN
 
-TOWN PEOPLE 2 CLOSED at its line on this push. A successor on another account starts here alone.
+TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
-   (51 green, about 30 s); and `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s).
+   (51 green, about 30 s); `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s);
+   `tests/store/townEditSession.test.js` (12 green, about 5 s); `tests/build/townEditSessionLazy.test.js` (2 green).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
-   for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message to TOWN PEOPLE 2 stand in this STATE: the
-   removal read whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the
-   measure 5d ruled and the quarrels' rule Q-1 to Q-5 (23:45 UTC), found empty by construction. Newer words govern.
+   for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message stand in this STATE: the removal read
+   whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the measure 5d ruled
+   and the quarrels' rule Q-1 to Q-5 (23:45 UTC), found empty by construction; THE WORD OF 23:58 UTC: the close
+   received, choice 14 stands with two bounds, the order (P2) then A1, A3, (P3). Newer words govern.
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 (the format class) and 5c; THE REMOVAL (R-1 to R-10, the
    seat, R-9's pin, T4's pin at 0, the rare road, the handler rule and its cure, the render cases of eight kinds); the
-   measure 5d and the quarrels' pin.
-5. NEXT: (P2) THE WORKING COPY (R7, R2), per `START-TOWN-PEOPLE-1.txt` on the chair's record: in the store, one town edit
-   at a time in memory, never in browser storage; it begins from the saved town, takes one change at a time through
-   the door (`applyTownChange`), keeps each step so that one press steps back down to the saved town, and ends by
-   "Save" (ONE write of the town through the library's existing writer for a saved town; the maker's hides and words
-   not written by it) or "Cancel" (thrown away, nothing written); a failed save keeps the working copy; after a save,
-   what the maker's hides and words no longer sit on is given as a list for the page (the door's `left`, by address,
-   never by position). Name the functions in STATE for the pages' builder. A new stored setting or shape is the
-   owner's: stop and name it.
-6. THEN: A1 (the full-detail table first, pushed; then each printed line dealt to the newcomer by its writer; the
-   security case on the reader's page, a find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where
-   the forge ranks every member; then the empty seat's case in `removePerson.test.js` (A3's first half) flips: an add
-   into the governing power holds the seat again); then (P3), a person's attributes, another option.
+   measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
+   the pages' builder.
+5. NEXT: CHOICE 14's TWO BOUNDS (the chair, 23:58 UTC (2)): (a) a re-birth never draws again what the maker gave (a
+   typed name, the role, the institution; later a chosen attribute): ONE CASE if none pins it (the plan: a case file
+   that wraps `generateSingleNPC` to count births, so a re-birth is seen to happen, with a typed name, a role and an
+   institution given, and all three stand on the newcomer); (b) where every try repeats a "How they deal" line, the
+   add stands, never refused, and its `left` lists the newcomer (`{ thing: { kind: 'person', id }, cause: <a code> }`):
+   ONE CASE, RED FIRST (the plan: the same file forces every birth's line to a held one, the settle step held as it
+   is or wrapped to pass it through).
+6. THEN, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
+   pushed ALONE; then each printed line dealt to the newcomer by its writer; the security case on the reader's page, a
+   find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where the forge ranks every member; then the
+   empty seat's case in `removePerson.test.js` flips: an add into the governing power holds the seat again); then
+   (P3), a person's attributes, another option (a re-birth there never draws again an attribute the maker chose).
+   End the turn after (P3)'s push, at a STOP, or at a find that needs the chair's word.
 7. Every push's full sha goes to the chair at once. Messages to the chair only, by `send_message`, to the chair's
    session that the successor's seating message names.
