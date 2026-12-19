@@ -100,8 +100,8 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
-- NOW (TC-54, the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
-  (lane/town-pages-2026-12-19 at a590b400c2299a4d539424e08bdd1a23613cb679): crises, trade goods, the seam of weight, the
+- NOW (TC-54 to TC-59; the town merge's order tried in TC-57 and TC-58, to be tried again on merge 19; the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
+  (lane/town-pages-2026-12-19 at dcc4ea25d0fabcee735d1e6aeace12e176272400, TOWN PAGES 5 closed there): crises, trade goods, the seam of weight, the
   cure's town-editor side (by message only; label alone in files), the person's page and a new person, the words and
   fixes since (TC-21 to TC-54). NO BUILDER IS SEATED: TOWN PAGES 3 closed at 1398195effaa, TOWN PAGES 4 at a590b400c229.
   THE TOWN CHAIR IS IDLE by THE CHAIR's word of 12:59 UTC, for the owner's strikes and merge 3's questions; a successor

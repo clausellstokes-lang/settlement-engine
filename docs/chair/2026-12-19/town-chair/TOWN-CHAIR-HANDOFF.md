@@ -1229,3 +1229,9 @@ town chair's bounds rules otherwise.
     the signed shift; the seam needs only the four domain files, byte-identical on a590b400c229 and b958f360e5eb. Its
     code: weightPass.js, generateSettlementPipeline.js, vite.config.js (a lazy chunk), two case files; nothing under
     tests/security, supabase, src/components/auth; package files untouched; the golden red by name only at that step.
+- **TC-59 TOWN PAGES 5 PUSHED AND CLOSED: THE PAGES' SHA FOR THE TOWN MERGE** (written 16:11 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at dcc4ea25d0fabcee735d1e6aeace12e176272400, TOWN PAGES 5 CLOSED there. READ WHOLE BY THE
+    TOWN CHAIR: TownAddingPage.jsx "Priority slider" to "Priority" (one line), townFit.js "one sentence each" (comment),
+    STATE. No case pinned the word (for striking: none written). By the builder's word 45 files, 674 cases green by name.
+    Re-tried on merge 18 + edit-mode 4787ec6b + town-house 792a7dd0: the same two meetings only. NO BUILDER SEATED; the
+    town chair idle until merge 19's sha, for the last trial of the whole order (TC-57, TC-58).
