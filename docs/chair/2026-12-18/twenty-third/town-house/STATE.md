@@ -505,8 +505,29 @@ A successor on another account starts here alone.
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
    tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
-4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message). NEXT: (v) (H3) THE
-   ABSORBING, ON THE CHAIR'S WORD AND NOT BEFORE (step 5), and whatever the chair rules on the measures. THE ORDER AS SEATED, for the record of the chair's word of 23:12 UTC (in the seating message of
+4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message). NEXT, BY THE CHAIR'S WORD
+   OF 00:39 UTC ON 2026-12-19 (both choices of (iii) stand; (H3) ordered after the holds):
+   (vi) THE TWO HOLDS, ONE UNIT, ONE PUSH, its sha to the chair, then go on:
+   (a) THE CRISES AS THE RECORD HOLDS THEM: in `houseWorking.js :: workTown`'s hold, on each crisis step
+   (`CRISIS_STEPS`), also set `ctx.stressTypes`, `ctx.effectiveConfig.stressTypes`, `ctx.effectiveConfig.stressType`
+   and `ctx.effectiveConfig.migrationDirection` (deleted where the record's config has none) from the record's own
+   `config`, so that after the confirm pass the working holds exactly the record's crises. Tried in scratch: it makes
+   city/coastal/port (`amend-m2-8`) come back equal. CASES, red first, a plant on each: city/coastal/port worked over
+   its own roster equals its record in every worked part; a constructed town whose working's crises equal the
+   record's after the confirm pass (watch the run's `onStep` at `stressConfirmPass`, or compare `stressTypes`).
+   (b) THE POWERS BY THE NAMES THE PEOPLE CARRY: before the quarrels are drawn (`assembleSettlement ::
+   generateConflicts`, which runs before `resolveFactionLabelsAtClose`), read the held people's `memberships[].power`
+   through the working's own rename at the close (old name to new). One way: in the hold, at the step before
+   `assembleSettlement`, a dry `resolveFactionLabelsAtClose` on a COPY gives the rename map; set the pinned people's
+   memberships back to the old names for the draw and put them back after. IF IT COSTS MORE THAN ONE BOUNDED STEP ON
+   A COPY OR NEEDS A FILE NOT THIS LANE'S, STOP AND SEND THE FACTS. CASE, red first, with a plant, on one of the eight
+   forged towns: `town-house-h0-sample-19` (`{ settType: 'hamlet' }`, power "Military/Guard" renamed "Military
+   Party"; the record holds a quarrel, the working none). Others: samples 20, 25, 26, 31, 43, 67, 109.
+   (c) THE COUNT AGAIN by `scripts/cause-own-roster.mjs 0 14 120` (and the scratch "held" count), by message, the
+   figures as they come out; the chair expects the late floor alone (2 of 14, 12 of 120).
+   (v) THEN (H3) THE ABSORBING, step 5. Its push's message ENDS THE TURN, with: the cases by name, what the delta's
+   remove line carries for an absorbed form, the kept-apart mark's name, and what a later kind (a crisis, a trade good)
+   needs of this lane's files. THE ORDER AS SEATED, for the record of the chair's word of 23:12 UTC (in the seating message of
    TOWN HOUSE 2, repeated here):
    (ii) THE CAUSE ON city/coastal/port, A MEASURE BY MESSAGE, nothing built: the town worked over its own roster in
    its stored order must come back as its record but for the receipt; it does not. Find the first step after which
