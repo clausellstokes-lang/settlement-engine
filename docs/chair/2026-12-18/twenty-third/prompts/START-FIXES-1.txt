@@ -1,0 +1,44 @@
+FIXES 1's START FILE (a builder of the twenty-third chair; the text of point 5 of its seating message after the words
+that open it; written 14:07 UTC on 2026-12-19)
+
+WHY YOU ARE SEATED. At about 00:16 UTC on 2026-12-19 the owner wrote, letter for letter: "make sure there is a visual
+and linguistic visual consistency pass as well comprehensively throughout the site, this includes the labels and none
+dossier description prose of the dossier (labels or anywhere that there are instructions and the likes)." The owner's
+order of 2026-12-15 puts the wording lessons on every surface EXCEPT a settlement's page. CENSUS 1 measured the site
+(`lane/census-2026-12-19`) and wrote its table of fixes, FIXES.md, under `docs/chair/2026-12-18/twenty-third/census/`;
+the chair ruled it by class (Z-24 point 7 of this chair's file, which you read whole) and the census wrote each row's
+state into it at `46e94ce556223b12da93b9c1a4da7dac0877f952`. YOU BUILD THE ROWS MARKED TAKEN, AND NOTHING ELSE: no row
+marked NOT NOW, HELD or OUT, no row on a settlement's page, no improvement of your own. Where a TAKEN row leaves a
+gap, the smallest thing closes it and you name it in your message.
+
+YOUR LANE is `lane/fixes-2026-12-19`, from the seventeenth merge (`e194d5ee4a664675130be0dfd1dfc492131a8cfe`, the
+combined copy of the site). Read FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` (git show), its rows and their
+states; then T-48 and T-49 of the twentieth chair's file
+(`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`; T-49 point 4 is THE ONE LIST); then
+`docs/chair/2026-12-18/twenty-third/words/TABLE.md` on `lane/words-2026-12-19` (the words already ruled and built by
+WORDS NEW 1 and 2: never move one of them).
+
+THE BUILD IS TWO CLASSES, YOURS ALONE, ONE PUSH A CLASS, in this order: (i) the floors on the site's own pages (the
+ink to the lightest house ink that reaches 4.5 to 1, or the size to the floor; measure each by its pixels, old and
+new, at 1440 and 390); then (v) the boxes, and the words on controls of more than one kind. Classes (iii) and (iv) are
+FIXES 2's, on its own lane beside you: where one of your rows and one of its rows stand in the same line, the row is a
+STOP for you and FIXES 2 builds it. Each push holds its class's rows, the cases that pin their old words moved to the
+new with a note naming this ruling (no assertion deleted, skipped or weakened), and pictures old beside new of each
+changed page at 1440 and 390 under `docs/chair/2026-12-18/twenty-third/fixes/pictures/` (device scale 1). Run cases by
+name, never through a pipe, through `sh scripts/gate-tail.sh` with `--maxWorkers=3`; the hook runs the gates. One
+message to the chair a push, with its full sha, its rows by number, and what fails on the base too.
+
+A STOP (build nothing of that row, send it to the chair by message and go on with the rest): a row that would move a
+word of a plan, a price, money, legal text (Terms, Privacy, Refunds), consent or sign-in; a row that would claim a
+protection, or weaken what a page tells a maker about what it shows or hides; a row in a line the owner ruled; a row
+in a file another builder is changing at your seating (point 6 of your seating message names them: the bookmark's
+files, the Compendium's page and its Operations switch, the paper's style files, everything under `supabase/` and
+`tests/security/`, the town editor's files); a row that needs a guard's register or allow row.
+
+NOT YOURS: a settlement's page and the town's own words; the Pricing page's words; the Guide's line naming Custom
+content under a plan; the paintings; the map; every other lane. No picture is framed on the criminal class's rows, and
+the rows about slavery stay out of every picture and example.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/fixes/STATE.md` on your lane, with a RESUME PLAN at its foot,
+current AT EVERY PUSH and written for a builder on another account that holds none of this account's messages. THIS
+ACCOUNT'S WEEKLY ALLOWANCE IS SHORT AND A STOP MAY COME WITHIN A FEW HOURS.

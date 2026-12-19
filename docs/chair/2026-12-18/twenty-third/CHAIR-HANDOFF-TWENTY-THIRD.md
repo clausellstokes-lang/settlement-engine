@@ -3397,3 +3397,52 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     `cb61a9557447` (CENSUS 1 at work); master `813e14228b42`.
   - 14. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-26 THE CENSUS'S TABLE OF FIXES WITH EACH ROW'S STATE, TAKEN ON MERGE 17, AND CENSUS 1 CLOSED; THE START FILES OF
+  FIXES 1 AND FIXES 2; THE GUIDE'S LINE ON SHARING (written 14:09 UTC on 2026-12-19).**
+  - 1. Z-25 IS PUSHED: the record stood at `e661dea296877e07af1e4fc313172e785420ed35` before this entry. THIS ENTRY IS
+    A CHECKPOINT, made to file two start files before their builders are seated. READ THIS ENTRY FIRST, THEN Z-25 AND
+    Z-24. No word of the owner's has come since Z-20.
+  - 2. THE CENSUS (CENSUS 1), CLOSED at `46e94ce556223b12da93b9c1a4da7dac0877f952`. Run again on merge 17 at the
+    chair's word: 74 pages, 370 states. Its walk was taught two things: Edit mode is now always on for the maker, and
+    the Sharing page's presses now stand in its bookmark. Unreached as before: the preview (it needs the server) and
+    the reader's report dialog at a phone's width. FIXES.md is rewritten with each row's state by the chair's ruling
+    of 12:59 UTC and its word of 13:12: of 286 rows, 64 TAKEN for FIXES 1, 47 TAKEN for FIXES 2, 62 HELD (each with
+    the builder whose file it is: the paper, the bookmark, the list to fix afterwards, the words lane), 88 NOT NOW, 11
+    not a fix, and 14 with no fix proposed (About's motto among them: its word is the motto's). Two rows of (v) stand
+    on the same line as rows of (iii) and go to FIXES 2, marked so. FOR STRIKING: the rows of (ii) and (iv) on a
+    settlement's page are NOT NOW, as the rows of (i) and (iii) were ruled. Its STATE names two slips of its own data,
+    caught and closed before this push.
+  - 3. THE START FILES OF FIXES 1 AND FIXES 2, filed beside this entry (`prompts/START-FIXES-1.txt` and
+    `prompts/START-FIXES-2.txt`). Both build from the seventeenth merge (`e194d5ee4a664675130be0dfd1dfc492131a8cfe`)
+    the rows of FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` marked TAKEN, and nothing else. FIXES 1, on
+    `lane/fixes-2026-12-19`: class (i), the floors of size and ink on the site's own pages; then class (v), the boxes
+    and the words on controls of more than one kind. FIXES 2, on `lane/fixes-2-2026-12-19`: class (iii), one case per
+    kind and the spoken names, with About's words; then class (iv), the marks, the quotes in the straight form (FOR
+    STRIKING) and the American spelling. A row in a line both hold is FIXES 2's. A row that would move a word of a
+    plan, a price, money, legal text, consent or sign-in, or that stands in a file another builder is changing, is a
+    STOP to the chair. Each push: its rows, the cases moved with a note naming the ruling, and pictures old beside new
+    at 1440 and 390. They are seated after this entry; their seating messages are filed with the next.
+  - 4. THE ONE BRANCH OF EDIT MODE (EDIT TABS 7). Unit (c2) (`3ff5bffeb27b2c4f98c581a1e2fa9b0ed0b017f0`), read whole
+    (14:05 UTC): IT STANDS, FOR STRIKING: the Guide's entry on sharing, old "To share a saved settlement, press
+    'Share' on its page.", new "To share a saved settlement, press 'Share' on its Sharing page, in the Community tab."
+    Next: the phone's jump field as its own push, then (f) by message, then the pictures.
+  - 5. THE SERVER (EDIT MODE 16) read in (14:00 UTC): it holds its seating message and the order below it; its start
+    file's sha256 matched; the lane stands at `08caa363e9fea77d2cf3c8f829376b53a3a99806`, no newer commit. At work on
+    (3b).
+  - 6. THE MERGER (FIFTH JOIN 17) pushed a note of its STATE atop merge 17
+    (`f57be2a5b55697fa2d48d78ab3d955c507a17d8d`): its RESUME PLAN with the eighteenth merge in hand, its context past
+    two thirds. Merge 18 at work.
+  - 7. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 17 (merging 18); EDIT MODE 16;
+    EDIT TABS 7; CURES AFTER 16; PAPER 5; TOWN CHAIR 2 (waiting): six. Closed since Z-25: CENSUS 1. Seated after this
+    entry: FIXES 1 and FIXES 2, eight in all.
+  - 8. THE TIPS at 14:09 UTC: the record `e661dea29687` before this entry; the combined copy `f57be2a5b556` (merge 17;
+    merge 18 at work); edit-mode `08caa363e9fe` (EDIT MODE 15 closed; EDIT MODE 16 at work); edit-page `074ab3f8402e`
+    (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `3ff5bffeb27b` (EDIT TABS 7 at work); cures-after
+    `16679644d98d` (CURES AFTER 16 at work); paper `fc34b69964d1` (PAPER 5 at work); blot-each `41e7e358c532` (done;
+    merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages
+    `a590b400c229` (TOWN PAGES 4 closed); town-chair `ee3b03840869` (TOWN CHAIR 2, waiting); town-weight
+    `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed); census `46e94ce55622` (CENSUS 1
+    closed); fixes not yet pushed (FIXES 1, seated after this entry); fixes-2 not yet pushed (FIXES 2, seated after
+    this entry); master `813e14228b42`.
+  - 9. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).

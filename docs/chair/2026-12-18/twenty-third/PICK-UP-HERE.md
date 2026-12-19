@@ -167,3 +167,7 @@ by itself; the next chair rules on each step.
    landed; pictures 42 to 46 shown (point 6). Merge 18 named (point 7). The server's held unit (B) stands; EDIT MODE
    15 closed and EDIT MODE 16 seated (point 8). Section links by name alone, each name once (point 9). The paper's
    cure 2 stands, for striking (point 10). The census's states; FIXES 1 and FIXES 2 seated after it (point 11).
+26. SINCE Z-26 (2026-12-19): READ Z-26 FIRST, THEN Z-25 AND Z-24. Z-26 IS A CHECKPOINT. The census's table with each
+   row's state, taken on merge 17; CENSUS 1 closed (point 2). The start files of FIXES 1 and FIXES 2 filed; they are
+   seated after it (point 3). The Guide's line on sharing names the Sharing page, for striking (point 4). EDIT MODE 16
+   at work on (3b) (point 5). Merge 18 at work (point 6).
