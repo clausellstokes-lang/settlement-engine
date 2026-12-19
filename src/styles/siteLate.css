@@ -530,6 +530,18 @@
 .page-wash[data-wash="home"] #voice { --sheet-mask: var(--paper-voice); }
 .page-wash[data-wash="home"] #realm { --sheet-mask: var(--paper-realm); }
 .page-wash[data-wash="home"] #commons { --sheet-mask: var(--paper-commons); }
+/* THE PARCHMENT, ON TRIAL (PAPER 1, unit P3; src/styles/siteWash.css gives the law): the landing's first cream scene's sheet,
+   while the trial's list names the landing. */
+[data-parchment] .page-wash[data-wash="home"] #forge .sf-home-sheet::before {
+  background:
+    url('/textures/parchment-hair.png') 0 0 / 512px 512px repeat,
+    url('/textures/parchment-clouds.png') 0 0 / 768px 768px repeat,
+    linear-gradient(to right, color-mix(in srgb, var(--oc-field-entry) 22%, transparent) var(--wash-dl), transparent calc(var(--wash-dl) + 60px)),
+    linear-gradient(to left, color-mix(in srgb, var(--oc-field-entry) 22%, transparent) var(--wash-dr), transparent calc(var(--wash-dr) + 60px)),
+    linear-gradient(to bottom, color-mix(in srgb, var(--oc-ink-strong) 5%, transparent) var(--wash-dt), transparent calc(var(--wash-dt) + 60px)),
+    linear-gradient(to top, color-mix(in srgb, var(--oc-ink-strong) 5%, transparent) var(--wash-db), transparent calc(var(--wash-db) + 60px)),
+    var(--sem-page-bg);
+}
 @media print {
   .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(247, 240, 228, 0.9); }
   .page-wash[data-wash="home"] .sf-landing-scene-cream::before,

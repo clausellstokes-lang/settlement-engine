@@ -6,12 +6,12 @@
  * own outline (no box moves) while ending outside the sheet's padding.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { paperParams, paperSvg, PAPER_EASE } from '../../src/design/paperEdge.js';
 import { outline, OUT_DIR, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
-import { paperOffsets, STRIP_LENGTH } from '../../src/design/paperNumber.js';
+import { paperOffsets, STRIP_LENGTH, PARCHMENT_TRIAL } from '../../src/design/paperNumber.js';
 import { paperStripSvg } from '../../src/design/paperEdge.js';
 
 const SCENES = ['forge', 'voice', 'realm', 'commons'];
@@ -98,5 +98,34 @@ describe('every page\'s sheet, its own edge', () => {
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('mask-composite: subtract, add, add, add, add;');
     expect(wash).toMatch(/\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content::before,/);
+  });
+});
+
+/* P3: THE PARCHMENT, ON TRIAL. Two tiles made ahead of time under the material law's own ceiling; one list, the one name the
+   owner strikes; the wrapper of a page it names carries `data-parchment`; no filter in the browser. */
+
+describe('the parchment, on trial', () => {
+  const TEX = join(OUT_DIR, '..', '..', '..', 'public', 'textures');
+  it('both tiles exist and clear the material law\'s tile ceiling (4,200 bytes)', () => {
+    for (const f of ['parchment-clouds.png', 'parchment-hair.png']) {
+      const size = statSync(join(TEX, f)).size;
+      expect(size).toBeGreaterThan(0);
+      expect(size).toBeLessThanOrEqual(4200);
+    }
+  });
+  it('the trial is one list of two pages, and the wrapper takes its mark from it', () => {
+    expect(PARCHMENT_TRIAL).toEqual(['/home', '/compendium/economy']);
+    const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
+    expect(app).toContain('PARCHMENT_TRIAL.includes(window.location.pathname)');
+    expect(app).toContain("data-parchment={parchment ? '' : undefined}");
+  });
+  it('the sheets lay the tiles only under the mark, and run no filter', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const css = readFileSync(join(OUT_DIR, '..', f), 'utf8');
+      const rules = [...css.matchAll(/([^{}]+)\{[^}]*parchment-(?:clouds|hair)\.png[^}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
+      expect(rules.length, f).toBeGreaterThan(0);
+      for (const r of rules) expect(r).toContain('[data-parchment]');
+      expect(css).not.toMatch(/filter\s*:/);
+    }
   });
 });

@@ -15,3 +15,10 @@ export function paperOffsets(address) {
   const r = rng(fnv(`${address}:paper`)), L = STRIP_LENGTH;
   return { l: Math.floor(r() * L), r: Math.floor(r() * L), t: Math.floor(r() * L), b: Math.floor(r() * L) };
 }
+
+/** THE PARCHMENT TRIAL (PAPER 1, unit P3; the twenty-third chair's Z-14 point 3 (h)): the ONE NAME the owner strikes. The
+ *  addresses whose paper takes the parchment while it is on trial: the landing (its first cream scene) and one Compendium
+ *  section. (A settlement's page is not yet on it: its card's ground is painted inline, which no sheet can lay a texture
+ *  under; named to the chair.) The wrapper of a page at one of them carries `data-parchment` (src/App.jsx);
+ *  empty this list and no page shows it. */
+export const PARCHMENT_TRIAL = Object.freeze(['/home', '/compendium/economy']);

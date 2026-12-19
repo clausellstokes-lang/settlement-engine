@@ -3,7 +3,7 @@
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
-Look work on the fast track. Updated 05:40 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) pushed after it.
+Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) pushed after it, and its message to the chair ends the seat's turn: the chair says whether it spreads.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -99,11 +99,42 @@ page's size. CHOSEN: (b).
   shift): to be built next, by the settlement's id; the forging screen and the Gallery's gone page (one paper each; in
   P4 with the papers inside pages); the browser case of the measure under `e2e/`.
 
+### P3, THE PARCHMENT, ON TRIAL (two pages; a settlement's page not yet)
+
+- `scripts/gen-parchment.mjs` (new): two tiles made ahead of time into `public/textures/`: `parchment-clouds.png`
+  (256 px, soft clouds of a warm brown, alpha at most 18 of 255, drawn at 768 px so they read as clouds; 675 bytes) and
+  `parchment-hair.png` (512 px, single-pixel hairs of 3 to 8 px, alpha 22 of 255, gathered in patches; 383 bytes). Under
+  the material law's tile ceiling (4,200). No filter in the browser; nothing from or over a painting.
+- `src/design/paperNumber.js`: `PARCHMENT_TRIAL = ['/home', '/compendium/economy']`, THE ONE NAME: empty it and no page
+  shows the parchment. `src/App.jsx` sets `data-parchment` on the wrapper of a page it names.
+- `src/styles/siteWash.css` (pages) and `src/styles/siteLate.css` (the landing's first cream scene, `#forge`): under
+  `[data-parchment]` the paper's layer takes the two tiles (placed by the page's own offsets on a page; at 0 on the
+  landing's one sheet) and the edges a little yellowed at the sides (the lighter gold, 22 per cent, in the bands, gone 60
+  px inside them) and a little darker at the head and foot (the strong ink, 5 per cent).
+- CONTRAST, computed on the worst pixel (the darkest cloud with a hair on it, rgb 227 216 199 against the paper's 251 245
+  230): the strong ink 14.37 to 11.29; the secondary ink (`--oc-ink-secondary`, the faintest text token) 6.57 to 5.17.
+  Every floor (4.5) holds. (A first trial at alpha 26 and 30 gave 4.36 for the secondary ink and was lowered.)
+- Boxes on the Compendium page at 1440 and 390 and on the landing's four sheets: equal to the base.
+- Pictures: `pictures/p3/CONTACT-SHEET-P3.jpg`, with each page old beside new and four enlargements at four times (under
+  words and in a margin, on each page).
+- Cases in `tests/build/paperEdge.test.js` (3 more, 11 in all): the tiles exist under the ceiling; the trial is one list
+  and the wrapper takes its mark from it; the tiles are laid only under the mark and no sheet runs a filter.
+- SIGNED BY THE SEAT (N-96 (a)): `tests/build/aiMediaProvenance.test.js`, the sharp roster: one row added,
+  `gen-parchment.mjs`, mode `synthesise`, worded as the grain's (the script my unit adds).
+- A SETTLEMENT'S PAGE IS NOT ON THE TRIAL: its card's paper inside the box is painted by two inline grounds in
+  `src/components/OutputContainer.jsx` (the card, line 885, and the wrapper inside it, line 943), which no sheet can
+  lay a texture under without `!important`; a layer behind the card needed `position: relative` on the card and moved the
+  box by one pixel, so it was taken out. Named to the chair: the texture there needs those two grounds moved into a sheet
+  rule (the Edit mode builders change that page).
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
   scripts/generate-blot-outlines.mjs --check` names `src/styles/blot/blot-inks.css` as not written by the generator, on
   the base itself (checked in a worktree at `5c76a110ed2d`). BLOT EACH 1's files; named to the chair.
+- `tests/build/aiMediaProvenance.test.js`: "every media file on disk is registered with an origin"
+  (`public/brand/seal-hot-wax.png`) and "every file marked present carries every marker it declares"
+  (`public/brand/arrow/arrow-strip.webp`), both red on the base in the same worktree. Not mine.
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -116,6 +147,9 @@ page's size. CHOSEN: (b).
 4. P2's way (b), strips shifted by the address, over way (a), the recipe in the browser.
 5. The address is the page's path alone (no search, no hash); two addresses that differ only in their search share an
    edge.
+7. P3's strengths: the clouds' peak 18 of 255, the hairs' 22, the yellowing 22 per cent of the lighter gold and the
+   darkening 5 per cent of the strong ink, each reaching 60 px inside the band; the clouds at 768 px, the hairs' tile 512.
+8. P3's trial on two pages (the landing's first scene and Economy), not three: see the settlement's page above.
 6. The solid layer of the pages' mask is drawn in the page tone's token (any opaque colour is a full mask; the sheet's
    law bans a colour literal).
 
@@ -139,15 +173,26 @@ Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
-1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-14 and
-   every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to this branch's tip; run `npm ci`.
-2. P1 and P2's pages are pushed. Next: (a) A SETTLEMENT'S PAGE its own edge by its id: its paper is the card's border
-   image (`src/styles/siteWash.css` section 6, `wash-dossier`), a ring which takes no shift; ways open: a second set of
-   strips drawn as a mask on a layer of paper behind the card (as the pages' are), keyed by the settlement's id, or
-   choosing among generated rings (which cannot keep every settlement unique). The Edit mode builders change that page:
-   change the paper's rules alone and list each line under FOR THE MERGER. Pictures of two settlements side by side
-   (a settlement's page needs a signed-in account in the browser; the e2e build may hold a fixture, look first).
-   (b) a browser case under `e2e/` with the measure of straightness, and a reload case.
-3. Then P3 (the parchment trial on three pages, behind one name; its message ends the turn), then P4 on the chair's word.
+1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file
+   (`prompts/START-PAPER-1.txt`), Z-14 and every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to
+   this branch's tip; run `npm ci`. The base figures above are yours (N-96 (d)).
+2. P1, P2 (pages) and P3 are pushed. P3's message to the chair asked whether the parchment spreads: READ THE CHAIR'S
+   ANSWER ON THE RECORD FIRST. If it spreads: add the addresses (or make the mark general) in `PARCHMENT_TRIAL`, keeping
+   every contrast figure above the floor; if struck, empty the list and remove the tiles, the script, its roster row and the
+   rules under `[data-parchment]`.
+3. OPEN, in this order unless the chair rules otherwise:
+   (a) A SETTLEMENT'S PAGE ITS OWN EDGE by its id (the address `/settlements/<id>` already tells saved towns apart; a made
+   draft stands at `/forge`). Its paper is the card's border-image ring (`src/styles/siteWash.css` section 6,
+   `wash-dossier`), which takes no shift. Measured: a mask on the card with `mask-clip: no-clip` does act past the card's
+   box in Chromium (content inside the box untouched), but the bookmarks' box is a sticky child of the card painted
+   outside its box at 1280 px and up (left by default, right under `.lk-dr-frame--right`), so the mask must leave that
+   side's strip off there and keep a solid layer wide enough to cover the box; and masking the whole tall card may cost
+   paint on scroll: MEASURE a scroll before building. Change the paper's rules alone and list each line under FOR THE
+   MERGER (the Edit mode builders change that page).
+   (b) a browser case under `e2e/` with the measure of straightness (above) on painted pages, and a reload case.
+   (c) P4, the papers inside pages (the forging screen, the Gallery's gone page, the bookmarks' box, pop-ups and cards
+   on a painting), on the chair's word.
 4. Tools used (in scratch, not committed): an inking script that sets a mask on a black box on white in a blank page,
-   screenshots it and reads contours; the browser at `/opt/pw-browsers/chromium` with playwright from `node_modules`.
+   screenshots it and reads the contours (the measure); the browser at `/opt/pw-browsers/chromium` with playwright from
+   `node_modules`; a made settlement's page is reached on the e2e build by pressing "Forge this exact village" on the
+   landing's first scene and waiting about 15 seconds. The landing's address is `/home`.
