@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, at work: M1, J4b-2 (iii), M1b and the page's final merge pushed)
+# EDIT TABS: STATE (EDIT TABS 4, closing at its line after unit P)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -101,6 +101,23 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   `editPagePreview` (b) and (c), both ways: the preview's census of controls meets the bookmark's jump field, drawn on every dossier
   page by this lane's J6 (`src/components/organic/SectionList.jsx`, the line `const listed = dossier || ...`), and names it no
   kind. Named to the chair; nothing changed (the case is the page's).
+- UNIT P (EDIT TABS 4; the chair's word of 05:31 UTC): THE READERS' POWER PAGE WHERE NO POWER CARRIES A SHARE, BUILT AND PUSHED.
+  MEASURE: the live Power tab is `src/components/new/tabs/PowerTab.jsx` (the register, switched in by TABS SWITCH F 1);
+  `power/PowerStrata.jsx :: TheFactions` is mounted by no page (only its `FactionRow` is, by the dossier's search), and the live tab
+  draws no distribution bar in either state. So (P1) needed nothing. Built in `PowerTab.jsx` alone (7 lines changed), under one
+  condition, `noShare`: a reader's page (the players' page or a shared page) whose roster holds no power with a share. In that state
+  only: (P2) the roster stands in the order sent (no re-sort by name); a row with no share draws no figure (as before); (P3) the seat
+  lists the ruler alone; (P4) not drawn: the seat's coup word (`rulerRiskOf`, read from the coup weights), a roster row's word that
+  it contests or could contest the seat (from the same weights; its jump target is no longer on the seat), and the ladder (`TheLadder`,
+  standings on each power's ladder, the churn read against power). LISTED AND NOT CHANGED: the seat's power word (`powerLabel`, drawn
+  only where carried, so not drawn); the "Holds power" word on the ruler's row (the seat, not a share); the desk's lines (Rule and
+  succession, The shape of authority, Sides and combinations, Crime and the hall) and the legitimacy and stability rows (on a reader's
+  page the desk reads no coup weights: its readings are empty there, and its lines are the record's stored words). No new word.
+  WHERE THE ROSTER CARRIES SHARES: the tab's markup equal letter for letter before and after, measured on a village, a town and a city,
+  each on the reader's, the owner's and the player's page (nine renders, ids masked). CASE `tests/security/editTabsPowerNoShare.test.jsx`
+  (both branches): red on the base (the coup word drawn), green after; plant (`noShare` forced false) red; `PowerTab.jsx` sha256 equal
+  after. The tab's 57 case files by name: 15 red, the same 15 red on the tip before the change (run there by name), none of this unit.
+  PICTURES (1440 and 390, both states, a contact sheet): NOT TAKEN; left to the successor (RESUME PLAN).
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -741,6 +758,10 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 - (EDIT TABS 2) The four tabs' cases draw one forged city (`edit-tabs-ledgers-city-1`) through the census births' own call, so
   each list the tab prints is drawn; the shared cases stand in `tests/helpers/editTabsNoMarks.jsx`.
 
+- (EDIT TABS 4, unit P, the owner's rule: each FOR STRIKING) The condition is the reader's page whose roster carries no share (a
+  maker's page with an old save of words keeps today's page). The seat names the ruler alone; the coup word, a row's contest word and
+  the ladder are not drawn in that state. The roster keeps the order sent.
+
 ## TO FIX AFTER THE MERGE (named, nothing changed here)
 
 - (J6, the chair's word of 05:04 UTC) THE INSTITUTIONS PAGE PRINTS "Infrastructure" ON TWO RUNS, so the list holds it twice: on the
@@ -882,7 +903,10 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
    UNIT here. (ii) The server's parity case reads the kit's own `closedCardAddresses` and `overridesAfterEye` in place of its copy
    (that import is this lane's to change by the chair's word; FOR THE MERGER). (iii) The carry's agreement case, as the server's
    STATE writes it under FOR THE MERGER: THE CARRY'S AGREEMENT CASE.
-5. (P) NOT BUILT. The readers' Power page where no power carries a share: the server's rule, "while any power's card is closed, the
+5. (P) BUILT AND PUSHED (above), but for its PICTURES: take them from the built site (`pictures/README.md`'s road): the readers'
+   Power page at 1440 and 390, a town with shares and the same town with a power's card closed and updated (no share sent), with a
+   contact sheet, under `pictures/power-no-share/`, for the chair's eye only (the lane does not hold the combined copy's newest look).
+   The order as given: (P) NOT BUILT. The readers' Power page where no power carries a share: the server's rule, "while any power's card is closed, the
    read sends no power's share and no power's standing word, and the powers stand A to Z; in every other list a card sent by its
    name alone stands after the others." Where no power of the roster carries a share: (P1) the bar at the head of "The Powers"
    (`src/components/new/tabs/power/PowerStrata.jsx :: TheFactions`) not drawn; (P2) the roster in the order sent, no figure and no
@@ -890,7 +914,15 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
    or a standing from the figures: listed old beside new, sent to the chair, not drawn, each FOR STRIKING. Where shares are carried,
    all as today to the letter. One case for both branches, red first with a plant. No new word. Pictures at 1440 and 390, both
    states, a contact sheet (for the chair's eye only).
-6. (R) NOT BUILT. In this tree, by name: `tests/security/printedFiguresOnPlayersPage.test.js` (its case of a hidden power's one
+6. (R) NOT BUILT. WITH IT, BY THE CHAIR'S MESSAGE OF 06:18 UTC: cure the two reds of the bookmark's id (`servedVeilAddresses` (h),
+   `servedStaleAddresses` (p)) in the product line: the jump select's id in `src/components/organic/SectionList.jsx` (line 193, from
+   `useId`) made stable, unique where two lists stand in one document (by the list's place, which its caller knows), its label still
+   bound; the two cases untouched and green; one case of this lane's that the id is the same on a second mount; ONLY IF that cannot be
+   had without a duplicate, the fallback of the chair's message (old beside new to the chair before the push). If the cure touches the
+   fragment navigation, run `editPagePreview` after it. ASKED OF THE CHAIR, NOT YET RULED: `editPagePreview` (b)/(c) red on the merged
+   tree (the jump field met by the preview's census); the printedFigures guard's row for the kit's veil-delta line (a row classing
+   `src/components/editKit/editKitState.js`'s `[...rest, { address, hidden: true }]` as a veil delta, as `galleryVeil.js`'s is, would
+   let a file off a guard: KEPT STOP (5) of COMMON point 16; ask the chair before writing it). The order as given: (R) NOT BUILT. In this tree, by name: `tests/security/printedFiguresOnPlayersPage.test.js` (its case of a hidden power's one
    writer) and `shareToGalleryReloadSeed` (one case). Where red: find the line; if it is the kit's, the page's or this lane's, cure
    it by the smallest change that keeps the case's law as written (never re-aimed); else name it to the chair. (R)'s push's message
    ends the turn, with all four units in one table.
