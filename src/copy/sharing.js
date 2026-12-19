@@ -46,6 +46,10 @@ export const SHARING = Object.freeze({
   cover: 'Cover image',
   upToDate: 'Your shared page is up to date.',
   changes: 'You have changes your shared page doesn’t show yet.',
+  /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
+   *  approved under the owner's deferral; the owner's to strike), on the way chosen. */
+  fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to No.',
+  fromBeforePrivate: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.',
   /** The design's point (3): "Preview as reader" stays. A press that shows and hides the preview below the form. */
   preview: 'Preview as reader',
   share: 'Share',

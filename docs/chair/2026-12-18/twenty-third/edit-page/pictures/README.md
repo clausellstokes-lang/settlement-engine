@@ -120,3 +120,15 @@ a town forged and saved; each run forges its own town). Measured in the same run
 holds the focus and draws the site's ring round its own words (205 by 25 px); old, the Sharing page's whole Description part
 held it and drew the ring round the whole part (332 by 235 px); new, the part's label holds it and draws the same ring round its
 own words (105 by 22 px). At 1440 neither a head nor a part draws a ring after a pick, old or new. The page stands where it stood.
+
+## The line for a share from before (EDIT PAGE 5, U5-C; 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. The server's status is STAGED: the local build has no server, so a scratch build setting, never committed, answers the
+   status read with a town shared and its served copy taken before the new rules (`pressed` false, `up_to_date` false). The
+   town's sharing fields are set in the browser's own saves (Public: listed, its switch read as Yes; Private: shared by link).
+2. Each page is scrolled so the status line stands mid-window. The address and slug are staged; no server was written to.
+
+`u5c-<old|new>-<desk|phone>-<public|private>-staged.jpg`, window captures from the BUILT site at 1440 by 900 and 390 by 844
+(twice the pixels): old, the form's own line "You have changes your shared page doesn’t show yet." on both ways; new, in its
+place and its look, the line for a share from before on the way chosen. The switch, the presses and every other line unchanged.

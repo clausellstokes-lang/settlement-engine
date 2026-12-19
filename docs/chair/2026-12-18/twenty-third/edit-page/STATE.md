@@ -271,6 +271,21 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   file was settled by hand. Cases: `tests/security/editPagePressedSignal.pglite.test.jsx`, 4 of 4, red first on the merged base,
   each held by a plant taken out with the file's sha256 shown equal. The particulars went to the chair by message.
 
+## U5-C (EDIT PAGE 5): THE LINE FOR A SHARE FROM BEFORE
+
+- Upon one plain merge, by the chair's word, of `lane/edit-mode-2026-12-17` at `68b71cbb`: it met no file of this lane; nothing
+  settled by hand.
+- BUILT: where the town is shared and the server's status answers that its served copy was taken before the new rules, the status
+  line reads the line for a share from before, on the way chosen; any other answer, the form as it stands; after the first press
+  the form's own line returns. The status read (`fetchSharedPageStatus`) passes the server's answer on as answered, else nothing.
+- Cases: `tests/ui/makerSharingFromBefore.test.jsx`, 5 of 5, the words pinned letter for letter; red first on the merged base (4
+  of 5 red, the case of the form as it stands green as a pin); four plants, each red, the files' sha256 equal after.
+- WORDS (the chair's, held, approved under the owner's deferral; the owner's to strike), old beside new, in `src/copy/sharing.js`:
+  ON PUBLIC "You have changes your shared page doesn’t show yet." -> "This page was shared before the sharing rules changed. It
+  shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first.
+  To keep them all, set Hide all secrets to No."; ON PRIVATE the same old line -> "This page was shared before the sharing rules
+  changed. It shows what it showed then, until you update it." (each only for a share from before).
+
 ## THE SECOND UNIT (EDIT PAGE 5, the fast track): A PICKED PART TAKES THE FOCUS AS A TAB'S HEAD DOES
 
 - BUILT: after a pick in the bookmark's list, the Sharing page's part gives the focus to its label, which is drawn as a tab's section
@@ -407,6 +422,7 @@ DRAFTED, for the chair:
   one user. No icon roster test exists in the tree to tell (searched by name).
 - The address is shown only for the way the town is shared now; choosing the other way shows its hint alone until the press.
 - Look (U2e): room under the presses (3rem), so they stand clear of the dark footer's edge.
+- (EDIT PAGE 5, U5-C) The line follows the way CHOSEN on the form (as the form's other lines do), not the way the town is shared.
 - (EDIT PAGE 5, look) A part's label carries its address and its mark, so the focus after a pick lands on the label; a group's label
   keeps the id its group is named by (the addresses of the three groups read `#ms-who`, `#ms-hide`, `#ms-narrated`; the fields'
   stay `#ms-part-*`). A label is as wide as its words (`justify-self: start`), so the ring hugs them as it hugs a head.
@@ -458,6 +474,8 @@ DRAFTED, for the chair:
     the file's end.
 - `src/components/gallery/MakerSharing.jsx` (U4-P): the form reads the kit's `switchDrawn` and `overridesAfterSwitch` (the kit's
   lane at `72840eba` or later); this lane holds the kit's lane at `72840eba` by a plain merge.
+- `src/components/gallery/MakerSharing.jsx` (U5-C): one state, two lines in the status read, one line in its reset, the status
+  line's words; `src/lib/sharedPage.js`: one line and the comment; `src/copy/sharing.js`: two words entries.
 - `src/components/gallery/MakerSharing.jsx` (EDIT PAGE 5): the seven marks moved from each part onto its label, one helper line
   added; `makerSharing.css`: one rule under `.ms-label`.
 - `src/components/gallery/MakerSharing.jsx` (U4-B): an `id` and a `data-lk-mark` on each labelled part (seven attributes and one
@@ -618,13 +636,14 @@ Nothing.
 EDIT PAGE 5 AT WORK, seated 2026-12-19 at `6f4a3406` (EDIT PAGE 4's close; its units U4-W and U4-B read by the chair and standing).
 Built and pushed by EDIT PAGE 5: G1 (the readers' pages follow the server's signal), upon a plain merge of
 `lane/edit-mode-2026-12-17` at `be32844b`, in one push (`889d5c74`); then the second unit (a picked part takes the focus as a
-tab's head does) with its pictures, in a second push; both with the chair for reading. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A,
+tab's head does) with its pictures, in a second push (`209274fe`); then U5-C (the line for a share from before) upon a
+plain merge of the server's lane at `68b71cbb`, with its pictures, in a third push; all with the chair for reading. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A,
 U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE 2 U2h to U2k and its cures
 (`385828f2`); EDIT PAGE 1 through U2g.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
-   `npm ci`. By name: `tests/security/editPagePressedSignal.pglite.test.jsx` 4, `tests/security/editPageSharing.test.jsx` 25,
+   `npm ci`. By name: `tests/security/editPagePressedSignal.pglite.test.jsx` 4, `tests/ui/makerSharingFromBefore.test.jsx` 5, `tests/security/editPageSharing.test.jsx` 25,
    `tests/security/editPageLockedShare.test.jsx` 8, `tests/security/editPageNameOnly.test.jsx` 29,
    `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/makerSharingBookmark.test.jsx` 6,
    `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js` 4,
@@ -632,11 +651,11 @@ U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbb
    this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. THE SECOND UNIT (the focus after a pick, on the fast track) IS BUILT and pushed with its pictures; with the chair for
-   reading. The picture script was a scratch file outside the tree (lost with this container); the README says how each picture
-   was staged and what was measured. Nothing else is ordered: wait for the chair's word.
-3. ON THE CHAIR'S WORD AND NOT BEFORE: one line on the Sharing form for a share whose served copy is older than the new rules (the
-   words are the chair's, by message); a later plain merge of the server's lane at the sha the chair names. Merge no other lane.
+2. THE SECOND UNIT (the focus after a pick) at `209274fe` and U5-C (the line for a share from before, upon a merge of the
+   server's lane at `68b71cbb`) are built and pushed with their pictures; with the chair for reading. Picture scripts and the
+   staging build setting were scratch files outside the tree (lost with this container); the README says how each was staged.
+   Nothing else is ordered: wait for the chair's word.
+3. ON THE CHAIR'S WORD AND NOT BEFORE: a later plain merge of the server's lane at the sha the chair names. Merge no other lane.
 4. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
    every file under `supabase/`, `src/components/editKit/`, `src/domain/editKit/`, `src/domain/townEdit/`; the blot's source; the
    page's twins of the served projection (`publicSafe.js`, `galleryVeil.js`: the server's builder's). THE LINE ON THE LOCKED CARD

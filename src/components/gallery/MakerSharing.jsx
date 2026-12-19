@@ -86,6 +86,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   // the server's answer: true (up to date), false (changes), null (not known): `shared_page_status`, asked when Sharing opens
   // and once after each write the maker makes on the form; never on a timer, never while typing (U2f)
   const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
+  // U5-C: the town is shared and the server answers its served copy was taken before the new rules (`pressed` exactly false)
+  const [fromBefore, setFromBefore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(/** @type {string | null} */ (null));
   const [copied, setCopied] = useState(false);
@@ -119,12 +121,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   const ask = useCallback(async () => {
     const a = await fetchSharedPageStatus(saveId);
-    if (live.current) setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
+    if (!live.current) return;
+    setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
+    setFromBefore(!!a && a.shared === true && a.pressed === false);
   }, [saveId]);
   useEffect(() => { ask(); }, [ask]);
   const refresh = useCallback(async () => {
     // after any write the old answer is stale: not known until the server answers again
-    if (live.current) setAnswer(null);
+    if (live.current) { setAnswer(null); setFromBefore(false); }
     await ask();
   }, [ask]);
 
@@ -399,7 +403,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
       </div>
 
-      {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : W.changes}</p>}
+      {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
       {error && <p className="ms-error" role="alert">{error}</p>}
 
       <div className="ms-presses">
