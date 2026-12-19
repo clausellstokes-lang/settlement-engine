@@ -190,16 +190,38 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 | Step | State |
 |---|---|
 | (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
-| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE (this push): 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
-| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | next |
+| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | STOPPED before any code, sent to the chair (below); nothing of it written |
 | (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built |
 | (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
 
 FOR STRIKING (the smallest thing where the order left a gap): none yet.
 
+THE STOP AT (b2), measured on the merged tree before any code, sent to the chair; the step waits for its word:
+1. A NEW REGISTERED STEP NEEDS A ROW OUTSIDE THE TWO ALLOWED CHANGES. `tests/generators/stepMetadataSync.test.js`
+   reds unless every registered step has a row in `STEP_METADATA` and in `STEP_PRESENTATION` of
+   `src/generators/steps/stepMetadata.js` (a third change under `src/generators/`); and `STEP_PRESENTATION` is the
+   label and description `src/components/PipelineRail.jsx` draws for each step of the run (the run's rail): a new step
+   draws a new row, its words or its machine name: A WORD ON A PAGE (seating point 4). Also
+   `tests/lint/generationForkRegistry.contract.test.js` (A2, totality) wants a row for the step in
+   `src/domain/generation/generationForkRegistry.js`.
+2. RIGHT AFTER `powerEconomyReconcilePass` THE STEP WOULD BE UNDONE. `assembleSettlement` calls
+   `reconcilePowerStructure` again (it replays the power generation and asserts the roster unchanged), then resizes
+   and conserves the roster: powers written before it are replayed away, and a power of an institution's own would
+   change the roster it asserts. The step holds only after the record is assembled (after `resolveCrisisCast`),
+   where `weighTown` reads the forged town; the dry run reads that same record.
+3. THE PROSPERITY WITHOUT THE FORCED INSTITUTIONS has no figure in the run: only a second run of the pipeline with the
+   forced toggles taken out (as TOWN WEIGHT 1's tables did) gives it, and only where a forced institution weighs
+   (none of the golden rows).
+THE CHOICES PUT TO THE CHAIR: (A) the registered step as ordered, after `resolveCrisisCast`, with its rows in
+`stepMetadata.js` (words for the rail, the chair's to rule) and in the fork register; or (B) no registered step: one
+call in `src/generators/generateSettlementPipeline.js` beside `keepOneDominant` on the final record, the pass in its own
+file; no rail row, no register row, no word. In both: the second run for (3); under a held power structure (a DM's
+re-derive) powers are left as held and only incomes and prosperity weighed.
+
 ## RESUME PLAN
 
-A successor on another account starts from this file alone. TOWN WEIGHT 2 IS AT WORK ON POINT 4 (b): a successor of it starts at the first step of the table under "TOWN WEIGHT 2" above not marked DONE, and takes that table's order before points 1 to 5 below (point 3 is done: nothing struck; point 4 (a) is not this lane's).
+A successor on another account starts from this file alone. TOWN WEIGHT 2 IS AT WORK ON POINT 4 (b), STOPPED AT (b2) FOR THE CHAIR'S WORD (the stop above): a successor of it starts at the first step of the table under "TOWN WEIGHT 2" above not marked DONE, and takes that table's order before points 1 to 5 below (point 3 is done: nothing struck; point 4 (a) is not this lane's).
 
 1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD and this seat's start file on the record
    (`lane/chair-2026-11-08`), then every Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` newer than Z-9 that names TOWN
