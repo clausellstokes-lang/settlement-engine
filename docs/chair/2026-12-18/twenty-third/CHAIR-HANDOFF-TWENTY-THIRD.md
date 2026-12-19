@@ -1092,3 +1092,180 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     13 lists as not yet shown; the chair's wrong acceptance of Z-8 point 4; D2 to D4 in plain words; the sixth item of
     the signing list; that a locked town cannot be shared (L5), as a line to strike; the new stored counter of added
     people in a town's record, as a line to strike.
+- **Z-11 THE OWNER'S NOTES ON THE BUILT PAGES; TWO DEFERRALS TO THE CHAIR; ONE VISUAL AND LINGUISTIC CONSISTENCY PASS
+  ORDERED; THE LANDING'S FOG ORDERED; A MISREADING OF THE CHAIR'S TAKEN BACK; THE THIRTEENTH MERGE BEGUN; THIRTEEN
+  SEATINGS FILED (written 00:52 UTC on 2026-12-19).**
+  - 1. THE SEATINGS SINCE Z-10, each by pointer (times UTC, on 2026-12-18 but the last): TOWN HOUSE 1 at 21:53 on its
+    own start file, its lane made at `8093fd6356009c2da51f7ef6d8a0bc82bd659006`; TOWN PEOPLE 2 at 21:56 from
+    `a6a31880bb68bec78c2d1b8e85eee1f3175fba05`; CURES AFTER 8 at 22:10 from
+    `efa40f2e1709992d60db16e577dd08ef9b71f5c0`; EDIT MODE 9 at 22:30 from `bb776621be4a1f5868502330ef6fadfeab8f3166`;
+    EDIT KIT 3 at 22:31 from `e6ff1089251e6d7adc7a17c2defb75e4c595769d`; EDIT PAGE 3 at 22:32 from
+    `003eccaf9a27d24e68b850e7d0607a593669571f`; TOWN HOUSE 2 at 23:13 from `5f1134d3985603d60bae8e225f414e95e3f74adc`;
+    FIFTH JOIN 16, the merger, at 23:18 from `3dec08d4758393696e4a9768750d8d9b81c29c67`; EDIT TABS 2 at 23:22 from
+    `1adaf12cab8a9124c14c8833c2a137999f127a98`; TOWN FIT 3 at 23:23 from `26ec615c2ef0e71910ff261e00573875a3999fc0`;
+    CURES AFTER 9 at 23:51 from `deadeb0db73509db01bb6e34551aafbfd2ff37ac`; TOWN PEOPLE 3 at 23:59 from
+    `6088c08e74be7e29acc3136c94584ec711956c02`; TOWN FIT 4 at 00:29 on 2026-12-19 from
+    `095f4e3327dee41da7cdf85eedd9781162e16250`. Their thirteen seating messages are filed with this entry under
+    `seats/`. CLOSED AT THEIR LINES OR DONE since Z-10: TOWN HOUSE 1, TOWN PEOPLE 1 and 2, TOWN FIT 2 and 3, TOWN
+    WEIGHT 1, EDIT MODE 8, EDIT KIT 2, EDIT PAGE 2, EDIT TABS 1, CURES AFTER 7 and 8, CURES BROWSER 3. OF THE TEN
+    PLACES nine are held at this writing (FIFTH JOIN 16, EDIT MODE 9, EDIT KIT 3, EDIT PAGE 3, EDIT TABS 2, TOWN
+    PEOPLE 3, TOWN HOUSE 2, TOWN FIT 4, CURES AFTER 9); the tenth is LANDING FOG 1's, seated on this entry's push
+    (point 8).
+  - 2. THE OWNER'S WORDS SINCE Z-10, letter for letter. On 2026-12-18, each after a stop. At about 23:28 UTC, of the
+    Sharing form's Description: "Also no text box just paper where the text gets on read the instructions again for
+    it". On a picture of the Compendium's Institutions page: "Here you can remove the category institutions with the
+    number next to them... because we have the bookmark that does the same thing." On a picture of the Library: "For
+    now we can hide the purple buttons because that's for launch". On a picture of the Compendium's list of
+    institutions: "Here you have the arrows pointing to the side when collapsed. The rest of the site has them
+    pointing up." At about 23:30 UTC: "Make sure to do the apple pass on all new pages. Continue everything I
+    stopped". On 2026-12-19. At about 00:01 UTC: "What's our overall progress in layman's terms detail? Please
+    continue anything I may have stopped." At about 00:06 UTC: "What are your holistic and comprehensive thoughts on
+    everything in layman's terms? Please continue anything that I stopped". Both were answered in the chat, in plain
+    words. At about 00:11 UTC, in three lines, "Approve the held words.", "Give your word on the weight rule." and "I
+    defer both to yoy", and then: "What do you mean by "nearly whole"". At about 00:16 UTC, after a question on what
+    the whole is worth, answered in the chat and not here: "Also make sure there is a visual and linguistic visual
+    consistency pass as well comprehensively throughout the site, this includes the labels and none dossier
+    description prose of the dossier (labels or anywhere that there are instructions and the likes)." At about 00:27
+    UTC, on a picture of the Compendium's bookmark that the chair had opened to check it: "Why did you add a bookmark
+    to the compendium. The bookmark is for the dossier only. I assume you confused it with the dossier's edit add
+    institutions page that should get a bookmark." At about 00:32 UTC: "Next, on the landing page, as we are moving
+    down the page, there is more or less a straight line where the filter starts and ends when we get to the pieces
+    that have text. I need that to creep up like a fog or cloud as it scrolls organically and out. Your thoughts?"
+  - 3. THE TWO DEFERRALS, AS THE CHAIR TOOK THEM, told the owner in the same turn, each with a line to strike. (a) THE
+    HELD WORDS OF THIS BUILD ARE APPROVED BY THE CHAIR as they stand in the build with the pass of the wording lessons
+    applied: the words of Sharing, of the eyes and quills, the frozen settlement's line, the report of a regeneration,
+    and the town editor's reasons and warnings. The owner still sees each old beside new and strikes what the owner
+    does not want. PRICES, THE PLANS' PROMISES AND THE LEGAL PAGES STAY THE OWNER'S: the chair did not take them. The
+    line under "Hide all secrets" that says what hiding does not protect stays until the owner has applied the
+    database change. (b) THE WEIGHT RULE GOES INTO THE SIMULATOR, for every town, as Z-8 point 8 and Z-10 points 3 and
+    4 give it, with B standing (a market in a town that grows its own grain keeps working). Of 525 stored test towns
+    50 move, all on a closed road. The chair told the owner that it takes the deferral as the word to store those
+    fifty again, that it shows the owner the list first, and that the owner may strike that. One builder builds it
+    once the look is joined, measure first: where the step sits, what reads power and income after it, and the fifty
+    towns' full differences.
+  - 4. THE CONSISTENCY PASS, ORDERED AT 00:16 UTC: THE OWNER'S SECOND STAGE IS WIDENED. Beside the wording lessons
+    over every surface, ONE VISUAL AND LINGUISTIC CONSISTENCY PASS OVER THE WHOLE SITE, and it takes in a settlement's
+    page's own labels, headings, hints and instructions (the app's words there), never the town's own prose. First a
+    census of every label, every instruction and every kind of element on every page against the rules of the look and
+    of the words; then the fixes, old beside new. It begins when the look is joined.
+  - 5. THE OWNER'S NOTES ON BUILT PAGES, AS RULED. (a) THE DESCRIPTION ON PAPER: the Sharing form's Description loses
+    its box and is written on the paper between two rules, its eight tools on one row (EDIT PAGE 3, UNIT D,
+    `ba1c9441a40e`). The chair looked at its pictures first and ordered three cures: at rest the writing area stood
+    one line tall and now stands four; a failure line in one picture was the staging's own (a local build with no
+    server) and the picture was retaken; the area shows focus as the form's other fields do. Cured at `5b3f93287c82`.
+    (b) THE PURPLE BUTTONS. THE ONE RULE: WHILE THE SWITCH IS OFF, THE SKIN OF LAUNCH IS DRAWN NOWHERE. A control that
+    only launch opens is not drawn at all; a thing that works today and wore the skin stays, drawn in its own kind,
+    and takes the skin back when the switch is on; a thing that is not purple is outside the order. The switch is one
+    function, `launchControlsShown`, true when purchases are open or when the build's own variable for it says so. NO
+    PURCHASE GATE IS WEAKENED: purchases closed stay closed and the checkout refuses as before. The census of forty
+    rows (`LAUNCH-CENSUS-P1.md` on the fix list's lane) was ruled row by row by message at 00:08 UTC; a menu left with
+    one row is not drawn and its one row stands in its place. Its first part is built (CURES AFTER 9, `8efb294e9b16`):
+    first paint stood over its ceilings on the base already (L25 of the list), the switch adds 112 raw bytes, and no
+    ceiling is raised. THE CHAIR READS THE UNIT WHOLE BEFORE IT IS MERGED (money and plans). (c) THE COMPENDIUM'S
+    FOLDS: a triangle at the right end of a row's head, up while folded and down while open, on every roll of the
+    Compendium, the browser's own marker drawn no more (TOWN FIT 4's unit F, in work). (d) THE ROW OF CLASSES: point
+    6.
+  - 6. A MISREADING OF THE CHAIR'S, TAKEN BACK (rule 18). The chair read the owner's note on the row of classes as an
+    order to build a bookmark for the Compendium and to take the row of classes with their counts out of the sheet;
+    TOWN FIT 3 built exactly that (unit B, `095f4e3327de`) and closed. THE OWNER MEANT THE PAGE ON WHICH A MAKER ADDS
+    AN INSTITUTION TO A TOWN, in a town's Edit mode, and said so at 00:27 UTC, when a picture of unit B was first
+    before the owner. RULED AT 00:28 UTC: (a) the Compendium has no bookmark and keeps its row of classes with their
+    counts; unit B is taken back by one new commit, its six files returned to what they were at `f37b2ccad9` (TOWN FIT
+    4, unit R, `9da5d5352327`); (b) THE ADDING PAGES OF A TOWN'S EDIT MODE (an institution, a crisis, a trade good)
+    show their classes on the dossier's bookmark and draw no row of classes with counts: a rule for their builder, for
+    whom unit B's source stands in history at that commit; (c) the folds of point 5 (c) stand, since those rows are
+    the same rows on both pages. Nothing of unit B had been merged. The fault was the chair's and not the builder's. A
+    SECOND CORRECTION: the chair called the look "nearly whole" when most of it was built and not yet joined; asked
+    what that meant, it told the owner what is built and being joined, what is built and not joined, and what is not
+    yet built.
+  - 7. THE PASS OF THE WORDING LESSONS OVER THE NEW PAGES ("the apple pass", the owner's name for it) is the chair's
+    own and is in work. Gathered and read: the Sharing form's words, the kit's, and the town editor's reasons and
+    warnings (`src/copy/townFit.js`). Proposed so far on Sharing: the private link's caption in two sentences, and the
+    chronicle's line shortened. Still to read: the forging screen's words, the locked card, the Comments sub tab and
+    the failure lines. Shown to the owner old beside new in one table.
+  - 8. THE LANDING'S FOG, ORDERED AT 00:32 UTC AS PART OF THE LOOK. Each scene of text on Home's lower part stands on
+    one flat veil whose head is a straight line and whose foot is a straight fade; the owner wants it to creep in and
+    out like fog. The chair's eleven points, as told to the owner with the word that it is being built so and shown
+    built, are the builder's design: `prompts/START-LANDING-FOG-1.txt`. LANDING FOG 1 is seated on this entry's push,
+    on `lane/landing-fog-2026-12-19`, made at the combined copy's tip of that moment.
+  - 9. THE THIRTEENTH MERGE IS BEGUN. FIFTH JOIN 16 joins upon the twelfth merge, in this order, each at the sha the
+    chair named at 23:18 UTC: the grey blot `e1df7a8c6cf0`, the forging screen `531550125582`, the browser fixes
+    `4c0eb39904d2` and the fix list `1c1d9ba3896c`; then the one security run on the merged copy before its push, the
+    join's own two red cases the only reds it may carry. At this writing the four merges are made and the run is
+    going; nothing of it is pushed yet. THE SECOND BATCH is named sha by sha after the chair's readings: Edit mode's
+    server at the commit after its re-pointed cases; the tabs' lane, which now holds the kit's and the page's commits
+    by plain merges (`71682996059e`); the kit's and the page's later commits; the fix list with the purple buttons;
+    the fit's lane with the Compendium's folds.
+  - 10. EDIT MODE, THE SERVER'S HALF (EDIT MODE 9, SECURITY CLASS). READ WHOLE BY THE CHAIR, the migration's changes
+    and every new case: the unit at `90b198547d` (the old switch on one person under the new server, S3; the server's
+    half of K6) and the unit at `9ab56e5bdc52` (how a house joins a chain; by label, the stamped join). BOTH STAND.
+    RULED BY MESSAGE AT 00:19 UTC, here by label only: the guard's trigger pinned by behaviour; the guard's second
+    rule on every row; the two orders of two writes pinned (built at `b05a8a1b7526`, not yet read by the chair); four
+    older cases, of which two are re-pointed to both halves and named old against new, and two are left as written,
+    red on the lane alone, FOR THE MERGER: GREEN IN THE MERGED TREE OR NO MERGED TREE IS PUSHED; and the binding of
+    the maker's words (K6-S (4)), ruled by message. The two cases left as written turn green when one file of the
+    page's side follows the server; that change is the server's builder's and not the page's, told to both at 00:37
+    UTC. The guarantees stand as Z-10 point 10 states them, in one sentence each.
+  - 11. EDIT MODE, THE MAKER'S SIDE. (a) THE KIT (EDIT KIT 3): K6 is built whole on the kit's side: the carry with its
+    four changes and the fold's fifth home (`5a8a190f`), the report's read (`e760db5e`), the report drawn as one block
+    of the regeneration's card (`4ad0e00f14e0`), and a count of hidden things that counts things that are there
+    (`f7886f489e43`); the store's list of the keys a save may patch takes `dossier_edits` (`57bfeec5`); a member's
+    hide is read on every row (`517256a1`). THE REPORT'S LINES, the chair's, approved under point 3 and still shown to
+    the owner: "Your hides and words"; "Still hidden: {name}, new here"; "Still hidden: {A} and {B}, a new tie";
+    "Still hidden: {issue}, a new conflict"; "Still hidden: {name}, regenerated"; "No longer shown: {name}'s secret";
+    "Your words kept: {name}"; "Your words wait: {name} is gone. They return if it does." (b) THE SHARING PAGE (EDIT
+    PAGE 3): the readers' side (U3r, `97cf7092`), the kit's commit merged (UNIT M, `500c79ac`), the Description (point
+    5 (a)). ORDERED AT 00:37 UTC: U5 now, in two parts: Import is not drawn on a Gallery settlement's page while
+    purchases are closed; and A CENSUS, NOT A CHANGE, of every line that says editing is paid, since the town editor
+    for free accounts moves what such a line may say and the plans' promises are the owner's. U4, the switch in step
+    with the eyes, WAITS for the measure of (c) and for the units of the server's and the kit's that it will need. (c)
+    THE OTHER TABS (EDIT TABS 2): units (5) and (6), the Institutions tab with an eye on each house; J1, the kit's
+    `f7886f489e43` and the page's `ba1c9441a40e` joined into its lane by plain merges, two files met and both sides
+    stand (`71682996059e`); J2, IN WORK AND BY MESSAGE ONLY: a measure, through the server's own reads, of what Edit
+    mode's eyes do with the things a share holds back to start with. The War and Faith tabs stay hidden; eyes on
+    sections and tabs wait on that measure.
+  - 12. THE TOWN EDITOR. (a) THE PEOPLE AND THE DOOR: TOWN PEOPLE 2 closed at `6088c08e74be` (the removal whole; the
+    quarrels' pin). TOWN PEOPLE 3 built THE WORKING COPY that "Save" stores and "Cancel" throws away, at
+    `703b62e494d1`: written against the door alone, and carrying a kind it has never heard of; loaded only when a town
+    edit begins, first paint equal to the byte; where the saved town has moved underneath, "Save" writes nothing,
+    keeps the working copy and hands `saved_town_moved`; no key added to the store's list; a frozen row and a canon
+    town refused at the begin. CHOICE 14 (a newcomer whose "How they deal" line another prints is born again, up to
+    eight tries) stands with two bounds, built at `3f00253521ea`: a re-birth never draws again what the maker gave;
+    where every try repeats, the add stands and is listed, never refused. A newcomer's rank and importance stand at
+    `f47d66b0f766`. (b) THE INSTITUTIONS: TOWN HOUSE 1 closed at `5f1134d39856`. TOWN HOUSE 2 joined the people's lane
+    (`76f10ef0302a`), built the five things owed on the add and the removal (`6d35c24104e4`), and MEASURED why a town
+    worked over its own roster does not always come back as its record: no class of towns is unworkable; two causes
+    were found and BOTH HOLDS ARE ORDERED (00:39 UTC): the crises as the record holds them, since what a change moves
+    must be worked in the town's own state; and the powers by the names the people carry. THE ABSORBING is released to
+    be built after them. Over 1,694 trial adds none failed, threw or was refused. (c) THE FIT: TOWN FIT 2 closed with
+    the fit of an export and of an import and their words (`26ec615c2ef0`); TOWN FIT 3 measured the kinds to come
+    (`MEASURE-KINDS.md`, `148f2aa410`); THE CHAIR'S RULING ON THE KINDS IS OWED. (d) FOR THE OWNER, each moving what
+    the simulator writes: the legitimacy word that drifts from its bar after the Realm's ticks; a face the forge names
+    by its role.
+  - 13. BY MESSAGE ONLY. The chair's messages to its builders since Z-10 carried, beside what points 5 to 12 state,
+    particulars that stand in no pushed file: of S3 and the guard's rules, of the stamped join, of the four older
+    cases, of the binding of the maker's words, of what a share holds back to start with, and one finding that goes to
+    the owner in the chat. They reach the next chair in the owner's private hand-over.
+  - 14. WHERE EVERYTHING STANDS at this writing, each tip read by name: the chair's record `bb9f9209bb69` before this
+    entry; the combined copy `lane/fifth-join-2026-12-13` `3dec08d47583`, the twelfth merge, still the newest (the
+    thirteenth's first batch is made and not yet pushed); `lane/edit-mode-2026-12-17` `bf8f00d4883c`;
+    `lane/edit-page-2026-12-18` `bcbbbcfb573f`; `lane/edit-kit-2026-12-18` `2f7ebf42f390`; `lane/edit-tabs-2026-12-18`
+    `954578193977`; `lane/town-people-2026-12-18` `f47d66b0f766`; `lane/town-house-2026-12-18` `6d35c24104e4`;
+    `lane/town-fit-2026-12-18` `9da5d5352327`; `lane/cures-after-2026-12-17` `6ceff6f3bba6`; CLOSED OR DONE AND
+    UNCHANGED: `lane/town-weight-2026-12-18` `5781ffbb15d4`, `lane/cures-browser-2026-12-18` `4c0eb39904d2`,
+    `lane/forging-2026-12-18` `531550125582`, `lane/blot-2026-12-18` `e1df7a8c6cf0`, `lane/amend-2026-12-18`
+    `6a69553748aa`. NOT YET READ WHOLE BY THE CHAIR: the kit's commits of point 11 (a) and its earlier K5 to K7; the
+    page's U3r and the units U2g to U2k before it; the tabs' units; the fit's goods and imports and its four case
+    files; the people's commits after `c0ed1845` and the institutions' join; the fix list's pushes 31 to 41; the
+    browser fixes' pushes 9 to 18; the weight's function as changed; the forging screen's and the grey blot's source.
+    Each is read before its lane is named to the merger, or named to the merger under the fast track's rule for look
+    work with the one security run.
+  - 15. OWED BY THE CHAIR, in this order: seat LANDING FOG 1 on this entry's push; read whole the server's unit
+    `b05a8a1b7526` and the purple buttons' unit before either is merged; when the merger reports, read its STATE and
+    the security run's result, take pictures of every new page from the combined copy and show the owner; name the
+    second batch; rule U4 after the measure, with the units of the server's and the kit's that it needs; rule the
+    kinds; seat the weight rule's builder once the look is joined; finish the pass of the wording lessons over the new
+    pages, shown old beside new; then the consistency pass's census. OWED TO THE OWNER: pictures from the combined
+    copy (the Description on paper, the pages without purple buttons, the Compendium's folds, the landing's fog); the
+    held words in one table, old beside new; the list of the fifty stored towns before they are stored again; and
+    everything Z-10 point 17 lists that is not yet shown.

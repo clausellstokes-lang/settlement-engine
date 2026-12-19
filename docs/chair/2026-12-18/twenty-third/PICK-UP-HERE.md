@@ -15,9 +15,11 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    builder of another account cannot be reached: seat a successor from its lane's tip.
 5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole (what remains: Edit mode with the Community
-   tab's Sharing, the list TO FIX AFTERWARDS, and the forging screen); then the wording lessons over every surface but
-   a settlement's page; then everything else of N-145, in the owner's priority order. THE SESSION VIEW IS HIDDEN (Y-1
-   point 2).
+   tab's Sharing, the list TO FIX AFTERWARDS with the purple buttons hidden, the Compendium's folds, the landing's
+   fog, and the joining of the forging screen and the grey blot; Z-11); then the wording lessons over every surface
+   but a settlement's page, WIDENED BY THE OWNER ON 2026-12-19 to one visual and linguistic consistency pass over the
+   whole site, a settlement's page's own labels and instructions included and the town's own prose excluded (Z-11
+   point 4); then everything else of N-145, in the owner's priority order. THE SESSION VIEW IS HIDDEN (Y-1 point 2).
 6. WHERE THE WORK STANDS: the newest Z entry, its table of tips and its list of what is owed. The combined copy of the
    site is `lane/fifth-join-2026-12-13`; the newest accepted merge is named in the newest Z entry.
 7. THE LANES IN WORK, DONE OR RULED (Z-1 point 5, Z-4, Z-5, Z-7, Z-8, Z-9, Z-10). What each must hold before it joins:
@@ -56,3 +58,10 @@ by itself; the next chair rules on each step.
    point 4 said in so many words; the sixth item of the signing list (Z-8 point 8 (iii)); D2 to D4 in plain words. THE
    HELD WORDS (every line that says what a page shows to others, drafted by a builder) go to the owner before they
    ship: Z-10 points 9, 10 and 11 name them.
+12. SINCE Z-11 (2026-12-19): THE OWNER DEFERRED TWO THINGS TO THE CHAIR (Z-11 point 3): the held words of this build,
+   approved by the chair and still shown to the owner old beside new, prices and the legal pages staying the owner's;
+   and the weight rule, which goes into the simulator, the fifty stored towns it moves listed for the owner before
+   they are stored again. THE ADDING PAGES OF A TOWN'S EDIT MODE take the dossier's bookmark and no row of classes
+   with counts; the Compendium has no bookmark (Z-11 point 6). THE LANDING'S FOG is a builder's work by
+   `prompts/START-LANDING-FOG-1.txt` (Z-11 point 8). THE THIRTEENTH MERGE's first batch and what the second holds:
+   Z-11 point 9. What the chair still owes: Z-11 point 15.
