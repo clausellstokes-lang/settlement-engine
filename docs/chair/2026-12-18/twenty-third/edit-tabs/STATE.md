@@ -777,6 +777,10 @@ for striking.
 
 ## FOR THE MERGER
 
+- (EDIT TABS 4, the chair's word of 07:04 UTC, point 8) `src/components/SettlementDetail.jsx` is changed by this branch and by the fix
+  list in the combined copy: the chair's trial shows two places met, both import lines (the Button import; the theme import), and the
+  merged body uses none of the names either side keeps there. Nothing changed here for it.
+
 - (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
   order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
   it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
@@ -875,7 +879,26 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 4 CLOSED AT ITS LINE after unit P (`2c7260fcc609`). A SUCCESSOR STARTS AT POINT 5's PICTURES, THEN POINT 6 (R). Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
+EDIT TABS 4 CLOSED AT ITS LINE after unit P (`2c7260fcc609`). THE CHAIR'S MESSAGES OF 06:33, 06:55 AND 07:04 UTC REACHED IT AFTER ITS
+CLOSE; THEIR ORDER, FOR A SUCCESSOR, IN THIS ORDER (each pushed alone; then ONE LINE "READY" to the chair with the full sha, what is red by
+name and why, and the context used; that line ends the turn; STATE and this plan current in that push):
+  (a) A PLAIN MERGE of `lane/edit-mode-2026-12-17` at `0bff32d82ac1fbf2e4a15a9eeef921394f7f2a16` (EDIT MODE 12's unit E-R, read by the
+      chair; trial: no file meets). Then the HELD PARITY IMPORT (ii): in `tests/security/editModeSharedCopy.pglite.test.js`, the kit's own
+      `closedCardAddresses` and `overridesAfterEye` imported in place of the copy (the text is the one-line import the chair ruled; the
+      server now reads as the kit does, so it should be green); if a row still differs, stop and send it to the chair by message only.
+      One line to the chair with the merge's sha and the import's result (does not end the turn).
+  (b) THE PREVIEW'S CENSUS (the chair's word of 07:04 UTC, point 1): in `tests/security/editPagePreview.test.jsx`, `kindOf`, the jump
+      field's `select` inside `.lk-sl-jump` named a section link and nothing wider; run the case's own plant after it so a stray control
+      still reds it; name it in STATE as the chair's word of 07:04 UTC (the page's builder is closed; the case is this lane's now).
+  (c) UNIT (R) WITH THE ID CURE (point 6 below).
+  (d) T2p (07:04 point 3): in `tests/security/editTabsAgreement.pglite.test.jsx`, one row: the preview's answer, both ways, equals the
+      readers' answer on the same row right after an update; if a case of the server's file already holds that equality, name it here
+      and add no row. T12 and T8 stand as built (07:04 points 4, 5).
+  (e) L4 (the text under FOR THE SERVER'S NEXT UNIT): stays unpushed until the chair names the server's unit (2); THE CHAIR'S 06:33
+      POINT 2: make the case read a home that is the record itself (`rec #> '{}'`) as an empty list, as the kit says it (not one empty
+      string); keep the changed text there. If L4 is not read by the chair by about 07:50 UTC, the lane goes to the merger without it.
+  T11: one row of the table is held for the server's held unit (B); it went to the chair by message.
+The order as it stood: Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
 `docs/chair/2026-12-18/twenty-third/seats/SEAT-EDIT-TABS-4.txt` on the chair's record once filed): THIS LANE IS THE ONE BRANCH OF EDIT
 MODE. Build what is ordered and nothing beside it (the owner's rule); a gap is closed by the smallest thing, named FOR STRIKING here.
 DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b part one, J5, J6 (above).
