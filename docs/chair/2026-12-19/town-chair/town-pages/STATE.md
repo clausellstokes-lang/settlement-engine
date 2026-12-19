@@ -845,6 +845,19 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
   Cases: `tests/security/townPagesPersonOneDoor.test.jsx` (the secret line's case), `tests/security/townPagesSecretLineReaders.pglite.test.jsx`;
   one class row in `tests/security/editTabsNpcsSecretEye.test.jsx`, FOR THE MERGER.
 
+### BUILT: BRITISH SPELLING OF THE TOWN LANES' OWN PRINTED WORDS, AND THE PICTURES (push 7, the last; THE CHAIR's word of 17:25 UTC)
+
+- `src/copy/townPages.js` PART_PAGE: the Defence page's name as "Changed" prints it, "Defense" / "Defence" (old / new). The
+  only American spelling among the town lanes' own printed words (measured at (M)); the catalogue keys "Defense" and
+  "Traveling performers" in weightWorking.js stay as keys. THE CHAIR's spelling builder changes the dossier's own page name the
+  same way. No case pins the word (searched).
+- PICTURES (my own dev copy, `--mode e2e`, a free mock maker, a town forged and saved in the browser, the dev control hidden,
+  the pointer off the page; no secret's text, no criminal class's rows, no slavery's rows), at 1440 and 390:
+  `newperson-{1440,390}-1-role-and-name` (the role's line with its options, the institution, the name's line),
+  `-2-blank` (a person added blank: every line empty), `-3-typed-lines` (the temperament typed, a flaw picked into its line),
+  `-4-typed-hook` (a hook typed), `connections-{1440,390}-1-two-connections` (an institution's row with its face and two people
+  given it, "Connections:").
+
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
 1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
@@ -856,17 +869,17 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
 
 ## RESUME PLAN
 
-TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
-(push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
-"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), push 5: the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (push 6), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
-secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
-"These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
-one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows
-of InstitutionsTab.jsx; maker-side cases red first; readers' side from the REAL answer of the readers' door and the preview;
-plant: a row read from the maker's record goes red; "Connections:" from two); then the spelling ("Defense" to "Defence" in
-townPages.js PART_PAGE, printed words only); pictures at 1440 and 390 with the last push (a blank new person's page, typed
-lines, an institution card with two connections).
-
+TOWN PAGES 6: EVERY UNIT ORDERED IS BUILT AND PUSHED: (PB) push 1; (PT) as re-ruled push 2; (PC) push 3 (its readers' side
+stands on THE CHAIR's whole read); the cycle broken push 4; the goal lines, the hook's first only, the comment push 5; the
+secret line push 6; "Defence" and the pictures push 7. NOTHING OF THE ORDER IS LEFT UNBUILT. A successor: read the four
+COMMON files, the town chair's file TC-61 to the newest, this STATE whole; stand at the tip, `npm ci`; build only what a chair's
+word names. FOR THE MERGER (TOWN PAGES 6): institutionsHelpers.js and InstitutionsTab.jsx (named under (PC));
+tests/lint/nameListColumns.walker.test.js (one row), tests/lint/goalPrintSites.walker.test.js (one THROUGH row and its count),
+tests/security/editTabsNpcsSecretEye.test.jsx (one class row). Cases to run by name now include personTyped, townPagesConnections,
+townPagesPersonGoalLine, and the two pglite files townPagesConnectionsReaders and townPagesSecretLineReaders. The picture
+script is not kept in the tree: the recipe of TOWN PAGES 1 and 4, the plus `[data-town-add="person"]`, the role's options
+`[data-town-choice="the innkeeper"] button`, the lines `[data-town-part] textarea`; on the phone the bookmark's verbs are
+attached but hidden, so press by script; move the pointer off the page before each shot.
 
 TOWN PAGES 5 IS CLOSED (on its one unit, above). NOTHING OF THIS LANE'S ORDER IS LEFT UNBUILT. A successor: read as point 1
 below, stand at the tip, `npm ci`; build only what a chair's word names. FOR THE MERGER: the Compendium's "Priority" comes by its

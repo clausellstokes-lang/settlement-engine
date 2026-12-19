@@ -69,7 +69,7 @@ const PART_PAGE = Object.freeze({
   powerStructure: 'Power',
   'powerStructure.factions': 'Power',
   conflicts: 'Power',
-  defenseProfile: 'Defense',
+  defenseProfile: 'Defence', // BRITISH SPELLING (the owner's word of about 17:00 UTC on 2026-12-19; the twenty-third chair's word of 17:25 UTC)
   availableServices: 'Services',
   settlementReason: 'Overview',
   pressureSentence: 'Overview',
