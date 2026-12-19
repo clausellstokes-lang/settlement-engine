@@ -157,6 +157,11 @@ plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 
 ## FOR THE MERGER
 
+- TOWN WEIGHT 2: `vite.config.js` (not this lane's file) gains 5 lines: four rows at the end of
+  `ENGINE_SHARED_DOMAIN_EXCISIONS` (after `supply/supplyAccount.js`) and one pin line after the trouble law's
+  (`return 'town-weight'`). `src/generators/generateSettlementPipeline.js` gains two marked lines (the import after
+  `settleSeatHolderToRecord`'s, the call before `keepOneDominant`).
+
 - `src/domain/townEdit/` is shared with TOWN PEOPLE 1 and TOWN FIT 1; this lane adds `townWeight.js`,
   `weightSizes.js`, `weightWorking.js` and `tests/domain/townEdit/townWeight.test.js`.
 - `weightSizes.js :: sizesFromTown` reads the count of sizes from the catalogue; it is TOWN FIT 1's to answer, and
@@ -193,7 +198,7 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
 | (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
 | (b3) the golden and every other stored figure | DONE by the chair's word (c) of 12:41: no golden on this lane; the 50 keys listed FOR THE OWNER'S SIGNING below; re-recorded nothing, no shift record, no door touched; no other stored figure moves (measured, below) |
-| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | STOPPED on the built size (below); the pictures not taken |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | THE SIZE CURED by the chair's yes (1) of 12:59 (below, this push); the pictures next; ends the turn |
 
 FOR STRIKING (the smallest thing where the order left a gap):
 - (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
@@ -295,7 +300,34 @@ module script through every static import (`<scratch>/closure.py`, the vendorPdf
   (5 lines): first paint 8 files, 1,326,054 B raw, 415,368 gzip (+536 raw, +24 gzip against before). `vite.config.js` is
   neither this lane's nor under the two folders; sent to the chair.
 
+THE SIZE CURED (the chair's yes (1) of 12:59 UTC), `vite.config.js`, 5 lines: the four weight files added to
+`ENGINE_SHARED_DOMAIN_EXCISIONS` and pinned by one line to their own lazy chunk `town-weight`, beside the trouble law's
+pin. (The trial above had put the four rows at the end of `FIRSTPAINT2_LAZY_DOMAIN` by mistake, so they rode
+coherence-lazy; the committed cure is the one the chair ruled.) MEASURED, `npm run build`, before the step (`06fff8b1d89a`)
+beside this push, first paint by the vendorPdfLazy method (`scripts/b4-key-figures.cjs`, node's gzip at level 9 and
+brotli at its default):
+| Figure | Before the step | After, with the cure |
+|---|---|---|
+| first paint, files | 8 | 8 (the same chunks) |
+| first paint, raw | 1,325,518 | 1,325,574 (+56) |
+| first paint, gzip | 416,554 | 416,583 (+29) |
+| first paint, brotli | 348,901 | 348,928 (+27) |
+| `engine` (lazy) | 950,002 | 951,655 (+1,653) |
+| `generation.worker` | 2,937,578 | 2,949,017 (+11,439) |
+| `town-weight` (lazy, new) | none | 9,903 |
+| `engine-core`, `coherence-lazy` | 347,044; 343,567 | equal |
+About 40 lazy page chunks grow by 34 to 133 B each (their import lists). THE BUILD GUARDS, run by name with
+`VERIFY_DIST=1` on both builds (41 files under `tests/build/`, `tests/architecture/`, `tests/lint/` that read `dist/`,
+472 cases): 15 red on both, the same 15, no case changes; among them the first-paint budget of `vendorPdfLazy`
+(1,175,492 raw: red on both, 1,325,518 and 1,325,574), the generation worker's ceiling, `bootSmoke` and
+`firstPaintNonJs`, all red before the step. No guard asked for a row; no ceiling raised; no stored size re-recorded.
+
 ## FOR THE OWNER'S SIGNING
+
+- THE BUILT SIZES (beside the other held first-paint moves): first paint +56 raw, +29 gzip, +27 brotli
+  (1,325,518 to 1,325,574 raw); the generation worker +11,439 raw (2,937,578 to 2,949,017); the lazy `engine` chunk
+  +1,653 raw; a new lazy chunk `town-weight` 9,903 raw. Held by `tests/build/vendorPdfLazy.test.js` and
+  `tests/build/generationWorkerLazy.test.js`, both red before the step.
 
 - THE GOLDEN MASTER (`tests/fixtures/generator-golden-master.json`): red on all 525 rows on the combined copy before
   this lane's step ("HELD FOR THE ONE SIGNING", the merger's record). THIS LANE'S STEP MOVES EXACTLY THESE 50 ROWS
