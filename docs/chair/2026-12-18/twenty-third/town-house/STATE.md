@@ -635,7 +635,13 @@ A successor on another account starts here alone.
    tests/domain/townEdit/houseAbsorb.test.js` (green).
 4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a); BY TOWN HOUSE 3,
    the limit on quarrels with the unfilled seat (push 10); (H3) THE ABSORBING (push 11). NEXT, ON THE TOWN CHAIR'S
-   WORD AND NOT BEFORE (TC-1 point 9): the measure of TC-1 point 7 (the three
+   WORD AND NOT BEFORE (TC-1 point 9). THE MEASURE OF TC-1 POINT 7 WAS SENT BY MESSAGE (script
+   `/tmp` scratch, not kept; its facts in short: an institution held in the roster alone is LOST at Regenerate and at
+   the tick after canon and STANDS through Reroll and the narrative; written also into `config._institutionToggles`
+   (`<size>::<shelf>::<name>`: `{ require: true }`) it stands through all four, its face the forge's own; a crisis in
+   `stressorEdits` and a good in `customTradeGoods` stand through all four; a removal returns at Regenerate and the
+   tick; the cure named: the toggles written by `houseAdd.js` and `houseRemove.js`, `allow: false` or `forceExclude`
+   for a removal). AFTER IT, ON THE TOWN CHAIR'S WORD: the measure of TC-1 point 7 (the three
    channels through Reroll, Regenerate, the assistant's narrative and the tick after canon; by message); then a plain
    merge of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`; the goods kinds (TC-1 point 6
    (a) to (c)); the crisis kinds (point 6 (d)); the crisis's second unit. FOR THE RECORD, THE CHAIR'S WORD
