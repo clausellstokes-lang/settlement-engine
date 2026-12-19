@@ -112,7 +112,7 @@ export const ROUTES = Object.freeze([
   // (components/founders/FoundersHallPage.jsx). The PATH stays /founders on
   // purpose — the page's design changed, its address did not, so every link and
   // index entry already in the world still lands.
-  { view: 'founders',              path: '/founders',              title: 'The Founders’ Hall' },
+  { view: 'founders',              path: '/founders',              title: "The Founders' Hall" },
   // The First Hundred: the founding-cohort honor roll (an unpriced acknowledgment of
   // early members, distinct from the Founder chairs, which are given and never sold).
   // Public + indexable, no top-nav block, no guard. LINKED FROM THE FOUNDERS' HALL

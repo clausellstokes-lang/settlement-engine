@@ -15,8 +15,7 @@ import { useStore } from '../../src/store/index.js';
 afterEach(() => cleanup());
 
 // STRICT I 1 (2026-12-16): the line moved with the strict pass (its table, row 42), one point a sentence.
-// FIXES 2, census row iv-32 (the twenty-third chair, Z-24 point 7): the apostrophe in its curly form, the site's one form.
-const GUIDE_LINE = "A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.";
+const GUIDE_LINE = "A forced institution is placed unless the world's rules refuse it. Forced below its usual size, it keeps its own description, and the settlement's other text might not mention it. Two forced institutions that usually exclude each other both stay.";
 
 describe('FORCED-A (3): what a forced institution does is said once, in the Guide', () => {
   it('the picker prints no help line of its own', () => {
