@@ -1279,3 +1279,13 @@ town chair's bounds rules otherwise.
     "Connections:"; no "Draw a name". (e) "Defense" printed in townPages.js becomes "Defence"; weightWorking.js's keys
     stay. The builder's choices for striking stand.
   - 2. Sent to TOWN PAGES 6: (PB), (PT), (PC) and the spelling, each its own push; pictures with the last.
+- **TC-64 THE OWNER RE-RULES THE TYPED LINES** (written 17:40 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORD of about 17:39 UTC, by THE CHAIR, verbatim: "No: Each typed line is labelled like "Temperament in
+    your own words", with a "Set" The typed line and the line where players choose from a pool should be one and the same
+    to avoid confusion. If players choose a pool variant that selection goes there. Players can then choose to edit that
+    same line." THE CHAIR'S RULING, for striking: ONE LINE per trait and for the role, on paper with no box; a pool
+    choice writes into it, the maker edits the same line; "{Heading} in your own words" and "Set" STRUCK; an unchanged
+    pool option stays the engine's option (stored as the option), once edited the maker's words, read by nothing
+    downstream, guarded as a name; the chosen blot while unchanged; a bound never cuts a pool option (rises to the
+    longest, named in STATE); the same on both pages; the typed secret and the readers' side as ruled.
+  - 2. Sent to TOWN PAGES 6 as an interrupt, before it builds (PT).
