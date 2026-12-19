@@ -110,17 +110,26 @@ describe('the bookmark\'s two switches', () => {
     const save = (phase) => ({ id: `s-${phase}`, name: 'Greenhollow', tier: 'town', timestamp: Date.now(), campaignState: { phase },
       settlement: { economicState: { prosperity: 'Comfortable' }, config: { monsterThreat: 'safe', tradeRouteAccess: 'road' },
         powerStructure: { factions: [{ faction: 'Council', power: 100 }] } } });
-    const menu = (s, onCanonize) => {
-      render(<SettlementCard s={s} {...props} onCanonize={onCanonize} />);
-      fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19): a card's menu that would hold no line draws
+    // no "Actions" control. This helper pressed the control on every card; it now answers null where none is drawn. Before, the
+    // closed switch's draft (no campaign line) opened an empty menu, and the last comparison was made on that card; it is now made
+    // on a draft that may make a campaign (its menu holds "New campaign" either way).
+    const menu = (s, onCanonize, more = {}) => {
+      render(<SettlementCard s={s} {...props} {...more} onCanonize={onCanonize} />);
+      const press = screen.queryByRole('button', { name: /^Actions for / });
+      if (!press) return null;
+      fireEvent.click(press);
       return [...document.querySelectorAll('[role="menu"] button, [role="menu"] > div')].map((e) => e.textContent.trim());
     };
     for (const open of [false, true]) {
       BL.canonize = open;
       const onCanonize = vi.fn();
       const lines = menu(save('draft'), onCanonize);
-      expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
-      expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
+      if (!open) expect(lines, 'a draft, switch closed, no campaign line: no "Actions" control').toBeNull();
+      else {
+        expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
+        expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
+      }
       if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
       cleanup();
       const canon = menu(save('canon'), vi.fn());
@@ -129,9 +138,9 @@ describe('the bookmark\'s two switches', () => {
       cleanup();
     }
     BL.canonize = false;
-    const closed = menu(save('draft'), vi.fn());
+    const closed = menu(save('draft'), vi.fn(), { canManageCampaigns: true });
     cleanup();
     BL.canonize = true;
-    expect(menu(save('draft'), vi.fn()).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
+    expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
   });
 });

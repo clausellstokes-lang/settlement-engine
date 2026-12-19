@@ -96,9 +96,8 @@ adding things that were not requested"): build what is written and nothing besid
 STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST TRACK: (2) (5b) as worded below; (3) (7) C8 (a) after merge 16 (the chair sends its
 sha; merge that tip by one plain merge, a conflict STOPS); (4) (9) last, as CURES AFTER 14'S PLACE words it. If merge 16's sha has not
 come when (2) is pushed, go on with (4) and take (3) when the sha comes. (5b) BUILT AS THE CHAIR RULED AT 11:49 UTC (THE CANDIDATE),
-push 77 (the section CURES AFTER 15). NEXT: (7): MERGE 16 IS `f3ae7b029160aeb61be317c4ff56032ce4948952` on `lane/fifth-join-2026-12-13`
-(the chair's word of 11:29 and 11:49): one plain merge into this lane (a file that meets: STOP, one line to the chair), then C8 (a) as
-CURES AFTER 13'S PLACE words it; THEN (9). HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
+push 77 (the section CURES AFTER 15). (7) DONE, push 78: merge 16 (`f3ae7b029160`) taken by one plain merge (clean, `3574aa340`), then
+C8 (a) built (the section CURES AFTER 15). NEXT, LAST: (9), THE BOOKMARK'S CURRENT SECTION LINK, as CURES AFTER 14'S PLACE words it. HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
 share pixels ON THE LANE'S TIP ALREADY (Institutions "Village" chosen, the pointer on "Town": 68; Powers "Magic"/"Criminal": 73;
 Operations "Macro"/"Mechanical": 41); push 73's measure had tried the pointer beside the FIRST option chosen alone. THE ORDER'S ONE-LINE
 CURE WAS BUILT IN THE TREE AND NOT PUSHED (it puts both rows on one line at 1440 but leaves pairs meeting: up to 38, two of them new:
@@ -612,7 +611,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 77 | (this commit) | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
+| 78 | `3574aa340` (merge 16), (this commit) | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
+| 77 | `fc5e5781fd4e` | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
 | 76 | `288fdb188e20` | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
 | 75 | `d42104eefd76` | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
 | 74 | `6fe9cc4b163b` | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
@@ -1352,6 +1352,29 @@ passed by the row's caller (a sheet cannot beat the Button's inline padding with
 THE 32 FILES THAT NAME THE SHEET, `CatalogTabs` OR `.cx-filters`, run by name on the tip (worktree) and after: the same 4 red on both, none
 this unit's (`houseNameCallers.scan`, `finalLinesPrintGate.walker` ARM 4, `institutionLabelSeam.census`, `houseDescReadCensus`, as named
 at push 68); after the change nothing else red. Lint clean on the three files.
+
+PUSH 78, (7): MERGE 16 AND C8 (a). THE MERGE: `lane/fifth-join-2026-12-13` at `f3ae7b029160aeb61be317c4ff56032ce4948952` (merge 16, Edit
+mode's one branch; the chair's sha of 11:29 UTC), one plain merge into this lane: CLEAN, no file met (`3574aa340`). C8 (a), A CARD'S MENU
+THAT WOULD HOLD NO LINE DRAWS NO CONTROL (the chair's word of 06:57 UTC, ruled at 09:01 UTC): in `src/components/settlements/
+SettlementCard.jsx` alone, `menuHasLine` (the canon mark, Canonize while its switch `CANONIZE_LINE_SHOWN` is open, a campaign to add to or
+move to, "New campaign", "Remove from campaign"; a canon town's destruction rides the canon mark), and the menu's wrapper drawn on
+`active && menuHasLine`. Nothing else of the card moves; no switch changes; who may do what to the letter; push 64's fixed menu untouched.
+THE CASE `tests/ui/libraryCardEmptyMenu.test.jsx` (2 cases; the switch mocked as `bookmarkLinesSwitch` does): (1) a draft, the switch
+closed, no campaign line: no "Actions" control: RED FIRST on the merged tree (the control drawn), green after; (2) the control drawn for
+the switch open, a canon town, a campaign to add to, a campaign to leave, "New campaign": green before and after. PLANT: the wrapper on
+`active && (menuHasLine || true)`: 2 red (case 1 and the re-aimed A1b); taken out, the file's sha256 equal after. RE-AIMED (each with a
+RE-AIMED note; each pressed "Actions" on a draft with no campaign line, an empty menu): `tests/ui/bookmarkLinesSwitch.test.jsx` (A1b)
+(the closed switch's draft now draws no control, asserted; the last comparison made on a draft that may make a campaign);
+`tests/components/librarySettlementDestroy.test.jsx` "a draft does not", `tests/components/lookSiteLibraryFinds.test.jsx` "no tinted
+box", `tests/components/lookSiteLibraryList.test.jsx` "the overflow prints \"More\"" (each card now `canManageCampaigns`, its menu
+holding "New campaign"; every assertion as before). FOR THE MERGER: those four files are Edit mode's and the Library look's; only the
+lines named change. THE 31 FILES THAT NAME `SettlementCard`, `bookmarkLines` OR "Actions for", by name on the merged tree before (a
+worktree of `3574aa340`) and after: the same 7 red on both, none this unit's (`libraryRowDateAndDelete` frozen Delete,
+`settlementCardSignals` frozen Export, `wordsBuildC.pins` site-library, `deepCraftKillList` x3, `libraryLivingSurface`); after, nothing else
+red. THE BROWSER SPEC `e2e/library-card-menu.spec.js` (push 64's, a paid account) through the scratch config: 6 of 6. Lint: no error (the
+file's one warning stands as before). PICTURES `pictures/c8a-empty-menu/c8a-empty-menu-{1440,390}-old-new.png` (a Wanderer's one draft, no
+campaign: OLD the merged tree before the unit, built, one "Actions" control; NEW after, built, none; tool `tools/c8aEmptyMenu.pictures.mjs`).
+THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
 
 ## CURES AFTER 14
 

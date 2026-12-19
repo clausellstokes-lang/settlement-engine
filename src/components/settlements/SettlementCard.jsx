@@ -103,6 +103,11 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const isCanon = canonPhaseOf(s) === 'canon';
   // A settlement the canon already records as destroyed cannot be destroyed twice.
   const alreadyDestroyed = s.settlement?.status === 'destroyed';
+  // A MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL (CURES AFTER 15, C8 (a)): its lines below, as the switches stand: Canonize (open
+  // switch) or the canon mark; a campaign to add to or move to; "New campaign"; "Remove from campaign"; and on a canon town its
+  // destruction, which the canon mark already answers.
+  const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
+    || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
   const retentionUntil = s.retentionExpiresAt ? ts(s.retentionExpiresAt) : null;
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
@@ -610,7 +615,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
 
               {/* Overflow: campaign / canonize — infrequent, disclosed. */}
-              {active && (
+              {active && menuHasLine && (
                 <div ref={menuRef} style={{ position:'relative' }}>
                   {/* The overflow prints the first word of its spoken name (LOOK SITE 2, the chair's ruling). */}
                   <Button
