@@ -850,3 +850,24 @@ town chair's bounds rules otherwise.
     is the merger's to check against the one reading.
   - 4. TOWN PAGES 3 given the word for the trade goods' MEASURE ONLY (where the plus would stand, whether it touches a
     readers' file), to come here before any build.
+- **TC-23 THE CHAIR PASSES THE CRISES' PAGE AND ITS WORDS; "Changed" FOLDS TO PAGE LABELS; ONE RETAKE; THE TRADE GOODS'
+  PLUS PUT TO THE CHAIR** (written 09:22 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 09:22 UTC. (a) THE CRISES' PAGE at 36b820540b555d94f3c155bbe0dbd2c62c8365eb READ WHOLE BY
+    THE CHAIR (the source diff, the case file, STATE's added lines): IT STANDS; the hooks keep their order, the reader
+    guards stand first. (b) WORDS PASSED: "Add a crisis"; "At the table: {hook}"; the four refusal lines. The three
+    choices for striking stand (no section links on a flat list; the Compendium's two lines and no table; the general
+    line for a crisis's left codes). (c) "Changed": YES to the town chair's proposal (TC-22 point 3): people fold into
+    their page's label and institutions into theirs; one case red first with a plant. (d) ONE RETAKE: crisis picture 4
+    at both widths was framed on Slave Revolt; retaken on another crisis outside the town's themes; ROWS ABOUT SLAVERY
+    STAY OUT OF PICTURES AND EXAMPLES, as the record's rule keeps the three catalogue rows out. (e) FOR MERGE 3: on the
+    combined copy "Preview as reader" must reach the page with no save id; THE CHAIR's merger checks it by the case and
+    one look.
+  - 2. ORDERED TO TOWN PAGES 3, ONE PUSH: (c) and (d), picture 5 retaken with (c).
+  - 3. THE TRADE GOODS' MEASURE (TOWN PAGES 3 on 36b820540b55, nothing changed): the goods stand in
+    src/components/new/tabs/EconomicsTab.jsx :: LedgerTrade (two rolls, Exports and Imports, in the fold "Trade
+    Profile"), a READERS' FILE (the Gallery's page, the private link's page, both previews); the Economics page is
+    always listed; the fold is drawn only where a town has an export, an import, an unmet need or local production.
+    PUT TO THE CHAIR (bound 3) with the town chair's proposal: for the maker alone, by the one reading, ONE plus first
+    in LedgerTrade above the two rolls (the owner's "a (+) symbol ... for trade goods"); one adding page with two
+    sections, Exports and Imports, their links named only; where the fold is absent, its condition also reads the mark
+    for the maker; readers and the preview as today, held by a case red first. WAITS ON THE CHAIR's yes or strike.
