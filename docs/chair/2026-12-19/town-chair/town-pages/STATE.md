@@ -304,6 +304,19 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### BUILT: THE REMOVAL'S HELD LINES: THE CURE, THE TOWN EDITOR'S SIDE (unit 6; the twenty-third chair's word of 10:17 UTC)
+
+- `src/domain/townEdit/houseRemove.js :: apply`: line 213 (the institution's record copied as it stood), line 226 (appended to the
+  record's top-level list `goneInstitutions`), line 233 (one delta line: change, part `goneInstitutions`, cause
+  `institution_removed`); `namesLeft` (line 122) walks past that list, so no LEFT line names it. Nothing else writes or draws it.
+  In an absorbing add the smaller form's removal appends the same way.
+- CASE `tests/domain/townEdit/removalHeldLines.test.js` (NEW, 2): RED FIRST on `c932bc06` (2 of 2); PLANT (the append taken out): 2
+  red, sha256 equal after. Green after, by name: houseAdd, houseRemove, houseAbsorb, weightSeam, proof, door, houseAppTown,
+  townPagesOneDoor, townEditSessionLazy, entropyRootCensus. `writerReach.walker`: its 9 reds the same figures as on `c932bc06` (a
+  worktree of the base; 1758, 1446 and the digests unchanged): THE CENSUS DOES NOT MOVE. `houseDescReadCensus`: the owner's pin, as
+  before.
+- FOR THE MERGER: `houseRemove.js` lines 122, 213, 226, 233.
+
 ### BUILT: THE SEAM OF WEIGHT (unit 5; the twenty-third chair's order of 09:52 UTC, through the town chair)
 
 - TAKEN IN: one plain merge of `lane/town-weight-2026-12-18` at `5781ffbb15d43b607d96ebc112ddd633a7c4f822` exactly (merge base
@@ -500,7 +513,8 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 ## RESUME PLAN
 
 TOWN PAGES 3 (current at its seam of weight push, about 10:20 UTC on 2026-12-19): DONE: the crises' page (stands), "Changed"
-naming pages, the trade goods' page, a measure of the removal's held lines (by message only), the seam of weight (above). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+naming pages, the trade goods' page, a measure of the removal's held lines (by message only), the seam of weight, the removal's held lines: the cure, the town
+editor's side (above). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
 first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
 town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
 preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
@@ -550,7 +564,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
    Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
    the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
-6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx`, `tests/ui/townPagesTradeMark.test.jsx`, `tests/domain/townEdit/weightSeam.test.js` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx`, `tests/ui/townPagesTradeMark.test.jsx`, `tests/domain/townEdit/weightSeam.test.js`, `tests/domain/townEdit/removalHeldLines.test.js` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
    `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
 
 THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:

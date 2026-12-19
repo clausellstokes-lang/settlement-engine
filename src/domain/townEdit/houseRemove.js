@@ -119,7 +119,7 @@ export function namesLeft(settlement, name) {
     if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k);
   };
   for (const [key, value] of Object.entries(settlement)) {
-    if (key === 'simulationTrace' || key === '_userEdits' || key === 'userCanon') continue;
+    if (key === 'simulationTrace' || key === '_userEdits' || key === 'userCanon' || key === 'goneInstitutions') continue; // the last: the removal's held lines: the cure, the town editor's side
     walk(value, key);
   }
   return out;
@@ -210,6 +210,7 @@ function apply(settlement, change) {
   const roster = list(settlement.institutions);
   const gone = roster.find((i) => String(i.name ?? '') === name);
   if (!gone) return { ok: false, code: 'unknown_institution' };
+  const held = structuredClone(gone); // the removal's held lines: the cure, the town editor's side
   const made = madePeopleOf(settlement, name);
   const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
   const findingsBefore = findingsOf(settlement);
@@ -222,12 +223,14 @@ function apply(settlement, change) {
   const stored = {};
   for (const [part, value] of Object.entries(parts)) { stored[part] = settlement[part]; settlement[part] = value; }
   settlement.institutions = rest;
+  settlement.goneInstitutions = [...list(settlement.goneInstitutions), held]; // the removal's held lines: the cure, the town editor's side
   // its made person leaves, on the town as it stands without it (the people's own removal)
   const person = madePersonLeaves(settlement, name, made);
   if (!person.ok) return { ok: false, code: 'code' in person ? person.code : 'refused' };
 
   /** @type {DeltaLine[]} */
   const delta = [{ op: 'remove', thing: { kind: 'institution', name }, cause: 'institution_removed' }];
+  delta.push({ op: 'change', thing: { kind: 'part', name: 'goneInstitutions' }, cause: 'institution_removed' }); // the removal's held lines: the cure, the town editor's side
   delta.push(...unitLines(stored, parts, units, 'institution_removed', late));
   /** @type {LeftLine[]} */
   const left = [];
