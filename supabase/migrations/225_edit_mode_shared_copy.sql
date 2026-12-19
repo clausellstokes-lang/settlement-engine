@@ -752,8 +752,9 @@ revoke all on function public._name_order_key(text) from public, anon, authentic
 -- A served record with every closed card cut to its name, in every home of its kind: the card's own id is kept, and
 -- nothing else of it. A card with no name is not sent at all; nor is a house the veil may hide whole. A person's id is
 -- not kept (the chair's ruling by message, D.3).
--- (F2-B, EDIT MODE 11) `placed`, on a copy pressed under the new rules: while any power's card is closed, the read sends no
--- power's share, and a card sent by its name alone stands after the others in its list.
+-- (F2-B and F2-B2, EDIT MODE 11) `placed`, on a copy pressed under the new rules: while any power's card is closed, the read
+-- sends no power's share and no power's standing word, and the powers stand A to Z; in every other list a card sent by its name
+-- alone stands after the others.
 create or replace function public._closed_cards_cut(served jsonb, closed text[], placed boolean)
 returns jsonb
 language plpgsql
@@ -875,7 +876,7 @@ begin
           or (kind = 'institution' and ('whole:institution:' || coalesce(public._gallery_veil_card_id(kind, c), '')) = any(closed));
         c := (select jsonb_object_agg(e.key, e.value) from jsonb_each(c) as e
                where e.key = any(names) or (kind <> 'npc' and e.key = 'id' and jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') <> ''));
-        -- (F2-B) a card sent by its name alone stands after the others in its list
+        -- (F2-B) in every other list a card sent by its name alone stands after the others
         if placed then
           tail := tail || jsonb_build_array(jsonb_build_object('k', public._name_order_key(c ->> names[1]), 'n', i, 'c', c));
           continue;
@@ -922,13 +923,14 @@ begin
   -- (E) and every other home that copies a closed person's id (a cast's role, a lever's holder) loses it
   out := public._closed_ids_cut(out, pid);
   end if;
-  -- (F2-B) while any power's card is closed, the read sends no power's share
+  -- (F2-B, F2-B2) while any power's card is closed, the read sends no power's share and no power's standing word, and the
+  -- powers stand A to Z
   if placed and exists (select 1 from unnest(closed) as x where x like 'faction:%') then
     foreach k in array array['powerStructure.factions', 'factions'] loop
       hp := string_to_array(k, '.');
       continue when jsonb_typeof(out #> hp) is distinct from 'array';
       out := jsonb_set(out, hp, (
-        select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'power' - 'rawPower' else f.v end
+        select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'power' - 'rawPower' - 'powerLabel' else f.v end
                                   order by public._name_order_key(coalesce(case when jsonb_typeof(f.v -> 'faction') = 'string' and (f.v ->> 'faction') <> '' then f.v ->> 'faction' end,
                                                                            case when jsonb_typeof(f.v -> 'name') = 'string' then f.v ->> 'name' end)) collate "C", f.n), '[]'::jsonb)
           from jsonb_array_elements(out #> hp) with ordinality as f(v, n)));
