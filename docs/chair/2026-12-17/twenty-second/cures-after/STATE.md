@@ -104,6 +104,20 @@ that the lane does not hold everything of the combined copy:
   (b) the smallest cure is not small (the menu needs a layer of its own). NEXT ON THE CHAIR'S WORD; meanwhile (6).
 - (6) C3 PART TWO, THE BUILD, as CURES AFTER 12'S PLACE below words it, from push 59's table, NO WORD CHANGES; then (26), as CURES
   AFTER 10'S PLACE words it.
+- THE CHAIR'S WORD OF 08:55 UTC (by message): G STANDS; first paint +94 taken for the owner's signing, the lone tab for striking.
+  (27) RULED A RE-AIM, BUILT HERE AFTER MERGE 15: when FIFTH JOIN 17 pushes merge 15 (the blots upon `8b5130350a1a`) on
+  `lane/fifth-join-2026-12-13`, merge that tip into this lane (a conflict STOPS: one line to the chair); then in
+  `tests/ui/homeLanding.test.jsx` the two cases red on the merged tree by name; the `fill` helper reads `--blot-ink` first, then
+  `--sf-btn-bg`, then the inline `background`; case 2 reads `--blot-ink` and still expects exactly `var(--oc-btn-blotsepia)` on all
+  three; sets and tokens letter for letter; a RE-AIMED note above each naming `f06cdb496` (BLOT EACH 1 (B1)) and what each read
+  before; green; two plants (the gold `--blot-ink` on a third landing button reds case 1; the gold on one "Forge your own" reds case
+  2), sha256 equal after; the whole file and BLOT EACH's own blot files run by name. Until merge 15, go on with (5), (6), (7).
+- (8) NEW, MEASURE ONLY: the two red cases of `tests/components/galleryPage.test.jsx` ("Back to the Gallery"). MEASURED, SENT, THE
+  CHAIR RULES: made red by `3d3b80d515` (GALLERY VISITOR 1 unit 1; parent 6 of 6 green, it 2 red); ruling X-4 point 2 (i) to (k),
+  X-5 point 2 (a), (b) of the twenty-first chair ("The first card is gone whole, with "Back to gallery""; listed in that lane's TO FIX
+  AFTERWARDS). Case 2 also presses the old card's `getByTitle('Report settlement')`; Report is now the box's line `gv-report`, drawn
+  through PublicDossierView's `rail`, which the file stubs. PROPOSED RE-AIM (test file only): case 1 waits for the stub's
+  `public-dossier`; case 2's stub draws the rail's `gv-report` node and the case presses "Report"; the rest letter for letter.
 - (7) LAST, MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (not on the lane), each written here with a picture where one
   shows it, NOTHING BUILT: the Institutions page's section links that name "Infrastructure" twice; `/screen` sent to `/settlements`
   for everyone (say whether JOB (A)'s hiding of the session view does it: if so it stays); the `/forge` head's straight run of 221
@@ -517,7 +531,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 62 | (this commit) | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
+| 63 | (this commit) | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
+| 62 | `91192520f079` | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
 | 61 | `6aea0160d479` | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
 | 60 | `b197c29c93e4` | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
 | 59 | `49fea46d7148` | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
