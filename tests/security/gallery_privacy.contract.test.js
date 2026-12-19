@@ -39,7 +39,9 @@ const REPORT_MODERATION_MIGRATION = join(ROOT, 'supabase', 'migrations', '022_ga
 const CHRONICLE_MIGRATION = join(ROOT, 'supabase', 'migrations', '032_gallery_public_chronicle.sql');
 const GALLERY_JS = join(ROOT, 'src', 'lib', 'gallery.js');
 const OUTPUT_CONTAINER_JSX = join(ROOT, 'src', 'components', 'OutputContainer.jsx');
-const SHARE_TO_GALLERY_JSX = join(ROOT, 'src', 'components', 'ShareToGallery.jsx');
+// RE-AIMED BY PATH ALONE (EDIT PAGE 1, U2c; the chair's ruling of 17:38 UTC): the share flow's words are the live form's,
+// src/copy/sharing.js (was src/components/ShareToGallery.jsx, the old panel, no longer mounted). The pattern is unchanged.
+const SHARING_WORDS = join(ROOT, 'src', 'copy', 'sharing.js');
 
 // functionBody / sqlFunctionBody now come from tests/helpers/sourceContract.js — they
 // THROW when the target function is absent instead of returning '' (the M7 fix). The old
@@ -195,7 +197,7 @@ describe('gallery client chronicle contract', () => {
   });
 
   it('discloses the public chronicle in the share flow', () => {
-    const share = readFileSync(SHARE_TO_GALLERY_JSX, 'utf8');
+    const share = readFileSync(SHARING_WORDS, 'utf8');
     expect(share).toMatch(/event chronicle \(event titles and summaries\) is publicly visible/);
   });
 });

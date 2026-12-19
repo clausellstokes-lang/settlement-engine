@@ -1,68 +1,42 @@
 /**
- * MakerCommunity.jsx: THE MAKER'S OWN COMMUNITY TAB IN THE LIBRARY (GALLERY VISITOR 1, unit (55); the owner's words of about
- * 08:21 UTC on 2026-12-16, the twenty-first chair's ruling of 08:35 UTC).
+ * MakerCommunity.jsx: THE MAKER'S OWN COMMUNITY TAB IN THE LIBRARY (GALLERY VISITOR 1, unit (55); EDIT PAGE 1, unit U2: the owner's
+ * design, EDIT MODE 1's start file, point (6)).
  *
- * On the maker's own page of a settlement in the Library, once that settlement is LISTED in the Gallery, "Community" is the
- * dossier's last main tab with two pages:
- *   • "Description": the description the Gallery shows, edited in place by the share panel's own editor
- *     (GalleryDescriptionEditor, mounted unchanged); its Save is the share panel's own save (lib/gallery.js ::
- *     updateGalleryMetadata, through the same sanitizer), with the description alone, and publishes at once.
+ * On the maker's own page of a saved settlement, from its first save, "Community" is the dossier's last main tab with two pages:
+ *   • "Sharing": who can see it, the secrets switch, the Gallery's fields and the press (MakerSharing.jsx). Readers see
+ *     "Description" where the maker sees "Sharing" (the Gallery's own page, GalleryDetail.jsx).
  *   • "Comments": the comments the visitor's page shows, with the actions a signed-in reader has there ("Readers say" above
  *     them, where the maker picks nothing). The maker gains no power over another person's comment.
- * A settlement that is not listed, a page that is not the maker's own, and a signed-out reader get no pages at all.
+ * A page that is not the maker's own, a settlement not saved, and a signed-out reader get no pages at all (G-P4).
  */
 import React from 'react';
-import GalleryDescriptionEditor from '../GalleryDescriptionEditor.jsx';
 import GalleryComments from './GalleryComments.jsx';
 import ReadersSay from './ReadersSay.jsx';
-import { ActionLine } from '../organic/ActionLine.jsx';
-import { SectionHead } from '../organic/Devices.jsx';
+import MakerSharing from './MakerSharing.jsx';
+import { SHARING } from '../../copy/sharing.js';
 import { Surface } from '../organic/Manuscript.jsx';
-import { updateGalleryMetadata, fetchGalleryReactionState } from '../../lib/gallery.js';
-import { useStore } from '../../store/index.js';
+import { fetchGalleryReactionState } from '../../lib/gallery.js';
 import './galleryVisit.css';
 
 /** The comments' address on the maker's page (the visitor's page uses its own). */
 const MAKER_COMMENTS_ID = 'maker-gallery-comments';
 
 /**
- * Whether the maker's Community stands: a signed-in reader, on a saved settlement of theirs that is listed in the Gallery.
+ * Whether the maker's Community stands: a signed-in reader, on a saved settlement of theirs (from its first save).
  * @param {{ save?: any, saveId?: string | null, auth?: any }} p
  */
 export function makerCommunityStands({ save, saveId, auth }) {
   const user = auth?.user?.id || null;
   if (!user || !saveId || !save) return false;
-  if (save.is_public !== true || typeof save.public_slug !== 'string' || !save.public_slug) return false;
   // the maker's own: a save that names an owner names this reader
   return save.user_id == null || save.user_id === user;
 }
 
-/** "Description": the share panel's own editor and its own save, the description alone. */
-function MakerDescription({ saveId, initial }) {
-  const updateSavedSettlement = useStore((s) => s.updateSavedSettlement);
-  const [value, setValue] = React.useState(initial || '');
-  const [state, setState] = React.useState(/** @type {'idle'|'busy'|'saved'} */ ('idle'));
-  const [error, setError] = React.useState(/** @type {string | null} */ (null));
-  const save = async () => {
-    setState('busy'); setError(null);
-    try {
-      const patch = await updateGalleryMetadata(saveId, { description: value });
-      try { updateSavedSettlement?.(saveId, { gallery_description: patch.gallery_description ?? null }); } catch { /* non-fatal */ }
-      setState('saved');
-      setTimeout(() => setState((s) => (s === 'saved' ? 'idle' : s)), 1600);
-    } catch (e) {
-      setError(e?.message || 'The description could not be saved.');
-      setState('idle');
-    }
-  };
+/** "Sharing": the form, in the page's own sheet. */
+function MakerSharingPage({ saveId, save, settlement, auth }) {
   return (
-    <Surface as="article" className="lk-page gv-community gv-maker-desc">
-      <SectionHead id="maker-description">Description</SectionHead>
-      <GalleryDescriptionEditor value={value} onChange={setValue} />
-      <div className="gv-maker-desc__save">
-        <ActionLine words={state === 'saved' ? 'Saved' : 'Save'} onClick={save} disabled={state === 'busy'} />
-      </div>
-      {error && <p role="alert" className="gv-community__quiet">{error}</p>}
+    <Surface as="article" className="lk-page gv-community gv-maker-sharing">
+      <MakerSharing saveId={saveId} save={save} settlement={settlement} auth={auth} />
     </Surface>
   );
 }
@@ -89,12 +63,12 @@ function MakerComments({ saveId, auth }) {
 
 /**
  * The maker's Community pages, for the dossier's rail (`rail.visit.community`), or null where they do not stand.
- * @param {{ save?: any, saveId?: string | null, auth?: any }} p
+ * @param {{ save?: any, saveId?: string | null, auth?: any, settlement?: any }} p
  */
-export function makerCommunityPages({ save, saveId, auth }) {
+export function makerCommunityPages({ save, saveId, auth, settlement = null }) {
   if (!makerCommunityStands({ save, saveId, auth })) return null;
   return [
-    { id: 'community_description', label: 'Description', node: <MakerDescription key={`d-${saveId}`} saveId={saveId} initial={save.gallery_description} /> },
+    { id: 'community_sharing', label: SHARING.tab, node: <MakerSharingPage key={`s-${saveId}`} saveId={saveId} save={save} settlement={settlement} auth={auth} /> },
     { id: 'community_comments', label: 'Comments', node: <MakerComments key={`c-${saveId}`} saveId={saveId} auth={auth} /> },
   ];
 }

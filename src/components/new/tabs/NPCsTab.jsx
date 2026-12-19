@@ -233,7 +233,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
   const town = reader ? null : settlement;
   const names = reader ? null : placeNames;
   const pinnedCount = pinnedIds instanceof Set ? pinnedIds.size : 0;
-  const groups = useMemo(() => (npcs?.length ? groupsOf(npcs, settlement) : []), [npcs, settlement]);
+  const groups = useMemo(() => (npcs?.length ? groupsOf(openCardsOf('npc', npcs), settlement) : []), [npcs, settlement]);
   const unaffiliates = <UnaffiliatesSection saveId={saveId} settlement={settlement} playerView={playerView} publicDossier={publicDossier} />;
   if (!npcs?.length) {
     return (
@@ -271,6 +271,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
             </div>
           );
         })}
+        <NameOnlyCards kind="npc" cards={npcs} keep={(npc) => matchesSearch(npc, q)} className="lk-people-person" />
         {unaffiliates}
       </div>
     </Surface>
@@ -278,3 +279,4 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
 }
 
 export default React.memo(NPCsTab);
+import { NameOnlyCards, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves

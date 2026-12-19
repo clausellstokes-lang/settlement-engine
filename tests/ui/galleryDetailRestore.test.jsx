@@ -51,14 +51,19 @@ describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
     expect(container.textContent).not.toMatch(/forge your own/i);
   });
 
-  test('defers the owner listing editor to desktop on mobile', async () => {
-    mobile = true;
-    state.savedSettlements = [{ id: 's1', public_slug: 'x', is_public: true, settlement: { name: 'Xtown' } }];
-    const GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
-    render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onOpen={vi.fn()} />);
-
-    expect(screen.getByText(/Edit your listing on a larger screen/i)).toBeTruthy();
-    // The full authoring form is gated away on mobile.
-    expect(screen.queryByTestId('share-to-gallery')).toBeNull();
+  // RE-AIMED (EDIT PAGE 1, U2b; the chair's ruling of 17:10 UTC, point 2): was "defers the owner listing editor to desktop on
+  // mobile" (the phone gate's words shown, the panel absent). The panel is mounted on no width now; one press leads to Sharing.
+  test('the owner card mounts no listing editor on any width: one press, "Sharing"', async () => {
+    for (const m of [true, false]) {
+      mobile = m;
+      state.savedSettlements = [{ id: 's1', public_slug: 'x', is_public: true, settlement: { name: 'Xtown' } }];
+      const GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
+      const view = render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onOpen={vi.fn()} />);
+      expect(view.getByText('Your gallery listing'), 'anchored: the owner card is drawn').toBeTruthy();
+      expect(view.getByRole('button', { name: 'Sharing' })).toBeTruthy();
+      expect(view.queryByTestId('share-to-gallery')).toBeNull();
+      expect(view.queryByText(/Edit your listing on a larger screen/i)).toBeNull();
+      view.unmount();
+    }
   });
 });

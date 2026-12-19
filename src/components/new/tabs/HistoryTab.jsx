@@ -99,6 +99,7 @@ function TensionVoice({ id }) {
  * The tension's plot hooks live on the Plot Hooks tab (X-2).
  */
 export function TensionRow({t, settlement}) {
+  if (isNameOnlyCard('tension', t)) return <NameOnlyCard kind="tension" card={t} className="lk-history-tension" />;
   const v = tensionOf(t, settlement);
   // the tension's part is its eye's address; a tension kept as a bare sentence has none, so it takes no mark (K4b)
   const address = cardPartAddress('tension', t);
@@ -213,7 +214,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
   // Sort events most recent first
   const sortedEvents = [...historicalEvents].sort((a,b) => (a.yearsAgo||0)-(b.yearsAgo||0));
-  const strip = timelineOf(h);
+  const strip = timelineOf({ ...h, eventsTimeline: openCardsOf('event', h.eventsTimeline) });
   const foundingRows = founding ? [
     {label:'Origin',     key:'reason'},
     {label:'Founded by', key:'foundedBy'},
@@ -255,7 +256,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
           }))} />
         </div>}
         <div className="lk-history-annals">
-          {sortedEvents.map((evt,i)=><HistoryEventCard key={i} evt={evt} h={h} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
+          {sortedEvents.map((evt,i)=>isNameOnlyCard('event', evt) ? <NameOnlyCard key={i} kind="event" card={evt} className="lk-history-annal" /> : <HistoryEventCard key={i} evt={evt} h={h} isExp={expandedEvent===i} onToggle={()=>setExpandedEvent(expandedEvent===i?null:i)}/>)}
         </div>
         {/* ── DS-GEN-16 (history.legacy): the recent blow in living memory and the record's
             past-to-present link, UNDER the events they name (X-16). W5 construction 2026-11-07. */}
@@ -267,3 +268,4 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 
 export default React.memo(HistoryTab);
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
+import { NameOnlyCard, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves

@@ -1,0 +1,55 @@
+# Sharing: pictures for the owner (EDIT PAGE 1, unit U2e, 18 December 2026)
+
+Made from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, at 1440 px (desk) and
+390 px (phone), by a signed-in test maker of the repository's own browser seam (no real account). A town was forged and
+saved; each shared state was then drawn by setting the saved town's sharing fields in the browser's own saves, so these
+show how the form draws each state. No server was written to.
+
+| picture | what it shows |
+|---|---|
+| `*-public-never-shared.jpg` | The Community tab's "Sharing" on a town never shared: Public chosen, its hint, the email and chronicle line, "Hide all secrets" on Yes with its line and the hiding line, the Gallery's fields, and the press "Share". |
+| `*-private-never-shared.jpg` | The same with Private chosen: the Gallery's own fields folded away, the title reading "Title", the secrets pair fixed on Yes with the line on what the private link withholds. |
+| `*-shared-by-link.jpg` | A town shared by a private link: the link's address with the copy mark and "New link", the link's caption under it, the fixed pair, "Update shared page" and "Stop sharing". |
+| `*-listed-private-chosen.jpg` | A listed town with Private chosen: the note under the hint that it leaves the Gallery. |
+| `*-narrated-switch.jpg` | A town with a narration: "Share the AI-narrated version", Yes and No, with its line. |
+| `*-stop-question.jpg` | EDIT PAGE 2, U2i: a town shared by link, "Stop sharing" pressed: its question stands where the press stood: "Stop sharing this settlement?", its line, the act's press "Stop sharing" and "Cancel". A window's capture. |
+| `*-locked-shared-card.jpg`, `*-locked-shared-card-question.jpg` | EDIT PAGE 2, the chair's ruling (4a): STAGED (the saved town's `access_state` set to the plan's lock and its private link set, in the browser's own saves): the Library's card of a town locked and shared, with "Stop sharing" beside the lines it prints for a locked town, then its question open. The card's own fade for a locked town falls on the press too. Window captures. |
+| `*-new-link-question.jpg` | EDIT PAGE 2, U2i: the same town, "New link" pressed: "Make a new link?", its line, the act's press "New link" and "Cancel", under the address. A window's capture. |
+
+Where the pictures are not the product:
+1. The phone pictures are taken whole; the site's fixed bars (the header and the page's tab bar) sit where the window stood
+   when each was taken, over the form's middle.
+2. On the desk, the first pictures were taken before the form gained room at its foot: there the presses touch the dark
+   footer's edge. The build now leaves room under them.
+3. The Description's toolbar draws its words (the site's icons are off), and on a phone they wrap to a second row. The
+   toolbar is the Description's own editor, unchanged here.
+
+## The readers' side (EDIT PAGE 3, G-P2; 18 December 2026): STAGED
+
+`readers-<page>-<what>-<width>-staged.jpg`, twenty window captures at 1440 and 390 px from the BUILT site configured as the
+repository's own browser cases configure it (`vite build --mode e2e` with the mock backend's address), its backend answered
+in the browser from a fixed record: STAGED. The record is a town born by the repository's own landing fixture, with one
+person, one power and one event cut to their names as the server's cut sends a closed card, and one tension added with a
+name of its own ("The Quarrel at the Ford", a staged tension: the generator gives tensions no name). `<page>` is `gallery`
+(the Gallery's page) or `players` (the private link's page); "Preview as reader" draws through these same two pages and is
+not pictured apart.
+
+| `<what>` | what it shows |
+|---|---|
+| `person` | The People tab: the person by the name alone, after the last group, a group's gap above it and no heading. |
+| `power` | The Power tab's roster: the power by its name alone at its place (A to Z, the page's own order where a row prints no share). |
+| `event` | The History tab: the event by its name alone in the annals, and no tick of its own on the strip of years. |
+| `tension-history` | The History tab's tensions: the named tension by its name alone. |
+| `tension-overview` | The Overview's tensions: the same. |
+
+## The Description on the paper (EDIT PAGE 3, UNIT D; 18 December 2026)
+
+`description-<before|after>-<empty|typed|bold>-<1440|390>.jpg`, window captures of the Sharing form from the BUILT site
+(local data, a test maker by the browser seam), before the unit (its parent, `500c79ac`) and after it, each with the
+Description empty, with words typed, and with the first word made bold and the caret left in it (Bold pressed). Before: the
+old editor, a box with its own ground, its tools as words, its count in a strip. After: the writing area on the paper with
+one rule beneath; the eight tools as the kit's marks and letters on one row; Bold pressed on the black blot; the count at the
+right in the Summary's count's form. In the `typed` pictures the area's rule is darker because the area holds the focus.
+Measured in the browser at both widths after the unit: the eight tools on one row, none hidden; the tools' rule and the area's
+rule start and end at the same place (1440: 265 to 905; 390: 29 to 361); the area draws no line but the rule beneath and no
+ground of its own; Bold pressed reads as pressed and is the blot.

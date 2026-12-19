@@ -1,0 +1,410 @@
+/**
+ * MakerSharing.jsx: THE COMMUNITY TAB'S "Sharing" ON THE MAKER'S OWN PAGE (EDIT PAGE 1, unit U2; the owner's design, EDIT MODE 1's
+ * start file, points (6) and (7); the drawings `b-sharing-2103-desk.jpg`, `b-unshared-*.jpg`, `phone-sharing*.jpg`,
+ * `phone-never-shared-*.jpg`).
+ *
+ * Top to bottom: "Who can see this" over Public and Private (the chosen one the black blot; Public on a town never shared, the
+ * current way on a shared one) and the chosen one's hint; once shared, the chosen way's own address with a copy mark; "Hide all
+ * secrets", Yes and No, with its line; the title ("Gallery title" on Public, "Title" on Private); under Public only the Summary
+ * (with its count), the Description and the cover image (folded away on Private, nothing typed lost); under the title, the
+ * Summary and the Description each its note (U2h); once shared, the status line; then the gold press, "Share" until the
+ * first share, then "Update shared page" with "Stop sharing" beside it.
+ *
+ * NOTHING REACHES A READER BEFORE THE PRESS (225; Y-2 point 2, Y-5, Y-7 point 6). What the maker types and the switch are kept on
+ * the row as they are set and reach readers only at the press (225 serves the shared copy, which only the press writes). The press
+ * writes the typed Sharing fields alone (G-P10: THE PRESS OPENS NOTHING: it writes no eye, no hide and no switch; the frozen
+ * page's mode is the server's to write away inside its press), makes the share where the chosen way is not yet the way it is shared
+ * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" and "New link" each
+ * ask their own question first, in place (U2i, the chair's ruling: a page ends a share no more lightly than the pages it
+ * replaces): pressed, the question stands where the press stood, after the Account page's take-down
+ * (account/AccountShareTakeDown.jsx): the question, its line, the act's press in the danger kind and "Cancel". No call is made
+ * before the act's press (`stop_sharing_settlement`, `rotate_settlement_unlisted_slug`); Cancel and Escape make none.
+ *
+ * THE STATUS (G-P5; the chair's Z-3 point 3; U2f): the server's answer alone (`shared_page_status`), "up to date" exactly
+ * when a press now would change nothing readers are sent. While the answer is not known, or the read fails, neither sentence
+ * shows. Once it stands, a field typed and not yet kept, or another way chosen, reads as a change whatever it says. NO CANON BEFORE SHARING (point (7)): the check stays in ShareToGallery.jsx, unused here.
+ *
+ * THE MAKER ALONE (G-P4): drawn only on the maker's own saved town for a signed-in maker (MakerCommunity.jsx :: makerSharingStands).
+ * No browser storage is read or written (G-P9).
+ */
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Button from '../primitives/Button.jsx';
+import DescriptionOnPaper from './DescriptionOnPaper.jsx';
+import CoverImageField from './CoverImageField.jsx';
+import { CopyMark } from './marks/CopyMark.jsx';
+import { SHARING as W } from '../../copy/sharing.js';
+import { SUMMARY_LIMIT, shareErrorWords, SHARE_SETTINGS } from '../../copy/shareSettings.js';
+import { publishSettlement, updateGalleryMetadata, shareSettlementUnlisted, stopSharingSettlement } from '../../lib/gallery.js';
+import { rotateSettlementUnlistedSlug } from '../../lib/galleryUnlisted.js';
+import { updateSharedPage, fetchSharedPageStatus, fetchSharedPagePreview } from '../../lib/sharedPage.js';
+import SharingPreview from './SharingPreview.jsx';
+import Ask from './ShareAsk.jsx';
+import { wayOf } from './shareWay.js';
+
+export { wayOf };
+import { listingFactsFor } from '../../lib/galleryListingFacts.js';
+import { validateDossier } from '../../domain/validation/consistency.js';
+import { useStore } from '../../store/index.js';
+import { t } from '../../copy/index.js';
+import './makerSharing.css';
+
+/** The address a reader opens, for a slug (the share settings' own form). @param {string} slug */
+export function addressFor(slug) {
+  const path = `/gallery?slug=${encodeURIComponent(slug)}`;
+  if (typeof window === 'undefined') return path;
+  return `${window.location.origin}${path}`;
+}
+
+/**
+ * The secrets switch as the row holds it: true for Yes (secrets withheld), false for No, null where the row's value is not
+ * known (the form then shows neither choice black and its press is inert; "Yes" is never shown on a guess).
+ * The library's list read selects `gallery_share_dm` (lib/saves.js); 026 gives the column `not null default false`.
+ * @param {any} save
+ * @returns {boolean | null}
+ */
+export function switchOf(save) {
+  return typeof save?.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
+}
+
+/**
+ * @param {{ saveId: string, save: any, settlement?: any, auth?: any }} props
+ */
+export default function MakerSharing({ saveId, save, settlement = null, auth = null }) {
+  const updateSavedSettlement = useStore((s) => s.updateSavedSettlement);
+  // the listing's facts are made from the same inputs the old panel read: the campaign that holds the town, and the saves
+  const campaign = useStore((s) => (s.campaigns || []).find((c) => (c.settlementIds || []).map(String).includes(String(saveId))) || null);
+  const saves = useStore((s) => s.savedSettlements);
+  const way = wayOf(save);
+  const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (way === 'private' ? 'private' : 'public'));
+  const [hideAll, setHideAll] = useState(() => switchOf(save));
+  // the switch shows what the row holds, whenever the row changes
+  const held = switchOf(save);
+  const [heldSeen, setHeldSeen] = useState(held);
+  if (held !== heldSeen) { setHeldSeen(held); setHideAll(held); }
+  const [title, setTitle] = useState(save?.gallery_title || '');
+  const [summary, setSummary] = useState(save?.gallery_summary || '');
+  const [description, setDescription] = useState(save?.gallery_description || '');
+  const [imageUrl, setImageUrl] = useState(save?.gallery_image_url || '');
+  const [kept, setKept] = useState(() => ({ title, summary, description, imageUrl }));
+  // the narrated switch: as the row holds it (kept on the row by its own press; readers see it at the press)
+  const [narrated, setNarrated] = useState(save?.gallery_share_narrated === true);
+  // a new private link made on this page (the address shown changes to it at once)
+  const [newSlug, setNewSlug] = useState(/** @type {string | null} */ (null));
+  // the server's answer: true (up to date), false (changes), null (not known): `shared_page_status`, asked when Sharing opens
+  // and once after each write the maker makes on the form; never on a timer, never while typing (U2f)
+  const [answer, setAnswer] = useState(/** @type {boolean | null} */ (null));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(/** @type {string | null} */ (null));
+  const [copied, setCopied] = useState(false);
+  // "Preview as reader": the server's answer for the way chosen, drawn by that way's own page (U2g); null while not asked
+  const [preview, setPreview] = useState(/** @type {{ way: 'gallery'|'link', dossier: any } | null} */ (null));
+  const [previewing, setPreviewing] = useState(false);
+  // the question "Stop sharing" or "New link" asks (one at a time), its failure line, and where the focus goes back (U2i)
+  const [asking, setAsking] = useState(/** @type {'stop'|'newLink'|null} */ (null));
+  const [askFailed, setAskFailed] = useState(/** @type {string | null} */ (null));
+  const cancelRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const stopRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const newLinkRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
+  const backTo = useRef(/** @type {'stop'|'newLink'|null} */ (null));
+  const live = useRef(true);
+  useEffect(() => () => { live.current = false; }, []);
+  // opened, the focus goes to the question's safe press (the Account page's pattern); closed by Cancel or Escape, back to the
+  // press it stood in place of
+  useEffect(() => {
+    if (asking) { cancelRef.current?.focus(); return; }
+    const back = backTo.current;
+    backTo.current = null;
+    if (back === 'stop') stopRef.current?.focus();
+    else if (back === 'newLink') newLinkRef.current?.focus();
+  }, [asking]);
+  const openAsk = (/** @type {'stop'|'newLink'} */ kind) => { setAsking(kind); setAskFailed(null); setError(null); };
+  const closeAsk = () => {
+    if (busy) return; // while a call runs both presses of the question are inert, and Escape with them
+    backTo.current = asking;
+    setAsking(null); setAskFailed(null);
+  };
+
+  const ask = useCallback(async () => {
+    const a = await fetchSharedPageStatus(saveId);
+    if (live.current) setAnswer(a && a.shared && typeof a.up_to_date === 'boolean' ? a.up_to_date : null);
+  }, [saveId]);
+  useEffect(() => { ask(); }, [ask]);
+  const refresh = useCallback(async () => {
+    // after any write the old answer is stale: not known until the server answers again
+    if (live.current) setAnswer(null);
+    await ask();
+  }, [ask]);
+
+  /** Keep what is typed on the row (it reaches readers only at the press). */
+  const keepFields = async (over = {}) => {
+    const now = { title, summary, description, imageUrl, ...over };
+    if (now.title === kept.title && now.summary === kept.summary && now.description === kept.description && now.imageUrl === kept.imageUrl) return;
+    try {
+      const patch = await updateGalleryMetadata(saveId, now);
+      setKept(now);
+      try {
+        updateSavedSettlement?.(saveId, {
+          gallery_title: patch.gallery_title ?? null, gallery_summary: patch.gallery_summary ?? null,
+          gallery_description: patch.gallery_description ?? null, gallery_image_url: patch.gallery_image_url ?? null,
+        });
+      } catch { /* non-fatal */ }
+      await refresh();
+    } catch (e) {
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
+
+  /** "Hide all secrets": kept on the row at once, reaching readers at the press (Y-5). */
+  const pickHideAll = async (yes) => {
+    if (yes === hideAll) return;
+    const before = hideAll;
+    setHideAll(yes); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { shareDm: !yes });
+      try { updateSavedSettlement?.(saveId, { gallery_share_dm: !yes }); } catch { /* non-fatal */ }
+      await refresh();
+    } catch (e) {
+      setHideAll(before);
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
+
+  /** The narrated switch's own press: writes `shareNarrated` alone (the press never writes it: G-P10). */
+  const pickNarrated = async (on) => {
+    if (on === narrated) return;
+    setNarrated(on); setError(null);
+    try {
+      await updateGalleryMetadata(saveId, { shareNarrated: on });
+      try { updateSavedSettlement?.(saveId, { gallery_share_narrated: on }); } catch { /* non-fatal */ }
+      await refresh();
+    } catch (e) {
+      setNarrated(!on);
+      setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
+    }
+  };
+
+  /** "New link", its question's act: a new private address; every old copy stops working. It does not press and writes
+   *  nothing else. A failure keeps the question open with its own line. */
+  const rotate = async () => {
+    setBusy(true); setError(null); setAskFailed(null);
+    try {
+      const fresh = await rotateSettlementUnlistedSlug(saveId);
+      setNewSlug(fresh);
+      try { updateSavedSettlement?.(saveId, { unlisted_slug: fresh }); } catch { /* non-fatal */ }
+      backTo.current = 'newLink';
+      setAsking(null);
+      await refresh();
+    } catch (e) {
+      setAskFailed(shareErrorWords(e, W.newLinkFailed));
+    } finally {
+      if (live.current) setBusy(false);
+    }
+  };
+
+  const press = async () => {
+    setBusy(true); setError(null);
+    try {
+      // FAIL CLOSED (the chair's ruling of 19:09 UTC, 10 (a)): a first public share with no record handed to the form
+      // writes nothing, shares nothing and presses nothing
+      if (choice === 'public' && way !== 'public' && !settlement) {
+        setError(SHARE_SETTINGS.shareFailed);
+        return;
+      }
+      if (choice === 'public' && way !== 'public') {
+        const { blocking } = validateDossier(settlement);
+        if (blocking.length > 0) {
+          setError(t('errors.publishBlocked', {
+            count: blocking.length, issues: blocking.length === 1 ? 'issue' : 'issues', details: blocking.map((b) => b.description).join(' · '),
+          }));
+          return;
+        }
+      }
+      // G-P10: THE PRESS OPENS NOTHING. Its row write carries the typed Sharing fields and the listing's facts: no eye, no
+      // hide, no switch. E10: the facts are made from the generated record and the realm's public state alone.
+      const facts = listingFactsFor({ settlement, saveId, tags: save?.gallery_tags, campaign, saves });
+      const patch = await updateGalleryMetadata(saveId, { title, summary, description, imageUrl, ...facts });
+      setKept({ title, summary, description, imageUrl });
+      try {
+        updateSavedSettlement?.(saveId, {
+          gallery_title: patch.gallery_title ?? null, gallery_summary: patch.gallery_summary ?? null,
+          gallery_description: patch.gallery_description ?? null, gallery_image_url: patch.gallery_image_url ?? null,
+        });
+      } catch { /* non-fatal */ }
+      if (choice === 'public' && way !== 'public') {
+        const slug = await publishSettlement(saveId);
+        try { updateSavedSettlement?.(saveId, { is_public: true, public_slug: slug, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      } else if (choice === 'private' && way !== 'private') {
+        const slug = await shareSettlementUnlisted(saveId);
+        try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'unlisted', unlisted_slug: slug }); } catch { /* non-fatal */ }
+      }
+      await updateSharedPage(saveId);
+      await refresh();
+    } catch (e) {
+      setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed));
+    } finally {
+      if (live.current) setBusy(false);
+    }
+  };
+
+  /** "Stop sharing", its question's act. A failure keeps the question open with its own line. */
+  const stop = async () => {
+    setBusy(true); setError(null); setAskFailed(null);
+    try {
+      await stopSharingSettlement(saveId);
+      try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
+      setAsking(null);
+      await refresh();
+    } catch (e) {
+      setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));
+    } finally {
+      if (live.current) setBusy(false);
+    }
+  };
+
+  /** Asks the server what a reader on the way chosen would be sent if the maker pressed now; a second press hides it. */
+  const togglePreview = async () => {
+    if (previewing) { setPreviewing(false); setPreview(null); return; }
+    setPreviewing(true); setError(null);
+    const pw = choice === 'private' ? 'link' : 'gallery';
+    const dossier = await fetchSharedPagePreview(saveId, pw);
+    if (!live.current) return;
+    setPreview(dossier ? { way: pw, dossier } : null);
+  };
+
+  // the Description is kept a moment after the maker stops typing (its editor has no blur of its own to read)
+  useEffect(() => {
+    if (description === kept.description) return undefined;
+    const id = setTimeout(() => { keepFields(); }, 900);
+    return () => clearTimeout(id);
+  }, [description]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!auth?.user || !saveId) return null;
+
+  const linkSlug = newSlug || save?.unlisted_slug || null;
+  const slug = choice === 'public' ? (way === 'public' ? save.public_slug : null) : (way === 'private' ? linkSlug : null);
+  const onPrivate = choice === 'private';
+  // the narration, by the old panel's own test (ShareToGallery.jsx :: hasNarrative), and the kinds of AI prose it names
+  const aiData = (saves || []).find((x) => x.id === saveId)?.aiData || null;
+  const hasNarrative = !!aiData?.aiSettlement || aiData?.narrativeMode === 'narrated';
+  const aiKinds = [hasNarrative && 'narrative', !!aiData?.aiDailyLife && 'daily-life'].filter(Boolean).join(' and ');
+  // each line only where true: with the switch's value not known on Public, no narrated-on line is drawn
+  const narratedLine = !narrated ? W.narratedOff(aiKinds)
+    : onPrivate || hideAll === true ? W.narratedOnWithheld
+      : hideAll === false ? W.narratedOnOpen : null;
+  const address = slug ? addressFor(slug) : null;
+  const copy = () => {
+    if (!address || typeof navigator === 'undefined' || !navigator.clipboard) return;
+    navigator.clipboard.writeText(address).then(() => {
+      setCopied(true);
+      setTimeout(() => { if (live.current) setCopied(false); }, 2000);
+    }).catch(() => { /* clipboard refused */ });
+  };
+
+  const typedNotKept = title !== kept.title || summary !== kept.summary || description !== kept.description || imageUrl !== kept.imageUrl;
+  const current = way === 'none' || answer === null ? null : ((typedNotKept || choice !== way) ? false : answer);
+  // another way chosen closes an open question (its press may no longer stand); nothing is called
+  const pickWay = (/** @type {'public'|'private'} */ c) => {
+    if (c !== choice && !busy) { setAsking(null); setAskFailed(null); }
+    setChoice(c);
+  };
+  const askProps = { busy, failed: askFailed, onCancel: closeAsk, cancelRef };
+  const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
+
+  return (
+    <div className="ms-form" data-sharing-form="">
+      <div className="ms-group" role="group" aria-labelledby="ms-who">
+        <span id="ms-who" className="ms-label">{W.whoCanSee}</span>
+        <div className="ms-picks">
+          <Button variant="secondary" size="sm" aria-pressed={choice === 'public'} onClick={() => pickWay('public')}>{W.public}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => pickWay('private')}>{W.private}</Button>
+        </div>
+        <p className="ms-hint">{choice === 'public' ? W.publicHint : W.privateHint}</p>
+        {wayNote && <p className="ms-hint ms-note" data-sharing-way-note="">{wayNote}</p>}
+        {/* the chronicle's line (a line of privacy), while Public is chosen; shown always there, as the listed read sends the
+            chronicle and the page cannot know without a new read whether it is empty; the private link's read sends none */}
+        {choice === 'public' && <p className="ms-hint" data-sharing-chronicle="">{W.chronicleLine}</p>}
+        {address && (
+          <div className="ms-address">
+            <span className="ms-address__text" title={address}>{address}</span>
+            <Button variant="ghost" size="sm" className="ms-copy" onClick={copy} aria-label={copied ? W.copied : W.copyLink} title={copied ? W.copied : W.copyLink}>
+              <CopyMark />
+            </Button>
+            {onPrivate && asking !== 'newLink' && (
+              <Button ref={newLinkRef} variant="ghost" size="sm" onClick={() => openAsk('newLink')} disabled={busy}>{W.newLink}</Button>
+            )}
+            {onPrivate && asking === 'newLink' && (
+              <Ask kind="newLink" question={W.newLinkQuestion} note={W.newLinkNote} actWords={W.newLink} onAct={rotate} {...askProps} />
+            )}
+          </div>
+        )}
+        {address && onPrivate && <p className="ms-hint" data-sharing-link-caption="">{W.linkCaption}</p>}
+      </div>
+
+      <div className="ms-group" role="group" aria-labelledby="ms-hide">
+        <span id="ms-hide" className="ms-label">{W.hideAll}</span>
+        {/* P1: on Private the players' page is made from the town's public form alone, so the pair is fixed on Yes and says
+            what the link withholds; choosing Private writes nothing, and the row's switch shows again on Public */}
+        <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
+        <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
+        <div className="ms-picks">
+          <Button variant="secondary" size="sm" aria-pressed={onPrivate || hideAll === true} onClick={() => { if (!onPrivate) pickHideAll(true); }}>{W.yes}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
+        </div>
+      </div>
+
+      {hasNarrative && (
+        <div className="ms-group" role="group" aria-labelledby="ms-narrated">
+          <span id="ms-narrated" className="ms-label">{W.narrated}</span>
+          <div className="ms-picks">
+            <Button variant="secondary" size="sm" aria-pressed={narrated} onClick={() => pickNarrated(true)}>{W.yes}</Button>
+            <Button variant="secondary" size="sm" aria-pressed={!narrated} onClick={() => pickNarrated(false)}>{W.no}</Button>
+          </div>
+          {narratedLine && <p className="ms-hint" data-sharing-narrated-line="">{narratedLine}</p>}
+        </div>
+      )}
+
+      <label className="ms-field" htmlFor="ms-title">
+        <span className="ms-label">{choice === 'public' ? W.galleryTitle : W.title}</span>
+        <span className="ms-hint" data-sharing-note="title">{SHARE_SETTINGS.galleryTitleNote}</span>
+        <input id="ms-title" className="ms-input" aria-label={choice === 'public' ? W.galleryTitle : W.title} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} onBlur={() => keepFields()}
+          placeholder={settlement?.name || ''} />
+      </label>
+
+      <div className="ms-public" hidden={choice !== 'public'}>
+        <label className="ms-field" htmlFor="ms-summary">
+          <span className="ms-label">{W.summary}</span>
+          <span className="ms-hint" data-sharing-note="summary">{SHARE_SETTINGS.summaryNote}</span>
+          <textarea id="ms-summary" className="ms-input ms-summary" aria-label={W.summary} rows={2} value={summary} maxLength={SUMMARY_LIMIT}
+            onChange={(e) => setSummary(Array.from(e.target.value).slice(0, SUMMARY_LIMIT).join(''))} onBlur={() => keepFields()} />
+          <span className="ms-count" data-sharing-summary-count="">{Array.from(summary).length} / {SUMMARY_LIMIT}</span>
+        </label>
+        <div className="ms-field">
+          <span className="ms-label">{W.description}</span>
+          <span className="ms-hint" data-sharing-note="description">{SHARE_SETTINGS.descriptionNote}</span>
+          <DescriptionOnPaper value={description} onChange={setDescription} />
+        </div>
+        <div className="ms-field">
+          <span className="ms-label">{W.cover}</span>
+          <CoverImageField value={imageUrl} onChange={(v) => { setImageUrl(v); keepFields({ imageUrl: v }); }} ownerId={auth?.user?.id} settlementId={saveId}
+            alt={settlement?.name || ''} />
+        </div>
+      </div>
+
+      {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : W.changes}</p>}
+      {error && <p className="ms-error" role="alert">{error}</p>}
+
+      <div className="ms-presses">
+        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || (!onPrivate && hideAll === null)}>{way === 'none' ? W.share : W.update}</Button>
+        {way !== 'none' && asking !== 'stop' && (
+          <Button ref={stopRef} variant="ghost" size="sm" onClick={() => openAsk('stop')} disabled={busy}>{W.stop}</Button>
+        )}
+        {way !== 'none' && asking === 'stop' && (
+          <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+        )}
+        <Button variant="ghost" size="sm" aria-pressed={previewing} onClick={togglePreview}>{W.preview}</Button>
+      </div>
+      {previewing && preview && <SharingPreview way={preview.way} dossier={preview.dossier} auth={auth} />}
+    </div>
+  );
+}
+

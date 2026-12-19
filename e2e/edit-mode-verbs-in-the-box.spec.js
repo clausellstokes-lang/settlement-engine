@@ -5,8 +5,11 @@
  * the narrative's verb the box held already; Session Mode where it stands; Export dossier; the Gallery's verb. Mark Canon (and Reset)
  * live inside the phase badge with their own confirms and cannot reach the box without a change to that file: the badge stands whole on
  * one plain line in the strip's place, its chip printed once on the page. A paid maker's saved town (the mock seam), at 1,440 and 390.
- * Positive controls: the page is in edit mode (the narrative's verb of edit mode stands in the box); Stop Editing, pressed from the
- * box, leaves edit mode (the box offers Edit Dossier again).
+ * Positive controls: the page is in edit mode (the box offers Stop Editing); Stop Editing, pressed from the box, leaves edit mode
+ * (the box offers Edit Dossier again).
+ * RE-AIMED (EDIT PAGE 2, signed under N-96; old beside new in the lane's STATE): the narrative's verb and Export dossier are hidden
+ * while purchases are closed (the owner's word of 2026-12-16, CURES LOOK 4 unit (k): DossierRail.jsx :: hideNotYetUsable), and
+ * the Gallery's verb is gone from the box (the owner's design, point (7); EDIT PAGE 1, U2): sharing is the Community tab's.
  */
 import { test, expect } from '@playwright/test';
 
@@ -53,7 +56,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await savedPage(page, viewport);
     await (await actions(page)).getByRole('button', { name: /^Edit dossier$/ }).click();
     const box = await actions(page);
-    await expect(box.getByRole('button', { name: /^Narrate with AI/ }), 'positive control: edit mode\'s narrative verb').toBeVisible({ timeout: 10_000 });
+    await expect(box.getByRole('button', { name: /^Stop Editing$/ }), 'positive control: edit mode entered').toBeVisible({ timeout: 10_000 });
 
     // THE STRIP IS NOT DRAWN IN EDIT MODE: no "Back to list"; no verb of the strip stands outside the box
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
@@ -65,11 +68,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // EVERY VERB IN THE RULED ORDER, by role and name
     // the lines' own presses (S3): a line's help mark ("?") is no action
     const said = (await box.locator('.lk-dr__act .lk-act__press').allTextContents()).map((s) => s.trim());
-    // Mark Canon after the narrative's verb (no Revert to Raw on this unnarrated town): the badge's verb in the box (unit (c))
-    const expected = ['Stop Editing', 'Narrate with AI', 'Mark Canon'];
+    // Mark Canon after Stop Editing (no Revert to Raw on this unnarrated town): the badge's verb in the box (unit (c)). The
+    // narrative's verb and Export dossier are hidden while purchases are closed; the Gallery's verb is gone (both re-aimed)
+    const expected = ['Stop Editing', 'Mark Canon'];
     if (said.includes('Session mode')) expected.push('Session mode');
-    expected.push('Export dossier', 'Share');
     expect(said, 'the box\'s verbs in edit mode, in the ruled order').toEqual(expected);
+    for (const words of [/^Narrate with AI/, /^Export dossier$/, /^Share$/]) await expect(box.getByRole('button', { name: words }), `${words} not in the box`).toHaveCount(0);
     for (const words of expected) await expect(box.getByRole('button', { name: words, exact: true })).toBeVisible();
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
 
@@ -79,10 +83,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
     expect(chips, 'the phase\'s chip once').toBe(1);
 
-    // THE GALLERY'S VERB keeps its own state; STOP EDITING keeps its handler
-    await box.getByRole('button', { name: 'Share', exact: true }).click();
-    // the one word in every state (FRAME WORDS 1, W11): open, it is pressed
-    await expect((await actions(page)).getByRole('button', { name: 'Share', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    // THE GALLERY'S VERB: none in the box (re-aimed: was "keeps its own state", pressed when open); STOP EDITING keeps its handler
+    await expect((await actions(page)).getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
     await (await actions(page)).getByRole('button', { name: 'Stop Editing', exact: true }).click();
     await expect((await actions(page)).getByRole('button', { name: /^Edit dossier$/ }), 'positive control: edit mode left').toBeVisible();
     await expect(page.getByRole('button', { name: /^Mark Canon$/ }), 'read mode: the chip alone').toHaveCount(0);
