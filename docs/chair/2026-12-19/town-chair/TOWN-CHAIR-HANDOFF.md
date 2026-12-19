@@ -1219,3 +1219,13 @@ town chair's bounds rules otherwise.
     is not changed by the town lanes against merge 18: no meeting there today. In tests/security: houseDescReadCensus
     (the adding page's row, the owner's pin), two new files (townPagesOneDoor, townPagesPersonOneDoor); nothing under
     supabase or src/components/auth. Sent to THE CHAIR by message; the pages' lane moves once more with TOWN PAGES 5.
+- **TC-58 THE WEIGHT LANE'S PLACE IN THE TOWN MERGE, TRIED** (written 16:02 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 16:04 UTC: the order of TC-57 stands, both meetings "take both"; one gap named:
+    lane/town-weight-2026-12-18 at b958f360e5ebd61e8b77d6a506b9676e0602a9c7 (TOWN WEIGHT 2's simulator pass, fifty golden
+    rows held for the owner's signing). Merge 19 is being made; the whole order is tried again on it when it lands.
+  - 2. TRIED by git merge-tree (objects only, nothing pushed): clean in either place. THE TOWN CHAIR'S PROPOSAL, sent to
+    THE CHAIR: it joins LAST, after town-pages: it joins only with or after the server's (7); it alone changes a newly
+    forged town (src/generators/weightPass.js, generateSettlementPipeline.js), so it stands as its own last step for
+    the signed shift; the seam needs only the four domain files, byte-identical on a590b400c229 and b958f360e5eb. Its
+    code: weightPass.js, generateSettlementPipeline.js, vite.config.js (a lazy chunk), two case files; nothing under
+    tests/security, supabase, src/components/auth; package files untouched; the golden red by name only at that step.
