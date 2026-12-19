@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 5 at work, seated 2026-12-19 at the tip `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
+# EDIT PAGE: STATE (EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -633,31 +633,44 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 5 AT WORK, seated 2026-12-19 at `6f4a3406` (EDIT PAGE 4's close; its units U4-W and U4-B read by the chair and standing).
-Built and pushed by EDIT PAGE 5: G1 (the readers' pages follow the server's signal), upon a plain merge of
-`lane/edit-mode-2026-12-17` at `be32844b`, in one push (`889d5c74`); then the second unit (a picked part takes the focus as a
-tab's head does) with its pictures, in a second push (`209274fe`); then U5-C (the line for a share from before) upon a
-plain merge of the server's lane at `68b71cbb`, with its pictures, in a third push; all with the chair for reading. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A,
-U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE 2 U2h to U2k and its cures
-(`385828f2`); EDIT PAGE 1 through U2g.
+EDIT PAGE 5 CLOSED AT ITS LINE (2026-12-19). Its three units are pushed, read whole by the chair and STANDING: G1 (the readers'
+pages follow the server's signal, `889d5c74`), the focus after a pick in the bookmark's list (`209274fe`, look, fast track), and
+U5-C (the line for a share from before, `293ed215`). Its two choices (the line follows the way chosen on the form; the three
+groups' addresses read by their labels' own ids) stand unless the owner strikes them. The words of U5-C are the chair's, held for
+the owner. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A, U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and
+(B); EDIT PAGE 2 U2h to U2k and its cures; EDIT PAGE 1 through U2g.
+
+WHAT STANDS MERGED FROM OTHER LANES: the server's lane `lane/edit-mode-2026-12-17` at `68b71cbb04608269a80034b6eaae8de9fed40225`
+(two plain merges, each by the chair's word: `be32844b` and then `68b71cbb`; neither met a file of this lane); the kit's lane
+`lane/edit-kit-2026-12-18` at `72840eba` (EDIT PAGE 4's UNIT M2). THE NEXT MERGE: a plain merge of the server's lane at the sha
+the chair names once the server's next unit stands, and no other merge without the chair's word.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
-   `npm ci`. By name: `tests/security/editPagePressedSignal.pglite.test.jsx` 4, `tests/ui/makerSharingFromBefore.test.jsx` 5, `tests/security/editPageSharing.test.jsx` 25,
+   `npm ci`. By name (all green at this close): `tests/security/editPagePressedSignal.pglite.test.jsx` 4,
+   `tests/ui/makerSharingFromBefore.test.jsx` 5, `tests/security/editPageSharing.test.jsx` 25,
    `tests/security/editPageLockedShare.test.jsx` 8, `tests/security/editPageNameOnly.test.jsx` 29,
    `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/makerSharingBookmark.test.jsx` 6,
    `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js` 4,
-   `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
-   this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
-   `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
-   `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. THE SECOND UNIT (the focus after a pick) at `209274fe` and U5-C (the line for a share from before, upon a merge of the
-   server's lane at `68b71cbb`) are built and pushed with their pictures; with the chair for reading. Picture scripts and the
-   staging build setting were scratch files outside the tree (lost with this container); the README says how each was staged.
-   Nothing else is ordered: wait for the chair's word.
-3. ON THE CHAIR'S WORD AND NOT BEFORE: a later plain merge of the server's lane at the sha the chair names. Merge no other lane.
-4. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
-   every file under `supabase/`, `src/components/editKit/`, `src/domain/editKit/`, `src/domain/townEdit/`; the blot's source; the
-   page's twins of the served projection (`publicSafe.js`, `galleryVeil.js`: the server's builder's). THE LINE ON THE LOCKED CARD
-   (`frozenStopNote`) IS HELD FOR THE OWNER as built. In a tab file under `src/components/new/tabs/` this lane writes only the lines
-   named under FOR THE MERGER. After each push send the chair its full sha; never write in the tree while a push's hook runs.
+   `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists.
+   Browser specs through a scratch config outside the tree (the repository's config, `launchOptions.executablePath:
+   '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3), `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
+2. REDS KNOWN AT THIS CLOSE, NONE THIS LANE'S: `tests/security/printedFiguresOnPlayersPage.test.js` "a hidden power has one writer
+   and one category" flags one line of the kit's state file (`src/components/editKit/editKitState.js`): the server's builder
+   classifies it with its own unit (the chair's word). `tests/components/shareToGalleryReloadSeed.test.jsx` (one case) and
+   `tests/security/playerFilesAtRest.test.js` (f): red without this lane's last changes too (see "Reds on the base"). On the
+   desk, near a page's foot, the bookmark's box fades by its own rule over the window's last 9rem of scroll
+   (`dossierRail.css`, every dossier page alike): not a fault of this lane.
+3. NEXT: nothing is ordered. Wait for the chair's word.
+4. PICTURES: staged from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and 390 by 844, twice the
+   pixels; a local-data build, a test maker by `settlement_mock_auth`, a town forged and saved, its sharing fields set in the
+   browser's own saves (`dnd_settlement_saves`: `is_public`, `public_slug`, `unlisted_slug`, `gallery_share_dm`,
+   `gallery_member_overrides`). For U5-C the server's status was answered by a scratch build setting (a plugin of a scratch vite
+   config, never committed, that lets the status read return a value set on the window). The scripts were scratch files outside
+   the tree, lost with this container; the README in `pictures/` says what each picture is.
+5. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
+   every file under `supabase/`, `src/components/editKit/`, `src/domain/editKit/`, `src/domain/townEdit/`; the bookmark's list
+   (`SectionList.jsx`, its box's fade); the blot's source; the page's twins of the served projection (`publicSafe.js`,
+   `galleryVeil.js`: the server's builder's). THE LINE ON THE LOCKED CARD (`frozenStopNote`) IS HELD FOR THE OWNER as built. In a
+   tab file under `src/components/new/tabs/` this lane writes only the lines named under FOR THE MERGER. After each push send the
+   chair its full sha; never write in the tree while a push's hook runs.
