@@ -17,9 +17,9 @@
  *     capitals and no letter-spacing, at 12 px, and the control opens this menu. A name that does not stand whole at 12 px
  *     in the slip (measured) gives its place to the member's circle, the Account's own avatar (the picture or the initial)
  *     (CURES LOOK B 3, the chair's order of 18:08 UTC); the plate's words never stand under 12 px. The full name stays in
- *     the plate's accessible name and in a title on the text. The plate's name is "Account menu" plus
- *     the visible name when there is one, plus the unread count, so the visible text is
- *     inside the accessible name (WCAG 2.5.3). The rule is GREEN for members and SLATE for
+ *     the plate's accessible name and in a title on the text. The plate's name is the visible name
+ *     when there is one, then "Account menu", plus the unread count, so the spoken name begins
+ *     with the visible text (WCAG 2.5.3; the census's row iii-63, FIXES 2). The rule is GREEN for members and SLATE for
  *     elevated accounts; the unread badge sits on the slip's corner.
  *
  * THE MENU drops below the plate, right-aligned to it, inside the header, and shifts right
@@ -388,7 +388,7 @@ export default function AccountMenu({
     }
   };
 
-  const plateLabel = unreadMessagesLabel(name === 'Account' ? 'Account menu' : `Account menu, ${name}`, messageUnreadCount);
+  const plateLabel = unreadMessagesLabel(name === 'Account' ? 'Account menu' : `${name}, Account menu`, messageUnreadCount);
 
   return (
     <div ref={ref} data-sf-arrow-plate="" style={plateBox}>
@@ -490,7 +490,7 @@ export default function AccountMenu({
           <MenuRow
             icon={<CreditCard size={15} />}
             label="Plan & credits"
-            ariaLabel={`Plan & credits, ${creditBalance} left`}
+            ariaLabel={`Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
             trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />

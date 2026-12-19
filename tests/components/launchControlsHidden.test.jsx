@@ -90,7 +90,7 @@ describe('(A) the shared Button: a control carrying the pill is not drawn', () =
     render(<AccountMenu layout={layoutArrow({ clientWidth: 1440, full: true })} isAnon={false} displayName="Alice" creditBalance={7}
       unreadCount={0} showUpgrade upgradeLocked onAccount={vi.fn()} onMessages={vi.fn()} onManageSubscription={vi.fn()}
       onUpgrade={vi.fn()} onAdmin={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: /^Account menu/ }));
+    fireEvent.click(screen.getByRole('button', { name: /(^|, )Account menu/ }));
     expect(screen.getByRole('menuitem', { name: /Plan & credits/ })).toBeTruthy();
     expect(screen.queryByRole('menuitem', { name: /Upgrade/ })).toBeNull();
   });

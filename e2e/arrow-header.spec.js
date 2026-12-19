@@ -425,7 +425,7 @@ test.describe('desktop (Chromium)', () => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/terms', { waitUntil: 'domcontentloaded' });
     await settleHeader(page);
-    const plate = page.getByRole('button', { name: /^Account menu, Wanderer/ });
+    const plate = page.getByRole('button', { name: /^Wanderer, Account menu/ });
     await expect(plate).toBeVisible({ timeout: 15_000 });
     await raf(page);
     const m = await plate.evaluate((btn) => {
@@ -510,7 +510,7 @@ test.describe('phone (WebKit, iPhone 13)', () => {
     await freshPage(page, { auth: MOCK_FREE_AUTH });
     await page.goto('/terms', { waitUntil: 'domcontentloaded' });
     await settleHeader(page);
-    const plate = page.getByRole('button', { name: /^Account menu, Wanderer/ });
+    const plate = page.getByRole('button', { name: /^Wanderer, Account menu/ });
     await expect(plate).toBeVisible({ timeout: 15_000 });
     await plate.click();
     const menu = page.getByRole('menu');
@@ -527,7 +527,7 @@ test.describe('phone (WebKit, iPhone 13)', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/terms', { waitUntil: 'domcontentloaded' });
     await settleHeader(page);
-    const plate = page.getByRole('button', { name: /^Account menu, Wanderer/ });
+    const plate = page.getByRole('button', { name: /^Wanderer, Account menu/ });
     await expect(plate).toBeVisible({ timeout: 15_000 });
     await plate.click();
     const menu = page.getByRole('menu');
@@ -547,7 +547,7 @@ test.describe('phone (WebKit, iPhone 13)', () => {
     await freshPage(page, { auth: MOCK_FREE_AUTH });
     await page.goto('/terms', { waitUntil: 'domcontentloaded' });
     await settleHeader(page);
-    const plate = page.getByRole('button', { name: /^Account menu, Wanderer/ });
+    const plate = page.getByRole('button', { name: /^Wanderer, Account menu/ });
     await expect(plate).toBeVisible({ timeout: 15_000 });
     await page.evaluate(() => document.fonts.ready);
     await raf(page);

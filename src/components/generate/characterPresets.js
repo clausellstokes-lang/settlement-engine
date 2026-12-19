@@ -20,7 +20,7 @@
 
 export const ARCHETYPES = [
   { key: 'balanced', name: 'Balanced', desc: 'No dominant characteristic', threat: 'frontier', e: 50, m: 50, mg: 50, r: 50, c: 50 },
-  { key: 'merchant_republic', name: "Merchants' haven", desc: 'Trade first, above arms and faith', threat: 'heartland', e: 82, m: 38, mg: 42, r: 32, c: 62 },
+  { key: 'merchant_republic', name: 'Merchants’ haven', desc: 'Trade first, above arms and faith', threat: 'heartland', e: 82, m: 38, mg: 42, r: 32, c: 62 },
   { key: 'trade_crossroads', name: 'Trade crossroads', desc: 'Trade first by a wide margin', threat: 'heartland', e: 85, m: 55, mg: 45, r: 40, c: 55 },
   { key: 'mining_colony', name: 'Mining colony', desc: 'Resource extraction; high military', threat: 'frontier', e: 68, m: 72, mg: 22, r: 35, c: 52 },
   { key: 'military_fortress', name: 'Military fortress', desc: 'Heavily garrisoned; spartan', threat: 'frontier', e: 28, m: 92, mg: 18, r: 42, c: 28 },
