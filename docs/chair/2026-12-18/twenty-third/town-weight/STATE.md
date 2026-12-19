@@ -205,7 +205,7 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
 | (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
 | (b3) the golden and every other stored figure | DONE by the chair's word (c) of 12:41: no golden on this lane; the 50 keys listed FOR THE OWNER'S SIGNING below; re-recorded nothing, no shift record, no door touched; no other stored figure moves (measured, below) |
-| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | THE SIZE CURED, pushed `f70b1e7b0fc4a42ae390587eef1a6b09789479ea`; THE PICTURES TAKEN (this push); a STOP on point 4: one sentence of the Power page changes (below) |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | DONE: the size cured, pushed `f70b1e7b0fc4a42ae390587eef1a6b09789479ea`; the pictures pushed `f00721574fd7de16f30949fd1555f977898f0214`; the stop on the Power page's sentence ANSWERED by the chair at 13:27 UTC: the sentence follows the figures (below). UNIT (b) IS DONE; the seat closes |
 
 FOR STRIKING (the smallest thing where the order left a gap):
 - (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
@@ -345,9 +345,13 @@ on the Power page as rows among the nine; no picture is framed on them.
   Council keeps it only because the office is still its own." new "Schwarzwalde is waiting. The hall could change
   hands within the season and the city has already begun arranging itself for both answers." (the page's line read
   from the shares). Every other word of the page is equal (`pictures/old-1440-power.txt`, `new-1440-power.txt`).
-  Sent to the chair.
+  Sent to the chair; ANSWERED at 13:27 UTC: THE SENTENCE FOLLOWS THE FIGURES (the step adds no words; every line the
+  page derives from the weighed figures follows them by the page's own rule, with no special case).
 
 ## FOR THE OWNER'S SIGNING
+
+- THE DERIVED LINES (the chair's word of 13:27 UTC): in the towns whose shares move, the Power page's derived lines
+  follow the moved shares (for example the line on the hall in Schwarzwalde).
 
 - THE BUILT SIZES (beside the other held first-paint moves): first paint +56 raw, +29 gzip, +27 brotli
   (1,325,518 to 1,325,574 raw); the generation worker +11,439 raw (2,937,578 to 2,949,017); the lazy `engine` chunk
@@ -412,26 +416,20 @@ on the Power page as rows among the nine; no picture is framed on them.
 
 ## RESUME PLAN
 
-A successor on another account starts from this file alone. TOWN WEIGHT 2 IS AT WORK ON POINT 4 (b), STOPPED AT (b2) FOR THE CHAIR'S WORD (the stop above): a successor of it starts at the first step of the table under "TOWN WEIGHT 2" above not marked DONE, and takes that table's order before points 1 to 5 below (point 3 is done: nothing struck; point 4 (a) is not this lane's).
-
-1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD and this seat's start file on the record
-   (`lane/chair-2026-11-08`), then every Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` newer than Z-9 that names TOWN
-   WEIGHT, and the owner's word on `tables/OWNER.md`.
-2. Check out this lane at its tip; run the cases by name:
-   `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/townWeight.test.js` (44, green), and Q1:
-   `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh`.
-3. Apply what the owner strikes as settings first (`WEIGHT_SETTINGS` in `src/domain/townEdit/townWeight.js`), a case
-   each, red first with a plant, and remake the tables: `scripts/w2-tables.mjs <tables>`, then
-   `scripts/w2c-dry-run.mjs <tables>/dry-run.json`, then `scripts/w2c-owner.mjs <tables> <tables>/dry-run.json`.
-4. (W3), ONLY AFTER THE OWNER'S WORD, in two parts, each pushed alone:
-   (a) THE TOWN EDITOR: when the institution builder's change adds or removes an institution, it calls `weighTown` on
-       the working copy and lays the powers, the incomes and the prosperity it returns; with that builder, on its
-       lane, as the chair seats it.
-   (b) THE SIMULATOR: one step after `powerEconomyReconcilePass` that reads the forged town and writes the power
-       shares, the income lines and the prosperity `weighTown` returns, counting the prosperity step from the town
-       without its forced institutions. It moves stored copies: the dry run says 50 of the golden master's 525 rows;
-       count every other stored figure again then. Re-record nothing: list each under FOR THE OWNER'S SIGNING and
-       stop. `src/domain/townEdit/weightIncomeLines.js` would then become the simulator's own list (economicState.js
-       reading it in place of its words): a change under `src/generators/`, the owner's to order.
-5. Keep OWNER.md faults first and under 80 lines, but for the list of the houses of defence and order the chair asked
-   for.
+TOWN WEIGHT 2 CLOSED at its tip (the line of this file's push). The RESUME PLAN's point 4 (b), the simulator, is DONE:
+(b0) to (b4) in the table under "TOWN WEIGHT 2" above. NOTHING IS ORDERED ON THIS LANE NOW. A successor on another
+account starts from this file alone:
+1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD on the record (`lane/chair-2026-11-08`) and every
+   Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` (or a later chair's file) that names TOWN WEIGHT.
+2. Check out this lane at its tip; run by name: `sh scripts/gate-tail.sh npx vitest run
+   tests/domain/townEdit/townWeight.test.js tests/generators/weightPass.test.js --maxWorkers=3` (52, green) and Q1:
+   `sh docs/chair/2026-12-18/twenty-third/town-weight/scripts/q1-forging-untouched.sh` (exit 0).
+3. THE JOIN (the chair's to name): the lane joins the combined copy after the look is merged, with or after the server's
+   unit (7) (what the rule of weight writes is held back as the house is). FOR THE MERGER above names the shared lines
+   (`vite.config.js`, `generateSettlementPipeline.js`) and the 15 build guards red before and after.
+4. FOR THE OWNER'S SIGNING above: the 50 golden keys (with the 475 already waiting, the one signing), the built sizes,
+   the derived lines. Re-record nothing on this lane.
+5. HELD FOR THE OWNER, NOT BUILT (the seating message's list): the simulator's late institutions never counted by the
+   economy; services and layout on one stream; a good forced at the forge falling to the cap or folding; the goods
+   table's draw writing no export; incomes counting a hand-added trade good. `economicState.js` keeps its words and
+   `weightIncomeLines.js` is not the simulator's list (both the owner's to order).
