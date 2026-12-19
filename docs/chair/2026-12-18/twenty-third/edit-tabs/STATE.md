@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 8 at work: (P45) DONE; (R1s) next)
+# EDIT TABS: STATE (EDIT TABS 8: (P45) and (R1s) DONE; its order built)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -71,6 +71,20 @@ of 150 needed) and on merge 17 (93); GREEN after; PLANT (the rule taken out, reb
 `dossierBookmarks`, `dossierBookmarksSide`): 50 files, 417 of 417.
 
 PICTURES: `pictures/edit-tabs-8/sharing-jump-row-390.jpg`, old (`f3ae7b029160`) beside new, with a README.
+
+## UNIT (R1s): THE BOOKMARK'S ONE-SPOT CASE RE-AIMED (EDIT TABS 8; Z-27 point 5, the chair's form of 14:17 UTC)
+
+`e2e/bookmarks-one-spot.spec.js`, its first case ("one spot at 1,440 by 900 and 1,920 by 1,080: a made draft, then its saved
+page"): RED on this lane at `db163bb0993c` (the press waits for `details[data-part="actions"] > summary` on the saved face, which
+draws no actions part since "Edit" left the bookmark). RE-AIMED by the owner's order of about 07:45 UTC, with its note: `press` presses
+a part's head where it is drawn (the actions part skipped where none stands); the first case pins, on each face before its
+measures, that the made draft draws one actions part and a free maker's saved page draws none. Every other assertion kept letter
+for letter. GREEN after; PLANT (DossierRail.jsx drawing the actions part always, rebuilt) red ("saved: the actions part", 1 for 0);
+sha256 of DossierRail.jsx equal after (`dad4e254...9403`). The whole file on the built site: the first case and the Power tab's case
+green; the short-window case RED, as ruled (Z-27 point 5: red by the owner's strike). Test only; no product file changed.
+BY NAME after: every `tests/security/editPage*`, `editTabs*`, `editKit*` test file, 46 files, 367 of 367 green; the run once reported
+one unhandled error after a test's end (`src/lib/blotReach.js` calling `requestAnimationFrame` after jsdom's teardown, while
+`editTabsNpcsWordsOneWay` ran); that file alone again: green, no error. Not this unit's (no product file changed); named, not chased.
 
 ## UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE (EDIT TABS 7; the owner's order of about 08:15 UTC on 2026-12-19)
 
@@ -1006,6 +1020,8 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 8, unit (R1s)) The re-aimed first case asserts the actions part's count on each face (1 on the made draft, 0 on the
+  saved page) so that a skipped press can never hide a lost part; the plant for it is a product plant (the part always drawn).
 - (EDIT TABS 8, unit (P45)) The rule names the row's control by its place and both its classes, not Edit mode's attribute, so it holds
   whether or not the kit is on; the case is a new end-to-end file of its own; it presses the Community tab and Sharing (the road on
   which the fault shows) as a free maker; "as wide as its words and its mark" is read as no wider than the words plus 1.5em.
@@ -1072,6 +1088,7 @@ for striking.
 
 ## FOR THE MERGER
 
+- (EDIT TABS 8, unit (R1s)) `e2e/bookmarks-one-spot.spec.js`: `press` and one assertion with its note in the first case.
 - (EDIT TABS 8, unit (P45)) `src/components/organic/dossierRail.css`: one rule and its two-line note after `.lk-dr-row__ctl::after`.
   New `e2e/sharing-jump-field-phone.spec.js`.
 
@@ -1208,8 +1225,9 @@ Nothing.
 
 EDIT TABS 8 (the chair's word of 15:46 UTC, newer than everything below where they differ). ORDER: (P45), then (R1s), each pushed
 alone, red first, a plant each; at each push one line to the chair (full sha, context used); then one line "DONE" with the tip.
-  (P45) DONE (this push): see UNIT (P45) above.
-  (R1s) NEXT: as worded under (R1s) below. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
+  (P45) DONE (`db163bb0993c`): see UNIT (P45) above.
+  (R1s) DONE (this push): see UNIT (R1s) above. THEN one line "DONE" with the tip to the chair. NOTHING MORE IS ORDERED: a successor
+      waits for the chair's word. Road for a browser case here: `npm ci`; `npx vite build --mode e2e --outDir <scratch>/site`;
       `npx vite preview --mode e2e --outDir <scratch>/site --port 4601 --strictPort`; a scratch Playwright config outside the tree
       (testDir the repo's `e2e`, baseURL `http://localhost:4601`, `launchOptions.executablePath` `/opt/pw-browsers/chromium`, trace
       off, one worker), node_modules symlinked beside it.
