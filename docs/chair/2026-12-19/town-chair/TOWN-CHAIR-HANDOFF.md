@@ -1318,3 +1318,13 @@ town chair's bounds rules otherwise.
     chosen pool option's blot stays). THE CHAIR's FIXES 4 takes out what the combined site draws. CHECKED BY THE TOWN
     CHAIR: the town lanes' commits to DossierRail.jsx (since their base) draw no blot; nothing to take out; no reply owed
     to THE CHAIR. TOWN PAGES 6 told to add none.
+- **TC-69 (PT) PART ONE BUILT AND READ; THE CHAIR'S 17:47 WORD RESENT** (written 18:11 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at d19a5c9514e6daff7b712eeaefd864bb108b0748 (TOWN PAGES 6, push 2). READ WHOLE BY THE
+    TOWN CHAIR (the source diff; cases by diff; nothing run): the passed bounds (addPerson.js :: TYPED_BOUNDS, typedBound
+    never under the longest option), the name's guard for words (typedWords), a typed role (roleTyped, no category);
+    set-person-attribute's  (an option's own words stay the option; other words written in its place, nothing
+    dealt again); one boxless line per part on the person's page, the pool options pressed on the page. IT STANDS ON THE
+    TOWN CHAIR'S READ; sent to THE CHAIR with two notes (a typed hook or secret replaces the whole list or object; a
+    misplaced doc comment in personAttribute.js).
+  - 2. THE CHAIR's 17:47 word (the cycle; the goal and secret lines) had NOT reached the builder (the push still kept the
+    goal and secret to this sitting's words, and the cycle stands): RESENT to TOWN PAGES 6 at its turn's end.
