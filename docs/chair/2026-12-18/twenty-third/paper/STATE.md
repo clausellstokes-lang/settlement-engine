@@ -760,6 +760,11 @@ Nothing.
    pictures old beside new at 1440 and 390 from the built site). PAPER 5 CLOSED AT ITS LINE; a successor starts HERE.
    (2) DONE, SENT: the sign-in dialog's lowest control reachable, old and new (not a stop). (3) DONE, SENT: the dialog's ink
    measured (both tabs under 4.5, old = new); the chair ruled the tabs' ink to WORDS NEW 2 (Z-23 point 6): not this lane's.
+   THE CHAIR'S MESSAGES, READ AFTER THE CLOSE (12:29 to 13:54 UTC): (2) and (3) were answered by PAPER 4 by message after its
+   close (29 of 29 of `e2e/signin-one-container.spec.js -g "SIGNIN 10|390"`; the same figures); PAPER 5's own measure agrees.
+   Cure 1, cure 1b and cure 2 READ AND STANDING, cure 2's two choices for striking as built. Merge 18 takes this lane at
+   `2ada639a9613`; cure 2 joins at the next merge. THE CHAIR'S RULE (13:24): before every push run the sheet's law
+   (`tests/design/siteGrammarSheet.test.js`) and the design files by name.
    (4) THE FOUR SPECS: cure 1 + 1b (`bookmarks-one-spot`, the Power case) and cure 2 (`dossier-sheet-head`, all 9) PUSHED. The
    short window of `bookmarks-one-spot` is red on the base too: placed by the chair with EDIT TABS 7 (Z-24 point 5 (f)).
    NEXT, FIRST: `dossier-bar-box-joint`, red on the tip (see PAPER 5, the joint, above): (A) build the head strip at 256 px
