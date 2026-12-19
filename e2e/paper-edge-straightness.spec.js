@@ -138,6 +138,21 @@ for (const path of PAGES) {
   });
 }
 
+// THE FORGE'S PAGE (PAPER 3; the twenty-third chair's word of 09:30 UTC: its head read 221 px at 15 per cent on the combined
+// copy at 8b5130350a1a): a working sheet, so its sides keep their own short fade (no floor of the reading pages'), and no
+// side of it, its head first, reads as a straight line.
+test(`/forge at ${W}: no side of the page's paper reads as a straight line, its head first`, async ({ browser }) => {
+  test.setTimeout(150_000);
+  const a = await inked(browser, '/forge');
+  expect(a.g, 'presence control: the page has its sheet').not.toBeNull();
+  expect(a.g.paper, 'presence control: the page carries its own number').toBe(true);
+  const f = figures(a);
+  for (const [k, v] of Object.entries(f).filter(([key]) => LEVELS.some((L) => key.endsWith(`@${L}`)))) {
+    expect(v.read, `presence control: /forge ${k} is read along most of its length`).toBeGreaterThan(300);
+    expect(v.run, `/forge ${k}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
+  }
+});
+
 test('two Compendium pages (one kind, one outline before each page took its number) paint different edges', async ({ browser }) => {
   test.setTimeout(150_000);
   const [a, b] = [await inked(browser, PAGES[2]), await inked(browser, PAGES[3])];

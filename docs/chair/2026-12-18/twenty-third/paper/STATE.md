@@ -417,6 +417,24 @@ BUILT:
   faint step of tone stands along the top inside the paper (content, not the edge); the gone page's long sides show the
   strip's wander drawn out across the band, as the reading pages' (P5).
 
+### PAPER 3, UNIT (4) CONTINUED: FORGE'S HEAD (the chair's word of 09:30 UTC, reaching this seat at 09:54: "The forging
+### screen's head is yours to cure in (4), with the straightness case red first on /forge"; read as Forge's page `/forge`,
+### whose head the chair's measure names, 221 px at 15 per cent)
+
+- CASE, RED FIRST: `e2e/paper-edge-straightness.spec.js` gains "/forge at 1440: no side of the page's paper reads as a
+  straight line, its head first" (the same measure, no fade floor: a working sheet). On the e2e build of `8b5130350a1a`:
+  red, `head@0.15` (221 px). On this push: green, with the five older cases (6 of 6, the scratch config, traces off).
+- THE CURE (`src/styles/siteWash.css`, one block before the parchment's): at the desk the wide Create sheet
+  (`data-wash="create"`, `data-sheet="working"`: Forge's page and the wizard's steps) draws its head over a band 40 px
+  deeper, outward: its top 40 px higher, its inner side (the paper full) where it stood. Measured by my tool: head runs at
+  15/50/85 per cent 221/123/131 before, 160/79/107 with 30 px, 139/77/103 with 50 px; 40 chosen.
+- No box moves: the first heading and the sheet at 1440 and 390 equal old and new, no scroll width; `/verify-email` (a
+  reading Create page) pixel for pixel equal. The phone unchanged (the rule is the desk's).
+- Green by name: `tests/design/paperEdgeLaw.test.js`, `tests/design/siteGrammarSheet.test.js`,
+  `tests/build/paperEdge.test.js`, `tests/lint/styleLaw.walker.test.js`.
+- Picture: `pictures/forge-head/CONTACT-SHEET-FORGE-HEAD.jpg`.
+- FOR STRIKING: the 40 px; the rule reaching the wizard's steps too (one kind of sheet, one edge rule).
+
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
 - `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
@@ -485,6 +503,8 @@ BUILT:
   `src/styles/paperPop.css` new; `src/components/FeedbackWidget.jsx`, `src/components/CommandPalette.jsx`,
   `src/components/dossier/SimulationDrawer.jsx`: one import with its comment, one attribute line, the border line (and the
   drawer's shadow line); `src/components/gallery/galleryVisit.css`: one block after `.gv-gone__wash::before`.
+- PAPER 3, Forge's head: `src/styles/siteWash.css` one block before the parchment's ("PAPER 3: THE FORGE'S HEAD");
+  `e2e/paper-edge-straightness.spec.js` one case before the two-page case.
 
 - `src/styles/siteLate.css`: two lines changed in `.sf-home-sheet::before` (the mask now `var(--sheet-mask,
   var(--wash-mask))`), two in the cream scene's tail rule (the same), and one block of five rules added before the
@@ -519,7 +539,7 @@ Nothing.
    (3) DONE, MEASURED, THE LAYER PASSES (see PAPER 3, UNIT (3) above): a settlement's page its own edge by a paper layer of its own outside the card's clip, painted once;
    scroll measure as in (4) below, base beside candidate as an injected sheet; if the candidate's p95 or its frames over
    33 ms pass the base's by more than a tenth, build nothing of it.
-   (4) DONE (PAPER 3, UNIT (4) above; the sign-in dialog waits for the chair's word): P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
+   (4) DONE (PAPER 3, UNIT (4) above, and Forge's head after it; the sign-in dialog waits for the chair's word): P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
    a painting): the census by the measure of straightness in one table, then each that shows a straight run takes an
    edge of its own (long fade, soft tear, no two alike, words never on thinned paper, contrast held). A paper on a
    settlement's page and the bookmark's box wait for (5).

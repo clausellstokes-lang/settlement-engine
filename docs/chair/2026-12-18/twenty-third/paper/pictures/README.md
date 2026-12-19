@@ -34,3 +34,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 - `CONTACT-SHEET-P4.jpg`: look here first. "How it was made", "Go to", "Feedback & support" and the Gallery's gone page at
   1440, then "Go to", "Feedback & support" and the gone page at 390; the combined copy at `8b5130350a1a` left, new right.
 - `<paper>-<width>-old.jpg`, `<paper>-<width>-new.jpg`: each shot alone.
+
+## forge-head/ : Forge's page, its head (PAPER 3, the chair's word of 09:30 UTC)
+
+- `CONTACT-SHEET-FORGE-HEAD.jpg`: `/forge` at 1440 (the combined copy left, new right: the head drawn over a band 40 px
+  deeper) and at 390 (unchanged).
