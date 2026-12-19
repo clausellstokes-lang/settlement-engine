@@ -23,6 +23,7 @@ import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refu
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import TownPersonPage from './TownPersonPage.jsx';
 
 /**
  * townPages/TownAddingPage.jsx: AN ADDING PAGE OF EDIT MODE (TOWN PAGES 1; the town chair's seating message of 2026-12-19).
@@ -172,9 +173,19 @@ function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
 }
 
 /**
+ * THE PAGE FOR A KIND: a person's one page (TOWN PAGES 4) for `person` (a new person, from the plus on the NPCs page) and
+ * `person:<key>` (from the quill on a person's card); else the adding page.
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
-export default function TownAddingPage({ kind, saveId, onClose }) {
+export default function TownAddingPage(props) {
+  const kind = String(props.kind || '');
+  return kind === 'person' || kind.startsWith('person:') ? <TownPersonPage {...props} summarize={summary} /> : <AddingPage {...props} />;
+}
+
+/**
+ * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
+ */
+function AddingPage({ kind, saveId, onClose }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));

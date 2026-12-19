@@ -56,3 +56,6 @@ export default function AddMark({ kind, label }) {
     </Button>
   );
 }
+
+/** The adding pages' door, for a readers' page that asks it beside the plus with one import (TOWN PAGES 4: NPCsTab.jsx). */
+export { useTownPagesOpen };

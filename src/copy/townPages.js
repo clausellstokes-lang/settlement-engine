@@ -34,6 +34,28 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   keep: 'Keep editing',
   discard: 'Discard and go back',
   customContent: 'This settlement holds custom content, so nothing can be added to it here.',
+  // A PERSON'S ONE PAGE (TOWN PAGES 4): the plus and the heading, the sections by name (the card's own labels where it has one)
+  addPerson: 'Add a person',
+  name: 'Name',
+  temperament: 'Temperament',
+  flaw: 'Flaw',
+  goalHead: 'Goal',
+  goalShort: 'This season',
+  goalLong: 'In life',
+  secretHead: 'Secret',
+  presentation: 'Presentation',
+  disposition: 'Disposition',
+  dealing: 'How they deal',
+  hook: 'Hook',
+  tie: 'Tie',
+  standing: 'Standing',
+  title: 'Title',
+  role: 'Role',
+  institution: 'Institution',
+  none: 'None',
+  editConstraint: 'Edit the constraint',
+  rename: 'Rename',
+  reroll: 'Reroll',
 });
 
 /** The dossier page a part of the record is shown on, by the part's name and the page's own name on the bookmark; a part with
@@ -102,11 +124,25 @@ export const countWords = (n) => (n >= 10 ? 'Ten or more' : ['', '', 'Two', 'Thr
 
 /**
  * THE LINE FOR A REFUSAL, by its code (the door's, a kind's or the working copy's).
- * @param {string} code @param {string} town the town's name
+ * @param {string} code @param {string} town the town's name @param {unknown} [detail] the refusal's detail (a name's longest length)
  * @returns {string}
  */
-export function refusalLine(code, town) {
+export function refusalLine(code, town, detail) {
   switch (code) {
+    // A PERSON (TOWN PAGES 4): the codes of add-person and set-person-attribute
+    case 'unknown_role': return 'This role is not in the Compendium.';
+    case 'name_refused': return 'This name cannot be used. Try another.';
+    case 'name_taken': return `Someone in ${town} already has this name.`;
+    case 'name_too_long': return `A name can be at most ${typeof detail === 'number' ? detail : 60} characters.`;
+    case 'bad_name': return 'This name holds a character that cannot be used.';
+    case 'unknown_person': return `This person is no longer in ${town}.`;
+    case 'not_an_option': return 'This no longer fits. Pick another.';
+    case 'no_option': return 'Nothing else fits here.';
+    case 'unknown_attribute':
+    case 'unknown_part':
+    case 'never_offered':
+    case 'engine_worked':
+    case 'not_built': return 'This cannot be changed here.';
     case 'institution_held': return `${town} already has this institution.`;
     case 'unknown_institution': return 'This institution is not in the Compendium.';
     case 'crisis_held': return `${town} already faces this crisis.`;

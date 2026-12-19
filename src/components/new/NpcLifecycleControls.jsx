@@ -98,7 +98,7 @@ export default function NpcLifecycleControls({
   // This leaf is deliberately fail-closed. Its parent already hides the panel
   // from readers, but keeping the capability check here prevents a future
   // accidental direct mount from exposing queue-backed mutation controls.
-  if (!canAuthorNpc) return null;
+  if (useTownPagesOpen() || !canAuthorNpc) return null; // TOWN PAGES 4 (D): not drawn where the person's page stands (the adding pages' door)
 
   const onFacet = (kind) => (e) => {
     // Mobile is deliberately read-mostly until the same device can review,
@@ -292,3 +292,4 @@ export default function NpcLifecycleControls({
     </div>
   );
 }
+import { useTownPagesOpen } from '../townPages/townPagesOpen.js'; // TOWN PAGES 4 (D); at the end of the file, so no cited line moves

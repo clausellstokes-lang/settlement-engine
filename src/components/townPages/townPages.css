@@ -66,3 +66,15 @@
 
 /* the short note of a row out of the town's size, under its name */
 .tp-note--row { display: block; margin: 0.1rem 0 0; }
+
+/* A PERSON'S ONE PAGE (TOWN PAGES 4): what stands now over each part's roll; an option a row pressed whole */
+.tp-part + .tp-part { margin-top: 1.25rem; }
+.tp-current { margin: 0 0 0.5rem; color: var(--_ink); }
+.tp-option { display: block; width: 100%; text-align: left; padding: 0.5rem 0; min-height: 44px; font-family: var(--_serif);
+  font-size: var(--lk-t4); color: var(--_ink-body); background: none; border: 0; cursor: pointer; }
+.tp-option:hover:not(:disabled) { color: var(--_ink); text-decoration: underline; text-decoration-color: var(--_rubric); text-underline-offset: 0.2em; }
+.tp-item > .tp-note { margin: 0 0 0.5rem; }
+.tp-typed { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.tp-typed .lk-search { flex: 1 1 14rem; max-width: 24rem; }
+.tp-option { font-weight: 400; justify-content: flex-start; white-space: normal; line-height: 1.4; }
+.tp-part > .tp-act:last-child { margin-bottom: 0.25rem; }

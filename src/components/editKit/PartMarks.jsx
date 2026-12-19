@@ -3,6 +3,7 @@ import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
+import { useTownPagesOpen } from '../townPages/townPagesOpen.js'; // TOWN PAGES 4: the adding pages' door (a person's quill opens the person's page)
 import '../../styles/editKit.css';
 
 /**
@@ -38,7 +39,8 @@ export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.
 
 export default function PartMarks({ address, label, eye = false, quill: asksQuill = false }) {
   const kit = useEditKit();
-  const quill = asksQuill && kit.owner && kit.hasPart(address);
+  const door = useTownPagesOpen();
+  const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
   if (!kit.owner || (!eye && !quill)) return null;
   // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
   const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(address).inert;
@@ -62,7 +64,7 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
         {quill && (
           <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--quill', edited && 'ek-mark--gold'].filter(Boolean).join(' ')}
             aria-label={quillName} title={quillName}
-            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); kit.openPart(address); }}>
+            onClick={(e) => { hold(e); noteRiseFrom(e.currentTarget.getBoundingClientRect?.().top ?? null); if (door && address.startsWith('card:npc:')) door.open(`person:${address.slice('card:npc:'.length)}`); else kit.openPart(address); }}>
             <Quill />
           </Button>
         )}

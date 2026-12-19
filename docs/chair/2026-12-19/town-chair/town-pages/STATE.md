@@ -565,7 +565,103 @@ browser, nothing staged, the dev control hidden; no criminal class's rows)
 anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the Crisis page framed on the new crisis),
 `7-no-plus-out-of-edit-mode`.
 
+## TOWN PAGES 4 (seated 2026-12-19 at 11:08 UTC by the second town chair; succeeds TOWN PAGES 3 at `1398195effaad49c65dda61dc039f565ea206551`, read by name, equal; start file sha256 equal)
+
+### BUILT: A NEW PERSON AND A PERSON'S ONE PAGE WITH ITS BOOKMARK (the twenty-third chair's rulings of 10:56 and 11:03 UTC, (A) to (D))
+
+- THE WAY IN (A): no new kind of mark. Where the adding pages' door stands, every person's card asks the quill; its press opens
+  `person:<key>` (the card's own address key) through the door's `open`; everywhere else the quill's condition and press are as
+  before. The plus in the NPCs page's head and in its early return (no people) opens `person` (a new person), through AddMark's
+  one reading.
+- THE PAGE (B): `src/components/townPages/TownPersonPage.jsx`, drawn by TownAddingPage.jsx for the kinds `person` and
+  `person:<key>` (TownAddingPage's default export now hands those to it; the adding page itself is unchanged, renamed inside the
+  file). Each pick or Reroll is its own step through the working copy (nothing stepped back); "What changes" folds every step;
+  Save writes all, Cancel throws all. Bookmark: Save then Cancel; sections by name: Name, Temperament, Goal, Secret, Presentation,
+  Hook, Tie, Standing, Title, and Constraint where the person's card has its one field (a link to the kit's editing page,
+  `kit.openPart(address)`, drawn only while no step waits and only where the kit holds the part, as the quill was). Standing and
+  Title read-only. The looks are never offered (the lister). The name: typed ("Rename") or asked ("Reroll") through
+  set-person-attribute. The listers load with the page, after the simulator's lazy payloads (as the working copy arms them).
+- A NEW PERSON (C): Role (addablePersonRoles) and Institution (the town's, or None) and a typed name or none, then "Add":
+  `{ kind: 'add-person', role, institution, name? }` the first step; then the same sections; Role and Institution stay, read-only.
+- THE OLD OVERLAY EDITOR (D): NpcLifecycleControls returns nothing where the door stands; its code stays.
+
+CASES: `tests/ui/townPagesPersonQuill.test.jsx` (14): RED FIRST on the base: the five maker cases ((ii), (iii), the plus, the
+switch, (D)); green on the base and after: the eight reader and preview cases (with and without people) and (iv). Plants: the head's
+plus drawn raw (7 red), the quill's press opening the door with no door (iv red); sha256 equal after.
+`tests/security/townPagesPersonOneDoor.test.jsx` (3): all three red on the base (a worktree at `1398195e`); plants: a pick steps
+back the step before it (2 red), the constraint link drawn while a step waits (1 red); sha256 equal after. Both files green,
+17 of 17. The named cases of point 6 below: 66, one red (houseDescReadCensus's pin, 21 against 19, the same on the base). Types:
+the ratchet holds (167, ceiling 167). Lint: clean on every changed file.
+
+THE LINT AND SECURITY TABLE (TOWN PAGES 4): every file under tests/lint and tests/security naming NPCsTab, PartMarks,
+NpcLifecycleControls, the town pages, editKit/ or the readers' tabs folder (74 files, 844 cases), run by name here and on the base:
+red alike, none mine: chainPrintSites 1, economyReadModelCoverage 1, finalLinesPrintGate 1, institutionLabelSeam.census 1,
+presumptionClasses 2, writerReach 9, houseDescReadCensus 1 (the owner's pin), playerFilesAtRest 1. Three censuses of other lanes
+(goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay) went red on a first draft of the page and are green now: the page
+prints no constraint's words (a link only, its section named by the kit's own field lead) and no present goal or secret. A finding
+was sent to the town chair.
+
+### CHOICES MADE, FOR STRIKING (TOWN PAGES 4)
+
+1. A person's present goal and present secret are not printed on the page (their options are); every other part shows what
+   stands now over its options.
+2. The quill opens the person's page on a canon town too (the kit line reads the door alone); the page then says the town is canon.
+3. NpcLifecycleControls is hidden wherever the door stands, also out of Edit mode on the maker's saved page.
+4. Options are rows pressed whole; each part has one Reroll; the name has a field and "Rename" (no list of the name pool).
+5. The goal's two parts are sub-headed "This season" and "In life"; the temperament's two "Temperament" (none) and "Flaw".
+6. A new person's Role and Institution are fixed once added (changing them is Cancel and again).
+7. A role reads without its article ("the innkeeper" as "Innkeeper"); the role list is the simulator's order.
+8. A read-only section with nothing to show stands with its heading alone.
+
+### WORDS (TOWN PAGES 4; drafts in `src/copy/townPages.js`)
+
+| line | modelled on |
+|---|---|
+| Add a person | "Add an institution" (this file) |
+| Name, Temperament, Flaw, Goal, Secret, Presentation, Hook, Tie, Standing, Title, Role, Institution | the person's card's own labels and the order's section names |
+| This season / In life | the domain's "the season's and the life's" (goal parts) |
+| Disposition: / How they deal: | the person's card's own labels |
+| Rename | the Edit page's names list, "Rename" |
+| Reroll | the NPCs page's own "Reroll" |
+| None | (new) |
+| Edit the constraint | the quill's name, "Edit {label}" |
+| This role is not in the Compendium. | "This institution is not in the Compendium." |
+| This name cannot be used. Try another. | the refusal lines' form "... Try again." |
+| Someone in {town} already has this name. | "{town} already has this institution." |
+| A name can be at most {n} characters. | (new) |
+| This name holds a character that cannot be used. | (new) |
+| This person is no longer in {town}. | (new) |
+| This no longer fits. Pick another. | (new) |
+| Nothing else fits here. | (new) |
+| This cannot be changed here. | "{town} cannot be changed here." |
+
+### FOR THE MERGER AND THE TWENTY-THIRD CHAIR'S READ (TOWN PAGES 4)
+
+- `src/components/editKit/PartMarks.jsx` (THE KIT, SECURITY CLASS), FOUR LINES: the import of `useTownPagesOpen` (after the
+  Button import); `const door = useTownPagesOpen();` after `const kit = useEditKit();`; the quill's condition
+  `asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address))`; the quill's onClick
+  (`door.open('person:<key>')` where the door stands and the address is a person's card, else `kit.openPart(address)`).
+- `src/components/new/tabs/NPCsTab.jsx` (A READERS' FILE), FOUR LINES: `editable` (the door, else the constraint as before); the
+  plus line in the early return; the plus at the end of the head's SectionHead line; the import line at the end.
+- `src/components/new/NpcLifecycleControls.jsx`: the fail-closed line asks the door first; one import line at the end.
+- Mine: TownPersonPage.jsx (new), TownAddingPage.jsx (the hand-off), AddMark.jsx (re-exports the door's hook), copy, css, the two
+  case files, the pictures.
+
+### PICTURES (TOWN PAGES 4; my own dev copy of this lane, `--mode e2e`, a free mock maker, a town forged and saved in the browser,
+nothing staged, the dev control hidden; no criminal class's rows, no slavery's, no secret's text)
+
+`pictures/person-1440-*` and `pictures/person-390-*`: `1-plus-and-quill`, `2-at-rest`, `3-picks-what-changes` (a hook and a flaw
+picked), `4-after-save`, `5-new-person` (Role Innkeeper, Institution None), `6-out-of-edit-mode` (no plus, no quill).
+
 ## RESUME PLAN
+
+TOWN PAGES 4 (about 12:00 UTC): THE PERSON'S PAGE IS BUILT AND PUSHED (above); it waits on the town chair's read and the
+twenty-third chair's read of the kit lines. A successor: read as point 1 below, stand at the tip, `npm ci`; nothing of this lane's
+order is left unbuilt; build only what a chair's word names. Cases to run by name now include
+`tests/ui/townPagesPersonQuill.test.jsx` and `tests/security/townPagesPersonOneDoor.test.jsx`. The picture script is not kept in
+the tree: the recipe below, then the NPCs page under "World" (`#sf-group-world`, `#sf-tab-npcs`), the quill `.ek-mark--quill`,
+the parts `[data-town-part] .tp-option`; on the phone press every control by script.
+
 
 TOWN PAGES 3 (current at about 11:05 UTC on 2026-12-19; ITS CONTEXT NEARS ITS LINE): DONE, each pushed and read by the town chair:
 the crises' page, "Changed" naming pages, the trade goods' page, the seam of weight and its four things, the removal's held lines:
