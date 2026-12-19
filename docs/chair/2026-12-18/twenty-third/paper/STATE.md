@@ -1,4 +1,4 @@
-# PAPER 1 AND PAPER 2: STATE
+# PAPER 1 TO PAPER 4: STATE
 
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
@@ -11,6 +11,12 @@ PAPER 3 CLOSED at its line, 10:30 UTC on 2026-12-19 (units (2), (3), (4), Forge'
 PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating message's point 5 is its order: units (2) to
 (6), see RESUME PLAN). Unit (2): ONE PLAIN MERGE of the combined copy at `8b5130350a1a`: the lane's tip was its ancestor,
 so the merge is a fast-forward; no file met.
+
+PAPER 4 seated on 2026-12-19 at about 11:26 UTC at `bfa8f0d0aa83` (its seating message's point 5, the chair's word of
+11:26 UTC, is its order: units (2) to (5), see RESUME PLAN point 00). Unit (2): ONE PLAIN MERGE of the combined copy at
+`f3ae7b029160` (after merge 16, Edit mode's one branch): no file met; the merge commit's tree equals `git merge-tree` of
+the two parents (`b069e55d4987`). Green by name after: `tests/build/paperEdge.test.js`, `tests/design/paperEdgeLaw.test.js`,
+`tests/build/washOutlines.test.js` (88 of 88); `generate-wash-outlines.mjs --check` OK.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -556,6 +562,25 @@ BUILT:
 Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+00. PAPER 4'S ORDER (the chair's word of 11:26 UTC on 2026-12-19, newer than point 0 below). The owner's words that govern:
+   "For the entire website no straight edges in the paper. Make it a mixture of fade and torn as we have done. Also no
+   paper's fade or tear should look the same as another's." and "make sure every paper organically fades into the filter
+   it's over, seamlessly, not rushed. It makes it easier in the eyes. And last thing, give each paper... appropriate
+   medieval texture." THE OWNER'S RULE: "You are adding things that were not requested": build what is written and
+   nothing beside it; a gap closed by the smallest thing, named FOR STRIKING. Each unit pushed alone, fast track, cases red
+   first, plants (sha256 equal after), no ceiling raised, no box moved, no word changed, pictures old beside new at 1440
+   and 390 from the built site.
+   (2) DONE (PAPER 4): one plain merge of the combined copy at `f3ae7b029160aeb61be317c4ff56032ce4948952`.
+   (3) NEXT: (4c) below, the sign-in dialog's dark head band, torn sides and top, BY DRAWING ALONE; its words' contrast
+   floor written beside the old figure; a case red first (the band's longest straight run), a plant; pictures at 1440 and
+   390; every moved line of `src/components/AuthModal.jsx` named to the chair.
+   (4) (5) below: a settlement's page its own edge (a paper layer of its own outside the card's clip, painted once) and the
+   bookmark's box its own edge; the scroll measured again on the built page (if p95 or frames over 33 ms pass the base's by
+   more than a tenth: push nothing of it, send the measure); pictures (one saved settlement at 1440 and 390 old beside
+   new, two saved settlements side by side, a made draft at `/forge`); MEASURE ONLY the two inline grounds of
+   `OutputContainer.jsx`, written here and sent.
+   (5) LAST: (6) below on the final tree, old being `f3ae7b029160`, one contact sheet.
 
 0. PAPER 3'S ORDER (the chair's word of 09:12 UTC on 2026-12-19, newer than everything below; the chair holds it in
    `seats/` on its record). Build what is written and nothing beside it; a gap is closed by the smallest thing, named
