@@ -14,12 +14,13 @@ by itself; the next chair rules on each step.
    beside new.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    builder of another account cannot be reached: seat a successor from its lane's tip.
-5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole (what remains: Edit mode with the Community
-   tab's Sharing, the list TO FIX AFTERWARDS with the purple buttons hidden, the Compendium's folds, the landing's
-   fog, and the joining of the forging screen and the grey blot; Z-11); then the wording lessons over every surface
-   but a settlement's page, WIDENED BY THE OWNER ON 2026-12-19 to one visual and linguistic consistency pass over the
-   whole site, a settlement's page's own labels and instructions included and the town's own prose excluded (Z-11
-   point 4); then everything else of N-145, in the owner's priority order. THE SESSION VIEW IS HIDDEN (Y-1 point 2).
+5. THE OWNER'S ORDER IN FORCE: first the new look built and merged whole (what remains at Z-12: Edit mode with the
+   Community tab's Sharing; the second and third rounds of the thirteenth merge, which carry the purple buttons
+   hidden, the Compendium's folds and the landing's fog; and the list TO FIX AFTERWARDS; the forging screen and the
+   grey blot are joined; Z-12 points 4 to 8); then the wording lessons over every surface but a settlement's page,
+   WIDENED BY THE OWNER ON 2026-12-19 to one visual and linguistic consistency pass over the whole site, a
+   settlement's page's own labels and instructions included and the town's own prose excluded (Z-11 point 4); then
+   everything else of N-145, in the owner's priority order. THE SESSION VIEW IS HIDDEN (Y-1 point 2).
 6. WHERE THE WORK STANDS: the newest Z entry, its table of tips and its list of what is owed. The combined copy of the
    site is `lane/fifth-join-2026-12-13`; the newest accepted merge is named in the newest Z entry.
 7. THE LANES IN WORK, DONE OR RULED (Z-1 point 5, Z-4, Z-5, Z-7, Z-8, Z-9, Z-10). What each must hold before it joins:
@@ -65,3 +66,9 @@ by itself; the next chair rules on each step.
    with counts; the Compendium has no bookmark (Z-11 point 6). THE LANDING'S FOG is a builder's work by
    `prompts/START-LANDING-FOG-1.txt` (Z-11 point 8). THE THIRTEENTH MERGE's first batch and what the second holds:
    Z-11 point 9. What the chair still owes: Z-11 point 15.
+13. SINCE Z-12 (2026-12-19): A SECOND CHAIR, THE TOWN CHAIR, rules the town editor within the bounds of Z-12 point 3;
+   its record is `docs/chair/2026-12-19/town-chair/` on `lane/town-chair-2026-12-19`. A next chair on another account
+   cannot reach it: read that record, then seat a new town chair from it or take the town editor back. THE THIRTEENTH
+   MERGE's rounds: Z-12 points 4 and 5 (the one security run may be split in three on one tree checked by its hash).
+   EDIT MODE's parts, the rule of the switch and what its round still needs: Z-12 point 7. THE LANDING'S FOG is built
+   and shown: Z-12 point 8. What the chair owes: Z-12 point 13.
