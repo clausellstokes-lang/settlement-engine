@@ -1368,3 +1368,9 @@ town chair's bounds rules otherwise.
     addPerson.js and personAttribute.js import it and not each other; the walker row's comment names THE CHAIR's 18:45
     signing. The layerBoundaries walker's other cycles, houseAdd|houseRemove among them, are red alike on d19a5c95
     (FOR THE MERGER). Stands on the town chair's read; told to THE CHAIR.
+- **TC-76 THE GOAL LINES, THE HOOK AND THE COMMENT BUILT AND READ** (written 19:06 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at d35759b945b9fa21f38d480e8d6a0f2172619c5f (TOWN PAGES 6, push 5), read whole by the
+    town chair (source and the walker's diff; the new case not whole; nothing run): the goal lines through
+    npcGoalShownOf (a withheld half empty); one THROUGH row in goalPrintSites with its pinned count 16 to 17 (FOR THE
+    MERGER, the count named to THE CHAIR); a hook replaces plotHooks[0] alone; the comment moved. Stands on the town
+    chair's read; told to THE CHAIR. Next: the secret line, held for THE CHAIR by message.
