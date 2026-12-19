@@ -699,6 +699,14 @@ BUILT:
   `washOutlines`, `dossierBookmarks`, `dossierBookmarksSide` (165, 2 skipped). Every file of `tests/design/` by name (58): 12 red,
   THE SAME 12 with the tip's sheet put back (not mine: `deepCraftKillList` 3, `foundersHallGrammar` 3, `organicHousesTowns` 2,
   `organicPeopleTowns` 2, `organicSamples` 1, `routeSheetFloors` 1).
+- AFTER THE PUSH (`5b14aee0cbb9`), A WIDER SWEEP: forcing three numbers at once (`--paper-ot`, `-ol`, `-ob`) and the (iv) read beside
+  (v), saved 1440 left and right, 12 numbers each: the tip 18 of 24 red; the pushed cure (box top strip 256) 2 of 10 red on (iv) at
+  saved 1440 left (the box's top edge 180 to 183, under 4 px of wander), and the joint spec 7 of 8 on one run of the grain's build.
+  THE FOLLOW-UP PUSH: the box's top strip 128 px long: 1 of 24 red ((iv), one number: the box's top edge 180 to 183); the joint spec
+  8 of 8, then 7 of 8 (that one (iv) on a saved page). RESIDUAL, NOT CURED, NAMED: (iv) reads the faint outer end of the box's top
+  fade, where the recipe's wander falls toward nothing; on the tip (iv) also failed on some numbers (number 500 at made 1440). A
+  far-side row at the bar's foot (made 1920 right, one number of 10, `far@201`) also remains: the dark's foot ramp over full paper.
+  The case in `paperEdge.test.js` re-aimed to 128 with the CSS (red on the tip's sheet; green on the cure).
 - Pictures: `pictures/paper6-joint/CONTACT-SHEET-JOINT.jpg` (the site's own paintings) and `-DARK.jpg`: the tip beside the cure,
   made and saved at 1440 and 390 (each load forges its own town). Seen: the box's paper now rises beside the dark bar's lower part.
 
@@ -714,7 +722,7 @@ BUILT:
 ## CHOICES MADE, FOR STRIKING
 
 14. PAPER 6, (2): the box's top band 20 px higher (beyond the order's named way, which alone does not clear the joint; measured
-   above); the box's top strip 256 px; the page's head strip 128 px where the order's measure said 256 (256 left one red).
+   above); the box's top strip 128 px (256 at the first push); the page's head strip 128 px where the order's measure said 256 (256 left one red).
 
 1. THE RECIPE'S PLACE, FOR STRIKING (the chair's ruling of 05:04 UTC: it stands on the condition that the law is held by a
    case). The case: `tests/design/paperEdgeLaw.test.js` (3): (a) the recipe is read by the generator alone; (b) no sheet
@@ -804,7 +812,7 @@ Nothing.
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed, pictures
    old beside new at 1440 and 390 from the built site; the sheet's law and every file of `tests/design/` by name before every
    push). The combined copy to compare with: merge 17, `e194d5ee4a664675130be0dfd1dfc492131a8cfe`.
-   (2) DONE: the joint (PAPER 6, (2) above).
+   (2) DONE: the joint (PAPER 6, (2) above), with a follow-up push (the box's top strip 128); a residual named there.
    (3) NEXT: THE GRAIN under a settlement's page (`.dossier-ground::after`) and under the bookmark's box (`.lk-dr::before`), by
    the script's own grain as on every other paper (P6's tiles, placed by the page's number); the two inline grounds of
    `src/components/OutputContainer.jsx` (the card's, about line 886, and the tab area's, about line 944, both

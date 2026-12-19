@@ -381,7 +381,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   });  // PAPER 6: THE JOINT OF THE BAR AND THE BOX (red in e2e/dossier-bar-box-joint.spec.js (v), a straight row beyond the sheet:
   // at the bar's top, the end of the page layer's 12 px head fade drawn by the head strip 2,048 px long; on the box's side at
   // the bar's foot, the end of the box's top fade, varying with the page's number). The head strip is drawn 128 px long, at
-  // the desk and at a phone; the box's top strip 256 px long, its top band 20 px higher.
+  // the desk and at a phone; the box's top strip 128 px long (PAPER 6, after: 256 left (iv) red on two saved numbers), its top band 20 px higher.
   it('the head strip is drawn short, and the box\'s top strip short with its band raised, so no fade ends on one row', () => {
     const u = unit();
     const desk = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
@@ -393,7 +393,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/\n {4}top: calc\(0px - var\(--wash-box-dt\) - 20px\);\n/);
     expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/);
-    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
-    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
   });
 });
