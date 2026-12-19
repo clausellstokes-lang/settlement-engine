@@ -116,6 +116,15 @@ the `neighbourMirrorLine` golden (stays red); the Gallery switch's first paint (
 unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5); the Guide's line naming Custom content under a plan;
 Mossgate's painting and the "Narrate" colour. If merge 18's sha has not come after push 85, the seat ends its turn and waits for it.
 vitest with `--maxWorkers=3`, one heavy run at a time.
+(33) BEGUN (the chair's word of 15:27 UTC: MERGE 18 IS `2836fee819a9a7c885772688fa79d7ec7b88c6df`; push 85 read by the chair, its word to
+follow). RUN BY NAME ON MERGE 18 (a scratch worktree): 20 red cases in 13 files, EVERY ONE RED ALREADY ON MERGE 17'S TIP `f57be2a5b` with the
+same figures; NONE CAME WITH MERGE 18. Causes in the section CURES AFTER 17. BUILT: push 86, the four test files of the launch switch (6
+cases). SENT TO THE CHAIR BY MESSAGE, AS STOPS OR FOR ITS WORD, NOTHING BUILT: the pins and walls that need a re-record, a ceiling or an
+allow row (`wordsBuildC.pins`, `deepCraftKillList`, `phoneChromeFloor.census`, `publicIdentitySingleRender`, `sourceCitationIntegrity`);
+the Guide's words (`aboutCurrent`, `guideControls`: visible words, the chair's); `presumedThings` (a closed town lane's file, on merge 18
+alone, which the lane does not hold); whether the lane takes merge 18 by one plain merge (a trial merge is clean) before any cure of a
+file it does not hold. `aiMediaProvenance` stays red FOR THE OWNER. A SUCCESSOR waits for the chair's word on those and builds only what
+it rules.
 
 CURES AFTER 16 CLOSED AT ITS LINE after push 84 (read this first; it supersedes everything below where they differ). BUILT AND STANDING
 (the chair's words of 14:17, 14:43 and 14:51 UTC): (5c) push 80; (32) push 81; (32b) push 83. (31): MEASURED (push 82, by message); THE
@@ -721,7 +730,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 85 | (this commit) | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
+| 86 | (this commit) | CURES AFTER 17: (33), the launch switch's four test files: `launchControlsShown` drawn in their harness, as 21 other files have it (6 cases red on merge 18 and on the lane, green after) |
+| 85 | `25e2a6957f90` | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
 | 84 | `98d49014baa2` | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
 | 83 | `32e0c37c865d` | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
 | 82 | `6ef6d503f323` | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
@@ -1413,6 +1423,30 @@ NEW on 4302): after a save on the made page, without leaving it, the new lazy fi
 console; the tabs and the bookmark's lines are the same on both; "Share" then opens the settlement's own page with Community, Sharing and
 Comments and the Sharing form, on both. NO PICTURE OWED: nothing the built site draws differs. THIS LANE DOES NOT HOLD EVERYTHING OF THE
 COMBINED COPY: the chair takes the owner's pictures there. The rest of (31) stays by message.
+
+(33), THE CASES RED ON MERGE 17, RUN BY NAME ON MERGE 18 `2836fee819a9` (the chair's word of 15:27 UTC). 20 red cases in 13 files; the same
+19 with the same figures on merge 17's tip `f57be2a5b`, and `presumedThings` red since merge `377f3fd2b`: NONE CAME WITH MERGE 18. EACH CASE,
+ITS CAUSE AND ITS PLACE:
+- `libraryMobile` (2), `libraryRowDateAndDelete` (1), `settlementCardSignals` (1), `sellingDoors` (2): CURES AFTER 9's launch switch
+  (`8efb294e9`, the owner's word of 2026-12-18) hides a launch-locked control while `launchControlsShown()` is off; it drew the controls in
+  21 test files' harness, not these four. CURED, push 86: the same one line in each file's harness (`launchControlsShown: () => true` over
+  the real module), every assertion kept. Red on the lane's tip and on merge 18 (6), green after (45 of 45). No product file moves.
+- `aboutCurrent` (1) and `guideControls` (1): the Guide (`src/components/HowToUse.jsx`) still quotes words the share panel and Edit mode no
+  longer print (the share model's word table; the bookmark's "Share" out of Edit mode's verbs). Visible words: SENT TO THE CHAIR, not built.
+- `wordsBuildC.pins` (1): the hand-banked hash of one Library row's line is stale after that row was re-keyed in the widened register
+  (merge `703fb9629`); a pin to re-pin: FOR THE CHAIR, not built.
+- `deepCraftKillList` (3): two style resets in the edit kit's files count as new structure (borderRadius 44 to 46, boxShadow 48 to 50, the
+  ceiling would rise: a STOP); colour literals shrank 118 to 115 (FORGING 1 and PAPER 3), a ceiling to lower. Not built: the lane does not
+  hold those files' tree.
+- `phoneChromeFloor.census` (2): the share panel left the dossier's imports in Edit mode's work, so three routes' floored counts fell (forge
+  292 to 257, settlements 480 to 454, gallery 329 to 294) and the walk 1340 to 1308: stored rows to re-record: a STOP.
+- `publicIdentitySingleRender` (1): two new avatar readers (`App.jsx`, `AccountMenu.jsx`, CURES LOOK B 3) not in the test's manifest: an
+  allow row: a STOP.
+- `sourceCitationIntegrity` (2): citations in older pushed notes now point past the end of files the lanes shrank (80), and one baselined
+  row is cleared: the baseline's deletion is a shrink, the 80 are in other lanes' notes: FOR THE CHAIR.
+- `presumedThings` (1): a town lane's literal in `src/domain/townEdit/institutionFit.js` (TOWN FIT 1), a file of a closed lane on merge 18
+  alone: FOR THE CHAIR.
+- `aiMediaProvenance` (2): stays red FOR THE OWNER, untouched.
 
 ## CURES AFTER 16
 
