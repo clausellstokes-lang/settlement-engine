@@ -125,6 +125,18 @@ the Guide's words (`aboutCurrent`, `guideControls`: visible words, the chair's);
 alone, which the lane does not hold); whether the lane takes merge 18 by one plain merge (a trial merge is clean) before any cure of a
 file it does not hold. `aiMediaProvenance` stays red FOR THE OWNER. A SUCCESSOR waits for the chair's word on those and builds only what
 it rules.
+THE CHAIR'S WORD OF 15:58 UTC (by message): push 86 STANDS. MERGE 18 TAKEN INTO THE LANE BY ONE PLAIN MERGE (clean), commit `e152ef6892f4`.
+THEN, EACH ITS OWN PUSH, IN THIS ORDER: (1) `deepCraftKillList`: no ceiling raised; the edit kit's two borderRadius and two boxShadow
+resets taken out where the shared drawing gives none (a reset the look needs: STOP with file and line); rgba lowered to 115: DONE, push 87
+(with the merge). (2) `publicIdentitySingleRender`: the two self-view readers (`AccountMenu.jsx`, `App.jsx`) added to the manifest by its
+own idiom, each with its reason; if either draws the circle for anyone but the signed-in member: STOP; the chair reads it whole. (3)
+`wordsBuildC.pins`: re-pin only with proof in STATE that the register's change since the pin is the re-keyed row alone and no word on a
+screen moved; else STOP. (4) `sourceCitationIntegrity`: delete the cleared baseline row (a shrink); no other lane's note written; the
+baseline grows by none; it stays red by name. (5) `aboutCurrent`, `guideControls`: the Guide's lines quoting "Manage gallery" and Edit
+mode's "Share" re-worded to the controls as drawn now (the Sharing page in the Community tab, with "Share", then "Update shared page", in
+that page's bookmark); the Guide's voice, shortest form, American spelling, curly marks; the Custom content line untouched; old beside new
+in the message. HELD: `phoneChromeFloor.census` FOR THE OWNER'S SIGNING (figures in FOR THE OWNER'S SIGNING; nothing re-recorded);
+`presumedThings` to the town merge's list (not touched); `aiMediaProvenance` the owner's.
 
 CURES AFTER 16 CLOSED AT ITS LINE after push 84 (read this first; it supersedes everything below where they differ). BUILT AND STANDING
 (the chair's words of 14:17, 14:43 and 14:51 UTC): (5c) push 80; (32) push 81; (32b) push 83. (31): MEASURED (push 82, by message); THE
@@ -730,7 +742,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 86 | (this commit) | CURES AFTER 17: (33), the launch switch's four test files: `launchControlsShown` drawn in their harness, as 21 other files have it (6 cases red on merge 18 and on the lane, green after) |
+| 87 | `e152ef6892f4`, (this commit) | CURES AFTER 17: merge 18 taken by one plain merge; (33) (1) `deepCraftKillList`: the edit kit's two radius and two shadow resets out (the shared button gives none), rgba ceiling 118 to 115 |
+| 86 | `6491d027c14b` | CURES AFTER 17: (33), the launch switch's four test files: `launchControlsShown` drawn in their harness, as 21 other files have it (6 cases red on merge 18 and on the lane, green after) |
 | 85 | `25e2a6957f90` | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
 | 84 | `98d49014baa2` | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
 | 83 | `32e0c37c865d` | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
@@ -1448,6 +1461,13 @@ ITS CAUSE AND ITS PLACE:
   alone: FOR THE CHAIR.
 - `aiMediaProvenance` (2): stays red FOR THE OWNER, untouched.
 
+PUSH 87 (the chair's word of 15:58 UTC): MERGE 18 `2836fee819a9` TAKEN BY ONE PLAIN MERGE (`e152ef6892f4`, clean). (33) (1)
+`deepCraftKillList`: `src/components/editKit/EditingField.jsx` (`NO_BOX`) and `src/components/editKit/PartMarks.jsx` (`MARK_DRAWN`) each
+lose `borderRadius: undefined` and `boxShadow: undefined`. THE SHARED DRAWING GIVES NONE: the house's Button, variant ghost, sets
+`borderRadius: 0` (no icons Provider, no launch skin here) and `boxShadow: 'none'`; no sheet sets a radius or a shadow on `.sf-btn` or
+`.ek-mark` that the inline value would now override; so the marks draw as before (no picture owed). The rgba ceiling lowered 118 to 115
+(FORGING 1's `PipelineReveal.jsx` -2, PAPER 3's `SimulationDrawer.jsx` -1), a tightening. borderRadius 46 to 44 and boxShadow 50 to 48,
+their ceilings unchanged. Red on merge 18 (3 of 4), green after (4 of 4); the nine security files that mount the kit's marks, 89 of 89.
 ## CURES AFTER 16
 
 PUSH 80, (5c), EVERY LETTER ON THE INK (the chair's words of 12:15, 12:32 and 13:02 UTC, word for word in the RESUME PLAN). ALL ON THE

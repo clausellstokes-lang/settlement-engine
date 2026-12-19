@@ -17,9 +17,9 @@ import Button from '../primitives/Button.jsx';
  */
 export const MAX_VISIBLE = 4000;
 const NO_BOX = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  minHeight: undefined, padding: undefined, border: undefined, '--sf-btn-bg': undefined,
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+  transition: undefined, whiteSpace: undefined });
 
 const EditingField = forwardRef(function EditingField({ id, name, state, seed, maker, onChange, onFocus, onPutBack }, ref) {
   const area = useRef(/** @type {HTMLDivElement|null} */ (null));
