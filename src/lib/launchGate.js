@@ -76,6 +76,19 @@ export function surveyorButtonShown(env = import.meta.env) {
 }
 
 /**
+ * Whether the Gallery's Maps and Campaigns tabs are drawn in this build. THE OWNER (2026-12-19): "Oh in the gallery
+ * hide the maps and campaigns tab for the time being". Hidden unless the build carries
+ * VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN=true (a missing, empty or misspelled value hides them); purchases opening does not
+ * bring them back. Hidden, "Settlements" stands alone in the Gallery's view switch; nothing behind the two tabs is removed.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function galleryMapsCampaignsShown(env = import.meta.env) {
+  const flags = /** @type {{ VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN?: unknown } | null | undefined} */ (env);
+  return Boolean(flags) && flags?.VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN === 'true';
+}
+
+/**
  * The refusal startCheckout throws while purchases are closed.
  * @returns {Error & { code: string }}
  */

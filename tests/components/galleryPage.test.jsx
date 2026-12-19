@@ -51,6 +51,7 @@ describe('GalleryPage', () => {
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();
+    vi.unstubAllEnvs();
     mocks.storeState.auth = { user: { id: 'user-1' } };
   });
 
@@ -119,6 +120,10 @@ describe('GalleryPage', () => {
   // labelled 3-tab switch. RE-AIMED (GALLERY VISITOR 1, unit (45); the owner's word of 2026-12-16, "Also remove the forge
   // your own in the gallery page"): the head carries NO "Forge your own"; was: it carried one.
   test('carries the shared page identity: header, no forge CTA, and the tab switch', async () => {
+    // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+    // the maps and campaigns tab for the time being"): this case holds the tabs as drawn when the build shows them, its
+    // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+    vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true');
     // A non-empty gallery so the empty-state's own forge invitation stays hidden
     // and the ONE forge CTA on screen is the shared page header's (the identity
     // under test). A duplicate here would mean GalleryList kept its old header.

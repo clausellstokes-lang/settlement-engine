@@ -61,6 +61,11 @@ record's `d21843245b07`, sha256 `53f5e946...6647f2`, matched) took the lane at `
 name: one STATE-only commit of CURES AFTER 11's beyond the expected `472d12205dad`, the exception of its seating message; told to
 the chair). Its pushes continue the table below from 57; its work is in the section CURES AFTER 12 below.
 
+CURES AFTER 13 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 08:34 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `e1535774baae`, sha256 `53f5e946...6647f2`, matched) took the lane at `b197c29c93e4d39748ad13efdba4cba861b0c50c` (read by name;
+checkout equal). Its pushes continue the table below from 61; its work is in the section CURES AFTER 13 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -72,6 +77,38 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 13'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 08:34 UTC ON
+2026-12-19 (by seating message), and its word of 08:45 UTC (by message) striking unit (4). (1) C7, C4 part two and C3 part one
+(pushes 57 to 59) joined the combined copy in round six, which stands at `8b5130350a1ade5488d831bb44a2c10fc89d1d07`; DO NOT REBASE OR
+REWRITE THE LANE. THE OWNER'S RULE: "You are adding things that were not requested": build what is written and nothing beside it; a
+gap is closed by the smallest thing, named FOR STRIKING. THE UNITS, IN THIS ORDER, EACH PUSHED ALONE, FAST TRACK (one message with
+each push's full sha and the context used, asking nothing, then go on), each with cases red first, plants (sha256 equal after),
+pictures old (the lane's tip before the unit) beside new (after it) at 1440 and 390 from the BUILT site, saying under each picture
+that the lane does not hold everything of the combined copy:
+- (2) G, THE GALLERY'S MAPS AND CAMPAIGNS TABS HIDDEN (the owner, about 08:24 UTC: "Oh in the gallery hide the maps and campaigns tab
+  for the time being"). DONE, push 61 (the section CURES AFTER 13): the switch `galleryMapsCampaignsShown`, flag
+  `VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN`.
+- (3) (27), THE MERGER'S: `tests/ui/homeLanding.test.jsx`, the two cases on the blot fill of the landing's buttons ("desk, signed
+  out: the gold fill is on the two "Forge your first settlement" buttons and nothing else"; "desk: the three "Forge your own"
+  buttons ... wear the plain face"), red on the combined copy since round four. MEASURE FIRST on the lane's tip by name; find the
+  commit that turned it red and why. If the code broke a ruled look, cure by the smallest thing; if the case pins a look a later
+  ruling changed, CHANGE NOTHING and send the chair the measure (the commit, the ruling, the two lines), then go on.
+- (4) M, STRUCK BY THE OWNER (about 08:44 UTC, letter for letter: "These are not errors: Faults 3 and 5 go on the fix list."; the
+  chair's message of 08:45 UTC): Mossgate's shared painting and the "Narrate" blot's colour are NOT measured and NOT changed:
+  nothing of Mossgate's painting, `tierStockImage.js`, the "Narrate" button or its colours moves. Go from (3) to (5).
+- (5) C8, as CURES AFTER 12'S PLACE below words it.
+- (6) C3 PART TWO, THE BUILD, as CURES AFTER 12'S PLACE below words it, from push 59's table, NO WORD CHANGES; then (26), as CURES
+  AFTER 10'S PLACE words it.
+- (7) LAST, MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (not on the lane), each written here with a picture where one
+  shows it, NOTHING BUILT: the Institutions page's section links that name "Infrastructure" twice; `/screen` sent to `/settlements`
+  for everyone (say whether JOB (A)'s hiding of the session view does it: if so it stays); the `/forge` head's straight run of 221
+  px; the neighbours' blots that run together. The four findings to the chair in one message.
+Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER. LEFT AS THEY ARE:
+the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner; the Guide's line naming Custom content under a plan.
+The `neighbourMirrorLine` golden stays red for the owner's signing. HOW G'S PICTURES WERE MADE: a worktree of the old tip, each tree
+built with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon npx vite build --outDir <scratch>`, `vite
+preview --outDir <scratch>` on 4303 (old) and 4304 (new), then `tools/gTabsPictures.shots.mjs`.
 
 CURES AFTER 12'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 05:37 UTC ON
 2026-12-19 (by seating message). C2, C6, C5 (pushes 52 to 54) read whole by the chair and STAND; the lane at `472d12205dad` is named to
@@ -476,7 +513,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 60 | (this commit) | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
+| 61 | (this commit) | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
+| 60 | `b197c29c93e4` | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
 | 59 | `49fea46d7148` | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
 | 58 | `3b03fd31a835` | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
 | 57 | `bc20ce6939a9` | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
@@ -1116,6 +1154,43 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 13
+
+PUSH 61, G, THE GALLERY'S MAPS AND CAMPAIGNS TABS HIDDEN (the owner, about 08:24 UTC on 2026-12-19: "Oh in the gallery hide the maps
+and campaigns tab for the time being"; the chair's word of 08:34 UTC, point (2)).
+- THE SWITCH: `src/lib/launchGate.js :: galleryMapsCampaignsShown`, made as `surveyorButtonShown` is made. THE FLAG:
+  `VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN`. Set to exactly `true` in the build's settings it shows the two tabs; missing, empty or
+  misspelled (`TRUE`, `1`, ...) hides them; purchases opening does not bring them back.
+- THE CHANGE: `src/components/GalleryPage.jsx :: GalleryTabs` draws its rows filtered by the switch: off, "Settlements" stands alone in
+  its place and look of today. Nothing else moves: no code, data, read, route or case of the maps or the campaigns is deleted; no
+  word changes; no other page changes.
+- THE MEASURE (c), how the page picks its tab and every way to a hidden tab: the tab is `useState('settlements')` local to
+  `GalleryPage`, set ONLY by pressing a tab of `GalleryTabs`. It is not in the address (`src/lib/routes.js`: `/gallery`, the facet
+  hubs `/gallery/(terrain|tier)/<v>` and `/gallery/(at-war|most-alive)`, and `/gallery/<slug>`; `/gallery/maps` and
+  `/gallery/campaigns` are read as a settlement's slug, a dossier lookup, never a tab); it is in no browser storage (no
+  `localStorage`/`sessionStorage` read in `GalleryPage.jsx`, `useGalleryPageState.js` or `src/components/gallery/`); no link or
+  `navigate('gallery', ...)` elsewhere on the site carries a tab (every caller passes nothing, a slug or a hub). So with the switch off
+  every way in opens Settlements: the first paint, an address under `/gallery`, and the way back from a settlement's page. The
+  e2e helpers `tabMaps` and `tabCampaigns` in `e2e/support/pageProof.js` are called by no spec.
+- CASES: `tests/components/galleryTabsSwitch.test.jsx` (new, 8 cases): the switch's values; off: first paint "Settlements" alone and
+  chosen, the list drawn; `/gallery/maps` and `/gallery/campaigns` are slugs and back from them opens Settlements; a misspelled
+  value hides; on: the three tabs stand and each opens its body. RED FIRST on the base: 7 of 8 red (the shown branch green). PLANT:
+  the filter undone, 6 red; taken out, `GalleryPage.jsx` sha256 equal.
+- HELD ON THE SHOWN BRANCH, assertions unchanged (each stubs the flag `true` with a comment naming the switch, as C6 did for the
+  Surveyor): `tests/components/galleryPage.test.jsx` "carries the shared page identity ... and the tab switch";
+  `tests/components/gallery/galleryCampaignsTab.test.jsx` (its describe); `tests/components/underDevelopmentDoors.test.jsx` the four
+  D3/D4 cases at each width. Run by name: all green but two of `galleryPage.test.jsx` ("renders filterable cards and opens a gallery
+  detail page", "reports a settlement from the detail view when signed in": they look for "Back to the Gallery"), RED ON THE BASE TOO
+  (run on the base worktree: 2 of 6 red), not this unit's; listed, left.
+- PICTURES: `pictures/g-gallery-tabs-hidden/g-gallery-1440-old-new.png` and `g-gallery-390-old-new.png`, the Gallery's head and first
+  rows, OLD the lane at `b197c29c93e4` beside NEW with G, built (the configured build, three tiles answered from fixed data). THIS
+  LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY (the paper's last work among others): the chair takes the owner's pictures on the
+  combined copy.
+- FIRST PAINT: the configured build's first-paint files (the entry and its preloads) OLD 1,553,631 bytes, NEW 1,553,725 (+94 raw: the
+  switch sits in `launchGate.js`, which first paint carries, as C2's and C6's do). FOR THE OWNER'S SIGNING below.
+- CHOICES, FOR STRIKING: the lone "Settlements" tab is kept (the chair told the owner so); the switch filters the row list alone and
+  does not also force the chosen tab (no way but pressing sets it, measured above).
 
 ## CURES AFTER 12
 
@@ -1843,6 +1918,9 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- (G, CURES AFTER 13) The lone "Settlements" tab stands (the owner may strike it); the switch filters the tabs' rows alone and does not
+  also force the chosen tab (only a press sets it).
+
 - (C4, CURES AFTER 12) Each row's reason is a comment, not a new field, so the table's shape is unchanged. Pricing's cure is one rule
   that outranks the grammar's table cap for Pricing's three tables alone; the two older caps in that sheet (never drawn) are left
   as they stand. The case leaves out the DM screen (no address reaches it) and a settlement's page and the landing (their own width).
@@ -1949,6 +2027,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (G, CURES AFTER 13) FIRST PAINT: the configured build's first-paint files OLD 1,553,631 bytes (the lane at `b197c29c93e4`), NEW
+  1,553,725 (+94 raw; the Gallery's tabs switch in `src/lib/launchGate.js`). Held by `tests/build/vendorPdfLazy.test.js` (already red
+  on the base, L25); no ceiling raised.
 
 - (C7, CURES AFTER 12) `tests/ui/neighbourMirrorLine.test.js` "the dark golden": the Relationships tab's dark surface OLD 1,144 bytes
   (sha256 `ff74e399...bcb05`), NEW 1,120 bytes (the section's `<details>`/`<summary>` now `<div>`s; no word moves). Red on this lane,
