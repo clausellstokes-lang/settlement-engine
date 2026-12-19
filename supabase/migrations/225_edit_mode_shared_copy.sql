@@ -1809,22 +1809,36 @@ begin
       out := public._veil_write(out, ds);
     end if;
   end if;
-  -- G2: a person hidden before, now at another key and not at its own
-  select coalesce(jsonb_agg(distinct jsonb_build_object('address', 'card:npc:' || m.key, 'hidden', true)), '[]'::jsonb) into add
+  -- G2: a person hidden before, now at another key and not at its own. (the chair's word of 00:19 UTC, A2) a member's entry that
+  -- hides the person is a hide on every row, marked by the veil or not
+  select coalesce(jsonb_agg(distinct m.key), '[]'::jsonb) into add
     from (select substr(d ->> 'address', char_length('card:npc:') + 1) as k
             from (select distinct on (d ->> 'address') d
                     from jsonb_array_elements(public._veil_read(old_ov)) with ordinality as t(d, n)
                    where (d ->> 'address') ~ '^card:npc:.+$'
                    order by d ->> 'address', n desc) as l
-           where (d -> 'hidden') = 'true'::jsonb) as h
+           where (d -> 'hidden') = 'true'::jsonb
+          union
+          select e.key from jsonb_each(case when jsonb_typeof(old_ov) = 'object' then old_ov else '{}'::jsonb end) as e
+           where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as h
     cross join jsonb_each(pn) as m
    where po ? h.k and jsonb_typeof(po -> h.k) = 'string'
      and not (pn ? h.k and (pn -> h.k) = (po -> h.k))
      and m.key <> h.k and m.value = (po -> h.k)
+     and not coalesce(jsonb_typeof(out -> m.key) = 'object' and (out -> m.key -> 'revealDm') = 'false'::jsonb, false)
      and not coalesce((select (d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(public._veil_read(out)) with ordinality as t(d, n)
                         where d ->> 'address' = 'card:npc:' || m.key order by n desc limit 1), false);
   if jsonb_array_length(add) > 0 then
-    out := public._veil_write(out, public._veil_clamp(public._veil_read(out)) || add);
+    if jsonb_typeof(out) = 'object' and jsonb_typeof(out -> '$veil') = 'object' then
+      out := public._veil_write(out, public._veil_clamp(public._veil_read(out))
+                                     || (select jsonb_agg(jsonb_build_object('address', 'card:npc:' || (x #>> '{}'), 'hidden', true)) from jsonb_array_elements(add) as x));
+    else
+      -- a row the veil never marked: the hide carried in the entry's own spelling, and no reserved key written
+      for k in select x #>> '{}' from jsonb_array_elements(add) as x loop
+        out := coalesce(case when jsonb_typeof(out) = 'object' then out end, '{}'::jsonb)
+               || jsonb_build_object(k, coalesce(case when jsonb_typeof(out -> k) = 'object' then out -> k end, '{}'::jsonb) || '{"revealDm": false}'::jsonb);
+      end loop;
+    end if;
   end if;
   return out;
 end;

@@ -243,7 +243,9 @@ who moved, as the page carries it); else that writing or reveal is taken out and
 before who sits at another key after, and no longer at its own, is hidden there too; the old key stays hidden. Where no person
 moved, or nothing is hidden or shown, the hides are written as sent. `set_dossier_eye`, `save_dossier_part` and the press change no
 person and are not touched. It is a trigger of its own (`trg_dossier_carry_people`, `_dossier_people_kept`), running as its owner as
-the edits' check does, named to run before the guard so that a share that begins copies what it leaves.
+the edits' check does, named to run before the guard so that a share that begins copies what it leaves (pinned by behaviour). A
+member's entry that hides the person is a hide on every row, marked by the veil or not; on a row the veil never marked the hide is
+carried in the entry's own spelling and no reserved key is written.
 
 A SHARE THAT BEGINS IS A PRESS: a row that comes to be shared (it was shared neither way, or it has no copy) takes a fresh
 copy in that same write, on every path, so a copy kept from before "Stop sharing" is never served again. A row that stays
@@ -360,6 +362,10 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | K6-S: the page's carry (EDIT MODE 9) | the people and the hides written together: the kept person's showing stands at the new key, none at the old | a pin | - |
 | K6-S: a rename (EDIT MODE 9) | the showing taken back; the hide stays | red on `fc3a9814` | G1 off: red; sha256 equal after |
 | K6-S: nothing to guard (EDIT MODE 9) | no person hidden or shown: the hides byte for byte as sent; no one moved: the same | a pin | - |
+| K6-S A2 (00:19 UTC): a row the veil never marked (EDIT MODE 9) | a member's entry that hides the person is a hide: carried to the moved person's new key in the entry's spelling, the old key kept, the row left unmarked; an old reveal passes to no other person | red on `9ab56e5b` | the entry's hide not read on such a row: red; sha256 equal after |
+| K6-S A3 (00:19 UTC): two writes, the people first (EDIT MODE 9) | the hides as the page sends them after stand | a pin | - |
+| K6-S A3 (00:19 UTC): two writes, the hides first (EDIT MODE 9) | the showing at the new key is taken out when the people move | a pin | - |
+| K6-S A1 (00:19 UTC): the order (EDIT MODE 9) | a share that begins in the maker's write that moves the people copies the kept hides | a pin | the trigger renamed to run after the guard: red; sha256 equal after |
 | K6-S: one eye (EDIT MODE 9) | `set_dossier_eye` before and after a regeneration moves its eye as today | a pin | - |
 | L5 of 20:44 UTC: refused (EDIT MODE 8) | each locked state, each function that begins or changes, from each way it acts on: refused as not found, the row unchanged (way, slugs, copy) | red on `063f7e91` | the test taken out of each of the three in turn: red; sha256 equal after each |
 | L5 of 20:44 UTC: the ends (EDIT MODE 8) | each locked state: the three that end a share end it | a pin | - |
@@ -367,7 +373,7 @@ alone they stay green; both taken out, both red; sha256 equal after.
 | L5 of 20:44 UTC: parity (EDIT MODE 8) | each of the three equals its last writer's text (222, 222, 209) but for the test, once; the chain serves 225's; no end holds a test | red on `063f7e91` | (the same plants) |
 | B (4) of 18:57 UTC: the test behind the survival line (EDIT MODE 7) | over every row of the catalogue, as born, renamed by its maker, and with its tags changed: the server's test of a house of crime left open says criminal exactly where the engine's own tests say so | a pin (they agree) | the server counting one more kind of house: red; sha256 equal after |
 
-The case file now holds 98 of 98. Every case that lays edits writes them as the server's own write (S4).
+The case file now holds 102 of 102. Every case that lays edits writes them as the server's own write (S4).
 
 ## A closed power on a players' page (`tests/security/closedPowerFigures.test.js`): 3 of 3
 
@@ -698,8 +704,8 @@ chains (6j, `fc3a9814`), S3 with K6-S (3) (6k, `90b19854`), the stamped join (6j
 ruled at 00:19 UTC (the smaller rule). WHAT IS NEXT, IN THE CHAIR'S ORDER OF 00:19 UTC (particulars by message; the chair sends them
 again), each push's sha to the chair, none ending the turn: (1) ONE SECURITY UNIT: A1 a case that a share beginning in the write that
 moves the people copies the kept hides, with a plant renaming the trigger to run after the guard; A2 G2 (and G1) on an unmarked row,
-carried in the entry's own spelling, the row left unmarked, red first; A3 the people and the hides in two writes, each order pinned.
-(2) A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
+carried in the entry's own spelling, the row left unmarked, red first; A3 the people and the hides in two writes, each order pinned:
+DONE (EDIT MODE 9's fifth push). (2) A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
 letter; a copy a press took: the secret alone), each named in STATE old against new; that tip is the one the chair names to the
 merger, so send with it the deploy's order for the owner (225 applied before the site that reads it is deployed, STATE's Z-7 point 14;
 the rehearsal's wave for 218 to 225 written first, FOR THE MERGER). (3) ONE SECURITY UNIT: K6-S (4), THE SMALLER RULE: an edit entry of
@@ -714,7 +720,7 @@ E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
    for entries newer than Z-9 naming EDIT MODE. The particulars of E1, G-P11, E11's served form, D1, L1 to L4, S1 to S6 were given
    by message only; a successor asks the chair for them.
-2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 98 of 98,
+2. `npm ci`. By name: `tests/security/editModeSharedCopy.pglite.test.js` 102 of 102,
    `tests/security/closedPowerFigures.test.js` 3 of 3. `tests/security/hostedDefaultGrants.pglite.test.js` is red since 225 (step 7).
 3. 225 is built by the generator (it runs `catalogIds.mjs` with node for the catalogue's names and ids): change `head225.sql`,
    `tail225.sql` or `gen225.py`, run

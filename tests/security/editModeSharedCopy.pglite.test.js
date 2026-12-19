@@ -2425,6 +2425,50 @@ describe("K6-S of 21:32 UTC: when a town's people are regenerated, what the make
     expect(JSON.stringify(await hides()), 'no one moved').toBe(kept);
   });
 
+  it('A2 (00:19 UTC): on a row the veil never marked, a member\'s entry that hides the person is a hide; G2 carries it in the entry\'s spelling, the row stays unmarked; an old reveal passes to no other person', async () => {
+    await reset({ p1: { revealDm: true }, p2: { revealDm: false } });
+    await regen(['Dee', 'Ana', 'Bo']);
+    const ov = await hides();
+    expect(ov.$veil, 'the row still reads unmarked').toBeUndefined();
+    expect(ov.p3, 'Bo hidden at his new key, in the entry\'s spelling').toEqual({ revealDm: false });
+    expect(ov.p2, 'the old key stays hidden').toEqual({ revealDm: false });
+    expect(ov.p1, 'the old reveal passes to no other person').toBeUndefined();
+  });
+
+  it('A3 (00:19 UTC): the people and the hides in two writes, the people first: the hides as sent stand', async () => {
+    await reset();
+    await regen(['Dee', 'Ana', 'Bo']);
+    const carried = writeShareVeil({}, [{ address: SEC('p2'), hidden: false }, { address: 'card:npc:p2', hidden: true }, { address: 'card:npc:p3', hidden: true }]);
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(carried)]);
+    expect(await shown()).toEqual(['p2']);
+    expect(await closed()).toEqual(['card:npc:p2', 'card:npc:p3']);
+  });
+
+  it('A3 (00:19 UTC): the hides first, then the people: the showing at the new key is taken out (a showing is lost, never passed)', async () => {
+    await reset();
+    const carried = writeShareVeil({}, [{ address: SEC('p2'), hidden: false }, { address: 'card:npc:p2', hidden: true }, { address: 'card:npc:p3', hidden: true }]);
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(carried)]);
+    await regen(['Dee', 'Ana', 'Bo']);
+    expect(await shown()).toEqual([]);
+    expect(await closed()).toEqual(['card:npc:p2', 'card:npc:p3']);
+  });
+
+  it('A1 (00:19 UTC): a share that begins in the write that moves the people copies the kept hides (the trigger runs before the guard)', async () => {
+    await reset();
+    await w.q("update public.settlements set is_public = false, public_slug = null, unlisted_slug = null, shared_copy = null, shared_at = null where id = $1", [T]);
+    const before = (await w.q('select shared_copy from public.settlements where id = $1', [T]))[0].shared_copy;
+    expect(before, 'positive control: not shared').toBeNull();
+    // the one write, the maker's own: the people moved, and the share begun
+    await w.owner(`update public.settlements set data = $2::jsonb, unlisted_slug = 'a1-kept-slug', visibility = 'unlisted' where id = $1`,
+      [T, JSON.stringify({ name: 'Kept Ford', tier: 'town', npcs: people('Dee', 'Ana', 'Bo') })]);
+    const copy = (await w.q('select shared_copy from public.settlements where id = $1', [T]))[0].shared_copy;
+    expect(copy, 'the share began in that write').not.toBeNull();
+    const cov = copy.gallery_member_overrides;
+    expect(readShareVeil(cov).deltas.some((d) => d.address === SEC('p1') && d.hidden === false), 'the copy holds no showing on Dee').toBe(false);
+    expect([...kitClosedCardAddresses(cov)].sort(), 'the copy holds the moved hidden person hidden').toEqual(['card:npc:p2', 'card:npc:p3']);
+    await w.q("update public.settlements set unlisted_slug = null, visibility = 'public', shared_copy = null, shared_at = null where id = $1", [T]);
+  });
+
   it('set_dossier_eye before and after a regeneration moves its eye as today', async () => {
     await reset();
     await w.owner('select public.set_dossier_eye($1, $2, true)', [T, SEC('p1')]);
