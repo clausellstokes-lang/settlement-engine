@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:08 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:12 UTC.
 
 ## WHAT IS BUILT
 
@@ -53,7 +53,12 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0), (F1). Next: (F2) the still edge in `src/styles/siteLate.css` and the scenes' wrappers in
+2. STOPPED AT 01:12 UTC, waiting for the chair's word: the combined copy's tip `ad37110a916b` (the thirteenth merge's
+   first batch, pushed) does NOT merge clean into this lane: `scripts/generate-wash-outlines.mjs` conflicts at the end of
+   SETTINGS, where this lane added the row `home-fog` and FORGING 1 (`8968df646`) added the row `forging`. Purely
+   additive: both rows kept, in either order, then the generator run and `--check` would resolve it. The merge was
+   aborted; nothing of it is on the lane. Proceed only on the chair's word.
+3. Done: (F0), (F1). Next: (F2) the still edge in `src/styles/siteLate.css` and the scenes' wrappers in
    `src/components/home/LandingBelowFold.jsx` (BEFORE the first change to either, read the combined copy's tip by name
    and take the thirteenth merge's first batch by a plain merge if its STATE says it is pushed); then (F3) the slide,
    (F4) the cases, (F5) the pictures.
