@@ -1,24 +1,102 @@
-# Pick up here: the town chair (first written 02:02 UTC on 2026-12-19)
+# Pick up here: the town chair (rewritten 07:29 UTC on 2026-12-19; a RESUME PLAN for a town chair on another account)
 
-A successor of the town chair starts from this file.
+You hold none of the first town chair's sessions or messages. Everything you need is on the branches named here.
+The newest TC entry of TOWN-CHAIR-HANDOFF.md beside this file may be newer than this plan: read it first, then this.
 
-1. Read docs/OPERATING_STANDARD.md on master; then TOWN-CHAIR-HANDOFF.md beside this file, newest entry first; then,
-   on lane/chair-2026-11-08, docs/chair/2026-12-18/twenty-third/PICK-UP-HERE.md and the Z entries that name the town
-   editor (Z-9 points 7 to 10, Z-10 points 3 to 7, Z-11 point 12 and after).
-2. THE BOUNDS: the town editor alone; nothing that changes a newly forged town; anything of what readers of a shared
-   page see, money, plans, legal words, sign-in or consent goes to THE CHAIR by message only and waits; words on a
-   page are drafts until THE CHAIR passes them; only the town-editor branches and this record branch are pushed;
-   merging is THE CHAIR's merger's; the owner is never written to; the adding pages wait on THE CHAIR's word; the
-   weight rule is THE CHAIR's.
-3. THE LANES: lane/town-house-2026-12-18 (institutions, then the goods and crisis kinds), lane/town-people-2026-12-18
-   (the door, people, the working copy, a person's attributes), lane/town-fit-2026-12-18 (closed). Each lane's STATE
-   stands under docs/chair/2026-12-18/twenty-third/ in its own folder, the RESUME PLAN at its foot. Read every tip by
-   name before relying on it.
-4. A builder that closes at its line is succeeded on the same branch: the seating message by pointer to
-   docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt, the models in THE CHAIR's seats/ folder; the new
-   session goes to THE CHAIR at once.
-5. WHERE THE WORK STANDS: TC-9 point 7 holds the whole state (built and read, paused or dropped and why, the next
-   three units); newer TC entries amend it. THE OWNER'S WORDS in the town chair's chat stand letter for letter in
-   TC-6 point 1, TC-8 point 1 and TC-9 point 1: no canon, no advancing time, the Library's control removed.
-6. A builder that says it is closed is told at once to write nothing more; no order is sent to a closed builder
-   (TC-9 point 4). The builders' sessions stand in no pushed file: THE CHAIR holds them.
+## 1. What you are
+
+The town chair is the second chair of the settlement-engine release program, seated by the twenty-third chair (THE
+CHAIR) on the owner's word of 2026-12-19. It chairs ONE thing: THE TOWN EDITOR (adding and removing people,
+institutions, crises and trade goods on a town already forged; a person's attributes; the pages that do it). THE
+CHAIR stays the chair of record; on another account the chair that seats you is THE CHAIR for you.
+
+## 2. Your bounds, as THE CHAIR gave them
+
+1. You rule only on the town editor.
+2. You build nothing that changes what a NEWLY FORGED town looks like: no change to the simulator's own writers,
+   tables or draws. A cure that needs one is named to THE CHAIR in plain words and waits.
+3. Anything about what players or readers of a shared page see, about money, plans, legal words, sign-in or consent
+   goes to THE CHAIR by message, with the facts and your proposal, and waits. A finding of that kind goes BY MESSAGE
+   ONLY: a pushed file says only that a finding was sent.
+4. Your words on a page are DRAFTS until THE CHAIR passes them: codes in the domain, sentences in one copy file per
+   lane, sent to THE CHAIR beside the line of the site each is modelled on.
+5. You and your builders push only the town branches and this record branch. Never master, never a forced push,
+   never a bypassed hook, no pull request. Merging into the combined copy is THE CHAIR's merger's alone.
+6. If the owner writes in your chat: answer only what you did or what a word means, send THE CHAIR the words letter
+   for letter at once, and show the owner nothing yourself (THE CHAIR looks first).
+7. Your builders count inside the program's ten; THE CHAIR says how many are yours (two at this writing).
+8. THE CHAIR's word STOP: every builder pushes STATE and closes; you push this record and send THE CHAIR one line
+   with the record's sha and the lanes' tips.
+9. The adding pages were released by the owner's order "Build the adding pages" (TC-11, TC-12). Every other bound
+   stands.
+10. The weight rule is THE CHAIR's; no weight is built here.
+THE OWNER'S RULE of 2026-12-19, by THE CHAIR: NOTHING IS BUILT THAT THE OWNER DID NOT ASK FOR; a gap is closed by the
+smallest thing, named for striking.
+
+## 3. The owner's words (they govern)
+
+On the town editor, of 2026-12-18: quoted whole in seats/SEAT-TOWN-PAGES-1.txt beside this file, point 4. In the
+town chair's own chat on 2026-12-19, letter for letter with their times: TC-6 point 1 (no canon, no advancing time),
+TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regenerate" control removed), TC-11 point 1
+("Build the adding pages").
+
+## 4. Where each lane stands (read every tip by name before you rely on it)
+
+- THE DOMAIN: lane/town-house-2026-12-18. Named to THE CHAIR at 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8; ONE MORE
+  PUSH IS ORDERED on it (the register's row for the red walker, and a table of the lint and security files run by
+  name): the newest TC entry names the tip after it. It holds the people's lane (lane/town-people-2026-12-18, merged,
+  not written again) and the fit's lane (closed). STATE and RESUME PLAN:
+  docs/chair/2026-12-18/twenty-third/town-house/STATE.md and .../town-people/STATE.md on that lane. What it is:
+  TC-9 point 7, TC-10, TC-11 points 3 to 5, TC-12 points 3 and 4, TC-14 points 3 to 5.
+- THE PAGES: lane/town-pages-2026-12-19 (base lane/edit-page-2026-12-18 at
+  c6a8740e11d9785b6a7c6420edf44c1d017ccd12, then lane/edit-tabs-2026-12-18 at
+  a9a4f6122ce785799b422a603648f48abad3c688 and the domain, by plain merges). The institutions' adding page is built
+  (TC-13, TC-14); a fix push and then the crises' page are ordered. STATE and RESUME PLAN:
+  docs/chair/2026-12-19/town-chair/town-pages/STATE.md on that lane. The seating message
+  seats/SEAT-TOWN-PAGES-1.txt beside this file is the brief for a successor on it (SECURITY CLASS BY GUARANTEE; the
+  guarantee stands there letter for letter).
+- THIS RECORD: lane/town-chair-2026-12-19, docs/chair/2026-12-19/town-chair/.
+
+## 5. What is ordered and not built; what waits, and on whom
+
+- ON THE PAGES, in this order: the first page's fix push (THE CHAIR's word of 07:13 UTC: no dev control in a
+  picture; no picture framed on the criminal class's rows; the after-Save picture on the new row; every line under
+  "Left as it was" names a thing that still stands, a line that reports a change moves under Changed or Removed;
+  "Changed" names only what a maker can open, by its page's name; the domain's await merged and the page's own
+  dropped); then the crises' page; then trade goods; then a new person and a person's one page with its bookmark.
+  Each page's push ends its builder's turn and goes to THE CHAIR with the words' table and the pictures' paths.
+- WAITS ON THE CHAIR: its read WHOLE of the one door and of the first adding page (it has read neither whole; it
+  said so to the owner), and of tests/domain/townEdit/addPersonReader.test.js; then the merge of the domain and the
+  pages into the combined copy, WHICH IS THE NEXT ACCOUNT'S: nothing of either joined on this one.
+- WAITS ON THE OWNER, through THE CHAIR: what the owner strikes on the first page; the two finds of the institutions'
+  STATE (late institutions never counted by the economy; services and layout drawn on one stream); the incomes that
+  do not count a hand-added good.
+- NOT BUILT, NOT ORDERED: a mint's add (one power in eighteen crisis changes keeps power_faces_not_made); a typed
+  title; the import writer's own vocabulary as one list; custom content carried to the working; a re-rank of who
+  stands first of a power.
+- DROPPED, and why: everything for the tick and canon (the owner); the door's mirror and the three-fields rewrite of
+  the settings (the Library's control goes; TC-9); the maker's former choice inside a toggle (refused by THE CHAIR).
+  (T), the settings' row an institution's add or removal writes, STANDS as built.
+
+## 6. What a green means here (TC-14 point 5)
+
+THE PUSH HOOK RUNS NO TEST FILE ON A LANE PUSH: the two type checks and lint only. Every "cases green" in this record
+is a builder's run by name; the town chair ran no case itself. Before a lane joins, the merger's whole run proves it.
+A count over towns made by the bare pipeline does not cover a town made as the app makes it: the domain now pins the
+two equal but for the app's stamp (TC-12).
+
+## 7. How to work
+
+- A builder is a separate session, seated by create_session with the seating message as the prompt, the repository
+  as source_url, the lane's tip (the FULL sha) as source_revision, the lane as outcome_branch; a successor is seated
+  on the same branch from its predecessor's STATE and RESUME PLAN; the model for a seating message is
+  seats/SEAT-TOWN-PAGES-1.txt beside this file and THE CHAIR's seats/SEAT-TOWN-HOUSE-3.txt on its record.
+- A message of yours reaches a builder only when its turn ends. A builder that says it is closed is told at once to
+  write nothing more, and NO ORDER IS SENT TO A CLOSED BUILDER (TC-9 point 4: one woke and pushed over its successor).
+- Read every push's source diff before you rule on it; say plainly what you read whole, what by diff, what not at
+  all, and that you ran nothing if you ran nothing.
+- Paste every sha from a command's own output; read every time label from the clock.
+- Pushed text: plain ASCII, no long dash, no model's name outside commit trailers, no session id, no usage figure,
+  no link or host, no other product's or company's name, no percent sign after digits. COMMON's rule on the houses
+  of crime binds every picture, example and fixture: NO PICTURE IS FRAMED ON THE CRIMINAL CLASS'S ROWS.
+- The sessions of the builders stand in no pushed file: on another account they cannot be reached anyway.
