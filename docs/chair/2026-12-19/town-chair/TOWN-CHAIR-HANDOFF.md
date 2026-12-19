@@ -871,3 +871,16 @@ town chair's bounds rules otherwise.
     in LedgerTrade above the two rolls (the owner's "a (+) symbol ... for trade goods"); one adding page with two
     sections, Exports and Imports, their links named only; where the fold is absent, its condition also reads the mark
     for the maker; readers and the preview as today, held by a case red first. WAITS ON THE CHAIR's yes or strike.
+- **TC-24 THE CHAIR OPENS EconomicsTab.jsx FOR THE TRADE GOODS' PLUS; ORDERED TO TOWN PAGES 3 AFTER ITS CURRENT PUSH**
+  (written 09:26 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 09:27 UTC: YES to the town chair's (a), (b) and (c) of TC-23 point 3. EconomicsTab.jsx is
+    opened for exactly three lines: one AddMark line, one import at the end of the file, the Trade Profile's one
+    condition. (a) one plus first inside LedgerTrade above the two rolls, by the one reading; one adding page with two
+    sections, Exports and Imports, their bookmark links named only; FOR MERGE 3: on the combined copy sections do not
+    fold, so the plus stands first in the Trade Profile's body under its heading, never in the heading. (b) where the
+    Trade Profile is not drawn, it draws for the maker alone holding the plus alone. (c) the five viewers, with goods
+    and without: no plus, and no Trade Profile where none is today; red first, a plant each. WORDS, drafts: "Add a
+    trade good" (the plus and the heading); "Exports" and "Imports" as the page's rolls name them. The section links'
+    full stop ("Under Siege.") goes to THE CHAIR's fix list.
+  - 2. Sent to TOWN PAGES 3 to reach it at its turn's end, after the "Changed" push (TC-23 point 2): build the trade
+    goods' page so, pictures as the crises', no criminal class's rows and no rows about slavery; its push ends its turn.
