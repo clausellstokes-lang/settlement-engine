@@ -43,6 +43,10 @@ vi.mock('../../src/lib/gallery.js', async (orig) => {
 import { makerCommunityPages, makerCommunityStands } from '../../src/components/gallery/MakerCommunity.jsx';
 import * as gallery from '../../src/lib/gallery.js';
 import { sanitizeGalleryHtml } from '../../src/lib/sanitizeGalleryHtml.js';
+import { InRail, pressOf } from '../security/editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 afterEach(() => { cleanup(); writes.length = 0; vi.clearAllMocks(); });
 
@@ -54,9 +58,9 @@ describe('(55, U2) the Sharing form stands only on the maker\'s own saved settle
     const pages = makerCommunityPages({ save: LISTED, saveId: 'zq-save', auth: ME });
     expect(pages.map((p) => [p.id, p.label])).toEqual([['community_sharing', 'Sharing'], ['community_comments', 'Comments']]);
     let c;
-    await act(async () => { c = render(<div>{pages.map((p) => <section key={p.id}>{p.node}</section>)}</div>); });
+    await act(async () => { c = render(<InRail><div>{pages.map((p) => <section key={p.id}>{p.node}</section>)}</div></InRail>); });
     expect(c.container.querySelectorAll('[contenteditable="true"]').length).toBe(1);
-    expect(screen.getByRole('button', { name: 'Update shared page' })).toBeTruthy();
+    expect(pressOf('Update shared page')).toBeTruthy();
   });
 
   test('never on another person\'s settlement, never signed out, never on a settlement not saved', () => {

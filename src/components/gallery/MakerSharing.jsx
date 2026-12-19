@@ -7,16 +7,18 @@
  * current way on a shared one) and the chosen one's hint; once shared, the chosen way's own address with a copy mark; "Hide all
  * secrets", Yes and No, with its line; the title ("Gallery title" on Public, "Title" on Private); under Public only the Summary
  * (with its count), the Description and the cover image (folded away on Private, nothing typed lost); under the title, the
- * Summary and the Description each its note (U2h); once shared, the status line; then the gold press, "Share" until the
- * first share, then "Update shared page" with "Stop sharing" beside it.
+ * Summary and the Description each its note (U2h). THE PAGE'S ACTIONS ARE THE BOOKMARK'S (EDIT TABS 6, unit (a); the owner's orders
+ * of 2026-12-19): "Share" until the first share, then "Update shared page" and "Stop sharing", then "Preview as reader", handed to
+ * the bookmark (organic/DossierRail.jsx :: useHandRailActions), each a line like every other; the status line, the failure line
+ * and the stop question stand at the form's head.
  *
  * NOTHING REACHES A READER BEFORE THE PRESS (225; Y-2 point 2, Y-5, Y-7 point 6). What the maker types and the switch are kept on
  * the row as they are set and reach readers only at the press (225 serves the shared copy, which only the press writes). The press
  * writes the typed Sharing fields alone (G-P10: THE PRESS OPENS NOTHING: it writes no eye, no hide and no switch; the frozen
  * page's mode is the server's to write away inside its press), makes the share where the chosen way is not yet the way it is shared
  * (`publish_settlement` or `share_settlement_unlisted`), then presses (`update_shared_page`). "Stop sharing" and "New link" each
- * ask their own question first, in place (U2i, the chair's ruling: a page ends a share no more lightly than the pages it
- * replaces): pressed, the question stands where the press stood, after the Account page's take-down
+ * ask their own question first, on the page (U2i, the chair's ruling: a page ends a share no more lightly than the pages it
+ * replaces): pressed, the question stands at the form's head ("Stop sharing") or where the press stood ("New link"), after the Account page's take-down
  * (account/AccountShareTakeDown.jsx): the question, its line, the act's press in the danger kind and "Cancel". No call is made
  * before the act's press (`stop_sharing_settlement`, `rotate_settlement_unlisted_slug`); Cancel and Escape make none.
  *
@@ -27,7 +29,7 @@
  * THE MAKER ALONE (G-P4): drawn only on the maker's own saved town for a signed-in maker (MakerCommunity.jsx :: makerSharingStands).
  * No browser storage is read or written (G-P9).
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import DescriptionOnPaper from './DescriptionOnPaper.jsx';
 import CoverImageField from './CoverImageField.jsx';
@@ -41,6 +43,7 @@ import { enterPreview, peekForm, takeForm } from './readerPreview.js';
 import { navigate } from '../../hooks/useRoute.js';
 import Ask from './ShareAsk.jsx';
 import { wayOf } from './shareWay.js';
+import { useHandRailActions } from '../organic/DossierRail.jsx';
 
 export { wayOf };
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
@@ -55,6 +58,20 @@ export function addressFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
   if (typeof window === 'undefined') return path;
   return `${window.location.origin}${path}`;
+}
+
+/** The bookmark's lines this page hands (EDIT TABS 6, unit (a)); the bookmark draws each in its box and in its row's menu. */
+const SHARE_LINE = 'ms-share';
+const STOP_LINE = 'ms-stop';
+const PREVIEW_LINE = 'ms-preview';
+/** THE FOCUS GOES BACK TO THE BOOKMARK'S LINE that stands in place of the form's old press: the one drawn (the box's, else the
+ *  row's menu's), once the bookmark has its lines again (after this render's handing, hence the microtask). @param {string} id */
+function focusLine(id) {
+  queueMicrotask(() => {
+    if (typeof document === 'undefined') return;
+    const lines = [document.getElementById(id), document.getElementById(`${id}-row`)].filter(Boolean);
+    (lines.find((el) => el.getClientRects().length > 0) || lines[0])?.focus();
+  });
 }
 
 /**
@@ -96,25 +113,23 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const [copied, setCopied] = useState(false);
   // "Preview as reader" (EDIT PAGE 6, (V1)): busy while the server is asked; its answer makes the settlement's page the preview
   const [previewBusy, setPreviewBusy] = useState(false);
-  const previewRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   // the question "Stop sharing" or "New link" asks (one at a time), its failure line, and where the focus goes back (U2i)
   const [asking, setAsking] = useState(/** @type {'stop'|'newLink'|null} */ (null));
   const [askFailed, setAskFailed] = useState(/** @type {string | null} */ (null));
   const cancelRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
-  const stopRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   const newLinkRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   const backTo = useRef(/** @type {'stop'|'newLink'|null} */ (null));
   const live = useRef(true);
   useEffect(() => () => { live.current = false; }, []);
   // the form left by "Exit preview" is taken once it stands again, and the focus goes to "Preview as reader"
-  useEffect(() => { if (back) { takeForm(saveId); previewRef.current?.focus(); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (back) { takeForm(saveId); focusLine(PREVIEW_LINE); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // opened, the focus goes to the question's safe press (the Account page's pattern); closed by Cancel or Escape, back to the
   // press it stood in place of
   useEffect(() => {
     if (asking) { cancelRef.current?.focus(); return; }
     const back = backTo.current;
     backTo.current = null;
-    if (back === 'stop') stopRef.current?.focus();
+    if (back === 'stop') focusLine(STOP_LINE);
     else if (back === 'newLink') newLinkRef.current?.focus();
   }, [asking]);
   const openAsk = (/** @type {'stop'|'newLink'} */ kind) => { setAsking(kind); setAskFailed(null); setError(null); };
@@ -293,7 +308,20 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     return () => clearTimeout(id);
   }, [description]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!auth?.user || !saveId) return null;
+  // THE PAGE'S ACTIONS, HANDED TO THE BOOKMARK (EDIT TABS 6, unit (a)): the one that commits first, the one that leaves last; their
+  // words, states and handlers as they stood on the form's own row of presses, which is gone. The handlers are read when pressed.
+  const stands = !!auth?.user && !!saveId;
+  const onPrivateNow = choice === 'private';
+  const latest = useRef({ press, openAsk, openPreview });
+  useLayoutEffect(() => { latest.current = { press, openAsk, openPreview }; });
+  const acts = useMemo(() => (stands ? [
+    { id: SHARE_LINE, words: way === 'none' ? W.share : W.update, onAction: () => latest.current.press(), busy, disabled: !onPrivateNow && hideAll === null },
+    ...(way !== 'none' && asking !== 'stop' ? [{ id: STOP_LINE, words: W.stop, onAction: () => latest.current.openAsk('stop'), disabled: busy }] : []),
+    { id: PREVIEW_LINE, words: W.preview, onAction: () => latest.current.openPreview(), busy: previewBusy },
+  ] : null), [stands, way, busy, onPrivateNow, hideAll, asking, previewBusy]);
+  useHandRailActions(acts);
+
+  if (!stands) return null;
 
   const linkSlug = newSlug || save?.unlisted_slug || null;
   const slug = choice === 'public' ? (way === 'public' ? save.public_slug : null) : (way === 'private' ? linkSlug : null);
@@ -333,6 +361,11 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
   return (
     <div className="ms-form" data-sharing-form="">
+      {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
+      {error && <p className="ms-error" role="alert">{error}</p>}
+      {way !== 'none' && asking === 'stop' && (
+        <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
+      )}
       <div className="ms-group" role="group" aria-labelledby="ms-who">
         <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
         <div className="ms-picks">
@@ -412,19 +445,6 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
       </div>
 
-      {current !== null && <p className="ms-status" role="status">{current ? W.upToDate : (fromBefore ? (onPrivate ? W.fromBeforePrivate : W.fromBeforePublic) : W.changes)}</p>}
-      {error && <p className="ms-error" role="alert">{error}</p>}
-
-      <div className="ms-presses">
-        <Button variant="primary" size="sm" onClick={press} busy={busy} disabled={busy || (!onPrivate && hideAll === null)}>{way === 'none' ? W.share : W.update}</Button>
-        {way !== 'none' && asking !== 'stop' && (
-          <Button ref={stopRef} variant="ghost" size="sm" onClick={() => openAsk('stop')} disabled={busy}>{W.stop}</Button>
-        )}
-        {way !== 'none' && asking === 'stop' && (
-          <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} actWords={W.stop} onAct={stop} {...askProps} />
-        )}
-        <Button ref={previewRef} variant="ghost" size="sm" onClick={openPreview} busy={previewBusy} disabled={previewBusy}>{W.preview}</Button>
-      </div>
     </div>
   );
 }
