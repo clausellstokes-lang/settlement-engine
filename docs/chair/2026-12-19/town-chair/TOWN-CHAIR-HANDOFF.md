@@ -994,3 +994,18 @@ town chair's bounds rules otherwise.
     takes each card's margin word; the roll "The fabric of the settlement" in InstitutionsTab.jsx prints its first
     card's class again). Neither file is the town lanes'. Named to THE CHAIR; the unit leaves the pages' lane unless
     THE CHAIR sends it back. The pages' lane's order now: the seam's four things (in work); the person's page.
+- **TC-36 THE SEAM'S FOUR THINGS BUILT AND READ; THE PERSON'S PAGE MEASURED FIRST** (written 10:52 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 10:38 UTC: the defence list question (TC-34) needs nothing, no check; the doubled link is
+    placed with Edit mode's builder, nothing of it on the town lanes.
+  - 2. lane/town-pages-2026-12-19 at 417e697fc165546205d43ff417d35931413b2570 (after the STATE-only push
+    8c3b48a3e7bbf524eef40d0678d8388777a4743a of TC-35). READ WHOLE BY THE TOWN CHAIR: the source diff (weightSeam.js,
+    houseAdd.js, houseRemove.js, copy/townPages.js, TownAddingPage.jsx); NOT READ WHOLE: weightSeam.test.js and the new
+    tests/ui/townPagesWeightWarn.test.jsx; nothing run. (1) houseRemove.js :: removeUnweighed, called by the absorbing
+    step: one seam a change; the wrappers hand the seam the powers held before. (2) not_fit and larger_hold_most are
+    { warn }, printed first in the pick's panel, no heading, in the fit warning's style. (3) THE CHAIR's words, the
+    count by copy/townPages.js :: countWords. (4) incomeSources checked in case 3: green. By the builder's word: 3 of 9
+    red first, three plants, 156 of 156 green by name. IT STANDS ON THE TOWN CHAIR'S READ; sent to THE CHAIR. FOR
+    STRIKING: a line the change lists twice word for word is listed once (an older fault of the toggles' line); a
+    power laid earlier and dropped by the kind's working is listed against what the record held.
+  - 3. THE PERSON'S PAGE: TOWN PAGES 3 measures first (the new person's plus and its files; how a maker reaches a
+    person's one page today; the domain under it; the sections), nothing built until THE CHAIR has the measure.
