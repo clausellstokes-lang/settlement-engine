@@ -193,17 +193,13 @@ const sectionTail = (isMobile) => (isMobile ? SP.xxl * 2 : 84);
 const sectionPad = (isMobile) => ({ padding: isMobile ? `0 ${SP.md}px ${sectionTail(true)}px` : `0 ${SP.xxl}px ${sectionTail(false)}px` });
 // THE FADED TAIL (owner orders 2026-09-17, "Fix the small visual defects"). The header
 // is transparent over the page, so every translucent-cream stop scrolls under it, and
-// while a stop's empty bottom band passes beneath the arrow it read as a plain cream
-// strip between the shaft and the painted film. The strip was that band, not a space
-// kept for the feather (measured: at 1440x900 and scroll 2400 the layer under the
-// shaft is #forge's bottom padding, and the film begins where #forge ends). So the
-// band fades out: the cream dissolves into the film over the tail's own height, which
-// holds no content, and the painting meets the shaft at every scroll position. Masks
-// read only alpha, so the gradient's colour is a token (the ArrowPaint idiom).
-const creamTailFade = (isMobile) => {
-  const fade = `linear-gradient(${INK} calc(100% - ${sectionTail(isMobile)}px), transparent)`;
-  return { WebkitMaskImage: fade, maskImage: fade };
-};
+// while a stop's empty bottom band passed beneath the arrow it read as a plain cream
+// strip between the shaft and the painted film. THE FOG (LANDING FOG 1, the owner's order
+// of 2026-12-19): the veil is no longer the scene's own ground but its fog bank, painted
+// past the scene's box (siteLate.css, THE LANDING'S FOG), whose foot thins from the tail's
+// top into the film through the scene's generated outline, so no flat strip stands under
+// the shaft at any scroll position. The wrapper only hands the tail's height to that sheet.
+const creamTail = (isMobile) => ({ '--sf-tail': `${sectionTail(isMobile)}px` });
 
 // ── 01 · Forge — the Instant Draft artifact (InstantDraftCard) was removed per
 // owner order (2026-07-22): the Cnocby sample-draft card (MiniDossierCard) now
@@ -575,7 +571,7 @@ function TierStrip() {
 // no onSignIn is needed here — the auth CTA lives only in the hero.
 export default function LandingBelowFold({ isMobile, onNavigate, signedIn = false }) {
   const pad = sectionPad(isMobile);
-  const tail = creamTailFade(isMobile);
+  const tail = creamTail(isMobile);
   // Pre-launch lockout (lib/launchGate.js): See Cartographer is the landing's one
   // purchase CTA, so it renders disabled with the pill until purchases open. The
   // pricing links are information and stay live.
@@ -656,8 +652,8 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         id="voice"
         aria-labelledby="sf-voice-title"
         className="sf-landing-scene-cream"
-        // The bottom hairline fades out with the tail (THE FADED TAIL, above).
-        style={{ ...pad, ...tail, borderTop: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}
+        // The two hairlines keep their pixel and draw nothing: the head is fog, not a line (THE FADED TAIL, above).
+        style={{ ...pad, ...tail, borderTop: '1px solid transparent', borderBottom: '1px solid transparent' }}
       >
         <Waypoint pill={tl('voice.waypoint')} />
         <div className={SHEET}>

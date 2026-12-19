@@ -164,6 +164,10 @@ for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900
   });
 }
 
+// RE-AIMED (LANDING FOG 1, the owner's order of 2026-12-19, "creep up like a fog or cloud"): the tail no longer fades by
+// a straight mask on the scene. The scene's veil is its fog bank, painted past its box, and the bank's foot thins from
+// the tail's top into the film through the scene's own generated outline, so still no plain strip sits under the shaft.
+// What the browser paints there is measured by e2e/landing-fog.spec.js; this arm holds the wiring.
 test('(c) every cream stop fades its empty tail into the film, so no plain strip sits under the shaft', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -171,12 +175,26 @@ test('(c) every cream stop fades its empty tail into the film, so no plain strip
   await settleRoute(page);
   const stops = await page.evaluate(() => [...document.querySelectorAll('section.sf-landing-scene-cream')].map((section) => {
     const style = getComputedStyle(section);
-    return { id: section.id, pad: style.paddingBottom, mask: style.maskImage || style.webkitMaskImage };
+    const bank = getComputedStyle(section, '::before');
+    return {
+      id: section.id, pad: style.paddingBottom, ground: style.backgroundColor, mask: style.maskImage || style.webkitMaskImage,
+      bankMask: bank.maskImage || bank.webkitMaskImage, bankGround: bank.backgroundColor, bankBottom: bank.bottom,
+      bankFoot: (bank.maskSize || bank.webkitMaskSize).split(',').pop().trim(),
+    };
   }));
   expect(stops.map((s) => s.id)).toEqual(['forge', 'voice', 'realm', 'commons']);
   for (const stop of stops) {
     expect(stop.pad).toBe('84px');
-    expect(stop.mask, `${stop.id} fades over exactly its tail`).toMatch(/^linear-gradient\(rgb\(.+\) calc\(100% - 84px\), rgba\(0, 0, 0, 0\)\)$/);
+    expect(stop.ground, `${stop.id} lays no flat veil of its own`).toBe('rgba(0, 0, 0, 0)');
+    expect(stop.mask, `${stop.id} draws no straight mask`).toBe('none');
+    expect(stop.bankGround, `${stop.id}'s bank is the veil`).toBe('rgba(247, 240, 228, 0.9)');
+    const layers = stop.bankMask.split(/,\s*(?=url|linear)/);
+    expect(layers, `${stop.id}'s bank: head, flat veil, foot`).toHaveLength(3);
+    expect(layers[0]).toMatch(/^url\("data:image\/svg\+xml/);
+    expect(layers[2]).toMatch(/^url\("data:image\/svg\+xml/);
+    expect(parseFloat(stop.bankBottom), `${stop.id}'s bank reaches past its foot`).toBeLessThan(0);
+    // the foot's band begins at the tail's top less the slack (24): 135 (15vh at 900) + 84 - 24
+    expect(stop.bankFoot, `${stop.id}'s foot thins from its tail's top`).toBe('100% 195px');
   }
 });
 
