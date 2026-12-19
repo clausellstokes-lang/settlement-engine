@@ -1061,3 +1061,16 @@ town chair's bounds rules otherwise.
   - 3. TOWN PAGES 4 SEATED at 11:08 UTC on lane/town-pages-2026-12-19 at 1398195effaad49c65dda61dc039f565ea206551, by
     seats/SEAT-TOWN-PAGES-4.txt beside this file (THE CHAIR's rulings of 10:56 and 11:03 UTC whole). Its one unit:
     the person's page. Its text sent to THE CHAIR to file.
+- **TC-41 THE PERSON'S PAGE BUILT AND READ** (written 12:05 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at bc755f85563c4c08e0247c392d8c905430731560 (TOWN PAGES 4). READ WHOLE BY THE TOWN
+    CHAIR: the source diff (PartMarks.jsx in exactly its four lines; NPCsTab.jsx in its four; NpcLifecycleControls.jsx
+    one line and an end import; AddMark.jsx re-exports the door hook; TownAddingPage.jsx routes 'person' and
+    'person:<key>' to the new TownPersonPage.jsx; copy/townPages.js; townPages.css). NOT READ WHOLE: the two new case
+    files (tests/ui/townPagesPersonQuill.test.jsx, tests/security/townPagesPersonOneDoor.test.jsx). Picture
+    person-1440-2-at-rest looked at. Nothing run. By the builder's word: 17 cases green, red first, four plants.
+    IT STANDS ON THE TOWN CHAIR'S READ; sent to THE CHAIR in five lines with the words' table; THE CHAIR reads the kit
+    lines whole before any merge.
+  - 2. FOR THE CHAIR: three censuses of other lanes kept the page from printing a person's present goal, secret or
+    constraint (a row in each would be THE CHAIR's to grant); the old overlay editor is hidden wherever the door stands,
+    out of Edit mode too; NpcLifecycleControls took two lines, not one. The builder's other choices for striking stand in
+    its STATE.
