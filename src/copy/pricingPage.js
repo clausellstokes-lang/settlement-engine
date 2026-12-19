@@ -146,7 +146,7 @@ export const pricingPage = {
       'custom-content':   'Custom gods, guilds, and goods',
       'gallery-viewing':  'Gallery viewing',
       'same-engine':      'The full simulator',
-      'living-realm':     'The living Realm (advance time, neighbors)',
+      'living-realm':     'The living Realm (advance time, neighbours)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
       'export-bundle':    'The settlement bundle',

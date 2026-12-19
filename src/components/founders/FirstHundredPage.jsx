@@ -64,7 +64,7 @@ export default function FirstHundredPage({ onNavigate }) {
         {/* The dedication. Plain register, no sell. Gratitude, not a leaderboard. */}
         <div className="sg-prose">
           <p>
-            A place here is a thank-you. It grants no chair and no license. When the roll is full, it
+            A place here is a thank-you. It grants no chair and no licence. When the roll is full, it
             closes.
           </p>
           <p>

@@ -11,7 +11,8 @@ person reads; the American spelling ordered to FIXES 2 is struck). Read in at 17
 |---|---|---|
 | (M19) | `50766d2305f39dc80220a2dde8e16ba398fc9975` | the nineteenth merge taken by a fast forward (a plain merge), alone |
 | (S0) | `6c1ca1f5f9e0da1691cc88fdf85c272984956216` | THE MEASURE `SPELLING-MEASURE.md` and every place `SPELLING-PLACES.txt` beside this file; THE TABLE `tests/lint/oneSpelling.table.json` |
-| (S1a) | this push | the site's own lines, part 1: 80 places in 41 files (`SPELLING-ROWS-S1A.md`, old beside new), the Guide and About among them; 24 cases moved with a note naming the ruling, two stored word lists edited by hand (not re-recorded) |
+| (S1a) | `ffac01e3badfbcc879b2bca52a36c537e97a068d` | the site's own lines, part 1: 80 places in 41 files (`SPELLING-ROWS-S1A.md`, old beside new), the Guide and About among them; 24 cases moved with a note naming the ruling, two stored word lists edited by hand (not re-recorded) |
+| (S2) | this push | money, legal text, sign-in and consent, by spelling alone: the Privacy page "we honor it" to "we honour it" twice (`src/components/legal/PrivacyPage.jsx`:72, :105, its character pin `tests/copy/pins/legal-privacy.txt` edited by hand, no version bump); the Pricing page "The living Realm (advance time, neighbors)" to "neighbours" (`src/copy/pricingPage.js`:149, which the one list's register already held in British); the First Hundred page "no chair and no license" to "licence", the noun (`src/components/founders/FirstHundredPage.jsx`:67, its pin in `tests/copy/wordsBuildC.pins.test.js` moved with a note) |
 
 ## THE STOP (sent to the chair with the counts; nothing of it changed until the chair rules)
 
@@ -50,7 +51,18 @@ stale, so the register would have to change. Kept American until the chair rules
 
 ## FOR THE CHAIR'S READING
 
-- (none yet: the lines of money, legal text, sign-in and consent come as (S2), alone)
+- (S2), its own commit: the four lines in the PUSHES table, each changed by its spelling alone. The sign-in box and
+  the consent lines hold no American form outside the by-meaning words ("check your password", "Check your Library",
+  "a working draft"), which stay.
+
+## THE ONE LIST'S RULE "british" (a STOP sent to the chair)
+
+`tests/lint/oneList.walker.test.js` (T-49 point 4, THE ONE LIST) holds a rule `british` that forbids neighbour,
+colour, favour, behaviour, honour, centre (and the -ise forms normalis, organis, recognis), with 31 register rows in
+`tests/lint/oneList.register.json`. The owner's word of 2026-12-19 reverses it. Since (S1a) it is red by name: 17
+British lines and one count. THE ASK: narrow the rule to the -ise forms (the -ize ending is kept) and take out the
+register's rows for the -our and -re words; the case of the one spelling (S4) takes the American side. Not built
+until the chair rules.
 
 ## FOR THE MERGER
 

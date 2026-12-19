@@ -274,7 +274,8 @@ export const ROWS = [
   ['PLAIN-REST-1', '2800', 'src/components/founders/ChairDrawer.jsx', 'The chair speaks for itself.', 'This founder has not written a line for their plate.'],
   ['PLAIN-REST-1', '2809', 'src/components/founders/FirstHundredPage.jsx', 'while the world was still being built.</p>', null],
   ['PLAIN-REST-1', '2810', 'src/components/founders/FirstHundredPage.jsx', 'These are ours.', null],
-  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you. It grants no chair and no license.'],
+  // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): licence, the noun, in its British form.
+  ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you. It grants no chair and no licence.'],
   ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
   ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],
