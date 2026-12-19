@@ -131,8 +131,12 @@ export function importChoices() {
 export function simulatorLabel(spec, label) {
   const known = universeByKey().get(low(label));
   if (known) return known;
-  if (spec.thing === 'import' && exactGoodId(label)) return label;
-  return null;
+  if (spec.thing !== 'import') return null;
+  // a catalogue good is written by the catalogue's own label for it, never as typed
+  const id = exactGoodId(label);
+  const entry = id ? Object.values(GOOD_CATALOG).find((e) => /** @type {{ id?: string }} */ (e).id === id) : null;
+  const own = /** @type {{ kind?: string, label?: string } | null | undefined} */ (entry);
+  return own && own.kind === 'good' && own.label ? own.label : null;
 }
 
 /** Does `held` name the same catalogue good as `label` (the folding's sibling)? @param {string} label @param {string[]} held */

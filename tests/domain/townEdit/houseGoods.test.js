@@ -110,6 +110,7 @@ describe('the goods kinds', () => {
     expect(applyTownChange(save, { kind: 'add-export', label: 'Dressed stone' })).toEqual({ ok: false, code: 'bad_good' });
     const r = change(s, { kind: 'add-import', label: 'Dressed stone' });
     expect(holds(r.town.settlement.economicState.primaryImports, 'Dressed stone')).toBe(true);
+    expect(change(s, { kind: 'add-import', label: 'DRESSED STONE' }).town.settlement._config.customTradeGoods).toEqual({ imports: ['Dressed stone'] });
     const spelled = change(s, { kind: 'add-export', label: 'furs and pelts' });
     expect(spelled.town.settlement._config.customTradeGoods).toEqual({ exports: ['Furs and pelts'] });
   });

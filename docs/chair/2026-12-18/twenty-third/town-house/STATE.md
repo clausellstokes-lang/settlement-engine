@@ -49,7 +49,10 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 19. TOWN HOUSE 4, (A1) AND (A2) MEASURED BY RUN, by message (below, THE ROW'S HOMES BY RUN).
 20. TOWN HOUSE 4, THE GOODS KINDS (the town chair's word of 02:59 UTC): `f001e5bb816c`.
 21. TOWN HOUSE 4, THE GOODS KINDS NARROWED by the owner's word of 03:02 UTC (no line about the tick): `c3c0a74a86f0`.
-22. TOWN HOUSE 4, THE SIMULATOR'S OWN WORDS ONLY (the town chair's ruling of 03:26 UTC on the stop): this push.
+22. TOWN HOUSE 4, THE SIMULATOR'S OWN WORDS ONLY (the town chair's ruling of 03:26 UTC on the stop): `dd51fe35daaf`.
+    READ BY THE TOWN CHAIR: STANDS, choice 24 stands.
+23. TOWN HOUSE 4, a catalogue import written by the catalogue's own label (the town chair's word of 03:32 UTC), and
+    the crisis kinds' first measure (STOPPED, below): this push. THE GOODS UNIT IS WHOLE on the record.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -362,6 +365,19 @@ carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and 
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
 
+## THE CRISIS KINDS' FIRST MEASURE (TOWN HOUSE 4; STOPPED, sent to the town chair; nothing built)
+
+By run on the fourteen towns: `workTown` over the record and over a copy carrying the crisis (its type in
+`config.stressTypes` and `stressorEdits`), the people held. ADD `under_siege` (13 towns): the War Council is raised at
+12 to 37 of 100; the simulator weighs every power to a total of 100 with it inside, and multiplies the others (a siege
+doubles the guard, halves the merchants); held out, the rest sum to 63 to 88. The cap also drops Landed Gentry or the
+Manor Household (4 towns) and raises a Thieves' Guild (1 town). REMOVE the first held crisis (4 towns): its power
+leaves (Creditor's Representative, Grain Holders, War Council: 1 to 8 members each among the held people); a famine's
+removal also drops a Thieves' Guild with members and raises Landed Gentry (1 town). Quarrels naming a raised power: 0.
+`powerStructure.factions` and `factionRelationships` are whole units. WAYS OUT PUT TO THE TOWN CHAIR: (a) take the
+powers as the working gives them, listing `power_without_member` and `membership_power_gone`; (b) hold the whole
+`powerStructure` as stored under a crisis change, listed `power_not_raised`; (c) the chair's own.
+
 ## THE GOODS KINDS (TOWN HOUSE 4; TC-1 point 6 (a) to (c), the town chair's word of 02:59 UTC), as built
 
 THE KINDS, for the pages' builder (codes, never sentences), `src/domain/townEdit/houseGoods.js`, ONE line in
@@ -371,7 +387,8 @@ THE KINDS, for the pages' builder (codes, never sentences), `src/domain/townEdit
   names 22 of 123 forged export labels and 60 of 113 import labels of the fourteen towns; the fit's `goodsUniverse`
   91 and 13): `add-export` takes a label of the fit's goods universe (`goodFit.js :: goodsUniverse`, the list
   `goodChoices` offers), case aside, written as the universe spells it; `add-import` takes a label of that universe or
-  one the catalogue of goods names (`exactGoodId`). FOR THE PAGE: `houseGoods.js :: importChoices()` lists what
+  one the catalogue of goods names (`exactGoodId`), written by the catalogue's OWN label for that good (never as
+  typed; an id with no label of kind good is refused `bad_good`; plant: the typed words kept, reds the case). FOR THE PAGE: `houseGoods.js :: importChoices()` lists what
   `add-import` takes (the universe, then each catalogue good by its own label the universe does not hold; 261 today),
   beside the fit's own `goodChoices` for exports. An add that puts back a good the settings' `removed` holds takes it
   as written there. A removal takes any label the list holds. Case: the simulator's own words only (typed words
@@ -837,7 +854,9 @@ None.
 
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
 (push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). FOR LATER, NOTHING
-BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). NEXT, ON THE TOWN
+BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). THE CRISIS KINDS
+WAIT ON THE TOWN CHAIR'S RULING ON THE POWERS (the measure above); scratch scripts were not kept: rebuild from the
+method there. NEXT, ON THE TOWN
 CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
 maker's toggle (the town chair's proposal is with the twenty-third chair; build none of it unasked). Cases to run
 first, by name: the six of step 3 below with `houseToggles.test.js` and `houseGoods.test.js`.
