@@ -45,6 +45,7 @@ export { wayOf };
 import { listingFactsFor } from '../../lib/galleryListingFacts.js';
 import { validateDossier } from '../../domain/validation/consistency.js';
 import { useStore } from '../../store/index.js';
+import { switchDrawn, overridesAfterSwitch, secretsSwitchOf } from '../editKit/editKitState.js';
 import { t } from '../../copy/index.js';
 import './makerSharing.css';
 
@@ -53,17 +54,6 @@ export function addressFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
   if (typeof window === 'undefined') return path;
   return `${window.location.origin}${path}`;
-}
-
-/**
- * The secrets switch as the row holds it: true for Yes (secrets withheld), false for No, null where the row's value is not
- * known (the form then shows neither choice black and its press is inert; "Yes" is never shown on a guess).
- * The library's list read selects `gallery_share_dm` (lib/saves.js); 026 gives the column `not null default false`.
- * @param {any} save
- * @returns {boolean | null}
- */
-export function switchOf(save) {
-  return typeof save?.gallery_share_dm === 'boolean' ? !save.gallery_share_dm : null;
 }
 
 /**
@@ -76,11 +66,14 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const saves = useStore((s) => s.savedSettlements);
   const way = wayOf(save);
   const [choice, setChoice] = useState(/** @type {'public'|'private'} */ (way === 'private' ? 'private' : 'public'));
-  const [hideAll, setHideAll] = useState(() => switchOf(save));
-  // the switch shows what the row holds, whenever the row changes
-  const held = switchOf(save);
-  const [heldSeen, setHeldSeen] = useState(held);
-  if (held !== heldSeen) { setHeldSeen(held); setHideAll(held); }
+  // "Hide all secrets" BY THE KIT'S ONE READING (U4-P): the form reads the stored switch, an eye or an entry's old true only
+  // through the kit's functions, over the store's row as it stands at this render (an eye pressed in Edit mode, or the kit's
+  // last close, shows here with no reload), for the way chosen on the form. Not known: neither drawn, both inert.
+  const overrides = save?.gallery_member_overrides;
+  const drawn = switchDrawn({ save, overrides, record: settlement, way: choice });
+  // while the switch's one update runs, the pressed option is drawn chosen and both options are inert
+  const [pending, setPending] = useState(/** @type {boolean | null} */ (null));
+  const hideAll = pending !== null ? pending : drawn;
   const [title, setTitle] = useState(save?.gallery_title || '');
   const [summary, setSummary] = useState(save?.gallery_summary || '');
   const [description, setDescription] = useState(save?.gallery_description || '');
@@ -154,17 +147,26 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     }
   };
 
-  /** "Hide all secrets": kept on the row at once, reaching readers at the press (Y-5). */
-  const pickHideAll = async (yes) => {
-    if (yes === hideAll) return;
-    const before = hideAll;
-    setHideAll(yes); setError(null);
+  /** "Hide all secrets": a press of either option is ONE update of the row (the switch, and the overrides the kit gives after
+   *  it where they change), kept at once and reaching readers at the press (Y-5). Nothing is laid in the store before the call
+   *  resolves; a refusal lays nothing and the drawing is the kit's reading again. */
+  const pickHideAll = async (/** @type {boolean} */ yes) => {
+    if (pending !== null || drawn === null) return;
+    const next = overridesAfterSwitch(overrides, yes);
+    const overridesGo = next !== overrides;
+    if (secretsSwitchOf(save) === yes && !overridesGo) return;
+    setPending(yes); setError(null);
     try {
-      await updateGalleryMetadata(saveId, { shareDm: !yes });
-      try { updateSavedSettlement?.(saveId, { gallery_share_dm: !yes }); } catch { /* non-fatal */ }
+      const patch = await updateGalleryMetadata(saveId, overridesGo ? { shareDm: !yes, memberOverrides: next } : { shareDm: !yes });
+      try {
+        updateSavedSettlement?.(saveId, overridesGo
+          ? { gallery_share_dm: patch.gallery_share_dm, gallery_member_overrides: patch.gallery_member_overrides }
+          : { gallery_share_dm: patch.gallery_share_dm });
+      } catch { /* non-fatal */ }
+      if (live.current) setPending(null);
       await refresh();
     } catch (e) {
-      setHideAll(before);
+      if (live.current) setPending(null);
       setError(shareErrorWords(e, SHARE_SETTINGS.saveFailed));
     }
   };
@@ -347,8 +349,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
         <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         <div className="ms-picks">
-          <Button variant="secondary" size="sm" aria-pressed={onPrivate || hideAll === true} onClick={() => { if (!onPrivate) pickHideAll(true); }}>{W.yes}</Button>
-          <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={onPrivate || hideAll === true} disabled={!onPrivate && (hideAll === null || pending !== null)} onClick={() => { if (!onPrivate) pickHideAll(true); }}>{W.yes}</Button>
+          <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate || hideAll === null || pending !== null} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
         </div>
       </div>
 

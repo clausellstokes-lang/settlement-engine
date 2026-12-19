@@ -127,6 +127,25 @@ describe('UNIT D: the Description stands on the paper', () => {
   });
 });
 
+describe('UNIT D, the chair\'s cures of 00:10 UTC', () => {
+  const sheet = () => readFileSync(join(process.cwd(), 'src/components/gallery/makerSharing.css'), 'utf8');
+  test('at rest the writing area is four lines tall, set above the site\'s floor for a focusable thing', () => {
+    const a11y = readFileSync(join(process.cwd(), 'src/styles/a11y.css'), 'utf8');
+    expect(a11y, 'anchored: the site\'s floor that outranks one class').toMatch(/\[tabindex\]:not\(\[tabindex="-1"\]\)[^{]*\{[^}]*min-height:\s*24px/);
+    const m = sheet().match(/\.ms-form \.ms-desc \.ms-desc__area\s*\{([^}]*)\}/);
+    expect(m, 'the least height through the form and the field (three classes)').toBeTruthy();
+    expect(m[1]).toMatch(/min-height:\s*calc\(6em \+ 0\.7rem\)/);
+    expect(sheet(), 'the line height the four lines are counted in').toMatch(/\.ms-desc__area \{[^}]*line-height:\s*1\.5/);
+  });
+  test('focus: the area takes the site\'s ring as the Summary does; nothing of the form takes it off', async () => {
+    expect(sheet(), 'no rule of the form takes the ring off').not.toMatch(/outline:\s*(none|0)/);
+    const field = await mountForm();
+    const summary = document.querySelector('#ms-summary');
+    for (const n of [areaOf(field), summary]) expect((n.getAttribute('style') || ''), 'no outline of its own').not.toMatch(/outline/);
+    expect(areaOf(field).getAttribute('tabindex'), 'reached by the keyboard as a field').toBe('0');
+  });
+});
+
 describe('UNIT D: what it does is today\'s, against the old editor letter for letter', () => {
   /** Mount a part alone and return its writing area, its presses and what it hands on. */
   async function part(which) {
