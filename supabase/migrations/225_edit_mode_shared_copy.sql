@@ -6,9 +6,10 @@
 --
 -- THE STORED SHAPES (granted by the owner's order), all on public.settlements:
 --   dossier_edits  jsonb, a list: the maker's own words for an edited part of the dossier. Each entry names the
---                  part by its path in the saved record and carries the words (the Description's markup alone),
---                  and a font, a size and an ink from fixed sets. The list is also the mark of which parts were
---                  edited. The saved record itself is not changed by an edit. Checked on every write (section 2).
+--                  part by its own address (never by a number in a list) and the field by its keys inside the part,
+--                  and carries the words (the Description's markup alone), and a font, a size and an ink from fixed
+--                  sets. The list is also the mark of which parts were edited. The saved record itself is not changed
+--                  by an edit. Checked on every write (section 2); one part's words saved by save_dossier_part (2a).
 --   shared_copy    jsonb: what the shared pages serve, written ONLY by update_shared_page (section 4): the saved
 --                  record, the narrated copy and its switch, the maker's hides, the secrets switch, the chronicle and
 --                  the edits, as they stood at the press. No client write reaches it (section 2).
@@ -25,10 +26,10 @@
 -- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
--- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
--- drop trigger trg_dossier_edits_guard on
--- public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
+-- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
+-- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
 
 set local lock_timeout = '5s';
@@ -39,24 +40,119 @@ alter table public.settlements add column if not exists shared_copy jsonb;
 alter table public.settlements add column if not exists shared_at timestamptz;
 
 -- ── 2. every write: the edits' shape and words checked; the copy written by the press alone ───────────────
--- An entry: {"path": [1 to 12 keys or positions], "html": the words, "font": null|"lora"|"nunito",
--- "size": null|"small"|"body"|"large", "ink": null|"ink"|"sepia"|"red"|"slate"}, nothing else. The words hold the
--- Description's tags alone (b strong i em u p br ul ol li h3 h4 span, a with an http, https or mailto address and no other
--- attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an entry, 500 entries.
+-- An entry (the chair's ruling of 17:39 UTC on 2026-12-18, D1: THE MAKER'S WORDS ARE NAMED BY THE PART): {"part": the part's
+-- own address, "field": [1 to 8 keys, a position only after the first], "html": the words, "font": null|"lora"|"nunito",
+-- "size": null|"small"|"body"|"large", "ink": null|"ink"|"sepia"|"red"|"slate"}, nothing else; one entry a field. A part is
+-- a card by the address the veil gives it ("card:<kind>:<id>"), a single part by a fixed name ("part:<keys>"), or an item of a
+-- list with no id of its own by its list and a mark of its own words ("item:<keys>:<mark>", _edit_item_mark). THE REFUSAL (Y-11
+-- point 4 (f)): a part that cannot be edited takes no entry (an institution's card); where the part is in the record, a field
+-- that is not words there takes none. An entry whose part is not in the record is kept: it applies nowhere and is sent to no
+-- one. The words hold the Description's tags alone (b strong i em u p br ul ol li h3 h4 span, a with an http, https or mailto
+-- address and no other attribute); any other tag, any attribute, any style is refused. At most 4,000 visible characters an
+-- entry, 500 entries.
+--
+-- THE PARTS THE RECORD IS SEARCHED FOR (the kit's `PART_KINDS`, src/domain/editKit/partFields.js on lane/edit-kit-2026-12-18,
+-- name for name): a single part at its home; a card in its home list, by the veil's id, found only where exactly one answers.
+-- Returns the part's path in the record, or null.
+create or replace function public._edit_part_at(rec jsonb, part text)
+returns text[]
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  kind text;
+  home text[];
+  found bigint[];
+begin
+  if jsonb_typeof(rec) is distinct from 'object' or part is null then
+    return null;
+  end if;
+  if part = 'part:history.founding' then
+    return case when jsonb_typeof(rec #> '{history,founding}') = 'object' then array['history', 'founding'] end;
+  end if;
+  kind := case when part like 'card:event:_%' then 'event' when part like 'card:tension:_%' then 'tension' end;
+  if kind is null then
+    return null;
+  end if;
+  home := case kind when 'event' then array['history', 'historicalEvents'] else array['history', 'currentTensions'] end;
+  select array_agg(t.n) into found
+    from jsonb_array_elements(case when jsonb_typeof(rec #> home) = 'array' then rec #> home else '[]'::jsonb end) with ordinality as t(v, n)
+   where jsonb_typeof(t.v) = 'object' and ('card:' || kind || ':' || coalesce(public._gallery_veil_card_id(kind, t.v), '')) = part;
+  return case when cardinality(found) = 1 then home || (found[1] - 1)::text end;
+end;
+$$;
+revoke all on function public._edit_part_at(jsonb, text) from public, anon, authenticated;
+
+-- The fields a part's kind lists (the kit's `PART_KINDS`, key for key); null for a part of no kind.
+create or replace function public._edit_part_fields(part text)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when part = 'part:history.founding' then array['reason', 'foundedBy', 'initialChallenge', 'overcoming', 'stressNote']
+              when part like 'card:event:_%' then array['name', 'description', 'lastingEffects']
+              when part like 'card:tension:_%' then array['description'] end;
+$$;
+revoke all on function public._edit_part_fields(text) from public, anon, authenticated;
+
+-- An entry's words in the record: the path of its field, where its part is in the record, its kind lists the field, and the
+-- field holds words (a string with a letter or a figure); else null.
+create or replace function public._edit_field_path(rec jsonb, part text, field jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when p.at is not null and jsonb_typeof(field) = 'array' and jsonb_array_length(field) >= 1
+                   and (field ->> 0) = any(coalesce(public._edit_part_fields(part), '{}'::text[]))
+                   and jsonb_typeof(rec #> (p.at || f.keys)) = 'string' and btrim(rec #>> (p.at || f.keys)) <> ''
+              then p.at || f.keys end
+    from (select public._edit_part_at(rec, part) as at) as p,
+         (select array(select x #>> '{}' from jsonb_array_elements(case when jsonb_typeof(field) = 'array' then field else '[]'::jsonb end) as x)
+                 as keys) as f;
+$$;
+revoke all on function public._edit_field_path(jsonb, text, jsonb) from public, anon, authenticated;
+
+-- The mark of an item of a list with no id of its own: FNV-1a over the UTF-16 units of its words, eight hex figures, as the page's
+-- `fnv1a32` (src/kernel/proseHash.js) writes it.
+create or replace function public._edit_item_mark(words text)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  h bigint := 2166136261;
+  c integer;
+  u integer;
+begin
+  foreach c in array array(select ascii(ch) from regexp_split_to_table(coalesce(words, ''), '') as ch where ch <> '') loop
+    for u in select x from unnest(case when c > 65535 then array[55296 + ((c - 65536) >> 10), 56320 + ((c - 65536) & 1023)] else array[c] end) as x loop
+      h := ((h # u) * 16777619) % 4294967296;
+    end loop;
+  end loop;
+  return lpad(to_hex(h), 8, '0');
+end;
+$$;
+revoke all on function public._edit_item_mark(text) from public, anon, authenticated;
 create or replace function public._dossier_edits_guard()
 returns trigger
 language plpgsql
 set search_path = public, pg_temp
 as $$
-declare
-  e jsonb;
-  k text;
-  rest text;
 begin
   if current_user in ('anon', 'authenticated')
      and (tg_op = 'INSERT' and (new.shared_copy is not null or new.shared_at is not null)
           or tg_op = 'UPDATE' and (new.shared_copy is distinct from old.shared_copy or new.shared_at is distinct from old.shared_at)) then
     raise exception 'The shared copy is written by Update shared page alone' using errcode = '42501';
+  end if;
+  -- (the chair's ruling S4 of 19:47 UTC) the edits are written by save_dossier_part alone
+  if current_user in ('anon', 'authenticated')
+     and (tg_op = 'INSERT' and coalesce(new.dossier_edits, '[]'::jsonb) <> '[]'::jsonb
+          or tg_op = 'UPDATE' and new.dossier_edits is distinct from old.dossier_edits) then
+    raise exception 'The edits are written by the save of a part alone' using errcode = '42501';
   end if;
   -- a share that begins is a press: a row that comes to be shared (with no copy, or not shared before this write) takes a
   -- fresh copy in the same write, on every path
@@ -78,9 +174,29 @@ begin
       'gallery_description', new.gallery_description,
       'gallery_image_url', new.gallery_image_url,
       'gallery_image_alt', new.gallery_image_alt,
-      'gallery_tags', to_jsonb(new.gallery_tags));
+      'gallery_tags', to_jsonb(new.gallery_tags),
+      -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+      'pressed', true);
     new.shared_at := now();
   end if;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
+
+-- The edits' own check, a trigger of its own that runs as its owner (it reads the record's parts through helpers no writer
+-- may call); it changes nothing of the row.
+create or replace function public._dossier_edits_check()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  e jsonb;
+  k text;
+  rest text;
+begin
   if tg_op = 'UPDATE' and new.dossier_edits is not distinct from old.dossier_edits then return new; end if;
   if jsonb_typeof(new.dossier_edits) is distinct from 'array' or jsonb_array_length(new.dossier_edits) > 500 then
     raise exception 'The edits are not a list of at most 500' using errcode = '22023';
@@ -88,16 +204,34 @@ begin
   for e in select x from jsonb_array_elements(new.dossier_edits) x loop
     if jsonb_typeof(e) <> 'object' then raise exception 'An edit is not an object' using errcode = '22023'; end if;
     for k in select jsonb_object_keys(e) loop
-      if k not in ('path', 'html', 'font', 'size', 'ink') then
+      if k not in ('part', 'field', 'html', 'font', 'size', 'ink') then
         raise exception 'An edit carries an unknown field' using errcode = '22023';
       end if;
     end loop;
-    if jsonb_typeof(e -> 'path') is distinct from 'array'
-       or jsonb_array_length(e -> 'path') not between 1 and 12
-       or exists (select 1 from jsonb_array_elements(e -> 'path') p
-                   where not (jsonb_typeof(p) = 'string' and char_length(p #>> '{}') between 1 and 80
-                              or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
+    if jsonb_typeof(e -> 'part') is distinct from 'string'
+       or not ((e ->> 'part') ~ '^card:(npc|institution|faction|event|tension|conflict|relationship):[^[:cntrl:]]{1,200}$'
+               or (e ->> 'part') ~ '^part:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}$'
+               or (e ->> 'part') ~ '^item:[A-Za-z_][A-Za-z0-9_]{0,79}(\.[A-Za-z_][A-Za-z0-9_]{0,79}){0,7}:[0-9a-f]{8}$') then
       raise exception 'An edit names no part' using errcode = '22023';
+    end if;
+    if jsonb_typeof(e -> 'field') is distinct from 'array'
+       or jsonb_array_length(e -> 'field') not between 1 and 8
+       or jsonb_typeof(e -> 'field' -> 0) is distinct from 'string'
+       or exists (select 1 from jsonb_array_elements(e -> 'field') p
+                   where not (jsonb_typeof(p) = 'string' and (p #>> '{}') ~ '^[A-Za-z_][A-Za-z0-9_]{0,79}$'
+                              or jsonb_typeof(p) = 'number' and (p #>> '{}') ~ '^[0-9]{1,5}$')) then
+      raise exception 'An edit names no field' using errcode = '22023';
+    end if;
+    -- THE REFUSAL (Y-11 point 4 (f)): an institution's card is the Compendium's, whole
+    if (e ->> 'part') like 'card:institution:%' then
+      raise exception 'An edit names a part that cannot be edited' using errcode = '22023';
+    end if;
+    if public._edit_part_at(new.data, e ->> 'part') is not null and public._edit_field_path(new.data, e ->> 'part', e -> 'field') is null then
+      raise exception 'An edit names a field that holds no words' using errcode = '22023';
+    end if;
+    if (select count(*) from jsonb_array_elements(new.dossier_edits) x
+         where x -> 'part' = e -> 'part' and x -> 'field' = e -> 'field') > 1 then
+      raise exception 'An edit names a field twice' using errcode = '22023';
     end if;
     if jsonb_typeof(e -> 'html') is distinct from 'string' then
       raise exception 'An edit carries no words' using errcode = '22023';
@@ -115,7 +249,7 @@ begin
     if position('<' in rest) > 0 then
       raise exception 'An edit carries markup the Description does not allow' using errcode = '22023';
     end if;
-    -- 222's visible count, inline: the guard runs as the writer, who may not call 222's helper
+    -- 222's visible count, inline
     if char_length(regexp_replace(regexp_replace(e ->> 'html', '<[^>]*>', '', 'g'),
          '&(#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);', '_', 'g')) > 4000 then
       raise exception 'An edit is longer than 4,000 characters' using errcode = '22001';
@@ -124,12 +258,228 @@ begin
   return new;
 end;
 $$;
-revoke all on function public._dossier_edits_guard() from public, anon, authenticated;
+revoke all on function public._dossier_edits_check() from public, anon, authenticated;
 
 drop trigger if exists trg_dossier_edits_guard on public.settlements;
 create trigger trg_dossier_edits_guard
   before insert or update on public.settlements
   for each row execute function public._dossier_edits_guard();
+drop trigger if exists trg_dossier_edits_check on public.settlements;
+create trigger trg_dossier_edits_check
+  before insert or update on public.settlements
+  for each row execute function public._dossier_edits_check();
+
+-- ── 2a. ONE PART'S WORDS SAVED (G-P11's second half, the chair's ruling of 17:28 UTC on 2026-12-18): for the signed-in maker
+-- alone. `entries` is the part's fields as they stand after the save, each {field, html, font, size, ink}; a field put back is
+-- absent; an empty list puts the whole part back. On the row as it stands, in one statement, exactly that part's entries are
+-- replaced and no other's; the guard judges the result. Returns the row's whole list of edits after the write.
+create or replace function public.save_dossier_part(target_id uuid, part text, entries jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if part is null or jsonb_typeof(entries) is distinct from 'array'
+     or exists (select 1 from jsonb_array_elements(entries) x where jsonb_typeof(x) <> 'object' or x ? 'part') then
+    raise exception 'The part''s entries are a list of fields' using errcode = '22023';
+  end if;
+  update public.settlements s
+     set dossier_edits = coalesce((select jsonb_agg(x.v order by x.n) from jsonb_array_elements(s.dossier_edits) with ordinality as x(v, n)
+                                    where (x.v ->> 'part') is distinct from part), '[]'::jsonb)
+                         || coalesce((select jsonb_agg(jsonb_build_object('part', part) || x.v order by x.n)
+                                        from jsonb_array_elements(entries) with ordinality as x(v, n)), '[]'::jsonb)
+   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
+  returning s.dossier_edits into out;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  return out;
+end;
+$$;
+revoke all on function public.save_dossier_part(uuid, text, jsonb) from public, anon;
+grant execute on function public.save_dossier_part(uuid, text, jsonb) to authenticated;
+
+-- ── 2b. ONE EYE MOVED (G-P11's first half, the chair's ruling of 17:28 UTC on 2026-12-18): for the signed-in maker alone. On the
+-- row as it stands, in one statement, it writes exactly what the kit's `overridesAfterEye` (src/components/editKit/editKitState.js
+-- on lane/edit-kit-2026-12-18) writes when it moves that eye that way, through the veil's own reader, clamp and writer
+-- (galleryVeil.js :: readShareVeil, clampVeilDeltas, writeShareVeil): a card closed is written hidden; opened, its writing is taken
+-- away (a person's through the person's own entry, as the veil writes it), so nothing the share's defaults hide is opened. `closed`
+-- is never a toggle: the same call twice changes nothing. A SECRET'S OWN EYE (E3b) is the field address `field:npc:<key>:secret`,
+-- a mark of its own beside the person's card eye: closed, it is written hidden; opened, it is written shown. Returns the row's hides.
+
+-- An address in the veil's grammar (galleryVeil.js :: parseVeilAddress).
+create or replace function public._veil_address_ok(a text)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select a is not null and char_length(a) between 1 and 300
+     and (a ~ '^(tab|block):.+$' or a ~ '^class:[^:]+:.+$' or a ~ '^card:[^:]+:.+$' or a ~ '^field:[^:]+:.+:[^:]+$');
+$$;
+revoke all on function public._veil_address_ok(text) from public, anon, authenticated;
+
+-- A delta list clamped (clampVeilDeltas): grammar-valid addresses, a boolean hidden, the last write of each address kept where
+-- it last stood, the last 2,000.
+create or replace function public._veil_clamp(raw jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('address', z.a, 'hidden', z.h) order by z.n), '[]'::jsonb)
+    from (select * from (select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h, n
+                           from jsonb_array_elements(case when jsonb_typeof(raw) = 'array' then raw else '[]'::jsonb end) with ordinality as t(d, n)
+                          where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean'
+                            and jsonb_typeof(d -> 'address') = 'string' and public._veil_address_ok(d ->> 'address')
+                          order by d ->> 'address', n desc) as l
+           order by n desc limit 2000) as z;
+$$;
+revoke all on function public._veil_clamp(jsonb) from public, anon, authenticated;
+
+-- The share's deltas as the veil reads them (readShareVeil): none for an unmarked share; else each person's entry that reveals
+-- nothing as a card hide, then the stored list clamped.
+create or replace function public._veil_read(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> '$veil') = 'object' then
+           coalesce((select jsonb_agg(jsonb_build_object('address', 'card:npc:' || e.key, 'hidden', true))
+                       from jsonb_each(ov) as e
+                      where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb), '[]'::jsonb)
+           || public._veil_clamp(ov #> '{$veil,deltas}')
+         else '[]'::jsonb end;
+$$;
+revoke all on function public._veil_read(jsonb) from public, anon, authenticated;
+
+-- A delta list written into the overrides (writeShareVeil, with no change of mode): each object entry kept; a person's card delta
+-- written to the person's own entry; every other delta into the reserved key, with the share's mode record clamped as the veil
+-- clamps it.
+create or replace function public._veil_write(ov jsonb, deltas jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb := '{}'::jsonb;
+  rest jsonb := '[]'::jsonb;
+  d jsonb;
+  id text;
+  entry jsonb;
+  prior jsonb := case when jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> '$veil') = 'object' then ov -> '$veil' else '{}'::jsonb end;
+  m jsonb := '{}'::jsonb;
+begin
+  if jsonb_typeof(ov) = 'object' then
+    select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into out
+      from jsonb_each(ov) as e where e.key <> '$veil' and jsonb_typeof(e.value) = 'object';
+  end if;
+  for d in select x from jsonb_array_elements(public._veil_clamp(deltas)) as x loop
+    if (d ->> 'address') ~ '^card:npc:.+$' then
+      id := substr(d ->> 'address', char_length('card:npc:') + 1);
+      entry := coalesce(case when jsonb_typeof(out -> id) = 'object' then out -> id end, '{}'::jsonb);
+      if (d -> 'hidden') = 'true'::jsonb then
+        entry := entry || '{"revealDm": false}'::jsonb;
+      elsif (entry -> 'revealDm') = 'false'::jsonb then
+        entry := entry - 'revealDm';
+      end if;
+      out := case when entry = '{}'::jsonb then out - id else out || jsonb_build_object(id, entry) end;
+    else
+      rest := rest || jsonb_build_array(d);
+    end if;
+  end loop;
+  -- the mode record (clampShareMode): a known mode; a time that reads as a time; a frozen page only in the frozen mode
+  if (prior ->> 'mode') in ('snapshot', 'live') and jsonb_typeof(prior -> 'mode') = 'string' then
+    m := m || jsonb_build_object('mode', prior -> 'mode');
+  end if;
+  if jsonb_typeof(prior -> 'at') = 'string' and char_length(prior ->> 'at') <= 40
+     and (prior ->> 'at') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\.[0-9]{1,9})?)?(Z|[+-][0-9]{2}:[0-9]{2})?)?$' then
+    m := m || jsonb_build_object('at', prior -> 'at');
+  end if;
+  if (m ->> 'mode') = 'snapshot' and jsonb_typeof(prior -> 'snapshot') = 'object' and char_length((prior -> 'snapshot')::text) <= 1000000 then
+    m := m || jsonb_build_object('snapshot', prior -> 'snapshot');
+  end if;
+  return out || jsonb_build_object('$veil', jsonb_build_object('v', 1, 'deltas', rest) || m);
+end;
+$$;
+revoke all on function public._veil_write(jsonb, jsonb) from public, anon, authenticated;
+
+-- The overrides after one eye is moved that way; unchanged where the eye already stands so.
+create or replace function public._eye_after(ov jsonb, address text, closed boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  ds jsonb := public._veil_read(ov);
+  now_closed boolean;
+  lw jsonb;
+  rest jsonb;
+  k text;
+begin
+  if address ~ '^field:npc:.+:secret$' then
+    -- (S3 (iv), the chair's ruling of 22:01 UTC) one eye, one write: the old per-person reveal on the person's own entry, the
+    -- secret's other spelling, is taken out in the same write, whatever state is written
+    k := substr(address, char_length('field:npc:') + 1, char_length(address) - char_length('field:npc:') - char_length(':secret'));
+    if k <> '$veil' and jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> k) = 'object'
+       and (ov -> k -> 'revealDm') is not null and (ov -> k -> 'revealDm') <> 'false'::jsonb then
+      ov := case when ((ov -> k) - 'revealDm') = '{}'::jsonb then ov - k else jsonb_set(ov, array[k], (ov -> k) - 'revealDm') end;
+    end if;
+    -- a secret's own eye has three states (the chair's ruling S2 of 19:47 UTC): written shown, written hidden, not written (it
+    -- follows the switch). Opened, it is written shown unless its last writing is shown; closed, hidden unless it is hidden.
+    lw := (select d -> 'hidden' from jsonb_array_elements(public._veil_clamp(ov #> '{$veil,deltas}')) as d where d ->> 'address' = address);
+    if lw is not distinct from to_jsonb(closed) then
+      return ov;
+    end if;
+  else
+    -- a card's eye, as the kit reads it (closedCardAddresses): the last writing of the address among the share's deltas
+    now_closed := coalesce((select (x.d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(ds) with ordinality as x(d, n)
+                             where x.d ->> 'address' = address order by x.n desc limit 1), false);
+    if now_closed = closed then
+      return ov;
+    end if;
+  end if;
+  rest := coalesce((select jsonb_agg(d order by n) from jsonb_array_elements(public._veil_clamp(ds)) with ordinality as t(d, n)
+                     where d ->> 'address' <> address), '[]'::jsonb);
+  return public._veil_write(ov, rest || case when closed then jsonb_build_array(jsonb_build_object('address', address, 'hidden', true))
+                                             when address ~ '^(card:npc|field:npc):' then jsonb_build_array(jsonb_build_object('address', address, 'hidden', false))
+                                             else '[]'::jsonb end);
+end;
+$$;
+revoke all on function public._eye_after(jsonb, text, boolean) from public, anon, authenticated;
+
+create or replace function public.set_dossier_eye(target_id uuid, address text, closed boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if closed is null or address is null or not (address ~ '^card:[^:]+:.+$' and public._veil_address_ok(address) or address ~ '^field:npc:.+:secret$' and public._veil_address_ok(address)) then
+    raise exception 'An eye is a card''s address or a secret''s, closed or open' using errcode = '22023';
+  end if;
+  update public.settlements s
+     set gallery_member_overrides = public._eye_after(s.gallery_member_overrides, address, closed)
+   where s.id = target_id and s.user_id = auth.uid() and s.admin_deleted_at is null
+     and s.access_state = 'active' -- a locked town is read-only until it is active again (102)
+  returning s.gallery_member_overrides into out;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  return out;
+end;
+$$;
+revoke all on function public.set_dossier_eye(uuid, text, boolean) from public, anon;
+grant execute on function public.set_dossier_eye(uuid, text, boolean) to authenticated;
 
 -- ── 3. the one place a shared page's row is read: the copy laid over the row ──────────────────────────────
 -- WHAT ACTS AT ONCE (the chair's Y-4 point 2, as the owner's word of Y-5 amends it): a thing is sent only if the last
@@ -241,6 +591,47 @@ end;
 $$;
 revoke all on function public._shared_overrides(jsonb, jsonb) from public, anon, authenticated;
 
+-- (S3 (iii)) The keys whose secret's eye reads shown in a share's overrides: the writing at the secret's own address where one
+-- stands (its last); else, with `entries`, shown where the person's own entry carries the old reveal (217 (15) reads any
+-- reveal that is not false as one); else not written.
+create or replace function public._secret_shown_keys(ov jsonb, entries boolean)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  with w as (
+    select distinct on (d ->> 'address') d ->> 'address' as a, d -> 'hidden' as h
+      from jsonb_array_elements(case when jsonb_typeof(ov #> '{$veil,deltas}') = 'array' then ov #> '{$veil,deltas}' else '[]'::jsonb end) with ordinality as t(d, n)
+     where jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'hidden') = 'boolean' and (d ->> 'address') ~ '^field:npc:.+:secret$'
+     order by d ->> 'address', n desc)
+  select coalesce(array_agg(distinct k), '{}'::text[]) from (
+    select substr(w.a, char_length('field:npc:') + 1, char_length(w.a) - char_length('field:npc:') - char_length(':secret')) as k
+      from w where w.h = 'false'::jsonb
+    union all
+    select e.key from jsonb_each(case when entries and jsonb_typeof(ov) = 'object' then ov else '{}'::jsonb end) as e
+     where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null and (e.value -> 'revealDm') <> 'false'::jsonb
+       and not exists (select 1 from w where w.a = 'field:npc:' || e.key || ':secret')) as z;
+$$;
+revoke all on function public._secret_shown_keys(jsonb, boolean) from public, anon, authenticated;
+
+-- (S3 (ii)) A share's overrides with every person's old reveal taken off the person's own entry (an entry left empty leaves).
+create or replace function public._reveals_off(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov) = 'object' then coalesce((
+    select jsonb_object_agg(e.key, case when r then e.value - 'revealDm' else e.value end)
+      from jsonb_each(ov) as e
+     cross join lateral (select e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null
+                                and (e.value -> 'revealDm') <> 'false'::jsonb as r) as x
+     where not (r and (e.value - 'revealDm') = '{}'::jsonb)), '{}'::jsonb)
+  else ov end;
+$$;
+revoke all on function public._reveals_off(jsonb) from public, anon, authenticated;
+
 -- `hides` false: the hides are laid as the copy holds them, unjoined, for a read that reads no hide (the Gallery's tiles).
 create or replace function public._shared_row(s public.settlements, hides boolean default true)
 returns public.settlements
@@ -253,9 +644,15 @@ as $$
     'ai_data', s.shared_copy -> 'ai_data',
     'gallery_share_narrated', coalesce(s.shared_copy -> 'gallery_share_narrated', 'false'::jsonb),
     'gallery_share_dm', coalesce(s.shared_copy -> 'gallery_share_dm', 'false'::jsonb),
-    'gallery_member_overrides', case when hides
-                                  then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
-                                  else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end,
+    -- (S3 (ii), the chair's ruling of 22:01 UTC) under a copy a press took, no read restores a person whole by an entry's old
+    -- reveal (217 (15) is off there): the reveal is read as the secret's eye written shown, by _secrets_by_eye alone
+    'gallery_member_overrides', case when (s.shared_copy -> 'before_225') = 'true'::jsonb
+                                  then case when hides
+                                            then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
+                                            else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end
+                                  else public._reveals_off(case when hides
+                                            then public._shared_overrides(s.shared_copy -> 'gallery_member_overrides', s.gallery_member_overrides)
+                                            else coalesce(s.shared_copy -> 'gallery_member_overrides', '{}'::jsonb) end) end,
     'campaign_state', s.shared_copy -> 'campaign_state',
     'dossier_edits', coalesce(s.shared_copy -> 'dossier_edits', '[]'::jsonb),
     -- the Sharing fields (Y-7 point 6), as they stood at the press
@@ -266,7 +663,8 @@ as $$
     'gallery_image_alt', s.shared_copy -> 'gallery_image_alt',
     'gallery_tags', s.shared_copy -> 'gallery_tags',
     -- the mark of a laid row, which _shared_veil_now alone reads (a row read as stored is not cut again)
-    'shared_copy', s.shared_copy || '{"$laid": true}'::jsonb));
+    -- and the hides as they stand now, which _secrets_by_eye reads beside the copy's (never served)
+    'shared_copy', s.shared_copy || jsonb_build_object('$laid', true, '$now_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb))));
 $$;
 revoke all on function public._shared_row(public.settlements, boolean) from public, anon, authenticated;
 
@@ -359,10 +757,18 @@ declare
   pname text[];
   hslug text[];
   hname text[];
+  hspell text[];
+  pwr boolean;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return served;
   end if;
+  -- (the chair's message of 20:44 UTC, (r) for a closed power) a closed power of the counted category, as the served record holds it
+  -- before its card is cut
+  pwr := exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end
+                                                    || case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) as f(v)
+                  where jsonb_typeof(f.v) = 'object' and (f.v -> 'category') = '"criminal"'::jsonb
+                    and ('faction:' || coalesce(public._gallery_veil_card_id('faction', f.v), '')) = any(closed));
   -- (E) the closed people as the served record holds them, before their cards are cut: their own ids and names
   select coalesce(array_agg(distinct x.id) filter (where x.id is not null), '{}'::text[]),
          coalesce(array_agg(distinct x.nm) filter (where x.nm is not null), '{}'::text[])
@@ -392,6 +798,14 @@ begin
            where jsonb_typeof(i.v) = 'object'
              and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
              and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)) as s;
+  -- (the chair's ruling by message of 16:02 UTC on 2026-12-18) the other spellings of a closed house of crime: its catalogue
+  -- name and its label in the safety list, which a maker's rename does not change
+  select coalesce(array_agg(distinct x.sp), '{}'::text[]) into hspell
+    from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+   cross join lateral unnest(public._crime_house_spellings(i.v)) as x(sp)
+   where jsonb_typeof(i.v) = 'object'
+     and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+     and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed);
   if cardinality(hslug) > 0 then
     select pid || coalesce(array_agg(distinct x.id), '{}'::text[]) into pid
       from (select h.c ->> 'id' as id
@@ -448,8 +862,18 @@ begin
   end loop;
   -- (the chair's ruling by message on EDIT MODE 5's find) a closed house of crime or hidden house is withheld wherever the
   -- served record's economy copies it, and a kind it alone gives is not told
-  if cardinality(hname) > 0 then
-    out := public._closed_houses_cut(out, hname);
+  if cardinality(hname) > 0 or cardinality(hspell) > 0 or pwr then
+    -- a spelling an open house also gives stays (the open houses are those the cut above kept)
+    hspell := array(select x from unnest(hspell) as x
+                     where not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
+                                        where x = any(public._crime_house_spellings(i.v))
+                                           or x = lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, '')))));
+    out := public._closed_houses_cut(out, hname, hspell, pwr,
+      (select coalesce(jsonb_agg(i.v), '[]'::jsonb)
+         from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+        where jsonb_typeof(i.v) = 'object'
+          and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+          and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
   end if;
   if cardinality(pid) = 0 and cardinality(pname) = 0 then
     return out;
@@ -480,7 +904,8 @@ revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon
 -- A served record with the closed houses (`names`, each lower case) taken out of its economy and its copies: a chain named
 -- for one, or worked by them alone, leaves; every entry and every field anywhere whose words are one's name leaves; each kind of crime that only they give
 -- reads as absent, and the crime it alone gives leaves with it. Figures stand as served (the chair's word awaited).
-create or replace function public._closed_houses_cut(served jsonb, names text[])
+create or replace function public._closed_houses_cut(served jsonb, names text[], spellings text[] default '{}', power_closed boolean default false,
+                                                    closed_houses jsonb default '[]'::jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -492,30 +917,80 @@ declare
   inst jsonb;
   f record;
   gone text[] := '{}';
+  open_crime boolean;
+  quarter boolean;
+  houses boolean := cardinality(names) > 0 or cardinality(spellings) > 0;
 begin
-  if cardinality(names) = 0 then
+  if not houses and not power_closed then
     return served;
   end if;
   if jsonb_typeof(es) is distinct from 'object' then
     return public._closed_names_cut(served, names);
   end if;
-  if jsonb_typeof(es -> 'activeChains') = 'array' then
+  -- (the chair's message of 20:44 UTC, the running chains, (a); THE JOIN AS THE ENGINE'S, the chair's find of 22:33 UTC, A1) a house
+  -- runs a chain's pattern as the engine joins them (processorMatch.js :: institutionMatchesProcessor; _runs_pattern): a chain whose
+  -- patterns a closed house runs and no house the same read sends runs leaves; one an open house also runs stays
+  if houses and jsonb_typeof(es -> 'activeChains') = 'array' then
+    es := jsonb_set(es, '{activeChains}', (
+      select coalesce(jsonb_agg(c.v order by c.n), '[]'::jsonb)
+        from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)
+       where not (jsonb_typeof(c.v) = 'object' and jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
+                  and exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
+                               where jsonb_typeof(x.v) = 'string'
+                                 and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true))))
+                  and not exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
+                                   cross join jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+                                   where jsonb_typeof(x.v) = 'string' and jsonb_typeof(i.v) = 'object'
+                                     and public._house_runs(i.v, x.v #>> '{}', false)))));
+    -- (A2) in a chain that stays, a pattern a closed house runs and no open house runs leaves its list; a pattern no closed house
+    -- runs is not touched
+    es := jsonb_set(es, '{activeChains}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(c.v) = 'object' and jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
+                                     then jsonb_set(c.v, '{processingInstitutions}', (
+                                            select coalesce(jsonb_agg(x.v order by x.n), '[]'::jsonb)
+                                              from jsonb_array_elements(c.v -> 'processingInstitutions') with ordinality as x(v, n)
+                                             where not (jsonb_typeof(x.v) = 'string'
+                                                        and (exists (select 1 from unnest(names) as nm(n) where public._runs_pattern(nm.n, x.v #>> '{}'))
+                                      or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(closed_houses) = 'array' then closed_houses else '[]'::jsonb end) as hc(v)
+                                                  where public._house_runs(hc.v, x.v #>> '{}', true)))
+                                                        and not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+                                                                         where jsonb_typeof(i.v) = 'object'
+                                                                           and public._house_runs(i.v, x.v #>> '{}', false)))))
+                                     else c.v end order by c.n), '[]'::jsonb)
+        from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)));
+    -- a chain named for a closed house leaves
     es := jsonb_set(es, '{activeChains}', (
       select coalesce(jsonb_agg(c.v order by c.n), '[]'::jsonb)
         from jsonb_array_elements(es -> 'activeChains') with ordinality as c(v, n)
        where not (jsonb_typeof(c.v) = 'object'
-                  and (lower(coalesce(case when jsonb_typeof(c.v -> 'label') = 'string' then c.v ->> 'label' end, '')) = any(names)
-                       or (jsonb_typeof(c.v -> 'processingInstitutions') = 'array'
-                           and exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v) where jsonb_typeof(x.v) = 'string')
-                           and not exists (select 1 from jsonb_array_elements(c.v -> 'processingInstitutions') as x(v)
-                                            where jsonb_typeof(x.v) = 'string' and not lower(x.v #>> '{}') = any(names)))))));
+                  and lower(coalesce(case when jsonb_typeof(c.v -> 'label') = 'string' then c.v ->> 'label' end, '')) = any(names))));
   end if;
-  es := public._closed_names_cut(es, names);
+  -- in the economy, the closed houses' other spellings leave too (the safety list's labels, a catalogue name)
+  es := public._closed_names_cut(es, names || spellings);
+  -- (the chair's ruling A by message, 16:30 UTC on 2026-12-18) the criminal income row, where it is sent, keeps its figure and
+  -- reads the words the engine gives over the labels left in the safety list (economicState.js; domain/criminalIncome.js)
+  if houses and jsonb_typeof(es -> 'incomeSources') = 'array' then
+    es := jsonb_set(es, '{incomeSources}', (
+      select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' and (r.v -> 'isCriminal') = 'true'::jsonb
+                                      and (r.v ->> 'source') in ('Criminal Syndicate Revenue', 'Thieves'' Guild Revenue', 'Smuggling Network Revenue',
+                                                                 'Shadow Economy (untaxed)', 'Black Market Revenue')
+                                     then r.v || public._closed_income_words(
+                                            array(select lower(x #>> '{}')
+                                                    from jsonb_array_elements(case when jsonb_typeof(es #> '{safetyProfile,criminalInstitutions}') = 'array'
+                                                                                   then es #> '{safetyProfile,criminalInstitutions}' else '[]'::jsonb end) as x
+                                                   where jsonb_typeof(x) = 'string'),
+                                            case when jsonb_typeof(es #> '{safetyProfile,blackMarketCapture}') = 'number'
+                                                 then (es #>> '{safetyProfile,blackMarketCapture}')::numeric end)
+                                     else r.v end order by r.n), '[]'::jsonb)
+        from jsonb_array_elements(es -> 'incomeSources') with ordinality as r(v, n)));
+  end if;
   -- the kinds of crime the institutions' names give (priorityHelpers.js :: getInstitutionNames), read again over the names
   -- left: a kind the closed houses alone gave reads false, as in a town without it
   for p in select array['compound', 'inst'] union all select array['safetyProfile', 'compound', 'inst'] loop
     inst := es #> p;
-    continue when jsonb_typeof(inst) is distinct from 'object';
+    continue when not houses or jsonb_typeof(inst) is distinct from 'object';
     for f in select * from (values
         ('hasCriminalInst', array['thieves'' guild', 'black market', 'smuggling', 'assassins', 'street gang', 'front business', 'gambling den', 'underground city', 'multiple criminal']),
         ('hasThievesGuild', array['thieves'' guild chapter', 'thieves'' guild (powerful)']),
@@ -541,11 +1016,498 @@ begin
                   and ((c.v ->> 'type') = 'Smuggling' and 'hasSmuggling' = any(gone)
                        or (c.v ->> 'type') = 'Street gang activity' and 'hasGangInfra' = any(gone)))));
   end if;
+  -- (the chair's ruling by message of 16:02 UTC on 2026-12-18) a line the closed houses alone decide reads as in a town
+  -- without them: a house of crime that still stands open keeps the network line; a town keeps its quarter
+  open_crime := exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+                         where jsonb_typeof(i.v) = 'object'
+                           and (lower(coalesce(case when jsonb_typeof(i.v -> 'category') = 'string' then i.v ->> 'category' end, '')) = 'criminal'
+                                or lower(coalesce(case when jsonb_typeof(i.v -> 'priorityCategory') = 'string' then i.v ->> 'priorityCategory' end, '')) = 'criminal'
+                                or (jsonb_typeof(i.v -> 'tags') = 'array' and (i.v -> 'tags') @> '["criminal"]'::jsonb)))
+  -- (the chair's ruling S5 (2) of 19:47 UTC) THE LINE STANDS ON WHAT READERS ARE SENT: a criminal power the same read sends counts,
+  -- as the engine's signal reads a seat (crimeSignal.js :: crimeSignalOf); a closed power is sent by its name alone and counts not
+               or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served #> '{powerStructure,factions}') = 'array' then served #> '{powerStructure,factions}' else '[]'::jsonb end
+                                                            || case when jsonb_typeof(served -> 'factions') = 'array' then served -> 'factions' else '[]'::jsonb end) as pw(v)
+                           where jsonb_typeof(pw.v) = 'object' and (pw.v -> 'category') = '"criminal"'::jsonb);
+  quarter := lower(coalesce(case when jsonb_typeof(served -> 'tier') = 'string' then served ->> 'tier' end,
+                            served #>> '{config,tier}', served #>> '{config,settType}', '')) in ('town', 'city', 'metropolis');
   -- and every other copy of a closed house's name in the record (a service it offers, a field that names it)
-  return public._closed_names_cut(jsonb_set(served, '{economicState}', es), names);
+  return public._closed_kinds_cut(public._closed_names_cut(jsonb_set(served, '{economicState}', es), names), gone, quarter, open_crime);
 end;
 $$;
-revoke all on function public._closed_houses_cut(jsonb, text[]) from public, anon, authenticated;
+revoke all on function public._closed_houses_cut(jsonb, text[], text[], boolean, jsonb) from public, anon, authenticated;
+
+-- Does a house of this name run a chain's pattern, as the engine joins them (processorMatch.js :: institutionMatchesProcessor, its
+-- name path; its id path is built from the same rule): the name, lower case, holds the pattern's first twelve letters, lower case.
+create or replace function public._runs_pattern(name text, pattern text)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select position(left(lower(coalesce(pattern, '')), 12) in lower(coalesce(name, ''))) > 0;
+$$;
+revoke all on function public._runs_pattern(text, text) from public, anon, authenticated;
+
+-- (the chair's ruling of 22:54 UTC, the stamped join) The catalogue's names with their catalogue ids, written by the generator from
+-- the simulator's own functions (catalogIds.mjs: ALL_CATALOG_NAMES, catalogIdForName): a pattern's id set is every id one of whose
+-- names runs it by the twelve-letter rule (processorMatch.js :: processorPatternIdSet).
+create or replace function public._catalog_names()
+returns table (id text, name text)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select t.id, t.name from (values ('subsistence_farming', 'Subsistence farming'),
+                 ('communal_root_cellar', 'Communal root cellar'),
+                 ('fishing_community', 'Fishing community'),
+                 ('shepherd_collective', 'Shepherd collective'),
+                 ('woodcutter_s_camp', 'Woodcutter''s camp'),
+                 ('access_to_external_mill', 'Access to external mill'),
+                 ('wayside_shrine', 'Wayside shrine'),
+                 ('access_to_parish_church', 'Access to parish church'),
+                 ('burial_ground', 'Burial ground'),
+                 ('informal_elder_consensus', 'Informal elder consensus'),
+                 ('head_of_household_consensus', 'Head-of-household consensus'),
+                 ('lord_s_reeve', 'Lord''s reeve'),
+                 ('household_elder', 'Household elder'),
+                 ('dwellings_1_8', 'Dwellings (1-8)'),
+                 ('water_source', 'Water source'),
+                 ('palisade', 'Palisade'),
+                 ('household_levy', 'Household levy'),
+                 ('local_fence', 'Local fence'),
+                 ('outlaw_shelter', 'Outlaw shelter'),
+                 ('common_grazing_land', 'Common grazing land'),
+                 ('fisher_s_landing', 'Fisher''s landing'),
+                 ('shepherd', 'Shepherd'),
+                 ('dairy_farmer', 'Dairy farmer'),
+                 ('charcoal_burner', 'Charcoal burner'),
+                 ('peat_cutter', 'Peat cutter'),
+                 ('mine_open_cast', 'Mine (open cast)'),
+                 ('stone_quarry', 'Stone quarry'),
+                 ('salt_works', 'Salt works'),
+                 ('hunter_s_lodge', 'Hunter''s lodge'),
+                 ('periodic_market', 'Periodic market'),
+                 ('pawnbroker', 'Pawnbroker'),
+                 ('wayside_inn', 'Wayside inn'),
+                 ('alehouse', 'Alehouse'),
+                 ('caravanserai', 'Caravanserai'),
+                 ('pack_animal_trader', 'Pack animal trader'),
+                 ('stable_yard', 'Stable yard'),
+                 ('maltster', 'Maltster'),
+                 ('resident_smith_part_time', 'Resident smith (part-time)'),
+                 ('carpenter_part_time', 'Carpenter (part-time)'),
+                 ('lord_s_steward', 'Lord''s steward'),
+                 ('village_headman', 'Village headman'),
+                 ('dwellings_5_25', 'Dwellings (5-25)'),
+                 ('palisade_or_earthworks', 'Palisade or earthworks'),
+                 ('citizen_militia', 'Citizen militia'),
+                 ('traveling_hedge_wizard', 'Traveling hedge wizard'),
+                 ('adventurers_charter_hall', 'Adventurers'' charter hall'),
+                 ('fence_word_of_mouth', 'Fence (word of mouth)'),
+                 ('bandit_affiliate', 'Bandit affiliate'),
+                 ('smuggling_waypoint', 'Smuggling waypoint'),
+                 ('farmland', 'Farmland'),
+                 ('fishmonger', 'Fishmonger'),
+                 ('fish_market', 'Fish market'),
+                 ('beekeeper', 'Beekeeper'),
+                 ('wildfowler', 'Wildfowler'),
+                 ('mine', 'Mine'),
+                 ('weekly_market', 'Weekly market'),
+                 ('travelers_inn', 'Travelers'' inn'),
+                 ('ale_house', 'Ale house'),
+                 ('waystation', 'Waystation'),
+                 ('carriers_hiring_hall', 'Carriers'' hiring hall'),
+                 ('stable_master', 'Stable master'),
+                 ('river_ferry', 'River ferry'),
+                 ('river_boatyard', 'River boatyard'),
+                 ('toll_bridge', 'Toll bridge'),
+                 ('mill', 'Mill'),
+                 ('blacksmith', 'Blacksmith'),
+                 ('carpenter', 'Carpenter'),
+                 ('thatcher', 'Thatcher'),
+                 ('cooper', 'Cooper'),
+                 ('apothecary', 'Apothecary'),
+                 ('bowyer_fletcher', 'Bowyer & fletcher'),
+                 ('sawmill', 'Sawmill'),
+                 ('brewer', 'Brewer'),
+                 ('tannery', 'Tannery'),
+                 ('fuller', 'Fuller'),
+                 ('dyer', 'Dyer'),
+                 ('potter', 'Potter'),
+                 ('brickmaker', 'Brickmaker'),
+                 ('cobbler', 'Cobbler'),
+                 ('tailor', 'Tailor'),
+                 ('midwife', 'Midwife'),
+                 ('woodcarver', 'Woodcarver'),
+                 ('village_scribe', 'Village scribe'),
+                 ('cartographer_s_workshop', 'Cartographer''s workshop'),
+                 ('parish_church', 'Parish church'),
+                 ('graveyard', 'Graveyard'),
+                 ('priest_resident', 'Priest (resident)'),
+                 ('druid_circle', 'Druid Circle'),
+                 ('village_reeve', 'Village reeve'),
+                 ('village_elder', 'Village elder'),
+                 ('dwellings_15_100', 'Dwellings (15-100)'),
+                 ('multiple_water_sources', 'Multiple water sources'),
+                 ('village_watch', 'Village watch'),
+                 ('veteran_s_lodge', 'Veteran''s lodge'),
+                 ('hedge_wizard', 'Hedge wizard'),
+                 ('healer_divine_1st_level', 'Healer (divine, 1st level)'),
+                 ('underground_network', 'Underground network'),
+                 ('village_musician', 'Village musician'),
+                 ('market_square', 'Market square'),
+                 ('annual_fair', 'Annual fair'),
+                 ('merchant_guilds_3_8', 'Merchant guilds (3-8)'),
+                 ('money_changers', 'Money changers'),
+                 ('inn_multiple', 'Inn (multiple)'),
+                 ('taverns_5_20', 'Taverns (5-20)'),
+                 ('coaching_inn', 'Coaching inn'),
+                 ('caravaneer_s_post', 'Caravaneer''s post'),
+                 ('carriers_guild', 'Carriers'' guild'),
+                 ('stable_district', 'Stable district'),
+                 ('beast_trainers', 'Beast trainers'),
+                 ('post_relay_station', 'Post relay station'),
+                 ('shipyard', 'Shipyard'),
+                 ('barge_and_river_transport_company', 'Barge and river transport company'),
+                 ('docks_port_facilities', 'Docks/port facilities'),
+                 ('harbour_master_s_office', 'Harbour master''s office'),
+                 ('customs_house', 'Customs house'),
+                 ('town_granary', 'Town granary'),
+                 ('merchant_warehouses', 'Merchant warehouses'),
+                 ('public_bathhouse', 'Public bathhouse'),
+                 ('slave_market', 'Slave market'),
+                 ('auction_house', 'Auction house'),
+                 ('assay_office', 'Assay office'),
+                 ('mint', 'Mint'),
+                 ('listening_post', 'Listening post'),
+                 ('mills_2_5', 'Mills (2-5)'),
+                 ('blacksmiths_3_10', 'Blacksmiths (3-10)'),
+                 ('jeweller', 'Jeweller'),
+                 ('carpenters_5_15', 'Carpenters (5-15)'),
+                 ('apothecary_established', 'Apothecary (established)'),
+                 ('bowyers_fletchers_guild', 'Bowyers & fletchers (guild)'),
+                 ('sawmill_commercial', 'Sawmill (commercial)'),
+                 ('brewery', 'Brewery'),
+                 ('vintner', 'Vintner'),
+                 ('tanners', 'Tanners'),
+                 ('tanner_established', 'Tanner (established)'),
+                 ('weavers_textile_workers', 'Weavers/Textile workers'),
+                 ('cobbler_s_guild', 'Cobbler''s guild'),
+                 ('tailor_s_guild', 'Tailor''s guild'),
+                 ('butchers_3_8', 'Butchers (3-8)'),
+                 ('bakers_5_15', 'Bakers (5-15)'),
+                 ('smelter', 'Smelter'),
+                 ('chandler', 'Chandler'),
+                 ('glassblower', 'Glassblower'),
+                 ('ropemaker', 'Ropemaker'),
+                 ('printing_house', 'Printing house'),
+                 ('craft_guilds_5_15', 'Craft guilds (5-15)'),
+                 ('alchemist_shop', 'Alchemist shop'),
+                 ('parish_churches_2_5', 'Parish churches (2-5)'),
+                 ('parish_burial_grounds', 'Parish burial grounds'),
+                 ('monastery_or_friary', 'Monastery or friary'),
+                 ('small_hospital', 'Small hospital'),
+                 ('almshouse', 'Almshouse'),
+                 ('foundling_home', 'Foundling home'),
+                 ('elder_grove_council', 'Elder Grove Council'),
+                 ('lord_s_appointee', 'Lord''s appointee'),
+                 ('town_council', 'Town council'),
+                 ('mayor_and_council', 'Mayor and council'),
+                 ('guild_governance', 'Guild governance'),
+                 ('merchant_oligarchy', 'Merchant oligarchy'),
+                 ('town_crier', 'Town crier'),
+                 ('housing_75_650_households', 'Housing (75-650 households)'),
+                 ('town_hall', 'Town hall'),
+                 ('courthouse', 'Courthouse'),
+                 ('small_prison_stocks', 'Small prison/stocks'),
+                 ('workhouse', 'Workhouse'),
+                 ('town_walls', 'Town walls'),
+                 ('gates_if_walled', 'Gates (if walled)'),
+                 ('town_watch', 'Town watch'),
+                 ('barracks', 'Barracks'),
+                 ('citadel', 'Citadel'),
+                 ('free_company_hall', 'Free company hall'),
+                 ('warden_s_lodge', 'Warden''s Lodge'),
+                 ('wizard_s_tower', 'Wizard''s tower'),
+                 ('mages_guild', 'Mages'' guild'),
+                 ('scroll_scribe', 'Scroll scribe'),
+                 ('teleportation_circle', 'Teleportation circle'),
+                 ('hireling_hall', 'Hireling hall'),
+                 ('hired_blades', 'Hired blades'),
+                 ('smuggling_operation', 'Smuggling operation'),
+                 ('street_gang', 'Street gang'),
+                 ('front_businesses', 'Front businesses'),
+                 ('rookery', 'Rookery'),
+                 ('traveling_performers', 'Traveling performers'),
+                 ('theaters', 'Theaters'),
+                 ('gambling_den', 'Gambling den'),
+                 ('brothel', 'Brothel'),
+                 ('fighting_pits', 'Fighting pits'),
+                 ('gladiatorial_school', 'Gladiatorial school'),
+                 ('charlatan_fortune_tellers', 'Charlatan fortune tellers'),
+                 ('furrier_s_district', 'Furrier''s district'),
+                 ('daily_markets', 'Daily markets'),
+                 ('multiple_market_squares', 'Multiple market squares'),
+                 ('major_annual_fairs', 'Major annual fairs'),
+                 ('merchant_guilds_15_40', 'Merchant guilds (15-40)'),
+                 ('banking_houses', 'Banking houses'),
+                 ('inns_and_taverns_district', 'Inns and taverns (district)'),
+                 ('caravan_masters_exchange', 'Caravan masters'' exchange'),
+                 ('city_granaries', 'City granaries'),
+                 ('warehouse_district', 'Warehouse district'),
+                 ('slave_market_district', 'Slave market district'),
+                 ('mint_official', 'Mint (official)'),
+                 ('chroniclers_exchange', 'Chroniclers'' exchange'),
+                 ('specialized_metalworkers', 'Specialized metalworkers'),
+                 ('luxury_goods_quarter', 'Luxury goods quarter'),
+                 ('apothecary_district', 'Apothecary district'),
+                 ('glassmakers', 'Glassmakers'),
+                 ('cartographer_s_guild', 'Cartographer''s guild'),
+                 ('craft_guilds_30_80', 'Craft guilds (30-80)'),
+                 ('alchemist_quarter', 'Alchemist quarter'),
+                 ('parish_churches_10_30', 'Parish churches (10-30)'),
+                 ('burial_grounds_and_charnel_house', 'Burial grounds and charnel house'),
+                 ('multiple_monasteries', 'Multiple monasteries'),
+                 ('cathedral_10_000_only', 'Cathedral (10,000+ only)'),
+                 ('major_hospital', 'Major hospital'),
+                 ('noble_governor', 'Noble governor'),
+                 ('city_administration', 'City administration'),
+                 ('guild_consortium', 'Guild consortium'),
+                 ('city_state_government', 'City-state government'),
+                 ('democratic_assembly', 'Democratic assembly'),
+                 ('royal_seat', 'Royal seat'),
+                 ('housing_500_4000_households', 'Housing (500-4000 households)'),
+                 ('aqueduct_or_water_system', 'Aqueduct or water system'),
+                 ('city_hall', 'City hall'),
+                 ('multiple_courthouses', 'Multiple courthouses'),
+                 ('large_prison', 'Large prison'),
+                 ('sewage_system', 'Sewage system'),
+                 ('city_walls_and_gates', 'City walls and gates'),
+                 ('professional_city_watch', 'Professional city watch'),
+                 ('garrison', 'Garrison'),
+                 ('mercenary_quarter', 'Mercenary quarter'),
+                 ('enchanter_s_shop', 'Enchanter''s shop'),
+                 ('multiple_adventurers_guilds', 'Multiple adventurers'' guilds'),
+                 ('dungeon_delving_supply_district', 'Dungeon delving supply district'),
+                 ('sage_s_quarter', 'Sage''s quarter'),
+                 ('smuggling_network', 'Smuggling network'),
+                 ('multiple_criminal_factions', 'Multiple criminal factions'),
+                 ('thieves_guild_chapter', 'Thieves'' guild chapter'),
+                 ('whisper_market', 'Whisper market'),
+                 ('black_market', 'Black market'),
+                 ('contract_killer', 'Contract killer'),
+                 ('kidnapping_ring', 'Kidnapping ring'),
+                 ('human_trafficking_network', 'Human trafficking network'),
+                 ('bardic_college', 'Bardic college'),
+                 ('gambling_halls', 'Gambling halls'),
+                 ('brothel_red_light_district', 'Brothel (red light district)'),
+                 ('red_light_district', 'Red light district'),
+                 ('golem_workforce', 'Golem workforce'),
+                 ('undead_labor', 'Undead labor'),
+                 ('district_markets_5_10', 'District markets (5-10)'),
+                 ('international_trade_center', 'International trade center'),
+                 ('merchant_guilds_50_100', 'Merchant guilds (50-100+)'),
+                 ('banking_district', 'Banking district'),
+                 ('state_granary_complex', 'State granary complex'),
+                 ('craft_guilds_100_150', 'Craft guilds (100-150+)'),
+                 ('parish_churches_50_100', 'Parish churches (50-100+)'),
+                 ('cemetery_network', 'Cemetery network'),
+                 ('major_monasteries_5_10', 'Major monasteries (5-10)'),
+                 ('great_cathedral', 'Great cathedral'),
+                 ('hospital_network', 'Hospital network'),
+                 ('housing_3500_households', 'Housing (3500+ households)'),
+                 ('advanced_water_infrastructure', 'Advanced water infrastructure'),
+                 ('palace_government_complex', 'Palace/government complex'),
+                 ('multiple_court_buildings', 'Multiple court buildings'),
+                 ('massive_prison', 'Massive prison'),
+                 ('great_library', 'Great library'),
+                 ('massive_walls_and_fortifications', 'Massive walls and fortifications'),
+                 ('multiple_garrisons', 'Multiple garrisons'),
+                 ('mages_district', 'Mages'' district'),
+                 ('academy_of_magic', 'Academy of magic'),
+                 ('planar_embassy', 'Planar embassy'),
+                 ('thieves_guild_powerful', 'Thieves'' guild (powerful)'),
+                 ('underground_city', 'Underground city'),
+                 ('black_market_bazaar', 'Black market bazaar'),
+                 ('assassins_guild', 'Assassins'' guild'),
+                 ('multiple_theaters', 'Multiple theaters'),
+                 ('opera_house', 'Opera house'),
+                 ('gambling_district', 'Gambling district'),
+                 ('colosseum_arena', 'Colosseum/arena'),
+                 ('planar_traders', 'Planar traders'),
+                 ('dragon_resident', 'Dragon resident'),
+                 ('dream_parlors_high_magic', 'Dream parlors (high magic)'),
+                 ('airship_docking_high_magic', 'Airship docking (high magic)'),
+                 ('message_network_high_magic', 'Message network (high magic)')) as t(id, name);
+$$;
+revoke all on function public._catalog_names() from public, anon, authenticated;
+
+-- A house of materialized custom content, by the simulator's own marks (customContentSemanticAuthority.js ::
+-- isMaterializedCustomContent).
+create or replace function public._custom_house(h jsonb)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_typeof(h) = 'object'
+     and ((h -> 'isCustom') = 'true'::jsonb or (h -> 'custom') = 'true'::jsonb or (h -> 'source') = '"custom"'::jsonb
+          or jsonb_typeof(h -> 'customDefinitionId') = 'string' or jsonb_typeof(h -> 'customDefinitionCategory') = 'string'), false);
+$$;
+revoke all on function public._custom_house(jsonb) from public, anon, authenticated;
+
+
+-- The criminal income row's label and sentence over the safety list's labels (each lower case) and the capture share, as the
+-- engine writes them (domain/criminalIncome.js :: criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc).
+create or replace function public._closed_income_words(labels text[], bmc numeric)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select jsonb_build_object(
+           'source', case when f.g and f.m then 'Criminal Syndicate Revenue'
+                          when f.g then 'Thieves'' Guild Revenue'
+                          when f.sm then 'Smuggling Network Revenue'
+                          when coalesce(bmc >= 20, false) then 'Shadow Economy (untaxed)'
+                          else 'Black Market Revenue' end,
+           'desc', case when f.g then 'Guild-run fencing, extortion and black-market trade'
+                        when f.sm then 'Smuggling, contraband and protection rackets'
+                        else 'Untaxed trade, fencing and theft' end
+                   || ' bring money in here, '
+                   || case when coalesce(cardinality(labels), 0) > 0 then 'but it goes to the criminals who run them and the treasury sees none of it'
+                           else 'but none of it reaches the treasury' end || '.')
+    from (select exists (select 1 from unnest(labels) as l where position('guild' in l) > 0 or position('thieves' in l) > 0) as g,
+                 exists (select 1 from unnest(labels) as l where position('black market' in l) > 0 or position('underground' in l) > 0) as m,
+                 exists (select 1 from unnest(labels) as l where position('smuggl' in l) > 0) as sm) as f;
+$$;
+revoke all on function public._closed_income_words(text[], numeric) from public, anon, authenticated;
+
+-- The two other spellings of a house of crime (safetyProfile.js :: CRIMINAL_INST_LABELS, matched by catalogue id first and by
+-- name only where no id is stamped, as institutionClassify.js :: institutionMatchesNativeName): its catalogue name and its
+-- label in the safety list, each lower case. Any other house: none.
+create or replace function public._crime_house_spellings(h jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(distinct x.sp), '{}'::text[])
+    from (values ('thieves_guild_chapter', 'thieves'' guild chapter', 'thieves'' guild chapter'),
+                 ('thieves_guild_powerful', 'thieves'' guild (powerful)', 'thieves'' guild (powerful)'),
+                 ('assassins_guild', 'assassins'' guild', 'assassins'' guild'),
+                 ('multiple_criminal_factions', 'multiple criminal factions', 'rival gangs'),
+                 ('black_market', 'black market', 'black market'),
+                 ('black_market_bazaar', 'black market bazaar', 'black market bazaar'),
+                 ('smuggling_operation', 'smuggling operation', 'smuggling operation'),
+                 ('smuggling_network', 'smuggling network', 'smuggling network'),
+                 ('street_gang', 'street gang', 'street gang'),
+                 ('front_businesses', 'front businesses', 'front businesses'),
+                 ('underground_city', 'underground city', 'underground city'),
+                 ('gambling_den', 'gambling den', 'gambling den'),
+                 ('gambling_halls', 'gambling halls', 'gambling halls'),
+                 ('gambling_district', 'gambling district', 'gambling district'),
+                 ('red_light_district', 'red light district', 'red light district')) as t(id, canon, label)
+   cross join lateral (values (t.canon), (t.label)) as x(sp)
+   where jsonb_typeof(h) = 'object'
+     and case when jsonb_typeof(h -> 'catalogId') = 'string' and (h ->> 'catalogId') <> '' then (h ->> 'catalogId') = t.id
+              else lower(coalesce(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, '')) = t.canon end;
+$$;
+revoke all on function public._crime_house_spellings(jsonb) from public, anon, authenticated;
+
+-- Does this house run a chain's pattern (processorMatch.js :: institutionMatchesProcessor)? A stamped house (a catalogue id) by its
+-- id alone, where the id is in the pattern's id set; a house of custom content, none; any other by its stored name. WHERE THE SERVER
+-- CANNOT TELL IT TAKES AWAY: on the closed side (`closed`), a house runs a pattern also by its stored name and its catalogue
+-- spellings, so a closed house the maker renamed, or whose id the migration does not know, still takes its pattern away; on the
+-- open side an id the migration does not know runs nothing.
+create or replace function public._house_runs(h jsonb, pattern text, closed boolean)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case
+    when jsonb_typeof(h) is distinct from 'object' then false
+    when case jsonb_typeof(h -> 'catalogId') when 'string' then (h ->> 'catalogId') <> '' when 'number' then (h ->> 'catalogId')::numeric <> 0
+              when 'boolean' then (h -> 'catalogId') = 'true'::jsonb when 'object' then true when 'array' then true else false end
+      then (jsonb_typeof(h -> 'catalogId') = 'string'
+            and exists (select 1 from public._catalog_names() as c where c.id = (h ->> 'catalogId') and public._runs_pattern(c.name, pattern)))
+        or (closed and (public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+                        or exists (select 1 from unnest(public._crime_house_spellings(h)) as s(sp) where public._runs_pattern(s.sp, pattern))))
+    when public._custom_house(h)
+      then closed and public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' end, pattern)
+    else public._runs_pattern(case when jsonb_typeof(h -> 'name') = 'string' then h ->> 'name' else '' end, pattern)
+  end;
+$$;
+revoke all on function public._house_runs(jsonb, text, boolean) from public, anon, authenticated;
+
+-- The lines the closed houses alone decide (safetyProfile.js), as a town without them reads them, wherever the record holds
+-- them: with no thieves' guild left, the guild's lead and its row read "Organized crime", its hook names whoever holds the
+-- place, and its own row of crime leaves; with no smuggling house left, a smuggling hook leaves; with no house of crime left
+-- open, the survival line is the one with no network.
+create or replace function public._closed_kinds_cut(j jsonb, gone text[], quarter boolean, open_crime boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  guild boolean := 'hasThievesGuild' = any(gone);
+  smug boolean := 'hasSmuggling' = any(gone);
+  t text;
+  lead text := 'The criminals are the government here. The thieves'' guild keeps its own kind of order: ';
+  hook text := 'Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is the guild.';
+  -- (the chair's message of 20:44 UTC, every form of the line) the forms the engine writes beside a network (safetyProfile.js ::
+  -- DESPERATION_THEFT_DESC; safetyLineTruth.js :: THEFT_NETWORK_DESC), each also without its enforcement clause where no force stands
+  nets text[] := array['Hunger-driven theft of food, livestock, and stored goods. Enforcement struggles to distinguish survival crime from organised theft.',
+                       'Hunger-driven theft of food, livestock, and stored goods.',
+                       'Theft of food, livestock, and stored goods by people with too little. Enforcement struggles to distinguish survival crime from organised theft.',
+                       'Theft of food, livestock, and stored goods by people with too little.'];
+begin
+  -- only a part whose text holds such a line is walked
+  if not (guild and (position('The thieves'' guild' in j::text) > 0 or position('Organized guild crime' in j::text) > 0
+                     or position('here is the guild' in j::text) > 0)
+          or smug and position('smuggl' in lower(j::text)) > 0
+          or not open_crime and (position('Hunger-driven theft' in j::text) > 0 or position('Theft of food, livestock' in j::text) > 0)) then
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'string' then
+    t := j #>> '{}';
+    if guild then
+      if starts_with(t, lead) then
+        return to_jsonb('The criminals are the government here. Organized crime keeps its own kind of order: ' || substr(t, char_length(lead) + 1));
+      elsif starts_with(t, 'The thieves'' guild has filled the power vacuum') then
+        return to_jsonb('Organized crime' || substr(t, char_length('The thieves'' guild') + 1));
+      elsif t = hook then
+        return to_jsonb('Someone is looking for a legitimate authority to settle a dispute. The only "authority" here is '
+                        || case when quarter then 'whoever holds this quarter' else 'whoever holds this stretch of road' end || '.');
+      end if;
+    end if;
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'object' then
+    if not open_crime and (j ->> 'type') = 'Survival crime' and (j ->> 'desc') = any(nets) then
+      j := jsonb_set(j, '{desc}', to_jsonb('Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.'::text));
+    end if;
+    return (select coalesce(jsonb_object_agg(e.key, public._closed_kinds_cut(e.value, gone, quarter, open_crime)), '{}'::jsonb)
+              from jsonb_each(j) as e);
+  end if;
+  if jsonb_typeof(j) = 'array' then
+    return (select coalesce(jsonb_agg(public._closed_kinds_cut(x.v, gone, quarter, open_crime) order by x.n), '[]'::jsonb)
+              from jsonb_array_elements(j) with ordinality as x(v, n)
+             where not (guild and jsonb_typeof(x.v) = 'object' and (x.v ->> 'type') = 'Organized guild crime')
+               and not (smug and jsonb_typeof(x.v) = 'string' and (x.v #>> '{}') in (
+                 'The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives.',
+                 'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.',
+                 'The smugglers have stopped moving their usual goods this week, and nobody can say why.',
+                 'A smuggled load went missing on the way in, and the people who paid for it are asking questions.',
+                 'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.',
+                 'The last smuggled load before the siege went missing, and the people who paid for it are asking questions.')));
+  end if;
+  return j;
+end;
+$$;
+revoke all on function public._closed_kinds_cut(jsonb, text[], boolean, boolean) from public, anon, authenticated;
 
 -- Every entry of a list, and every field, whose words are one of the given names (any case) leaves, wherever it sits.
 create or replace function public._closed_names_cut(j jsonb, names text[])
@@ -736,8 +1698,181 @@ end;
 $$;
 revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
 
--- An edit is served only where the read serves the part it replaces, a word or a number, unchanged, and never within a
--- person the maker hid whole.
+-- (the chair's ruling S2 (b) of 19:47 UTC) A SECRET SERVED BY ITS OWN EYE while the switch says Yes, on the listed way and the import
+-- read alone (never the players' read): a person's secret, and nothing else the switch withholds, is laid into the served person
+-- exactly when, at the last press, the person's card was open and the secret's eye was written shown, and that eye has not been closed
+-- since (the laid row's joined hides read it shown) and the card is open now. The words are read from the masked source 217 (15)
+-- reads for a revealed person. Every cut after it (the copy's own hides, the closed cards and houses) runs over the result. On the
+-- import read a person whose entry withholds import takes none.
+create or replace function public._secrets_by_eye(served jsonb, stored jsonb, s public.settlements, for_import boolean)
+returns jsonb
+language plpgsql
+stable
+set search_path = public, pg_temp
+as $$
+declare
+  shown text[];
+  closed text[];
+  src jsonb;
+begin
+  if s.gallery_share_dm is true or (s.shared_copy -> '$laid') is distinct from 'true'::jsonb
+     or jsonb_typeof(served -> 'npcs') is distinct from 'array' then
+    return served;
+  end if;
+  -- the keys whose secret's eye reads shown both in the copy and in the hides as they stand now (closed in either wins); (S3 (iii))
+  -- under a copy a press took, an entry's old reveal is the eye's other spelling, read where no writing of the eye stands
+  shown := array(select unnest(public._secret_shown_keys(s.shared_copy -> 'gallery_member_overrides', (s.shared_copy -> 'before_225') is distinct from 'true'::jsonb))
+                 intersect
+                 select unnest(public._secret_shown_keys(coalesce(s.shared_copy -> '$now_overrides', s.gallery_member_overrides), (s.shared_copy -> 'before_225') is distinct from 'true'::jsonb)));
+  if cardinality(shown) = 0 then
+    return served;
+  end if;
+  closed := public._closed_cards(s);
+  src := public._gallery_dm_full_unseen(stored);
+  return jsonb_set(served, '{npcs}', (
+    select coalesce(jsonb_agg(
+             case when jsonb_typeof(t.v) = 'object' and k.key = any(shown) and not ('npc:' || k.key) = any(closed)
+                       and not (for_import and (s.gallery_member_overrides #> array[k.key, 'allowImport']) is not distinct from 'false'::jsonb)
+                       and jsonb_typeof(sec.v) in ('string', 'object') -- as the source holds it (the chair's find of 22:01 UTC)
+                  then t.v || jsonb_build_object('secret', sec.v) else t.v end order by t.n), '[]'::jsonb)
+      from jsonb_array_elements(served -> 'npcs') with ordinality as t(v, n)
+     cross join lateral (select public._gallery_veil_card_id('npc', t.v) as key) as k
+     left join lateral (select public._gallery_bare_user_edits(e, true) -> 'secret' as v
+                          from jsonb_array_elements(case when jsonb_typeof(src -> 'npcs') = 'array' then src -> 'npcs' else '[]'::jsonb end) as e
+                         where jsonb_typeof(e) = 'object' and public._gallery_veil_card_id('npc', e) = k.key
+                         limit 1) as sec on true));
+end;
+$$;
+revoke all on function public._secrets_by_eye(jsonb, jsonb, public.settlements, boolean) from public, anon, authenticated;
+
+-- (K6-S) A record's people by key, as the veil keys them (_gallery_veil_card_id), each with its name (null where it has none);
+-- the first person of a key holds it.
+create or replace function public._people_by_key(rec jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(jsonb_object_agg(z.k, z.nm), '{}'::jsonb)
+    from (select distinct on (k) public._gallery_veil_card_id('npc', p) as k,
+                 case when jsonb_typeof(p -> 'name') = 'string' then p -> 'name' else 'null'::jsonb end as nm
+            from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) with ordinality as t(p, n)
+           where jsonb_typeof(p) = 'object'
+           order by k, n) as z
+   where z.k is not null;
+$$;
+revoke all on function public._people_by_key(jsonb) from public, anon, authenticated;
+
+-- (K6-S, the chair's ruling of 21:32 UTC) When a write moves a town's people to other keys, the overrides after it, so that:
+-- G1 A SHOWING NEVER PASSES: a secret shown at a key (either spelling, S3 (v)) stands only where the person at that key bears the
+--    same name before and after, or where the overrides before held a showing on a person of that name at another key (a kept
+--    person who moved, carried by the page); else that one writing is taken out (the secret then follows the switch).
+-- G2 A HIDDEN PERSON STAYS HIDDEN: a person hidden before (as the veil reads the overrides) who sits at another key after, and no
+--    longer at its own, is hidden there after. A person at the same key is not touched: an opening by the maker stays the maker's.
+-- Read through the veil's reader and written through its writer, as one eye is (_eye_after).
+create or replace function public._people_kept(old_rec jsonb, new_rec jsonb, old_ov jsonb, new_ov jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  po jsonb := public._people_by_key(old_rec);
+  pn jsonb := public._people_by_key(new_rec);
+  was text[] := public._secret_shown_keys(old_ov, true);
+  out jsonb := new_ov;
+  bad text[];
+  ds jsonb;
+  add jsonb := '[]'::jsonb;
+  k text;
+begin
+  if po = pn then
+    return new_ov;
+  end if;
+  -- G1: the keys whose showing does not stand
+  select coalesce(array_agg(x.k), '{}'::text[]) into bad
+    from (select unnest(public._secret_shown_keys(new_ov, false)) as k
+          union
+          select e.key from jsonb_each(case when jsonb_typeof(new_ov) = 'object' then new_ov else '{}'::jsonb end) as e
+           where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') is not null
+             and (e.value -> 'revealDm') <> 'false'::jsonb) as x
+   where not (pn ? x.k
+              and ((po ? x.k and (po -> x.k) = (pn -> x.k))
+                   or exists (select 1 from unnest(was) as j(k) where j.k <> x.k and po ? j.k and (po -> j.k) = (pn -> x.k))));
+  if cardinality(bad) > 0 then
+    foreach k in array bad loop
+      if jsonb_typeof(out -> k) = 'object' and (out -> k -> 'revealDm') is not null and (out -> k -> 'revealDm') <> 'false'::jsonb then
+        out := case when ((out -> k) - 'revealDm') = '{}'::jsonb then out - k else jsonb_set(out, array[k], (out -> k) - 'revealDm') end;
+      end if;
+    end loop;
+    if exists (select 1 from unnest(public._secret_shown_keys(out, false)) as b(k) where b.k = any(bad)) then
+      ds := (select coalesce(jsonb_agg(d order by n), '[]'::jsonb) from jsonb_array_elements(public._veil_clamp(public._veil_read(out))) with ordinality as t(d, n)
+              where not ((d ->> 'address') = any(array(select 'field:npc:' || b || ':secret' from unnest(bad) as b))));
+      out := public._veil_write(out, ds);
+    end if;
+  end if;
+  -- G2: a person hidden before, now at another key and not at its own. (the chair's word of 00:19 UTC, A2) a member's entry that
+  -- hides the person is a hide on every row, marked by the veil or not
+  select coalesce(jsonb_agg(distinct m.key), '[]'::jsonb) into add
+    from (select substr(d ->> 'address', char_length('card:npc:') + 1) as k
+            from (select distinct on (d ->> 'address') d
+                    from jsonb_array_elements(public._veil_read(old_ov)) with ordinality as t(d, n)
+                   where (d ->> 'address') ~ '^card:npc:.+$'
+                   order by d ->> 'address', n desc) as l
+           where (d -> 'hidden') = 'true'::jsonb
+          union
+          select e.key from jsonb_each(case when jsonb_typeof(old_ov) = 'object' then old_ov else '{}'::jsonb end) as e
+           where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as h
+    cross join jsonb_each(pn) as m
+   where po ? h.k and jsonb_typeof(po -> h.k) = 'string'
+     and not (pn ? h.k and (pn -> h.k) = (po -> h.k))
+     and m.key <> h.k and m.value = (po -> h.k)
+     and not coalesce(jsonb_typeof(out -> m.key) = 'object' and (out -> m.key -> 'revealDm') = 'false'::jsonb, false)
+     and not coalesce((select (d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(public._veil_read(out)) with ordinality as t(d, n)
+                        where d ->> 'address' = 'card:npc:' || m.key order by n desc limit 1), false);
+  if jsonb_array_length(add) > 0 then
+    if jsonb_typeof(out) = 'object' and jsonb_typeof(out -> '$veil') = 'object' then
+      out := public._veil_write(out, public._veil_clamp(public._veil_read(out))
+                                     || (select jsonb_agg(jsonb_build_object('address', 'card:npc:' || (x #>> '{}'), 'hidden', true)) from jsonb_array_elements(add) as x));
+    else
+      -- a row the veil never marked: the hide carried in the entry's own spelling, and no reserved key written
+      for k in select x #>> '{}' from jsonb_array_elements(add) as x loop
+        out := coalesce(case when jsonb_typeof(out) = 'object' then out end, '{}'::jsonb)
+               || jsonb_build_object(k, coalesce(case when jsonb_typeof(out -> k) = 'object' then out -> k end, '{}'::jsonb) || '{"revealDm": false}'::jsonb);
+      end loop;
+    end if;
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._people_kept(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
+
+-- (K6-S) The two rules before every write of a row, for the client's roles, on an update. A trigger of its own beside the guard,
+-- running as its owner as the edits' check does (it reads through helpers no writer may call), named to run before the guard so a
+-- share that begins copies what it leaves. An eye moved by set_dossier_eye changes no person, so it is not touched.
+create or replace function public._dossier_people_kept()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if tg_op = 'UPDATE' and current_setting('role', true) in ('anon', 'authenticated')
+     and new.data is distinct from old.data then
+    new.gallery_member_overrides := public._people_kept(old.data, new.data, old.gallery_member_overrides, new.gallery_member_overrides);
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public._dossier_people_kept() from public, anon, authenticated;
+
+drop trigger if exists trg_dossier_carry_people on public.settlements;
+create trigger trg_dossier_carry_people
+  before update on public.settlements
+  for each row execute function public._dossier_people_kept();
+
+-- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
+-- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)
 create or replace function public._served_edits(edits jsonb, raw jsonb, served jsonb, overrides jsonb)
 returns jsonb
 language sql
@@ -747,17 +1882,29 @@ as $$
   select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
     from jsonb_array_elements(case when jsonb_typeof(edits) = 'array' then edits else '[]'::jsonb end)
          with ordinality as e(v, n)
-   cross join lateral (select array(select jsonb_array_elements_text(e.v -> 'path')) as p) at
-   where jsonb_typeof(e.v -> 'path') = 'array'
-     and jsonb_typeof(served #> at.p) in ('string', 'number')
-     and (served #> at.p) = (raw #> at.p)
-     -- nor within a person the maker hid whole (a person's eye closed is kept as revealDm false, 092)
-     and not (at.p[1] = 'npcs' and at.p[2] ~ '^[0-9]{1,5}$'
-              and coalesce(overrides -> public._gallery_npc_key(raw -> 'npcs' -> (at.p[2]::int)) ->> 'revealDm', '') = 'false');
+   cross join lateral (select public._edit_field_path(raw, e.v ->> 'part', e.v -> 'field') as r,
+                              public._edit_field_path(served, e.v ->> 'part', e.v -> 'field') as s) as at
+   where jsonb_typeof(e.v) = 'object' and at.r is not null and at.s is not null
+     and (served #> at.s) = (raw #> at.r);
 $$;
 revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── 4. the press: Update shared page (and the first Share) ───────────────────────────────────────────
+-- THE PRESS OPENS NOTHING (the chair's message of 17:12 UTC on 2026-12-18): the press writes the retiring frozen page (X-24:
+-- its mode, its time and its copy) away from the maker's hides in its own write, and keeps every hide; the copy it takes holds
+-- none. Only an eye's own press and the switch's own press change what is hidden.
+create or replace function public._without_frozen_page(ov jsonb)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when jsonb_typeof(ov -> '$veil') = 'object'
+              then jsonb_set(ov, '{$veil}', (ov -> '$veil') - 'snapshot' - 'at' - 'mode')
+              else coalesce(ov, '{}'::jsonb) end;
+$$;
+revoke all on function public._without_frozen_page(jsonb) from public, anon, authenticated;
+
 create or replace function public.update_shared_page(target_id uuid)
 returns timestamptz
 language plpgsql
@@ -770,12 +1917,13 @@ begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
   if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
   update public.settlements s
-     set shared_copy = jsonb_build_object(
+     set gallery_member_overrides = public._without_frozen_page(s.gallery_member_overrides),
+         shared_copy = jsonb_build_object(
            'data', s.data,
            'ai_data', s.ai_data,
            'gallery_share_narrated', coalesce(s.gallery_share_narrated, false),
            'gallery_share_dm', coalesce(s.gallery_share_dm, false),
-           'gallery_member_overrides', coalesce(s.gallery_member_overrides, '{}'::jsonb),
+           'gallery_member_overrides', public._without_frozen_page(s.gallery_member_overrides),
            'campaign_state', case when s.campaign_state ? 'eventLog'
                                   then jsonb_build_object('eventLog', s.campaign_state -> 'eventLog') end,
            'dossier_edits', s.dossier_edits,
@@ -785,17 +1933,139 @@ begin
            'gallery_description', s.gallery_description,
            'gallery_image_url', s.gallery_image_url,
            'gallery_image_alt', s.gallery_image_alt,
-           'gallery_tags', to_jsonb(s.gallery_tags)),
+           'gallery_tags', to_jsonb(s.gallery_tags),
+           -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+           'pressed', true),
          shared_at = stamp
    where s.id = target_id and s.user_id = auth.uid()
      and (s.is_public or s.unlisted_slug is not null)
-     and s.admin_deleted_at is null;
+     and s.admin_deleted_at is null
+     and s.access_state = 'active'; -- a locked town is read-only until it is active again (102)
   if not found then raise exception 'Not found, not shared or not owned by caller'; end if;
   return stamp;
 end;
 $$;
 revoke all on function public.update_shared_page(uuid) from public, anon;
 grant execute on function public.update_shared_page(uuid) to authenticated;
+
+-- ── 4a. THE PREVIEW (the chair's message of 16:16 UTC on 2026-12-18, S1): for the maker alone, exactly what a reader on the
+-- given way ('gallery', the Gallery's page; 'link', the private link's page) would be sent if the maker pressed now, and
+-- nothing more. It shares (where the town is not shared that way) and presses inside a subtransaction, reads as a reader
+-- reads, and undoes every write before it returns: it writes nothing and moves no stamp. A never-shared town previews its
+-- first share.
+create or replace function public.preview_shared_page(target_id uuid, way text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  out jsonb;
+  slug text;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  if way is null or way not in ('gallery', 'link') then raise exception 'The way is gallery or link' using errcode = '22023'; end if;
+  perform 1 from public.settlements where id = target_id and user_id = auth.uid() and admin_deleted_at is null;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  begin
+    if way = 'gallery' then
+      update public.settlements
+         set is_public = true,
+             public_slug = coalesce(public_slug, 'preview-' || replace(id::text, '-', '')),
+             parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+             unlisted_slug = null,
+             visibility = 'public',
+             access_state = 'active' -- a locked town still previews (it is read-only, not hidden from its maker); undone below
+       where id = target_id
+      returning public_slug into slug;
+      perform public.update_shared_page(target_id);
+      select to_jsonb(d) into out from public.get_gallery_dossier(slug) as d;
+    else
+      update public.settlements
+         set is_public = false,
+             visibility = 'unlisted',
+             unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug, 'preview-' || replace(id::text, '-', '')),
+             parked_unlisted_slug = null,
+             access_state = 'active' -- as above; undone below
+       where id = target_id
+      returning unlisted_slug into slug;
+      perform public.update_shared_page(target_id);
+      -- a reader is not the maker
+      out := public.get_unlisted_dossier(slug) || '{"is_owner": false}'::jsonb;
+    end if;
+    raise exception 'the preview is undone' using errcode = 'PV225';
+  exception when sqlstate 'PV225' then
+    null;
+  end;
+  return out;
+end;
+$$;
+revoke all on function public.preview_shared_page(uuid, text) from public, anon;
+grant execute on function public.preview_shared_page(uuid, text) to authenticated;
+
+-- ── 4b. THE STATUS (the chair's messages of 16:16 and 17:12 UTC on 2026-12-18, S2): for the maker alone.
+create or replace function public.shared_page_status(target_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  r public.settlements;
+  way text;
+  now_read jsonb;
+  next_read jsonb;
+  unsent jsonb;
+  switch_differs boolean;
+  fields_differ boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select * into r from public.settlements where id = target_id and user_id = auth.uid() and admin_deleted_at is null;
+  if not found then raise exception 'Not found or not owned by caller'; end if;
+  way := case when r.is_public then 'gallery' when r.unlisted_slug is not null then 'link' end;
+  if way is null or r.shared_copy is null then
+    return jsonb_build_object('shared', false, 'way', null, 'shared_at', r.shared_at, 'up_to_date', null,
+                              'unsent_edits', '[]'::jsonb, 'switch_differs', false);
+  end if;
+  -- what readers are sent now, and what they would be sent after a press now, times aside
+  if way = 'gallery' then
+    select to_jsonb(d) into now_read from public.get_gallery_dossier(r.public_slug) as d;
+  else
+    now_read := public.get_unlisted_dossier(r.unlisted_slug) || '{"is_owner": false}'::jsonb;
+  end if;
+  next_read := public.preview_shared_page(target_id, way);
+  -- the maker's edits that readers are not yet sent as they stand: each entry now that the copy does not hold as it is, and
+  -- each part the copy holds an edit of that now holds none
+  select coalesce(jsonb_agg(u.e order by u.o), '[]'::jsonb) into unsent
+    from (select e.v as e, e.n as o
+            from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) with ordinality as e(v, n)
+           where not exists (select 1 from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) as c(v) where c.v = e.v)
+          union all
+          select jsonb_build_object('part', c.v -> 'part', 'field', c.v -> 'field', 'removed', true), 100000 + c.n
+            from jsonb_array_elements(coalesce(r.shared_copy -> 'dossier_edits', '[]'::jsonb)) with ordinality as c(v, n)
+           where not exists (select 1 from jsonb_array_elements(coalesce(r.dossier_edits, '[]'::jsonb)) as e(v)
+                              where e.v -> 'part' = c.v -> 'part' and e.v -> 'field' = c.v -> 'field')) as u;
+  switch_differs := coalesce((r.shared_copy -> 'gallery_share_dm') = 'true'::jsonb, false) is distinct from coalesce(r.gallery_share_dm, false);
+  fields_differ := coalesce(r.shared_copy -> 'gallery_title', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_title), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_summary', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_summary), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_description', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_description), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_image_url', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_image_url), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_image_alt', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_image_alt), 'null'::jsonb)
+                or coalesce(r.shared_copy -> 'gallery_tags', 'null'::jsonb) is distinct from coalesce(to_jsonb(r.gallery_tags), 'null'::jsonb);
+  return jsonb_build_object(
+    'shared', true,
+    'way', way,
+    'shared_at', r.shared_at,
+    'up_to_date', (now_read - 'updated_at' - 'published_at') is not distinct from (next_read - 'updated_at' - 'published_at')
+                  and jsonb_array_length(unsent) = 0 and not switch_differs and not fields_differ,
+    'unsent_edits', unsent,
+    'switch_differs', switch_differs);
+end;
+$$;
+revoke all on function public.shared_page_status(uuid) from public, anon;
+grant execute on function public.shared_page_status(uuid) to authenticated;
 
 -- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────
 drop function if exists public.get_gallery_dossier(text);
@@ -832,7 +2102,8 @@ returns table (
   aliveness integer,
   maker_name text,
   maker_avatar text,
-  dossier_edits jsonb
+  dossier_edits jsonb,
+  pressed boolean
 )
 language sql
 stable
@@ -881,7 +2152,9 @@ as $$
                                || ap.avatar_key::text || '/[0-9a-f]{16}\.webp$')
          then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\.webp)$') end as maker_avatar,
     -- 225: the maker's edited words, each only where the thing it replaces is served unchanged
-    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits
+    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits,
+    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before
+    (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb as pressed
   from public.settlements s0
   cross join lateral public._shared_row(s0) s
   join public._gallery_public_tile_rows() r on r.id = s.id
@@ -939,7 +2212,8 @@ as $$
   -- kind, as the page withholds it
   cross join lateral (
     -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
-    select public._shared_veil_now(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j,
+    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes
+    select public._shared_veil_now(public._secrets_by_eye(public._gallery_veil_fields(srv.data, base.j, hides.o, false), base.j, s, false), base.j,
              case when s.gallery_share_dm then null else base.j end, s) as data,
            case when jsonb_typeof(srv.ov #> '{$veil,snapshot}') = 'object'
                 -- a frozen copy is read by its own keys, never by a list's position
@@ -1019,7 +2293,9 @@ as $$
     'is_owner', coalesce(s.user_id = auth.uid(), false),
     'gallery_share_dm', false,
     -- 215: whether the game master has turned "Update open pages live" on (the page polls only then).
-    'live', s.party_live
+    'live', s.party_live,
+    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before
+    'pressed', (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb
   ) || public._party_link_served(s)
   from public.settlements s0
   cross join lateral public._shared_row(s0) s
@@ -1108,10 +2384,11 @@ as $$
     s.name,
     s.tier,
     -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)
-    public._shared_veil_now(public._gallery_veil_fields(imp.j, base.j,
+    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes
+    public._shared_veil_now(public._secrets_by_eye(public._gallery_veil_fields(imp.j, base.j,
       -- 217 (18; SERVER-VEIL 24, D2): the maker's hides at the addresses the page reads them by
       public._gallery_veil_drawn(s.gallery_member_overrides, case when s.gallery_share_dm then null else base.j end, imp.j, null),
-      false), base.j, case when s.gallery_share_dm then null else base.j end, s) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
+      false), base.j, s, true), base.j, case when s.gallery_share_dm then null else base.j end, s) as data -- 217 (17): a field the maker hid leaves, as the page withholds it
   from public.settlements s0
   cross join lateral public._shared_row(s0) s
   cross join lateral (
@@ -1418,6 +2695,154 @@ begin
   );
 end $$;
 
+-- ── 9c. L5: a locked town begins no share and changes no way of sharing; a share can always be ended ──────────────
+-- 222's and 209's bodies, each changed by the test of the town's access alone; the three that end a share take none.
+create or replace function public.publish_settlement(target_id uuid)
+returns text                                          -- the slug
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  existing_slug text;
+  new_slug      text;
+  state         jsonb;
+  taken         text;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  -- Trust-boundary gate (059): a banned/disabled/soft-deleted account cannot
+  -- publish, even with a still-valid JWT.
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+
+  -- Owner check: the row must belong to the calling user.
+  select public_slug, campaign_state into existing_slug, state
+    from public.settlements
+    where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if not found then
+    raise exception 'Not found or not owned by caller';
+  end if;
+
+  -- Canon gate (018, restored by 105): a settlement with a campaign lifecycle
+  -- may only be shared once canonized. Mirrors the client's isCampaignCanonized:
+  -- NULL campaign_state = no lifecycle = publishable.
+  if state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = ''
+  then
+    raise exception 'Only canonized settlements can be shared publicly';
+  end if;
+
+  -- 222: one way at a time. A players' link is parked (it opens the public page), never ended.
+  if existing_slug is null then
+    -- Mint a fresh slug; retry on the (vanishingly rare) collision.
+    loop
+      new_slug := public._make_public_slug();
+      begin
+        update public.settlements
+          set is_public = true,
+              public_slug = new_slug,
+              published_at = now(),
+              parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+              unlisted_slug = null,
+              visibility = 'public'
+          where id = target_id;
+        existing_slug := new_slug;
+        exit;
+      exception when unique_violation then
+        -- 222: only a taken public slug is cured by a new one; any other collision is raised, never looped on
+        get stacked diagnostics taken = constraint_name;
+        if taken is distinct from 'settlements_public_slug_unique' then raise; end if;
+      end;
+    end loop;
+  else
+    -- Re-publish (was unshared, now sharing again): keep the existing
+    -- slug so old links continue to resolve.
+    update public.settlements
+      set is_public = true,
+          published_at = now(),
+          parked_unlisted_slug = coalesce(unlisted_slug, parked_unlisted_slug),
+          unlisted_slug = null,
+          visibility = 'public'
+      where id = target_id;
+  end if;
+
+  return existing_slug;
+end;
+$$;
+
+create or replace function public.share_settlement_unlisted(target_id uuid)
+returns text
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare new_slug text; existing_slug text; parked_slug text; owns boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select true, unlisted_slug, parked_unlisted_slug into owns, existing_slug, parked_slug
+    from public.settlements where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if owns is null then raise exception 'Not found or not owned by caller'; end if;
+
+  -- (c) The link the players hold stands: an existing slug is returned unchanged,
+  -- with no write (222: a settlement with a players' link is not Public, by the constraint).
+  if existing_slug is not null then return existing_slug; end if;
+
+  -- 222: from Public, the settlement leaves the Gallery and the link it had comes back.
+  if parked_slug is not null then
+    update public.settlements
+      set is_public = false, visibility = 'unlisted',
+          unlisted_slug = parked_slug, parked_unlisted_slug = null
+      where id = target_id and user_id = auth.uid();
+    return parked_slug;
+  end if;
+
+  -- 222: one way at a time; nothing else of the listing is touched (is_featured, public_slug and every
+  -- share choice stay). Mint, retrying on the (astronomically unlikely) unique collision.
+  loop
+    new_slug := public._make_unlisted_slug();
+    if exists (select 1 from public.settlements where parked_unlisted_slug = new_slug) then continue; end if;
+    begin
+      update public.settlements
+        set is_public = false, visibility = 'unlisted', unlisted_slug = new_slug,
+            published_at = coalesce(published_at, now())
+        where id = target_id and user_id = auth.uid();
+      exit;
+    exception when unique_violation then
+      -- retry with a new slug
+    end;
+  end loop;
+  return new_slug;
+end;
+$$;
+
+create or replace function public.rotate_settlement_unlisted_slug(target_id uuid)
+returns text
+language plpgsql security definer set search_path = public, pg_temp
+as $$
+declare new_slug text; has_link boolean;
+begin
+  if auth.uid() is null then raise exception 'not authenticated'; end if;
+  if not public.account_is_active(auth.uid()) then raise exception 'account is not active'; end if;
+  select (unlisted_slug is not null) into has_link
+    from public.settlements where id = target_id and user_id = auth.uid() and access_state = 'active';
+  if has_link is null then raise exception 'Not found or not owned by caller'; end if;
+  if not has_link then raise exception 'Settlement is not shared as unlisted'; end if;
+
+  loop
+    new_slug := public._make_unlisted_slug();
+    begin
+      update public.settlements set unlisted_slug = new_slug
+        where id = target_id and user_id = auth.uid();
+      exit;
+    exception when unique_violation then
+    end;
+  end loop;
+  return new_slug;
+end;
+$$;
+
 -- ── 10. a row shared before 225 keeps its page: its copy is taken once, from the row as it stands ────────────
 update public.settlements s
    set shared_copy = jsonb_build_object(
@@ -1434,13 +2859,15 @@ update public.settlements s
          'gallery_description', s.gallery_description,
          'gallery_image_url', s.gallery_image_url,
          'gallery_image_alt', s.gallery_image_alt,
-         'gallery_tags', to_jsonb(s.gallery_tags)),
+         'gallery_tags', to_jsonb(s.gallery_tags),
+         -- (S3 (i)) the mark of a copy taken here, before any press: its people are served as before 225
+         'before_225', true),
        shared_at = now()
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;
 
 comment on column public.settlements.dossier_edits is
-  '225: the maker''s edited words, a list of {path, html, font, size, ink}; checked on every write by _dossier_edits_guard. Also the mark of which parts were edited.';
+  '225: the maker''s edited words, a list of {part, field, html, font, size, ink}, named by the part; checked on every write by _dossier_edits_check; one part saved by save_dossier_part. Also the mark of which parts were edited.';
 comment on column public.settlements.shared_copy is
   '225: what the shared pages serve, as it stood at the last press; written only by update_shared_page; read only through _shared_row.';
 comment on function public.update_shared_page(uuid) is

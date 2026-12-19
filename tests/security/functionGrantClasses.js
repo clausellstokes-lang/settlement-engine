@@ -68,6 +68,12 @@
  * (granted to authenticated by name, revoked from public and anon); _gallery_visible_length(text) NOBODY (revoked from
  * public, anon and authenticated; it runs only inside the definer trigger); _gallery_text_limits(),
  * _settlement_link_namespace() and _settlement_takedown_guard() TRIGGER. ANYONE +3, USER +1, NOBODY +1, TRIGGER +3.
+ * EDIT MODE 10 (2026-12-19), by hand, by the grants migration 225 states: update_shared_page(uuid), preview_shared_page(uuid,text),
+ * shared_page_status(uuid), save_dossier_part(uuid,text,jsonb) and set_dossier_eye(uuid,text,boolean) USER (granted to authenticated by
+ * name, revoked from public and anon; the maker alone, checked inside), each also in SIGNED_IN_ONLY; its 34 helpers NOBODY (revoked
+ * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
+ * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
+ * TRIGGER +3.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -75,9 +81,14 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
+  "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
-  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public"
+  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
 
 export const FUNCTION_CLASSES = Object.freeze({
@@ -93,8 +104,17 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_campaign_patch_content_binding(jsonb,jsonb,jsonb,timestamp with time zone)": 'NOBODY',
   "_campaign_reviewed_supply_chain_history_references_valid(uuid,jsonb)": 'NOBODY',
   "_campaign_reviewed_supply_chain_references_valid(uuid,jsonb)": 'NOBODY',
+  "_catalog_names()": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_civility_stem_hits(text)": 'ANYONE',
   "_civility_token_hits(text)": 'ANYONE',
+  "_closed_addresses_cut(jsonb,text[],jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_ids_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_income_words(text[],numeric)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_kinds_cut(jsonb,text[],boolean,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
   "_content_environment_valid(jsonb)": 'NOBODY',
@@ -103,6 +123,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_content_pack_manifest_valid(jsonb,text,text,text)": 'NOBODY',
   "_content_sha256(jsonb)": 'NOBODY',
   "_content_uuid(text)": 'NOBODY',
+  "_crime_house_spellings(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_custom_content_archive_destination_hash(uuid,text,text,text)": 'NOBODY',
   "_custom_content_archive_destination_text(text,uuid,text,text)": 'NOBODY',
   "_custom_content_archive_destination_uuid(uuid,text,text,text)": 'NOBODY',
@@ -117,7 +138,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_content_projection(custom_content_definitions,custom_content_revisions)": 'NOBODY',
   "_custom_content_record_valid(text,jsonb)": 'NOBODY',
   "_custom_content_reviewed_lifecycle_guard()": 'TRIGGER',
+  "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
+  "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_at(jsonb,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_fields(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
   "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'NOBODY',
@@ -176,6 +206,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
   "_guard_server_owned_columns()": 'TRIGGER',
+  "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
@@ -187,9 +219,12 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_party_live_stamp()": 'TRIGGER',
   "_party_live_within_bounds(jsonb)": 'NOBODY',
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
+  "_people_by_key(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_people_kept(jsonb,jsonb,jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
   "_retention_warning_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
+  "_reveals_off(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_reviewed_supply_chain_archive_graph_valid(jsonb)": 'NOBODY',
   "_reviewed_supply_chain_archive_remap_data(jsonb,jsonb)": 'NOBODY',
   "_reviewed_supply_chain_content_hash(jsonb)": 'NOBODY',
@@ -199,15 +234,28 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reviewed_supply_chain_record_valid(jsonb)": 'NOBODY',
   "_reviewed_supply_chain_text_array_valid(jsonb,integer)": 'NOBODY',
   "_reviewed_supply_chain_text_valid(jsonb,integer,boolean)": 'NOBODY',
+  "_runs_pattern(text,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_saved_maps_world_snapshot_guard()": 'TRIGGER',
   "_seat_buyback_cents()": 'SERVER',
   "_seat_holder_last_active(uuid)": 'SERVER',
   "_seat_stewardship_dial(text,integer)": 'SERVER',
+  "_secret_shown_keys(jsonb,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_secrets_by_eye(jsonb,jsonb,settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_served_edits(jsonb,jsonb,jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_settlement_is_public(uuid)": 'ANYONE',
   "_settlement_link_namespace()": 'TRIGGER',
   "_settlement_takedown_guard()": 'TRIGGER',
+  "_shared_overrides(jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_row(settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
+  "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_clamp(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_read(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_veil_write(jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_without_frozen_page(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "account_is_active(uuid)": 'USER',
   "acknowledge_operational_obligation(text,text,uuid,text,boolean)": 'SERVER',
   "add_gallery_comment(uuid,text)": 'USER',
@@ -407,6 +455,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "pick_recovery_question(text)": 'SERVER',
   "pin_gallery_comment(uuid)": 'USER',
   "post_ticket_reply(uuid,uuid,text,text)": 'SERVER',
+  "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'ANYONE',
   "prune_client_error_events()": 'NOBODY',
@@ -489,6 +538,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "run_payment_refund_recovery()": 'SERVER',
   "run_pricing_resync_nightly()": 'SERVER',
   "run_retention_warning_nightly()": 'SERVER',
+  "save_dossier_part(uuid,text,jsonb)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "service_adjust_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_set_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_update_profile_metadata(uuid,uuid,jsonb,text)": 'SERVER',
@@ -497,6 +547,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_account_disabled(uuid,uuid,boolean,text)": 'SERVER',
   "set_auto_reload_settings(boolean,integer,integer,integer)": 'USER',
   "set_curated(uuid,boolean,integer)": 'USER',
+  "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
   "set_founder_credit_listed(boolean)": 'USER',
@@ -508,6 +559,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_ticket_status(uuid,uuid,text,text)": 'SERVER',
   "share_map_unlisted(uuid)": 'ANYONE',
   "share_settlement_unlisted(uuid)": 'ANYONE',
+  "shared_page_status(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "spend_credits(text,text,text)": 'USER',
   "stop_sharing_settlement(uuid)": 'USER',
   "support_ticket_assign_number()": 'TRIGGER',
@@ -547,6 +599,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "update_display_name(text)": 'ANYONE',
   "update_external_name(text)": 'ANYONE',
   "update_profile_names(text,text,text)": 'ANYONE',
+  "update_shared_page(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "update_updated_at()": 'TRIGGER',
   "validate_redeem_code(text)": 'USER',
   "verify_buyback_challenge(uuid,text)": 'SERVER',
