@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { paperParams, paperSvg, PAPER_EASE } from '../../src/design/paperEdge.js';
 import { outline, OUT_DIR, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
-import { paperOffsets, STRIP_LENGTH, PARCHMENT_TRIAL } from '../../src/design/paperNumber.js';
+import { paperOffsets, STRIP_LENGTH } from '../../src/design/paperNumber.js';
 import { paperStripSvg } from '../../src/design/paperEdge.js';
 
 const SCENES = ['forge', 'voice', 'realm', 'commons'];
@@ -113,18 +113,37 @@ describe('the parchment, on trial', () => {
       expect(size).toBeLessThanOrEqual(4200);
     }
   });
-  it('the trial is one list of two pages, and the wrapper takes its mark from it', () => {
-    expect(PARCHMENT_TRIAL).toEqual(['/home', '/compendium/economy']);
+  it('P6: no trial is left: every paper takes the parchment, the pages by their number and the landing\'s four sheets', () => {
     const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
-    expect(app).toContain('PARCHMENT_TRIAL.includes(window.location.pathname)');
-    expect(app).toContain("data-parchment={parchment ? '' : undefined}");
+    expect(app).not.toMatch(/PARCHMENT_TRIAL|data-parchment/);
+    const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
+    expect(wash).toContain('.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {\n  background:');
+    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
+    expect(late).toContain('.page-wash[data-wash="home"] .sf-home-sheet::before {\n  --parch-reach-l');
+  });
+  it('P6: no two papers carry the same clouds (each paper\'s tiles placed by its own number)', async () => {
+    const { ROUTES } = await import('../../src/lib/routes.js').catch(() => ({}));
+    const paths = (ROUTES || []).map((r) => r.path).filter((p) => typeof p === 'string' && !p.includes(':'));
+    expect(paths.length, 'presence control: the routes are read').toBeGreaterThan(20);
+    const T = 768, key = (o) => `${((o.b % T) + T) % T}:${((o.r % T) + T) % T}:${((o.l % T) + T) % T}`;
+    const pages = paths.map((p) => key(paperOffsets(p)));
+    expect(new Set(pages).size, 'every address its own clouds').toBe(pages.length);
+    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
+    const sheets = SCENES.map((scene) => {
+      const m = new RegExp(`#${scene} \\{ --sheet-pl: (\\d+)px; --sheet-pr: (\\d+)px; --sheet-pt: (\\d+)px; --sheet-pb: (\\d+)px; \\}`).exec(late);
+      expect(m, `${scene}: its own placing`).not.toBeNull();
+      const o = paperOffsets(`/home#${scene}`);
+      expect([m[1], m[2], m[3], m[4]].map(Number), `${scene}: dealt from its own number`).toEqual([o.l, o.r, o.t, o.b]);
+      return key(o);
+    });
+    expect(new Set([...sheets, ...pages]).size).toBe(sheets.length + pages.length);
   });
   it('the sheets lay the tiles only under the mark, and run no filter', () => {
     for (const f of ['siteWash.css', 'siteLate.css']) {
       const css = readFileSync(join(OUT_DIR, '..', f), 'utf8');
       const rules = [...css.matchAll(/([^{}]+)\{[^{}]*parchment-(?:clouds|hair|margin-[lr])\.png[^{}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
       expect(rules.length, f).toBeGreaterThan(0);
-      for (const r of rules) expect(r).toContain('[data-parchment]');
+      for (const r of rules) expect(r).toMatch(/\[data-paper\]|\[data-wash="home"\] \.sf-home-sheet::before/);
       expect(css).not.toMatch(/filter\s*:/);
     }
   });

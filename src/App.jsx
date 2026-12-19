@@ -36,7 +36,7 @@ import {
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
-import { paperOffsets, PARCHMENT_TRIAL } from './design/paperNumber.js';
+import { paperOffsets } from './design/paperNumber.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
@@ -600,8 +600,6 @@ export default function App() {
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge every time.
   const paper = pageBg.ground === 'wash' && typeof window !== 'undefined' ? paperOffsets(window.location.pathname) : null;
-  // THE PARCHMENT TRIAL (PAPER 1, unit P3): the pages its one list names take the parchment.
-  const parchment = typeof window !== 'undefined' && PARCHMENT_TRIAL.includes(window.location.pathname);
 
   return (
     <>
@@ -623,7 +621,7 @@ export default function App() {
           // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
           // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
           pageBg.ground === 'wash' ? 'page-wash' : '',
-        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-paper={paper ? '' : undefined} data-parchment={parchment ? '' : undefined}
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-paper={paper ? '' : undefined}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).

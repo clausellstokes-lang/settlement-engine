@@ -81,12 +81,16 @@ function margin({ ink, peak, outer }) {
 }
 
 /** THE GRAIN (PAPER 2, P3c; the chair's order of 06:33 UTC: a real fine grain under the words): single pixels of a dark
- *  brown at three faint strengths, scattered by the mixed hash over a 128 px tile; most of the tile bare. */
+ *  brown at three faint strengths, scattered by the mixed hash over a 128 px tile; most of the tile bare; gathered and
+ *  thinned in patches by a slower noise (P6). */
 const GRAIN = 128;
 function grain({ ink }) {
   const buf = Buffer.alloc(GRAIN * GRAIN * 4);
   for (let y = 0; y < GRAIN; y++) for (let x = 0; x < GRAIN; x++) {
-    const r = mixed(`g:${x}:${y}`);
+    // P6: less even than sand: a second, larger and fainter layer, a slow noise (cells of 32 and 16 px) that thins the grain
+    // in some patches and gathers it in others
+    const patch = valueNoise(x, y, 32, 'gp1', GRAIN, mixed) * 0.6 + valueNoise(x, y, 16, 'gp2', GRAIN, mixed) * 0.4;
+    const r = mixed(`g:${x}:${y}`) + (0.5 - patch) * 0.5;
     const a = r < 0.6 ? 0 : r < 0.87 ? 5 : r < 0.97 ? 9 : 14;
     const i = (y * GRAIN + x) * 4;
     buf[i] = ink.r; buf[i + 1] = ink.g; buf[i + 2] = ink.b; buf[i + 3] = a;
