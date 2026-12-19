@@ -19,11 +19,13 @@ SHARED = "from public.settlements s0\n  cross join lateral public._shared_row(s0
 
 # the listed read (223)
 gd = body('223_gallery_maker_picture.sql', 'create function public.get_gallery_dossier(dossier_slug text)')
-gd = swap(gd, "  maker_avatar text\n)", "  maker_avatar text,\n  dossier_edits jsonb\n)")
+gd = swap(gd, "  maker_avatar text\n)", "  maker_avatar text,\n  dossier_edits jsonb,\n  pressed boolean\n)")
 gd = swap(gd, "         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\\.webp)$') end as maker_avatar\n",
           "         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\\.webp)$') end as maker_avatar,\n"
           "    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged\n"
-          "    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits\n")
+          "    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits,\n"
+          "    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before\n"
+          "    (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb as pressed\n")
 gd = swap(gd, "    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,",
           "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
           "    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes\n"
@@ -54,6 +56,8 @@ pls = swap(pls, "    'gallery_member_overrides', public._gallery_unseen_veil_add
 gu = body('215_party_link_live_stamp.sql', 'create or replace function public.get_unlisted_dossier(p_slug text)')
 gu = swap(gu, "  ) || public._party_link_served(s)\n  from public.settlements s\n",
           "  ) || public._party_link_served(s)\n  " + SHARED + "\n")
+gu = swap(gu, "    'live', s.party_live\n  ) || public._party_link_served(s)",
+          "    'live', s.party_live,\n    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before\n    'pressed', (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb\n  ) || public._party_link_served(s)")
 gu = swap(gu, "  where s.unlisted_slug = p_slug\n", "  where s.unlisted_slug = p_slug\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 
 # the players' stamp (215): it moves at a save as before (Y-4 point 5), at a press, and when a hide acts at once

@@ -174,7 +174,9 @@ begin
       'gallery_description', new.gallery_description,
       'gallery_image_url', new.gallery_image_url,
       'gallery_image_alt', new.gallery_image_alt,
-      'gallery_tags', to_jsonb(new.gallery_tags));
+      'gallery_tags', to_jsonb(new.gallery_tags),
+      -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+      'pressed', true);
     new.shared_at := now();
   end if;
   return new;
@@ -1931,7 +1933,9 @@ begin
            'gallery_description', s.gallery_description,
            'gallery_image_url', s.gallery_image_url,
            'gallery_image_alt', s.gallery_image_alt,
-           'gallery_tags', to_jsonb(s.gallery_tags)),
+           'gallery_tags', to_jsonb(s.gallery_tags),
+           -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+           'pressed', true),
          shared_at = stamp
    where s.id = target_id and s.user_id = auth.uid()
      and (s.is_public or s.unlisted_slug is not null)
@@ -2098,7 +2102,8 @@ returns table (
   aliveness integer,
   maker_name text,
   maker_avatar text,
-  dossier_edits jsonb
+  dossier_edits jsonb,
+  pressed boolean
 )
 language sql
 stable
@@ -2147,7 +2152,9 @@ as $$
                                || ap.avatar_key::text || '/[0-9a-f]{16}\.webp$')
          then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\.webp)$') end as maker_avatar,
     -- 225: the maker's edited words, each only where the thing it replaces is served unchanged
-    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits
+    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits,
+    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before
+    (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb as pressed
   from public.settlements s0
   cross join lateral public._shared_row(s0) s
   join public._gallery_public_tile_rows() r on r.id = s.id
@@ -2286,7 +2293,9 @@ as $$
     'is_owner', coalesce(s.user_id = auth.uid(), false),
     'gallery_share_dm', false,
     -- 215: whether the game master has turned "Update open pages live" on (the page polls only then).
-    'live', s.party_live
+    'live', s.party_live,
+    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before
+    'pressed', (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb
   ) || public._party_link_served(s)
   from public.settlements s0
   cross join lateral public._shared_row(s0) s

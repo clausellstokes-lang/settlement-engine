@@ -15,7 +15,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { writeShareVeil, CARD_KINDS, readShareVeil, clampVeilDeltas, parseVeilAddress } from '../../src/domain/display/galleryVeil.js';
-import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
+import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -2572,5 +2573,117 @@ describe("the chair's ruling of 22:54 UTC: a stamped house joins a chain's patte
     const server = (await w.q('select public._custom_house(h) as v from jsonb_array_elements($1::jsonb) with ordinality as t(h, n) order by n', [JSON.stringify(marks)])).map((r) => r.v);
     expect(server).toEqual(marks.map((m) => isMaterializedCustomContent(m)));
     expect(server.filter(Boolean).length, 'positive control: some are custom').toBeGreaterThan(3);
+  });
+});
+
+// B1 to B3 (the chair's message of 01:46 UTC on 2026-12-19; EDIT MODE 10). B1: the read says which rules its copy was pressed under,
+// by a positive signal that only a press or a share begun under the new rules writes. B2: on a copy so pressed, the page keeps of what
+// the switch governs exactly what the server's rule gives; on a copy from before, the projection as it stands. `pageDraws` is the
+// page's projection as `src/lib/gallery.js :: sanitizeDossier` composes it, with the one argument its builder adds (`pressed`, the
+// read's own signal): toPublicSafe, then projectShareVeil over the row's veil (an unmarked row read as marked with the default set).
+describe("B1 to B3 of 01:46 UTC: the read says which rules its copy was pressed under; the page's twin follows the server on such a copy", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-000000002e01';
+  const ANA = { id: 'b1a', name: 'Ana Rook', role: 'Reeve', secret: 'SECRET ANA', goal: 'GOAL ANA', plotHooks: ['HOOK ANA'], allegiance: 'ALLEGIANCE ANA' };
+  const BO = { id: 'b1b', name: 'Bo Rook', role: 'Smith', secret: 'SECRET BO', goal: 'GOAL BO', plotHooks: ['HOOK BO'], allegiance: 'ALLEGIANCE BO' };
+  const KA = galleryMemberKey(ANA);
+  const SEC_ANA = `field:npc:${KA}:secret`;
+  const WORDS = ['SECRET ANA', 'GOAL ANA', 'HOOK ANA', 'ALLEGIANCE ANA', 'SECRET BO', 'GOAL BO', 'HOOK BO', 'ALLEGIANCE BO'];
+  const pageDraws = (row, { partyLink = false } = {}) => {
+    const dmFull = !partyLink && row.gallery_share_dm === true;
+    const overrides = row.gallery_member_overrides && typeof row.gallery_member_overrides === 'object' ? row.gallery_member_overrides : null;
+    const veil = !readShareVeil(overrides).marked ? writeShareVeil(overrides, []) : overrides;
+    const pressed = row.pressed === true;
+    return projectShareVeil(toPublicSafe(row.data, { full: dmFull, memberOverrides: partyLink ? null : overrides, pressed }), veil, { pressed, full: dmFull });
+  };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Rook Ford', 'town', $3::jsonb, true)`,
+      [T, OWNER, JSON.stringify({ name: 'Rook Ford', tier: 'town', npcs: [ANA, BO] })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const press = () => w.owner('select public.update_shared_page($1)', [T]);
+  const pub = async () => (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+  const lay = async (ov, dm) => {
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb, gallery_share_dm = $3 where id = $1', [T, JSON.stringify(ov), dm]);
+    await press();
+  };
+  const section10 = async () => {
+    const sql = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+    const at = sql.indexOf('-- ── 10.');
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q('update public.settlements set shared_copy = null where id = $1', [T]);
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(sql.slice(at, sql.indexOf(';\n', at) + 1));
+  };
+
+  it('B1: a share that begins and a press say so on the listed and the players\' reads and in the preview; a copy section 10 took does not', async () => {
+    await w.owner('select public.publish_settlement($1)', [T]);
+    expect((await w.gallery(await pub())).pressed, 'a share that begins, the listed read').toBe(true);
+    await section10();
+    expect((await w.gallery(await pub())).pressed, 'a copy section 10 took: the positive control').toBe(false);
+    await press();
+    expect((await w.gallery(await pub())).pressed, 'a press, the listed read').toBe(true);
+    expect((await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v.pressed, 'the preview, the Gallery way').toBe(true);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const slug = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    await section10();
+    expect((await w.players(slug)).pressed, 'the players\' read, a copy section 10 took').toBe(false);
+    await press();
+    expect((await w.players(slug)).pressed, 'the players\' read, after a press').toBe(true);
+    expect((await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'link']))[0].v.pressed, 'the preview, the link').toBe(true);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  });
+
+  // each state: [label, the hides, the switch at No]; under a pressed copy the page draws exactly what the read sent of the switch's lines
+  const STATES = [
+    ['Yes, no eye written', writeShareVeil({}, []), false],
+    ["Yes, Ana's secret's eye shown", writeShareVeil({}, [{ address: SEC_ANA, hidden: false }]), false],
+    ["Yes, Ana's secret's eye hidden", writeShareVeil({}, [{ address: SEC_ANA, hidden: true }]), false],
+    ["Yes, Ana's eye shown and her card closed", writeShareVeil({ [KA]: { revealDm: false } }, [{ address: SEC_ANA, hidden: false }]), false],
+    ['No, no eye written', writeShareVeil({}, []), true],
+    ["No, Ana's secret's eye shown", writeShareVeil({}, [{ address: SEC_ANA, hidden: false }]), true],
+    ["No, Ana's secret's eye hidden", writeShareVeil({}, [{ address: SEC_ANA, hidden: true }]), true],
+    ["No, Ana's card closed", writeShareVeil({ [KA]: { revealDm: false } }, []), true],
+  ];
+  it('B2: on a pressed copy, in every state of the switch and the eyes, the page draws of the switch\'s lines exactly what the listed read sent', async () => {
+    const out = [];
+    for (const [label, ov, dm] of STATES) {
+      await lay(ov, dm);
+      const row = await w.gallery(await pub());
+      expect(row.pressed, label).toBe(true);
+      out.push([label, said(pageDraws(row).npcs, WORDS), said(row.data.npcs, WORDS)]);
+    }
+    expect(out.filter(([, drawn, sent]) => JSON.stringify(drawn) !== JSON.stringify(sent)), 'drawn against sent').toEqual([]);
+    expect(out.find(([l]) => l === "Yes, Ana's secret's eye shown")[1], 'positive control: the secret alone').toEqual(['SECRET ANA']);
+    expect(out.find(([l]) => l === 'No, no eye written')[1].length, 'positive control: at No the lines are drawn').toBe(8);
+  });
+
+  it("B2: the players' read sends none of the switch's lines and its page draws none, pressed or not", async () => {
+    await lay(writeShareVeil({}, [{ address: SEC_ANA, hidden: false }]), true);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const slug = (await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug;
+    const row = await w.players(slug);
+    const page = pageDraws({ data: row.dossier, gallery_member_overrides: row.gallery_member_overrides, pressed: row.pressed }, { partyLink: true });
+    expect([said(row.dossier, WORDS), said(page, WORDS)]).toEqual([[], []]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+  });
+
+  it('B2, B3: on a copy from before (section 10), the projection is as it stands: shape by shape, what it draws today', async () => {
+    // as measured on the lane before B2 (EDIT MODE 10's message of 01:30 UTC): an old reveal draws the goal alone; at No the goal alone
+    const SHAPES = [
+      ['an old reveal on Ana', { ...writeShareVeil({}, []), [KA]: { revealDm: true } }, false, ['GOAL ANA']],
+      ["Yes, Ana's secret's eye shown", writeShareVeil({}, [{ address: SEC_ANA, hidden: false }]), false, []],
+      ['No, no eye written', writeShareVeil({}, []), true, ['GOAL ANA', 'GOAL BO']],
+    ];
+    const out = [];
+    for (const [label, ov, dm, today] of SHAPES) {
+      await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb, gallery_share_dm = $3 where id = $1', [T, JSON.stringify(ov), dm]);
+      await section10();
+      const row = await w.gallery(await pub());
+      expect(row.pressed, label).toBe(false);
+      const without = projectShareVeil(toPublicSafe(row.data, { full: row.gallery_share_dm === true, memberOverrides: row.gallery_member_overrides }), row.gallery_member_overrides);
+      out.push([label, said(pageDraws(row).npcs, WORDS), today, JSON.stringify(pageDraws(row)) === JSON.stringify(without)]);
+    }
+    expect(out.filter(([, drawn, today, same]) => JSON.stringify(drawn) !== JSON.stringify(today) || !same), 'as it stands').toEqual([]);
   });
 });

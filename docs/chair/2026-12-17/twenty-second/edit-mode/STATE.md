@@ -10,7 +10,8 @@ defaults' cut (a plan only); the order. Never pushed; a successor asks the chair
 RULINGS, CONTINUED: 01:46 UTC, A the classes built as proposed; B the twin ruled (B1 the read says which rules its copy was
 pressed under; B2 the twin by that signal; B3 struck from the proposal; B4 the crossing of a marked row, a measure only; B5 the two
 older cases, their assertions to the chair before any change); the order.
-STATUS: (1) MEASURED AND SENT (01:30 UTC). (2) A, THE GRANTS' CLASSES: BUILT (below, "The grants' classes"). B1 to B3: next.
+STATUS: (1) MEASURED AND SENT (01:30 UTC). (2) A, THE GRANTS' CLASSES: BUILT (below, "The grants' classes"). B1 TO B3: BUILT (below, "B1 to B3"); B4
+measured and B5's two assertions sent to the chair by message; nothing of either built.
 
 ## The grants' classes (EDIT MODE 10; the chair's word of 01:46 UTC)
 
@@ -57,6 +58,36 @@ Start files: `docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` (sha2
 which binds EDIT MODE 1's `docs/chair/2026-12-17/twenty-second/prompts/START-EDIT-MODE-1.txt`; newer and binding: Y-2
 point 2, Y-4 to Y-12 and Y-15 point 1 of `docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the
 chair's record, and the rulings the chair gave by message (never pushed; a successor asks the chair for them).
+
+## B1 to B3 (EDIT MODE 10; the chair's message of 01:46 UTC)
+
+THE RULE OF THE CROSSING (by label): what a share's readers could not see before the new rules, they cannot see after them until the
+maker, on the new site, opens it and then updates the shared page.
+- B1, THE READ SAYS WHICH RULES ITS COPY WAS PRESSED UNDER: a press and a share that begins write `pressed: true` into the copy; a copy
+  225's section 10 takes carries none. The listed read answers a column `pressed` (boolean) and the players' read a key `pressed`, true
+  exactly when the copy served carries the mark; the preview answers as the reader after a press would (true).
+- B2, THE PAGE'S TWIN BY THAT SIGNAL (`src/domain/display/publicSafe.js`, `src/domain/display/galleryVeil.js`): `toPublicSafe` takes
+  `pressed`; on a pressed copy at Yes, no entry restores a person whole, and a person whose card is open and whose secret's eye reads
+  shown by the server's own rule (`secretShownKeysOf`, the twin of 225's `_secret_shown_keys`) keeps the public card and that secret
+  alone. `projectShareVeil` takes `{ pressed, full }`; on a pressed copy at No, the default rows that hold back what the switch governs
+  give way (`isSwitchGovernedDefault`: `class:npc:secret`, `class:npc:corruption`, `class:<kind>:hooks`, `tab:plot_hooks`); every
+  other default row stands; a written hide still hides; a closed card still closes. On a copy from before: as it stood.
+- B3: an entry's old reveal is not read as the secret's eye on the page.
+Cases (`editModeSharedCopy`, "B1 to B3 of 01:46 UTC"), red first at `8ef0265d`, a plant each, each file's sha256 equal after:
+| case | holds | red first | plant |
+|---|---|---|---|
+| B1 | a share that begins and a press say so on the listed and players' reads and in the preview, both ways; a copy section 10 took does not | red | the press writing `false`: red |
+| B2, every state | on a pressed copy, Yes and No, the secret's eye not written, shown, hidden, the card closed: the page draws of the switch's lines exactly what the listed read sent | red | the twin's Yes branch off: red; the No rows kept: red |
+| B2, the players' read | sends none and draws none | a pin | - |
+| B2, B3, a copy from before | an old reveal, an eye shown, No: what the page draws today, shape by shape, and equal to the projection called without the signal | red | a copy from before read as pressed: red |
+Run by name on the unit's tree: editModeSharedCopy 106 of 106; hostedDefaultGrants 53; migration213AccessClosures 51; galleryMakerIdentity 19;
+partyLiveVersion 35; hiddenPowerAnyCase 18; servedVeilAddresses 8; servedStaleAddresses 5; servedHeldCopies 4; servedUnmarkedShare 1;
+capturedHiddenPowerIds 8; shareOneWay 23; servedFormerNames 7; servedRefsKept 5; galleryMapMemberCount 11; gallerySanitizer 36;
+galleryUnlisted 22; closedPowerFigures 3: green. servedVeilWhole 72 of 73 and ledgerLeakSql 7 of 8: the two older cases (B5, with the chair).
+The 164 unit files that read the two changed modules: 14 files red, the same 14 with the same counts on `8ef0265d` (none of this unit's).
+SIGNED BY THE SEAT (N-96): `hiddenPowerAnyCase`: the byte-equal comparison with 216 sets aside `pressed` beside `dossier_edits`.
+FOR THE MERGER: `src/lib/gallery.js` (the page's builder's) hands the read's `pressed` to the two calls in `sanitizeDossier`, and the
+players' read's `pressed` into the row `fetchPartyLinkDossier` builds; named to the chair by message.
 
 ## Where the lane stands
 
@@ -214,6 +245,8 @@ All on the saved settlements table. Written, not applied: the owner applies it a
    THE MARK OF A COPY TAKEN BEFORE 225 (S3 (i); EDIT MODE 9): a copy that 225's section 10 takes, for a town shared before 225,
    carries `before_225: true`; a press, or a share that begins, writes a copy without it. While a town's copy carries it, its
    people are served as before 225 (an entry's old reveal still shows that person whole on the listed and import reads).
+   THE MARK OF A COPY TAKEN UNDER THE NEW RULES (B1; EDIT MODE 10): a press, or a share that begins, writes `pressed: true` into the copy.
+   The listed read answers it as a column `pressed` and the players' read as a key `pressed` (true or false); the page reads it (B2).
 3. `shared_at`: the time of the last press.
 The maker's hides keep the store they have today; no column is added for them.
 

@@ -259,6 +259,33 @@ export function galleryMemberKey(npc) {
 }
 
 /**
+ * B2 (EDIT MODE 10): the keys of the people whose secret's eye reads shown, by the server's own rule (225 ::
+ * _secret_shown_keys with entries on): the last writing of `field:npc:<key>:secret` in the share's list says shown; where no
+ * writing of that address stands, an entry's revealDm other than false (the eye's other spelling). Reads only; never writes.
+ * @param {Record<string, unknown>} overrides the share's gallery_member_overrides @returns {Set<string>}
+ */
+export function secretShownKeysOf(overrides) {
+  const ov = overrides && typeof overrides === 'object' && !Array.isArray(overrides) ? overrides : {};
+  const veil = /** @type {Record<string, unknown>|undefined} */ (ov.$veil);
+  const deltas = veil && typeof veil === 'object' && Array.isArray(veil.deltas) ? veil.deltas : [];
+  /** @type {Map<string, unknown>} */
+  const written = new Map();
+  for (const d of deltas) {
+    if (!d || typeof d !== 'object' || typeof d.hidden !== 'boolean' || typeof d.address !== 'string') continue;
+    if (/^field:npc:.+:secret$/.test(d.address)) written.set(d.address, d.hidden);
+  }
+  /** @type {Set<string>} */
+  const shown = new Set();
+  for (const [address, hidden] of written) if (hidden === false) shown.add(address.slice('field:npc:'.length, -':secret'.length));
+  for (const [key, entry] of Object.entries(ov)) {
+    if (key === '$veil' || !entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const r = /** @type {Record<string, unknown>} */ (entry).revealDm;
+    if (r !== undefined && r !== null && r !== false && !written.has(`field:npc:${key}:secret`)) shown.add(key);
+  }
+  return shown;
+}
+
+/**
  * The public NPC allowlist projection: keep ONLY the fields safe for an anon read
  * (no goal / secret / plotHooks / relationships). Used both for the default
  * (stripped) member projection and for a per-member NON-reveal under overrides.
@@ -619,10 +646,12 @@ export function publicVeiledRecordOf(settlement) {
  * member alone and never widens settlement-level content. Mirrors the server's
  * _gallery_apply_member_overrides (migration 093).
  * @param {unknown} settlement
- * @param {{ full?: boolean, memberOverrides?: Record<string, {revealDm?: boolean, allowImport?: boolean}>|null }} [options]
+ * `options.pressed` (B2, EDIT MODE 10) is the read's own signal that its copy was pressed under the new rules (225): then, at
+ * Yes, the per-member reveal reads as the server's secret's eye (the public card and the secret alone); false, as before.
+ * @param {{ full?: boolean, memberOverrides?: Record<string, {revealDm?: boolean, allowImport?: boolean}>|null, pressed?: boolean }} [options]
  * @returns {Record<string, any>}
  */
-export function toPublicSafe(settlement, { full = false, memberOverrides = null } = {}) {
+export function toPublicSafe(settlement, { full = false, memberOverrides = null, pressed = false } = {}) {
   // Per-NPC override map keyed by galleryMemberKey, value { revealDm?, allowImport? }.
   // Each member DEFAULTS to the settlement `full` flag; an explicit revealDm wins.
   // The settlement-level projection follows `full` ONLY — a per-member reveal restores
@@ -798,7 +827,11 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     // OF THE SERVED COPY; Reveal DM's exclusion reaches a whole share alone. Where the share is not full and an entry
     // reveals a person, the source of a revealed person is masked by the record's hidden names, its minted ids read as
     // 217 (10) reads them (217 :: _gallery_dm_full_unseen alike); every other share reads it as before.
-    const reveals = !full && Object.values(overrides).some((o) => o && typeof o === 'object' && o.revealDm === true);
+    // B2 (EDIT MODE 10; 225 :: _secrets_by_eye): ON A COPY PRESSED UNDER THE NEW RULES (the read's own `pressed`), at Yes, no
+    // entry restores a person whole; a person whose card is open and whose secret's eye reads shown, by the server's own rule
+    // (secretShownKeysOf), keeps the public card and that secret alone, from the same masked source. A copy from before: as it stands.
+    const byEye = pressed && !full ? secretShownKeysOf(overrides) : null;
+    const reveals = !full && (byEye ? byEye.size > 0 : Object.values(overrides).some((o) => o && typeof o === 'object' && o.revealDm === true));
     const hiddenNames = reveals ? doorSpeltNames(hiddenPowerNamesOf(srcObj)) : []; // 217 (19b): as _gallery_dm_full_unseen reads them
     /** @type {Record<string, unknown>[]} */
     const fullSource = /** @type {Record<string, unknown>[]} */ (hiddenNames.length
@@ -810,6 +843,12 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
       .map(npc => {
         const key = galleryMemberKey(npc);
         const ov = overrides[key];
+        if (byEye) {
+          const card = publicCard(npc);
+          const sec = byEye.has(key) && !(ov && ov.revealDm === false) ? fullByKey.get(key)?.secret : undefined;
+          if (typeof sec === 'string' || isPlainRecord(sec)) card.secret = sec;
+          return card;
+        }
         const effReveal = ov && typeof ov.revealDm === 'boolean' ? ov.revealDm : full;
         return effReveal ? (fullByKey.get(key) || npc) : publicCard(npc);
       })

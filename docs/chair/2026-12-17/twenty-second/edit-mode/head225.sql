@@ -174,7 +174,9 @@ begin
       'gallery_description', new.gallery_description,
       'gallery_image_url', new.gallery_image_url,
       'gallery_image_alt', new.gallery_image_alt,
-      'gallery_tags', to_jsonb(new.gallery_tags));
+      'gallery_tags', to_jsonb(new.gallery_tags),
+      -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+      'pressed', true);
     new.shared_at := now();
   end if;
   return new;
@@ -1650,7 +1652,9 @@ begin
            'gallery_description', s.gallery_description,
            'gallery_image_url', s.gallery_image_url,
            'gallery_image_alt', s.gallery_image_alt,
-           'gallery_tags', to_jsonb(s.gallery_tags)),
+           'gallery_tags', to_jsonb(s.gallery_tags),
+           -- (B1, EDIT MODE 10) the positive mark of a copy taken under the new rules: only a press or a share that begins writes it
+           'pressed', true),
          shared_at = stamp
    where s.id = target_id and s.user_id = auth.uid()
      and (s.is_public or s.unlisted_slug is not null)
