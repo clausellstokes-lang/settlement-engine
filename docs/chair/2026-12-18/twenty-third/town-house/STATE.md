@@ -929,6 +929,12 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## FOR THE MERGER
 
+- TOWN HOUSE 5, A LINE TO RE-READ (the town chair, 05:18 UTC): `houseCrisis.js :: mintOnly` repeats the forge's own
+  reading of which power a mint alone faces (`castPowers.js :: landMemberships`, its `sentFaced` and `lordless`, with
+  `isNobleBody` and `landedMemberOf`); if that reading moves in `castPowers.js`, the LEFT line `power_faces_not_made`
+  drifts: re-read `mintOnly` against it at every join that moves `castPowers.js`. The lane is named to the twenty-third
+  chair at `950a5bc9645261598af9f1ac0fe26d67107ec23a` for the combined copy; nothing pushed after it until the town
+  chair's word (this line waits, uncommitted, for the next push).
 - TOWN HOUSE 4, THE CRISIS KINDS: `delta.js` (the people's): `THING_KINDS` row `crisis: 'type'`, the type's `'type'`,
   `DeltaThing.type`, one comment line; `tests/helpers/townEditProof.js` (the people's): `COLLECTIONS` rows `stress` and
   `stressors`, kind `crisis`, key `type`; `kindTable.js`: ONE line, `export { addCrisis, removeCrisis } from
