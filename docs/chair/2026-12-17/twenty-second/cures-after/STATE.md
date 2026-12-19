@@ -295,7 +295,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 47 | (this commit) | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
+| 48 | (this commit) | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
+| 47 | `3ba307a74d4b` | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
 | 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
 | 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
 | 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
@@ -988,6 +989,27 @@ PUSH 47, THE MERGER'S (21) AND (22) OF TO FIX AFTERWARDS (`lane/fifth-join-2026-
   lost, not one). The file at `56e99bbcc7^` (70,230 bytes) held all five; the commit that moved it is `56e99bbcc7` (2026-12-16, "The
   header's painted \"Create\" becomes \"Forge\"", the owner's repaint), after it 69,618 bytes with none. It is the same cause as
   L16 (a) (the credit chunk the committed injector adds is gone), held for the owner. Sent to the chair by message.
+
+PUSH 48, THE RESUME PLAN'S (b), MEASURED AND SENT, NOTHING RE-RECORDED.
+- `tests/lint/writerReach.walker.test.js` (the frozen `shapeCount` 1,746, `shapesDigest` `e5a7c99d...`, frozen at `5b6f7c3081`,
+  2026-12-05, "writer reach re-banked under 934.106 at the third join"). The corpus builder
+  (`scripts/lib/observed-shape-corpus.mjs` `buildObservedCorpus`) run at that commit gives 1,746 (the freeze reproduces); at this
+  lane's tip 1,758. THE TWELVE ARE A NET: 29 shapes new, 17 gone, 57 shapes whose keys changed. Of the new, 23 are one world's
+  seeded identities (supply lines `osrNNN:<good>:<good>`, people `osr004:npc_*`, roads and contests of seed osr004) that churn when
+  the engine's draws move; the 17 gone are the same kind. THE NEW STRUCTURAL SHAPES: `staple`, `mix`, `kinds` (476 rows each; the
+  key `staple` on `foodRecord`): STAPLE BUILD 1, U1 `c139d6af47` and U2 `3994bbaa72` (2026-12-12 and 13); `factionWants` on
+  `economicState`: "supply: list P" `25d5194d79` (2026-12-12); `supply.*` goods in place of `custom.*` on the trade shapes: SUPPLY 1
+  G1 `acdb851b78` (2026-12-12); `secondaryStatuses` on the edges and the clock stage `...food_security.forage`: not traced to a
+  unit (no `-S` hit under `src`; a spread or a composed key). Scripts in scratch, not kept: `corpus.mjs` (the builder's shapes and
+  keys to JSON), the diff.
+- `tests/components/pageCensus.walker.test.jsx`: 8 of 15 red, each seed's found rows `[P16three, P18]` against the register's
+  `[P16three, P17, P18]` (`scripts/census/page-census.register.json` P17, "17 non-goods produced locally", reader GLANCE, banked
+  395, last written `a1a6c09a26` 2026-11-26). WHAT IT READ: the Economics view's line after "Produced locally", flagging a name of
+  `NOT_A_GOOD`, an "... access" or an "... services" (`src/domain/coherence/pageCensusFindings.js` `run('P17')`). WHAT IT READS NOW:
+  no such name on any of the eight seeds, so the finding is not met (the defect it banked no longer shows, or the walk no longer
+  reads the list as one line). WHICH UNIT: the Economics tab switched in place (`8861d9b43e`, tabs switch C 1, 2026-12-14) draws the
+  list as a `Roll` of one span per good, and the goods' names moved with SUPPLY 1 (`acdb851b78`): which of the two took P17 away is
+  NOT YET MEASURED (one probe of the printed list on one seed at each commit). The register is not re-recorded.
 
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
