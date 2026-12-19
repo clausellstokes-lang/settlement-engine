@@ -1,8 +1,10 @@
 /*
  * nameOnlyCard.css: A CARD DRAWN BY ITS NAME ALONE, in the row's own rhythm (EDIT PAGE 3; the look on the fast track).
  * The people's name-only cards stand after the last group, a group's gap above them and no heading; their lead keeps the
- * person row's own padding, which the fold's summary gives an open card. No colour, no new class: the part draws the
+ * person row's own padding, which the fold's summary gives an open card. The events' name-only cards stand after the dated
+ * annals, in the record's order, with the same gap above them. No colour, no new class: the part draws the
  * kit's entry and these rules read where it stands.
  */
 .lk-people-page .lk-people-person > .lk-entry__body > .lk-entry__lead { padding: 0.65rem 0 0.6rem; margin: 0; }
 .lk-people-page .lk-people-group + .lk-people-person:not(:has(> .lk-fold)) { margin-top: 1.6rem; }
+.lk-history-annals > .lk-history-annal.lk-entry--keyed + .lk-history-annal:not(.lk-entry--keyed) { margin-top: 1.6rem; }

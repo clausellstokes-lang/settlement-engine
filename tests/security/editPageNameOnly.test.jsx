@@ -17,6 +17,8 @@
 import { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
 vi.mock('../../src/store/index.js', () => {
@@ -195,6 +197,19 @@ const KINDS = {
     expect(strip.textContent).not.toMatch(/undefined/);
     expect([...strip.querySelectorAll('[title]')].length, 'the event: no tick of its own on the strip').toBe(openTicks);
     expect(history.textContent).not.toMatch(/undefined/);
+  },
+  'an event by its name alone: after every dated event in the annals, the gap above it (the chair, 02:29 UTC)': async (c) => {
+    const history = await openTab(c, 'History', '.lk-history-page');
+    const annals = [...history.querySelector('.lk-history-annals').children];
+    const at = annals.findIndex((e) => e.querySelector('.lk-entry__name')?.textContent.trim() === names.event);
+    expect(at, 'anchored: the event in the annals').toBeGreaterThan(-1);
+    const dated = annals.filter((e) => e.matches('.lk-entry--keyed'));
+    expect(dated.length, 'anchored: the annals hold dated events').toBeGreaterThan(0);
+    for (const d of dated) expect(annals.indexOf(d), 'every dated event before the name-only one').toBeLessThan(at);
+    expect(annals[at - 1].matches('.lk-entry--keyed'), 'the name-only one straight after the last dated event').toBe(true);
+    const sheet = readFileSync(join(process.cwd(), 'src/styles/nameOnlyCard.css'), 'utf8');
+    expect(sheet, 'the people\'s gap above it').toMatch(/\.lk-history-annals > \.lk-history-annal\.lk-entry--keyed \+ \.lk-history-annal:not\(\.lk-entry--keyed\) \{ margin-top: 1\.6rem; \}/);
+    expect(sheet).toMatch(/\.lk-people-group \+ \.lk-people-person:not\(:has\(> \.lk-fold\)\) \{ margin-top: 1\.6rem; \}/);
   },
   'a tension: its name where it has one, nothing where it has none (History)': async (c) => {
     const history = await openTab(c, 'History', '.lk-history-page');
