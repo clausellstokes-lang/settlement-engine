@@ -1351,3 +1351,9 @@ town chair's bounds rules otherwise.
     NOW, binding whoever chairs next: to a builder in work, every order goes as an interrupt, said back in one line.
   - 2. The walker row: the builder cites N-96 (a) (COMMON-TWENTIETH.md point 16 (a)). The town chair reads it as a verdict
     on a site, not a mechanical count, so TC-17 governs; PUT TO THE CHAIR with a proposal to pass it FOR THE MERGER.
+- **TC-73 THE CHAIR PASSES (PC) AND SIGNS THE WALKER ROW** (written 18:46 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 18:45 UTC: (PC) at 0da4757998f6, the readers' side STANDS on THE CHAIR's whole read (the real
+    answer through 225, four roads, positive controls). THE WALKER ROW in tests/lint/nameListColumns.walker.test.js PASSED
+    AS THE CHAIR'S SIGNING UNDER TC-17 (N-96 (a) gives a seat no signing power); its comment to read "signed by the
+    twenty-third chair at 18:45 UTC on 2026-12-19 (TC-17)" in the builder's next push; no other line. (PC) joins the town
+    merge with the rest of the pages' lane. Sent to TOWN PAGES 6 as an interrupt.
