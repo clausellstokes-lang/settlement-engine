@@ -88,7 +88,16 @@ PUSHED ALONE, FAST TRACK (one message with each push's full sha, asking nothing,
   CHAIR PRICING OLD BESIDE NEW IN THE SAME MESSAGE AS THE PUSH'S SHA, before anything else of C4 is pushed. The Gallery's list measured
   WITH TILES before anything of it changes; the DM screen with no settlement measured SIGNED IN; where a measure cannot be had on the
   local build, say so and change nothing there. DONE, push 58 (the section CURES AFTER 12).
-- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it. NEXT.
+- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it. PART ONE, THE MEASURE, DONE (push 59: the table in
+  the section CURES AFTER 12; the tool `tools/c3Order.measure.mjs`, addresses as the front page links them). NEXT, FOR A SUCCESSOR:
+  PART TWO, THE BUILD, from that table: the heads stand alike already; move Economy's and Institutions' italic line out of the head
+  into the opening lines (words letter for letter, body face and size); on every page put the count line after the opening lines,
+  then the categories with bare numbers, then the filter directly above its list (Institutions and Living world have the filter
+  before the categories; Operations' filter carries numbers in brackets); one heading class for a section's heading (Size and
+  region's `h2.cx-sec` against the bare `h2` elsewhere: measure which is the kit's and take it). Files by reading:
+  `src/components/CompendiumPanel.jsx` and the section bodies under `src/components/compendium/` (`CatalogTabs.jsx`,
+  `CatalogHubs.jsx`, `RegistryHubs.jsx`, `CompendiumRoll.jsx`), `src/styles/compendiumPage.css`. NO WORD CHANGES. Pictures old
+  beside new at 1440 and 390 of every page that moves; one message with the sha and the table.
 - (26), THE MERGER'S, as CURES AFTER 10'S PLACE below words it.
 Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER. LEFT AS THEY ARE,
 by the chair's word: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5's list); the Guide's line that
@@ -457,7 +466,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 58 | (this commit) | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
+| 59 | (this commit) | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
+| 58 | `3b03fd31a835` | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
 | 57 | `bc20ce6939a9` | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
 | 56 | `2390f3e0ee95` | STATE alone: the chair's C7 (04:55 UTC, received after the close) written into the RESUME PLAN |
 | 55 | `472d12205dad` | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
@@ -1097,6 +1107,36 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 12
+
+CURES AFTER 12 CLOSED NEAR ITS LINE after push 59 (C7 and C4 part two built; C3's measure pushed; C3's build and (26) for a successor,
+by the RESUME PLAN's CURES AFTER 12'S PLACE).
+
+PUSH 59, C3 PART ONE, THE MEASURE (nothing built). At 1440 on the built site (this lane after push 58), by `tools/c3Order.measure.mjs`:
+the sheet's parts in their order on each section page, down to the first part of the list. EVERY PAGE'S HEAD IS ALREADY ONE ORDER:
+the stamp "Back to the Compendium" (`div.cx-back`), the head (`header.sg-head`: the crumb "COMPENDIUM <SECTION>", then the title),
+the label "SEARCH THIS SECTION" over the search field (`div.cx-hubsearch`); NO RULE between the head and the body on any page. THE
+BODIES:
+
+| page (address) | in the head after the title | the body's parts, in order |
+|---|---|---|
+| Size and region (`tiers`) | nothing | opening line (`cx-note`); the sizes (`dl.sg-fields`); sections under `h2.cx-sec` (trade routes, monster threat, terrain), each with its line and fields. No count, no categories, no filter |
+| Economy (`economy`) | AN ITALIC LINE "How prosperity is made, traded, and stressed" (to move to the opening lines) | an empty `div`; the categories with numbers (`nav.sg-index`, "Prosperity 7 ..."); the sections. No count line, no filter |
+| Powers (`powers`) | nothing | opening line (`cx-note`); categories with numbers (`nav.sg-index`); the filter ("All Economic Military ...", `cx-filters`); the list. Holds the order |
+| Institutions (`institutions`) | AN ITALIC LINE "Every institution a settlement ca..." (to move) | the count line and opening together (`cx-lead`, "282 institutions Each institution appears ..."); THE FILTER ("All sizes Thorpe ...") BEFORE the categories (`nav.sg-index`, "Economy 80 ..."); the sections. Breaks: filter not directly above its list |
+| Magic and religion (`magic-and-religion`) | nothing | categories with numbers (`nav.sg-index`); sections under a bare `h2`. No opening line, no count, no filter |
+| Stress and stability (`stress`) | nothing | the categories as a plain `div` ("Stresses 15 Settlement Stability 4 ...", not the `nav.sg-index` the others use); the sections |
+| Calamity (`calamity`) | nothing | an anchor `div`; opening line (`cx-note`); categories with numbers (`nav.sg-index`); the sections. Holds |
+| Neighbors (`neighbours`) | nothing | the opening line as a plain `div` ("Before a settlement is forged ..."); the sections |
+| Operations (`operations`) | nothing | an anchor; two opening lines (`cx-note`); the count line "79 operations" (`cx-lead`); then (below the measure's cut) its filter, whose words carry counts in brackets (the chair's measure) |
+| Living world (`living-world`) | nothing | an anchor; opening line (`cx-note`); A FILTER ("Show keys", `cx-filters`) BEFORE the categories (`nav.sg-index`, "The 16 measures 16 ..."). Breaks as Institutions |
+| A to Z (`a-z`) | nothing | the letters with numbers as a plain `div` ("A 9 B 5 C 21 ..."); the list |
+
+WHAT THE ORDER ASKS, BY THIS TABLE: (1) Economy's and Institutions' italic lines leave the head for the opening lines; (2) the count
+line ("282 institutions", "79 operations", and the A to Z's "148 entries" by the chair's measure) after the opening lines, its number
+bold and noun plain; (3) the categories as one device (`nav.sg-index`) on Stress, A to Z, and wherever a plain `div` draws them; (4)
+the filter directly above its list (Institutions, Living world), no numbers in it (Operations); (5) one heading class (Size and
+region's `h2.cx-sec` against the bare `h2` elsewhere). "The rule" of the order stands on no page today: the smallest reading is the
+grammar's `hr.sg-rule` after the search; for the chair to rule before it is added (FOR STRIKING if built).
 
 PUSH 58, C4 PART TWO, ONE RULE FOR NARROW AND WIDE (the owner, about 04:10 UTC: "I would ask that you set consistent rules on what
 pages get narrow layout/format vs wide"; Z-14 point 5).
