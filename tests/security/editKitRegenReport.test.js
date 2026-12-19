@@ -72,15 +72,29 @@ describe('(iii) and (iv) the maker\'s words', () => {
 function relId(r) { return CARD_KINDS.relationship.idOf(r); }
 function evId(e) { return CARD_KINDS.event.idOf(e); }
 
-describe('held for the owner: no page prints the report yet', () => {
-  it('the card that says what a regeneration changed draws the same with the report as without it', async () => {
+describe('the block drawn on the card that says what a regeneration changed', () => {
+  const hand = { hidden: [{ kind: 'npc', name: 'Anselm' }, { kind: 'relationship', name: 'Ada and Bram' }, { kind: 'conflict', name: 'The toll' }, { kind: 'event', name: 'The Long Flood' }],
+    showingsTaken: [{ name: 'Ada' }], wordsStand: [{ part: 'part:history.founding', name: 'Founding' }], wordsGone: [{ part: 'card:event:x', name: 'The Fire' }] };
+  const draw = async (delta) => {
     const React = (await import('react')).default;
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { default: RegenerationDeltaCard } = await import('../../src/components/primitives/RegenerationDeltaCard.jsx');
-    const hand = { hidden: [{ kind: 'npc', name: 'Anselm' }], showingsTaken: [{ name: 'Ada' }], wordsStand: [{ part: 'part:history.founding', name: 'Founding' }], wordsGone: [{ part: 'card:event:x', name: 'The Fire' }] };
-    const delta = { preservedCanon: [{ id: 'n1', name: 'Bram', kind: 'npc' }] };
-    expect(renderToStaticMarkup(React.createElement(RegenerationDeltaCard, { delta: { ...delta, hand } })))
-      .toBe(renderToStaticMarkup(React.createElement(RegenerationDeltaCard, { delta })));
-    expect(renderToStaticMarkup(React.createElement(RegenerationDeltaCard, { delta: { hand } }))).toBe('');
+    return renderToStaticMarkup(React.createElement(RegenerationDeltaCard, { delta }));
+  };
+  it('one line a thing, under its label, in the card\'s own form', async () => {
+    const html = await draw({ preservedCanon: [{ type: 'npc', label: 'Bram' }], hand });
+    expect(html).toContain('Your hides and words (7)');
+    for (const line of ['Still hidden: Anselm, new here', 'Still hidden: Ada and Bram, a new tie', 'Still hidden: The toll, a new conflict',
+      'Still hidden: The Long Flood, regenerated', 'No longer shown: Ada&#x27;s secret', 'Your words kept: Founding',
+      'Your words wait: The Fire is gone. They return if it does.']) expect(html).toContain(line);
+  });
+  it('shown only where a list holds a thing; the rest of the card is as it was', async () => {
+    const delta = { preservedCanon: [{ type: 'npc', label: 'Bram' }] };
+    const empty = { hidden: [], showingsTaken: [], wordsStand: [], wordsGone: [] };
+    expect(await draw({ ...delta, hand: empty })).toBe(await draw(delta));
+    expect(await draw({ ...delta, hand: { ...empty, showingsTaken: [{ name: 'Ada' }] } })).toContain('Your hides and words (1)');
+    // a regeneration that changed nothing else still tells the maker where the hand stands
+    expect(await draw({ hand: { ...empty, wordsGone: [{ part: 'card:event:x', name: 'The Fire' }] } })).toContain('Your words wait: The Fire is gone.');
+    expect(await draw({ hand: empty })).toBe('');
   });
 });

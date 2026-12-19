@@ -141,3 +141,4 @@ export function regenerationHandReport({ section, before, after, overridesBefore
   }
   return { hidden, showingsTaken, wordsStand, wordsGone };
 }
+

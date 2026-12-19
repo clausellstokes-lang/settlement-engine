@@ -189,7 +189,10 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 
 ## WORDS, old beside new
 
-- K6.1 (3), THE REPORT (EDIT KIT 3): its lines DRAFTED AND HELD FOR THE OWNER, sent to the chair by message; no page prints them.
+- K6.1 (3), THE REPORT (EDIT KIT 3), every line NEW (old: none; the card had no such block), RULED BY THE CHAIR at 23:49 UTC AND
+  HELD FOR THE OWNER: the label "Your hides and words"; "Still hidden: {name}, new here"; "Still hidden: {A} and {B}, a new tie";
+  "Still hidden: {issue}, a new conflict"; "Still hidden: {name}, regenerated" (an event, a tension); "No longer shown: {name}'s
+  secret"; "Your words kept: {name}"; "Your words wait: {name} is gone. They return if it does."
 
 - K5, THE EDITING PAGE (EDIT KIT 2), every word NEW: the drawing's "Editing", "Cancel", "Save", "Saving…", "Leave this edit?",
   "This edit is not saved and will be lost.", "Keep editing", "Discard and go back", "Put back the original words"; DRAFTED FOR THE
@@ -244,6 +247,9 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
   own key adds (the chair's word of 23:49 UTC).
 
 ## CHOICES MADE, FOR STRIKING
+
+- K6.1 (3) (EDIT KIT 3): the report's block opens the card by itself where a regeneration changed nothing else (unlike the DM's
+  fields, which never summon the card): the maker is told where the hand stands; the header's count of changes is unmoved.
 
 - K6.1 (EDIT KIT 3): on a row the veil never marked, a regeneration marks nothing: a showing is taken out there and none is
   added (which fails closed; STANDS by the chair's word of 23:49 UTC); a member's hide is carried in the entry's own spelling.
@@ -326,6 +332,8 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 - K6.1 (3) (EDIT KIT 3): `src/store/settlementRegenAction.js`, GRANTED: one helper `savedRowOf` above the action's doc block; in
   the action, the row's overrides read before the regeneration (`rowBefore`, `overridesBefore`, `preservation`), the people's
   branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.
+- K6.1 (3) (EDIT KIT 3): `src/components/primitives/RegenerationDeltaCard.jsx`, GRANTED for the block alone: one import, the
+  block's lines added to `countItems`, and one `Section` before the summary lines.
 - K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
   beside the server's `set_dossier_eye` by an agreement case after the merge.
 
@@ -460,8 +468,12 @@ I. K6 (security by guarantee; a pushed file says only: "when a town's people or 
      3, one push: the carry, the kit's reader of closed cards and the report read a member's entry that hides the person on a row
      the veil never marked as on a marked one; such a row stays unmarked. Case `tests/security/editKitUnmarked.test.jsx` 6, 4 red
      first on `57bfeec5`; four plants, each red, sha256 equal after.
+   - K6.1 point 3's BLOCK, DRAWN (EDIT KIT 3, the chair's ruling of 23:49 UTC): one more group of
+     `primitives/RegenerationDeltaCard.jsx`, its label as the card's other labels, one line a thing, shown only where a list holds
+     a thing; its lines in `src/domain/editKit/regenerationReportLines.js`, which imports nothing (the card carries no byte of the
+     read). The case that pinned the card unchanged is re-pointed to the block as drawn (`editKitRegenReport.test.js` 8, 2 red
+     first on `517256a1`; three plants, each red, sha256 equal after).
    - NOT BUILT, BY LABEL ONLY (each ruled by message; THE CHAIR SENDS IT AGAIN to the successor):
-     * K6.1 point 3's block on the card, after the chair's word on the drafted lines (sent by message).
      * K6.1 point 4, THE COUNT OF HIDDEN THINGS (ruled at 21:31 UTC); its push ends the turn with the drafted lines and ONE
        MEASURE BY MESSAGE ONLY (ruled at 21:31 UTC).
    A successor starts at the first NOT BUILT label, from the chair's message, after `npm ci` and these by name, all green at
