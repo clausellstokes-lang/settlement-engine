@@ -19,7 +19,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { t } from '../../copy/index.js';
 
@@ -295,7 +295,10 @@ export default function AccountSeatTransferPanel({ auth }) {
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               )}
-              {(incoming.state === 'nominee_verified' || incoming.state === 'awaiting_payment') && (
+              {/* THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the
+                  code field goes with its launch-locked button (the chair's ruling of 00:08 UTC on 2026-12-19, row 8); the
+                  statement above stays. */}
+              {(incoming.state === 'nominee_verified' || incoming.state === 'awaiting_payment') && launchControlsShown() && (
                 <div>
                   <Row label="Verification code">
                     <input aria-label="Verification code" style={codeInputStyle} value={nomineeCode}

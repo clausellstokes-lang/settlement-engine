@@ -14,6 +14,7 @@
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, render, fireEvent } from '@testing-library/react';
 // THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
 // below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.

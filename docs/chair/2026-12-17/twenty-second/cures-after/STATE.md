@@ -57,7 +57,7 @@ A successor on another account starts here alone.
 CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18):
 "For now we can hide the purple buttons because that's for launch". RULED by the chair (23:50 UTC): every control in the launch skin
 is drawn no more until launch, by ONE switch in `src/lib/launchGate.js` (no import added), false unless the build carries one named
-value; the purchase gate and the checkout's refusal unchanged. UNIT P1 (THE CENSUS) DONE, push 40: `LAUNCH-CENSUS-P1.md` beside
+value; the purchase gate and the checkout's refusal unchanged. UNIT P1 (THE CENSUS) DONE, push 40; RULED at 00:08 UTC on 2026-12-19 (see the section CURES AFTER 9: UNIT P2, which supersedes the plan below where they differ); P2 PART 1 BUILT, push 41; P2 PART 2 WAITS FOR THE MERGER'S TIP: `LAUNCH-CENSUS-P1.md` beside
 this file, sent to the chair; it names six questions for the chair's ruling (the AI pass that wears the skin and works; the
 unskinned "At launch" lines; the Rumors tab; what stands round a hidden control; the pill on an unskinned host; the switch's name)
 and the test seam (a setup file and a line of `.env.e2e`). NEXT: UNIT P2, ON THE CHAIR'S RULING OF THE CENSUS AND ONLY UPON A PLAIN
@@ -284,7 +284,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 40 | (this commit) | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
+| 41 | (this commit) | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
+| 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
 | 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
 | 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
 | 37 | `d2171278f`, `b9beebe24`, `742b28509`, `4c74b513d`, (this commit) | CURES AFTER 8: L32 (35 closed lanes' files anchored); L33 (the security case, that one); L43 `galleryCountWords` re-aimed and `tuningRegister`'s two rows banked; L35, L40 to L42 closed; the owner's four named; the census measured and sent; STATE |
@@ -904,6 +905,71 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
+
+THE RULING, as received: WHILE THE SWITCH IS OFF, THE LAUNCH SKIN IS DRAWN NOWHERE. (A) a control that only launch opens is not
+drawn; (B) a thing that works and wore the skin stays in its own kind and takes the skin back with the switch on; (C) a thing
+that is not purple stays as it reads. The switch: `launchControlsShown(env)` in `src/lib/launchGate.js`, true when
+`purchasesOpen(env)` or when the build carries `VITE_LAUNCH_CONTROLS_SHOWN` exactly `'true'`. The seam: no global setup file; each
+unit file that reds with the switch off gets one line of its own; `.env.e2e` unchanged, the browser cases that wait for a hidden
+control re-pointed to its absence. No ceiling raised.
+
+PART 1, BUILT ON THE LANE'S OWN TIP (before the merger's tip; push 41):
+- THE SWITCH (`src/lib/launchGate.js`, no import added). Case `tests/lib/launchControlsShown.test.js` (5): red on the base (no such
+  export), green after; plant (the `purchasesOpen(env) ||` arm out) reds "hides nothing once purchases are open".
+- (A) THE SHARED BUTTON (`primitives/Button.jsx`): a Button carrying the pill draws nothing while the switch is off (after the
+  hooks). This covers rows 1, 5, 9, 10, 11, 20 and the buttons of rows 7, 8, 12 with no change at their sites.
+- (A) THE TEASER (`primitives/LaunchGatedExport.jsx`): a gated teaser whose control is a Button, or marks itself
+  `launchSkinned`, is not drawn; a control drawn as a plain line ("At launch", rows 23 and 26) is untouched (C). Rows 2, 3.
+- (B) ROWS 21 AND 22: `DossierNarrativeButtons.jsx` (Generate Narrative, Regenerate) and `WelcomeCreditCard.jsx` (Narrate this ...)
+  take `variant="ai"` while the switch is off, `"launch"` when on. No word changed; the welcome card stands whole.
+- (B) ROW 39: `AvailableAtLaunchDialog.jsx`'s OK is `variant="primary"` while off, `"launch"` when on. Its word unchanged.
+- RULE (b): row 6 the Account's credit packs block whole, heading and intro with it (`AccountSubscriptionSection.jsx`); row 7 the
+  auto-reload panel whole (`AccountAutoReloadPanel.jsx`), EXCEPT where the stored setting is on: turning it off is never a purchase,
+  so the panel stays for that account and its save appears once the box is unticked (CHOICE, FOR STRIKING: the panel's own
+  one-way rule kept); row 8 the code field goes with its button, the statement "You have been offered Founder chair #N for $99."
+  stays (`AccountSeatTransferPanel.jsx`); row 12 the buy cells and the buy column's head (`PricingTierCards.jsx`, `PricingPage.jsx`);
+  row 14 the upgrade moment whole (`PricingMomentCard.jsx`); row 11 the plan's button goes, its column stands (the Button).
+- ROW 27 CORRECTED: the census was wrong. The Rumors tab is already drawn in the ordinary ink (CURES LOOK 2 unit (28), the owner's
+  word of 2026-12-16; `OutputContainer.jsx` gives it no tone). Only War and Faith take the launch tone, and both are hidden by
+  `WAR_TAB_SHOWN`/`FAITH_TAB_SHOWN` false: NOTHING BUILT. Inside the Rumors tab: the pill is drawn only while the Realm is open
+  (closed today) and is no control; the Realm's mark stays as it reads.
+- ROWS 28 TO 38 AND 40 (closed doors, constants off, no caller): carried by the shared Button and the teaser for nothing where they
+  use them (rows 29 to 37's Buttons and teasers); NOTHING BUILT BY HAND for them: the map's `IconButton`, `MobileTabStrip`'s launch
+  tab, `ActionRail`'s launch row, the Compendium tile's `data-skin`, the Faith `Verb launch`, `LookRail`'s samples. No reader can reach
+  them today; when a door opens, these are the places that still draw the skin by hand.
+- NEW CASES, control by control, red on the base (24 of 30 red there; the six green are the switch-on halves, which assert today's
+  drawing), green after: `tests/components/launchControlsHidden.test.jsx` (the Button, the header menu's Upgrade, the teaser three
+  ways, the dialog's OK, the AI pass, the welcome card), `.account.test.jsx` (rows 5 to 8), `.pricing.test.jsx` (rows 11, 12, 14).
+  PLANTS, one per cure site, twelve, each red, each file's sha256 equal after: the switch's open arm, the Button's return, the
+  teaser's return, the two AI variants, the dialog's variant, the packs block, the auto-reload return, the seat code field, the buy
+  head, the buy cell, the moment card.
+- THE SEAM (i): the 68 unit files that read the pill, the skin or the gate were run with the switch off: 20 files went red that are
+  green on the base, plus `launchLock.upsells` (1 red on the base, 9 after). Each took ONE LINE: `import.meta.env.
+  VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // ...` after its vitest import (a `vi.stubEnv` would be undone by the files that call
+  `vi.unstubAllEnvs()`); the two that mock `launchGate.js` without `importOriginal` (`exportLaunchTeaser`, `exportLaunchTeaserMapPack`)
+  took `launchControlsShown: () => true` in their factory. NO ASSERTION CHANGED. The files: accountAutoReload, accountMenuRows,
+  accountRuled8Reads, buttonLaunchSkin, createFormFrame, draftActionsInTheBox, engineAbsentBindingSample, engineAbsentContentSample,
+  engineAbsentInstantWorld, exportGalleryException, exportLaunchTeaser, exportLaunchTeaserMapPack, launchGatedExport,
+  launchLock.account, launchLock.dossier, launchLock.libraryHeaderLanding, launchLock.pricing, launchLock.upsells, lookSiteButtonCorner,
+  oneDoorOneMark (all `tests/components/`), `tests/ui/accountSubscriptionSectionCta`. After: the 68 files show exactly the base's
+  four reds (launchLock.upsells "GalleryDetail: the non-premium Import (premium) step", editorHalo A2a and A2b, wordsBuildC
+  "after-base: site-library"), all on THE LIST, none touched.
+- (iii) FIRST PAINT, MEASURED (`VERIFY_DIST=1` `tests/build/vendorPdfLazy.test.js`, each tree built fresh): the closure was ALREADY
+  OVER its ceilings on the base (L25 of THE LIST): raw 1,322,866 B against 1,175,492; gzip 415,779 against 373,999; Brotli 348,366
+  against 313,994. With part 1: raw 1,322,978 (+112), gzip 415,790 (+11), Brotli 348,429 (+63). The switch did not put first paint
+  over (it stood over); no ceiling raised; the rise is FOR THE OWNER'S SIGNING beside L25.
+
+PART 2, WAITING FOR THE MERGER'S TIP (the chair's word: a plain merge of `lane/fifth-join-2026-12-13` once its tip lies beyond
+`3dec08d47583` and its STATE says the thirteenth merge's first batch is pushed; at 00:25 UTC it stood at `3dec08d47583`): row 4 (the
+campaign's menu: its export rows' `ExportItem` marks itself `launchSkinned`; a menu left with one row is not drawn and "Import notes"
+stands in its place in the menu button's kind, `CampaignFolder.jsx`); the browser cases re-pointed (ii) (`look-buttons-guarantees`,
+`flow-d-export`, `visual-polish`, `box-action-lines`, and any of `draft-actions-box`, `flow-b-auth-credits-ai`,
+`phone-horizontal-overflow` that waits for a hidden control), each run first on the merged tree with the switch off; the pictures
+(1440 and 390, before beside after: the Library with a frozen settlement at its limit, Pricing, the Account's Subscription, a
+dossier's Actions, a Gallery settlement's page, a dossier with the narrative buttons, the Rumors tab on both strips, the launch
+dialog open, the campaign's menu place; no picture carries the two rows known by their catalogue ids); then the table to the chair.
 
 ## CURES AFTER 8
 

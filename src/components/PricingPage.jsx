@@ -34,7 +34,7 @@ import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
-import { purchasesOpen } from '../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../lib/launchGate.js';
 // The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
 // page's chunk and never with the landing's first paint.
 import '../styles/siteGrammar.css';
@@ -337,7 +337,9 @@ export default function PricingPage({ onNavigate }) {
                 <tr>
                   <th scope="col">{tp('band3.packs.heads.pack')}</th>
                   <th scope="col" className="sg-num">{tp('band3.packs.heads.each')}</th>
-                  <th scope="col"><span className="sg-vh">{tp('band3.packs.heads.buy')}</span></th>
+                  {/* The buy column's head stands only over the buy cells: hidden with them while the launch controls are
+                      (lib/launchGate.js :: launchControlsShown; the chair's ruling of 00:08 UTC on 2026-12-19, row 12). */}
+                  {launchControlsShown() && <th scope="col"><span className="sg-vh">{tp('band3.packs.heads.buy')}</span></th>}
                 </tr>
               </thead>
               <tbody>

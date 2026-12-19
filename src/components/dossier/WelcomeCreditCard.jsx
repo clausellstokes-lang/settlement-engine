@@ -25,6 +25,7 @@ import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { sans, FS, SP, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
@@ -169,8 +170,9 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
           <div>Cost: <s>5 credits</s></div>
           <div style={{ fontWeight: 700, color: SLATE }}>This one: free</div>
         </div>
-        {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39). */}
-        <Button variant="launch" size="md" onClick={onNarrate}>
+        {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39) while the launch controls are drawn; it works
+            today, so with the switch off (lib/launchGate.js) it is drawn as the AI kind, its words unchanged. */}
+        <Button variant={launchControlsShown() ? 'launch' : 'ai'} size="md" onClick={onNarrate}>
           {`Narrate this ${tierNounFor(settlement?.tier) || 'settlement'}`}
         </Button>
         <Button variant="ghost" size="sm" onClick={onLater}>
