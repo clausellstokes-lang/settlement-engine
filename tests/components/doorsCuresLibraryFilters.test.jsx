@@ -44,10 +44,11 @@ afterEach(cleanup);
 describe('the doors closed: "At war" and "Has deity" are neither drawn nor applied', () => {
   test('the chips: "At war" and "Has deity" absent; "Has neighbors" and "In crisis" stand', () => {
     const chips = toolbar();
-    expect(chips).toContain('Has neighbors');
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(chips).toContain('Has neighbours');
     expect(chips).toContain('In crisis');
-    expectAbsentWithAnchor(chips, 'At war', 'Has neighbors', 'the Library chips, doors closed');
-    expectAbsentWithAnchor(chips, 'Has deity', 'Has neighbors', 'the Library chips, doors closed');
+    expectAbsentWithAnchor(chips, 'At war', 'Has neighbours', 'the Library chips, doors closed');
+    expectAbsentWithAnchor(chips, 'Has deity', 'Has neighbours', 'the Library chips, doors closed');
   });
 
   test('a state naming a withheld filter narrows nothing, and is not counted', () => {

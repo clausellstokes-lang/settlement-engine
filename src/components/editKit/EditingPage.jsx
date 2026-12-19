@@ -234,7 +234,7 @@ export default function EditingPage({ address }) {
             <span className="ek-tools__rule" aria-hidden="true" />
             {choices('Size', SIZES, SIZE_NAMES, look.size, 'size', (v) => <span className={`ek-size-${v}`}>A</span>)}
             <span className="ek-tools__rule" aria-hidden="true" />
-            {choices('Color', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
+            {choices('Colour', INKS, INK_NAMES, look.ink, 'ink', (v) => <span className={`ek-dot ek-dot--${v}`} />)}
           </span>
           {linkOpen && (
             <span className="ek-tools__link">

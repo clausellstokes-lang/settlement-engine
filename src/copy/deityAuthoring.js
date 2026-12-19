@@ -39,7 +39,7 @@ export const deityAuthoring = {
     rankHint:       'The faith’s reach. A MAJOR orthodoxy anchors religious authority and can tighten a realm’s magic legality; MINOR worship lends modest authority; a CULT is a fringe following with little sway.',
     // Portfolio (free-text flavor, ZERO mechanics).
     portfolioLabel: 'Portfolio',
-    portfolioHint:  'What the god is “of”, in your own words: its sacred domains, myths, the tone of its worship. Pure flavor: it rides the deity onto a settlement for display and NEVER changes the simulation.',
+    portfolioHint:  'What the god is “of”, in your own words: its sacred domains, myths, the tone of its worship. Pure flavour: it rides the deity onto a settlement for display and NEVER changes the simulation.',
     portfolioPlaceholder: 'e.g. Sunrise oaths, honest courts, and the first seed of spring.',
     // Domain (short display sphere).
     domainLabel:    'Domain',
@@ -58,7 +58,7 @@ export const deityAuthoring = {
     stance: {
       goodConsolidated: 'Good-aligned faiths tend to consolidate with one another and direct hostility toward evil rivals.',
       evilTransactional: 'Evil-aligned faiths contest rivals of every stripe and cooperate only transactionally. Their pacts are betrayal-priced.',
-      neutral:          'A neutral faith neither crusades nor schemes against its neighbors.',
+      neutral:          'A neutral faith neither crusades nor schemes against its neighbours.',
     },
     synergy: {
       lawful:  'A lawful creed props a traditional ruler’s divine mandate. Legitimacy leans on the throne.',
@@ -104,7 +104,7 @@ export const deityAuthoring = {
     dormant:        'Dormant',
     latentLabel:    'Latent pantheon in every seed',
     latentDetail:   'Every settlement is generated with gods already latent in its seed, identical for every account. Tier never touches generation.',
-    authoredDetail: 'Your homebrew pantheon exists in the catalog.',
+    authoredDetail: 'Your homebrew pantheon exists in the catalogue.',
     assignedLabel:  'Assigned to a settlement',
     assignedDetail: 'A deity must be a settlement’s patron before its worship can affect local state.',
     dynamicsLabel:  'Dynamics advancing',

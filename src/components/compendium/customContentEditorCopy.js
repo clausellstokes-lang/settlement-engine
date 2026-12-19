@@ -10,7 +10,7 @@ import { td } from '../../copy/deityAuthoring.js';
 export const CUSTOM_CONTENT_FIELD_HINTS = Object.freeze({
   category: 'Which part of settlement life this belongs to and where it appears in the dossier. This classifies presentation; it does not add an unregistered simulation rule.',
   authority: 'Describes the kind of power associated with this content. It is currently presentation-only and does not silently change leadership power.',
-  defenseRole: 'Describes a defensive role for presentation and future registered operations. It does not change defense totals unless a named consumer is added.',
+  defenseRole: 'Describes a defensive role for presentation and future registered operations. It does not change defence totals unless a named consumer is added.',
   essential: 'Always eligible when its tier gate passes, rather than entering only through a probability roll.',
   foodImpact: 'Whether this raises local food supply or adds daily food demand. Once its activation gate is met, the canonical food-security writer applies it exactly once.',
   satisfies: 'The trade category this good can satisfy. Registered demand categories are mechanical; a custom category remains presentation until a consumer is registered.',

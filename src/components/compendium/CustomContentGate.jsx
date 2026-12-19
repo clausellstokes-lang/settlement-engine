@@ -49,7 +49,7 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
         fontSize: FS.md, color: SEC, lineHeight: 1.55, marginBottom: 16,
         maxWidth: 460, margin: '0 auto 16px',
       }}>
-        Build your own institutions, resources, stressors, trade goods, power presets, and defense
+        Build your own institutions, resources, stressors, trade goods, power presets, and defence
         scenarios. Custom content is synced to your account and available across devices.
       </div>
 

@@ -188,8 +188,9 @@ describe('CommandPalette — map-lens commands (DESK-5)', () => {
     const toggleLayer = vi.fn();
     mockState = { ...mockState, toggleLayer };
     render(<CommandPalette onClose={() => {}} />);
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'travelers' } });
-    const option = await screen.findByRole('option', { name: /Toggle the travelers lens on the map/ });
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'travellers' } });
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    const option = await screen.findByRole('option', { name: /Toggle the travellers lens on the map/ });
     fireEvent.click(option);
     expect(navigate).toHaveBeenCalledWith('map');
     expect(toggleLayer).toHaveBeenCalledWith('travelers');

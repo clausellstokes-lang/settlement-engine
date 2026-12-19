@@ -59,7 +59,7 @@ export default function CatalogPicker({
   if (!open) {
     return (
       <Button variant="gold" size="sm" icon={<Plus size={11}/>} onClick={() => setOpen(true)} style={{ marginTop:6 }}>
-        {triggerLabel || `Add from catalog (${items.length} available)`}
+        {triggerLabel || `Add from catalogue (${items.length} available)`}
       </Button>
     );
   }
@@ -69,8 +69,8 @@ export default function CatalogPicker({
       {/* Search bar */}
       <div style={{ display:'flex', alignItems:'center', gap:6, padding:'6px 8px', borderBottom:`1px solid ${BORDER}` }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- focus the search field when the picker panel expands */}
-        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={placeholder || 'Search catalog...'} aria-label={placeholder || 'Search catalog'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
-        <IconButton Icon={X} label="Close catalog" tone="ghost" size="md" onClick={collapse}/>
+        <input value={query} onChange={e => setQuery(e.target.value)} placeholder={placeholder || 'Search catalogue...'} aria-label={placeholder || 'Search catalogue'} autoFocus style={{ flex:1, border:'none', background:'transparent', fontSize:chromeFontSize(FS.xs, mobile), fontFamily:sans, color:INK, outline:'none' }}/>
+        <IconButton Icon={X} label="Close catalogue" tone="ghost" size="md" onClick={collapse}/>
       </div>
 
       {/* Category filter pills */}

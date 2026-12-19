@@ -247,7 +247,7 @@ function TownRumors({ settlement }) {
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
-        {`Rumors in ${settlement?.name || 'this settlement'}`}
+        {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} />)}
