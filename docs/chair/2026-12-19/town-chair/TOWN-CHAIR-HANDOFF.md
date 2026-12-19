@@ -1268,3 +1268,14 @@ town chair's bounds rules otherwise.
     (institutionsHelpers.js, InstitutionsTab.jsx's two rows), for THE CHAIR to open. Bounds proposed per trait; words
     drafted; the one American word among the town lanes' own is "Defense" (the bookmark page's name, shared with the
     combined copy). ASKED OF THE CHAIR: the add as proposed, the opening for (PC), the bounds, the words, "Defense".
+- **TC-63 THE CHAIR RULES THE MEASURE; TOWN PAGES 6 BUILDS** (written 17:24 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 17:25 UTC: (a) YES to the blank add-person (name, role, title, category, institution,
+    memberships, rank; no looks, no gender), the institution's face drawn whole as before; moved cases keep any readers'
+    guard with a typed value. (b) institutionsHelpers.js and both rows of InstitutionsTab.jsx OPENED for (PC); the
+    maker's side red first; the readers' side from the real answer of the readers' door and the preview, with a plant;
+    THE CHAIR reads it whole before any merge. (c) BOUNDS PASSED: role 40, temperament 30, flaw 30, each goal part 160,
+    secret 200, presentation 160, hook 180. (d) WORDS PASSED: "{Heading} in your own words"; "Set"; "This can be at most
+    {n} characters."; "These words cannot be used. Pick others."; "This has a character that cannot be used.";
+    "Connections:"; no "Draw a name". (e) "Defense" printed in townPages.js becomes "Defence"; weightWorking.js's keys
+    stay. The builder's choices for striking stand.
+  - 2. Sent to TOWN PAGES 6: (PB), (PT), (PC) and the spelling, each its own push; pictures with the last.
