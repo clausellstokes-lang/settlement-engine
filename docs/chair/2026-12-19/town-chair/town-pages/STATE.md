@@ -771,9 +771,7 @@ THE CHAIR'S WORD OF 17:25 UTC passed the measure: (PB), (PT) with bounds and wor
   cases RE-AIMED (each with a note): the options are the house's picks, the role and the name are lines.
 - RUN BY NAME: the 46 files of push 1 with personTyped, goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay and
   styleLaw: 52 files, 763 of 763 green (townPagesTradeMark green this time: its red of push 1 is not steady).
-- ANSWERED BY THE CHAIR at 17:47 UTC: the goal's lines through npcGoalShownOf (push 5); the secret's line on the maker's own
-  page alone, SECURITY CLASS, built and held for THE CHAIR's read by message. Until it is pushed, the secret's line starts
-  empty and shows only words written in this sitting.
+- ANSWERED BY THE CHAIR at 17:47 UTC: the goal's lines through npcGoalShownOf (push 5); the secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the chair by message (push 6, passed at 19:09 UTC).
 
 FOR STRIKING (PT): the blot marks an option chosen in this sitting (a lister leaves the option a person holds out of its list,
 so a forged person's present option is on the line but no row of it wears the blot); a typed presentation writes the first
@@ -841,6 +839,12 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
 - RUN BY NAME: the town pages, the door, personNamingRefusal, goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay:
   714 of 715 green; the one red townPagesTradeMark (not steady; red alike on the base before).
 
+### BUILT: THE SECRET LINE (push 6; THE CHAIR's word of 19:09 UTC)
+
+- the secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the chair by message.
+  Cases: `tests/security/townPagesPersonOneDoor.test.jsx` (the secret line's case), `tests/security/townPagesSecretLineReaders.pglite.test.jsx`;
+  one class row in `tests/security/editTabsNpcsSecretEye.test.jsx`, FOR THE MERGER.
+
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
 1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
@@ -854,7 +858,7 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
 
 TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
 (push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
-"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), push 5: the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (built, held for THE CHAIR's read by message), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), push 5: the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (push 6), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
 secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
 "These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
 one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows

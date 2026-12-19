@@ -56,9 +56,10 @@ const REFUSED_TOWN = new Set(['canon_locked', 'custom_content_held']);
 /** Each part's heading as "What changes" names it (a part's words are never printed there). */
 const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
   'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie });
-/** The parts whose present words this page does not print until a step of this sitting writes them (TOWN PAGES 4, choice 1;
- * the secret's line held for THE CHAIR's read). */
-const UNPRINTED = new Set(['secret']);
+/** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
+ * chair by message.
+ * @param {any} c @returns {string} */
+const secretWordsOf = (c) => (typeof c?.secret === 'string' ? c.secret : String(c?.secret?.what || ''));
 /** THE GOAL'S TWO LINES (THE CHAIR's yes of 17:47 UTC on 2026-12-19): the person's present goal, read through the one door every
  * goal print site reads (npcInteriorityRead.js :: npcGoalShownOf); a half the crossed pair's rule withholds starts empty. */
 const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
@@ -266,11 +267,6 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     title: typeof card.title === 'string' ? card.title : '',
   } : null), [card, town]);
 
-  /** Was this part written by a step of this sitting? (a part this page does not print until then) */
-  const writtenNow = (key) => {
-    const [, attribute, part] = /** @type {any} */ (partOf(key));
-    return steps.some((st) => st.change?.kind === 'set-person-attribute' && String(st.change.id) === String(card?.id) && st.change.attribute === attribute && (part == null || st.change.part === part));
-  };
   /** A part's line: on paper, no box; named by its heading; Enter or leaving it writes its words. */
   const line = (key, labelId, standing, bound) => {
     const draft = drafts[key];
@@ -291,10 +287,11 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const roll = (key, sub, labelId) => {
     const listed = lists[key];
     const words = (option) => (key === 'tie' ? nameOf(option) : option);
-    // what stands now; a person's goal and secret only once a step of this sitting writes them (STATE, FOR STRIKING)
+    // what stands now: the goal through the one door, the secret on the maker's page alone, the rest as the lister reads it
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
     const shown = goalPart ? (listed && card ? String(npcGoalShownOf(town, card).goal?.[goalPart] || '') || null : null)
-      : listed && (!UNPRINTED.has(key) || writtenNow(key)) ? listed.current : null;
+      : key === 'secret' ? (listed && card ? secretWordsOf(card) || null : null)
+      : listed ? listed.current : null;
     const standing = shown ? String(words(shown)) : '';
     const held = picked[key] && shown === picked[key].option && !(listed?.options || []).includes(shown) ? picked[key] : null;
     const rows = listed && Array.isArray(listed.rows) ? (held ? [held.row, ...listed.rows] : listed.rows) : null;

@@ -258,3 +258,21 @@ describe('(PT) one line per part, on paper: a pool option is written into it, an
     expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain('Wenna Hartley, Keeper of the eel weir');
   }, 180_000);
 });
+
+describe('the secret\'s line (THE CHAIR\'s yes of 17:47 UTC on 2026-12-19, SECURITY CLASS)', () => {
+  test('on the maker\'s own editing page the line shows the person\'s present secret; words typed there replace the whole secret', async () => {
+    const settlement = forge();
+    const person = settlement.npcs.find((p) => p.id != null && p.secret?.what);
+    seedStore(settlement);
+    const { container } = drawPage(settlement, `person:${galleryMemberKey(person)}`, { ...INERT_KIT, owner: true, editing: true });
+    await waitOptions(container, 'hook');
+    const line = () => container.querySelector('[data-town-part="secret"] textarea');
+    expect(line().value).toBe(person.secret.what);
+    fireEvent.change(line(), { target: { value: 'Sold the weir twice over' } });
+    fireEvent.keyDown(line(), { key: 'Enter' });
+    await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });
+    expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'secret', typed: 'Sold the weir twice over' });
+    expect(watch.calls.at(-1).result.town.settlement.npcs.find((p) => p.id === person.id).secret).toEqual({ what: 'Sold the weir twice over' });
+    expect(container.querySelector('.tp-changes').textContent, '"What changes" names the part, never its words').not.toContain('weir');
+  }, 180_000);
+});
