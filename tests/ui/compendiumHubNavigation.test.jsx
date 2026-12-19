@@ -12,11 +12,17 @@
  * landing. H5 — the old ?tab= / ?mode=custom / #anchor addresses are REPLACED by their
  * section pages; the global search and the A–Z index open section pages (pushed).
  */
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, cleanup, act, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const storeState = {
   getCustomContentCount: () => 0,

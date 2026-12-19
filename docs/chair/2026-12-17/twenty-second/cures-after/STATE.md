@@ -55,9 +55,122 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 02:06 UTC ON 2026
 record's `a6bcd31e8cfa`, sha256 `53f5e946...6647f2`, matched) took the lane at `a83a5bb8beaab7f2a22c3e7555562299b0468608` (read by name;
 checkout equal). Its pushes continue the table below from 45.
 
+CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
+RESUME PLAN's CURES AFTER 11'S PLACE).
+
+CURES AFTER 11 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 04:17 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `ee79457c4b6f`, sha256 `53f5e946...6647f2`, matched) took the lane at `bcfd36268b161b3e15988b87602272c867c4df30` (read by name;
+checkout equal). Its pushes continue the table below from 52; its work is in the section CURES AFTER 11 below.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 11'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 04:17 UTC ON
+2026-12-19 (by seating message). C1 (push 51) RECEIVED AND STANDS, its two choices with it. FIVE UNITS, IN THIS ORDER, EACH PUSHED
+ALONE, FAST TRACK (one message to the chair with each push's full sha, asking nothing, then go on), each with its cases red first, its
+plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from the BUILT site (OLD: the merged base
+`5c76a110ed2d89b59ebde6da8c25565f30a126fb`; the tool `tools/cures11Pictures.shots.mjs` beside this file, servers `vite preview` of each
+`vite build --mode e2e` on 4301 and 4302):
+- C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC: "Hide the custom content button and page"), as CURES AFTER 10'S PLACE
+  below words it. DONE, push 52 (the section CURES AFTER 11).
+- C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8 of the chair's file, newer than the seating message, which named five units: the
+  record puts C6 between C2 and C5). THE OWNER (about 04:22 UTC, letter for letter): "Hide the ask the surveyor button for now".
+  Hidden, not removed, by ONE SWITCH OF ITS OWN in the launch family, closed unless opened, NOT following the purchases' switch;
+  only the tab goes; every other control that opens a Surveyor panel listed for the chair. DONE, push 53.
+- C5, ONE CONTROL TAKEN OFF THE LIBRARY'S DETAIL. THE OWNER (about 03:48 UTC, letter for letter): "Remove the regenerate button.
+  Because now they have access to direct edit abd can go back to the create page". In `src/components/SettlementDetail.jsx`, in the
+  block the Library's detail shows in its edit state, the button "Apply Saved Configuration & Regenerate" (with its arrow) and the
+  line beside it beginning "Restores settings" (lines 538 to 545 on the merged base) leave the page; the row closes up; nothing else
+  of that block moves. Its press calls `onLoad` (`src/components/SettlementsPanel.jsx :: onLoad`, lines 113 to 127). THESE STAY,
+  each held drawn by a case: the History tab's "Regenerate" and the people's reroll on a settlement's page; the draft's own verb on
+  the create page; the narrative's paid verbs; the Realm map's. MEASURE AFTER, one table here: every caller left of `onLoad`, of the
+  store's mark that a draft was loaded from a saved town, and of the create page's banners that read that mark; and the plain answer,
+  by reading: AFTER THE REMOVAL, DOES ANY CONTROL LOAD A SAVED TOWN'S SETTINGS INTO THE CREATE PAGE (the sample's fork, an import, the
+  editing shell)? Unreachable code removed only where a guard asks it, else left and listed; no stored row's shape, no migration. The
+  town editor's two codes that speak of regenerating: not touched; if a page still draws their words, send the chair the file and
+  the words.
+- C4, ONE RULE FOR NARROW AND WIDE (the owner, about 04:10 UTC: "I would ask that you set consistent rules on what pages get narrow
+  layout/format vs wide"). THE CHAIR'S RULE: (a) NARROW is a page that is READ (one column, one form, one entry, one roll); (b) WIDE
+  is a page WORKED ON OR LOOKED ACROSS (cards in a grid, a table of several columns, a tool with a panel beside it); (c) the test: at
+  desk width does anything need to stand side by side? yes wide, no narrow; (d) a wide paper is filled side to side; narrow text
+  never on wide paper; (e) one page, one width, top to foot, never by how much is on it; (f) all pages of one kind one width; (g) a
+  settlement's page keeps its own width, the landing its own; at phone width the two are the same. NARROW: Terms, Privacy, Refunds;
+  About, the Guide, the Roadmap; every Compendium section and entry; the First Hundred and the Founders' Hall; the sign-in mail
+  pages; the purchase's result page; the page not found; the DM screen with no settlement open. WIDE: Create's first screen and its
+  two forms; the Library; the Gallery's list and hubs; Pricing; the Account; the Compendium's front page. CHAIR'S MEASURE at 1440:
+  Create, Library, Compendium front filled (248 to about 1192); PRICING 248 TO 952 (stops about a quarter short). BUILD, measure first:
+  ONE TABLE here, a row for every page `VIEW_GROUNDS` names and every page it does not (its width today, the side-by-side thing or "one
+  column", its width by the rule, at 1440 the paper's box and the words' reach); then (i) the rule written once in
+  `src/config/pageBackgrounds.js` beside `WASH_WIDTHS`, each row's width with its reason in a word or two; (ii) ONE CASE ON THE BUILT
+  SITE at 1440 for every page it reaches (wide filled; narrow column the reading box; measure and tolerance defined from the table and
+  written here; a signed-in page by the site's mock sign-in), red first on the pages that break it; (iii) cures only where the table
+  shows broken: PRICING, where the shortfall is layout alone, the plans and the table below take the sheet's whole box, NO WORD,
+  FIGURE, PRICE, PROMISE, ORDER OF PLANS OR CONTROL CHANGES, its cases green; where the shortfall is a thing the launch switch hides,
+  change nothing and send the measure. A page moved by its row's `width` alone. The paper's outlines, their script and its edge are
+  PAPER 1's: run the script as it stands only where a moved width needs it, and say so. Pictures of every page that moves, Pricing
+  among them; one message with the sha and the table.
+- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it.
+- (26), THE MERGER'S, as CURES AFTER 10'S PLACE below words it.
+Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER. (22) stays held. A find
+about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No word on a screen is the seat's until the chair rules
+it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
+hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). C4 PART ONE, THE MEASURE, DONE (push 55: the table in the
+section CURES AFTER 11; the tool `tools/cures11Widths.measure.mjs`). CURES AFTER 11 CLOSED AT ITS LINE after push 55.
+NEXT, FOR A SUCCESSOR, IN ORDER: C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
+backend stubbed, as `tools/launchP2Pictures.shots.mjs :: stubGallery` does; the local build has no Gallery rows, so its 741 is an
+empty list's); (2) (i) the rule written once in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS`, each row's width with its
+reason in a word or two (every row of `VIEW_GROUNDS` already holds the width the rule gives it: no row moves); (ii) the one browser
+case at 1440 on the built site for every page the table lists (measure and tolerance as proposed under the table), red first on
+Pricing (and on the Gallery if its tiled list stops short); (iii) the Pricing cure, layout alone, as the plan's C4 words it, the
+pictures old beside new at 1440 and 390, one message with the sha and the table. Then C3, then (26).
+
+CURES AFTER 10'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 03:33 UTC ON
+2026-12-19 (by message). (0) Pushes 46 to 49 received; 47 stands and is in the combined copy since round three:
+`5c76a110ed2d89b59ebde6da8c25565f30a126fb` IS THE MERGED BASE FOR PICTURES FROM NOW ON. The two frozen figures go FOR THE OWNER'S SIGNING
+as they stand (rows below, done in push 50). (22) stays held. THE OWNER'S WORDS (2026-12-19): about 03:00 on the Compendium's
+Institutions page "Is the margins appropriate?"; 03:05 "Well make sure all the compendium pages are formatted and laid out
+consistently."; 03:21 "See here, the text is still narrow compared to the margins. We should have each page in long format or narrow";
+03:22 "Hide the custom content button and page". THE CHAIR'S MEASURE at 1440: the front page is the wide sheet (1040, text 944); each of
+the eleven section pages has the reading sheet's box (666, column 552) but PAPER cut for the wide sheet (`src/config/pageBackgrounds.js`:
+compendium hub, section and entry all width 'working'), so about 250 px of blank paper each side. FOUR UNITS, IN ORDER, EACH PUSHED
+ALONE, FAST TRACK (build without waiting), then (c) and (d) of the older plan on the chair's word:
+- C1, THE PAPER: every Compendium page long or narrow, never narrow text on wide paper. The front page stays long; every section
+  page and every entry page narrow, its paper cut to the reading sheet as About and Terms are; the text's column unchanged. Run the
+  outlines' script only if new outlines are needed, and commit what it writes; no painting touched. MEASURE AFTER at 1440 on every
+  section page, one entry page and About: the paper's inner edge and the text's edge each side, to agree with About's within a few px;
+  at 390 nothing moves. A stored pin moved: re-aimed OLD BESIDE NEW in STATE, or FOR THE OWNER'S SIGNING if a stored picture or size.
+  PICTURES old beside new at 1440 and 390: Institutions, one prose section, A to Z, one entry, the front page. One message with the
+  sha, asking nothing; go on.
+- C2, CUSTOM CONTENT HIDDEN, NOT REMOVED, one switch brings it back: the custom content door CompendiumPanel reads if it is the right
+  one, else a switch of the launch family (`src/lib/launchGate.js`); say which and where the owner flips it. (a) hidden: no Custom
+  content tile on the front page, its grid closed up; its address and the two older forms CompendiumPanel honours land on the front
+  page as an unknown section does; in no sitemap or prerender list (a case holds it); the Compendium's search leads nowhere into it.
+  (b) EVERY LINK OR CONTROL ELSEWHERE THAT ONLY OPENS IT (Guide, forge panels, Library toolbar, Home, About, Account, dossier tabs):
+  listed first in STATE (file, words, what it opens); a control whose one job is to open it is hidden by the same switch; a link inside
+  a sentence loses the link and keeps its words where the sentence stays true, else change nothing and send the sentence; A LINE
+  ABOUT A PLAN OR A PRICE IS NOT TOUCHED: name it to the chair. (c) shown again by the switch everything is as today, a case holding
+  both branches by the build's own settings (as push 45). (d) red first, plants, sha256 equal after; pictures old beside new at 1440
+  and 390: the front page and one page that lost a link. One message with the sha; go on.
+- C3, ONE ORDER ON EVERY SECTION PAGE: MEASURE FIRST, one table in STATE, a row a page, each part and where it stands (the chair saw:
+  an italic line under the title on Economy and Institutions only; the count line in three places, "282 institutions", "79
+  operations", "148 entries"; the categories with numbers before the filter on Powers, after it on Institutions; counts in brackets in
+  Operations' filter only; the first heading's class differs on Size and region). THE ONE ORDER, each part only where the page has
+  it: the stamp back to the Compendium; the crumb; the title; the search field under its label; the rule; the opening lines in the
+  body's size and face (Economy's and Institutions' italic lines move here, words unchanged); the count line, number bold, noun
+  plain; the categories with bare numbers; the filter directly above the list, no numbers in it; the list. One heading level is one
+  size, face and room everywhere; one fold (the kit's); one name and value pattern. The categories row stays; NO BOOKMARK on the
+  Compendium. NO WORD CHANGES; a moved sentence keeps every letter. Where a page cannot take the order, say why and build the rest.
+  Entry pages take the same head. Pictures old beside new at 1440 and 390 of every page that moves; one message with the sha and
+  the table.
+- (26), THE MERGER'S: `tests/lint/oneList.walker.test.js` "THE REGISTER ONLY SHRINKS" red on the merged tree and its base: the
+  register's row `british` for `src/components/HowToUse.jsx` counts 1 and the file holds 2 ("Link a Neighbouring Settlement"). Cure
+  by the walker's own rule, red first: the site's spelling is the one the Compendium's page uses in its title; a quoted control's
+  label and its quote change together; a word about a plan or a price goes to the chair.
+Each message says the context used; past two thirds, the RESUME PLAN is brought current first and the chair seats a successor.
+CURES AFTER 10 BROUGHT THIS PLAN CURRENT AT ABOUT TWO THIRDS OF ITS LINE (push 50). C1 DONE (push 51, after the merge of
+`5c76a110ed2d`). NEXT: C2, then C3, then (26).
 
 CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
 (pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
@@ -295,7 +408,15 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 47 | (this commit) | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
+| 55 | (this commit) | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
+| 54 | `c2c783d681fb` | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
+| 53 | `e096ecb25ef3` | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
+| 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
+| 51 | `a0c57290fb` (merge of `5c76a110ed2d`), (this commit) | CURES AFTER 10: C1, the Compendium's section and entry pages on the narrow sheet; an unknown entry's address replaced; the case; pictures; STATE |
+| 50 | `9870b1013e2e` | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
+| 49 | `e6d49a7a8140` | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
+| 48 | `c609ae9f72a3` | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
+| 47 | `3ba307a74d4b` | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
 | 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
 | 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
 | 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
@@ -923,7 +1044,193 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 11
+
+PUSH 55, C4 PART ONE, THE MEASURE (nothing built). At 1440 on the built site (this lane after push 54, `vite build --mode e2e`, `vite
+preview`), by `tools/cures11Widths.measure.mjs`: THE SHEET'S BOX is the `.sg-sheet` inside the `[data-sheet]` wrapper (else the
+wrapper), THE WORDS' REACH the left and right of every text line in `main` outside the header, the footer and hidden parts, the
+outermost fiftieth each side left out. The grammar's boxes: reading 387 to 1053 (666; its column 443 to 997), working 200 to 1240
+(1040; its content 248 to 1192).
+
+| page (view, page) | width today | what stands side by side, or "one column" | width by the rule | sheet box | words' reach | by the rule |
+|---|---|---|---|---|---|---|
+| Terms, Privacy, Refunds | reading | one column | narrow | 387-1053 | 443-994 | holds |
+| About (`about-what-this-is`) | reading | one column | narrow | 387-1053 | 438-995 | holds |
+| the Guide (`about-guide`) | reading | one column | narrow | 387-1053 | 443-990 | holds |
+| the Roadmap | reading | one column | narrow | 387-1053 | 443-986 | holds |
+| the First Hundred | reading | one roll of names | narrow | 387-1053 | 443-981 | holds |
+| the Founders' Hall | reading | one roll of names | narrow | 387-1053 | 443-960 | holds |
+| the sign-in mail pages (`verify-email` measured; `set-new-password`, `confirm-email` the same row) | reading | one form | narrow | 434-1006 | 500-940 | holds (a form's own narrower box inside the reading sheet) |
+| the purchase's result page (`dossier-success`, no session: its not-found state) | reading | one column | narrow | 387-1053 | 463-977 | holds |
+| the page not found | reading | one column | narrow | 387-1053 | 463-977 | holds |
+| the DM screen with no settlement (`screen`, `empty`) | reading | one line | narrow | NOT MEASURED: `/screen` signed out went to `/settlements`; a successor reaches it signed in | | |
+| Create's first screen and two forms (`generate` `first`, `basic`, `advanced`) | working | the sizes and the samples' cards; the forms' fields in columns | wide | 200-1240 | 248-1191 | holds (filled) |
+| the Library (`settlements` `list`), signed in, empty | working | a grid of cards | wide | 200-1240 | 248-1192 | holds (filled, empty too: rule (e)) |
+| the Gallery's list (`gallery` `list`) | working | a grid of tiles | wide | 200-1240 | 248-741 | MEASURED EMPTY (the local build has no Gallery rows): to measure with tiles |
+| the Gallery's hubs (`gallery` `hub`) | working | a grid of tiles | wide | NOT MEASURED (as the list) | | |
+| Pricing | working | the plans side by side; the table of several columns | wide | 200-1240 | 248-952 | BREAKS: stops 240 px short of the content's right edge |
+| the Account, signed in | working | the list of its parts beside its content | wide | 200-1240 | 248-1168 | holds (24 px short: within the tolerance below) |
+| the Compendium's front page (`compendium` `hub`) | working | a grid of tiles | wide | 200-1240 | 248-1192 | holds |
+| every Compendium section and entry (Institutions, Economy, `tier-thorp` measured) | reading | one roll; one entry | narrow | 387-1053 | 443-993 | holds (C1) |
+| a settlement's page (`generate`/`settlements` `settlement`, `gallery` `frame`) | dossier | its own | its own (rule (g)) | not measured | | outside the rule |
+| the landing (`/home`) | none (its scenes' own sheets) | its own | its own (rule (g)) | none | 180-1244 | outside the rule |
+| the Realm and its map (`realm`, `map`) | none | a tool of its own, no sheet (and its door is closed) | outside the rule | none | none | outside the rule |
+| the custom content page (`compendium` `custom`) | today's ground | hidden (C2) | not drawn | | | outside the rule while hidden |
+
+PROPOSED MEASURE AND TOLERANCE FOR THE CASE (part two): a WIDE page holds when its sheet box is 200 to 1240 (plus or minus 2) and its
+words' right reach is at least 1144 (the content's right edge 1192 less 48, about one grid gap and a fiftieth); a NARROW page holds
+when its sheet box is 387 to 1053 (plus or minus 2; a form's own box inside it allowed) and its words stand inside 435 to 1005 (the
+column 443 to 997 plus or minus 8). On this table every listed page holds but PRICING (952), and the Gallery's list waits for its
+tiled measure.
+
+PUSH 54, C5, ONE CONTROL TAKEN OFF THE LIBRARY'S DETAIL (the owner, about 03:48 UTC: "Remove the regenerate button. Because now they
+have access to direct edit abd can go back to the create page"; about 04:07 UTC: "Yes, remove the Apply Saved Configuration &
+Regenerate button"; Z-14 point 6).
+- BUILT: `src/components/SettlementDetail.jsx`: the row at the head of the edit block (the button "↩ Apply Saved Configuration &
+  Regenerate" and the line "Restores settings & runs a fresh generation. The new settlement will differ from the saved one.") is
+  gone; the row held nothing else, so it closes up and the block opens on the state bar; a comment marks the place. Nothing else of
+  the block moved. The imports and the prop the row alone used left with it (`Button`, `SECOND`, `BORDER`, `CARD`, the `onLoad`
+  prop's name), lint clean.
+- CASE `tests/components/libraryDetailNoApplyRegenerate.test.js` (2): the words, the line and the call gone, the block opening on the
+  state bar (red on push 53's tree, green after; PLANT the line put back: red; out, sha256 equal); THESE STAY, each held printed by
+  its file: the History tab's `<Verb onAction={onReroll}>Regenerate</Verb>`, the people's `<Verb onAction={onRerollNPCs}>Reroll</Verb>`,
+  the create page's "Forge again" (`WizardOutputToolbar.jsx`), the narrative's three confirms "Regenerate" (`DossierAiConfirms.jsx`,
+  `NextActionRail.jsx`, `DossierRail.jsx`), the Realm map's "Regenerate" (`WorldMapOverlays.jsx`).
+- SIGNED BY THE SEAT (N-96 (a)): `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored 481 to 480 and the walk's
+  floor 1341 to 1340, each by the one sized line that left (the removed line's `chromeFontSize(FS.xxs)`).
+- NEIGHBOURS by name (97 files that read the detail or the Library panel, with the guards): every red left is red on the base alike,
+  case for case (`vendorPdfLazy`, `npcAuthoringScope`, `wordsBuildC.pins`, `finalLinesPrintGate`, `guideControls.guard`, `oneList`,
+  `dossierBarLive`, `evictedSaveRenewalOrder` (5)).
+- THE MEASURE AFTER (by grep and by reading every caller):
+
+  | thing | callers left | reachable? |
+  |---|---|---|
+  | `SettlementsPanel.jsx :: onLoad` (loads a saved town's settings and its four bags into the create page, marks the draft, goes there) | passed as `onLoad={onLoad}` to `SettlementDetail` (line 763), which no longer reads it | NO. LEFT AND LISTED, not removed: `tests/store/renameSurvivesRegeneration.test.js` (h) reads the function's source by name, so its removal would take that guard's case with it; no guard asks it gone |
+  | the store's mark `setLoadedFromSave` (`configSlice.js`) | `SettlementsPanel.jsx :: onLoad` only | NO (only through the unreachable `onLoad`); left, listed; the store's shape unchanged |
+  | `clearLoadedFromSave` | the sample's fork (`SettlementsPanel.jsx :: forkSample`), the create page after a forge (`GenerateWizard.jsx` 236), the banner's clear | yes, harmless: it clears a mark nothing sets now |
+  | the create page's banner that reads the mark (`generate/WizardLoadedBanners.jsx`, "Choices loaded") | `GenerateWizard.jsx` 395 | drawn only while the mark is set: NEVER now; left, listed |
+
+  THE PLAIN ANSWER: AFTER THE REMOVAL NO CONTROL ON THE SITE LOADS A SAVED TOWN'S SETTINGS INTO THE CREATE PAGE. Read: every writer of
+  the create page's settings is `updateConfig` (`configSlice.js`), and its callers are the create page's own fields
+  (`ConfigurationPanel.jsx`), Home's size pick (`HomeHero.jsx`), the two landing and About demos (a fixture's config), the sample's
+  fork (`forkSample`: a curated SAMPLE's config, not a saved town's, then a forge and a save of its own), and `onLoad` (now
+  unreachable). The four bags of switches are written only by `onLoad` and by the two panels' own trims. An import (the Gallery's,
+  the account's) writes a library row, not the create page; the town editor's working copy (`townEditSession`) is not in this
+  lane's tree and writes no create page setting here. THE TOWN EDITOR'S TWO CODES that speak of regenerating are not in this lane's
+  tree (they stand on the town lanes): nothing here draws them, not touched.
+- PICTURES `pictures/c5-no-apply-regenerate/c5-library-detail-edit-<w>-<before|after>.png`: a saved village's Library detail, signed
+  in as a paid mock account, "Edit dossier" pressed, the whole page; before the row heads the edit block, after the block opens on
+  "Settlement state" (the page 44 px shorter at 1440).
+- WORDS CUT (a layout seat's change by the owner's order; old beside new): "↩ Apply Saved Configuration & Regenerate" and "Restores
+  settings & runs a fresh generation. The new settlement will differ from the saved one." to nothing. No word added or changed.
+
+PUSH 53, C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8; the owner, about 04:22 UTC on 2026-12-19: "Hide the ask the surveyor button
+for now").
+- THE SWITCH AND WHERE THE OWNER FLIPS IT: `src/lib/launchGate.js :: surveyorButtonShown(env)`, true only when the build carries
+  `VITE_SURVEYOR_BUTTON_SHOWN=true`; purchases opening (and the launch controls' switch) do not bring it back. The owner sets
+  `VITE_SURVEYOR_BUTTON_SHOWN=true` in the host's environment for the build and redeploys.
+- BUILT: `src/components/surveyor/SurveyorDoor.jsx` draws its tab (the Button "Ask the Surveyor", `sf-door-tab`) only while the switch
+  is on; the rest of the door (the shell, its panels, the entitlement gate) is untouched and stays mounted. The Account's parts,
+  the Surveyor's panels and every line about a plan or a price: untouched.
+- EVERY OTHER CONTROL THAT OPENS ONE OF ITS PANELS (read: `<SurveyorWorkshop`, `<InterviewPanel`, the analyst, the shell are mounted
+  only inside `SurveyorDoor.jsx`; no other file opens them): NONE. With the tab hidden nothing on the site opens the Surveyor's chat or
+  its panels. (`guidance/SurveyorGlossary.jsx` is the glossary card of the dossier's terms, not the AI Surveyor: not touched.)
+- CASES: `tests/components/surveyorDoor.test.jsx` holds both branches: one block at its head stubs the setting on for every case
+  as written (assertions letter for letter); a new last describe (3) holds the switch's reading, the hidden tab for an entitled
+  user (no tab, no shell, no composer) and the shown control. RED FIRST on push 52's tree: 2 of 48 red (the two hidden cases); after
+  48 of 48. PLANT (the tab drawn whatever the switch): 1 red; out again, the file's sha256 equal. Neighbours green by name:
+  `surveyorDoorPress`, `surveyorPanelsLazy`, `uiA11yContract.walker`, `surveyorProposalCard`, `doorsWorksSurveyor`,
+  `launchControlsShown`. BROWSER `e2e/phone-horizontal-overflow.spec.js`: its six Surveyor cases (P41, P41b, P43, P44, P42, P42-B)
+  run `if (SURVEYOR_SHOWN)`, bodies letter for letter; one new describe `if (!SURVEYOR_SHOWN)` holds no tab at 390 and 1440 for an
+  admitted session; the branch read in Node by `e2e/support/launchControls.js :: surveyorButtonShownInBuild()`. PROVED through the
+  scratch config: hidden 2 of 2 green; shown (`VITE_SURVEYOR_BUTTON_SHOWN=true` for runner and server, one worker) 8 of 8 green; cross
+  (runner shown, server hidden) P41 red.
+- FIRST PAINT: the e2e build's entry chunk 510,546 bytes against push 52's 510,459 (+87 raw; the switch in `launchGate.js`); against
+  the merged base 510,373 (+173 for C1, C2 and C6). No ceiling raised. FOR THE OWNER'S SIGNING.
+- PICTURES `pictures/c6-surveyor-hidden/c6-create-admitted-<w>-<before|after>.png`: the create page for an admitted (staff mock)
+  session, before with the tab, after without, at 1440 and 390.
+- NO WORD CHANGED, ADDED OR CUT.
+
+PUSH 52, C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC on 2026-12-19: "Hide the custom content button and page").
+- WHICH SWITCH, AND WHERE THE OWNER FLIPS IT. Not the door: `src/lib/underDevelopment.js` is code only (no setting opens it) and,
+  opened, it shows the page's working body, not "everything as today"; the door stays closed and untouched. A switch of the launch
+  family: `src/lib/launchGate.js :: customContentShown(env)`, true only when the build carries `VITE_CUSTOM_CONTENT_SHOWN=true` (a
+  missing, empty or misspelled value hides; purchases opening does not bring it back). THE OWNER BRINGS IT BACK by setting
+  `VITE_CUSTOM_CONTENT_SHOWN=true` in the host's environment for the build and redeploying; no code change.
+- (a) HIDDEN, BUILT: `src/components/CompendiumPanel.jsx`: the front page's grid takes the sections without `custom` (the A to Z
+  stands alone in its headless half-row; the grid closes up); `/compendium/custom` is no section while hidden: the front page is
+  drawn and the address replaced by `/compendium` (no history entry), as an unknown entry's is since C1; the two older forms
+  (`?mode=custom`, a valid `?cat=`) land on the front page (`legacyCompendiumTarget` takes the switch as an optional third argument,
+  defaulting to the build's). NO SITEMAP OR PRERENDER LIST names the page (both already filtered it; the case holds both filters) and
+  the Compendium's search has no destination in it (`COMPENDIUM_TABS` holds no `custom`; the case holds it).
+- (b) EVERY LINK OR CONTROL ELSEWHERE THAT ONLY OPENS IT (read by grep and by reading, `src/`):
+
+  | file | words | what it opens | today | by C2 |
+  |---|---|---|---|---|
+  | `CompendiumDashboard.jsx :: CompendiumHubGrid` (via `CompendiumPanel.jsx`) | the tile "Custom content" | `/compendium/custom` | drawn, with "Under development" | not drawn (the panel hands the grid no `custom` section; the grid's file untouched) |
+  | `eventComposer/EventComposerDeityField.jsx :: UpsellOrEmpty` | "No deities authored yet. [Author a deity] to assign one here." | `/compendium?mode=custom&cat=deities` | not drawn (the door withholds the whole field) | the control and its sentence not drawn while hidden (the sentence is not true without the page); the upgrade line beside it (a plan) untouched |
+  | `HowToUse.jsx` (the Guide), line 494 | "With Cartographer, build your own institutions, resources, stressors, and presets under [Custom content]. ..." | `/compendium?mode=custom` | not drawn (the door) | NOT TOUCHED: a line about a plan; named to the chair. Were it drawn, its link would land on the front page |
+  | `CompendiumPanel.jsx` (inside the page itself) | "Test custom content in a generation" | the create page | inside the hidden page | unchanged |
+
+  Sentences that name the page and carry no link, not touched: `src/copy/deityAuthoring.js` `noneAuthored` ("... Author one in the
+  Compendium under Custom Content, then assign it here."), `EventComposerTargetField.jsx` line 128, `PlaceInRegionCard.jsx` line 124:
+  each drawn only behind the closed door today. Nothing in the forge panels, the Library's toolbar, Home, About, the Account or the
+  dossier's tabs opens the page (read; the Account's import line and the Library's filter read the door, not the page).
+- (c) SHOWN BY THE SWITCH, everything as today: the tile with its door's mark, `/compendium/custom` with its address and the door's
+  page, the older forms to `/compendium/custom`. HELD BOTH WAYS: `tests/ui/compendiumCustomHidden.test.jsx` (8: the switch; hidden:
+  the tile, the address, the older forms, sitemap and prerender and search; shown: the tile, the address and the older forms) and
+  `tests/components/eventComposerAuthorDeityHidden.test.jsx` (3, the door opened by the shared helper: hidden, shown, the upgrade line
+  in both), each branch by the build's own setting stubbed where the build reads it (`import.meta.env`). THE OLDER CASES THAT DRAW
+  THE PAGE OR ITS TILE now hold the SHOWN branch, their assertions letter for letter, by one block at each file's head that stubs the
+  setting on (`beforeEach` / `afterEach`): `tests/ui/compendiumGrammar.test.jsx`, `compendiumPanel.smoke.test.jsx`,
+  `compendiumHubNavigation.test.jsx`, `compendiumCatDeepLink.test.jsx`, `compendiumEntryCensus.test.jsx`,
+  `tests/components/underDevelopmentDoors.test.jsx`, `customContentDrawComposer.test.jsx`, `doorsCuresCompendiumCount.test.jsx` (16
+  cases red without the block, green with it). THE BROWSER CASE `e2e/arrow-header.spec.js` "Compendium from a compendium sub-page
+  returns to the landing" holds two branches as push 45 does: `if (CUSTOM_SHOWN)` the old test letter for letter; `if (!CUSTOM_SHOWN)`
+  the same guarantee on the two sub-pages that stand and `/compendium/custom` landing on the front page; the branch read in Node by
+  `e2e/support/launchControls.js :: customContentShownInBuild()` (Vite's `loadEnv` for the `e2e` mode handed to the site's own switch).
+  PROVED through the scratch browser config: hidden 1 of 1 green; shown (`VITE_CUSTOM_CONTENT_SHOWN=true` for runner and server) 1 of
+  1 green; cross (runner shown, server hidden) 1 of 1 red.
+- (d) RED FIRST: the two new files on the lane's tip before C2 (`bcfd36268b16`): 8 of 11 red (the three green: the sitemap and search
+  case, already true, and the two shown cases of the tile and address, the base's behaviour). After: 11 of 11 green. PLANTS: the grid
+  handed every section, and the composer's line drawn whatever the switch: 3 red; the switch always true: 4 red; out again, the three
+  files' sha256 equal. NEIGHBOURS run by name (143 files that import the panel, the composer, the dossier or the app): after the eight
+  files held above, every red left is red on the base alike, case for case (`vendorPdfLazy`, `npcAuthoringScope`, `viewPages`, `wordsBuildC.pins`,
+  `deepCraftKillList`, `architectureFreshness`, `governmentNameClassifiers127`, `finalLinesPrintGate`, `guideControls.guard`,
+  `observedShapeReaders`, `oneList`, `proseCorpusBytes`, `dossierBarLive`, `launchLock.upsells`, `sellingDoors` (2),
+  `compendiumSearch` (1): the same case names red on the base). Lint clean on the changed files.
+- FIRST PAINT: the e2e build's entry chunk 510,459 bytes against the merged base's 510,373 (+86 raw, C1 and C2 together; the switch
+  is in `launchGate.js`, which first paint carries). The ceilings were red on the base already (L25); none raised. FOR THE OWNER'S
+  SIGNING.
+- PICTURES `pictures/c2-custom-hidden/` (before: `5c76a110ed2d`; after: this lane): `c2-front-<w>-<before|after>.png` (the front
+  page, the tile gone, the A to Z alone in its row) and `c2-custom-address-<w>-<before|after>.png` (`/compendium/custom`: before the
+  door's page, after the front page at `/compendium`), at 1440 and 390. No page that is drawn today lost a link (the two links listed
+  are behind the closed door), so no third scene.
+- NO WORD CHANGED, ADDED OR CUT.
+
 ## CURES AFTER 10
+
+PUSH 51, C1, THE PAPER (the chair's word of 03:33 UTC). THE MERGE FIRST: the combined copy's `5c76a110ed2d` merged plainly (no
+file met; this lane's push 47 is in it), so before and after differ by C1 alone.
+- THE CURE: `src/config/pageBackgrounds.js` `VIEW_GROUNDS.compendium`: `section` and `entry` from `working` to `reading`; `hub` stays
+  `working`; `custom` keeps its ground. No new outline (the wash's outline is cut to the sheet by `siteWash.css`); no painting touched.
+- A SECOND CHANGE THE FIRST NEEDS (CHOICE, FOR STRIKING): the router reads ANY `/compendium/<slug>` that is no section as an entry,
+  and an entry not in the index draws the front page; on the narrow sheet that would be long text on narrow paper. So
+  `CompendiumPanel.jsx` now replaces such an address with `/compendium` (the rule it already had for the five removed ids, widened to
+  every id not in the index; the removed ids still replaced). Before, such an address kept itself and showed the front page.
+- CASE `tests/ui/compendiumLongOrNarrow.test.jsx` (2): red on the base (2 of 2), green after; plants (the section back to `working`;
+  the replacement narrowed back to the removed ids) red 2 of 2, both files' sha256 equal after. Run beside it, green: compendiumHubs,
+  viewGrounds, pageBackgrounds, washOutlines, viewPageGround, pageBackgroundsAssets. `tests/config/viewPages.test.js` red 1 ("/forge"
+  not in its table of addresses): the same without C1, not of this unit, left.
+- MEASURED AT 1440 (the built site, e2e mode; the paper is `main::before`, its box from its own computed `left` and `width`): ABOUT,
+  paper 307 to 1132, text 443 to 995: inner room 136 left, 137 right. EVERY SECTION PAGE (all eleven: one sheet rule) and the entry
+  `tier-thorp` AFTER: paper 298 to 1136, text 443 to 997: 145 and 139 (the Compendium's outline is 9 px wider on the left than
+  About's: its own wash's measures). BEFORE: paper 99 to 1335: 344 and 338. The front page unchanged (paper 99 to 1335, text 248 to
+  1192). AT 390 nothing moves: the paper -101 wide 586 and the text 20 to 370 on every page, before and after (the phone rule sets
+  the core by the screen, not the sheet).
+- No stored pin moved (no golden, no stored picture or size reads the Compendium's sheet).
+- PICTURES `pictures/c1-paper/` (before: `5c76a110ed2d`; after: this lane): `c1-<page>-<width>-<before|after>.png` for institutions,
+  economy (a prose section), a-z, entry (`tier-thorp`) and front, at 1440 and 390.
 
 PUSH 45, THE CHAIR'S WORD (2): THE BROWSER CASES RE-POINTED TO ABSENCE KEEP THEIR OLD ASSERTIONS FOR A BUILD THAT SHOWS THE LAUNCH
 CONTROLS.
@@ -961,8 +1268,8 @@ PUSH 46, THE CHAIR'S WORD (3): P2'S REMAINS.
   page. So the dialog was opened BEFORE from the frozen row's "Export PDF" (row 2, a gated Button), and AFTER that door is hidden and
   the dialog cannot be reached from a page drawn today: the after picture is the same row with nothing to press (row 39's OK in its
   own kind is held by its unit case). (iii) The Actions box on the maker's page holds "Share" alone, before and after. The rows
-  known by their catalogue ids: asked of the chair by message; nothing of the pictures was chosen to carry or leave any row of a
-  catalogue.
+  no picture carries: named by the chair at 02:21 UTC by id; the one town every scene draws holds none of them (searched by id and
+  by word); `pictures/launch-p2/README.md` says so (push 49).
 - (b) FIRST PAINT, once, `npx vite build` then `VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` in each tree: raw
   1,322,978 against the merged base's 1,322,866 (+112); gzip 415,798 against 415,781 (+17); Brotli 348,462 against 348,341 (+121);
   the engine chunk 950,002 in both. Ceilings 1,175,492 / 373,999 / 313,994 / 909,928, all four already red on the base (L25); none
@@ -988,6 +1295,27 @@ PUSH 47, THE MERGER'S (21) AND (22) OF TO FIX AFTERWARDS (`lane/fifth-join-2026-
   lost, not one). The file at `56e99bbcc7^` (70,230 bytes) held all five; the commit that moved it is `56e99bbcc7` (2026-12-16, "The
   header's painted \"Create\" becomes \"Forge\"", the owner's repaint), after it 69,618 bytes with none. It is the same cause as
   L16 (a) (the credit chunk the committed injector adds is gone), held for the owner. Sent to the chair by message.
+
+PUSH 48, THE RESUME PLAN'S (b), MEASURED AND SENT, NOTHING RE-RECORDED.
+- `tests/lint/writerReach.walker.test.js` (the frozen `shapeCount` 1,746, `shapesDigest` `e5a7c99d...`, frozen at `5b6f7c3081`,
+  2026-12-05, "writer reach re-banked under 934.106 at the third join"). The corpus builder
+  (`scripts/lib/observed-shape-corpus.mjs` `buildObservedCorpus`) run at that commit gives 1,746 (the freeze reproduces); at this
+  lane's tip 1,758. THE TWELVE ARE A NET: 29 shapes new, 17 gone, 57 shapes whose keys changed. Of the new, 23 are one world's
+  seeded identities (supply lines `osrNNN:<good>:<good>`, people `osr004:npc_*`, roads and contests of seed osr004) that churn when
+  the engine's draws move; the 17 gone are the same kind. THE NEW STRUCTURAL SHAPES: `staple`, `mix`, `kinds` (476 rows each; the
+  key `staple` on `foodRecord`): STAPLE BUILD 1, U1 `c139d6af47` and U2 `3994bbaa72` (2026-12-12 and 13); `factionWants` on
+  `economicState`: "supply: list P" `25d5194d79` (2026-12-12); `supply.*` goods in place of `custom.*` on the trade shapes: SUPPLY 1
+  G1 `acdb851b78` (2026-12-12); `secondaryStatuses` on the edges and the clock stage `...food_security.forage`: not traced to a
+  unit (no `-S` hit under `src`; a spread or a composed key). Scripts in scratch, not kept: `corpus.mjs` (the builder's shapes and
+  keys to JSON), the diff.
+- `tests/components/pageCensus.walker.test.jsx`: 8 of 15 red, each seed's found rows `[P16three, P18]` against the register's
+  `[P16three, P17, P18]` (`scripts/census/page-census.register.json` P17, "17 non-goods produced locally", reader GLANCE, banked
+  395, last written `a1a6c09a26` 2026-11-26). WHAT IT READ: the Economics view's line after "Produced locally", flagging a name of
+  `NOT_A_GOOD`, an "... access" or an "... services" (`src/domain/coherence/pageCensusFindings.js` `run('P17')`). WHAT IT READS NOW:
+  no such name on any of the eight seeds, so the finding is not met (the defect it banked no longer shows, or the walk no longer
+  reads the list as one line). WHICH UNIT: the Economics tab switched in place (`8861d9b43e`, tabs switch C 1, 2026-12-14) draws the
+  list as a `Roll` of one span per good, and the goods' names moved with SUPPLY 1 (`acdb851b78`): which of the two took P17 away is
+  NOT YET MEASURED (one probe of the printed list on one seed at each commit). The register is not re-recorded.
 
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
@@ -1315,6 +1643,18 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- (C6, CURES AFTER 11) Only the tab is withheld inside the door; the door's shell and panels stay mounted (unreachable without the
+  tab), so nothing of the Surveyor's own files but the one line moves. The door's case holds the shown branch by one block at its
+  head (the cheaper form), the hidden branch in its last describe.
+
+- (C2, CURES AFTER 11) The switch is a new one of the launch family (`customContentShown`, `VITE_CUSTOM_CONTENT_SHOWN`), not the
+  door: the door is code only and, opened, would not give back "everything as today". It does not follow `purchasesOpen`: launch
+  does not bring the page back by itself.
+- (C2) The event composer's "Author a deity" and its sentence are withheld together while hidden (the sentence is not true without
+  the page); the upgrade line beside it is a plan's and is not touched.
+- (C2) The older cases that draw the page are held on the shown branch by one block at each file's head, their assertions letter for
+  letter; the hidden branch is held by the two new files. The cheaper of two forms (the other: two branches inside each file).
+
 - (A) One switch for both ways in, not two: the owner ruled one screen hidden, and the two ways open the same session
   view.
 - (A) The Guide's quick start step removed, not rewritten to name "Jump to" and search: the cheaper reading of
@@ -1331,6 +1671,9 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- (CURES AFTER 11, C5) `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored OLD 481, NEW 480; the walk's floor
+  OLD 1341, NEW 1340: the Library detail's one sized line left with its button.
 
 - (CURES AFTER 8) L32: twelve sites took a positive line beside the reason (listed in the section CURES AFTER 8): the cheaper of
   two honest cures where no line above could truthfully say why the subject cannot vanish. `galleryDetailRestore`'s stub keeps the
@@ -1397,6 +1740,18 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (C2, CURES AFTER 11) FIRST PAINT: the e2e build's entry chunk OLD 510,373 bytes (the merged base `5c76a110ed2d`), NEW 510,459 (+86
+  raw; the custom content switch in `src/lib/launchGate.js`, with C1); with C6's switch 510,546 (+173 in all). Held by `tests/build/vendorPdfLazy.test.js` (already red on
+  the base, L25); no ceiling raised.
+
+- (CURES AFTER 10, the chair's word of 03:33 UTC) `tests/lint/writerReach.walker.test.js`: the frozen corpus `shapeCount` 1,746 and
+  `shapesDigest` `e5a7c99d4477...` (`scripts/.writer-reach-baseline.json`, frozen at `5b6f7c3081`) beside the tip's 1,758 shapes
+  (`3fc81f1c...`). Moved by the engine's units since: STAPLE BUILD 1 U1 `c139d6af47` and U2 `3994bbaa72`, supply list P `25d5194d79`,
+  SUPPLY 1 G1 `acdb851b78`, and the seeded ids' churn that follows them (push 48's section). Nothing re-recorded.
+- (CURES AFTER 10, the same word) `tests/components/pageCensus.walker.test.jsx`: the register's P17 ("17 non-goods produced locally",
+  banked 395, `scripts/census/page-census.register.json`, `a1a6c09a26`) beside the eight seeds' rows now `[P16three, P18]`. Moved by
+  tabs switch C 1 `8861d9b43e` or SUPPLY 1 `acdb851b78` (which of the two not measured). Nothing re-recorded.
 
 - (CURES AFTER 10, push 46) FIRST PAINT ON THE MERGED TREE WITH P2: raw +112, gzip +17, Brotli +121 bytes beside the merged base
   `ad37110a916b`, a closure already over its ceilings (L25); `tests/build/vendorPdfLazy.test.js` holds it; no ceiling raised.
