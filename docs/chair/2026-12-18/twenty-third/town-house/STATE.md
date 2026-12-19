@@ -37,7 +37,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 13. TOWN HOUSE 3, (b) of the town chair's word of 02:20 UTC (the rows kept out, checked): `10f9cdea32b3`.
 14. TOWN HOUSE 3, STATE: the measure of TC-1 point 7 sent by message: `09ed225d629d`.
 15. TOWN HOUSE 3, the goods roster's row for the fit's `src/copy/townFit.js`: `322f8213230c`.
-16. TOWN HOUSE 3, UNIT (T) THE TOGGLES (the town chair's ruling on the measure): this push.
+16. TOWN HOUSE 3, UNIT (T) THE TOGGLES (the town chair's ruling on the measure): `4af6b4d38fc0`, sent.
+17. TOWN HOUSE 3, THE PLAIN MERGE of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`: this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -634,6 +635,12 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 - `houseWorking.js` imports the forge's entry (`generateSettlementPipeline`) into the domain; no page imports the door
   yet, so no chunk of the build moves; when a page does, the engine comes with it.
 - The fit's commit `a387a07eed32` came by a plain merge, none of its files changed.
+- The fit's closing commit `21c6c501ebfd` came by a second plain merge (TOWN HOUSE 3): clean, no conflict, none of its
+  files changed; it brings `crisisFit.js`, `crisisChoices.js`, `goodFit.js`, `importFit.js`, `tradeGoodsHeld.js`,
+  the words in `src/copy/townFit.js`, the Compendium's folds (`compendiumPage.css`) and their cases. Its six case
+  files green by name upon the merge. TWO CASES RED ON BOTH SIDES BEFORE THE MERGE, not this merge's:
+  `tests/lint/styleLaw.walker.test.js` (the allow list's dead keys `pricingPitch.wanderer.lineWorldbuilder` and
+  `accountFaq.aiOrSim.a`, of other lanes) and `tests/build/vendorPdfLazy.test.js` (the people's `addPerson.js` row).
 - `src/domain/goods.schema.js`: ONE row, `R | l | identity | surface | src/copy/townFit.js` (for the fit's file, by the
   town chair's ruling of 02:25 UTC), after the `src/components` rows. The people's `addPerson.js` row comes from
   their lane; `tests/build/vendorPdfLazy.test.js` is green only when both are joined.
@@ -676,8 +683,8 @@ A successor on another account starts here alone.
    tests/domain/townEdit/houseAbsorb.test.js` (green).
 4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a); BY TOWN HOUSE 3,
    the limit on quarrels with the unfilled seat (push 10); (H3) THE ABSORBING (push 11). NEXT, ON THE TOWN CHAIR'S
-   WORD AND NOT BEFORE (TC-1 point 9). UNIT (T) THE TOGGLES IS BUILT (push 16). THE TOWN CHAIR'S WORD OF 02:31 UTC
-   ORDERS, IN ONE TURN, AFTER (T): (1) THE PLAIN MERGE of `lane/town-fit-2026-12-18` at
+   WORD AND NOT BEFORE (TC-1 point 9). UNIT (T) THE TOGGLES IS BUILT (push 16); THE FIT MERGE IS MADE (push 17).
+   THE TOWN CHAIR'S WORD OF 02:31 UTC ORDERS, IN ONE TURN, AFTER (T): (1) DONE, THE PLAIN MERGE of `lane/town-fit-2026-12-18` at
    `21c6c501ebfd8e7cc56c8da66868d01b0859cb00` (closed, nothing owed; if a file conflicts or a gate green on both sides
    goes red, STOP and say so); (2) THE GOODS KINDS by TC-1 point 6 (a) to (c) on the town chair's record: kinds
    `add-export`, `remove-export`, `add-import`, `remove-import`, each `{ label }`, in a file of this lane

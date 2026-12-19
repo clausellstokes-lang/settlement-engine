@@ -157,6 +157,14 @@ export const ADD_ANYWAY = 'Add anyway';
 export const FORCE_WARNING = Object.freeze({
   forceWarningNotPlaced: 'You can add it anyway. The simulator would not place it here, so parts of {town} may stop adding up.',
   forceWarningNeverPlaced: 'You can add it anyway. The simulator never places it here, even when forced, so parts of {town} may stop adding up.',
+  // TOWN FIT 2 (the chair's word of 22:06 UTC on 2026-12-18): a crisis's warning, the institution's but for its verb.
+  forceWarningCrisis: 'You can add it anyway. The simulator would not bring this crisis here, so parts of {town} may stop adding up.',
+  // TOWN FIT 2 (F7; the chair's form, ruled at 22:55 UTC on 2026-12-18): a trade good's warning.
+  forceWarningGood: 'You can add it anyway. The simulator would not export this from here, so parts of {town} may stop adding up.',
+  // The cap of what the simulator writes, a fact beside an add that never stops it (the chair's form).
+  goodCapFull: '{town} already exports twelve goods, the most the simulator writes.',
+  // An import's warning, parallel to the export's (the chair's form of 23:11 UTC on 2026-12-18).
+  forceWarningImport: 'You can add it anyway. The simulator would not import this here, so parts of {town} may stop adding up.',
 });
 
 /**
@@ -166,4 +174,155 @@ export const FORCE_WARNING = Object.freeze({
  */
 export function forceWarning(townName, forgeRefuses) {
   return (forgeRefuses ? FORCE_WARNING.forceWarningNeverPlaced : FORCE_WARNING.forceWarningNotPlaced).replace('{town}', townName);
+}
+
+// THE WORDS OF A CRISIS'S FIT (TOWN FIT 2, unit F6).
+// The sentence of each reason `src/domain/townEdit/crisisFit.js :: crisisFit` gives, and of each thing that would bring
+// a held crisis back (`crisesHeld`). A town is spoken of by its name; a crisis as the Compendium prints it. Drafted for
+// the chair and the owner's striking; none ships as final.
+
+/** @param {number} n @returns {string} a small count in words, a larger one in figures */
+const countWord = (n) => ['no', 'one', 'two', 'three', 'four', 'five'][n] || formatCount(n);
+
+/**
+ * @typedef {{ townName: string, townSize: string, population: number | null }} CrisisSentenceContext
+ */
+
+/**
+ * THE SENTENCE OF A CRISIS'S REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `crisisFit`
+ * @param {CrisisSentenceContext & { crisis: string }} ctx `crisis` the crisis's key in the catalogue
+ * @returns {string}
+ */
+export function crisisReasonSentence(reason, ctx) {
+  switch (reason.code) {
+    case 'already-held': return `${ctx.townName} already faces this crisis.`;
+    case 'needs-size': return `Needs a ${sizeLower(reason.needs)} or larger. ${townIs({ ...ctx, institution: '' })}`;
+    case 'settings-chose': return `${ctx.townName}'s crises were chosen when it was forged.`;
+    case 'count-full': return `${ctx.townName} already has ${countWord(reason.held)} crises, the most a settlement is forged with.`;
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'not-in-catalogue': return 'This crisis is not in the Compendium.';
+    default: return '';
+  }
+}
+
+/**
+ * THE SENTENCE OF WHAT BRINGS A HELD CRISIS BACK.
+ * @param {{ code: string } & Record<string, any>} ret a `returns` entry of `crisesHeld`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function crisisReturnSentence(ret, ctx) {
+  switch (ret.code) {
+    case 'chosen-in-settings': return `Chosen in ${ctx.townName}'s settings.`;
+    case 'authored-event': return 'Added by an event.';
+    case 'brought-by-isolation': return `An isolated ${sizeLower(ret.townSize)} can fall into famine.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE WARNING beside "Add anyway" for a crisis that does not fit (the chair's word of 22:06 UTC on 2026-12-18), `{town}`
+ * filled with the town's name. No crisis is refused by the forge's own force, so it has no hard form.
+ * @param {string} townName
+ * @returns {string}
+ */
+export function crisisForceWarning(townName) {
+  return FORCE_WARNING.forceWarningCrisis.replace('{town}', townName);
+}
+
+// THE WORDS OF A TRADE GOOD'S FIT (TOWN FIT 2, unit F7). The sentence of each reason and each fact
+// `src/domain/townEdit/goodFit.js :: goodFit` gives, and the warning beside "Add anyway". Drafted for the chair's ruling,
+// built into no page.
+
+/**
+ * THE SENTENCE OF A TRADE GOOD'S REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `goodFit`
+ * @param {CrisisSentenceContext} ctx the town (`townName`, `townSize`)
+ * @returns {string}
+ */
+export function goodReasonSentence(reason, ctx) {
+  const resources = (/** @type {unknown} */ list) => joinWords((Array.isArray(list) ? list : []).map((r) => resourceWord(r).toLowerCase()), 'or');
+  switch (reason.code) {
+    case 'not-in-universe': return 'No trade produces this.';
+    case 'already-held': return `${ctx.townName} already exports it.`;
+    case 'isolated-small': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: nothing leaves it.`;
+    case 'under-siege': return `${ctx.townName} is under siege: nothing leaves it.`;
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'no-resource': return `Needs ${resources(reason.resources)} nearby.`;
+    case 'resource-spent': return `Nothing is left of the ${resources(reason.resources)} near ${ctx.townName}.`;
+    case 'no-house-digs': return `No institution in ${ctx.townName} works the ${resourceWord(reason.resource).toLowerCase()}.`;
+    case 'no-house-finishes': return `No institution in ${ctx.townName} makes it.`;
+    case 'eats-what-it-grows': return `${ctx.townName} eats all the food it grows.`;
+    case 'chain-not-at-work': return `Its trade is not at work in ${ctx.townName}.`;
+    case 'chain-sends-two': return `Its trade in ${ctx.townName} exports two goods, and this is not one of them.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE SENTENCE OF A TRADE GOOD'S FACT: none of them stops an add.
+ * @param {{ code: string } & Record<string, any>} fact a fact of `goodFit`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function goodFactSentence(fact, ctx) {
+  switch (fact.code) {
+    case 'cap': return FORCE_WARNING.goodCapFull.replace('{town}', ctx.townName);
+    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already exports.`;
+    case 'by-sea-only': return `Under siege, ${ctx.townName} exports at most three goods, by sea.`;
+    case 'occupied': return `Under occupation, ${ctx.townName} exports at most five goods, taxed.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE WARNING beside "Add anyway" for a trade good that does not fit (the chair's form of 22:27 UTC).
+ * @param {string} townName
+ * @returns {string}
+ */
+export function goodForceWarning(townName) {
+  return FORCE_WARNING.forceWarningGood.replace('{town}', townName);
+}
+
+// THE WORDS OF AN IMPORT'S FIT (TOWN FIT 2, unit F7 (d)): drafted for the chair's ruling in the forms of 22:55 UTC
+// ("imports" where the Economics tab says "Imports"), built into no page.
+
+/**
+ * THE SENTENCE OF AN IMPORT'S REASON.
+ * @param {{ code: string } & Record<string, any>} reason a reason of `importFit`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function importReasonSentence(reason, ctx) {
+  switch (reason.code) {
+    case 'already-held': return `${ctx.townName} already imports it.`;
+    case 'no-trade': return `${ctx.townName} is an isolated ${sizeLower(reason.townSize || ctx.townSize)}: it imports nothing.`;
+    case 'theme': return `Outside ${ctx.townName}'s themes.`;
+    case 'not-asked': return `Nothing in ${ctx.townName} needs it.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE SENTENCE OF AN IMPORT'S FACT: none of them stops an add.
+ * @param {{ code: string } & Record<string, any>} fact a fact of `importFit`
+ * @param {CrisisSentenceContext} ctx
+ * @returns {string}
+ */
+export function importFactSentence(fact, ctx) {
+  switch (fact.code) {
+    case 'folded': return `Counted under ${fact.under}, which ${ctx.townName} already imports.`;
+    case 'by-chance': return `One of ${ctx.townName}'s institutions may import it.`;
+    default: return '';
+  }
+}
+
+/**
+ * THE WARNING beside "Add anyway" for an import that does not fit (the chair's form of 23:11 UTC on 2026-12-18).
+ * @param {string} townName
+ * @returns {string}
+ */
+export function importForceWarning(townName) {
+  return FORCE_WARNING.forceWarningImport.replace('{town}', townName);
 }
