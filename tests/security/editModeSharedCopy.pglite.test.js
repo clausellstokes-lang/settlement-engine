@@ -3946,3 +3946,56 @@ describe('(7) (EDIT MODE 17): what the rule of weight writes is held back as the
     }
   });
 });
+
+describe('(7b) (EDIT MODE 17): a small widening of (7), by message', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-0000000017f3';
+  const T2 = '00000000-0000-0000-0000-0000000017f4';
+  const HOUSE = { id: 'w17r', name: 'Moon Cellar', catalogId: 'black_market', category: 'criminal' };
+  const MILL = { id: 'w17q', name: 'Great Mill', category: 'economy' };
+  const town = (house, under, person) => ({
+    name: 'Rename Ford', tier: 'town', npcs: [{ id: 'w17p', name: 'Ida', role: 'Reeve' }],
+    institutions: [{ id: 'w17s', name: 'Tallow Hall', category: 'economy' }, house],
+    powerStructure: { factions: [{ faction: 'Town Council', category: 'government', power: 70 },
+      { faction: under, power: 30, own: true, institution: under, person }] },
+    economicState: { incomeSources: [{ source: 'Grain tithe', percentage: 64 }, { source: under, percentage: 25 }, { source: under, percentage: 11, institution: under }] },
+  });
+  const HELD = town(HOUSE, 'Black market', 'Rosa Quill');
+  const OPEN = town(MILL, 'Great Mill', 'Ida Reeve');
+  const roads = async (id) => {
+    const slug = (await w.q('select public_slug from public.settlements where id = $1', [id]))[0].public_slug;
+    const out = { listed: (await w.gallery(slug))?.data, import: (await w.imported(slug))?.data };
+    out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'gallery']))[0].v?.data;
+    await w.owner('select public.share_settlement_unlisted($1)', [id]);
+    out.previewLink = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'link']))[0].v?.dossier;
+    out.players = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [id]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [id]);
+    return out;
+  };
+  beforeAll(async () => {
+    w = await boot();
+    for (const [id, data] of [[T, HELD], [T2, OPEN]]) {
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Rename Ford', 'town', $3::jsonb, true)`,
+        [id, OWNER, JSON.stringify(data)]);
+      await w.owner('select public.publish_settlement($1)', [id]);
+      await w.owner('select public.update_shared_page($1)', [id]);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('a held house renamed by its maker, what the rule of weight wrote under its catalogue name: sent on no road', async () => {
+    for (const [road, v] of Object.entries(await roads(T))) {
+      expect(v, `${road} is served`).toBeTruthy();
+      expect(said(v, ['Rosa Quill', 'Moon Cellar']), road).toEqual([]);
+      expect(v.powerStructure.factions.filter((f) => f && typeof f === 'object' && ('own' in f || 'person' in f || 'institution' in f)), road).toEqual([]);
+      expect(v.economicState.incomeSources.filter((r) => r?.percentage === 25 || r?.percentage === 11), road).toEqual([]);
+      expect(v.economicState.incomeSources.filter((r) => r?.percentage === 64), `${road}: positive control`).toHaveLength(1);
+    }
+  });
+
+  it('the open row stays whole on every road', async () => {
+    for (const [road, v] of Object.entries(await roads(T2))) {
+      expect(v.powerStructure.factions, road).toEqual(OPEN.powerStructure.factions);
+      expect(v.economicState.incomeSources, road).toEqual(OPEN.economicState.incomeSources);
+    }
+  });
+});
