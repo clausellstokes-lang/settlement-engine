@@ -143,3 +143,9 @@ by itself; the next chair rules on each step.
    The fix list's pushes read, the size row sent back, CURES AFTER 15 seated (point 6). PAPER 3 closed (point 7). A
    person's page ruled; TOWN PAGES 4 seated by the town chair (point 8). Merge 16 pushed: the look is joined (point
    9). TOWN WEIGHT 2 and PAPER 4 seated; the second stage begins as two measures (point 10).
+22. SINCE Z-22 (2026-12-19): READ Z-22 FIRST, THEN Z-21 AND Z-20. Z-22 IS A CHECKPOINT. The server half's measures
+   ruled; EDIT MODE 14 closed; EDIT MODE 15 seated, its four units in order (point 2). EDIT TABS 5 closed; EDIT TABS 6
+   seated, its first unit standing (point 3). The rule of weight's step ruled: no registered step, no word (point 4).
+   The sign-in band stands; one check ordered (point 5). The size row's candidate ordered (point 6). WORDS NEW 1 and
+   CENSUS 1 seated; the first part of the words' table ruled (point 7). The owner's pictures of merge 16 (point 8).
+   Merge 17 waits for the look's rest (point 9).

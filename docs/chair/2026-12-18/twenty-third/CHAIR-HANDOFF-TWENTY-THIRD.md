@@ -3001,3 +3001,90 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     `813e14228b42`.
   - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-22 THE SERVER HALF'S MEASURES RULED; EDIT MODE 14 CLOSED AND EDIT MODE 15 SEATED; EDIT TABS 5 CLOSED AND EDIT
+  TABS 6 SEATED; THE RULE OF WEIGHT'S STEP RULED; THE SIGN-IN BAND STANDS; THE SIZE ROW'S CANDIDATE; THE FIRST PART OF
+  THE WORDS' TABLE RULED; FOUR SEATING MESSAGES FILED (written 12:06 UTC on 2026-12-19).**
+  - 1. Z-21 IS PUSHED: the record stood at `754500859e6c13be42d1603cc10113b6de5ee6f8` before this entry. THIS ENTRY IS
+    A CHECKPOINT; the owner's order of about 08:18 UTC stands (Z-19 point 1). READ THIS ENTRY FIRST, THEN Z-21 AND
+    Z-20. No word of the owner's has come since Z-20.
+  - 2. THE SERVER HALF (EDIT MODE). EDIT MODE 14 sent three measures by message: the cost of a plain read, the
+    server's held unit (B), and what the rule of weight writes for a house held back from readers. THE CHAIR'S RULINGS
+    (11:41 and 11:56 UTC), by message only, set the order of work: (4) THE SERVER'S HELD UNIT (B), BUILT (its law:
+    what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back
+    is not drawn; not true until built and deployed); (3b) THE COST OF A PLAIN READ, CURED (a read of one row computes
+    one row; every read's answer stays the same letter for letter; no bound raised); (5) THE SERVER'S SIDE OF THE
+    REMOVAL'S HELD LINES (its law: removing a house from a town frees nothing that was held back while it stood; not
+    true until built); (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. EDIT MODE 14 CLOSED at its
+    line at `0d358930d882478ff2c6c47e457afd16e9bb368d` (11:54), (4) measured and not built, (5) not begun; after its
+    close it pushed one commit of its STATE alone, `fcfc832ca1a8cbaab562ea4222a069378418ad01`, its RESUME PLAN naming
+    the order by label. EDIT MODE 15 IS SEATED (11:58) on the same lane from `0d358930d882`, in the same place of the
+    ten, and was told (12:01) to fast-forward to `fcfc832ca1a8` before its first commit. Its four units are each its
+    own push, in the order above; before any push of (4) it sends the chair its table of red cases, each classed, by
+    message, and ends its turn. Its seating message is filed under `seats/`; its order went with it by message only
+    and is filed nowhere. The town editor's lane and the weight's lane still join only with or after the server's (5)
+    and (7) (Z-21 points 3 and 4).
+  - 3. THE BOOKMARK'S ACTIONS (EDIT TABS). EDIT TABS 5 merged the sixteenth merge into its lane
+    (`9b3a2b4cb821487c87438579661f6ad023aec581`, its STATE `2f8c3d2a87e0ab739da3c80fd30e4c93ccc2435f`) and CLOSED at
+    its line at `043fa3e727d25efc9df6d72b0023a447a9036b9a`, its measure of (a) and its units (a) to (e) written in its
+    RESUME PLAN, none of them built. EDIT TABS 6 IS SEATED (11:45) on the same lane from that tip, in the same place
+    of the ten: unit (0), the founding case of the kit's history re-aimed from the fold that merge 16 removed to the
+    section's own wrapper, every assertion kept; then (a) to (e) as its seating message orders them, (a) and (c)
+    security class; with (c), the check that "Exit preview" stands on every preview page until it is left; with (a),
+    one measure by message; pictures last. Unit (0) was pushed at `6c6c758528f527ae3c5dc0368f0c48e4b9251942` and read
+    by the chair: IT STANDS (11:58), with its one choice for striking (a section with no fold reads as open). The
+    chair reads (a) and (c) whole before they merge. Its seating message is filed under `seats/`.
+  - 4. THE RULE OF WEIGHT IN THE SIMULATOR (TOWN WEIGHT 2). (b0) the sixteenth merge merged into its lane,
+    `5bf1541c618b8b01b15d717f8864a2483290f646`; (b1) the dry run again on the merged tree, every moved row kept,
+    `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of the 525 stored rows move (the powers in all 50, the incomes in
+    12, the prosperity in none), every one a town on a road cut off from trade; (b2) STOPPED before any code
+    (`fb4d0ae541450059ff3205273e299d74b6e344d3`): a registered step needs a row on the run's rail, which is a word on
+    a page, and a row in the fork register; and placed right after the reconcile pass it would be undone. THE CHAIR'S
+    RULING (11:49): no registered step: one call in the pipeline beside the step that keeps one dominant power, on the
+    finished record, the pass in its own file; no rail row, no register row, no word. The second run for the
+    prosperity without the forced institutions is accepted, bounded: only where a forced institution weighs, at most
+    once, the prosperity alone, the same seed, its time measured old and new. Under a held power structure (a game
+    master's re-derive) the powers are left as held: accepted, for striking. Said to the owner at about 11:53, theirs
+    to strike: the rule is one quiet step at the end of forging, with no new words on any page. Its lane joins only
+    with or after the server's unit (7).
+  - 5. THE PAPER (PAPER 4). (2) the sixteenth merge merged, no file met (`d918e5d2f5402cd1edae87d59abbeacd8020ca11`,
+    its STATE `56fac1349453dc8f079fc2c453b801219a7d361a`); (4c) THE SIGN-IN DIALOG'S DARK HEAD BAND takes torn sides
+    and a torn top by drawing alone, `42a44f92e9b75c85a63a168bf3f62f394fb416ac`, read by the chair first with PAPER
+    3's lines of the dialog (the sign-in family): IT STANDS (11:53): no word, field, button or focus order moved, and
+    the contrast of its words is unchanged. For striking: how far the tear reaches, and the band's flat foot ends. ONE
+    CHECK ORDERED: in a short window, at desk and at phone size, the lowest control of the Sign in form and of the
+    Create account form stays reachable; unreachable is a STOP. Said to the owner at about 11:53, theirs to strike.
+    Then the rest as its seating message orders it.
+  - 6. THE LIST TO FIX AFTERWARDS (CURES AFTER 15). Push 76 `288fdb188e20238b70de4ed3354292d3a9a93b9f` measured (5b)
+    and stopped: at 27 px the blots of the size row still meet when another option is chosen. THE CHAIR'S WORD
+    (11:49): build the candidate it measured: the gap between the options 30 px; the options' own side padding 1 px a
+    side on the Institutions page and none on the Powers page; the gap between wrapped rows 18 px; the padding passed
+    by the tabs' own file, for striking; no rule forced over another. Said to the owner at about 11:53, theirs to
+    strike: at desk width the size row stands on one line, its gaps widened so that no two blots touch. Then item (7)
+    upon the sixteenth merge; then item (9).
+  - 7. THE SECOND STAGE. WORDS NEW 1 and CENSUS 1 ARE SEATED (11:38) at the sixteenth merge, each on its own lane
+    (`lane/words-2026-12-19`, `lane/census-2026-12-19`); their seating messages are filed under `seats/`. WORDS NEW 1
+    pushed the table's first part, S1, the forging screen's lines, at `7a9481c17c8956df45a5e775ade71c63f284a8fa`. THE
+    CHAIR'S RULING (11:58): rows 1 to 3, 15, 16 and 19 kept; rows 4, 5 and 7 to 14 rewritten (the trailing dots of the
+    step lines off); row 6 gone (the line on binding neighbors, drawn on every forge even with no neighbor linked);
+    row 18 held; row 17 kept if the strict pass ruled it so, else rewritten as proposed. The same rule holds for every
+    later part; nothing is built until the whole table stands. Said to the owner at about 11:58. CENSUS 1 is at work
+    and has pushed nothing yet.
+  - 8. THE OWNER'S PICTURES of the sixteenth merge, from the combined copy (11:48): the settlement page's bookmark old
+    beside new; Edit mode's marks; Sharing as its own page under Community, "Hide all secrets" starting on Yes;
+    Sharing at phone size. Still being built, to be shown when merged: "Edit" leaving the bookmark, and the share's
+    presses moving into the Sharing page's bookmark.
+  - 9. THE NEXT MERGE OF THE LOOK (17) takes EDIT TABS 6, PAPER 4 and CURES AFTER 15 when each has built and been
+    read, each by a plain merge at the sha the chair names, with one security run on the merged copy before its push.
+    The merger waits for it.
+  - 10. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 17 (the merger, waiting for
+    merge 17); EDIT MODE 15; EDIT TABS 6; CURES AFTER 15; PAPER 4; TOWN WEIGHT 2; TOWN CHAIR 2 with TOWN PAGES 4 (a
+    person's page); WORDS NEW 1; CENSUS 1: ten.
+  - 11. THE TIPS at 12:06 UTC: the record `754500859e6c` before this entry; the combined copy `f3ae7b029160` (merge
+    16); edit-mode `fcfc832ca1a8` (EDIT MODE 15 at work); edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9`
+    (closed); edit-tabs `6c6c758528f5` (EDIT TABS 6 at work); cures-after `288fdb188e20` (CURES AFTER 15 at work);
+    paper `42a44f92e9b7` (PAPER 4 at work); blot-each `41e7e358c532` (done; merged in merge 15); town-house
+    `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages `bc755f85563c` (TOWN PAGES 4 at
+    work); town-chair `4d8d9fe6e335` (TOWN CHAIR 2); town-weight `fb4d0ae54145` (TOWN WEIGHT 2 at work); words
+    `ec3d069d4871` (WORDS NEW 1 at work); census not yet pushed (CENSUS 1 at work); master `813e14228b42`.
+  - 12. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
