@@ -37,7 +37,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
 import { semantic, color } from '../src/design/tokens.js';
-import { paperParams, paperUrl } from '../src/design/paperEdge.js';
+import { paperParams, paperUrl, paperStripSvg, PAPER_STRIP } from '../src/design/paperEdge.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -152,6 +152,10 @@ export const SETTINGS = Object.freeze({
     sheets: Object.freeze(['forge', 'voice', 'realm', 'commons']),
     inward: Object.freeze({ side: [24, 32], head: [20, 28], foot: [20, 28] }),
   }),
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
+  // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own
+  // number (src/App.jsx, from its address), and its sheet is the solid paper less the four (src/styles/siteWash.css).
+  'paper-strips': Object.freeze({ every: true, strips: Object.freeze(['l', 'r', 't', 'b']) }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -366,6 +370,8 @@ export function outline(name) {
     if (c.fog) return fogVars(c.fog);
     // the landing's sheets: their outlines alone
     if (c.sheets) return sheetVars(c, p);
+    // the pages' strips of edge: their images alone
+    if (c.strips) return `\n  --paper-strip-len: ${PAPER_STRIP.length}px;` + c.strips.map((side) => `\n  --paper-strip-${side}: url("data:image/svg+xml,${encodeURIComponent(paperStripSvg(`page:strip:${side}`, side))}");`).join('');
     const b = params(n);
     // the footer's strip's mask: its head band alone
     if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;

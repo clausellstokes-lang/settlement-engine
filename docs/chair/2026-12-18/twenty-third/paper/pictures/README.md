@@ -11,3 +11,9 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 - `<scene>-old-ink.png`, `<scene>-new-ink.png`: the sheet's outline (the mask its paper is cut by) painted black on
   white at the size the browser paints it. All four old ones are the same picture, because every sheet wore one
   outline; the four new ones all differ.
+
+## p2/ : every page's sheet its own edge (unit P2, the pages)
+
+- `CONTACT-SHEET-P2.jpg`: look here first. Two Compendium sections (Economy, Powers) and Terms, old and new at 1440 by
+  900, and the two sections at 390 wide. On the base both sections wear one and the same edge; on the new, each its own.
+- `<page>-old-<width>.jpg`, `<page>-new-<width>.jpg`: the pages themselves.

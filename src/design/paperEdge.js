@@ -21,9 +21,9 @@
 //            paper's strength steps down by `step` outside a ragged line that follows the fade's own half-strength
 //            contour, softened over a few px: a torn deckle's fibres inside the fade, never a cut.
 
-/** FNV-1a, as the wash's generator seeds its outlines. */
-export function fnv(s) { let h = 0x811c9dc5; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+import { fnv, rng, STRIP_LENGTH } from './paperNumber.js';
+
+export { fnv, paperOffsets } from './paperNumber.js';
 
 /** THE RECIPE'S RANGES: each paper draws its own figures inside them from its number. */
 export const PAPER_EDGE = Object.freeze({
@@ -97,3 +97,46 @@ export function paperSvg(p) {
 
 /** The outline as a CSS image. */
 export const paperUrl = (p) => `url("data:image/svg+xml,${encodeURIComponent(paperSvg(p))}")`;
+
+/** THE STRIPS (PAPER 1, unit P2): a page's sheet is cut by four strips of edge, one a side, each a fixed image `band` px
+ *  across and `length` px along, its noise stitched so that it tiles along its length with no seam. A page shifts each
+ *  strip along its side by its own number (src/App.jsx hands `--paper-o*` from the page's address), so no two pages show
+ *  the same stretch of edge, and the browser rasters each strip once at its fixed size. Each strip carries the paper's
+ *  MISSING strength (1 - alpha): the sheet's mask is the solid paper less the four strips, which is the product of the
+ *  four sides' strengths (src/styles/siteWash.css). */
+export const PAPER_STRIP = Object.freeze({ band: 128, length: STRIP_LENGTH });
+
+/** One side's strip: `side` is 'l', 'r', 't' or 'b' (where the paper's outer edge lies). */
+export function paperStripSvg(key, side) {
+  const { band, length } = PAPER_STRIP;
+  const across = side === 'l' || side === 'r';
+  const w = across ? band : length, h = across ? length : band;
+  // a strip's wander is a little wider than a whole sheet's: the head and foot bands it is drawn into are short
+  const p0 = paperParams(key, {}), p = { ...p0, amp: +(p0.amp * 1.2).toFixed(3) };
+  const f4 = (v) => +v.toFixed(4);
+  // the field: 0 at the outer edge, 1 at the inner end of the band
+  const [x1, y1, x2, y2] = { l: [0, 0, band, 0], r: [band, 0, 0, 0], t: [0, 0, 0, band], b: [0, band, 0, 0] }[side];
+  const st = `stitchTiles="stitch" x="0" y="0" width="${w}" height="${h}"`;
+  const kt = 5, aj = 0.6, kg = 7;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>`
+    + `<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>`
+    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB">`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.long}" numOctaves="2" seed="${p.seed}" ${st} result="nl"/>`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.short}" numOctaves="2" seed="${(p.seed + 7) % 100000}" ${st} result="ns"/>`
+    + `<feComposite in="nl" in2="ns" operator="arithmetic" k1="0" k2="${p.mix}" k3="${f4(1 - p.mix)}" k4="0" result="n"/>`
+    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-6" k2="6" k3="0" k4="0" result="e"/>`
+    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="1" k3="${f4(2 * p.amp)}" k4="${f4(-p.amp)}" result="a0"/>`
+    + `<feComponentTransfer in="a0" result="m"><feFuncA type="table" tableValues="${PAPER_EASE}"/></feComponentTransfer>`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.fibre}" numOctaves="3" seed="${(p.seed + 13) % 100000}" ${st} result="j"/>`
+    + `<feComposite in="m" in2="j" operator="arithmetic" k1="0" k2="${kt}" k3="${f4(kt * aj)}" k4="${f4(0.5 - kt * (p.at + aj / 2))}" result="u0"/>`
+    + `<feComponentTransfer in="u0" result="u"><feFuncA type="table" tableValues="${PAPER_EASE}"/></feComponentTransfer>`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${p.gate}" numOctaves="1" seed="${(p.seed + 29) % 100000}" ${st} result="g0"/>`
+    + `<feComponentTransfer in="g0" result="g"><feFuncA type="linear" slope="${kg}" intercept="${f4(0.5 - kg * p.torn)}"/></feComponentTransfer>`
+    + `<feComposite in="g" in2="u" operator="arithmetic" k1="-1" k2="1" k3="0" k4="0" result="w"/>`
+    + `<feComposite in="m" in2="w" operator="arithmetic" k1="${-p.step}" k2="1" k3="0" k4="0" result="o"/>`
+    // the missing strength: 1 - alpha
+    + `<feComponentTransfer in="o" result="c"><feFuncA type="linear" slope="-1" intercept="1"/></feComponentTransfer>`
+    + `<feFlood flood-color="white"/><feComposite in2="c" operator="in"/></filter></defs>`
+    + `<rect width="${w}" height="${h}" fill="url(#g)" filter="url(#f)"/></svg>`;
+}

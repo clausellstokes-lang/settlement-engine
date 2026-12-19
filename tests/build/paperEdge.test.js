@@ -10,6 +10,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { paperParams, paperSvg, PAPER_EASE } from '../../src/design/paperEdge.js';
 import { outline, OUT_DIR, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
+import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
+import { paperOffsets, STRIP_LENGTH } from '../../src/design/paperNumber.js';
+import { paperStripSvg } from '../../src/design/paperEdge.js';
 
 const SCENES = ['forge', 'voice', 'realm', 'commons'];
 const css = readFileSync(join(OUT_DIR, 'wash-home.css'), 'utf8');
@@ -60,5 +63,40 @@ describe('the landing\'s four sheets, each its own edge', () => {
         expect(hi).toBeLessThan(pad);
       }
     }
+  });
+});
+
+/* P2: EVERY PAGE'S SHEET ITS OWN EDGE. Every page's file carries the four strips; a page's address gives its strips'
+   offsets, the same each time and another for another address; App.jsx hands them to the wash's wrapper; siteWash.css
+   cuts the sheet by the solid paper less the four strips. */
+
+describe('every page\'s sheet, its own edge', () => {
+  it('every page\'s file carries the four strips, the same four, each fixed in size and stitched to tile', () => {
+    const strips = WASH_NAMES.map((n) => readFileSync(join(OUT_DIR, `wash-${n}.css`), 'utf8'))
+      .map((c) => ['l', 'r', 't', 'b'].map((s) => new RegExp(`--paper-strip-${s}: url\\("data:image/svg\\+xml,([^"]*)"\\);`).exec(c)?.[1]));
+    expect(strips.flat().every(Boolean), 'presence control').toBe(true);
+    for (const s of strips) expect(s).toEqual(strips[0]);
+    expect(new Set(strips[0]).size).toBe(4);
+    for (const side of ['l', 't']) {
+      const svg = paperStripSvg(`page:strip:${side}`, side);
+      expect(svg).not.toContain('100%');
+      expect(svg.match(/stitchTiles="stitch"/g).length).toBe(4);
+    }
+  });
+
+  it('an address gives the same offsets every time, and another address others', () => {
+    const a = ['/compendium/economy', '/compendium/powers', '/compendium/tiers', '/terms', '/library', '/settlements/abc'].map(paperOffsets);
+    expect(paperOffsets('/compendium/economy')).toEqual(a[0]);
+    expect(new Set(a.map((o) => JSON.stringify(o))).size).toBe(a.length);
+    for (const o of a) for (const v of Object.values(o)) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThan(STRIP_LENGTH); }
+  });
+
+  it('App.jsx hands the wash\'s wrapper its number, and the wash cuts the sheet by the four strips', () => {
+    const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
+    expect(app).toContain("paperOffsets(window.location.pathname)");
+    expect(app).toContain("data-paper={paper ? '' : undefined}");
+    const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
+    expect(wash).toContain('mask-composite: subtract, add, add, add, add;');
+    expect(wash).toMatch(/\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content::before,/);
   });
 });
