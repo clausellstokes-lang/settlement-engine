@@ -3952,3 +3952,99 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     `0e0b2ffe1b21` (FIXES 4 at work); fixes-2 `6c1ca1f5f9e0` (SPELLING 1 at work); master `813e14228b42`.
   - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry. At the owner's measure the chair stops every
     builder, pushes the record, and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-33 THE OWNER'S TWO WORDS RULED: ONE LINE PER TRAIT ON THE PERSON'S PAGE, AND NO INK BLOT IN THE BOOKMARK AT ALL
+  (THE CHAIR'S BOOKMARK BLOT WITHDRAWN); THE SERVER HALF'S (7) AND (7b) STAND, EDIT MODE 17 CLOSED; MERGE 20 NAMED;
+  PAPER 7'S (3b) STANDS, (3c) ORDERED; THE OTHER TABS' (TW) STANDS, EDIT TABS 8 CLOSED; THE LIST'S PUSH 95 AND FIXES
+  4'S (LD) STAND; THE SPELLING'S (S1a) AND (S2) STAND, TWO STOPS RULED, SPELLING 1 CLOSED; THE PERSON'S PAGE (PB)
+  STANDS (written 18:11 UTC on 2026-12-19)**
+  - 1. Z-32 IS PUSHED: the record stood at `faf34cb1f742a2bdc8495fb033779ac1674720ba` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-32 AND Z-31. Since Z-32 the owner has given two words, ruled in points 2 and 3.
+  - 2. THE OWNER'S WORD OF ABOUT 17:39 UTC, on the person's page, verbatim: "No: Each typed line is labelled like
+    "Temperament in your own words", with a "Set" The typed line and the line where players choose from a pool should
+    be one and the same to avoid confusion. If players choose a pool variant that selection goes there. Players can
+    then choose to edit that same line." Then: "Do you agree?" The chair agreed. RULED at 17:39 UTC and sent to TOWN
+    CHAIR 2 (its TC-64): ONE LINE per trait and for the role, on paper with no box; a choice from the pool writes into
+    that line, and the maker edits the same line; the label "{Heading} in your own words" and the "Set" press are
+    STRUCK; Save stays in the bookmark; an unchanged pool option stays the engine's own option; words the maker
+    changes print exactly as written, are read by nothing downstream, and pass the typed name's guard; the chosen blot
+    shows while the line is unchanged; a length bound never cuts a pool option.
+  - 3. THE OWNER'S WORD OF ABOUT 18:02 UTC, on the bookmark, verbatim: "Stop I said no bookmark ink blots at all".
+    RULED: NOTHING INSIDE THE BOOKMARK DRAWS AN INK BLOT: not at rest, not under the pointer, not as the current
+    section, not grey, not on a touch screen; the section links, "Pages" and every action in the bookmark alike. What
+    stays: the words alone, the hand pointer, and the keyboard's ring. The current section gets no mark (for
+    striking). THE CHAIR'S ERROR, NAMED: the chair had read the owner's line of about 16:48 UTC ("Bookmark has no ink
+    block in it") as a fault to fix, and ordered the current section's blot. FIXES 4's (BK) at
+    `0f23b368b2cb86cd683dd1a98b509624050453ea`, never merged, is WITHDRAWN with (BK2), its fix. (BK3) ORDERED at 18:03
+    UTC in their place: (BK) reverted on its lane by a new commit; every blot the combined site draws inside the
+    bookmark taken out by the bookmark's own container, so a press added later inside it draws none either; presses
+    outside the bookmark keep their blots; a case red first with a plant; pictures. TOWN CHAIR 2, TOWN PAGES 6 and
+    EDIT TABS 8 were told to draw none (TC-68: the town lanes draw none). The phone's "Jump to" field stays as it is
+    (for striking).
+  - 4. THE SERVER HALF. EDIT MODE 17's (7) at `66c0e71f899741fb335a38e3bc77f26ed68a68d2`: READ WHOLE at 17:45 UTC, IT
+    STANDS, under this guarantee: WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. It joins merge 20. Its
+    (7b) at `d42f91851b3c8c027862cbe4540d9159d66ca3f0`, a small widening of (7), by message: READ WHOLE at 18:05 UTC,
+    IT STANDS; it joins merge 21. EDIT MODE 17 CLOSED at its line; every unit of its order is built.
+  - 5. MERGE 20 NAMED at 17:45 UTC to FIFTH JOIN 18, on merge 19 (`50766d2305f39dc80220a2dde8e16ba398fc9975`), in this
+    order: edit-mode at `66c0e71f899741fb335a38e3bc77f26ed68a68d2`; edit-tabs at
+    `4950aa9cc17146151ee83e90fbe552d1150fda14`; cures-after at `b8242f6aae5231fa55fcbb673ff9fd06e0c802a2`; paper at
+    `7fd1297fbf9027dd55cd7bfd5661d69d9cf4c731`; fixes at `0e0b2ffe1b21a1530f64e53ac1bcc883fbbd8daf`; fixes-2 at
+    `6c1ca1f5f9e0da1691cc88fdf85c272984956216`. The chair's own trial of the six merges, made in memory, is clean. The
+    reds named to the merger as known: `playerFilesAtRest` (one) and `houseDescReadCensus` (one), both for the owner's
+    signing; `aiMediaProvenance` (the owner's); the source citations' held arm; the engine bundles' replay and
+    freshness (stale bundles; the owner rebuilds them); the golden master; and the three look cases of the grain,
+    which PAPER 7's (3b) re-aims for merge 21. The merger runs its one security run on the merged copy before it is
+    pushed. Not yet pushed at this entry. The chair takes merge 20's pictures from the combined copy.
+  - 6. THE PAPER. PAPER 7's (3b) at `c170c9409a1b2a4cbf7604048b9aeb5d4a0dc0bb`: READ, IT STANDS: the three look cases
+    the grain turned red read the paper at the same spot; no threshold moved; the paper's own tolerance is the grain's
+    measured spread and no more; a plant in each case. Its four choices for striking are adopted: the foot strips
+    hidden for the one-paper read; the card's own ground taken off in that read's reference; the phone's case re-aimed
+    with the desk's; the reference bound by the grain's spread. (3c) ORDERED at 17:54 UTC from the chair's own look at
+    merge 20's tree built in memory: at phone width the dossier's "Jump to" row sits on a flat, grainless band with
+    straight edges; the row takes the page's own paper, with no straight edge at any width; then (4).
+  - 7. THE OTHER TABS. EDIT TABS 8's (TW) at `850f548f0e78cbef43a2d567f19f2dea3e3d03e0`: READ WHOLE, IT STANDS: the
+    page twin of a finding sent by message, cured under the line rule's guarantee. EDIT TABS 8 CLOSED at its line. One
+    agreement row is owed to a successor; its particulars go from the chair by message.
+  - 8. THE LIST TO FIX AFTERWARDS. CURES AFTER 18's push 95 at `c04138678743f3a332eb46cb91c764ba3e3b9641`: merge 19's
+    table is empty (no case red on merge 19 that was green before it): IT STANDS. It builds (GT), the Gallery's lone
+    label (moved to it from FIXES 4 at 18:06 UTC), then closes; its line on the spelling is put right (the owner's
+    word is British). FIXES 4's (LD) at `ed4980b037635d9d772e2cb7ca5599a2ecf19993`: READ with its pictures, IT STANDS:
+    the Library's date stands on one line at phone width with the size floor kept. FIXES 4 builds (BK3), then (SC),
+    the sign-in sheet's "Close" without a box, then (SI), the sign-in sheet's tabs as blots.
+  - 9. THE SPELLING. SPELLING 1's (S1a) at `ffac01e3badfbcc879b2bca52a36c537e97a068d`: READ word by word (printed
+    words only), IT STANDS. Its (S2) at `538ac20029dfa665fe0e67c6e60d5a3d39377371`: money, legal text and the First
+    Hundred, four lines, each by its spelling alone: READ by the chair first, IT STANDS. Its two STOPs RULED at 18:08
+    UTC: (a) the stored category "Defense" stays letter for letter in every save, catalogue row and comparison, and
+    prints "Defence" through one print-step map wherever a person reads it; (b) the one list's rule against British
+    forms narrows to the -ise forms (the -ize ending is kept, for striking), its -our and -re rows leave with a note
+    naming the owner's word, and the case of the one spelling forbids the American forms from now on: a rule re-aimed
+    by the owner's order, not weakened. SPELLING 1 CLOSED at its line at `6acf98bbeb88c64de9bd7e0d050f1496c18b0a5a`
+    before these rulings reached it: it builds nothing more; its RESUME PLAN takes them in for a successor, who builds
+    (a), (b), the -ize forms, the held lines, a settlement's page, the case of the one spelling and the pictures, in
+    that plan's order. Its choices for striking: "specialty" becomes "speciality"; the map, the sample pages and the
+    public folder left out of reach.
+  - 10. THE PERSON'S PAGE. TOWN PAGES 6's (PB) at `0a1d18e21c7646e53b4b5fa7e6639b265292968e`: READ by the chair (the
+    moved cases and their helper), IT STANDS (17:47 UTC); a card with no gender draws names from both lists (for
+    striking). (PT) RULED at 17:47 UTC, with the owner's word of point 2: the goal line reads through the one goal
+    reader, with one row for the merger; the secret line is drawn on the maker's own editing page alone; a case proves
+    that no reader's page and no preview draws a word of it, with a plant; its class row and its red first come to the
+    chair by message before it is pushed. The import cycle between two of its files is broken by one small shared
+    module. TC-64 to TC-68 of the town chair's record read: labels and rulings only.
+  - 11. THE SEATS: six at work: the merger, FIFTH JOIN 18, on merge 20; CURES AFTER 18; FIXES 4; PAPER 7; TOWN CHAIR 2
+    with TOWN PAGES 6. EDIT MODE 17, EDIT TABS 8 and SPELLING 1 closed at their lines; no seat is filled in their
+    place now: the look's own builders finish first, and the next chair seats the spelling's successor and the other
+    tabs' agreement row. The next chair's private hand-over was refreshed at 18:04 UTC. The stop order stands at the
+    owner's measure.
+  - 12. THE TIPS at 18:11 UTC: the record `faf34cb1f742` before this entry; the combined copy `50766d2305f3` (merge
+    19; merge 20 at work); edit-mode `d42f91851b3c` (EDIT MODE 17 closed); edit-page `074ab3f8402e` (closed); edit-kit
+    `72840eba0ea9` (closed); edit-tabs `850f548f0e78` (EDIT TABS 8 closed); cures-after `c04138678743` (CURES AFTER 18
+    at work); paper `c170c9409a1b` (PAPER 7 at work); blot-each `41e7e358c532` (done; merged in merge 15); town-house
+    `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages `d19a5c9514e6` (TOWN PAGES 6 at
+    work); town-chair `ca196527f787` (TOWN CHAIR 2 at work); town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words
+    `151d80378df4` (WORDS NEW 2 closed; taken in merge 18); census `46e94ce55622` (CENSUS 1 closed); fixes
+    `ed4980b03763` (FIXES 4 at work); fixes-2 `6acf98bbeb88` (SPELLING 1 closed); master `813e14228b42`.
+  - 13. FOR THE NEXT CHAIR: when merge 20 lands, check its tree against the six merges named in point 5, read its
+    STATE, and take its pictures from the combined copy. Then name merge 21: the server half's (7b), the other tabs'
+    (TW), the paper's (3b), (3c) and (4) as read, FIXES 4's (LD), (BK3), (SC) and (SI) as read, CURES AFTER 18's (GT),
+    and the spelling's pushes as read. Then the town merge: the house's, the pages', and the weight's last. The
+    hand-over stays ready at every entry; at the owner's measure the chair stops every builder, pushes the record, and
+    gives the owner the zip and the opening message (Z-19 point 1).

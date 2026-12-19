@@ -199,3 +199,9 @@ by itself; the next chair rules on each step.
    turns British only at a print step (point 4). CURES AFTER 18's push 94 stands (point 5). The server half's (5b)
    stands (point 6). The other tabs' (A11) and (MC1) stand; (TW) builds (point 7). FIXES 4 took merge 19 (point 8).
    The person's page is measured and ruled (point 9). Merge 20 waits for the server half's (7) (point 10).
+33. SINCE Z-33 (2026-12-19): READ Z-33 FIRST, THEN Z-32 AND Z-31. The owner's two words are ruled: one line per trait
+   on the person's page (point 2), and no ink blot in the bookmark at all, the chair's bookmark blot withdrawn and
+   (BK3) ordered (point 3). The server half's (7) and (7b) stand; EDIT MODE 17 closed (point 4). Merge 20 is named and
+   at work (point 5). PAPER 7's (3b) stands; (3c) ordered (point 6). The other tabs' (TW) stands; EDIT TABS 8 closed
+   (point 7). The list's push 95 and FIXES 4's (LD) stand (point 8). The spelling's (S1a) and (S2) stand; two STOPs
+   ruled; SPELLING 1 closed (point 9). The person's page (PB) stands; (PT) ruled (point 10).
