@@ -87,8 +87,8 @@ PUSHED ALONE, FAST TRACK (one message with each push's full sha, asking nothing,
   layout alone (no word, figure, price, promise, plan's order or line about a plan changes; the purchase's gate untouched). SEND THE
   CHAIR PRICING OLD BESIDE NEW IN THE SAME MESSAGE AS THE PUSH'S SHA, before anything else of C4 is pushed. The Gallery's list measured
   WITH TILES before anything of it changes; the DM screen with no settlement measured SIGNED IN; where a measure cannot be had on the
-  local build, say so and change nothing there. NEXT.
-- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it.
+  local build, say so and change nothing there. DONE, push 58 (the section CURES AFTER 12).
+- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it. NEXT.
 - (26), THE MERGER'S, as CURES AFTER 10'S PLACE below words it.
 Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER. LEFT AS THEY ARE,
 by the chair's word: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5's list); the Guide's line that
@@ -457,7 +457,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 57 | (this commit) | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
+| 58 | (this commit) | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
+| 57 | `bc20ce6939a9` | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
 | 56 | `2390f3e0ee95` | STATE alone: the chair's C7 (04:55 UTC, received after the close) written into the RESUME PLAN |
 | 55 | `472d12205dad` | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
 | 54 | `c2c783d681fb` | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
@@ -1096,6 +1097,38 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 12
+
+PUSH 58, C4 PART TWO, ONE RULE FOR NARROW AND WIDE (the owner, about 04:10 UTC: "I would ask that you set consistent rules on what
+pages get narrow layout/format vs wide"; Z-14 point 5).
+- THE MEASURES PART ONE OWED (`tools/c4Measure.mjs`, at 1440 on the built sites): THE GALLERY WITH TILES (the configured build,
+  `VITE_SUPABASE_URL=https://mock.supabase.co`, its backend answered from fixed data, twelve tiles): the list `working 200-1240`, words
+  248 to 1192; the hubs `/gallery/tier/village` and `/gallery/at-war` the same: ALL HOLD, nothing of them changed. THE DM SCREEN WITH NO
+  SETTLEMENT: NOT MEASURABLE BY ANY ADDRESS: `src/lib/routes.js :: redirectForView` sends `/screen` to `/settlements` for everyone
+  (signed in as a paid mock account it lands on the Library); nothing changed there.
+- (i) THE RULE, WRITTEN ONCE in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS` (points (a) to (g) of the chair's rule), and each
+  row of `VIEW_GROUNDS` carries its reason in a few words as a comment (`// narrow: one column`, `// wide: a grid of tiles`, ...). NO
+  ROW MOVED (the table's values letter for letter; `viewGrounds` green; `viewPages`' one red is red on the tip alike).
+- (ii) THE CASE ON THE BUILT SITE `e2e/page-widths-rule.spec.js` (10 at 1440): every narrow page (14 addresses) on the reading sheet,
+  box inside 385 to 1055, words inside 435 to 1005; every wide page (Create's three, the Library and the Account signed in, Pricing,
+  the Compendium's front page; the Gallery's list and a hub on the configured server with `stubGalleryBackend`) on the working
+  sheet, box 200 to 1240 (2 px), words from no later than 256 and reaching 1144 (the tolerance proposed under part one's table).
+  RED FIRST on this lane after push 57 (built): 1 of 10 red, Pricing alone ("words 248,952"). After: 10 of 10. PLANT (the new rule's
+  `max-width: none` set to 50rem, built apart): Pricing red ("words 248,1048"); taken out, sha256 equal. Run through a scratch config
+  outside the repository against `vite preview` of `vite build --mode e2e` on 4302 and of the configured build on 5174.
+- (iii) THE CURE, LAYOUT ALONE: `src/styles/pricingPage.css`, ONE NEW RULE `.sg .sg-table.pr-plans, .sg .sg-table.pr-packs, .sg
+  .sg-table.pr-tasks { max-width: none; }`. MEASURED CAUSE: the grammar's `.sg .sg-table { max-width: 44rem }` (siteGrammar.css, not
+  this lane's) stood over Pricing's own caps (`.pr-plans` 50rem, `.pr-packs, .pr-tasks` 44rem), which never drew: every table stopped
+  at 952. Now the three tables run 248 to 1192; the prose keeps the reading line (248 to 800). No word, figure, price, promise, plan's
+  order or line about a plan changed; the purchase's gate untouched (no source file of Pricing changed). At 390 the page is
+  BYTE-EQUAL old and new (the phone rule already unset the caps); at 1440 the page is 44 px shorter (4750 to 4706: the plan rows wrap
+  less). Neighbours by name: `pricingGround`, `siteGrammarSheet`, `publicChromeFloor.census`, `launchControlsHidden.pricing`,
+  `launchLock.pricing` green; `pricingPageBands` one red, red on the tip alike; browser `visual-polish` (b) and `look-buttons-swap` on
+  the new build, 8 of 8 green.
+- PICTURES `pictures/c4-pricing-fills/c4-pricing-<1440|390>-<before|after>.png` (the whole page; before the merged base) and the two
+  contact sheets.
+- FOR THE MERGER: `src/config/pageBackgrounds.js` (comments only, beside `WASH_WIDTHS` and at each row's end) and
+  `src/styles/pricingPage.css` (one rule after the packs' cap).
+- NO WORD ON A SCREEN CHANGED, ADDED OR CUT.
 
 PUSH 57, C7, A SECTION OF A SETTLEMENT'S PAGE DOES NOT FOLD (the owner, about 04:53 UTC on 2026-12-19, on a picture of the History
 page: "Also this image shows that sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point 5).
@@ -1758,6 +1791,10 @@ L27, L37, L38 done by CURES AFTER 1) and the reds of the three tables not on the
 browser config and the probes are described in the RESUME PLAN (point 3) and in each row, so a successor remakes them.
 
 ## CHOICES MADE, FOR STRIKING
+
+- (C4, CURES AFTER 12) Each row's reason is a comment, not a new field, so the table's shape is unchanged. Pricing's cure is one rule
+  that outranks the grammar's table cap for Pricing's three tables alone; the two older caps in that sheet (never drawn) are left
+  as they stand. The case leaves out the DM screen (no address reaches it) and a settlement's page and the landing (their own width).
 
 - (C7, CURES AFTER 12) The plain head keeps its height of 44 px (`min-height: 2.75rem`), so a section's place does not move where it
   was open; only the mark goes. The bookmark's folds are separated from the sections by element-qualified rules (`details.lk-secfold >
