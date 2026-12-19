@@ -26,7 +26,7 @@ order: THREE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (3b) THE COST OF A PLAIN R
 every read's answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a
 house from a town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS.
 The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
-and before (5). STATUS: see the RESUME PLAN at the foot.
+and before (5). STATUS: (3b), closeHead214 and (5) pushed and standing; CLOSED AT ITS LINE (this STATE's commit). See the RESUME PLAN at the foot.
 
 ## (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES (EDIT MODE 16; the chair's word of 15:20 UTC)
 
@@ -1111,10 +1111,22 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) at `ab533afa611b` (read whole by the chair, standing); closeHead214 re-aimed at
-`76e7c24aaa0e` (read whole, standing); (5) (this push; the chair reads it whole before the next push). NEXT, BY THE CHAIR'S WORD OF
-15:20 UTC: (b) one line by message, (c) a measure by message only (the chair's word of 15:16 UTC), neither built nor pushed (a
-successor asks the chair for both); then (7). AS IT STOOD BEFORE: FIRST:
+EDIT MODE 16 (seated at `08caa363e9fe`), CLOSED AT ITS LINE (this STATE's commit). DONE, each read whole by the chair and standing: (3b) at
+`ab533afa611b`; closeHead214 re-aimed at `76e7c24aaa0e`; (5) at `4787ec6bb5cc`. Two measures and two findings went to the chair by message
+only (their particulars are in no file; a successor asks the chair). WHAT IS NEXT, IN THE CHAIR'S ORDER (15:53 UTC; a successor asks the
+chair for the particulars of each, builds nothing without them):
+- (c) A FINDING SENT BY MESSAGE, its smallest cure proposed by message: built only on the chair's word.
+- (5b) RULED BY THE CHAIR (15:53 UTC), by message only; its record label alone: "a finding sent by message, cured under the guarantee of
+  the server's held unit (B)". EDIT MODE 16 MEASURED its build in scratch (never pushed): nine earlier cases of `editModeSharedCopy`
+  turn red with it (two of "225 on the whole chain", three of "the chair's message of 18:57 UTC (D, C 1 (b))", three of "L4 (EDIT MODE
+  12)", one of "the chair's message of 16:16 UTC (S1, S2)"); STOPPED, sent to the chair by message; a successor asks the chair's ruling
+  on those cases first. A change of the shape of a read's answer is named to the chair before its push.
+- (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS: its particulars by message only (the chair's ruling of 11:41 UTC);
+  red first, plants, 225's sha256 equal after each, one push, one message.
+Base figures on this tip (run by name): editModeSharedCopy 153 of 153; closeHead214 12 of 12; servedReadCost 6 of 6; the 27 files of
+(5)'s run green but for galleryMapMemberCount before its stub (11 of 11 after). At each push, one line to the chair: the full sha and
+the context used.
+AS IT STOOD BEFORE: FIRST:
 closeHead214 (`tests/security/closeHead214.pglite.test.js`, two cases red on this lane, green on merge 17 `e194d5ee`): find by message
 which of the lane's commits beyond merge 17 turns them red and what differs; the bound: nothing the server holds back today is sent
 again; if the server holds back more than the case expects, the expected comes up to the server's rule, every other assertion kept,
