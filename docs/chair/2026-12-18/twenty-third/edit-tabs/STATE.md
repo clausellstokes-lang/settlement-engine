@@ -1046,7 +1046,33 @@ pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` bes
       gone, "Full editor" drawn as before, its place no longer read beside "Edit"). RUN BY NAME: 90 files, 1063 of 1073; red only
       the known seven of unit (a) (`wordsBuildC.pins`, `powerTabSwitch` 3, `sectionListLive` 1, `dossierFrameSwitch` 2) and the
       three cases re-aimed above before their re-aim.
-  NEXT: (c) with the check (ix), (d) (measure first, the chair's line of 09:29 UTC), (e); then the pictures; then DONE.
+  (c) DONE (this push): the reading pages' "Share" rung removed from the live panel's rungs (settlement/NextActionRail.jsx ::
+      computeItems; the handler plumbing `onShare` stays), so on every page of the maker's own saved settlement but the Sharing
+      page the bookmark holds no "Share" and no "Update shared page"; on the Sharing page the line stands always, "Share" until
+      shared and "Update shared page" after, pressable when nothing changed (unit (a)'s lines). NEW CASE
+      `tests/security/editTabsShareLine.test.jsx` (2): red on `39c759e5895e`, green after; plant (the rung put back) reds both;
+      sha256 equal after. ADDED to `editTabsBookmarkActions` (1c): the server answering up to date, "Update shared page" in the
+      bookmark can be pressed (green on the base too: it held already). RE-AIMED BY NAME (note "RE-AIMED (EDIT TABS 6, unit (c)
+      ...)"): `tests/components/actionsPanelRelocation` (Share absent, anchored by Session mode and Full editor),
+      `tests/ui/dossierBookmarks` (the owner's page handed Session mode in Share's place, a line that stands),
+      `tests/ui/dossierRailLive` (the premium owner's draft: five rungs, no fold, `[false, 5, n]` for `[true, 6, n]`). RUN BY NAME:
+      116 files, 1342 of 1355; red only the known (`wordsBuildC.pins`, `powerTabSwitch` 3, `sectionListLive` 1,
+      `dossierFrameSwitch` 2, and `shareToGalleryReloadSeed` 1, `safetyReaderBytes` 1, both red on `39c759e5895e` too) and the three
+      re-aimed above before their re-aim. THE CHECK (ix): BY THE CODE, every page of the preview holds "Exit preview": the preview
+      (gallery/ReaderPreview.jsx) hands the dossier's one bookmark `visit.acts` = ["Exit preview"] alone, and the bookmark draws
+      `visit.acts` on every tab (organic/DossierRail.jsx: no owner, no hand-off in the preview, which has no Community group and
+      an inert kit). NOT YET SEEN ON THE BUILT PAGE: owed with the pictures (below). NAMED TO THE CHAIR, nothing changed: the
+      Guide's line "To share a saved settlement, press Share on its page." (src/components/HowToUse.jsx) now names a press that
+      stands only in the Sharing page's bookmark.
+  NEXT: (d) (measure first, with the chair's line of 09:29 UTC: a closing mark of a section's name is not drawn in the link either;
+      the table lists every link ending in a mark beside those carrying a count or a note; the smallest change in
+      organic/SectionList.jsx where the link's words are read; a case red first; the cases pinning a link's words re-aimed by
+      name), then (e) (the doubled "Infrastructure" on the dossier's Institutions page: each name once, the link to the first
+      place that name heads, in SectionList.jsx; a case red first, a plant, one picture at 1440 old beside new), then THE
+      PICTURES from the built site (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge,
+      "Save to Library"): the bookmark at 1440 and 390 on a dossier page, the Sharing page shared and not shared, the quill's
+      editing page and a page of the preview, old (`f3ae7b029160`) beside new, one contact sheet; with them the check (ix) seen on
+      every tab of the preview; then one line "DONE" with the tip to the chair.
 
 EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
   (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.

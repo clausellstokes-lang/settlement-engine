@@ -18,7 +18,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vi
 import { cleanup, render, fireEvent, screen } from '@testing-library/react';
 
 const sent = [];
-const answers = vi.hoisted(() => ({ preview: { data: null, error: null } }));
+const answers = vi.hoisted(() => ({ preview: { data: null, error: null }, status: { data: null, error: null } }));
 vi.mock('../../src/lib/supabase.js', () => {
   const builder = (table) => {
     const b = { table };
@@ -33,7 +33,7 @@ vi.mock('../../src/lib/supabase.js', () => {
     supabase: {
       from: (t) => builder(t),
       rpc: (name, args) => {
-        if (name === 'shared_page_status') return Promise.resolve({ data: null, error: null });
+        if (name === 'shared_page_status') return Promise.resolve(answers.status);
         if (name === 'preview_shared_page') return Promise.resolve(answers.preview);
         sent.push({ rpc: name, args });
         return Promise.resolve({ data: null, error: null });
@@ -62,7 +62,7 @@ const RECORD = { name: 'Zq Town', npcs: [] };
 const SHARED = { id: 'zq-save', is_public: true, public_slug: 'zq-slug', unlisted_slug: null, visibility: 'public', gallery_share_dm: false, gallery_member_overrides: null, gallery_share_narrated: false };
 const NEVER = { ...SHARED, is_public: false, public_slug: null };
 
-beforeEach(() => { sent.length = 0; answers.preview = { data: null, error: null }; useStore.setState({ savedSettlements: [{ ...SHARED, aiData: null }] }); window.scrollTo = () => {}; });
+beforeEach(() => { sent.length = 0; answers.preview = { data: null, error: null }; answers.status = { data: null, error: null }; useStore.setState({ savedSettlements: [{ ...SHARED, aiData: null }] }); window.scrollTo = () => {}; });
 afterEach(() => { cleanup(); vi.clearAllMocks(); window.history.replaceState(null, '', '/'); });
 
 /** The bookmark's actions, in order: the words of each line of the rail's own list. */
@@ -90,6 +90,16 @@ describe('(1) the Sharing page: its actions are the bookmark\'s', () => {
     expect(form.querySelector('.ms-presses')).toBeNull();
     for (const li of document.querySelectorAll('.lk-dr .lk-dr__actions .lk-dr__verbs > li')) expect(li.querySelector('.lk-act__press'), 'drawn by the kit\'s line').toBeTruthy();
     expect(document.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();
+  });
+});
+
+describe('(1c) the share line pressable when nothing changed (EDIT TABS 6, unit (c); the owner\'s standard (viii))', () => {
+  test('the server answers up to date: "Update shared page" stands in the bookmark and can be pressed', async () => {
+    answers.status = { data: { shared: true, up_to_date: true, pressed: true }, error: null };
+    await mountSharing(SHARED);
+    await act(async () => { await new Promise((r) => { setTimeout(r, 30); }); });
+    expect(document.querySelector('.ms-status')?.textContent, 'anchored: the answer is up to date').toBe(SHARING.upToDate);
+    expect(railLine(SHARING.update).disabled).toBe(false);
   });
 });
 

@@ -221,7 +221,9 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
         expect(container.textContent).not.toMatch(/Show \d+ more|Show fewer/);
         // RE-AIMED (unit (k)): was `[live.folded, mine.length]` equal to `[true, 6]`; the live panel still folds its sixth, and the box
         // draws every row it shows now (the six less the two that wait: "Narrate with AI" and the export's launch teaser)
-        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, live.rows.length, mine.length], 'the live panel folds its sixth; the rail draws what it shows now').toEqual([true, 6, want.length]);
+        // RE-AIMED (EDIT TABS 6, unit (c); the chair's word of 11:44 UTC on 2026-12-19, (viii)): "Share" left the reading pages; was `[true, 6, want.length]`: the
+        // live panel's five rungs fold nothing now
+        if (what.startsWith('a premium owner\'s draft')) expect([live.folded, live.rows.length, mine.length], 'the live panel folds its sixth; the rail draws what it shows now').toEqual([false, 5, want.length]);
       } catch (e) { failures.push(`${what}: ${e?.message ?? e}`); } finally { cleanup(); vi.unstubAllEnvs(); }
     }
     expect(failures).toEqual([]);
