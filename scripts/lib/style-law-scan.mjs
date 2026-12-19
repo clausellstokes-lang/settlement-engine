@@ -230,7 +230,6 @@ export const ALLOW = Object.freeze({
   // (the chair's word of 22:06 UTC on 2026-12-18): the crisis's warning, the same sentence but for its verb; and (22:27
   // UTC) a trade good's warning and the cap of what the simulator writes, both in the chair's form; and (23:11 UTC) an
   // import's warning.
-  'src/copy/townFit.js': Object.freeze({ 'the-engine': Object.freeze(['forceWarningNotPlaced', 'forceWarningNeverPlaced', 'forceWarningCrisis', 'forceWarningGood', 'goodCapFull', 'forceWarningImport']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'guidance.notes.realm.empty.a',
