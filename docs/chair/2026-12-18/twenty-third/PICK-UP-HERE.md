@@ -187,3 +187,9 @@ by itself; the next chair rules on each step.
 30. SINCE Z-30 (2026-12-19): READ Z-30 FIRST, THEN Z-29 AND Z-28. The phone bar's current seat is marked by its gold
    word alone (point 2, correcting Z-29 point 5). EDIT MODE 16 closed; EDIT MODE 17 seated for (c1), (5b) and (7)
    (points 3 and 4). The town merge's order is named, the weight last, with the pages' sha (point 5).
+31. SINCE Z-31 (2026-12-19): READ Z-31 FIRST, THEN Z-30 AND Z-29. CURES AFTER 17 closed; CURES AFTER 18 seated, its
+   pushes 91 and 92 stand and its sign-in probe is ruled (point 2). The server half's (c1) stands (point 3). The
+   paper's joint stands and its grain's own reds are ruled (point 4). Merge 19 landed at `50766d2305f3` and its
+   pictures are shown, two faults ordered to FIXES 4 (point 7). The owner's four words since Z-30 are ruled: the
+   bookmark's chosen blot (FIXES 4), the list for striking (the American spelling struck), British spelling everywhere
+   (SPELLING 1), a person's page (to TOWN CHAIR 2) (points 9 to 12). Eight seats at work.
