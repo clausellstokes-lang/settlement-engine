@@ -11,6 +11,9 @@
 export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
   addCrisis: 'Add a crisis',
+  addTrade: 'Add a trade good',
+  exports: 'Exports',
+  imports: 'Imports',
   atTable: 'At the table:',
   adding: 'Adding',
   save: 'Save',
@@ -104,6 +107,9 @@ export function refusalLine(code, town) {
     case 'crisis_not_held': return `${town} does not face this crisis.`;
     case 'unknown_crisis': return 'This crisis is not in the Compendium.';
     case 'no_seed': return `${town} cannot be changed here.`;
+    case 'good_held': return `${town} already has this trade good.`;
+    case 'good_not_held': return `${town} does not have this trade good.`;
+    case 'bad_good': return 'This trade good is not in the Compendium.';
     case 'custom_content_held': return TOWN_PAGE_WORDS.customContent;
     case 'canon_locked': return `${town} is canon and cannot be changed here.`;
     case 'saved_town_moved': return `${town} was changed somewhere else. Cancel and open it again.`;

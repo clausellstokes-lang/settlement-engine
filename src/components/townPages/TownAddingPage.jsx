@@ -8,6 +8,9 @@ import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, stepBackTownEdit, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { institutionChoices } from '../../domain/townEdit/institutionChoices.js';
 import { crisisChoices } from '../../domain/townEdit/crisisChoices.js';
+import { goodChoices } from '../../domain/townEdit/goodFit.js';
+import { importChoices } from '../../domain/townEdit/houseGoods.js';
+import { importFit } from '../../domain/townEdit/importFit.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
@@ -15,7 +18,7 @@ import { institutionDisplayNameShownIn } from '../../domain/display/institutionD
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning, crisisReasonSentence, crisisForceWarning } from '../../copy/townFit.js';
+import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning, crisisReasonSentence, crisisForceWarning, goodReasonSentence, goodFactSentence, goodForceWarning, importReasonSentence, importFactSentence, importForceWarning } from '../../copy/townFit.js';
 import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -133,6 +136,39 @@ export function summary(step, before, after) {
 }
 
 /**
+ * ONE TRADE GOOD'S ROW (TOWN PAGES 3): its name; opened, the fit's facts, then "Add", or every reason, the warning and
+ * "Add anyway".
+ * @param {{ row: { label: string, fit: { fits: boolean, reasons: any[], facts?: any[] } }, side: 'export' | 'import', town: string,
+ *   ctx: any, picked: string | null, working: boolean, onTake: (choice: any, forced: boolean) => void }} props
+ */
+function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
+  const reason = side === 'import' ? importReasonSentence : goodReasonSentence;
+  const fact = side === 'import' ? importFactSentence : goodFactSentence;
+  const warning = side === 'import' ? importForceWarning : goodForceWarning;
+  const key = `${side}:${row.label}`;
+  const choice = { side, label: row.label };
+  return (
+    <li className={picked === key ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={key}>
+      <details className="tp-fold">
+        <summary aria-label={row.label}><span className="tp-row"><span className="tp-name">{row.label}</span></span></summary>
+        <div className="tp-detail">
+          {(row.fit.facts || []).map((f) => fact(f, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-note">{line}</p>)}
+          {row.fit.fits ? (
+            <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => onTake(choice, false)}>{W.add}</Button></p>
+          ) : (
+            <div className="tp-warn" role="note">
+              {row.fit.reasons.map((r) => reason(r, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
+              <p className="tp-warning">{warning(town)}</p>
+              <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => onTake(choice, true)}>{ADD_ANYWAY}</Button></p>
+            </div>
+          )}
+        </div>
+      </details>
+    </li>
+  );
+}
+
+/**
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
 export default function TownAddingPage({ kind, saveId, onClose }) {
@@ -155,7 +191,14 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const choices = useMemo(() => (base && !custom && kind === 'institution' ? institutionChoices(base, { size }) : { count: 0, groups: [] }), [base, custom, kind, size]);
   const crises = useMemo(() => (base && !custom && kind === 'crisis' ? crisisChoices(base).rows : []), [base, custom, kind]);
-  const heading = kind === 'crisis' ? W.addCrisis : W.addInstitution;
+  // THE TRADE GOODS (TOWN PAGES 3): the exports a maker picks from, by the chain's need, and the imports, each with its fit;
+  // an import the town already has is not listed (as a held export is not)
+  const goods = useMemo(() => {
+    if (!base || custom || kind !== 'trade') return null;
+    const imports = importChoices().map((label) => ({ label, fit: importFit(base, label) })).filter((r) => !r.fit.reasons.some((x) => x.code === 'already-held'));
+    return { exports: goodChoices(base).groups, imports };
+  }, [base, custom, kind]);
+  const heading = kind === 'crisis' ? W.addCrisis : kind === 'trade' ? W.addTrade : W.addInstitution;
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -182,10 +225,11 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     setWorking(true);
     setRefused(null);
     setShown(null);
-    setPicked(kind === 'crisis' ? choice.type : choice.name);
+    setPicked(kind === 'crisis' ? choice.type : kind === 'trade' ? `${choice.side}:${choice.label}` : choice.name);
     if ((selectTownEdit(get())?.count || 0) > 0) stepBackTownEdit(get, set);
     const keepApart = kind === 'institution' && forced && choice.fit.reasons.some((r) => r.code === 'absorbed-by');
     const change = kind === 'crisis' ? { kind: 'add-crisis', type: choice.type }
+      : kind === 'trade' ? { kind: choice.side === 'import' ? 'add-import' : 'add-export', label: choice.label }
       : keepApart ? { kind: 'add-institution', name: choice.name, keepApart: true } : { kind: 'add-institution', name: choice.name };
     const result = await applyTownEditChange(get, set, change);
     setWorking(false);
@@ -233,7 +277,25 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
         <div className="tp-body">
-          {kind === 'crisis' ? (
+          {kind === 'trade' ? (
+            <div className="tp-list">
+              {[['export', W.exports, 'tp-exports'], ['import', W.imports, 'tp-imports']].map(([side, words, id]) => {
+                const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null };
+                const rowOf = (row) => <GoodRow key={row.label} row={row} side={/** @type {'export' | 'import'} */ (side)} town={town} ctx={ctx} picked={picked} working={working} onTake={take} />;
+                return (
+                  <section key={side} id={id} data-lk-mark={words} className="tp-class">
+                    <h3 className="tp-class__head">{words}</h3>
+                    {side === 'export' ? (goods?.exports || []).map((g) => (
+                      <div key={g.group}>
+                        <p className="tp-changes__label">{g.groupLabel}</p>
+                        <ul className="tp-roll">{g.rows.map(rowOf)}</ul>
+                      </div>
+                    )) : <ul className="tp-roll">{(goods?.imports || []).map(rowOf)}</ul>}
+                  </section>
+                );
+              })}
+            </div>
+          ) : kind === 'crisis' ? (
             <div className="tp-list">
               <ul className="tp-roll">
                 {crises.map((choice) => {
@@ -314,7 +376,7 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
           <aside className="tp-pick" ref={panelRef} aria-live="polite">
             {picked && (refused || shown) && (
               <>
-                <h3 className="tp-pick__head">{kind === 'crisis' ? crisisName(picked) : instName(picked, base)}</h3>
+                <h3 className="tp-pick__head">{kind === 'crisis' ? crisisName(picked) : kind === 'trade' ? String(picked).replace(/^(export|import):/, '') : instName(picked, base)}</h3>
                 {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, town)}</p>}
                 {shown && (
                   <div className="tp-changes">

@@ -304,6 +304,52 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### BUILT: THE TRADE GOODS' PAGE (unit 4; the twenty-third chair's word of 09:27 UTC, through the town chair)
+
+THE MEASURE (sent first, the town chair's word before building): the goods stand in `EconomicsTab.jsx :: LedgerTrade`, two
+rolls, Exports and Imports, inside the fold "Trade Profile" (`economics-trade`), drawn only where a town has an export, an
+import, an unmet need or local production; the Economics page is always listed.
+- THE PLUS: `EconomicsTab.jsx` (A READERS' FILE, opened for exactly three lines): line 149, one `<AddMark kind="trade">` first in
+  LedgerTrade's body, above the two rolls (never in the fold's head); line 329, the Trade Profile's condition: where it is not
+  drawn today, `TradeMarkFold` draws (the maker's alone, by `useAddMarkShown`), then the old fold exactly as it was; line 434,
+  the one import line at the end of the file.
+- `src/components/townPages/TradeMarkFold.jsx` (NEW, mine): the Trade Profile's own head and address holding the plus alone,
+  for the maker; null for every other viewer.
+- THE PAGE: `TownAddingPage.jsx` with `kind === 'trade'`: the heading "Add a trade good"; two sections, each with an address and
+  a mark so the bookmark lists "Exports" and "Imports" (names only): Exports, `goodChoices(base).groups`, each need's label over
+  its rows; Imports, `importChoices()` each with `importFit`, an import the town already has left out (as a held export is).
+  A row: its name; opened, the fit's facts (`goodFactSentence` / `importFactSentence`), then "Add", or every reason, the warning
+  (`goodForceWarning` / `importForceWarning`) and "Add anyway". The change `{ kind: 'add-export' | 'add-import', label }` through
+  the working copy, one change. Save then Cancel in the bookmark, as before.
+- REFUSALS: `bad_good`, `good_held`, `good_not_held` drafted; `custom_content_held` as before.
+
+CASES: `tests/ui/townPagesTradeMark.test.jsx` (NEW, 12; the whole dossier drawn): the maker with goods (one plus, "Add a trade
+good", inside the Trade Profile, not in its head, before the rolls) and with no trade (the Trade Profile drawn holding the mark
+alone, no words); the five viewers of the crises' case, each with goods (the Trade Profile drawn, no plus in the document) and
+with no trade (no Trade Profile, no plus). RED FIRST on `2b165fe6` (EconomicsTab.jsx as it stood): the 2 maker cases failed, the
+10 reader cases passed. PLANTS, each taken out, sha256 equal after: (1) the plus drawn raw in LedgerTrade: 6 red; (2) the
+maker's fold drawn for every viewer: 5 red. Green after, with the other five page files. THE ECONOMICS PAGE'S OTHER CASES (20
+files under tests/ui and tests/components naming EconomicsTab): 2 red, `dossierWordsHold` (1) and `sectionListLive` (1), each
+red alike on `2b165fe6` (a worktree of the base).
+
+CHOICES, FOR STRIKING: (1) an import the town already has is not listed; (2) a good's row prints the fit's facts and no list of
+chains or houses (the Compendium has no goods page to model); (3) each export need's label stands over its rows as a small
+label, not a section of the bookmark; (4) THE "WITHOUT GOODS" PICTURE IS NOT TAKEN: no town forged in my copy lacked a Trade
+Profile (five thorps tried; each had trade), so it cannot be shown unstaged; the case holds it.
+
+WORDS (drafts): "Add a trade good" (modelled on "Add a crisis"); "Exports", "Imports" (the Economics page's own rolls); "{town}
+already has this trade good." ("{town} already has this institution."); "{town} does not have this trade good." (the same);
+"This trade good is not in the Compendium." ("This institution is not in the Compendium.").
+
+PICTURES (my own dev copy, a free mock maker, Tulumtepec forged and saved in the browser, nothing staged, the dev control
+hidden, no criminal class's rows and no rows about slavery): `pictures/trade-1440-*`, `pictures/trade-390-*`:
+`1-plus-with-goods`, `2-at-rest`, `3-pick-fits` (import "Grain surplus"), `4-forced-warning` (export "Baked goods": its trade
+is not at work in the town), `5-before-save`, `6-after-save` (the Trade Profile with the new import), `7-no-plus-out-of-edit-mode`.
+
+FOR THE MERGER: `EconomicsTab.jsx` lines 149, 329, 434 as above. ON THE COMBINED COPY dossier sections do not fold: there the plus
+stands first in the Trade Profile's body, under its heading (the line moves with LedgerTrade's body; TradeMarkFold draws a
+SectionFold, which there draws as the combined copy draws every section).
+
 ### THE TWENTY-THIRD CHAIR'S WORD OF 09:22 UTC (through the town chair): THE CRISES' PAGE STANDS; ITS WORDS PASSED; THE THREE CHOICES STAND
 
 - "CHANGED" NAMES PAGES: `TownAddingPage.jsx :: summary` (now exported for its case): a line with op `change` (or a part) is
@@ -414,10 +460,9 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 
 ## RESUME PLAN
 
-TOWN PAGES 3 (current at its "Changed" push, about 09:45 UTC on 2026-12-19): DONE: the crises' page (stands, read by the
-twenty-third chair) and "Changed" naming pages. THE TRADE GOODS' MEASURE IS SENT (one plus above the two rolls in
-EconomicsTab.jsx :: LedgerTrade, one page with two sections, the fold drawn for the maker where absent; a readers' file):
-wait for the town chair's word. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+TOWN PAGES 3 (current at its trade goods' push, about 10:15 UTC on 2026-12-19): DONE: the crises' page (stands), "Changed"
+naming pages, the trade goods' page (above; its push ends the turn for the town chair's word and the twenty-third chair's
+read). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
 first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
 town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
 preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
@@ -467,7 +512,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
    Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
    the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
-6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx`, `tests/ui/townPagesTradeMark.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
    `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
 
 THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:
