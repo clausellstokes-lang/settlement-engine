@@ -77,7 +77,8 @@ tables or draws changes; codes, never sentences.
 25. The town chair's word of 02:52 UTC written into the RESUME PLAN (5b): STATE only, `92ffe27f3ecd`.
 26. TOWN PEOPLE 5: (A) written; (P3) THE GOAL: `3e2a0a336bbd37188bfae71c20a667338b0750de`, sent to the town chair.
 27. (P3) THE PRESENTATION: `3e0a02e224c528f0a101bcc7cb76b576e99253dc`, sent to the town chair.
-28. (P3) THE TIE: this push, its full sha sent to the town chair.
+28. (P3) THE TIE: `1cbd0943d5fa9b10bf2489f71a0c2d186d3ea4f3`, sent to the town chair.
+29. (P3) THE SECRET: this push, its full sha sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -250,6 +251,24 @@ shares the short's family), on the change's stream (`goal-<holder>-<part>`), `ti
 tie between them stands (`line_named_old_tie`). The very rare secrets of the person, the old and the new target asked
 again (`secret_unfit`).
 
+BUILT (TOWN PEOPLE 5): THE SECRET (`secret`: `what` and `stakes`). An option is a row, named by its words (`what`); the
+lister gives `rows` (what and stakes as they would be stored), `pool`, and for the category's pool the holder's class
+(`holderClass`). ITS ROWS, the pool the person's birth draws from (`generateSingleNPC`): a face whose title holds rows of
+its own, those the place admits as the settle step prints them (`settleTitleLines` asked of each alone), none another
+person holds; where every one is held, as the birth does, THE HOLDER'S DRAW (`generateFactionLeaderSecret`): every row
+any of its types reaches for the holder's class (`criminalSecretsForHolder`, the class read from the face's pool role,
+`poolFor`, by `classOfRole`; the personal rows its fallback; the world law's `allowsSecret`; magic's type only where
+magic works), each ADMITTED TO THE HOLDER as the town's misfit settle admits (`admitsSecretRow`: the class's tag; a venal
+row never to a principled temperament: the temperament stands above the secret), none the guild rewrite reads, carried
+as a town with no market hears it (`withoutMarketWords`), none another person holds (held form). The person's own left
+out. BELOW THE SECRET: a presentation drawn from the old secret's words (the overlay's three modes) DEALT AGAIN by that
+writer from the new words (`getStressHistory`, the others' lines held, on the change's stream forked `presentation`);
+where the new words draw none, from the person's own presentation rows (an even draw, `presentation-own`); none,
+`presentation_unfit` in `left` (`secret_presentation_redealt`). A want the new secret refuses, BY THE SIMULATOR'S OWN
+POST-PASS (`refuseWantsBesideSecrets`, every other person kept), the person's goal (and crisis note) taken from it
+(`goal_refused_beside_secret`). The very rare secret is replaced by the choice; the overlay's framed secrets (naming
+another person) and the very rare rows are not offered (choice 37).
+
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
 your kind, with `{ kind: 'add-person', role, institution, name? }` or `{ kind: 'remove-person', id }`. Each reads
@@ -392,6 +411,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE GOAL: on the fourteen towns, every fifth person, both parts: listed drawing nothing (twice the same, the town frozen), the current the part's text, none another prints, neither of the person's own; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the intent's family set, two families after; a long dealt again only with `goal_long_redealt` (some are), else the other part kept; the simulator's post-pass refuses nothing beside the secret; the same ask twice the same; `unknown_part`; the default part the short | `tests/domain/townEdit/personAttributeGoal.test.js` (about 13 s) | RED at `f294b11e82ed` (`not_built`) | the others' goals not held: red; the long's family not excluded: red; the long not dealt again: red; the post-pass trial taken out: red; sha `f140f65e12a3194c` before and after (taken before the one type of a local the strict gate asked; no behaviour) |
 | (P3) THE PRESENTATION: on the fourteen towns, every fifth person: listed drawing nothing (twice the same, the town frozen), the current the impression, `rows` beside the options, three lines each, the person's own left out; a chosen option and an ask through the door: R1, one delta line, the stored row the listed one; the reflexives bound and the town's pairs pass moving nothing after; the same ask twice the same. A RECORD MADE FOR IT: a titled row whose line another person prints is not offered beside a free one | `tests/domain/townEdit/personAttributePresentation.test.js` (about 12 s) | RED at `3e2a0a336bbd` (`not_built`) | the person's own not left out: red; the pairs' pass not run in the row: red; the reflexives not bound: red; the row not written: red; the held filter taken out: red (the made record); sha `407b84d77c8b25ba` before and after |
 | (P3) THE TIE: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the target's id, neither the person nor the current target; a forced tie (handler, minted face) offers none (some met); a chosen option and an ask through the door: R1; the tie from the person to the chosen person, by its id; the first delta line the tie's; afterwards no goal of the town aims as a tie's goal at a person with no open tie of its kind (beyond the town as forged); a rumour naming the old pair moved where no tie between them stands; the same ask twice the same; some tie's goal dealt again | `tests/domain/townEdit/personAttributeTie.test.js` (about 10 s) | RED at `3e0a02e224c5` (`not_built`) | a goal never dealt again: red; the forced tie not refused: red; the rumour not written again: red; the tie not written: red; sha `7b06a9897b2b35b2` before and after |
+| (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -780,6 +800,11 @@ battery already found at birth) and nothing else. Told to the chair.
 36. (TOWN PEOPLE 5, P3) Below the tie, only a tie's goal whose tie is gone is dealt again; the quarrels' rival pairs, which
     read the ties, are not dealt again (Q-1 to Q-5: no quarrel names a person).
 
+37. (TOWN PEOPLE 5, P3) The secret's options are the birth's pools; the coherence overlay's frames (`generateCrimeLevel`,
+    some naming another person, dealt on a roll) and the very rare rows (dealt by the place's and the person's odds) are
+    not offered: neither is a pool the person's own draw reaches. A row the guild rewrite reads is refused, as the misfit
+    settle refuses it for a replacement, rather than rewritten.
+
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
 22 ALL STAND (22 as TC-1 point 2 amended it; that amendment WITHDRAWN at 02:26 UTC, so 22 stands as written).
 
@@ -825,7 +850,7 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 ## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 5
 
 - `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: old, every attribute but `hook`; new, every
-  attribute but `hook` and `goal`; cause, the goal built. Then `presentation` and `tie` added beside them; cause, each built.
+  attribute but `hook` and `goal`; cause, the goal built. Then `presentation`, `tie` and `secret` added beside them; cause, each built.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -861,7 +886,8 @@ TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A s
    tests/domain/townEdit/addPersonReader.test.js tests/store/townEditSession.test.js
    tests/build/townEditSessionLazy.test.js tests/components/townEditRemoveRender.test.jsx
    tests/domain/townEdit/personAttribute.test.js tests/domain/townEdit/personAttributeGoal.test.js
-   tests/domain/townEdit/personAttributePresentation.test.js tests/domain/townEdit/personAttributeTie.test.js` (16 files).
+   tests/domain/townEdit/personAttributePresentation.test.js tests/domain/townEdit/personAttributeTie.test.js
+   tests/domain/townEdit/personAttributeSecret.test.js` (17 files).
 3. Read the twenty-third chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
    `lane/chair-2026-11-08`) for entries after Z-11 naming TOWN PEOPLE, and the town chair's record
    (`lane/town-chair-2026-12-19`). Messages go to the town chair's session, named in the seat's seating message; the
@@ -870,7 +896,7 @@ TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A s
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY; choice 14's two bounds; A1 WHOLE (the table; the hidden
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
-4a. DONE since: (P3)'s FIRST PART (the framework and the hook); THE GOAL, THE PRESENTATION and THE TIE (TOWN PEOPLE 5); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
+4a. DONE since: (P3)'s FIRST PART (the framework and the hook); THE GOAL, THE PRESENTATION, THE TIE and THE SECRET (TOWN PEOPLE 5); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
    and the misfit settle, built).
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
@@ -879,8 +905,7 @@ TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A s
    where it still fits and dealt again by the simulator's own writer where it does not, each in the delta; where the
    simulator has no writer for one line alone, listed in `left`; NEVER the looks, the tell or the speech; a re-birth
    never draws again what the maker chose (choice 14's bound (a)). THE TOWN CHAIR'S ORDER (binding): `goal` (DONE),
-   `presentation` (DONE), `tie` (DONE) (below: the goal; the
-   prominent tie), `secret` (below: the presentation drawn from it, the want refusal, the rare pass), `standing`,
+   `presentation` (DONE), `tie` (DONE), `secret` (DONE), `standing`,
    `temperament` (below: the secret's fit, the presentation's line), `title`, `name` (every line naming the person:
    the removal's own walk of names shows the reach). Each attribute pushed alone with its case (red first: the
    lister answering `not_built`; a plant), its full sha to the town chair. The last one's push ends the turn.
