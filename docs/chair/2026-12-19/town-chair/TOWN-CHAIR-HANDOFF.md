@@ -1097,3 +1097,10 @@ town chair's bounds rules otherwise.
   - 2. PUT BACK TO THE CHAIR by the town chair's reading at bc755f85563c: the lines live in src/copy/townFit.js (the town
     lanes' own copy file), not townPages.js; and each old warning opens with "You can add it anyway." Asked: the file,
     and whether that opening stays. (A) waits on the answer.
+- **TC-44 THE PERSON'S PAGE'S THREE FIXES BUILT AND READ** (written 12:22 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 1434a10a5a786785388cbbd718f7182540b9d7e7 (TOWN PAGES 4), READ WHOLE BY THE TOWN
+    CHAIR (the source diff of TownPersonPage.jsx, townPages.css, copy/townPages.js; the case changes not read whole;
+    nothing run; the retaken pictures not looked at): (3) the constraint's link drawn under the refusal on a canon or
+    custom-content town; (4) "What changes" lists "{name}: {part}" and a new person as "{name}, {role}", never a part's
+    words; (5) the sections spaced. By the builder's word: 18 cases green, red first, plants. IT STANDS ON THE TOWN
+    CHAIR'S READ; sent to THE CHAIR in five lines. NEXT: THE CHAIR's (A) of TC-43 on its answer; (B) on EDIT TABS 6's sha.
