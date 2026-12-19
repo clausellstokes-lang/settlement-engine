@@ -75,6 +75,9 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 `vite build --mode e2e` on 4301 and 4302):
 - C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC: "Hide the custom content button and page"), as CURES AFTER 10'S PLACE
   below words it. DONE, push 52 (the section CURES AFTER 11).
+- (C6's brief by message, read after the close: it asked the pictures of one settlement page where the tab stood (taken: the create
+  page, the tab stands there alike) and the first paint not heavier: it is +87 raw on the e2e entry (the switch sits in `launchGate.js`,
+  which first paint carries), named to the chair and FOR THE OWNER'S SIGNING; a successor may add the settlement page's picture.)
 - C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8 of the chair's file, newer than the seating message, which named five units: the
   record puts C6 between C2 and C5). THE OWNER (about 04:22 UTC, letter for letter): "Hide the ask the surveyor button for now".
   Hidden, not removed, by ONE SWITCH OF ITS OWN in the launch family, closed unless opened, NOT following the purchases' switch;
@@ -118,7 +121,22 @@ about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No
 it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
 hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). C4 PART ONE, THE MEASURE, DONE (push 55: the table in the
 section CURES AFTER 11; the tool `tools/cures11Widths.measure.mjs`). CURES AFTER 11 CLOSED AT ITS LINE after push 55.
-NEXT, FOR A SUCCESSOR, IN ORDER: C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
+NEXT, FOR A SUCCESSOR, IN ORDER (THE CHAIR'S ORDER OF 04:55 UTC: C2, C6, C5, C7, C4, C3, (26)): FIRST C7, THE DOSSIER'S SECTIONS DO
+NOT FOLD (by message after this seat's close; the owner, about 04:53 UTC, on a picture of the History page with "Current tensions (2)"
+and "Founding" folding: "Also this image shows that sections in the dossier itself are collapsible. They should not be. Remove
+those."). RULED BY THE CHAIR: (a) the kit's section fold (`src/components/organic/Devices.jsx :: SectionFold`, used by nine tab files)
+draws no native disclosure: its head a plain heading, its body always standing, no fold's mark, the head no control (no pointer, no
+focus stop, no press target, nothing a screen reader hears as a control); change the component and the sheets that draw the mark;
+CHANGE NO TAB FILE. (b) Keep the class names of the head's line and of the body on the plain form; the heading keeps its id (the
+bookmark's section links go to it). (c) Every section stands open, one folded at first paint too: list those (page, section) under
+CHOICES MADE, FOR STRIKING, with each page's height before and after at 1440 and 390. (d) THE BOOKMARK'S OWN TWO FOLDS ("Jump to",
+"Actions") STAY, with their mark and memory; they are drawn by the same two classes today (`organic/DossierRail.jsx`): separate them so
+the box keeps its folds to the pixel. (e) An entry that opens to show its own detail (the kit's `Fold`, a row) is not a section and
+stays; the Compendium's folds stay. (f) Cases red first with plants (a section's head is no control and no disclosure on each of the
+nine tabs; the bookmark's two folds still fold and remember); a case that pinned a section's fold is re-aimed old beside new here,
+none deleted, skipped or weakened; a stored picture or size this moves FOR THE OWNER'S SIGNING, not re-recorded. (g) Pictures at
+1440 and 390, old beside new, with a contact sheet: History, Economy and one page that had a section folded at first paint. One
+message with the sha; go on. THEN C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
 backend stubbed, as `tools/launchP2Pictures.shots.mjs :: stubGallery` does; the local build has no Gallery rows, so its 741 is an
 empty list's); (2) (i) the rule written once in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS`, each row's width with its
 reason in a word or two (every row of `VIEW_GROUNDS` already holds the width the rule gives it: no row moves); (ii) the one browser
@@ -408,7 +426,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 55 | (this commit) | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
+| 56 | (this commit) | STATE alone: the chair's C7 (04:55 UTC, received after the close) written into the RESUME PLAN |
+| 55 | `472d12205dad` | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
 | 54 | `c2c783d681fb` | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
 | 53 | `e096ecb25ef3` | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
 | 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
