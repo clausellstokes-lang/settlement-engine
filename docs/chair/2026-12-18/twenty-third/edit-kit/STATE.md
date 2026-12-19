@@ -334,6 +334,8 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
   branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.
 - K6.1 (3) (EDIT KIT 3): `src/components/primitives/RegenerationDeltaCard.jsx`, GRANTED for the block alone: one import, the
   block's lines added to `countItems`, and one `Section` before the summary lines.
+- K6.1 (4) (EDIT KIT 3): EDIT PAGE's "Hide all secrets" reads the eyes through `kitHiddenAddresses`: where it shows a number,
+  it hands the saved record as the second argument, so the number counts only things that are there.
 - K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
   beside the server's `set_dossier_eye` by an agreement case after the merge.
 
@@ -412,6 +414,18 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT KIT 3's plan (the seating message's point 5 and the chair's messages of 22:34 and 23:49 UTC; their particulars in no file):
+J. DONE, each pushed alone, in this order: K6.1 (1) (a) to (d) with K6.1 (2) (`5a8a190f`); the report's read (`e760db5e`);
+   `dossier_edits` in the store's patch list (`57bfeec5`); a member's hide on every row (`517256a1`); the report's block drawn
+   (`4ad0e00f`); K6.1 (4), the count (this push). The one measure more and the answer on the first press of an eye on an
+   unmarked row went to the chair by message only.
+K. NEXT: nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
+   chair's message; it runs first, by name, all green at this push: tests/security/editKitCarry.test.js, editKitCarryFold.test.js,
+   editKitSecretTrue.test.jsx, editKitRegenReport.test.js, editKitUnmarked.test.jsx, editKitHiddenCount.test.js,
+   editKitSecretEye.test.jsx, editKitSignedOut.test.jsx, editKitOneEye.test.jsx, editKitPage.test.jsx, editKitInert.test.jsx;
+   tests/components/editKitPage.test.jsx, editKitParts.test.jsx, editKitHistory.test.jsx, editKitBookmarkLine.test.jsx;
+   tests/design/editKitInks.test.js; tests/lib/saves.dossierEdits.test.js; tests/store/updateSavedSettlementAllowlist.test.js.
+
 EDIT KIT 2's plan, in order (the seating message's point 5; EDIT KIT 1's lines below are history):
 A. K4b: BUILT and pushed alone (this push). By name: `tests/components/editKitParts.test.jsx` 6 of 6,
    `tests/components/editKitHistory.test.jsx` 10 of 10, `tests/security/editKitInert.test.jsx` 9 of 9,
@@ -473,9 +487,11 @@ I. K6 (security by guarantee; a pushed file says only: "when a town's people or 
      a thing; its lines in `src/domain/editKit/regenerationReportLines.js`, which imports nothing (the card carries no byte of the
      read). The case that pinned the card unchanged is re-pointed to the block as drawn (`editKitRegenReport.test.js` 8, 2 red
      first on `517256a1`; three plants, each red, sha256 equal after).
-   - NOT BUILT, BY LABEL ONLY (each ruled by message; THE CHAIR SENDS IT AGAIN to the successor):
-     * K6.1 point 4, THE COUNT OF HIDDEN THINGS (ruled at 21:31 UTC); its push ends the turn with the drafted lines and ONE
-       MEASURE BY MESSAGE ONLY (ruled at 21:31 UTC).
+   - K6.1 point 4, THE COUNT OF HIDDEN THINGS: BUILT, EDIT KIT 3: `kitHiddenAddresses(overrides, record)` (editKitState.js),
+     handed the saved record, holds only the parts the record holds; a gone thing's hide stays stored on the row. Case
+     `tests/security/editKitHiddenCount.test.js` 5, 3 red first on `4ad0e00f`; two plants, each red, sha256 equal after. The one
+     measure more went to the chair by message only.
+   - K6 IS BUILT WHOLE ON THE KIT'S SIDE (K6.1 points 1 to 4, the four changes of 22:04 UTC, and the ruling of 23:49 UTC).
    A successor starts at the first NOT BUILT label, from the chair's message, after `npm ci` and these by name, all green at
    `a1f6bd10`: tests/security/editKitCarry.test.js, editKitSecretEye.test.jsx, editKitSignedOut.test.jsx, editKitOneEye.test.jsx,
    editKitPage.test.jsx, editKitInert.test.jsx; tests/components/editKitPage.test.jsx, editKitParts.test.jsx, editKitHistory.test.jsx,
