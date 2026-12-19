@@ -25,6 +25,7 @@ import Button from './Button.jsx';
 import AvailableAtLaunchPill from './AvailableAtLaunchPill.jsx';
 import AvailableAtLaunchDialog from './AvailableAtLaunchDialog.jsx';
 import { exportsOpenFor, selectExportStaff } from './exportLaunchGate.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import { useStore } from '../../store/index.js';
 
 /**
@@ -45,6 +46,11 @@ export default function LaunchGatedExport({ gated: gatedOverride, gallery = fals
 
   const child = Children.only(children);
   if (!isValidElement(child)) return children;
+  // THE OWNER (2026-12-18): "For now we can hide the purple buttons because that's for launch". While the switch is off
+  // (lib/launchGate.js :: launchControlsShown) a teaser that would wear the launch skin (a Button child, or a child that
+  // marks itself `launchSkinned`) is not drawn at all; a child drawn as a plain line ("At launch", no skin) stays as it is.
+  const skinned = child.type === Button || /** @type {any} */ (child.type)?.launchSkinned === true;
+  if (skinned && !launchControlsShown()) return null;
   const own = /** @type {{ 'aria-describedby'?: string }} */ (child.props)['aria-describedby'];
   const gatedChild = cloneElement(/** @type {import('react').ReactElement<any>} */ (child), {
     'aria-describedby': own ? `${own} ${pillId}` : pillId,

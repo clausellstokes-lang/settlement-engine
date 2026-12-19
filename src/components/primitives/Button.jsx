@@ -2,6 +2,7 @@ import { Children, isValidElement } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import { chromeFontSize, PRESSED_FLOOR } from '../../design/proseScale.js';
 import {
   AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG,
@@ -227,6 +228,10 @@ export default function Button({
   // an unchosen option, whose caller's style brings no ground and no visible edge, is marked so that the link's sign
   // (styles/a11y.css) reaches it. Not on the map (icons on there), where nothing of the sign is drawn.
   const words = !blot && !launch && !iconsOn && (kind === 'ghost' || (pick && !chosen)) && !boxedBy(style) && saysWords(children);
+  // THE OWNER (2026-12-18): "For now we can hide the purple buttons because that's for launch". A control carrying the
+  // pill is launch-locked (it opens nothing before launch), so while the switch is off (lib/launchGate.js
+  // :: launchControlsShown) it is not drawn at all. Read after the hooks, so the hooks run in the same order every render.
+  if (!launchControlsShown() && carriesLaunchPill(children)) return null;
 
   return (
     <button

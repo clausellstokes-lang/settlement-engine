@@ -15,7 +15,7 @@ import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, la
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
 // behavior. Self-gates inside; renders null for non-worldbuilder users.
@@ -166,8 +166,10 @@ export default function AccountSubscriptionSection({
         </div>
       )}
 
-      {/* Purchase credits (inline) */}
-      {!isElevated && (
+      {/* Purchase credits (inline). THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js ::
+          launchControlsShown) the three packs open nothing, so the block whole, heading and intro with it, is not drawn
+          (the chair's ruling of 00:08 UTC on 2026-12-19, row 6). */}
+      {!isElevated && launchControlsShown() && (
         <div style={{ marginTop: SP.lg }}>
           <div style={{
             display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.md,

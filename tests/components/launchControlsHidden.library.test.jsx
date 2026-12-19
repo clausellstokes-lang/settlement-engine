@@ -1,0 +1,93 @@
+/** @vitest-environment jsdom */
+/**
+ * launchControlsHidden.library.test.jsx - ROW 4 OF THE CENSUS (the owner, 2026-12-18: "For now we can hide the purple buttons
+ * because that's for launch"; the chair's ruling of 00:08 UTC on 2026-12-19): while the launch controls are hidden, a campaign's
+ * "Books and export" menu, whose three export rows open only the launch dialog for a viewer whose exports are closed, would hold
+ * one row; A MENU LEFT WITH ONE ROW IS NOT DRAWN, and its one row ("Import notes") stands in its place, the same act and word, in
+ * the kind the menu's button wore. A staff account (exports open) and a build with the switch on keep the menu as before.
+ * The prologue is exportLaunchTeaser.test.jsx's, the switch read from the same hoisted gate.
+ */
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+
+const { storeRef, gate } = vi.hoisted(() => ({ storeRef: { current: {} }, gate: { open: false, shown: false } }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(storeRef.current);
+  useStore.getState = () => storeRef.current;
+  useStore.subscribe = () => () => {};
+  return { useStore };
+});
+vi.mock('../../src/lib/launchGate.js', () => ({
+  purchasesOpen: () => gate.open,
+  PURCHASES_CLOSED_CODE: 'purchases_not_open',
+  purchasesClosedError: () => new Error('closed'),
+  launchControlsShown: () => gate.open || gate.shown,
+}));
+vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: null }));
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(),
+  Funnel: { track: vi.fn(), paidAction: vi.fn() },
+  EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+// ExportDraftButton's real handler opens the variant sheet; the stand-in records that it did.
+const { sheetOpened } = vi.hoisted(() => ({ sheetOpened: { count: 0 } }));
+vi.mock('../../src/components/settlement/ExportSheet.jsx', () => ({
+  default: (props) => { if (props.open) sheetOpened.count += 1; return null; },
+}));
+vi.mock('../../src/utils/generateSettlementPDF.js', () => ({ generateSettlementPDF: vi.fn(() => Promise.resolve()), default: vi.fn(() => Promise.resolve()) }));
+
+import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
+
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+beforeEach(() => { gate.open = false; gate.shown = false; });
+
+const SETTLEMENT = Object.freeze({ id: 'f1', name: 'Stoneford', tier: 'town', npcs: [], factions: [], neighbourNetwork: [] });
+
+/** A premium owner (every non-staff export door open), staff or not. */
+function owner(staff) {
+  storeRef.current = {
+    auth: { tier: 'premium', user: { id: 'u1' } },
+    isElevated: () => staff, canExport: () => true, canSave: () => true,
+    dossierEntitlements: {}, refreshDossierEntitlement: () => {}, setActiveSaveId: () => {},
+    phase: 'canon', eventLog: [], aiSettlement: null, aiDailyLife: null, settlement: SETTLEMENT,
+    savedSettlements: [], campaigns: [], advanceInFlight: [], campaignMutationLocks: [],
+    getSettlementDeletionBlock: () => null, getCampaignMutationBlock: () => null, getCampaignMembershipBlock: () => null,
+    isAdvanceInFlight: () => false, isCampaignMutationLocked: () => false, markExported: vi.fn(),
+  };
+}
+
+const folder = () => render(<CampaignFolder campaign={{ id: 'c1', name: 'Realm', collapsed: true }} settlements={[{ id: 's1', name: 'A', settlement: SETTLEMENT }]} canManageCampaigns toggleCollapsed={() => {}} />);
+
+describe('row 4: the campaign menu, with the launch controls hidden', () => {
+  it('off, not staff: no "Books and export" menu; "Import notes" stands in its place, in the menu button\'s kind, and opens the import', () => {
+    owner(false);
+    folder();
+    expect(screen.getByRole('button', { name: 'Rename campaign' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Books and export/ })).toBeNull();
+    const imp = screen.getByRole('button', { name: 'Import notes' });
+    expect(imp.getAttribute('aria-haspopup')).toBeNull();
+    expect(document.querySelector('[data-skin="launch"]')).toBeNull();
+    fireEvent.click(imp);
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('off, staff (exports open): the menu stands with its four rows, as before', () => {
+    owner(true);
+    folder();
+    fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
+    for (const name of ['World book', 'Player book', 'Campaign PDF', 'Import notes']) {
+      expect(screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }), name).toBeTruthy();
+    }
+  });
+
+  it('on: the menu stands, its three exports in the launch skin, as before', () => {
+    gate.shown = true;
+    owner(false);
+    folder();
+    fireEvent.click(screen.getByRole('button', { name: /Books and export/ }));
+    for (const name of ['World book', 'Player book', 'Campaign PDF']) {
+      expect(screen.getByRole('menuitem', { name: new RegExp(`^${name}`) }).getAttribute('data-skin'), name).toBe('launch');
+    }
+  });
+});

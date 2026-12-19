@@ -14,6 +14,7 @@
  *     see it.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import { fireEvent } from '@testing-library/react';
 

@@ -11,7 +11,7 @@
  */
 
 import { isConfigured } from '../../lib/supabase.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { t, tx } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
@@ -89,23 +89,27 @@ export function PackRow({ pack, onBuy, loading }) {
     <tr>
       <th scope="row">{packLabel}</th>
       <td className="sg-num">{t('pricing.creditPacks.perEach', { price: pack.perCredit })}</td>
-      <td className="pr-buy">
-        <Button
-          type="button"
-          variant="secondary"
-          size="lg"
-          fullWidth
-          onClick={onBuy}
-          disabled={!purchasesAreOpen || loading || !isConfigured}
-          // The button's words are the price; name the affordance "<N credits>, <price>", and while
-          // purchases are closed add the launch pill's words, which the label would otherwise hide.
-          aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
-          style={{ minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
-        >
-          {`Buy for ${pack.price}`}
-          {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-        </Button>
-      </td>
+      {/* THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the buy cell,
+          whose one control is launch-locked, is not drawn; its column head goes with it (the chair's ruling, row 12). */}
+      {launchControlsShown() && (
+        <td className="pr-buy">
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            fullWidth
+            onClick={onBuy}
+            disabled={!purchasesAreOpen || loading || !isConfigured}
+            // The button's words are the price; name the affordance "<N credits>, <price>", and while
+            // purchases are closed add the launch pill's words, which the label would otherwise hide.
+            aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
+            style={{ minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
+          >
+            {`Buy for ${pack.price}`}
+            {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+          </Button>
+        </td>
+      )}
     </tr>
   );
 }

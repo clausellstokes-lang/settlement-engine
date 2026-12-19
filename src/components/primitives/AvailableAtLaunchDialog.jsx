@@ -26,6 +26,7 @@ import { useId } from 'react';
 import { createPortal } from 'react-dom';
 import { BODY, BORDER, CARD, CARD_ALT, EDITOR_GROUND, FS, INK, SP, sans } from '../theme.js';
 import Button from './Button.jsx';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import DialogClose from './DialogClose.jsx';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { AVAILABLE_AT_LAUNCH } from './AvailableAtLaunchPill.jsx';
@@ -83,7 +84,7 @@ export default function AvailableAtLaunchDialog({ open, onClose, sentence = AVAI
           {sentence}
         </p>
         <footer style={{ display: 'flex', justifyContent: 'flex-end', padding: `0 ${SP.lg}px ${SP.lg}px` }}>
-          <Button type="button" variant="launch" size="md" onClick={onClose} style={{ minHeight: 44 }}>OK</Button>
+          <Button type="button" variant={launchControlsShown() ? 'launch' : 'primary'} size="md" onClick={onClose} style={{ minHeight: 44 }}>OK</Button>
         </footer>
       </section>
     </div>,

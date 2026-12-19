@@ -44,18 +44,57 @@ at the record's `bb9f9209bb69`, sha256 `53f5e946...6647f2`, matched) took the la
 name; checkout equal). It holds the same chain, Z-1, Z-6 point 4, Z-7 points 3 to 8, Z-8 points 1, 7 and 16 and Z-10 point 12. Its pushes
 continue the table below from 37; its work is in the section CURES AFTER 8 below.
 
+CURES AFTER 9 (successor, seated 2026-12-18 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE OWNER'S ORDER of about 23:30 UTC on 2026-12-18 (the purple buttons of launch hidden
+for now) as its first unit; start file `START-SUCCESSOR.txt` at the record's `bb9f9209bb69`, sha256 `53f5e946...6647f2`, matched)
+took the lane at `deadeb0db73509db01bb6e34551aafbfd2ff37ac` (read by name; checkout equal). Its pushes continue the table below
+from 40.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 9 CLOSED AT ITS LINE after push 43.
+THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18): "For now we can hide the purple buttons because that's for launch". P1 (the census,
+`LAUNCH-CENSUS-P1.md`) done, push 40, RULED by the chair at 00:08 UTC on 2026-12-19 (the ruling is set out in the section CURES AFTER 9:
+UNIT P2 below). P2 BUILT: part 1 (push 41, on the lane's own tip), the first browser re-point (push 42), the merge of the merger's
+`ad37110a916b` and part 2 (push 43). WHAT REMAINS OF P2, IN ORDER, FOR A SUCCESSOR: (1) THE PICTURES, with the switch off, before
+beside after at 1440 and 390 (before: the merged base `ad37110a916b`; after: this lane's tip), from the built site (`vite build --mode
+e2e`, `vite preview`), each scene: the Library with a frozen settlement at its limit; Pricing; the Account's Subscription; a dossier's
+Actions; a Gallery settlement's page; a dossier with the narrative buttons; the Rumors tab on both strips (drawn plain before and
+after: the census's row 27 was wrong); the launch dialog open (from a plain "At launch" line); the campaign's menu place. NO PICTURE
+CARRIES THE TWO ROWS KNOWN BY THEIR CATALOGUE IDS (the chair holds which). Put them in `pictures/launch-p2/` beside this file. (2) First
+paint measured once on that build (`VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js`, beside the merged base's); no
+ceiling raised; a rise named FOR THE OWNER'S SIGNING. (3) THEN SEND THE CHAIR the unit's full sha with ONE TABLE: every row of the
+census (40), what a reader sees now (hidden; drawn in its own kind; unchanged; not reachable). THAT MESSAGE ENDS THE TURN: the chair
+reads the unit (money and plans) before it is merged. AFTER P2: CURES AFTER 8'S NEXT below ((b) the writers' reach and the page census,
+(c) the unit table, (d) the engine's files). THE LEGITIMACY WORD stays HELD FOR THE OWNER: build nothing of it.
+
+CURES AFTER 8 CLOSED at its line (the chair's word of 23:43 UTC on 2026-12-18), every commit pushed. THE SUCCESSOR'S FIRST UNIT IS
+NOT THE LIST'S: it is the owner's order of about 23:30 UTC on 2026-12-18 (the purple buttons of launch, hidden for now), given in the
+successor's seating message. THEN this lane's own next units, in this order: (1) `writerReach.walker`'s twelve shapes and
+`pageCensus.walker`'s P17, MEASURE AND SEND, re-record nothing (the plan's (b) below); (2) THE UNIT TABLE (the plan's (c)); (3) THE
+ENGINE'S FILES (the plan's (d)). THE LEGITIMACY WORD IS RULED (2), HELD FOR THE OWNER (the chair's word of 23:43 UTC): nothing of it
+is built; the census row `power-legitimacy-rating` stays REPORTED.
 
 CURES AFTER 8'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 22:09 UTC ON 2026-12-18 (in
 CURES AFTER 8's seating message): L32 YES (the closed lanes' files anchored here); L33 this seat's (that one case); L35 CLOSED; L40
 CURED on the Sharing page's lane; L41 the browser builder's; L42 not this seat's (waits for a ruling the server's builder builds); L43's
 five as each row of the section CURES AFTER 8 says. DONE: L32 (35 files), L33, L43 `galleryCountWords`, L43 `tuningRegister`'s two
-rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. SENT TO THE
-CHAIR AND WAITING: L43 `chartProportionCensus` (three charts drawn today escape the census; the floors NOT set). NEXT, IN ORDER: (a) the
-chair's word on the census's escapes, then build it (the walk widened to the kit's JSX Rating and the timeline's ticks, a row each, red
-first with a plant, and only then the floors set to the live counts with a dated note and the lost rows listed); (b) `writerReach`'s
+rows, L35/L40/L41/L42 closed in THE LIST'S STATUS, `viewPages` and the design table's three named FOR THE OWNER'S SIGNING. DONE TOO
+(push 38): L43 `chartProportionCensus` as ruled (the walk widened, the rows, the rung pinned, the floors). NEXT, IN ORDER: (a) THE
+LEGITIMACY CURE, MEASURED AND SENT, RULED (2) BY THE CHAIR AT 23:43 UTC: HELD FOR THE OWNER, NOTHING BUILT (see FOR THE OWNER'S
+SIGNING). The ruling, for the record: MEASURE FIRST every reader of the stored `publicLegitimacy.label` and
+`.governanceFractured` outside the writers (file and line; pages, composed sentences, print, export, the narrator's context, the
+Realm), whether each reads otherwise on a town whose score has crossed a cut, and which stored copies the cure would move; THEN if
+every reader is a page or a sentence a page draws and no stored copy moves, build in one push: one domain helper answering, from
+the stored score alone, the band's word and the fractured flag by the band's own rule (the ladder in `data/bandLadders.js` read,
+never copied), each such reader swapped to it, red first (a constructed town at score 44 with the word of 46's band reads 44's band
+on the Power tab's own case; upward 61 under 59's word), a plant (the stored read back), a town with no score reads as today; and
+the census row `power-legitimacy-rating` turned from REPORTED to its true verdict with a case that the word and the run come from
+one read (REPORTED_DISAGREEMENTS back to 1). If a reader is print, export or the narrator's context, or a stored copy moves: build
+nothing of that reader, send the chair the list, and build the pages alone only if they stand without it. The writers are never
+touched; (b) `writerReach`'s
 twelve shapes with the unit that brought each, and `pageCensus`'s P17 (what it read, what it reads now, which unit changed it): MEASURE
 AND SEND, re-record nothing (`writerReach`: the corpus holds 1,758 shapes against a frozen 1,746, digest `3fc81f1c...` against
 `e5a7c99d...`; the frozen file keeps the count and digest, not the list: run the corpus builder at the commit that froze it and at the
@@ -242,6 +281,12 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
+| 43 | (this commit) | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
+| 42 | `6ceff6f3bba6` | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
+| 41 | `8efb294e9b16` | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
+| 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
+| 39 | `b5b6ebeea`, (close) | CURES AFTER 8: STATE: the legitimacy cure measured (rule (b)); held for the owner by the chair's word (2); CURES AFTER 8 closed |
+| 38 | `80162a644`, (this commit) | CURES AFTER 8: L43 the chart census widened (the kit's JSX Rating and the timeline's ticks), the legitimacy rating REPORTED, the tick derived, the rung pinned, the floors set to the live counts; STATE |
 | 37 | `d2171278f`, `b9beebe24`, `742b28509`, `4c74b513d`, (this commit) | CURES AFTER 8: L32 (35 closed lanes' files anchored); L33 (the security case, that one); L43 `galleryCountWords` re-aimed and `tuningRegister`'s two rows banked; L35, L40 to L42 closed; the owner's four named; the census measured and sent; STATE |
 
 ## JOB (A): THE SESSION VIEW HIDDEN (the owner's word of about 23:25 UTC on 2026-12-16; Y-1 point 2)
@@ -860,6 +905,92 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
+
+THE RULING, as received: WHILE THE SWITCH IS OFF, THE LAUNCH SKIN IS DRAWN NOWHERE. (A) a control that only launch opens is not
+drawn; (B) a thing that works and wore the skin stays in its own kind and takes the skin back with the switch on; (C) a thing
+that is not purple stays as it reads. The switch: `launchControlsShown(env)` in `src/lib/launchGate.js`, true when
+`purchasesOpen(env)` or when the build carries `VITE_LAUNCH_CONTROLS_SHOWN` exactly `'true'`. The seam: no global setup file; each
+unit file that reds with the switch off gets one line of its own; `.env.e2e` unchanged, the browser cases that wait for a hidden
+control re-pointed to its absence. No ceiling raised.
+
+PART 1, BUILT ON THE LANE'S OWN TIP (before the merger's tip; push 41):
+- THE SWITCH (`src/lib/launchGate.js`, no import added). Case `tests/lib/launchControlsShown.test.js` (5): red on the base (no such
+  export), green after; plant (the `purchasesOpen(env) ||` arm out) reds "hides nothing once purchases are open".
+- (A) THE SHARED BUTTON (`primitives/Button.jsx`): a Button carrying the pill draws nothing while the switch is off (after the
+  hooks). This covers rows 1, 5, 9, 10, 11, 20 and the buttons of rows 7, 8, 12 with no change at their sites.
+- (A) THE TEASER (`primitives/LaunchGatedExport.jsx`): a gated teaser whose control is a Button, or marks itself
+  `launchSkinned`, is not drawn; a control drawn as a plain line ("At launch", rows 23 and 26) is untouched (C). Rows 2, 3.
+- (B) ROWS 21 AND 22: `DossierNarrativeButtons.jsx` (Generate Narrative, Regenerate) and `WelcomeCreditCard.jsx` (Narrate this ...)
+  take `variant="ai"` while the switch is off, `"launch"` when on. No word changed; the welcome card stands whole.
+- (B) ROW 39: `AvailableAtLaunchDialog.jsx`'s OK is `variant="primary"` while off, `"launch"` when on. Its word unchanged.
+- RULE (b): row 6 the Account's credit packs block whole, heading and intro with it (`AccountSubscriptionSection.jsx`); row 7 the
+  auto-reload panel whole (`AccountAutoReloadPanel.jsx`), EXCEPT where the stored setting is on: turning it off is never a purchase,
+  so the panel stays for that account and its save appears once the box is unticked (CHOICE, FOR STRIKING: the panel's own
+  one-way rule kept); row 8 the code field goes with its button, the statement "You have been offered Founder chair #N for $99."
+  stays (`AccountSeatTransferPanel.jsx`); row 12 the buy cells and the buy column's head (`PricingTierCards.jsx`, `PricingPage.jsx`);
+  row 14 the upgrade moment whole (`PricingMomentCard.jsx`); row 11 the plan's button goes, its column stands (the Button).
+- ROW 27 CORRECTED: the census was wrong. The Rumors tab is already drawn in the ordinary ink (CURES LOOK 2 unit (28), the owner's
+  word of 2026-12-16; `OutputContainer.jsx` gives it no tone). Only War and Faith take the launch tone, and both are hidden by
+  `WAR_TAB_SHOWN`/`FAITH_TAB_SHOWN` false: NOTHING BUILT. Inside the Rumors tab: the pill is drawn only while the Realm is open
+  (closed today) and is no control; the Realm's mark stays as it reads.
+- ROWS 28 TO 38 AND 40 (closed doors, constants off, no caller): carried by the shared Button and the teaser for nothing where they
+  use them (rows 29 to 37's Buttons and teasers); NOTHING BUILT BY HAND for them: the map's `IconButton`, `MobileTabStrip`'s launch
+  tab, `ActionRail`'s launch row, the Compendium tile's `data-skin`, the Faith `Verb launch`, `LookRail`'s samples. No reader can reach
+  them today; when a door opens, these are the places that still draw the skin by hand.
+- NEW CASES, control by control, red on the base (24 of 30 red there; the six green are the switch-on halves, which assert today's
+  drawing), green after: `tests/components/launchControlsHidden.test.jsx` (the Button, the header menu's Upgrade, the teaser three
+  ways, the dialog's OK, the AI pass, the welcome card), `.account.test.jsx` (rows 5 to 8), `.pricing.test.jsx` (rows 11, 12, 14).
+  PLANTS, one per cure site, twelve, each red, each file's sha256 equal after: the switch's open arm, the Button's return, the
+  teaser's return, the two AI variants, the dialog's variant, the packs block, the auto-reload return, the seat code field, the buy
+  head, the buy cell, the moment card.
+- THE SEAM (i): the 68 unit files that read the pill, the skin or the gate were run with the switch off: 20 files went red that are
+  green on the base, plus `launchLock.upsells` (1 red on the base, 9 after). Each took ONE LINE: `import.meta.env.
+  VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // ...` after its vitest import (a `vi.stubEnv` would be undone by the files that call
+  `vi.unstubAllEnvs()`); the two that mock `launchGate.js` without `importOriginal` (`exportLaunchTeaser`, `exportLaunchTeaserMapPack`)
+  took `launchControlsShown: () => true` in their factory. NO ASSERTION CHANGED. The files: accountAutoReload, accountMenuRows,
+  accountRuled8Reads, buttonLaunchSkin, createFormFrame, draftActionsInTheBox, engineAbsentBindingSample, engineAbsentContentSample,
+  engineAbsentInstantWorld, exportGalleryException, exportLaunchTeaser, exportLaunchTeaserMapPack, launchGatedExport,
+  launchLock.account, launchLock.dossier, launchLock.libraryHeaderLanding, launchLock.pricing, launchLock.upsells, lookSiteButtonCorner,
+  oneDoorOneMark (all `tests/components/`), `tests/ui/accountSubscriptionSectionCta`. After: the 68 files show exactly the base's
+  four reds (launchLock.upsells "GalleryDetail: the non-premium Import (premium) step", editorHalo A2a and A2b, wordsBuildC
+  "after-base: site-library"), all on THE LIST, none touched.
+- (iii) FIRST PAINT, MEASURED (`VERIFY_DIST=1` `tests/build/vendorPdfLazy.test.js`, each tree built fresh): the closure was ALREADY
+  OVER its ceilings on the base (L25 of THE LIST): raw 1,322,866 B against 1,175,492; gzip 415,779 against 373,999; Brotli 348,366
+  against 313,994. With part 1: raw 1,322,978 (+112), gzip 415,790 (+11), Brotli 348,429 (+63). The switch did not put first paint
+  over (it stood over); no ceiling raised; the rise is FOR THE OWNER'S SIGNING beside L25.
+
+BROWSER, (ii), THE FIRST RE-POINT (push 42; `e2e/look-buttons-guarantees.spec.js` is not changed by the merger's lanes): run on
+the lane's tip with the switch off: 2 red of 15. "/pricing at 1440: G3 no ancestor cuts a blot" is THE LIST's (red on the base,
+untouched). OLD: "the launch skin: its letters are painted above its ground, its ground the same purple, its box unmoved" (waited
+for `[data-skin="launch"]` on Pricing at 1440, the late sheet applied and refused, and read the letters' gold, the ground and the
+box). NEW: "the launch skin, hidden until launch: Pricing at 1440 draws no launch-skin button, the late sheet applied or refused"
+(the same page, width and two readings; anchored on the packs table's rows; `[data-skin="launch"]` counts 0). Red on the base (4
+skinned buttons, sheet refused), green on the tip. Not deleted, not skipped, no more time.
+
+PART 2, BUILT UPON THE MERGER'S TIP (push 43). THE MERGE: `lane/fifth-join-2026-12-13` at `ad37110a916b9d0fc6362393e0f13a53a3991b1c`
+(beyond `3dec08d47583`; its STATE: the thirteenth merge's first batch made and pushed), merged plainly at 01:03 UTC with no file met.
+- ROW 4 (`CampaignFolder.jsx`, as merged): for a viewer whose exports are closed, while the launch controls are hidden, the "Books and
+  export" menu is not drawn and "Import notes" stands in its place: the same act (opens the import), the same word, a `secondary`
+  `sm` Button as the menu's button was (its icon the row's own, drawn only where icons are on). A staff account (exports open) and a
+  build with the switch on keep the menu with its four rows as before. `ExportItem` marks itself `launchSkinned`, so the teaser never
+  draws its skin while the switch is off. Case `tests/components/launchControlsHidden.library.test.jsx` (3): red on the merged base (1
+  of 3: the off case), green after; plant (`menuOfOne` held false) red; sha256 equal after.
+- BROWSER, (ii), THE SECOND RE-POINT (`e2e/visual-polish.spec.js`, as merged). The seven specs that read a launch control were run on
+  the merged tree with P2 and on the merged base (`ad37110a916b`): base 8 red (`box-action-lines` 4, `draft-actions-box` 4: the
+  merger's TO FIX AFTERWARDS), with P2 the same 8 plus `visual-polish` (a) at 1024 and 1440. OLD: "(a) the Realm sidebar's locked gate
+  holds its label and pill at {1024,1440}px" (opened the Realm's door for its page, found the locked card's "See Cartographer" and
+  measured its label and pill inside the button and the 240px card, `flex-wrap: wrap`). NEW: "(a) the Realm sidebar's locked gate
+  draws no launch-locked button until launch at {1024,1440}px" (the same door, page, card and widths; the card visible; its "See
+  Cartographer" and any launch skin or pill in it count 0). Red on the merged base (both widths), green after. The constant `EPS`, read
+  by that arm alone, went with it. `flow-d-export`, `flow-b-auth-credits-ai`, `phone-horizontal-overflow`, `box-action-lines`,
+  `draft-actions-box`: no case of theirs went red by P2; untouched. None deleted, skipped or given more time.
+- THE UNIT FILES ON THE MERGED TREE: the 68 files plus the five new ones: exactly the base's 4 reds (on THE LIST); the merged base
+  shows the same 4.
+- NOT DONE AT THIS SEAT'S LINE: THE PICTURES and THE TABLE TO THE CHAIR (see the RESUME PLAN). First paint was measured on the lane's
+  own tip (part 1), not on the merged tree; `CampaignFolder.jsx` is not in first paint (the Library is lazy): a successor measures it
+  once with the pictures' build.
+
 ## CURES AFTER 8
 
 - L32 CURED, THE CLOSED LANES' FILES (`d2171278f`), by the chair's word (YES): `negativeAssertionAnchor.walker`'s un-anchored sites in
@@ -900,6 +1031,12 @@ server centres them on the base too (its style order differs), so no browser cas
   dependents moved: a refreeze, never by hand); P3 bare decimals (`listEntryGoods.js` 0 to 1, `roots.js` 0 to 2); P2 named constants
   (`publicProse.js`, `wholeShares.js`, `personGrounds.js` 0 to 1, `roots.js` 0 to 3); the ceiling `UNREGISTERED_NAMED_CEILING` 541 to
   547 (a ceiling that would rise: a kept stop); VOICES's new `place.*` leaves with no unit.
+  EACH OF THE FIVE, WHETHER ITS CURE MOVES A STORED COPY OR A CEILING (the chair's ruling of 22:55 UTC, point 3): (1) the inventory's
+  EXACT arm: its cure is a refreeze of the committed inventory, a STORED COPY: the owner's, not built; (2) P3 and (3) P2: the cure
+  is a name and a register row for each new constant in the engine's source, or a DECLARED_GROWTH ledger entry, each a banked
+  ceiling moving up: the owner's, not built; (4) `UNREGISTERED_NAMED_CEILING` 541 to 547: a CEILING that would rise: the owner's,
+  not built; (5) VOICES's `place.*` leaves with no unit: units on its register row move neither a stored copy nor a ceiling, but
+  the row's keys stand on the inventory's refreeze (1), so it waits with it.
 - L43 `chartProportionCensus.walker`: MEASURED, THE FLOORS NOT SET (escapes found). THE LOST ROWS, each with the unit that took it:
   `history-timeline-dot` and `history-timeline-year-label` (both derived): LOOK WORLD A 1, `d09b37a12` (2026-12-14, "History set in the
   kit's devices, in place"), joined at merge 56 (`405f2dd96`); `power-standing-rung` (one-source): TABS SWITCH F 1, `76976ceea`
@@ -913,6 +1050,33 @@ server centres them on the base too (its style order differs), so no browser cas
   each tick placed by `--lk-at` from `historyView.js :: timelineOf` (`at: te.pct / 100`, `words: ${te.yearsAgo}y`). Sent to the chair
   with the form proposed (the walk widened to the kit's JSX Rating with a non-null word, and to the timeline's `{ at, label }`
   ticks; (i) and (iii) a row each; (ii) named as a run with no figure); nothing built.
+  THE CHAIR'S RULINGS (22:55 and 23:08 UTC): the proposal stands with four conditions; on (i), where the word and the run part,
+  (A) REPORTED now and the page's read cured as its own unit next. BUILT (`80162a644`): ARM 1's walk reads the kit's Rating in JSX
+  (a computed `level` beside a `word` that is not a literal null) and the timeline's ticks (a computed `at` beside a `label`). RED
+  FIRST: the widened walk discovered exactly the two escapes, `PowerTab.jsx|level|leg.score` and `HistoryTab.jsx|at|p.at`, and not
+  the rung. ROWS: `power-legitimacy-rating` REPORTED (the word stored at birth as the band of the score; eight tick writers move
+  the score and keep the word; born 46 "Tolerated", a tick of -2 draws 44 beside "Tolerated" where 44's band is "Contested"),
+  REPORTED_DISAGREEMENTS 1 to 2 by the ruling; `history-timeline-tick` derived via `historyView.js :: timelineOf` (place and label
+  both from `yearsAgo`, the place pinned by `through`). THE RUNG: named in the census's notes as a run that prints no figure and
+  PINNED (THE RUNG ARM: the row hands rank, name and the measure alone, word null; a word there is discovered, so ARM 1 would red).
+  PLANTS, each widening taken out: the JSX rule out reds ARM 1, its own arm and the rung arm; the tick rule out reds ARM 1 and its
+  own arm; sha256 equal after (`059ed948...`). FLOORS, set only after: ARM 1b 20 to 19, ARM 4 derived 3 to 2, each with a dated
+  note naming the rows lost, the commit that took each, and the rows brought back; ARM 3's floor (12, live 12) untouched. The
+  file's census line made true: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported. 14 of 14.
+- THE LEGITIMACY CURE (the chair's ruling of 23:08 UTC, point 2), MEASURED, NOTHING BUILT: rule (b) applies. Readers of the stored
+  `publicLegitimacy.label` / `.governanceFractured` outside the writers (a grep of `.label`/`.governanceFractured` on the legitimacy
+  object; destructured reads may add more): PAGES `components/new/tabs/PowerTab.jsx:455`, `SubstrateTab.jsx:122`; SENTENCES A PAGE
+  DRAWS `domain/display/rulingAuthorityShown.js:27-28`, `governanceAccount.js:375`, `tensionCauseHolds.js:109`,
+  `stateProse/powerStateProse.js:289, 1112, 1114`, `simulationSpine.js:515`, `hookEscalation.js:553`, `facts/legitimacyCrisis.js:25`;
+  PRINT `pdf/sections/PowerStructure.jsx:65`, `pdf/lib/viewModel.js:547`; EXPORT `foundry/journalPages.js:272`,
+  `lib/structuralFingerprint.js:260`; THE NARRATOR'S CONTEXT the edge bundles `supabase/functions/_shared/engineBundle.js` (5) and
+  `aiGroundingBundle.js` (5) (the prose and grounding built from these readers), `aiOutputSchemaBundle.js`, `aiCharterBundle.js`;
+  THE ENGINE AT BIRTH OR IN THE SIMULATOR `generators/npcStructure.js:50`, `generators/power/rulingStructure.js:769`,
+  `domain/governanceLedger.js:58`, `domain/rulingPower.js:747`, `domain/fortune/fortuneMerits.js:222` (which re-bands when the band
+  changes: one writer that keeps the word true). Every one reads otherwise on a town whose score has crossed a cut. A page-only cure
+  would set the Power tab's word against the print, the export and the narrator for the same town, so the pages do not stand alone:
+  nothing built; the list sent to the chair. Stored copies not yet measured (fresh births store the band of their score, so a birth's
+  golden should not move; a stored simulated town would).
 - `writerReach.walker` and `pageCensus.walker`: NOT YET MEASURED past STATE's figures (see the RESUME PLAN (b)).
 - `tests/config/viewPages.test.js` and the design table's three stored records: FOR THE OWNER'S SIGNING (below); nothing re-recorded.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: the seating's word of 22:09 UTC (above); the record read at 22:36 UTC: nothing
@@ -1002,6 +1166,22 @@ server centres them on the base too (its style order differs), so no browser cas
   stored records), `organicSamples` (1, a committed fixture against a fresh render: stored), `galleryCountWords` (1: the vote box
   it reads is gone with "votes" becoming likes; to be read against the ruling that made it), `deepCraftKillList` green.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: none (the record read at 20:16 and 20:47 UTC: nothing newer than Z-9).
+
+## CURES AFTER 9 CLOSED
+
+CURES AFTER 9 CLOSED at its line after push 43. BUILT: P1, the census (push 40); P2 part 1 (push 41), the first browser re-point (push
+42), the merge of `ad37110a916b` and P2 part 2 (push 43), each in the section CURES AFTER 9: UNIT P2. NOT BUILT: P2's pictures, the
+first paint on the merged build and the table to the chair (the RESUME PLAN (1) to (3)). CHOICES FOR STRIKING: the auto-reload panel
+kept for an account whose stored setting is on (its own one-way rule); the census's row 27 corrected, nothing built; "Import notes"
+standing alone carries the row's own icon; `ExportItem` marked `launchSkinned`; the unused `EPS` of `visual-polish` removed with the arm
+that read it. FOR THE OWNER'S SIGNING: first paint +112 raw, +11 gzip, +63 Brotli bytes over a closure already over its ceilings (L25).
+
+## CURES AFTER 8 CLOSED
+
+At its line (the chair's word of 23:43 UTC on 2026-12-18), after push 39 and this close, every commit pushed. Built: L32 (35 files,
+one vacuous case cured), L33 (the security case), L43 `galleryCountWords`, `tuningRegister`'s two rows, the chart census widened as
+ruled. Closed: L35, L40 to L42. Named: the owner's four stored records, the tuning register's five, the legitimacy word (held for the
+owner). Not reached: `writerReach`, `pageCensus`, the unit table, the engine's files. Scratch kept nowhere.
 
 ## CURES AFTER 7 CLOSED
 
@@ -1134,6 +1314,20 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 
 ## FOR THE OWNER'S SIGNING
 
+- (CURES AFTER 8, the chair's word (2) of 23:43 UTC on 2026-12-18) THE LEGITIMACY WORD, HELD FOR THE OWNER, NOTHING BUILT. The word
+  (`powerStructure.publicLegitimacy.label`, with `.governanceFractured`) is stored at birth as the band of the score. EIGHT WRITERS
+  MOVE THE SCORE AND KEEP THE WORD: `domain/worldPulse/momentum.js:1115`, `upswingKernel.js:888`, `commonsVoiceKernel.js:176`,
+  `generosityUpdates.js:103`, `traditionsKernel.js:438`, `religionState.js:789`, `assizeKernel.js:113`, `domain/events/mutateWorld.js:1203`.
+  ONE KEEPS IT TRUE: `domain/fortune/fortuneMerits.js:222` re-bands when the band changes. THE READERS, BY KIND: pages (PowerTab.jsx:455,
+  SubstrateTab.jsx:122); sentences a page draws (rulingAuthorityShown.js, governanceAccount.js, tensionCauseHolds.js, powerStateProse.js,
+  simulationSpine.js, hookEscalation.js, facts/legitimacyCrisis.js); print (pdf/sections/PowerStructure.jsx, pdf/lib/viewModel.js);
+  export (foundry/journalPages.js, lib/structuralFingerprint.js); the narrator's context (the edge bundles under
+  supabase/functions/_shared/); the engine (npcStructure.js, rulingStructure.js, governanceLedger.js, rulingPower.js). The cure is the
+  writers' or all the readers' together, the owner's to order. STORED COPIES NOT MEASURED.
+- (CURES AFTER 8, for the owner in plain words, the chair's ruling of 23:08 UTC) After time passes in the Realm, a town's
+  legitimacy score can cross a band while its stored word stays the same: the simulator's own later writers do it (eight of them,
+  each moving the score and keeping the word). The page will now read the true word from the score; whether the writers should
+  also write it is the owner's to order.
 - (CURES AFTER 8) `tests/config/viewPages.test.js` "the table covers every exact path of the routes table": the stored base
   `tests/config/viewPages.today.json` is keyed by the old address. OLD `/create`; NEW `/forge` (STRICT L 1 unit (F), the Forge page's
   address). Red "/forge: expected false to be true". Not re-keyed: a stored base is the owner's to sign.

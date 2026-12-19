@@ -11,6 +11,7 @@
  * box of stacked cards); green on the tip.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
 
 const M = vi.hoisted(() => ({ mobile: false }));
