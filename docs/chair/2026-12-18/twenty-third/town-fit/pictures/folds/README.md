@@ -16,3 +16,5 @@ Before, each row's head carries the browser's own marker at its left, pointing t
 open. After, the marker is not drawn; the kit's triangle stands at the right end of the head, up while folded and down
 while open, after the fact where the row has one; the facts stand in one column under the head word "Size"; the fold's
 text starts under the name, at the row's left edge.
+
+A FAULT, seen by the chair: at 1440 the pair `institutions-1440-*` is one picture twice, byte for byte, since no row stands in the first screen; it shows nothing of the change.

@@ -31,8 +31,9 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F7) (d) RULED at 23:11 UTC as built; the import's words as ruled and the import's warning, with its one key on the allow row | built, cases green, plants shown | this push |
 | THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | `148f2aa41` |
 | UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | BUILT (TOWN FIT 3) at `095f4e3327dee41da7cdf85eedd9781162e16250`, then TAKEN BACK on the owner's word (unit R below); its pictures stand under `pictures/bookmark/`, marked as taken back | `095f4e332` |
-| UNIT R, unit B taken back (the chair's word of 00:28 UTC on 2026-12-19) | BUILT (TOWN FIT 4): the six files under `src/` and `tests/` equal to `f37b2ccad`; cases green | this push |
-| UNIT F, the folds' triangle (the chair's order of 23:41 UTC, as its word of 00:28 UTC on 2026-12-19 keeps it) | BUILT (TOWN FIT 4): red first, plants shown, pictures under `pictures/folds/`; the census sent by message | this push |
+| UNIT R, unit B taken back (the chair's word of 00:28 UTC on 2026-12-19) | BUILT (TOWN FIT 4): the six files under `src/` and `tests/` equal to `f37b2ccad`; cases green; stands by the chair's word of 01:30 UTC | `9da5d5352` |
+| UNIT F, the folds' triangle (the chair's order of 23:41 UTC, as its word of 00:28 UTC on 2026-12-19 keeps it) | BUILT (TOWN FIT 4): red first, plants shown, pictures under `pictures/folds/`; the census sent by message; RECEIVED by the chair at 01:30 UTC, both choices standing | `4033023e3` |
+| TOWN FIT 4's close | STATE and the RESUME PLAN; nothing owed | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -720,6 +721,16 @@ caller's:
 - STORED PICTURES OR SIZES THAT WOULD MOVE: none known; no browser spec was run.
 
 ## RESUME PLAN
+
+NOTHING IS OWED ON THIS LANE. TOWN FIT 4 CLOSED at 01:28 UTC on 2026-12-19 by the chair's word of 01:30 UTC: unit R
+and unit F stand as received (both choices of TOWN FIT 4 stand); the measure for the builder of the adding page went to
+that builder. THE KINDS (crises, exports, imports) ARE RULED AND ARE NOT BUILT HERE: they are built on the
+institutions' lane (`lane/town-house-2026-12-18`) after its present unit, upon a plain merge of this lane at
+`4033023e3d42`, from `MEASURE-KINDS.md` and the chair's ruling on it. THIS LANE GOES TO THE MERGER at `4033023e3d42`
+(or at the close's tip, if the chair names it) with the fit, the size filter and the folds. A LATER UNIT HERE, if the
+chair ever seats one, starts from this lane's tip, reads point 1 below and the FOR THE MERGER list, and builds only what
+its own seating names; points 2 to 5 below are history.
+
 
 TOWN FIT 4 (seated 00:29 UTC on 2026-12-19) BUILT UNIT R (`9da5d5352`, unit B taken back on the owner's word: THE
 COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS; point 2's UNIT B and its line "on a phone
