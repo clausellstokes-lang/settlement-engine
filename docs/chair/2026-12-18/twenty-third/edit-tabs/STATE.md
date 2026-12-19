@@ -116,6 +116,22 @@ TABS 7, unit (e) ...)": a run whose word the page already printed takes no secon
 538, red only the known six of unit (d)'s run; every `tests/security/editPage*`, `editTabs*`, `editKit*`: 367 of 367; lint 0.
 The picture of the bookmark at 1440, old beside new, goes in the pictures' sheet.
 
+## UNIT (c2): THE GUIDE'S LINE ON SHARING (EDIT TABS 7; the chair's word of 13:02 UTC; FOR STRIKING)
+
+AS BUILT: `src/components/HowToUse.jsx`, the Guide's entry "Share": "To share a saved settlement, press <Q>Share</Q> on its page."
+became "To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab." No other word of the Guide moved.
+The Guide's map of quoted controls (`GUIDE_CONTROLS`) names for "Share" `src/copy/sharing.js` (was `organic/editModeVerbs.jsx`, which
+prints it no more): the Sharing page's bookmark line is handed by `gallery/MakerSharing.jsx` as `W.share` from that file and drawn by
+the bookmark, so the word stands as a literal there (FOR STRIKING: the copy file, not the page's file, because the page's file holds
+the word by name only).
+
+CASES: `tests/lint/guideControls.guard.test.js` "each word is printed by its file...": on `3bb6b09e1d1c` it named two words, "Share"
+and "Manage gallery"; now one, "Manage gallery" (not this lane's: `ShareToGallery.jsx`; known red). RE-AIMED BY NAME (words, COMMON
+16 (c)): `tests/components/doorsGuideHowToUse.test.jsx`, `SHARE_LEAD` (note "RE-AIMED (EDIT TABS 7, unit (c2) ...)"). RUN BY NAME: the
+24 files naming the Guide and the guard: 188 of 196; red only the eight red on `3bb6b09e1d1c` with the Guide as it stood
+(`aboutCurrent` 1, `deepCraftKillList` 3, `guideControls` 1, `oneList` 1, `sourceCitationIntegrity` 2; the same eight cases, run
+by name on the base; `guideControls`'s one case now names one word where it named two). Lint 0.
+
 ## Where the lane stands
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
@@ -856,6 +872,9 @@ Pictures: `pictures/section-links/j6/` with its README and two contact sheets (o
 
 ## WORDS, old beside new
 
+- (EDIT TABS 7, unit (c2), FOR STRIKING) The Guide's entry "Share": old "To share a saved settlement, press “Share” on its page.",
+  new "To share a saved settlement, press “Share” on its Sharing page, in the Community tab."
+
 - (EDIT TABS 7, unit (d), the owner's order) The bookmark's section links, on the desk's list and in the phone's field, every page:
   old "Economic flows (3 active)", new "Economic flows"; and every counterpart in the table of UNIT (d) above (a count, a note after a
   colon, Defense's tally, a closing mark dropped from the link). The heads on the pages keep their words.
@@ -1127,18 +1146,18 @@ EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where th
 with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
 "DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
   (d) DONE (`6cecf5370352`): see UNIT (d) above.
-  (e) DONE (this push): see UNIT (e) above. As ordered, for the record: on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
+  (e) DONE (`3bb6b09e1d1c`): see UNIT (e) above. As ordered, for the record: on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
       "Infrastructure" twice: `houseRunsIn` (SectionList.jsx) takes a run's first card's margin word, and the roll "The fabric of the
       settlement" (InstitutionsTab.jsx) prints its first card's class again. The cure in SectionList.jsx: each name once, the link to
       the first place that name heads. No word changed; no readers' file changed. A case red first (`dossierSectionLinksPages` has the
       harness: `open(seed, face, 'systems', 'institutions')`), a plant, sha256 equal; one picture of the bookmark at 1440 old beside new
       (with the pictures' sheet).
-  NEXT (c2): `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
+  (c2) DONE (this push): see UNIT (c2) above. As ordered: `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
       settlement, press <Q>Share</Q> on its Sharing page, in the Community tab."; the Guide's map of quoted controls to their files
       names the file where the Sharing page's bookmark line is drawn (`src/components/gallery/MakerSharing.jsx` hands it, the line is
       drawn by `src/components/organic/DossierRail.jsx`), so the guard holding a quoted control equal to its page keeps holding. No
       other word of the Guide moves. FOR STRIKING.
-  THEN (f) (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
+  NEXT (f) (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
       bookmark's one spot (`e2e/bookmarks-one-spot.spec.js`) is red at a short window, on the paper's base and tip alike; the owner
       struck the short screen's scrolling (Z-18 point 12); so (f) asks one thing: with the section links folded, can every action be
       seen and pressed, and does the case pin the struck refinement (if so, name it; the chair rules; nothing in it changes).

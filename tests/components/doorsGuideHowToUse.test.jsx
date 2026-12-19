@@ -45,7 +45,8 @@ function markAfter(c, tail) {
 }
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
 // STRICT I 1, row 98 (the chair's ruling of 05:49 UTC on 2026-12-16): the press named first, then the panel's own sentences.
-const SHARE_LEAD = 'To share a saved settlement, press “Share” on its page.';
+// RE-AIMED (EDIT TABS 7, unit (c2), the chair's word of 13:02 UTC): the press stands on the Sharing page, in the Community tab.
+const SHARE_LEAD = 'To share a saved settlement, press “Share” on its Sharing page, in the Community tab.';
 const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share').nextElementSibling;
 
 beforeEach(() => { H.open = null; });

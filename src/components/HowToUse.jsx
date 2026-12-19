@@ -208,7 +208,8 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
   'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
-  'Share': 'src/components/organic/editModeVerbs.jsx',
+  // EDIT TABS 7, unit (c2): the Sharing page hands its bookmark line "Share" (gallery/MakerSharing.jsx, `W.share`) from this file.
+  'Share': 'src/copy/sharing.js',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
@@ -445,7 +446,8 @@ function Reference() {
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
-      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its page. {SHARE_ENTRY}</>],
+      // EDIT TABS 7, unit (c2) (the chair's word of 13:02 UTC, FOR STRIKING): the press stands in the Sharing page's bookmark alone.
+      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab. {SHARE_ENTRY}</>],
       ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
       // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
       ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
