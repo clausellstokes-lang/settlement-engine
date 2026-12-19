@@ -105,6 +105,32 @@ PICTURES: `pictures/class-v/` (8 files).
 STOPS of class (v), sent: v-11 and v-13 (the Data and privacy page's two switches: a switch's fill is its state);
 v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order).
 
+## THE CURRENT SEAT'S BLOT KEEPS TO ITS SEAT (the chair's word of 15:14 UTC: v-3 STANDS as a gold blot, ONE FAULT)
+
+Also read at 15:14: the footer ribbon (`8d11a9a9`) STANDS; v-12 (`b87edc25`) STANDS.
+
+The fault: at 390 the seat's blot left its seat (under the flow chevron beside "Library"; above the bar's top edge and
+below its foot on the Gallery page). The cure, in `src/App.jsx`, on the current seat alone: the patch's reach
+(`--blot-rx` -6px, `--blot-ry` -1px), so the patch's box is the seat's box at head and foot and 5 px inside it at each
+side (the chevron, a 6 px square turned 45 degrees on the seam, reaches about 4.25 px past it). The word does not move.
+THE CASE, red first: `tests/components/navFlowArrows.test.jsx`, "the current seat holds its blot inside its own box,
+clear of the chevron": red on the tip before the cure (no reach set), green with it; a plant of a 4 px side inset reds
+it, taken out, the file's sha256 shown equal. THE MEASURE, by pixels (a scratch tool of this lane: the seat's region
+captured with its patch hidden and shown; a pixel is the patch's where the two differ), at 390 and at 800 (where the
+bar is drawn; at 1440 it is not) on Forge, the Library, the Compendium, the Gallery and About:
+
+| page | old: patch pixels outside the seat / under the chevron (390; 800) | new (390; 800) |
+|---|---|---|
+| Forge | 257 / 55; 736 / 64 | 0 / 0; 0 / 0 |
+| Library | 708 / 81; 1,696 / 153 | 0 / 0; 0 / 0 |
+| Compendium | 694 / 0; 1,288 / 0 | 0 / 0; 0 / 0 |
+| Gallery | 531 / 0; 1,301 / 0 | 0 / 0; 0 / 0 |
+| About | 790 / 0; 1,120 / 0 | 0 / 0; 0 / 0 |
+
+FOR THE CHAIR'S EYE (sent): held inside the seat, the patch is about half its old size, and on the two narrowest seats
+the word's first and last letters stand on the patch's faded edge ("L" and "y" of "Library", "F" and "e" of "Forge"):
+`pictures/class-v-seat/` (old beside new at 390, the bar cropped; two crops of the new at three times).
+
 ## THE SIGN-IN FORM'S GAP (the chair's word of 14:49 UTC: v-4 and v-6 at `82e8a72f` read whole, IT STANDS, ONE FAULT)
 
 The fault: the stacked actions' blots touched their neighbours. The measure: CURES AFTER 14's `n5Blots.measure.mjs`
