@@ -64,6 +64,7 @@ vi.mock('../../src/lib/supabase.js', () => {
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
 import { makerCommunityPages, makerCommunityStands } from '../../src/components/gallery/MakerCommunity.jsx';
 import { SHARING } from '../../src/copy/sharing.js';
+import { t } from '../../src/copy/index.js';
 import { fetchSharedPagePreview } from '../../src/lib/sharedPage.js';
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 
@@ -268,6 +269,21 @@ describe('P1: on Private the form says what the private link withholds', () => {
     expect(pressed()).toEqual(['false', 'true']);
     expect(swLine()).toBe(SHARING.hideAllLine);
     expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
+  });
+
+  test('U4-W: on Private one line above the sentence, once, word for word; not on Public; back on Public the switch\'s line returns and it is gone', async () => {
+    expect(SHARING.privateNoSecrets).toBe('A private link shows no secrets, even one whose eye is open.');
+    const hints = () => [...document.querySelector('[aria-labelledby="ms-hide"]').querySelectorAll('.ms-hint')].map((n) => n.textContent);
+    await mount(sharedRow({ gallery_share_dm: false }), null);
+    expect(document.body.textContent, 'not on Public').not.toContain(SHARING.privateNoSecrets);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+    expect(hints()).toEqual([SHARING.privateNoSecrets, SHARING.privateWithholds, t('gallery.hidingIsNotProtection')]);
+    expect(document.body.textContent.split(SHARING.privateNoSecrets).length - 1, 'once').toBe(1);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
+    expect(swLine()).toBe(SHARING.hideAllLine);
+    expect(hints()).toEqual([SHARING.hideAllLine, t('gallery.hidingIsNotProtection')]);
+    expect(document.body.textContent).not.toContain(SHARING.privateNoSecrets);
+    expect(sent).toEqual([]);
   });
 
   test('on Private the press does not wait on the switch; on Public it does, while the row\'s value is not known', async () => {
