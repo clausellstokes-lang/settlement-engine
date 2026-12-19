@@ -84,8 +84,9 @@ describe('H7 — the page', () => {
     expect(lines('Size')).toBe(282);
     // A silent registry prints no line: the Periodic market has no services and no chain output.
     const inn = container.querySelector(`#${institutionAnchor('Periodic market')}`);
+    // RE-AIMED to the ruled label (row 104 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): "Priority slider" is now "Priority"
     expect([...inn.querySelectorAll('[data-inst-fact]')].map((e) => e.getAttribute('data-inst-fact')))
-      .toEqual(['Size', 'Priority slider', 'Backing']);
+      .toEqual(['Size', 'Priority', 'Backing']);
     // The Mill's card names what its chains turn out.
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
     expect(mill.querySelector('[data-inst-fact="Flows into"]').textContent).toContain('Baked goods');

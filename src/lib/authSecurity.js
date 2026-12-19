@@ -49,7 +49,7 @@ function describeOAuthError(error) {
   if (raw.includes('not enabled') || raw.includes('unsupported provider')) {
     return 'That sign-in option isn’t available right now. Use your email instead.';
   }
-  return 'Sign-in failed. Please try again.';
+  return 'Sign-in did not complete. Try again.';
 }
 
 // ── Supabase implementations ─────────────────────────────────────────────────
