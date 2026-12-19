@@ -27,6 +27,35 @@ rows letter for letter and names every element a row answers (page, width, words
 | v-11, v-13 | two switches on the Data and privacy page; a switch's fill is its state (sent with class (v)) |
 | v-12 | the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order (sent with class (v)) |
 
+## THE CHAIR'S RULINGS ON THE STOPS (messages of 14:20, 14:38 and 14:43 UTC on 2026-12-19), BY ROW
+
+- i-4, i-5, i-7, i-8, i-11, i-12, i-14, i-26 to i-31, and the landing's elements of i-9 and i-13: OUT (a slip of the
+  census; the landing is the owner's ruling, T-49 point 6). Not built.
+- i-49 to i-54 (the map): OUT. i-34, i-35 (the money pages): OUT.
+- i-21, i-55, i-58, v-7, v-16: NOT NOW, with a settlement's page's rows.
+- i-56, i-57, v-8 (the sign-in dialog's tabs): built by WORDS NEW 2 for merge 18; not built again.
+- i-10, i-17, i-18, i-19, i-32, i-40, i-59, and the DM Screen's elements of i-9 and i-13: WORDS NEW 2's lines stand as
+  ruled; not built.
+- THE CHROME IS ONE: the phone bar (i-3, v-1, v-3) and the footer ribbon (i-1) TAKEN WHOLE, each on every page where it
+  is drawn, its instances on a settlement's page (i-66, i-60) with it; no word moves.
+- v-11, v-13 (the Data and privacy page's switches, consent): NOT NOW, held for the owner (for striking).
+- v-12 (the Gallery's lone tab): TAKEN, its line off, the Gallery's row alone.
+- v-15: FIXES 2's (built on its lane); src/components/CommandPalette.jsx is not touched here.
+- Class (i) as first pushed (`eb2da17a`): read, IT STANDS, with the seat's signing and the AI form's one label style
+  (for striking); the plans' sizes on Forge at the cap read as money lines: size only, they stand.
+- The base's reds: queued to the list to fix afterwards (its item 33).
+
+## THE CHROME, CLASS (i): i-1 BUILT; i-3 NOT BUILT, SENT
+
+i-1, with i-60: the footer ribbon's two last lines ("(c) 2026 SettlementForge." and "Simulated from constraints.") at
+14 px on every page, size only. Measured, old and new, on About, the Library and a settlement's page, at 1440 and 390:
+12 px to 14 px. The ribbon's separator mark between two links on a settlement's page (a mark, not words, counted in
+i-60's group) keeps its 12 px. Pictures: `pictures/class-i-chrome/`.
+
+i-3, with i-66: NOT BUILT. The census read the current seat's ground as pale paper (#f1e7d2) and asked for #6B5340 on
+it; the seat's ground is the dark bar under a wash of gold at 12 in the hundred, so #6B5340 there is dark on dark. Built
+and pictured in scratch, it read worse than the gold it replaced; taken out before any push and sent to the chair.
+
 ## CLASS (i), THE FLOORS: BUILT (commit `bfe7eb74263e`; pushed at `eb2da17ad57e9f3d05111feaa1c1086dad723448`)
 
 Rows i-6, i-15, i-16, i-22, i-23, i-25, i-33, i-36, i-37, i-38, i-41, i-42, i-43, i-44, i-45, i-47, i-48. Each element
