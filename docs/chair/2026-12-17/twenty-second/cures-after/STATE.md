@@ -86,7 +86,17 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 A successor on another account starts here alone.
 
 CURES AFTER 14 CLOSED AT ITS LINE after push 73 (built: (6) C3 part two, (26), merge 15 with (4) (27), (5) as ruled (B); NOT BUILT,
-FOR A SUCCESSOR, IN THIS ORDER: (7) C8 (a) on merge 16's sha, which the chair sends; then (9) the bookmark's current section link;
+FOR A SUCCESSOR, IN THIS ORDER: FIRST (5b), THE CHAIR'S WORD OF 10:47 UTC (received after the close), pushed alone: push 73's blots
+no longer meet (stands), but at 1440 the size row of Institutions wraps with "Metropolis" ALONE on a second line. (1) Keep 27 px between
+options side by side; at 1440 the seven sizes stand ON ONE LINE: reduce the options' own side padding in `.cx-filters` alone (an
+override in `compendiumPage.css` if the padding is a shared part's) by the fewest pixels that does it, found by measure; this holds only
+if the blots still share no pixel and each option's reacting area (the hit layer, `lib/blotReach.js`) still meets its paint; if it
+cannot, balance the wrap instead so no option stands alone on a line. (2) The gap between wrapped lines: the smallest at which no pixel
+is shared above and below (a blot reaches 11 px above and below), not 27; `tests/design/compendiumFiltersGap.test.js` then holds each
+axis at its own measured floor (`column-gap` and `row-gap`). (3) Every row of options on the Compendium (Institutions, Powers,
+Operations, Living world) at 1440 and 390: none leaves an option alone on a line, and nothing meets at rest or under the pointer:
+`tools/n5Blots.measure.mjs` again (and the row-by-row pixel search of push 73), then pictures old (push 72's tree, `23c0aac44481`) beside
+new of each row at both widths in `pictures/n5-blots/`. One message with the sha. THEN (7) C8 (a) on merge 16's sha, which the chair sends; then (9) the bookmark's current section link;
 both as CURES AFTER 14'S PLACE below words them). The lane holds merge 15; a successor takes merge 16 by one plain merge.
 
 CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 09:30 UTC (the
@@ -581,7 +591,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 74 | (this commit) | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
+| 75 | (this commit) | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
+| 74 | `6fe9cc4b163b` | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
 | 73 | `bcc5ad2bf` | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
 | 72 | `23c0aac44481` | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
 | 71 | `4bc12e1f2b8a` | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
