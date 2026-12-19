@@ -83,6 +83,11 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 13:02 UTC ON 2026
 record's `85f62dc2f1cb`, sha256 `53f5e946...6647f2`, matched) took the lane at `16679644d98d650a31f6d38a2e9605e358473de1` (read by name;
 checkout equal). Its pushes continue the table below from 80; its work is in the section CURES AFTER 16 below.
 
+CURES AFTER 17 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 15:03 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `0a1c2589ac9c`, sha256 `53f5e946...6647f2`, matched) took the lane at `98d49014baa2fefede5d59bbebec05236c11ea5d` (read by name;
+checkout equal). Its pushes continue the table below from 85; its work is in the section CURES AFTER 17 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -94,6 +99,23 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 17'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 15:03 UTC ON
+2026-12-19 (the seating message): pushes 80, 81, 83 stand; push 82 holds (31)'s measure; merge 18 takes the lane at `16679644d98d`; DO NOT
+REBASE OR REWRITE THE LANE; build what is written and nothing beside it, a gap closed by the smallest thing and named FOR STRIKING. UNITS
+IN ORDER, EACH PUSHED ALONE: (2) (31), SECURITY CLASS, THE CURE IN ITS SMALLEST WORKING FORM: DONE, push 85 (the section CURES AFTER
+17): one new lazy file `src/store/freshSaveListRead.js`, called right after the stamp in the three places; the chair reads it whole
+before it joins. THE SIGN-UP SAVE PATH (`src/store/index.js`) IS LEFT OUT, FOR THE OWNER'S SIGNING (build nothing of it). NEXT: (3)
+(33), ONLY ONCE THE CHAIR SENDS MERGE 18'S SHA (fetch `lane/fifth-join-2026-12-13` by name): run by name on merge 18 `libraryMobile`,
+`libraryRowDateAndDelete`, `settlementCardSignals`, `publicIdentitySingleRender`, `sellingDoors`, `aboutCurrent`, `phoneChromeFloor.census`,
+`wordsBuildC.pins`, `deepCraftKillList`, `sourceCitationIntegrity`, the `presumedThings` walker and the `guideControls` guard; for each find
+what turned it red and cure what a merge broke, in as few pushes as the causes allow. A case pinning what the owner struck or holds stays
+red by name with a note: `aiMediaProvenance` stays red FOR THE OWNER, untouched. A cure needing a guard's register or allow row, a stored
+copy re-recorded or a size raised is a STOP: name it, build nothing of it. HELD FOR THE OWNER, BUILD NOTHING: THE LEGITIMACY WORD and (22);
+the `neighbourMirrorLine` golden (stays red); the Gallery switch's first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the
+unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5); the Guide's line naming Custom content under a plan;
+Mossgate's painting and the "Narrate" colour. If merge 18's sha has not come after push 85, the seat ends its turn and waits for it.
+vitest with `--maxWorkers=3`, one heavy run at a time.
 
 CURES AFTER 16 CLOSED AT ITS LINE after push 84 (read this first; it supersedes everything below where they differ). BUILT AND STANDING
 (the chair's words of 14:17, 14:43 and 14:51 UTC): (5c) push 80; (32) push 81; (32b) push 83. (31): MEASURED (push 82, by message); THE
@@ -699,7 +721,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 84 | (this commit) | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
+| 85 | (this commit) | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
+| 84 | `98d49014baa2` | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
 | 83 | `32e0c37c865d` | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
 | 82 | `6ef6d503f323` | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
 | 81 | `50898f3c27d0` | CURES AFTER 16: (32): the Compendium's Operations hidden by one switch (`compendiumOperationsShown`, `VITE_COMPENDIUM_OPERATIONS_SHOWN`): no tile, no section page, no A to Z entry, no search hit, no prerendered page or sitemap row; a half-row group of one tile takes one column; drawn only; cases red first, plants; 12 cases re-aimed; pictures old beside new |
@@ -1363,6 +1386,33 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 17
+
+PUSH 85, (31), SECURITY CLASS: a plain fault, no more. BY GUARANTEE: built as the chair ruled it at 15:03 UTC (the seating message, point
+5 (2)). WHAT IS GUARANTEED: a settlement saved during a visit reaches its own page, with its Community tab and its Sharing page, without
+leaving the page; the rows the store holds are the server's rows exactly as a Library read gives them; a failed read draws what is drawn
+today. THE CURE: one new lazy file, `src/store/freshSaveListRead.js` (`readListAfterFreshSave(freshId)`), loaded by `import()` right after
+the stamp (`setActiveSaveId`) in `src/components/generate/SaveToLibraryButton.jsx`, `src/components/SettlementsPanel.jsx` and
+`src/components/BuyThisDossier.jsx`, two lines each (the call and a one-line note). Where the store's owner of the saved list is not the
+reader, it first calls `clearSavedSettlements(reader, { keepActiveSaveId: freshId })`, as the Library does at its boundary; then the
+hydration capture, `savesService.list()` and `setSavedSettlements(rows, hydration)`, as `useEnsureSavedSettlementsLoaded` does. No new read,
+no new shape, the store slice unchanged. THE FIRST PAINT: 1,348,621 bytes on the built tip and after, unchanged (the files `index.html`
+names, summed; the lazy file is its own chunk, reached from `OutputContainer` and `SettlementsPanel`, both lazy).
+RED FIRST: `tests/components/freshSaveSharingPage.test.jsx`, 4 cases: on the tip `98d49014baa2` (a scratch worktree, the test copied in)
+4 red; after, 4 green: the save returns an id and the Sharing page appears beside it, the page read from the store as the settlement's own
+page reads it (the list's owner the reader; the list's owner not the reader, the fresh id kept); the read fails and nothing else moves; each
+of the three places calls the read right after the stamp. PLANTS, each red, then taken out, sha256 equal after
+(`src/store/freshSaveListRead.js` `533fecf75fde...`, `src/components/BuyThisDossier.jsx` `dbd961eb5204...`): (a) the boundary drops the
+fresh id (1 red); (b) no boundary when the owner is not the reader (1 red); (c) `BuyThisDossier.jsx`'s call taken out (1 red).
+RUN BY NAME: every test file that names the three components or the new file (78) with four store and lint walkers: green but for reds the
+same on the tip before: `tests/ui/evictedSaveRenewalOrder.test.jsx` (5), `tests/components/foundingWorlds.test.jsx` (2), and the known
+`phoneChromeFloor.census` (2) and `wordsBuildC.pins` (1); none of them this unit's. Lint clean on the five files.
+THE CHECK ON THE BUILT SITE (`vite build --mode e2e`, `vite preview`, the mock account; tool `tools/c31Check.mjs`, OLD the tip on 4301,
+NEW on 4302): after a save on the made page, without leaving it, the new lazy file loads once on NEW (never on OLD), with no error in the
+console; the tabs and the bookmark's lines are the same on both; "Share" then opens the settlement's own page with Community, Sharing and
+Comments and the Sharing form, on both. NO PICTURE OWED: nothing the built site draws differs. THIS LANE DOES NOT HOLD EVERYTHING OF THE
+COMBINED COPY: the chair takes the owner's pictures there. The rest of (31) stays by message.
 
 ## CURES AFTER 16
 
@@ -2597,6 +2647,10 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- ((31), CURES AFTER 17) The lazy file's home and name, `src/store/freshSaveListRead.js` (beside the store's hydration helpers). A failed
+  read is silent (no new line, no console line), as the order's "no new line". No guard for a signed-out reader (no fresh save is
+  stamped signed out). The fourth case pins, by the source, that each of the three places calls the read right after its stamp (the two
+  places other than the Library's button have no component case of their own here).
 - ((32), CURES AFTER 16) The whole unit (the chair's word closing a gap). The switch in its own file, not `launchGate.js` (the first
   paint). The prerender and the sitemap drop the section while hidden (a served page of it would be a section page). A half-row group of
   one tile takes one column at 901 px and wider (the gap the hidden tile left). Twelve cases re-aimed: eight read the section drawn,
@@ -2725,6 +2779,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- ((31), CURES AFTER 17) THE SIGN-UP SAVE PATH (`src/store/index.js`, the save after sign-up that stamps through `setActiveSaveId`): LEFT
+  OUT by the chair's word of 15:03 UTC: the same read there would raise the first paint by 183 bytes, a size the owner signs. Nothing of
+  it is built.
 
 - (G, CURES AFTER 13) FIRST PAINT: the configured build's first-paint files OLD 1,553,631 bytes (the lane at `b197c29c93e4`), NEW
   1,553,725 (+94 raw; the Gallery's tabs switch in `src/lib/launchGate.js`). Held by `tests/build/vendorPdfLazy.test.js` (already red
