@@ -1407,3 +1407,7 @@ town chair's bounds rules otherwise.
     seen are not the town lanes': the doubled link and "Edit" are cured on the combined copy and reach the town lanes at
     the town merge; the dossier's "Defense" is the spelling successor's. THE TOWN MERGE TAKES town-pages AT
     f55417f997917629eddf7aabc0226f0a44555d44 (unless the close moves STATE). TOWN PAGES 6 told to close.
+- **TC-83 TOWN PAGES 6 CLOSED; NO BUILDER SEATED** (written 19:25 UTC on 2026-12-19)
+  - 1. TOWN PAGES 6 CLOSED at f55417f997917629eddf7aabc0226f0a44555d44, its RESUME PLAN current, no further push. THE TOWN
+    MERGE TAKES town-pages AT THAT SHA (order TC-60). NO BUILDER IS SEATED; the town chair is idle for the owner's strikes
+    and the town merge's questions; a builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-6.txt the newest model).
