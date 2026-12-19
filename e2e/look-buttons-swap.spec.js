@@ -3,11 +3,10 @@
  * and its ruling on the cost, option (d), point (ii)).
  *
  * The shapes and the rules that draw a blot load late (src/styles/blot.css, asked for by the shared Button's module).
- * Before they arrive a blot-bound button is a plain box of its ink; once they arrive it is a patch of that ink behind
- * its words. This case loads each page twice in a fresh browser, once with the late sheet refused (the plain form that
+ * Before they arrive a blot-bound button's words stand alone, with no line and no fill (BLOT EACH 1, (B1)); once they
+ * arrive it is a patch of that ink behind its words. This case loads each page twice in a fresh browser, once with the late sheet refused (the plain form that
  * stands where the sheet never arrives) and once with it (the blot), and reads every blot-bound button's box: the same
- * count, each box the same to the px. In the blot its line is transparent and keeps its width; in the plain form its
- * line is its ink. Each read carries its presence control.
+ * count, each box the same to the px. In both its line is transparent and keeps its width. Each read carries its presence control.
  */
 import { test, expect } from '@playwright/test';
 
@@ -46,7 +45,8 @@ for (const path of PAGES) {
       expect(blot.map((b) => b.text)).toEqual(plain.map((b) => b.text));
       for (let i = 0; i < plain.length; i++) {
         for (const k of ['x', 'y', 'w', 'h']) expect(Math.abs(blot[i][k] - plain[i][k]), `${plain[i].text}: ${k}`).toBeLessThanOrEqual(0.5);
-        expect(plain[i].line, `${plain[i].text}: the plain form's line is its ink`).not.toBe('rgba(0, 0, 0, 0)');
+        // BLOT EACH 1 (B1; the owner's words of 2026-12-19, "not to show those borders"): before the sheet no line either
+        expect(plain[i].line, `${plain[i].text}: before the sheet, no line`).toBe('rgba(0, 0, 0, 0)');
         expect(blot[i].line, `${blot[i].text}: the blot has no line`).toBe('rgba(0, 0, 0, 0)');
         expect(blot[i].lineWidth).toBe(plain[i].lineWidth);
       }

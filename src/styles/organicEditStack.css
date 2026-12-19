@@ -39,12 +39,12 @@
 .lk-edit-tab[aria-selected="true"] { color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
-    .lk-edit-tab[aria-selected="true"] { position: relative; isolation: isolate; background-color: transparent; }
+    .lk-edit-tab[aria-selected="true"] { position: relative; isolation: isolate; background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
     .lk-edit-tab[aria-selected="true"]::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
       inset: 0 calc(0px - var(--blot-tight-rx, 0px));
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-tight-2, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-tight-2, linear-gradient(transparent, transparent)) 0 0 / 100% 100% no-repeat;
     }
   }
 }
