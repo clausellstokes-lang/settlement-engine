@@ -101,7 +101,29 @@ C8 (a) built (the section CURES AFTER 15). NEXT, LAST: (9), THE BOOKMARK'S CURRE
 BUILT BY CURES AFTER 15 (push 79, the section CURES AFTER 15). CURES AFTER 15 CLOSED after push 79: EVERY UNIT OF ITS SEATING MESSAGE IS
 BUILT ((5b), (7) with merge 16, (9)). STILL HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine`
 golden; the Gallery switch's +94 bytes. OPEN FOR THE CHAIR TO RULE (sent by message, not built): a pressed option's last letter at the
-fading edge of its blot at 0 and 1 px a side ((5b), push 77). A SUCCESSOR waits for the chair's next word. HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
+fading edge of its blot at 0 and 1 px a side ((5b), push 77). A SUCCESSOR waits for the chair's next word.
+
+THE CHAIR'S WORDS OF 12:15 AND 12:32 UTC (by message, received after the close; push 78 READ WHOLE AND STANDING; push 77's gaps STAND):
+THE FINDING IS A FAULT, the words win. ORDER: (9) (DONE, push 79); then (5c), ITS OWN PUSH; then (31), MEASURE FIRST BY MESSAGE.
+(5c) WORD FOR WORD (12:15): "on every row of options on the Compendium, each side's padding is the smallest that puts every letter of a
+pressed option, and of an option under the pointer, on ink darker than mid grey (your count, 0 on every option, as on the tip), while
+no two blots share a pixel and each reacting area meets its paint. The Powers row has room at 1440, so it stays on one line. Where the
+Institutions row cannot hold its letters and one line together, the letters win and the row wraps evenly, no option alone on a line.
+Same tools, same cases, red first; pictures old above new at 1440 and 390." (12:32: "Powers stays on one line; Institutions wraps evenly
+if it must; no two blots share a pixel.") CURES AFTER 15'S (5c) MEASURE, BEGUN, NOT FINISHED (its context line): with
+`tools/n5bLegible.measure.mjs` (LT=384, mid grey) on the built site: PRESSED, at rest: the tip `d42104eefd76` (padding 8) 0 on every option
+of Institutions, Powers, Operations; push 77's tree (Institutions 1 px, Powers 0 px) "Village" 2, "Magic" 4, every other 0. UNDER THE
+POINTER the tool's count is NOT ZERO ON THE TIP (5 to 38 per option, e.g. Operations "Mechanical" 38, whose picture shows every letter on
+the ink): the pointer mode's ground capture is wrong (likely the hover blot not standing in the second capture); MAKE IT RIGHT FIRST (e.g.
+capture the ground by hiding the words with `visibility` on a clone, or read the ground from a capture with the words' colour set equal to
+the ink), check it gives 0 on the tip, then search the padding per row. THE ROOM AT 1440 WITH THE GAP 30 (row 554 px): Powers 547.9 px at
+0 px a side, so ONE LINE HOLDS ONLY AT 0 px (at 1 px a side, 561.9 px: it wraps); if 0 px cannot hold the letters, Powers cannot stay on one
+line at 30 px: SAY SO TO THE CHAIR (its word assumed room). Institutions: 1 px 543.2 px, 2 px 557.2 px (wraps): it wraps evenly (4 + 3)
+above 1 px. The cases to change: `tests/ui/compendiumFiltersOneLine.test.jsx` (the pads) and, if a row wraps at 1440, its title.
+(31) WORD FOR WORD (12:32): "NEW ITEM (31), SECURITY CLASS, MEASURE FIRST BY MESSAGE: a settlement saved during this visit shows no
+Sharing page until the Library list has been read. The smallest cure, if the measure bears it out: after a save, the store's list holds
+the row exactly as a Library read would. Send the measure and end your turn; build only on my word." (12:15 adds: "the save keeps its id
+alone, and the store's list holds no row for it ... nothing else of the save moves"; the chair reads it whole before it merges.) HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
 share pixels ON THE LANE'S TIP ALREADY (Institutions "Village" chosen, the pointer on "Town": 68; Powers "Magic"/"Criminal": 73;
 Operations "Macro"/"Mechanical": 41); push 73's measure had tried the pointer beside the FIRST option chosen alone. THE ORDER'S ONE-LINE
 CURE WAS BUILT IN THE TREE AND NOT PUSHED (it puts both rows on one line at 1440 but leaves pairs meeting: up to 38, two of them new:
