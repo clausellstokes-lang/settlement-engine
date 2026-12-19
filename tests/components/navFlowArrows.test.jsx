@@ -463,8 +463,10 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     const seats = [...phone.container.querySelectorAll('nav[aria-label="Primary"] > *')];
     expect(seats.map((b) => b.tagName), 'six seats, each a button').toEqual(Array(6).fill('BUTTON'));
     // the route is /forge: the first seat is the page's own, so it alone carries aria-current
+    // and, since FIXES 1's row v-3 (the census's table, ruled by the chair at 12:59 UTC and its word of 14:20 UTC on
+    // 2026-12-19), the site's blot class, the current seat being drawn as the blot; the others are as they always were
     expect(seats.slice(0, 5).map(attrs)).toEqual([
-      ['type', 'aria-current', 'style'],
+      ['type', 'class', 'aria-current', 'style'],
       ['type', 'style'], ['type', 'style'], ['type', 'style'], ['type', 'style'],
     ]);
     expect(attrs(seats[5]), 'the arrow\'s seat').toEqual(['type', 'title', 'aria-label', 'style']);

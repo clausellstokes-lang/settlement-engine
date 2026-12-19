@@ -44,7 +44,8 @@ const THREATS = [['Safe heartland','Monsters are rumor. Civilian institutions do
 
 // The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
 // grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
-// headings `h2.cx-sec` keeping their anchors; the words as the page printed them.
+// headings keeping their anchors (C3, ONE ORDER: the bare `h2` every section page uses, the room above it the roll's);
+// the words as the page printed them.
 export function TiersTab({ _search='' }) {
   return <>
     <div id="tiers" className="sg-prose cx-note"><p>A settlement's size sets its population range, the most institutions it can hold, and which kinds of institution it can have.</p></div>
@@ -59,16 +60,16 @@ export function TiersTab({ _search='' }) {
           <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">{pop} pop.</span></dt><dd>{meta.desc}</dd></div>);
       })}
     </dl>
-    <h2 className="cx-sec" id="trade-routes">Trade routes</h2>
+    <h2 id="trade-routes">Trade routes</h2>
     <dl className="sg-fields cx-side">
       {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 className="cx-sec" id="threat">Monster threat</h2>
+    <h2 id="threat">Monster threat</h2>
     <div className="sg-prose cx-note"><p>Chosen in Forge under Regional threat, or rolled when a settlement is forged.</p></div>
     <dl className="sg-fields cx-side">
       {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
     </dl>
-    <h2 className="cx-sec" id="terrain">Terrain</h2>
+    <h2 id="terrain">Terrain</h2>
     <div className="sg-prose cx-note"><p>Terrain shapes which resources lie near, how much food a settlement must import, and which kind of calamity it draws.</p></div>
     <dl className="sg-fields cx-side">
       {CD.terrain.map((t)=>(<div key={t.id}><dt>{cap(t.id)}</dt><dd>{t.reading}</dd></div>))}
@@ -128,6 +129,17 @@ const POWER_LISTS = () => [
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
 ];
 const ladderText = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
+// THE ROWS OF OPTIONS ON ONE LINE (CURES AFTER 15, unit (5b); the chair's word of 10:47 UTC on 2026-12-19): at 1440 each row
+// stands on one line with 30 px between its options (`compendiumPage.css`), the shared Button's side padding (8 px) cut, found by
+// measure on the built site: the Powers row to 0 px a side, the Institutions page's sizes to 1 px a side (the chair's ruling of
+// 11:49 UTC). The Button sets its padding inline, so the row passes it (a sheet cannot override it without `!important`, which the
+// grammar's law forbids). THE LETTERS WIN (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC): each side's
+// padding the smallest that puts every letter of a pressed option, and of an option under the pointer, on ink darker than mid
+// grey, at 1440 and at 390, measured on the built site: the Powers row 4 px a side (a pressed option turns grey while the pointer is
+// on another of the set: at 4 and 3 "Magic" 2), the Institutions page's sizes 2 px on the left and 4 px on the right (the phone's
+// floor; 1440's alone is 1 and 2); both rows then wrap evenly at 1440 (`compendiumPage.css`).
+const POWER_OPTION_SIDES = { paddingLeft: 4, paddingRight: 4 };
+const SIZE_OPTION_SIDES = { paddingLeft: 2, paddingRight: 4 };
 export function PowerTab_({ search='' }) {
   const cats = ['All', ...CD.archetypes.categories];
   const [cat, setCat] = useState('All');
@@ -154,7 +166,7 @@ export function PowerTab_({ search='' }) {
       ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
     ]} />
     <div data-blot-set className="cx-filters">
-      {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
+      {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c} style={POWER_OPTION_SIDES}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (
       <div className="sg-notice">
@@ -427,7 +439,8 @@ function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
     [PEOPLE_LABEL, peopleOf(inst)],
-    ['Priority slider', f.priority && cap(f.priority)],
+    // "Priority": the apple pass, row 104, ruled by the chair at 12:18 UTC on 2026-12-19 (the search's text above keeps its words)
+    ['Priority', f.priority && cap(f.priority)],
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
@@ -508,26 +521,28 @@ export function InstitutionsTab({ _config, search }) {
     );
   }
   return <>
-    {/* The load-bearing fact (the counts) reads loud in bold; the page's one line on how an
-        entry is chosen under it. */}
+    {/* C3, ONE ORDER ON EVERY SECTION PAGE (CURES AFTER 14): the opening line, then the count line (the load-bearing
+        fact, its number bold), then the index by class, then the filter directly above its list. */}
+    <div className="sg-prose cx-note">
+      <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
+    </div>
     <div className="sg-prose cx-lead">
       <p>
         {search
           ? <><strong>{shown.length}</strong> results</>
           : <><strong>{pool.length}</strong> institutions</>}
       </p>
-      <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
     </div>
+    {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />}
     <div className="cx-filters">
       {[null, ...FILTER_SIZES].map((id) => (
-        <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
+        <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id} style={SIZE_OPTION_SIDES}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">
-        No institution matches this search. Clear it to see them all.
+        No institution matches this search. Clear it to see the list.
       </p>
     ) : (<>
-      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />
       {classes.map((k) => (
         <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}

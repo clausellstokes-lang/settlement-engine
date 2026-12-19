@@ -18,6 +18,7 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
+import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
@@ -113,7 +114,10 @@ function buildIndexEntries() {
   for (const a of CD.archetypes.entries) out.push({ term:a.name, tab:'power', anchor:'archetypes', kind:'Archetype' });
   // The A–Z entry shows the operation's authored, human label (not the raw camelCase
   // opType); the anchor stays op-<slug(opType)> so existing deep-links survive.
+  // While the Compendium's Operations section is hidden (lib/compendiumOperationsGate.js compendiumOperationsShown) no operation is in the A to Z.
+  const operationsShown = compendiumOperationsShown();
   for (const o of CD.operations.entries) {
+    if (!operationsShown) break;
     if (!operationShown(o.opType)) continue; // a shut door's operation is not in the A to Z (N-122 point 5 (b))
     out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
   }

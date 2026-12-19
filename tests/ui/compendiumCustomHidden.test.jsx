@@ -54,7 +54,9 @@ describe('HIDDEN (the build as it is)', () => {
     const names = tileNames(container);
     expect(names).toContain('A–Z index');
     expect(names).not.toContain('Custom content');
-    expect(names).toHaveLength(11);
+    // RE-AIMED (CURES AFTER 16, item (32)): eleven tiles before; the Operations tile is hidden too as the build stands
+    // (lib/compendiumOperationsGate.js compendiumOperationsShown), so ten.
+    expect(names).toHaveLength(10);
     expect(container.querySelector('a[href="/compendium/custom"]')).toBeNull();
   });
 
@@ -95,7 +97,8 @@ describe('SHOWN (VITE_CUSTOM_CONTENT_SHOWN=true): everything as it was', () => {
     window.history.replaceState(null, '', '/compendium');
     const { container } = render(<CompendiumPanel standalone />);
     expect(tileNames(container)).toContain('Custom content');
-    expect(tileNames(container)).toHaveLength(12);
+    // RE-AIMED (CURES AFTER 16, item (32)): twelve tiles before; the Operations tile stays hidden by its own switch, so eleven.
+    expect(tileNames(container)).toHaveLength(11);
     const tile = container.querySelector('a[href="/compendium/custom"]');
     expect(tile).not.toBeNull();
     expect(tile.textContent).toMatch(/Under development/);

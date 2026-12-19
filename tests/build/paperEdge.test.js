@@ -215,3 +215,185 @@ describe('the parchment, on trial', () => {
     }
   });
 });
+
+// PAPER 3, unit (4): THE PAPERS INSIDE PAGES (the twenty-third chair's word of 09:12 UTC on 2026-12-19). The Gallery's gone
+// page and the pop-ups that showed a straight run (the census in STATE) each take an edge of their own: the strips of P2,
+// placed by each paper's own number, so no two alike; the pop-ups' strips come in a file of their own (they stand outside
+// every page's wash), written by the generator and checked with its files.
+// the sign-in dialog joined by the chair's word of 09:56 UTC (unit (4b)), drawing only
+const POPS = ['feedback', 'go-to', 'how-it-was-made', 'sign-in'];
+describe('the papers inside pages, each its own edge', () => {
+  const readPop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
+  it('each pop-up is placed by its own number, and no two papers share a placing', () => {
+    const pop = readPop();
+    const keys = POPS.map((name) => {
+      const m = new RegExp(`\\[data-paper-pop="${name}"\\] \\{[^}]*--paper-ol: (\\d+)px; --paper-or: (\\d+)px; --paper-ot: (\\d+)px; --paper-ob: (\\d+)px;`).exec(pop);
+      expect(m, `${name}: its own placing`).not.toBeNull();
+      const o = paperOffsets(`pop:${name}`);
+      expect([m[1], m[2], m[3], m[4]].map(Number), `${name}: dealt from its own number`).toEqual([o.l, o.r, o.t, o.b]);
+      return [o.l, o.r, o.t, o.b].join(':');
+    });
+    const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
+    const g = /\.gv-gone__wash \{[^}]*--paper-ol: (\d+)px; --paper-or: (\d+)px; --paper-ot: (\d+)px; --paper-ob: (\d+)px;/.exec(gone);
+    expect(g, 'the gone page: its own placing').not.toBeNull();
+    const o = paperOffsets('/gallery#gone');
+    expect([g[1], g[2], g[3], g[4]].map(Number)).toEqual([o.l, o.r, o.t, o.b]);
+    expect(new Set([...keys, [o.l, o.r, o.t, o.b].join(':')]).size).toBe(POPS.length + 1);
+  });
+  it('each pop-up\'s paper past its box is cut by the four strips, the box\'s own ground inherited, and runs no filter', () => {
+    const pop = readPop();
+    expect(pop).toMatch(/@import '\.\/paperPopStrips\.css';/);
+    const body = /\.paper-pop::before \{([^}]*)\}/.exec(pop)?.[1] || '';
+    expect(body).toMatch(/background: inherit;/);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(body).toMatch(/mask-composite: subtract, add, add, add;?/);
+    expect(pop).not.toMatch(/filter\s*:/);
+    const strips = readFileSync(join(OUT_DIR, '..', 'paperPopStrips.css'), 'utf8');
+    const page = readFileSync(join(OUT_DIR, 'wash-terms.css'), 'utf8');
+    for (const side of ['l', 'r', 't', 'b']) {
+      const re = new RegExp(`--paper-strip-${side}: (url\\([^)]*\\));`);
+      expect(re.exec(strips)?.[1], `${side}: the pages' own strip`).toBe(re.exec(page)?.[1]);
+    }
+  });
+  it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
+    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx', 'sign-in': 'AuthModal.jsx' };
+    for (const [name, f] of Object.entries(files)) {
+      const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
+      expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
+      expect(src, f).toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+    }
+  });
+  it('the gone page draws its sides over the long fade and cuts its paper by the four strips', () => {
+    const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
+    expect(gone).toMatch(/\.gv-gone__wash::before \{[^}]*mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(gone).toMatch(/--gone-dl: calc\(var\(--wash-dl\) \+ 240px\);/);
+  });
+});
+
+// PAPER 4, (4c): THE SIGN-IN DIALOG'S DARK HEAD BAND (the twenty-third chair's word of 10:24 UTC on 2026-12-19): its sides and
+// its top torn by drawing alone, by a number of its own; the dialog's first child is the band (so the rule takes the band
+// and nothing else), and no line of the sign-in family's file changes for it.
+describe('the sign-in dialog\'s head band, its own torn edge', () => {
+  const pop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
+  const HEAD = '.paper-pop[data-paper-pop="sign-in"] > div:first-child';
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  it('the band is placed by its own number, unlike every other paper\'s', () => {
+    const m = new RegExp(`${esc(HEAD)} \\{[^}]*--head-ol: (\\d+)px; --head-or: (\\d+)px; --head-ot: (\\d+)px;`).exec(pop());
+    expect(m, 'the band: its own placing').not.toBeNull();
+    const o = paperOffsets('pop:sign-in:head');
+    expect([m[1], m[2], m[3]].map(Number)).toEqual([o.l, o.r, o.t]);
+    const others = [...POPS.map((n) => `pop:${n}`), '/gallery#gone'].map((k) => { const x = paperOffsets(k); return [x.l, x.r, x.t].join(':'); });
+    expect(others).not.toContain([o.l, o.r, o.t].join(':'));
+  });
+  it('a layer of the band\'s own ground runs past its top and sides, cut by the strips, deep enough to tear, no filter', () => {
+    const body = new RegExp(`${esc(HEAD)}::before \\{([^}]*)\\}`).exec(pop())?.[1] || '';
+    expect(body).toMatch(/background: inherit;/);
+    expect(body).toMatch(/z-index: -1;/);
+    expect(body).toMatch(/top: calc\(0px - var\(--head-d\)\);[^}]*bottom: 0;[^}]*left: calc\(0px - var\(--head-ds\)\);[^}]*right: calc\(0px - var\(--head-ds\)\);/s);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\);/);
+    expect(body).toMatch(/mask-composite: subtract, add, add;/);
+    const d = Number(/--head-d: (\d+)px;/.exec(pop())?.[1]);
+    expect(d, 'the torn band at least 24 px deep').toBeGreaterThanOrEqual(24);
+    expect(pop()).not.toMatch(/filter\s*:/);
+  });
+  it('the dialog\'s first child is the dark head band, its ground and words where they stood', () => {
+    const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
+    const m = /data-paper-pop="sign-in"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
+    expect(m, 'the band is the dialog\'s first element').not.toBeNull();
+    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{INK\}, \$\{INK_DEEP\}\)`/);
+  });
+});
+
+
+// PAPER 4, unit (5): A SETTLEMENT'S PAGE ITS OWN EDGE AND THE BOOKMARK'S BOX ITS OWN (the twenty-third chair's word of 11:26 UTC
+// on 2026-12-19). The card's ring is laid aside under the page's number and a layer of its own lies in the card's place, cut by
+// the four strips by the page's number; placed by its place's box, never by an anchor (an anchored layer was re-laid on every
+// scroll: measured); the saved card's parent takes the card's place; the box's ring laid aside for a layer cut by strips
+// shifted from the page's own placing.
+describe('a settlement\'s page and its bookmark\'s box, each its own edge', () => {
+  const wash = () => readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
+  const unit = () => wash().slice(wash().indexOf('PAPER 4, unit (5)'));
+  it('the card\'s ring is laid aside and a layer of its own in the card\'s place is cut by the page\'s four strips', () => {
+    const u = unit();
+    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ border-image: none; \}/);
+    // RE-AIMED BY PAPER 5 (cure 2): the layer is the card's own pseudo, placed by the card's place (its nearest placed
+    // ancestor), no longer the place's; every property read below is kept letter for letter
+    const body = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sheet-place,\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] :has\(> \.dossier-ground\):not\(\.lk-sheet-place \*\) \{ position: relative; isolation: isolate; \}/);
+    expect(body).toMatch(/z-index: -1;/);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(body).toMatch(/left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
+    expect(body).toMatch(/left: calc\(0px - var\(--wash-dl\)\);[^}]*right: calc\(0px - var\(--wash-dr\)\);/s);
+    expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/);
+    expect(u).toMatch(/@media \(max-width: 600px\) \{\n {2}\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}/);
+    expect(u).not.toMatch(/filter\s*:/);
+  });
+  // PAPER 5, cure 2: the layer is drawn by the card, so it is shown and hidden with the card (red in
+  // e2e/dossier-sheet-head.spec.js, which reads the sheet alone: the card and the bar shown, everything else hidden); at a phone
+  // its sides are flat paper past the window's edge, as the ring's were (on a shared page, whose card stands in from the
+  // window, the torn sides showed beside the dark bar, wider than the dark: red there at 390).
+  it('the layer is the card\'s own, and at a phone its sides are flat paper past the window, its head and foot torn', () => {
+    const u = unit();
+    expect(u).not.toMatch(/\.lk-sheet-place::after|:has\(> \.dossier-ground\)(:not\(\.lk-sheet-place \*\))?::after/);
+    expect(u).toMatch(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{\n {2}content: '';/);
+    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u)?.[1] || '';
+    const side = /\.dossier-ground::after \{([^}]*)\}/.exec(phone)?.[1] || '';
+    expect(side).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(side).not.toMatch(/--paper-strip-[lr]\)/);
+    expect(side).toMatch(/mask-composite: subtract, add;/);
+    expect(u).toMatch(/@media print \{\n {2}\.page-wash\[data-sheet="dossier"\] \.dossier-ground::after,\n/);
+  });
+  it('a saved card\'s parent takes the card\'s place and width, the card filling it', () => {
+    const rail = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'dossierRail.css'), 'utf8');
+    expect(rail).toMatch(/\n:has\(> \.lk-dossier-card\):not\(\.lk-sheet-place \*\) \{ --lk-bm-box: 12rem; --lk-bm-room: calc\(var\(--lk-bm-box\) \+ 2rem\); \}/);
+    expect(rail).toMatch(/ {2}:has\(> \.lk-dossier-card\):not\(\.lk-sheet-place \*\) \{\n {4}--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\)\);\n {4}box-sizing: border-box; width: var\(--_lk-w\);\n {4}margin-left: calc\(\(100% - var\(--_lk-w\)\) \/ 2\);/);
+    expect(rail).toMatch(/:has\(> \.lk-dossier-card \.lk-dr-frame--box\):not\(\.lk-sheet-place \*\) \{\n {4}--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
+  });
+  it('the box\'s ring is laid aside and its layer is cut by strips placed apart from its page\'s', () => {
+    const u = unit();
+    expect(u).toMatch(/\.page-wash\[data-paper\] \.lk-dr \{ border-image: none; isolation: isolate; --box-len: 768px; \}/);
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/var\(--paper-strip-l\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(right).toMatch(/var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    for (const b of [left, right]) {
+      const shifts = [...b.matchAll(/calc\((\d+)px - var\(--paper-o[lrtb]\)\)/g)].map((m) => Number(m[1]));
+      expect(shifts, 'three strips placed').toHaveLength(3);
+      for (const s of shifts) expect(s % STRIP_LENGTH, 'placed apart from the page\'s own').toBeGreaterThan(0);
+    }
+  });
+  // PAPER 5: a layer reaching past the box's foot made the box overflow itself (a second scroll inside it; red in
+  // e2e/bookmarks-one-spot.spec.js, the Power tab with a long list). The layer ends at the box's foot; its own border image
+  // paints the foot's band, which adds no scroll (a shadow would break the sheet's law); the mask reaches past the box over it.
+  it('the box\'s layer ends at the box\'s foot, its foot\'s band its own border image, the mask reaching past the box', () => {
+    const u = unit();
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/\n {4}bottom: 0;\n/);
+    expect(right, 'the right side keeps the left\'s foot').not.toMatch(/bottom:/);
+    expect(left).toMatch(/border-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\) 0 fill \/ 0 \/ 0 0 var\(--wash-box-db\) 0;/);
+    expect(left).not.toMatch(/box-shadow/);
+    expect(left).toMatch(/mask-clip: no-clip;/);
+    for (const b of [left, right]) {
+      expect(b).toMatch(/mask-size: 100% calc\(100% \+ var\(--wash-box-db\)\),/);
+      expect(b).toMatch(/left calc\(1024px - var\(--paper-ob\)\) bottom calc\(0px - var\(--wash-box-db\)\);/);
+    }
+  });  // PAPER 6: THE JOINT OF THE BAR AND THE BOX (red in e2e/dossier-bar-box-joint.spec.js (v), a straight row beyond the sheet:
+  // at the bar's top, the end of the page layer's 12 px head fade drawn by the head strip 2,048 px long; on the box's side at
+  // the bar's foot, the end of the box's top fade, varying with the page's number). The head strip is drawn 128 px long, at
+  // the desk and at a phone; the box's top strip 256 px long, its top band 20 px higher.
+  it('the head strip is drawn short, and the box\'s top strip short with its band raised, so no fade ends on one row', () => {
+    const u = unit();
+    const desk = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u)?.[1] || '';
+    const side = /\.dossier-ground::after \{([^}]*)\}/.exec(phone)?.[1] || '';
+    expect(desk).toMatch(/var\(--wash-dr\) var\(--paper-strip-len\),\n {4}128px 12px, var\(--paper-strip-len\) var\(--wash-db\);/);
+    expect(side).toMatch(/mask-size: 100% 100%, 128px 12px, var\(--paper-strip-len\) var\(--wash-db\);/);
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/\n {4}top: calc\(0px - var\(--wash-box-dt\) - 20px\);\n/);
+    expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/);
+    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+  });
+});

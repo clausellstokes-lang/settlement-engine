@@ -44,7 +44,8 @@ import { InRail, pressOf } from '../security/editTabsInRail.jsx';
 
 const PUBLIC_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to No.';
 const PRIVATE_LINE = 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it.';
-const CHANGES = 'You have changes your shared page doesn’t show yet.';
+// RE-AIMED to the ruled line (row 59 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+const CHANGES = 'Your shared page does not show your latest changes.';
 const UP_TO_DATE = 'Your shared page is up to date.';
 
 const ME = { user: { id: 'zq-maker' } };

@@ -109,7 +109,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
         </span>
         <textarea
           id={fieldId}
-          aria-label="Your line in the Founders' Hall"
+          aria-label="Your line in the Founders’ Hall"
           rows={4}
           value={draft}
           maxLength={HALL_BIO_MAX}

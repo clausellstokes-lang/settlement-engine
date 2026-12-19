@@ -311,6 +311,18 @@
   }
 }
 
+/* ── PAPER 3: THE FORGE'S HEAD (the twenty-third chair's word of 09:30 UTC on 2026-12-19: Forge's page, the one wide sheet of
+   its kind, kept a run of 221 px across its head, its head strip drawn into that sheet's shallow band). At the desk the wide Create sheet's head
+   is drawn over a band 40 px deeper, outward: the paper's top lies 40 px higher and its inner side, where the paper is full,
+   stays where it stood, so no word stands nearer the fade and no box moves (e2e/paper-edge-straightness.spec.js, /forge). */
+@media (min-width: 601px) {
+  .page-wash[data-paper][data-wash="create"][data-sheet="working"] main#main-content .sg:not(.sg .sg)::before {
+    top: calc(var(--wash-band) - 40px);
+    mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+      var(--paper-strip-len) calc(var(--wash-dt) + 40px), var(--paper-strip-len) var(--wash-db);
+  }
+}
+
 /* ── PAPER 1, unit P3, PAPER 2, units P3b, P3c and P6: THE PARCHMENT ON EVERY PAPER ───────────────────────────────────
    (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's Z-14 point 3
    (h), its ruling of 05:45 UTC, and its order of 06:46 UTC that the third try spreads to every paper). Every page's sheet
@@ -341,4 +353,97 @@
       url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
       var(--sem-page-bg);
   }
+}
+
+/* ── PAPER 4, unit (5): A SETTLEMENT'S PAGE ITS OWN EDGE, AND THE BOOKMARK'S BOX ITS OWN ─────────────────────────────────
+   (the owner's words of 2026-12-19, "no paper's fade or tear should look the same as another's"; the twenty-third chair's
+   word of 11:26 UTC, upon PAPER 3's measure of 09:24 UTC: a paper layer of its own, outside the card's clip, painted once).
+   THE PAGE: the card's ring is laid aside and a layer of its own lies under the card, in the card's own place (a made draft's
+   `.lk-sheet-place`, which holds the bar and the card; on a saved or shared page the card's own parent, which takes the
+   card's place and width in organic/dossierRail.css, the card filling it), reaching past it by the ring's own bands (12 px
+   at the head, where the dark bar's own layer lies over it; `--wash-dl`, `--wash-dr`, `--wash-db`): the page tone, cut by
+   the pages' four strips shifted by the page's own number (a saved town's address carries its id), as every page's sheet.
+   Nothing in it changes while the page scrolls (measured: a layer placed by an anchor was re-laid on scroll and is not used).
+   THE BOX (the desk, where it stands): its ring laid aside likewise; a layer of its own past its free sides by its own
+   bands, cut by the strips drawn 768 px long (at its shallow bands the wander would read straight) and shifted 1,024 px from
+   the page's own placing, so the box never wears its page's edge. No box moves. */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground { border-image: none; }
+.page-wash[data-sheet="dossier"][data-paper] .lk-sheet-place,
+.page-wash[data-sheet="dossier"][data-paper] :has(> .dossier-ground):not(.lk-sheet-place *) { position: relative; isolation: isolate; }
+/* THE LAYER IS THE CARD'S OWN (PAPER 5): drawn by the card, so it is shown and hidden with the card
+   (e2e/dossier-sheet-head.spec.js reads the sheet alone: the card and the bar shown, all else hidden); placed by the card's
+   place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip.
+   THE JOINT OF THE BAR AND THE BOX (PAPER 6; e2e/dossier-bar-box-joint.spec.js (v)): the head strip is drawn 128 px long, so
+   the end of its 12 px fade wanders within a few columns and ends on no one row at the bar's top; the box's top strip is drawn
+   256 px long (its tear wanders faster) and its top band lies 20 px higher, so the band has ended before the dark bar's foot
+   turns to paper over it and the two fades end on no one row beside the sheet. */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -12px;
+  bottom: calc(0px - var(--wash-db));
+  left: calc(0px - var(--wash-dl));
+  right: calc(0px - var(--wash-dr));
+  background-color: var(--sem-page-bg);
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    128px 12px, var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+/* at a phone the layer's sides lie past the window's edges, as the ring's did: they add no scroll width */
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"][data-paper] main#main-content { overflow-x: clip; }
+  /* and its sides are flat paper reaching past the window's edge, as the ring's were (PAPER 5: on a page whose card stands
+     in from the window, a shared page's, the torn sides showed beside the dark bar, wider than the dark;
+     e2e/dossier-sheet-head.spec.js, the phone's read): the head and the foot keep their tear */
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-t), var(--paper-strip-b);
+    mask-size: 100% 100%, 128px 12px, var(--paper-strip-len) var(--wash-db);
+    mask-position: 0 0, left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+    mask-repeat: no-repeat, repeat-x, repeat-x;
+    mask-composite: subtract, add;
+  }
+}
+@media (min-width: 80rem) {
+  .page-wash[data-paper] .lk-dr { border-image: none; isolation: isolate; --box-len: 768px; }
+  .page-wash[data-paper] .lk-dr::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: calc(0px - var(--wash-box-dt) - 20px);
+    /* THE FOOT BY THE LAYER'S OWN BORDER IMAGE (PAPER 5): a layer reaching past the box's foot made the box overflow
+       itself (a second scroll inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own border
+       image (the page tone, outset by the foot's band) paints the band, which adds no scroll, and the mask reaches past the
+       box (no-clip) over it. The same pixels. */
+    bottom: 0;
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 fill / 0 / 0 0 var(--wash-box-db) 0;
+    left: calc(0px - var(--wash-box-dl));
+    right: 0;
+    background-color: var(--sem-page-bg);
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-t), var(--paper-strip-b);
+    mask-clip: no-clip;
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, left 0 top calc(1024px - var(--paper-ol)), left calc(1024px - var(--paper-ot)) top 0,
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
+    mask-repeat: no-repeat, repeat-y, repeat-x, repeat-x;
+    mask-composite: subtract, add, add;
+  }
+  .page-wash[data-paper] .lk-dr-frame--right .lk-dr::before {
+    left: 0;
+    right: calc(0px - var(--wash-box-dr));
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-position: 0 0, right 0 top calc(1024px - var(--paper-or)), left calc(1024px - var(--paper-ot)) top 0,
+      left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
+  }
+}
+@media print {
+  .page-wash[data-sheet="dossier"] .dossier-ground::after,
+  .page-wash .lk-dr::before { content: none; }
 }

@@ -117,7 +117,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
 
   return (
     <div className="ms-desc">
-      <div role="toolbar" aria-label="Description formatting" className="ms-desc__tools">
+      <div role="toolbar" aria-label="Formatting" className="ms-desc__tools">
         {tool(<b>B</b>, 'Bold', 'bold')}
         {tool(<i>I</i>, 'Italic', 'italic')}
         {tool(<u>U</u>, 'Underline', 'underline')}
@@ -151,7 +151,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         </span>
       )}
       <div ref={ref} className="ms-desc__area" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
-        aria-label="Gallery description" tabIndex={0} onInput={() => { emit(); readPressed(); }} onBlur={() => { emit(); readPressed(); }}
+        aria-label="Description" tabIndex={0} onInput={() => { emit(); readPressed(); }} onBlur={() => { emit(); readPressed(); }}
         onKeyUp={() => { saveSelection(); readPressed(); }} onMouseUp={() => { saveSelection(); readPressed(); }} onFocus={readPressed} />
       <span className="ms-count" aria-live="polite">
         {used >= maxLength && <>At the {maxLength.toLocaleString('en-US')}-character limit. Trimmed to fit. </>}

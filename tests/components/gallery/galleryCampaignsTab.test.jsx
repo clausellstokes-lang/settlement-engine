@@ -105,6 +105,11 @@ const CAMPAIGN_TILE = {
 };
 
 describe('the Campaigns third tab', () => {
+  // THE GALLERY'S TABS SWITCH (src/lib/launchGate.js galleryMapsCampaignsShown; the owner, 2026-12-19: "Oh in the gallery hide
+  // the maps and campaigns tab for the time being"): every case here holds the tabs as drawn when the build shows them, its
+  // assertions as they were; tests/components/galleryTabsSwitch.test.jsx holds the hidden branch (the build as it is).
+  beforeEach(() => { vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', 'true'); });
+  afterEach(() => { vi.unstubAllEnvs(); });
   afterEach(() => {
     cleanup();
     vi.clearAllMocks();

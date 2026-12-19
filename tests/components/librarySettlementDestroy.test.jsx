@@ -92,7 +92,8 @@ describe('the destruction affordance appears only where the act is coherent', ()
   test('a draft does not (the act would open a canon timeline behind the GM)', () => {
     const save = canonSave({ campaignState: { phase: 'draft', eventLog: [] } });
     seedStore(save);
-    render(<SettlementCard s={save} {...baseProps} />);
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
+    render(<SettlementCard s={save} {...baseProps} canManageCampaigns />);
     openMenu();
     expect(screen.queryByRole('button', { name: /Record its destruction/ })).toBeNull();
   });

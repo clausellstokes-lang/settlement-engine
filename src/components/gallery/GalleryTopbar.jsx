@@ -58,7 +58,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
       <div className="sg-field">
         <label htmlFor="gallery-sort">
           <span className="sg-field-label">Sort by</span>
-          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural} by`}>
+          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort by, sort ${nounPlural} by`}>
             {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
         </label>

@@ -736,9 +736,14 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
 
 describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08)', () => {
   // A Button carries its fill in --sf-btn-bg (the class paints it); a span carries it inline.
-  const fill = (el) => el.style.getPropertyValue('--sf-btn-bg') || el.style.background;
+  // RE-AIMED (CURES AFTER 14, item (27), the chair's ruling of 08:55 UTC on 2026-12-19): f06cdb496 (BLOT EACH 1 (B1)) moved a blot
+  // button's colour from --sf-btn-bg to --blot-ink; the helper reads --blot-ink first, then --sf-btn-bg, then the inline background,
+  // so gold carried in any of the three is still caught. Before, it read --sf-btn-bg, then the inline background.
+  const fill = (el) => el.style.getPropertyValue('--blot-ink') || el.style.getPropertyValue('--sf-btn-bg') || el.style.background;
   // the main action's ink by its token (CURES LOOK B 1, unit (18): today's gold on the landing's painting and dark scene)
   const goldFilled = (el) => /^(#C9A24C|rgb\(201, 162, 76\)|var\(--oc-btn-blotgold\))$/i.test(fill(el));
+  // RE-AIMED (CURES AFTER 14, item (27)): reads the fill through the helper above (--blot-ink first, since f06cdb496, BLOT EACH 1
+  // (B1)); the set asserted is letter for letter. Before, the helper read --sf-btn-bg first.
   test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
@@ -750,7 +755,9 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     renderLanding({ isMobile: false });
     const visits = await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
-    for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-blotsepia)'); // THE INK BLOTS (LOOK BUTTONS 1): the plain face is the sepia ink
+    // RE-AIMED (CURES AFTER 14, item (27), the chair's ruling of 08:55 UTC on 2026-12-19): f06cdb496 (BLOT EACH 1 (B1)) carries a blot
+    // button's colour in --blot-ink; the case reads --blot-ink, the token letter for letter. Before, it read --sf-btn-bg.
+    for (const v of visits) expect(v.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotsepia)'); // THE INK BLOTS (LOOK BUTTONS 1): the plain face is the sepia ink
     expect(screen.queryByText('Advance time')).toBeNull();
   });
 });

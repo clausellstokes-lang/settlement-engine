@@ -72,6 +72,9 @@ const COLUMN_CLASSES = Object.freeze({
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
     moderation_ban_reason: 'SERVER',
+    dossier_edits: 'SERVER', // 225 (EDIT MODE): the maker's edits, written by save_dossier_part alone
+    shared_copy: 'SERVER', // 225 (EDIT MODE): the shared copy, written by update_shared_page alone
+    shared_at: 'SERVER', // 225 (EDIT MODE): the time of the last press, written by update_shared_page alone
   }),
   saved_maps: Object.freeze({
     id: 'OWNER',
@@ -174,7 +177,13 @@ describe('every column of settlements and saved_maps is classed (a column with n
 const changed = (c) => (c.data_type === 'boolean' ? `not coalesce(${c.column_name}, false)`
   : /integer|bigint|numeric/.test(c.data_type) ? `coalesce(${c.column_name}, 0) + 1`
   : /timestamp|date/.test(c.data_type) ? `coalesce(${c.column_name} + interval '1 day', now())`
-  : c.data_type === 'uuid' ? `'${OWNER_ID}'::uuid` : `coalesce(${c.column_name}, '') || 'x'`);
+  : c.data_type === 'uuid' ? `'${OWNER_ID}'::uuid`
+  // a jsonb value: a list gains one entry of a well-formed shape (an edit naming a part the probe row does not hold, which
+  // every check of its shape accepts), anything else one key; so only the server's ownership can refuse it
+  : c.data_type === 'jsonb' ? `case when jsonb_typeof(${c.column_name}) = 'array'
+      then ${c.column_name} || '[{"part": "part:history.founding", "field": ["reason"], "html": "x"}]'::jsonb
+      else coalesce(${c.column_name}, '{}'::jsonb) || '{"x": 1}'::jsonb end`
+  : `coalesce(${c.column_name}, '') || 'x'`);
 
 describe('an owner cannot change a SERVER column of their own row (212 part D)', () => {
   for (const [t, key] of [['settlements', 'settlement'], ['saved_maps', 'map']]) {

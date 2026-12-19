@@ -23,3 +23,24 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 - `CONTACT-SHEET-P3.jpg`: look here first. The Compendium's Economy page and the landing's first scene, old and new,
   then four enlargements at four times (old left, new right): under words and in a margin, on each page.
 - `<page>-old-1440.jpg`, `<page>-new-1440.jpg`, `<page>-<words|margin>-x4-old-new.png`.
+
+## paper3-u3/ : a settlement's page, a paper layer of its own, measured only (PAPER 3, unit (3))
+
+- `forge-1440-ring-beside-layer.jpg`: a made draft at `/forge`, 1440 by 900; left the page as it stands (the card's
+  ring), right the candidate injected in the browser (a layer of its own under the card). Nothing of it is built.
+
+## p4/ : the papers inside pages (PAPER 3, unit (4))
+
+- `CONTACT-SHEET-P4.jpg`: look here first. "How it was made", "Go to", "Feedback & support" and the Gallery's gone page at
+  1440, then "Go to", "Feedback & support" and the gone page at 390; the combined copy at `8b5130350a1a` left, new right.
+- `<paper>-<width>-old.jpg`, `<paper>-<width>-new.jpg`: each shot alone.
+
+## forge-head/ : Forge's page, its head (PAPER 3, the chair's word of 09:30 UTC)
+
+- `CONTACT-SHEET-FORGE-HEAD.jpg`: `/forge` at 1440 (the combined copy left, new right: the head drawn over a band 40 px
+  deeper) and at 390 (unchanged).
+
+## p4b/ : the sign-in dialog, its own edge (PAPER 3, unit (4b), the chair's word of 09:56 UTC)
+
+- `CONTACT-SHEET-P4b.jpg`: `/signin` at 1440 and 390, the combined copy at `8b5130350a1a` left, new right.
+- `signin-<width>-old.jpg`, `signin-<width>-new.jpg`: each shot alone.

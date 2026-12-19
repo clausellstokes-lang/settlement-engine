@@ -107,11 +107,12 @@ describe('the circle arrow and the look of a field', () => {
     const edits = [{ part: FLOOD, field: ['description'], html: 'Maker words.', font: 'lora', size: 'body', ink: 'red' }];
     const { saveEdits } = await openFlood({ edits });
     expect(field('Description').textContent).toBe('Maker words.');
-    const backs = screen.getAllByRole('button', { name: 'Put back the original words' });
+    // RE-AIMED to the ruled line (row 80 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    const backs = screen.getAllByRole('button', { name: 'Put back the original' });
     expect(backs).toHaveLength(1);
     await act(async () => { fireEvent.click(backs[0]); });
     expect(field('Description').textContent).toBe('The river stood in the streets for a month.');
-    expect(screen.queryByRole('button', { name: 'Put back the original words' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Put back the original' })).toBeNull();
     await act(async () => { fireEvent.click(pressOf('Save')); });
     expect(saveEdits).toHaveBeenCalledWith('s1', FLOOD, []);
   });

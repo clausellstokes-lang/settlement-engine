@@ -251,7 +251,8 @@ describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38
     await mount({ id: 'zq-save', gallery_share_dm: false }, null);
     expect(screen.getByText(SHARING.chronicleLine)).toBeTruthy();
     // RE-AIMED (the chair's ruling of 19:09 UTC, item 6): the old note returns whole, its first sentence with it
-    expect(SHARING.chronicleLine).toBe('Your email stays private. Your settlement\u2019s event chronicle (event titles and summaries) is publicly visible on the Gallery page.');
+    // RE-AIMED to the ruled line (row 35 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the same two facts, the email private and the chronicle shown
+    expect(SHARING.chronicleLine).toBe('Your email stays private. The Gallery page shows your settlement\u2019s chronicle: each event\u2019s title and summary.');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
     expect(screen.queryByText(SHARING.chronicleLine)).toBeNull();
