@@ -30,6 +30,9 @@ const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, ju
   color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
   boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
+/** The name of a card's eye the share holds back to start with (the chair's words, FOR THE OWNER to strike). */
+export const HELD_BACK = 'Hidden from readers to start with';
+
 /** The line an eye's failed write leaves by its part (drafted, FOR THE OWNER). */
 export const EYE_FAILED = Object.freeze({ hide: 'Could not hide this. Try again.', show: 'Could not show this. Try again.' });
 
@@ -37,20 +40,22 @@ export default function PartMarks({ address, label, eye = false, quill: asksQuil
   const kit = useEditKit();
   const quill = asksQuill && kit.owner && kit.hasPart(address);
   if (!kit.owner || (!eye && !quill)) return null;
-  const hidden = eye && kit.isHidden(address);
+  // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
+  const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(address).inert;
+  const hidden = eye && (heldBack || kit.isHidden(address));
   const edited = quill && kit.isEdited(address);
   const hold = (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); };
   if (kit.editing) {
-    const eyeName = `${hidden ? 'Show' : 'Hide'} ${label}`;
+    const eyeName = heldBack ? HELD_BACK : `${hidden ? 'Show' : 'Hide'} ${label}`;
     const quillName = `Edit ${label}`;
     const failed = eye ? kit.failedEye(address) : null;
     return (
       <>
       <span className="ek-marks ek-marks--edit" data-edit-kit-part={address}>
         {eye && (
-          <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed'].filter(Boolean).join(' ')}
-            aria-label={eyeName} title={eyeName}
-            onClick={(e) => { hold(e); kit.toggleHide(address); }}>
+          <Button variant="ghost" style={MARK_DRAWN} className={['ek-mark', 'ek-mark--eye', hidden && 'ek-mark--closed', heldBack && 'ek-mark--inert'].filter(Boolean).join(' ')}
+            aria-label={eyeName} title={eyeName} aria-disabled={heldBack ? 'true' : undefined}
+            onClick={(e) => { hold(e); if (!heldBack) kit.toggleHide(address); }}>
             {hidden ? <ClosedLid /> : <OpenEye />}
           </Button>
         )}
