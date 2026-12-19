@@ -59,6 +59,51 @@ checkout equal). Its pushes continue the table below from 45.
 
 A successor on another account starts here alone.
 
+CURES AFTER 10'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 03:33 UTC ON
+2026-12-19 (by message). (0) Pushes 46 to 49 received; 47 stands and is in the combined copy since round three:
+`5c76a110ed2d89b59ebde6da8c25565f30a126fb` IS THE MERGED BASE FOR PICTURES FROM NOW ON. The two frozen figures go FOR THE OWNER'S SIGNING
+as they stand (rows below, done in push 50). (22) stays held. THE OWNER'S WORDS (2026-12-19): about 03:00 on the Compendium's
+Institutions page "Is the margins appropriate?"; 03:05 "Well make sure all the compendium pages are formatted and laid out
+consistently."; 03:21 "See here, the text is still narrow compared to the margins. We should have each page in long format or narrow";
+03:22 "Hide the custom content button and page". THE CHAIR'S MEASURE at 1440: the front page is the wide sheet (1040, text 944); each of
+the eleven section pages has the reading sheet's box (666, column 552) but PAPER cut for the wide sheet (`src/config/pageBackgrounds.js`:
+compendium hub, section and entry all width 'working'), so about 250 px of blank paper each side. FOUR UNITS, IN ORDER, EACH PUSHED
+ALONE, FAST TRACK (build without waiting), then (c) and (d) of the older plan on the chair's word:
+- C1, THE PAPER: every Compendium page long or narrow, never narrow text on wide paper. The front page stays long; every section
+  page and every entry page narrow, its paper cut to the reading sheet as About and Terms are; the text's column unchanged. Run the
+  outlines' script only if new outlines are needed, and commit what it writes; no painting touched. MEASURE AFTER at 1440 on every
+  section page, one entry page and About: the paper's inner edge and the text's edge each side, to agree with About's within a few px;
+  at 390 nothing moves. A stored pin moved: re-aimed OLD BESIDE NEW in STATE, or FOR THE OWNER'S SIGNING if a stored picture or size.
+  PICTURES old beside new at 1440 and 390: Institutions, one prose section, A to Z, one entry, the front page. One message with the
+  sha, asking nothing; go on.
+- C2, CUSTOM CONTENT HIDDEN, NOT REMOVED, one switch brings it back: the custom content door CompendiumPanel reads if it is the right
+  one, else a switch of the launch family (`src/lib/launchGate.js`); say which and where the owner flips it. (a) hidden: no Custom
+  content tile on the front page, its grid closed up; its address and the two older forms CompendiumPanel honours land on the front
+  page as an unknown section does; in no sitemap or prerender list (a case holds it); the Compendium's search leads nowhere into it.
+  (b) EVERY LINK OR CONTROL ELSEWHERE THAT ONLY OPENS IT (Guide, forge panels, Library toolbar, Home, About, Account, dossier tabs):
+  listed first in STATE (file, words, what it opens); a control whose one job is to open it is hidden by the same switch; a link inside
+  a sentence loses the link and keeps its words where the sentence stays true, else change nothing and send the sentence; A LINE
+  ABOUT A PLAN OR A PRICE IS NOT TOUCHED: name it to the chair. (c) shown again by the switch everything is as today, a case holding
+  both branches by the build's own settings (as push 45). (d) red first, plants, sha256 equal after; pictures old beside new at 1440
+  and 390: the front page and one page that lost a link. One message with the sha; go on.
+- C3, ONE ORDER ON EVERY SECTION PAGE: MEASURE FIRST, one table in STATE, a row a page, each part and where it stands (the chair saw:
+  an italic line under the title on Economy and Institutions only; the count line in three places, "282 institutions", "79
+  operations", "148 entries"; the categories with numbers before the filter on Powers, after it on Institutions; counts in brackets in
+  Operations' filter only; the first heading's class differs on Size and region). THE ONE ORDER, each part only where the page has
+  it: the stamp back to the Compendium; the crumb; the title; the search field under its label; the rule; the opening lines in the
+  body's size and face (Economy's and Institutions' italic lines move here, words unchanged); the count line, number bold, noun
+  plain; the categories with bare numbers; the filter directly above the list, no numbers in it; the list. One heading level is one
+  size, face and room everywhere; one fold (the kit's); one name and value pattern. The categories row stays; NO BOOKMARK on the
+  Compendium. NO WORD CHANGES; a moved sentence keeps every letter. Where a page cannot take the order, say why and build the rest.
+  Entry pages take the same head. Pictures old beside new at 1440 and 390 of every page that moves; one message with the sha and
+  the table.
+- (26), THE MERGER'S: `tests/lint/oneList.walker.test.js` "THE REGISTER ONLY SHRINKS" red on the merged tree and its base: the
+  register's row `british` for `src/components/HowToUse.jsx` counts 1 and the file holds 2 ("Link a Neighbouring Settlement"). Cure
+  by the walker's own rule, red first: the site's spelling is the one the Compendium's page uses in its title; a quoted control's
+  label and its quote change together; a word about a plan or a price goes to the chair.
+Each message says the context used; past two thirds, the RESUME PLAN is brought current first and the chair seats a successor.
+CURES AFTER 10 BROUGHT THIS PLAN CURRENT AT ABOUT TWO THIRDS OF ITS LINE (push 50), BEFORE C1.
+
 CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
 (pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
 45: the two browser cases re-pointed to absence hold TWO branches (see the section CURES AFTER 10). DONE, push 46: (3) P2's remains (the pictures with the two contact sheets, first paint, the census's last column; see the section CURES AFTER 10). NEXT, IN ORDER: (4) THE LIST: the merger's items (21) and (22) of TO FIX AFTERWARDS
@@ -295,7 +340,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 49 | (this commit) | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
+| 50 | (this commit) | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
+| 49 | `e6d49a7a8140` | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
 | 48 | `c609ae9f72a3` | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
 | 47 | `3ba307a74d4b` | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
 | 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
@@ -1420,6 +1466,14 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (CURES AFTER 10, the chair's word of 03:33 UTC) `tests/lint/writerReach.walker.test.js`: the frozen corpus `shapeCount` 1,746 and
+  `shapesDigest` `e5a7c99d4477...` (`scripts/.writer-reach-baseline.json`, frozen at `5b6f7c3081`) beside the tip's 1,758 shapes
+  (`3fc81f1c...`). Moved by the engine's units since: STAPLE BUILD 1 U1 `c139d6af47` and U2 `3994bbaa72`, supply list P `25d5194d79`,
+  SUPPLY 1 G1 `acdb851b78`, and the seeded ids' churn that follows them (push 48's section). Nothing re-recorded.
+- (CURES AFTER 10, the same word) `tests/components/pageCensus.walker.test.jsx`: the register's P17 ("17 non-goods produced locally",
+  banked 395, `scripts/census/page-census.register.json`, `a1a6c09a26`) beside the eight seeds' rows now `[P16three, P18]`. Moved by
+  tabs switch C 1 `8861d9b43e` or SUPPLY 1 `acdb851b78` (which of the two not measured). Nothing re-recorded.
 
 - (CURES AFTER 10, push 46) FIRST PAINT ON THE MERGED TREE WITH P2: raw +112, gzip +17, Brotli +121 bytes beside the merged base
   `ad37110a916b`, a closure already over its ceilings (L25); `tests/build/vendorPdfLazy.test.js` holds it; no ceiling raised.
