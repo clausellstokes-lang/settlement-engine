@@ -28,6 +28,19 @@ house from a town frees nothing that was held back while it stood. (7) WHAT THE 
 The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
 and before (5). STATUS: see the RESUME PLAN at the foot.
 
+## (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES (EDIT MODE 16; the chair's word of 15:20 UTC)
+
+THE GUARANTEE: removing a house from a town frees nothing that was held back while it stood. Built in 225 through the generator: a
+new helper `_gone_houses` (NOBODY); `_closed_cards`, `_closed_house_forms` and `_closed_cards_cut` (3 arguments) changed; the reads
+that cut (through `_shared_veil_now`, `_shared_veil_frozen` and the map's member read) hand the cut the houses the town editor's
+removal keeps, which it reads for the veil alone and sends on no road. Cases (`editModeSharedCopy`, "THE REMOVAL'S HELD LINES (EDIT
+MODE 16)"): (i) a gone house closed by a written hide; (ii) a gone house of a class held back to start with; (iii) the list sent on no
+road; (iv) a gone house that was open (the control). Red first on `76e7c24a`: (i) and (ii) red; (iii) and (iv) green on the base
+(the base sends no such list). Plants, 225's sha256 equal after each (`b4b1f1dad10a...`): the list not read: (i) and (ii) red; the
+list not stripped: (iii) red. A finding was sent to the chair by message. Run by name on the unit's tree: editModeSharedCopy 153 of
+153; and, one run, 27 files (the 25 under (4), with closeHead214 and editModeSharedCopy) 640 of 643, the 3 reds galleryMapMemberCount's
+harness lacking the new helper's stub, given (SIGNED BY THE SEAT below): 11 of 11.
+
 ## THE CASE THAT STOPPED MERGE 18 (EDIT MODE 16; the chair's word of 14:41 UTC, the cure ruled at 15:07 UTC)
 
 THE GUARANTEE: the case that stopped merge 18 follows the server's rule; the server sends nothing more. `tests/security/closeHead214.pglite.test.js`,
@@ -834,6 +847,10 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 16, (5)) `tests/security/functionGrantClasses.js`: a row for 225's new `_gone_houses(settlements)`, NOBODY (a file the unit adds a
+  function to). `tests/security/galleryMapMemberCount.pglite.test.js`: its harness's stubs of 225's helpers gain one for `_gone_houses` (empty
+  list), as EDIT MODE 13 gave one for the chronicle cut.
+
 - (EDIT MODE 14, (2)) CHOICE FOR STRIKING: `serverOwnedColumns`'s jsonb arm builds, for a list, one entry of an edit's own
   well-formed shape: a value of no shape is refused first by the edits' own check, with its own words, so the census could not ask
   the guard. Named to the chair in the push's message.
@@ -1010,7 +1027,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
   `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
-  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_default_veil`, `_page_house_forms`, `_closed_strings_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
+  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_default_veil`, `_page_house_forms`, `_closed_strings_cut`, `_gone_houses`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
   re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
@@ -1094,9 +1111,10 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) at `ab533afa611b` (read whole by the chair, standing); closeHead214 re-aimed (this
-push; the chair reads it). NEXT: a measure by message only (the chair's word of 15:07 UTC; a successor asks the chair), then (5), then
-(7). AS IT STOOD BEFORE: FIRST:
+EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) at `ab533afa611b` (read whole by the chair, standing); closeHead214 re-aimed at
+`76e7c24aaa0e` (read whole, standing); (5) (this push; the chair reads it whole before the next push). NEXT, BY THE CHAIR'S WORD OF
+15:20 UTC: (b) one line by message, (c) a measure by message only (the chair's word of 15:16 UTC), neither built nor pushed (a
+successor asks the chair for both); then (7). AS IT STOOD BEFORE: FIRST:
 closeHead214 (`tests/security/closeHead214.pglite.test.js`, two cases red on this lane, green on merge 17 `e194d5ee`): find by message
 which of the lane's commits beyond merge 17 turns them red and what differs; the bound: nothing the server holds back today is sent
 again; if the server holds back more than the case expects, the expected comes up to the server's rule, every other assertion kept,

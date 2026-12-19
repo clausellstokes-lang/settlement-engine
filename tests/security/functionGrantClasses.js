@@ -210,6 +210,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_visible_length(text)": 'NOBODY',
   "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
+  "_gone_houses(settlements)": 'NOBODY', // 225 ((5), EDIT MODE 16)
   "_guard_server_owned_columns()": 'TRIGGER',
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)

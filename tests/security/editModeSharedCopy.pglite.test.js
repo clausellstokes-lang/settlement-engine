@@ -3664,3 +3664,80 @@ describe('(B) (EDIT MODE 15): what a share holds back to start with is not sent 
     await press(false);
   });
 });
+
+describe("THE REMOVAL'S HELD LINES (EDIT MODE 16): removing a house from a town frees nothing that was held back while it stood", () => {
+  let w;
+  const T = '00000000-0000-0000-0000-0000000016a1';
+  // the gone houses, as the town editor's removal keeps them (`goneInstitutions`, the house's record as it stood); each carries a
+  // mark held only in that list
+  const WRITTEN = { id: 'r16w', name: 'Night Cellar', category: 'criminal', description: 'R16GONEW' }; // closed by a written hide
+  const CLASS = { id: 'inst.black_market', name: 'Moonlit Exchange', facets: { clandestine: 'clandestine' }, description: 'R16GONEC' }; // held to start with
+  const OPENED = { id: 'r16o', name: 'Wool Hall', category: 'economy', description: 'R16GONEO' }; // a gone house that was open
+  const STANDING = { id: 'r16s', name: 'Mill House', category: 'economy' };
+  const FAIR = { name: 'The Fair', description: 'Rain fell on the green.' };
+  const TOWN = { name: 'Gone Ford', tier: 'town', npcs: [{ id: 'r16n', name: 'Ada', role: 'Reeve' }], institutions: [STANDING],
+    goneInstitutions: [WRITTEN, CLASS, OPENED],
+    history: { founding: { reason: 'Founded where the Night Cellar once stood.', foundedBy: 'Ferry folk' },
+      historicalEvents: [{ name: 'The Raid', description: 'The Moonlit Exchange burned.' }, { name: 'The Opening', description: 'The Wool Hall held its first fair.' }, FAIR] } };
+  const LOG = ['The Night Cellar paid its dues.', 'The Moonlit Exchange closed its doors.', 'The Wool Hall opened.', 'Rain fell for a week.']
+    .map((s, i) => ({ id: `r16e${i}`, appliedAt: `2026-03-${String(i + 1).padStart(2, '0')}T00:00:00.000Z`, narrativeSummary: s }));
+  const HIDES = [{ address: `card:institution:${CARD_KINDS.institution.idOf(WRITTEN)}`, hidden: true }];
+  const roads = async () => {
+    const slug = (await w.q('select public_slug from public.settlements where id = $1', [T]))[0].public_slug;
+    const out = {};
+    out.listed = await w.gallery(slug);
+    out.import = await w.imported(slug);
+    out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    out.map = ((await w.anon("select public.get_gallery_map('r16-realm') as out"))[0].out?.members || [])[0];
+    out.tiles = (await w.q('select to_jsonb(r) as r from public._gallery_public_tile_rows() r where r.id = $1', [T]))[0]?.r;
+    out.summaries = (await w.anon('select to_jsonb(r) as r from public.get_gallery_summaries($1) r', [[slug]]))[0]?.r;
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    out.previewLink = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'link']))[0].v;
+    out.players = await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [T]))[0].unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    return out;
+  };
+  const press = async () => { await w.owner('select public.update_shared_page($1)', [T]); };
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_member_overrides, campaign_state, gallery_importable)
+      values ($1, $2, 'Gone Ford', 'town', $3::jsonb, $4::jsonb, $5::jsonb, true)`,
+    [T, OWNER, JSON.stringify(TOWN), JSON.stringify(writeShareVeil({}, HIDES)), JSON.stringify({ phase: 'canon', eventLog: LOG })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    await press();
+    await w.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+      values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'r16-realm')`, [OWNER, JSON.stringify({ campaign: { settlementIds: [T] } })]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('(i) a gone house closed by a written hide: no line naming it on any road (a copy from before, where the written hide alone holds it)', async () => {
+    await pressBefore(w, T);
+    const all = await roads();
+    expect(said(all.listed, ['Moonlit Exchange']), 'positive control: a house held only to start with is sent on a copy from before').toEqual(['Moonlit Exchange']);
+    for (const [road, v] of Object.entries(all)) expect(said(v, ['Night Cellar']), road).toEqual([]);
+    await press();
+  });
+
+  it('(ii) a gone house of a class held back to start with: no line naming it on any road', async () => {
+    await press();
+    for (const [road, v] of Object.entries(await roads())) expect(said(v, ['Moonlit Exchange', 'Night Cellar']), road).toEqual([]);
+  });
+
+  it('(iii) the list of gone houses is sent on no road: neither its key nor anything only it holds', async () => {
+    for (const before of [false, true]) {
+      if (before) await pressBefore(w, T); else await press();
+      for (const [road, v] of Object.entries(await roads())) {
+        expect(said(v, ['goneInstitutions', 'R16GONEW', 'R16GONEC', 'R16GONEO']), `${road}${before ? ', a copy from before' : ''}`).toEqual([]);
+      }
+    }
+    await press();
+  });
+
+  it('(iv) a gone house that was open withholds nothing: its lines are drawn as before (the control)', async () => {
+    await press();
+    const all = await roads();
+    for (const road of ['listed', 'import', 'previewGallery', 'previewLink', 'players', 'map']) {
+      expect(said(all[road], ['The Wool Hall held its first fair.']), road).toEqual(['The Wool Hall held its first fair.']);
+    }
+    for (const road of ['listed', 'previewGallery', 'map']) expect(said(all[road], ['The Wool Hall opened.']), `${road}: the chronicle`).toEqual(['The Wool Hall opened.']);
+  });
+});
