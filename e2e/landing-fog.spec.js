@@ -10,7 +10,9 @@
  *   (c) no box moves: the scenes, their sheets and headings, and the travel legs stand where they stand without the fog;
  *   (d) on a still page nothing moves: two frames a second apart are equal;
  *   (e) where less motion is asked the fog stands still, and stands;
- *   (f) the phone mounts none of it.
+ *   (f) the phone mounts none of it;
+ *   (g) at the dark scene's head nothing is darker than its own film: its picture and scrim come up through its outline,
+ *       no opaque layer.
  *
  * To read the veil alone, the film's place is painted one flat grey and the scenes' content is hidden (its boxes kept):
  * whatever then differs from the grey is the veil or its fog.
@@ -190,6 +192,28 @@ test.describe('the landing\'s fog', () => {
         expect(l.mask, 'the fog stands').toMatch(/^url\("data:image\/svg\+xml/);
       }
     }
+  });
+
+  test('(g) at the dark scene\'s head nothing is darker than its own film: its own picture comes up through its outline', async ({ page }) => {
+    await openHome(page);
+    const dark = await page.evaluate(() => {
+      const s = document.getElementById('closer');
+      const own = getComputedStyle(s);
+      const layer = getComputedStyle(s, '::before');
+      const r = s.getBoundingClientRect();
+      return {
+        ground: own.backgroundImage, layerColour: layer.backgroundColor, layerImage: layer.backgroundImage,
+        layerMask: layer.maskImage || layer.webkitMaskImage, layerTop: parseFloat(layer.top), layerBottom: parseFloat(layer.bottom),
+        origin: layer.backgroundOrigin, pad: parseFloat(layer.paddingTop), boxH: r.height,
+      };
+    });
+    expect(dark.ground, 'the scene\'s own ground hands its picture to its layer').toBe('none');
+    expect(dark.layerColour, 'no flat colour: nothing opaque').toBe('rgba(0, 0, 0, 0)');
+    expect(dark.layerImage, 'the layer is the scrim and the scene\'s own picture').toMatch(/^linear-gradient\(rgba\(20, 14, 5, 0\.66\) .+, rgba\(20, 14, 5, 0\.8\)\), url\(".+create-1400\.jpg"\)$/);
+    expect(dark.origin, 'the picture placed against the scene\'s box, as before').toBe('border-box, content-box');
+    expect(dark.layerTop + dark.pad, 'its content box is the scene\'s box').toBe(0);
+    expect(dark.layerBottom).toBe(0);
+    expect(dark.layerMask, 'its head through the generated outline').toMatch(/^url\("data:image\/svg\+xml/);
   });
 
   test('(f) the phone mounts none of it', async ({ page }) => {

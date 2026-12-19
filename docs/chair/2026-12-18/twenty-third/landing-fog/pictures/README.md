@@ -25,4 +25,8 @@ Files, at 1440 by 900 (`1440-...`) and at 1920 by 1080 (`1920-...`):
 - `1440-slow-scroll-forge-to-voice.webm`: a recording (960 by 600) of one slow scroll from the first screen's foot
   through the first scene to the voice scene, with the slide.
 
+RETAKEN after the chair's reading (unit F6): every NEW frame, at both sizes. The dark scene's head no longer has a dark
+band: its own picture comes up through the fog's outline. The first scene's foot has a longer, more uneven wave
+(`forge-leave-3` is the frame the chair named); the recording is retaken too. The OLD frames are the same as before.
+
 No picture shows a gallery row; the scenes show the sample town and the three curated towns only.

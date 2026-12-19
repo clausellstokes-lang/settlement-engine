@@ -375,9 +375,9 @@
    box: flat veil from just above the box's top to just below the last line of its content, exactly as before under every
    word, and beyond those two ends a band that thins to nothing through the scene's own generated outline
    (`--fog-<scene>-head`, `--fog-<scene>-foot`, written into Home's file by scripts/generate-wash-outlines.mjs). Ahead of
-   the bank a second layer, the WISPS, thinner and patchier (`--fog-<scene>-<edge>-wisp`). The dark scene the same in its
-   own dark: an opaque bank across its head, thinning up into the film and down into the scene's own picture
-   (`--fog-closer-under`), with its wisps above. Nothing takes room: the layers are absolutely placed, every box stands
+   the bank a second layer, the WISPS, thinner and patchier (`--fog-<scene>-<edge>-wisp`). The dark scene's own picture and
+   its scrim come up through its head's outline (THE DARK, below), its wisps above. Nothing takes room: the layers are
+   absolutely placed, every box stands
    where it stood, and the travel legs, which drive the film, are not touched. The bank's ends keep `--fog-slack` past the
    box's top and past the tail's top, so that a slide of that much (the scroll's, below) never lifts the veil from a word.
    The tail's height is the scene's own (`--sf-tail`, set by LandingBelowFold.jsx from the same figure as its padding). */
@@ -385,7 +385,7 @@
   --fog-bank: 15vh;      /* the bank's thinning band past each end */
   --fog-wisp: 21vh;      /* the wisps' band, from the box's edge outward */
   --fog-slack: 24px;     /* the flat veil kept past each end of the content's room, and the slide's reach */
-  --fog-under: 180px;    /* the dark bank's thinning inside the dark scene's top (it only darkens: the light words gain) */
+  --fog-dark-in: 56px;   /* the dark scene's outline reaches this far into its box, above its first words */
 }
 .page-wash[data-wash="home"] .sf-landing-scene-cream,
 .page-wash[data-wash="home"] .sf-landing-scene-dark {
@@ -430,26 +430,42 @@
   -webkit-mask-position: 0 0, 0 100%;
           mask-position: 0 0, 0 100%;
 }
-/* THE DARK: a bank of the scrim's own dark across the head, opaque where the film above and the picture below meet, so
-   that they meet unseen (at any lesser strength the two sides differ and draw a line); it thins up into the film and
-   down into the picture (under the scene's words,
-   over its picture: it only darkens what stands behind light words, so their contrast can only rise); the wisps above
-   it. The scene's foot meets the footer: no fog there. */
+/* THE DARK (the chair's (F6), 02:11 UTC: nothing at the dark scene's head darker than its own film; no opaque bank). The
+   scene's straight line was the top of its own picture. So the picture and its scrim leave the scene's ground for a layer
+   of their own, placed exactly as before (the picture sized and centred against the scene's box: the layer's content box,
+   below its padding), and that layer reaches `--fog-bank` above the box, where the picture already runs past the box's
+   top (it is wider than tall to the window: 133 px past at 1440, 268 at 1920), with the scrim's top strength carried up
+   over it. Its head thins to nothing through the scene's generated outline (`--fog-closer-head`), from that reach to
+   `--fog-dark-in` inside the box, above the first words; below, the picture and its scrim stand at full strength, as
+   before. No layer is opaque and none has a straight top. The picture does not slide. The scene's foot meets the footer:
+   no fog there. */
+@media screen {
+  .page-wash[data-wash="home"] .sf-landing-scene-dark { background-image: none; }
+}
 .page-wash[data-wash="home"] .sf-landing-scene-dark::before {
-  top: calc(0px - var(--fog-bank) - var(--fog-slack));
-  height: calc(var(--fog-bank) + 2 * var(--fog-slack) + var(--fog-under));
-  background-color: rgb(20, 14, 5);
-  -webkit-mask-image: var(--fog-closer-head), linear-gradient(#000, #000), var(--fog-closer-under);
-          mask-image: var(--fog-closer-head), linear-gradient(#000, #000), var(--fog-closer-under);
-  -webkit-mask-size: 100% var(--fog-bank), 100% calc(2 * var(--fog-slack) + 2px), 100% var(--fog-under);
-          mask-size: 100% var(--fog-bank), 100% calc(2 * var(--fog-slack) + 2px), 100% var(--fog-under);
-  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
-          mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+  top: calc(0px - var(--fog-bank));
+  bottom: 0;
+  box-sizing: border-box;
+  padding-top: var(--fog-bank);
+  background-image:
+    linear-gradient(rgba(20, 14, 5, 0.66) var(--fog-bank), rgba(20, 14, 5, 0.8)),
+    var(--sf-scene, none);
+  background-origin: border-box, content-box;
+  background-clip: border-box;
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: var(--fog-closer-head), linear-gradient(#000, #000);
+          mask-image: var(--fog-closer-head), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
+          mask-size: 100% calc(var(--fog-bank) + var(--fog-dark-in)), 100% calc(100% - var(--fog-bank) - var(--fog-dark-in) + 2px);
+  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
+          mask-position: 0 0, 0 calc(var(--fog-bank) + var(--fog-dark-in) - 1px);
 }
 .page-wash[data-wash="home"] .sf-landing-scene-dark::after {
   top: calc(0px - var(--fog-wisp));
   height: var(--fog-wisp);
-  background-color: rgba(20, 14, 5, 0.66);
+  background-color: rgba(20, 14, 5, 0.5);
   -webkit-mask-image: var(--fog-closer-head-wisp);
           mask-image: var(--fog-closer-head-wisp);
   -webkit-mask-size: 100% 100%;
@@ -458,7 +474,8 @@
 /* THE SLIDE (point (2) of the order): the layers move with the scroll alone, on the browser's own timeline of each scene
    crossing the window (no script, no timer: on a still page nothing moves). As a scene comes up the page its bank slides
    from the slack above to the slack below and its wisps three times as far: the wisps run ahead of the head as it
-   arrives and trail behind the foot as it leaves, and the edge billows between. A transform alone: each layer is rastered
+   arrives and trail behind the foot as it leaves, and the edge billows between (the dark scene's picture does not move;
+   its wisps do). A transform alone: each layer is rastered
    once. Only where the journey's film scrubs (a fine pointer that hovers, motion not reduced: JourneyFilm.jsx's own
    condition) and where the browser has the timeline; everywhere else the still edge above. */
 @keyframes sf-fog-bank {
@@ -477,7 +494,6 @@
       view-timeline-axis: block;
     }
     .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
-    .page-wash[data-wash="home"] .sf-landing-scene-dark::before,
     .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
     .page-wash[data-wash="home"] .sf-landing-scene-dark::after {
       animation-name: sf-fog-bank;

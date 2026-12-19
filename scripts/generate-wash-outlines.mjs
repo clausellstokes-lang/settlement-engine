@@ -124,17 +124,19 @@ export const SETTINGS = Object.freeze({
   // scene, the edge and the layer, so no two edges are alike. An image is as wide as the window and as tall as its band
   // (the late sheet sizes it, src/styles/siteLate.css), its field running from nothing at the band's outer end to full at its
   // inner end over the image's whole height. `head`: the band above the scene (outer end up); `foot`: below it (outer end
-  // down); `under`: inside the dark scene's top, under its head's bank (outer end down), where the dark thins into the
-  // scene's own picture. The bank keeps the one profile (slope 0.7, amplitude 0.9); the wisps are patchier (a steeper
-  // slope, a larger amplitude, a finer and more octaved noise) and thin away over the inner `fade` of their band, so they
-  // lie ahead of the bank and never thicken it.
+  // down). The dark scene's head masks the scene's own picture, which comes up through it (the chair's (F6)). The bank
+  // keeps the one profile (slope 0.7, amplitude 0.9); a foot's bank (`foot`) a longer wave across with a third octave, so
+  // no stretch of its underside runs straight (the chair's look at the first scene's foot, (F6) point 3); the wisps are
+  // patchier (a steeper slope, a larger amplitude, a finer and more octaved noise) and thin away over the inner `fade` of
+  // their band, so they lie ahead of the bank and never thicken it.
   'home-fog': Object.freeze({
     of: 'home',
     fog: Object.freeze({
       scenes: Object.freeze({
-        forge: ['head', 'foot'], voice: ['head', 'foot'], realm: ['head', 'foot'], commons: ['head', 'foot'], closer: ['head', 'under'],
+        forge: ['head', 'foot'], voice: ['head', 'foot'], realm: ['head', 'foot'], commons: ['head', 'foot'], closer: ['head'],
       }),
       bank: Object.freeze({ slope: 0.7, amp: 0.9, f: [0.0032, 0.0065], oct: 2 }),
+      foot: Object.freeze({ slope: 0.7, amp: 0.9, f: [0.0022, 0.0065], oct: 3 }),
       wisp: Object.freeze({ slope: 1, amp: 1.4, f: [0.0062, 0.013], oct: 3, fade: 0.45, on: ['head', 'foot'] }),
     }),
   }),
@@ -269,7 +271,7 @@ function fogVars(fog) {
   const url = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
   return Object.entries(fog.scenes).map(([scene, edges]) => edges.map((edge) => {
     const up = edge === 'head';
-    const bank = `\n  --fog-${scene}-${edge}: ${url(fogSvg(`home:fog:${scene}:${edge}:bank`, fog.bank, up))};`;
+    const bank = `\n  --fog-${scene}-${edge}: ${url(fogSvg(`home:fog:${scene}:${edge}:bank`, edge === 'foot' ? fog.foot : fog.bank, up))};`;
     const wisp = fog.wisp.on.includes(edge)
       ? `\n  --fog-${scene}-${edge}-wisp: ${url(fogSvg(`home:fog:${scene}:${edge}:wisp`, fog.wisp, up, fog.wisp.fade))};`
       : '';

@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 02:03 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 02:20 UTC.
 
 ## WHAT IS BUILT
 
@@ -75,6 +75,22 @@ at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on 
   each; and a recording of one slow scroll at 1440 (`1440-slow-scroll-forge-to-voice.webm`). 31 files, 12 MB. The page's
   text on both builds names neither of the two rows the start file excludes (checked).
 
+- (F6) THE CHAIR'S READING OF 02:11 UTC: the cream scenes and choices 1, 2, 3 and 5 stand; CHOICE 4 STRUCK (the dark head
+  read as a black band). Built:
+  - THE DARK HEAD: no opaque bank. The scene's own picture and scrim leave its ground for its `::before`, placed exactly as
+    before (the layer's content box is the scene's box: `padding-top` equal to its reach above; the picture `cover`,
+    centred, origin the content box; the scrim's gradient carried flat at its top strength over the reach). The layer
+    reaches 15vh above the box, where the picture already runs past the box's top (133 px at 1440, 268 at 1920, 16 at
+    1024; above that the scrim alone over the film), and its head thins to nothing through the generated
+    `--fog-closer-head` down to 56 px inside the box (`--fog-dark-in`), above the kicker (its words begin 89 px down).
+    Below that, the picture and scrim at full strength as before. The picture does not slide; its wisps do, at 0.5 of
+    the scrim's tone (were 0.66). `--fog-closer-under` and `--fog-under` are gone. Print keeps the scene's own ground.
+  - THE CREAM FEET: a foot's bank takes its own noise (`foot` in the generator's row: the one profile, a longer wave across,
+    0.0022 for 0.0032, and a third octave), so the first scene's underside no longer runs straight across the tree's top;
+    the heads keep theirs. Seen on the built site at forge-leave-3.
+  - LAYERS NOW: nine fog layers move (each cream scene's bank and wisps, the dark scene's wisps); the dark picture's layer
+    stands.
+
 ## CASES (red first, plants)
 
 Red first on `ad37110a916b` built (`vite build --mode e2e`, `vite preview`); each plant appended to (or swapped into) the
@@ -108,6 +124,18 @@ named file, built, the arm run, then the file restored, its sha256 shown equal. 
   profile, the wisps patchier and thinned; the late sheet gives each scene its own images. RED ON OLD: 5 of 5. PLANT: the
   bank's seed key changed in the generator: red (1 of 5). sha256 of the generator before and after `1ecd8379...22c6c2`,
   equal. Green, 5.
+- (F6) `e2e/landing-fog.spec.js` (g), new: at the dark scene's head nothing is darker than its own film (the scene's own
+  ground `none`; its layer no flat colour; the layer's images the scrim and the scene's own picture, placed against the
+  scene's box; its head through the generated outline). RED ON OLD: "the scene's own ground hands its picture to its
+  layer". RED ON (F5)'S TIP by construction (its layer was opaque `rgb(20, 14, 5)`). PLANT: the layer given that flat
+  colour again: red ("no flat colour: nothing opaque"); siteLate.css sha256 before and after `ee7f88bb...0fa179`, equal.
+- (F6) `tests/build/landingFog.test.js` MOVED, old beside new: OLD nineteen images, `closer-under` the last; NEW
+  eighteen, no `closer-under`, and the late sheet's check reads `closer-head` and `closer-head-wisp` alone. ADDED: a
+  foot's bank keeps the one profile with a longer wave across and three octaves (`forge-foot` carries `numOctaves="3"`,
+  `forge-head` two). Green, 5.
+- After (F6), by name on its tip: the fog spec (7) with visual-polish's tail arm and phone arm, 9 passed; landingFog,
+  washOutlines, homeLanding, 116 passed. (b), the veil under every line, stays green (it reads the cream scenes, where
+  nothing changed under the words).
 - Run by name on this tip: the fog spec (6) with visual-polish's tail arm and phone arm, 8 passed; landingFog,
   washOutlines, homeLanding: 116 passed.
 
@@ -134,8 +162,10 @@ named file, built, the arm run, then the file restored, its sha256 shown equal. 
    first figure was about a fifth of the window (180 px). By eye on the built site.
 3. The voice's hairline at its head (1 px, `BORDER`) is drawn no more: it was the straight line at that scene's head.
    Its pixel stays (transparent), so no box moves. Its foot hairline was already faded to nothing by the old mask.
-4. The dark scene's head: an opaque dark bank, 48 px flat, thinning 15vh up and 180 px down into the scene's picture
-   (under "SET OUT" and above the heading). It darkens the top of the scene's picture.
+4. STRUCK by the chair at 02:11 UTC (the opaque dark bank). In its place, by the chair's (F6): the dark scene's own
+   picture comes up through its head's outline, 15vh above the box to 56 px inside it. Its own new choices: the reach
+   inside the box (56 px, the kicker's words at 89) and the wisps at 0.5.
+6. The cream feet's longer wave (see (F6)): the heads keep the one wave the chair passed.
 5. The wisps' strength: 0.6 of the cream's tone at most (0.66 of the dark's).
 
 ## FOR THE OWNER'S SIGNING
@@ -161,7 +191,7 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0) to (F5), and the merge of `ad37110a916b`. The lane waits for the chair's reading and the owner's strikes
+2. Done: (F0) to (F6), and the merge of `ad37110a916b`. The lane waits for the chair's reading and the owner's strikes
    (CHOICES MADE, FOR STRIKING). Was next: (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
    (F5)'s push with the pictures' paths ends the turn.
 3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
