@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 5, at work: units M2, C, R, READY)
+# EDIT TABS: STATE (EDIT TABS 5: READY; Edit mode is one ready branch)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -156,6 +156,14 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   ..."): the line is the page's (EDIT PAGE 1, U2b, `0fbd21cae`, the old share panel unmounted, so the census finds no mount and wants
   three). ALREADY RULED (the page's STATE, its table row 16 and item 7): it stays red by name with the old panel and goes with it.
   Nothing changed; named to the chair.
+- UNIT READY (EDIT TABS 5): by name on `7a8143b1e00b` the RESUME PLAN's point 1 files with `editPagePreview` and `editPageSharing`
+  and the new `sectionListJumpId` (70 files): 880 of 888; one red of R1's first cure (`sectionListLive` R7) cured at `56e21d7880dd` and
+  run by name green, so 881 of 888. RED, NONE OF THIS LANE'S UNITS, each red before them: `powerTabSwitch` three and `sectionListLive`
+  R8 "mounted by" (red on the base); `wordsBuildC.pins` "after-base: site-library-2026-12" and `dossierFrameSwitch` two (red on the
+  page's lane at `c6a8740e11d9` itself: the owner's verbs counted on a page whose bookmark hides two lines); and outside the list,
+  `shareToGalleryReloadSeed`'s mount census (the page's, red by ruling, R3). The server's files (its 23 of F2-B, with
+  `rulingPowerWordFollowsShare`, `editTabsCarryAgreement`, `editTabsServerKinds`; 26 files) on `56e21d7880dd`: 557 of 557, green. Lint
+  with no error on every file this seat changed and on `src/components/SettlementDetail.jsx`.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -827,6 +835,18 @@ for striking.
   list in the combined copy: the chair's trial shows two places met, both import lines (the Button import; the theme import), and the
   merged body uses none of the names either side keeps there. Nothing changed here for it.
 
+- (EDIT TABS 5, the chair's word of 07:26 UTC) `src/components/SettlementDetail.jsx` MEETS THE FIX LIST'S LANE (`lane/cures-after-2026-12-17`,
+  which joins the combined copy before this lane does) IN TWO PLACES, BOTH IMPORT LINES: this lane's
+  `import Button from './primitives/Button.jsx';` against that lane's `import {Share2} from 'lucide-react';` with
+  `import ShareToGallery from './ShareToGallery.jsx';`, and this lane's `import { SECOND, BORDER, CARD, FS } from './theme';` against
+  that lane's `import { MUTED, FS } from './theme';`. By the chair's measure on a trial tree the merged body uses none of those eight
+  names, so neither side's lines are kept in either place; the merger measures it again on the shas it merges, and lint with no error
+  on that file is the check.
+
+- (EDIT TABS 5) THE PARITY IMPORT: `tests/security/editModeSharedCopy.pglite.test.js` now imports the kit's own `closedCardAddresses` and
+  `overridesAfterEye` (`src/components/editKit/editKitState.js`) in place of its copy; its galleryVeil import lost `clampVeilDeltas` and
+  `parseVeilAddress`, which only the copy used.
+
 - (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
   order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
   it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
@@ -926,23 +946,18 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 5 AT WORK (the chair's word of 07:26 UTC, newer than everything below where they differ). ORDER, each pushed alone:
-  (M2) DONE: the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, and (i) the text case `editTabsServerKinds` (green), pushed.
-       (ii) THE PARITY IMPORT: in `tests/security/editModeSharedCopy.pglite.test.js` the kit's `closedCardAddresses` and
-       `overridesAfterEye` imported (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of the copy: DONE, 129 of 129;
-       the four named after it green (84 of 84). Pushed.
-  (C) DONE (pushed): `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
-      with the section links; the case's own plant after it (red), then green; SIGNED BY THE SEAT with the chair's word of 07:04 UTC.
-  (R) R1 DONE (pushed): the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
-      R2 DONE (pushed): in `tests/security/printedFiguresOnPlayersPage.test.js`, `NOT_A_POWER`, the one row for `src/components/editKit/editKitState.js`
-      holding `: [...rest, { address, hidden: true }];` (the chair's YES of 07:26 UTC; SIGNED BY THE SEAT); R3 DONE: `shareToGalleryReloadSeed`, the page's line, red by ruling
-      (the page's STATE, row 16, item 7), nothing changed.
-  (READY) by name: point 1's files with `editPagePreview`, `editPageSharing`, the server's files with the carry's case; lint clean on
-      every changed file; FOR THE MERGER's SettlementDetail entry as the chair worded it; then ONE LINE "READY" to the chair.
+EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
+  (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.
+  (C) `editPagePreview`'s census line (the jump field a section link), signed. (R) R1 the jump id by the list's place (corrected
+  once, see UNIT R1), R2 the `NOT_A_POWER` row (signed), R3 named (red by the page's ruling). (READY) the runs above (UNIT READY).
+  THE LANE IS READY FOR THE MERGER: it merges this lane at its tip with FOR THE MERGER in hand.
   OPEN, ONLY ON THE CHAIR'S WORD AFTER READY: (M3) a plain merge of the combined copy at a sha the chair names; unit P's pictures;
       one row of the agreement case (the preview's answer, both ways, equals the readers' answer right after an update).
   HELD, NOT THIS LANE'S: one row held for the server's unit (B), by message only.
 
+
+(HISTORY BELOW: EDIT TABS 4's plan. Its (a), (b), (c) and (e) are DONE by EDIT TABS 5 as above (L4 pushed green, the server's kinds
+now equal); its (d) is the OPEN agreement row above, on the chair's word only.)
 
 EDIT TABS 4 CLOSED AT ITS LINE after unit P (`2c7260fcc609`). THE CHAIR'S MESSAGES OF 06:33, 06:55 AND 07:04 UTC REACHED IT AFTER ITS
 CLOSE; THEIR ORDER, FOR A SUCCESSOR, IN THIS ORDER (each pushed alone; then ONE LINE "READY" to the chair with the full sha, what is red by
