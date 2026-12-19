@@ -44,7 +44,15 @@ vi.mock('../../src/store/index.js', () => {
 });
 vi.mock('../../src/hooks/useRoute.js', () => mocks.nav);
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({
-  default: ({ dossier }) => <div data-testid="public-dossier">{dossier?.settlement?.name}</div>,
+  // RE-AIMED (CURES AFTER 13, (8), the chair's ruling of 09:09 UTC on 2026-12-19): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) the
+  // visitor's actions stand in the dossier's box, reached through `rail`; this stub draws the box's Report line beside the name
+  // (was: the name alone, the old card above the dossier carrying "Report settlement").
+  default: ({ dossier, rail }) => (
+    <div data-testid="public-dossier">
+      {dossier?.settlement?.name}
+      {rail?.visit?.acts?.find((a) => a.id === 'gv-report')?.node}
+    </div>
+  ),
 }));
 
 describe('GalleryPage', () => {
@@ -110,7 +118,10 @@ describe('GalleryPage', () => {
     await waitFor(() => {
       expect(mocks.nav.navigate).toHaveBeenCalledWith('gallery', { params: { slug: 'bramblefen' } });
       expect(mocks.galleryApi.fetchPublicDossier).toHaveBeenCalledWith('bramblefen');
-      expect(screen.getByText('Back to the Gallery')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC): was 'Back to gallery'
+      // RE-AIMED (CURES AFTER 13, (8)): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) the first card with its "Back to the Gallery"
+      // is gone whole (X-4 point 2 (i) to (k)); the visitor's page stands; was: getByText('Back to the Gallery') (STRICT D's re-aim of
+      // 'Back to gallery').
+      expect(screen.getByTestId('public-dossier')).toBeTruthy();
     });
   });
 
@@ -233,8 +244,10 @@ describe('GalleryPage', () => {
     render(<GalleryPage />);
 
     fireEvent.click(await screen.findByText('Bramblefen'));
-    await screen.findByText('Back to the Gallery'); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC)
-    fireEvent.click(screen.getByTitle('Report settlement'));
+    // RE-AIMED (CURES AFTER 13, (8)): since 3d3b80d515 (GALLERY VISITOR 1 unit 1) Report is the box's line "Report"; was:
+    // findByText('Back to the Gallery') then getByTitle('Report settlement') on the old card.
+    await screen.findByTestId('public-dossier');
+    fireEvent.click(await screen.findByRole('button', { name: 'Report' }));
     fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Needs review' } });
     fireEvent.click(screen.getByRole('button', { name: /send report/i }));
 

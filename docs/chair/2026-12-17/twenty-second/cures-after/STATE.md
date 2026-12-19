@@ -79,13 +79,13 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 A successor on another account starts here alone.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
-(push 66), and (8) RULED (below), built in push 67 if it stands in the table, else FIRST FOR A SUCCESSOR. (8) AS RULED AT 09:09: the
+(push 66), and (8) RULED (below), DONE (push 67). (8) AS RULED AT 09:09: the
 re-aim of `tests/components/galleryPage.test.jsx` as drawn, the test file only: case 1 waits for the visitor's page (the stub's
 `public-dossier`); case 2's PublicDossierView stub draws the rail's report line (`rail.visit.acts` id `gv-report`, its `node`) and the
 case presses "Report"; every other assertion letter for letter; a RE-AIMED note above each naming `3d3b80d515` and what each read
 before; one plant each (the detail page not opened reds case 1; the report not sent reds case 2); sha256 equal after. MERGE 16 FOLLOWS
 MERGE 15 AT ONCE: take both into the lane together if both have landed. A SUCCESSOR STARTS HERE, IN THIS ORDER (the chair's order of
-09:17 UTC, with (7) done): (8) if not built; (i) (27), the re-aim of `tests/ui/homeLanding.test.jsx`, AS THE CHAIR'S WORD OF 08:55 UTC BELOW WORDS IT, the moment FIFTH JOIN 17
+09:17 UTC, with (7) and (8) done): (i) (27), the re-aim of `tests/ui/homeLanding.test.jsx`, AS THE CHAIR'S WORD OF 08:55 UTC BELOW WORDS IT, the moment FIFTH JOIN 17
 pushes merge 15 on `lane/fifth-join-2026-12-13` (fetch it by name; on this seat's close its tip was still `8b5130350a1a`, round six:
 merge 15 had NOT landed); merge that tip into this lane by a plain merge (a conflict STOPS: one line to the chair). (ii) (6) C3 PART
 TWO, then (26), as CURES AFTER 12'S PLACE and CURES AFTER 10'S PLACE below word them (NOT STARTED). (iii) (8): the chair's ruling on the
@@ -554,7 +554,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 66 | (this commit) | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
+| 67 | (this commit) | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
+| 66 | `9afec40aa3e6` | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
 | 65 | `85403541f230` | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
 | 64 | `5ef5acdb8f57` | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
 | 63 | `351d2d4e1cce` | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
@@ -1206,6 +1207,14 @@ server centres them on the base too (its style order differs), so no browser cas
 CURES AFTER 13 CLOSED AT ITS LINE after push 65. BUILT: G (push 61), C8 (b) (push 64). MEASURED AND SENT: (27) (push 62; ruled a
 re-aim after merge 15), C8 (a) and (b) (push 62; ruled), (8) (push 63; the chair rules), (7) (push 65). STRUCK BY THE OWNER: (4).
 NOT BUILT: (27)'s re-aim (waits on merge 15), (6) C3 part two, (26), C8 (a) (waits on merge 16).
+
+PUSH 67, (8) AS RULED (the chair's ruling of 09:09 UTC): `tests/components/galleryPage.test.jsx` only. Case 1 ("renders filterable
+cards and opens a gallery detail page") waits for the visitor's page (the stub's `public-dossier`) where it read "Back to the Gallery";
+case 2 ("reports a settlement from the detail view when signed in"): the PublicDossierView stub also draws the rail's report line
+(`rail.visit.acts` id `gv-report`) and the case presses "Report" where it pressed `getByTitle('Report settlement')`; every other
+assertion letter for letter; a RE-AIMED note above each naming `3d3b80d515` and what each read before. The file: 6 of 6 green (was 2
+red). PLANTS: the detail page not opened (`GalleryPage.jsx`, its dossier branch never taken): case 1 red; the report not sent
+(`GalleryReportDialog.jsx`, its `onReport` not called): case 2 red; each taken out, both files' sha256 equal.
 
 PUSH 65, (7), MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (`vite build --mode e2e`, `vite preview` on 4310; NOTHING BUILT;
 the tool `tools/m7.measure.mjs`, pictures under `pictures/m7-combined-copy/`):
