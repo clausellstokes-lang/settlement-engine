@@ -996,6 +996,11 @@ until the chair's word; built after the merge by this seat or its successor):
       the phone's field alike. The head on the page itself keeps its words. MEASURE FIRST: one table, by page of the dossier, of every
       section link whose words differ from its head's name; then the smallest change in src/components/organic/SectionList.jsx, where
       the link's words are read; a case red first; the cases that pin a link's words re-aimed by name, none weakened.
+  (e) (the chair, 10:38 UTC; after (d)) On the dossier's own Institutions page in Edit mode, the bookmark's section links name
+      "Infrastructure" twice: SectionList.jsx takes each card's margin word, and the roll "The fabric of the settlement"
+      (InstitutionsTab.jsx) prints its first card's class again. The cure, in SectionList.jsx: each name once; the link goes to the
+      first place that name heads. No word changed; no readers' file changed. A case red first; a plant; one picture of the bookmark at
+      1440 old beside new.
   (a) and (c) are SECURITY CLASS: the chair reads them before they merge; the Sharing form's guarantees stand as they are, its cases
   are re-aimed and none is weakened.
 
