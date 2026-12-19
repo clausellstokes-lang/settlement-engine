@@ -18,7 +18,7 @@ import { validateDossier } from '../domain/validation/consistency.js';
 import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
@@ -203,6 +203,7 @@ export default function SettlementDetail({
   // this, the OutputContainer's narrative chrome would show "Generate"
   // for a save that already has a narrative on disk.
   const saveId = detail?.saveData?.id || null;
+  const previewPage = usePreviewPage(saveId); // EDIT PAGE 6, (V): the maker's preview stands where the page stood
   const hydrateAiFromSave = useStore(s => s.hydrateAiFromSave);
   const revertCurrentToRaw = useStore(s => s.revertCurrentToRaw);
   const clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -492,6 +493,8 @@ export default function SettlementDetail({
     }
   };
 
+    // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
+    if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
     return<EditKitContext.Provider value={editKit}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
@@ -722,7 +725,7 @@ export default function SettlementDetail({
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
         openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        arriveAt={saveId && shareOnArrival ? 'community_sharing' : null}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,

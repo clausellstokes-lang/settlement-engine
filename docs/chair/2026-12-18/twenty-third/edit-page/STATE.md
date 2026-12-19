@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 6 seated 2026-12-19 at `6e73d5e8`; EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
+# EDIT PAGE: STATE (EDIT PAGE 6 CLOSED 2026-12-19, seated at `6e73d5e8`; EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -297,6 +297,65 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - `e2e/edit-mode-verbs-in-the-box.spec.js` enters the paid editor by the dev server's store seam (`window.__store`), since no line
   of the bookmark enters it while the switch is closed (SIGNED below).
 
+## UNIT (V9) (EDIT PAGE 6, SECURITY CLASS BY GUARANTEE; the chair's word of 06:40 UTC, which read (V) whole and let it stand)
+
+- BUILT. (1) "EXIT PREVIEW" LEAVES THE PREVIEW IN ONE PRESS, whatever was pressed inside it: the answer goes from memory and the
+  settlement's own address is put in place of the present one; the form stands as it was left, the focus on "Preview as reader".
+  The browser's Back stays its own (landing on the preview address with no preview standing opens the Sharing form, as a load does).
+  (2) THE PREVIEW NEVER STANDS FROM AN OLDER ANSWER: when the settlement's page is left, or another town's page stands, the answer
+  goes from memory (`usePreviewPage.js`); the form as it was left may still wait. (3) WORDS, passed by the chair: where no answer
+  comes, the press's own error "Could not open the preview. Try again." (`src/copy/sharing.js` `previewFailed`), drawn where the
+  form draws its other press errors, cleared at the next press.
+- Cases in `tests/security/editPagePreview.test.jsx`, now 17 of 17: (g) gains the line (both answers); three new cases: one press
+  of "Exit preview" after two steps of history inside the preview; the page left and the preview address come back to; another
+  town's page standing. Red first (five red before the cure). Three plants, each red, each file's sha256 equal after: Exit by one
+  step back; the leaving's cleanup taken out; the error not set.
+- STRUCK by the chair: "Exit preview" as one step back in history (it was listed for striking under (V)).
+
+: "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (the chair's word of 04:58 UTC)
+
+THE GUARANTEE, one sentence: the preview is drawn only from what the server would send a reader, for the maker alone, and nothing
+of the maker's own save is in the document while it stands.
+
+- BUILT. (V1) A press of "Preview as reader" asks the server as before (`fetchSharedPagePreview`, the way chosen), the press busy
+  while it works; the answer makes the settlement's own page the preview; no answer, the form stays and prints nothing (a line was
+  drafted and sent to the chair by message, not built). The preview below the form is drawn no more. (V2) The preview is the
+  readers' own components handed the answer alone (`src/components/gallery/ReaderPreview.jsx`): Public by PublicDossierView as
+  the Gallery's page draws a dossier, Private by PartyLinkView, always the player view, its own line over the dossier kept, its
+  report not drawn. The maker's page is not drawn while it stands (`SettlementDetail.jsx` returns the preview in its place, outside
+  the maker's edit kit). (V3) The dark bar prints the one word "Preview" (`DossierBar.jsx` `word`, `dossierBar.css`
+  `.lk-db__word`): the name's letters, the bar's ink, the right end on a desk, the first line on a phone, one word that never breaks (no wrap inside it, no cut). (V4) Under
+  "Actions" the one line "Exit preview", in the box and the docked row; it brings the form back as it was left, the focus on
+  "Preview as reader" (the form's fields held in this tab's memory alone, `src/components/gallery/readerPreview.js`, never in
+  browser storage nor the store). (V5) No Community group. (V6) Nothing edits, nothing acts but "Exit preview". (V7) The address
+  is the settlement's own with `/preview` (`src/lib/routes.js`: one param route and the builder's branch), pushed on entering, so
+  Back leaves as "Exit preview" does; a load of it with no preview asked in this visit opens the page on the Sharing form and
+  replaces the address with the settlement's own (`src/components/settlementDetail/usePreviewPage.js`); for anyone else it
+  resolves to the same view and id as the settlement's own address. (V8) Two new words, the owner's: "Preview", "Exit preview"
+  (`src/copy/sharing.js`).
+- CASES, `tests/security/editPagePreview.test.jsx`, 14 of 14, (a) to (h) as the order names them, mounted through the page's own
+  switch (`tests/security/editPagePreviewHost.jsx`). Red first: the file does not load on `c6a8740e` (the unit's files absent), and
+  the old form draws the maker's page beside its preview. TEN PLANTS, each red, each file's sha256 equal after: the maker's typed
+  title laid into the held answer (a); a second action (b); a Community tab (c); the bar's word taken out (d); entering by replace
+  (e); the load's replace taken out (e); the form's fields not held (f); the focus not given back (f); a preview entered with no
+  answer (g); two elements with one id (h).
+- RE-AIMED, old beside new, nothing deleted, skipped or weakened: `tests/security/editPageSharing.test.jsx` "the press asks the way
+  chosen ..." (old: drawn below the form, a second press hid it; new: the settlement's page becomes the preview, the form not in
+  the document, "Exit preview" brings it back; every other assertion kept) and "G-P1: in the preview no eye ..." (old region
+  `[data-sharing-preview]`, new `[data-reader-preview]`; every assertion kept).
+- PICTURES: `pictures/v-*` and `v-contact-sheet.jpg`, with the README (the server's answer is staged).
+- `src/components/gallery/SharingPreview.jsx` is mounted by nothing now; kept, as tests read it.
+
+## CHOICES MADE, FOR STRIKING (EDIT PAGE 6, unit (V))
+
+- The census admits, beside what the order names, two things a reader's page offers to read: the dossier's search field ("Search
+  this dossier") and, on Private, the players' page's own "How it was made", which opens the record of the town's making.
+- On Private the preview keeps the players' page's line over the dossier and its band "How it was made"; on Public, as the Gallery's
+  page, neither.
+- STRUCK (the chair, 06:40 UTC; cured by (V9)): "Exit preview" as one step back in history.
+- On the phone the word stands alone on the bar's first line, above the name.
+- "Preview as reader" is no longer a pressed toggle (its pressed state is gone; its words unchanged).
+
 ## UNIT (A1b) (EDIT PAGE 6): THE LIBRARY CARD'S "CANONIZE" HIDDEN (the chair's word of 05:35 UTC on 2026-12-19)
 
 - BUILT: while the canonize switch of `src/config/bookmarkLines.js` is closed, the Library card's menu line "Canonize"
@@ -478,6 +537,16 @@ DRAFTED, for the chair:
 
 ## FOR THE MERGER
 
+- (EDIT PAGE 6, unit (V9)) `src/components/settlementDetail/usePreviewPage.js` (this lane's): the leaving's cleanup and Exit;
+  `src/components/gallery/MakerSharing.jsx`: one line where no answer comes; `src/copy/sharing.js`: one entry.
+- (EDIT PAGE 6, unit (V)) `src/lib/routes.js`: one param route after the settlement's own, and one line in `viewToPath`'s
+  settlement branch. `src/components/SettlementDetail.jsx`: two imports on the arrival import's line, one hook line under `saveId`,
+  two lines before the final return, the `arriveAt` condition. `src/components/OutputContainer.jsx`: the `barWord` prop, handed to
+  the bar as `word`, and the band's condition (`|| rail.visit.band`). `src/components/organic/DossierBar.jsx`: the `word` prop and
+  three lines at the bar's end; `dossierBar.css`: two rules at its end. `src/components/PublicDossierView.jsx`: `barWord` handed
+  on. `src/components/PartyLinkView.jsx`: the `preview` prop, the rail and word handed on, the footer not drawn under it.
+  `src/components/gallery/MakerSharing.jsx`: the form held and taken back, the press. New: `src/components/gallery/ReaderPreview.jsx`,
+  `readerPreview.js`, `src/components/settlementDetail/usePreviewPage.js`, the two case files.
 - (EDIT PAGE 6) THE MERGE OF THE COMBINED COPY at `5c76a110`, settled by hand: `src/components/SettlementDetail.jsx`, kept the
   combined copy's `sessionModeShown` line and this lane's two arrival lines (`shareOnArrival`, `forgetShareAsk`); the combined
   copy's `shareOpen` state line was left out, the share panel it opened being gone here and the line read by nothing.
@@ -541,6 +610,9 @@ DRAFTED, for the chair:
 
 ## SIGNED BY THE SEAT (N-96)
 
+- EDIT PAGE 6, unit (V): `tests/ui/dossierBarLive.test.jsx` "(1) FIELD BY FIELD": the bar's signature pin gains one row, `word` (the
+  preview's one word). Cause: (V3).
+
 - EDIT PAGE 6, unit (A1b): `tests/components/launchLock.libraryHeaderLanding.test.jsx`: the switches mocked OPEN, so its anchor
   "Canonize stands in it" holds as before; no assertion changed.
 
@@ -594,6 +666,8 @@ DRAFTED, for the chair:
 
 ## Reds on the base, not this lane's (each red at `05ab163e` too, by the same case)
 
+- (EDIT PAGE 6) `tests/ui/dossierBarLive.test.jsx` "MOUNTED BY THE PAGE ALONE": `src/components/generate/WizardOutputToolbar.jsx`
+  (the combined copy's, unchanged here) names the bar's sheet in a comment; red on the lane before unit (V) too.
 - (EDIT PAGE 6) `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": `src/components/HowToUse.jsx` names the rail's
   file; red at `6e73d5e8` before unit (A), unchanged by it.
 
@@ -735,7 +809,11 @@ the chair names once the server's next unit stands, and no other merge without t
 3. NEXT (EDIT PAGE 6, seated 2026-12-19 at `6e73d5e8`; the chair's word of 04:58 UTC, in its seating message on the record,
    `seats/SEAT-EDIT-PAGE-6.txt`, binding): UNIT (A) BUILT AND PUSHED (see its section; cases `tests/ui/bookmarkLinesSwitch.test.jsx`
    4 with (A1b), `e2e/edit-mode-verbs-in-the-box.spec.js` 2); the merge of the combined copy and (A1b) pushed. UNIT (V), "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (security class by
-   guarantee), V1 to V10 of that message: NOT YET BUILT. Then (M) on the chair's word alone.
+   guarantee), V1 to V10 of that message: BUILT AND PUSHED, read whole by the chair and STANDING (06:40 UTC); (V9) BUILT AND PUSHED.
+   (M) IS NOT THIS LANE'S (the chair, 06:40 UTC): EDIT TABS 4's lane takes this lane by a plain merge at a sha the chair names;
+   this lane merges nothing. EDIT PAGE 6 CLOSED: nothing is ordered; a successor waits for the chair's word. Cases by name, all
+   green at the close: `tests/security/editPagePreview.test.jsx` 17, `tests/security/editPageSharing.test.jsx` 25,
+   `tests/ui/bookmarkLinesSwitch.test.jsx` 4, `e2e/edit-mode-verbs-in-the-box.spec.js` 2, and the files of point 1.
 4. PICTURES: staged from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and 390 by 844, twice the
    pixels; a local-data build, a test maker by `settlement_mock_auth`, a town forged and saved, its sharing fields set in the
    browser's own saves (`dnd_settlement_saves`: `is_public`, `public_slug`, `unlisted_slug`, `gallery_share_dm`,

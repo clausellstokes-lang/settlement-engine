@@ -62,6 +62,8 @@ vi.mock('../../src/lib/supabase.js', () => {
 });
 
 import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
+import { PreviewHost } from './editPagePreviewHost.jsx';
+import { leavePreview, takeForm } from '../../src/components/gallery/readerPreview.js';
 import { makerCommunityPages, makerCommunityStands } from '../../src/components/gallery/MakerCommunity.jsx';
 import { SHARING } from '../../src/copy/sharing.js';
 import { t } from '../../src/copy/index.js';
@@ -92,6 +94,13 @@ beforeEach(() => { sent.length = 0; ownRow = null; asked.length = 0; statusRead.
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 const status = () => document.querySelector('.ms-status')?.textContent ?? null;
+/** EDIT PAGE 6, unit (V): the form on the settlement's page, which becomes the preview (the page's own switch). */
+async function mountHosted(save, row = ownRow) {
+  ownRow = row;
+  leavePreview(); takeForm('zq-save');
+  window.history.replaceState(null, '', '/settlements/zq-save');
+  await act(async () => { render(<PreviewHost saveId="zq-save"><MakerSharing saveId="zq-save" save={save} settlement={RECORD} auth={ME} /></PreviewHost>); });
+}
 async function mount(save, row = ownRow) {
   ownRow = row;
   await act(async () => { render(<MakerSharing saveId="zq-save" save={save} settlement={RECORD} auth={ME} />); });
@@ -395,30 +404,38 @@ describe('U2g: "Preview as reader" is the server\'s answer, drawn by the way\'s 
     expect(sent).toEqual([]);
   });
 
-  test('the press asks the way chosen on the form, draws the answer, and writes nothing; a second press hides it', async () => {
+  // RE-AIMED (EDIT PAGE 6, unit (V); the owner's words of 2026-12-19): old, the answer drawn below the form
+  // (`[data-sharing-preview="gallery"]`) and a second press hid it; new, the answer becomes the settlement's own page
+  // (`[data-reader-preview="gallery"]`, the form not in the document), and "Exit preview" brings the form back. Every other
+  // assertion kept: the way asked, the answer drawn, nothing written, the other way asked on Private.
+  test('the press asks the way chosen on the form, draws the answer, and writes nothing; "Exit preview" brings the form back', async () => {
     statusRead.preview = { data: ROW, error: null };
     // the readers' own page may read what it reads (a price list); nothing it or the form does may write
     const WRITERS = ['update_shared_page', 'publish_settlement', 'share_settlement_unlisted', 'stop_sharing_settlement', 'rotate_settlement_unlisted_slug', 'bump_public_view'];
     const writes = () => sent.filter((c) => c.write || WRITERS.includes(c.rpc));
-    await mount(sharedRow(), null);
+    await mountHosted(sharedRow(), null);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
     expect(previewAsked).toEqual([{ target_id: 'zq-save', way: 'gallery' }]);
-    await waitFor(() => expect(document.querySelector('[data-sharing-preview="gallery"]')?.textContent || '').toMatch(/Zq Town/), { timeout: 12000 });
+    await waitFor(() => expect(document.querySelector('[data-reader-preview="gallery"]')?.textContent || '').toMatch(/Zq Town/), { timeout: 12000 });
+    expect(document.querySelector('[data-sharing-form]'), 'the form is not in the document').toBeNull();
     expect(writes(), 'the preview writes nothing').toEqual([]);
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
-    expect(document.querySelector('[data-sharing-preview]')).toBeNull();
+    await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: 'Exit preview' })[0]); });
+    await waitFor(() => expect(document.querySelector('[data-sharing-form]')).not.toBeNull());
+    expect(document.querySelector('[data-reader-preview]')).toBeNull();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
     expect(previewAsked.at(-1)).toEqual({ target_id: 'zq-save', way: 'link' });
     expect(writes(), 'the preview writes nothing').toEqual([]);
-  }, 20000);
+  }, 30000);
 
+  // RE-AIMED (EDIT PAGE 6, unit (V)): old, the region below the form (`[data-sharing-preview]`); new, the settlement's page as
+  // the preview (`[data-reader-preview]`). Every assertion kept.
   test('G-P1: in the preview no eye, no quill, no word or spoken name of an edit or a hide', async () => {
     statusRead.preview = { data: ROW, error: null };
-    await mount(sharedRow(), null);
+    await mountHosted(sharedRow(), null);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
-    await waitFor(() => expect(document.querySelector('[data-sharing-preview]')?.textContent || '').toMatch(/Zq Town/), { timeout: 12000 });
-    const region = document.querySelector('[data-sharing-preview]');
+    await waitFor(() => expect(document.querySelector('[data-reader-preview]')?.textContent || '').toMatch(/Zq Town/), { timeout: 12000 });
+    const region = document.querySelector('[data-reader-preview]');
     const said = [region.textContent, ...[region, ...region.querySelectorAll('[aria-label],[title]')].flatMap((n) => [n.getAttribute('aria-label') || '', n.getAttribute('title') || ''])].join(' | ');
     expect(region.textContent.length, 'anchored: the preview is drawn').toBeGreaterThan(20);
     expect(said).not.toMatch(/hidden from readers|edited|readers see your words|put back the original|open its eye|show .* to readers/i);

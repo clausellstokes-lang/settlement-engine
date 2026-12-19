@@ -161,3 +161,20 @@ WHERE THESE ARE NOT THE PRODUCT (faults first):
 
 `a1b-1440-<old|new>.jpg`, from the BUILT site at 1440 by 900 (twice the pixels), the Library with a saved draft's "Actions" menu
 open: old, "Canonize" and "New campaign"; new, "New campaign" alone.
+
+## "Preview as reader" on the settlement's own page (EDIT PAGE 6, unit (V); 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. THE SERVER'S ANSWER IS STAGED: a local build has no server, so a scratch build setting, never committed, answers the preview
+   read with the saved town's own record as the row (the real server sends a reader's projection of it, less what is hidden).
+   The town is not shared. The address in the window is the real one the page writes.
+2. The title was typed and the press pressed with no server, so the form's line "could not keep" may show; it is the staging's.
+3. "Ask the Surveyor" shows: the lane does not yet hold the fix list's job that hides it.
+4. OLD is the lane at `c6a8740e` built with the same staging.
+
+`v-<1440|390>-old-form.jpg` and `-old-preview-below.jpg`: the form, and its preview drawn below it. `-new-public-top.jpg`: the
+page as the preview on Public (the bar's word "Preview", the tabs, the bookmark's one action); at 390 `-new-public-actions-open.jpg`
+with the docked row's Actions open. `-new-public-scrolled.jpg`: scrolled, the bookmark pinned. `-new-private-top.jpg`: on Private,
+the players' page's line over the dossier. `-new-after-exit.jpg`: the form after "Exit preview", the typed title kept and the
+focus on "Preview as reader". Measured in the run: the address `/settlements/<id>/preview`, back to `/settlements/<id>` on Exit;
+the word whole (its scroll width equal to its width) at both widths. `v-contact-sheet.jpg` sets them side by side.

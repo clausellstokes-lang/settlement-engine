@@ -50,7 +50,7 @@ import './dossierBar.css';
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, editedCount = 0, chip = null, visit = null }) {
+  narrated = null, editedCount = 0, chip = null, visit = null, word = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -140,6 +140,8 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {ends.length > 0 && endLine}
         </div>
       ) : (ends.length > 0 && endLine)}
+      {/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word, in the name's letters and the bar's ink; a word and no control */}
+      {word && <span className="lk-db__word">{word}</span>}
     </div>
   );
 }
