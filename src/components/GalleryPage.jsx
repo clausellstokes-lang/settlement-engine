@@ -70,7 +70,9 @@ function GalleryTabs({ value, onChange }) {
             style={{
               padding: 0,
               border: 0,
-              borderBottom: active ? '2px solid var(--oc-rubric)' : '2px solid transparent',
+              // THE BOXES (FIXES 1, row v-12; the census's table, ruled by the chair at 12:59 UTC and its word of 14:43 UTC on
+              // 2026-12-19): the current tab's line is off; it stays marked by its strong ink and weight. Nothing moves.
+              borderBottom: '2px solid transparent',
               marginBottom: -1,
               minHeight: 44,
               '--sf-btn-bg': 'transparent',

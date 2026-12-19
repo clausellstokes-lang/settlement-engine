@@ -27,7 +27,7 @@ import { getPublicTiers, getTierDisplayName } from '../config/pricing.js';
 import { t, tierPriceSlot, tx } from '../copy/index.js';
 import { GOLD_TXT, INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import { chromeFontSize } from '../design/proseScale.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
 // closed thing wears the two words beside it while its door is closed.
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
@@ -100,17 +100,19 @@ export default function AnonTierTeaser() {
                   {priceLabel}
                 </span>
                 {/* "forever" / "per month" — the unit beside the price, read on a phone and
-                    drawn at 11px until the floor reached this page. */}
-                {priceSub && <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>{priceSub}</span>}
+                    drawn at 11px until the floor reached this page. THE FLOORS (FIXES 1, row i-23; the census's
+                    table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px at every width, size only. */}
+                {priceSub && <span style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>{priceSub}</span>}
               </div>
+              {/* THE FLOORS (FIXES 1, rows i-37 and i-16; the same ruling): the tagline and the list at 14 px at every width, size only. */}
               {tagline && (
-                <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: FS['14'], color: BODY, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>
                   {tagline}
                 </p>
               )}
               <ul style={{ listStyle: 'none', padding: 0, margin: `${SP.xs}px 0 0`, display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
                 {features.map((f, i) => (
-                  <li key={i} style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.4 }}>
+                  <li key={i} style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.4 }}>
                     {'·'} {f}
                     {closedDoorsOf(f) && <UnderDevelopmentMark doors={closedDoorsOf(f)} />}
                   </li>
