@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 7 at work: units (d), (e), (c2), then the pictures, by the chair's word of 13:02 UTC)
+# EDIT TABS: STATE (EDIT TABS 7 CLOSED at its line; two units of Z-26 and Z-27 left for the successor: (P45) and (R1s))
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1168,7 +1168,33 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 7 DONE: every unit of its order pushed; the lane waits for the chair's word (the next merge takes (c) with (d), (e), (c2)).
+EDIT TABS 7 CLOSED AT ITS LINE (about 260,000 of 300,000) at this push. Its seating order is built and pushed: (d) `6cecf5370352`,
+(e) `3bb6b09e1d1c`, (c2) `3ff5bffeb27b`, (f) measured and sent (`8ef017752fde`), the pictures (`feaa470b85ae`). The chair has read
+(d), (e) and (c2): EACH STANDS (Z-26 point 9, Z-27 point 4). (f) RULED (Z-27 point 5, 14:16 UTC): the short-window case of
+`e2e/bookmarks-one-spot.spec.js` stays as it is, RED BY THE OWNER'S STRIKE; nothing is built for it.
+NEXT, FOR THE SUCCESSOR, IN THIS ORDER (Z-26 point 9 and Z-27 point 5 of the chair's file; each its own push; none security class;
+fetch the record first and read the entries newer than Z-27 that name EDIT TABS):
+  (P45) PICTURE 45 (Z-26 point 6): on a phone the Sharing page's "Jump to" field cuts its own words short ("Who ca..."), red first on
+      merge 17 (`e194d5ee4a664675130be0dfd1dfc492131a8cfe`, the combined copy) and on this lane. MEASURED HERE on the built site at
+      390 by 844 (a paid maker, a town saved, Community, Sharing), the row's "Actions" CLOSED: the row 364 px; "Jump to"'s row 149,
+      its field 93 and the select 93 wide (its text "Who can see this" cut); the "Actions" control (`.lk-dr-row__more`, flex none)
+      184 wide, of which its summary (`.lk-dr-row__ctl lk-secfold__summary`, inline-flex) is 164 though its words are "Actions" and
+      the mark; its menu is absolute (196 wide) and takes no room. On the Economy page, with no "Actions", the field is 276 wide and
+      "Income sources" whole. SO THE CAUSE IS THE CLOSED CONTROL'S SUMMARY TAKING ABOUT TWICE ITS WORDS' WIDTH; read why (the kit's
+      section fold's summary rules in `src/components/organic/organicDevices.css`, `.lk-secfold__summary`, against
+      `src/components/organic/dossierRail.css`, `.lk-dr-row__ctl`) and cure it by the smallest rule in `dossierRail.css` (the
+      row's file) so that the control is as wide as its words and mark; no word, no colour, no size of letters changes. A case red
+      first: a browser case (it needs layout), the field's select as wide as its chosen words at 390 on the Sharing page with
+      "Actions" closed, or a jsdom-free measure; a plant; sha256 equal after. Pictures of the row at 390 old (`f3ae7b029160`) beside
+      new. The road and the probe used here: build `vite build --mode e2e --outDir <scratch>`, `vite preview --port 4601`, a scratch
+      Playwright config outside the tree pointing at `/opt/pw-browsers/chromium`, traces off.
+  (R1s) THE RE-AIM (Z-27 point 5): `e2e/bookmarks-one-spot.spec.js`, its first case ("one spot at 1,440 by 900 and 1,920 by 1,080: a
+      made draft, then its saved page") presses `details[data-part="actions"] > summary` on the saved face, and a free maker's saved
+      page draws no actions part since "Edit" left the bookmark (the owner's order of about 07:45 UTC): re-aim it by that order, as
+      its own small push, every other assertion kept, with a note "RE-AIMED (EDIT TABS ..., the owner's order of about 07:45 UTC:
+      "Edit" left the bookmark; a free maker's saved page draws no actions part)" (e.g. `press` folds only the parts that stand).
+      Run it on the built site by a scratch config; its short-window case stays red (ruled).
+  THEN one line "DONE" with the tip to the chair.
 EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where they differ). ORDER: (d), (e), (c2), then THE PICTURES
 with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
 "DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
