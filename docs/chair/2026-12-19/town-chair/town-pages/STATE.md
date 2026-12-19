@@ -253,7 +253,25 @@ No red is this unit's: each stands alike on the prior tip.
   are not in it, drawn by their own pages) cannot be read from the copy file by one small change (importing the dossier into a
   copy file would pull the whole dossier in), so each typed name must match its page's label there.
 
-## THE CRISES' PAGE: NOT BEGUN (TOWN PAGES 1 closed at its line before starting it; the town chair's word of 07:13 UTC
+## THE CRISES' PAGE: MEASURED, NOT BUILT; STOPPED ON ITS RULE (TOWN PAGES 2, about 08:10 UTC)
+
+THE MEASURE (the ruled choice: on the maker's own page with Edit mode on, the Crisis page listed also where the town holds no
+crisis, showing its head with the plus and nothing else new; if that cannot be drawn without a new line of words or a change in
+a file of the readers' pages, STOP and send the facts):
+1. The page is listed only where a crisis stands: `OutputContainer.jsx` line 568, `hasCrisisTab` (not on the players' view,
+   not on a public dossier, and some `stress` entry with a type or a label); line 570 adds `{ id: 'crisis', label: 'Crisis' }`.
+   Listing it for the maker in Edit mode is one condition there (a file of the dossier, already touched by this lane).
+2. THE PAGE HAS NO HEAD. `src/components/new/tabs/CrisisTab.jsx` (a page readers also see) draws one section per crisis, each
+   headed by its event line; there is no page heading above them, and with no crisis it returns null
+   (`if (!sections.length) return null;`, line 194). So with no crisis there is nothing to hold the plus; and even with crises
+   the plus has no page head to stand beside (the Institutions page has `lk-houses-head`).
+3. So "its head with the plus" cannot be drawn without a change to CrisisTab.jsx beyond the one plus line (a head element, and
+   the page drawn instead of null for the maker), and a head would need words of its own (the page's name, "Crisis", typed
+   again as a heading, or a new line). BY THE RULE: STOPPED; the facts sent to the town chair. Nothing of the crises' page is
+   built or pushed.
+The design for its build stands below once the town chair rules where the plus stands.
+
+## THE CRISES' PAGE: THE DESIGN (by TOWN PAGES 1) (TOWN PAGES 1 closed at its line before starting it; the town chair's word of 07:13 UTC
 let it start)
 
 THE DESIGN FOR THE SUCCESSOR, the smallest thing on the same frame: in `TownAddingPage.jsx`, a `kind === 'crisis'` branch:
@@ -283,7 +301,8 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 is at work (seate
 3. DONE: unit 1 (the institutions' adding page) and UNIT B (its actions in the bookmark, above).
 4. OPEN, IN ORDER:
    (B5) IS STRUCK WHOLE BY THE OWNER: build nothing of it.
-   (4) THE CRISES' PAGE, by the design below, on the same frame (it hands Save and Cancel by `useHandRailActions` as the
+   (4) THE CRISES' PAGE: MEASURED AND STOPPED (see "THE CRISES' PAGE: MEASURED" above); wait for the town chair's ruling on
+   where the plus stands on a page with no head, then build by the design below, on the same frame (it hands Save and Cancel by `useHandRailActions` as the
    institutions' page does). THE OPEN QUESTION IS RULED (for striking): on the maker's own page with Edit mode on (nowhere
    else), the Crisis page is listed also where the town holds no crisis, showing its head with the plus and nothing else new;
    measure first how the page draws with no crisis (`hasCrisisTab` in OutputContainer.jsx); if it cannot be drawn without a new
