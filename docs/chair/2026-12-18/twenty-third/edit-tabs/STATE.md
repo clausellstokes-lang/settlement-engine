@@ -508,8 +508,31 @@ cell: heads / marked parts / addressed group labels / category runs (categories,
 ### Pages that print no part (named to the chair; nothing built on them)
 
 Institutions, Outlook, NPCs, Daily Life, Traditions, Chronicle (empty), Relationships on the thorp, Rumors & News on a readers' page,
-the Community tab's Sharing page (EDIT PAGE 4's; its U4-B gives it parts), and the quill's editing page (the kit's, drawn without the
+the Community tab's Sharing page before U4-B (merged since: it now lists its parts), and the quill's editing page (the kit's, drawn without the
 rail). Pictures: `pictures/section-links/*-no-part.jpg`.
+
+### "Pages", the first entry (the chair's messages of 03:29 and 03:32 UTC)
+
+The owner's words: about 03:20 UTC, "And a common section link called Tabs which shoots it to the very top"; about 03:32 UTC, "Tabs
+should be renamed to pages". The word lives in the list's constant (`TOP_LABEL`); cases that read it by the constant are unchanged;
+the pins of the old word re-aimed (WORDS below). THE LIST STANDS ON NO PAGE THAT IS NOT A DOSSIER PAGE: `SectionList` is mounted by
+the dossier's rail alone (the look's samples draw their own list by their own script, which prints no first entry; the Account
+page's rail is plain links in the list's form, not the list).
+
+AFTER A PICK OF "Pages", measured on the built site of this tree (one town forged and saved by the mock sign-in, the page scrolled to
+1,200 px first, on the Overview and on History; the same numbers on both):
+
+| width | scroll after the pick | the group row's top | the tabs row's top | the site's sticky header's foot | the dark bar's foot | focus |
+|---|---|---|---|---|---|---|
+| 1440 | 0 | 274 | 319 | 41 | 209 | the selected group's tab |
+| 390 | 0 | 243 | 287 | 23 | 178 | the selected group's tab |
+
+Pictures: `pictures/section-links/pages-pick-history-1440.jpg` and `-390.jpg` (the page after the pick).
+
+THE SHARING PAGE (f): U4-B taken by a plain merge of `lane/edit-page-2026-12-18` at `6f4a3406ef49` (the chair's word of 03:29 UTC),
+no file met by hand, no file of the page's changed. Its case file `tests/ui/makerSharingBookmark.test.jsx` (the list with `few`)
+green; the same file run once in scratch with `dossier` in place of `few` (never committed): green, so the page lists the same with
+the allowance or without it.
 
 ### Cases
 
@@ -679,7 +702,8 @@ by message only: sent; nothing of them is in any pushed file and none goes into 
    from the command's output.
 4. J5, THE SECTION LINKS ON EVERY DOSSIER PAGE: BUILT AND PUSHED (its section above). If the chair rules on the pages that print no
    part or on the Sharing page's U4-B, take that push by a plain merge only when the chair names its sha, and run
-   `tests/ui/dossierSectionLinks.test.jsx` with the page's cases. The first entry's word "Pages": BUILT (WORDS below).
+   `tests/ui/dossierSectionLinks.test.jsx` with the page's cases. The first entry's word "Pages": BUILT (WORDS below). U4-B merged
+   (`6f4a3406ef49`). The measure after a pick of "Pages": in the J5 section.
 5. THE PAGE'S NEXT UNIT (a small change of the History tab's annals, with pictures): taken by a plain merge only when the chair
    names its sha.
 6. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
