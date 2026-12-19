@@ -70,13 +70,14 @@ let doorPromise = null;
  */
 function loadDoor() {
   if (!doorPromise) {
-    doorPromise = import('../domain/density/densityCreateBoundary.js')
-      .then((boundary) => boundary.loadGenerationLawPayloads())
-      .then(() => import('../domain/townEdit/door.js'))
-      .catch((fault) => {
-        doorPromise = null;
-        throw fault;
-      });
+    doorPromise = (async () => {
+      const { loadGenerationLawPayloads } = await import('../domain/density/densityCreateBoundary.js');
+      await loadGenerationLawPayloads();
+      return import('../domain/townEdit/door.js');
+    })().catch((fault) => {
+      doorPromise = null;
+      throw fault;
+    });
   }
   return doorPromise;
 }

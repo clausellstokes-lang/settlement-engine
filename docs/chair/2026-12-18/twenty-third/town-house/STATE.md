@@ -63,7 +63,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
     `lane/town-people-2026-12-18` at `12cd8b0fd8cddcdc39c59c530d9438dc005c1503` (below, THE SECOND JOIN): `1842658445ba`.
     29. TOWN HOUSE 5, (B2) THE CRISIS'S SECOND UNIT (below): `950a5bc96452`. READ BY THE TOWN CHAIR: STANDS, choices 38 to
     41 stand. 30. TOWN HOUSE 5, THE APP'S TOWNS EDITABLE (below, the town chair's word of 06:09 UTC): `54f21f6507e5`,
-    READ WHOLE, STANDS. 31. TOWN HOUSE 5, THE WORKING COPY ARMS THE PAYLOADS (below, the word of 07:04 UTC): this push.
+    READ WHOLE, STANDS. 31. TOWN HOUSE 5, THE WORKING COPY ARMS THE PAYLOADS (below, the word of 07:04 UTC):
+    `627ea8a07a60`, READ, STANDS. 32. TOWN HOUSE 5, THE WALKER'S ROW AND THE FILES BY NAME (below): this push.
 26. TOWN HOUSE 4 CLOSED (the town chair's word of 03:49 UTC; the crisis kinds and the goods unit read and standing): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
@@ -376,6 +377,22 @@ CORRECTS (i) above in two places, by run on village/hills/river through the real
 carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and still obeyed), a local save and list,
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
+
+## THE LINT AND SECURITY FILES BY NAME (TOWN HOUSE 5, the twenty-third chair's word of 07:28 UTC)
+
+Every file under `tests/lint/` and `tests/security/` naming townEdit, townEditSession, narrativeGenerator, poolMap,
+goods.schema, entropyRootCensus or densityCreateBoundary (59 files), run by name on this lane's tip (`627ea8a07a60` plus
+the walker's row): 53 files green, 649 tests, 16 red in 6 files. Each red file also run on `lane/town-people-2026-12-18`
+at `12cd8b0fd8cd` (no file of this lane's own): the same 15 reds there, the same messages (but the estate's file count).
+
+| file | red | whose |
+| --- | --- | --- |
+| `tests/lint/densityCreateBoundary.walker.test.js` | 1 (the ordering half, above) | this lane's row; the cure is the walker's list |
+| `tests/lint/boundCardLinesReaders.walker.test.js` | 1 (`src/domain/townEdit/personAttribute.js` reads NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES undeclared) | the people's (red on their tip) |
+| `tests/lint/presumptionClasses.walker.test.js` | 2 (7 new lines in components and roadmapLedger.js; 2 stale rows) | not a town lane's (red on the people's tip) |
+| `tests/lint/proseWiringCensus.walker.test.js` | 9 (the census's pinned figures, the committed JSON stale) | not a town lane's (red on the people's tip) |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` | 2 (the park debt; the estate's file count 4529 here, 4507 there, pinned 3996) | not a town lane's (red on the people's tip) |
+| `tests/security/playerFilesAtRest.test.js` | 1 (`src/domain/briefs/composers.js` outside the players' feed census) | not a town lane's (red on the people's tip) |
 
 ## THE WORKING COPY ARMS THE PAYLOADS (TOWN HOUSE 5, the town chair's word of 07:04 UTC), as built
 
@@ -969,13 +986,21 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## FOR THE MERGER
 
-- TOWN HOUSE 5, A RED WALKER (the town chair, 07:11 UTC; with the twenty-third chair, ADD NO ROW until its yes):
-  `tests/lint/densityCreateBoundary.walker.test.js` > "every module that reaches the pipeline is classified" names
-  `src/domain/townEdit/houseWorking.js`. The row it asks for, in `src/domain/density/densityCreateBoundary.js ::
-  PIPELINE_REACHERS`: `'src/domain/townEdit/houseWorking.js'`, class `DERIVED` (it re-works an existing town from its
-  own record and mints no law), `payloadAwaitedBy: ['src/store/townEditSession.js']`. It has been red on this lane
-  since houseWorking.js first imported the pipeline (TOWN HOUSE 1); the lane push's hook runs no test file
-  (`.husky/pre-push`: typecheck:ratchet, typecheck:domain:strict and lint alone on `refs/heads/lane/*`).
+- TOWN HOUSE 5, THE WALKER'S ROW (the twenty-third chair's YES of 07:28 UTC; a file of no town lane): ONE row added to
+  `src/domain/density/densityCreateBoundary.js :: PIPELINE_REACHERS`, after `src/store/settlementRederiveAction.js`:
+  `'src/domain/townEdit/houseWorking.js'`, class `DERIVED`, `payloadAwaitedBy: ['src/store/townEditSession.js']`, and
+  nothing else in that file. The call that reaches the pipeline is `houseWorking.js :: workTown`'s
+  `generateSettlementPipeline(copy(config), undefined, { seed, customContent: {}, pins, onStep })`, `config` being the
+  town's own `settlement.config` and the seed its own: it re-works an existing town and is never a birth. The walker had
+  been red on this lane since houseWorking.js first imported the pipeline (TOWN HOUSE 1): the lane push's hook runs no
+  test file (`.husky/pre-push`: typecheck:ratchet, typecheck:domain:strict and lint alone on `refs/heads/lane/*`).
+  STILL RED, ITS ORDERING HALF (sent to the town chair): "every reacher declares who awaits ... and they really do"
+  holds the awaiter to the literal `await loadGenerationLawPayloads(` (now in `townEditSession.js :: loadDoor`) FOLLOWED
+  in the same body by one of the walker's own consumer calls (`PAYLOAD_CONSUMER_CALLS`: generateSettlementPipeline(,
+  composeInstantWorld(, runGeneration(, runGenerationRequest(, forgeContentSample(, forgeContentRuntimeComparison();
+  the working copy's consumer is the door (`door(town, change)` after `loadDoor()`), which that list does not name. The
+  cure is the walker's (`tests/lint/densityCreateBoundary.walker.test.js`, not this lane's): a consumer entry for the
+  door's call, or a declared awaiter row; nothing re-aimed here.
 - TOWN HOUSE 5, THE APP'S TOWNS: `houseWorking.js :: holdsCustomContent` reads `customContentProvenance` as custom
   content only where its `materializedDefinitions` is not empty (the app stamps every town, a plain one with the vanilla
   environment and none); the combined copy must carry this line with every kind that asks it. New test files of this
@@ -1050,14 +1075,15 @@ None.
 ## RESUME PLAN
 
 TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28, `1842658445ba`);
-(B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30, READ, STANDS); THE WORKING COPY ARMS THE PAYLOADS (push 31).
-NEXT: the town chair's word; OPEN: the walker's row for houseWorking.js (above, a file not this lane's). OPEN, NOTHING BUILT: a mint's add for a raised
+(B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30, READ, STANDS); THE WORKING COPY ARMS THE PAYLOADS (push 31, READ, STANDS); THE WALKER'S ROW AND THE FILES BY NAME
+(push 32). NEXT: the town chair's word. OPEN: the walker's ordering half (FOR THE MERGER: its consumer list, not this
+lane's file); the five reds of other lanes in THE LINT AND SECURITY FILES BY NAME. OPEN, NOTHING BUILT: a mint's add for a raised
 power only a mint faces (`power_faces_not_made`, one case on the fourteen towns), which needs a power-face branch in the
 people's add (their file); the role_empty roles of an added crisis (4) are the cast's own absences, not measured
 further. Cases to run first, by name: every file under `tests/domain/townEdit/` (32 files) with
 `tests/store/townEditSession.test.js`, `tests/build/townEditSessionLazy.test.js`, `tests/build/vendorPdfLazy.test.js`
 and `tests/lint/entropyRootCensus.walker.test.js`: 634 passed, 28 skipped; with
-`tests/store/townEditSessionPayloads.test.js` (1). KNOWN RED: `tests/lint/densityCreateBoundary.walker.test.js` (above).
+`tests/store/townEditSessionPayloads.test.js` (1). KNOWN RED: the table THE LINT AND SECURITY FILES BY NAME (above).
 
 TOWN HOUSE 4 CLOSED near its line (the town chair's word of 03:49 UTC). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE:
 1. (T) AND (T2) ARE PAUSED. (T) stands as pushed (`4af6b4d38fc0`). THE TWENTY-THIRD CHAIR'S RULING OF 03:36 UTC, as
