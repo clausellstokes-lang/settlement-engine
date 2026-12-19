@@ -21,12 +21,15 @@
  * its words; `rows` beside the options with the stakes, `pool`, and for the category's pool the holder's class) and
  * `temperament` (TOWN PEOPLE 6: its two printed parts, the temperament (`personality.dominant`) and the flaw, each chosen
  * alone by the change's `part`, 'temperament' when absent; the modifier is printed nowhere and is not offered) and
- * `title` (TOWN PEOPLE 6: not drawn, fixed by what stands above it: no option, a change refused `no_option`). The
+ * `title` (TOWN PEOPLE 6: not drawn, fixed by what stands above it: no option, a change refused `no_option`) and
+ * `name` (TOWN PEOPLE 6: the culture's pool, `namePoolOf`, or a typed name under A4 and the civility guard; every stored
+ * line of the present naming the person follows, the history and the words not the simulator's held and listed). The
  * other attributes of the order answer `not_built` until they are built, each by its own step here.
  *
  * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long', or a temperament's that is neither 'temperament' nor 'flaw'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
- * the maker is left with typed words), `no_seed`.
+ * the maker is left with typed words), `no_seed`; for a typed name, the add's own: `bad_name`, `name_too_long` (detail:
+ * TYPED_NAME_MAX), `name_refused` (the civility guard), `name_taken`.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { familyOfInstitution } from '../../data/institutionalCatalog.js';
@@ -48,6 +51,9 @@ import { generatePressureSentence } from '../../generators/narrativeGenerator.js
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
 import { wholeNameTest } from './removePerson.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX } from './addPerson.js';
+import { checkCivility } from '../../lib/civility.js';
+import { NAMING_DATA } from '../../data/namingData.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
@@ -378,8 +384,119 @@ function traitDealingOf(settlement, card, personality) {
  */
 const titleOptions = () => [];
 
+/** A person's name without the display pass's qualifier. @param {unknown} n */
+const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
+/** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). */
+const SURNAME_SHARE = Object.freeze(/** @type {Record<string, number>} */ ({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }));
+
+/**
+ * THE NAME'S POOL: the names the simulator draws a person's from (`npcGenerator.js :: pickFirst`): the culture's given
+ * names for the person's gender with the culture's family names as the town's size slices them; a 'mixed' town's every
+ * culture (the simulator picks one by a draw). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
+ */
+export function namePoolOf(settlement, card) {
+  const data = /** @type {Record<string, { maleNames?: string[], femaleNames?: string[], surnames?: string[] }>} */ (/** @type {unknown} */ (NAMING_DATA));
+  const culture = String(rec(settlement.config).culture || 'germanic');
+  const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
+  const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
+  const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const c of cultures) {
+    const d = data[c];
+    const given = (card.gender === 'female' ? d.femaleNames : d.maleNames) || [];
+    const all = d.surnames || [];
+    const family = all.slice(0, Math.max(3, Math.round(all.length * share)));
+    for (const g of given) for (const f of family) out.add(`${g} ${f}`);
+  }
+  return [...out];
+}
+
+/** THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out. @param {Rec} settlement @param {Rec} card */
+function nameOptions(settlement, card) {
+  const carried = new Set(list(settlement.npcs).map((p) => bareName(p.name)));
+  return namePoolOf(settlement, card).filter((n) => !carried.has(n));
+}
+
+/**
+ * A typed name's fault, as the add holds one (A4, `addPerson.js`): a line break, a control or an unseen character
+ * `bad_name`; past TYPED_NAME_MAX visible characters `name_too_long`; the site's civility guard `name_refused`; a name
+ * another person carries `name_taken`; nothing left `not_an_option`. @param {unknown} raw @param {Rec[]} people @param {Rec} card
+ * @returns {{ code: string, detail?: number } | { name: string }}
+ */
+function typedName(raw, people, card) {
+  const rawName = typeof raw === 'string' ? raw : '';
+  if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { code: 'bad_name' };
+  const name = rawName.trim().replace(/ {2,}/g, ' ');
+  if (!name) return { code: 'not_an_option' };
+  if ([...name].length > TYPED_NAME_MAX) return { code: 'name_too_long', detail: TYPED_NAME_MAX };
+  if (checkCivility(name).blocked) return { code: 'name_refused' };
+  if (people.some((p) => p !== card && bareName(p.name) === bareName(name))) return { code: 'name_taken' };
+  if (bareName(card.name) === bareName(name)) return { code: 'not_an_option' };
+  return { name };
+}
+
+/** The keys of the record a rename holds and lists, never rewrites (the history; the forge's own receipts and settings; the assistant's and the maker's words). */
+const NAME_HELD = Object.freeze(/** @type {Record<string, string>} */ ({ history: 'history_names_old', generationCoherenceReceipt: 'receipt_names_old', simulationTrace: 'receipt_names_old', config: 'settings_name_old', _config: 'settings_name_old', aiOverlays: 'words_name_old', userCanon: 'words_name_old' }));
+
+/**
+ * THE NAME FOLLOWED (the town chair's word (3)): every stored string of the present that names the person by whole name
+ * (the removal's own walk, `wholeNameTest`) takes the new name in the old one's place; a key of NAME_HELD and the maker's
+ * own words (`_userEdits`) are held, each line listed by code. The person's own name is set before. Changes the record.
+ * @param {Rec} settlement @param {string} oldName @param {string} newName
+ * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ */
+function followName(settlement, oldName, newName) {
+  const test = wholeNameTest(oldName);
+  /** @type {DeltaLine[]} */
+  const delta = [];
+  /** @type {LeftLine[]} */
+  const left = [];
+  if (!test) return { delta, left };
+  const every = new RegExp(test.source, 'gu');
+  /** @type {(v: unknown, at: string, held: string | null) => unknown} */
+  const walk = (v, at, held) => {
+    if (typeof v === 'string') {
+      if (!test.test(v)) return v;
+      if (held) { left.push({ thing: at.startsWith('npcs[') ? { kind: 'person', id: String(rec(list(settlement.npcs)[Number(/^npcs\[(\d+)\]/.exec(at)?.[1])]).id) } : { kind: 'part', name: at.split(/[.[]/)[0] }, cause: held, where: at }); return v; }
+      return v.replace(every, () => newName);
+    }
+    if (Array.isArray(v)) { let moved = false; const out = v.map((x, i) => { const y = walk(x, `${at}[${i}]`, held); if (y !== x) moved = true; return y; }); return moved ? out : v; }
+    if (v && typeof v === 'object') {
+      let moved = false;
+      /** @type {Rec} */
+      const out = {};
+      for (const [k, x] of Object.entries(v)) { const y = walk(x, at ? `${at}.${k}` : k, held || (k === '_userEdits' ? 'makers_words_name_old' : null)); if (y !== x) moved = true; out[k] = y; }
+      return moved ? out : v;
+    }
+    return v;
+  };
+  for (const key of Object.keys(settlement)) {
+    if (key === 'npcs') {
+      settlement.npcs = list(settlement.npcs).map((p, i) => {
+        const next = /** @type {Rec} */ (walk(p, `npcs[${i}]`, null));
+        if (next !== p) for (const field of Object.keys(next)) if (next[field] !== p[field]) delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field, cause: 'name_followed' });
+        return next;
+      });
+      continue;
+    }
+    if (key === 'relationships') {
+      settlement.relationships = list(settlement.relationships).map((t, i) => {
+        const next = /** @type {Rec} */ (walk(t, `relationships[${i}]`, null));
+        if (next !== t) delta.push({ op: 'change', thing: { kind: 'tie', id: String(t.id) }, cause: 'name_followed' });
+        return next;
+      });
+      continue;
+    }
+    const value = settlement[key];
+    const next = walk(value, key, NAME_HELD[key] ?? null);
+    if (next !== value) { settlement[key] = next; delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' }); }
+  }
+  return { delta, left };
+}
+
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, title: titleOptions };
+const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, secret: (settlement, card) => secretRows(settlement, card).rows.map((r) => r.what), presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression), temperament: temperamentOptions, title: titleOptions, name: nameOptions };
 
 /** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @param {Rec} settlement @returns {string | null} */
 function currentOf(attribute, card, opts, settlement) {
@@ -388,6 +505,7 @@ function currentOf(attribute, card, opts, settlement) {
   if (attribute === 'presentation') return text(rec(card.presentation).impression) || null;
   if (attribute === 'secret') return text(rec(card.secret).what) || null;
   if (attribute === 'title') return text(card.title) || null;
+  if (attribute === 'name') return bareName(card.name) || null;
   if (attribute === 'temperament') return text(rec(card.personality)[TEMPERAMENT_PARTS[String(opts.part)]]) || null;
   if (attribute === 'tie') { const to = rec(list(settlement.relationships).find((t) => t.id === `tie_${card.id}`)).to; return to == null ? null : String(to); }
   return null;
@@ -425,7 +543,7 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
 
 /**
  * @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
   const listed = personAttributeOptions(settlement, change.id, change.attribute, { part: change.part });
@@ -440,7 +558,12 @@ function apply(settlement, change) {
   let value;
   if (change.value !== undefined) {
     value = text(change.value);
-    if (!options.includes(value)) return { ok: false, code: 'not_an_option' };
+    if (attribute === 'name' && !options.includes(value)) {
+      // a typed name, held as the add holds one (A4, the civility guard)
+      const typed = typedName(change.value, list(settlement.npcs), rec(list(settlement.npcs).find((p) => String(p.id) === String(change.id))));
+      if ('code' in typed) return 'detail' in typed ? { ok: false, code: typed.code, detail: typed.detail } : { ok: false, code: typed.code };
+      value = typed.name;
+    } else if (!options.includes(value)) return { ok: false, code: 'not_an_option' };
   } else {
     if (!options.length) return { ok: false, code: 'no_option' };
     const stream = base.fork(`ask-${ask}`);
@@ -526,6 +649,15 @@ function apply(settlement, change) {
       delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_refused_beside_secret' });
       if (card.stressNote !== note) delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'goal_refused_beside_secret' });
     }
+  }
+  if (attribute === 'name') {
+    // the name set, then every stored line of the present that named the person follows it; the history held and listed
+    const oldName = bareName(card.name);
+    card.name = value;
+    const followed = followName(settlement, oldName, value);
+    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'name', cause: 'attribute_set' });
+    for (const line of followed.delta) if (!(line.thing.kind === 'person' && String(rec(line.thing).id) === id && line.field === 'name')) delta.push(line);
+    left.push(...followed.left);
   }
   if (attribute === 'temperament') {
     const part = change.part === 'flaw' ? 'flaw' : 'temperament';

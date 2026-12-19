@@ -80,7 +80,7 @@ export const COUNTERS_KEY = 'townEditCounters';
 /** A typed person's name is 1 to this many characters (A4, the chair's ruling of 21:32 UTC on 2026-12-18). */
 export const TYPED_NAME_MAX = 60;
 /** A character of the format class, which does not show (A4: a name is visible characters). */
-const FORMAT_CLASS = /\p{Cf}/u;
+export const FORMAT_CLASS = /\p{Cf}/u;
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 

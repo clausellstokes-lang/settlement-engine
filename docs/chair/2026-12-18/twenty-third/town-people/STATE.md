@@ -93,7 +93,8 @@ name measured first and the count sent; an attribute's change writes no history,
     close: `4d56382fa235`. PAUSED (below).
 32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW:
     `e74bb43df01f0880e8c43a3b8876d27d03e6441d`, sent to the town chair.
-33. (P3) THE TITLE (no option fits): this push, sent to the town chair.
+33. (P3) THE TITLE (no option fits): `a27843cb16e19e913e9a58b22c7f7d19cc94b90c`, sent to the town chair.
+34. (P3) THE NAME, its measure sent first: this push, sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -326,6 +327,28 @@ house, the seat, the role, the gender) leaves exactly one, the person's own. So 
 gives NO OPTION (`options: []`, the current beside) and a change is refused: a value `not_an_option`, an ask `no_option`;
 the maker is left with typed words (the Edit kit's quill). Nothing below is reached (choice 42).
 
+THE NAME'S MEASURE (TOWN PEOPLE 6; sent to the town chair before the build): on the fourteen towns, 492 people, no
+namesakes, 3,934 stored strings name a person by whole name (the removal's walk, `wholeNameTest`): ties' `description`
+982, `tension` 974, `npc1Name` 491, `npc2Name` 491; the person's own `name` 492; other cards' `goal` 304, `secret` 56;
+`prominentRelationship` 80 (`phrasing`, `full`, `tension` 20 each; `npc1`, `npc2` 10 each); `stress.cast` 15,
+`stressors.cast` 15; `pressureSentence` 12; the coherence receipt's `judgments` 22. THE HISTORY: none. A person's id
+stands in 1,867 strings (a rename moves none: ids are frozen). No object KEY names a person. The given name alone
+reaches 1,167 further strings, nearly all other people sharing a given name or a common word: not read as the person,
+as the removal does not.
+
+BUILT (TOWN PEOPLE 6): THE NAME (`name`). THE OPTIONS: the pool the simulator draws a person's name from
+(`npcGenerator.js :: pickFirst`): the culture's given names for the person's gender with the culture's family names as
+the town's size slices them (`namePoolOf`, exported; a 'mixed' town's every culture), none another person carries
+(bare form), the person's own left out; the current is the bare name. A VALUE is an option or A TYPED NAME, held as the
+add holds one (A4: `bad_name`, `name_too_long` with detail, the civility guard's `name_refused`, `name_taken`; nothing
+left `not_an_option`). An ask is an even draw among the options (choice 27). THE NAME FOLLOWED (the town chair's word
+(3)): the person's `name` set (`attribute_set`), then every stored string of the present naming them by whole name
+takes the new name in the old one's place (`name_followed`: a person's field, a tie whole, a part whole). HELD AND
+LISTED, one `left` line per string with its address: the history (`history_names_old`), the forge's receipts
+(`receipt_names_old`), the settings (`settings_name_old`), the assistant's and the maker's canon words
+(`words_name_old`: `aiOverlays`, `userCanon`), the maker's own words on any card (`makers_words_name_old`). No history,
+event or tick is written (TC-6). `addPerson.js :: FORMAT_CLASS` is exported (one word) for A4's one source.
+
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
 your kind, with `{ kind: 'add-person', role, institution, name? }` or `{ kind: 'remove-person', id }`. Each reads
@@ -472,6 +495,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
 | (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
 | (P3) THE TITLE: on the fourteen towns, every fifth person: the lister `{ ok: true, options: [], current }`; another person's title as a value refused `not_an_option`; an ask refused `no_option` | `tests/domain/townEdit/personAttributeTitle.test.js` | RED at `e74bb43df01f` (`not_built`) | the town's other titles offered: red; sha `8418484b50eedda9` before and after |
+| (P3) THE NAME: a typed name's refusals (a line break, an unseen character, too long, another's name, blank) and one taken folded; A RECORD MADE FOR IT: the history, the receipt, the assistant's and the maker's words naming the person held equal and each listed by its code and address; on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the bare name, the born name of the pool, no carried name offered; an option, an ask and a typed name through the door: R1, the id kept, the first delta line `attribute_set` on `name`, no present string names the old name, every string that did now names the new one, the held lines listed one for one, history equal; the same ask twice the same | `tests/domain/townEdit/personAttributeName.test.js` | RED at `a27843cb16e1` (`not_built`) | the follow not run: red; the held keys rewritten: red; a carried name offered: red; A4's character check off: red; the pool's slice wrong: red; the maker's words rewritten: red; sha `1e6eff2e17c346f8` before and after (then a lint cleanup, an unused argument, to `10a9c55cf67541eb`) |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -879,6 +903,14 @@ battery already found at birth) and nothing else. Told to the chair.
     `not_built` nor offered from another role's or another house's titles: another title is another face, which is
     the add's and the removal's, not an attribute's.
 
+43. (TOWN PEOPLE 6, P3) The name follows by SUBSTITUTION of the whole name in each present string (the removal's walk
+    run in reverse), not by asking each line's writer again: a line's other words stay as forged. The given name alone
+    is not read as the person.
+44. (TOWN PEOPLE 6, P3) Held, never rewritten: besides the history and the maker's own words, the forge's receipts and
+    settings and the assistant's and the maker's canon words (`aiOverlays`, `userCanon`), each line listed; the name's
+    pool slices the family names by size as `pickFirst` does (a copy of its six shares, pinned by every born name being
+    of the pool).
+
 THE TOWN CHAIR'S ORDER OF 03:46 UTC on 2026-12-19 (TOWN PEOPLE 6's seating): CHOICES 30 TO 37 STAND.
 
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
@@ -933,7 +965,7 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 ## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 6
 
 - `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: `temperament` added beside the five built;
-  cause, the temperament built. Then `title`; cause, the title built.
+  cause, the temperament built. Then `title`; cause, the title built. Then `name`; cause, the name built.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -1001,9 +1033,10 @@ successor on another account starts here alone, at 5a.
 4c. DONE by TOWN PEOPLE 6: THE TEMPERAMENT AND THE FLAW (push 32). STANDING WAITS ON THE TOWN CHAIR'S WORD (asked at
    about 04:00 UTC: the band is fixed by the role and the office, not drawn; the one roll is the figure inside the band,
    printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
-   (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). NEXT: the name
-   (measure first, the count sent). Add `tests/domain/townEdit/personAttributeTemperament.test.js` and
-   `tests/domain/townEdit/personAttributeTitle.test.js` to step 2's list.
+   (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). THE NAME (push
+   34, the measure sent first). NEXT: STANDING on the town chair's word, the last attribute still `not_built`. Add
+   `tests/domain/townEdit/personAttributeTemperament.test.js`, `personAttributeTitle.test.js` and
+   `personAttributeName.test.js` (same folder) to step 2's list.
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
    pools: MEASURE.md (M5) and `npcGenerator.js :: generateSingleNPC`, `poolMap.js :: titleLinesFor`,
