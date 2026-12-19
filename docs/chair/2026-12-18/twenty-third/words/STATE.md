@@ -15,10 +15,29 @@ or `public/` changes on this lane before that ruling.
 
 ## WHERE IT STANDS
 
-- S1 the forging screen: tabled (19 rows: 6 kept, 11 rewritten, 1 gone, 1 held), pictures at 1440 and 390 under `pictures/`; its second pen made 10 marks, each answered in TABLE.md.
-- S3 Edit mode's app words: tabled (82 rows: 44 kept, 12 rewritten, 21 held, 5 moving), the town editor's words read on `lane/town-pages-2026-12-19` at `1398195effaa` (a person's page not built there yet); pictures under `pictures/s3-*`; its second pen made 28 marks, each answered. Measured with the dev server in e2e mode and the e2e suite's mock seam (no real account).
-- S2 the Compendium's new lines: next.
-- S4, S5, THE LETTERS: after S2, in that order.
+- THE WHOLE TABLE STANDS: S1, S3, S2, S4, S5 and THE LETTERS, 138 rows (66 kept, 25 rewritten, 1 gone, 40 held, 6
+  moving), each part with its second pen answered in TABLE.md. Pictures at 1440 and 390 under `pictures/`.
+- S1 pushed at `7a9481c17c8956df45a5e775ade71c63f284a8fa`; S3 at `ec3d069d4871ec8ec1d34df8d40d79e39952d775`; S2, S4,
+  S5 and THE LETTERS in the push after it (its sha in the chair's message).
+- THE CHAIR RULED S1 at 11:58 UTC (Z-22 point 7): rows 1 to 3, 15, 16, 19 kept; 4, 5, 7 to 14 rewritten; 6 gone; 18
+  held; 17 kept, since the strict pass ruled its line (strict C, X2, found on `lane/strict-c-2026-12-16`).
+- NEXT: nothing to build. The chair rules the rows and orders the build; the build waits for that ruling, row by row.
+
+## ROWS THAT ARE ANOTHER'S (for the chair's ruling, by file)
+
+- EDIT TABS 5 (`DossierRail.jsx`, `SectionList.jsx`, the Sharing form's presses): rows 20 to 27a, 61, 62 (MOVING
+  where marked).
+- TOWN PAGES 4 (`lane/town-pages-2026-12-19`, read at `1398195effaa`): rows 84 to 99; a person's page not built there
+  when read.
+- The Compendium's labels (CURES AFTER 15, the town fit's lanes): rows 90, 100 to 109.
+- EDIT PAGE 6's and EDIT KIT 3's closed files (Sharing, the preview, the marks, the editing page): rows 28 to 83.
+- Create's form (rows 15 to 18), the Library's and the Gallery's pages (rows 111 to 121), the header (row 110), the
+  sign-in family (rows 130 to 144, all HELD).
+
+## HELD ROWS, BY NUMBER
+
+18; 27a is listed only; 33 to 37, 39 (its note), 40, 42 to 44, 47, 50 and 51 (their notes), 59, 60, 62 (its note),
+68, 71, 72, 82, 83; 111, 112, 116; 130 to 144.
 
 ## BASE FIGURES
 

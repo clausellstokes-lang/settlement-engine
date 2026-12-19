@@ -21,10 +21,14 @@ Compendium's new lines; S4 the lines the hide orders left; S5 the sign-in dialog
 
 | Part | Lines | Kept | Rewritten | Gone | Held | Moving | App words before | App words after |
 |---|---|---|---|---|---|---|---|---|
-| S1 the forging screen | 19 | 6 | 11 | 1 | 1 | 0 | 39 | 31 |
+| S1 the forging screen | 19 | 7 | 10 | 1 | 1 | 0 | 39 | 37 |
 | S3 Edit mode's app words | 82 | 44 | 12 | 0 | 21 | 5 | 1,217 | 1,149 |
+| S2 the Compendium's new lines | 10 | 8 | 2 | 0 | 0 | 0 | 47 | 46 |
+| S4 the lines the hide orders left | 12 | 7 | 1 | 0 | 3 | 1 | 106 | 105 |
+| S5 the sign-in dialog (every row held; the drafts' figure) | 15 | 0 | 0 | 0 | 15 | 0 | 287 | 275 |
+| THE WHOLE | 138 | 66 | 25 | 1 | 40 | 6 | 1,696 | 1,612 |
 
-(S3's kept count holds its RULED rows; a row with a held note counts as held; a row that is MOVING counts as moving. S3's app words are counted over the table's own line columns, each placeholder one word, the measured lists in parentheses not counted; its change is counted over the changed lines alone, 395 words to 327.
+(S4's app words do not count the Gallery's two tabs that CURES AFTER 15 hides by its own order. S5's figures are its drafts', which build nothing until ruled. S3's kept count holds its RULED rows; a row with a held note counts as held; a row that is MOVING counts as moving. S3's app words are counted over the table's own line columns, each placeholder one word, the measured lists in parentheses not counted; its change is counted over the changed lines alone, 395 words to 327.
 
 App words: the words the app itself prints in the part's reachable states, counting each line once, a town's name
 not counted; a line reached only in the source is counted apart and named in its row.)
@@ -61,7 +65,7 @@ reached it is brushed onto a black blot, and at the end every step stands on one
 | 14 | The step lines, spoken | `PipelineReveal.jsx` 121 to 125, 252 | state | each step's words, read in the live region | REWRITTEN | each step's words as rows 4 to 13 give them | The spoken name follows the printed line (T48-2(a)). |
 | 15 | Create, the forge control while the forge runs (the moment before the screen opens) | `GenerateWizard.jsx` 472 | state | Forging... | KEPT | Forging... | A busy control names the act under way (T48-2(c)); "Forging" is the one list's act. Create's line, tabled here because it stands in the screen's opening moment; not new since the strict pass. |
 | 16 | Create, the failure note's head, when a forge fails (in place of the screen) | `en.js` 166 (`generate.notes.errorRubric`), `GenerateWizard.jsx` 459, 507 | label | Forging failed | KEPT | Forging failed | It says what happened in two words (T48-3(j)). Create's line, not new since the strict pass; tabled for the failed state the start file names. |
-| 17 | Create, the failure note's body, when a forge fails | `en.js` 1082 (`errors.generateFail`), `GenerateWizard.jsx` 240 | error with its remedy | That settlement could not be forged. Try again. | REWRITTEN | Try again. | C7 and W13: its first sentence says its head ("Forging failed") again, and "That settlement" names a thing that was never made. The remedy stays in the one list's form (T49-4(g)), and the control that cures it, "Forge a settlement", stands below the note on the first forge and in the bar after one (E12: a fact a second time). Create's line, not this screen's. |
+| 17 | Create, the failure note's body, when a forge fails | `en.js` 1082 (`errors.generateFail`), `GenerateWizard.jsx` 240 | error with its remedy | That settlement could not be forged. Try again. | RULED | That settlement could not be forged. Try again. | KEPT BY THE CHAIR'S RULING (Z-22 point 7: kept if the strict pass ruled it so): the strict pass ruled it (strict C, row X2, on `lane/strict-c-2026-12-16`). The draft first offered, struck: C7 and W13: its first sentence says its head ("Forging failed") again, and "That settlement" names a thing that was never made. The remedy stays in the one list's form (T49-4(g)), and the control that cures it, "Forge a settlement", stands below the note on the first forge and in the bar after one (E12: a fact a second time). Create's line, not this screen's. |
 | 18 | Create, a recorded refusal in place of the failure note (the daily allowance, a size above the account's) | `primitives/RefusalNotice.jsx`, `en.js` `refusals` | error with its remedy | (the refusal's own lines) | HELD | the same | Not new since the strict pass, and a refusal that names a plan or the sign-in is of the held family (D11): listed, no draft. |
 | 19 | The sealed sheet, the seal | `PipelineReveal.jsx` 256 to 297 | NONE | (no words: the seal is a picture, hidden from screen readers, its `alt` empty) | KEPT | the same | A picture that says nothing a reader needs is rightly silent (T48-3(a): no control is a picture alone; the seal is no control). |
 
@@ -85,7 +89,7 @@ IS WORDED, and the lines behind the paid editor (its "Stop Editing", "Revert to 
 are listed in row 3 alone.
 
 THE TOWN EDITOR'S PAGES are NOT IN THE BASE. Their rows (S3-F) are read by name on `lane/town-pages-2026-12-19` at
-`1398195effaad49c65dda61dc039f565ea206551` (TOWN PAGES 3's closing tip, read at 12:20 UTC): `src/copy/townPages.js`,
+`1398195effaad49c65dda61dc039f565ea206551` (TOWN PAGES 3's closing tip, read on 2026-12-19 before 12:09 UTC): `src/copy/townPages.js`,
 `src/copy/townFit.js`, `src/components/townPages/TownAddingPage.jsx`, `AddMark.jsx`, `TradeMarkFold.jsx`. A PERSON'S
 PAGE IS NOT BUILT AT THAT SHA (TOWN PAGES 4 had pushed nothing past it when read): no row for it.
 
@@ -214,11 +218,105 @@ Read from the source: the marks draw only while Edit mode is on, and the measure
 | 98 | A crisis's reasons and its returns | `townFit.js` 199 to 219 | state (a reason) | {town} already faces this crisis.; Needs a {size} or larger. ...; {town}'s crises were chosen when it was forged.; {town} already has {n} crises, the most a settlement is forged with.; Outside {town}'s themes.; This crisis is not in the Compendium.; Chosen in {town}'s settings.; Added by an event.; An isolated {size} can fall into famine. | KEPT | the same | Each one fact in the present, the one list's "forged". "can fall" is the true modal: an isolated town may or may not. |
 | 99 | A trade good's reasons and facts, an export and an import | `townFit.js` 247 to 315 | state (a reason) | No trade produces this.; {town} already exports it.; {town} is an isolated {size}: nothing leaves it.; {town} is under siege: nothing leaves it.; Needs {resources} nearby.; Nothing is left of the {resources} near {town}.; No institution in {town} works the {resource}.; No institution in {town} makes it.; {town} eats all the food it grows.; Its trade is not at work in {town}.; Its trade in {town} exports two goods, and this is not one of them.; Counted under {good}, which {town} already exports.; Under siege, {town} exports at most three goods, by sea.; Under occupation, {town} exports at most five goods, taxed.; and the imports' four ("already imports it", "imports nothing", "Nothing in {town} needs it.", "Counted under ...") | KEPT | the same | Each one fact in the present. The colon in "{town} is under siege: nothing leaves it." gives the cause, not a reveal (W5 not met). |
 
+## S2. THE COMPENDIUM'S NEW LINES SINCE THE STRICT PASS
+
+The Compendium's Institutions page (`src/components/compendium/CatalogTabs.jsx`, `InstitutionsTab`, with the roll's
+parts in `CompendiumRoll.jsx` and the sizes' words in `src/copy/townFit.js` and `SIZE_LABEL` of
+`src/config/tierFacts.js`): the size filter (TOWN FIT 1, F4), the row of the sizes an institution is made for, the
+fold's "People", and the folds (TOWN FIT 4, unit F). The Compendium's rows are printed by files CURES AFTER and the
+town fit's lanes changed; no catalogue entry is tabled. Read from the source at the base and measured on the dev
+server at 1440 and 390 (`pictures/s2-institutions-*.jpg`). A line older than the strict pass is tabled only where a
+new line changes whether it is true (row 109).
+
+| # | Where | File | Kind | As it stands | Verdict | As it will stand | Reason |
+|---|---|---|---|---|---|---|---|
+| 100 | The size filter, its options | `CatalogTabs.jsx` 521 to 524; `townFit.js` (`ALL_SIZES`); `tierFacts.js` (`SIZE_LABEL`) | label (a pick) | All sizes; Thorpe; Hamlet; Village; Town; City; Metropolis | KEPT | the same | The sizes' own names, smallest first, the smallest a "Thorpe" as the one list has it (T49-4(b)); "All sizes" names what the first pick keeps. The chosen pick is pressed, so a reader's device hears its state. |
+| 101 | The roll's head over the sizes | `CatalogTabs.jsx` 544 (`head="Size"`) | label | Size | KEPT | Size | The name of the column. |
+| 102 | A row's sizes (its floor, and the largest size it is made for) | `CatalogTabs.jsx` 406, 553; `townFit.js` `sizeSpan` | label (a value) | {Size} (one size); {Size} and larger (up to a metropolis); {Size} to {size} | KEPT | the same | Three plain forms, each exactly true of the catalogue's span (C9). "and larger" says the top is open; "to" names both ends. Struck word by word: each is needed. |
+| 103 | The fold's first fact | `CatalogTabs.jsx` 407, 429; `townFit.js` `PEOPLE_LABEL`, `peopleValue` | label; value | People: {n} or more | KEPT | the same | The floor of people a row asks, the reader's word (not "population"); a figure as a figure. |
+| 104 | The fold's fact, an institution's priority | `CatalogTabs.jsx` 430 (and the adding page, row 90) | label | Priority slider | REWRITTEN | Priority | C8, THE WORD THE CONTROL PRINTS: Create's form heads its sliders "Priorities" and names each by its value ("Economy", "Military", ...: `generate/PrioritySliders.jsx` 37 to 47), and the value printed after this label is that word. "slider" names the widget, not the thing. The page's lead, older than the pass, keeps its "priority slider" (it names the control); the adding page follows this row. |
+| 105 | A row's Core mark and its hover | `CompendiumRoll.jsx` 62; `CatalogTabs.jsx` 550, 551 | label; a note | Core; Always appears at this size. | KEPT | the same | Older than the pass, but now read beside a span of sizes: "this size" could be read as any size of the span. C9: this pass could not prove from the code whether a required institution is required at every size of its span or only at its floor, so no rewording is offered; named for the chair. |
+| 106 | The folds | `CompendiumRoll.jsx` 68 to 76 | NONE | (no words: a triangle at the head's right end, down while open and up while folded; the summary speaks the row's name) | KEPT | the same | The fold has no words of its own and needs none: its head is the row's name (the style guide, section 8: FOLDS). |
+| 107 | The count line under a size | `CatalogTabs.jsx` 513 to 517 | state | {n} institutions | KEPT | the same | Under a size it counts the size's rows, which is true. Not new; tabled because the filter is. |
+| 108 | The filter's spoken group | `CatalogTabs.jsx` 521 | NONE | (the row of options has no group name) | KEPT | the same | Each option says its size and its pressed state; a name for the row would be a new line, which this pass does not propose (the owner's rule of 2026-12-19). No line fails for want of it. |
+| 109 | No match, under a search and a size | `CatalogTabs.jsx` 527 to 529 | error with its remedy | No institution matches this search. Clear it to see them all. | REWRITTEN | No institution matches this search. Clear it to see the list. | C9: older than the pass, made untrue by the new filter: with a size picked, clearing the search shows that size's rows, not all of them. The draft is true with or without a size; "again" struck by the second pen (C7). |
+
+## S4. THE LINES THE HIDE ORDERS LEFT: THE LIBRARY, THE GALLERY AND THE HEADER
+
+Measured on the dev server at 1440 and 390, signed out and signed in by the mock seam
+(`pictures/s4-settlements-{out,in}-*.jpg`, `s4-gallery-{out,in}-*.jpg`), with the card's and the folder's menus read
+from the source (`src/components/settlements/SettlementCard.jsx`, `CampaignFolder.jsx`). NOTHING HIDDEN IS DRAWN AGAIN,
+WORDED OR PROPOSED: a hidden line is named only where it explains the line that now stands beside its gap. ON THE BASE
+THE GALLERY STILL DRAWS ITS MAPS AND CAMPAIGNS TABS: their hiding is CURES AFTER 15's order of 2026-12-19, not in the
+base (row 120). The Guide's paragraph that links to Custom content is drawn only while that door is open
+(`HowToUse.jsx` 493), so it stands on no page of the base and has no row.
+
+| # | Where | File | Kind | As it stands | Verdict | As it will stand | Reason |
+|---|---|---|---|---|---|---|---|
+| 110 | The header, both widths, signed out and in (measured) | the header's files (unit J's) | label; action | Forge; Library; Realm; Compendium; Gallery; About; Sign in, or the account's menu ("Account menu, {name}"); the footer's Pricing, Terms, Privacy, Guide, Roadmap | KEPT | the same | No hide order took a line out of the header on the base, and no line there names a hidden thing. The painted words are the owner's (T-49 point 8). |
+| 111 | The Library's head, signed out (measured) | the Library's page | promise (a plan) | Save up to 3 settlements with a free account. | HELD | Save up to 3 settlements with a free account. | D11: a plan's promise. The line beside the gap where the launch skin's buttons stood. Both tests pass: no word struck; the one list's invite form ("a free account", T49-4(c)). |
+| 112 | The Library's head, signed in (measured, a paid maker) | the Library's page | promise (a plan) | Unlimited saved settlements | HELD | Unlimited saved settlements | D11. Kept by both tests as a label of what the plan holds. |
+| 113 | The Library's head, signed in | the Library's page | action | New campaign | KEPT | New campaign | A verb and its object. |
+| 114 | The Library, empty (measured) | the Library's page | state; a note | No saved settlements; Forge your own from a sample. (signed out) / Save a settlement you forge, or forge your own from a sample. (signed in) | KEPT | the same | An empty page: a title that names what is absent and one sentence of how things come to be there (T48-3(f)). Not new since the strict pass; tabled as the lines around the gap. |
+| 115 | A campaign's export menu while the launch controls are hidden (a menu of one) | `CampaignFolder.jsx` 127, 315 | action | Import notes (standing in place of "Books and export") | KEPT | Import notes | The chair's rule: a menu left with one row is not drawn and its row stands in its place (Z-11 point 5 (b)). A verb and its object. |
+| 116 | A campaign's line for a plan the viewer lacks | `CampaignFolder.jsx` 217 | promise (a plan) | Available again with Cartographer | HELD | Available with Cartographer | D11 (a plan). Named because it stands beside the hidden export rows. Draft by C9: "again" says the viewer once had the rows, which this pass could not prove of every viewer who reads it. |
+| 117 | A saved settlement's card, its menu, where "Canonize" is hidden by its switch | `SettlementCard.jsx` 589 to 640 | action | Move to {campaign} / Add to {campaign}; (a new campaign's row); Remove from campaign; Destroy | KEPT | the same | The rows that stand around the gap; each a verb and its object (T49-4(f)). |
+| 118 | A canon settlement's card, its menu's state | `SettlementCard.jsx` 574 | state | Canon. Names locked | REWRITTEN | Canon: names locked | W12: two fragments in a row ("No X. No Y."); one state with its consequence. Reached only by a settlement made canon before the switch closed. |
+| 119 | A saved settlement's card, its edit control (measured in S3's run) | `SettlementCard.jsx` 565; `en.js` 1848, 1849 | action | Edit (spoken "Edit {name}") | KEPT | the same | A verb, its spoken name with its object (T48-3(f)). |
+| 120 | The Gallery's tabs (measured) | the Gallery's page | label | Settlements; Maps; Campaigns | MOVING | (Maps and Campaigns hidden by CURES AFTER 15; not worded) | When the other two are hidden, "Settlements" stands as a row of one tab: whether a tab row of one is drawn is CURES AFTER 15's to build by the chair's order; no word is proposed. |
+| 121 | The Gallery, empty (measured) | `GalleryList.jsx` 152 to 172 | state; action | No settlements yet.; Dismiss (spoken "Dismiss the gallery invitation") | KEPT | the same | Not new since the strict pass; ruled for this page (T-45 point 2 (d)). |
+
+## S5. THE SIGN-IN DIALOG, AS IT STANDS (every row HELD)
+
+Measured on the dev server at 1440 and 390, signed out, the header's "Sign in" pressed (`pictures/s5-signin-*.jpg`);
+the dialog's other states read from `src/copy/en.js` (`auth`, lines 187 to 354). The local build prints its own line
+("Sign-in is off here."), since it holds no server. EVERY ROW IS HELD (the start file, S5): the drafts are by the two
+tests alone, for the chair.
+
+| # | Where | File | Kind | As it stands | Verdict | Draft | Reason |
+|---|---|---|---|---|---|---|---|
+| 130 | The dialog's title and close | `en.js` 188; the dialog | label; action | Sign in; Close | HELD | the same | One word each; T49-4(d). |
+| 131 | The two tabs | `en.js` 219, 218 | label | Sign in; Create account | HELD | the same | The one list's pair. LOOK SITE 4's note stands: the tab and the submit share "Sign in", told apart by what they are and the tab's pressed state (T-48 point 5 (d)). |
+| 132 | The fields | `en.js` 326 to 328 | label | Email; Password; Confirm password | HELD | the same | Labels that stay when typed in (T49-3(g)). |
+| 133 | The password's mark | `en.js` 209, 210 | action | Show (spoken "Show password"); Hide (spoken "Hide password") | HELD | the same | The printed word begins its spoken name in each state. |
+| 134 | Remember me | `en.js` 330 | label | Remember me on this device | HELD | Stay signed in on this device | C8: "Sign in" is the one list's pair, and the draft says what the box does in its words. |
+| 135 | The submit, the reset link, the divider | `en.js` 219, 211, 197 | action; label | Sign in; Reset password; OR | HELD | the same | T49-4(d) ("Reset password"). |
+| 136 | The other ways (measured) | the dialog | action | Sign in with Discord; Sign in with Google; Email me a sign-in link | HELD | the same | The printed words agree with the one list. The copy file's unused "Continue with Discord" and "Continue with Google" (`en.js` 191, 193) are not printed. |
+| 137 | The local build's line | `en.js` 331 | state | Sign-in is off here. | HELD | the same | True of a build with no server; no word struck. |
+| 138 | Create account, its line | `en.js` 189 | one reason beside a request | A free account saves your settlements and opens every size. | HELD | the same | T48-2(b): one reason beside the request. |
+| 139 | The consent | `en.js` 354 | a consent | By continuing you agree to the Terms and Privacy Policy. | HELD | the same | D11 (a consent): the owner's. |
+| 140 | The waits | `en.js` 215, 216 | state | Working...; Sending... | HELD | Signing in...; Sending... | T48-2(c): a wait names the step under way; "Working" names none. |
+| 141 | The link sent | `en.js` 261 | state | Check {email} for a sign-in link. It works for one hour. | HELD | the same | Both tests pass. |
+| 142 | The link's two follow-ups | `en.js` 220, 221 | action | Resend link; Use a different email | HELD | the same | Both tested: each a verb and its object; no word struck. |
+| 143 | The failures | `en.js` 333 to 352, 201 | error with its remedy | Something went wrong. Try again.; That email or password did not work.; Too many attempts. Try again in a few minutes.; No network. Check your connection.; Your email address is not confirmed yet. Check your inbox for the confirmation link.; Your password must be at least six characters.; That email may already have an account. Try signing in, or reset your password.; Those passwords do not match.; Enter a new password to continue.; Enter your email address to continue.; Sign-in did not complete. Try again.; The account was not created. Try again.; Sending the reset link failed. Try again.; The sign-in link was not sent. Try again.; The sign-in did not complete. Try again.; Sign-in failed. Please try again. | HELD | the same, but: "Sign-in did not complete. Try again." for all three forms of that failure (the plain, "The sign-in ..." and "Sign-in failed. Please ..."); "Too many attempts. Try again later."; "Sign in, or reset your password." for "Try signing in, or reset your password."; "Your email is not confirmed. Check your inbox for the confirmation link."; "Enter a new password."; "Enter your email."; "The reset link was not sent. Try again." | T48-3(a) and E12: no "please"; T49-4(g) the one form "Try again"; T48-2(c): no forecast of a wait ("in a few minutes"); T49-4(d): "Sign in" as the pair prints it; C8 one form for one failure, and the field's own word "Email"; C7 "yet" and "to continue" struck. |
+| 144 | Reset password, in the dialog | `en.js` 230 to 240 | action; error; state | Continue; No account was found for that email. Check the spelling, or create an account.; This account has no security question, so it cannot be reset this way. Sign in with an email link instead.; Answer your security question to confirm this account is yours.; Answer; Check answer; Check your email for a reset link.; That answer did not match. Check it and try again.; Too many attempts. Try again in a few minutes.; Account recovery is unavailable. Try again later.; Use a different email | HELD | the same, but "Too many attempts. Try again later." and "... Ask for a sign-in link instead." | As row 143 (no forecast); C8, the "sign-in link" of row 136. "Continue" is allowed between the steps of one flow (T48-3(a)). |
+
+## THE LETTERS (measured at the base)
+
+Measured on the built page of each part, every visible element with words of its own: its size, its ink and the
+contrast of the ink on the nearest opaque ground (the paper `#FBF5E6` where no ground is set), listing what stands
+under the floor of T49-3(a) (a sentence 14 px or more, a small capitals label 12 px or more, nothing under 12, quiet
+text 4.5 to 1 or better). A reading over a blot's mask is not a true contrast and is named so.
+
+| Part | Where | Size | Ink on ground | Under the floor | Whose |
+|---|---|---|---|---|---|
+| S1 | The forging screen, title and steps | 17 px | `#1B1408` on the paper; the paper's tone on the black blot (about 16 to 1, by the drawing) | nothing | FORGING 1, done |
+| S3 | A settlement's page: the bookmark, Sharing, the marks, the editing page | (a settlement's page keeps its own scale) | | listed, not judged (the start file) | |
+| S2 | The Compendium's Institutions page, 1440 and 390 | 14 px the options; 12 px "Size" (small capitals) and the search field's hint at 390 | `#6B5340` on `#F7F0E4`, 6.31 to 1 | nothing. The chosen option's reading of 1.04 to 1 is the paper-tone words measured against the page, not against the black blot they stand on | CURES AFTER 15 |
+| S4 | The Library's head, signed out | 12 px | `#4A3B22` on `#F7F0E4`, 9.56 to 1 | a sentence at 12 px: "Save up to 3 settlements with a free account." (old 12 px, new 14 px) | the Library's page; its lane's, through the chair |
+| S4 | The Library, empty | 12 px | `#2C2210`, 13.80 to 1 | a sentence at 12 px: "Forge your own from a sample." and, signed in, "Save a settlement you forge, or forge your own from a sample." (old 12, new 14) | as above |
+| S4 | The Library's head, signed in | 12 px | `#1B1408`, 16.12 to 1 | "Unlimited saved settlements" at 12 px: a label, so at the floor; passes | |
+| S4 | The Library's samples, their label and facts | 12 px | `#9C8068` on `#F7F0E4`, 3.25 to 1 | quiet text under 4.5 to 1: "Samples", and each sample's size and terrain line (old `#9C8068`, new an ink at 4.5 or more, such as `#6B5340` at 6.31) | as above |
+| S4 | The Library's samples, their descriptions | 12.5 px | `#4A3B22`, 9.56 to 1 | a sentence under 14 px; but a sample's prose is the town's own voice, so it is listed and not judged | |
+| S4 | The Gallery, 1440 | | | nothing measured under the floor | |
+| S5 | The sign-in dialog's title, close and first tab | 18, 14 and 12 px | `#C9A24C` (the gold) on `#FFFBF5`, 2.33 to 1 | quiet text under 4.5 to 1 (old the gold, new an ink at 4.5 or more; the style guide's deeper gold `#AE8222` reads about 3.2 to 1, still under) | the sign-in family: HELD, PAPER 4 at work on its edge |
+| S5 | The sign-in dialog's second tab | 12 px | `#9C8068` on `#FFFBF5`, 3.57 to 1 | quiet text under 4.5 to 1 | as above |
+
 ## THE SECOND PEN
 
 ### Over S1
 
-One read-only helper, given the S1 part and sections C to E of the strict file alone, made 10 marks (12:02 UTC). Each
+One read-only helper, given the S1 part and sections C to E of the strict file alone, made 10 marks. Each
 answered:
 
 | Mark | Row | The mark | Answer |
@@ -236,8 +334,8 @@ answered:
 
 ### Over S3
 
-One read-only helper, given the head and the S3 part with sections C to E of the strict file alone, made 28 marks
-(12:48 UTC), counting a mark on two rows twice; each is answered once below:
+One read-only helper, given the head and the S3 part with sections C to E of the strict file alone, made 28 marks,
+counting a mark on two rows twice; each is answered once below:
 
 | Mark | Row | The mark | Answer |
 |---|---|---|---|
@@ -266,3 +364,30 @@ One read-only helper, given the head and the S3 part with sections C to E of the
 | 23 | 90 | The verdict does not follow. | As mark 12. |
 | 24 | head | Row 62 has a held note, so by the head's rule it is held. | TAKEN: counted as held. |
 | 25 | head | The app words did not match. | TAKEN: recounted over the changed lines alone (395 to 327), and the part's figure moved by that difference. |
+
+### Over S2, S4, S5 and THE LETTERS
+
+One read-only helper, given the head and those parts with sections C to E of the strict file alone, found every
+count true and made 18 marks. Each answered:
+
+| Mark | Row | The mark | Answer |
+|---|---|---|---|
+| 1 | 109 | "again" earns nothing. | TAKEN: "Clear it to see the list." |
+| 2, 3 | 114 | "your own" and "saved" could be struck. | KEPT: lines older than the pass, ruled in the Library's strict unit and tabled only as the lines around the gap; they are not reworded here. |
+| 4 | 116 | HELD with "no draft". | TAKEN: a draft given (mark 5). |
+| 5 | 116 | "again" unproven of every viewer. | TAKEN: "Available with Cartographer" (C9). |
+| 6 | 120 | KEPT does not follow when two of the three tabs are leaving. | TAKEN: MOVING (CURES AFTER 15's order); the counts moved (S4 kept 7, moving 1). |
+| 7 | 121 | "yet" forecasts. | KEPT: ruled for the page (T-45 point 2 (d)); older than the pass. |
+| 8 | 133 | "Hide password" not covered by the reason. | TAKEN: the row now names both states, each printed word beginning its spoken name. |
+| 9 | 139 | "continuing" and "Privacy Policy". | KEPT: a consent, the owner's alone (D11); named for the chair. |
+| 10, 12 | 141, 143 | "one hour" and "six" as figures. | KEPT: the one form of counts in words in these sentences, as row 97 follows the chair's ruling (Z-21 point 2 (3)); the chair rules the form once for the site. |
+| 11 | 142 | No reason. | TAKEN: the reason written. |
+| 13 | 143 | "email address" beside "Email". | TAKEN: "Your email is not confirmed." and "Enter your email." |
+| 14 | 143 | "yet" adds nothing. | TAKEN. |
+| 15 | 143 | Three forms of one failure. | TAKEN: "Sign-in did not complete. Try again." for all three. |
+| 16 | 143 | Two forms of a link not sent. | TAKEN: "The reset link was not sent. Try again." |
+| 17 | 143 | "to continue" earns nothing. | TAKEN. |
+| 18 | 144 | "email link" beside "sign-in link". | TAKEN: "Ask for a sign-in link instead." |
+
+AFTER THE CHAIR'S RULING OF S1 (Z-22 point 7, 11:58 UTC): row 17 is KEPT, the strict pass having ruled its line
+(strict C, row X2); S1's counts moved to 7 kept and 10 rewritten.
