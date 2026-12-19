@@ -55,6 +55,8 @@ stored copy, golden, picture or ceiling).
 - (vi) paper with no mask: HELD for PAPER 5's contact sheet.
 - OUT stays out, by count. account-subscription and checkout-success are money pages: OUT. account-ai: its lines
   named to the chair by message first, read by the chair before any build.
+- account-ai (the chair, 13:12 UTC): its three lines named and read; nothing changes; in the rebuilt FIXES.md they are
+  marked OUT, with the note that line 1 states what is protected and stays as it stands.
 - Point 4: the Compendium's Operations section and its A to Z entries HIDDEN by one switch, drawn only (FOR STRIKING;
   the fix list's next builder builds it); the manifest, its generator and the store's test unchanged.
 - NEXT, MINE: when the chair sends merge 17's sha, run the census again on that tip (build, take P1 to P3, report) and
