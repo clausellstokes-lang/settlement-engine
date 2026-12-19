@@ -138,7 +138,12 @@ page's size. CHOSEN: (b).
 
 ## CHOICES MADE, FOR STRIKING
 
-1. The recipe lives at `src/design/paperEdge.js`, not under `src/design/organic/`: the material law's filter ban scans
+1. THE RECIPE'S PLACE, FOR STRIKING (the chair's ruling of 05:04 UTC: it stands on the condition that the law is held by a
+   case). The case: `tests/design/paperEdgeLaw.test.js` (3): (a) the recipe is read by the generator alone; (b) no sheet
+   applies a paper's image as a filter; (c) the entry carries only the number (`src/design/paperNumber.js`), which writes
+   no image and no filter. RED FIRST: on the base, (a) is red (no reader; the module does not exist there). PLANT: an
+   import of `paperSvg` from the recipe in `src/App.jsx` reds (a); taken out, `src/App.jsx`'s sha256 equal. The recipe
+   lives at `src/design/paperEdge.js`, not under `src/design/organic/`: the material law's filter ban scans
    that folder, and the recipe writes a turbulence inside a mask image (as the wash's generator does). In P1 it runs
    only in the generator.
 2. The tear's strength (the paper keeps 82 to 88 per cent outside the line) and its softness; the wander's two sizes;
