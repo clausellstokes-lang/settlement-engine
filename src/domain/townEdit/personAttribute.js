@@ -15,7 +15,8 @@
  *
  * BUILT SO FAR: `hook` (the person's one plot hook) and `goal` (TOWN PEOPLE 5: its two parts, the season's and the
  * life's, each chosen alone by the change's `part`, 'short' when absent; the lister takes `{ part }` as a fourth
- * argument). The other attributes of the order answer `not_built` until they are built, each by its own step here.
+ * argument) and `presentation` (the three lines of a first impression, chosen by the impression; the lister gives the
+ * rows beside the options, `rows`, and the pool they come from, `pool`: 'title' or 'category'). The other attributes of the order answer `not_built` until they are built, each by its own step here.
  *
  * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
@@ -23,13 +24,19 @@
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { familyOfInstitution } from '../../data/institutionalCatalog.js';
-import { hookPoolFor } from '../../generators/people/poolMap.js';
+import { hookPoolFor, settleTitleLines, titleLinesFor } from '../../generators/people/poolMap.js';
+import { faceOfRole } from '../../data/holderTitleForms.js';
+import { NPC_PLOT_HOOKS, dealingLineFor } from '../../data/npcData.js';
+import { filterDeclared } from '../facts/drawDeclared.js';
+import { birthFactsOf } from '../facts/factsOf.js';
+import { resolveGenerationContentProfile } from '../generationContentProfile.js';
+import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { GOAL_SECRET_REFUSED_CLUSTERS } from '../../data/people/goalSecretRefusals.js';
-import { reflexiveOf } from '../../data/people/personMention.js';
+import { boundReflexives, heldCardLine, reflexiveOf } from '../../data/people/personMention.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -134,13 +141,73 @@ function goalCandidates(settlement, card, part, shortFamily) {
 /** @param {Rec} settlement @param {Rec} card @param {Rec} [opts] */
 const goalOptions = (settlement, card, opts = {}) => goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part)).map((c) => c.text);
 
+/** @typedef {{ impression: string, disposition: string, behaviour: string }} PresentationRow */
+
+/**
+ * THE PRESENTATION'S ROWS: the rows the person's birth draws a presentation from (`npcGenerator.js :: generateSingleNPC`).
+ * A face whose title holds rows of its own (`poolMap.js :: titleLinesFor`, keyed by the face's title as the birth keys it):
+ * those the place admits, each as the simulator's settle step prints it (`settleTitleLines`, the twin's words where its
+ * declaration refuses the row's own), and, as the birth's guard draws (`dealingGuard.js :: presentationOnce`), none whose
+ * "How they deal" line another person prints unless every one is. Else the category's rows (`NPC_PLOT_HOOKS`) the place
+ * admits (`filterDeclared`, the birth's facts), the "How they deal" line keyed to the person's traits (`dealingLineFor`)
+ * and given out by the town's pass (`dealingLinesOfTown`, every other person kept). The person's own row left out.
+ * @param {Rec} settlement @param {Rec} card @returns {{ pool: 'title' | 'category', rows: PresentationRow[] }}
+ */
+function presentationRows(settlement, card) {
+  const config = rec(settlement.config);
+  const institutions = list(settlement.institutions);
+  const tier = String(settlement.tier || 'town');
+  const facts = birthFactsOf({ institutions, config, tier }, resolveGenerationWorldLaw(null, config));
+  const people = list(settlement.npcs);
+  const others = people.filter((p) => p.id !== card.id);
+  const own = text(rec(card.presentation).impression);
+  const face = text(rec(card.institution).title) || text(faceOfRole(card));
+  const lines = titleLinesFor(face);
+  /** @type {PresentationRow[]} */
+  const rows = [];
+  // each row as the person prints it: a line that binds "themselves" to its holder in the person's own form
+  // (`personMention.js :: boundReflexives`, run after the last draw as the forge runs it)
+  const push = (/** @type {PresentationRow} */ r) => {
+    const b = rec(rec(boundReflexives({ ...card, presentation: { ...r } })).presentation);
+    const row = { impression: text(b.impression), disposition: text(b.disposition), behaviour: text(b.behaviour) };
+    if (row.impression && row.impression !== own && !rows.some((x) => x.impression === row.impression)) rows.push(row);
+  };
+  if (lines && lines.presentations.length) {
+    const town = { facts, boundaries: resolveGenerationContentProfile(config).boundaries, held: null };
+    const held = new Set(others.map((p) => heldCardLine(text(rec(p.presentation).behaviour))).filter(Boolean));
+    /** @type {PresentationRow[]} */
+    const admitted = [];
+    for (const r of lines.presentations) {
+      const scratch = { presentation: /** @type {Record<string, unknown>} */ ({ ...r }), secret: null };
+      settleTitleLines(scratch, face, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (town)));
+      if (scratch.presentation.impression === r.impression) admitted.push({ impression: r.impression, disposition: r.disposition, behaviour: text(scratch.presentation.behaviour) });
+    }
+    const free = admitted.filter((r) => !held.has(heldCardLine(r.behaviour)));
+    (free.length ? free : admitted).forEach(push);
+    return { pool: 'title', rows };
+  }
+  const pool = /** @type {Record<string, ReadonlyArray<Rec>>} */ (/** @type {unknown} */ (NPC_PLOT_HOOKS));
+  const kept = filterDeclared(pool[text(card.category)] || pool.other, { facts, poolId: 'npcData:NPC_PLOT_HOOKS', surface: 'npcs', drawKind: 'R' });
+  const keep = new Set(others.map((p) => String(p.id)));
+  const seed = settlement._seed ?? settlement.id;
+  for (const s of kept.map(rec)) {
+    const disposition = text(s.disposition);
+    const row = { impression: text(s.impression), disposition, behaviour: dealingLineFor(disposition, /** @type {Parameters<typeof dealingLineFor>[1]} */ (rec(card.personality))) };
+    const trial = people.map((p) => (p.id === card.id ? { ...p, presentation: { ...rec(p.presentation), ...row } } : p));
+    const dealt = rec(dealingLinesOfTown(trial, String(seed), { keep }).find((p) => p.id === card.id));
+    push({ ...row, behaviour: text(rec(dealt.presentation).behaviour) || row.behaviour });
+  }
+  return { pool: 'category', rows };
+}
+
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions };
+const LISTERS = { hook: hookOptions, goal: goalOptions, presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression) };
 
 /** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @returns {string | null} */
 function currentOf(attribute, card, opts) {
   if (attribute === 'hook') return (Array.isArray(card.plotHooks) && text(card.plotHooks[0])) || null;
   if (attribute === 'goal') return text(rec(card.goal)[String(opts.part)]) || null;
+  if (attribute === 'presentation') return text(rec(card.presentation).impression) || null;
   return null;
 }
 
@@ -148,7 +215,7 @@ function currentOf(attribute, card, opts) {
  * The options for one attribute of one person, drawing nothing.
  * @param {Rec} settlement the town's record @param {unknown} id @param {unknown} attribute
  * @param {{ part?: unknown }} [opts] for the goal, its part ('short' when absent, or 'long')
- * @returns {{ ok: true, options: string[], current: string | null } | { ok: false, code: string }}
+ * @returns {{ ok: true, options: string[], current: string | null, rows?: PresentationRow[], pool?: string } | { ok: false, code: string }}
  */
 export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const word = typeof attribute === 'string' ? attribute : '';
@@ -161,6 +228,10 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const part = opts?.part === undefined ? 'short' : opts.part;
   if (word === 'goal' && !GOAL_PARTS.includes(/** @type {string} */ (part))) return { ok: false, code: 'unknown_part' };
   const o = word === 'goal' ? { part } : {};
+  if (word === 'presentation') {
+    const { pool, rows } = presentationRows(rec(settlement), card);
+    return { ok: true, options: rows.map((r) => r.impression), current: currentOf(word, card, o), rows, pool };
+  }
   return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o) };
 }
 
@@ -198,6 +269,11 @@ function apply(settlement, change) {
   if (attribute === 'hook') {
     card.plotHooks = [value];
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'plotHooks', cause: 'attribute_set' });
+  }
+  if (attribute === 'presentation') {
+    const row = ('rows' in listed && listed.rows ? listed.rows : []).find((r) => r.impression === value);
+    card.presentation = { ...rec(card.presentation), ...row };
+    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'presentation', cause: 'attribute_set' });
   }
   if (attribute === 'goal') {
     const part = change.part === 'long' ? 'long' : 'short';
