@@ -74,11 +74,15 @@ by itself; the next chair rules on each step.
    MERGE's rounds: Z-12 points 4 and 5 (the one security run may be split in three on one tree checked by its hash).
    EDIT MODE's parts, the rule of the switch and what its round still needs: Z-12 point 7. THE LANDING'S FOG is built
    and shown: Z-12 point 8. What the chair owes: Z-12 point 13.
-14. SINCE Z-13 (2026-12-19): THE THIRTEENTH MERGE'S SECOND AND THIRD ROUNDS ARE PUSHED (Z-13 points 1 and 2); the
-   combined copy's tip and its one new item, (26), are named there. THE OWNER'S THREE ORDERS OF THE NIGHT, letter for
-   letter, with the chair's decisions and who builds each: Z-13 points 3 and 4. THE SHARING PAGE'S BUILDER, its new
-   line on Private and its successor's first unit: Z-13 point 5. THE SERVER'S BUILDER and the crossing's step: Z-13
-   point 6; a successor is owed for it, with one cure more that goes by message only (Z-13 point 9), and that order
-   reaches a next chair in the owner's private hand-over, like point 8 above. THE TOWN CHAIR'S BOUND as ruled, and the
-   owner's two words in its chat: Z-13 point 8. What Edit mode's round still needs: Z-13 point 9. What the chair owes
-   and what the owner has seen: Z-13 point 12.
+14. SINCE Z-14 (2026-12-19): READ Z-14 FIRST, THEN Z-13. THE OWNER'S ORDERS OF THE NIGHT'S LAST HOUR, letter for
+   letter, with the chair's decisions: no straight edge on any paper, every paper and ink blot its own, no button
+   shows its box, a parchment texture on trial (Z-14 points 1 to 4, built by PAPER 1 and BLOT EACH 1); one rule for
+   narrow and wide pages (point 5); one control of the Library removed, and what that settles for the town editor
+   (points 6 and 7); the Surveyor's button hidden (point 8). THE SERVER'S CROSSING IS READ WHOLE AND STANDS, and its
+   successor holds one cure more that goes by message only (point 9): that order reaches a next chair in the owner's
+   private hand-over, like point 8 above. The Sharing form's line for a town shared before the new rules (point 10);
+   the section links and what is ordered beyond them (point 11); the fix list's six units in order (point 12); the
+   town chair's state (point 13); what the next merge is and what Edit mode's round still needs (point 14); the tips
+   (point 15); what the chair owes and what the owner has seen (point 16). EARLIER, STILL TRUE: the thirteenth merge's
+   three rounds (Z-13 points 1 and 2), the owner's three orders before these (Z-13 points 3 and 4), the town chair's
+   bound (Z-13 point 8).

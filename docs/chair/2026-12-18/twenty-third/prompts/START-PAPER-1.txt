@@ -1,0 +1,152 @@
+PAPER 1's START FILE (a look builder of the twenty-third chair; the text of point 5 of its seating message after the
+words that open it; written 04:28 UTC on 2026-12-19)
+
+WHY YOU ARE SEATED. On 2026-12-19 the owner wrote three notes on the site's paper, letter for letter. At 03:44 UTC, on
+a picture of the landing's first scene: "Also the paper in the landing page has straight edges. Make them organic". At
+03:47 UTC: "For the entire website no straight edges in the paper. Make it a mixture of fade and torn as we have done.
+Also no paper's fade or tear should look the same as another's. The same thing with the ink blot buttons, every single
+one is unique to each other." At about 03:56 UTC: "Also make sure every paper organically fades into the filter it's
+over, seamlessly, not rushed. It makes it easier in the eyes. And last thing, give each paper... appropriate medieval
+texture. What are your thoughts to that?" The chair answered with the points below and told the owner that it is being
+built so, to be shown built, old beside new, for the owner to strike. THE BLOTS ARE NOT YOURS: another builder, BLOT
+EACH 1, is seated beside you for them. It is look work on THE FAST TRACK (X-7 point 2 (c) to (i) of the twenty-first
+chair's file, `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the chair's record, which you read
+whole): one merge, fix afterwards.
+
+WHAT THE OWNER SEES TODAY (the chair read it in the code and measured the landing; you measure the rest in the built
+site). A page's paper is one flat sheet of the paper's tone (`--sem-page-bg`) cut by a generated mask:
+`scripts/generate-wash-outlines.mjs` writes one sheet of rules for each name in `WASH_NAMES`
+(`src/config/pageBackgrounds.js`) into `src/styles/wash/wash-<name>.css`, guarded by its `--check` and by
+`tests/build/washOutlines.test.js`; the script's head says how an outline is made (a field that falls across a band at
+each side, head and foot, moved by noise, then eased) and why its settings are what they are. SO THERE IS ONE OUTLINE
+FOR EACH KIND OF PAGE, sixteen in all: every Compendium page wears the same edge, and every settlement's page the
+same. The landing lays its cream scenes on four sheets (`.sf-home-sheet`, `src/styles/siteLate.css`) which ALL FOUR
+wear the one outline of `wash-home.css`. The chair inked that outline at 1440 by 900: each sheet's paper is a rounded
+rectangle whose sides are long shallow waves under one even blur, so on cream against a painting it reads as a
+straight edge. The owner's earlier words stand beside the new ones (Y-42 of the twenty-second chair's file,
+`docs/chair/2026-12-17/twenty-second/CHAIR-HANDOFF-TWENTY-SECOND.md` on the chair's record: the paper's emergence as
+"a mix of paper or unfinished canvas"; Y-23 point 3 of the same file: a band too narrow "read as a straight edge with
+rough bits" and was refused). Read both entries whole.
+
+READ FIRST, WHOLE: `scripts/generate-wash-outlines.mjs`, `src/config/pageBackgrounds.js` and
+`tests/build/washOutlines.test.js`; `src/styles/siteWash.css` (its head is the law of the wash);
+`src/styles/siteLate.css` and `src/styles/siteGrammar.css`; two generated sheets (`wash-home.css`,
+`wash-compendium.css`); the material law's own files, `src/design/organic/material.js`, `scripts/gen-paper-grain.mjs`
+and `tests/design/organicMaterial.test.js` (what it bans, what it weighs, and why the grain is baked ahead of time);
+`src/App.jsx` where it gives a page's wrapper its wash; `src/components/home/LandingBelowFold.jsx`; the first-paint
+cases; `tests/build/blotOutlines.test.js` and `scripts/generate-blot-outlines.mjs` only to see which of the wash
+script's exports the blots use (they are not yours to change); and `docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md`
+on the chair's record.
+
+THE POINTS, as given to the owner. They are your design:
+
+(1) NO SIDE OF ANY PAPER READS AS A LINE, at desk width or at a phone's. A paper is every surface in the paper's tone
+   that has an edge against something that is not paper: a page's sheet, the landing's four sheets, the forging
+   screen's sheet, a settlement's page, and the papers inside pages (a box at the sheet's side, a pop-up, a card that
+   lies on a painting). The edge wanders deep enough, and at more than one size of wave, that an eye finds no straight
+   run in it.
+
+(2) THE LONG, UNHURRIED FADE IS THE BASE ON EVERY PAPER. The paper thins into what it lies over across a wide band,
+   eased at both ends, with no place where an eye finds where it starts or stops. This is the owner's "seamlessly, not
+   rushed", and it comes first wherever a choice must be made.
+
+(3) THE TEAR IS A SOFT ACCENT INSIDE THAT FADE, NEVER A HARD CUT. Along stretches of the edge, inside the fade, the
+   paper's strength steps a little along a ragged line, as a torn deckle's fibres show; where there is no tear the
+   fade runs clean. The share of torn stretches and their places differ from paper to paper. Nothing crisp: a tear
+   that an eye reads as a cut line is a fault.
+
+(4) WORDS NEVER STAND ON THINNED PAPER. Under every word, control and picture of a paper's content the paper stands at
+   its full strength, as today or better; the fade and the tear live outside the content's box. NO BOX MOVES: every
+   sheet's box, its content and everything measured from it stand to the pixel where they stand on your base (the edge
+   is painted past the box and takes no room), shown by measure.
+
+(5) EVERY PAPER ITS OWN EDGE. No two papers on the site wear the same outline. A page's sheet takes its number from
+   its address, so each Compendium page differs from the next and each settlement from every other (where an address
+   does not tell two settlements apart, the settlement's own id); a paper that repeats takes its number from what it
+   is (each landing scene its own; a box, a pop-up or a card by its own name or id). The same paper has the same edge
+   every time it is opened.
+
+(6) THE RECIPE IS WRITTEN AHEAD OF TIME; EACH PAPER FEEDS ITS OWN NUMBER INTO IT. The outline's recipe lives in ONE
+   module that the generator and the page both use; nothing about an edge is typed by hand. NO LIVE FILTER ON ANY
+   ELEMENT, as the material law has it: an outline is an image the browser draws once for a size, never a filter that
+   runs while the page paints or scrolls. THE EDGE A PAPER SHOWS AT ITS FIRST PAINT IS ITS OWN, FINAL ONE: no jump
+   from a shared outline to its own. The generated sheets stay as the edge where no script runs. How the number
+   reaches the paint (the recipe run at render for the wrapper's own mask, or numbers alone that place long generated
+   strips of edge) is yours to choose BY MEASURE: say in (P0) what each costs.
+
+(7) THE BLOTS' OUTLINES DO NOT MOVE BY YOUR HAND. The blots' generator uses exports of the wash script: what those
+   exports return stays equal to the byte (its `--check` and `tests/build/blotOutlines.test.js` stay green as
+   written). Your recipe is a NEW function beside them.
+
+(8) THE FIRST PAINT IS NOT HEAVIER THAN IT MUST BE, AND NO CEILING IS RAISED. Measure the page, its first style sheet
+   and the entry's closure on your base and on your tip; say the difference in bytes in each message. A rise of more
+   than a few hundred bytes: find a later place for the code and say why it cannot go there.
+
+(9) LESS MOTION, PRINT AND A PHONE: an edge is still; it never moves. Print keeps plain paper as today. At a phone's
+   width say in (P0) what a paper's edge is today (which sides dissolve) and keep the points above for the sides that
+   show.
+
+(10) THE TEXTURE IS PARCHMENT, AND IT IS A TRIAL ON THREE PAGES FIRST. Not paper grain: calf skin. Uneven tone in soft
+   clouds; tiny hair specks in patches; the edges a little darker and yellowed, as a skin's are. FAINT UNDER WORDS
+   (every contrast floor holds, by measure), stronger in margins and toward the edge; lightest on forms and tables;
+   each paper shows its own patch (its number places it). MADE AHEAD OF TIME BY A SCRIPT, as the grain is: generated
+   tiles, never a filter in the browser, never made from or laid over one of the owner's paintings; the material law's
+   weights are not raised (if a tile cannot fit its ceiling, send the chair the measure and build nothing past it).
+   BUILD IT ON THREE PAGES ONLY (the landing's first cream scene, one Compendium section page, one settlement's page),
+   behind one name the owner can strike, and show it old beside new before it goes anywhere else.
+
+(11) NO WORD ON ANY PAGE CHANGES, and nothing else of any page: the paintings, the veil's tone and strength, the fog's
+   motion on the landing, the footer.
+
+(P0) MEASURE, then one message to the chair (at most 400 words and one table), and build on in the same turn: THE
+CENSUS OF PAPERS, a row a paper: where it is drawn (file and rule), what outline it wears today and who else wears the
+same, the band's width at each side in px at 1440 by 900 and at 390, and whether a side reads straight (ink each
+outline: the mask painted black on white, one picture a paper; define ONE measure of straightness from the inked
+contour, such as the longest run that stays within a few px of a line, and say its figure for every paper); what the
+first paint weighs; what one outline costs the browser to draw at a page's size; which cases pin an outline's bytes or
+sha256 (by name); and the two ways of point (6) with what each costs.
+
+(P1) THE LANDING, FIRST: its four sheets, each its own edge by points (1) to (5). Pictures; send the chair the sha and
+go on. The landing's lower part is not mounted at a phone's width and stays so.
+
+(P2) THE RECIPE AND EVERY PAGE'S SHEET: the one module, the generator ported to it for the sheets it writes, each
+page's own number at its first paint. Pictures of two Compendium pages side by side and of two settlements side by
+side, so that the difference shows; send the sha and go on.
+
+(P3) THE TEXTURE'S TRIAL on the three pages of point (10). Pictures old beside new, and one picture enlarged four
+times of a patch under words and of a margin; send the sha. THIS MESSAGE ENDS YOUR TURN: the chair looks, shows the
+owner, and says whether it spreads.
+
+(P4) THE PAPERS INSIDE PAGES, in the order of your census, on the chair's word after (P3).
+
+CASES, red first on your base, each with a plant that reds it, taken out with the file's sha256 shown equal: no side
+of any paper of the census reads straight (your measure of (P0), on what a browser paints, in a spec under `e2e/`
+where a unit case cannot read it); no two papers of the census wear the same outline (the pages of a census of
+addresses: three Compendium pages, three settlements, the landing's four scenes, two pages of other kinds); the same
+paper's outline is the same after a reload; the paper stands at full strength under every line of content on those
+pages; no box moved; nothing moves on a still page; the blots' outlines equal to the byte; the first paint's figures.
+A case that pins an outline's bytes or its sha256 is RE-AIMED old beside new in STATE, or named FOR THE OWNER'S
+SIGNING where it is a stored picture or a signed figure; none is weakened, deleted or given more time.
+
+PICTURES from the BUILT site (`vite build --mode e2e`, then `vite preview`), never the dev server, at 1440 by 900 and
+at 390 wide, old beside new, on your base and on your tip: each under
+`docs/chair/2026-12-18/twenty-third/paper/pictures/` on your lane with a README in plain words, AND ONE CONTACT SHEET
+FOR EACH UNIT (old and new side by side, labelled): the chair looks at the sheets first, then shows the owner. No
+picture carries the two rows known by their catalogue ids.
+
+WHAT IS NOT YOURS: any file under `supabase/`; the blots (`src/styles/blot.css`, `src/styles/blot/`,
+`scripts/generate-blot-outlines.mjs`, `src/components/primitives/Button.jsx`: BLOT EACH 1's); the rows of widths in
+`VIEW_GROUNDS` (the list TO FIX AFTERWARDS, on `lane/cures-after-2026-12-17`, moves pages between the narrow and the
+wide sheet now: you change no row's `width`, and you say every line you change in `src/config/pageBackgrounds.js` in
+STATE under FOR THE MERGER); the fog's motion and its banks on the landing; the content of any page; any painting. The
+Edit mode builders change a settlement's page now: on that page you change the paper's rules alone, and you say each
+changed line in STATE under FOR THE MERGER.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/paper/STATE.md` on your lane: the census; what is built; each case
+with its red first and its plant; the re-aimed cases old beside new; CHOICES MADE, FOR STRIKING; FOR THE MERGER; FOR
+THE OWNER'S SIGNING; and the RESUME PLAN at its foot, current AT EVERY PUSH and written for a builder on another
+account that holds none of this account's messages. Push each unit as it stands, send the chair its sha, and go on in
+the same turn; a question ends your turn; (P3)'s message ends your turn. THIS ACCOUNT'S WEEKLY ALLOWANCE IS SHORT AND
+A STOP MAY COME WITHIN A FEW HOURS: prove a unit by its cases run by name, run no whole gate of your own where the
+push's hook runs it, and push (P1) before you start (P2). Near your line, close as a successor's start file says:
+STATE whole, its RESUME PLAN current, every commit pushed, one message to the chair.

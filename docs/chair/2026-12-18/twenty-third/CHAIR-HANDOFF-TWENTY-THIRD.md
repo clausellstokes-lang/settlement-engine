@@ -1571,3 +1571,167 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     list; one ordered list of the release's steps that are the owner's; then the weight rule's builder once the look
     is joined, stage two, and N-145. THE OWNER HAS SEEN, in pictures: the six of point 1, the Sharing page's links
     (point 4), the fog's three pairs (point 2).
+- **Z-14 THE OWNER'S ORDERS OF 03:44 TO 04:22 UTC: NO STRAIGHT EDGE ON ANY PAPER, EVERY PAPER AND EVERY INK BLOT ITS
+  OWN, NO BUTTON SHOWS ITS BOX AND THE POINTER WAKES IT ANYWHERE IN ITS AREA, A PARCHMENT TEXTURE ON TRIAL, ONE RULE
+  FOR NARROW AND WIDE, ONE CONTROL OF THE LIBRARY REMOVED, THE SURVEYOR'S BUTTON HIDDEN; THE CROSSING READ WHOLE AND
+  STANDING; THREE SUCCESSORS AND TWO NEW BUILDERS (written 04:32 UTC on 2026-12-19).**
+  - 1. THE OWNER'S WORDS ON THE PAPER AND THE BLOTS, letter for letter. At 03:44 UTC, on the chair's picture of the
+    landing's first scene: "Also the paper in the landing page has straight edges. Make them organic". At 03:47 UTC:
+    "For the entire website no straight edges in the paper. Make it a mixture of fade and torn as we have done. Also
+    no paper's fade or tear should look the same as another's. The same thing with the ink blot buttons, every single
+    one is unique to each other." At about 03:56 UTC: "Last the the buttons still have the box border (which contains
+    the ink blot) not to show those borders, but when the mouse comes into that area do the animations take effect.
+    Like I don't want to always have to land my mouse on the words exactly before it turns black indicating it's a
+    button but in the reasonable area around it. Also make sure every paper organically fades into the filter it's
+    over, seamlessly, not rushed. It makes it easier in the eyes. And last thing, give each paper... appropriate
+    medieval texture. What are your thoughts to that?"
+  - 2. THE CHAIR'S MEASURE on the combined copy at `5c76a110ed2d` (read in the code; the landing inked at 1440 by
+    900). `scripts/generate-wash-outlines.mjs` writes ONE outline for each name in `WASH_NAMES`, sixteen in all, so
+    every Compendium page wears one edge and every settlement's page one; the landing's four sheets (`.sf-home-sheet`)
+    all wear the one outline of `wash-home.css`, a rounded rectangle whose sides are long shallow waves under one even
+    blur: on cream it reads straight. `scripts/generate-blot-outlines.mjs` writes TWELVE outlines, two families of
+    six, dealt by a button's place among its siblings; a lone button always wears the first of its family, and four
+    other sheets draw a button's ink by one fixed outline. The black under the pointer (BLOT 1's law) answers only
+    inside an element's own box, which for a line of words is the words, while the patch that turns black reaches past
+    it. A blot is a plain box with a line until its late sheet arrives; a button with a look of its own keeps its box.
+  - 3. THE CHAIR'S DECISIONS, as told to the owner (each the owner's to strike). (a) No side of any paper on the site
+    reads as a line, at desk width or a phone's. (b) THE LONG, UNHURRIED FADE IS THE BASE ON EVERY PAPER; THE TEAR IS
+    A SOFT ACCENT INSIDE THAT FADE, NEVER A HARD CUT (the chair first gave fade and tear equal weight and corrected
+    itself to the owner after the words "seamlessly, not rushed"). (c) Words never stand on thinned paper; no box
+    moves. (d) Every paper its own edge: a page by its address, a repeated paper by what it is; the same paper the
+    same edge every time. (e) Every blot its own outline from its own number; no fixed set. (f) No button shows its
+    box; THE AREA THAT TURNS BLACK IS THE AREA THAT REACTS; two neighbours' areas never overlap; the keyboard's focus
+    ring stays, for the keyboard alone. (g) One earlier rule of the look gives way and the owner was told so: an
+    outline is no longer picked from a ready-made set; the recipe is written ahead of time and each paper and button
+    feeds its own number into it; there is still no live filter on any element. (h) THE TEXTURE, the chair's position:
+    yes, as PARCHMENT, not paper grain: uneven tone in soft clouds, tiny hair specks in patches, edges a little darker
+    and yellowed; faint under words, stronger in margins; each paper its own patch; lightest on forms and tables; made
+    ahead of time by a script, never from or over a painting; BUILT ON THREE PAGES FIRST (the landing's first cream
+    scene, one Compendium section page, one settlement's page) and shown old beside new before it spreads. (i) The
+    chair's order of work, told to the owner with its reason: the pointer's area and the boxes first (felt in the
+    hand), the paper's edges on the landing first, every blot unique LAST (the least gain for its cost).
+  - 4. TWO NEW BUILDERS FOR IT, both made at the combined copy's tip `5c76a110ed2d89b59ebde6da8c25565f30a126fb`, look
+    work on the fast track. PAPER 1 on `lane/paper-2026-12-19` (start file `prompts/START-PAPER-1.txt`: the census of
+    papers with one measure of straightness; the landing's four sheets first; the one recipe and every page's own
+    number at its first paint; the texture's trial, whose message ends its turn; then the papers inside pages on the
+    chair's word; the blots' outlines equal to the byte by its hand; no ceiling raised). BLOT EACH 1 on
+    `lane/blot-each-2026-12-19` (start file `prompts/START-BLOT-EACH-1.txt`: the censuses of areas and of boxes; (B1)
+    the area and the boxes; (B2) every blot its own outline, whose message ends its turn; it touches no component of
+    another builder and deals by the selectors the late sheet already names). Their seating messages are filed with
+    the next entry.
+  - 5. THE OWNER'S ORDER ON NARROW AND WIDE, at about 04:10 UTC, letter for letter: "I would ask that you set
+    consistent rules on what pages get narrow layout/format vs wide". THE CHAIR'S RULE, as told to the owner. NARROW
+    (the reading sheet) is a page that is read: one column of words, one form, one entry, one roll of names. WIDE (the
+    working sheet) is a page that is worked on or looked across: things stand side by side on it at desk width (a grid
+    of cards, a table of several columns, a tool with a panel beside it). THE TEST: at desk width, does anything on
+    the page need to stand side by side? A wide paper is filled side to side, and narrow text never stands on wide
+    paper; one page, one width, top to foot, whatever stands on it; all pages of one kind one width; a settlement's
+    page and the landing keep their own; at a phone's width the two are the same. THE PAGES: narrow are Terms,
+    Privacy, Refunds, About, the Guide, the Roadmap, every Compendium section and entry, the First Hundred, the
+    Founders' Hall, the mail pages of sign-in, the purchase's result page, the page not found, the DM screen with no
+    settlement open; wide are Create's first screen and two forms, the Library, the Gallery's list and hubs, Pricing,
+    the Account (a list of its parts stands beside its content), the Compendium's front page. THE CHAIR'S MEASURE at
+    1440: Create, the Library and the Compendium's front page are filled (the words reach from 248 to about 1192);
+    PRICING's words stop at 952 over its whole length, a quarter short: by the rule its layout must fill, and no word,
+    figure, price, promise or order of plans changes. Built by the fix list's builder as its unit C4, with one case
+    that holds the rule on the built site.
+  - 6. THE OWNER'S ORDER ON ONE CONTROL OF THE LIBRARY. In the town chair's chat (passed to the chair by that session,
+    letter for letter): at about 03:39 UTC "What do you mean by regeneration?"; at about 03:48 UTC "Remove the
+    regenerate button. Because now they have access to direct edit abd can go back to the create page"; at about 04:07
+    UTC, to that chair's question whether the Library detail's button is the one meant, "Yes, remove the Apply Saved
+    Configuration & Regenerate button". THE CONTROL, by measure: `src/components/SettlementDetail.jsx`, in the block
+    the Library's detail shows in its edit state, the button with those words and the line beside it (lines 538 to 545
+    at `5c76a110ed2d`); its press calls `src/components/SettlementsPanel.jsx :: onLoad`, which loads the saved town's
+    settings and its four bags of switches into the create page and goes there; IT FORGES NOTHING ITSELF (the town
+    chair had told the owner it forged the town again, and corrected that to the owner). DECIDED: that control and its
+    line leave the page, built by the fix list's builder as its unit C5, with a reading of whether any other control
+    loads a saved town's settings into the create page. THE OTHERS STAY and the owner was told which, for striking:
+    the reroll of a town's people and of its history, the draft's own verb on the create page, the narrative's paid
+    verbs, the Realm map's. The chair told the owner the one loss: a new town can no longer be started from a saved
+    town's settings.
+  - 7. WHAT THAT ORDER SETTLES FOR THE TOWN EDITOR (the chair's word to the town chair at 03:58 and 04:19 UTC). Once
+    the control is gone, no control found loads a saved town's settings into the create page; so an edit of a saved
+    town never changes what the create page shows. DROPPED: the door's mirror of an editor's change into the forge's
+    settings for the create page, and the rule of the three fields beside it; the mirror's commit on the people's lane
+    (`4d56382fa235`) is undone by one new commit, ordered by the town chair. STANDING, as pushed: the editor's own
+    write of the settings' row, which the simulator's tick reads (the town chair's TC-4 point 2). If the fix list's
+    reading finds another road to the create page, the chair looks again.
+  - 8. THE OWNER'S ORDER ON THE SURVEYOR'S BUTTON, at about 04:22 UTC, letter for letter: "Hide the ask the surveyor
+    button for now". By measure it is the tab at the window's left edge drawn "Ask the Surveyor"
+    (`src/components/surveyor/SurveyorDoor.jsx`, mounted by `src/components/FloatingAffordances.jsx` beside the
+    feedback widget). DECIDED: hidden, not removed, by ONE SWITCH OF ITS OWN in the launch family
+    (`src/lib/launchGate.js`), closed unless explicitly opened, which does NOT follow the purchases' switch: the owner
+    opens it by hand. Only the button goes; the Surveyor's panels, its gate, the Account's parts and every line about
+    a plan or a price stand untouched; every other control that opens one of its panels is listed by the builder and
+    ruled by the chair. Built by the fix list's builder as its unit C6.
+  - 9. THE SERVER'S BUILDER. EDIT MODE 10 closed at `lane/edit-mode-2026-12-17`
+    `68b71cbb04608269a80034b6eaae8de9fed40225`. THE CHAIR READ ITS WHOLE WORK ON THE CROSSING AND IT STANDS: the
+    signal that a copy was taken under the new rules, written at a press and at a share that begins and answered by
+    the listed read, the players' read and the status (`8ef0265d..be32844b97e0`); the step of migration 225 that runs
+    once over every row and widens nothing, with its cases (nothing widens, with a positive control; the copy and the
+    row's time untouched; idempotent), and the two older cases re-pointed to both halves (`be32844b..68b71cbb0460`).
+    The guarantee stands on the record in one sentence (Z-13 point 6). Its fourteen unit files red on its lane and on
+    its base alike are tabled in its STATE and are judged on the merged tree. EDIT MODE 11, its successor, was seated
+    at 04:03 UTC on that tip (`seats/SEAT-EDIT-MODE-11.txt`, the public part), with one unit by message alone, by
+    label the read's cure F2-B, whose guarantee in one sentence is: while any power's card is closed, the read sends
+    no power's share, and a card sent by its name alone stands after the others in its list. It also classes the two
+    reds the Sharing page's builder named.
+  - 10. THE SHARING PAGE. EDIT PAGE 5 pushed three units on `lane/edit-page-2026-12-18`, each read whole by the chair
+    and standing: G1 at `889d5c74bc61adc8e44f5fee3be6a1d450d7c1ae` (the readers' pages follow the server's rule on a
+    copy pressed under the new rules, and draw an older copy as before;
+    `tests/security/editPagePressedSignal.pglite.test.jsx`); the focus on a picked part's label at `209274fe38cc`; and
+    U5-C at `293ed2158f58d57f52794b6cf998a1065ddf5661`, upon one plain merge of the server's lane at `68b71cbb0460`:
+    THE FORM'S LINE FOR A TOWN SHARED BEFORE THE NEW RULES, drawn in the status line's place while the status answers
+    that the served copy is from before. The chair's words (held words, approved under the owner's deferral, the
+    owner's to strike; `src/copy/sharing.js`), on Public: "This page was shared before the sharing rules changed. It
+    shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its
+    eye first. To keep them all, set Hide all secrets to No."; on Private the first two sentences alone, since by the
+    builder's measure the first update on Private changes nothing a player sees. THE OWNER HAS SEEN the Public line
+    old beside new (picture 12, from the builder's copy). The builder closes at its line; one red it names
+    (`printedFiguresOnPlayersPage`, flagging a line of the kit's state file) is the server's builder's to class.
+  - 11. THE OTHER TABS. EDIT TABS 3 pushed J5 on `lane/edit-tabs-2026-12-18` (`b0178717f009`, `26bda93e91e7`,
+    `13b11fcdf87d`, with one plain merge of the page's lane at `6f4a3406ef49`): the section list on a settlement's
+    pages, its first entry "Pages", which takes the page to its very top; ten kinds of page gain a list. LOOKED AT BY
+    THE CHAIR AND STANDING for the look's merge. Five pages still showed no list (Institutions, Outlook, NPCs, Daily
+    Life, Traditions), and the owner's order is every page, so J6 is ordered: on every dossier page the list stands
+    with "Pages" first; Institutions lists the categories the page draws, NPCs the groups it draws, the three others
+    their headings; every entry is a label the page already prints, and the list names nothing a reader's page does
+    not draw. The Guide's line is ruled: "Use the bookmark to go to any section. Pages goes back to the top, to the
+    list of pages." FOR THE WORDING PASS: the owner renamed that link "Pages" while other words of the site call a
+    settlement's parts tabs; the pass makes it one word everywhere. The agreement case's second part still waits for
+    the server's next unit.
+  - 12. THE FIX LIST. CURES AFTER 10 closed at `lane/cures-after-2026-12-17`
+    `bcfd36268b161b3e15988b87602272c867c4df30`; its unit C1 (every Compendium section and entry on the reading sheet;
+    an entry's address the index lacks goes to the front page) is read whole by the chair, looked at and standing, and
+    the owner has seen the Economy page old beside new. CURES AFTER 11 was seated at 04:18 UTC on that tip
+    (`seats/SEAT-CURES-AFTER-11.txt`) with six units in this order, each pushed alone: C2 (the custom content tile and
+    page hidden by a switch), C6 (point 8), C5 (point 6), C4 (point 5), C3 (one order on every Compendium section
+    page), and (26), the merger's.
+  - 13. THE TOWN CHAIR. TOWN HOUSE 4 closed at `lane/town-house-2026-12-18` `8259879b53f793e3510edd611ea93375cdf470fc`
+    (adding and removing an institution with the absorbing and the quarrels' limit, the kinds of goods and of crises:
+    read by the town chair and standing); it seated TOWN HOUSE 5 there at 04:20 UTC for a crisis's second unit, and
+    TOWN PEOPLE 6 builds a person's attributes and name. Its rulings named to the chair: a person's standing and a
+    town's title are not editable (the engine's own working; the owner's word on derived calculations). Its record
+    stands at `lane/town-chair-2026-12-19` `37bd49eba5b48286d31cf879964e6c2ba6dc28c8` (TC-9), written for a cold
+    takeover. It names the two town lanes' shas for the combined copy in one message, read whole by it.
+  - 14. THE MERGE TO COME. The merger (FIFTH JOIN 16) is idle at `5c76a110ed2d` and waits for names. THE NEXT ROUND IS
+    ONE BATCH OF LOOK WORK, not one round a unit: the fix list's units as they stand, the section links, and the
+    paper's and the blots' first units. EDIT MODE'S ROUND still needs, by label: the server's unit of point 9 pushed
+    and read; the page's lane merged with it; the agreement case over the three layers green; the two named reds
+    classed; the two re-pointed cases green in the merged tree; the equality case and the carry's agreement case
+    written in the merged tree; and the chair's reading of the security-class units it has not yet read whole (the
+    kit's later units, the page's earlier ones, the tabs').
+  - 15. THE TIPS, read by name at 04:30 UTC on 2026-12-19: the record `ee79457c4b6f` before this entry; the combined
+    copy `5c76a110ed2d`; edit-mode `68b71cbb0460`; edit-page `293ed2158f58`; edit-kit `72840eba0ea9` (closed);
+    edit-tabs `9e145d6833eb`; cures-after `bcfd36268b16`; landing-fog `a5b9e865b47b` (merged); town-people
+    `fd72dc010668`; town-house `8259879b53f7`; town-chair `37bd49eba5b4`; town-fit `21c6c501ebfd` (merged);
+    town-weight `5781ffbb15d4`; master `813e14228b42`. LIVE AT THE STAMP: the merger, EDIT MODE 11, EDIT PAGE 5
+    (closing), EDIT TABS 3, CURES AFTER 11, the town chair with TOWN HOUSE 5 and TOWN PEOPLE 6; PAPER 1 and BLOT EACH
+    1 are seated next, which makes ten.
+  - 16. OWED BY THE CHAIR: seat the two new builders and file their seats; read each push and show the owner old
+    beside new (the landing's edges, the pointer's area, the texture's trial, the narrow and wide pages, the page
+    without the Surveyor's tab); name the look batch to the merger; the agreement case's table by message when the
+    server's unit stands; the two older finds to the owner in plain words; the held words in one table old beside new;
+    the fifty stored towns' list; one ordered list of the release's steps that are the owner's; then the weight rule's
+    builder, stage two and N-145. THE OWNER HAS SEEN SINCE Z-13: the Economy page old beside new (point 12) and the
+    Sharing form's line for a town shared before the new rules (point 10).
