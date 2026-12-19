@@ -30,7 +30,15 @@ written into the sections below where they bind).
 - (6) Institutions: BUILT, pushed alone (an eye on each house, the fabric's included; no quill). Services, Magic and the seven
   composed tabs (Crisis, Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks): MEASURED AND BUILT AS NONE (below),
   nine case files, one push. EVERY TAB OF THE START FILE'S LIST STANDS.
-- NOT IN THE START FILE'S LIST, NOT TOUCHED: the War tab and the Faith tab (World group). Named to the chair; nothing hung there.
+- NOT IN THE START FILE'S LIST, NOT TOUCHED: the War tab and the Faith tab (World group). RULED (the chair, 00:20 UTC on 2026-12-19):
+  they stay as they are; nothing is built there. The section and tab eyes still wait on a measure.
+- UNIT J1 (the chair, 00:20 UTC): the kit's `f7886f489e43` merged plainly (`20779f458d80`), then the page's `ba1c9441a40e`
+  (`71682996059e`): two files met, `OverviewTab.jsx` (the page's tensions' map line with its name-only branch, this lane's tension
+  head on the entry; both import lines) and `PowerTab.jsx` (both import lines); no line of either side dropped or reworded; the
+  tree equals git's own merge tree but at those two places. By name green: every case of these tabs and `editPageNameOnly` (174),
+  the kit's fifteen case files (111); lint clean. FOR THE MERGER: those two files as settled here.
+- UNIT J2 (the chair, 00:20 UTC): a measure, BY MESSAGE ONLY, in a scratch copy outside the tree; nothing of it is pushed. When sent,
+  this line says only that a measure was sent.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -521,6 +529,9 @@ for striking.
 Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+NEXT: J2 (above), a measure by message only, the chair's order of 00:20 UTC on 2026-12-19, whose text is the chair's message (a
+successor asks the chair for it); its message ends the turn.
 
 DONE AND PUSHED, EVERY TAB OF THE START FILE'S LIST: (1) NPCs, (2) Relationships, (3) Power (read and stands), (4) Overview (not yet
 read by the chair), (5) Economics, Resources, Outlook, Defense (no mark), (6) Institutions (eyes), Services, Magic, Crisis,
