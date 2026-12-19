@@ -1735,3 +1735,120 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     the fifty stored towns' list; one ordered list of the release's steps that are the owner's; then the weight rule's
     builder, stage two and N-145. THE OWNER HAS SEEN SINCE Z-13: the Economy page old beside new (point 12) and the
     Sharing form's line for a town shared before the new rules (point 10).
+- **Z-15 THE OWNER'S ORDERS OF 04:36 TO 05:00 UTC: THE PREVIEW ON THE SETTLEMENT'S OWN PAGE, TWO LINES OF THE
+  BOOKMARK'S ACTIONS HIDDEN, A SECTION OF A SETTLEMENT'S PAGE FOLDS NO MORE, AND THE OWNER'S RULE THAT NOTHING IS
+  ADDED WHICH WAS NOT ASKED; THREE BUILDERS SEATED (PAPER 1, BLOT EACH 1, EDIT PAGE 6); THE FIRST PUSHES OF THE
+  NIGHT'S ORDERS (written 05:08 UTC on 2026-12-19).**
+  - 1. THE OWNER'S WORDS, letter for letter. At about 04:33 UTC the owner asked how "Preview as reader" works, and the
+    chair answered that it opens below the form, on the Sharing page. At about 04:36 UTC: "Then when that happens
+    there should the sand page with a preview somewhere prominent in the black bar, an exit preview button in the
+    action bookmark." and "Same page*". At about 04:44 UTC: "No edits possible  in preview and the url should say
+    preview and no community tab. The only action is exit preview". At about 04:49 UTC, on a picture of the History
+    page from a builder's copy, whose bookmark's Actions read "Canonize for Campaign", "Session mode", "Edit" and
+    "Full editor": "Gide the canonize for campaign but to" (read by the chair as: hide the "Canonize for Campaign"
+    button), "Why is there an edit and full editor button? That's highly redundant" and "You are adding things that
+    were not requested". At about 04:53 UTC, on the same picture: "Also this image shows that sections in the dossier
+    itself are collapsible. They should not be. Remove those." At about 04:59 UTC: "And I think I asked you to hide
+    the session mode for the time being as well". At about 05:01 UTC the owner asked for the bottlenecks and for the
+    chair's view of the designs as a whole: point 9.
+  - 2. THE OWNER'S RULE AND THE CHAIR'S CORRECTION. "You are adding things that were not requested" binds the chair
+    and every builder from this entry on: WHAT IS ORDERED IS BUILT AND NOTHING BESIDE IT; where an order leaves a gap,
+    the smallest thing closes it and is named to the owner in one line, FOR STRIKING. THE CHAIR'S OWN ADDITION, taken
+    back out loud: it had told the owner that the bar would say "Preview" with the way beside it; the way is not
+    printed; the bar says "Preview" and nothing more. Kept, as the owner's own earlier order and no addition: the
+    section links in the preview's bookmark. WHERE THE FOUR LINES OF THAT PICTURE CAME FROM, as told to the owner:
+    "Canonize for Campaign" stood on the site before the look; "Edit" is the owner's Edit mode; "Full editor" is the
+    paid editor's line, which read "Edit dossier" until a ruling in the twenty-second chair's file renamed it, and
+    this chair carried the name into EDIT KIT 1's start file without asking the owner; "Session mode" is hidden on the
+    combined copy since the fix list's job (A) (`src/config/sessionView.js`, the owner's word of 2026-12-16), and
+    showed in the picture only because Edit mode's lanes left the combined copy before that fix was joined. THE
+    CHAIR'S RULE FOR PICTURES FROM HERE ON: a picture the owner sees is from the combined copy, or from a copy that
+    holds the combined copy's tip, or it says exactly what in it is stale.
+  - 3. THE PREVIEW, RULED, each point the owner's to strike; built by EDIT PAGE 6 as its unit (V); its seating
+    message, filed with this entry, holds the ruling whole as (V1) to (V10). In short: a press of "Preview as reader"
+    turns the settlement's own page into the reader's page of the way chosen on the form, drawn by the readers' own
+    components from the server's answer alone; the dossier's dark bar prints the one word "Preview"; the bookmark's
+    Actions hold the one line "Exit preview", which brings the maker back to the form as it was left; no Community
+    group; nothing edits and nothing else acts; the address is the settlement's own with `/preview` after it, and for
+    anyone who is not the maker that address gives what the settlement's own gives. THE GUARANTEE, one sentence: THE
+    PREVIEW IS DRAWN ONLY FROM WHAT THE SERVER WOULD SEND A READER, FOR THE MAKER ALONE, AND NOTHING OF THE MAKER'S
+    OWN SAVE IS IN THE DOCUMENT WHILE IT STANDS. The chair reads the unit whole before the lane joins. NAMED FOR THE
+    OWNER'S STRIKING: which bar is "the black bar" (the chair took the dossier's dark bar at the page's head, not the
+    strip at the window's foot); where no answer comes the form stays and prints nothing, as today (a line is drafted
+    for the words pass and not built).
+  - 4. TWO LINES OF THE BOOKMARK'S ACTIONS HIDDEN, EDIT PAGE 6's unit (A), each behind a switch of its own in a file
+    of its own, closed unless opened. (A1) "Canonize for Campaign": hidden, not removed; a town already canon keeps
+    its page; the other controls that make a town canon are listed to the chair first and stay until its word. (A2)
+    The paid editor's line "Full editor", for everyone, so that the bookmark holds one line that edits, "Edit";
+    nothing of the gate changes; "Stop Editing" stays drawn while that mode is on. ONE LOSS, told to the owner and the
+    owner's to strike: an account that may use the paid editor cannot open it while the line is hidden. BEFORE BOTH,
+    by the chair's word of 05:04 UTC: one plain merge of the combined copy at `5c76a110ed2d` into the page's lane, so
+    that its pictures are of the site as it stands (the chair's trial, no file changed: two files meet,
+    `src/components/SettlementDetail.jsx` and `tests/lint/launchPillHostWrap.walker.test.js`); abandoned if more than
+    those two need a hand.
+  - 5. A SECTION OF A SETTLEMENT'S PAGE FOLDS NO MORE: the fix list's unit C7, ordered at 04:55 UTC, after C5. The
+    kit's section fold (`src/components/organic/Devices.jsx`, used by nine tab files) draws a plain heading over a
+    body that always stands; no tab file changes; the class names of the head's line and the heading's id stay;
+    sections that stood folded at first paint are listed FOR STRIKING with each page's height before and after.
+    STAYING, as told to the owner: the bookmark's own two folds (the owner's order of 2026-12-15), an entry that opens
+    to show its own detail, the Compendium's folds. WHERE THE FOLDS CAME FROM, as told to the owner: the site before
+    the look folded its sections by a button on each header, and the look kept that (the kit's own note of
+    2026-12-05).
+  - 6. SEATED. PAPER 1 and BLOT EACH 1 at 04:39 UTC, each on a new lane made at the combined copy `5c76a110ed2d`
+    (`lane/paper-2026-12-19`, `lane/blot-each-2026-12-19`); EDIT PAGE 6 at 05:03 UTC on `lane/edit-page-2026-12-18` at
+    `6e73d5e83434`, EDIT PAGE 5's closing tip. Each message was checked letter for letter against its copy after it
+    was sent; the three stand in `seats/` with this entry. EDIT PAGE 5 CLOSED AT ITS LINE: U5-C, G1 and the focus unit
+    stand. Its last measure: the faint list near a page's foot is the bookmark's box fading by its own rule over the
+    window's last stretch of scroll (`dossierRail.css`, every settlement's page alike); no fault of the page's lane;
+    the chair has not yet ruled whether it stays. THE COUNT: ten live (the merger, the server's builder, the tabs'
+    builder until its close, the fix list's, the page's, the paper's, the blots', the town chair and its two).
+  - 7. THE FIRST PUSHES OF THE NIGHT'S ORDERS. (a) THE FIX LIST: C2 at `858b0d406a5d` (the Custom content tile and
+    page hidden behind a switch of the launch family which purchases do not open; its addresses land on the front
+    page; the event composer's "Author a deity" follows the switch; NOT TOUCHED and named for the owner: the Guide's
+    line that names Custom content under a plan) and C6 at `e096ecb25ef3` (the Surveyor's tab hidden behind a switch
+    of its own). Looked at by the chair in pictures and shown to the owner; not yet read whole. (b) THE PAPER: the
+    measure (one figure for straightness: the longest run along a side that stays inside a band of four pixels; two
+    hundred or more reads straight; the landing's four sheets shared one outline with runs of 400; the fourteen kinds
+    of page sheet run from 222 to 422) and P1 at `8323fda41018`: the landing's four sheets each wear an edge of their
+    own from one recipe (`src/design/paperEdge.js`), runs of 141 to 184, no box moved, the first paint equal. RULED:
+    the recipe's place outside the folder that the material law scans stands ON ONE CONDITION, a case of the builder's
+    own which holds that the recipe is read only by the generator and by the one place that rasters a mask, that
+    nothing applies it as a live filter, and that nothing rasters while the pointer moves or the page scrolls. (c) THE
+    BLOTS: the measure: on the combined copy the pointer reaches a control at none of the four corners of its patch,
+    for every kind, at both widths; before the late sheet a blot is a box of four lines and a chosen sub tab a black
+    rectangle. It builds the area first. RULED, three bounds on its script: a sheet where a sheet can do it (the kinds
+    whose gap to the neighbour is constant) and the script only for the bar's words; no layout read while the pointer
+    moves or the page scrolls; cases hold by measure that no two areas overlap. LEFT FOR STRIKING by the builder and
+    not changed: the chosen tab group's folder tab, the phone's bottom bar, the plain box under forced colours. (d)
+    THE SECTION LINKS: J6 at `ca4da4f8d189`: on every settlement's page "Pages" stands first, alone where the page
+    draws no part; Institutions one entry for each category run, NPCs one for each group with its printed count; the
+    Guide's line in the chair's words before it. Its choice (a group's entry keeps its count) stands unless struck;
+    its find (the Institutions page prints one category word on two runs, so that word stands twice in the list) goes
+    to the fix list. The builder is near its line and is told to close; the agreement case's second part passes to a
+    successor.
+  - 8. THE TOWN CHAIR, named to the chair at 04:37 UTC: the mirror is undone on the people's lane by one new commit
+    (`62d9b2ede858`, a revert of `4d56382fa235`); a person's name is being rebuilt on the site's own rename; a
+    person's standing and a town's title are read-only. Not read by the chair.
+  - 9. WHERE THE WORK IS HELD UP, as told to the owner at about 05:02 UTC, in order: (a) JOINING: what builders finish
+    is seen by the owner only when the merger joins it, one round at a time, each with its security run; (b) THE
+    CHAIR'S READING: the security-class units of Edit mode wait to be read whole, and the night's orders took the
+    chair's time; (c) the rate of new orders, each of which needs a builder, cases, pictures and a join; (d) the
+    week's allowance. THE CHAIR'S PLAN: one look batch to the merger (the fix list's C2, C6, C5 and C7, the paper's
+    P1, the blots' first unit) as soon as C5 and C7 are pushed; then the chair reads, so that Edit mode's round can be
+    named. THE CHAIR'S VIEW OF THE DESIGN, as told: the owner's cuts of the night (Session mode, Canonize, the paid
+    editor's line, the Library's control, the Surveyor's tab, Custom content, the folds) make the free version say one
+    thing; the bookmark is the spine once sections do not fold; still open are the wide pages that do not fill, the
+    words that differ from page to page, and the phone, which gets the plain form of most of the look.
+  - 10. THE TIPS, read by name at 05:08 UTC on 2026-12-19: the record `7bf12328dd3f` before this entry; the combined
+    copy `5c76a110ed2d`; edit-mode `68b71cbb0460`; edit-page `6e73d5e83434`; edit-kit `72840eba0ea9` (closed);
+    edit-tabs `ca4da4f8d189`; cures-after `e096ecb25ef3`; paper `8323fda41018`; blot-each not yet pushed; town-people
+    `12cd8b0fd8cd`; town-house `1842658445ba`; town-chair `1af45cb41679`; town-fit `21c6c501ebfd` (merged);
+    town-weight `5781ffbb15d4` (closed); landing-fog `a5b9e865b47b` (merged); master `813e14228b42`.
+  - 11. OWED BY THE CHAIR: read EDIT PAGE 6's units whole and show the owner old beside new (the bookmark with one
+    editing line; the preview); name the look batch to the merger; read F2-B when the server's builder reports, then
+    the sha and the table to the tabs' successor; seat that successor when EDIT TABS 3 has closed; rule the bookmark
+    box's fade near a page's foot; the owner's list (the two older finds in plain words; the held words in one table;
+    the stored towns the weight rule moves; the release steps that are the owner's; the Guide's line that names Custom
+    content under a plan). THE OWNER HAS SEEN, since Z-14: picture 13 (the landing's paper, old beside new) and
+    picture 14 (the Compendium's front page without the Custom content tile; Create without the Surveyor's tab), each
+    from a builder's copy that holds the combined copy's tip.

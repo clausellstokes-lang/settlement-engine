@@ -86,3 +86,9 @@ by itself; the next chair rules on each step.
    (point 15); what the chair owes and what the owner has seen (point 16). EARLIER, STILL TRUE: the thirteenth merge's
    three rounds (Z-13 points 1 and 2), the owner's three orders before these (Z-13 points 3 and 4), the town chair's
    bound (Z-13 point 8).
+15. SINCE Z-15 (2026-12-19): READ Z-15 FIRST, THEN Z-14. THE OWNER'S RULE: what is ordered is built and nothing beside
+   it (Z-15 point 2). The preview on the settlement's own page and two lines of the bookmark's Actions hidden (points
+   3 and 4, EDIT PAGE 6); a section of a settlement's page folds no more (point 5, the fix list's C7); three builders
+   seated and one closed (point 6); the first pushes of the night's orders (point 7); where the work is held up and
+   the chair's plan for the next merge (point 9); the tips (point 10); what the chair owes and what the owner has seen
+   (point 11).
