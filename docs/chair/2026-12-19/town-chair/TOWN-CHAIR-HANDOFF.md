@@ -966,3 +966,16 @@ town chair's bounds rules otherwise.
     message only; a finding was sent).
   - 2. THE DOUBLED "Infrastructure" LINK (TC-25) sent to TOWN PAGES 3: measured first, cured by the smallest thing,
     one case red first, one picture retaken at both widths.
+- **TC-33 THE CHAIR RULES THE SEAM OF WEIGHT: IT STANDS AS A FIRST STEP; FOUR THINGS ORDERED** (written 10:33 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 10:32 UTC, having read c932bc0665d8 whole (weightSeam.js, the wirings, copy/townPages.js,
+    TownAddingPage.jsx, the case file). STRUCK: "an absorbing add runs the seam twice" and "both lines under Left as it
+    was". ACCEPTED: "several" as two or more; "most" as own powers over half. ORDERED IN ONE PUSH: (1) one seam a
+    change: houseRemove.js gains at its end a named export of its apply unweighed, the absorbing step calls it; case
+    red first (two too-big, then an absorbing add: one not_fit line, the final count, no doubled delta line). (2)
+    leftPlace returns { warn } for not_fit and larger_hold_most; the page prints warn lines first in the summary, no
+    heading, in the fit warning's style; one render case. (3) THE WORDS AS RULED (THE CHAIR shows the owner old beside
+    new): "{Count} institutions are too big for {town}." (Two to Nine in words, "Ten or more" from ten) and
+    "Institutions too big for {town} hold most of its power."; cases on both. (4) weightSeam.test.js case 3 gains the
+    check of economicState.incomeSources against the forged town's; if red, STOP, nothing weakened.
+  - 2. Queued to TOWN PAGES 3 for its turn's end, after the doubled link (in work); THE CHAIR told and may ask for an
+    interrupt. Then the person's page on the town chair's word. Merge 16 is under way; THE CHAIR's merge 3 waits for it.
