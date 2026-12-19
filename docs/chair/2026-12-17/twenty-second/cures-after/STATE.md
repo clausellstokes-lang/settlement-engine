@@ -121,11 +121,14 @@ the section CURES AFTER 18): NO CASE IS RED ON THE MERGED TIP THAT WAS GREEN ON 
 SUCCESSOR WAITS FOR THE CHAIR'S NEXT WORD. THE CHAIR'S WORDS: push 94 STANDS (17:29 UTC); push 95 STANDS (18:06 UTC).
 TWO UNITS MOVED TO THIS LANE FROM FIXES 4 (the chair, 18:06 UTC), each its own push, red first, a plant, pictures old (merge 19) beside
 new: (LD) THE LIBRARY'S DATE on one line at 390 with the floor kept (if it cannot, the time and its "PM" never part, and the measure
-goes to the chair first); no word and no date format changes: DONE, push 96 (the section CURES AFTER 18). (GT) THE GALLERY'S LONE TAB:
+goes to the chair first); no word and no date format changes: BUILT IN PUSH 96, THEN WITHDRAWN BY PUSH 98: the chair's correction
+of 18:09 UTC (reaching this seat after push 96): (LD) was already built by FIXES 4 (`ed4980b037` on `lane/fixes-2026-12-19`, 18:01 UTC);
+do not build it. Push 98 puts the product file, the test file and the pictures back as they stood at `c04138678743`; nothing of (LD)
+stays on this lane but its record in STATE. (GT) THE GALLERY'S LONE TAB:
 the owner's word, verbatim, "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
 page"; RULED: while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
 label not drawn); when the switch shows the other tabs, the row comes back as it was; drawn only, no route, no word, no other control
-moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: DONE, push 97. BOTH UNITS BUILT. If FIXES 4 had built either,
+moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: DONE, push 97. (GT) STANDS ALONE ON THIS LANE. NOTHING ELSE IS OWED; THE SEAT CLOSES AT ITS LINE UNLESS THE CHAIR SENDS MORE. If FIXES 4 had built either,
 the chair stops this copy by message. After both, close at the line with STATE and the RESUME PLAN current, unless the chair sends more. HELD, NOT THIS LANE'S, besides the four below: `playerFilesAtRest` and
 `houseDescReadCensus` (for the owner's signing). THE OWNER'S WORD OF ABOUT 17:00 UTC, verbatim: "Do British spelling everywhere: American
 spelling everywhere." BY THE CHAIR'S CORRECTION OF 18:06 UTC it STRIKES "American spelling everywhere": BRITISH SPELLING EVERYWHERE (the
@@ -797,7 +800,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 97 | (this commit) | CURES AFTER 18: (GT) the Gallery draws no tab row while the switch hides Maps and Campaigns (red first, a plant, pictures at 390 and 1440 old beside new); STATE |
+| 98 | (this commit) | CURES AFTER 18: (LD) withdrawn by the chair's correction of 18:09 UTC (FIXES 4 built it at `ed4980b037`): `SettlementCard.jsx`, `libraryRowDateAndDelete.test.jsx` and `pictures/ld/` put back as at `c04138678743`; STATE |
+| 97 | `17c18a7bc057` | CURES AFTER 18: (GT) the Gallery draws no tab row while the switch hides Maps and Campaigns (red first, a plant, pictures at 390 and 1440 old beside new); STATE |
 | 96 | `cb9233bada42` | CURES AFTER 18: (LD) the Library's date on one line at 390, the 14 px floor kept (red first, a plant, pictures old beside new); STATE (the spelling line corrected) |
 | 95 | `c04138678743` | CURES AFTER 18: STATE: push 94 recorded; the M19 table: no case red on merge 19 that was green before it |
 | 94 | `b8242f6aae52` | CURES AFTER 18: (M19) merge 19 `50766d2305f3` taken by one plain merge; the Guide's two meetings resolved to the lane's side by the chair's ruling of 17:19 UTC |
@@ -1521,7 +1525,12 @@ both: `vendorPdfLazy` 1, `viewPages` 1, `foundersHallGrammar` 3, `organicSamples
 `enforcement-claims` 2, `phoneChromeFloor.census` 2 (held), `finalLinesPrintGate` 1, `institutionLabelSeam.census` 1, `proseCorpusBytes`
 2, `compendiumSearch` 1, `sectionListLive` 2, `houseNameCallers.scan` 1. Not this unit's to cure (none came with merge 19).
 
-PUSH 96, (LD), THE LIBRARY'S DATE (moved from FIXES 4 by the chair at 18:06 UTC). MEASURED in Chromium on the dev server (`--mode e2e`,
+PUSH 98, (LD) WITHDRAWN: the chair's correction of 18:09 UTC reached this seat after push 96: FIXES 4 had built (LD) at 18:01 UTC
+(`ed4980b037` on `lane/fixes-2026-12-19`, the same `nowrap` with its own comment and a browser case). Push 98 puts back, as they stood at
+`c04138678743`, `src/components/settlements/SettlementCard.jsx` and `tests/components/libraryRowDateAndDelete.test.jsx`, and removes
+`pictures/ld/`. No rewrite and no force: a plain commit. The record of push 96 below stays as history; nothing of it is on the lane.
+
+PUSH 96, (LD), THE LIBRARY'S DATE (moved from FIXES 4 by the chair at 18:06 UTC; WITHDRAWN BY PUSH 98). MEASURED in Chromium on the dev server (`--mode e2e`,
 a signed-in maker, three saves dated Dec 1, 2026, 12:00 PM) at 390 by 844 and 1440 by 900. Merge 18 (`fcc9fa93c485`): the date at 12 px,
 one line, its box 125 px in a 151 px cell, rows 109 px. Merge 19 (the lane at `c04138678743`): the date at 14 px, the same 125 px box, TWO
 lines ("PM" alone), rows 109 px (the date's two lines inside the row's two-control height) and 149 px for a name that wraps (124 on merge
@@ -2874,7 +2883,6 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
-- ((LD), CURES AFTER 18) the date kept whole by `nowrap` on its line; at 390 the Health column moves about 21 px right to give it room.
 - ((31), CURES AFTER 17) The lazy file's home and name, `src/store/freshSaveListRead.js` (beside the store's hydration helpers). A failed
   read is silent (no new line, no console line), as the order's "no new line". No guard for a signed-out reader (no fresh save is
   stamped signed out). The fourth case pins, by the source, that each of the three places calls the read right after its stamp (the two

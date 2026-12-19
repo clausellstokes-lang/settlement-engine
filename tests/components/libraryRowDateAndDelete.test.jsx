@@ -48,17 +48,6 @@ describe('a Library row (section G)', () => {
     expect(text).toMatch(/Dec 6, 2026, 10:14\sAM/);
   });
 
-  // THE LIBRARY'S DATE (CURES AFTER 18, unit (LD); the chair's order of 18:06 UTC on 2026-12-19): measured in Chromium at
-  // 390 by 844 on merge 19, the line raised to the 14 px floor (FIXES 1, row i-41) broke after "12:00", "PM" alone below,
-  // and every row grew. Held: the line keeps the floor and stands on one line (its time and its "PM" never part).
-  it('its saved-on line keeps the 14 px floor and stands on one line', () => {
-    const { container } = render(<SettlementCard s={save} {...props} />);
-    const line = [...container.querySelectorAll('div')].find((d) => d.children.length === 0 && /Dec 6, 2026, 10:14/.test(d.textContent));
-    expect(line, 'anchor: the saved-on line rendered').toBeTruthy();
-    expect(line.style.fontSize, 'the floor kept').toBe('14px');
-    expect(line.style.whiteSpace, 'the date breaks across two lines').toBe('nowrap');
-  });
-
   it('names delete by its word, with no picture standing for it', () => {
     render(<SettlementCard s={save} {...props} />);
     const del = screen.getByRole('button', { name: 'Delete Greenhollow' });

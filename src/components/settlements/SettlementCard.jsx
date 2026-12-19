@@ -509,9 +509,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 Dropped entirely when no parseable timestamp exists, so an absent
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
             {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
-            {/* ONE LINE (CURES AFTER 18, (LD)): at 390 the floor broke the date after its time, "PM" alone below. */}
             {savedWhen && (
-              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
+              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6 }}>
                 {savedWhen}
               </div>
             )}
