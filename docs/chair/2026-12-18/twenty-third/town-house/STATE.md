@@ -53,7 +53,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
     READ BY THE TOWN CHAIR: STANDS, choice 24 stands.
 23. TOWN HOUSE 4, a catalogue import written by the catalogue's own label (the town chair's word of 03:32 UTC), and
     the crisis kinds' first measure (STOPPED, below): `840b18b819a1`. THE GOODS UNIT IS WHOLE on the record.
-24. TOWN HOUSE 4, THE CRISIS KINDS (the town chair's way (a) of 03:33 UTC): this push.
+24. TOWN HOUSE 4, THE CRISIS KINDS (the town chair's way (a) of 03:33 UTC): `56a031f482b4`.
+25. TOWN HOUSE 4, STATE: (T2) paused by the owner's order of 03:48 UTC: this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -904,7 +905,7 @@ None.
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
 (push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). FOR LATER, NOTHING
 BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). THE CRISIS KINDS ARE
-BUILT (push 24). NEXT, IN THIS ORDER: (1) UNIT (T2), the twenty-third chair's ruling of 03:36 UTC, by the town chair's
+BUILT (push 24). UNIT (T2) IS PAUSED (the town chair, 03:48 UTC: the owner ordered the Regenerate button removed, "Because now they have access to direct edit abd can go back to the create page"; whether the editor still writes the forge's settings at all is with the twenty-third chair; (T) stands as pushed; no new LEFT code or case about Regenerate). DO NOT BUILD (T2) WITHOUT A NEW WORD. FOR THE RECORD ONLY, (T2) AS IT WAS RULED: (1) UNIT (T2), the twenty-third chair's ruling of 03:36 UTC, by the town chair's
 message (one push, its message ends the turn): `houseAdd.js :: writeToggles` writes exactly the forge page's three
 fields (`toggleSlice.js :: toggleInstitution`: an add `{ allow: true, require: true, forceExclude: false }`, a removal
 `{ allow: false, require: false, forceExclude: true }`) under the forge's own key; THE LAST HAND WINS (no taking out
