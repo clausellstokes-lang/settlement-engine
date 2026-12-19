@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 5: READY; Edit mode is one ready branch)
+# EDIT TABS: STATE (EDIT TABS 5, closed after merge 16 was merged in; (a) to (e) for the successor)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -965,6 +965,24 @@ EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below wh
   T2p: DONE, no row (the server's S1 case holds it; see T2p above).
   MERGE 16 LANDED (the chair, 11:30 UTC): `lane/fifth-join-2026-12-13` at `f3ae7b029160` merged into this lane by one plain merge,
       no file met (EDIT TABS 5). NEXT: (a) to (e) below, in order, each pushed alone, red first.
+  EDIT TABS 5 CLOSED HERE (before (a), at about 200,000 of its 300,000: (a) is one security unit across the files below and would
+  not fit whole with its runs; nothing of (a) was written). THE MEASURE OF (a), FOR THE SUCCESSOR (read only, on `2f8c3d2a87e0`):
+    - The hook: `useHandRailActions` and its lines, letter for letter, from `lane/town-pages-2026-12-19` at `dc4f592dc2b0`, file
+      `src/components/organic/DossierRail.jsx` (the import line of react with `createContext`, `useContext`; the block "A PAGE'S OWN
+      ACTIONS" with `HandRailActs` and the hook after the header comment; `const [handed, setHanded]` and `if (handed) acts = handed;`
+      after `hideNotYetUsable`; `&& !handed` on `drafted`; `<HandRailActs.Provider value={setHanded}>` round the `<SectionList ...>`
+      line). That lane's SectionList line lacks this lane's `place={...}`: keep this lane's line inside the provider.
+    - The Sharing form: `src/components/gallery/MakerSharing.jsx`, its `ms-presses` (the primary press "Share"/"Update shared page",
+      `press`; "Stop sharing", `openAsk('stop')` and its `Ask`; "Preview as reader", `openPreview`), and the status and error lines just
+      above it, which go to the page's head with the stop question. Focus returns by `previewRef` and `stopRef` (lines 110 and 117):
+      with the presses gone those refs are empty; the return of focus needs a target. Order handed: Share or Update, Stop sharing,
+      Preview as reader (the one that leaves last).
+    - The quill's editing page: `src/components/editKit/EditingPage.jsx`, lines 204 and 205 ("Cancel", "Save"/"Saving", `onCancel`,
+      `onSave`, `saving`); order handed: Save, Cancel. Its leave question (`asking`) stays on the page.
+    - Cases that mount these and will be re-aimed by name (none weakened): `tests/ui/makerSharingFromBefore`, `makerSharingLive`,
+      `makerSharingBookmark`, `makerDescriptionPaper`, `makerCommunity`; `tests/security/editPageLockedShare`, `editPageSwitch`,
+      `editPageSharing`, `editPagePreview`; `tests/components/editKitPage`, `tests/security/editKitPage`, `editKitSignedOut`. A case that
+      mounts the form outside the rail sees no presses (the hook hands to nothing there): mount it inside `DossierRail` or the page.
   NEXT, ON THE CHAIR'S WORD OF 09:09 UTC: wait for merge 16's push on `lane/fifth-join-2026-12-13`; when it lands, ONE PLAIN MERGE of
       that tip into this lane (a conflict STOPS: one line to the chair). Then FIRST AFTER THE MERGE (a) to (d) below, in order, each
       pushed alone, red first. (a): the hook `useHandRailActions` taken letter for letter from `lane/town-pages-2026-12-19` at
