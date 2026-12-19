@@ -1,0 +1,145 @@
+/**
+ * e2e/paper-edge-straightness.spec.js: NO STRAIGHT EDGE ON A PAGE'S PAPER, AND THE SAME PAGE THE SAME EDGE (PAPER 2, unit (b)
+ * of the paper lane's RESUME PLAN; the owner's orders of 2026-12-19, "For the entire website no straight edges in the paper"
+ * and "no paper's fade or tear should look the same as another's"; the twenty-third chair's Z-14 point 3 (a) and (d)).
+ *
+ * THE MEASURE OF STRAIGHTNESS (the paper lane's STATE, P0), read on what the browser paints: the page's sheet of paper is
+ * inked, its own layer alone, black on white (everything else hidden), at 1,440 px in a window tall enough to hold most of
+ * the sheet. Along each side's middle (the head band's and the foot's rows left out) and across the head's middle (the
+ * sides' bands left out), the contour of the paper's strength at 15, 50 and 85 per cent is read row by row (column by column
+ * for the head). THE FIGURE is the longest run, in px, in which one contour stays inside a band 4 px wide. A run of 200 px
+ * or more reads as a straight line: every figure stays under it.
+ * THE RELOAD CASE: the same page loaded again paints the same edge, pixel for pixel; two pages paint different edges.
+ * Each read carries its presence control. The desk only: at a phone a page's paper runs edge to edge past the window.
+ */
+import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
+import { createHash } from 'node:crypto';
+import { makeSettlement, prepare, settle } from './support/pageProof.js';
+
+const PAGES = ['/terms', '/privacy', '/compendium/economy', '/compendium/powers'];
+const LEVELS = [0.15, 0.5, 0.85];
+const BAND = 4;
+const STRAIGHT = 200;
+const W = 1440;
+const H = 2000;
+
+const INK = `
+  html, body, .page-wash, main#main-content { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .page-wash main#main-content .sg:not(.sg .sg) { visibility: visible !important; }
+  .page-wash main#main-content .sg:not(.sg .sg) * { visibility: hidden !important; }
+  .page-wash main#main-content .sg:not(.sg .sg)::before { background: #000 !important; }
+  .page-wash main#main-content .sg:not(.sg .sg)::after { content: none !important; }
+`;
+
+/** Loads the page, inks its sheet and returns the pixels with the sheet's paper box and bands. */
+async function inked(browser, path) {
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const st = await makeSettlement(process.cwd());
+  await prepare(page, { path, server: 'e2e' }, st, `paper-edge@${path}`);
+  await page.goto(path, { waitUntil: 'load', timeout: 45_000 });
+  await settle(page);
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.page-wash')).getPropertyValue('--paper-strip-l') !== '', null, { timeout: 30_000 });
+  const g = await page.evaluate(() => {
+    const wrap = document.querySelector('.page-wash');
+    const sg = document.querySelector('.page-wash main#main-content .sg:not(.sg .sg)');
+    if (!wrap || !sg) return null;
+    const b = sg.getBoundingClientRect(), cs = getComputedStyle(sg, '::before');
+    const px = (v) => parseFloat(v) || 0;
+    const left = b.left + px(cs.left), top = b.top + px(cs.top);
+    return {
+      paper: wrap.hasAttribute('data-paper'),
+      offsets: ['--paper-ol', '--paper-or', '--paper-ot', '--paper-ob'].map((k) => wrap.style.getPropertyValue(k).trim()),
+      box: { l: left, t: top, r: left + px(cs.width), b: top + px(cs.height) },
+      dl: px(cs.getPropertyValue('--wash-dl')), dr: px(cs.getPropertyValue('--wash-dr')),
+      dt: px(cs.getPropertyValue('--wash-dt')), db: px(cs.getPropertyValue('--wash-db')),
+    };
+  });
+  await page.addStyleTag({ content: INK });
+  await page.waitForTimeout(300);
+  const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+  await ctx.close();
+  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  return { g, data, info, hash: createHash('sha256').update(data).digest('hex') };
+}
+
+/** The longest run, in px, in which a contour stays inside a band BAND px wide. */
+function longestRun(contour) {
+  let best = 0;
+  for (let i = 0; i < contour.length; i++) {
+    if (contour[i] == null) continue;
+    let lo = contour[i], hi = contour[i], j = i;
+    while (j + 1 < contour.length && contour[j + 1] != null) {
+      const v = contour[j + 1];
+      if (Math.max(hi, v) - Math.min(lo, v) > BAND) break;
+      lo = Math.min(lo, v); hi = Math.max(hi, v); j++;
+    }
+    best = Math.max(best, j - i + 1);
+  }
+  return best;
+}
+
+function figures({ g, data, info }) {
+  const { width: IW, height: IH, channels } = info;
+  const strength = (x, y) => (x < 0 || y < 0 || x >= IW || y >= IH ? 0 : 1 - data[(y * IW + x) * channels] / 255);
+  const out = {};
+  const y0 = Math.ceil(g.box.t + g.dt), y1 = Math.floor(Math.min(g.box.b - g.db, IH - 1));
+  const x0 = Math.ceil(g.box.l + g.dl), x1 = Math.floor(g.box.r - g.dr);
+  for (const L of LEVELS) {
+    const left = [], right = [], head = [];
+    for (let y = y0; y <= y1; y++) {
+      let xl = null, xr = null;
+      for (let x = Math.floor(g.box.l); x <= x0; x++) if (strength(x, y) >= L) { xl = x; break; }
+      for (let x = Math.ceil(g.box.r); x >= x1; x--) if (strength(x, y) >= L) { xr = x; break; }
+      left.push(xl); right.push(xr);
+    }
+    for (let x = x0; x <= x1; x++) {
+      let yt = null;
+      for (let y = Math.max(0, Math.floor(g.box.t)); y <= y0; y++) if (strength(x, y) >= L) { yt = y; break; }
+      head.push(yt);
+    }
+    out[`left@${L}`] = { run: longestRun(left), read: left.filter((v) => v != null).length };
+    out[`right@${L}`] = { run: longestRun(right), read: right.filter((v) => v != null).length };
+    out[`head@${L}`] = { run: longestRun(head), read: head.filter((v) => v != null).length };
+  }
+  return out;
+}
+
+for (const path of PAGES) {
+  test(`${path} at ${W}: no side of the page's paper reads as a straight line, and a reload paints the same edge`, async ({ browser }) => {
+    test.setTimeout(150_000);
+    const a = await inked(browser, path);
+    expect(a.g, 'presence control: the page has its sheet').not.toBeNull();
+    expect(a.g.paper, 'presence control: the page carries its own number').toBe(true);
+    const f = figures(a);
+    for (const [k, v] of Object.entries(f)) {
+      expect(v.read, `presence control: ${path} ${k} is read along most of its length`).toBeGreaterThan(300);
+      expect(v.run, `${path} ${k}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
+    }
+    const b = await inked(browser, path);
+    expect(b.g.offsets, `${path}: the reload takes the same number`).toEqual(a.g.offsets);
+    expect(b.hash, `${path}: the reload paints the same edge, pixel for pixel`).toBe(a.hash);
+  });
+}
+
+test('two Compendium pages (one kind, one outline before each page took its number) paint different edges', async ({ browser }) => {
+  test.setTimeout(150_000);
+  const [a, b] = [await inked(browser, PAGES[2]), await inked(browser, PAGES[3])];
+  expect(a.g.offsets, 'presence control: each page has its offsets').toHaveLength(4);
+  expect(a.g.offsets).not.toEqual(b.g.offsets);
+  const contour = ({ g, data, info }) => {
+    const out = [];
+    for (let y = Math.ceil(g.box.t + g.dt); out.length < 400; y++) {
+      let xl = null;
+      for (let x = Math.floor(g.box.l); x <= g.box.l + g.dl; x++) if (1 - data[(y * info.width + x) * info.channels] / 255 >= 0.5) { xl = x - Math.floor(g.box.l); break; }
+      out.push(xl);
+    }
+    return out;
+  };
+  const ca = contour(a), cb = contour(b);
+  expect(ca.filter((v) => v != null).length, 'presence control: the left side is read').toBeGreaterThan(300);
+  const differ = ca.filter((v, i) => v != null && cb[i] != null && Math.abs(v - cb[i]) > 2).length;
+  expect(differ, 'the two left sides part by more than 2 px along a quarter of their first 400 rows').toBeGreaterThan(100);
+});

@@ -4,7 +4,7 @@ Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
-PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:09 UTC.
+PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:29 UTC: P3b pushed at `d3abe56372d9`; (4) measured, not built; (5) built.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -165,6 +165,42 @@ page's size. CHOSEN: (b).
 - Pictures: `pictures/p3b/CONTACT-SHEET-P3b.jpg` (both pages at 1440 and 390, old plain paper beside new) and four
   enlargements at twice the size (`economy-left`, `economy-head`, `landing-left`, `landing-head`, old beside new).
 
+### (4) A SETTLEMENT'S PAGE ITS OWN EDGE: MEASURED, NOT BUILT (PAPER 2, by the chair's order: "If the scroll measure says
+### the page would drag, build nothing of it, send the measure and go on")
+
+- The candidate, the only one that changes no line of `src/components/OutputContainer.jsx` (the card clips its overflow, so
+  a layer of its own past the box is cut): a mask on the card (`.dossier-ground`, `mask-clip: no-clip`), its ring made
+  plain paper and cut by the four strips shifted by the page's number. Tried as an injected sheet only; nothing committed.
+- The measure: a made draft's page at `/forge`, 1440 by 900, the e2e build, the container's Chromium; the wheel 15 notches
+  down and 15 up, frames timed by requestAnimationFrame, three runs each.
+
+| | mean frame | p95 | max | frames over 33 ms |
+|---|---|---|---|---|
+| base | 16.9 to 17.1 ms | 16.7 to 16.8 | 33.4 | 4, 4, 9 |
+| mask on the card | 25.7 to 27.4 ms | 150 to 167 | 217 to 283 | 10, 24, 30 |
+
+- Software raster inflates the absolute figures; the ratio, about nine times at p95, says the tall masked card is
+  re-rastered on scroll. Sent to the chair at about 06:21 UTC.
+- ALREADY THERE: on a settlement's page the wrapper carries `data-paper` and the offsets from the address, so a saved town
+  (`/settlements/<id>`) already has its number by id; every made draft at `/forge` shares one.
+- WHAT IT WOULD NEED (the chair's word): a paper layer of its own outside the card's clip, or the clip moved; both touch
+  `OutputContainer.jsx` or `organic/dossierRail.css`, not this lane's this week.
+
+### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
+
+- `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
+  pages (Economy, Powers): the sheet's paper inked alone black on white; the contours at 15, 50 and 85 per cent along both
+  sides' middles and across the head's; every longest run inside 4 px under 200 px (each read's presence control: more than
+  300 px read). The same page loaded again: the same offsets and the same pixels (sha256 of the inked shot). Two Compendium
+  pages: different offsets, and their left sides part by more than 2 px along more than 100 of their first 400 rows.
+- Green under a scratch config (the container's browser, traces off, the e2e build served by `vite preview`).
+- RED BY A PLANT: P2's rule in `src/styles/siteWash.css` disabled (its two selectors prefixed), rebuilt: the four page
+  cases red (Powers' left side at 15 per cent: a run of 323 px). Taken out; the file's sha256 `605335e3...6f3d91`, equal.
+  The two-page case was not run under the plant (it was reworded after it).
+- The desk only (at a phone a page's paper runs edge to edge past the window); the papers inside pages wait for (c).
+- Red on the base, not mine: `tests/lint/chainPrintSites.walker.test.js` names `src/domain/townEdit/goodFit.js` (the town
+  lanes' file).
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -227,8 +263,9 @@ Nothing.
    this branch's tip; run `npm ci`. The base figures above are yours (N-96 (d)).
 2. P1, P2 (pages), P3 and P3b (PAPER 2) are pushed. NEXT, by the chair's word of 05:55 UTC: P3b waits for the chair
    and the owner (it does not spread before the owner has seen it); then (0) after ONE PLAIN MERGE of the combined copy at
-   the sha the chair names by message (a file that meets: stop); then (a) the settlement's page, measuring a scroll first,
-   no line of `OutputContainer.jsx` or a tab file, pictures framed on the paper without the bookmark's actions; then (b).
+   the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above;
+   the chair's word on another way is awaited); (b) IS BUILT (see (5) above). LEFT: (0) on the chair's sha; (c), the papers
+   inside pages, on the chair's word; the parchment's fate on the owner's look.
    OLDER TEXT FOLLOWS: P3's message to the chair asked whether the parchment spreads: READ THE CHAIR'S
    ANSWER ON THE RECORD FIRST. If it spreads: add the addresses (or make the mark general) in `PARCHMENT_TRIAL`, keeping
    every contrast figure above the floor; if struck, empty the list and remove the tiles, the script, its roster row and the
