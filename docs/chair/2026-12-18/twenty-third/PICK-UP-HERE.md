@@ -149,3 +149,9 @@ by itself; the next chair rules on each step.
    The sign-in band stands; one check ordered (point 5). The size row's candidate ordered (point 6). WORDS NEW 1 and
    CENSUS 1 seated; the first part of the words' table ruled (point 7). The owner's pictures of merge 16 (point 8).
    Merge 17 waits for the look's rest (point 9).
+23. SINCE Z-23 (2026-12-19): READ Z-23 FIRST, THEN Z-22 AND Z-21. Z-23 IS A CHECKPOINT. A correction to the owner, by
+   name, and the rule of weight's step standing (point 2). A person's page stands, two things sent back; the town lane
+   builds its words (point 3). The words' table ruled whole; WORDS NEW 1 closed; WORDS NEW 2 seated (point 4). The
+   bookmark's actions and its guard stand (point 5). The sign-in dialog measured; its tabs' ink ruled (point 6). PAPER
+   4 closed; PAPER 5 seated (point 7). The list's pushes stand; item (31) ordered (point 8). Merge 17 waits for the
+   look's rest (point 11).
