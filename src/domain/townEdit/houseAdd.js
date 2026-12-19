@@ -17,13 +17,18 @@
  *      (addPerson.js), with an id from the town's counter;
  *   4. lists every line in the delta; a unit the simulator had not counted a late institution in carries a second
  *      cause, `counted_late`, with the late institutions' names; a power that a change of the powers leaves without
- *      its members, or a membership whose power no longer stands, goes into `left`.
+ *      its members, or a membership whose power no longer stands, goes into `left`;
+ *   5. THE UNFILLED SEAT IS TOLD (the chair, 01:24 UTC on 2026-12-19): where the seat of government had a holder before
+ *      the add and has none after it, `left` carries `seat_empty`, once, as the removal writes it (thing: the governing
+ *      power after the change).
  * No id is minted on an institution or a power. Nothing here reads the store, the browser, the network or a clock.
  */
 import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
 import { institutionSizes } from './institutionSizes.js';
 import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
 import addPerson from './addPerson.js';
+import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { governingFactionOf, nameOf } from '../rulingPower.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -178,6 +183,7 @@ function apply(settlement, change) {
   if (!seat) return { ok: false, code: 'unknown_institution' };
 
   const leftBefore = powersLeft(settlement);
+  const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
   const [firstRoster, secondRoster] = addRosters(roster, seat);
   const { parts, units } = pairedWorking(settlement, firstRoster, secondRoster);
   const late = lateInstitutions(settlement);
@@ -205,6 +211,10 @@ function apply(settlement, change) {
   }
   const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
   for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line))) left.push(line);
+  if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id) {
+    const power = nameOf(governingFactionOf(settlement));
+    if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
+  }
   return { ok: true, settlement, delta, left };
 }
 

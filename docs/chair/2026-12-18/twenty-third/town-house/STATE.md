@@ -1,4 +1,9 @@
-# TOWN HOUSE 1 AND 2: STATE
+# TOWN HOUSE 1, 2 AND 3: STATE
+
+TOWN HOUSE 3 succeeds TOWN HOUSE 2 from `139b75a3f2d5f971542b21fe834c00fa95caae77` (closed at its line), seated by the
+twenty-third chair on 2026-12-19; its seating message holds the chair's word of 02:00 UTC: every message goes to THE
+TOWN CHAIR (its record `lane/town-chair-2026-12-19`, TC-1 and after), the twenty-third chair stays the chair of
+record. Base figures taken from this STATE (COMMON point 16 (d)).
 
 TOWN HOUSE 2 (session_01FE9mEv6vHgAcEekzSmGriA) succeeds TOWN HOUSE 1 from `5f1134d3985603d60bae8e225f414e95e3f74adc`
 (closed at its line), seated by the twenty-third chair on 2026-12-18; its seating message holds the chair's word of
@@ -22,7 +27,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
    words of the chair's word of 23:45 UTC): `76f10ef0302a979cf9f98be9b98ed8c748d723d8`, sent to the chair.
 5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
 8. (vi) (a) THE CRISES AS THE RECORD HOLDS THEM: `f0f9a64a62e67a7047376f3412b538f6526a60c4`. (b) rests (the chair, 01:24).
-9. TOWN HOUSE 2 CLOSED AT ITS LINE: this push (STATE alone).
+9. TOWN HOUSE 2 CLOSED AT ITS LINE: `139b75a3f2d5` (STATE alone).
+10. TOWN HOUSE 3, THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (the word of 01:24 UTC, point 1): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -121,6 +127,31 @@ about 34; `npcs[].goal.short/long` 8; `economicState.activeChains[].label/output
 `config._isolationSupport` evidence 3 each; the receipt's reasons 3; a power tie's narrative 2; a person's
 presentation 2; one each in a conflict, the safety words, an income line and a viability issue.
 
+
+## THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (TOWN HOUSE 3; the word of 01:24 UTC, point 1), as built
+
+THE LIMIT: A QUARREL THE WORKING CANNOT DRAW STAYS AS THE RECORD HOLDS IT, THROUGH EVERY CHANGE, also when the change
+moves another quarrel. Its count: 8 of 120 forged towns hold such a quarrel (a power renamed at the close after the
+quarrels were drawn; THE PINS IN THE WORKING'S OWN NAMES, FOR LATER, would cure it).
+- MEASURED FIRST on `town-house-h0-sample-19` (`{ settType: 'hamlet' }`): `conflicts` and `powerStructure.conflicts`
+  had no rule, so each was ONE unit, and a change that moved any quarrel would have laid the second working's whole
+  list over the record's. On that town the working draws no quarrel over either roster, so of 272 adds (every catalogue
+  row it does not hold, the two left-out ids aside) NONE moved a quarrel, 13 or more moved the powers, and the stored
+  quarrel stood in every one. The fault is by the code alone; a constructed case shows it.
+- CURE, in this lane's table: `houseWorking.js :: UNIT_RULES` keys `conflicts` and `powerStructure.conflicts` by
+  `quarrelKey`: the two `parties`, unordered (as `power/conflicts.js :: pairKeyOf` reads them, which is not exported
+  and is not copied in shape beyond that reading); '' where a quarrel names no two, so two such make the list one unit
+  as before. An item neither working holds is never touched; a new one stands after the item before it.
+THE UNFILLED SEAT: where the seat of government had a holder before an add and has none after it (the people's add
+included), `houseAdd.js` writes `left: { thing: { kind: 'power', name: <governing power after> }, cause: 'seat_empty' }`,
+once, the code the removal writes. Found on thorp/plains/road (`amend-m2-0`) with "Head-of-household consensus": the
+working hands the government to a new power with no member.
+CASES, `tests/domain/townEdit/houseLimits.test.js`, 3: (1) a constructed `takeUnits` case: a stored quarrel neither
+working holds stays, the moved one is taken, both addresses; (2) sample 19: "Periodic market" moves the powers, the
+stored quarrel stands letter for letter at both addresses, no remove line for it, R1 by the proof; (3) amend-m2-0: the
+add above lists `seat_empty` once. RED FIRST on `139b75a3f`: (1) and (3) red; (2) green there, as the measure found.
+PLANTS, both at once, each taken out, sha256 of `houseWorking.js` and `houseAdd.js` equal after: the two quarrel rules
+set back to `'whole'` reds (1); the seat line skipped reds (3).
 
 ## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
 
@@ -506,10 +537,14 @@ A successor on another account starts here alone.
    below, and the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
-   tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
-4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a). NEXT: THE CHAIR'S
-   WORD OF 01:24 UTC (its own section below, before the older words): the limit on quarrels with the unfilled seat in
-   one push, then (H3), then the after-canon measure on the chair's word. FOR THE RECORD, THE CHAIR'S WORD
+   tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js
+   tests/domain/townEdit/houseWorking.test.js tests/domain/townEdit/houseLimits.test.js` (green).
+4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a); BY TOWN HOUSE 3,
+   the limit on quarrels with the unfilled seat (push 10). NEXT, BY THE TOWN CHAIR'S ORDER (TC-1 point 9): (H3), step
+   5 below, its push's message ENDS THE TURN; then, ON THE TOWN CHAIR'S WORD, the measure of TC-1 point 7 (the three
+   channels through Reroll, Regenerate, the assistant's narrative and the tick after canon; by message); then a plain
+   merge of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`; the goods kinds (TC-1 point 6
+   (a) to (c)); the crisis kinds (point 6 (d)); the crisis's second unit. FOR THE RECORD, THE CHAIR'S WORD
    OF 00:39 UTC ON 2026-12-19 (both choices of (iii) stand; (H3) ordered after the holds):
    (vi) THE TWO HOLDS, ONE UNIT, ONE PUSH, its sha to the chair, then go on:
    (a) THE CRISES AS THE RECORD HOLDS THEM: in `houseWorking.js :: workTown`'s hold, on each crisis step

@@ -1,0 +1,57 @@
+/**
+ * TOWN HOUSE 3: THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (the chair's word of 01:24 UTC on 2026-12-19,
+ * point 1). A quarrel the working cannot draw stays as the record holds it through every change; an add that leaves
+ * the seat of government with no holder says so in `left`.
+ */
+import { describe, it, expect } from 'vitest';
+import { takeUnits, sameJson } from '../../../src/domain/townEdit/houseWorking.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
+import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { TOWN_SPECS, frozenSave } from './townEditTowns.js';
+
+const quarrel = (a, b, issue) => ({ parties: [a, b], issue, intensity: 1 });
+
+describe('the limit on quarrels', () => {
+  it('a quarrel neither working holds is never touched when the change moves another quarrel', () => {
+    const kept = quarrel('Military Party', 'Free Elder Council', 'old');
+    const moved = quarrel('Temple', 'Council', 'land');
+    const stored = { conflicts: [kept, moved], powerStructure: { conflicts: [kept, moved] } };
+    const first = { conflicts: [moved], powerStructure: { conflicts: [moved] } };
+    const after = quarrel('Council', 'Temple', 'tithes');
+    const second = { conflicts: [after], powerStructure: { conflicts: [after] } };
+    const { parts, units } = takeUnits(stored, first, second);
+    expect(parts.conflicts).toEqual([kept, after]);
+    expect(parts.powerStructure.conflicts).toEqual([kept, after]);
+    expect(units.map((u) => [u.path.join('.'), u.op])).toEqual([['powerStructure.conflicts', 'change'], ['conflicts', 'change']]);
+  });
+
+  it('town-house-h0-sample-19: an add that moves the powers leaves the stored quarrel letter for letter, no line for it', () => {
+    const s = generateSettlementPipeline({ settType: 'hamlet' }, null, { seed: 'town-house-h0-sample-19', customContent: {} });
+    expect(s.conflicts.length).toBeGreaterThan(0);
+    const save = frozenSave(s);
+    const r = applyTownChange(save, { kind: 'add-institution', name: 'Periodic market' });
+    expect(r.ok).toBe(true);
+    expect(r.delta.some((l) => l.thing.kind === 'power')).toBe(true);
+    const after = r.town.settlement;
+    expect([after.conflicts, after.powerStructure.conflicts]).toEqual([s.conflicts, s.powerStructure.conflicts]);
+    expect(r.delta.filter((l) => l.op === 'remove' && /conflicts/.test(`${l.thing.name}.${l.field ?? ''}`))).toEqual([]);
+    expect(unlistedDifferences(save.settlement, after, r.delta)).toEqual([]);
+  });
+});
+
+describe('the unfilled seat told', () => {
+  it('thorp/plains/road (amend-m2-0): an add that leaves the seat with no holder lists seat_empty once', () => {
+    const spec = TOWN_SPECS.find((t) => t.seed === 'amend-m2-0');
+    const s = generateSettlementPipeline(spec.config, null, { seed: spec.seed, customContent: {} });
+    expect(seatCandidatesOf(s)[0]?.id).toBeTruthy();
+    const r = applyTownChange(frozenSave(s), { kind: 'add-institution', name: 'Head-of-household consensus' });
+    expect(r.ok).toBe(true);
+    expect(seatCandidatesOf(r.town.settlement)[0]?.id ?? null).toBe(null);
+    const seat = r.left.filter((l) => l.cause === 'seat_empty');
+    expect(seat).toHaveLength(1);
+    expect(seat[0].thing.kind).toBe('power');
+    expect(sameJson(r.town.settlement.institutions.slice(0, -1), s.institutions)).toBe(true);
+  });
+});

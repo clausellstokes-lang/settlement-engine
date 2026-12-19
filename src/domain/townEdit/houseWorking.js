@@ -154,13 +154,27 @@ export function weightSeam(working) {
 }
 
 /**
+ * A quarrel's key: its two parties, unordered; '' where it names no two (two such make the list one unit).
+ * @param {Rec} item @returns {string}
+ */
+export function quarrelKey(item) {
+  const parties = item.parties;
+  return Array.isArray(parties) && parties.length === 2 ? parties.map(String).sort().join('\u0000') : '';
+}
+
+/**
  * THE UNITS, part by part. A path (dots between keys; `[]` for a list's items) names how a list is matched:
  *   - `whole`: the list is ONE unit, taken whole (its figures add up, or its items carry no key);
  *   - a key function: the list's items are matched by that key, each item one unit.
  * A plain object is walked key by key; a string, a number or a list with no rule is one unit.
+ * THE LIMIT ON QUARRELS (the chair, 01:24 UTC on 2026-12-19): a quarrel is keyed by its two `parties`, unordered (as
+ * the simulator's `power/conflicts.js` pairs them), so a quarrel the working cannot draw, which neither working
+ * holds, stays as the record holds it through every change, also when the change moves another quarrel.
  * @type {Readonly<Record<string, 'whole' | ((item: Rec) => string)>>}
  */
 export const UNIT_RULES = Object.freeze({
+  conflicts: quarrelKey,
+  'powerStructure.conflicts': quarrelKey,
   'powerStructure.factions': 'whole',
   'powerStructure.factionRelationships': 'whole',
   'economicState.incomeSources': 'whole',
