@@ -14,6 +14,7 @@ vi.mock('../../../src/lib/civility.js', async (load) => {
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { addablePersonRoles, TYPED_NAME_MAX } = await import('../../../src/domain/townEdit/addPerson.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
+const { applyDrawnAdd } = await import('./drawnAdd.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { MANNERISMS, SPEECH_PATTERNS } = await import('../../../src/data/npcData.js');
 const { settleTitleLines, titleLinesFor } = await import('../../../src/generators/people/poolMap.js');
@@ -47,7 +48,7 @@ describe('town editor: add a person', () => {
         { kind: 'add-person', role: face, institution: house.name },
         { kind: 'add-person', role: 'the fishmonger', institution: null, name: 'Hilde Brook' },
       ]) {
-        const result = applyTownChange(frozenSave(s), change);
+        const result = applyDrawnAdd(frozenSave(s), change); // MOVED (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB)): the door's add is blank; the drawn birth (an institution's face) holds this case, drawnAdd.js
         expect(result.ok, `${town.label}: ${result.code}`).toBe(true);
         expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
         const added = result.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person');
@@ -118,13 +119,56 @@ describe('town editor: add a person', () => {
 
   test('T7: a change that carries looks, a tell or speech sets none of them; the simulator draws its own', () => {
     const s = towns[5].settlement;
-    const plain = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
-    const pushed = applyTownChange(frozenSave(s), {
+    const plain = applyDrawnAdd(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null }); // MOVED (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB)): the door's add is blank; the drawn birth (an institution's face) holds this case, drawnAdd.js
+    const pushed = applyDrawnAdd(frozenSave(s), {
       kind: 'add-person', role: 'the fishmonger', institution: null,
       physical: { age: 'MAKER AGE' }, personality: { tell: 'MAKER TELL', speech: 'MAKER SPEECH' }, tell: 'MAKER TELL', speech: 'MAKER SPEECH',
     });
     expect(JSON.stringify(pushed.town.settlement)).not.toMatch(/MAKER/);
     expect(pushed.town.settlement.npcs.at(-1)).toEqual(plain.town.settlement.npcs.at(-1));
+  });
+
+  // (PB), the twenty-third chair's ruling of 17:05 UTC on 2026-12-19 (passed at 17:25 UTC): A PERSON THE MAKER ADDS BY HAND STARTS
+  // WITH ONLY WHAT THE MAKER GIVES. The door's add draws no trait of its own; the newcomer carries its name, its role and title,
+  // the role's category, its institution, and the memberships and rank the institution gives, and no other key.
+  test('(PB) blank: on every town, with an institution and with none, the newcomer carries only what the maker gave and what the institution gives; nothing unlisted changes', () => {
+    const BLANK_KEYS = ['category', 'id', 'importance', 'institution', 'memberships', 'name', 'role', 'title'];
+    for (const town of towns) {
+      const s = town.settlement;
+      const house = faced(s);
+      const face = s.npcs.find((n) => n.institution?.key === house.name).institution.title;
+      for (const change of [
+        { kind: 'add-person', role: face, institution: house.name },
+        { kind: 'add-person', role: 'the fishmonger', institution: null, name: 'Hilde Brook' },
+        { kind: 'add-person', role: 'the fishmonger', institution: null, physical: { age: 'MAKER AGE' }, personality: { tell: 'MAKER TELL' }, tell: 'MAKER TELL', speech: 'MAKER SPEECH' },
+      ]) {
+        const result = applyTownChange(frozenSave(s), change);
+        expect(result.ok, `${town.label}: ${result.code}`).toBe(true);
+        expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
+        expect(JSON.stringify(result.town.settlement), town.label).not.toMatch(/MAKER/);
+        const added = result.delta.filter((l) => l.op === 'add');
+        expect(added, town.label).toEqual([{ op: 'add', thing: { kind: 'person', id: added[0].thing.id }, cause: 'added' }]);
+        const card = result.town.settlement.npcs.find((n) => n.id === added[0].thing.id);
+        expect(Object.keys(card).sort(), town.label).toEqual(BLANK_KEYS);
+        expect(card.role).toBe(change.role);
+        expect(card.title).toBe(change.role);
+        expect(card.institution?.key ?? null).toBe(change.institution);
+        expect(result.town.settlement.relationships).toEqual(s.relationships);
+        if (change.name) expect(card.name).toBe(change.name);
+        expect(s.npcs.map((n) => n.name), town.label).not.toContain(card.name);
+      }
+    }
+  });
+
+  test('(PB) blank: a name not typed is one of the town\'s names, none another person carries; the same change gives the same name', () => {
+    const s = towns[6].settlement;
+    const change = { kind: 'add-person', role: 'the fishmonger', institution: null };
+    const one = applyTownChange(frozenSave(s), change);
+    const two = applyTownChange(frozenSave(s), change);
+    const name = one.town.settlement.npcs.at(-1).name;
+    expect(name).toMatch(/^\S+ \S+$/);
+    expect(two.town.settlement.npcs.at(-1).name).toBe(name);
+    expect(s.npcs.map((n) => n.name)).not.toContain(name);
   });
 
   test('refusals: an unknown role or institution, a name the guard refuses, a typed name the town carries', () => {

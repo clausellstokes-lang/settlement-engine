@@ -8,7 +8,14 @@
  *   - `name`: the maker's typed name, or absent for one the simulator draws from the town's culture. A typed name
  *     passes the site's civility guard (src/lib/civility.js :: checkCivility) here, before anything is stored.
  *
- * WHAT IT DOES, each step as the forge does it for a born face, on streams of the newcomer's own:
+ * THE DOOR'S ADD IS BLANK (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB), passed at 17:25 UTC): a person
+ * the maker adds by hand starts with only what the maker gives. `apply` draws no trait of its own: no looks, no gender, no
+ * temperament, flaw, goal, secret, presentation, hook, tie or allegiance. It writes the name (typed, or drawn from the town's
+ * names when none is typed), the role and the title (the role), the role's category, the institution, and the memberships
+ * and the rank with its importance band, all free of draws but the name. An institution's own face (houseAdd.js) is still
+ * drawn whole, by `addDrawnPerson`, the birth below.
+ *
+ * THE DRAWN BIRTH (`addDrawnPerson`), each step as the forge does it for a born face, on streams of the newcomer's own:
  *   1. THE ID (D2): `npc_added_<n>` from the counter the town's record keeps (`townEditCounters.person`), never used
  *      twice in that town; a person's id is never made again from a house's name.
  *   2. THE BODY: people/representatives.js's birth of one face (`generateSingleNPC`, the title's lines settled, the one
@@ -68,6 +75,7 @@ import { drawTies } from '../../generators/people/ties.js';
 import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { dealRareSecrets } from '../../generators/people/rareSecrets.js';
 import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
+import { namePoolOf } from './personAttribute.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -84,6 +92,8 @@ export const FORMAT_CLASS = /\p{Cf}/u;
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
+/** The root of an added person's own streams: the town's seed, forked 'town-edit', 'person' and the new id. @param {unknown} seed @param {string} id */
+const personStream = (seed, id) => createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
 /** @param {unknown} v @returns {Rec[]} */
@@ -134,10 +144,11 @@ export function nextAddedPersonId(settlement, people) {
 }
 
 /**
+ * THE DRAWN BIRTH: a whole person, as the forge births a face (an institution's own face, houseAdd.js).
  * @param {Rec} settlement @param {Rec} change
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: import('./delta.js').LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
-function apply(settlement, change) {
+export function addDrawnPerson(settlement, change) {
   const seed = settlement._seed ?? settlement.id;
   if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
   const people = list(settlement.npcs);
@@ -165,7 +176,7 @@ function apply(settlement, change) {
   if (typed && names.has(typed)) return { ok: false, code: 'name_taken' };
 
   const { id, next } = nextAddedPersonId(settlement, people);
-  const stream = createPRNG(String(seed)).fork('town-edit').fork('person').fork(id);
+  const stream = personStream(seed, id);
 
   // 2. THE BODY (representatives.js :: generateRepresentatives' `birth`, for one face)
   const family = house ? familyOfInstitution(house) : null;
@@ -331,6 +342,94 @@ function apply(settlement, change) {
   if (repeated) left.push({ thing: { kind: 'person', id }, cause: 'dealing_repeated' });
   if (secretRepeated) left.push({ thing: { kind: 'person', id }, cause: 'secret_repeated' });
   return { ok: true, settlement, delta, left };
+}
+
+/**
+ * THE DOOR'S ADD, BLANK ((PB), above): the name, the role and its title and category, the institution, the memberships and
+ * the rank, and nothing drawn but a name the maker did not type.
+ * @param {Rec} settlement @param {Rec} change
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: import('./delta.js').LeftLine[] } | { ok: false, code: string, detail?: number }}
+ */
+function apply(settlement, change) {
+  const seed = settlement._seed ?? settlement.id;
+  if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
+  const people = list(settlement.npcs);
+  const institutions = list(settlement.institutions);
+  const tier = String(settlement.tier || 'town');
+  const config = rec(settlement.config);
+
+  const houseName = change.institution == null ? null : String(change.institution);
+  const house = houseName === null ? null : institutions.find((i) => String(i.name || '') === houseName) || null;
+  if (houseName !== null && !house) return { ok: false, code: 'unknown_institution' };
+  const role = text(change.role);
+  const face = house ? faceOfInstitution(house) : null;
+  if (!role || !(Object.hasOwn(POOL_BY_TITLE, role) || role === face)) return { ok: false, code: 'unknown_role' };
+
+  const rawName = typeof change.name === 'string' ? change.name : '';
+  if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { ok: false, code: 'bad_name' };
+  const typed = rawName.trim().replace(/ {2,}/g, ' ');
+  if ([...typed].length > TYPED_NAME_MAX) return { ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX };
+  if (typed && checkCivility(typed).blocked) return { ok: false, code: 'name_refused' };
+  const names = new Set(people.map((p) => text(p.name)));
+  if (typed && names.has(typed)) return { ok: false, code: 'name_taken' };
+
+  const { id, next } = nextAddedPersonId(settlement, people);
+  const stream = personStream(seed, id);
+  // THE NAME: typed, else one of the town's names (the culture's, both lists of given names: the person has no gender) that
+  // no person of the town carries, on the newcomer's own stream
+  let name = typed;
+  if (!name) {
+    const carried = new Set(people.map((p) => text(p.name).replace(/\s*\(.*\)$/, '').trim()));
+    const pool = namePoolOf(settlement, {}).filter((n) => !carried.has(n));
+    if (!pool.length) return { ok: false, code: 'name_taken' };
+    name = pool[Math.floor(stream.fork('name').random() * pool.length)];
+  }
+
+  const family = house ? familyOfInstitution(house) : null;
+  const pool = poolFor(role, family?.shelf ?? null);
+  const worldLaw = resolveGenerationWorldLaw(null, config);
+  const magicFunctions = typeof worldLaw?.magicFunctions === 'function' ? worldLaw.magicFunctions() : true;
+  /** @type {Rec} */
+  const card = {
+    id,
+    name,
+    role,
+    title: role,
+    category: pool.category === 'magic' && !magicFunctions ? 'other' : pool.category,
+    institution: house ? { kind: 'house', key: houseName, family: family?.key ?? null, title: role, veiled: isHideableHouse(house) } : null,
+    memberships: [],
+  };
+  landMemberships(settlement, card, house, houseName, people, tier);
+
+  settlement.npcs = [...people, card];
+  settlement[COUNTERS_KEY] = { ...rec(settlement[COUNTERS_KEY]), person: next };
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }, { op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' }];
+  return { ok: true, settlement, delta, left: [] };
+}
+
+/**
+ * THE MEMBERSHIPS AND THE RANK (castPowers.js :: landMemberships, one face; A3's rank after the last and its importance
+ * band), free of draws; the card is written in place.
+ * @param {Rec} settlement @param {Rec} card @param {Rec | null} house @param {string | null} houseName @param {Rec[]} people @param {string} tier
+ */
+function landMemberships(settlement, card, house, houseName, people, tier) {
+  if (house && !isNoPowerInstitution(house)) {
+    const powerStructure = rec(settlement.powerStructure);
+    const factions = list(powerStructure.factions);
+    const powers = new Set(factions.map((f) => String(f.faction || '')));
+    const veiled = new Set(factions.filter((f) => isVeiledPower(f) || rec(stressPowerRowOf(settlement, f)).veiled === true).map((f) => String(f.faction || '')));
+    const backs = list(dealDoubledNiches(settlement, houseBacksOf(settlement)).get(String(houseName)) || []);
+    card.memberships = backs
+      .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
+      .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
+  }
+  for (const m of list(card.memberships)) {
+    const ranks = people.flatMap((p) => list(p.memberships).filter((x) => x.power === m.power).map((x) => x.rank));
+    if (ranks.length < RANKS && ranks.every((r) => Number.isInteger(r))) m.rank = ranks.length ? Math.max(...ranks.map(Number)) + 1 : 1;
+  }
+  const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
+  card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
 }
 
 export default { kind: ADD_PERSON, apply };

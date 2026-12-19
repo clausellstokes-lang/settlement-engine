@@ -706,7 +706,60 @@ CHOICE FOR STRIKING: no new case was written to pin "Priority" (the order re-aim
 CASES RUN BY NAME (through `scripts/gate-tail.sh`, exit 0): every file of `tests/ui/townPages*`, `tests/security/townPages*`,
 `tests/domain/townEdit/*`, 45 files, 674 cases, all green.
 
+## TOWN PAGES 6 (seated 2026-12-19 at 17:09 UTC by the second town chair; succeeds TOWN PAGES 5 at `dcc4ea25d0fabcee735d1e6aeace12e176272400`, read by name, equal; start file sha256 equal)
+
+THE OWNER'S WORD (about 16:58 and 17:00 UTC, by the twenty-third chair) and THE CHAIR'S RULINGS OF 17:05 UTC: (PB) a hand-added
+person starts blank but for a name; (PN) no institution, as built; (PT) a typed line under each trait and the role; (PC) the
+Institutions page's connection row names every person the maker gives an institution; British spelling for the town lanes'
+own printed words. (M) measured first and sent to the town chair by message (a finding was sent, for the twenty-third chair).
+THE CHAIR'S WORD OF 17:25 UTC passed the measure: (PB), (PT) with bounds and words, (PC) with its two readers' files opened,
+"Defense" to "Defence"; each its own push.
+
+### BUILT: (PB) THE DOOR'S ADD IS BLANK (push 1)
+
+- `src/domain/townEdit/addPerson.js`: `apply` (the door's `add-person`) writes only the id, the name (typed, else one of the
+  town's names no person carries, drawn on the newcomer's own stream from both lists of given names: the person has no
+  gender), the role and the title (the role), the role's category, the institution (its veil bit as before), and the
+  memberships and rank with the rank's importance band (A3's rule, free of draws). No looks, gender, temperament, flaw, goal,
+  secret, presentation, hook, tie, allegiance or standing line. The whole birth is now `addDrawnPerson`, unchanged; the one
+  root of the person's streams is shared (`personStream`), so the entropy census does not move.
+- `src/domain/townEdit/houseAdd.js`: an institution's own face is drawn whole by `addDrawnPerson`, as before.
+- `src/domain/townEdit/personAttribute.js :: namePoolOf`: a card with no gender reads both lists of given names (a card
+  with a gender reads as before).
+- CASES MOVED, none deleted, skipped or weakened, each with a note naming THE CHAIR's ruling of 17:05 UTC: they run on the
+  same towns and changes through the door's own run over the drawn birth (`tests/domain/townEdit/drawnAdd.js`):
+  addPerson T1/T8 (not on the chair's list of five: it pins the drawn goal, hook and tie, so it moved too) and T7,
+  addPersonAllegiance 1, addPersonOverlay 1 (its second case passes on the blank add and stays), addPersonPasses 1,
+  addPersonRebirth 2 (its third stays). addPersonReader stays on the door (green).
+- NEW CASES (addPerson.test.js): "(PB) blank: ... only what the maker gave and what the institution gives" RED on the base
+  (the drawn add), green after; plant (the blank add writes a goal) reds it; sha256 equal after. "(PB) blank: a name not
+  typed is one of the town's names" green on the base too (the base also draws a name): a guard, not a red-first case.
+- RUN BY NAME: every `tests/ui/townPages*`, `tests/security/townPages*`, `tests/domain/townEdit/*`,
+  `personNamingRefusal`, `entropyRootCensus.walker`: 46 files, 686 of 687 green. THE ONE RED, NOT MINE:
+  `townPagesTradeMark` "a town with goods: one plus mark first in the Trade Profile", red alike on the base `dcc4ea25`
+  (a worktree, run by name). Lint clean on the changed files.
+
+### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
+
+1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
+   writes a constraint and a goal row).
+2. A drawn name for a person with no gender comes from both lists of given names.
+3. (From the measure, standing for the owner) a typed role becomes the connection row's honorific; a typed presentation
+   fills its first line; under a typed role the hook, presentation and secret are not offered; no new name press (Add draws a
+   name when none is typed; Reroll after).
+
 ## RESUME PLAN
+
+TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
+(push 1); NEXT (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
+"These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
+one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows
+of InstitutionsTab.jsx; maker-side cases red first; readers' side from the REAL answer of the readers' door and the preview;
+plant: a row read from the maker's record goes red; "Connections:" from two); then the spelling ("Defense" to "Defence" in
+townPages.js PART_PAGE, printed words only); pictures at 1440 and 390 with the last push (a blank new person's page, typed
+lines, an institution card with two connections).
+
 
 TOWN PAGES 5 IS CLOSED (on its one unit, above). NOTHING OF THIS LANE'S ORDER IS LEFT UNBUILT. A successor: read as point 1
 below, stand at the tip, `npm ci`; build only what a chair's word names. FOR THE MERGER: the Compendium's "Priority" comes by its

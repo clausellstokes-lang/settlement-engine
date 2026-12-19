@@ -405,7 +405,8 @@ export function namePoolOf(settlement, card) {
   const out = new Set();
   for (const c of cultures) {
     const d = data[c];
-    const given = (card.gender === 'female' ? d.femaleNames : d.maleNames) || [];
+    // a person with no gender (a person added blank, addPerson.js (PB)) draws from both lists of given names
+    const given = (card.gender === 'female' ? d.femaleNames : card.gender === 'male' || card.gender ? d.maleNames : [...(d.maleNames || []), ...(d.femaleNames || [])]) || [];
     const all = d.surnames || [];
     const family = all.slice(0, Math.max(3, Math.round(all.length * share)));
     for (const g of given) for (const f of family) out.add(`${g} ${f}`);

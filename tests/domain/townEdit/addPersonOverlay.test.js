@@ -14,6 +14,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { applyDrawnAdd } = await import('./drawnAdd.js');
 const { NPC_PRESENTATION_MODES } = await import('../../../src/data/npcData.js');
 const { mergeNPCLists } = await import('../../../src/generators/npcGenerator.js');
 const { settleMisfitSecrets, withoutMarketWords } = await import('../../../src/generators/npc/factionLeaderSecret.js');
@@ -39,7 +40,7 @@ describe('town editor: the political overlay, for the newcomer alone', () => {
       const face = s.npcs.find((/** @type {any} */ n) => n.institution?.key === house.name).institution.title;
       for (let i = 0; i < 24; i += 1) {
         const change = i % 2 ? { kind: 'add-person', role: 'the fishmonger', institution: null } : { kind: 'add-person', role: face, institution: house.name };
-        const result = applyTownChange(frozenSave(s), change);
+        const result = applyDrawnAdd(frozenSave(s), change); // MOVED (the twenty-third chair's ruling of 17:05 UTC on 2026-12-19, (PB)): the door's add is blank; the drawn birth (an institution's face) holds this case, drawnAdd.js
         expect(result.ok, `${town.label} add ${i}: ${result.code}`).toBe(true);
         expect(unlistedDifferences(s, result.town.settlement, result.delta), `${town.label} add ${i}`).toEqual([]);
         const card = result.town.settlement.npcs.find((/** @type {any} */ n) => n.id === result.delta[0].thing.id);

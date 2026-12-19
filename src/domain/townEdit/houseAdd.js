@@ -52,7 +52,7 @@
 import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
 import { institutionSizes } from './institutionSizes.js';
 import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
-import addPerson from './addPerson.js';
+import { addDrawnPerson } from './addPerson.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
@@ -317,7 +317,7 @@ function apply(settlement, change) {
   const left = [...absorbedLeft];
   const face = faceOfInstitution(/** @type {{ name?: unknown }} */ (seat));
   if (face) {
-    const made = addPerson.apply(settlement, { kind: 'add-person', role: face, institution: name });
+    const made = addDrawnPerson(settlement, { kind: 'add-person', role: face, institution: name }); // the face drawn whole (PB, the twenty-third chair's ruling of 17:05 UTC)
     if (made.ok) {
       delta.push(...made.delta);
       const id = made.delta.find((l) => l.op === 'add' && l.thing.kind === 'person')?.thing.id;
