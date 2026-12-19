@@ -32,7 +32,7 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | `148f2aa41` |
 | UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | BUILT (TOWN FIT 3) at `095f4e3327dee41da7cdf85eedd9781162e16250`, then TAKEN BACK on the owner's word (unit R below); its pictures stand under `pictures/bookmark/`, marked as taken back | `095f4e332` |
 | UNIT R, unit B taken back (the chair's word of 00:28 UTC on 2026-12-19) | BUILT (TOWN FIT 4): the six files under `src/` and `tests/` equal to `f37b2ccad`; cases green | this push |
-| UNIT F, the folds' triangle (the chair's order of 23:41 UTC) | NOT BEGUN: the successor's first unit | |
+| UNIT F, the folds' triangle (the chair's order of 23:41 UTC, as its word of 00:28 UTC on 2026-12-19 keeps it) | BUILT (TOWN FIT 4): red first, plants shown, pictures under `pictures/folds/`; the census sent by message | this push |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
 
@@ -620,6 +620,63 @@ COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS. The m
   to draw from; its description below is kept as history. `pictures/bookmark/` pictures a thing taken back, and its
   README says so in its first line.
 
+## UNIT F, THE FOLDS (TOWN FIT 4), IN PLAIN WORDS
+
+- ONE FILE OF THE PRODUCT CHANGES: `src/styles/compendiumPage.css`, rule C. `.sg .cx-fold > summary` is a flex row
+  with `list-style: none`, and `::-webkit-details-marker` is hidden: the browser's marker is drawn no more (the old
+  `summary::marker` rule and `display: list-item` are gone). `summary::after` draws the kit's pair
+  (`organicDevices.css`, `.lk-secfold__summary::after`): '▴' while folded, '▾' while open (`[open]`), in Nunito and
+  `var(--oc-ink-secondary)`, in a slot of one width (`flex: 0 0 1.5rem`, set right) at the right end of the head, after
+  the fact where a row has one. `.cx-row` takes the rest (`flex: 1 1 auto`; its old width `calc(100% - 1.2em)` left
+  room for the left marker). The roll's head word ("Size", `li.cx-rollhead`) takes `padding-right: 1.5rem`, so the
+  facts stand in one column under it. The press stays the whole `summary`, 44 px high, with its pointer; the markup,
+  the keyboard and what a screen reader is handed by the markup are unchanged (`CompendiumRoll.jsx` changes by no
+  line).
+- `cx-body`'S INDENT: it was `1.2em` at the left, to stand under the name beside the left marker; with the marker gone
+  the name starts at the row's left edge, so the indent is 0 at every width, and the fold's text stays under the name.
+  The phone's rule that set it to 0 went with it.
+- EVERY ROLL TAKES IT: every fold of the Compendium is `RollRow`'s `details.cx-fold` (held by a case). The A to Z's
+  rows are plain rows with no text and carry no mark, before or after.
+- CASES: NEW `tests/design/compendiumFoldMark.test.jsx` (6). RED ON THE BASE: 4 failed of 6 (the marker rules, the
+  pair, the slot, the 44 px press under the new selector). Green after, with `siteGrammarSheet` (the sheet's law),
+  `compendiumGrammar` 42/42, `compendiumSizeFilter` 10/10, `compendiumInstitutionsPage` 5/5, `compendiumHubPhone`
+  and `compendiumPanel.smoke`, all by name. PLANTS, each 1 red, `compendiumPage.css` sha256 `61427cc14ff9` equal
+  after: the open mark made '▸'; the head word's room made 1rem; the summary made a list item again. A plant of a
+  second writer of `className="cx-fold"` in `CompendiumGlobalSearch.jsx` reds arm (3); sha256 `5076238f9bc2` equal.
+- PICTURES: `pictures/folds/`, with a README; before beside after at 1440 and 390.
+- STORED PICTURES OR SIZES THAT WOULD MOVE: none known; `e2e/compendium-hash-fold.spec.js` reads `details.cx-fold`
+  and `.cx-body p`, both unchanged; no browser spec was run.
+- THE CENSUS of every other fold or side-pointing mark in the Compendium's files went to the chair BY MESSAGE; none
+  was changed.
+
+## CHOICES MADE, FOR STRIKING (TOWN FIT 4)
+
+1. The triangle is 14 px. The kit's mark takes `var(--lk-t5)` (12.5 px at a desk on this base); the Compendium's
+   sheet law (`tests/design/siteGrammarSheet.test.js`) takes a size only in px or rem and none under 14 px at a desk,
+   so the sheet names 14 px, as the Gallery's fold mark (`galleryPage.css` 43) names the house's face and ink by
+   their own names. The glyphs and the ink are the kit's.
+2. `cx-body`'s indent goes to 0 (above), read as "the fold's text stays under the name".
+
+## A MEASURE FOR THE BUILDER OF THE ADDING PAGE (the chair's point (4) of 00:28 UTC; nothing built)
+
+How a caller would draw a section's roll without `SectionIndex`'s row, with its classes handed to a bookmark of the
+caller's:
+- THE PARTS ARE ALREADY SEPARATE: `RollGroup` (`id`, `heading`, `head`, `children`) draws one class's anchored `h2`
+  and its roll, and `RollRow` (`id`, `name`, `core`, `coreTitle`, `open`, `fact`, `children`) draws one row; neither
+  draws the row of classes. A caller that draws `RollGroup` and `RollRow` itself, with `id = classAnchor(word)`, has
+  no row of classes, and hands its bookmark the entries `{ id, word }` it built for the groups (the items
+  `SectionIndex` takes, less `count`). `institutionChoices(town)` already gives the groups (`groups[]` of
+  `{ category, rows }`).
+- WHAT THE ROLL LACKS FOR IT TODAY: (a) the section tabs (`InstitutionsTab` and the other tabs of `CatalogTabs.jsx`,
+  `CatalogHubs.jsx`, `RegistryHubs.jsx`) build their classes inside the component and draw `SectionIndex` inline:
+  there is no prop to leave the row out and no export of the classes, so a caller cannot reuse a whole tab, only its
+  parts. (b) The class head (`RollGroup`'s `h2`) has no scroll margin of its own; only `li` rows and `.cx-anchor` do,
+  so a jump lands the head under the site's header unless the caller's sheet gives one. (c) Nothing marks which class
+  is on show; a bookmark that marks it needs its own observer of the heads. (d) The panel's in-place filter keeps the
+  row by `data-filter-keep`; a caller's bookmark outside the filter's root is never hidden by it, and must be told of
+  each run to drop a class that holds no shown row (unit B did this by the panel's `filterTick`; its source stands at
+  `095f4e3327de`).
+
 ## UNIT B, THE COMPENDIUM'S BOOKMARK (TOWN FIT 3), IN PLAIN WORDS (TAKEN BACK BY UNIT R; HISTORY)
 
 - NEW FILE `src/components/compendium/CompendiumBookmark.jsx`. The panel wraps a section page's filter root in it
@@ -664,14 +721,10 @@ COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS. The m
 
 ## RESUME PLAN
 
-TOWN FIT 4 (seated 00:29 UTC on 2026-12-19) BUILT UNIT R: unit B is taken back on the owner's word (see UNIT R above;
-THE COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS; point 2's UNIT B and its PICTURES' line
-"on a phone the docked row opened" are overruled). UNIT F (point 2) IS NEXT, then ONE MEASURE in STATE for the builder
-of the adding page (how a caller would draw a section's roll without `SectionIndex`'s row, with its classes handed to a
-bookmark of the caller's: which part, which prop, and what the roll lacks for it today), nothing built. UNIT F's
-pictures: Institutions at rest from the top (the row of classes with their counts in both), one row open among folded
-rows, A to Z, one more section; before beside after at 1440 and 390. UNIT F's message, with the two shas, the
-pictures' paths and the census, ends the turn.
+TOWN FIT 4 (seated 00:29 UTC on 2026-12-19) BUILT UNIT R (`9da5d5352`, unit B taken back on the owner's word: THE
+COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS; point 2's UNIT B and its line "on a phone
+the docked row opened" are overruled) AND UNIT F (this push; see UNIT F above), and wrote THE MEASURE FOR THE BUILDER OF
+THE ADDING PAGE above. NOTHING OF POINT 2 IS LEFT. THE NEXT WORK IS POINT 4: WAIT FOR THE CHAIR'S RULING ON THE KINDS.
 
 TOWN FIT 3 MEASURED THE KINDS TO COME (`MEASURE-KINDS.md`, at `148f2aa41`) and sent the chair its answers; THE CHAIR'S
 RULING ON THE KINDS COMES LATER, AND NOTHING OF THEM IS BUILT BEFORE IT. TOWN FIT 3 BUILT UNIT B (this push) AND CLOSED
