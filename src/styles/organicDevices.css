@@ -308,12 +308,13 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   @media not (forced-colors: active) {
     /* the blot: exactly the tab's 2.75rem press box in height, past it at the sides by the tight reach alone, the tight outline */
     .lk-tabs__sub.is-on { position: relative; isolation: isolate; }
-    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; }
+    /* until the outline arrives (blot.css) no patch and no box: the words in the chosen ink on the paper (BLOT EACH 1) */
+    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
     .lk-tabs__sub.is-on::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
       inset: 0 calc(0px - var(--blot-tight-rx, 0px));
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
     }
   }
 }

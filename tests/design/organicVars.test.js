@@ -26,7 +26,7 @@ describe('the materials bridge', () => {
 
   it('blot-inks.css (the late inks, BLOT 1) is a fresh projection, and only the late blot sheet reads it', () => {
     expect(readFileSync(LATE_VARS_FILE, 'utf-8')).toBe(lateVarsFileContent());
-    expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot.css'), 'utf-8')).toContain("@import './blot/blot-inks.css';");
+    expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot.css'), 'utf-8')).toContain("@import './blot-inks.css';");
     expect(readFileSync(VARS_FILE, 'utf-8')).not.toContain('--oc-btn-blotgrey');
   });
 

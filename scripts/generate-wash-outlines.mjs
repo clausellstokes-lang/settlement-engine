@@ -37,6 +37,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
 import { semantic, color } from '../src/design/tokens.js';
+import { paperParams, paperUrl, paperStripSvg, PAPER_STRIP } from '../src/design/paperEdge.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -140,6 +141,21 @@ export const SETTINGS = Object.freeze({
       wisp: Object.freeze({ slope: 1, amp: 1.4, f: [0.0062, 0.013], oct: 3, fade: 0.45, on: ['head', 'foot'] }),
     }),
   }),
+  // THE LANDING'S FOUR SHEETS, EACH ITS OWN EDGE (PAPER 1, unit P1; the owner's orders of 2026-12-19, the twenty-third chair's
+  // Z-14 point 3): each cream scene's sheet (`.sf-home-sheet`) takes an outline of its own from the one recipe
+  // (src/design/paperEdge.js), keyed by the scene, written into Home's file (`of`) as `--paper-<scene>`. Its bands
+  // reach as far past the sheet's box as Home's own outline does (the page's `--wash-dl` and the rest, so no box moves) and
+  // run on inward over `inward` px of the sheet's padding (36 px at the sides, 32 at the head and foot), so the fade is
+  // longer and still ends outside the content's box; each sheet draws its own inward reach from its own number.
+  'home-paper': Object.freeze({
+    of: 'home',
+    sheets: Object.freeze(['forge', 'voice', 'realm', 'commons']),
+    inward: Object.freeze({ side: [24, 32], head: [20, 28], foot: [20, 28] }),
+  }),
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
+  // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own
+  // number (src/App.jsx, from its address), and its sheet is the solid paper less the four (src/styles/siteWash.css).
+  'paper-strips': Object.freeze({ every: true, strips: Object.freeze(['l', 'r', 't', 'b']) }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -266,6 +282,18 @@ export function fogSvg(key, layer, up, fade = 0) {
     + `<g${fade ? ' mask="url(#m)"' : ''}><rect width="100%" height="100%" fill="url(#v)" filter="url(#f)"/></g></svg>`;
 }
 
+/** The landing sheets' outlines for Home's file: `--paper-<scene>`, each from the one recipe by its own key, over the page's
+ *  own bands (`p`) and its own inward reach. */
+function sheetVars(c, p) {
+  return c.sheets.map((scene) => {
+    const key = `home:sheet:${scene}`;
+    const r = rng(fnv(`${key}:inward`));
+    const pick = ([a, b]) => Math.round(a + (b - a) * r());
+    const bands = { l: p.dl + pick(c.inward.side), r: p.dr + pick(c.inward.side), t: p.dt + pick(c.inward.head), b: p.db + pick(c.inward.foot) };
+    return `\n  --paper-${scene}: ${paperUrl(paperParams(key, bands))};`;
+  }).join('');
+}
+
 /** The fog's custom properties for Home's file: `--fog-<scene>-<edge>` (the bank) and `--fog-<scene>-<edge>-wisp`. */
 function fogVars(fog) {
   const url = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
@@ -340,6 +368,10 @@ export function outline(name) {
   const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name || c.every).map(([n, c]) => {
     // the landing's fog: its images alone, no bands of a box
     if (c.fog) return fogVars(c.fog);
+    // the landing's sheets: their outlines alone
+    if (c.sheets) return sheetVars(c, p);
+    // the pages' strips of edge: their images alone
+    if (c.strips) return `\n  --paper-strip-len: ${PAPER_STRIP.length}px;` + c.strips.map((side) => `\n  --paper-strip-${side}: url("data:image/svg+xml,${encodeURIComponent(paperStripSvg(`page:strip:${side}`, side))}");`).join('');
     const b = params(n);
     // the footer's strip's mask: its head band alone
     if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;

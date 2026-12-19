@@ -124,12 +124,12 @@
 .gv-mention__name--on { font-weight: 700; color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
-    .gv-mention__name--on { position: relative; isolation: isolate; background-color: transparent; }
+    .gv-mention__name--on { position: relative; isolation: isolate; background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
     .gv-mention__name--on::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
       inset: 0 calc(0px - var(--blot-tight-rx, 0px));
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
     }
   }
 }

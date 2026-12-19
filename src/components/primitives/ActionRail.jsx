@@ -131,10 +131,12 @@ function ActionRow({ item, launch = false, 'aria-describedby': gateDescribedBy, 
         // empties --blot-fill and --blot-line); the launch teaser keeps its skin as it stands.
         ...(launch ? { background: tone.bg, border: `1px solid ${tone.border}` } : {
           '--blot-ink': tone.bg,
-          background: `var(--blot-fill, ${tone.bg})`,
-          border: `1px solid var(--blot-line, ${tone.bg})`,
+          // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+          background: 'var(--blot-fill, transparent)',
+          border: '1px solid var(--blot-line, transparent)',
+          '--blot-words': tone.fg,
         }),
-        color: tone.fg,
+        color: launch ? tone.fg : 'var(--blot-on, var(--oc-ink-body))',
         fontSize: FS.sm, fontWeight: 700,
         fontFamily: 'system-ui, -apple-system, sans-serif',
         textAlign: 'left',

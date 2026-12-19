@@ -1,5 +1,76 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 17: STATE (kept current at every push; FIFTH JOIN 16's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 17, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:
+session_01FE9mEtnidQodNR8WGMz2hW. Seated 2026-12-19 at 08:43 UTC at the lane's tip
+`8b5130350a1ade5488d831bb44a2c10fc89d1d07` (checkout equal, read by name); start file `prompts/START-SUCCESSOR.txt` on
+the record at `e1535774baae`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast track) and Z-1 to Z-19. This seat
+merges and reads; it writes no cure, takes no picture and moves no word.
+
+## THE FIFTEENTH MERGE, THE BLOTS (the chair's order of 08:42 UTC on 2026-12-19): made upon `8b5130350a1ade5488d831bb44a2c10fc89d1d07`
+
+The lane read by name first: its tip equal to the sha named.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 15 | `lane/blot-each-2026-12-19` (B2 every blot its own outline; B3 the hand-written boxes; B4 the inks file moved; B5 and U a blot's outline a function of the control's own stable name; the last commit its notes alone) | `41e7e358c5328165ff4618be122fcab79a85d71a` | `33e6001ea7bf` | NONE |
+
+The tree after merge 15: `3632601ec2f0efc395aaf548c6fe2f75dac70bad`, EQUAL to the chair's trial. `git diff --stat
+8b5130350a1a 33e6001ea7bf` under `tests/security`, `supabase` and `src/components/auth`: empty. Both generators run on the
+merged tree (`node scripts/generate-blot-outlines.mjs --check` exit 0, "is the generator's own"; `node
+scripts/gen-organic-vars.mjs` exit 0) and the tree is unchanged after.
+
+FIRST, BY NAME, THE FIVE FILES THAT STOPPED ROUND FIVE, one worker, 08:46 to 08:50 UTC: `dailyLifeReadsThePage` 4 of 4,
+`sessionNoticesReadThePage` 3 of 3, `cardFocusReadsThePage` 7 of 7, `campaignPartsReadThePage` 5 of 5,
+`openingPanelsReadThePage` 8 of 8: 5 files, 27 of 27, ALL GREEN.
+
+THE ONE SECURITY RUN, three shards on this machine, side by side, each `--maxWorkers=1` through `sh
+scripts/gate-tail.sh`, 08:50 to 09:19 UTC:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 80: 79 passed, 1 red | 940: 939 passed, 1 red | `playerFilesAtRest` 1: "(f) every feed a players' audience reads passes through the players' feed: the census, with its count pin" |
+| 2/3 | 80: 79 passed, 1 red | 872: 871 passed, 1 red | `houseDescReadCensus` 1: "the census's pinned total, a recorded figure the owner signs" |
+| 3/3 | 79: 78 passed, 1 skipped | 1,253: 1,252 passed, 1 skipped | none |
+| sum | 239 (the whole) | 3,065: 3,062 passed, 1 skipped, 2 red | THE JOIN'S OWN TWO ALONE |
+
+BY NAME AFTER THE MERGE: `npm run lint` exit 0 (0 errors, 43 warnings); `npm run build` exit 0 (231 route documents).
+`tests/build/aiMediaProvenance.test.js` red, 2 of 29, the same two lines (the seal picture's row; `arrow-strip.webp`'s
+marker), the owner's. `tests/lint/appVoice.walker.test.js` 4 of 4. `tests/lint/styleLaw.walker.test.js` 21 of 21.
+`tests/lint/oneList.walker.test.js` red, 1 of 5, item (26), the same row. `tests/ui/homeLanding.test.jsx` red, 2 of 48,
+the same two cases, item (27). No red that the order does not name.
+THE BLOT LANE'S OWN CASES, by name: `blotRecipe`, `blotOutlines`, `blotNoBoxBeforeSheet`, `buttonInkBlot`,
+`blotDealStable`, `organicVars`, `blotGrey`, `buttonPickList`, `designPrimitives`: 9 files, 99 of 99. On the e2e build
+served locally, a scratch config outside the repository (the container's chromium, traces off, the chromium project
+alone, since the container holds no webkit): `e2e/blot-each.spec.js`, `e2e/blot-reach.spec.js`,
+`e2e/look-buttons-guarantees.spec.js`: 27 of 27. The `neighbourMirrorLine` golden stays for the owner's signing, not run
+and not re-recorded.
+
+TO FIX AFTERWARDS, NOTHING NEW. Item (27) is measured by the fix list (Z-19 point 15: red since the blots moved a
+button's colour to `--blot-ink`) and its re-aim is ruled on that lane, not here.
+
+## THE SIXTEENTH MERGE: NOT BEGUN
+
+Edit mode's one branch, `lane/edit-tabs-2026-12-18`, at the sha the chair names once EDIT TABS 5 has brought it to READY
+and merged the combined copy into it. Nothing of that lane is merged before the chair's message names the sha. The
+chair's trial (Z-19 point 13): one conflict, the import lines of `src/components/SettlementDetail.jsx` (Z-18 point 9:
+neither side's import lines kept in either place, lint with no error on that file the check); any meeting goes to the
+chair with both sides, settled by no choice of the seat's own.
+
+## RESUME PLAN (FIFTH JOIN 17; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A full clone, `npm ci`. Read the four COMMON files and the chair's file
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after, Z-19 last at this writing) on
+   `lane/chair-2026-11-08`.
+2. PUSHED: THE FIFTEENTH MERGE (the blots, above), its five files and its security run read (the join's own two alone).
+3. NEXT: THE SIXTEENTH MERGE (above), on the chair's message with the sha. Same method: the lane read by name, the sha
+   named merged, the guarded paths checked (a file under `supabase` or `src/components/auth` is a STOP unless the
+   chair's order names it), one security run of `tests/security` whole by name in three shards of one worker each
+   (about 30 minutes side by side), lint, the build and the files the order names, push by `git push origin
+   HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the merged tip's full sha to the chair;
+   end the turn.
+
 # FIFTH JOIN 16: STATE (kept current at every push; FIFTH JOIN 15's and earlier sections below are left as they were)
 
 Seat: FIFTH JOIN 16, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:
@@ -116,6 +187,81 @@ BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm ru
 GREEN WHOLE, 21 of 21. `tests/lint/oneList.walker.test.js` red, 1 of 5, "THE REGISTER ONLY SHRINKS", on the merged tree
 AND on the base `4cf14df5cc63` alike, the same row: item (26) below; nothing changed for it.
 
+## THE THIRTEENTH MERGE, ROUND FOUR, THE LOOK BATCH (the chair's order of 05:36 UTC and change of 05:40 UTC on 2026-12-19): made upon `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
+
+Each lane read by name first. `lane/paper-2026-12-19` stood at `83c0c2f958fe` when read; by the chair's change of 05:40
+UTC it joins at its second unit `2cb1ef8fac9e` (P1 and P2) and NOT at `3b52acbedb1c` (P3, the parchment trial, which
+does not join). A first making had merged the paper at `3b52acbedb1c`; it was undone before any push (the three shards
+begun on it stopped) and made again as below. No file of P3 stands in the tree (`PARCHMENT_TRIAL` found nowhere).
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 9 | `lane/cures-after-2026-12-17` (pushes 52 to 55: C2 the Compendium's Custom content behind a switch; C6 "Ask the Surveyor" behind a switch; C5 the Library detail's control that loaded saved settings, removed; C4 part one, a measure) | `472d12205dada87b7efb79f4f075fd6a4e5d85d3` | `a3c47a33eeea` | NONE |
+| 10 | `lane/paper-2026-12-19` (P1 the landing's four sheets each its own edge; P2 every page's sheet its own edge) | `2cb1ef8fac9eff160b68c548eeae5de8c7f2a6a5` | `209ba4fa60a6` | NONE |
+| 11 | `lane/blot-each-2026-12-19` (B1: a button answers the pointer in its black patch; no box before the late sheet) | `7fa4b9305c9d4d5d5055de5262332485462197de` | `6b8145a8187a` | NONE |
+
+The tree after merge 11: `507fde141dcb1df3b8301cc392cde98be842d7ef`. `git diff --stat 5c76a110ed2d 6b8145a8187a` under
+`tests/security`, `supabase` and `src/components/auth`: empty.
+
+THE ONE SECURITY RUN, SPLIT IN THREE, ALL THREE SHARDS ON THIS SEAT'S MACHINE (the order named no shard of the chair's),
+side by side, each `--maxWorkers=1` through `sh scripts/gate-tail.sh`, every file once, 05:48 to 06:18 UTC:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 80: 79 passed, 1 red | 940: 939 passed, 1 red | `playerFilesAtRest` 1: "(f) every feed a players' audience reads passes through the players' feed: the census, with its count pin" |
+| 2/3 | 80: 79 passed, 1 red | 872: 871 passed, 1 red | `houseDescReadCensus` 1: "the census's pinned total, a recorded figure the owner signs" |
+| 3/3 | 79: 78 passed, 1 skipped | 1,253: 1,252 passed, 1 skipped | none |
+| sum | 239 (the whole) | 3,065: 3,062 passed, 1 skipped, 2 red | THE JOIN'S OWN TWO ALONE |
+
+RUN AGAIN ALONE, one worker each, their verdict: `playerFilesAtRest` red, the same case, 1 of 9; `houseDescReadCensus`
+red, the same case, 1 of 2.
+
+BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm run build` exit 0.
+`tests/build/aiMediaProvenance.test.js` red, 2 of 29, the same two lines (the seal picture's row and
+`arrow-strip.webp`'s marker, both the owner's). `tests/lint/appVoice.walker.test.js` green, 4 of 4.
+`tests/lint/styleLaw.walker.test.js` green, 21 of 21. `tests/lint/oneList.walker.test.js` red, 1 of 5, item (26),
+unchanged. `src/lib/blotReach.js` (a body observer and resize): no budget or perf case is run on a merged copy (X-7),
+so none was read here; no ceiling raised.
+
+## THE THIRTEENTH MERGE, ROUND FIVE: A STOP, NOTHING PUSHED (the chair's order of 06:35 UTC on 2026-12-19)
+
+One lane: `lane/blot-each-2026-12-19` at `7c4345f786a9214536b950dd041674f0ca951d4b` (B2 to B4), read by name, equal.
+Merged upon `3c42b4742b95` as `f1fef5540d89` (tree `4784eec1e2e1`), NO meeting; nothing under `tests/security`,
+`supabase` or `src/components/auth` changed; the organic generator writes what is committed. THE SECURITY RUN, three
+shards on this machine, one worker each, 06:34 to about 07:10 UTC: 1/3 80 files, 4 red; 2/3 80 files, 3 red; 3/3 79
+files, none red (1 skipped). Beside the join's own two, FIVE FILES RED THAT WERE GREEN IN ROUND FOUR, each red again
+when run ALONE with one worker (the verdict): `dailyLifeReadsThePage` 3 of 4, `sessionNoticesReadThePage` 2 of 3,
+`cardFocusReadsThePage` 3 of 7, `campaignPartsReadThePage` 3 of 5, `openingPanelsReadThePage` 3 of 8, each the cases
+"what prints (or stands open) in every state of the store is what an empty store prints". Two of them run on the lane's
+own tip `7c4345f786a9` alone: red there too, the same counts. So the merged tree is PUSHED NOWHERE; the lane is
+unchanged at `3c42b4742b95` but for this STATE. A finding went to the chair by message. Lint, the build and the walkers
+were not run on that tree.
+
+## THE THIRTEENTH MERGE, ROUND SIX, THE LOOK PIECES (the chair's order of 07:22 UTC on 2026-12-19): made upon `6a7793ef9fbcfce304557d4b609a02ebd803b025` (round four's tree with round five's STATE)
+
+Each lane read by name first: each tip equal to the sha named. Neither the blots nor Edit mode are in this round.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 13 | `lane/cures-after-2026-12-17` (C7 a section on a settlement's page stands open; C4 part two, Pricing fills its paper; C3 part one, a measure) | `b197c29c93e4d39748ad13efdba4cba861b0c50c` | `bb58187817b6` | NONE |
+| 14 | `lane/paper-2026-12-19` (P5 the reading pages' long fade; unit (3); P6 the parchment on every paper) | `0a1e7077147937637b68038c9ba41d4cf3b1ded5` | `8738907a02dd` | NONE |
+
+The trees: `db5c92a40ff3` after 13 and `78bede33e794` after 14. The same two merges made upon `3c42b4742b95` give
+`669dcacd56e0` and `1174edf412ba`, the chair's trial trees exactly; the one difference from mine is this STATE file.
+Nothing under `tests/security`, `supabase` or `src/components/auth` changed.
+
+THE ONE SECURITY RUN, three shards on this machine, each `--maxWorkers=1` through `sh scripts/gate-tail.sh`, 07:22 to
+07:55 UTC: 1/3 80 files, 939 of 940, red `playerFilesAtRest` 1; 2/3 80 files, 871 of 872, red `houseDescReadCensus` 1;
+3/3 79 files, 1,252 of 1,253 and 1 skipped, none red. SUM 239 files (the whole), 3,062 passed, 1 skipped, 2 red: THE
+JOIN'S OWN TWO ALONE, each red again alone with one worker on the same case. No security file red by C7 or the paper.
+
+BY NAME: `npm run lint` exit 0 (0 errors); `npm run build` exit 0; `aiMediaProvenance` red on the same two lines
+(the owner's); `appVoice` walker 4 of 4; `styleLaw` walker 21 of 21; `oneList` walker red, item (26).
+`tests/ui/homeLanding.test.jsx` red, 2 of 48 ("desk, signed out: the gold fill is on the two "Forge your first
+settlement" buttons and nothing else"; "desk: the three "Forge your own" buttons ... wear the plain face"): RED ON THE
+BASE `3c42b4742b95` ITSELF, the same two cases, so not this round's: item (27). The neighbourMirrorLine dark golden moved
+by C7 (1,144 to 1,120 bytes) is FOR THE OWNER'S SIGNING, not re-recorded, not run here.
+
 ## TO FIX AFTERWARDS (the thirteenth merge's additions; none cured at the merge)
 
 (21) CURED by the fix list's push 47 (`3ba307a74`), joined at merge 7; the walker green whole after it. WAS: `tests/lint/styleLaw.walker.test.js`: two dead keys of the allow list for `the-engine` in `src/copy/en.js`
@@ -130,6 +276,8 @@ build's own settings in Node and never guessed from the page, so the paint guara
 (26) `tests/lint/oneList.walker.test.js`, "THE REGISTER ONLY SHRINKS": register `tests/lint/oneList.register.json`,
 row `british` in `src/components/HowToUse.jsx`, counted 1 and met 2 ("Link a Neighbouring Settlement"); red on the
 merged tree and on its base `4cf14df5cc63` alike. Nothing changed for it by this seat.
+(27) `tests/ui/homeLanding.test.jsx`, two cases on the blot fill of the landing's buttons, red on the combined copy
+`3c42b4742b95` since round four (the paper builder's word); not cured here.
 
 ## RESUME PLAN (FIFTH JOIN 16; a successor ON ANOTHER ACCOUNT starts here alone)
 
@@ -140,7 +288,12 @@ merged tree and on its base `4cf14df5cc63` alike. Nothing changed for it by this
    own two alone).
    PUSHED: THE THIRTEENTH MERGE, THE THIRD ROUND (two lanes, above), its security run read in three shards (the
    join's own two alone).
-3. NEXT: THE NEXT ROUND (Edit mode's four lanes), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
+   PUSHED: THE THIRTEENTH MERGE, ROUND FOUR (three look lanes, the paper at `2cb1ef8fac9e` and never its P3), its
+   security run in three shards on this machine (the join's own two alone).
+3. PUSHED: ROUND SIX (two look lanes, above), its security run read (the join's own two alone).
+   ROUND FIVE STOPPED (above): `lane/blot-each-2026-12-19` at `7c4345f786a9` does not join until the chair names a
+   cured sha; then remake it upon the lane's tip by the same method and run the five files above by name first.
+4. NEXT: THE NEXT ROUND (Edit mode, from one branch, `lane/edit-tabs-2026-12-18`), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
    read by name, the sha named merged, meetings settled only by the chair's ruling, the guarded paths checked against
    the chair's order, one security run of `tests/security` whole by name with `--maxWorkers=1` before the push (about
    77 minutes), lint and the build and the tests the order names, push by
