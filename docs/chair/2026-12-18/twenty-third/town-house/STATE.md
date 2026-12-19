@@ -38,7 +38,10 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 14. TOWN HOUSE 3, STATE: the measure of TC-1 point 7 sent by message: `09ed225d629d`.
 15. TOWN HOUSE 3, the goods roster's row for the fit's `src/copy/townFit.js`: `322f8213230c`.
 16. TOWN HOUSE 3, UNIT (T) THE TOGGLES (the town chair's ruling on the measure): `4af6b4d38fc0`, sent.
-17. TOWN HOUSE 3, THE PLAIN MERGE of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`: this push.
+17. TOWN HOUSE 3, THE PLAIN MERGE of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`:
+    `034a1a85a`.
+18. TOWN HOUSE 3 CLOSED (the town chair's word of 02:47 UTC): this push, STATE alone: the facts (i) to (iii) above
+    for TOWN HOUSE 4.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -274,6 +277,57 @@ left line; a removed one does not return after either; add then remove, and remo
 `_config` equal; a kept-apart add stands after Regenerate, its larger form lost and listed. RED FIRST on `322f8213`:
 4 of 4 red. PLANT: `writeToggles` returns before writing: 4 of 4 red; sha256 of `houseAdd.js` equal after.
 NAMED TO THE CHAIR BY THE TOWN CHAIR: a toggle moves the forge's draws at Regenerate.
+
+## (T) IS NOT YET WHOLE: THE TOWN CHAIR'S READING OF 02:47 UTC AND THE TWENTY-THIRD CHAIR'S CONDITIONS OF 02:43 UTC
+
+(T) stands as far as the record goes. OPEN, neither built by TOWN HOUSE 3: (1) `writeToggles` takes out ANY toggle of
+the name that reads as the other change's, the maker's own choice at the forge included (condition (c)); (2) the
+row's homes. Build nothing in the door or the session without the town chair's word.
+CONDITION (a): the LEFT line at an add whose person a Regenerate would replace is a CODE only
+(`forge_face_at_regenerate`, built). CONDITION (b): the settings row is written through the door alone and stands in
+the delta; A CASE IS OWED: after an add and after a removal, the save the door was handed holds its settings letter
+for letter as before, only the returned town carries the row (the door deep-clones the record for the kind and
+returns `{ ...row, settlement }`, so it holds by reading; the case is not written).
+
+### OWED TO THE PAGES
+
+- The line shown before the Regenerate press itself, where the town holds an institution the editor added (its
+  person would be replaced by the forge's own: `forge_face_at_regenerate`), and where a kept-apart add would lose its
+  larger form (`larger_form_lost_at_regenerate`). Codes only here; the words are the pages' builder's, drafted for
+  the owner.
+
+### (i) THE ROW'S HOMES, by symbol (read, not run)
+
+- THE PAGE'S REGENERATE ("Apply Saved Configuration & Regenerate", `SettlementDetail.jsx` about line 539): loads the
+  ROW's `config` and the row's own `institutionToggles` (and its category, goods and services toggles) into the
+  forging form (`onLoad`); the forge then runs `settlementGenerateAction.js` from the form: `state.config` with
+  `_institutionToggles: state.institutionToggles` (about line 523). The record's `config` and `_config` are NOT read
+  there.
+- THE TICK: `editSlice.js :: storedConfigFor(state, saveId, record)`: the ROW's `config` first, else the record's
+  `_config`; then `settlementRederiveAction.js :: regenerateWithLayer`. The row's `institutionToggles` are not read
+  by the tick, so a row whose `config` lacks `_institutionToggles` re-derives with none.
+- WHO WRITES THEM: at a save the row takes `config` and the four toggle maps from the store's form
+  (`persistProjection.js` about line 258; `lib/saves.js :: bundleToggles`, one `toggles` column in the database). A
+  later Save of the town editor's working copy (`townEditSession.js`, the people's) writes the record; whether it
+  writes the row's `config` or toggles is NOT traced.
+- THE CRISIS AND GOODS CHANNELS SHARE THE GAP: the simulator's own editor writes `customTradeGoods` to the record's
+  `config` AND `_config` (`mutateWorld.js` about line 803), and `stressorEdits` to `config` (about line 323), the
+  same homes as the toggles; the row's `config` is the form's.
+
+### (ii) CONDITION (c): A MAKER'S OWN TOGGLE AT THE FORGE
+
+- The forge page writes `institutionToggles["<size>::<shelf>::<name>"]` (`toggleSlice.js` lines 5, 127 to 136, 227
+  to 229) with ALL THREE fields: forced `{ allow: true, require: true, forceExclude: false }`, excluded `{ allow:
+  false, require: false, forceExclude: true }` (or `{ allow: false, require: false, forceExclude: false }` for a
+  plain off). They reach the record as `_config._institutionToggles` and `config._institutionToggles`.
+- The editor writes ONE field under THE SAME KEY (`{ require: true }`, `{ allow: false }`, `{ forceExclude: true }`).
+  NOTHING MARKS WHICH IS WHOSE: the key is the same, and the shapes differ only by accident of how each writer spells
+  a toggle. An editor's add over a maker's exclusion takes the maker's key out (the undo rule), and its removal
+  then writes the editor's `{ allow: false }`: undoing the editor's change returns "no choice", not the maker's.
+  STOPPED ON THIS POINT, as the condition says: the existing key cannot tell the two apart; no second key invented.
+  Not run as a measure (read from the two writers).
+
+### (iii) THE GOODS KINDS' PLAN: the RESUME PLAN, step 4, written whole.
 
 ## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
 
