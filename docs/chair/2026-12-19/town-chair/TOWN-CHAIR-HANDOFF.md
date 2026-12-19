@@ -1261,3 +1261,10 @@ town chair's bounds rules otherwise.
     edit-mode at its tip 19cb25f6f5de clean; town-house clean; town-pages dcc4ea25d0fa the same two meetings; town-weight
     b958f360e5eb CLEAN, no auto-merge, no file under tests/security, supabase or src/components/auth. TOWN PAGES 5 (closed)
     reported 23 meetings for the weight step on THE CHAIR's direct order: a different result, named to THE CHAIR.
+- **TC-62 TOWN PAGES 6's MEASURE, PUT TO THE CHAIR** (written 17:18 UTC on 2026-12-19)
+  - 1. TOWN PAGES 6's measure (M) on dcc4ea25d0fa, nothing built; relayed to THE CHAIR, its readers' part by message
+    only (a finding was sent). In short: the add draws a whole birth today; the builder proposes a blank add-person with
+    the drawn birth kept for an institution's face; five case files move with a note. (PC) needs lines in readers' files
+    (institutionsHelpers.js, InstitutionsTab.jsx's two rows), for THE CHAIR to open. Bounds proposed per trait; words
+    drafted; the one American word among the town lanes' own is "Defense" (the bookmark page's name, shared with the
+    combined copy). ASKED OF THE CHAIR: the add as proposed, the opening for (PC), the bounds, the words, "Defense".
