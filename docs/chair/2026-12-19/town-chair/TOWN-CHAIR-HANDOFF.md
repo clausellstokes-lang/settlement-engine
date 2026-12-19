@@ -979,3 +979,11 @@ town chair's bounds rules otherwise.
     check of economicState.incomeSources against the forged town's; if red, STOP, nothing weakened.
   - 2. Queued to TOWN PAGES 3 for its turn's end, after the doubled link (in work); THE CHAIR told and may ask for an
     interrupt. Then the person's page on the town chair's word. Merge 16 is under way; THE CHAIR's merge 3 waits for it.
+- **TC-34 THE CHAIR PASSES "THE REMOVAL'S HELD LINES: THE CURE, THE TOWN EDITOR'S SIDE"; THE SEAM'S FOUR THINGS MOVED
+  FIRST** (written 10:35 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 10:34 UTC: de0e90eece2d read whole by THE CHAIR; it stands. RULED BY MESSAGE ONLY; on the
+    record, the label alone. One question of THE CHAIR's answered by the town chair's reading, by message (nothing
+    run; nothing to build by that reading; a scratch check offered).
+  - 2. THE CHAIR's order: the seam's four things (TC-33) come before the doubled link. TOWN PAGES 3 interrupted: the
+    doubled link kept aside unpushed unless already pushed whole; the four things in one push; then the doubled link;
+    then the person's page on the town chair's word.
