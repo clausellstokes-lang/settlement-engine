@@ -4,7 +4,7 @@ Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
-PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:29 UTC: P3b pushed at `d3abe56372d9`; (4) measured, not built; (5) built.
+PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:37 UTC: P3b pushed at `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) built at `1efd809965b0`; P3c pushed (this push).
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -165,6 +165,37 @@ page's size. CHOSEN: (b).
 - Pictures: `pictures/p3b/CONTACT-SHEET-P3b.jpg` (both pages at 1440 and 390, old plain paper beside new) and four
   enlargements at twice the size (`economy-left`, `economy-head`, `landing-left`, `landing-head`, old beside new).
 
+### P3c, THE PARCHMENT'S THIRD TRY (PAPER 2; the chair's order of 06:33 UTC, after its look at P3b: better, no straight
+### band, but the texture only in the margins reading as stains, worst at the right; plain under the words; the landing
+### barely changed; the phone not at all. P3b DOES NOT SPREAD; nothing of it moves until the chair says so)
+
+- (a) THE MARGINS' STAINS AT HALF STRENGTH, SOFT, THIN WHERE THE PAPER THINS: peak 30 of 255 (was 60); a smooth ramp on a
+  smoother noise (cells 48 and 24 of a 128 by 192 tile), no neighbouring pixels differing by more than 3 of 255; the strength
+  rises from nothing at the paper's very edge over the band (where the paper's own mask thins it too) and eases out along
+  the wandering line before the words, as in P3b.
+- (b) A REAL FINE GRAIN UNDER THE WORDS: `parchment-hair.png` (bare since P3) now carries a grain: single pixels of a dark
+  brown at 5, 9 and 14 of 255 over 40 per cent of a 128 px tile (4,094 bytes), drawn at 128 px in both rules (pages and the
+  landing's sheet). The phone takes it (the pages' rule at every width).
+- The clouds under the words unchanged (at most 9 of 255). The file keeps its name `parchment-hair.png` (FOR STRIKING: a
+  rename moves three rules and the roster for no gain to a visitor).
+- CONTRAST (worst pixel; the site's floor for body text 4.5, `tests/design/contrast.test.js`):
+
+| ground | rgb | strong | body | secondary |
+|---|---|---|---|---|
+| plain paper | 251 245 230 | 14.37 | 9.95 | 6.57 |
+| P3c under words (darkest cloud and darkest grain) | 237 229 213 | 12.50 | 8.65 | 5.72 |
+| P3c margin's darkest (no word stands there) | 225 213 192 | 10.80 | 7.48 | 4.94 |
+
+- Cases (`tests/build/paperEdge.test.js`, 15 in all): P3b's margins case rewritten to P3c's bounds (peak 24 to 36; no
+  neighbour jump over 3; at most 4 at the paper's edge; nothing at the words' side; the end wandering); a new grain case (the
+  tile carries grain over at least 20 per cent; the secondary ink on the worst pixel at least 4.5, computed from the tiles'
+  own pixels); the rules draw the grain at 128 px. RED FIRST on `1efd809965b0`: all three red. Green by name with
+  `tests/design/paperEdgeLaw.test.js` and `tests/design/organicMaterial.test.js`.
+- Pictures: `pictures/p3c/CONTACT-SHEET-P3c.jpg` (both pages at 1440 and 390, plain paper beside new); enlargements at twice
+  the size: Economy's left side, head and words, the landing's left side and head, and Economy at 390.
+- The landing at 1440 changes little beyond the grain: its words begin at its padding (as P3b found). The landing at 390
+  shows its dark first scene.
+
 ### (4) A SETTLEMENT'S PAGE ITS OWN EDGE: MEASURED, NOT BUILT (PAPER 2, by the chair's order: "If the scroll measure says
 ### the page would drag, build nothing of it, send the measure and go on")
 
@@ -183,8 +214,10 @@ page's size. CHOSEN: (b).
   re-rastered on scroll. Sent to the chair at about 06:21 UTC.
 - ALREADY THERE: on a settlement's page the wrapper carries `data-paper` and the offsets from the address, so a saved town
   (`/settlements/<id>`) already has its number by id; every made draft at `/forge` shares one.
-- WHAT IT WOULD NEED (the chair's word): a paper layer of its own outside the card's clip, or the clip moved; both touch
-  `OutputContainer.jsx` or `organic/dossierRail.css`, not this lane's this week.
+- WHAT IT NEEDS: a paper layer of its own outside the card's clip, in `OutputContainer.jsx` or `organic/dossierRail.css`.
+- RULED BY THE CHAIR (06:33 UTC): A SETTLEMENT'S OWN EDGE WAITS. It is built AFTER EDIT MODE STANDS IN THE COMBINED COPY,
+  upon that copy, by the paper's builder then; the mask on the card is refused by the measure above. Every made draft at
+  `/forge` shares one edge; a saved town has its number by its id (`/settlements/<id>`).
 
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
@@ -229,6 +262,8 @@ page's size. CHOSEN: (b).
 7. P3's strengths: the clouds' peak 18 of 255, the hairs' 22, the yellowing 22 per cent of the lighter gold and the
    darkening 5 per cent of the strong ink, each reaching 60 px inside the band; the clouds at 768 px, the hairs' tile 512.
 8. P3's trial on two pages (the landing's first scene and Economy), not three: see the settlement's page above.
+10. P3c: the stains' peak 30 and their rise over the band; the grain's three strengths (5, 9, 14) and its share (40 per
+   cent); the grain file keeping the name `parchment-hair.png`.
 9. P3b (PAPER 2): the margins' peak 60 of 255 and their umber (140 96 36); the reach (band plus 200 px on a page, band plus
    36 px on the landing); the phone left with the faint layer alone; the clouds tile re-made by a mixed hash (FOR STRIKING:
    the smallest mend of the upright streaks; the order did not name it).
@@ -263,8 +298,10 @@ Nothing.
    this branch's tip; run `npm ci`. The base figures above are yours (N-96 (d)).
 2. P1, P2 (pages), P3 and P3b (PAPER 2) are pushed. NEXT, by the chair's word of 05:55 UTC: P3b waits for the chair
    and the owner (it does not spread before the owner has seen it); then (0) after ONE PLAIN MERGE of the combined copy at
-   the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above;
-   the chair's word on another way is awaited); (b) IS BUILT (see (5) above). LEFT: (0) on the chair's sha; (c), the papers
+   the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above);
+   RULED: it waits until Edit mode stands in the combined copy, then is built upon that copy. (b) IS BUILT (see (5) above).
+   P3c (the parchment's third try) IS PUSHED: it waits for the chair's look and the owner's; nothing of the parchment spreads
+   before that. LEFT: (0) on the chair's sha; (c), the papers
    inside pages, on the chair's word; the parchment's fate on the owner's look.
    OLDER TEXT FOLLOWS: P3's message to the chair asked whether the parchment spreads: READ THE CHAIR'S
    ANSWER ON THE RECORD FIRST. If it spreads: add the addresses (or make the mark general) in `PARCHMENT_TRIAL`, keeping

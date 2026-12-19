@@ -537,7 +537,7 @@
   --parch-reach-l: calc(var(--wash-dl) + 36px);
   --parch-reach-r: calc(var(--wash-dr) + 36px);
   background:
-    url('/textures/parchment-hair.png') 0 0 / 512px 512px repeat,
+    url('/textures/parchment-hair.png') 0 0 / 128px 128px repeat,
     url('/textures/parchment-clouds.png') 0 0 / 768px 768px repeat,
     url('/textures/parchment-margin-l.png') left 0 top 0 / var(--parch-reach-l) 768px repeat-y,
     url('/textures/parchment-margin-r.png') right 0 top 0 / var(--parch-reach-r) 768px repeat-y,

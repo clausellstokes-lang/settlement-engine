@@ -8,9 +8,9 @@
  * Four seamless alpha tiles land in public/textures/:
  *   parchment-clouds.png  the skin's uneven tone: soft clouds of a warm brown, drawn scaled up (the sheet sizes it), so
  *                         they read as clouds and not as grain
- *   parchment-hair.png    tiny hair specks, gathered in patches where a slow noise lets them fall
+ *   parchment-hair.png    (P3c) a fine grain: single pixels at three faint strengths, 128 px
  *   parchment-margin-l.png, parchment-margin-r.png  (PAPER 2, P3b) stronger clouds for the paper's margins, each easing to
- *                         nothing along a wandering line before the words' column (128 by 256, seamless along)
+ *                         nothing along a wandering line before the words' column (128 by 192, seamless along)
  * The tiles' ceiling is the material law's own (tests/design/organicMaterial.test.js, 4,200 bytes a tile): not raised.
  *
  * DETERMINISM: FNV-1a-driven periodic value noise, as scripts/gen-paper-grain.mjs makes it; no Math.random, no clock.
@@ -23,9 +23,8 @@ import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'textures');
 const SIZE = 256;
-const HAIR = 512; // the hairs' tile is larger, so their patches do not repeat within a screen
 const SEED = 'settlementforge-parchment-1';
-const MARGIN_PEAK = 60; // the margins' clouds at most 24 per cent of a warm umber (the clouds under words: at most 9 of 255 as made)
+const MARGIN_PEAK = 30; // P3c: the margins' stains at most 12 per cent of a warm umber, half the second try's (the clouds under words: at most 9 of 255 as made)
 const MARGIN_INK = { r: 140, g: 96, b: 36 };
 
 function fnv1a32(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
@@ -55,41 +54,25 @@ function clouds({ ink, peak }) {
   return buf;
 }
 
-/** The hairs: short, slightly bent strokes one pixel wide, each `alpha`, falling only where a slow noise opens a patch. */
-function hairs({ ink, alpha, count }) {
-  const S = HAIR, buf = Buffer.alloc(S * S * 4);
-  for (let i = 0; i < S * S; i++) { buf[i * 4] = ink.r; buf[i * 4 + 1] = ink.g; buf[i * 4 + 2] = ink.b; }
-  const put = (x, y) => { const i = ((((y % S) + S) % S) * S + (((x % S) + S) % S)) * 4; buf[i + 3] = Math.max(buf[i + 3], alpha); };
-  let placed = 0;
-  for (let k = 0; placed < count && k < count * 40; k++) {
-    const x = frac(`h:x:${k}`) * HAIR, y = frac(`h:y:${k}`) * HAIR;
-    if (valueNoise(x, y, 128, 'patch', HAIR) < 0.6) continue;
-    const len = 3 + Math.floor(frac(`h:l:${k}`) * 6), ang = frac(`h:a:${k}`) * Math.PI, bend = (frac(`h:b:${k}`) - 0.5) * 0.5;
-    let px = x, py = y, a = ang;
-    for (let s = 0; s < len; s++) { put(Math.round(px), Math.round(py)); px += Math.cos(a); py += Math.sin(a); a += bend / len; }
-    placed++;
-  }
-  return buf;
-}
-
 /** THE MARGINS (PAPER 2, unit P3b; the chair's ruling of 05:45 UTC on 2026-12-19: the parchment SEEN outside the words'
  *  column, as faint as before under words). One side's strip, MW across and MH along (seamless along), of stronger clouds
  *  whose strength runs full on the strip's outer side and eases to exactly nothing before its inner side, along a line that
  *  wanders with a slow noise of its own, so the clouds' end is never a straight line. `outer` is the side the paper's
  *  edge stands on ('l' or 'r'). The sheet sizes the strip so that its inner side stops short of the words' column. */
-const MW = 128, MH = 256;
+const MW = 128, MH = 192;
 const noiseM = (x, y, cell, tag) => valueNoise(x, y, cell, tag, MH, mixed);
 const ease5 = (t) => { const u = Math.max(0, Math.min(1, t)); return u * u * u * (u * (u * 6 - 15) + 10); };
 function margin({ ink, peak, outer }) {
   const buf = Buffer.alloc(MW * MH * 4), tag = `m${outer}`;
   for (let y = 0; y < MH; y++) {
     const wander = noiseM(0, y, 64, `${tag}e1`) * 0.65 + noiseM(0, y, 32, `${tag}e2`) * 0.35;
-    const edge = 0.26 + wander * 0.5, feather = 0.12; // the clouds' end lies between 0.26 and 0.76; nothing past 0.88
+    const edge = 0.3 + wander * 0.44, feather = 0.14; // the stains' end lies between 0.30 and 0.74; nothing past 0.88
     for (let x = 0; x < MW; x++) {
       const across = (outer === 'l' ? x : MW - 1 - x) / (MW - 1); // 0 at the paper's edge, 1 at the words' side
-      const keep = 1 - ease5((across - (edge - feather)) / (2 * feather));
-      const n = noiseM(x, y, 32, `${tag}c1`) * 0.5 + noiseM(x, y, 16, `${tag}c2`) * 0.32 + noiseM(x, y, 8, `${tag}c3`) * 0.18;
-      const a = Math.round(Math.max(0, Math.min(1, (n - 0.4) / 0.3)) * peak * keep / 5) * 5; // in steps of 5, under the ceiling
+      // P3c: thin at the paper's very edge, rising over the band, where the paper itself thins; easing out before the words
+      const keep = ease5((across - 0.02) / 0.33) * (1 - ease5((across - (edge - feather)) / (2 * feather)));
+      const n = noiseM(x, y, 48, `${tag}c1`) * 0.6 + noiseM(x, y, 24, `${tag}c2`) * 0.4;
+      const a = Math.round(ease5((n - 0.25) / 0.6) * peak * keep); // a smooth ramp: no patch has a hard edge
       const i = (y * MW + x) * 4;
       buf[i] = ink.r; buf[i + 1] = ink.g; buf[i + 2] = ink.b; buf[i + 3] = a;
     }
@@ -97,8 +80,22 @@ function margin({ ink, peak, outer }) {
   return buf;
 }
 
+/** THE GRAIN (PAPER 2, P3c; the chair's order of 06:33 UTC: a real fine grain under the words): single pixels of a dark
+ *  brown at three faint strengths, scattered by the mixed hash over a 128 px tile; most of the tile bare. */
+const GRAIN = 128;
+function grain({ ink }) {
+  const buf = Buffer.alloc(GRAIN * GRAIN * 4);
+  for (let y = 0; y < GRAIN; y++) for (let x = 0; x < GRAIN; x++) {
+    const r = mixed(`g:${x}:${y}`);
+    const a = r < 0.6 ? 0 : r < 0.87 ? 5 : r < 0.97 ? 9 : 14;
+    const i = (y * GRAIN + x) * 4;
+    buf[i] = ink.r; buf[i + 1] = ink.g; buf[i + 2] = ink.b; buf[i + 3] = a;
+  }
+  return buf;
+}
+
 async function emit(name, tile, size = SIZE, height = size) {
-  const png = await sharp(tile, { raw: { width: size, height, channels: 4 } }).png({ palette: true, compressionLevel: 9, effort: 10 }).toBuffer();
+  const png = await sharp(tile, { raw: { width: size, height, channels: 4 } }).png({ palette: true, compressionLevel: 9, effort: 10, dither: 0 }).toBuffer();
   const out = join(OUT_DIR, `${name}.png`);
   writeFileSync(out, png);
   return statSync(out).size;
@@ -106,7 +103,8 @@ async function emit(name, tile, size = SIZE, height = size) {
 
 mkdirSync(OUT_DIR, { recursive: true });
 const cb = await emit('parchment-clouds', clouds({ ink: { r: 122, g: 86, b: 38 }, peak: 18 }));
-const hb = await emit('parchment-hair', hairs({ ink: { r: 74, g: 54, b: 30 }, alpha: 22, count: 110 }), HAIR);
+// P3c: the file once meant for hairs came out bare (P3's hairs never reached the tile); it now carries the grain.
+const hb = await emit('parchment-hair', grain({ ink: { r: 74, g: 54, b: 30 } }), GRAIN);
 const ml = await emit('parchment-margin-l', margin({ ink: MARGIN_INK, peak: MARGIN_PEAK, outer: 'l' }), MW, MH);
 const mr = await emit('parchment-margin-r', margin({ ink: MARGIN_INK, peak: MARGIN_PEAK, outer: 'r' }), MW, MH);
 console.log(`[gen-parchment] parchment-clouds.png ${cb} B, parchment-hair.png ${hb} B, parchment-margin-l.png ${ml} B, parchment-margin-r.png ${mr} B`);

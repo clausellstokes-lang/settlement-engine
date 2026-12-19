@@ -302,7 +302,7 @@
 .page-wash[data-parchment]:not([data-sheet="dossier"]) main#main-content::before,
 .page-wash[data-parchment]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
   background:
-    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 512px 512px repeat,
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
     url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
     var(--sem-page-bg);
 }
@@ -315,7 +315,7 @@
     --parch-reach-l: calc(var(--wash-dl) + 200px);
     --parch-reach-r: calc(var(--wash-dr) + 200px);
     background:
-      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 512px 512px repeat,
+      url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
       url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
       url('/textures/parchment-margin-l.png') left 0 top var(--paper-ol, 0px) / var(--parch-reach-l) 768px repeat-y,
       url('/textures/parchment-margin-r.png') right 0 top var(--paper-or, 0px) / var(--parch-reach-r) 768px repeat-y,
