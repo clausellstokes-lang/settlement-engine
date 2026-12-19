@@ -16,6 +16,7 @@
  * kinds it would add here; a line a tab composes when it draws has no place in the record, so it has no field.
  */
 import { CARD_KINDS } from '../display/galleryVeil.js';
+import { TAB_KINDS } from './kinds/index.js'; // EDIT TABS 1: every other tab's kinds, one file a tab
 
 /**
  * A kind of part: a single part (`address`, `home`) or a card of the veil's kind `card` living in the lists `lists`; its
@@ -35,6 +36,7 @@ export const PART_KINDS = Object.freeze({
     fields: [['name', null], ['description', null], ['lastingEffects', 'Lasting Effects']] },
   tension: { card: 'tension', lists: [['history', 'currentTensions']], heading: 'Current Tensions',
     fields: [['description', null]] },
+  ...TAB_KINDS,
 });
 
 /** @param {unknown} v @returns {v is Record<string, unknown>} */

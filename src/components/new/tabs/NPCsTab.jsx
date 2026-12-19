@@ -23,6 +23,11 @@ import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.j
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
+// words through the kit; inert on every other page (editKit/EditKitContext.jsx).
+import PartMarks, { FieldWords, SecretEye, useFieldStands } from '../../editKit/PartMarks.jsx';
+import { galleryMemberKey } from '../../../domain/display/publicSafe.js';
+import { cardPartAddress } from '../../../domain/editKit/partFields.js';
 
 /**
  * NPCsTab.jsx: THE PEOPLE TAB, REBUILT IN THE ORGANIC KIT (LOOK PEOPLE 2, 2026-12-12; switched in place by TABS SWITCH A 1 on
@@ -124,6 +129,13 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
       onAction={(e) => { e?.preventDefault?.(); e?.stopPropagation?.(); onTogglePin(pinKey); }}>{isPinned ? 'Pinned' : 'Pin'}</Verb></>
   ) : null;
   const ownWords = c.nativeRole || c.showRoleArchetype;
+  // THE PERSON'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:npc:<veil id>`); its one field the constraint, the
+  // town's stored words printed on this card alone (domain/editKit/kinds/npcs.js; the chair's rule (m)). Its marks stand on the
+  // lead's line, which always stands: they never leave with its words.
+  const address = cardPartAddress('npc', npc);
+  const stands = useFieldStands();
+  const editable = typeof npc.activeConstraint === 'string' && !!npc.activeConstraint;
+  const constrained = npc.activeConstraint && stands(address, ['activeConstraint']);
   const summary = (
     <>
       <p className="lk-entry__lead lk-people-line">
@@ -141,6 +153,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
           </span>
         ) : null}
         {pin}
+        {address && <PartMarks address={address} label={npc.name || 'person'} eye quill={editable} />}
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
       {/* A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: the voice part is handed the page's own record */}
@@ -175,7 +188,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
             </p>
           )))}</div>}
           {npc.structuralPosition && <p className="lk-entry__line lk-people-sentence"><PeopleMentions text={npc.structuralPosition} selfId={selfId} /></p>}
-          {npc.activeConstraint && <Line label="Constraint"><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></Line>}
+          {constrained && <Line label="Constraint"><FieldWords part={address} field={['activeConstraint']}><PeopleMentions text={npc.activeConstraint} selfId={selfId} /></FieldWords></Line>}
           {c.wants.length > 0 && (
             <Line label="Wants">{c.wants.map((want, i) => <Fragment key={`${want}-${i}`}>{i > 0 ? ' · ' : ''}<PeopleProse text={want} selfId={selfId} /></Fragment>)}</Line>
           )}
@@ -189,6 +202,9 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
                   onSave={canEditSecret ? onSaveSecret : undefined} onRevert={canEditSecret ? onRevertSecret : undefined}
                   placeholder="Add a secret…" ariaLabel={`Secret for ${npc.name}`} />
               ) : <span>{c.secretText}</span>}
+              {/* A SECRET'S OWN EYE (the kit's contract 6a, the chair's order of 21:16 UTC point 6): right after the secret's words,
+                  by the person's own key; only in Edit mode on the maker's own page; the way and the switch are the page's */}
+              {npc.secret && <SecretEye address={`field:npc:${galleryMemberKey(npc)}:secret`} name={npc.name} />}
             </Line>
           )}
           {canAuthorNpc && (c.authorEditMode || hasNpcLifecycleAction(npc)) && (

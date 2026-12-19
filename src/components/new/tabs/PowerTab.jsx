@@ -167,6 +167,10 @@ function groupSupportByBasis(support) {
 /** PowerStrata :: TheFactions and FactionRow, each power an entry; its description and crisis note a fold. */
 function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
   const oneOpen = useOneRowOpen();
+  // EDIT MODE (EDIT TABS 1, unit (3)): each power's eye by the veil's own address, in Edit mode first in its lead line (a phone
+  // floats it at the right of the first line), out of it last; no quill (rule (m): its name stands everywhere; its description
+  // holds the catalogue's sentence and the town's own in one field, the chair's word of 19:39 UTC point 6; its share is worked out).
+  const { editing } = useEditKit();
   if (!roster.length) return null;
   const jumpToPower = (name) => {
     const el = typeof document !== 'undefined' ? document.getElementById(cardAnchorOf(name)) : null;
@@ -185,14 +189,17 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
           const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), []);
           const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote);
           const holds = r.powerRole === 'ruler';
+          const address = (f.faction || f.name) ? cardPartAddress('faction', f) : null;
+          const marks = address ? <PartMarks address={address} label={r.name} eye /> : null;
           const entry = (
             <Entry className="lk-power-row" crisis={!!f.legitimacyCrisis}
-              name={<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} />}
+              name={<>{editing && marks}<InstitutionLink name={r.name} settlement={settlement} audience={audience} style={LOOK_LINK_STYLE} /></>}
               particulars={<>
                 {r.isPower && <span className="lk-power-part"><Verb id={`power-jump-${i}`} onAction={() => jumpToPower(r.name)}
                   hint={`${r.name} ${holds ? 'holds power' : r.powerBound ? 'could contest the seat' : 'contests the seat'}, jump to its power card`}>{holds ? 'Holds power' : r.powerBound ? 'Could contest the seat' : 'Contests the seat'}</Verb></span>}
                 <span className="lk-power-part">{archetypeLabelOf(readerChipOf(settlement, r.name, r.archetype, reader))}</span>
                 <span className="lk-power-part lk-power-share">{r.power}</span>
+                {!editing && marks}
               </>}>
               {memberCount > 0 && (
                 <p className="lk-power-members">{memberCount} member{memberCount !== 1 ? 's' : ''}
@@ -480,4 +487,5 @@ function veiledRulerOf(settlement) {
   const ruler = governingFactionOf(/** @type {any} */ (settlement));
   return !!ruler && isVeiledPower(ruler);
 }
+import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 1, unit (3): each power's eye through the kit; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard, powerCardNamed } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves

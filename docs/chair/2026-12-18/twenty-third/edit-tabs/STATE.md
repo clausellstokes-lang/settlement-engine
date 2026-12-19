@@ -1,0 +1,762 @@
+# EDIT TABS: STATE (EDIT TABS 3, closed at its line after J6)
+
+Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
+2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
+`lane/edit-kit-2026-12-18`, EDIT KIT 2's heading commit, from which the kit's hand-off is frozen). Start file:
+`docs/chair/2026-12-18/twenty-third/prompts/START-EDIT-TABS-1.txt` on the chair's record at `4724b1ed` (sha256 `d1dc0637...211b`,
+matched at seating), with its seating message (Z-9 point 11) and Z-1 to Z-9 of the chair's file.
+
+EDIT TABS 2, the successor (security class by guarantee), seated 2026-12-18 at about 23:21 UTC from `1adaf12cab8a9124c14c8833c2a137999f127a98`
+(read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `bb9f9209` (sha256 `53f5e946...47f2`, matched), with
+EDIT TABS 1's start file, Z-1 to Z-10 and the chair's word of 23:21 UTC in its seating message (six things newer than this STATE,
+written into the sections below where they bind).
+
+EDIT TABS 3, the successor (security class by guarantee), seated 2026-12-19 at about 02:40 UTC from `dd71474ad11adb67056b3e9b3a71394204f963ad`
+(read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `ddc9a098` (sha256 `53f5e946...47f2`, matched), with EDIT
+TABS 1's start file, the two seating messages before its own, Z-1 to Z-12 and the chair's word of 02:38 UTC in its seating message.
+
+## Where the lane stands
+
+- (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
+  alone); the chair's word of 20:22 UTC (the search's card through the kit, G-T7) built in the third push. The chair reads them whole.
+- (2) Relationships: BUILT, pushed alone at `0825a634818a` (eyes on ties and conflicts); the chair's word of 21:16 UTC built after it:
+  the search's tie card through the kit and a tie's quill drawn (point 1), a tie's marks first in its line in Edit mode (point 2), a
+  conflict's eye named by its head (point 5).
+- THE KIT MERGED IN (the chair's order of 21:16 UTC, point 6): `lane/edit-kit-2026-12-18` at `50972d730073` merged by a plain
+  merge, `5a6caddf5b73` (no conflict). A SECRET'S OWN EYE hung on the NPCs tab after it, pushed alone.
+- (3) Power: BUILT, pushed alone at `17132780e703`; READ WHOLE BY THE CHAIR AND IT STANDS (22:50 UTC).
+- (4) Overview: BUILT, pushed alone (an eye and a quill on each tension, an eye on each conflict, a quill on the arrival scene and the
+  origin).
+- THE KIT'S NEXT COMMIT MERGED IN (the chair's word of 23:21 UTC, point 1): `lane/edit-kit-2026-12-18` at `5a8a190fcdd0` merged by
+  a plain merge, `13461adbe3b4` (no conflict, no file of the kit's changed), pushed alone. The six case files of the RESUME PLAN's
+  point 1 green on the base and on the merge (50 of 50), with the kit's four new or changed case files (80 of 80 in all).
+- (5) Economics, Resources, Outlook, Defense: MEASURED AND BUILT AS NONE (below): no tab takes a mark; four case files hold it.
+- (6) Institutions: BUILT, pushed alone (an eye on each house, the fabric's included; no quill). Services, Magic and the seven
+  composed tabs (Crisis, Foundations, Daily Life, Traditions, Rumors, Guidance, Plot Hooks): MEASURED AND BUILT AS NONE (below),
+  nine case files, one push. EVERY TAB OF THE START FILE'S LIST STANDS.
+- NOT IN THE START FILE'S LIST, NOT TOUCHED: the War tab and the Faith tab (World group). RULED (the chair, 00:20 UTC on 2026-12-19):
+  they stay as they are; nothing is built there. The section and tab eyes still wait on a measure.
+- UNIT J1 (the chair, 00:20 UTC): the kit's `f7886f489e43` merged plainly (`20779f458d80`), then the page's `ba1c9441a40e`
+  (`71682996059e`): two files met, `OverviewTab.jsx` (the page's tensions' map line with its name-only branch, this lane's tension
+  head on the entry; both import lines) and `PowerTab.jsx` (both import lines); no line of either side dropped or reworded; the
+  tree equals git's own merge tree but at those two places. By name green: every case of these tabs and `editPageNameOnly` (174),
+  the kit's fifteen case files (111); lint clean. FOR THE MERGER: those two files as settled here.
+- UNIT J4a (the chair, 02:21 UTC on 2026-12-19): the kit's CLOSING tip `72840eba0ea9` (the kit's lane is closed there) merged by a
+  plain merge, no file met by hand, no file of the kit's changed. ONE RED ON THE MERGE, RED ON NEITHER PARENT, CURED BY A ROW: this
+  lane's census of the places that read a person's secret (`editTabsNpcsSecretEye.test.jsx`) found the kit's new switch as drawn
+  (`src/components/editKit/editKitState.js` reads which people hold a secret to draw "Hide all secrets"; it prints nothing); the
+  file is classed by one row (SIGNED BY THE SEAT below, named to the chair). Then by name green: every case of these tabs,
+  `editPageNameOnly`, every kit case file (`editKitSwitch` 14 and `editKitSwitchWriter` 2 among them): 38 files, 301 cases; lint clean.
+- UNIT J4b PART ONE (the chair, 02:38 UTC on 2026-12-19; EDIT TABS 3): the page's lane `lane/edit-page-2026-12-18` at
+  `56336a0c0b40` (the Sharing form's unit U4-P; by label: the Sharing form draws the switch by the kit's one reading, and a press
+  of it is one update of the row) taken by a plain merge, no file met by hand, no file of the page's or the kit's changed. By name
+  green: every case of these tabs, `editPageNameOnly` with its G-P1 cases (run, none skipped), `editPageSwitch` (15), every
+  `editPage*` security file, the page's case files the merge brings or changes, every kit case file: 45 files, 392 cases; lint
+  clean on the merge's files. EDIT TABS 2's census row of J4a READ BY THE CHAIR AND STANDS (02:38 UTC); the other choices
+  for striking stand as built until its word.
+- UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
+- UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
+  outside the tree and is thrown away.
+- Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
+  cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
+
+## THE RULES OF A HANG ADDED BY THE CHAIR
+
+- (m) ONE TEST DECIDES A FIELD (the chair, 19:39 UTC on 2026-12-18): A FIELD TAKES A QUILL ONLY WHERE ITS WORDS STAND IN ONE PLACE
+  ON THE PAGE. An edit lays the maker's words over one field of one part and changes nothing else, so a field printed on other parts
+  too would read two ways. It holds for every tab hung after NPCs. (A person's name and title fail it; the rename is the town
+  editor's.)
+- From the same ruling: options a maker picks (Temperament, Flaw, Goal) are the town editor's, never a quill here, and `PART_KINDS`
+  stays frozen (a field named by one top-level key). For unit (3): a power's `desc` holds the catalogue's sentence and the town's own
+  in one field, so no kind lists it: an eye, never a quill.
+
+## THE NPCs TAB
+
+Files: `src/components/new/tabs/NPCsTab.jsx` (the person's marks and the constraint's words), `src/domain/editKit/kinds/npcs.js`
+(new: the kind), `src/domain/editKit/kinds/index.js` (new: every tab's kinds in one place), `src/domain/editKit/partFields.js` (the
+kit's file: one import and one spread, FOR THE MERGER). `UnaffiliatesSection.jsx` and `peopleView.js`: not changed.
+
+| part | address | eye | quill | fields (key, lead) |
+|---|---|---|---|---|
+| each person of the town's roster | `card:npc:<veil id>` | yes, at the end of the card's lead line in the fold's head (always stands) | yes, where the person holds a constraint and the roster holds exactly one card by the address | `activeConstraint` ("Constraint") |
+| the head ("{n} Key NPCs"), the search, the groups | none | no (no address of its own) | no | none |
+| "Without a place here" (the wanderers) | none (the campaign's ledger, no card of the veil) | no | no | none |
+
+What the person's eye does: the page's hiding reads a person's card address as the card's depth (its identity floor stays: name,
+role, title), and the server withholds by the member's own entry (`revealDm`). Both withhold the part by its own address.
+
+NO QUILL (the chair's ruling of 19:39 UTC, and rule (m)): the name and the title (printed in ties, powers, the seat's lines and the
+prose too: the measure found the title read by the patronage lines, the seat keeper's line and the engine sections as well as the
+card); Temperament, Flaw and Goal (the town editor's options); the secret (it keeps its live editor, untouched); the structural
+position (worked out; ruled); the role, the house, the standing, the power tail, the honorific, the house's mark, the ties, the
+wants, the whereabouts, the disposition, "How they deal", the allegiance lines and the replacement sentence (composed as the page
+draws, or worked out by the engine); the person's quote and roots (the voices' own parts); nothing of how a person looks, talks or
+fidgets (no field declared, no line printed; G-T4).
+
+FOR THE SERVER'S BUILDER (the chair's point 7: a kind the server does not hold applies nowhere for readers; the merge carries a case
+that the server's kinds and fields equal the kit's):
+
+| kind | veil card kind | home list (the part is found here alone, exactly once) | fields, key for key (lead) | address |
+|---|---|---|---|---|
+| `person` | `npc` | `npcs` | `activeConstraint` ("Constraint") | `card:npc:` + the veil's id: the card's `id` as a string where it has one, else `npc.` + its name with every run of characters other than letters and digits made one `_`, `_` trimmed from both ends, lower case (`galleryMemberKey`, `src/domain/display/publicSafe.js`) |
+
+WHAT A READER IS SENT TODAY OF AN EDITED PERSON: nothing of the edit. Named, not pinned here: on this tree's migration 225 the
+served list keeps only entries that name a place in the record, and the kit writes an entry by its part and field, so no such entry
+is served; the person kind is not yet the server's (EDIT MODE 7's unit, after these tabs). On the readers' pages the kit is inert
+(G-T1), so nothing of an edit is drawn from the page's side either.
+
+THE WORDS READ ONE WAY (G-T7, the chair's word of 20:22 UTC): the census of every place under `src/components/` that prints a
+person's constraint, a case (`tests/security/editTabsNpcsWordsOneWay.test.jsx`):
+
+| place | how it prints the constraint |
+|---|---|
+| `src/components/new/tabs/NPCsTab.jsx` (the person's card on the NPCs tab) | through the kit's `FieldWords` |
+| `src/components/new/npcComponents.jsx` (`NPCInlineCard`, the card the dossier's search results draw) | through `ConstraintWords` (`src/components/new/tabs/personFieldWords.jsx`, new), which is the kit's `FieldWords` with the lead left out where the words are all deleted (the chair's grant (a)) |
+| `src/components/new/tabs/personFieldWords.jsx` | the helper itself: prints nothing of its own |
+
+Outside `src/components/`: `src/domain/dossier/dossierSearch.js` matches the search on the stored words (it prints nothing; a
+search for the maker's words finds nothing until the town editor writes the record); `src/domain/regenerationPreservation.js` and
+`galleryVeil.js` print nothing. The sample towns' data files under `src/components/organic/samples/towns/` are data.
+
+A SECRET'S OWN EYE (the kit's contract 6a; the chair's order of 21:16 UTC, point 6): `SecretEye` stands right after the secret's
+words in the person's "Secret" line, `address` = `field:npc:<galleryMemberKey>:secret` (the key the person's card eye uses), `name`
+= the person's name; only where the person has a secret. What it draws (open, closed, inert) is the kit's `secretEyeState`; the
+way and the switch are handed in by the page; nothing of them is read by the tab. No eye on a goal or another private line.
+
+THE CENSUS OF THE PLACES THAT READ A PERSON'S SECRET (a case, `tests/security/editTabsNpcsSecretEye.test.jsx`):
+
+| place | how it stands |
+|---|---|
+| `src/components/new/tabs/NPCsTab.jsx` | prints the secret with its own eye |
+| `src/components/new/tabs/peopleView.js` | the card's read; prints nothing of its own |
+| `src/components/new/npcComponents.jsx` (`NPCInlineCard`) | the dossier search's person card prints the secret, no eye: the maker's page |
+| `src/components/ChroniclePanel.jsx` | a person's line falls back to the secret's words: the maker's page |
+| `src/components/session/SessionMode.jsx` | session mode prints a person's secret: the maker's table |
+| `src/components/settlement/eventComposer/editSeed.js`, `buildEvent.js` | the event composer's own field (an event's words, not a person's card) |
+
+RULED (the chair, 22:06 UTC): NO EYE on the search's person card, the Chronicle panel or session mode: the eye stands where a person's
+card stands, once. FOR G-T7'S CENSUS, THE DAY A PERSON'S SECRET CAN BE REWRITTEN: each of the three (`NPCInlineCard` in
+`npcComponents.jsx`, `ChroniclePanel.jsx`, `SessionMode.jsx`) then prints the secret through the kit's one part, or the words would
+read two ways.
+
+COMING INTO THIS LANE'S TAB FILES, NOT FROM IT (the chair, 22:06 UTC): EDIT PAGE 2 adds one import line and one line at the head of
+each card's draw (a person, a power, an event, a tension, and one filter in the timeline's view) for the readers' pages. A card's
+first line is not moved without need; the merger joins the lines from the chair's list. The kit's reader of a secret's eye will
+change by the chair's ruling; when its commit is named, it is taken by a plain merge, nothing changed here for it.
+
+## THE RELATIONSHIPS TAB
+
+Files: `src/components/new/tabs/RelationshipsTab.jsx` (each tie's and each conflict's marks; a tie's two fields' words through the
+kit), `src/domain/editKit/kinds/relationships.js` (new: the kind), `src/domain/editKit/kinds/index.js` (one import, one spread).
+`relationshipsView.js`: not changed.
+
+| part | address | eye | quill | fields (key, lead) |
+|---|---|---|---|---|
+| each tie between two people (`relationships`) | `card:relationship:<veil id>` | yes, on the tie's lead line ("A, kind, B"), which always stands, never inside its press: in Edit mode first in the line (a phone floats it at the right of the FIRST line), out of it last | yes, where the tie holds a description or a tension | `description` (none), `tension` (none) |
+| each conflict (`conflicts`) | `card:conflict:<veil id>` | yes, at the end of its head line | no, and no kind | none |
+| Neighbour Network, Cross-Settlement Contacts, Cross-Settlement Engagements, the emergent count, the filters, the neighbour mirror | none (no card of the veil) | no | no | none |
+
+What the eyes do: the page's hiding reads a tie's card address as the tie's depth (its description, its tension, its hooks), and a
+tie of debt or of leverage whole (N-121 (1)(a)); a conflict's card address as its depth (stakes, description, hooks). Each part is
+withheld by its own address.
+
+NO QUILL on a conflict: its stakes are one word the engine picks ("Custom" in the measured towns: an option, the town editor's); its
+sentence (`desc`) is printed by the tab only where it has no issue (none in the measured towns) and on the Chronicle panel from the
+powers' copy of the same conflict; its parties and its issue are its identity (the veil's floor).
+
+A TIE'S WORDS READ ONE WAY (G-T7, the chair's grant of 21:16 UTC): a tie's description and tension are printed in two places, both
+through the kit: the tab (`FieldWords`) and the dossier search's tie card (`NPCRelCard2`, `src/components/new/npcComponents.jsx`
+lines 172 and 173, through `TieFieldWords` in `src/components/new/tabs/personFieldWords.jsx`: the kit's `FieldWords` inside the
+card's own frame, the frame left out where the words are all deleted). A census case counts the places.
+
+The measure (six towns, village to city, two seeds each): every tie carries its own `id`, all unique (4 to 73 ties a town); 0 to 3
+conflicts a town, each also held in `powerStructure.conflicts` with the same veil id (the kind would find the part in `conflicts`
+alone).
+
+FOR THE SERVER'S BUILDER (a tie's words are saved by the page's kit only, and go to no server until the server's builder binds
+them: the chair's K6 of 21:31 UTC):
+
+| kind | veil card kind | home list (the part is found here alone, exactly once) | fields, key for key (lead) | address |
+|---|---|---|---|---|
+| `tie` | `relationship` | `relationships` | `description` (none), `tension` (none) | `card:relationship:` + the veil's id: the tie's own `id` where it has one, else the veil's slug of `relationship` with its two ends and its type (`ownIdOr`, `galleryVeil.js`) |
+
+## THE POWER TAB
+
+Files: `src/components/new/tabs/PowerTab.jsx` (each power's eye; one import line at the end of the file, so no cited line moves).
+`power/*` and `powerView.js`: not changed. No kind file: no field of a power takes a quill.
+
+| part | address | eye | quill |
+|---|---|---|---|
+| each power of "The Powers" (`powerStructure.factions`) | `card:faction:<veil id>` | yes, on its lead line: in Edit mode first in the line (a phone floats it at the right of the first line), out of it last | no, and no kind |
+| the seat list ("Who holds and who contests the seat"): the same powers again | (the same addresses) | no: one eye a part, on the roster's row, the power's own card | no |
+| "Crime and the hall" (`block:power.criminalUnderside`) | a section address the veil holds | NOT HUNG: the kit's eye reads a hidden part from the card addresses alone (`closedCardAddresses`), so an eye on a section address would never show closed; named to the chair (the kit's) | no |
+| the ruling chain, legitimacy, stability, the web, the desk's blocks, "Who really runs this town", the ladder | none (worked out, composed, or no address) | no | no |
+
+NO QUILL on a power: its name stands in the people's cards, the ties, the seat list and the prose (rule (m)); its description holds
+the catalogue's sentence and the town's own in one field (the chair's word of 19:39 UTC, point 6); its share, label and archetype
+are worked out (Z-5 point 7). G-T5 and G-T7 hold by having no field.
+
+What the eye does: the page's hiding reads a power's card address as its depth (description, goals, conflicts, members, capture).
+
+## SECTIONS THE SHARE HOLDS BACK TO START WITH (the chair's ruling of 22:50 UTC, point 3: no section or tab eye until the one unit
+across the server, the kit and the tabs; listed tab by tab for it, by heading and address, from `STATIC_DEFAULT_GROUPINGS`)
+
+| tab | heading | address |
+|---|---|---|
+| Power | Crime and the hall | `block:power.criminalUnderside` |
+| Overview | Coherence Notes | `block:housekeeping.coherenceNotes` |
+| Defense | Criminal Architecture & Public Order | `block:defense.criminalStructure` |
+| Defense | Vulnerabilities | `block:defense.vulnerabilities` |
+| Services | Criminal Services | `block:services.criminal` |
+| Rumors | the rumors' truth ("Rumors in {name}") | `block:rumors.dmTruth` |
+| Plot Hooks | the whole tab | `tab:plot_hooks` |
+
+Economics, Resources and Outlook hold no section of their own that the share holds back to start with. (Economics' Shadow
+Economy has no address of its own; Outlook's staff checks are the maker's alone and reached by the rows of
+`block:housekeeping.structuralIssues`, not as a section.) The chair's word of 23:21 UTC, point 3: still NO SECTION EYE AND NO TAB
+EYE, the chair ruling them as one unit across the server, the kit and the tabs after a measure being made.
+
+Cards held back to start with (a tie of debt or of leverage; a house of crime or a hidden house) keep their eyes exactly as built,
+open before the maker has touched anything; the same unit rules them (point 4).
+
+## THE OVERVIEW TAB
+
+Files: `src/components/new/tabs/OverviewTab.jsx` (two heads drawn by small functions above the page's return, the two single parts'
+marks in their section heads, the fields' words through the kit; one import line at the end of the file), `src/domain/editKit/kinds/
+overview.js` (new), `kinds/index.js` (one import, one spread).
+
+| part | address | eye | quill | fields |
+|---|---|---|---|---|
+| each tension with an address of its own (`history.currentTensions`) | `card:tension:<veil id>` | yes, first in its line in Edit mode, last out of it | yes (History's kind `tension`) | `description` |
+| a tension kept as a bare sentence | none | no | no | none |
+| each conflict (`conflicts`) | `card:conflict:<veil id>` | yes, as a tension's | no | none |
+| The settlement (the arrival scene) | `part:overview.arrival` | no (a single part) | yes, in the section's head | `arrivalScene` |
+| Settlement Origin | `part:overview.origin` | no | yes, in the fold's head | `settlementReason` (each line by its place inside the part) |
+| Coherence Notes | `block:housekeeping.coherenceNotes` | NO: held back to start with (above) | no | none |
+| Systems Health, the crisis pointer, the site lines, the pressure sentence, Notable connection, the steadings, the pressure from outside, the living conditions | none | no | no | none (worked out or composed; the pressure sentence has no line of its own to carry its marks; the connection's words sit under a key of the record) |
+
+G-T7: a tension's sentence is printed on the History tab and on the Overview, both through the kit (one edit reads one way on both,
+a case). The census of the places that read the arrival scene, the origin or a tension's printed sentence, a case: the Overview
+(through the kit); the History tab's read; the fields' labels; the paid workbench's editor of the record itself (it writes the
+record: named); the versions' comparison of saved records (the maker's words are no version); the old Summary tab (mounted nowhere).
+
+FOR THE SERVER'S BUILDER:
+
+| kind | part | home | fields (lead) | address |
+|---|---|---|---|---|
+| `arrival` | a single part | the record itself | `arrivalScene` (none) | `part:overview.arrival` |
+| `origin` | a single part | the record itself | `settlementReason` (none): a list of lines, each by its place inside the part; one sentence the one field | `part:overview.origin` |
+
+## THE FOUR TABS OF UNIT (5): ECONOMICS, RESOURCES, OUTLOOK, DEFENSE (EDIT TABS 2)
+
+MEASURED, EACH TAB FILE READ AGAINST THE RULES OF A HANG: NO TAB OF THE FOUR TAKES A MARK. No product file changed.
+
+| tab | files | what it prints | eye | quill |
+|---|---|---|---|---|
+| Economics (`EconomicsTab.jsx`, `EconomicsGlance.jsx`, `MarketPricesSection.jsx`, `economicsView.js`) | the accounts, the income sources with their shares and descriptions as shown, the trade, the prices, the food, the flows, the desk's lines at mounts | none: no card of the veil | none: worked out by the engine or composed as the page draws (Z-5 point 7) |
+| Resources (`ResourcesTab.jsx`, `resourcesView.js`) | the terrain, the worked grounds and their chains, the nearby grounds, the gaps, the exports with their reasons, the terrain's effects | none | none: the resource analysis is the engine's, the chains and the terrain's effects the catalogue's |
+| Outlook (`ViabilityTab.jsx`, `viabilityView.js`) | the verdict, its summary, the vintage label, the issues with their fixes, the stress effects, the by-design contradictions, the warnings, the staff checks | none | none (below) |
+| Defense (`DefenseTab.jsx`) | the threats, the forces and the houses of defence, the ratings, the supporting capabilities, the criminal architecture, the vulnerabilities | none: a house of defence is a copy of the institution's card (`defenseProfile.institutions`); its one eye stands on the Institutions tab, as a power's stands once on Power | none: what is in an institution (rule (c)), the ratings and threats worked out |
+
+THE OUTLOOK'S SUMMARY, THE KIT'S ONE CANDIDATE (the kit's STATE, "ROWS WHERE A STORED WORD SITS BESIDE A BAR", left it to this tab's
+builder to confirm): IT TAKES NO QUILL. `economicViability.summary` is built by the engine from the issues, the dependencies and the
+food balance (`buildViabilitySummary`, `src/domain/viabilitySummary.js`, called by `src/generators/economy/viability.js`): a thing the
+engine works out. And the page does not print the stored field: under the flag `canonicalViewModel` (on by default) `summaryOf`
+prints the canonical read `viabilityVerdictRead`, composed as the page draws. The verdict is a rating word, not a bar, so rule (j)
+has no row here. The issues, the stress effects and the warnings are items of no card (rule (e)).
+
+Cases (`tests/security/editTabsEconomics.test.jsx`, `editTabsResources.test.jsx`, `editTabsOutlook.test.jsx`,
+`editTabsDefense.test.jsx`, 7 each, through the shared `tests/helpers/editTabsNoMarks.jsx`, on one forged city): G-T1, under every kit
+(the maker's own page in and out of Edit mode, and one not the maker's) and on the maker's, a reader's and a players' page, the
+tab's markup equals the tab with no provider, and the tab's files import nothing of the kit; G-T2, a census of none (no part, mark,
+kit word or kit name with every part answering hidden, edited and held), and no kind of part homes in the tab's own record; G-T3,
+nothing written (no press reaches `toggleHide` or `openPart`, no storage, no store key, no fold); G-T4, no person's look, voice or
+tell, read from the forged town, printed in or out of Edit mode. A positive control in each (the tab's own words drawn). G-T5 and
+G-T7 hold by having no field.
+
+## THE NINE TABS OF UNIT (6) THAT TAKE NO MARK (EDIT TABS 2)
+
+MEASURED: none of them draws a card of the veil as its own part, and none prints words with a place in the record that the maker
+may change. No product file changed.
+
+| tab | file | why no eye | why no quill |
+|---|---|---|---|
+| Services | `ServicesTab.jsx`, `servicesView.js` | a service row is no card of the veil: the house's depth closes its rows, and the house's one eye stands on Institutions | what is in an institution |
+| Magic | `MagicTab.jsx`, `magicView.js` | no card | the posture, standing, roles, reliance and fallback are the engine's |
+| Crisis | `CrisisTab.jsx` | no card (its cast names people whose eyes stand on NPCs; the cast editor is the store's own, untouched) | composed from the town's stress |
+| Foundations | `SubstrateTab.jsx` | no card | the engine's bands; the Compendium's foundations (Y-11) |
+| Daily Life | `DailyLifeTab.jsx`, `dailyLifeView.js` | no card | facts and engine lines; the narrated account is the narration's |
+| Traditions | `TraditionsTab.jsx`, `traditionsView.js` | a tradition is no card of the veil | each description composed as the page draws |
+| Rumors | `RumorsTab.jsx` | no card; the truth's section held back (above) | every rumor composed |
+| Guidance | `DMCompassTab.jsx` | no card | composed as the page draws |
+| Plot Hooks | `PlotHooksTab.jsx` | a hook card gathers hooks by their source, a copy and never the source's own card; the whole tab held back (above) | the hooks are drawn from other parts |
+
+Cases (`tests/security/editTabsServices.test.jsx`, `editTabsMagic`, `editTabsCrisis`, `editTabsFoundations`, `editTabsDailyLife`,
+`editTabsTraditions`, `editTabsRumors`, `editTabsGuidance`, `editTabsPlotHooks`, 7 each), through the shared none-cases of unit (5)
+on the same forged city (Crisis on that city with a siege forced, `stress: 'under_siege'`, so its page draws; its control the
+siege's own word; the others' control, words drawn). Green on the base by construction. Plants, each a `PartMarks` eye put into the
+tab's every page with its import, each red 4 of 7, each taken out with the sha256 equal after: Services `fcfe0364325e7839...`, Magic
+`c7836e981acdf8c7...`, Crisis `ac7f7e23ecd8d32f...`, Foundations `23a00186fc92bd66...`, Daily Life `28c4b5450c718ae4...`,
+Traditions `a47843e25e2240db...`, Rumors `0da2104983c5c4a6...`, Guidance `fdc8ea7fe91a7acc...`, Plot Hooks `4e933218316209fc...`.
+The shared helper gained one optional argument (a stress forced, as the census births force one); the four files of unit (5)
+re-run after it: green (91 of 91 for the thirteen none-files). G-T6: no tab file changed. The linter: clean.
+
+## THE INSTITUTIONS TAB (EDIT TABS 2, unit (6))
+
+Files: `src/components/new/tabs/InstitutionsTab.jsx` (each house's eye in its lead line; one import line at the end of the file, so
+no cited line moves). `institutionsView.js`, `institutionsHelpers.js` and `HousesBlock.jsx`: not changed. No kind file.
+
+| part | address | eye | quill |
+|---|---|---|---|
+| each house of the roll (`institutions`), the fabric's rows included (each is a house of the town's own roster) | `card:institution:<veil id>` (`entityIdFor('institution', card)`) | yes, in the house's name on its lead line: in Edit mode first in it, out of it last in the name (after the house's badge) | no, and no kind |
+| the head's help pill, the ordinary-times line, the fabric's label, the freshness note | none | no | no |
+| the old house card `InstitutionCard` (mounted by the dossier's search) | the same addresses | no: one eye a part, on the tab's own roll | no |
+
+NO QUILL: what is in an institution is never edited (Z-5 point 7; rule (c)): its description (the catalogue's line), its Backs, its
+services, its connection. The paid editor's Backs line stays as it is (`editMode`, the store's own), untouched.
+
+What the eye does: the page's hiding reads a house's card address as its depth (its description, its function, its services and
+its people, `CARD_KINDS.institution`), in both its homes (the roll and the defence profile's copies). A house held back to start with
+(a house of crime or a hidden house) keeps its eye as built, open before the maker has touched anything (the chair's ruling of 22:50
+UTC, point 4). Two houses of one name share one address, the veil's own: one eye closes both (named, not changed).
+
+Cases (`tests/security/editTabsInstitutions.test.jsx`, 8, on one forged city), red first on `2b18148bda03` (the file copied into a
+scratch worktree there: 4 red; the inert, equality, no-kind and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `InstitutionsTab.jsx` `70e39ad7fefbf985...`, `kinds/index.js` `de1634070364dc12...`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's and a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2) |
+| G-T2: the census (every house's eye, the roll and the fabric, on its lead line, first in it in Edit mode; no quill); out of Edit mode the closed lid last in the name; no kind of an institution | the marks never first: red; a kind of an institution in `kinds/index.js`: red |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold moved | (as on Power) |
+| G-T4: no person's look, voice or tell printed | (as on the four tabs of unit (5)) |
+
+G-T6: the 59 test files that name `InstitutionsTab` or `institutionsView`, by name: 23 reds in 11 files, the same 23 by name on
+`2b18148bda03` (not of this lane): bar2ServicesRows 1, crisisStoppedRows 2, forcedHouseNotes 1, institutionsFabricGroup 1,
+phoneChromeFloor.census 3, silentFamilyRenders 1, organicHousesTowns 2, rawColorLiteral 1, writerReach 9, houseDescReadCensus 1,
+dossierWordsHold 1. The name-list census: green. The linter: clean. Pictures: `pictures/institutions-*` (README, fault 6).
+
+## Cases
+
+| file | case | red first on the base `20e09e08` (the new files copied into a scratch worktree there) | plant (each taken out, the file's sha256 shown equal after) |
+|---|---|---|---|
+| `tests/security/editTabsNpcs.test.jsx` (12) | G-T1: no provider, a reader's page, a players' page, and a provider not the maker's: no trace of the kit | green on the base (it holds there by construction; it pins that the hang keeps it) | a `data-edit-kit-part` on the person's section outside the kit: red (2) |
+| same | G-T1: the tab's markup equals the tab's markup with the kit's parts taken away (the tab as before the hang) | green on the base (equal by construction) | the kit's inert `FieldWords` wrapping its words in a span: red |
+| same | G-T1 NOT VACUOUS: the maker's page draws the kit | red | (the two plants above) |
+| same | G-T2: a census: every person's eye by its address, on its lead line, its quill where it holds a constraint, and no other mark; the kind's shape and its one field; a person held twice takes no quill | red (3) | the quill withheld: red (4); a quill with no field: red (2) |
+| same | RULE (m): no field of the name, the title, the role, the traits, the goal, the secret, the position, the whereabouts; with every field edited, the names and titles stand as generated | red on the first push `bbb5ee62` (with the two earlier cases above: 4 red of 12) | the name through the kit: red; the title through the kit: red; the title a field of the kind: red (2) |
+| same | G-T3: a census of the tab's writes: every eye's press to `toggleHide`, every quill's to `openPart`, no store key moved, no browser storage, no fold moved | red | a storage write on a press: red |
+| same | G-T4: no field of the kind of the look, voice or tell; no line of the tab prints one, in or out of Edit mode, on a reader's page | red (the kind absent); the printing case green on the base (a pin that the hang keeps it) | a "Voice" line: red; a `presentation` field in the kind: red (2) |
+| same | G-T5: a person whose constraint is all deleted keeps its eye and quill, the words and their lead leave; out of Edit mode the maker's words stand cleaned with the gold quill | red (2) | the marks drawn only where the constraint stands: red (3) |
+
+Fixture: `tests/fixtures/editTabsTown.js` (new; four people, one without an id, one without a constraint, one without a title, each
+with marked words of the look, voice and tell). Every plant above was run again on the second push's tree, each red, each file's
+sha256 equal after.
+
+G-T6, the tab's existing cases by name (31 files: every test that names `NPCsTab`, `partFields`, `PART_KINDS` or the kit): 25
+green; red on this tree and red alike on the base `20e09e08` (not of this lane; the kit's STATE lists the first three as red on its
+base too): npcAuthoringScope 16, dossierWordsHold 1, silentFamilyRenders 1, phoneChromeFloor.census 3, peopleRollProves 1 (the
+counter), organicPeopleTowns 2. None deleted, skipped, weakened or given more time. The linter on the changed files: clean.
+
+Plants' shas on the second push's tree: `src/components/new/tabs/NPCsTab.jsx` `92002ec8...3e4a`, `src/components/editKit/PartMarks.jsx`
+(the kit's, planted and restored only) `f921f89f...7528`, `src/domain/editKit/kinds/npcs.js` `b29e7555...db01`: equal before and
+after each plant.
+
+Relationships (`tests/security/editTabsRelationships.test.jsx`, 9), red first on `ead93759` (the new file and the fixture copied
+into a scratch worktree there: 7 red; the two inert cases green by construction):
+
+| case | plant (each taken out, the file's sha256 shown equal after: `RelationshipsTab.jsx` `e72cdce4...7d2f`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's page, a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2); the kit's inert `FieldWords` wrapping: red |
+| G-T2: the census of eyes (every tie, every conflict, on its lead line, no quill); the kind; no conflict kind | the conflict's eye withheld: red (2) |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold or filter moved | a storage write: red |
+| G-T4: no look, voice or tell printed; no such field | (as on NPCs) |
+| G-T5: a tie whose words are all deleted keeps its eye; its lines leave whole | the marks drawn only where the description stands: red (3); the deleted line kept: red |
+| G-T7 (first push): the census; the quill held while a place was outside the kit | `TIE_QUILL` true: red (3) |
+
+After the chair's word of 21:16 UTC (red first on `0825a634`: 4 red of 11, the new cases copied there; the pin of the held quill
+turned round):
+
+| case | plant (each taken out, the sha256 equal after) |
+|---|---|
+| G-T2: the census now counts a quill on each tie with words (2 of 3 in the fixture) and none on a conflict; G-T3: every quill's press to `openPart` | the tie's quill withheld: red (3) (`RelationshipsTab.jsx` `a44ea0ad...9818`) |
+| point 2: in Edit mode a tie's marks stand first in its lead line; out of it last | the marks after the names in Edit mode: red (5) (`1fec552f...1482`) |
+| point 5: a conflict's eye named by its head as the tab prints it ("Hide Moderate tension Council vs Guild · Who sets the ford toll") | (a pin of the words) |
+| G-T7: the census of the places that print a tie's words (four lines in two files), every one through the kit; the quill drawn | the search card's tension off the kit: red (2) (`npcComponents.jsx` `b60f5465...69be`) |
+| G-T7: the search's tie card prints the maker's words in its own frame; words all deleted leave the frame out | the frame kept: red (`personFieldWords.jsx` `39c1f5c4...7b07`) |
+| G-T7: on a reader's page, with no provider and with one not the maker's, the card's markup equals the card with the kit and the helper away | the helper adding an element: red (2) |
+
+G-T6 after the chair's word of 21:16 UTC: the 64 test files that name the tab, its view, the card's file or the search results,
+by name: reds only as on the bases above (rawColorLiteral 858, voiceMechanics 2, handlerNotCrossed 2, proseNumerics 2,
+phoneChromeFloor 3, peopleRollProves 1, silentFamilyRenders 1). Earlier: the 30 test files that name `RelationshipsTab` or `relationshipsView`: 27 green; red on this tree and red alike on
+the base (not of this lane): dossierWordsHold 1, silentFamilyRenders 1 (both in the NPCs list above), voiceMechanics 2 (the same on
+`ead93759`). The NPCs cases re-run with the fixture's ties: 16 of 16.
+
+A secret's own eye (`tests/security/editTabsNpcsSecretEye.test.jsx`, 4), red first on the merge `5a6caddf` (the file copied there:
+3 red; the "none outside Edit mode" case green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `NPCsTab.jsx` `66e04f1d...8150`) |
+|---|---|
+| one eye at each secret in Edit mode, by the person's own address, in the Secret line, its card's address of the same key | the eye not hung: red (3); the address by the name: red (3) |
+| none out of Edit mode, with no provider, on a reader's page, for anyone but the maker | (the kit's own; pinned here on the tab) |
+| a press through the eye's one door with the secret's address; an inert eye asks nothing | (as the first) |
+| the census of the places that read a person's secret, each classed | a new place reading a secret (in `OverviewTab.jsx`): red |
+
+The NPCs cases re-aimed (SIGNED below): the census of G-T2 counts the card eyes and, apart, the secret eyes; the markup equality's
+stand-in of the kit gains `SecretEye`. After the merge, by name (37 files: the kit's cases, these lanes' cases and every test that
+names `NPCsTab`): reds only as before (silentFamilyRenders 1, phoneChromeFloor.census 3, organicPeopleTowns 2, peopleRollProves 1).
+
+Power (`tests/security/editTabsPower.test.jsx`, 8), red first on `0e7dfa47` (the file and the fixture copied there: 4 red; the
+inert, equality and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `PowerTab.jsx` `36a0307c...e525`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's page, a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2) |
+| G-T2: the census (every power's eye, on its lead line, first in it in Edit mode; no quill); out of Edit mode the closed lid after the line; no kind of a power | the marks not first: red (3); a kind of a power added (`kinds/index.js` `36adeaf4...cc0e`): red. (A quill asked of the eye with no kind draws none: the kit's own guard, so that plant stayed green, as it should.) |
+| G-T3: every eye's press to `toggleHide`, none to `openPart`; no store key, no storage, no fold moved | a storage write: red |
+| G-T4: no look, voice or tell printed | (as on NPCs) |
+
+G-T6 for the tab: the 60 test files that name `PowerTab` or `powerView`: reds only as on `0e7dfa47` (phoneChromeFloor.census 3,
+proseNumerics 2, rawColorLiteral 1, silentFamilyRenders 1, dossierPhoneFloorAllViews 2, styleShorthandLonghand 1,
+organicHousesTowns 2, powerTabSwitch 3). The fixture gained two powers; the NPCs and Relationships cases re-run: green.
+
+Overview (`tests/security/editTabsOverview.test.jsx`, 10), red first on `b9ef972e` (the file and the fixture copied there: 7 red; the
+inert, equality and no-look cases green by construction):
+
+| case | plant (each taken out, the sha256 equal after: `OverviewTab.jsx` `a8c459f6...e23c`) |
+|---|---|
+| G-T1: no trace on no provider, a reader's and a players' page, a provider not the maker's; markup equal with the kit away; not vacuous | a `data-edit-kit-part` outside the kit: red (2); the kit's inert `FieldWords` wrapping (`PartMarks.jsx` `7a721a99...` after the kit's merge): red |
+| G-T2: the census (each part's marks, the cards' first in their line, the single parts' in their heads); the two kinds | the tension's marks not first: red (3); the conflict's eye withheld: red (2) |
+| G-T3: every eye to `toggleHide`, every quill to `openPart`; no store key, no storage, no fold moved | a storage write: red |
+| G-T4: no look, voice or tell printed | (as on NPCs) |
+| G-T5: the arrival scene, an origin line and the tension all deleted: marks stand, lines leave whole | the arrival's line kept: red |
+| G-T7: one tension edit drawn on History and the Overview alike; the census of the places | the Overview's tension off the kit: red (2) |
+
+THE NAME-LIST CENSUS (`tests/lint/nameListColumns.walker.test.js`) reads a list's row as `.map((t,i)=>(`: the two heads are drawn by
+small functions above the page's return so the rows keep their form (a first draw with a block body made its ruling stale; cured
+before the push). G-T6: the 88 test files that name the tab, the kinds or the kit, by name: reds only as on `b9ef972e`
+(phoneChromeFloor.census 3, chartProportionCensus 2, deepCraftKillList 2, proseNumerics 2, rawColorLiteral 1, styleShorthandLonghand
+1, writerReach 9, rawButtonBaseline 2, safetyReaderBytes 1, magicMeasuresApart 1, silentFamilyRenders 1, sectionRerollBoundary 1).
+
+Unit (5) (EDIT TABS 2), red first: every case is GREEN on the base `13461adbe3b4` by construction (nothing of the kit was ever hung
+on these tabs); the cases pin that the rule keeps it so. Plants, each taken out with the file's sha256 shown equal after:
+
+| plant | result | sha256 before and after |
+|---|---|---|
+| a `PartMarks` eye in `EconomicsTab.jsx` (with its import) | red, 4 of 7 (markup equality, the import, the census, the writes) | `f9d27ce00facdb33...`, equal |
+| the same in `ResourcesTab.jsx` | red, 4 of 7 | `9b8f39226f59f70d...`, equal |
+| the same in `ViabilityTab.jsx` | red, 4 of 7 | `9989866add656ea1...`, equal |
+| the same in `DefenseTab.jsx` | red, 4 of 7 | `f481c9c803a6adcc...`, equal |
+| a line printing each person's look in `ViabilityTab.jsx` | red, 1 of 7 (G-T4) | `9989866add656ea1...`, equal |
+
+G-T6 for unit (5): no tab file, view file or kit file changed, so no existing case of the four tabs can move; none deleted, skipped,
+weakened or given more time. The linter on the five new files: clean.
+
+## UNIT J5: THE SECTION LINKS ON EVERY DOSSIER PAGE (EDIT TABS 3; the chair's word of 03:14 UTC on 2026-12-19)
+
+THE OWNER'S WORDS, letter for letter, on 2026-12-19: at about 03:00 UTC, on a picture of the Sharing form, "Also this is missing the
+section links bookmarks:"; at about 03:13 UTC, "So every dossier page should have the section links in the bookmark as well".
+
+### The measure (a), before any change
+
+Read on this lane's tip `939ea3d941df` by the list's own readers (`headsIn`, `partsIn`, `groupsIn`, `runsIn`) over the page's column
+at rest, every tab the strip offers, on two of the stored test towns (`tests/fixtures/surveyFinalTowns.json`: the metropolis
+`dp-metropolis-4` and the thorp `dp-thorp-2`), as the maker's saved page, the private link's page and a Gallery settlement's page;
+Crisis on both towns with a siege forced (it stands only in a crisis). War and Faith are hidden on the site and were not reached. Each
+cell: heads / marked parts / addressed group labels / category runs (categories, houses); then whether "Jump to" lists today.
+
+| page | metropolis, maker | metropolis, readers (link and Gallery alike) | thorp, maker | thorp, readers | "Jump to" today |
+|---|---|---|---|---|---|
+| Overview | 4 / 0 / 0 / 0 | the same | 4 / 0 / 0 / 0 | the same | lists |
+| Crisis (siege forced) | 1 / 0 / 0 / 0 | not read | 1 / 0 / 0 / 0 | not read | none |
+| Foundations | 1 / 0 / 0 / 0 | the same | 1 / 0 / 0 / 0 | the same | none |
+| Plot Hooks | 5 / 0 / 0 / 0 | the same | 2 / 0 / 0 / 0 | the same | metropolis lists; thorp none |
+| Institutions | 0 / 0 / 0 / 0 (11c, 104h) | the same | 0 / 0 / 0 / 0 (5c, 8h) | the same | none |
+| Services | 11 | the same | 4 | the same | lists |
+| Economics | 5 | the same | 4 | the same | lists |
+| Resources | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Power | 8 | 7 | 6 | 5 | lists |
+| Defense | 4 | the same | 4 | the same | lists |
+| Magic | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Outlook | 0 / 0 / 0 / 0 | the same | 0 | the same | none |
+| NPCs | 0 / 0 / 0 / 0 (ten group labels, none addressed) | the same | 0 | the same | none |
+| Relationships | 2 / 0 / 0 / 0 | the same | 0 / 0 / 0 / 0 | the same | none |
+| Daily Life | 0 | the same | 0 | the same | none |
+| Traditions | 0 | the same | 0 | the same | none |
+| History | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Rumors & News | 1 | 0 | 1 | 0 | none |
+| DM Notes, AI Notes, Versions (maker alone) | 1 each | not drawn | 1 each | not drawn | none |
+| Chronicle (maker; empty on a new town) | 0 | not drawn | 0 | not drawn | none |
+| Community, Sharing (maker; EDIT PAGE 4's) | 0 (on the built site) | not drawn | | | none |
+| Community, Comments (maker) | 0 / 2 / 0 / 0 | | | | lists (the page's allowance) |
+| Gallery Community, Description and Comments (readers) | by the page's code: 2 heads and 2 marks | | | | lists (the page's allowance) |
+| The quill's editing page (one kind looked at, the Overview's) | drawn in the dossier's place, without the rail: 0 | | | | none |
+
+### The law (b) to (e), as built
+
+- `src/components/organic/SectionList.jsx`: `dossierEntriesIn` (the rule of four's entries where it lists; else the page's parts by
+  `partsIn`, however few; else its group labels, however few; else its category runs, however few; else none) and a prop `dossier`,
+  with which the list stands at one entry or more. The reading of the page is unchanged (R2): the same four readers, after each render
+  and each change of the page. Mounted bare, the list keeps the rule of four.
+- `src/components/organic/DossierRail.jsx`: hands `dossier` (the rail is mounted round the dossier's tab alone). Nothing else.
+- The look of the box, the list and the row: unchanged. The phone's docked row stands wherever the list does (R5, unchanged).
+- THE SHARING PAGE (f): the page's allowance `few` reads `partsIn`; the dossier law reads the same on a page whose parts are heads
+  under four and marks, with or without the allowance (a case holds it). The two could differ only on a page of four heads or more
+  beside marks, or of four addressed group labels and fewer heads; no such Community page exists today.
+- THE LOOK'S SAMPLES (g): no sample file changed. The look's rail sample mounts the live rail (`LookRailMount.jsx`), so it follows
+  the law; its guards stay green.
+
+### Pages that print no part (named to the chair; nothing built on them)
+
+Institutions, Outlook, NPCs, Daily Life, Traditions, Chronicle (empty), Relationships on the thorp, Rumors & News on a readers' page,
+the Community tab's Sharing page before U4-B (merged since: it now lists its parts), and the quill's editing page (the kit's, drawn without the
+rail). Pictures: `pictures/section-links/*-no-part.jpg`.
+
+### "Pages", the first entry (the chair's messages of 03:29 and 03:32 UTC)
+
+The owner's words: about 03:20 UTC, "And a common section link called Tabs which shoots it to the very top"; about 03:32 UTC, "Tabs
+should be renamed to pages". The word lives in the list's constant (`TOP_LABEL`); cases that read it by the constant are unchanged;
+the pins of the old word re-aimed (WORDS below). THE LIST STANDS ON NO PAGE THAT IS NOT A DOSSIER PAGE: `SectionList` is mounted by
+the dossier's rail alone (the look's samples draw their own list by their own script, which prints no first entry; the Account
+page's rail is plain links in the list's form, not the list).
+
+AFTER A PICK OF "Pages", measured on the built site of this tree (one town forged and saved by the mock sign-in, the page scrolled to
+1,200 px first, on the Overview and on History; the same numbers on both):
+
+| width | scroll after the pick | the group row's top | the tabs row's top | the site's sticky header's foot | the dark bar's foot | focus |
+|---|---|---|---|---|---|---|
+| 1440 | 0 | 274 | 319 | 41 | 209 | the selected group's tab |
+| 390 | 0 | 243 | 287 | 23 | 178 | the selected group's tab |
+
+Pictures: `pictures/section-links/pages-pick-history-1440.jpg` and `-390.jpg` (the page after the pick).
+
+THE SHARING PAGE (f): U4-B taken by a plain merge of `lane/edit-page-2026-12-18` at `6f4a3406ef49` (the chair's word of 03:29 UTC),
+no file met by hand, no file of the page's changed. Its case file `tests/ui/makerSharingBookmark.test.jsx` (the list with `few`)
+green; the same file run once in scratch with `dossier` in place of `few` (never committed): green, so the page lists the same with
+the allowance or without it.
+
+### Cases
+
+NEW, `tests/ui/dossierSectionLinks.test.jsx` (9): one head lists it (box and docked row); three heads list the three; group labels
+alone; category runs under the old floors; R2, a part taken off takes its entry, and a page left with no part has no list and no row;
+a page the rule of four listed is listed entry for entry as before (five heads, four heads beside marks, two heads and four group
+labels, runs over their floors); the reading itself; a Community page the same with `few` or without; the list mounted bare keeps the
+rule of four. RED FIRST on the base `939ea3d941df` (the file copied into a scratch worktree there): 7 red, 2 green (the two that
+pin what stands). PLANTS, each taken out and the file's sha256 shown equal after: the parts step removed (5 red); the dossier held to
+four (6 red); the group step removed (1 red); the runs step removed (1 red); parts read before the rule of four (1 red); the page read
+once (1 red); the rail handing no `dossier` (6 red).
+
+R9'S GUARDS RE-AIMED, OLD BESIDE NEW (a ruled change of one law, the owner's words above), each with its note in place:
+
+| file | case | old | new |
+|---|---|---|---|
+| `tests/components/draftActionsInTheBox.test.jsx` | a tab with no list: the box stands for the actions alone | a page of two heads | a page of no part |
+| `tests/ui/dossierBookmarks.test.jsx` | (g) NOTHING TO SHOW | a reader's page of three heads | a reader's page of no part |
+| `tests/ui/dossierRailLive.test.jsx` | the kinds' row "a tab with no list" | three heads | no part (its words "(three heads)" now "(no part)") |
+| same | ON A VISITOR'S PAGE, the visitor's tab with no list | three heads | no part |
+| same | THE HEAD LINES | 5 heads and 3 heads ("Actions" alone); the select at four heads or more | 5, 3 (now "Jump to" and "Actions") and 0 ("Actions" alone); the select at one head or more |
+| same | F1, F2, an owner's tab with no list | three heads | no part |
+| same | F5, the remembered fold kept with no list | three heads | no part |
+| `tests/ui/frameFloatingPanel.test.jsx` | ON EVERY FACE (three faces): a tab that prints no list | Plot Hooks | Outlook (the Systems group opened first) |
+| same | A READER'S PAGE WITH NO LIST AND NO ACTION | three heads | no part |
+| `tests/ui/sectionListLive.test.jsx` | R9 IN THE RAIL | "under four, no list", three heads | "a page that prints no part, no list", no heads |
+
+No other case changed; none deleted, skipped or given more time. RED ON THE BASE AND ON THIS TREE ALIKE, NOT OF THIS LANE, LEFT:
+`wordsBuildC.pins` (RULED-4 DS4), `dossierRailLive` and `sectionListLive` (each a case of what imports the rail and the list),
+`powerTabSwitch` (three cases). By name green after: the twenty files that name the rail or the list, every `editPage*` and
+`editTabs*` security file, the Gallery and maker pages' case files, `editKitBookmarkLine`; lint clean.
+
+Pictures: `pictures/section-links/` with its README (old is this lane's base `939ea3d941df`).
+
+## UNIT J6: THE LIST ON EVERY DOSSIER PAGE (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19)
+
+By the owner's words of that night ("So every dossier page should have the section links in the bookmark as well"; "And a common
+section link called Tabs which shoots it to the very top"; "Tabs should be renamed to pages").
+
+THE MEASURE (on the two stored test towns, maker and reader, the pages J5 left without a list): Institutions draws no section head
+and no addressed group, but each category run's first card prints the category's word in its margin (`.lk-entry__key`) and carries
+its own address; the thorp's page also draws the fabric's roll under its own label, which carries a run's address. NPCs draws one
+section head with no address ("95 key NPCs") and one group label a group, its address already standing on the span inside the label
+(`people-group-*`), its count printed beside it. Outlook, Daily Life, Traditions, Chronicle (empty) and the thorp's Relationships
+draw no heading at all.
+
+AS BUILT (`src/components/organic/SectionList.jsx` alone; no page changed, no address added, no word worded):
+- On a dossier page the list stands always: "Pages" first, and alone where the page draws no other part (the phone's row too, its
+  menu then reading "Pages").
+- After J5's steps: the houses' runs as the Institutions page draws them (`houseRunsIn`: each card that prints its category's word,
+  by that word and its own address, and each run that carries a run's address, by R12's words), in page order; then the group
+  labels whose address stands inside the label (`labelledGroupsIn`), each by its label and its printed count, in page order.
+- What the page does not draw has no entry: the readers' pages list only the runs and groups they draw; the filter on NPCs takes a
+  group's entry away with the group.
+
+CHOICES MADE, FOR STRIKING (the chair, 05:04 UTC: it stands unless the owner strikes it): a group's entry carries its printed count ("Merchant Guilds (3)"), since the page's other lists print
+counts ("NPC relationships (27)"). FIND, NAMED TO THE CHAIR: the Institutions page prints "Infrastructure" on two runs, so the list
+holds it twice.
+
+CASES. NEW, `tests/ui/dossierSectionLinksPages.test.jsx` (14, on the real dossier of the two stored towns): Institutions and NPCs on
+the maker's page, the link's reader's and the Gallery's, each list equal to "Pages" and the runs or groups that very page draws; the
+filter takes a group's entry; Outlook lists "Pages" alone on the maker's page and a reader's. RED FIRST on `9e145d683`: 14 of 14 red.
+PLANTS (each taken out, the file's sha256 equal after), over this file and `dossierSectionLinks.test.jsx`: the house runs removed (7
+red); the labelled groups removed (7 red); the list held to one entry (3 red); the count dropped (6 red); every card read as a run (6
+red). RE-AIMED AGAIN, OLD BESIDE NEW (each note in place, the owner's three words cited): every case J5 left on "a page that prints
+no part has no list" now reads "Pages" alone there: `draftActionsInTheBox` (the box: "Jump to" over "Pages", then the actions; was
+"Actions" alone), `dossierBookmarks` (g) (the box holds "Pages"; was no pin), `dossierRailLive` (the kinds' row; the visitor's tab:
+the rail and the row stand with "Pages"; THE HEAD LINES: 0 heads now "Jump to" and "Actions", the select always; F1, F2: the owner's
+tab of no part has both parts; F5: the remembered fold of the sections is read, `['sections']`, was `[]`), `frameFloatingPanel` (three
+faces and the reader's page: the panel holds "Pages", no action; was the column alone), `sectionListLive` R9 IN THE RAIL ("Pages"
+alone with actions or without; was no list), `dossierSectionLinks` R2 (a page left with no part lists "Pages" alone). By name green:
+the twenty files that name the rail or the list, the two J5 and J6 files, `makerSharingBookmark`; red only where red on the base
+(`wordsBuildC`, `powerTabSwitch` three, the two "mounted by"). Lint clean.
+
+Pictures: `pictures/section-links/j6/` with its README and two contact sheets (old is `9e145d683`).
+
+## WORDS, old beside new
+
+- (J5, the chair's DECIDED of Z-13 point 3, the owner's words of 2026-12-19 "And a common section link called Tabs which shoots it to
+  the very top" and "Tabs should be renamed to pages") THE LIST'S FIRST ENTRY, in the box and in the phone's "Jump to" menu: old
+  "Top", new "Pages"; it goes to the page's very top as before (`TOP_LABEL`, `src/components/organic/SectionList.jsx`). THE GUIDE'S
+  LINE that names it (`src/components/HowToUse.jsx`, TABLE-2 row 4): old "Use the bookmark to go to any section. Top goes back to
+  the tabs." new "Use the bookmark to go to any section. Pages goes back to the tabs."; its register row of the word re-keyed
+  'Top' to 'Pages'. THE LINE'S END, the chair's words of 04:19 UTC: old "goes back to the tabs.", new "goes back to the top, to the
+  list of pages." (no case pins the line's words; the Guide's case files green but those red on the base alike). The pins of the word moved in the same commit: `tests/ui/sectionListLive.test.jsx` (R1's first entry),
+  `tests/ui/galleryVisitorGuarantee.test.jsx` (53), `e2e/section-list-top.spec.js` (three pins). THE BROWSER CASE RUN BY NAME ONCE on
+  the built site of `191749ffd` (a scratch config pointing at the container's browser, never committed): 2 passed (25.5 s).
+
+- No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
+  the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
+- Overview: a tension named as on History, by its kind's word ("Hide Economic"); a conflict by its head as this tab prints it
+  ("Hide Council vs Guild"); the single parts by their headings ("Edit The settlement", "Edit Settlement Origin"). FOR THE OWNER.
+- Power: a power named as its row prints it ("Hide Guild"). FOR THE OWNER: the kit's drafted names.
+- A secret's own eye: the kit's names, "Hide {name}'s secret" / "Show {name}'s secret" and its inert reasons (the kit's, drafted, FOR
+  THE OWNER); nothing new here.
+- Relationships: a tie named by its two people as its press names them, "{A} and {B}" ("Hide Alda Reeve and Bran Smith"); a
+  conflict by its own head as the tab prints it, "Hide " and then that head ("Hide Moderate tension Council vs Guild · Who sets the
+  ford toll"; the chair's word of 21:16 UTC, point 5). FOR THE OWNER: the kit's drafted names, the part named as the page prints it.
+
+G-T7 (the chair's word of 20:22 UTC):
+
+| file | case | red first | plant (each taken out, the file's sha256 shown equal after) |
+|---|---|---|---|
+| `tests/security/editTabsNpcsWordsOneWay.test.jsx` (4) | G-T7: the census of the places that print a person's constraint, each classed and each through the kit | red on `0f14d8ea` | the search card's line off the kit: red (3) |
+| same | G-T7: the search's card prints the maker's words in Edit mode and out; words all deleted leave the lead out too | red (2) on `0f14d8ea` | the lead kept where the words are deleted: red |
+| same | G-T7: on a reader's page, with no provider and with a provider not the maker's, the card's markup equals the card with the kit and the helper away | green on `0f14d8ea` (equal by construction) | the helper wrapping its lead: red; the kit's inert `FieldWords` wrapping: red |
+
+G-T6 for the card's file: the 37 test files that name `npcComponents.jsx` or the search results, by name: 32 green; red on this
+tree and red alike on `0f14d8ea`: phoneChromeFloor.census 3, peopleRollProves 1, rawColorLiteral 1 (858, as the kit's base),
+proseNumerics 2, handlerNotCrossed 2. Plants' shas: `npcComponents.jsx` `5716e201...6f88`, `personFieldWords.jsx` `c7f4574e...897b`.
+
+HELD FOR THE OWNER WITH THE KIT'S EYE NAMES (the chair's word of 23:21 UTC, point 5), each built as drafted, old beside new (old:
+no mark and no name):
+
+| part | name drafted | built on |
+|---|---|---|
+| a tension (Overview) | "Hide {its kind's word}" / "Show {...}", "Edit {its kind's word}" ("Hide Economic", "Edit Economic") | Overview |
+| a conflict (Overview) | "Hide {A} vs {B}" / "Show {A} vs {B}" | Overview |
+| a conflict (Relationships) | "Hide " and its head as the tab prints it | Relationships |
+| the arrival scene | "Edit The settlement" | Overview |
+| the origin | "Edit Settlement Origin" | Overview |
+| a person | "Hide {name}", "Edit {name}" | NPCs |
+| a tie | "Hide {A} and {B}", "Edit {A} and {B}" | Relationships |
+| a power | "Hide {its row's name}" | Power |
+| a house | "Hide {its label as printed}" / "Show {...}" ("Hide Adventurers' charter hall") | Institutions (EDIT TABS 2: drafted by the kit's form, NEW, held for the owner) |
+
+Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the house's, above.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/security/editTabsNpcs.test.jsx` (this lane's own): the G-T2 census re-aimed to count a person's card marks and a secret's
+  own eye apart (the secret's eye is the kit's contract 6a, hung by the chair's order); the markup case's stand-in of the kit gains
+  `SecretEye`. Every assertion kept.
+
+- (EDIT TABS 2, J4a) `tests/security/editTabsNpcsSecretEye.test.jsx`: the census of the places that read a person's secret gains one
+  row, `src/components/editKit/editKitState.js` ("the kit's switch as drawn: which people hold a secret, read to draw 'Hide all
+  secrets'; prints nothing"), the file the kit's closing tip changed. Every assertion kept.
+
+## CHOICES MADE, FOR STRIKING
+
+- A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
+  there too would be two parts and take no quill.
+- A person whose record holds no constraint takes its eye and no quill (nothing of it the maker may change), as History's tension
+  kept as a bare sentence takes no quill.
+- The person's marks stand at the end of the lead's line, after the pin, as History's stand at the end of their line.
+- A tie's marks stand in its lead line, never inside the role line's press (a press inside a press is not one control): in Edit
+  mode first (ruled, point 2), out of it after the second person and the emergent mark; a conflict's at the end of its head.
+- Power: one eye a power, on the roster's row ("The Powers"), not again on the seat list, which names the same powers.
+- Every tab's kinds are gathered in `kinds/index.js`, so the kit's file takes one import and one spread once, for every tab.
+
+- (EDIT TABS 2) Unit (5) pushed as ONE push of four case files and this STATE, not four: no tab file changed, so there is no tab to
+  push alone, and each tab's file stands as on the base (COMMON point 16 (b): the order of the work).
+- (EDIT TABS 2) The nine no-mark tabs of unit (6) pushed as one push, for the reason of unit (5): no tab file changed.
+- (EDIT TABS 2) The Crisis tab's cases forge the city with a siege forced, so its page draws; the other tabs keep the city as born.
+- (EDIT TABS 2) The Outlook's stored summary takes no quill (the engine builds it and the page prints a composed read of it).
+- (EDIT TABS 2) A house's marks out of Edit mode stand last in its name, after its badge and before its status word: the entry's
+  own particulars are the accent's, so the name is the lead line's last place this tab hands.
+- (EDIT TABS 2) A house of defence takes no eye on Defense: its one eye stands on the Institutions tab, as a power's on Power.
+- (EDIT TABS 2) The four tabs' cases draw one forged city (`edit-tabs-ledgers-city-1`) through the census births' own call, so
+  each list the tab prints is drawn; the shared cases stand in `tests/helpers/editTabsNoMarks.jsx`.
+
+## TO FIX AFTER THE MERGE (named, nothing changed here)
+
+- (J6, the chair's word of 05:04 UTC) THE INSTITUTIONS PAGE PRINTS "Infrastructure" ON TWO RUNS, so the list holds it twice: on the
+  list TO FIX AFTERWARDS; nothing changed here.
+
+- THE KIT'S PICTURE FAULT, found by EDIT TABS 1 (the chair's word of 23:21 UTC, point 4): in Edit mode a folding section's triangle
+  still stands beside its heading. The kit's (`src/styles/editKit.css`, the fold marks in Edit mode); nothing changed on this lane.
+
+## STRUCK OR NOT YET READ (the chair's word of 23:21 UTC, point 6)
+
+The Overview at `1adaf12cab8a` is not yet read by the chair: nothing on this lane is built on a choice of it that this STATE lists
+for striking.
+
+## FOR THE MERGER
+
+- (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
+  order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
+  it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
+
+- `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
+  handed to `ConstraintWords`; lines 172 and 173, a tie's description and tension handed to `TieFieldWords` in their own frames;
+  and one import line added at the end of the file (`import { ConstraintWords, TieFieldWords } from './tabs/personFieldWords.jsx';`),
+  so no cited line moves (as HistoryTab.jsx keeps its last import). Nothing else in the file.
+
+- `src/domain/editKit/partFields.js` (EDIT KIT 2's file, changed beside it): one import line (`import { TAB_KINDS } from
+  './kinds/index.js';`) after the import of `CARD_KINDS`, and one line `...TAB_KINDS,` at the end of `PART_KINDS`. Nothing else.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing.
+
+## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT TABS 3 CLOSED AT ITS LINE (the chair's word of 05:04 UTC on 2026-12-19) at the tip named in its closing message (`ca4da4f8d` and
+the STATE commit after it). DONE AND PUSHED: every tab of the start file's list; the kit merged (`5a6caddf`, `13461adbe3b4`,
+`20779f458d80`, J4a); the page merged (J1 `71682996059e`; J4b part one `56336a0c0b40`; U4-B `6f4a3406ef49`); J5 (the list wherever a
+dossier page prints a part, `b0178717f`; "Pages" in place of "Top", `26bda93e9`; the measure after a pick, `13b11fcdf`; the Guide's
+line, `9e145d683`); J6 (the list on every dossier page, `ca4da4f8d`). The chair received J5 and J6: both stand for the look's merge.
+J2 and J3: measures by message only, in no pushed file, and none goes into one.
+
+1. `npm ci`. By name, green: every `tests/security/editTabs*.test.jsx`, every `tests/security/editPage*` file, every
+   `tests/security/editKit*` and `tests/components/editKit*` file, `tests/ui/dossierSectionLinks.test.jsx`,
+   `tests/ui/dossierSectionLinksPages.test.jsx`, `tests/ui/makerSharingBookmark.test.jsx`, and the twenty files that name the rail or
+   the list (`grep -rln "lk-sl-list\|lk-sl-jump\|DossierRail\|SectionList\|Jump to\|lk-dr-pin" tests`). Red on the base and here
+   alike, not of this lane: `wordsBuildC.pins` (RULED-4 DS4), `powerTabSwitch` (three), the "mounted by" cases of `dossierRailLive`
+   and `sectionListLive`, and in the Guide's files `aboutCurrent`, `deepCraftKillList`, `guideControls`, `oneList`, `rawButtonBaseline`,
+   `sourceCitationIntegrity`.
+2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-13 that name EDIT TABS, in
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
+3. J4b PART TWO: NOTHING OF IT IS BUILT. It waits for the chair's message naming a sha of the server's lane
+   (`lane/edit-mode-2026-12-17`) and sending a table, BY MESSAGE ONLY. Then: (a) ONE PLAIN MERGE of the server's lane at that sha, by
+   name; a file of the server's lane met by hand: STOP, name it to the chair, change nothing. (b) ONE AGREEMENT CASE over three layers
+   (the maker's eye, the read, the readers' page), built from the chair's table, red first with a plant, its file under
+   `tests/security/` named `editTabs...`; nothing of the table beyond the case itself, and nothing of J2 or J3, goes into a pushed
+   file (security class by guarantee: a pushed file says WHAT is guaranteed, never HOW). (c) By name green as in point 1 with the
+   server's lane's own cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the chair the
+   full sha pasted from the command's output; that message ends the turn.
+4. THE PAGE'S NEXT UNIT (the History annals, with pictures) or any other lane: merged only at a sha the chair names.
+5. A NOTE, NOTHING TO CHANGE HERE (the chair's word of 05:04 UTC): by the owner's order of about 04:53 UTC on 2026-12-19 a section
+   of a settlement's page folds no more; the builder of the list TO FIX AFTERWARDS changes the kit's section fold alone
+   (`src/components/organic/Devices.jsx`), keeping the class names of the head's line and the heading's id, and no tab file. The
+   bookmark's own two folds stay. The list's readers (`headsIn` reads `h2.lk-sechead__text[id]`) need nothing for it; R6 opens a shut
+   fold round a head only where one stands.
+6. Pictures, if a later unit asks for them: the road in `pictures/README.md` and `pictures/section-links/README.md` (the mock sign-in,
+   forge, "Save to Library", the town's page; to show old beside new on one town, carry the saved row of
+   `dnd_settlement_saves` into the old build's origin before its page loads), from the built site.

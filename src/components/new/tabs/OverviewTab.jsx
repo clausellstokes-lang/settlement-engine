@@ -158,6 +158,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   // ⭐ WHY THE DESK IS MEMOISED (ARCH §4.1, X-F9, SEAM car 3g): this call composes eleven of the
   // desk's blocks through `composeStateProse`; the memo is insurance taken before the cost exists.
   const stresses = overviewStressesOf(r); // deskHostArgs.js: shared with the public prose composer (SW-B7b)
+  // EDIT TABS 1, unit (4): the kit's two reads, above the early return (rules-of-hooks); inert on every page but the maker's own
+  const stands = useFieldStands();
+  const { editing } = useEditKit();
   // ⛔ `stresses` IS DELIBERATELY NOT A DEPENDENCY, AND DELIBERATELY NOT ITSELF A `useMemo`: it is a
   // pure function of `r`, and the writer-reach register attributes a read differently inside a hook.
   const overviewDesk = useMemo(() => generalDeskLines(r, {
@@ -284,6 +287,21 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
     ...(foodWord ? [{ label: 'Food Security', word: statusCase(foodWord.label), level: Math.min(100,Math.max(0,eco.foodSecurity.resilienceScore||0)) }] : []),
   ];
 
+  // EDIT TABS 1, unit (4): a tension's head (its eye and quill by its veil address, History's kind; its sentence through the kit,
+  // so it reads one way on both tabs, G-T7) and a conflict's head (its eye alone, named by its head as this tab prints it); each
+  // card's marks first in its line in Edit mode, last out of it. A bare-sentence tension has no address and no mark.
+  const tensionHead = (t) => {
+    const address = cardPartAddress('tension', t);
+    const desc = address && typeof t?.description === 'string' ? ['description'] : null;
+    const marks = address ? <PartMarks address={address} label={tensionOf(t, r).label} eye quill={!!desc} /> : null;
+    return <>{editing&&marks}<span className="lk-overview-plain">{desc ? (stands(address, desc) && <FieldWords part={address} field={desc}>{tensionDescriptionShown(r,t)}</FieldWords>) : typeof t==='object'?tensionDescriptionShown(r,t):t}</span>{!editing&&marks}</>;
+  };
+  const conflictHead = (c) => {
+    const address = cardPartAddress('conflict', c);
+    const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} vs ${c.parties?.[1]}`} eye /> : null;
+    return <>{editing&&marks}{`${c.parties?.[0]} vs ${c.parties?.[1]}`}{!editing&&marks}</>;
+  };
+
   return (
     <Surface as="article" className="lk-page lk-overview-page">
       <NarrativeNote note={narrativeNote} />
@@ -297,10 +315,10 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             after the raised initial (SW-9). ── */}
       {r.arrivalScene&&(
         <section className="lk-block" data-testid="overview-place">
-          <SectionHead id="overview-place">The settlement</SectionHead>
-          <div className="lk-prose">
-            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival">{churchLineShown(r.arrivalScene, r)}</p>
-          </div>
+          <SectionHead id="overview-place">{<>{headIn('The settlement', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="The settlement" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
+          {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
+            <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{churchLineShown(r.arrivalScene, r)}</FieldWords></p>
+          </div>}
         </section>
       )}
 
@@ -345,12 +363,12 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {(hist.currentTensions?.length>0||(r.conflicts||[]).length>0)&&(
         <SectionFold head="Tensions & Conflicts" pill={SECTION_HELP.tensions} id="overview-tensions">
           {hist.currentTensions?.map((t,i)=>isNameOnlyCard('tension', t) ? <NameOnlyCard key={`t${i}`} kind="tension" card={t} /> : (
-            <Entry key={`t${i}`} name={<span className="lk-overview-plain">{typeof t==='object'?tensionDescriptionShown(r,t):t}</span>}>
+            <Entry key={`t${i}`} name={tensionHead(t)}>
               {t.factions?.length>0?<CommaLine items={t.factions}/>:null}
             </Entry>
           ))}
           {(r.conflicts||[]).map((c,i)=>(
-            <Entry key={`c${i}`} name={`${c.parties?.[0]} vs ${c.parties?.[1]}`} word={c.intensity==='high'?'High':'Moderate'}>
+            <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High':'Moderate'}>
               {c.issue?<p>{c.issue}</p>:null}
             </Entry>
           ))}
@@ -366,8 +384,12 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 
       {/* ── SETTLEMENT ORIGIN: WHY IT IS HERE (T1-8): settlementReason is the one home, shown OPEN. ── */}
       {r.settlementReason&&(
-        <SectionFold head="Settlement Origin" id="overview-origin">
-          <Quotation lines={Array.isArray(r.settlementReason) ? r.settlementReason : [Ti(r.settlementReason?.primary||r.settlementReason)]} />
+        <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
+          <Quotation lines={Array.isArray(r.settlementReason)
+            ? r.settlementReason.map((line, j) => ({ line, j })).filter(({ j }) => stands(ORIGIN, ['settlementReason', j])).map(({ line, j }) => <FieldWords key={j} part={ORIGIN} field={['settlementReason', j]}>{line}</FieldWords>)
+            : typeof r.settlementReason === 'string'
+              ? (stands(ORIGIN, ['settlementReason']) ? [<FieldWords key="o" part={ORIGIN} field={['settlementReason']}>{Ti(r.settlementReason)}</FieldWords>] : [])
+              : [Ti(r.settlementReason?.primary||r.settlementReason)]} />
         </SectionFold>
       )}
 
@@ -425,4 +447,5 @@ export default React.memo(OverviewTab);
 import { scoresAsShown } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
