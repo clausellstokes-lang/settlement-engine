@@ -4181,3 +4181,79 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     town-house at `792a7dd090e4`, town-pages at `f55417f99791`, town-weight at `b958f360e5eb`, last. At the owner's
     measure the chair stops every builder, pushes the record, and gives the owner the zip and the opening message
     (Z-19 point 1).
+- **Z-35 THE CHAIR'S STOP, BY THE OWNER'S ORDER: EVERY BUILDER STOPPED AT ITS LINE, THE RECORD PUSHED, THE HAND-OVER
+  MADE FOR ANOTHER ACCOUNT; MERGE 21 IS NOT MADE AND IS PUSHED NOWHERE (written 19:51 UTC on 2026-12-19)**
+  - 1. THE STOP. Z-34 is pushed: the record stood at `52b64fef18e6f55f95cd7c02558df56b489c1036` before this entry.
+    READ THIS ENTRY FIRST, THEN Z-34 AND Z-33. THE OWNER'S ORDER OF ABOUT 19:44 UTC, verbatim: "Stop everything now,
+    records and prepare to switch accounts and tell me comprehensively, in exhaustive detail, holistically and
+    objectively in bullet format of our progress." RULED AT ONCE: at 19:45 UTC every builder and the town chair was
+    sent the stop as an interrupt: start nothing new, push nothing unfinished, push a STATE alone with the RESUME PLAN
+    current, and answer no more from this account. The record is pushed with this entry; the hand-over for another
+    account is made and given to the owner with an opening message; the owner is told the progress in the chat. The
+    stop is by the owner's order, given before the line the owner had named (Z-19 point 1) was reached. THIS IS THE
+    TWENTY-THIRD CHAIR'S LAST ENTRY unless the owner orders otherwise.
+  - 2. THE BUILDERS AT THE STOP, each lane read by name. FIFTH JOIN 18, the merger: stopped; it pushed its STATE alone
+    at `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4`, upon merge 20; it had made merge 21 in its own checkout, the merged
+    tree equal to the chair's trial and the cases it ran by name green, but no shard of the security run had run, and
+    nothing of merge 21 is pushed. PAPER 7: stopped; its STATE alone at `cc248aa77e0068e1c8205b945866c3bc6510fa47`;
+    its (3d) is built and checked in its own checkout and NOT pushed, the change and its measure written into its
+    RESUME PLAN for a successor to build again and push; (5) is not begun; after them, merge 20 into its lane and the
+    four look cases. FIXES 5: stopped; its STATE alone at `ac6c19a2ba8340e9a65f2a1224b5b85ff418b91d`; (SG) stands at
+    `1fd69839af2ba8a2b7fcb059f27d285d28caca23` (Z-34 point 4); its (M20) was withdrawn by the chair at 19:41 UTC,
+    merge 21 taking its lane directly; its cases were green on a merge of merge 20 in its own checkout, never pushed.
+    CURES AFTER 18: stopped with no further push; its STATE at `45843f8d73d804b0c1ae86ec24a97051665daa62` is current.
+    TOWN CHAIR 2: stopped; its record's last entry is TC-84 at `9f63d294f5bf332b1b118a18d3a6c83532298846`; it holds no
+    builder; TOWN PAGES 6 had closed at `f55417f997917629eddf7aabc0226f0a44555d44` at 19:25 UTC, every unit ordered
+    built. A builder of this account cannot be reached from another: a successor is seated from each lane's tip and
+    STATE.
+  - 3. MERGE 21 IS NOT MADE. It was named at 19:41 UTC (Z-34 point 9) and stopped four minutes later, before any shard
+    of its one security run had run; no tree of it is pushed anywhere, and the combined copy stands at merge 20,
+    `2c3cd4a4ba7e230d6a3d69bb8c6d29c314ed4281`. THE NEXT CHAIR seats a merger that makes it again: the six lanes of
+    Z-34 point 9 in that order, each at its named sha, upon merge 20; the merged tree checked against a trial of the
+    chair's own; one security run, whole; by name the sign-in's two browser cases and the four look cases, on both
+    trees. A CORRECTION BY NAME: Z-34 point 9 called the fixes-2 lane at `1d0eef4b7eea580c6fb43c985698b3481c715519`
+    "the spelling's STATE alone"; it also carries SPELLING 1's (S1a) at `ffac01e3badf` and (S2) at `538ac20029df`,
+    British spelling of the site's own lines and, by spelling alone and in a commit of its own, of lines about money,
+    legal text and the First Hundred; both were read by the chair and stand (Z-33 point 9), and merge 21 takes them.
+    The chair's trial of the six met nowhere.
+  - 4. WHERE THE OWNER'S ORDER OF 2026-12-15 STANDS. (a) THE LOOK, ON THE COMBINED COPY AT MERGE 20: Edit mode whole
+    with the Community tab's Sharing, its server half through (7), its page, its kit and its other tabs; the preview
+    as a reader; the bookmark with its section links and its actions by the owner's standard; the forging screen; the
+    grey blot and every blot its own outline; every paper its own torn and faded edge, with its grain; one rule for
+    narrow and wide pages; the Compendium long or narrow, its folds and no bookmark; the landing's fog; the things the
+    owner ordered hidden; the phone bar's page marked by its gold word alone; the list to fix afterwards through its
+    push 94; the words' table whole. (b) BUILT, READ BY THE CHAIR AND STANDING, WAITING FOR MERGE 21: the server
+    half's (7b); the other tabs' (TW); the list's pushes 95 to 98 with (GT); the paper's (3b), (3c) and (4); the
+    fixes' (LD), (BK3), no ink blot in the bookmark, and (SG), the sign-in back to its boxes; the spelling's (S1a) and
+    (S2). (c) BUILT, READ AND STANDING ON THE TOWN LANES, WAITING FOR THE TOWN MERGE, which follows merge 21: the
+    adding pages for institutions, crises and trade goods; a person's page with one line per part, the connections row
+    and the secret line; the rule of weight, its fifty keys held for the owner's signing. (d) ORDERED AND ON NO LANE:
+    the paper's (3d), built and checked by PAPER 7 and not pushed, and (5), not begun (Z-34 point 8); the fourth look
+    case of Z-34 point 9; what the list's RESUME PLAN holds; the British spelling's rest as SPELLING 1's RESUME PLAN
+    holds it (Z-33 point 9). (e) THE WORDS: the census of every surface's words and the words' table are built and on
+    the combined copy; British spelling is begun, as (b) and (d) say; the one pass of look and language over the whole
+    site (Z-11 point 4) is not begun beyond them. (f) THE REST OF N-145 waits for the look and the words, by the
+    owner's order; this chair built none of it and measured none of it.
+  - 5. WHAT THE NEXT CHAIR DOES FIRST, each step ruled by it: (a) read every lane's tip by name and each STATE; a
+    builder pushes a note after it stops, so a tip named here may be one commit old; (b) tell the owner where the
+    release stands and show a picture from the combined copy; (c) seat a merger for merge 21 (point 3); when it lands,
+    read its STATE and show the owner its pictures from the combined copy, faults first: the bookmark with no ink
+    blot, the sign-in's boxes with Close's gold line (adopted for striking), the Gallery without its lone label, the
+    Library's date, the "Jump to" row on the page's paper; (d) the town merge: the house's at `792a7dd090e4`, the
+    pages' at `f55417f99791`, the weight's at `b958f360e5eb`, last; then its pictures; (e) successors for the paper,
+    the spelling and the list, each from its lane's STATE; a town chair seated anew from its record, or the town
+    editor taken back; (f) then the one pass of look and language, and N-145 in the owner's priority order.
+  - 6. THE OWNER'S OWN, unchanged, each waiting for the owner's word: the signings (the golden master, red on every
+    row; the first paint's rises; the two census pins; and the others named in this file's entries); the migrations'
+    applying, before the site that reads them is deployed; deploys, credentials and billing; prices, plans' promises
+    and the legal pages; the paintings. Nothing held for the owner was re-recorded by this chair or by any builder of
+    it.
+  - 7. THE TIPS AT 19:51 UTC, each read by name: the record `52b64fef18e6` before this entry; the combined copy
+    `e0eddeb6f827` (merge 20; merge 21 not made); edit-mode `d42f91851b3c` (EDIT MODE 17 closed); edit-page
+    `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `850f548f0e78` (EDIT TABS 8 closed);
+    cures-after `45843f8d73d8` (CURES AFTER 18 stopped); paper `cc248aa77e00` (PAPER 7 stopped); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `f55417f99791` (TOWN PAGES 6 closed, every unit ordered built); town-chair `9f63d294f5bf`
+    (TOWN CHAIR 2 stopped); town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2
+    closed; taken in merge 18); census `46e94ce55622` (CENSUS 1 closed); fixes `ac6c19a2ba83` (FIXES 5 stopped, (SG)
+    built); fixes-2 `1d0eef4b7eea` (SPELLING 1 stopped at its line); master `813e14228b42`.

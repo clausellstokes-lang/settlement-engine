@@ -211,3 +211,8 @@ by itself; the next chair rules on each step.
    (point 5). The spelling's last STATE (point 6). The person's page: every unit built, pushes 4 to 7 stand (point 7).
    The paper's (3c) and (4) stand; (5) ordered (point 8). Merge 20 landed and stands; merge 21 named (point 9). The
    builders at work (point 10).
+35. SINCE Z-35 (2026-12-19): READ Z-35 FIRST, THEN Z-34 AND Z-33. Z-35 IS THE TWENTY-THIRD CHAIR'S STOP, by the
+   owner's order of about 19:44 UTC: every builder and the town chair stopped at its line, each lane's STATE current
+   (point 2). MERGE 21 IS NOT MADE and is pushed nowhere; the combined copy stands at merge 20; a merger makes merge
+   21 again from the six named shas, and one line of Z-34 is corrected by name (point 3). Where the owner's order of
+   2026-12-15 stands, piece by piece (point 4). What the next chair does first (point 5). The owner's own (point 6).
