@@ -505,12 +505,14 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
             ) : null}
             <h1>{section ? section.label : 'Compendium'}</h1>
             {!section && <p className="sg-deck">How a settlement is forged, what it is made of, and how it runs.</p>}
-            {rebuilt?.deck && <p className="sg-deck">{rebuilt.deck}</p>}
           </header>
           {section ? (
             <>
               {searchField('Search this section')}
               <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
+                {/* C3, ONE ORDER ON EVERY SECTION PAGE (the chair's order; CURES AFTER 14): a section's line leaves the head and
+                    stands first among the opening lines, in the body's size and face, every letter kept. */}
+                {rebuilt?.deck && <div className="sg-prose cx-note"><p>{rebuilt.deck}</p></div>}
                 {renderTab()}
               </div>
             </>

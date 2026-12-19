@@ -101,7 +101,10 @@
 .sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
 .sg .cx-body { padding: 0 0 var(--space-4); }
 .sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
-.sg .cx-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 var(--space-4); }
+/* a row of options: 30 px between options side by side, the smallest gap at which no two neighbours' blots share a pixel with
+   any option chosen and the pointer on its neighbour; 18 px between wrapped lines, the smallest at which no pixel is shared
+   above and below (CURES AFTER 15, unit (5b), measured on the built site; the chair's ruling of 11:49 UTC on 2026-12-19) */
+.sg .cx-filters { display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 0 0 var(--space-4); }
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }
@@ -119,7 +122,8 @@
 .sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
   letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
 .sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
-.sg h2.cx-sec { margin-top: var(--space-8); }
+/* C3, ONE ORDER (CURES AFTER 14): a section's heading is the bare h2 on every page; above it the room the roll leaves (space-7) */
+.sg .sg-fields.cx-side { margin-bottom: var(--space-7); }
 .sg .sg-fields.cx-side > div[id] { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 /* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
    about 112 px, as today's page set it); a longer label (`cx-long`) stays above */

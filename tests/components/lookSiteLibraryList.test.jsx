@@ -108,7 +108,8 @@ describe('a saved settlement\'s row: the words stand without their icons', () =>
 
   test('the overflow prints "More" and opens its menu as before', () => {
     setViewportWidth(1024);
-    render(<table><tbody><SettlementCard s={save} {...props} /></tbody></table>);
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
+    render(<table><tbody><SettlementCard s={save} {...props} canManageCampaigns /></tbody></table>);
     const more = screen.getByRole('button', { name: /^Actions for / });
     expect(more.textContent.trim()).toBe('Actions');
     expect(more.querySelector('svg')).toBeNull();

@@ -16,6 +16,7 @@ import GalleryList from './gallery/GalleryList.jsx';
 import GalleryMaps from './gallery/GalleryMaps.jsx';
 import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+import { galleryMapsCampaignsShown } from '../lib/launchGate.js';
 import UnderDevelopment from './UnderDevelopment.jsx';
 import Button from './primitives/Button.jsx';
 import Page from './primitives/Page.jsx';
@@ -53,9 +54,12 @@ const TABS = [
  * the primitive Button with its face taken off; the current one in the strong ink over a rubric line, 44 px tall.
  */
 function GalleryTabs({ value, onChange }) {
+  // THE OWNER (2026-12-19): "Oh in the gallery hide the maps and campaigns tab for the time being": while the switch
+  // (lib/launchGate.js galleryMapsCampaignsShown) is off, "Settlements" stands alone; nothing behind the two is removed.
+  const tabs = galleryMapsCampaignsShown() ? TABS : TABS.filter(o => o.id === 'settlements');
   return (
     <div className="gx-tabs" role="group" aria-label="Gallery view">
-      {TABS.map(o => {
+      {tabs.map(o => {
         const active = value === o.id;
         return (
           <Button

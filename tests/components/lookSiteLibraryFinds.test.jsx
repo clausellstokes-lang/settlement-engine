@@ -71,7 +71,8 @@ const row = (s, p = props()) => render(<table><tbody><SettlementCard s={s} {...p
 describe('a saved settlement\'s row: "Open" is the kit\'s word, the first the heavier', () => {
   test('no tinted box: no ground, no edge; the page\'s ink, underlined in the hairline; a size above "More"', () => {
     setViewportWidth(1024);
-    const p = props();
+    // RE-AIMED (CURES AFTER 15, C8 (a), the chair's ruling of 09:01 UTC on 2026-12-19: a card's menu that would hold no line draws no "Actions" control): this draft card had no campaign line, so its menu was empty; it is now one that may make a campaign (its menu holds "New campaign"), and every assertion stands as before.
+    const p = { ...props(), canManageCampaigns: true };
     row(save('draft'), p);
     // RE-AIMED BY LIBRARY SHEET 1 (unit 3; X-5 point 2 (i), point 27: a settlement's name is the link that opens it,
     // and the separate "Open" goes; X-7 point 2 (a)): the control spoken "Open Greenhollow" now prints the name, drawn

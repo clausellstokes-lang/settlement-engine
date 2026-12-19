@@ -189,7 +189,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Custom': 'src/components/generate/CharacterPresetCard.jsx',
   'Nearby resources': 'src/components/ConfigurationPanel.jsx',
   'Stress': 'src/components/ConfigurationPanel.jsx',
-  'Link a Neighbouring Settlement': 'src/components/SettlementDetail.jsx',
+  'Link a Neighboring Settlement': 'src/components/SettlementDetail.jsx',
   'Edit Names': 'src/components/settlementDetail/SettlementDetailEditNames.jsx',
   'Filters': 'src/components/library/LibraryToolbar.jsx',
   'Pending edits': 'src/components/library/LibraryToolbar.jsx',
@@ -273,7 +273,7 @@ function PowerUser() {
       <div className="guide-group">
         <SubHead>Link settlements as neighbors</SubHead>
         <ol className="guide-steps">
-        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighbouring Settlement</Q>.</Step>
+        <Step>In the {LIBRARY}, open a saved settlement and press <Q>Link a Neighboring Settlement</Q>.</Step>
         <Step>Choose another saved settlement.</Step>
         <Step>Choose a relationship: Trade Partner, Allied, Patron, Client, Rival, Cold War or Hostile.</Step>
         <Step>Open either settlement&rsquo;s <Q>Relationships</Q> tab to see the link, its NPC contacts and its conflicts.</Step>

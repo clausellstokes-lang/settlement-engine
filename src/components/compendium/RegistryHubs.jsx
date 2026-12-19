@@ -92,18 +92,9 @@ export function OperationsHub({ search = '' }) {
         operations change it.
       </p>
     </div>
-    <div className="sg-prose cx-lead">
-      <p><strong>{ops.count}</strong> operations</p>
-    </div>
-    <div data-blot-set className="cx-filters">
-      {filters.map((f) => (
-        <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
-          {f === 'all' ? 'All' : klassWord(f)}{f !== 'all' && ` (${ops.byKlass[f] || 0})`}
-        </Button>
-      ))}
-    </div>
     {/* The klass + scope legends are ALWAYS visible: every class is a head and every row may show its scope,
-        so the words cannot go undefined. */}
+        so the words cannot go undefined. C3, ONE ORDER (CURES AFTER 14): the legends stand with the opening lines; then the
+        count line, the index by class, and the filters directly above the list, no figure in them. */}
     <div className="sg-prose cx-note">
       {['canon', 'macro', 'mechanical'].map((k) => (
         <p key={k}><strong>{klassWord(k)}</strong> {KLASS_MEANING[k]}.</p>
@@ -112,8 +103,18 @@ export function OperationsHub({ search = '' }) {
         Scope: save = {SCOPE_MEANING.save} · campaign = {SCOPE_MEANING.campaign} · global = {SCOPE_MEANING.global}.
       </p>
     </div>
-    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
+    <div className="sg-prose cx-lead">
+      <p><strong>{ops.count}</strong> operations</p>
+    </div>
     <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: klassWord(k.word), count: k.rows.length }))} />
+    <div data-blot-set className="cx-filters">
+      {filters.map((f) => (
+        <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
+          {f === 'all' ? 'All' : klassWord(f)}
+        </Button>
+      ))}
+    </div>
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     {classes.map((k) => (
       <section key={k.id}>
         <h2 id={k.id}>{klassWord(k.word)}</h2>
@@ -191,7 +192,6 @@ export function SystemsHub({ search = '' }) {
         switches it on. The living world never changes a settlement outside a campaign.
       </p>
     </div>
-    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     <SectionIndex label="Living world by class" items={[
       ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length }] : []),
       ...(press.length ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length }] : []),
@@ -200,6 +200,8 @@ export function SystemsHub({ search = '' }) {
       ...(showLifecycle ? [{ id: 'lifecycle', word: LIFECYCLE_HEAD, count: remnants.length }] : []),
       ...(showGoals ? [{ id: 'npc-goals', word: GOALS_HEAD, count: goals.length }] : []),
     ]} />
+    {/* C3, ONE ORDER (CURES AFTER 14): the keys' toggle directly above the list, after the index. */}
+    <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     {showCausal && (
       <section>
         <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>

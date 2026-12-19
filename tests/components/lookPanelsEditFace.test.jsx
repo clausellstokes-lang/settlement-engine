@@ -87,7 +87,9 @@ async function mountEditFace({ linking = false, network = [NEIGHBOUR] } = {}) {
 describe("the neighbour's link and the neighbour network on the edit face, in the new look", () => {
   test('the link is a verb of the kit on a page of the kit; its words kept; a press toggles it', async () => {
     const { view, props } = await mountEditFace();
-    const toggle = view.getByRole('button', { name: /Link a Neighbouring Settlement/ });
+    // RE-AIMED (CURES AFTER 14, the merger's item (26), by the one list's rule: the site's spelling is the Compendium's
+    // title's, "Neighbors"; the control's label and the Guide's quote of it changed together): was /Link a Neighbouring Settlement/.
+    const toggle = view.getByRole('button', { name: /Link a Neighboring Settlement/ });
     expect(toggle.getAttribute('aria-pressed')).toBe('false');
     expect(toggle.textContent).toContain('Connect to another saved settlement');
     expect(toggle.classList.contains('lk-verb'), 'a verb of the kit').toBe(true);
