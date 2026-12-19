@@ -93,7 +93,7 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 /** The town written with the maker's overrides, read on both roads as anon, and the maker's row. */
-async function serve(rec, overrides, { narrated, raw, dm } = {}) {
+async function serve(rec, overrides, { narrated, raw, dm, before225 } = {}) {
   const r = await served.roads(rec, [], narrated === undefined ? {} : { narrated });
   const slug = r.gallery.public_slug;
   // D5: a record stored as JSON text
@@ -102,6 +102,8 @@ async function serve(rec, overrides, { narrated, raw, dm } = {}) {
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   // 225 (Y-4 point 4): a change of the record, Reveal DM and an opening reach readers at the press; a hide acts at once
   if (raw !== undefined || dm || opensAny(overrides)) await served.press(slug);
+  // S3 (i), the chair's word of 00:19 UTC (A4): a copy 225's section 10 took for a town shared before it carries its mark, and is served as before 225
+  if (before225) await served.q(`update public.settlements set shared_copy = shared_copy || '{"before_225": true}'::jsonb where public_slug = $1`, [slug]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const row = (await served.q('select gallery_member_overrides as o from public.settlements where public_slug = $1', [slug]))[0].o;
@@ -278,12 +280,22 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
   it('a share\'s frozen copy taken while the power was public: its revealed person is served masked on the gallery read and its page; the copy taken after the hide carries none', async () => {
     const forms = formsOf([POWER]);
     const mo = { npc_1: { revealDm: true } };
+    // RE-POINTED TO BOTH HALVES (the chair's word of 00:19 UTC, A4, on S3): (i) on a copy that carries the mark of before 225, the
+    // old assertion letter for letter; (ii) under a copy a press took, S3's guarantee: the secret alone, in its own field, and no
+    // other withheld word
     for (const [label, copyOf] of [['taken while public', REVEALED(false)], ['taken after the hide', REVEALED(true)]]) {
       const snap = galleryPayloadFor(copyOf, { shareDm: false, memberOverrides: mo });
-      const s = await serve(REVEALED(true), REVEAL(snap));
+      const s = await serve(REVEALED(true), REVEAL(snap), { before225: true });
       expect(s.gallery.gallery_member_overrides?.$veil?.snapshot?.npcs?.[0]?.secret, `${label}: the copy reveals the person`).toBeTruthy();
       const roads = [['the overrides', s.gallery.gallery_member_overrides], ['the gallery page', s.pages[0]], ['the link', s.link], ['the link page', s.pages[1]]];
       expect(roads.filter(([, v]) => hitsOf(v, forms).length).map(([l]) => l), label).toEqual([]);
+      const p = await serve(REVEALED(true), REVEAL(snap));
+      const mara = p.gallery.data.npcs.find((n) => n.id === 'npc_1');
+      expect(mara?.secret, `${label}, pressed: the secret, in its own field`).toBeTruthy();
+      expect(mara?.goal, `${label}, pressed: no other withheld word`).toBeUndefined();
+      expect(p.gallery.gallery_member_overrides?.$veil?.snapshot?.npcs?.[0]?.goal, `${label}, pressed: the frozen copy restores no person whole`).toBeUndefined();
+      const proads = [['the overrides', p.gallery.gallery_member_overrides], ['the gallery page', p.pages[0]], ['the link', p.link], ['the link page', p.pages[1]]];
+      expect(proads.filter(([, v]) => hitsOf(v, forms).length).map(([l]) => l), `${label}, pressed`).toEqual([]);
     }
   }, 600_000);
 
@@ -1513,11 +1525,19 @@ describe('THE DOOR\'S SPELLING: the record\'s mask meets a withheld name in the 
     const rec = await dMade();
     expect(dHouse(rec).name, 'the door\'s label respells the name').toBe('Vesper Cartel Hall');
     const ov = dOv(rec);
-    const s = await serve(rec, ov);
+    // RE-POINTED TO BOTH HALVES (the chair's word of 00:19 UTC, A4, on S3): (i) a copy marked before 225, the old assertions letter
+    // for letter; (ii) a copy a press took, the secret alone, in its own field, and no other withheld word
+    const s = await serve(rec, ov, { before225: true });
     const twin = toPublicSafe(clone(rec), { memberOverrides: ov });
     const roads = [...dRoads(s), ['the twin', twin], ['the twin\'s overrides', unseenVeilAddresses(clone(ov), rec, toPublicSafe(clone(rec))).out]];
     expect(roads.map(([l, v]) => [l, said(v, DFORMS)]).filter(([, w]) => w.length), 'by road').toEqual([]);
     expect(s.gallery.data.npcs.find((n) => n.id === 'npc_1')?.goal, 'the person revealed').toBeTruthy();
+    const p = await serve(rec, ov);
+    expect([...dRoads(p)].map(([l, v]) => [l, said(v, DFORMS)]).filter(([, w]) => w.length), 'pressed, by road').toEqual([]);
+    const one = p.gallery.data.npcs.find((n) => n.id === 'npc_1');
+    expect(one?.secret, 'pressed: the secret alone, as the record holds it (this record holds none)').toEqual(rec.npcs.find((n) => n.id === 'npc_1')?.secret);
+    expect(one?.name, 'pressed: the person stays').toBe('Mara Quell');
+    expect(one?.goal, 'pressed: no other withheld word').toBeUndefined();
   }, 600_000);
 
   it('S5 holds for the row: the house\'s name is masked exactly where its id is, and the page\'s key of its served name is its served id', async () => {

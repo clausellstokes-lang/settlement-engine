@@ -400,6 +400,16 @@ The figures' guards by name stay green: `printedFiguresOnPlayersPage`, `playersR
 | servedVeilWhole | R1: the control: a town that hides no power serves its keys as the maker wrote them | the keys as written | by the same rule: as written, less the keys of the closed people no read holds (one without its own id, one covert), listed from the fixture's own data |
 | servedStaleAddresses | (r): ... the control keeps its keys | two keys | by the same rule: one key, the other's person sent without its own id |
 
+## S3's re-pointings (EDIT MODE 9; the chair's word of 00:19 UTC, A4), old against new, in labels
+
+| file | case | old | new |
+|---|---|---|---|
+| servedVeilWhole | R13: a share's frozen copy taken while the power was public | the frozen copy reveals the person; no road carries a form of the hidden name | (i) on a copy marked before 225: the same, letter for letter; (ii) under a copy a press took: the person's secret in its own field, no goal, the frozen copy restores no person whole, and no road carries a form of the hidden name |
+| servedVeilWhole | THE DOOR'S SPELLING: the class | no road or twin carries a form of the withheld name; the person revealed (the goal sent) | (i) on a copy marked before 225: the same, letter for letter; (ii) under a copy a press took: no road carries a form, the secret alone as the record holds it, no goal, the person stays |
+
+The file's `serve` takes `before225`, which marks the copy as 225's section 10 marks it. R13's twin and `ledgerLeakSql` LL-6 are left as
+written (FOR THE MERGER). servedVeilWhole now holds 72 of 73 on this lane, the one red being R13's twin.
+
 ## D1's re-aims (EDIT MODE 7; the stored shape ruled by the chair at 17:39 UTC), by case, in labels
 
 Every case that wrote an edit by its place in the record now writes it by its part, every assertion kept: E5 (another account's
@@ -556,7 +566,8 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## FOR THE CHAIR
 
-- (EDIT MODE 9, S3) FOUR OLDER CASES GO RED UNDER S3 (ii) AND ARE LEFT AS WRITTEN, NAMED TO THE CHAIR FOR ITS WORD (no assertion changed):
+- (EDIT MODE 9, S3) RULED BY THE CHAIR AT 00:19 UTC (A4): two re-pointed to both halves (above, S3's re-pointings), two left for the
+  merger. AS FIRST FOUND:
   `servedVeilWhole` R2 FROZEN ("taken while public: the copy reveals the person"), R13's twin ("chain against client": the chain now
   sends the secret alone, the page's projection still the person whole, which the page follows by S3 (vi)), and the class ("the person
   revealed"); `ledgerLeakSql` LL-6 (a frozen copy's served overrides and its revealed person, against the client's clamp). Each read
@@ -705,7 +716,7 @@ ruled at 00:19 UTC (the smaller rule). WHAT IS NEXT, IN THE CHAIR'S ORDER OF 00:
 again), each push's sha to the chair, none ending the turn: (1) ONE SECURITY UNIT: A1 a case that a share beginning in the write that
 moves the people copies the kept hides, with a plant renaming the trigger to run after the guard; A2 G2 (and G1) on an unmarked row,
 carried in the entry's own spelling, the row left unmarked, red first; A3 the people and the hides in two writes, each order pinned:
-DONE (EDIT MODE 9's fifth push). (2) A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
+DONE (EDIT MODE 9's fifth push). (2) DONE (EDIT MODE 9's sixth push): A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
 letter; a copy a press took: the secret alone), each named in STATE old against new; that tip is the one the chair names to the
 merger, so send with it the deploy's order for the owner (225 applied before the site that reads it is deployed, STATE's Z-7 point 14;
 the rehearsal's wave for 218 to 225 written first, FOR THE MERGER). (3) ONE SECURITY UNIT: K6-S (4), THE SMALLER RULE: an edit entry of
