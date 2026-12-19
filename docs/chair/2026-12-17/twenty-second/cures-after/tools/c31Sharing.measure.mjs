@@ -24,7 +24,7 @@ await p.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('but
 await p.getByRole('button', { name: /Saved to Library/ }).first().waitFor({ timeout: 15000 });
 await p.waitForTimeout(1500);
 await state('after save, Library not read');
-await p.screenshot({ path: './before.png' });
+await p.screenshot({ path: process.env.SHOT_DIR ? process.env.SHOT_DIR + '/before.png' : '/tmp/c31-before.png' });
 const cm0 = p.getByText('Community', { exact: true }); console.log('  Community control count:', await cm0.count());
 const sharingBefore = p.getByText('Sharing', { exact: true });
 console.log('  Sharing control count:', await sharingBefore.count());
@@ -39,5 +39,5 @@ const sh = p.getByText('Sharing', { exact: true }).first();
 if (await sh.count()) { await sh.click(); await p.waitForTimeout(1000);
   const hide = await p.evaluate(() => { const h = [...document.querySelectorAll('.ms-label')].find((e) => e.textContent.includes('Hide all secrets')); if (!h) return null; const box = h.closest('div, section, fieldset')?.parentElement || document; return [...box.querySelectorAll('button')].filter((x) => /^(Yes|No)$/.test(x.textContent.trim())).map((x) => `${x.textContent.trim()} pressed=${x.getAttribute('aria-pressed')} disabled=${x.disabled}`); });
   console.log('  Hide all secrets:', JSON.stringify(hide)); }
-await p.screenshot({ path: './after.png' });
+await p.screenshot({ path: process.env.SHOT_DIR ? process.env.SHOT_DIR + '/after.png' : '/tmp/c31-after.png' });
 await b.close();

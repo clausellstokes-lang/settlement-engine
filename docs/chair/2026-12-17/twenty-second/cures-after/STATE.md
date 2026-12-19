@@ -95,6 +95,25 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
+CURES AFTER 16 CLOSED AT ITS LINE after push 84 (read this first; it supersedes everything below where they differ). BUILT AND STANDING
+(the chair's words of 14:17, 14:43 and 14:51 UTC): (5c) push 80; (32) push 81; (32b) push 83. (31): MEASURED (push 82, by message); THE
+CHAIR RULED THE CURE AT 14:45 UTC (by message: the Library's own read right after each fresh save's stamp, in the three save places,
+the sign-up save path only if it stamps the same way, no new read and no new shape, the store slice untouched, the first paint
+unchanged and measured, a failed read drawing what it draws today, red first, security class read whole by the chair). BUILDING IT
+FOUND A STOP (kept stop (8) and (4)), SENT TO THE CHAIR BY MESSAGE; NOTHING OF THE CURE IS PUSHED (the tree's attempt was taken out).
+In STATE (31) is "a plain fault, no more"; the rest stays by message. A SUCCESSOR BUILDS (31)'S CURE ONLY AS THE CHAIR RULES IT AFTER
+THAT STOP. THEN (33), FOR THE SUCCESSOR, as the chair queued it at 14:43 UTC: once MERGE 18 lands on `lane/fifth-join-2026-12-13` (the
+chair names its sha; on this close the merger's tip was still `f57be2a5b`, merge 18 being made again), run each of these by name on it,
+find what turned it red, and cure what a merge broke; a case that pins something the owner struck or holds stays red by name with a
+note; one push, then one message: the chair's five, `libraryMobile`, `libraryRowDateAndDelete`, `settlementCardSignals`,
+`publicIdentitySingleRender`, `sellingDoors` (three not in the merger's notes: `libraryMobile`, `settlementCardSignals`,
+`publicIdentitySingleRender`); and BESIDE THEM, the About files this seat found red before and after (32b), the same on the lane's tip
+`6ef6d503f323` and after, none (32b)'s: `tests/build/aiMediaProvenance.test.js` (2 cases: the markers; every media file registered),
+`tests/components/aboutCurrent.test.jsx` (1: the sharing entry's sentences in the share panel), `tests/components/phoneChromeFloor.census.test.js`
+(2: each surface matches its row; the walk is live), `tests/copy/wordsBuildC.pins.test.js` (1: `after-base: site-library-2026-12`): six
+cases in four files. vitest with `--maxWorkers=3`. HELD FOR THE OWNER, unchanged: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine`
+golden; the Gallery switch's +94 bytes.
+
 CURES AFTER 16'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 13:02 UTC ON
 2026-12-19 (the seating message): pushes 76 to 79 received and standing; merge 17 takes the lane at `40e84d21b212` (push 78), push 79
 joins the next merge; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are adding things that were not requested"): build what
@@ -680,7 +699,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 83 | (this commit) | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
+| 84 | (this commit) | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
+| 83 | `32e0c37c865d` | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
 | 82 | `6ef6d503f323` | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
 | 81 | `50898f3c27d0` | CURES AFTER 16: (32): the Compendium's Operations hidden by one switch (`compendiumOperationsShown`, `VITE_COMPENDIUM_OPERATIONS_SHOWN`): no tile, no section page, no A to Z entry, no search hit, no prerendered page or sitemap row; a half-row group of one tile takes one column; drawn only; cases red first, plants; 12 cases re-aimed; pictures old beside new |
 | 80 | `69c04bef4f31` | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
@@ -1574,6 +1594,11 @@ name after: 4 red, the same 4 red on the tree before (`powerTabSwitch` x3, `sect
 built; tool `tools/p9CurrentLink.pictures.mjs`): at 1440 the pointer on the link; AT 390 THE LIST OF LINKS IS NOT DRAWN ON THE PAGE (the
 current link is not visible there, and nothing hovers on a phone): the picture shows the page as it stands, unchanged. THIS LANE DOES NOT
 HOLD EVERYTHING OF THE COMBINED COPY.
+
+## CURES AFTER 16 CLOSED
+
+CURES AFTER 16 CLOSED after push 84. BUILT: (5c) push 80; (32) push 81; (32b) push 83; (31) measured, push 82. NOT BUILT: (31)'s cure
+(stopped by message); (33) (waits for merge 18). CHOICES FOR STRIKING: in CHOICES MADE, FOR STRIKING ((5c), (32)).
 
 ## CURES AFTER 15 CLOSED
 
