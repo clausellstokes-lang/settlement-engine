@@ -1074,3 +1074,18 @@ town chair's bounds rules otherwise.
     constraint (a row in each would be THE CHAIR's to grant); the old overlay editor is hidden wherever the door stands,
     out of Edit mode too; NpcLifecycleControls took two lines, not one. The builder's other choices for striking stand in
     its STATE.
+- **TC-42 THE CHAIR READS THE PERSON'S PAGE: IT STANDS BUT FOR THREE THINGS, SENT BACK** (written 12:12 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:11 UTC, having read bc755f85563c (the kit's four lines, NPCsTab.jsx's four, AddMark.jsx's
+    re-export, NpcLifecycleControls.jsx's two lines, TownAddingPage.jsx's dispatch, TownPersonPage.jsx whole, and
+    case file (i)): THEY STAND but for (3) and (4). ACCEPTED, for striking: no present goal or secret printed (no census
+    row granted; THE CHAIR tells the owner); the overlay editor hidden wherever the door stands; the builder's choices
+    1 and 3 to 8. Merge 3's agreement case gains a row: the real preview draws no quill, no eye and no plus on the
+    people, and no person's page.
+  - 2. SENT BACK IN ONE PUSH: (3) on a town the door refuses (canon, custom content) the person's page still draws,
+    under the refusal line, the constraint's section and its link to the kit's editing page, in TownPersonPage.jsx
+    alone, case red first; (4) "What changes" lists a person's step as "{name}: {part}" (the goal's parts as "Goal,
+    this season" and "Goal, in life") and a new person under Added as "{name}, {role}", never a goal's or secret's
+    words, case red first; (5) the new person's section heads spaced as the others. The page's words are drafts and
+    join THE CHAIR's table WORDS NEW 1. Ordered to TOWN PAGES 4.
+  - 3. The town editor's lane joins only with or after EDIT MODE 15's server units (5) and (7) (EDIT MODE 14 closed;
+    EDIT MODE 15 seated 11:58). THE CHAIR's Z-22 is on its record at b9b9d108ae.
