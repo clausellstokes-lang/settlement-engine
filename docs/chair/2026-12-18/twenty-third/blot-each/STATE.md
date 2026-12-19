@@ -36,7 +36,7 @@ COUNTS AND COSTS. Controls of the census on the busiest pages: a made draft 26, 
 CSS url is 2,535 characters, and the generated sheet is 32,726 B. Making 1,000 outlines in node takes 40 ms.
 
 FIRST PAINT, base: html 7,257 B; blocking CSS 22,907 B; entry and preloaded JS 1,323,024 B; the late blot CSS 38,003 B.
-Tip (B1): html 7,257 B; blocking CSS 22,907 B; entry and preloaded JS 1,323,152 B (+128 B, the Button's inline style: the
+Tip (B1): html 7,257 B; blocking CSS 22,907 B; entry and preloaded JS 1,323,125 B (+101 B, the Button's inline style: the
 new custom properties); the late chunk: blot CSS 38,719 B (+716 B) and `blotLate` JS 3.5 kB, new, late. No ceiling was edited.
 
 CASES THAT PIN THE TWELVE OR THE PLACE: `tests/build/blotOutlines.test.js` (six seeds a family; the `nth-of-type` rules;
@@ -46,7 +46,8 @@ re-aimed in (B1), below); `e2e/look-buttons-swap.spec.js` (the plain box before 
 ## (B1) WHAT IS BUILT
 
 - `src/lib/blotLate.js` (new): the late chunk's one module. `Button.jsx` asks for it by one dynamic import, in place of the
-  sheet's import. It brings `styles/blot.css` and starts `lib/blotReach.js`.
+  sheet's import. It starts `lib/blotReach.js`, then asks for `styles/blot.css` (so that (B2) can deal before the ink first
+  shows).
 - `src/lib/blotReach.js` (new). For every control the
   late sheet names, it sizes a hit layer (the control's `::after`) to the patch (its `::before`). It cuts the layer at the
   halfway line where it would meet another control's area or another press, and it stops the layer at any ancestor that
@@ -91,7 +92,7 @@ Re-aimed unit cases, old beside new (all green at the tip, run by name with `blo
   the chosen ink. New: border `var(--blot-line, transparent)`, `--blot-words` = the chosen words' ink, colour through
   `--blot-on`.
 - `tests/components/buttonInkBlot.test.jsx` (the late sheet). Old: the Button imports `styles/blot.css`. New: it imports
-  `lib/blotLate.js`, which imports the sheet.
+  `lib/blotLate.js`, which asks for the sheet.
 - `e2e/look-buttons-swap.spec.js` (run by name at the tip: 6 green). Old: before the sheet the line is its ink. New: before
   the sheet, no line. The boxes are still equal to the px.
 - `e2e/look-buttons-guarantees.spec.js`: run by name at the tip, 15 green (G1 to G4, G4 being the forced colours' plain

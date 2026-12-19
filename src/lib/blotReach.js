@@ -74,8 +74,8 @@ const visible = (r) => r.width > 0 && r.height > 0;
 
 function measure() {
   const phone = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
-  const els = [...document.querySelectorAll(KINDS)];
-  const set = new Set(els);
+  const els = /** @type {HTMLElement[]} */ ([...document.querySelectorAll(KINDS)]);
+  const set = new Set(/** @type {Element[]} */ (els));
   const controls = [];
   const kept = [];
   for (const el of els) {

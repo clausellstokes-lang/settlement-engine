@@ -3,7 +3,8 @@
  * starts (one dynamic import, never on the first paint's path): it brings the late sheet that draws the blots
  * (styles/blot.css) and starts the measuring of each control's hit layer (lib/blotReach.js).
  */
-import '../styles/blot.css';
 import { start } from './blotReach.js';
 
 start();
+// @ts-expect-error a stylesheet carries no types; the bundler resolves it
+import('../styles/blot.css').catch(() => {});

@@ -92,7 +92,7 @@ describe('the late sheet (the chair\'s ruling on the cost, option (d))', () => {
   it('is asked for by the Button\'s own module, by a dynamic import, and nothing imports it statically', () => {
     // BLOT EACH 1 (B1): through the late chunk's one module, which brings the sheet and the hit layers' measuring
     expect(src()).toContain("import('../../lib/blotLate.js')");
-    expect(readFileSync(join(ROOT, 'src/lib/blotLate.js'), 'utf8')).toContain("import '../styles/blot.css';");
+    expect(readFileSync(join(ROOT, 'src/lib/blotLate.js'), 'utf8')).toContain("import('../styles/blot.css')");
     // anchored: the same source is asserted on the line above to hold the dynamic import (the module was read)
     expect(src()).not.toMatch(/^import\s+['"][^'"]*(blot\.css|blotLate\.js)['"]/m);
   });
