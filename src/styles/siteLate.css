@@ -455,6 +455,41 @@
   -webkit-mask-size: 100% 100%;
           mask-size: 100% 100%;
 }
+/* THE SLIDE (point (2) of the order): the layers move with the scroll alone, on the browser's own timeline of each scene
+   crossing the window (no script, no timer: on a still page nothing moves). As a scene comes up the page its bank slides
+   from the slack above to the slack below and its wisps three times as far: the wisps run ahead of the head as it
+   arrives and trail behind the foot as it leaves, and the edge billows between. A transform alone: each layer is rastered
+   once. Only where the journey's film scrubs (a fine pointer that hovers, motion not reduced: JourneyFilm.jsx's own
+   condition) and where the browser has the timeline; everywhere else the still edge above. */
+@keyframes sf-fog-bank {
+  from { transform: translateY(calc(0px - var(--fog-slack))); }
+  to   { transform: translateY(var(--fog-slack)); }
+}
+@keyframes sf-fog-wisp {
+  from { transform: translateY(calc(-2.5 * var(--fog-slack))); }
+  to   { transform: translateY(calc(2.5 * var(--fog-slack))); }
+}
+@supports (animation-timeline: view()) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .page-wash[data-wash="home"] .sf-landing-scene-cream,
+    .page-wash[data-wash="home"] .sf-landing-scene-dark {
+      view-timeline-name: --sf-fog;
+      view-timeline-axis: block;
+    }
+    .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
+    .page-wash[data-wash="home"] .sf-landing-scene-dark::before,
+    .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
+    .page-wash[data-wash="home"] .sf-landing-scene-dark::after {
+      animation-name: sf-fog-bank;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --sf-fog;
+      will-change: transform;
+    }
+    .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
+    .page-wash[data-wash="home"] .sf-landing-scene-dark::after { animation-name: sf-fog-wisp; }
+  }
+}
 /* Each scene its own outline. */
 .page-wash[data-wash="home"] #forge { --fog-head: var(--fog-forge-head); --fog-foot: var(--fog-forge-foot); --fog-head-wisp: var(--fog-forge-head-wisp); --fog-foot-wisp: var(--fog-forge-foot-wisp); }
 .page-wash[data-wash="home"] #voice { --fog-head: var(--fog-voice-head); --fog-foot: var(--fog-voice-foot); --fog-head-wisp: var(--fog-voice-head-wisp); --fog-foot-wisp: var(--fog-voice-foot-wisp); }

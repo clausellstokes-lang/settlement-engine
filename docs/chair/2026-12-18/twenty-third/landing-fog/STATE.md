@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:28 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:47 UTC.
 
 ## WHAT IS BUILT
 
@@ -41,6 +41,27 @@ at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on 
   - the sheet's paper in the tail: the fade the scene's mask gave it is carried on the paper's own mask (the chair's word
     of 01:20 UTC), so the sheet reads as before;
   - print: the scene's flat veil back, no fog.
+
+- (F3) THE SLIDE, in `src/styles/siteLate.css` (THE SLIDE): each scene carries a view timeline (`view-timeline-name:
+  --sf-fog`, block axis); its bank slides from 24 px up to 24 px down (`sf-fog-bank`) and its wisps from 60 px up to 60 px
+  down (`sf-fog-wisp`) as the scene crosses the window, linear, filled both ways: the head's wisps run ahead as a scene
+  arrives and the foot's trail as it leaves. No script, no timer, no second listener, no library; a transform alone,
+  `will-change: transform`. Only under `@supports (animation-timeline: view())` and `@media (hover: hover) and
+  (pointer: fine) and (prefers-reduced-motion: no-preference)` (the film's own condition, JourneyFilm.jsx 64 to 66);
+  elsewhere the still edge. Read in Chromium at 1440 by 900: the forge's bank at scroll 900, 1296, 1800, 2400 stands at
+  -24, -12.8, +1.5, +18.6 px, its wisps at -60, -31.9, +3.8, +46.4; under reduced motion `none` at every position; two
+  frames of a still page a second apart equal, both ways.
+  - LAYERS: the page holds ten fog layers (a bank and its wisps for each of the five scenes), each its own composited
+    layer; at most four stand in the window at once (the leaving scene's foot and the arriving scene's head).
+  - WHAT A SCROLL COSTS, by Chromium's own trace (headless, software raster, this container; 120 wheel steps of 60 px from
+    scroll 1000, three runs each; old is `ad37110a916b` built, new this lane built): raster tasks 371 to 376 old, 606 to
+    634 new with the slide, 447 new as the still edge (one run); raster time 1,597 to 1,700 ms old, 1,599 to 1,755 ms
+    new with the slide, 2,357 ms new still (old still 1,362); paint 78 to 89 ms old, 99 to 122 new; frames drawn 165 to
+    170 old, 175 to 176 new; frames dropped 3 to 4 old, 19 to 26 new. BY LAYER: every tile of every fog layer is rastered
+    once (at most one raster per tile in each run; the extra tasks are the fog's tiles rastered once as they come in);
+    no fog layer is redrawn while the page scrolls. The dropped frames are the first raster of those tiles in software;
+    a desk browser rasters on its GPU. The still edge is not composited apart, so its masks are rastered with the scene
+    as it comes in (the larger raster time).
 
 ## CASES (red first, plants)
 
@@ -96,10 +117,7 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2). Next: (F3) the slide (scroll-driven
-   `view()` timeline on each scene, keyframes of translateY on `::before` (plus and minus the slack) and `::after`
-   (wider), only under `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)` and `@supports
-   (animation-timeline: view())`); (F4) the cases (a new `e2e/landing-fog.spec.js` and a unit case for the fog's
+2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2), (F3). Next: (F4) the cases (a new `e2e/landing-fog.spec.js` and a unit case for the fog's
    outlines), red first on `ad37110a916b`; (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
    (F5)'s push with the pictures' paths ends the turn.
 3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
