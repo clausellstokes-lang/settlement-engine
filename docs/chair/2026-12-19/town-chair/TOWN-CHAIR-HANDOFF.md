@@ -1203,3 +1203,19 @@ town chair's bounds rules otherwise.
     Compendium's fold), any case that pins it re-aimed, with a note; (2) src/components/organic/SectionList.jsx is
     changed on the pages' lane and by EDIT TABS 7's (d) (section links names only): the merger meets it at the town
     merge, the pages' links following (d). The town chair stays idle.
+- **TC-57 THE SERVER'S UNIT (5) BUILT; TOWN PAGES 5 SEATED FOR THE TWO NOTES; THE TOWN MERGE'S ORDER TRIED** (written 16:00 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 16:00 UTC: EDIT MODE 16 pushed the server's unit (5) at 4787ec6bb5cca4ec2d5457a4cde13c3c5c4a6817,
+    read whole by THE CHAIR, on the server's lane only ("removing a house from a town frees nothing that was held back
+    while it stood"); unit (7) comes after two more server units. THE CHAIR names the town merge when (7) lands.
+  - 2. TOWN PAGES 5 SEATED at 16:00 UTC on lane/town-pages-2026-12-19 at a590b400c2299a4d539424e08bdd1a23613cb679 by
+    seats/SEAT-TOWN-PAGES-5.txt: "Priority slider" to "Priority" on the adding page (THE CHAIR's words rows 90 and 104),
+    and the "two sentences" comment; then it closes. Inside the ten.
+  - 3. THE TOWN MERGE'S ORDER, TRIED BY git merge-tree (objects only, no ref, nothing pushed), upon merge 18 at
+    2836fee819a9a7c885772688fa79d7ec7b88c6df: (i) the edit-mode lane at 4787ec6bb5cc: clean; (ii) lane/town-house-2026-12-18
+    at 792a7dd090e4: clean (the pages' lane does NOT hold its last commits, the density register's row and STATE, so it
+    joins by name); (iii) lane/town-pages-2026-12-19 at a590b400c229: TWO MEETINGS, the two THE CHAIR named (Z-16 era):
+    OutputContainer.jsx's function head (keep both: barWord in the props and the town door's line) and DossierRail.jsx's
+    SectionList line (keep both: the HandRailActs.Provider wrapper of the pages and place=... of Edit mode). SectionList.jsx
+    is not changed by the town lanes against merge 18: no meeting there today. In tests/security: houseDescReadCensus
+    (the adding page's row, the owner's pin), two new files (townPagesOneDoor, townPagesPersonOneDoor); nothing under
+    supabase or src/components/auth. Sent to THE CHAIR by message; the pages' lane moves once more with TOWN PAGES 5.
