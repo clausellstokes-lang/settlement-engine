@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 3, after J5)
+# EDIT TABS: STATE (EDIT TABS 3, J6 in work)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -574,10 +574,10 @@ Pictures: `pictures/section-links/` with its README (old is this lane's base `93
   "Top", new "Pages"; it goes to the page's very top as before (`TOP_LABEL`, `src/components/organic/SectionList.jsx`). THE GUIDE'S
   LINE that names it (`src/components/HowToUse.jsx`, TABLE-2 row 4): old "Use the bookmark to go to any section. Top goes back to
   the tabs." new "Use the bookmark to go to any section. Pages goes back to the tabs."; its register row of the word re-keyed
-  'Top' to 'Pages'. The rest of that line ("goes back to the tabs") is unchanged: ASKED OF THE CHAIR whether it should now say
-  pages. The pins of the word moved in the same commit: `tests/ui/sectionListLive.test.jsx` (R1's first entry),
-  `tests/ui/galleryVisitorGuarantee.test.jsx` (53), `e2e/section-list-top.spec.js` (three pins; not run here, no browser case was
-  run for this word).
+  'Top' to 'Pages'. THE LINE'S END, the chair's words of 04:19 UTC: old "goes back to the tabs.", new "goes back to the top, to the
+  list of pages." (no case pins the line's words; the Guide's case files green but those red on the base alike). The pins of the word moved in the same commit: `tests/ui/sectionListLive.test.jsx` (R1's first entry),
+  `tests/ui/galleryVisitorGuarantee.test.jsx` (53), `e2e/section-list-top.spec.js` (three pins). THE BROWSER CASE RUN BY NAME ONCE on
+  the built site of `191749ffd` (a scratch config pointing at the container's browser, never committed): 2 passed (25.5 s).
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
@@ -682,10 +682,21 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 3 at work. DONE AND PUSHED: J5 (the section links on every dossier page); every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
-`20779f458d80` and its closing tip by J4a; the page at `71682996059e` (J1) and at `56336a0c0b40` (J4b part one). J2 and J3, measures
-by message only: sent; nothing of them is in any pushed file and none goes into one.
+EDIT TABS 3 at work. DONE AND PUSHED: J5 whole (the law `b0178717f`, "Pages" `26bda93e9`, the Sharing page's U4-B merged `191749ffd`,
+the measure after a pick `13b11fcdf`), the Guide's line (the chair's words of 04:19 UTC). IN WORK: J6 (below). Earlier: every tab of
+the start file's list; the kit and the page merged (J1, J4a, J4b part one). J2 and J3: measures by message only, in no pushed file.
 
+0. J6, THE CHAIR'S ORDER OF 04:19 UTC (fast track; pictures old beside new; one message with the sha, asking nothing):
+   (a) on every dossier page the list stands, "Pages" first, even where the page draws no other part ("Pages" alone);
+   (b) Institutions: one entry a category run, by the category word the page already prints on the run's first card
+       (`section.lk-entry[id^="dossier-institution-"]` carrying `:scope > .lk-entry__key`), the card's own address, page order;
+   (c) NPCs: one entry a group, by its printed label (`h3.lk-group`, its address already on the span inside the label,
+       `people-group-*`), page order;
+   (d), (e) Outlook, Daily Life, Traditions, Chronicle, the thorp's Relationships: MEASURED, they draw no heading at all, so
+       "Pages" alone. The law stays J5's: read the drawn page alone; no new address unless the page lacks one, no word worded.
+   A case for (b) and (c) on a link's reader's page and on the Gallery's: every entry is a run or group that page draws. Cases red
+   first with plants. Pictures old (`13b11fcdf`) beside new at 1440 and 390 of Institutions, NPCs, Outlook, Daily Life, Traditions
+   and History, with one contact sheet a width. NOT YOURS: the Sharing page, the editing page.
 1. `npm ci`. By name, all green (45 files, 392 cases): every `tests/security/editTabs*.test.jsx`, every `tests/security/editPage*`
    file (`editPageNameOnly` with its G-P1 cases, `editPageSwitch` 15), every `tests/security/editKit*` and `tests/components/editKit*`
    file, and the page's files `tests/ui/galleryImportHidden`, `galleryVisitorGuarantee`, `makerDescriptionPaper`,

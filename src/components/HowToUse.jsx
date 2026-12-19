@@ -431,8 +431,9 @@ function Reference() {
     ]},
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier',
       // TABLE-2 row 4, ruled by the chair at 10:19 UTC on 2026-12-16.
-      // The list's first entry renamed "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19; was "Top").
-      leadLine: <>Use the bookmark to go to any section. <Q>Pages</Q> goes back to the tabs.</> } : s)),
+      // The list's first entry renamed "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19; was "Top"); the line's end
+      // the chair's words of 04:19 UTC (was "goes back to the tabs").
+      leadLine: <>Use the bookmark to go to any section. <Q>Pages</Q> goes back to the top, to the list of pages.</> } : s)),
     // TABLE-2 row 7, ruled at 10:19 UTC: a Gallery settlement's last group (OutputContainer.jsx COMMUNITY_GROUP), apart from
     // the dossier's four that the list above mirrors.
     { heading: 'Community', caps: 'Community', rows: [
