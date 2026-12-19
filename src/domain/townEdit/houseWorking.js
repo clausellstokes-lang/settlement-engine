@@ -60,7 +60,11 @@ export function sameJson(a, b) {
 /**
  * Does the town hold custom content? The working runs with no custom content (`customContent: {}`), so a kind that
  * stands on it refuses such a town (`custom_content_held`, the chair's word on (H1) of 23:04 UTC). Read from the
- * record's own marks: the provenance of its custom content (`customContentProvenance`), the custom land of its
+ * record's own marks: the provenance of its custom content (`customContentProvenance`) where it names a materialized
+ * custom definition (the app's forge stamps every town with its content environment, the vanilla one for a plain town,
+ * and `settlementContentProvenance.js :: buildSettlementContentProvenance` lists in `materializedDefinitions` every
+ * custom definition the town materialized: a stamp that names none is not custom content; TOWN HOUSE 5, the town
+ * chair's word of 06:09 UTC on 2026-12-19), the custom land of its
  * settings (`config.nearbyResourcesCustom`), and any object of the record a custom definition materialized
  * (`isMaterializedCustomContent`: an institution, a service line, a trade good's endpoint, a resource's definition, a
  * power, a crisis). The trace is not read.
@@ -68,7 +72,8 @@ export function sameJson(a, b) {
  * @returns {boolean}
  */
 export function holdsCustomContent(settlement) {
-  if (settlement.customContentProvenance) return true;
+  const provenance = rec(settlement.customContentProvenance);
+  if (Array.isArray(provenance.materializedDefinitions) && provenance.materializedDefinitions.length) return true;
   const land = rec(settlement.config).nearbyResourcesCustom;
   if (Array.isArray(land) && land.length) return true;
   const walk = (/** @type {unknown} */ v) => {
