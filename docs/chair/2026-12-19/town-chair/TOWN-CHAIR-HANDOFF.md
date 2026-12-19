@@ -577,3 +577,32 @@ town chair's bounds rules otherwise.
     then, AFTER THE OWNER HAS SEEN THE FIRST PAGE: crises, trade goods, a new person, a person's one page.
     NOT BUILT, NOT ORDERED: a mint's add; a typed title; the import writer's vocabulary; custom content carried.
     THE OWNER'S WORDS in the town chair's chat: TC-6, TC-8, TC-9, TC-11 point 1, each letter for letter.
+- **TC-14 THE UNSTAGED PICTURES GO TO THE CHAIR. THE WORKING COPY ARMS THE PAYLOADS. A CORRECTION: ONE WALKER HAS BEEN
+  RED ON THE DOMAIN ALL ALONG, AND THE PUSH HOOK RUNS NO TEST ON A LANE** (written 07:12 UTC on 2026-12-19)
+  - 1. THE PAGES: lane/town-pages-2026-12-19 at b475ef98c6ff52da61e4072930dcccc2c886629a holds the domain's cure by a
+    plain merge (b2e39b258273b293249fef77d0bdbeb8f08ae0f5, no file met) and fourteen pictures from a town forged and
+    saved as the app does it (docs/chair/2026-12-19/town-chair/town-pages/pictures/: seven at 1440, seven at 390; no
+    staging left). Named to THE CHAIR with the paths; THE CHAIR shows the owner. The first tip's checks, run after
+    the fact by name: the two type checks and lint exit 0. STILL OWED in one more push: an institution is never
+    called a house in a line (THE CHAIR's change), and the pass THE CHAIR calls the apple pass.
+  - 2. THE TOWN CHAIR LOOKED AT ONE PICTURE (the forced pick before Save, at 1440) and named to THE CHAIR, for its
+    judging before the owner sees it: the bookmark lists the classes as links under "Pages" (no counts; THE CHAIR
+    and the owner ruled no row of classes on an adding page); one row's name to be checked against COMMON's rule for
+    pictures; a dev control in the corner; the page not filled side to side at 1440; a line under "Left as it was"
+    that reads as a change; "Changed" naming Settings. NOT RULED by the town chair: they are THE CHAIR's.
+  - 3. THE AWAIT: lane/town-house-2026-12-18 at 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8, READ (the diff of
+    src/store/townEditSession.js :: loadDoor): the real door's load first awaits the simulator's lazy payloads; the
+    door stays pure and synchronous; measured red first (a town under the living-content law failed in the bare door,
+    "roster payload not loaded"); new case tests/store/townEditSessionPayloads.test.js. THIS IS NOW THE DOMAIN'S
+    NAMED SHA (told to THE CHAIR). The page keeps its own await until this reaches the pages' lane.
+  - 4. A CORRECTION (rule 18): the town chair passed on "no red known" for the domain. WRONG. ONE WALKER HAS BEEN RED
+    ON THAT LANE SINCE houseWorking.js FIRST IMPORTED THE PIPELINE: tests/lint/densityCreateBoundary.walker.test.js,
+    "every module that reaches the pipeline is classified". The row it asks for stands in a file of no town lane
+    (src/domain/density/densityCreateBoundary.js :: PIPELINE_REACHERS: the path of houseWorking.js, class DERIVED,
+    payloadAwaitedBy the working copy's file, which point 3 makes true). PUT TO THE CHAIR: its yes for TOWN HOUSE 5
+    to add that one row, or the density file's owner adds it. NO ROW IS ADDED until then.
+  - 5. MEASURED: THE PUSH HOOK RUNS NO TEST FILE ON A LANE PUSH (the two type checks and lint only). So every "hook
+    green" in this record means types and lint, never cases; every "cases green" is a builder's run by name. Of the
+    lint and build files that name the town editor's paths, two exist and are green by name (the session's lazy pin,
+    the entropy census); the goods roster is green; the walker of point 4 is red. Running the directories whole is
+    the merger's run, and THE CHAIR is told that it, not the builders' named cases, proves the lane before it joins.
