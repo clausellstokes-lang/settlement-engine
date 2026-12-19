@@ -1028,7 +1028,10 @@ read whole by the chair and standing); (2) THE CENSUS (`d1972d1c2e14`; the chair
 sent by message. NEXT FOR A SUCCESSOR, in order: (4) THE HELD UNIT (B), BUILT FROM THE MEASURE ALREADY SENT (ask the chair for the
 order of units, its (4.1) to (4.12), the measure, the scratch trial's reds and the chair's word on them), cases labelled
 "(B) (EDIT MODE 14)" (read as the successor's own label if the chair says so), push, message, END THE TURN; then (5) THE REMOVAL'S
-HELD LINES; (3)'s and (6)'s cures only on the chair's word. AS IT STOOD BEFORE THE CLOSE: (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
+HELD LINES. RULED BY THE CHAIR AFTER THE CLOSE (11:20 and 11:41 UTC, by message; a successor asks the chair for them): (2) read whole
+and standing, its choice accepted; (3) and (6) measures standing; THE ORDER OF WORK: (4) build, then (3b) the cure of the plain read's
+cost (by the chair's ruling, a push of its own, answers unchanged letter for letter, no ceiling raised), then (5), then (7) "what the
+rule of weight writes is held back as the house is" (its particulars by message only). AS IT STOOD BEFORE THE CLOSE: (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
 before the chair's word; never raise the bound. (4) THE HELD UNIT (B): measure first by message, then build, cases labelled
 "(B) (EDIT MODE 14)", re-aims noted "RE-AIMED (B) (EDIT MODE 14)"; push, message, END THE TURN. (5) THE REMOVAL'S HELD LINES. Still
 held: K6-S (4); (C) and (D) wait for the chair's word. Base figures on this tip (run by name): editModeSharedCopy 133 of 133; the 23
