@@ -1344,3 +1344,10 @@ town chair's bounds rules otherwise.
   - 2. THE CHAIR's 17:47 and 18:13 words had not shown in the builder's pushes (the cycle stands; the goal and secret lines
     still this sitting's alone). INTERRUPTED: the cycle, the goal through npcGoalShownOf, the hook and the comment, then
     the secret built and held for THE CHAIR's read by message, before "Defence" and the pictures.
+- **TC-72 A LESSON: A BUILDER WHOSE TURN RUNS LONG HEARS ONLY INTERRUPTS** (written 18:41 UTC on 2026-12-19)
+  - 1. TOWN PAGES 6's turn had not ended since push 1, so the town chair's resent 17:47 order and THE CHAIR's 18:13 order
+    never reached it; it built (PC) meanwhile. Now received by interrupt; its order: the cycle, the goal lines, the hook
+    and the comment, the secret built and held for THE CHAIR by message, then "Defence" and the pictures. THE RULE FROM
+    NOW, binding whoever chairs next: to a builder in work, every order goes as an interrupt, said back in one line.
+  - 2. The walker row: the builder cites N-96 (a) (COMMON-TWENTIETH.md point 16 (a)). The town chair reads it as a verdict
+    on a site, not a mechanical count, so TC-17 governs; PUT TO THE CHAIR with a proposal to pass it FOR THE MERGER.
