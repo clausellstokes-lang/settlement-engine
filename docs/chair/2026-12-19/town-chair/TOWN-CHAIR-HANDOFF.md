@@ -1328,3 +1328,8 @@ town chair's bounds rules otherwise.
     misplaced doc comment in personAttribute.js).
   - 2. THE CHAIR's 17:47 word (the cycle; the goal and secret lines) had NOT reached the builder (the push still kept the
     goal and secret to this sitting's words, and the cycle stands): RESENT to TOWN PAGES 6 at its turn's end.
+- **TC-70 THE CHAIR PASSES (PT) PART ONE; TWO SMALL ORDERS SENT BY THE CHAIR TO THE BUILDER** (written 18:17 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 18:18 UTC: d19a5c9514e6 read by THE CHAIR, IT STANDS. Sent by THE CHAIR straight to TOWN
+    PAGES 6 at 18:13: (a) a hook typed or picked replaces ONLY the hook the line shows (the first), the others stay, a
+    case red first; a typed secret may replace the whole secret, held back exactly as a drawn one (that part to THE CHAIR
+    by message before it is pushed); (b) the misplaced doc comment moved. The builder's two choices for striking stand.
