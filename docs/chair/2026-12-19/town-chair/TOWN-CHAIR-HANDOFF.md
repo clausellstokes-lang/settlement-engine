@@ -1046,3 +1046,18 @@ town chair's bounds rules otherwise.
     the maker by the one reading; readers and the preview as today, held by a case red first; FOR THE MERGER.
   - 3. TOWN PAGES 3 is near its line. At its close the town chair seats TOWN PAGES 4 on the same lane from its RESUME
     PLAN, THE CHAIR's ruling in the seating message (THE CHAIR told; a successor, not a second builder).
+- **TC-40 THE CHAIR RULES THE QUILL; TOWN PAGES 3 CLOSED; TOWN PAGES 4 SEATED** (written 11:08 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 11:03 UTC, having read the lines on 977cff311dbd: YES to PartMarks.jsx, for FOUR lines and
+    no other (the door hook's import, its call, the quill's condition, the quill's onClick), a fifth line or a second
+    kit file a STOP; where the door stands and the address is a person's card the quill draws and opens that person's
+    page, everywhere else exactly as today; NPCsTab.jsx four lines (two pluses, the quill asked on every card where the
+    door stands, one import); four cases red first; all FOR THE MERGER, THE CHAIR reads the kit lines whole. TOWN PAGES
+    4 a successor in TOWN PAGES 3's place inside the ten.
+  - 2. TOWN PAGES 3 CLOSED at 1398195effaad49c65dda61dc039f565ea206551 (its RESUME PLAN pointed at the ruling of 11:03;
+    STATE alone after 977cff311dbd). Built and standing: the crises' page, "Changed", the trade goods' page, the seam
+    of weight and its four things, the cure's town-editor side. Not built: the person's page. Open for striking: no
+    section link on the crises' page; crisis left codes to the general line; held imports not listed; small need
+    labels; the reader's picture is the maker out of Edit mode.
+  - 3. TOWN PAGES 4 SEATED at 11:08 UTC on lane/town-pages-2026-12-19 at 1398195effaad49c65dda61dc039f565ea206551, by
+    seats/SEAT-TOWN-PAGES-4.txt beside this file (THE CHAIR's rulings of 10:56 and 11:03 UTC whole). Its one unit:
+    the person's page. Its text sent to THE CHAIR to file.
