@@ -55,6 +55,9 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 02:06 UTC ON 2026
 record's `a6bcd31e8cfa`, sha256 `53f5e946...6647f2`, matched) took the lane at `a83a5bb8beaab7f2a22c3e7555562299b0468608` (read by name;
 checkout equal). Its pushes continue the table below from 45.
 
+CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
+RESUME PLAN's CURES AFTER 11'S PLACE).
+
 CURES AFTER 11 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
 message, its point 5 naming this chain and THE CHAIR'S WORD OF 04:17 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
 record's `ee79457c4b6f`, sha256 `53f5e946...6647f2`, matched) took the lane at `bcfd36268b161b3e15988b87602272c867c4df30` (read by name;
@@ -113,7 +116,15 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER. (22) stays held. A find
 about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No word on a screen is the seat's until the chair rules
 it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
-hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). NEXT: C4, then C3, (26).
+hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). C4 PART ONE, THE MEASURE, DONE (push 55: the table in the
+section CURES AFTER 11; the tool `tools/cures11Widths.measure.mjs`). CURES AFTER 11 CLOSED AT ITS LINE after push 55.
+NEXT, FOR A SUCCESSOR, IN ORDER: C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
+backend stubbed, as `tools/launchP2Pictures.shots.mjs :: stubGallery` does; the local build has no Gallery rows, so its 741 is an
+empty list's); (2) (i) the rule written once in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS`, each row's width with its
+reason in a word or two (every row of `VIEW_GROUNDS` already holds the width the rule gives it: no row moves); (ii) the one browser
+case at 1440 on the built site for every page the table lists (measure and tolerance as proposed under the table), red first on
+Pricing (and on the Gallery if its tiled list stops short); (iii) the Pricing cure, layout alone, as the plan's C4 words it, the
+pictures old beside new at 1440 and 390, one message with the sha and the table. Then C3, then (26).
 
 CURES AFTER 10'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 03:33 UTC ON
 2026-12-19 (by message). (0) Pushes 46 to 49 received; 47 stands and is in the combined copy since round three:
@@ -397,7 +408,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 54 | (this commit) | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
+| 55 | (this commit) | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
+| 54 | `c2c783d681fb` | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
 | 53 | `e096ecb25ef3` | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
 | 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
 | 51 | `a0c57290fb` (merge of `5c76a110ed2d`), (this commit) | CURES AFTER 10: C1, the Compendium's section and entry pages on the narrow sheet; an unknown entry's address replaced; the case; pictures; STATE |
@@ -1033,6 +1045,43 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 11
+
+PUSH 55, C4 PART ONE, THE MEASURE (nothing built). At 1440 on the built site (this lane after push 54, `vite build --mode e2e`, `vite
+preview`), by `tools/cures11Widths.measure.mjs`: THE SHEET'S BOX is the `.sg-sheet` inside the `[data-sheet]` wrapper (else the
+wrapper), THE WORDS' REACH the left and right of every text line in `main` outside the header, the footer and hidden parts, the
+outermost fiftieth each side left out. The grammar's boxes: reading 387 to 1053 (666; its column 443 to 997), working 200 to 1240
+(1040; its content 248 to 1192).
+
+| page (view, page) | width today | what stands side by side, or "one column" | width by the rule | sheet box | words' reach | by the rule |
+|---|---|---|---|---|---|---|
+| Terms, Privacy, Refunds | reading | one column | narrow | 387-1053 | 443-994 | holds |
+| About (`about-what-this-is`) | reading | one column | narrow | 387-1053 | 438-995 | holds |
+| the Guide (`about-guide`) | reading | one column | narrow | 387-1053 | 443-990 | holds |
+| the Roadmap | reading | one column | narrow | 387-1053 | 443-986 | holds |
+| the First Hundred | reading | one roll of names | narrow | 387-1053 | 443-981 | holds |
+| the Founders' Hall | reading | one roll of names | narrow | 387-1053 | 443-960 | holds |
+| the sign-in mail pages (`verify-email` measured; `set-new-password`, `confirm-email` the same row) | reading | one form | narrow | 434-1006 | 500-940 | holds (a form's own narrower box inside the reading sheet) |
+| the purchase's result page (`dossier-success`, no session: its not-found state) | reading | one column | narrow | 387-1053 | 463-977 | holds |
+| the page not found | reading | one column | narrow | 387-1053 | 463-977 | holds |
+| the DM screen with no settlement (`screen`, `empty`) | reading | one line | narrow | NOT MEASURED: `/screen` signed out went to `/settlements`; a successor reaches it signed in | | |
+| Create's first screen and two forms (`generate` `first`, `basic`, `advanced`) | working | the sizes and the samples' cards; the forms' fields in columns | wide | 200-1240 | 248-1191 | holds (filled) |
+| the Library (`settlements` `list`), signed in, empty | working | a grid of cards | wide | 200-1240 | 248-1192 | holds (filled, empty too: rule (e)) |
+| the Gallery's list (`gallery` `list`) | working | a grid of tiles | wide | 200-1240 | 248-741 | MEASURED EMPTY (the local build has no Gallery rows): to measure with tiles |
+| the Gallery's hubs (`gallery` `hub`) | working | a grid of tiles | wide | NOT MEASURED (as the list) | | |
+| Pricing | working | the plans side by side; the table of several columns | wide | 200-1240 | 248-952 | BREAKS: stops 240 px short of the content's right edge |
+| the Account, signed in | working | the list of its parts beside its content | wide | 200-1240 | 248-1168 | holds (24 px short: within the tolerance below) |
+| the Compendium's front page (`compendium` `hub`) | working | a grid of tiles | wide | 200-1240 | 248-1192 | holds |
+| every Compendium section and entry (Institutions, Economy, `tier-thorp` measured) | reading | one roll; one entry | narrow | 387-1053 | 443-993 | holds (C1) |
+| a settlement's page (`generate`/`settlements` `settlement`, `gallery` `frame`) | dossier | its own | its own (rule (g)) | not measured | | outside the rule |
+| the landing (`/home`) | none (its scenes' own sheets) | its own | its own (rule (g)) | none | 180-1244 | outside the rule |
+| the Realm and its map (`realm`, `map`) | none | a tool of its own, no sheet (and its door is closed) | outside the rule | none | none | outside the rule |
+| the custom content page (`compendium` `custom`) | today's ground | hidden (C2) | not drawn | | | outside the rule while hidden |
+
+PROPOSED MEASURE AND TOLERANCE FOR THE CASE (part two): a WIDE page holds when its sheet box is 200 to 1240 (plus or minus 2) and its
+words' right reach is at least 1144 (the content's right edge 1192 less 48, about one grid gap and a fiftieth); a NARROW page holds
+when its sheet box is 387 to 1053 (plus or minus 2; a form's own box inside it allowed) and its words stand inside 435 to 1005 (the
+column 443 to 997 plus or minus 8). On this table every listed page holds but PRICING (952), and the Gallery's list waits for its
+tiled measure.
 
 PUSH 54, C5, ONE CONTROL TAKEN OFF THE LIBRARY'S DETAIL (the owner, about 03:48 UTC: "Remove the regenerate button. Because now they
 have access to direct edit abd can go back to the create page"; about 04:07 UTC: "Yes, remove the Apply Saved Configuration &
