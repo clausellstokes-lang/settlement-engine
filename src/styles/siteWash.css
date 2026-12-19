@@ -375,7 +375,7 @@
    place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip.
    THE JOINT OF THE BAR AND THE BOX (PAPER 6; e2e/dossier-bar-box-joint.spec.js (v)): the head strip is drawn 128 px long, so
    the end of its 12 px fade wanders within a few columns and ends on no one row at the bar's top; the box's top strip is drawn
-   256 px long (its tear wanders faster) and its top band lies 20 px higher, so the band has ended before the dark bar's foot
+   128 px long (its tear wanders faster) and its top band lies 20 px higher, so the band has ended before the dark bar's foot
    turns to paper over it and the two fades end on no one row beside the sheet. */
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
   content: '';
@@ -428,7 +428,7 @@
     background-color: var(--sem-page-bg);
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-t), var(--paper-strip-b);
     mask-clip: no-clip;
-    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), 128px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, left 0 top calc(1024px - var(--paper-ol)), left calc(1024px - var(--paper-ot)) top 0,
       left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
     mask-repeat: no-repeat, repeat-y, repeat-x, repeat-x;
@@ -438,9 +438,44 @@
     left: 0;
     right: calc(0px - var(--wash-box-dr));
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
-    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), 128px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, right 0 top calc(1024px - var(--paper-or)), left calc(1024px - var(--paper-ot)) top 0,
       left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
+  }
+}
+/* ── PAPER 6, unit (3): THE GRAIN UNDER A SETTLEMENT'S PAGE AND UNDER THE BOOKMARK'S BOX ────────────────────────────────
+   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's word of 14:18
+   UTC). The page's layer and the box carry the parchment's grain and soft clouds as every page's sheet does (the same
+   tiles, scripts/gen-parchment.mjs; never a filter), placed by the page's own number, the box's 1,024 px apart from its page's.
+   The card's two grounds (OutputContainer.jsx: the card's and the tab area's, `--dossier-ground-paint`) and the tab page's and
+   the section list's own surface ground give way, so the layer's paper, the same tone, shows under the words with its grain;
+   the box's own ground carries the grain itself.
+   The page's layer is its own layer (`will-change`), rastered once, so a scroll does not repaint the grain (measured). */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground { --dossier-ground-paint: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-sl,
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-page { background-color: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+  background:
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+    var(--sem-page-bg);
+  will-change: transform;
+}
+@media (min-width: 80rem) {
+  /* THE BOX: its own ground carries the grain (so it stays painted and its layer under it is hidden there), and its layer past its
+     free sides, its bands, is drawn in the grained paper's mean tone (the page tone with one part in a hundred of the body's ink:
+     measured, so no step where the box's ground meets its bands), its foot band by its border image's bottom edge alone. Neither
+     is made a layer of its own (a seam showed at the box's side, measured). */
+  .page-wash[data-paper] .lk-dr {
+    background:
+      url('/textures/parchment-hair.png') calc(1024px - var(--paper-ot, 0px)) calc(1024px - var(--paper-ol, 0px)) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') calc(1024px - var(--paper-ob, 0px)) calc(1024px - var(--paper-or, 0px)) / 768px 768px repeat,
+      var(--sem-page-bg);
+  }
+  .page-wash[data-paper] .lk-dr::before {
+    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
+    background-color: var(--box-foot-tone);
+    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
   }
 }
 @media print {

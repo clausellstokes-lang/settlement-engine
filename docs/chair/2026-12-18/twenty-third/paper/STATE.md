@@ -18,7 +18,9 @@ UTC, is its order: units (2) to (6), see RESUME PLAN point 000). PAPER 5 CLOSED 
 
 PAPER 6 seated on 2026-12-19 at about 14:20 UTC at `8f0beaee69e4` (its seating message's point 5, the chair's word of 14:18
 UTC, is its order: units (2) the joint, (3) the grain under a settlement's page and the box, (4) the last contact sheet; see
-RESUME PLAN point 0000). Unit (2), THE JOINT, pushed (see PAPER 6, (2) below).
+RESUME PLAN point 0000). Unit (2), THE JOINT, pushed (`5b14aee0cbb9`, then `afd6b8d70e75`); unit (3), THE GRAIN, pushed
+(`51b89b481263`). PAPER 6 CLOSED NEAR ITS LINE at about 16:55 UTC: (3b), the three look cases re-aimed to grained paper (the chair's word of 16:44 UTC), and (4), the last contact sheet, NOT BEGUN:
+RESUME PLAN point 0000 (3b).
 
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
@@ -699,8 +701,54 @@ BUILT:
   `washOutlines`, `dossierBookmarks`, `dossierBookmarksSide` (165, 2 skipped). Every file of `tests/design/` by name (58): 12 red,
   THE SAME 12 with the tip's sheet put back (not mine: `deepCraftKillList` 3, `foundersHallGrammar` 3, `organicHousesTowns` 2,
   `organicPeopleTowns` 2, `organicSamples` 1, `routeSheetFloors` 1).
+- AFTER THE PUSH (`5b14aee0cbb9`), A WIDER SWEEP: forcing three numbers at once (`--paper-ot`, `-ol`, `-ob`) and the (iv) read beside
+  (v), saved 1440 left and right, 12 numbers each: the tip 18 of 24 red; the pushed cure (box top strip 256) 2 of 10 red on (iv) at
+  saved 1440 left (the box's top edge 180 to 183, under 4 px of wander), and the joint spec 7 of 8 on one run of the grain's build.
+  THE FOLLOW-UP PUSH: the box's top strip 128 px long: 1 of 24 red ((iv), one number: the box's top edge 180 to 183); the joint spec
+  8 of 8, then 7 of 8 (that one (iv) on a saved page). RESIDUAL, NOT CURED, NAMED: (iv) reads the faint outer end of the box's top
+  fade, where the recipe's wander falls toward nothing; on the tip (iv) also failed on some numbers (number 500 at made 1440). A
+  far-side row at the bar's foot (made 1920 right, one number of 10, `far@201`) also remains: the dark's foot ramp over full paper.
+  The case in `paperEdge.test.js` re-aimed to 128 with the CSS (red on the tip's sheet; green on the cure).
 - Pictures: `pictures/paper6-joint/CONTACT-SHEET-JOINT.jpg` (the site's own paintings) and `-DARK.jpg`: the tip beside the cure,
   made and saved at 1440 and 390 (each load forges its own town). Seen: the box's paper now rises beside the dark bar's lower part.
+
+### PAPER 6, (3): THE GRAIN UNDER A SETTLEMENT'S PAGE AND UNDER THE BOOKMARK'S BOX
+
+- BUILT (`src/styles/siteWash.css`, one block "PAPER 6, unit (3)" before the print block): the page's layer (`.dossier-ground::after`)
+  carries the parchment's grain and clouds (the same tiles as every page's sheet, `parchment-hair.png` 128 px and
+  `parchment-clouds.png` 768 px, placed by the page's number), its own layer (`will-change: transform`); at 80rem and up the box's
+  own ground carries the same tiles placed 1,024 px apart from its page's, and its layer past its free sides (the bands) is drawn
+  in the grained paper's mean tone (`color-mix` of the page tone with 1 per cent of `--oc-ink-body`), its foot band by its border
+  image's bottom edge alone (the filled middle of PAPER 5's border image lay over the box). WHAT GIVES WAY, on a page with its
+  number alone: the card's two inline grounds (`OutputContainer.jsx` lines 886 and 944 read `var(--dossier-ground-paint,
+  var(--sem-page-bg))`; the sheet hands `transparent`), and the tab page's and the section list's surface grounds
+  (`.oc-surface.lk-page`, `.oc-surface.lk-sl`, their `background-color`). No box moves (no size or place property touched).
+- TRIED AND REFUSED BY THE MEASURE: the grain without its own layer: frames over 33 ms 29 against the base's 8 (five runs each);
+  the box's layer its own: a straight seam at the box's side; the box's own ground transparent with the grain on its layer:
+  `dossier-bookmarks-box` read "the box paints no paper" and the foot band showed a step of 2 levels (now 0: 240.0 above, 240.3 at
+  the foot, measured).
+- THE SCROLL (a made draft at `/forge`, 1440 by 900, wheel 15 down and 15 up, frames by requestAnimationFrame): base (the joint's
+  build) p95 16.7 to 16.8, frames over 33 ms 11 in five runs, then 0 in three; with the grain p95 16.7 to 16.8, frames over 33 ms
+  5 in five runs, then 1 in three. PASSES.
+- CONTRAST (the words hidden, the tab panel's ground sampled at its darkest half per cent): ground old 238,231,216 at 1440 and
+  232,226,212 at 390; new 236,228,213 and 230,224,210 (median old 251,245,230, new 248,241,225). The lowest ink
+  (rgb 107,83,64): old 6.57 on the page tone; new 5.66 at 1440 and 5.43 at 390 on the darkest grain. The body ink (74,59,34)
+  9.95 old, 8.57 and 8.23 new. Every figure over the floor of 4.5.
+- CASES, RED FIRST: `tests/build/paperEdge.test.js` one case (the grain on both, the page's layer its own and the box not, the
+  grounds giving way, the box's own ground kept, the foot band's tone, the two lines of `OutputContainer.jsx`); RE-AIMED
+  (`tests/ui/dossierBookmarks.test.jsx`, the card's line): the ground's token read with its fallback, every other assertion kept.
+  Both red on the tip's files (2). PLANT: the sheet's line handing `--dossier-ground-paint` taken out: red; put back,
+  `src/styles/siteWash.css` sha256 `2cae5458...89338f` equal. By name: every file of `tests/design/` with `paperEdge`,
+  `washOutlines`, `styleLaw.walker`, `dossierBookmarks`, `dossierBookmarksSide`: 672 passed, 12 red, THE SAME 12 as before
+  (named in (2)).
+- LOOK CASES RED BY THE GRAIN, NOT DEMANDED BY THE HOOK, LISTED AND LEFT (fast track; each reads the paper as one flat tone):
+  `e2e/dossier-sheet-head.spec.js` (d1) on made and saved at 1440, 1920 and saved 390 ("not clear under the band": the paper's
+  share read against one sampled tone); `e2e/dossier-ground.spec.js` "made at 1440: one paper across the box's edge" (red on
+  the base already: made 390, saved city 1440, the party and shared faces, the shared needing the configured server);
+  `e2e/dossier-bookmarks-box.spec.js` "across the meeting, off the paper" (pixels 246,240,224 for 251,245,230). Its
+  "Notable connection under div.lk-dr__actions" fault is red on the base too.
+- Pictures: `pictures/paper6-grain/CONTACT-SHEET-GRAIN.jpg` (made and saved, 1440 and 390, the joint's build beside the grain's;
+  each load forges its own town) and `ZOOM-1440-OLD-ABOVE-NEW-BELOW.jpg` (the box and the page's head at twice the size).
 
 ## RED ON THE BASE, NOT MINE
 
@@ -713,8 +761,13 @@ BUILT:
 
 ## CHOICES MADE, FOR STRIKING
 
+15. PAPER 6, (3): the grain and the clouds both (as every other paper's faint layer), not the desk's margins' stains; the box's own
+   ground carries the grain while its bands are the mean tone without grain (the layer past the box takes no grain); the 1 per
+   cent ink in that tone; the box's tiles 1,024 px apart; the tab page's and the section list's surface grounds giving way
+   (beyond the two inline grounds the order names: without it the grain did not show under the words).
+
 14. PAPER 6, (2): the box's top band 20 px higher (beyond the order's named way, which alone does not clear the joint; measured
-   above); the box's top strip 256 px; the page's head strip 128 px where the order's measure said 256 (256 left one red).
+   above); the box's top strip 128 px (256 at the first push); the page's head strip 128 px where the order's measure said 256 (256 left one red).
 
 1. THE RECIPE'S PLACE, FOR STRIKING (the chair's ruling of 05:04 UTC: it stands on the condition that the law is held by a
    case). The case: `tests/design/paperEdgeLaw.test.js` (3): (a) the recipe is read by the generator alone; (b) no sheet
@@ -749,6 +802,11 @@ BUILT:
    law bans a colour literal).
 
 ## FOR THE MERGER
+
+- PAPER 6, (3): `src/components/OutputContainer.jsx` TWO LINES: 886 (the card's inline `background`) and 944 (the tab area's inline
+  `background`), each `'var(--sem-page-bg)'` made `'var(--dossier-ground-paint, var(--sem-page-bg))'`; nothing else in the file.
+  `src/styles/siteWash.css` one block "PAPER 6, unit (3)" before the last print block; `tests/build/paperEdge.test.js` one case;
+  `tests/ui/dossierBookmarks.test.jsx` one assertion re-aimed with its comment.
 
 - PAPER 6, (2): `src/styles/siteWash.css` PAPER 4's block: one comment added after the layer's comment; the head strip's size in the
   layer's desk and phone rules; the box's `top` and the top strip's size in its two `::before` rules; `tests/build/paperEdge.test.js`
@@ -804,19 +862,39 @@ Nothing.
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed, pictures
    old beside new at 1440 and 390 from the built site; the sheet's law and every file of `tests/design/` by name before every
    push). The combined copy to compare with: merge 17, `e194d5ee4a664675130be0dfd1dfc492131a8cfe`.
-   (2) DONE: the joint (PAPER 6, (2) above).
-   (3) NEXT: THE GRAIN under a settlement's page (`.dossier-ground::after`) and under the bookmark's box (`.lk-dr::before`), by
+   (2) DONE: the joint (PAPER 6, (2) above), with a follow-up push (the box's top strip 128); a residual named there.
+   (3) DONE (PAPER 6, (3) above). WAS: THE GRAIN under a settlement's page (`.dossier-ground::after`) and under the bookmark's box (`.lk-dr::before`), by
    the script's own grain as on every other paper (P6's tiles, placed by the page's number); the two inline grounds of
    `src/components/OutputContainer.jsx` (the card's, about line 886, and the tab area's, about line 944, both
    `var(--sem-page-bg)` opaque) give way only as far as the grain needs to show; contrast floors written beside the old; no box
    moves; the scroll measured again (PAPER 4's measure): p95 or frames over 33 ms past the base's by more than a tenth: push
    nothing, send the measure. Every moved line of `OutputContainer.jsx` FOR THE MERGER. Pictures: a saved page and a made draft
    at `/forge`, 1440 and 390.
-   (4) LAST: (0) of the RESUME PLAN on the final tree, old being `e194d5ee4a66`, one contact sheet with each longest run.
+   (3b) FIRST, NOT BEGUN (a successor starts HERE; the chair's words of 16:44 and 16:55 UTC, reaching PAPER 6 after its close; the
+   chair read (2), its follow-up and (3) whole: they stand): the three look reds the grain made are this lane's own; CURE THEM BEFORE
+   (4): `e2e/dossier-sheet-head.spec.js` (d1), `e2e/dossier-ground.spec.js` "one paper" (made at 1440), `e2e/dossier-bookmarks-box.spec.js`
+   "across the meeting". Re-aim each case to grained paper, each keeping its intent (the words clear under the band; one paper;
+   nothing across the meeting): READ THE PAPER AT THE SAME SPOT (e.g. the same pixel with the bar's layer or the box hidden, or the
+   page's layer alone), NOT ONE SAMPLED TONE; widen no tolerance beyond the grain's own measured spread, its numbers stated. Each
+   case red first on the grain's build, then a plant; delete, skip or weaken none. ONE push, one message with each case old beside
+   new. Merge 19 is pushed at `50766d2305f39dc80220a2dde8e16ba398fc9975`: MERGE NOTHING INTO THIS LANE; the next merge takes the
+   lane at its tip. The specs need e2e builds served by `vite preview` and the scratch config (tools above); the shared faces of
+   `dossier-sheet-head` and `dossier-ground` need the configured server on :5174 (PAPER 5's line for it).
+   (4) THEN, LAST, NOT BEGUN: (0) of the RESUME PLAN on the final tree, old being merge 17
+   `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
+   run (THE MEASURE OF STRAIGHTNESS at this file's head; PAPER 2's unit (3) table is the pattern; the inker of PAPER 3's tools:
+   inject a sheet that hides `body *`, shows the one paper and paints it, or its pseudo, black on white, screenshot, read the
+   contours at 15, 50 and 85 per cent per side, corners left out). The papers: the landing's four sheets; every page's sheet (14
+   kinds); the forging screen; Forge's head; the Gallery's gone page; the pop-ups (`.paper-pop`) and the sign-in dialog's band;
+   a settlement's page (`.dossier-ground::after`) and the bookmark's box (`.lk-dr::before` and its own ground). Under
+   `pictures/paper6-sheet/`. Then the close (START-SUCCESSOR point 7). Base figures for the dossier specs are in PAPER 6, (2) and
+   (3) above (which look cases the grain reds, and why).
    PAPER 6's TOOLS (scratch; rebuild): `pw.scratch.config.cjs` as PAPER 5's; `tools/vrows.cjs` (one load, the joint's (v) and
    (iv) read for several page numbers forced by `--paper-ot:<n>px!important` on `.page-wash[data-paper]`, a candidate sheet
    injected); `tools/prof.cjs` (per row, the count of stepping columns with the bar's, the box's or the page's layer hidden);
-   `tools/pics.cjs` (old beside new, made and saved, 1440 and 390).
+   `tools/pics.cjs` (old beside new, made and saved, 1440 and 390); `tools/ink.cjs` (the words' inks, then the ground with the
+   words hidden, its darkest half per cent of pixels over 225); `tools/scroll.cjs` (the scroll measure); `tools/seam.cjs` (mean
+   tone by row across the box's foot).
 
 000. PAPER 5'S ORDER (the chair's word of 12:20 UTC on 2026-12-19, newer than point 00; the owner's words and rule as point 00
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed,
