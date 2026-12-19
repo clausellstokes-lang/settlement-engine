@@ -136,3 +136,10 @@ by itself; the next chair rules on each step.
    (point 6). EDIT MODE 13 closed; EDIT MODE 14 seated with five units (point 7). The papers inside pages, the forge's
    head and the sign-in dialog's paper (point 8). What the next chair does first if the take-over comes before another
    entry (point 13).
+21. SINCE Z-21 (2026-12-19): READ Z-21 FIRST, THEN Z-20 AND Z-19. Z-21 IS A CHECKPOINT. The seam of weight read whole,
+   sent back with four things, and standing (point 2). The removal's held lines, the town editor's side, built and
+   read; the town editor's lane joins only with the server's side (point 3). What the rule of weight writes: a measure
+   asked; the server's first two units stand (point 4). The doubled link placed with Edit mode's builder (point 5).
+   The fix list's pushes read, the size row sent back, CURES AFTER 15 seated (point 6). PAPER 3 closed (point 7). A
+   person's page ruled; TOWN PAGES 4 seated by the town chair (point 8). Merge 16 pushed: the look is joined (point
+   9). TOWN WEIGHT 2 and PAPER 4 seated; the second stage begins as two measures (point 10).

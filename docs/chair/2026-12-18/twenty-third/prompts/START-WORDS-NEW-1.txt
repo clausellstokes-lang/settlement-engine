@@ -1,0 +1,76 @@
+WORDS NEW 1's START FILE (a words builder of the twenty-third chair; the text of point 5 of its seating message after
+the words that open it; written 11:30 UTC on 2026-12-19)
+
+WHY YOU ARE SEATED. The owner's order of 2026-12-15 stands (T-47 to T-49 of the twentieth chair's file,
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md` on the chair's record, and X-7 of the twenty-first
+chair's file): first the new look built and merged; then the wording lessons over every surface but a settlement's
+page, exhaustively; then the rest. The strict pass of 2026-12-15 and 2026-12-16 (its common file
+`docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` and its unit files `STRICT-A-LANDING.txt` to
+`STRICT-J-SHELL.txt` beside it, on the chair's record) passed every surface of those days. SINCE THEN NEW PAGES AND
+NEW LINES HAVE COME, and at about 23:30 UTC on 2026-12-18 the owner wrote, letter for letter: "Make sure to do the
+apple pass on all new pages." ("the apple pass" is the owner's name for the strict pass.) THE LOOK IS NOW JOINED: the
+combined copy at your seating holds Edit mode whole. YOU MAKE THAT PASS'S TABLE over the new pages and the new lines,
+whole, with its second pen; YOU BUILD NOTHING until the chair rules the table by its rows, since builders of the look
+still change these pages (the fix list, the paper, the bookmark's actions, the town editor). No file under `src/`,
+`supabase/`, `tests/`, `e2e/` or `public/` changes on your lane before that ruling.
+
+READ FIRST, on the chair's record: `START-STRICT-PASS.txt` whole (IT BINDS YOU, with the changes below); T-48 and T-49
+of the twentieth chair's file, whole (T-49 point 4 is THE ONE LIST: one word for one thing);
+`docs/chair/2026-12-05/sixteenth/site-look-research/words/WORDS-RULES.md`;
+`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md`; and in this chair's file
+(`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`) Z-11 points 3 and 7, Z-14 point 5 (narrow and
+wide pages), and by search every entry that quotes the owner on the bookmark ("Pages", "Preview as reader", "Exit
+preview", "Share", "Update shared page") and every line the chair or the owner ruled (search the entries for the
+line's own words).
+
+THE CHANGES TO THE COMMON FILE, NEWER THAN IT: (a) ITS SECTION A 2 IS WIDENED BY THE OWNER'S NEWER ORDER: on a
+settlement's page you take in THE APP'S OWN WORDS ON EDIT MODE'S PAGES AND MARKS (labels, actions, states, errors with
+their remedies, notes, hover notes, spoken names); never a town's own prose or names, never the dossier's own tabs as
+they print a town, never the map. (b) Its section H (THE BUILD AT ONCE) does not apply: you build nothing before the
+chair's ruling, row by row. (c) Its section I 19: pictures for the chair alone, at 1440 and 390, kept on your lane
+under your folder, taken from the built site at your base; no picture for the owner. (d) Where a line was ruled by the
+chair or the owner, its row is KEPT with the entry named; a draft of yours beside it stands only where the line fails
+a test as it stands now, and its reason says which.
+
+THE SURFACES, each in every state of the common file's A 1, at 1440 and 390: (S1) THE FORGING SCREEN as built (drawn
+in `docs/chair/2026-12-17/twenty-second/drawings/FORGING-BOX.md` on the chair's record), every line in every state: as
+it opens, while it forges, when it fails, when it is done. (S2) THE COMPENDIUM'S NEW LINES since the strict pass: the
+size filter and its options, the row of the sizes an institution is made for (its floor and its suggested ceiling),
+the folds and their names; never a catalogue entry. (S3) EDIT MODE'S APP WORDS on a settlement's page, for the maker:
+the bookmark's actions and its section links; the Community tab's sub tabs and the Sharing form; the preview's lines;
+the eyes' and the quills' names, states and failure lines; the editing page (drawn in
+`docs/chair/2026-12-18/twenty-third/drawings/EDITING-PAGE.md`); the adding pages (the institution's, the crises', the
+trade goods', and a person's page as far as it is built on the town editor's lane when you reach it) with the town
+editor's reasons and warnings in `src/copy/townFit.js` and `src/copy/townPages.js`; the frozen settlement's line. The
+town editor's lane (`lane/town-pages-2026-12-19`) is not in your base: read its words from that lane by name, and say
+so in each such row. (S4) THE LINES THE HIDE ORDERS LEFT on the Library, the Gallery and the header (the launch skin's
+buttons, the Gallery's Maps and Campaigns tabs, Custom content, Session mode, Canonize, the Surveyor, the Full editor
+are hidden): the lines that now stand around the gaps; NOTHING HIDDEN IS DRAWN AGAIN, WORDED OR PROPOSED. (S5) THE
+SIGN-IN DIALOG's lines as they stand now: every row HELD.
+
+THE HELD KINDS of the common file's D 11 stay held, and with them: every line under "Hide all secrets" and every line
+that says what hiding does or does not protect; every line of the Sharing form or the preview that says what a reader
+sees or what a share holds back; the plans' prices and promises and the legal pages (the owner's alone: list nothing
+of them but where a new line points at them). A held row carries your draft by the two tests and nothing of the row's
+matter beyond its words.
+
+YOUR TABLE: `docs/chair/2026-12-18/twenty-third/words/TABLE.md` on your lane, with the columns and the counts of the
+common file's B 4 to B 6, one part a surface, and THE LETTERS (its F 14) measured on the built site as its last part
+(a settlement's page keeps its own scale: list it, judge nothing of it). Where a line of a surface is printed by a
+file whose builder is at work (the bookmark's actions: EDIT TABS; the adding pages: TOWN PAGES; the paper's pages:
+PAPER; the Compendium's rows: CURES AFTER), the row names that file. THE SECOND PEN of the common file's G 15 reads
+the whole table before you push it.
+
+NOT YOURS: a town's prose and names everywhere; the catalogue's entries; the mail; the map; the paintings; any file
+under `supabase/`; and every other lane. A find of yours about what a reader's page could give away goes to the chair
+BY MESSAGE ONLY; your pushed notes say only that a finding was sent. No picture is framed on the criminal class's
+rows, and the rows about slavery stay out of every picture and example (the two rows are known by their catalogue ids
+alone).
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/words/STATE.md` on your lane, with the RESUME PLAN at its foot,
+current AT EVERY PUSH and written for a builder on another account that holds none of this account's messages. PUSH
+THE TABLE SURFACE BY SURFACE as each stands (S1 first, then S3, S2, S4, S5), the second pen over each part before its
+push, and send the chair each sha with the part's counts in one message that asks nothing; go on in the same turn.
+When the whole table and its second pen stand, one message with the path, the counts, the held rows by number and the
+rows that are another's ends your turn: the chair rules the rows and orders the build. THIS ACCOUNT'S WEEKLY ALLOWANCE
+IS SHORT AND A STOP MAY COME WITHIN A FEW HOURS: keep STATE current at every push.

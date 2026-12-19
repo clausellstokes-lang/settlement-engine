@@ -1,0 +1,71 @@
+CENSUS 1's START FILE (a measuring builder of the twenty-third chair; the text of point 5 of its seating message after
+the words that open it; written 11:30 UTC on 2026-12-19)
+
+WHY YOU ARE SEATED. At about 00:16 UTC on 2026-12-19 the owner wrote, letter for letter: "make sure there is a visual
+and linguistic visual consistency pass as well comprehensively throughout the site, this includes the labels and none
+dossier description prose of the dossier (labels or anywhere that there are instructions and the likes)." The chair's
+ruling stands in Z-11 point 4 of this chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`
+on the chair's record), which you read whole: ONE VISUAL AND LINGUISTIC CONSISTENCY PASS OVER THE WHOLE SITE, taking
+in a settlement's page's own labels, headings, hints and instructions (the app's words there), never the town's own
+prose; FIRST A CENSUS of every label, every instruction and every kind of element on every page against the rules of
+the look and of the words; then the fixes, old beside new; it begins when the look is joined. THE LOOK IS NOW JOINED:
+the combined copy at your seating holds Edit mode whole. YOU MAKE THE CENSUS. YOU BUILD NOTHING OF THE PRODUCT: no
+file under `src/`, `supabase/`, `tests/`, `e2e/` or `public/` changes on your lane, and no gate, config or stored copy
+moves. The chair holds the owner's own guide of the look and the words; it is private and you do not have it: the
+census reports FACTS, and the chair judges them.
+
+READ FIRST, on the chair's record: T-48 and T-49 of the twentieth chair's file
+(`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`; T-49 point 4 is THE ONE LIST: one word for one thing);
+`docs/chair/2026-12-14/twentieth/prompts/START-STRICT-PASS.txt` (its A 1 says which states a surface has; its F 14
+gives the floors of the letters); `docs/chair/2026-12-05/sixteenth/site-look-research/words/WORDS-RULES.md`;
+`docs/chair/2026-12-15/twenty-first/STYLE-GUIDE.md`; and in this chair's file Z-14 point 5 (which pages are narrow and
+which wide), the entries that rule the paper and the blots (search them for "straight edge", "fade", "outline" and
+"box"), and the entries that quote the owner on the bookmark ("Pages", "Preview as reader", "Exit preview", "Share",
+"Update shared page").
+
+THE CENSUS IS A SCRIPT, so that the next tips can run it again: one script of yours under
+`docs/chair/2026-12-18/twenty-third/census/` on your lane, run by node against the built site served locally (the
+browser and its driver are installed: do not install them again), with the e2e support's own ways to sign in by the
+mock and to make and save a settlement (`e2e/support/`). It walks every route of the site's router and every state of
+the strict pass's A 1 that a script can reach: signed out; signed in; a saved settlement as its maker (its tabs, Edit
+mode's marks, the editing page, the Community tab's sub tabs and the Sharing form, the preview); the same settlement
+as a reader where the local build serves a reader's page; 1440 and 390; each dialog, sheet and menu that a page's own
+control opens. FOR EACH ELEMENT of these kinds: heading, label, action (a control that acts), link, section link, hint
+or instruction, state line, error, empty state, field (its label, hint and placeholder), hover note (`title`), spoken
+name (`aria-label`, `alt`), and the page's title in the tab. IT RECORDS: the page, the state, the width, the kind, the
+words, the component that prints it (by its data attribute or its nearest named class), the face, size, weight, style,
+the case as drawn, the letter spacing, the line height, the ink and its ground and their contrast, the space above and
+below, whether it stands on paper, whether it is a blot and which outline it wears, and on a settlement's page whether
+the words are the app's or the town's (the town's words come from the settlement's record: tell it by the string's
+source; where you cannot tell, write "unsure", never guess). A town's own words are COUNTED and never listed word by
+word; so are the catalogue's entries.
+
+THE REPORT, `docs/chair/2026-12-18/twenty-third/census/CENSUS.md`, with the script's full output beside it as JSON
+(split by page if it passes 5 MB): (R1) THE ONE LIST: every thing named by more than one word across the site, each
+word with where it stands, and every word that names more than one thing; against T-49 point 4 and the owner's words
+since. (R2) ONE KIND, ONE LOOK: for each kind of element, every distinct look (face, size, weight, case, spacing,
+ink), the most common first, and every other by place. (R3) THE FLOORS of the strict pass's F 14: every breach by
+place; a settlement's page listed apart (it keeps its own scale: listed, not judged). (R4) CASE AND MARKS: Title Case
+beside sentence case in one kind; a full stop on a label or an action; a colon after a label; the ellipsis; straight
+beside curly quotes; a spelling that is not the American one (one spelling, the American one, in the app's own lines).
+(R5) THE PARTS: every control not drawn by the site's own parts (the blot button, the paper, the bookmark, the
+hairline); every box still drawn around a button; every paper with a straight edge; every page's width against the
+rule of narrow and wide pages. (R6) THE COUNTS: elements by page, by kind and by state, and what the script could not
+reach, by place and with the reason.
+
+PUSH IN THIS ORDER, each part as it stands, since a stop may come: (P1) the script and the census of the site's own
+pages (everything but a settlement's page); (P2) a settlement's page as its maker and as a reader, the app's words
+only; (P3) Edit mode's pages and marks and the preview. Send the chair each sha with its counts in one message that
+asks nothing, and go on in the same turn. When R1 to R6 stand whole, one message with the path and the counts ends
+your turn: the chair rules the fixes.
+
+NOT YOURS: any file of the product; every other lane; the paintings; the map. A DIFFERENCE BETWEEN WHAT THE MAKER'S
+PAGE AND A READER'S PAGE DRAW, or anything a reader's page shows that the maker hid, is a FINDING sent to the chair BY
+MESSAGE ONLY; your pushed census says only that a finding was sent, and never records a secret's words. No picture is
+framed on the criminal class's rows, and the rows about slavery stay out of every picture and example (the two rows
+are known by their catalogue ids alone). Pictures for the chair alone, kept small, at device scale 1; no picture for
+the owner.
+
+YOUR STATE is `docs/chair/2026-12-18/twenty-third/census/STATE.md` on your lane, with the RESUME PLAN at its foot,
+current AT EVERY PUSH and written for a builder on another account that holds none of this account's messages. THIS
+ACCOUNT'S WEEKLY ALLOWANCE IS SHORT AND A STOP MAY COME WITHIN A FEW HOURS.
