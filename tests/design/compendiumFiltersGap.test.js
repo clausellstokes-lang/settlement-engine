@@ -14,12 +14,16 @@ import { readFileSync } from 'node:fs';
 const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('the Compendium\'s rows of options hold their blots apart', () => {
-  it('a row of options (.cx-filters) leaves at least 27 px between its options, on both axes', () => {
+  // RE-AIMED (CURES AFTER 15, unit (5b), the chair's word of 10:47 UTC): this case read one gap of at least 27 px on both
+  // axes. Each axis now stands at its own measured floor (the chair's ruling of 11:49 UTC): 30 px side by side, the smallest at
+  // which no neighbours share a pixel with any option chosen and the pointer on the other (at 29 px Powers shares 5, Operations 7);
+  // between wrapped lines 18 px, the smallest at which no pixel is painted by both above and below (at 17 px one pair shares 5).
+  it('a row of options (.cx-filters) leaves 30 px between options side by side and 18 px between wrapped lines', () => {
     const rule = css.match(/\.sg \.cx-filters \{([^}]*)\}/);
     expect(rule, 'the row\'s rule').toBeTruthy();
     const gap = rule[1].match(/(?:^|;)\s*gap:\s*([^;]+);/);
-    expect(gap, 'one gap for both axes').toBeTruthy();
-    const parts = gap[1].trim().split(/\s+/).map((v) => Number(v.replace(/px$/, '')));
-    expect(parts.every((n) => Number.isFinite(n) && n >= 27), `gap ${gap[1]}`).toBe(true);
+    expect(gap, 'the row\'s gap').toBeTruthy();
+    const parts = gap[1].trim().split(/\s+/);
+    expect(parts, `gap ${gap[1]}: row, then column`).toEqual(['18px', '30px']);
   });
 });

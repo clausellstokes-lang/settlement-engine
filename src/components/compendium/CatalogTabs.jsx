@@ -129,6 +129,13 @@ const POWER_LISTS = () => [
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
 ];
 const ladderText = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
+// THE ROWS OF OPTIONS ON ONE LINE (CURES AFTER 15, unit (5b); the chair's word of 10:47 UTC on 2026-12-19): at 1440 each row
+// stands on one line with 30 px between its options (`compendiumPage.css`), the shared Button's side padding (8 px) cut, found by
+// measure on the built site: the Powers row to 0 px a side, the Institutions page's sizes to 1 px a side (the chair's ruling of
+// 11:49 UTC). The Button sets its padding inline, so the row passes it (a sheet cannot override it without `!important`, which the
+// grammar's law forbids).
+const POWER_OPTION_SIDES = { paddingLeft: 0, paddingRight: 0 };
+const SIZE_OPTION_SIDES = { paddingLeft: 1, paddingRight: 1 };
 export function PowerTab_({ search='' }) {
   const cats = ['All', ...CD.archetypes.categories];
   const [cat, setCat] = useState('All');
@@ -155,7 +162,7 @@ export function PowerTab_({ search='' }) {
       ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
     ]} />
     <div data-blot-set className="cx-filters">
-      {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
+      {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c} style={POWER_OPTION_SIDES}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (
       <div className="sg-notice">
@@ -524,7 +531,7 @@ export function InstitutionsTab({ _config, search }) {
     {filtered.length > 0 && <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, word: k.word, count: k.rows.length }))} />}
     <div className="cx-filters">
       {[null, ...FILTER_SIZES].map((id) => (
-        <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
+        <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id} style={SIZE_OPTION_SIDES}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">

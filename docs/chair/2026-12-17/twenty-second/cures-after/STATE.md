@@ -95,14 +95,16 @@ CURES AFTER 15'S PLACE, NEWEST (read first; it supersedes everything below where
 adding things that were not requested"): build what is written and nothing beside it, a gap closed by the smallest thing and named FOR
 STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST TRACK: (2) (5b) as worded below; (3) (7) C8 (a) after merge 16 (the chair sends its
 sha; merge that tip by one plain merge, a conflict STOPS); (4) (9) last, as CURES AFTER 14'S PLACE words it. If merge 16's sha has not
-come when (2) is pushed, go on with (4) and take (3) when the sha comes. (5b) IS STOPPED AND SENT TO THE CHAIR (push 76, the section
-CURES AFTER 15): THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
+come when (2) is pushed, go on with (4) and take (3) when the sha comes. (5b) BUILT AS THE CHAIR RULED AT 11:49 UTC (THE CANDIDATE),
+push 77 (the section CURES AFTER 15). NEXT: (7): MERGE 16 IS `f3ae7b029160aeb61be317c4ff56032ce4948952` on `lane/fifth-join-2026-12-13`
+(the chair's word of 11:29 and 11:49): one plain merge into this lane (a file that meets: STOP, one line to the chair), then C8 (a) as
+CURES AFTER 13'S PLACE words it; THEN (9). HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
 share pixels ON THE LANE'S TIP ALREADY (Institutions "Village" chosen, the pointer on "Town": 68; Powers "Magic"/"Criminal": 73;
 Operations "Macro"/"Mechanical": 41); push 73's measure had tried the pointer beside the FIRST option chosen alone. THE ORDER'S ONE-LINE
 CURE WAS BUILT IN THE TREE AND NOT PUSHED (it puts both rows on one line at 1440 but leaves pairs meeting: up to 38, two of them new:
 "Thorpe"/"Hamlet" 7, "Hamlet"/"Village" 1). THE CANDIDATE SENT: the column gap 30 px, Institutions' options 1 px a side, Powers' 0 px,
 the row gap 18 px: every row on one line at 1440, no option alone at 390, NOTHING MEETS at 1440 or 390 with ANY option chosen. A
-SUCCESSOR: read the record for the chair's ruling on (5b) (a Z entry, or the chair's message), build exactly that, then (3)/(4).
+SUCCESSOR: (5b) is ruled and built (push 77); go on at NEXT above.
 
 CURES AFTER 14 CLOSED AT ITS LINE after push 73 (built: (6) C3 part two, (26), merge 15 with (4) (27), (5) as ruled (B); NOT BUILT,
 FOR A SUCCESSOR, IN THIS ORDER: FIRST (5b), THE CHAIR'S WORD OF 10:47 UTC (received after the close), pushed alone: push 73's blots
@@ -610,7 +612,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 76 | (this commit) | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
+| 77 | (this commit) | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
+| 76 | `288fdb188e20` | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
 | 75 | `d42104eefd76` | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
 | 74 | `6fe9cc4b163b` | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
 | 73 | `bcc5ad2bf` | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
@@ -1316,7 +1319,39 @@ wrap Institutions 4 + 3, Powers 4 + 3: none alone. (The candidate was measured b
 CatalogTabs.jsx` two constants `POWER_OPTION_SIDES = { paddingLeft: 1, paddingRight: 1 }` and `SIZE_OPTION_SIDES = { paddingLeft: 3,
 paddingRight: 3 }` passed as `style` to the two rows' options; the case `tests/ui/compendiumFiltersOneLine.test.jsx` (the two rows' side
 padding; 2 cases) and `tests/design/compendiumFiltersGap.test.js` re-aimed (row 18, column 27, a RE-AIMED note): RED FIRST on the tip, 3
-of 3; green after, 3 of 3. No plant, no pictures, no push: stopped before them.
+of 3; green after, 3 of 3. No plant, no pictures, no push: stopped before them. (Taken out of the tree after push 76; rebuilt as ruled in
+push 77.)
+
+PUSH 77, (5b) BUILT, THE CHAIR'S RULING OF 11:49 UTC (by message): "BUILD THE CANDIDATE. Column gap 30 px; Institutions' options 1 px a
+side; Powers' options 0 px; row gap 18 px ... The padding comes from the row's caller ... FOR STRIKING ...; no !important anywhere."
+FILES: `src/styles/compendiumPage.css` (`.sg .cx-filters` `gap: 18px 30px`, its comment); `src/components/compendium/CatalogTabs.jsx`
+(`SIZE_OPTION_SIDES = { paddingLeft: 1, paddingRight: 1 }`, `POWER_OPTION_SIDES = { paddingLeft: 0, paddingRight: 0 }`, passed as `style`
+to the two rows' options; Operations' row and the "Show keys" rows keep the Button's 8 px). CASES: `tests/ui/compendiumFiltersOneLine.
+test.jsx` (new, 2 cases: the two rows' side padding) and `tests/design/compendiumFiltersGap.test.js` (re-aimed: `['18px', '30px']`, a
+RE-AIMED note): RED FIRST on the tip in a worktree of `288fdb188e20` with the two files copied in, 3 of 3; green after, 3 of 3. PLANTS
+(one run): the column gap 29 px and Institutions' sides 2 px: 2 red (the gap case and the Institutions case); both taken out, the sheet's
+and `CatalogTabs.jsx`'s sha256 equal after. THE PAIR TOOL, OLD (the tip) BESIDE NEW (built, `pictures/n5b-rows/pairs-ruled.txt`):
+
+| row | OLD at 1440 | NEW at 1440 | OLD at 390 | NEW at 390 |
+|---|---|---|---|---|
+| Institutions | two lines ("Metropolis" alone); "Village"/"Town" 68 | ONE LINE; 0 of 12 pairs | 3 + 4; 0 | 4 + 3; 0 |
+| Powers | two lines ("Balanced" alone); "Magic"/"Criminal" 73 | ONE LINE; 0 of 12 pairs | 4 + 3; 0 | 4 + 3; 0 |
+| Operations | one line; "Macro"/"Mechanical" 41 | one line; 0 of 6 pairs | one line; 0 | one line; 0 |
+| "Show keys" (Operations, Living world) | alone in its row (one option) | the same | the same | the same |
+
+The rows (`tools/n5Rows.measure.mjs`): gap 30/18 everywhere; padding 1/1 (Institutions), 0/0 (Powers), 8/8 (the rest). Each option's
+hit layer meets its paint (`tools/n5Reach.measure.mjs`: the hit layer's edge within 1.3 px of the paint's, or beyond it). PICTURES
+`pictures/n5b-rows/n5b-{institutions,powers,operations,living-world}-{1440,390}.png` (OLD above the rule, the lane's tip built; NEW below,
+after, built; at 1440 a later option pressed and the pointer on its neighbour, the pair that met; at 390 at rest; tool
+`tools/n5bRows.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY: the chair takes the owner's pictures there.
+A FINDING SENT TO THE CHAIR (a look, no security): at 0 and 1 px a side a pressed option's last letter can reach the fading edge of its
+blot (`tools/n5bLegible.measure.mjs`: the word's pixels over a ground lighter than mid grey, each option pressed at rest at 1440: OLD 0 on
+every option; NEW "Village" 6, "Magic" 8 (the grey of a pressed option in Powers' set), "Balanced" 2, every other 0); visible in
+`n5b-powers-1440.png` ("Magic"). Not cured: the outline is BLOT EACH's, and the ruling fixed the padding. FOR STRIKING: the padding
+passed by the row's caller (a sheet cannot beat the Button's inline padding without `!important`).
+THE 32 FILES THAT NAME THE SHEET, `CatalogTabs` OR `.cx-filters`, run by name on the tip (worktree) and after: the same 4 red on both, none
+this unit's (`houseNameCallers.scan`, `finalLinesPrintGate.walker` ARM 4, `institutionLabelSeam.census`, `houseDescReadCensus`, as named
+at push 68); after the change nothing else red. Lint clean on the three files.
 
 ## CURES AFTER 14
 
