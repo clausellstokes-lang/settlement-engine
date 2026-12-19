@@ -799,7 +799,9 @@ line only, its other two lines stay; the roles' list is filtered by the role lin
   person after the face. Red on push 2's tip; PLANT (the rows read from the maker's record instead of the answer) reds both;
   sha256 equal after.
 - `tests/lint/nameListColumns.walker.test.js`: one verdict row, `InstitutionsTab.jsx :: others` (inline-run), SIGNED BY THE
-  SEAT (N-96 (a): a site its own unit adds). FOR THE MERGER.
+  TWENTY-THIRD CHAIR at 18:45 UTC on 2026-12-19 under TC-17 (not the seat's: N-96 (a) gives a seat no signing power); its
+  comment says so (push 4); the walker GREEN by name. FOR THE MERGER. THE CHAIR's whole read of (PC)'s readers' side at
+  `0da47579`: IT STANDS.
 - RUN BY NAME: every file naming InstitutionsTab, institutionsHelpers, institutionsWithServices, the face row or
   facesByHouse (63 files, the pglite one apart): reds, each red alike on push 2's tip `d19a5c95` (a worktree, by name):
   bar2ServicesRows 1, crisisStoppedRows 2, forcedHouseNotes 1, institutionsFabricGroup 1, phoneChromeFloor.census 2,
@@ -811,6 +813,18 @@ line only, its other two lines stay; the roles' list is filtered by the role lin
 FOR THE MERGER AND THE TWENTY-THIRD CHAIR'S READ (TOWN PAGES 6): institutionsHelpers.js (the import of `cardHouseOf`, the
 people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectionsOf` helper above `runAddressOf`, the
 `House` row's `connections` read and its row, `InstitutionCard`'s `connections` prop and its row); the walker's one row.
+
+### BUILT: THE CYCLE BROKEN (push 4; the town chair's order of 18:13 UTC)
+
+- `src/domain/townEdit/typedWords.js` (new): TYPED_NAME_MAX, FORMAT_CLASS, TYPED_BOUNDS, typedBound, typedWords and namePoolOf
+  (with its surname shares), moved byte for byte from addPerson.js and personAttribute.js; both now import it and neither the
+  other; each re-exports the names it exported before, so no importer moves. No behaviour moved.
+- `tests/architecture/layerBoundaries.test.js`: the pair `addPerson.js | personAttribute.js` (added by push 1) is gone from its
+  received cycles; its other reds (`houseAdd.js | houseRemove.js` and four of other lanes) are red alike on `d19a5c95`.
+  `powerKindNameReads` red alike there (addPerson.js 4 reads, as before).
+- RUN BY NAME: the lane's 74 files (the town pages, the door, personNamingRefusal, entropyRootCensus, tests/architecture):
+  1087 of 1090 green; the 3 reds red alike on `d19a5c95` (layerBoundaries' baseline, powerKindNameReads, townPagesTradeMark,
+  the last not steady).
 
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
@@ -825,7 +839,7 @@ people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectio
 
 TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
 (push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
-"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); THE ORDER OF 18:13 UTC: the cycle (push 4), the goal lines through npcGoalShownOf, the hook's first only and the misplaced comment, the secret line (built, held for THE CHAIR's read by message), then "Defence" and the pictures; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
 secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
 "These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
 one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows

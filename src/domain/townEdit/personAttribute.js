@@ -52,9 +52,10 @@ import { generatePressureSentence } from '../../generators/narrativeGenerator.js
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
 import { wholeNameTest } from './removePerson.js';
-import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords } from './addPerson.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
+// the name's pool, under this module's name as before
+export { namePoolOf } from './typedWords.js';
 import { checkCivility } from '../../lib/civility.js';
-import { NAMING_DATA } from '../../data/namingData.js';
 import { applyPersonRename } from '../factionRename.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
@@ -398,33 +399,6 @@ function traitDealingOf(settlement, card, personality) {
 
 /** A person's name without the display pass's qualifier. @param {unknown} n */
 const bareName = (n) => text(n).replace(/\s*\(.*\)$/, '').trim();
-/** The share of a culture's family names a town of each size draws from (`npcGenerator.js :: pickFirst`, as it slices). */
-const SURNAME_SHARE = Object.freeze(/** @type {Record<string, number>} */ ({ thorp: 0.12, hamlet: 0.2, village: 0.35, town: 0.6, city: 0.8, metropolis: 1 }));
-
-/**
- * THE NAME'S POOL: the names the simulator draws a person's from (`npcGenerator.js :: pickFirst`): the culture's given
- * names for the person's gender with the culture's family names as the town's size slices them; a 'mixed' town's every
- * culture (the simulator picks one by a draw). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
- */
-export function namePoolOf(settlement, card) {
-  const data = /** @type {Record<string, { maleNames?: string[], femaleNames?: string[], surnames?: string[] }>} */ (/** @type {unknown} */ (NAMING_DATA));
-  const culture = String(rec(settlement.config).culture || 'germanic');
-  const usable = Object.keys(data).filter((k) => Array.isArray(data[k].maleNames) && Array.isArray(data[k].femaleNames) && Array.isArray(data[k].surnames));
-  const cultures = culture === 'mixed' ? usable : [data[culture] ? culture : 'germanic'];
-  const share = SURNAME_SHARE[String(settlement.tier)] || 0.6;
-  /** @type {Set<string>} */
-  const out = new Set();
-  for (const c of cultures) {
-    const d = data[c];
-    // a person with no gender (a person added blank, addPerson.js (PB)) draws from both lists of given names
-    const given = (card.gender === 'female' ? d.femaleNames : card.gender === 'male' || card.gender ? d.maleNames : [...(d.maleNames || []), ...(d.femaleNames || [])]) || [];
-    const all = d.surnames || [];
-    const family = all.slice(0, Math.max(3, Math.round(all.length * share)));
-    for (const g of given) for (const f of family) out.add(`${g} ${f}`);
-  }
-  return [...out];
-}
-
 /** THE NAME'S OPTIONS: the pool, none another person carries, the person's own left out. @param {Rec} settlement @param {Rec} card */
 function nameOptions(settlement, card) {
   const carried = new Set(list(settlement.npcs).map((p) => bareName(p.name)));

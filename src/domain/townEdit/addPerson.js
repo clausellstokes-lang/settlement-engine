@@ -78,7 +78,9 @@ import { drawTies } from '../../generators/people/ties.js';
 import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
 import { dealRareSecrets } from '../../generators/people/rareSecrets.js';
 import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
-import { namePoolOf } from './personAttribute.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords, namePoolOf } from './typedWords.js';
+// the shared names, under this module's name as before (the pages and the cases import them from here)
+export { FORMAT_CLASS, TYPED_NAME_MAX, TYPED_BOUNDS, typedBound, typedWords } from './typedWords.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -88,36 +90,6 @@ export const ADD_PERSON = 'add-person';
 export const ADDED_PERSON_PREFIX = 'npc_added_';
 /** The record's key that keeps the town editor's counters. */
 export const COUNTERS_KEY = 'townEditCounters';
-/** A typed person's name is 1 to this many characters (A4, the chair's ruling of 21:32 UTC on 2026-12-18). */
-export const TYPED_NAME_MAX = 60;
-/** A character of the format class, which does not show (A4: a name is visible characters). */
-export const FORMAT_CLASS = /\p{Cf}/u;
-/**
- * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
- * on 2026-12-19): the bound of each line, in visible characters, passed at 17:25 UTC. A BOUND NEVER CUTS A POOL OPTION: the
- * line's bound is the larger of this and the longest option offered there (`typedBound`).
- */
-export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180 }));
-/** @param {string} line a line's key (TYPED_BOUNDS) @param {unknown[]} [options] the options offered on it @returns {number} */
-export function typedBound(line, options = []) {
-  return Math.max(TYPED_BOUNDS[line] || 0, ...options.map((o) => [...String(o)].length));
-}
-/** A line break, a control character or one that does not show. @param {string} raw */
-const unseenIn = (raw) => [...raw].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); });
-/**
- * The maker's words on a line, under the guard a typed name passes: a line break, a control or an unseen character
- * `bad_words`; past the bound `words_too_long` (detail: the bound); the civility guard `words_refused`. Spaces trimmed and
- * folded; empty words are an empty line.
- * @param {unknown} raw @param {number} bound @returns {{ code: string, detail?: number } | { words: string }}
- */
-export function typedWords(raw, bound) {
-  const s = typeof raw === 'string' ? raw : '';
-  if (unseenIn(s)) return { code: 'bad_words' };
-  const words = s.trim().replace(/ {2,}/g, ' ');
-  if ([...words].length > bound) return { code: 'words_too_long', detail: bound };
-  if (words && checkCivility(words).blocked) return { code: 'words_refused' };
-  return { words };
-}
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
