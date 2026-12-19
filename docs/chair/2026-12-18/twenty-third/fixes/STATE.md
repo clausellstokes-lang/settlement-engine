@@ -16,7 +16,7 @@ FIXES 4 (seated by the chair's word of 16:51 UTC on 2026-12-19, from FIXES 3's c
 `START-SUCCESSOR.txt` at `6138312784d1`, sha256 `53f5e946...47f2`, matched) is the lane's one writer now. FIXES 1's start
 file, the seating messages of FIXES 1 and 3, Z-29 to Z-31 and the chair's word of 16:51 UTC bind it. Its units (M18), (M19)
 and (BK) are the section below named UNIT (BK) ((BK) withdrawn and reverted); then (LD) and (BK3), each its section below.
-FIXES 4 CLOSED AT ITS LINE (about 18:40 UTC on 2026-12-19) with this STATE: every commit pushed; (SG) and (GT) wait for a successor
+FIXES 4 CLOSED AT ITS LINE (about 18:40 UTC on 2026-12-19) with this STATE: every commit pushed; (SG) waits for a successor
 (RESUME PLAN, step 3).
 
 ## THE INTAKE (the measure first)
@@ -395,9 +395,11 @@ out, a comment in its place; `SectionList.jsx` is not touched.
    STATE FOR THE CHAIR'S READING before it merges. A case red first with a plant; pictures old (merge 19) beside new at 1440 and
    390. The case `tests/design/signinBlotGap.test.jsx` (FIXES 1) pins the sheet's actions as blots 12 px apart: it moves with a
    note naming the owner's word.
-   (GT) while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
-   label is not drawn); with the switch showing them, the row as it was; drawing only; the cases that pin the lone tab move
-   with a note naming the ruling (the chair's message of 17:19 UTC).
+   (GT) and (LD) MOVED TO CURES AFTER 18 by the chair's message of 18:06 UTC; (LD) had already been pushed here at
+   `ed4980b03763` (the chair was told). (BK2), ordered at 17:55 UTC, was superseded by (BK3). For (SG), per the chair's 18:16
+   message: keep the contrast floors and the keyboard's ring; if the old drawing fails a contrast check, keep the box and send
+   the chair the figure before changing a colour; the pages for a new password and for verifying an email are pages, not the
+   pop-up, and keep the site's look (for striking).
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
