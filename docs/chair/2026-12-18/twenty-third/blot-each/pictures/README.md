@@ -20,3 +20,14 @@ since a screenshot does not show it. Look at `CONTACT-SHEET-B1.jpg` first.
   a line and a fill. New: only the words show, in the body's ink, and the chosen sub tab is black words with no black
   rectangle. ONE BOX STILL SHOWS IN THE NEW PICTURES: the chosen size "Town" on Create, drawn by hand in
   `src/components/HomeHero.jsx`, which is not this lane's file (STATE: FOR THE CHAIR).
+
+## (B2): every blot its own outline (old above new, enlarged twice, 1440 by 900)
+
+Look at `CONTACT-SHEET-B2.jpg` first.
+
+- `b2-create-buttons-*`: Create's two buttons. Each is now its own outline.
+- `b2-subtab-row-all-painted-*`: a made draft's row of sub tabs. For this picture only, every tab's patch is painted black
+  at once, so their outlines can be compared side by side. Old: one outline, repeated on every tab. New: each tab its own.
+  The two drafts are two different forged towns, so their tabs differ ("Crisis" shows in the old one only).
+- `b2-landing-first-button-*` and `b2-pricing-buttons-*`: two pages side by side, with their lone buttons. Old: every lone
+  button wears the same first outline of its family. New: each wears its own.

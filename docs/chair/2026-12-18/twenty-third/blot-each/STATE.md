@@ -11,7 +11,7 @@ ee7fc9ed...9357, matched). Base: the combined copy `lane/fifth-join-2026-12-13` 
 |---|---|---|
 | (B0) measure | sent to the chair by message | n/a |
 | (B1) the area that reacts, and no box | BUILT, pushed | see the push message (this commit) |
-| (B2) every blot its own outline | NOT STARTED | |
+| (B2) every blot its own outline | BUILT, pushed | see the push message (the commit after 7fa4b9305c9d) |
 
 ## (B0) THE CENSUSES (built base, 1440 and 390)
 
@@ -103,6 +103,41 @@ Re-aimed unit cases, old beside new (all green at the tip, run by name with `blo
 PRE-EXISTING RED, NOT MINE: `tests/build/blotOutlines.test.js` "passes on the tree" is red on the base too. The generator's
 `--check` names `src/styles/blot/blot-inks.css` (added by BLOT 1) as a stranger in its folder.
 
+## (B2) WHAT IS BUILT
+
+- `src/lib/blotRecipe.js` (new): THE ONE RECIPE for the generator and the page. It holds the two families (calm and tight,
+  two settings of one recipe), the drawing of a 32-bit number's bands, `coversWords`, the image (the paper's `svg(p)` with no
+  box, character for character), `urlOf`, and `deal(family, key, taken)`. A deal takes FNV-1a of the key. If that number
+  fails the words' cover, or its noise seed is already worn on the page, it is dealt again from `<key>#1`, `#2`, ... in
+  turn.
+- `scripts/generate-blot-outlines.mjs` draws THE GENERATED SET (the fallback) from the recipe. The sheet on disk is unchanged
+  to the byte.
+- `src/lib/blotDeal.js` (new): deals each control the late sheet names, plus the Gallery's chosen name. Its key is the page's
+  address, its words, and its place among the same words on that page. It writes `--blot-own-calm` and `--blot-own-tight`
+  on the control. A control is dealt once, so it keeps its outline while it stands.
+- `src/lib/blotLate.js`: once the late sheet has arrived, it starts the dealing in the same task, before the sheet's rules
+  are first painted (NO JUMP).
+- `src/styles/blot.css`: the family rules and the hover patch read `var(--blot-own-*, <the set's>)`.
+  `organicDevices.css`, `organicEditStack.css` and `galleryVisit.css` do the same in their chosen tabs' masks (FOR THE
+  MERGER, the same lines as (B1)).
+
+COSTS: a made draft deals 26 controls, two outlines each. In node, 1,000 outlines take 40 ms, so the draft's deal is about
+2 ms. One outline is about 2.5 kB of inline custom property. The late chunk grows from 3.5 kB to 8.3 kB of JS, and the blot
+CSS is 38,900 B. FIRST PAINT AT THE TIP: html 7,257; blocking CSS 22,907; entry and preload JS 1,323,125, the same as (B1).
+The dealing rides the late chunk. Not measured: the browser's raster time per mask.
+
+## CASES (B2)
+
+| case | base | tip |
+|---|---|---|
+| `tests/build/blotRecipe.test.js`: the recipe is the paper's svg for the set and 300 dealt keys; the generator draws the set from it; 3,000 keys a family all cover the words (the re-deal used); deal is a function of its key; 200 keys give 200 outlines and 200 noises | n/a (new module) | green |
+| `e2e/blot-each.spec.js` (1) the landing, Create and a made draft: every control its own outline, every patch wears its own, the same after a reload (the draft is forged again on a reload, so the reload is checked on the other two) | red | green |
+| (2) six outlines painted at one size give six different pictures | red | green |
+| (3) no jump: on the first frame a blot's ink shows, it wears its own outline | red | green |
+| regression at the tip: `blot-reach`, `look-buttons-guarantees` (G1, the words in full ink by pixels), `blot-grey`, `blot-hover-wave` | | 30 green |
+
+RE-AIMED for (B2): none. `blotOutlines.test.js` still holds the set and its place-dealing, which are now the fallback.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. Before the late sheet, a blot's words stand in the BODY'S ink, not in the ink's own colour. The gold and the sepia fall
@@ -114,6 +149,9 @@ PRE-EXISTING RED, NOT MINE: `tests/build/blotOutlines.test.js` "passes on the tr
    is already their mark or their own hit area.
 6. An area stops at an ancestor that clips. The bookmark rail clips at its sides, so its lines gain above and below only.
 7. No plants were written (fast track).
+8. (B2) The key uses the address at which a control was first dealt. A control that stands across pages (the bar) keeps the
+   outline it got on the first page opened, until it is drawn again.
+9. (B2) The words come from the control's own text (or its label, where it has none), cut to 80 characters.
 
 ## FOR THE CHAIR
 
@@ -141,7 +179,7 @@ Nothing yet. No stored picture or figure was moved.
    points `launchOptions.executablePath` at `/opt/pw-browsers/chromium`, sets traces off, and has no webServer. Never commit
    it.
 2. (B1) is whole. The hook runs the unit gates at the push. The browser cases are run by name only.
-3. (B2), every blot its own outline (start file points (3) to (5)):
+3. (B2) IS BUILT (above). What was planned for it is kept below for the record:
    - Move the recipe into one module that both the generator and the page import.
    - `lib/blotReach.js` (or a sibling) deals each blot a 32-bit number: fnv of the page's path, the blot's words and its
      ordinal among same-worded blots. If the number fails `coversWords` or collides on the page, it is dealt again by a fixed
