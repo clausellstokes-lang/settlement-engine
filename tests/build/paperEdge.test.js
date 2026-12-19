@@ -396,4 +396,30 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
     expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
   });
+  // PAPER 6, unit (3): THE GRAIN under a settlement's page and the box, by the parchment's own tiles placed by the page's number
+  // (the box's apart), the page's layer its own (the scroll measured); the card's two inline grounds give way by one property the
+  // sheet hands, and the tab page's and the section list's surface grounds give way, on a page with its number alone.
+  it('the page\'s layer and the box\'s carry the parchment\'s grain, and the grounds over the page\'s layer give way', () => {
+    const u = unit();
+    const g = u.slice(u.indexOf('PAPER 6, unit (3)'));
+    expect(g).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ --dossier-ground-paint: transparent; \}/);
+    expect(g).toMatch(/\.dossier-ground \.oc-surface\.lk-sl,\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \.oc-surface\.lk-page \{ background-color: transparent; \}/);
+    const page = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(g)?.[1] || '';
+    const box = /\.page-wash\[data-paper\] \.lk-dr \{\n( {4}background:[^}]*)\}/.exec(g)?.[1] || '';
+    for (const b of [page, box]) {
+      expect(b).toMatch(/url\('\/textures\/parchment-hair\.png'\)/);
+      expect(b).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
+    }
+    expect(page, 'the page\'s layer its own, so a scroll does not repaint the grain').toMatch(/will-change: transform;/);
+    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/);
+    expect(g).not.toMatch(/\.lk-dr(::before)? \{[^}]*will-change/);
+    expect(page).toMatch(/var\(--paper-ot, 0px\) var\(--paper-ol, 0px\)/);
+    expect(box).toMatch(/calc\(1024px - var\(--paper-ot, 0px\)\) calc\(1024px - var\(--paper-ol, 0px\)\)/);
+    expect(g, 'the box\'s own ground stays painted').not.toMatch(/\.lk-dr \{[^}]*transparent/);
+    expect(g, 'the foot band by the border image\'s bottom edge, no fill over the grain').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);\n {4}background-color: var\(--box-foot-tone\);\n {4}border-image: linear-gradient\(var\(--box-foot-tone\), var\(--box-foot-tone\)\) 0 0 1 0 \/ 0 0 var\(--wash-box-db\) 0 \/ 0 0 var\(--wash-box-db\) 0;/);
+    expect(g).not.toMatch(/filter\s*:/);
+    const oc = readFileSync(join(OUT_DIR, '..', '..', 'components', 'OutputContainer.jsx'), 'utf8');
+    expect(oc.match(/background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)'/g), 'the card\'s and the tab area\'s grounds').toHaveLength(2);
+    expect(oc).not.toMatch(/background: 'var\(--sem-page-bg\)'/);
+  });
 });

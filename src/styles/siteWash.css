@@ -443,6 +443,41 @@
       left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
   }
 }
+/* ── PAPER 6, unit (3): THE GRAIN UNDER A SETTLEMENT'S PAGE AND UNDER THE BOOKMARK'S BOX ────────────────────────────────
+   (the owner's word of 2026-12-19, "give each paper... appropriate medieval texture"; the twenty-third chair's word of 14:18
+   UTC). The page's layer and the box carry the parchment's grain and soft clouds as every page's sheet does (the same
+   tiles, scripts/gen-parchment.mjs; never a filter), placed by the page's own number, the box's 1,024 px apart from its page's.
+   The card's two grounds (OutputContainer.jsx: the card's and the tab area's, `--dossier-ground-paint`) and the tab page's and
+   the section list's own surface ground give way, so the layer's paper, the same tone, shows under the words with its grain;
+   the box's own ground carries the grain itself.
+   The page's layer is its own layer (`will-change`), rastered once, so a scroll does not repaint the grain (measured). */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground { --dossier-ground-paint: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-sl,
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground .oc-surface.lk-page { background-color: transparent; }
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+  background:
+    url('/textures/parchment-hair.png') var(--paper-ot, 0px) var(--paper-ol, 0px) / 128px 128px repeat,
+    url('/textures/parchment-clouds.png') var(--paper-ob, 0px) var(--paper-or, 0px) / 768px 768px repeat,
+    var(--sem-page-bg);
+  will-change: transform;
+}
+@media (min-width: 80rem) {
+  /* THE BOX: its own ground carries the grain (so it stays painted and its layer under it is hidden there), and its layer past its
+     free sides, its bands, is drawn in the grained paper's mean tone (the page tone with one part in a hundred of the body's ink:
+     measured, so no step where the box's ground meets its bands), its foot band by its border image's bottom edge alone. Neither
+     is made a layer of its own (a seam showed at the box's side, measured). */
+  .page-wash[data-paper] .lk-dr {
+    background:
+      url('/textures/parchment-hair.png') calc(1024px - var(--paper-ot, 0px)) calc(1024px - var(--paper-ol, 0px)) / 128px 128px repeat,
+      url('/textures/parchment-clouds.png') calc(1024px - var(--paper-ob, 0px)) calc(1024px - var(--paper-or, 0px)) / 768px 768px repeat,
+      var(--sem-page-bg);
+  }
+  .page-wash[data-paper] .lk-dr::before {
+    --box-foot-tone: color-mix(in srgb, var(--sem-page-bg) 99%, var(--oc-ink-body));
+    background-color: var(--box-foot-tone);
+    border-image: linear-gradient(var(--box-foot-tone), var(--box-foot-tone)) 0 0 1 0 / 0 0 var(--wash-box-db) 0 / 0 0 var(--wash-box-db) 0;
+  }
+}
 @media print {
   .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }
