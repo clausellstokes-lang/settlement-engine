@@ -95,6 +95,10 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   `pictures/s5-{old,new}-signin-{1440,390}.jpg` (the old is the base, so its tabs' ink is the old ink too). The waits
   are not pictured: the local build holds no server, so its presses do not wait.
 
+- THE CHAIR'S READINGS: S3 (`191a71f0bfdd`) STANDS (12:56) and joins merge 17; S2 and S4 STAND (13:12), row 107 as
+  chosen; the tabs' ink STANDS (13:16). Its two small things of 12:56, pushed after S5: the comment above
+  `chronicleLine` names the ruling of row 35; TABLE.md rows 95 and 96 carry the built form "parts of the town".
+
 ## FOR THE MERGER (WORDS NEW 2)
 
 - `src/copy/en.js` (`auth.button`: two keys and a comment; `auth.rememberMe`).
