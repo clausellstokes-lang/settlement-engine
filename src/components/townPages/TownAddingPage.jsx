@@ -127,7 +127,7 @@ export function summary(step, before, after) {
   const town = after?.name || before?.name || '';
   const left = [];
   for (const line of step.left) {
-    const place = leftPlace(line.cause, named(line.thing) || '', town);
+    const place = leftPlace(line.cause, named(line.thing) || '', town, typeof line.where === 'string' ? line.where : '');
     if (!place) continue;
     if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
     if (!left.includes(place.left)) left.push(place.left);

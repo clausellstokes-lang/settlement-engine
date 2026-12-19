@@ -343,4 +343,5 @@ function apply(settlement, change) {
   return { ok: true, settlement, delta, left };
 }
 
-export default { kind: ADD_INSTITUTION, apply };
+export default { kind: ADD_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => weightSeam(apply(s, c)) /* TOWN PAGES 3: the seam of weight */ };
+import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves

@@ -381,4 +381,5 @@ function leftOnRow(row, change) {
   return out;
 }
 
-export default { kind: REMOVE_INSTITUTION, apply, leftOnRow };
+export default { kind: REMOVE_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => weightSeam(apply(s, c)) /* TOWN PAGES 3: the seam of weight */, leftOnRow };
+import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves

@@ -72,10 +72,10 @@ export const importLine = (label) => `Import: ${label}`;
  * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
  * it was", with "still" or "stays"; a line that reports a change names the page it changed under "Changed". `thing` is
  * already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
- * @param {string} cause @param {string} thing @param {string} town the town's name
+ * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
  * @returns {null | { changed: string } | { left: string }}
  */
-export function leftPlace(cause, thing, town) {
+export function leftPlace(cause, thing, town, where = '') {
   switch (cause) {
     case 'forge_face_at_regenerate':
     case 'larger_form_lost_at_regenerate': return null;
@@ -90,6 +90,9 @@ export function leftPlace(cause, thing, town) {
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
     case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
     case 'face_not_made': return { left: `${thing} still has no person of its own.` };
+    // THE SEAM OF WEIGHT (TOWN PAGES 3): the twenty-third chair's two drafts of TOWN WEIGHT 1
+    case 'not_fit': return { left: `${where} institutions do not fit ${town}'s size.` };
+    case 'larger_hold_most': return { left: `Institutions larger than ${town} hold most of its power.` };
     default: return { left: 'One more thing stays as it was.' };
   }
 }
