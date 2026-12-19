@@ -15,6 +15,7 @@ stored copy, golden, picture or ceiling).
 - `collect.js`: the read of one page (every kind the start file names, with its look and its ground).
 - `pages.mjs`: the states, their parts, their kind by the rule of narrow and wide, and the builders whose orders move
   them after the sixteenth merge.
+- `fixes.mjs`: writes `FIXES.md`, the table of fixes, from `data/`.
 - `report.mjs`: writes `CENSUS.md` (R1 to R6) and `data/<page>.json` (the whole output, one file a page).
 - `CENSUS.md` and `data/`: see the push log below for which parts they hold.
 
@@ -32,7 +33,13 @@ stored copy, golden, picture or ceiling).
 - P3 (Edit mode, its marks on every tab, the editing page; the Community tab's Sharing form; the preview): R1 to R6
   stand whole for P1 to P3: 74 pages, 370 states, 49,024 elements over all states (17,024 once each). THE PREVIEW AS A
   READER IS NOT REACHED in the local build: it asks the server for the reader's copy and the form shows its error line
-  (taken as the state `sharing~preview-pressed`); "Exit preview" with it. The sha is the commit that adds this line.
+  (taken as the state `sharing~preview-pressed`); "Exit preview" with it. Pushed at
+  `ee75b5d4a021e4d4b2a8e12d3f289823100ec8cb`; the chair took it whole at 12:45 UTC.
+- THE TABLE OF FIXES (the chair's word of 12:45 UTC): `FIXES.md`, written by `fixes.mjs` from `data/`. It proposes;
+  nothing of the product changes; the chair rules it. Classes (i) floors 91 rows, (ii) one word 10 (2 proposed, 8 NOT
+  THE LIST'S THING), (iii) case and spoken names 64, (iv) marks 48, (v) boxes and words on two kinds of control 31,
+  (vi) paper 45 (all HELD); 289 rows, 114 HELD. Point 4 (the operation manifest on the Compendium) named, not fixed.
+  The sha is the commit that adds this line.
 
 ## FINDINGS SENT BY MESSAGE
 
@@ -79,6 +86,6 @@ For a successor on another account, holding none of this account's messages.
    `git push origin HEAD:refs/heads/lane/census-2026-12-19` (never forced, never --no-verify); send the chair the
    full sha with the counts.
 7. When R1 to R6 stand whole for P1 to P3: one message with the path and the counts; that message ends the turn.
-   DONE at P3: what is left is the chair's ruling of the fixes, and a run again on a later tip (the same commands;
+   DONE at P3. FIXES.md pushed after it (rebuild it from a later census by `node docs/chair/2026-12-18/twenty-third/census/fixes.mjs`). What is left is the chair's ruling of the fixes, and a run again on a later tip (the same commands;
    TOWN PAGES 4's pages join the Edit mode walk when a tip holds them; the preview needs a build with a server, or an
    answered route for the reader's copy, to be taken).
