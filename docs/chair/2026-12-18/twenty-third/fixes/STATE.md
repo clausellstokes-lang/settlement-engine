@@ -360,6 +360,51 @@ a sepia or wash patch; the actions 8 px apart / 20 px; fields, labels, the check
 the floor's). NOTHING OF THE OLD DRAWING THAT RETURNS FAILS A CONTRAST FLOOR: the actions' words and boxes are the house
 Button's own variant pairs, pinned in `tests/design/contrast.test.js`; "Close" keeps the band's gold.
 
+THE CURE (drawing only; no word, order, behaviour, field, check, message or line of sign-in or consent moves; nothing of the
+sign-up's or the password's logic touched). EACH FILE OF THE SIGN-IN FAMILY ITS OWN COMMIT, FOR THE CHAIR'S READING BEFORE IT
+MERGES (their shas in the push's message and in the RESUME PLAN):
+- `src/components/auth/sheetControls.jsx`: `SHEET_ACTION` asks its corner again (`{ borderRadius: 0, fontSize: 14 }`, the line
+  `7391a63850` took out), so the shared Button reads the five actions as a look of their own and draws each as the box it drew
+  before: the gold action a gold box, each plain one a parchment box with its gold line, the disabled ones at the house's
+  opacity, 8 px apart. These actions stand in AuthPanel alone, which only the pop-up renders.
+- `src/components/AuthModal.jsx`: the dialog wears no `.paper-pop` mark and loads no `paperPop.css`; its line back to
+  `1px solid ${BORDER}` and its overflow to hidden (the lines `d9cd16ef0a` changed); "Close" a regular button in its box: the
+  band's gold for its word and a 1 px line of that gold round it, the house's ground under the pointer, no underline.
+- `src/styles/paperPop.css`: the sign-in's number, its band's torn block and its line in the print rule taken out (the dialog no
+  longer wears the mark); every other pop-up's rules as they are.
+- `src/styles/blot.css`: one block after the bookmark's: inside `[aria-labelledby="auth-modal-title"]` a blot of the family
+  draws no patch, the plain box of its ink instead (its line, its fill, its words' colour), so a press added there later draws
+  a box too. Today it reaches nothing (the actions are boxes); presses outside the pop-up as they are.
+- `src/styles/signinSheet.css` and `src/styles/siteGrammar.css`: not touched. The 12 px rule between stacked blots stays and now
+  reaches no action of the pop-up (none is a blot).
+
+MEASURED AFTER, by the same reading: every action's line, fill, words and patch EQUAL to OLD at 1440 and 390 on both tabs; the
+dialog's line equal; no layer past the dialog or the band; fields, labels and the check equal; the tabs' ink the floor's.
+Outside the pop-up NOTHING MOVES BY A PIXEL: `/forge`, `/`, `/compendium` and `/gallery` at 1440 by 900 and 390 by 844, this
+lane's tip beside the cure, 0 differing bytes on each of the eight.
+
+THE CASE `e2e/signin-boxes.spec.js` (new): at 1440 by 900 and 390 by 844, the pop-up opened by the header's "Sign in" over
+`/forge`, on both tabs: the dialog draws its own line and no paper past it, its band no torn layer, nothing inside a masked
+patch, each field and each action (Close among them) its box and no blot; a blot of the family added inside later draws its box
+and no patch; outside, Forge's blot keeps its patch and the page's paper runs on past its box. RED on the lane's tip (2 of 2,
+the dialog's line), GREEN on the cure (2 of 2). PLANT: the new block's container renamed in `blot.css`: RED (2 of 2, "a blot
+added inside the pop-up draws no patch"); `blot.css` sha256 equal after.
+
+MOVED WITH A NOTE NAMING THE OWNER'S WORD (no assertion deleted, skipped or weakened; each turned to the new rule):
+`tests/design/signinBlotGap.test.jsx` (the sheet's actions are boxes, none a blot, each its own line that shows; the 12 px rule
+still held); `tests/components/lookSiteIconWords.test.jsx` (the sign-in's Close a regular button in its box, in the band's
+gold, no underline, the target floor; the verb's helper, used by that case alone, goes with it); `tests/build/paperEdge.test.js`
+(the pop-ups that keep their edges are three; the sign-in dialog wears no mark, loads no paper sheet and draws its hairline; no
+rule of the pop-ups' sheet names it or its band; the band still the dialog's first element with its ground);
+`e2e/paper-edge-straightness.spec.js` (the band's top read the same way is straight again: each contour's longest run reaches
+the straight line). RED on the tip: the three unit files 4 of 37, the band case 2 of 2; GREEN on the cure. Green by name with
+them: signinSheet, blotGrey, authModalAskedForm, lookSiteRevealGround, contrast, dialogExit walker, lookSiteButtonCorner,
+blotCurrentSectionLink, blotNoBoxBeforeSheet (192 of 192 with the moved ones). Not run here: `e2e/signin-one-container.spec.js`
+(it needs the configured dev server with its dummy sign-in service); the boxes' sizes and places are OLD's.
+
+Pictures (`pictures/sg/`, merge 19 `50766d2305f3` beside the cure, over `/forge`, device scale 1, and the dialog at three
+times): `sg-<signin|create>-<1440|390>-<old-m19|new>.jpg` and the same with `-x3`.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -369,6 +414,17 @@ Button's own variant pairs, pinned in `tests/design/contrast.test.js`; "Close" k
   9 px puts patch pixels on a neighbour's words, 6 px leaves letters on the fade; 8 px over 7 px keeps the hover underline
   off the fade on more links. The other links' black under the pointer takes the same 8 px.
 - The touch case is run at 1440 on a touch screen (no hover), since the desk list does not stand at a phone's width.
+
+## CHOICES MADE, FOR STRIKING (FIXES 5)
+
+- OLD is the tree before the new look's first commit (`8499a78d9955`); the words that moved since (the close's "x" printed as
+  "Close", the tabs in sentence case, the fields' and actions' words) are words and stay; the tabs' ink stays at the floor's.
+- "Close" in its box: before the new look it had no line at rest (a ghost "x"); the box the owner saw is the keyboard's ring,
+  drawn when the pop-up opens by an address and not when it opens by the pointer. To keep it in its box both ways it takes a
+  1 px line of the band's gold (the smallest thing); its word keeps the band's gold and the shared button's weight.
+- The corner of "Close" and of the reveal stays square (the shared button's rule, LOOK SITE 1); before the new look it was
+  4 px, seen only on the keyboard's ring.
+- The pages for a new password and for verifying an email keep the site's look: nothing of them moved.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -409,6 +465,17 @@ patch), and the hover block's comment names the bookmark among the NOTs.
 `src/components/organic/sectionList.css` (FIXES 4, (BK3)): the rule `.lk-sl-list a[aria-current]` (the names' ink, bold) taken
 out, a comment in its place; `SectionList.jsx` is not touched.
 
+`src/styles/paperPop.css` (FIXES 5, (SG)): the sign-in's number line, the band's block (`> div:first-child` and its `::before`,
+the phone's media rule) and the sign-in selector in the print rule taken out, a comment in the band block's place. PAPER 7
+(`lane/paper-2026-12-19`) works on the paper's sheets: if it touches this file, keep the sign-in out of it.
+
+`src/styles/blot.css` (FIXES 5, (SG)): one new block after (BK3)'s, before the G4 fallbacks, naming
+`[aria-labelledby="auth-modal-title"]`.
+
+`src/components/AuthModal.jsx`, `src/components/auth/sheetControls.jsx` (FIXES 5, (SG)): the sign-in family, read by the chair
+before it merges. `tests/build/paperEdge.test.js`, `e2e/paper-edge-straightness.spec.js`, `tests/design/signinBlotGap.test.jsx`,
+`tests/components/lookSiteIconWords.test.jsx`: moved with a note.
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
@@ -418,36 +485,25 @@ out, a comment in its place; `SectionList.jsx` is not touched.
 2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, (BK) at `0f23b368b2cb` (WITHDRAWN by the owner's word
    of 18:02 UTC and reverted), (LD) at `ed4980b03763` (section UNIT (LD)), then the revert of (BK) and (BK3) (section UNIT
    (BK3)). Nothing of (BK)'s gaps is owed: nothing inside the bookmark draws a blot.
-3. NEXT, in order, each its own push (the chair's messages of 18:16 and 18:38 UTC; (SC) and (SI) WITHDRAWN by the owner's word
-   of about 18:16 UTC, "Also revert the sign in back to its boxes and regular buttons. That is the only place it's allowed to be
-   geometric"; nothing of either was built):
-   (SG) THE SIGN-IN POP-UP (the desk's and the phone's) goes back to its boxes and regular buttons as it was before the new look
-   touched it: boxed fields, regular buttons with their boxes, "Close" in its box, its tabs as drawn then; no blot and no paper
-   edge on it or inside it, left out of the blot and paper rules by its own container (`[aria-labelledby="auth-modal-title"]`,
-   `.sg-signin-modal`, `.paper-pop[data-paper-pop="sign-in"]`); drawing only: no word, behaviour or line of sign-in moves.
-   MEASURE FIRST which commits changed its drawing. Begun by FIXES 4 (read only, nothing built): the pop-up is
-   `src/components/AuthModal.jsx` (imports `siteGrammar.css`, `signinSheet.css`, `paperPop.css`; renders
-   `src/components/auth/AuthPanel.jsx` and `auth/sheetControls.jsx` inside `.sg.sg-signin-modal`, in `.paper-pop`); commits
-   seen: `d9cd16ef0` (PAPER 3 (4b), its paper edge, 2026-12-19), `d21ccdef2` (BLOT 1, grey and black under the pointer),
-   `e05e50980` (FIXES 1, class (v): its stacked actions as blots 12 px apart; this lane's own), `9ebd0947e` and `71b7252c5`
-   (CURES LOOK B 3 and CURES LOOK 5 (l), 2026-12-16: the sheets in the new look). THIS CHECKOUT IS SHALLOW (308 commits): the
-   commit that first put the pop-up into the new look (the grammar's `sg-*`) is earlier; fetch deeper (`git fetch --deepen=400
-   origin lane/fixes-2026-12-19`) and find it with `git log --no-merges -S"sg-signin-modal" -- src/components/AuthModal.jsx`
-   and the same over `src/components/auth/`. Every file under `src/components/auth/` that changes: its own commit, named in
-   STATE FOR THE CHAIR'S READING before it merges. A case red first with a plant; pictures old (merge 19) beside new at 1440 and
-   390. The case `tests/design/signinBlotGap.test.jsx` (FIXES 1) pins the sheet's actions as blots 12 px apart: it moves with a
-   note naming the owner's word.
-   (GT) MOVED TO CURES AFTER 18 by the chair's message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at
-   `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of 18:47 UTC corrects this line); CURES AFTER 18's copy of it was
-   taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3). For (SG), per the chair's 18:16
-   message: keep the contrast floors and the keyboard's ring; if the old drawing fails a contrast check, keep the box and send
-   the chair the figure before changing a colour; the pages for a new password and for verifying an email are pages, not the
-   pop-up, and keep the site's look (for striking).
+3. (SG) BUILT by FIXES 5 (section UNIT (SG)): the measure in STATE first, then the cure, one commit per file of the sign-in
+   family (`src/components/auth/sheetControls.jsx`, `src/components/AuthModal.jsx`), then the sheets and the cases, then the
+   pictures and this STATE; pushed together. The chair reads the family's two commits before it merges. (SC) and (SI) were
+   WITHDRAWN by the owner's word of about 18:16 UTC and nothing of either was built. (GT) MOVED TO CURES AFTER 18 by the chair's
+   message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of
+   18:47 UTC); CURES AFTER 18's copy of it was taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3).
+   NEXT: (M20) when the chair sends merge 20's sha by message: a plain merge of it into this lane (no rebase, no rewrite), pushed
+   alone, then (SG)'s cases by name again on that tree: `e2e/signin-boxes.spec.js`, the band case of
+   `e2e/paper-edge-straightness.spec.js` (`-g "head band"`), and the unit files `tests/build/paperEdge.test.js`,
+   `tests/design/signinBlotGap.test.jsx`, `tests/components/lookSiteIconWords.test.jsx`, `tests/design/signinSheet.test.jsx`,
+   `tests/design/blotGrey.test.js`. Then one line "DONE" with the tip. Nothing else is ordered.
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
    <scratch>` served by `npx vite preview --outDir <scratch> --port <n>`; an old copy as a worktree outside the tree with
-   `node_modules` linked. The (BK) measure: a free maker by `settlement_mock_auth`, a town forged and saved once, its
+   `node_modules` linked. This checkout's Playwright is newer than the container's browser: launch it with
+   `executablePath: '/opt/pw-browsers/chromium'`. The (SG) measure: the pop-up opened by the header's "Sign in" over `/forge`
+   (or at `/signin`, `/register`), every control's computed line, fill, words and `::before` read, OLD `8499a78d9955` beside the
+   tip. The (BK) measure: a free maker by `settlement_mock_auth`, a town forged and saved once, its
    storage copied into each copy's origin; pixels by drawing the links' words black with no patch, the paper alone, and the
    patch alone.
 5. The measure of the census: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same
