@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:47 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:54 UTC.
 
 ## WHAT IS BUILT
 
@@ -63,9 +63,46 @@ at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on 
     a desk browser rasters on its GPU. The still edge is not composited apart, so its masks are rastered with the scene
     as it comes in (the larger raster time).
 
+- THE FIRST PAINT: built in e2e mode, old (`ad37110a916b`) against new: `index.html` 7,257 B both, its entry script
+  510,261 B both, its first style sheet byte for byte equal, every other script it names byte for byte equal. The only
+  bytes that differ are hashed file names inside the entry and the page (the lazy chunks' new hashes, same length).
+  `tests/build/firstPaintNonJs.test.js` measures `dist/` after the full build (the hook's run); skipped by name here.
+
 ## CASES (red first, plants)
 
-None yet: (F4).
+Red first on `ad37110a916b` built (`vite build --mode e2e`, `vite preview`); each plant appended to (or swapped into) the
+named file, built, the arm run, then the file restored, its sha256 shown equal. Green on this lane's tip.
+
+- `e2e/landing-fog.spec.js` (new; the film's place painted flat grey, the scenes' content hidden, so the veil is read
+  alone):
+  - (a) no scene's veil ends in a straight line (the bank alone, its wisps hidden; in each column the row where the paint
+    comes four fifths of the way from the grey to the scene's own; the spread across the window at least 24 px, at each
+    cream head and foot and the dark head, read as the still edge). RED ON OLD: the forge's head spreads 0 px. PLANT: the
+    forge's head image swapped for a straight gradient (siteLate.css): red, spread 0. sha256 of siteLate.css before and
+    after `8d34d819...498d85`, equal.
+  - (b) under every line of the cream scenes' words the veil stands at full strength (within 3 of 0.9 cream over the
+    grey), the slide running, at five positions (each scene's top under the header, and the realm's foot). A GUARD:
+    green on old (the old veil was flat). PLANT: `--fog-slack: -120px`: red ("forge: the veil at full strength under a
+    line at 1834"). sha256 equal (as above).
+  - (c) no box moves: every scene, sheet, heading and leg box equal with the fog and with the fog taken away in the page.
+    A GUARD: green on old. PLANT: the bank given `position: static` and 10 px of room: red. sha256 equal.
+  - (d) on a still page nothing moves: two frames a second apart equal, with the slide placed (its control). RED ON OLD
+    at its control (no slide there). PLANT: an idle animation on the voice's wisps: red at the frames' equality. sha256
+    equal.
+  - (e) where less motion is asked the fog stands still and stands: transform and animation `none`, the mask the
+    generated image, at two positions. RED ON OLD: "the fog stands", mask `none`. PLANT: the slide's rules outside the
+    media query: red at `transform`. sha256 equal.
+  - (f) the phone (390 by 844) mounts none of it: the hero stands (control), no scene, no Home fog. A GUARD: green on
+    old. PLANT: HomeLanding.jsx's mount gate `{!isMobile && (` swapped for `{true && (`: red at the scenes' count.
+    sha256 of HomeLanding.jsx before and after `ccecd500...865185`, equal. (The case that pins the phone,
+    `tests/ui/homeLanding.test.jsx`, stays green as written.)
+- `tests/build/landingFog.test.js` (new, unit): Home's file is the generator's own and carries the nineteen images in
+  order; each its own seed; each eased from exactly nothing to exactly full, a head's outer end up; the bank keeps the one
+  profile, the wisps patchier and thinned; the late sheet gives each scene its own images. RED ON OLD: 5 of 5. PLANT: the
+  bank's seed key changed in the generator: red (1 of 5). sha256 of the generator before and after `1ecd8379...22c6c2`,
+  equal. Green, 5.
+- Run by name on this tip: the fog spec (6) with visual-polish's tail arm and phone arm, 8 passed; landingFog,
+  washOutlines, homeLanding: 116 passed.
 
 ## RE-AIMED CASES, OLD BESIDE NEW
 
@@ -117,8 +154,7 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2), (F3). Next: (F4) the cases (a new `e2e/landing-fog.spec.js` and a unit case for the fog's
-   outlines), red first on `ad37110a916b`; (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
+2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2), (F3), (F4). Next: (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
    (F5)'s push with the pictures' paths ends the turn.
 3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
    chromium, base URL a `vite preview` of a `vite build --mode e2e`), run with NODE_PATH at the repository's
