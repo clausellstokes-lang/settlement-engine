@@ -101,14 +101,14 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 ## 5. What is ordered and not built; what waits, and on whom
 
 - NOW (TC-54 to TC-59; the town merge's order tried in TC-57 and TC-58, to be tried again on merge 19; the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
-  (lane/town-pages-2026-12-19 at dcc4ea25d0fabcee735d1e6aeace12e176272400, TOWN PAGES 5 closed there): crises, trade goods, the seam of weight, the
+  (lane/town-pages-2026-12-19 at f55417f997917629eddf7aabc0226f0a44555d44, TOWN PAGES 6 closing there; its work TC-61 to TC-82): crises, trade goods, the seam of weight, the
   cure's town-editor side (by message only; label alone in files), the person's page and a new person, the words and
   fixes since (TC-21 to TC-54). NO BUILDER IS SEATED: TOWN PAGES 3 closed at 1398195effaa, TOWN PAGES 4 at a590b400c229.
   THE TOWN CHAIR IS IDLE by THE CHAIR's word of 12:59 UTC, for the owner's strikes and merge 3's questions; a successor
   builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-4.txt is the model). The lane joins at the town editor's own
   merge, only with or after EDIT MODE 15's server units (5) and (7). A successor town chair: read TC-40 to the newest.
   THE TOWN MERGE'S ORDER, RULED (TC-60): merge 19; edit-mode at the server's (7); town-house 792a7dd090e4; town-pages
-  dcc4ea25d0fa; town-weight b958f360e5eb last. Meetings (TC-57): OutputContainer.jsx and DossierRail.jsx, "take both".
+  f55417f99791 (or its close's STATE sha); town-weight b958f360e5eb last. Meetings (TC-57): OutputContainer.jsx and DossierRail.jsx, "take both".
   NEXT ACT: when THE CHAIR sends merge 19's sha, try the whole order on it (git merge-tree, objects only) and send the one
   order with its meetings and the files under tests/security, supabase, src/components/auth.
   THE CHAIR'S WHOLE READING IS DONE (TC-56). FOR THE TOWN MERGE (TC-55, TC-56), nothing built now: (1) the first town builder

@@ -1400,3 +1400,10 @@ town chair's bounds rules otherwise.
     d19a5c9514e6, (PC) 0da4757998f6, the cycle 7ff00f42776d, the goal lines and hook d35759b945b9, the secret line
     881ce3fcf846, "Defence" f55417f99791. Seen, not the town lanes': the dossier's bookmark's "Defense", its doubled
     "Infrastructure", "Edit" under Actions. Told to THE CHAIR, with the close of TOWN PAGES 6 proposed.
+- **TC-82 THE CHAIR PASSES PUSH 7; TOWN PAGES 6 TO CLOSE; THE TOWN MERGE TAKES f55417f99791** (written 19:25 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 19:25 UTC: f55417f99791 STANDS (THE CHAIR read the line and connections-390); the builder's four
+    choices ADOPTED FOR STRIKING (a typed role as the row's honorific; the blot on an option chosen this sitting only; a
+    typed presentation's first line only; the blank person keeps its rank's band, no standing line). The three things
+    seen are not the town lanes': the doubled link and "Edit" are cured on the combined copy and reach the town lanes at
+    the town merge; the dossier's "Defense" is the spelling successor's. THE TOWN MERGE TAKES town-pages AT
+    f55417f997917629eddf7aabc0226f0a44555d44 (unless the close moves STATE). TOWN PAGES 6 told to close.
