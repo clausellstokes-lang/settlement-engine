@@ -17,4 +17,8 @@ A successor of the town chair starts from this file.
 4. A builder that closes at its line is succeeded on the same branch: the seating message by pointer to
    docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt, the models in THE CHAIR's seats/ folder; the new
    session goes to THE CHAIR at once.
-5. WHERE THE WORK STANDS: the newest TC entry, its plan and what it names as not yet read.
+5. WHERE THE WORK STANDS: TC-9 point 7 holds the whole state (built and read, paused or dropped and why, the next
+   three units); newer TC entries amend it. THE OWNER'S WORDS in the town chair's chat stand letter for letter in
+   TC-6 point 1, TC-8 point 1 and TC-9 point 1: no canon, no advancing time, the Library's control removed.
+6. A builder that says it is closed is told at once to write nothing more; no order is sent to a closed builder
+   (TC-9 point 4). The builders' sessions stand in no pushed file: THE CHAIR holds them.

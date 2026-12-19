@@ -332,3 +332,82 @@ town chair's bounds rules otherwise.
     personality's printed keys measured first, the name measured before it is built, history held.
   - 6. NO UNIT HAS GONE TO THE CHAIR for the combined copy. Whole on the record but for the question of point 2: the
     institutions' lane (add, remove, the absorbing, the quarrels' limit, the goods kinds, the crisis kinds).
+- **TC-9 THE CHAIR RULES THE REGENERATE ORDER WHOLE: THE LIBRARY'S CONTROL GOES, THE MIRROR AND THE THREE-FIELDS
+  REWRITE ARE DROPPED, (T) ALONE STANDS. STANDING AND THE TITLE ARE NOT EDITABLE. TOWN HOUSE 5 SEATED. THE WHOLE STATE,
+  FOR A COLD TAKEOVER** (written 04:21 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORD in the town chair's chat at about 04:07 UTC on 2026-12-19, letter for letter: "Yes, remove the
+    Apply Saved Configuration & Regenerate button". Sent to THE CHAIR at once. (All the owner's words in that chat, in
+    order: TC-6 point 1, TC-8 point 1, and this one.)
+  - 2. A CORRECTION OF THE TOWN CHAIR'S, said to the owner and to THE CHAIR: the control it had called "the Regenerate
+    button on a saved settlement's page" forges nothing. Read on the combined copy (lane/fifth-join-2026-12-13 at
+    5c76a110ed2d89b59ebde6da8c25565f30a126fb): it is the Library detail's control drawn "Apply Saved Configuration &
+    Regenerate" (src/components/SettlementDetail.jsx, in the edit block), whose click runs SettlementsPanel.jsx ::
+    onLoad: it loads the saved town's config (the record's request first, then the row's) and the row's four toggle
+    bags into the create page, sets the saved town as the draft and goes there; the forging is the create page's own
+    verb (copy key regenerate.cta). It was the one control found by which a saved town's settings reach the create
+    page. NOT TRACED by the town chair: the toolbar that draws that verb; other roads were searched, not read whole.
+  - 3. THE CHAIR's rulings of 03:58 and 04:19 UTC. The control goes, taken off by a builder of THE CHAIR's; the History
+    verb, the people's reroll, the draft's own verb, the narrative's paid ones and the Realm map's stay. With it gone
+    no control loads a saved town's settings into the create page, SO: THE DOOR'S MIRROR (TC-7 point 1 (4), unit D-3)
+    AND THE THREE-FIELDS REWRITE (unit T2) ARE DROPPED. (T) THE TOGGLES STANDS AS PUSHED on the institutions' lane
+    (the settings' row as the record of what a maker asked of the forge; THE CHAIR keeps it for the tick, which is the
+    simulator's and not the editor's). An edit of a saved town never changes what the create page shows. THE MIRROR'S
+    COMMIT on the people's lane (4d56382fa235110d9faaee1bef84737ccc9019c8) comes out by ONE NEW COMMIT that undoes it,
+    before that lane is named for a merge: ORDERED to TOWN PEOPLE 6; its sha goes to THE CHAIR. If THE CHAIR's builder
+    finds another road to the create page, THE CHAIR says so and the two are looked at again.
+  - 4. HOW THE MIRROR CAME TO BE BUILT TWICE (the town chair's fault): TOWN PEOPLE 5 had closed; a late message of the
+    town chair's woke it and it built and pushed the mirror after TOWN PEOPLE 6 was seated; TOWN PEOPLE 6 had built
+    its own and its push was refused. RULED: TOWN PEOPLE 6 is the lane's one writer, built on the pushed one, set its
+    own aside unpushed. THE LESSON, binding the town chair: a builder that says it is closed is told at once to write
+    nothing more, and no order is sent to a closed builder.
+  - 5. PEOPLE, a person's attributes (personAttribute.js; the kind set-person-attribute; the lister
+    personAttributeOptions). READ BY THE TOWN CHAIR (each push's diff; the cases not run) AND STANDING: the hook, the
+    goal (two parts), the presentation, the tie, the secret, the temperament and the flaw (one attribute, two parts;
+    the modifier prints nowhere and is not offered; e74bb43df01f0880e8c43a3b8876d27d03e6441d, choice 39 stands).
+    RULED: STANDING IS NOT EDITABLE (the band is the engine's working from the role and the office, the card's row is
+    worked from the ranks, the figure inside the band prints nowhere; the owner's word on derived calculations). THE
+    TITLE IS NOT EDITABLE (measured: never drawn; what stands above leaves one; a27843cb16e19e913e9a58b22c7f7d19cc94b90c
+    built it as no_option, STRUCK: no typed title is built or ordered). Both go into a list ENGINE_WORKED and answer
+    engine_worked; that push is OWED. THE NAME: measured (3,934 stored strings name a person by whole name on the
+    fourteen towns, none in the history) and ORDERED BUILT: every present line follows; history, the receipt and the
+    maker's own words held and listed; a name another carries refused; typed names under the add's bound and guard;
+    the builder says how it differs from the site's own rename and stops if the two write one field by two rules.
+    Its push ends the builder's turn with the page's codes.
+  - 6. TOWN HOUSE 5 SEATED by the town chair on lane/town-house-2026-12-18 at
+    8259879b53f793e3510edd611ea93375cdf470fc (told to THE CHAIR). ITS ORDER: (A) a measure, nothing built, of THE
+    CRISIS'S SECOND UNIT (how the forge gives a raised power its faces and whether the people's own add can make one;
+    what the memberships' writer gives a person whose power is gone; which people a removed crisis's power minted and
+    whether the people's removal takes them out; which of the people's newer files the lane lacks); (B) on the town
+    chair's word: a plain merge of the people's lane at a named sha, then the unit built.
+  - 7. THE WHOLE STATE OF THE TOWN EDITOR, for a chair that takes it over cold.
+    BUILT AND READ, institutions' lane (lane/town-house-2026-12-18 at 8259879b53f793e3510edd611ea93375cdf470fc; files
+    under src/domain/townEdit/): add-institution and remove-institution with the paired working (houseWorking.js),
+    the quarrels' limit, the unfilled seat told, THE ABSORBING, (T) the toggles; the goods kinds (houseGoods.js:
+    add-export, remove-export, add-import, remove-import; the simulator's own words only); the crisis kinds
+    (houseCrisis.js: add-crisis, remove-crisis; the powers as the working re-weighs them; people and history held);
+    the fit's lane merged in. READ WHOLE by the town chair: houseAdd.js, houseGoods.js, houseCrisis.js,
+    houseWorking.js; houseRemove.js by its diffs only (read whole earlier by THE CHAIR). KNOWN REDS there, named by
+    the builders: the style law's walker (two dead allow keys of other lanes); the goods roster's case for
+    addPerson.js (its row is on the people's lane).
+    BUILT AND READ, people's lane (lane/town-people-2026-12-18; tip a27843cb16e19e913e9a58b22c7f7d19cc94b90c at this
+    writing, moving): the one door, the delta, add-person with full detail (A1 closed), remove-person, the working
+    copy with Save and Cancel (src/store/townEditSession.js, read by THE CHAIR, not by the town chair), the
+    attributes of point 5. THE CHAIR's to read there: tests/domain/townEdit/addPersonReader.test.js.
+    PAUSED OR DROPPED, AND WHY: the tick and canon (the owner: no canon, no advancing time); the mirror and the
+    three-fields rewrite (the Library's control goes); the Save's write of the row's toggles (dropped with them); the
+    maker's former choice inside a toggle (refused by THE CHAIR: no new stored shape).
+    THE NEXT THREE UNITS: (i) people's lane: standing and the title as ENGINE_WORKED, the undoing of the mirror, the
+    name; (ii) institutions' lane: the crisis's second unit after its measure and the merge of the people's lane;
+    (iii) then both lanes named to THE CHAIR for the combined copy, with their cases by name and the known reds.
+    AFTER THAT, ON THE CHAIR'S WORD ONLY: the adding pages and a person's page (they stand on Edit mode's editing
+    page; every line a code today).
+    OWED TO THE PAGES (collected): what the page says where a maker's added institution would be forged with another
+    face (the two LEFT codes of (T) stay in code; whether a page still says them is THE CHAIR's to rule once the
+    control is gone); the read-only show of ENGINE_WORKED attributes; the option lists (institutionChoices,
+    goodChoices, houseGoods.js :: importChoices, crisisChoices, personAttributeOptions).
+    FOR LATER, nothing built: the import writer's vocabulary as one list; custom content carried to the working; the
+    pins in the working's own names; a re-rank of who stands first of a power; a typed title.
+    FOR THE OWNER THROUGH THE CHAIR, changed by nobody: late institutions never counted by the economy; services and
+    layout drawn on one stream; the incomes that do not count a hand-added good; K-2.
+  - 8. THE CHAIR warns that a STOP of the week's allowance may come within hours: every builder keeps STATE and its
+    RESUME PLAN current at every push; this record is brought current after every ruling.
