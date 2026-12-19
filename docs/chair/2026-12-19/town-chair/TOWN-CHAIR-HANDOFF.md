@@ -1009,3 +1009,15 @@ town chair's bounds rules otherwise.
     power laid earlier and dropped by the kind's working is listed against what the record held.
   - 3. THE PERSON'S PAGE: TOWN PAGES 3 measures first (the new person's plus and its files; how a maker reaches a
     person's one page today; the domain under it; the sections), nothing built until THE CHAIR has the measure.
+- **TC-37 THE PERSON'S PAGE MEASURED; FOUR PROPOSALS PUT TO THE CHAIR** (written 10:54 UTC on 2026-12-19)
+  - 1. TOWN PAGES 3's measure on 417e697fc165 (by reading; nothing built): the plus belongs in
+    src/components/new/tabs/NPCsTab.jsx, a READERS' FILE, always listed (the head, and the early return where a town
+    has no people); a card in Edit mode already draws the kit's eye and quill (one field), the secret's editor, and
+    NpcLifecycleControls, an OLD overlay editor of four facets that writes through applyUserEditAction, NOT the door;
+    no rename of a person on any page; the working copy keeps every step and Save writes all.
+  - 2. PUT TO THE CHAIR (bound 3 for the readers' file): (A) NPCsTab.jsx opened for four lines (two pluses, one mark on
+    each card opening the person's one page, one import), readers and the preview as today, held by a case red first;
+    (B) one page, several steps, one Save, Cancel throws all; (C) a new person on the same page, Role and Institution
+    first, the add the first step; (D) the old overlay editor named to THE CHAIR, nothing built on it. Sections, names
+    only: Name, Temperament, Goal, Secret, Presentation, Hook, Tie, Standing, Title (the last two read-only). THE
+    BUILDER WAITS on THE CHAIR's word.
