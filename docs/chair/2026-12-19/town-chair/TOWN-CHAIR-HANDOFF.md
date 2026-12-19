@@ -987,3 +987,10 @@ town chair's bounds rules otherwise.
   - 2. THE CHAIR's order: the seam's four things (TC-33) come before the doubled link. TOWN PAGES 3 interrupted: the
     doubled link kept aside unpushed unless already pushed whole; the four things in one push; then the doubled link;
     then the person's page on the town chair's word.
+- **TC-35 THE DOUBLED "Infrastructure" LINK IS NOT THE PAGES' LANE'S** (written 10:36 UTC on 2026-12-19)
+  - 1. Measured by TOWN PAGES 3 on its own built copy, written in its STATE at
+    8c3b48a3e7bbf524eef40d0678d8388777a4743a (STATE only; not looked at by the town chair): the adding page's bookmark
+    names "Infrastructure" once; the double is on the dossier's own Institutions page in Edit mode (SectionList.jsx
+    takes each card's margin word; the roll "The fabric of the settlement" in InstitutionsTab.jsx prints its first
+    card's class again). Neither file is the town lanes'. Named to THE CHAIR; the unit leaves the pages' lane unless
+    THE CHAIR sends it back. The pages' lane's order now: the seam's four things (in work); the person's page.
