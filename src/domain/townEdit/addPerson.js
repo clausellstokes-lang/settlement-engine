@@ -52,6 +52,7 @@ import { resolveGenerationWorldLaw } from '../../generators/generationContext.js
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
 import { RANKS } from '../../generators/people/castPowers.js';
+import { assignHandlers, criminalHousesOf, dealAllegiances } from '../people/allegiance.js';
 import { RUNG_KEYS, rungBandsForTier } from '../density/densityRungs.js';
 import { heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
@@ -218,6 +219,13 @@ function apply(settlement, change) {
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
   }
 
+  // 3a. A1, THE HIDDEN ALLEGIANCE (allegiance.js :: dealAllegiances, the forge's A2, after the memberships and before the
+  // ranks): the newcomer alone rolls, on its own stream; the town's criminal faces stand beside it, as the roll needs
+  // them, and are never dealt (a criminal face is no agent)
+  const crimHouseNames = new Set(criminalHousesOf(settlement).map((h) => String(rec(h).name || '')));
+  const crimFaces = people.filter((p) => rec(p.institution).kind === 'house' && crimHouseNames.has(String(rec(p.institution).key || '')));
+  dealAllegiances(settlement, [card, ...crimFaces], /** @type {any} */ (stream.fork('allegiance')));
+
   // 3b. A3 (the chair, 21:02 UTC on 2026-12-18): THE RANK AFTER THE LAST where the forge ranks every member of the power
   // (castPowers.js :: rankPowers ranks three a power: a power whose members all hold a rank and number fewer than three
   // takes the newcomer next; a power with no member left takes it first, so the seat is held again); every other power
@@ -228,6 +236,21 @@ function apply(settlement, change) {
   }
   const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
   card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
+
+  // 3c. A1: the newcomer's handler by the allegiance's own rule (assignHandlers, the forge's A4, after the ranks), every
+  // other person's allegiance put back as it was (the rule re-deals any allegiance whose handler is unset; copies, since
+  // it writes in place)
+  /** @type {import('./delta.js').LeftLine[]} */
+  const left = [];
+  if (card.allegiance) {
+    const kept = new Map(people.map((p) => [String(p.id), p.allegiance === undefined ? undefined : structuredClone(p.allegiance)]));
+    assignHandlers([...people, card], settlement);
+    for (const p of people) {
+      const was = kept.get(String(p.id));
+      if (was === undefined) delete p.allegiance; else p.allegiance = was;
+    }
+    if (card.allegiance && !text(rec(card.allegiance).handler)) left.push({ thing: { kind: 'person', id }, cause: 'handler_none' });
+  }
 
   // 4. THE STANDING (npcStructure.js), only the newcomer's card kept
   const standing = list(enrichNPCsWithStructure([...people, card], settlement)).find((c) => c.id === id) || card;
@@ -250,7 +273,8 @@ function apply(settlement, change) {
   const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
   for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
   delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
-  return { ok: true, settlement, delta, left: repeated ? [{ thing: { kind: 'person', id }, cause: 'dealing_repeated' }] : [] };
+  if (repeated) left.push({ thing: { kind: 'person', id }, cause: 'dealing_repeated' });
+  return { ok: true, settlement, delta, left };
 }
 
 export default { kind: ADD_PERSON, apply };

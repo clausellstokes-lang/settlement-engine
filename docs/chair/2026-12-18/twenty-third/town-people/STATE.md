@@ -39,7 +39,8 @@ and (P3).
 14. TOWN PEOPLE 3: (P2) THE WORKING COPY: `703b62e494d1c847cf55b8760061af341536cba7`, sent to the chair.
 15. CHOICE 14's TWO BOUNDS: `3f00253521ea803d00bed6c14f1b5a5e100ef174`, sent to the chair.
 16. A1's TABLE, alone: `e77aec52acf300720f331bc86fcfaf8ad0751e1b`, sent to the chair.
-17. A3, THE NEWCOMER'S RANK, with the importance band: this push.
+17. A3, THE NEWCOMER'S RANK, with the importance band: `f47d66b0f7665f452556505b108f8fb8a6f24910`, sent to the chair.
+18. A1's FIRST LINE, THE HIDDEN ALLEGIANCE: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -266,6 +267,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 
 | CHOICE 14 (a): the first birth forced to a held line, so a re-birth is drawn (births counted by a wrapped `generateSingleNPC`); the typed name, the role (or its holder's form) and the institution stand | `tests/domain/townEdit/addPersonRebirth.test.js` (one forged village, `amend-m2-2`) | GREEN at `703b62e494d1` (the bound held by construction; the case pins it) | the institution dropped on a re-birth: red; the typed name not kept on a re-birth: red; sha `9b55c52631c15618` before and after |
 | CHOICE 14 (b): every birth forced to a held line: eight births, the add stands, the line kept, `left` the newcomer under `dealing_repeated`, R1 holds | same | RED at `703b62e494d1` (the add handed no `left`) | `left` never written: red; sha equal |
+| A1, THE ALLEGIANCE: on the towns whose born people hold allegiances, 24 chained adds each: some dealt, each in the born shape (the same eight keys, veiled, covert, a criminal house), each handed a handler on the roster; R1 at every add; THE PUT-BACK: an agent whose handler stands off the roster keeps it when a newcomer is dealt | `tests/domain/townEdit/addPersonAllegiance.test.js` | RED at `f47d66b0f766` (no newcomer dealt) | the criminal faces not handed to the roll: red; the handler rule not asked: red (the case first passed it, as it took `handler_none` for an answer; tightened); the put-back dropped: red; sha `b4e45a3fe43eba94` before and after |
 | A3: on the fourteen towns, six faced houses each: the newcomer's rank in each power is the one after the last where every member holds a rank and they number fewer than three (1 where none is left), else none; its importance the band of its best rank, `minor` with none; R1 holds; some ranked and some not | `tests/domain/townEdit/addPerson.test.js` | RED at `e77aec52acf3` (no rank written) | no rank written: red; a fourth rank allowed: red; the band not read: red; sha `bc805b6b9b0b0115` before and after (taken before the one type cast the strict gate asked; no behaviour) |
 | R-7, A3: after the seat stands empty, a person added into the governing power's house holds it again (the case flipped, as the RESUME PLAN said) | `tests/domain/townEdit/removePerson.test.js` | RED at `e77aec52acf3` | no rank written: red; sha equal |
 | (P2) the copy begins, shows open, is not in the persist projection; one at a time; an unknown row, a frozen row (`settlement: null`) and a canon row refused | `tests/store/townEditSession.test.js` | the file does not load at `6088c08e74be` (no module) | (held by the cases below) |
@@ -439,7 +441,7 @@ standing) IS CARRIED ALIKE. The fields that differ:
 | `importance` | 477 | 15 | 0 | 0 | `castPowers.js :: rankPowers`, its last loop: the tier's band (`rungBandsForTier`) from the card's best rank, `minor` where it holds none; draw-free | DONE with A3: 14 and 14 after |
 | `memberships[].rank` | 175 | 14 | 0 | 0 | `rankPowers`: three per power, under its floors and a draw | DONE, A3: the rank after the last where the forge ranks every member of the power: 3 of 14 added faces after (the other powers hold unranked members) |
 | `structuralPosition`, `activeConstraint`, `settlementCondition` | 49 | 4 | 0 | 0 | `npcStructure.js :: enrichNPCsWithStructure`: the cards in the top cut by a relevance score that reads the standing | ALREADY dealt by that writer in the add (the newcomer's card alone kept); with A3's rank the newcomer is weighed as the forge weighs a card |
-| `allegiance` (its eight keys: power, house, vector, via, handler, share, veiled, covert) | 19 | 0 | 0 | 0 | `domain/people/allegiance.js :: dealAllegiances` (a roll per card on a fork keyed by its id, among the town's criminal houses with a face), then `assignHandlers`; the seam rewrites the dealt card's short goal | dealt to the newcomer alone on its own stream (the criminal faces beside it never draw), the handler by `assignHandlers` with every other allegiance put back as the removal does; the receipts not written (the birth's record). Choice 6 struck for it |
+| `allegiance` (its eight keys: power, house, vector, via, handler, share, veiled, covert) | 19 | 0 | 0 | 0 | `domain/people/allegiance.js :: dealAllegiances` (a roll per card on a fork keyed by its id, among the town's criminal houses with a face), then `assignHandlers`; the agent's goal is the ALLEGIANCE family's, dealt by `dealGoals` | DONE: dealt to the newcomer alone on its own stream (`allegiance`), the criminal faces beside it never dealt, after the memberships and before the rank as the forge orders it; the handler by `assignHandlers` after the rank, every other allegiance put back; the goal by `dealGoals`, which the add already runs after; no receipt (the birth's record); `handler_none` in `left` where none is found. MEASURED over 336 chained adds on the fourteen towns: 5 dealt (born faces: 19 of 477), each handed a handler; the hall capture (`withHallCapture`) worked out again differs after none. Choice 6 struck for it |
 | `generatedAs`, `legitimacyContribution`, `stabilityContribution`, `status` | 0 | 5 | 0 | 0 | `factionRoles.js`: the powers' minted office holders, a kind of person of its own | not owed: an added person is no minted office holder |
 | `crisisIds`, `temporary`, `temporaryKind` | 0 | 1 | 0 | 0 | `steps/resolveCrisisCast.js`: a crisis's temporary person | not owed: an added person is no crisis's temporary person |
 
@@ -474,7 +476,7 @@ battery already found at birth) and nothing else. Told to the chair.
 4. The order of a list is a change of its own (`field: 'order'`); a person added at the end moves no order.
 5. STRUCK BY A3 (the chair, 21:02 UTC): an added person's memberships carry the rank after the last where the forge
    ranks every member; the ranks the town's people hold are still not dealt again.
-6. An added person is dealt no hidden allegiance, no very rare secret, and no political overlay of the forge's
+6. (A hidden allegiance STRUCK by A1: dealt as the forge deals it.) An added person is dealt no very rare secret, and no political overlay of the forge's
    whole-cast enrichment; the "How they deal" pass of the pairs is not run for them. Each could be added as its own
    step on the newcomer's stream.
 7. A person with no institution carries `institution: null` and no memberships.
@@ -574,7 +576,8 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js`
    (51 green, about 30 s); `tests/components/townEditRemoveRender.test.jsx` (1 green, about 45 s);
    `tests/store/townEditSession.test.js` (12 green, about 5 s); `tests/build/townEditSessionLazy.test.js` (2 green);
-   `tests/domain/townEdit/addPersonRebirth.test.js` (3 green).
+   `tests/domain/townEdit/addPersonRebirth.test.js` (3 green); `tests/domain/townEdit/addPersonAllegiance.test.js` (1
+   green, about 10 s).
 3. Read the chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08`)
    for entries after Z-10 naming TOWN PEOPLE. The chair's rulings by message stand in this STATE: the removal read
    whole and standing, `seat_unfilled` accepted (22:42 UTC); the role-named face for the owner; the measure 5d ruled
@@ -585,10 +588,8 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
    the pages' builder.
 5. DONE: CHOICE 14's TWO BOUNDS (`addPersonRebirth.test.js`, `dealing_repeated`).
-6. A1's TABLE PUSHED (above); A3 DONE (rank and importance; the empty seat's case flipped). NEXT: A1's lines, by the
-   table: the hidden allegiance (`dealAllegiances` on the newcomer alone, the criminal faces beside it, then
-   `assignHandlers` with every other allegiance put back; the dealt card's short goal as the seam rewrites it; no
-   receipt), then measure and deal choice 6's other three (the very rare secret by `dealRareSecrets` with every other
+6. A1's TABLE PUSHED (above); A3 DONE (rank and importance; the empty seat's case flipped); A1's ALLEGIANCE DONE. NEXT:
+   measure and deal choice 6's other three (the very rare secret by `dealRareSecrets` with every other
    card kept; the political overlay; the pairs' "How they deal" pass), each named to the chair where its writer cannot
    deal one card; then THE SECURITY CASE (a reader's page shows of the newcomer no field it does not show of a born
    face; a find BY MESSAGE ONLY). Then (P3), a person's attributes, another option (a re-birth there never draws again an attribute the maker chose).
