@@ -576,7 +576,8 @@ town chair rules. A SUCCESSOR starts there:
 2. `git fetch origin lane/town-pages-2026-12-19`, stand at its tip, `npm ci` (the hook: `git config core.hooksPath` reads
    `.husky/_`); push only `git push origin HEAD:refs/heads/lane/town-pages-2026-12-19`; never force, never `--no-verify`, never a
    pull request.
-3. On the town chair's ruling of the quill's target: build (A) to (D) of the person's page on the frame of the other adding pages:
+3. THE TWENTY-THIRD CHAIR RULED THE QUILL AT 11:03 UTC: its ruling stands in the successor's seating message and governs this
+   point. TOWN PAGES 3 CLOSED before building it. On that ruling: build (A) to (D) of the person's page on the frame of the other adding pages:
    `TownAddingPage.jsx` gains `kind === 'person'` (with the person's id) and `'new-person'`; the working copy keeps every step
    (do not step back before a pick on this page: each pick or ask is a step; `stepBackTownEdit` stays for Cancel); the lists from
    `personAttributeOptions(base, id, attribute, { part })`, an ask `{ kind: 'set-person-attribute', id, attribute, part, ask: n }`
