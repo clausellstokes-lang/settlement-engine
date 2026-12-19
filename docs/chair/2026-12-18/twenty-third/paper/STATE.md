@@ -786,6 +786,31 @@ at 1440 and 1920): 249,243,228 on every pixel.
   one run of the new spec, green on the run of the old spec on the same build: it varies with the forged town; PAPER 6 named it red
   on the base). Lint clean on the three files.
 
+### PAPER 7, (3c): THE "JUMP TO" ROW ON THE PAGE'S OWN PAPER (the chair's order of 17:54 UTC, Z-33 point 6)
+
+- THE FINDING (the chair's, on merge 20's tree): at a phone's width the row (`.lk-sl-jump`, sticky under the site's header; shown at
+  a phone and at a desk under 80rem) sat on a flat band of the page tone, without the grain, with straight edges and a hairline
+  under it. Measured on this lane's tip: its own `background-color` the page tone, `border-bottom: 1px solid var(--_hairline)`.
+- BUILT (`src/styles/siteWash.css`, one block "PAPER 7, (3c)" after PAPER 6's, before its print block): the row's own ground and its
+  hairline give way (`background-color: transparent; border-bottom-color: transparent`; the hairline's width kept, so no box moves);
+  a layer of its own (`::before`, under its words) carries the page's paper with its grain (the same tiles, placed 2,048 px from the
+  page's own), cut by the pages' strips drawn 128 px long: the sides inward over 12 px (under the row's least padding, 16 px), the
+  top over 12 px, half past the row and half inside it, the foot 16 px past the row (the column's words passing under the docked row
+  come in through a tear). The grain in a rule of its own (the parchment's law: no parchment rule lays a gradient).
+- MEASURED FOR THE TOP (by injected sheets on the built page; the inker): a top band of 6 px (8 too) reads straight by the measure
+  (277 px at 390, 741 at 1024); 12 px drawn 128 px long reads 127 (64 px long: 277); 12 px wholly past the row pales the sub tabs'
+  chosen blot at its foot by up to 6 levels (rows 299 to 305 at 390); 8 px wholly inside lets the column's words show through under
+  the header when the row is docked (seen). Half and half: the blot's rows equal to the tip's; docked, clean in the pictures.
+- THE ROW'S LONGEST STRAIGHT RUN (the inker, the layer alone): old, the flat band's own box (its full width: 364 px at 390, 974 at
+  1024, straight by its nature); new 127 px (head at 15 per cent) at 390 and at 1024; sides 41 and 40 (the row is 52 px tall).
+- CASES, RED FIRST: `tests/build/paperEdge.test.js` one case (the ground and the hairline given way, the hairline's width kept, the
+  bands' depths, the layer's place, grain, strips, sizes and composite, no filter): red on the tip (no block), green on the cure.
+  PLANT: `border-bottom-color: transparent` taken out: red; put back, `src/styles/siteWash.css` sha256 `296665ec...3d2120` equal. By
+  name: `paperEdge` 31 of 31. On the build, by name, the same on the tip's build and the cure's: `dossier-ground` "one paper" 2 of 2;
+  `dossier-bookmarks` 3; `section-list-top` 2; `dossier-wheel` 3 of 4 on both (THE WALK red on both: not this unit's).
+- Picture: `pictures/paper7-jump-row/CONTACT-SHEET-JUMP-ROW.jpg` (390 and 1024, at rest and docked 900 px down, the tip left, the cure
+  right; each load forges its own town). At 1440 and wider the row is not drawn (the box stands): nothing there moves.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -843,6 +868,11 @@ at 1440 and 1920): 249,243,228 on every pixel.
    re-aimed with (d1), though only saved 390 was red there; (d) the reference's paper bound by the grain's spread of the token in
    `dossier-ground` and `dossier-bookmarks-box`, so a line drawn by a paper layer itself still reds the case.
 
+8. PAPER 7, (3c), FOR STRIKING: (a) the row's hairline made transparent (its width kept), since it drew a straight line under the
+   row; (b) the top's band half past the row and half inside it (the measure above); (c) the column's words come in through the foot's
+   tear under the docked row, as under the dark bar's foot; (d) the row's grain placed 2,048 px from the page's, so at rest it meets the
+   page's grain only through the torn bands (the two cannot be laid in step by a sheet: the row's place in the card is the page's own).
+
 ## FOR THE MERGER
 
 - PAPER 6, (3): `src/components/OutputContainer.jsx` TWO LINES: 886 (the card's inline `background`) and 944 (the tab area's inline
@@ -899,6 +929,9 @@ at 1440 and 1920): 249,243,228 on every pixel.
   `readOnePaper`, one style line in `madePage`), `e2e/dossier-bookmarks-box.spec.js` (two consts after `NEAR`, `offPaper` rewritten).
   No product file.
 
+- PAPER 7, (3c): `src/styles/siteWash.css` one block "PAPER 7, (3c)" after PAPER 6's block, before its print block (three rules); no
+  line of `src/components/organic/sectionList.css` or of any tab file; `tests/build/paperEdge.test.js` one case at the file's end.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
@@ -927,7 +960,9 @@ Nothing.
    new. Merge 19 is pushed at `50766d2305f39dc80220a2dde8e16ba398fc9975`: MERGE NOTHING INTO THIS LANE; the next merge takes the
    lane at its tip. The specs need e2e builds served by `vite preview` and the scratch config (tools above); the shared faces of
    `dossier-sheet-head` and `dossier-ground` need the configured server on :5174 (PAPER 5's line for it).
-   (4) THEN, LAST, NOT BEGUN (a successor starts HERE; PAPER 7's seating, the chair's word of 17:15 UTC, names the old as merge 19,
+   (3c) DONE BY PAPER 7 (see "PAPER 7, (3c)" above; ordered at 17:54 UTC, Z-33 point 6, before (4)).
+   (4) THEN, LAST, NOT BEGUN (a successor starts HERE; PAPER 7 had run the inker on both trees before (3c) was ordered and holds it
+   for the final tree: add the "Jump to" row at 390 and 1024 to the papers; PAPER 7's seating, the chair's word of 17:15 UTC, names the old as merge 19,
    `50766d2305f39dc80220a2dde8e16ba398fc9975`, NOT merge 17; NO PAINTING made, altered, resized, re-encoded or moved; re-record no
    stored picture; what moves goes FOR THE OWNER'S SIGNING; then one line "DONE" with the tip): (0) of the RESUME PLAN on the final tree, old being merge 17
    `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
