@@ -1024,9 +1024,14 @@ pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` bes
       plant (Devices.jsx's SectionFold wrapper drawn as a closed `details`) reds it; sha256 equal after. ONE CHOICE FOR STRIKING: the
       two `expect(fold.open).toBe(true)` lines read `expect(fold.open ?? true).toBe(true)`, since the wrapper is no fold and has no
       `open` (letter for letter could not hold); a section drawn as a closed fold still reds it (the plant).
-  (a) BUILT AND PUSHED, ONE RED NOT OF THE ORDER'S LAW, A STOP SENT TO THE CHAIR (see UNIT (a) below). The chair rules the
-      red (a guard of which files import the rail); the cure follows that ruling, red first. Then (b), (c), (d), (e) in order.
-      The measure asked with (a) went to the chair by message (nothing built).
+  (a) BUILT AND PUSHED (`2428b2abd13d`); its STOP RULED (the chair's word of 12:14 UTC, (1)): `dossierRailLive`'s MOUNTED BY THE
+      PAGE ALONE re-aimed (a file importing the named hook alone is no mount; the part's default, any other name, `import *`, a
+      dynamic import and the sheet stay OutputContainer's alone; two self-test lines; note "RE-AIMED (the chair's word of 12:14
+      UTC)"); green after; plant (MakerSharing.jsx importing the default) reds it, sha256 equal after. PUSHED ALONE (this push).
+      ACCEPTED FOR STRIKING by the chair: the editing page inside the bookmark's frame; the stop question at the form's head.
+      The measure: no finding; on the list TO FIX AFTERWARDS (a save made in this visit draws no Sharing page until the
+      Library's list is read), not this lane's.
+  NEXT: (b), (c) with the check (ix), (d) (measure first, the chair's line of 09:29 UTC), (e); then the pictures; then DONE.
 
 EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below where they differ). ALL FOUR UNITS DONE AND PUSHED:
   (M2) the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, (i) `editTabsServerKinds` green, (ii) the parity import green.
