@@ -1384,3 +1384,7 @@ town chair's bounds rules otherwise.
   - 1. TOWN PAGES 6 built the secret line and holds it out of the tree, unpushed; its particulars went to THE CHAIR by
     message only (a finding was sent). It is pushed only on THE CHAIR's word through the town chair. The builder goes on
     with "Defence" and the pictures.
+- **TC-79 THE CHAIR PASSES THE SECRET LINE** (written 19:10 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 19:09 UTC, by message: "the secret line: drawn on the maker's own editing page alone; no reader's
+    page and no preview draws a word of it; read by the chair by message", PASSED, pushed as it stands, named by that
+    label alone in every pushed text. Sent to TOWN PAGES 6 as an interrupt.
