@@ -152,6 +152,20 @@ BY NAME AFTER THE MERGES: `npm run lint` exit 0 (0 errors, 43 warnings); `npm ru
 unchanged. `src/lib/blotReach.js` (a body observer and resize): no budget or perf case is run on a merged copy (X-7),
 so none was read here; no ceiling raised.
 
+## THE THIRTEENTH MERGE, ROUND FIVE: A STOP, NOTHING PUSHED (the chair's order of 06:35 UTC on 2026-12-19)
+
+One lane: `lane/blot-each-2026-12-19` at `7c4345f786a9214536b950dd041674f0ca951d4b` (B2 to B4), read by name, equal.
+Merged upon `3c42b4742b95` as `f1fef5540d89` (tree `4784eec1e2e1`), NO meeting; nothing under `tests/security`,
+`supabase` or `src/components/auth` changed; the organic generator writes what is committed. THE SECURITY RUN, three
+shards on this machine, one worker each, 06:34 to about 07:10 UTC: 1/3 80 files, 4 red; 2/3 80 files, 3 red; 3/3 79
+files, none red (1 skipped). Beside the join's own two, FIVE FILES RED THAT WERE GREEN IN ROUND FOUR, each red again
+when run ALONE with one worker (the verdict): `dailyLifeReadsThePage` 3 of 4, `sessionNoticesReadThePage` 2 of 3,
+`cardFocusReadsThePage` 3 of 7, `campaignPartsReadThePage` 3 of 5, `openingPanelsReadThePage` 3 of 8, each the cases
+"what prints (or stands open) in every state of the store is what an empty store prints". Two of them run on the lane's
+own tip `7c4345f786a9` alone: red there too, the same counts. So the merged tree is PUSHED NOWHERE; the lane is
+unchanged at `3c42b4742b95` but for this STATE. A finding went to the chair by message. Lint, the build and the walkers
+were not run on that tree.
+
 ## TO FIX AFTERWARDS (the thirteenth merge's additions; none cured at the merge)
 
 (21) CURED by the fix list's push 47 (`3ba307a74`), joined at merge 7; the walker green whole after it. WAS: `tests/lint/styleLaw.walker.test.js`: two dead keys of the allow list for `the-engine` in `src/copy/en.js`
@@ -178,7 +192,9 @@ merged tree and on its base `4cf14df5cc63` alike. Nothing changed for it by this
    join's own two alone).
    PUSHED: THE THIRTEENTH MERGE, ROUND FOUR (three look lanes, the paper at `2cb1ef8fac9e` and never its P3), its
    security run in three shards on this machine (the join's own two alone).
-3. NEXT: THE NEXT ROUND (Edit mode, from one branch, `lane/edit-tabs-2026-12-18`), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
+3. ROUND FIVE STOPPED (above): `lane/blot-each-2026-12-19` at `7c4345f786a9` does not join until the chair names a
+   cured sha; then remake it upon the lane's tip by the same method and run the five files above by name first.
+4. NEXT: THE NEXT ROUND (Edit mode, from one branch, `lane/edit-tabs-2026-12-18`), named by the chair sha by sha; none of those lanes is merged before it is named. Same method as above: each lane
    read by name, the sha named merged, meetings settled only by the chair's ruling, the guarded paths checked against
    the chair's order, one security run of `tests/security` whole by name with `--maxWorkers=1` before the push (about
    77 minutes), lint and the build and the tests the order names, push by
