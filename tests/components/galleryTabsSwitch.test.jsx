@@ -67,6 +67,14 @@ function listOf(items) {
 }
 const XTOWN = { id: 's1', slug: 'xtown', name: 'Xtown', tier: 'town', netVotes: 0, viewCount: 0, commentCount: 0 };
 
+// RE-AIMED (CURES AFTER 18, unit (GT); the owner's word of about 17:17 UTC on 2026-12-19, verbatim: "And in the gallery you
+// can hide the settlements label at the top as it is redundant with the rest of the page"; the chair's ruling of 18:06
+// UTC): while the switch hides Maps and Campaigns the Gallery draws no tab row; the lone "Settlements" is not drawn.
+function noTabRow() {
+  expect(screen.queryByRole('group', { name: 'Gallery view' }), 'the tab row is drawn').toBeNull();
+  expect(screen.queryByRole('button', { name: 'Settlements' }), 'the lone "Settlements" is drawn').toBeNull();
+  expect(document.querySelector('.gx-tabs'), 'the row\'s box is drawn').toBeNull();
+}
 function tabNames() {
   const group = screen.getByRole('group', { name: 'Gallery view' });
   return within(group).getAllByRole('button').map(b => b.textContent);
@@ -92,12 +100,11 @@ describe('the switch itself', () => {
 });
 
 describe('switch off (the build as it is)', () => {
-  test('first paint: "Settlements" stands alone, chosen, and the list is drawn', async () => {
+  test('first paint: no tab row is drawn (the lone "Settlements" with it), and the list is drawn', async () => {
     listOf([XTOWN]);
     render(<GalleryPage onNavigate={vi.fn()} />);
     await screen.findByText('Xtown');
-    expect(tabNames()).toEqual(['Settlements']);
-    expect(screen.getByRole('button', { name: 'Settlements' }).getAttribute('aria-pressed')).toBe('true');
+    noTabRow();
     expect(screen.queryByRole('button', { name: 'Maps' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Campaigns' })).toBeNull();
     expect(screen.queryByTestId('maps-body')).toBeNull();
@@ -115,7 +122,7 @@ describe('switch off (the build as it is)', () => {
     expect(screen.queryByTestId('campaigns-body')).toBeNull();
     rerender(<GalleryPage onNavigate={vi.fn()} routeSlug={null} />);
     await screen.findByText('Xtown');
-    expect(tabNames()).toEqual(['Settlements']);
+    noTabRow();
     expect(screen.queryByTestId('maps-body')).toBeNull();
     expect(screen.queryByTestId('campaigns-body')).toBeNull();
   });
@@ -125,7 +132,7 @@ describe('switch off (the build as it is)', () => {
     listOf([XTOWN]);
     render(<GalleryPage onNavigate={vi.fn()} />);
     await screen.findByText('Xtown');
-    expect(tabNames()).toEqual(['Settlements']);
+    noTabRow();
   });
 });
 

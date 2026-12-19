@@ -125,7 +125,7 @@ goes to the chair first); no word and no date format changes: DONE, push 96 (the
 the owner's word, verbatim, "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
 page"; RULED: while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
 label not drawn); when the switch shows the other tabs, the row comes back as it was; drawn only, no route, no word, no other control
-moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: NEXT. If FIXES 4 had built either,
+moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: DONE, push 97. BOTH UNITS BUILT. If FIXES 4 had built either,
 the chair stops this copy by message. After both, close at the line with STATE and the RESUME PLAN current, unless the chair sends more. HELD, NOT THIS LANE'S, besides the four below: `playerFilesAtRest` and
 `houseDescReadCensus` (for the owner's signing). THE OWNER'S WORD OF ABOUT 17:00 UTC, verbatim: "Do British spelling everywhere: American
 spelling everywhere." BY THE CHAIR'S CORRECTION OF 18:06 UTC it STRIKES "American spelling everywhere": BRITISH SPELLING EVERYWHERE (the
@@ -797,7 +797,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 96 | (this commit) | CURES AFTER 18: (LD) the Library's date on one line at 390, the 14 px floor kept (red first, a plant, pictures old beside new); STATE (the spelling line corrected) |
+| 97 | (this commit) | CURES AFTER 18: (GT) the Gallery draws no tab row while the switch hides Maps and Campaigns (red first, a plant, pictures at 390 and 1440 old beside new); STATE |
+| 96 | `cb9233bada42` | CURES AFTER 18: (LD) the Library's date on one line at 390, the 14 px floor kept (red first, a plant, pictures old beside new); STATE (the spelling line corrected) |
 | 95 | `c04138678743` | CURES AFTER 18: STATE: push 94 recorded; the M19 table: no case red on merge 19 that was green before it |
 | 94 | `b8242f6aae52` | CURES AFTER 18: (M19) merge 19 `50766d2305f3` taken by one plain merge; the Guide's two meetings resolved to the lane's side by the chair's ruling of 17:19 UTC |
 | 93 | `fcc9fa93c485` | CURES AFTER 18: (R18) `evictedSaveRenewalOrder`: the notice read by its ruled start, "You were signed out", in its two probes, as the chair ruled at 16:44 UTC (test file alone, red first, a plant); STATE |
@@ -1535,6 +1536,19 @@ after. The Library's other unit files run by name: green but `libraryLivingSurfa
 Pictures, old above new, at 390: `pictures/ld/library-date-390-old-merge19.png`, `pictures/ld/library-date-390-new.png`, and merge 18's
 for reference `pictures/ld/library-date-390-merge18.png` (the dev server's "flags" box is the dev build's own, not the site's).
 FOR STRIKING: the Health column stands about 21 px further right at 390 (the date's room).
+
+PUSH 97, (GT), THE GALLERY'S LONE TAB (moved from FIXES 4 by the chair at 18:06 UTC). The owner's word, verbatim: "And in the gallery
+you can hide the settlements label at the top as it is redundant with the rest of the page". BUILT as ruled: in
+`src/components/GalleryPage.jsx` the view switch (`GalleryTabs`) draws nothing while `galleryMapsCampaignsShown()` is off (no group
+"Gallery view", no lone "Settlements", no `.gx-tabs` row with its hairline); on, the three tabs stand as before. The tab state still
+starts on Settlements, so the list is drawn as before. No route, no word, no other control moves. CASES MOVED WITH A NOTE NAMING THE
+RULING: `tests/components/galleryTabsSwitch.test.jsx` (the switch-off arms: no tab row; red on the uncured tree, 6 of 8; green after;
+plant: the row drawn again, 6 red; sha256 equal after); `tests/design/galleryListGuards.test.jsx` (the composition's anchor: the group is
+absent while the switch is off; 2 cases, red after the cure until re-aimed). The 100 Gallery test files run by name: green but
+`shareToGalleryReloadSeed` (1) and `galleryCommentsTombstone` (1), red on the uncured tree alike. Measured on the dev server (`--mode e2e`):
+merge 19 draws the row, the search 293 px from the top at 390 and 398 at 1440; after, no row, the search at 225 and 330 (the row's 68 px
+given back). Pictures, old (merge 19 `50766d2305f3`) beside new: `pictures/gt/gallery-390-old-merge19.png`, `pictures/gt/gallery-390-new.png`,
+`pictures/gt/gallery-1440-old-merge19.png`, `pictures/gt/gallery-1440-new.png` (the dev build's "flags" box is not the site's).
 
 ## CURES AFTER 17
 
@@ -2920,6 +2934,8 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- ((GT), CURES AFTER 18, by the chair's ruling of 18:06 UTC) `galleryTabsSwitch`'s switch-off arms and `galleryListGuards`' tab-group
+  anchor re-aimed to the row's absence, each with a note.
 - ((R18), CURES AFTER 18, by the chair's ruling of 16:44 UTC) `tests/ui/evictedSaveRenewalOrder.test.jsx`: the notice's probe
   "Signed out" to "You were signed out" in its two places (`2a4e0474ba`).
 - ((R18), CURES AFTER 18) `tests/domain/settlementQuickGuide.test.js`: two Norse expectations "the Town hall" to "the Assembly
