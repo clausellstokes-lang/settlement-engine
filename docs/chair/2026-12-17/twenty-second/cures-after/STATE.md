@@ -61,13 +61,7 @@ A successor on another account starts here alone.
 
 CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
 (pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
-45: the two browser cases re-pointed to absence hold TWO branches (see the section CURES AFTER 10). NEXT, IN ORDER: (3) P2's remains,
-ONE push: (a) THE PICTURES, before (the merged base `ad37110a916b`) beside after (this lane), at 1440 and 390, the nine scenes of CURES
-AFTER 9'S PLACE (1) below, AND ONE CONTACT SHEET PER WIDTH (each scene's before and after side by side, labelled), all in
-`pictures/launch-p2/`; no picture carries the two rows known by their catalogue ids nor any row of that kind; (b) first paint once on
-that build beside the merged base's, no ceiling raised, a rise FOR THE OWNER'S SIGNING; (c) THE TABLE OF FORTY ROWS written into
-`LAUNCH-CENSUS-P1.md` as one column more (what a reader sees now: hidden; drawn in its own kind; unchanged; not reachable), NOT sent.
-Send the push's full sha and go on. (4) THE LIST: the merger's items (21) and (22) of TO FIX AFTERWARDS
+45: the two browser cases re-pointed to absence hold TWO branches (see the section CURES AFTER 10). DONE, push 46: (3) P2's remains (the pictures with the two contact sheets, first paint, the census's last column; see the section CURES AFTER 10). NEXT, IN ORDER: (4) THE LIST: the merger's items (21) and (22) of TO FIX AFTERWARDS
 (`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on `lane/fifth-join-2026-12-13`, at its tip by name): (21) the style law's
 allow list's two dead keys: MEASURE which sentences they allowed and what stands there now, cure by the walker's own rule, red first; a
 sentence about prices or plans goes to the chair; (22) the arrow strip's declared marker: MEASURE AND SEND what the register declares,
@@ -301,7 +295,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 45 | (this commit) | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
+| 46 | (this commit) | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
+| 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
 | 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
 | 43 | `f2c7d3e76` | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
 | 42 | `6ceff6f3bba6` | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
@@ -947,6 +942,33 @@ CONTROLS.
   for the runner and its server, once): 3 of 3 green (the paint case; (a) at 1024 and 1440), the old assertions whole. CROSS (the
   runner reading shown, its server forced hidden): 3 of 3 red, so the branches assert different things and the reading decides.
 
+PUSH 46, THE CHAIR'S WORD (3): P2'S REMAINS.
+- (a) THE PICTURES, in `pictures/launch-p2/` (38 files): `<scene>-<width>-before.png` and `-after.png` for nine scenes at 1440 and
+  390, and `contact-sheet-1440.png`, `contact-sheet-390.png` (each scene's before beside after, labelled; look at these first).
+  BEFORE: the merged base `ad37110a916b`; AFTER: this lane at `c39425447112`. Each built `vite build --mode e2e` (the Gallery from a
+  second build of each tree with the configured backend's dummy settings, its answers fixed by the script), served by `vite
+  preview`, the clock and the random stream fixed (`e2e/support/pageProof.js` `stillInit`), motion reduced. The scripts that made
+  them are filed: `tools/launchP2Pictures.shots.mjs`, `tools/launchP2Pictures.sheet.mjs` (records, not tests). The scenes:
+  `library-frozen` (three active, one frozen by the plan); `pricing` (the whole page, the window as tall as the page);
+  `account-subscription` (free; the whole page); `dossier-actions` (the maker's page with its Actions box); `gallery` (a Gallery
+  settlement's page, signed out); `narrative`; `rumors` (World, then "Rumors & News": the desktop strip at 1440, the phone strip at
+  390); `launch-dialog`; `campaign-menu` (a premium viewer, one folder; the menu opened where it is drawn). WHAT THE PICTURES SHOW
+  THAT THE PLAN DID NOT FORESEE: (i) THE NARRATIVE BUTTONS AND THE WELCOME CARD ARE NOT DRAWN on this build's maker page, before or
+  after (the header strip's flag is off, and the rail's narrate line is hidden while purchases are closed by `hideNotYetUsable`):
+  the scene shows the place; rows 21 and 22 are held by their unit cases. (ii) NO PLAIN "At launch" LINE IS DRAWN on any page the
+  script reached (the maker's page, a draft signed out and signed in, a Gallery visit): `hideNotYetUsable` folds them on the maker's
+  page. So the dialog was opened BEFORE from the frozen row's "Export PDF" (row 2, a gated Button), and AFTER that door is hidden and
+  the dialog cannot be reached from a page drawn today: the after picture is the same row with nothing to press (row 39's OK in its
+  own kind is held by its unit case). (iii) The Actions box on the maker's page holds "Share" alone, before and after. The rows
+  known by their catalogue ids: asked of the chair by message; nothing of the pictures was chosen to carry or leave any row of a
+  catalogue.
+- (b) FIRST PAINT, once, `npx vite build` then `VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` in each tree: raw
+  1,322,978 against the merged base's 1,322,866 (+112); gzip 415,798 against 415,781 (+17); Brotli 348,462 against 348,341 (+121);
+  the engine chunk 950,002 in both. Ceilings 1,175,492 / 373,999 / 313,994 / 909,928, all four already red on the base (L25); none
+  raised. The rise is FOR THE OWNER'S SIGNING. (`CampaignFolder.jsx` is not in first paint; the rise is part 1's switch and Button.)
+- (c) THE TABLE OF FORTY ROWS: `LAUNCH-CENSUS-P1.md` carries one column more, "what a reader sees now (P2, pushes 41 to 44)", on all
+  41 rows (40 and 27a). Not sent by message.
+
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
 THE RULING, as received: WHILE THE SWITCH IS OFF, THE LAUNCH SKIN IS DRAWN NOWHERE. (A) a control that only launch opens is not
@@ -1355,6 +1377,9 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (CURES AFTER 10, push 46) FIRST PAINT ON THE MERGED TREE WITH P2: raw +112, gzip +17, Brotli +121 bytes beside the merged base
+  `ad37110a916b`, a closure already over its ceilings (L25); `tests/build/vendorPdfLazy.test.js` holds it; no ceiling raised.
 
 - (CURES AFTER 8, the chair's word (2) of 23:43 UTC on 2026-12-18) THE LEGITIMACY WORD, HELD FOR THE OWNER, NOTHING BUILT. The word
   (`powerStructure.publicLegitimacy.label`, with `.governanceFractured`) is stored at birth as the band of the score. EIGHT WRITERS
