@@ -171,3 +171,7 @@ by itself; the next chair rules on each step.
    row's state, taken on merge 17; CENSUS 1 closed (point 2). The start files of FIXES 1 and FIXES 2 filed; they are
    seated after it (point 3). The Guide's line on sharing names the Sharing page, for striking (point 4). EDIT MODE 16
    at work on (3b) (point 5). Merge 18 at work (point 6).
+27. SINCE Z-27 (2026-12-19): READ Z-27 FIRST, THEN Z-26 AND Z-25. Merge 18 was STOPPED by its security run (a case
+   green on merge 17, red with the edit-mode lane) and is being made again without that lane (point 6); the server
+   builder cures that case first, and its lane joins at merge 19 (point 7). The fix builders' first classes stand
+   (points 8 and 9). The Compendium's Operations section is hidden by one switch, for striking (point 10).

@@ -3446,3 +3446,86 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     this entry); master `813e14228b42`.
   - 9. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-27 FIXES 1 AND FIXES 2 SEATED AND THE INTAKE RULED; PAPER 5 CLOSED WITH THE JOINT MEASURED AND PAPER 6 SEATED;
+  THE COMPENDIUM'S ROWS KEEP EVERY LETTER ON THE INK; THE BOOKMARK'S ONE-SPOT CASE RULED; MERGE 18 STOPPED BY ITS
+  SECURITY RUN AND MADE AGAIN WITHOUT THE EDIT-MODE LANE; THE FIX BUILDERS' FIRST CLASSES STAND (written 14:44 UTC on
+  2026-12-19).**
+  - 1. Z-26 IS PUSHED: the record stood at `68d7b12406cda3b70e913b89d218591740382402` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-26 AND Z-25. No word of the owner's has come since Z-20.
+  - 2. FIXES 1 AND FIXES 2 SEATED (14:13 and 14:14 UTC), each from the seventeenth merge on a lane of its own, by the
+    start files filed with Z-26; their seating messages are filed beside this entry. FIXES 1's intake, measured
+    against the census's own data, RULED BY THE CHAIR (14:20 UTC): the landing's rows seen behind the sign-in dialog
+    are a slip of the census, the landing being the owner's ruling (T-49 point 6): OUT; the map's rows: OUT; the two
+    money pages' rows: OUT, as ruled at 12:59; the rows on a settlement's page, a reader's included: NOT NOW; the
+    sign-in dialog's two tabs: built by WORDS NEW 2 for merge 18, not built again; the rows in lines WORDS NEW 2
+    changed: its lines stand as ruled, not built. THE CHROME IS ONE: the phone's bar and the footer's ribbon are drawn
+    the same on every page, so a fix of them is not a fix of a settlement's page: TAKEN WHOLE, on every page where
+    each is drawn, no word moved. Its other rows of class (i) are built in one push, then class (v) in one push; the
+    two rows of class (v) inside the sign-in dialog are read whole by the chair before they join.
+  - 3. THE PAPER. PAPER 5 CLOSED at its line (`8a174fde07f92abd7e5b6f96e1fbf3970f53e3e4`, then a note of its STATE at
+    `8f0beaee69e4244af7b16830bf9f3f5b52738f01` with the chair's messages it read after its close). The joint of the
+    bar and the box, MEASURED, NOT CURED: on the base 8 of 8 green, on its tip about 4 of 8 red, two straight rows
+    beyond the sheet on the dark painting (at the bar's top, the end of the page layer's head fade; on the box's side
+    at the bar's foot, the end of the box layer's top fade, which comes and goes with the page's number). The red is
+    the lane's own. PAPER 6 SEATED (14:19 UTC) from that tip, its seating message filed beside this entry: FIRST the
+    joint, cured with no assertion moved and no ceiling raised, after measuring the joint on what the eighteenth merge
+    holds of the lane (cure 1b); then the grain under a settlement's page and the bookmark's box, with the scroll's
+    limit; then the last contact sheet. The sheet's law and the design files are run by name before every push (a
+    shadow once passed the hook, mended in cure 1b).
+  - 4. THE LIST TO FIX AFTERWARDS (CURES AFTER 16). Push 80, (5c) (`69c04bef4f31976e250ddd41be4e15c320fcbed8`), read
+    (14:15 UTC): IT STANDS: on the Compendium's rows of options every letter of an option pressed, greyed by the
+    pointer on another, or under the pointer, stands on its ink, at 1440 and at 390; THE LETTERS WIN, so each row of
+    seven options wraps evenly, four above three, no option alone on a line; no two blots share a pixel (48 pairs,
+    none). Three choices for striking: the padding set where the shared button takes it; the grey state counted; one
+    padding for both widths. Said to the owner, for striking. Next: (32), then (31) by message.
+  - 5. THE ONE BRANCH OF EDIT MODE (EDIT TABS 7), its measure (f), sent by message: with the section links folded, at
+    1440 by 560 every action of a made draft is seen and pressed; at 1440 by 360 one action and its question mark fall
+    under the footer's strip, old and new alike. RULED (14:16 UTC): the short-window case of the bookmark's one-spot
+    spec asks for the refinement the owner struck (Z-18 point 12): nothing is built for it, and the case stays as it
+    is, RED BY THE OWNER'S STRIKE. Its first case is red because a free maker's saved page draws no actions part since
+    the bookmark lost "Edit" by the owner's order of about 07:45 UTC: it is re-aimed by that order, as its own small
+    push, every other assertion kept. Next: the phone's jump field (picture 45), that re-aim, then the pictures.
+  - 6. MERGE 18 STOPPED (14:38 UTC), AS THE RULE SAYS. In its security run one security case,
+    `tests/security/closeHead214.pglite.test.js` (two of its twelve cases), green on the seventeenth merge, was red on
+    the merged tree and red on the edit-mode lane's named tip `13796e3dc0736e1194b2105976fa83fbff8e6f55` alone.
+    Nothing of that tree is pushed. The run's other reds were the known ones alone. RULED (14:41 UTC): merge 18 is
+    made again upon the combined copy's tip without the edit-mode lane, of the four other lanes at their named shas
+    (edit-tabs `6cecf537`, words `151d8037`, cures-after `16679644`, paper `2ada639a`; none of them holds a commit of
+    the edit-mode lane), with the whole run again. The edit-mode lane joins at merge 19, and only with that case cured
+    by its own builder, under one bound: nothing the server holds back today is sent again.
+  - 7. THE SERVER HALF (EDIT MODE 16). (3b) RULED (14:41 UTC): its law reads "each row unchanged, and the order
+    unchanged wherever the read's own order fixes it"; it is pushed as built. Then, FIRST, the case that stopped merge
+    18: measured, its cure proposed by message and pushed only on the chair's word. Then (5) and (7), as ordered.
+  - 8. FIXES 2, CLASS (iii), at `97be6a9069e0fbdaf791de676079218cadf3947d`: IT STANDS (read 14:37 UTC). The Go-to
+    dialog's chosen row is drawn by the chosen blot, no box; spoken names begin with their printed words. One row is a
+    money row's spoken name (the credits row): read first by the chair; no figure, price or promise moved; a money row
+    comes as a STOP first from now on. Its STOPs, ruled: page names are proper names and keep their capitals (NOT A
+    FIX, for striking); a row that needs a guard's register row: NOT NOW; the money fields of the account's caps: NOT
+    NOW, held for the owner; a row on a page ruled out: OUT. Next, class (iv): the marks in one form, the straight one
+    (FOR STRIKING), and the American spelling.
+  - 9. FIXES 1, CLASS (i), at `eb2da17ad57e9f3d05111feaa1c1086dad723448`: IT STANDS (read 14:43 UTC). Ink and sizes
+    brought to their floors, measured old and new at 1440 and 390, no word moved; the plans' lines on the Forge at the
+    day's cap read first by the chair (size only). Next, class (v): the sign-in form's two actions drawn as the site's
+    blot (read whole by the chair before they join) and the Gallery's lone tab; the two switches on Data and privacy
+    are consent: NOT NOW, held for the owner. The Go-to dialog's row of class (v) is FIXES 2's, built in its line.
+  - 10. THE LIST TO FIX AFTERWARDS (CURES AFTER 16). Push 81, (32), at `50898f3c27d02198ee63f15a7c70173426045d57`: IT
+    STANDS (read 14:43 UTC), FOR STRIKING: the Compendium's Operations section is hidden by one switch, drawn only: no
+    tile, no section page, no A to Z entry, no search hit; its addresses land on the front page; the prerender and the
+    sitemap leave it out; the manifest and its data are unchanged. Next: (32b) the About page's paragraph that names
+    that section is drawn only while the switch is on, no word moved; then (31) by message; then (33): five cases red
+    on the seventeenth merge's tip, found by the fix builders, measured by name on merge 18 and cured where a merge
+    broke them.
+  - 11. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 17 (merge 18 made again); EDIT
+    MODE 16; EDIT TABS 7; CURES AFTER 16; PAPER 6; FIXES 1; FIXES 2; TOWN CHAIR 2 (waiting): eight. Closed since Z-26:
+    PAPER 5.
+  - 12. THE TIPS at 14:44 UTC: the record `68d7b12406cd` before this entry; the combined copy `f57be2a5b556` (merge 17
+    with the merger's note; merge 18 being made again); edit-mode `08caa363e9fe` (EDIT MODE 16 at work; joins at merge
+    19); edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `8ef017752fde` (EDIT TABS 7 at
+    work); cures-after `6ef6d503f323` (CURES AFTER 16 at work); paper `8f0beaee69e4` (PAPER 6 at work); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `a590b400c229` (TOWN PAGES 4 closed); town-chair `ee3b03840869` (TOWN CHAIR 2, waiting);
+    town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed); census
+    `46e94ce55622` (CENSUS 1 closed); fixes `eb2da17ad57e` (FIXES 1 at work); fixes-2 `97be6a9069e0` (FIXES 2 at
+    work); master `813e14228b42`.
+  - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
