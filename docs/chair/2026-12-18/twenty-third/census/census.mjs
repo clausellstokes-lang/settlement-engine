@@ -180,7 +180,7 @@ function makeClassifier(src, record) {
   const vocab = new Set(); for (const x of src.ui) for (const w of x.toLowerCase().match(/[a-z]+/g) || []) vocab.add(w);
   const exact = (t) => { const b = t.replace(/[.:,;!?]+$/, '').trim(); return src.ui.has(t) || src.ui.has(b) || uiLower.has(b.toLowerCase()); };
   // every word of a line, a glued pair ("NameRole") split at its capital, is a word the app's own source writes
-  const allInVocab = (t) => (t.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z]+/g) || []).every((w) => vocab.has(w));
+  const allInVocab = (t) => (t.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').toLowerCase().match(/\p{L}+/gu) || []).every((w) => vocab.has(w));
   const fn = (t) => {
     const ui = isUi(t); const town = holdsTown(t); const cat = src.cat.has(t);
     if (town && !ui) return 'town';
@@ -305,17 +305,17 @@ function finish(s, p, w, classify) {
     // ON A SETTLEMENT'S PAGE an unsure string is written only where it is a short piece of the frame (a control, a
     // label, a name a device reads) of six words or fewer; any other unsure string there is held: counted, never written
     const frameKinds = /^(action|section link|link|field|field placeholder|hover note|spoken name|page title|label|heading|hint|state line|error|empty state)$/;
-    if (source === 'unsure' && (p.surface === 'dossier' || p.surface === 'landing') && (!frameKinds.test(r.kind) || words(r.text) > 6)) source = 'unsureHeld';
+    if (source === 'unsure' && (p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home/.test(r.comp || '')) && (!frameKinds.test(r.kind) || words(r.text) > 6)) source = 'unsureHeld';
     // ON A SETTLEMENT'S PAGE AND THE LANDING a line that is not an app literal word for word is written only when every
     // word of it is a word the app's own source writes: a town's name glued into a frame, or a draft whose record the
     // script does not hold, is held
-    if ((p.surface === 'dossier' || p.surface === 'landing') && (source === 'app' || source === 'unsure') && r.text && !r.text.startsWith('(') && ((!classify.exact(r.text) && (r.kind === 'prose' || !classify.allInVocab(r.text))) || classify.inRecord(r.text))) source = 'unsureHeld';
+    if ((p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home/.test(r.comp || '')) && (source === 'app' || source === 'unsure') && r.text && !r.text.startsWith('(') && ((!classify.exact(r.text) && (r.kind === 'prose' || !classify.allInVocab(r.text))) || classify.inRecord(r.text))) source = 'unsureHeld';
     r.source = source;
     if (source === 'town' || source === 'catalogue' || source === 'unsureHeld') {
       counted[source].rows += 1; counted[source].words += words(r.text);
       r.words = words(r.text); delete r.text; delete r.of; delete r.fieldLabel; delete r.fieldHint; delete r.placeholder; delete r.href;
     }
-    if (r.of && (p.surface === 'dossier' || p.surface === 'landing') && !r.of.startsWith('(') && !classify.exact(r.of) && !classify.allInVocab(r.of)) r.of = '(not written: not the app\'s own words)';
+    if (r.of && (p.surface === 'dossier' || p.surface === 'landing' || /data-wash=home/.test(r.comp || '')) && !r.of.startsWith('(') && !classify.exact(r.of) && !classify.allInVocab(r.of)) r.of = '(not written: not the app\'s own words)';
     if (r.of && classify(r.of) !== 'app' && (p.surface === 'dossier' || p.surface === 'landing' || classify(r.of) === 'town')) r.of = '(not written: not the app\'s own words)';
     for (const k of ['fieldLabel', 'fieldHint', 'placeholder']) if (r[k] && classify(r[k]) !== 'app' && p.surface === 'dossier') r[k] = '(not written)';
     rows.push(r);
@@ -414,7 +414,9 @@ export const WALKS = {
   async editMode(page, p, h) {
     await page.locator('[role="tabpanel"]').first().waitFor({ timeout: 30000 });
     const opened = await ACTIONS.enterEdit(page);
-    if (!opened) return [{ ...(await read(page, p.id, `${p.name} (Edit mode NOT entered)`)), unreached: [{ name: `${p.name}`, reason: 'no control named "Edit" found in the bookmark or its menu' }] }];
+    // from merge 17 (EDIT TABS 6 unit (b)) Edit mode is always on for the maker on the own saved page: its marks are the sign
+    if (!opened && await page.locator('.ek-marks--edit').first().isVisible().catch(() => false)) { /* already in Edit mode */ }
+    else if (!opened) return [{ ...(await read(page, p.id, `${p.name} (Edit mode NOT entered)`)), unreached: [{ name: `${p.name}`, reason: 'no control named "Edit" found in the bookmark or its menu' }] }];
     await page.waitForTimeout(600);
     const out = await WALKS.dossierTabs(page, { ...p, action: null }, h);
     const unreached = out[out.length - 1].unreached || [];
@@ -446,7 +448,10 @@ export const WALKS = {
     const opened = await page.evaluate(() => { let n = 0; for (const d of document.querySelectorAll('[data-sharing-form] details:not([open])')) { d.open = true; n += 1; } return n; });
     if (opened) { await page.waitForTimeout(300); out.push(await read(page, `${p.id}~folds-open`, `${p.name}, the Sharing form with every fold opened`)); }
     try {
-      await page.getByRole('button', { name: 'Preview as reader', exact: true }).first().click({ timeout: 5000 });
+      // from merge 17 the Sharing form's presses stand in the bookmark (EDIT TABS 6 unit (a)); at a phone, in its menu
+      const pv0 = page.getByRole('button', { name: 'Preview as reader', exact: true }).first();
+      if (!(await pv0.isVisible().catch(() => false))) await ACTIONS.openBookmarkMenu(page);
+      await page.getByRole('button', { name: 'Preview as reader', exact: true }).filter({ visible: true }).first().click({ timeout: 5000 });
       await page.waitForTimeout(1500);
       if (!(await page.locator('[data-reader-preview]').first().isVisible().catch(() => false))) {
         out.push(await read(page, `${p.id}~preview-pressed`, `${p.name}, after "Preview as reader" is pressed (the preview did not open)`));

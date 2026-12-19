@@ -9,16 +9,16 @@
  * tree's own engine from a fixed seed, pageProof.saveRecord, id proof-save-1; 'anonCap'); action (census.mjs ACTIONS);
  * walk (census.mjs WALKS: single, withOpeners, dossierTabs, editMode, sharing); part; surface (the page's kind, for
  * the rule of narrow and wide: Z-14 point 5); moves (the builders whose orders after the sixteenth merge move rows of
- * this page, as the chair's word of 11:36 UTC on 2026-12-19 names them).
+ * this page, as the chair's word of 13:46 UTC on 2026-12-19 names them, after the seventeenth merge).
  */
 import { COMPENDIUM_SECTION_SLUGS } from '../../../../../src/lib/compendiumSections.js';
 
 export const WIDTHS = Object.freeze([1440, 390]);
 const SAVED = '/settlements/proof-save-1';
-const P = (o) => Object.freeze({ who: 'anon', server: 'e2e', walk: 'single', moves: ['PAPER 4'], ...o });
+const P = (o) => Object.freeze({ who: 'anon', server: 'e2e', walk: 'single', moves: ['PAPER 5'], ...o });
 
-const MOVES_DOSSIER = ['EDIT TABS 5', 'PAPER 4', 'CURES AFTER 15'];
-const MOVES_EDIT = ['EDIT TABS 5', 'PAPER 4', 'TOWN PAGES 4'];
+const MOVES_DOSSIER = ['EDIT TABS 7', 'PAPER 5', 'CURES AFTER 16'];
+const MOVES_EDIT = ['EDIT TABS 7', 'PAPER 5', 'the town editor\'s lanes'];
 
 const RAW = [
   // ── P1 the site's own pages ──
@@ -37,11 +37,11 @@ const RAW = [
   { id: 'realm', name: 'The Realm, behind its door', path: '/realm', who: 'free', part: 'P1', surface: 'door' },
   { id: 'map', name: 'The World Map address, behind its door', path: '/map', who: 'free', part: 'P1', surface: 'door' },
   { id: 'workshop', name: 'The Workshop address', path: '/workshop', who: 'free', part: 'P1', surface: 'unknown' },
-  { id: 'compendium', name: "The Compendium's front page", path: '/compendium', part: 'P1', surface: 'wide', moves: ['PAPER 4', 'CURES AFTER 15'] },
-  ...COMPENDIUM_SECTION_SLUGS.map((s) => ({ id: `compendium-${s}`, name: `The Compendium section ${s}`, path: `/compendium/${s}`, part: 'P1', surface: s === 'custom' ? 'door' : 'narrow', who: s === 'custom' ? 'paid' : 'anon', walk: 'withOpeners', moves: ['PAPER 4', 'CURES AFTER 15'] })),
-  { id: 'compendium-entry', name: 'A Compendium entry (arch-merchant-republic)', path: '/compendium/arch-merchant-republic', part: 'P1', surface: 'narrow', moves: ['PAPER 4', 'CURES AFTER 15'] },
-  { id: 'gallery-empty', name: 'The Gallery with nothing listed', path: '/gallery', part: 'P1', surface: 'wide', moves: ['PAPER 4', 'CURES AFTER 15'] },
-  { id: 'gallery', name: 'The Gallery with six listings', path: '/gallery', server: 'configured', part: 'P1', surface: 'wide', walk: 'withOpeners', moves: ['PAPER 4', 'CURES AFTER 15'] },
+  { id: 'compendium', name: "The Compendium's front page", path: '/compendium', part: 'P1', surface: 'wide', moves: ['PAPER 5', 'CURES AFTER 16'] },
+  ...COMPENDIUM_SECTION_SLUGS.map((s) => ({ id: `compendium-${s}`, name: `The Compendium section ${s}`, path: `/compendium/${s}`, part: 'P1', surface: s === 'custom' ? 'door' : 'narrow', who: s === 'custom' ? 'paid' : 'anon', walk: 'withOpeners', moves: ['PAPER 5', 'CURES AFTER 16'] })),
+  { id: 'compendium-entry', name: 'A Compendium entry (arch-merchant-republic)', path: '/compendium/arch-merchant-republic', part: 'P1', surface: 'narrow', moves: ['PAPER 5', 'CURES AFTER 16'] },
+  { id: 'gallery-empty', name: 'The Gallery with nothing listed', path: '/gallery', part: 'P1', surface: 'wide', moves: ['PAPER 5', 'CURES AFTER 16'] },
+  { id: 'gallery', name: 'The Gallery with six listings', path: '/gallery', server: 'configured', part: 'P1', surface: 'wide', walk: 'withOpeners', moves: ['PAPER 5', 'CURES AFTER 16'] },
   { id: 'gallery-hub-war', name: 'A Gallery hub (at war)', path: '/gallery/at-war', server: 'configured', part: 'P1', surface: 'wide' },
   { id: 'gallery-hub-terrain', name: 'A Gallery hub (riverside)', path: '/gallery/terrain/riverside', server: 'configured', part: 'P1', surface: 'wide' },
   { id: 'gallery-hub-tier', name: 'A Gallery hub (town)', path: '/gallery/tier/town', server: 'configured', part: 'P1', surface: 'wide' },

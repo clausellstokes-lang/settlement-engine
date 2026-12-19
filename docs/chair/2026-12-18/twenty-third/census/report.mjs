@@ -27,10 +27,10 @@ const isDossier = (st) => st.surface === 'dossier';
 const moved = (st, r) => {
   const m = new Set();
   const c = (r && r.comp) || '';
-  if (/lk-dr|lk-sl|lk-act|sharing|lk-share/i.test(c) || (isDossier(st) && r && /^(Pages|Preview as reader|Exit preview|Share|Update shared page|Edit)$/.test(r.text || ''))) m.add('EDIT TABS 5');
-  if (r && /wash|paper|parchment/.test(c)) m.add('PAPER 4');
-  if (/^(compendium|gallery)/.test(st.page) || /lk-secfold|cx-/.test(c)) m.add('CURES AFTER 15');
-  if (/town|ek-|adding/i.test(c) && st.part === 'P3') m.add('TOWN PAGES 4');
+  if (/lk-dr|lk-sl|lk-act|sharing|lk-share/i.test(c) || (isDossier(st) && r && /^(Pages|Preview as reader|Exit preview|Share|Update shared page|Edit)$/.test(r.text || ''))) m.add('EDIT TABS 7');
+  if (r && /wash|paper|parchment/.test(c.split(' < ')[0])) m.add('PAPER 5');
+  if (/^(compendium|gallery)/.test(st.page) || /lk-secfold|cx-/.test(c)) m.add('CURES AFTER 16');
+  if (/town|ek-|adding/i.test(c) && st.part === 'P3') m.add('the town editor\'s lanes');
   for (const x of st.moves || []) if (!r) m.add(x);
   return [...m].join(', ');
 };
@@ -52,11 +52,11 @@ const counted = { town: 0, catalogue: 0, unsureHeld: 0 }; const countedWords = {
 for (const st of states) for (const k of Object.keys(counted)) { counted[k] += st.counted[k].rows; countedWords[k] += st.counted[k].words; }
 P('# THE CENSUS OF THE SITE\'S LOOK AND WORDS (CENSUS 1)');
 P('');
-P(`The built site at \`${index.head}\` (the sixteenth merge, \`lane/fifth-join-2026-12-13\`), two production builds in mode e2e served locally, read by \`census.mjs\` beside this file from ${index.startedUtc} to ${index.endedUtc} (UTC). Parts in this report: ${parts ? [...parts].join(', ') : 'all'}. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.`);
+P(`The built site at \`${index.head}\` (a tip of the combined copy \`lane/fifth-join-2026-12-13\`: the sixteenth merge was \`f3ae7b029160\`, the seventeenth \`e194d5ee4a66\`), two production builds in mode e2e served locally, read by \`census.mjs\` beside this file from ${index.startedUtc} to ${index.endedUtc} (UTC). Parts in this report: ${parts ? [...parts].join(', ') : 'all'}. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.`);
 P('');
 P(`STATES ${states.length} (pages ${new Set(states.map((s) => s.page)).size}, at 1440 and 390). ELEMENTS ${total} over all states (${all.length} once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written ${written}; counted and never written: the town's ${counted.town} (${countedWords.town} words), the catalogue's ${counted.catalogue} (${countedWords.catalogue} words), unsure and held on a settlement's page or the landing ${counted.unsureHeld} (${countedWords.unsureHeld} words). Unreached: ${index.unreached.length} (R6).`);
 P('');
-P('HOW TO READ IT. A place is `state@width`; the states are listed in R6. "Moved by" names the builders whose orders after the sixteenth merge move that row or that page (EDIT TABS 5: the bookmark\'s actions; PAPER 4: the paper; CURES AFTER 15: the list TO FIX AFTERWARDS; TOWN PAGES 4: the town editor\'s pages), by the chair\'s word of 11:36 UTC on 2026-12-19: a row so marked may be a thing being built, not a fault. The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.');
+P('HOW TO READ IT. A place is `state@width`; the states are listed in R6. "Moved by" names the builders at work after the seventeenth merge that move that row or that page (EDIT TABS 7: the bookmark and the Sharing form; PAPER 5: the paper\'s style files; CURES AFTER 16: the Compendium\'s page; the town editor\'s lanes), by the chair\'s word of 13:46 UTC on 2026-12-19: a row so marked may be a thing being built, not a fault. The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.');
 P('');
 
 // ───────── R1 ─────────
@@ -296,7 +296,7 @@ const aggP = new Map(); for (const { st, p } of bare) { const k = p.id; if (!agg
 P(`### (c) Paper layers: ${papers.length} seen (200 by 120 px or larger); with no mask at the edge ${bare.length}, in ${aggP.size} components`);
 P('');
 P('| paper layer | times | where (first five) | moved by |'); P('|---|---|---|---|');
-for (const [k, e] of [...aggP.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 80)) P(`| ${cell(k)} | ${e.n} | ${cell([...e.pages].slice(0, 5).join(', '))}${e.pages.size > 5 ? ` +${e.pages.size - 5}` : ''} | PAPER 4 |`);
+for (const [k, e] of [...aggP.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 80)) P(`| ${cell(k)} | ${e.n} | ${cell([...e.pages].slice(0, 5).join(', '))}${e.pages.size > 5 ? ` +${e.pages.size - 5}` : ''} | PAPER 5 |`);
 P('');
 P('### (d) Widths at 1440 (the first state of each page)');
 P('');

@@ -39,7 +39,15 @@ stored copy, golden, picture or ceiling).
   nothing of the product changes; the chair rules it. Classes (i) floors 91 rows, (ii) one word 10 (2 proposed, 8 NOT
   THE LIST'S THING), (iii) case and spoken names 64, (iv) marks 48, (v) boxes and words on two kinds of control 31,
   (vi) paper 45 (all HELD); 289 rows, 114 HELD. Point 4 (the operation manifest on the Compendium) named, not fixed.
-  The sha is the commit that adds this line.
+  Pushed at `158831121d1eccce6558249ed23fb9137f8300e8`.
+- MERGE 17 TAKEN AND THE TABLE REWRITTEN BY THE RULING: the census run again on `e194d5ee4a664675130be0dfd1dfc492131a8cfe`
+  (74 pages, 370 states; Edit mode now always on for the maker on the own saved page, the Sharing form's presses in
+  the bookmark: the walk taught both); `CENSUS.md` and `data/` now hold merge 17; `FIXES.md` rewritten with each row's
+  state: 286 rows; TAKEN by FIXES 1 64, by FIXES 2 47 (2 of them lines shared with (i) or (v)); HELD 62; NOT NOW 88;
+  NOT A FIX 11; NO FIX PROPOSED 14. Two leaks found and closed before this push: the sign-in pages draw the landing's
+  sample behind them (its rows now take the landing's rule), and a sample person's name with accented letters passed
+  the word check (words are now read as any letters). The earlier pushes' data held that sample name on the sign-in
+  pages; the files now pushed do not. The sha is the commit that adds this line.
 
 ## THE CHAIR'S RULING OF THE TABLE OF FIXES (12:59 UTC on 2026-12-19, by message; 158831121d1e received)
 
@@ -107,8 +115,16 @@ For a successor on another account, holding none of this account's messages.
 6. Commit by explicit paths under `docs/chair/2026-12-18/twenty-third/census/`; push by
    `git push origin HEAD:refs/heads/lane/census-2026-12-19` (never forced, never --no-verify); send the chair the
    full sha with the counts.
-6b. AFTER THE RULING (see THE CHAIR'S RULING above): wait for merge 17's sha from the chair; then steps 3 to 6 on that
-   tip, then `fixes.mjs` taught the ruling's states, then push and the counts.
+6b. AFTER THE RULING (see THE CHAIR'S RULING above). MERGE 17 CAME at 13:46 UTC: `e194d5ee4a664675130be0dfd1dfc492131a8cfe`
+   on `lane/fifth-join-2026-12-13` (its package files equal the sixteenth merge's). Build it in a worktree OUTSIDE the
+   tree (`git worktree add --detach <scratch>/m17 e194d5ee4a66`, `ln -s <checkout>/node_modules <scratch>/m17/node_modules`),
+   `census.mjs build --tree <scratch>/m17 --work <scratch>/work17`, take P1, P2, P3 with `--tree <scratch>/m17`, then
+   `report.mjs --run <scratch>/work17/run --out docs/chair/2026-12-18/twenty-third/census` and
+   `node docs/chair/2026-12-18/twenty-third/census/fixes.mjs --tree <scratch>/m17` (it now writes each row's state by
+   the ruling: TAKEN by FIXES 1 for (i) and (v), by FIXES 2 for (iii) and (iv), a shared line to FIXES 2; NOT NOW for
+   a settlement's page; HELD with EDIT TABS 7, CURES AFTER 16, PAPER 5, the town editor's lanes, or the words lane
+   WORDS NEW 2 closed at `151d80378df4` with the line's new words; OUT). Check no town's name stands in the output,
+   push, send the chair the full sha with the counts per class and per state, close.
 7. When R1 to R6 stand whole for P1 to P3: one message with the path and the counts; that message ends the turn.
    DONE at P3. FIXES.md pushed after it (rebuild it from a later census by `node docs/chair/2026-12-18/twenty-third/census/fixes.mjs`). What is left is the chair's ruling of the fixes, and a run again on a later tip (the same commands;
    TOWN PAGES 4's pages join the Edit mode walk when a tip holds them; the preview needs a build with a server, or an

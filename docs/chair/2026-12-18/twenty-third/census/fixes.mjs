@@ -39,6 +39,7 @@ const outOf = ({ st, r }) => {
   if (LEGAL.has(st.page)) return 'the legal pages';
   if (st.page === 'pricing' && /\$|€|£|\bper (month|year)\b|\/mo\b|renew|credit|charge|refund|cancel/i.test(r.text || '')) return 'prices and the plans\' promises';
   if (/consent|telemetry|cookie|do not track/i.test(r.text || '') || st.page === 'account-data') return 'the consent line';
+  if (st.page === 'account-ai' && /provider key|Paste your key|stored encrypted/i.test(r.text || '')) return 'the Account AI lines (the chair, 13:12 UTC: line 1 states what is protected and stays as it stands; lines 2 and 3 are fine)';
   if (st.page === 'landing') return 'the landing\'s lines (the owner ruled the landing\'s strict form, T-49 point 6)';
   if (/^compendium-(a-z|operations)$/.test(st.page) && r.region === 'main' && /^(link|action|prose|label|hint)$/.test(r.kind)) return 'the operation manifest\'s lines (named to the chair, point 4)';
   if (/^compendium-/.test(st.page) && r.region === 'main' && !(r.kind === 'heading' && (r.level || 9) <= 2) && r.kind !== 'field' && r.kind !== 'page title') return 'the catalogue\'s own entries (the rows that list them on the Compendium\'s section and entry pages)';
@@ -53,12 +54,40 @@ const floorRows = all.filter((x) => { const o = outOf(x); return !o || /town|cat
 // ───────── who moves a row (the chair's word of 11:36 UTC) ─────────
 const heldBy = (st, r) => {
   const m = new Set(); const c = (r && r.comp) || '';
-  if (/lk-dr|lk-sl|lk-act|ms-form|sharing|lk-share|data-sharing/i.test(c) || (isDossier(st) && /^(Pages|Preview as reader|Exit preview|Share|Update shared page|Edit|Stop Editing|Mark Canon)$/.test((r && r.text) || ''))) m.add('EDIT TABS 5');
-  if (/wash|paper|parchment|sg-sheet/.test(c)) m.add('PAPER 4');
-  if (/^(compendium|gallery)/.test(st.page) || /lk-secfold|cx-|gx-/.test(c)) m.add('CURES AFTER 15');
-  if (/townEdit|town-|tp-|adding/i.test(c)) m.add('TOWN PAGES 4');
+  if (/lk-dr|lk-sl|lk-act|ms-form|sharing|lk-share|data-sharing/i.test(c) || (isDossier(st) && /^(Pages|Preview as reader|Exit preview|Share|Update shared page|Edit|Stop Editing|Mark Canon)$/.test((r && r.text) || ''))) m.add('EDIT TABS 7');
+  if (/wash|paper|parchment|sg-sheet/.test(c.split(' < ')[0])) m.add('PAPER 5');
+  if (/^compendium/.test(st.page) || /cx-/.test(c)) m.add('CURES AFTER 16');
+  if (/townEdit|town-|tp-|adding/i.test(c)) m.add('the town editor\'s lanes');
   return [...m].join(', ');
 };
+// THE WORDS LANE (WORDS NEW 2, closed at 151d80378df4, joins at merge 18): the lines it changed, old to new, and the files
+// whose letters it set; a row on such a line is HELD (words lane) with the line's new words, never TAKEN
+const WORDS = new Map([
+  ['Priority slider', 'Priority'],
+  ['No institution matches this search. Clear it to see them all.', 'No institution matches this search. Clear it to see the list.'],
+  ['Canon. Names locked', 'Canon: names locked'],
+  ['Sign-in failed. Please try again.', 'Sign-in did not complete. Try again.'],
+  ['This account has no security question, so it cannot be reset this way. Sign in with an email link instead.', 'This account has no security question, so it cannot be reset this way. Ask for a sign-in link instead.'],
+  ['Remember me on this device', 'Stay signed in on this device'],
+  ['Your email address is not confirmed yet. Check your inbox for the confirmation link.', 'Your email is not confirmed. Check your inbox for the confirmation link.'],
+  ['That email may already have an account. Try signing in, or reset your password.', 'That email may already have an account. Sign in, or reset your password.'],
+  ['Enter a new password to continue.', 'Enter a new password.'],
+  ['Enter your email address to continue.', 'Enter your email.'],
+  ['Sending the reset link failed. Try again.', 'The reset link was not sent. Try again.'],
+  ['The sign-in did not complete. Try again.', 'Sign-in did not complete. Try again.'],
+]);
+const WORDS_FILES = ['src/components/settlements/SampleCard.jsx', 'src/components/settlements/SampleDashboard.jsx', 'src/components/settlements/SaveQuotaMeter.jsx', 'src/components/auth/AuthPanel.jsx'];
+let CUR = 'i';
+const stateCell = (st, r, h, opts = {}) => {
+  if (opts.notAFix) return 'NOT A FIX';
+  const t = (r && r.text) || '';
+  if (WORDS.has(t)) return `HELD (words lane: "${WORDS.get(t)}")`;
+  if (CUR === 'i' && filesFor(r && r.comp).some((f) => WORDS_FILES.includes(f))) return 'HELD (words lane: it sets this line\'s letters)';
+  if (h) return `HELD (${h})`;
+  if (isDossier(st) && /^(i|ii|iii|iv)$/.test(CUR)) return 'NOT NOW (a settlement\'s page)';
+  return CUR === 'i' || CUR === 'v' ? 'TAKEN (FIXES 1)' : 'TAKEN (FIXES 2)';
+};
+
 
 // ───────── the files that print a component, by its class ─────────
 const srcFiles = [];
@@ -107,12 +136,14 @@ const rowOf = (cls, isHeld) => { counts[cls] = (counts[cls] || 0) + 1; if (isHel
 
 P('# THE TABLE OF FIXES (CENSUS 1)');
 P('');
-P(`From the census at \`ee75b5d4a021e4d4b2a8e12d3f289823100ec8cb\` (the built sixteenth merge \`f3ae7b029160\`), by the chair's word of 12:45 UTC on 2026-12-19 (Z-11 point 4: the census first, then the fixes, old beside new). IT PROPOSES: no file of the product changes on this lane; the chair rules each row, and the build follows only on that ruling. Written by \`fixes.mjs\` beside this file from \`data/\`, so it can be written again from the census run after merge 17. Every row names the census rows it answers (R section and place, \`page@width\`), the rule it breaks, old, new (the smallest change), the files it touches, and HELD where a builder at work moves it, until the census runs again after merge 17. Nothing adds a line, a control or a place; where a fix would need one it says so FOR STRIKING.`);
+const HEAD = JSON.parse(readFileSync(join(HERE, 'data', 'index.json'), 'utf8')).head;
+P(`From the census of the built tip \`${HEAD}\`, read by \`census.mjs\` and written by \`fixes.mjs\` beside this file from \`data/\`. THE CHAIR'S RULING BY CLASS (12:59 UTC on 2026-12-19, with its word of 13:12 on the Account AI lines and of 13:46 on the builders) is written into each row's STATE: TAKEN (by FIXES 1: classes (i) and (v); by FIXES 2: classes (iii) and (iv); a row of (i) or (v) on the same line as a row of (iii) or (iv) goes to FIXES 2 and says so), NOT NOW (a settlement's page: the owner's order spares it from this pass; its rows kept for the owner's later word), HELD (with the builder at work that moves it: EDIT TABS 7, the bookmark and the Sharing form; CURES AFTER 16, the Compendium's page and its Operations switch; PAPER 5, the paper's style files; the town editor's lanes; the words lane, WORDS NEW 2, closed at \`151d80378df4\` and joining at merge 18, with the line's new words), OUT (counted at the foot, never proposed), NOT A FIX. Every row names the census rows it answers (R section and place, \`page@width\`), the rule it breaks, old, new (the smallest change) and the files it touches. Nothing adds a line, a control or a place; where a fix would need one it says so FOR STRIKING. FOR STRIKING, the census's own reading: the chair named a settlement's page NOT NOW for (i), and for (iii) took the site's own pages; the census reads (ii) and (iv) the same way, so their rows on a settlement's page are NOT NOW too.`);
 P('');
 P('COUNTS PER CLASS: see the foot of this file.');
 P('');
 
 // ───────── (i) THE FLOORS ─────────
+CUR = 'i';
 P('## (i) THE FLOORS (R3): ink or size only, to the floor');
 P('');
 P('The rule: the strict pass, F 14, and T-49 point 3 (a): a sentence at 14 px or larger, on a page that is read at 16; a small capitals label at 12 or larger; nothing under 12; the quiet ink at 4.5 to 1 or better on its ground. NEW names the size at the floor, and the lightest of the house\'s inks (the style guide, section 5: #6B5340, #4A3B22, #2C2210, #1B1408) that reaches 4.5 to 1 on the ground measured. A settlement\'s page keeps its own scale (T-49 point 3 (a)): its group is listed for the chair\'s word and marked so. ALREADY RULED, listed by name only: the sign-in dialog\'s two tabs, "Sign in" and "Create account" (on auth-modal, register, reset-password, signin, signin-next).');
@@ -139,23 +170,24 @@ for (const side of ['S', 'D']) {
   const list = [...fl.entries()].filter(([k]) => k.startsWith(side)).sort((a, b) => b[1].n - a[1].n);
   P(`### ${side === 'S' ? 'The site\'s own pages' : 'A settlement\'s page (its own scale: for the chair\'s word, not proposed by the rule)'}: ${list.length} rows`);
   P('');
-  P('| row | answers (R3, where) | breaks | old (kind, component, size, ink on ground; example) | new | files | held |'); P('|---|---|---|---|---|---|---|');
+  P('| row | answers (R3, where) | breaks | old (kind, component, size, ink on ground; example) | new | files | state |'); P('|---|---|---|---|---|---|---|');
   for (const [, e] of list) {
     const h = heldBy(e.st, e.r);
     const id = rowOf('i', !!h);
     const ex = WRITTEN.has(e.r.source) ? `"${cell(e.r.text).slice(0, 50)}"` : '(words not written)';
     const nw = [e.size ? `${e.size} px` : '', e.ink ? `ink ${e.ink}${/^#/.test(e.ink) ? ` (${ratio(e.ink, e.r.ground).toFixed(2)} to 1)` : ''}` : ''].filter(Boolean).join('; ');
-    P(`| ${id} | ${e.n} el.: ${cell([...e.places].slice(0, 4).join(', '))}${e.places.size > 4 ? ` +${e.places.size - 4}` : ''} | ${e.why} | ${e.r.kind}, \`${cell(e.r.comp.split(' < ')[0]).slice(0, 60)}\`, ${Math.round(e.r.size * 10) / 10} px, ${e.r.ink} on ${e.r.ground}; ${ex} | ${nw} | ${filesCell(e.r.comp)} | ${h ? `HELD (${h})` : ''} |`);
+    P(`| ${id} | ${e.n} el.: ${cell([...e.places].slice(0, 4).join(', '))}${e.places.size > 4 ? ` +${e.places.size - 4}` : ''} | ${e.why} | ${e.r.kind}, \`${cell(e.r.comp.split(' < ')[0]).slice(0, 60)}\`, ${Math.round(e.r.size * 10) / 10} px, ${e.r.ink} on ${e.r.ground}; ${ex} | ${nw} | ${filesCell(e.r.comp)} | ${stateCell(e.st, e.r, h)} |`);
   }
   P('');
 }
 
 // ───────── (ii) ONE WORD FOR ONE THING ─────────
+CUR = 'ii';
 P('## (ii) ONE WORD FOR ONE THING (R1 a and b), by the one list (T-49 point 4)');
 P('');
 P('Each hit of a word T-49 point 4 puts out, read in its place. Where the word names another thing than the one the list rules (the seat of power is not a Founder\'s chair; the campaign\'s world is not the settlement), the row says NOT THE LIST\'S THING and proposes nothing.');
 P('');
-P('| row | answers (R1, where) | breaks | old | new | files | held |'); P('|---|---|---|---|---|---|---|');
+P('| row | answers (R1, where) | breaks | old | new | files | state |'); P('|---|---|---|---|---|---|---|');
 const TWO = [
   { where: 'edit@1440, saved@1440 (a settlement\'s page, Summary)', rule: 'T-49 point 4 (a): the act is "Forge"; out: "Generation"', old: 'Generation receipt: coherent', nw: 'Forge receipt: coherent', find: 'Generation receipt', held: '' },
   { where: 'guide@1440 and @390 (the Guide, a step naming a control)', rule: 'T-49 point 4 (e): "Canonize" (out: "Mark Canon"); T-49 point 3 (j): the Guide names a control as its page prints it', old: '"Mark Canon" (in the Guide, and on Edit mode\'s control of the bookmark)', nw: '"Canonize", on the control and in the Guide, moved together (the guard of T-49 point 3 (j) holds the two equal)', find: 'Mark Canon', held: 'EDIT TABS 5 (the bookmark\'s actions)' },
@@ -172,13 +204,14 @@ for (const t of TWO) {
   const found = all.some(({ r }) => (r.text || '').includes(t.find));
   const files = t.find === 'Generation receipt' || t.find === 'Mark Canon' ? srcFiles.filter(([, s]) => s.includes(t.find === 'Mark Canon' ? "'Mark Canon'" : t.find)).map(([p]) => `\`${p}\``).slice(0, 4).join(' ') : '';
   const id = rowOf('ii', !!t.held && !/^NOT/.test(t.nw));
-  P(`| ${id} | ${cell(t.where)}${found ? '' : ' (NOT FOUND in this census run)'} | ${cell(t.rule)} | ${cell(t.old)} | ${cell(t.nw)} | ${files} | ${t.held && !/^NOT/.test(t.nw) ? `HELD (${t.held})` : ''} |`);
+  P(`| ${id} | ${cell(t.where)}${found ? '' : ' (NOT FOUND in this census run)'} | ${cell(t.rule)} | ${cell(t.old)} | ${cell(t.nw)} | ${files} | ${t.find === 'Generation receipt' ? 'NOT NOW (a settlement\'s page)' : t.find === 'Mark Canon' ? 'HELD (EDIT TABS 7: the control is hidden; its Guide step waits with it)' : 'NOT A FIX'} |`);
 }
 P('');
 P('Groups of R1 (b) with more than one word in use and no row above: each is a word in its own place (an act and a heading, a size\'s word and the thing made), read and not proposed. The words of the operation manifest (Compendium, A to Z and Operations) stand under point 4 and are not fixed here.');
 P('');
 
 // ───────── (iii) ONE CASE PER KIND ─────────
+CUR = 'iii';
 P('## (iii) ONE CASE PER KIND (R1 c, R4 a), and every spoken name that does not begin with its printed words');
 P('');
 P('The rule: T-48 point 2 (a) and T-49 point 3 (c): sentence case on every heading and control; a small capitals label stays a label; a control\'s spoken name is written as its printed word is. NEW is the line in sentence case, the site\'s own names kept in capitals (Forge, Library, Gallery, Realm, Compendium, Chronicle, Surveyor, Wanderer, Cartographer, Founder, the DM, NPC, AI, SettlementForge, Pantheon, Pulse) and a name of the catalogue kept as the catalogue writes it.');
@@ -197,9 +230,9 @@ for (const { st, r } of live) {
 }
 P(`### Title Case in a kind that is sentence case: ${tc.size} lines`);
 P('');
-P('| row | answers (R4 a, where) | breaks | old | new | files | held |'); P('|---|---|---|---|---|---|---|');
+P('| row | answers (R4 a, where) | breaks | old | new | files | state |'); P('|---|---|---|---|---|---|---|');
 const unglue = (t) => t.replace(/([a-z])([A-Z])/g, '$1 · $2');
-for (const [t, e] of [...tc.entries()].sort()) { const h = heldBy(e.st, e.r); P(`| ${rowOf('iii', !!h)} | ${[...e.kinds].join(', ')}: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | T-48 2 (a) | ${cell(unglue(t))} | ${cell(toSentence(unglue(t)))} | ${filesCell(e.r.comp)} | ${h ? `HELD (${h})` : ''} |`); }
+for (const [t, e] of [...tc.entries()].sort()) { const h = heldBy(e.st, e.r); P(`| ${rowOf('iii', !!h)} | ${[...e.kinds].join(', ')}: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | T-48 2 (a) | ${cell(unglue(t))} | ${cell(toSentence(unglue(t)))} | ${filesCell(e.r.comp)} | ${stateCell(e.st, e.r, h)} |`); }
 P('');
 const sp = new Map();
 for (const { st, r } of live) {
@@ -210,11 +243,16 @@ for (const { st, r } of live) {
   if (!sp.has(k)) sp.set(k, { st, r, printed, spoken, places: new Set() });
   sp.get(k).places.add(`${st.page}@${st.width}`);
 }
+P('### About\'s machinery words (the chair, 12:59 UTC: they join (iii))');
+P('');
+P('| row | answers (point 4, where) | breaks | old | new | files | state |'); P('|---|---|---|---|---|---|---|');
+for (const { st, r } of live.filter(({ st, r }) => st.page === 'about' && st.width === 1440 && /\b(state|engine|seed|server|registry)\b/i.test(r.text || ''))) P(`| ${rowOf('iii', false)} | about@1440 and @390 | the strict pass C 8 | ${cell(r.text)} | FOR STRIKING: the word is the colophon's motto, not the store's; the census proposes no new words | ${filesCell(r.comp)} | NO FIX PROPOSED |`);
+P('');
 P(`### Spoken names that do not begin with their printed words: ${sp.size} lines`);
 P('');
 P('NEW begins the spoken name with the printed words, as printed, and keeps what the old name added. Where the old spoken name holds the printed words in another case, the case is the printed one.');
 P('');
-P('| row | answers (R1 c, where) | breaks | old (printed / spoken) | new spoken name | files | held |'); P('|---|---|---|---|---|---|---|');
+P('| row | answers (R1 c, where) | breaks | old (printed / spoken) | new spoken name | files | state |'); P('|---|---|---|---|---|---|---|');
 for (const [, e] of [...sp.entries()].sort()) {
   const low = e.spoken.toLowerCase(); const pl = e.printed.toLowerCase();
   let nw;
@@ -222,11 +260,12 @@ for (const [, e] of [...sp.entries()].sort()) {
   else if (low.includes(pl)) { const i = low.indexOf(pl); nw = `${e.printed}${(e.spoken.slice(0, i) + e.spoken.slice(i + e.printed.length)).replace(/\s+/g, ' ').replace(/^\s*/, ', ').replace(/, ,/, ',').replace(/\s+$/, '')}`; }
   else nw = `${e.printed}, ${e.spoken.charAt(0).toLowerCase()}${e.spoken.slice(1)} (FOR STRIKING: the two say different things; the chair picks the word)`;
   const h = heldBy(e.st, e.r);
-  P(`| ${rowOf('iii', !!h)} | ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | T-48 2 (a) | ${cell(e.printed)} / ${cell(e.spoken)} | ${cell(nw)} | ${filesCell(e.r.comp)} | ${h ? `HELD (${h})` : ''} |`);
+  P(`| ${rowOf('iii', !!h)} | ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | T-48 2 (a) | ${cell(e.printed)} / ${cell(e.spoken)} | ${cell(nw)} | ${filesCell(e.r.comp)} | ${stateCell(e.st, e.r, h)} |`);
 }
 P('');
 
 // ───────── (iv) THE MARKS ─────────
+CUR = 'iv';
 P('## (iv) THE MARKS (R4)');
 P('');
 const marksTable = (title, rule, test, fix) => {
@@ -234,8 +273,8 @@ const marksTable = (title, rule, test, fix) => {
   for (const { st, r } of live) { if (!r.text || r.kind === 'page title' || !test(r)) continue; if (!m.has(r.text)) m.set(r.text, { st, r, places: new Set() }); m.get(r.text).places.add(`${st.page}@${st.width}`); }
   P(`### ${title}: ${m.size} lines`); P(''); P(rule); P('');
   if (!m.size) return;
-  P('| row | answers (R4, where) | old | new | files | held |'); P('|---|---|---|---|---|---|');
-  for (const [t, e] of [...m.entries()].sort()) { const nw = fix(t); if (nw === t) continue; const h = heldBy(e.st, e.r); P(`| ${rowOf('iv', !!h)} | ${e.r.kind}: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | ${cell(t)} | ${cell(nw)} | ${filesCell(e.r.comp)} | ${h ? `HELD (${h})` : ''} |`); }
+  P('| row | answers (R4, where) | old | new | files | state |'); P('|---|---|---|---|---|---|');
+  for (const [t, e] of [...m.entries()].sort()) { const nw = fix(t); if (nw === t) continue; const h = heldBy(e.st, e.r); P(`| ${rowOf('iv', !!h)} | ${e.r.kind}: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | ${cell(t)} | ${cell(nw)} | ${filesCell(e.r.comp)} | ${stateCell(e.st, e.r, h)} |`); }
   P('');
 };
 marksTable('A full stop on a label or an action', 'The rule: T-48 point 3 (a) and T-49 point 3: a control names its act; a label is the name of a thing; neither ends in a stop.', (r) => /^(label|action|section link)$/.test(r.kind) && /[^.]\.$/.test(r.text) && !/\b(pop|etc|approx|vs|no|ft|yrs|mi|km|lb|oz|St|Mr|Mrs|Dr)\.$/.test(r.text) && r.text.split(' ').length <= 8, (t) => t.replace(/\.$/, ''));
@@ -258,11 +297,12 @@ const ukRe = new RegExp(`(${UK.map((x) => x[0]).join('|')})`, 'i');
 marksTable('Spellings that are not the American one', 'The rule: T-49 point 4 (h): one spelling in the app\'s own lines, the American one. A settlement\'s own prose keeps its own (it is not here). A section\'s address (`/compendium/neighbours`) is a place, not a word, and does not change.', (r) => ukRe.test(r.text), (t) => { let s = t; for (const [a, b] of UK) s = s.replace(new RegExp(a, 'g'), b).replace(new RegExp(a.charAt(0).toUpperCase() + a.slice(1), 'g'), b.charAt(0).toUpperCase() + b.slice(1)); return s; });
 
 // ───────── (v) CONTROLS DRAWN AS BOXES ─────────
+CUR = 'v';
 P('## (v) CONTROLS DRAWN AS BOXES (R5 a and b), and words on controls of more than one kind (R1 d)');
 P('');
 P('The owner\'s rule (Z-14 point 1 and point 3 (f)): no button shows its box; the area that turns black is the area that reacts. NEW: the control drawn by the site\'s own blot (`sf-blot` on the shared Button), its line and its fill taken off; nothing moves. A tab of a settlement\'s page keeps its three-sided box of lines (the style guide, TABS) and is listed NOT A FIX; so is a field (an underline is the field\'s own rule).');
 P('');
-P('| row | answers (R5, where) | old (component, what it shows; example) | new | files | held |'); P('|---|---|---|---|---|---|');
+P('| row | answers (R5, where) | old (component, what it shows; example) | new | files | state |'); P('|---|---|---|---|---|---|');
 const bx = new Map();
 for (const { st, r } of all) {
   if (!/^(action|section link)$/.test(r.kind) || r.blot || !r.box || r.offscreen || r.region === 'header') continue;
@@ -276,14 +316,14 @@ for (const [, e] of [...bx.entries()].sort((a, b) => b[1].n - a[1].n)) {
   const tab = /lk-tabs__group/.test(e.comp); const skip = /skip-link/.test(e.comp);
   const nw = tab ? 'NOT A FIX: a tab\'s three-sided box of lines (the style guide, TABS)' : skip ? 'NOT A FIX: the keyboard\'s skip link, shown on focus alone' : 'drawn as a blot; line and fill off';
   const h = heldBy(e.st, e.r);
-  P(`| ${rowOf('v', !!h && !/^NOT/.test(nw))} | ${e.n} el.: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | \`${cell(e.comp)}\`, ${e.shows}; "${cell(e.ex || '(words not written)').slice(0, 40)}" | ${nw} | ${filesCell(e.r.comp)} | ${h && !/^NOT/.test(nw) ? `HELD (${h})` : ''} |`);
+  P(`| ${rowOf('v', !!h && !/^NOT/.test(nw))} | ${e.n} el.: ${cell([...e.places].slice(0, 3).join(', '))}${e.places.size > 3 ? ` +${e.places.size - 3}` : ''} | \`${cell(e.comp)}\`, ${e.shows}; "${cell(e.ex || '(words not written)').slice(0, 40)}" | ${nw} | ${filesCell(e.r.comp)} | ${stateCell(e.st, e.r, h, { notAFix: /^NOT/.test(nw) })} |`);
 }
 P('');
 P('### Words on controls of more than one kind (R1 d)');
 P('');
 P('The rule: T-48 point 3 (a): one word for one thing; a mark with two meanings is never (the style guide, section 10). Each set of words that stands on two kinds of control (an action and a link, an action and a tab) is listed; where both name the same act or place it is NOT A FIX; where they name two things, FOR STRIKING: the chair names which keeps the word (no new word is proposed by the census).');
 P('');
-P('| row | words | the controls (kind, component, where) | reading |'); P('|---|---|---|---|');
+P('| row | words | the controls (kind, component, where) | reading | state |'); P('|---|---|---|---|---|');
 const bw = new Map();
 for (const { st, r } of live) {
   if (!/^(action|section link|link)$/.test(r.kind) || !r.text || r.text.startsWith('(')) continue;
@@ -296,17 +336,17 @@ for (const [w, m] of [...bw.entries()].sort()) {
   const kinds = new Set([...m.keys()].map((k) => k.split(' ')[0] + (k.includes('(tab)') ? 'tab' : '')));
   if (kinds.size < 2) continue;
   const navWord = /^(Forge|Library|Compendium|Gallery|About|Realm|Pricing|Guide|Roadmap|Terms|Privacy|Refunds|Sign in|Create account|Home)$/.test(w);
-  P(`| ${rowOf('v', false)} | ${cell(w)} | ${cell([...m.entries()].map(([k, p]) => `${k}: ${[...p].slice(0, 2).join(', ')}`).join(' / '))} | ${navWord ? 'NOT A FIX: one place, reached by a link and by the phone\'s bar' : 'FOR STRIKING: the chair reads whether the two name one thing'} |`);
+  P(`| ${rowOf('v', false)} | ${cell(w)} | ${cell([...m.entries()].map(([k, p]) => `${k}: ${[...p].slice(0, 2).join(', ')}`).join(' / '))} | ${navWord ? 'NOT A FIX: one place, reached by a link and by the phone\'s bar' : 'FOR STRIKING: the chair reads whether the two name one thing'} | ${navWord ? 'NOT A FIX' : 'NO FIX PROPOSED (no new word is the census\'s)'} |`);
 }
 P('');
 
 // ───────── (vi) PAPER ─────────
 P('## (vi) PAPER LAYERS WITH NO MASK AT THE EDGE (R5 c): HELD for PAPER 5\'s contact sheet, no fix proposed');
 P('');
-P('| row | paper layer (component) | times | where (first five) |'); P('|---|---|---|---|');
+P('| row | paper layer (component) | times | where (first five) | state |'); P('|---|---|---|---|---|');
 const pp = new Map();
 for (const st of states) for (const p of st.papers || []) { if (p.masked) continue; if (!pp.has(p.id)) pp.set(p.id, { n: 0, places: new Set() }); pp.get(p.id).n += 1; pp.get(p.id).places.add(`${st.page}@${st.width}`); }
-for (const [id, e] of [...pp.entries()].sort((a, b) => b[1].n - a[1].n)) P(`| ${rowOf('vi', true)} | \`${cell(id)}\` | ${e.n} | ${cell([...e.places].slice(0, 5).join(', '))}${e.places.size > 5 ? ` +${e.places.size - 5}` : ''} |`);
+for (const [id, e] of [...pp.entries()].sort((a, b) => b[1].n - a[1].n)) P(`| ${rowOf('vi', true)} | \`${cell(id)}\` | ${e.n} | ${cell([...e.places].slice(0, 5).join(', '))}${e.places.size > 5 ? ` +${e.places.size - 5}` : ''} | HELD (PAPER 5: its contact sheet) |`);
 P('');
 
 // ───────── point 4 ─────────
@@ -320,6 +360,7 @@ P('');
   const mach = /\b(engine|seed|pool|slot|tier|deterministic|fork|entitlement|sync|outbox|payload|state|cache|token|api|registry|pipeline|simulator|server|slice|telemetry|id)\b/i;
   const m = new Map();
   for (const { st, r } of live) { if (!r.text || !mach.test(r.text) || r.kind === 'page title') continue; const w = r.text.match(mach)[0].toLowerCase(); if (!m.has(w)) m.set(w, new Map()); const pm = m.get(w); pm.set(st.page, (pm.get(st.page) || 0) + 1); }
+  P('The chair (12:59 UTC): account-subscription and checkout-success are money pages, OUT; Account AI\'s lines were read by the chair and stand OUT (its word of 13:12); About\'s word joins (iii).'); P('');
   P('Other pages that print a word of the machinery (the strict pass C 8 names them: engine, seed, pool, chance, id, tier, slot, deterministic, fork; with entitlement, sync, state, registry, server, slice, telemetry, token), by word and page, NOT FIXED (point 4):'); P('');
   P('| word | pages (lines) |'); P('|---|---|');
   for (const [w, pm] of [...m.entries()].sort()) P(`| ${w} | ${cell([...pm.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p, n]) => `${p} (${n})`).join(', '))} |`);
@@ -334,10 +375,41 @@ for (const [k, n] of [...outCounts.entries()].sort()) P(`| ${k} | ${n} |`);
 P('| every line the owner ruled | not told apart by the script beyond the landing; the chair strikes any row above that the owner ruled |');
 P('| rows WORDS NEW\'s table already ruled | none overlap: its ruled part S1 (rows 1 to 19, the forging screen\'s lines, ruled at 11:58 UTC) stands on the wait while a settlement is forged, which the census did not reach (R6) |');
 P('');
-P('## COUNTS PER CLASS');
+// ───────── one line, two classes: the builder of (iii) or (iv) takes it ─────────
+const cellsOf = (l) => l.slice(1, -1).split(/(?<!\\)\|/).map((x) => x.trim());
+const lineKey = (t) => String(t || '').replace(/^"|"$/g, '').replace(/\\\|/g, '|').slice(0, 45).toLowerCase();
+const words34 = new Map();
+for (const l of lines) {
+  const m = /^\| (iii|iv)-(\d+) \|/.exec(l); if (!m) continue;
+  const c = cellsOf(l); const state = c[c.length - 1]; if (!/^TAKEN/.test(state)) continue;
+  const old = m[1] === 'iv' ? c[2] : c[3];
+  for (const part of old.split(' / ')) words34.set(`${lineKey(part)}|${c[c.length - 2]}`, `${m[1]}-${m[2]}`);
+}
+let shared = 0;
+for (let i = 0; i < lines.length; i += 1) {
+  const m = /^\| (i|v)-(\d+) \|/.exec(lines[i]); if (!m) continue;
+  const c = cellsOf(lines[i]); if (!/^TAKEN \(FIXES 1\)$/.test(c[c.length - 1])) continue;
+  const ex = (/"([^"]*)"/.exec(c[m[1] === 'i' ? 3 : 2]) || [])[1]; if (!ex) continue;
+  const hit = words34.get(`${lineKey(ex)}|${c[c.length - 2]}`);
+  if (hit) { lines[i] = lines[i].replace(/\| TAKEN \(FIXES 1\) \|$/, `| TAKEN (FIXES 2: the same line as ${hit}) |`); shared += 1; }
+}
+
+// ───────── the counts, read from the rows as written ─────────
+const byState = {}; const classes = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+for (const l of lines) {
+  const m = /^\| (i|ii|iii|iv|v|vi)-\d+ \|/.exec(l); if (!m) continue;
+  const c = cellsOf(l); const st = c[c.length - 1];
+  const k = /^TAKEN \(FIXES 1/.test(st) ? 'TAKEN (FIXES 1)' : /^TAKEN \(FIXES 2/.test(st) ? 'TAKEN (FIXES 2)' : /^HELD/.test(st) ? 'HELD' : /^NOT NOW/.test(st) ? 'NOT NOW' : /^NOT A FIX/.test(st) ? 'NOT A FIX' : /^NO FIX/.test(st) ? 'NO FIX PROPOSED' : /^OUT/.test(st) ? 'OUT' : 'other';
+  byState[m[1]] = byState[m[1]] || {}; byState[m[1]][k] = (byState[m[1]][k] || 0) + 1;
+}
+const STATES = ['TAKEN (FIXES 1)', 'TAKEN (FIXES 2)', 'HELD', 'NOT NOW', 'NOT A FIX', 'NO FIX PROPOSED', 'OUT'];
+P('## COUNTS PER CLASS AND STATE');
 P('');
-P('| class | rows | HELD |'); P('|---|---|---|');
-for (const c of ['i', 'ii', 'iii', 'iv', 'v', 'vi']) P(`| (${c}) | ${counts[c] || 0} | ${held[c] || 0} |`);
-P(`| all | ${Object.values(counts).reduce((a, b) => a + b, 0)} | ${Object.values(held).reduce((a, b) => a + b, 0)} |`);
+P(`Rows of (i) or (v) that stand on the same line as a row of (iii) or (iv), given to the builder of (iii) and (iv): ${shared}.`);
+P('');
+P(`| class | rows | ${STATES.join(' | ')} |`); P(`|---|---|${STATES.map(() => '---').join('|')}|`);
+const tot = {}; let allRows = 0;
+for (const c of classes) { const b = byState[c] || {}; const n = Object.values(b).reduce((x, y) => x + y, 0); allRows += n; for (const k of STATES) tot[k] = (tot[k] || 0) + (b[k] || 0); P(`| (${c}) | ${n} | ${STATES.map((k) => b[k] || 0).join(' | ')} |`); }
+P(`| all | ${allRows} | ${STATES.map((k) => tot[k]).join(' | ')} |`);
 writeFileSync(join(HERE, 'FIXES.md'), lines.join('\n').replace(/\u2014/g, '{U+2014}') + '\n');
-console.log(JSON.stringify({ counts, held }));
+console.log(JSON.stringify({ byState, tot, allRows, shared }));
