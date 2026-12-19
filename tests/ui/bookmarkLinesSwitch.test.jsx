@@ -8,7 +8,7 @@
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 const BL = vi.hoisted(() => ({ canonize: false, fullEditor: false }));
 vi.mock('../../src/config/bookmarkLines.js', () => ({
   get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
@@ -19,8 +19,11 @@ import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitC
 import { editModeActs } from '../../src/components/organic/editModeVerbs.jsx';
 import * as SWITCHES from '../../src/config/bookmarkLines.js';
 import { t } from '../../src/copy/index.js';
+import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
+import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 
-beforeAll(() => {
+beforeAll(async () => {
+  await preloadCampaignRuntimeForStore(useStore); // the card reads the campaign runtime while it renders, as behind its route's gate
   if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); BL.canonize = false; BL.fullEditor = false; });
@@ -99,5 +102,36 @@ describe('the bookmark\'s two switches', () => {
       expect(locked.includes('Full editor'), `may not edit, switch ${open}`).toBe(open);
       expect(locked.filter((w) => w !== 'Full editor'), 'nothing else moves').toEqual(['edit-phase', 'Export dossier']);
     }
+  });
+
+  it('(A1b) the Library card\'s menu line "Canonize": closed, not drawn; opened, drawn and pressed as before; a canon town as before', () => {
+    const props = { allModifiers: new Map(), onView: vi.fn(), deleteId: null, setDeleteId: vi.fn(), deleteConfirmed: vi.fn(), campaigns: [],
+      addToCampaign: vi.fn(), removeFromCampaign: vi.fn(), currentCampaignId: null };
+    const save = (phase) => ({ id: `s-${phase}`, name: 'Greenhollow', tier: 'town', timestamp: Date.now(), campaignState: { phase },
+      settlement: { economicState: { prosperity: 'Comfortable' }, config: { monsterThreat: 'safe', tradeRouteAccess: 'road' },
+        powerStructure: { factions: [{ faction: 'Council', power: 100 }] } } });
+    const menu = (s, onCanonize) => {
+      render(<SettlementCard s={s} {...props} onCanonize={onCanonize} />);
+      fireEvent.click(screen.getByRole('button', { name: /^Actions for / }));
+      return [...document.querySelectorAll('[role="menu"] button, [role="menu"] > div')].map((e) => e.textContent.trim());
+    };
+    for (const open of [false, true]) {
+      BL.canonize = open;
+      const onCanonize = vi.fn();
+      const lines = menu(save('draft'), onCanonize);
+      expect(document.querySelector('[role="menu"]'), 'anchored: the menu is open').not.toBeNull();
+      expect(lines.includes('Canonize'), `a draft, switch ${open}`).toBe(open);
+      if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
+      cleanup();
+      const canon = menu(save('canon'), vi.fn());
+      expect(canon.some((w) => /Canon\. Names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
+      expect(canon.includes('Canonize')).toBe(false);
+      cleanup();
+    }
+    BL.canonize = false;
+    const closed = menu(save('draft'), vi.fn());
+    cleanup();
+    BL.canonize = true;
+    expect(menu(save('draft'), vi.fn()).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
   });
 });

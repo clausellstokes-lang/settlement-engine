@@ -297,6 +297,17 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - `e2e/edit-mode-verbs-in-the-box.spec.js` enters the paid editor by the dev server's store seam (`window.__store`), since no line
   of the bookmark enters it while the switch is closed (SIGNED below).
 
+## UNIT (A1b) (EDIT PAGE 6): THE LIBRARY CARD'S "CANONIZE" HIDDEN (the chair's word of 05:35 UTC on 2026-12-19)
+
+- BUILT: while the canonize switch of `src/config/bookmarkLines.js` is closed, the Library card's menu line "Canonize"
+  (`src/components/settlements/SettlementCard.jsx`) is not drawn; its handler, a canon town's mark and every other line of the menu
+  unchanged. Case: `tests/ui/bookmarkLinesSwitch.test.jsx` (A1b), both branches; red on the card as it was (the plant), its sha256
+  equal after. `tests/components/launchLock.libraryHeaderLanding.test.jsx` gains the switches' mock, opened (SIGNED below).
+- FOR STRIKING: where the menu holds no other line for an account, a draft's menu now opens empty.
+- Found, not this unit's: at 1440 the card's menu is clipped by the Library's scrolling list (old and new alike); the pictures
+  stage it open (README). `tests/components/settlementCardSignals.test.jsx` "offers a read-only Export PDF..." is red on the card as
+  it was too.
+
 ## G1 (EDIT PAGE 5): THE READERS' PAGES FOLLOW THE SERVER'S SIGNAL
 
 - G1, BUILT: the readers' pages follow the server's rule on a copy pressed under the new rules, and draw an older copy as before.
@@ -467,6 +478,12 @@ DRAFTED, for the chair:
 
 ## FOR THE MERGER
 
+- (EDIT PAGE 6) THE MERGE OF THE COMBINED COPY at `5c76a110`, settled by hand: `src/components/SettlementDetail.jsx`, kept the
+  combined copy's `sessionModeShown` line and this lane's two arrival lines (`shareOnArrival`, `forgetShareAsk`); the combined
+  copy's `shareOpen` state line was left out, the share panel it opened being gone here and the line read by nothing.
+  `tests/lint/launchPillHostWrap.walker.test.js`: both sides took the GalleryDetail row out; this lane's comment kept.
+- (EDIT PAGE 6, unit (A1b)) `src/components/settlements/SettlementCard.jsx`: one import, one comment line, and the guard round the
+  "Canonize" button (two characters' worth on each side of it).
 - (EDIT PAGE 6, unit (A)) `src/config/bookmarkLines.js` new; `src/components/settlement/NextActionRail.jsx`: one import, one
   comment line and the guard on the canonize rung's push; `src/components/organic/DossierRail.jsx`: one import and three lines
   after the "Edit" line's splice (the kit's lines, this lane's by the chair's word); `src/components/organic/editModeVerbs.jsx`: one
@@ -523,6 +540,9 @@ DRAFTED, for the chair:
   on the tabs): green in the join and red on the merged tree stops the merge.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- EDIT PAGE 6, unit (A1b): `tests/components/launchLock.libraryHeaderLanding.test.jsx`: the switches mocked OPEN, so its anchor
+  "Canonize stands in it" holds as before; no assertion changed.
 
 - EDIT PAGE 6, unit (A): `tests/components/editKitBookmarkLine.test.jsx`, `tests/ui/editModeVerbsInTheBox.test.jsx`,
   `tests/ui/dossierRailLive.test.jsx`: old, the lines drawn by the code as it was; new, the two switches mocked OPEN in each file
@@ -714,7 +734,7 @@ the chair names once the server's next unit stands, and no other merge without t
    (`dossierRail.css`, every dossier page alike): not a fault of this lane.
 3. NEXT (EDIT PAGE 6, seated 2026-12-19 at `6e73d5e8`; the chair's word of 04:58 UTC, in its seating message on the record,
    `seats/SEAT-EDIT-PAGE-6.txt`, binding): UNIT (A) BUILT AND PUSHED (see its section; cases `tests/ui/bookmarkLinesSwitch.test.jsx`
-   3, `e2e/edit-mode-verbs-in-the-box.spec.js` 2). UNIT (V), "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (security class by
+   4 with (A1b), `e2e/edit-mode-verbs-in-the-box.spec.js` 2); the merge of the combined copy and (A1b) pushed. UNIT (V), "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (security class by
    guarantee), V1 to V10 of that message: NOT YET BUILT. Then (M) on the chair's word alone.
 4. PICTURES: staged from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and 390 by 844, twice the
    pixels; a local-data build, a test maker by `settlement_mock_auth`, a town forged and saved, its sharing fields set in the

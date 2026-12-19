@@ -149,3 +149,15 @@ opened). Old, for the paid maker: "Canonize for Campaign", "Edit", "Full editor"
 "Edit" old and new alike: today that account is offered neither line before
 launch (the canonize rung asks the right to edit; the locked "Full editor" is hidden while purchases are closed).
 `a-contact-sheet.jpg` sets the eight side by side.
+
+## The Library card's "Canonize" hidden (EDIT PAGE 6, unit (A1b); 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. THE MENU IS CLIPPED ON THE SITE AS IT STANDS, old and new alike: at 1440 the card's "Actions" menu opens inside the Library's
+   scrolling list and only its top edge shows. For these pictures the two clipping boxes over it were set to show their overflow
+   in the browser (staged, nothing committed). Not a fault of this unit.
+2. OLD is the same tree built with the canonize switch opened (as unit (A)'s pictures). A local-data build, a test maker on the
+   mock's paid tier, one town forged and saved.
+
+`a1b-1440-<old|new>.jpg`, from the BUILT site at 1440 by 900 (twice the pixels), the Library with a saved draft's "Actions" menu
+open: old, "Canonize" and "New campaign"; new, "New campaign" alone.
