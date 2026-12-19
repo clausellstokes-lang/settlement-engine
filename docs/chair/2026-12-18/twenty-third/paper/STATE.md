@@ -13,7 +13,7 @@ PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating messa
 so the merge is a fast-forward; no file met.
 
 PAPER 5 seated on 2026-12-19 at about 12:20 UTC at `51232a5df6ae` (its seating message's point 5, the chair's word of 12:20
-UTC, is its order: units (2) to (6), see RESUME PLAN point 000). Updated 12:59 UTC: (2) and (3) sent; (4) run, one cure pushed.
+UTC, is its order: units (2) to (6), see RESUME PLAN point 000). Updated 13:40 UTC: (2) and (3) sent; (4) run; cure 1 pushed at `4f8fb9fda0b7`, its shadow mended by cure 1b (this push).
 
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
@@ -616,7 +616,15 @@ BUILT:
   the cure's build; its short-window case's faults the same as on the base. Green by name also: `paperEdgeLaw`,
   `styleLaw.walker`, `dossierBookmarks`, `dossierBookmarksSide`, `organicMaterial`, `washOutlines` (112).
 - Picture: `pictures/paper5-box-foot/CONTACT-SHEET-BOX-FOOT.jpg` (the tip beside the cure; each load forges its own town).
-- FOR STRIKING: the foot's band drawn by a shadow (the smallest way found that adds no scroll).
+- FOR STRIKING: the foot's band drawn by the layer's own border image (cure 1b; the smallest way found that adds no scroll).
+- CURE 1b (MY OWN RED MENDED): cure 1 drew the foot's band by a `box-shadow`, which breaks the sheet's law
+  (`tests/design/siteGrammarSheet.test.js`, "breaks none of the sheet's laws": no shadow); I had not run that file by name
+  before cure 1's push. The band is now the layer's own border image (the page tone, `0 fill / 0 / 0 0 var(--wash-box-db) 0`),
+  which also adds no scroll. THE SAME PIXELS as cure 1 on one load (the box's region, rects equal). RED FIRST: the sheet's law
+  red on `4f8fb9fda0b7`; PLANT: the shadow put back: the law and the case red; taken out, sha256 `2415be2a...1b8e23` equal.
+  The case in `paperEdge.test.js` now pins the border image and no shadow. Green by name: `paperEdge`, `paperEdgeLaw`,
+  `styleLaw.walker`, `siteGrammarSheet`, `organicMaterial`, `washOutlines` (145, 2 skipped); the Power case of
+  `bookmarks-one-spot` green on the build.
 
 ## RED ON THE BASE, NOT MINE
 
@@ -663,7 +671,7 @@ BUILT:
 
 ## FOR THE MERGER
 
-- PAPER 5, cure 1: `src/styles/siteWash.css`, the box's two `::before` rules in PAPER 4's block (the left's foot, shadow,
+- PAPER 5, cure 1 and 1b: `src/styles/siteWash.css`, the box's two `::before` rules in PAPER 4's block (the left's foot, border image,
   mask clip, size and foot place; the right's size and foot place); `tests/build/paperEdge.test.js` one case at the foot.
 - PAPER 3, unit (4): `scripts/generate-wash-outlines.mjs` (after `fileOf`, `POP_FILE` and `popStrips()`; two lines at the
   end of `drift()`; two lines in the writer); `src/styles/paperPopStrips.css` generated (regenerate rather than merge);
@@ -711,7 +719,10 @@ Nothing.
    pictures old beside new at 1440 and 390 from the built site).
    (2) DONE, SENT: the sign-in dialog's lowest control reachable, old and new (not a stop). (3) DONE, SENT: the dialog's ink
    measured (both tabs under 4.5, old = new); nothing cured, it waits for the chair's word.
-   (4) THE FOUR SPECS RUN (table in PAPER 5, (4)). CURE 1 (the box's foot) PUSHED. NEXT: `dossier-bar-box-joint` (4 red, the
+   (4) THE FOUR SPECS RUN (table in PAPER 5, (4)). CURE 1 (the box's foot) PUSHED; CURE 1b (its band by a border image, not a
+   shadow) PUSHED. A CURE 2 FOUND, NOT YET PUSHED: `dossier-sheet-head` reads the sheet alone with everything but the card and
+   the bar hidden, which hid the page's layer (its place's pseudo); `visibility: visible` on the layer's rule (the card's paper
+   shown with the card) made made and saved green at 1440, 1920 and 390. NEXT: `dossier-bar-box-joint` (4 red, the
    paper's), then `dossier-sheet-head` made and saved at 1440 and 1920 (red, the paper's): each its own push, red first, no
    assertion moved. The short window of `bookmarks-one-spot` is red on the base too: named, not cured.
    (5) THEN: the grain under a settlement's page and the bookmark's box (the two inline grounds of `OutputContainer.jsx` give

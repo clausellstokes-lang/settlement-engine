@@ -401,11 +401,12 @@
     z-index: -1;
     pointer-events: none;
     top: calc(0px - var(--wash-box-dt));
-    /* THE FOOT BY A SHADOW (PAPER 5): a layer reaching past the box's foot made the box overflow itself (a second scroll
-       inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own shadow paints the foot's band,
-       which adds no scroll, and the mask reaches past the box (no-clip) over it. The same pixels. */
+    /* THE FOOT BY THE LAYER'S OWN BORDER IMAGE (PAPER 5): a layer reaching past the box's foot made the box overflow
+       itself (a second scroll inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own border
+       image (the page tone, outset by the foot's band) paints the band, which adds no scroll, and the mask reaches past the
+       box (no-clip) over it. The same pixels. */
     bottom: 0;
-    box-shadow: 0 var(--wash-box-db) 0 0 var(--sem-page-bg);
+    border-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)) 0 fill / 0 / 0 0 var(--wash-box-db) 0;
     left: calc(0px - var(--wash-box-dl));
     right: 0;
     background-color: var(--sem-page-bg);
