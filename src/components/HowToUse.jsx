@@ -267,7 +267,7 @@ function PowerUser() {
         </ol>
         <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
         <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
-        <Tip>A forced institution is placed unless the world's rules refuse it. Forced below its usual size, it keeps its own description, and the settlement's other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
+        <Tip>A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
       </div>
 
       <div className="guide-group">
@@ -341,7 +341,7 @@ export const NAV_DESCRIPTIONS = Object.freeze({
   generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
   settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
-  realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it.',
+  realm: 'The world map, with the region’s Pulse, Chronicle and Pantheon beside it.',
   compendium: 'How a settlement is forged, what it is made of, and how it runs.',
   gallery: 'Settlements other DMs have listed.',
   'about-what-this-is': 'What SettlementForge is, and this Guide.',
@@ -367,7 +367,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['services', 'Services', 'Services and goods by category, and how available each is.'],
     ['economics', 'Economics', 'Exports, imports, prosperity, supply chains, and what trade depends on.'],
     ['resources', 'Resources', 'Nearby resources and what they mean for the economy.'],
-    ['power', 'Power', 'The government, the leading power, the people\'s standing, and the politics between them.'],
+    ['power', 'Power', 'The government, the leading power, the people’s standing, and the politics between them.'],
     ['defense', 'Defense', 'Walls, garrison, fortifications, and how threats are met.'],
     ['magic', 'Magic', 'How far magic reaches here, its roles, and what depends on it.'],
     ['viability', 'Outlook', 'What is fragile and what will break.'],

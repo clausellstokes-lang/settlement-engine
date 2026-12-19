@@ -32,8 +32,8 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' haven",
-    "text": "Merchants' haven",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -399,8 +399,8 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' haven",
-    "text": "Merchants' haven",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -2753,7 +2753,7 @@
     }
    },
    {
-    "act": "button Merchants' haven pressed",
+    "act": "button Merchants’ haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 82,
@@ -27939,8 +27939,8 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' haven",
-    "text": "Merchants' haven",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -28314,8 +28314,8 @@
    },
    {
     "kind": "button",
-    "name": "Merchants' haven",
-    "text": "Merchants' haven",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -30676,7 +30676,7 @@
     }
    },
    {
-    "act": "button Merchants' haven pressed",
+    "act": "button Merchants’ haven pressed",
     "request": {
      "monsterThreat": "heartland",
      "priorityEconomy": 82,

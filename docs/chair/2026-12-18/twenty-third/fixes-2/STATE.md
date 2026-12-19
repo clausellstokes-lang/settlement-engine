@@ -3,7 +3,7 @@
 Lane `lane/fixes-2-2026-12-19`, made at the seventeenth merge `e194d5ee4a664675130be0dfd1dfc492131a8cfe`. The table built
 from is FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` on `lane/census-2026-12-19` (never changed here). Start
 file `docs/chair/2026-12-18/twenty-third/prompts/START-FIXES-2.txt` on the chair's record (sha256 `4241da34...d858`,
-matched). Written 14:29 UTC on 2026-12-19.
+matched). Written 14:29 UTC on 2026-12-19; class (iv) added 14:46 UTC.
 
 ## WHAT IS BUILT
 
@@ -38,6 +38,32 @@ spoken names only; nothing on their pages is drawn differently.
   the words are not in the source).
 - iii-27: no fix proposed by the table.
 
+### Class (iv): the marks (push 2)
+
+| row(s) | where | old | new |
+|---|---|---|---|
+| iv-32 | the Guide, the forced institution's note, `src/components/HowToUse.jsx` | "the world's rules", "the settlement's other text" | "the world’s rules", "the settlement’s other text" |
+| iv-40 | the Guide, the Power entry | "the people's standing" | "the people’s standing" |
+| iv-41 | the Guide, the Realm entry | "the region's Pulse" | "the region’s Pulse" |
+| iv-35 | Create's Basic form, a preset, `src/components/generate/characterPresets.js` | "Merchants' haven" | "Merchants’ haven" |
+| iv-34, iv-39 | the Founders' Hall page's title, `src/lib/routes.js` (the Go-to dialog's row and its spoken name) | "The Founders' Hall" | "The Founders’ Hall" |
+
+Cases moved: `tests/components/forcedHouseHelp.test.jsx` (the Guide's line, with a note);
+`tests/components/createBasicCensus.expected.json` and `tests/components/createAdvancedCensus.expected.json` (the
+preset's printed and spoken name, four and ten places; the two stored lists hold controls' words and carry no notes,
+so the note is here; edited by hand, not re-recorded).
+
+Pictures, old beside new, device scale 1: `pictures/iv-guide-{forced,power,realm}-{1440,390}-{old,new}.png` (crops at
+the changed lines), `pictures/iv-create-basic-*`, `pictures/iv-go-to-dialog-*` (its new picture also carries class
+(iii)'s change).
+
+### Rows of (iv) not built
+
+- SENT TO THE CHAIR AS STOPS: iv-36 ("Monster hunters' lodge": the presumed-things register banks the literal; the curly
+  form leaves its row stale, so the register would have to change).
+- NOT BUILT (FOR STRIKING): iv-31 (a town's own prose, drawn on a reader's page of a settlement); iv-43 (the table's
+  new word is a slip, the old word is already the American spelling, and the line is the Pricing page's).
+
 ## CHOICES MADE, FOR STRIKING (N-96 point 16 (b))
 
 1. Where a row says "the chair picks the word", the table's own proposal was built, in the printed case: "{printed},
@@ -46,6 +72,10 @@ spoken names only; nothing on their pages is drawn differently.
 3. iii-34, 37, 63, 64: the table's proposals were cut short or misspelt; built as "{name}, Account menu".
 4. v-15: the rows became options of the shared Button's pick (the secondary kind), so the chosen row wears the chosen
    blot and the hint's gold gives way to the blot's ink on that row only.
+5. iv-32: the census's text of the line stopped short; the line's second straight apostrophe ("settlement's") is
+   turned too, the smallest thing that closes the row.
+6. iv-34, iv-39: the title's apostrophe is turned; its capitals wait for the chair's word on the page names' STOP.
+   The page's description for search engines (`src/lib/seo.js`) keeps its straight form: no row names it.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -55,20 +85,22 @@ spoken names only; nothing on their pages is drawn differently.
 
 - `tests/lint/presumedThings.walker.test.js`: two fresh literals in `src/domain/townEdit/institutionFit.js` ("Harbour
   master's office"), red on `e194d5ee` alike, not this lane's.
+- `tests/design/deepCraftKillList.test.js` (borderRadius 46 over 44, boxShadow 50 over 48, rgbaLiterals 115 under 118),
+  `tests/components/aboutCurrent.test.jsx`, `tests/lint/guideControls.guard.test.js`,
+  `tests/lint/sourceCitationIntegrity.walker.test.js` (two arms): the same seven reds, the same counts, on `e194d5ee`.
 
 ## FOR THE MERGER
 
-- Nothing shared with another lane's lines so far.
+- `src/components/HowToUse.jsx`: three lines (270, 344, 370) take a curly apostrophe; EDIT TABS 7's unit (c2) changed
+  the Guide's line on sharing in the same file, on other lines.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
 1. `git fetch origin lane/fixes-2-2026-12-19` and stand at its tip. Read COMMON (the four files on the chair's record),
    the start file, the chair's file from Z-24 on (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`
    on `lane/chair-2026-11-08`), and this file. Rulings newer than this file that name FIXES 2 bind first.
-2. Class (iii) is pushed. The STOPs above wait for the chair's word on the record.
-3. NEXT: class (iv), the marks, as its own push: iv-32, iv-40, iv-41 (the Guide's apostrophes, `src/components/HowToUse.jsx`);
-   iv-35, iv-36 (two presets' names, `src/components/generate/characterPresets.js`); iv-34 and iv-39 (the Founders' Hall
-   title's apostrophe, `src/lib/routes.js`, FOR STRIKING with the page names' STOP). Not built: iv-31 (a town's own
-   prose on a reader's page), iv-43 (the table's spelling is a slip; the page is the Pricing page). Each with its cases
-   moved, pictures at 1440 and 390, one message to the chair with the full sha.
+2. Classes (iii) and (iv) are pushed: every TAKEN row is built or sent as a STOP. The STOPs above wait for the chair's
+   word on the record (its file, entries after Z-26 naming FIXES 2). Build only what a ruling orders, each its own push
+   with its cases moved, pictures at 1440 and 390, and one message to the chair with the full sha.
+3. If no ruling comes, nothing is left to build: close at the line with this file current.
 4. Run cases by name through `sh scripts/gate-tail.sh` with `--maxWorkers=3`, never through a pipe. `npm ci` first.
