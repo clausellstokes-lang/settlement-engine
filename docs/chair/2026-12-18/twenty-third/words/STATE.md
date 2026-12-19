@@ -23,9 +23,18 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   (marked so in TABLE.md). The old share dialog (`ShareToGallery.jsx`, `UnlistedShareBar.jsx`,
   `GalleryDescriptionEditor.jsx`) carries its own written copies of some old lines; they are not the ruled rows' files
   and are not changed; where the old dialog reads a shared word (`toLinkNote`), it now reads the ruled line.
-- ROW 71 IS A STOP (`PartMarks.jsx`, "Edited: readers see your words" to "Edited"): the ruled word takes away the mark's
-  statement that readers see the edit, which the chair's word of 12:34 lists as a STOP (a line that weakens what a page
-  tells a maker about what it shows). Sent to the chair; nothing of row 71 is built until the chair rules.
+- ROW 71 WAS A STOP, RULED (the chair's word of 12:52 UTC on 2026-12-19): KEPT AS IT STANDS, "Edited: readers see your
+  words", spoken name and hover alike; written into TABLE.md as kept, pushed with S2. Nothing of `PartMarks.jsx` changes.
+- S2, BUILT (the push after S3): row 104, the fold's label "Priority" in `InstitutionFacts` of
+  `src/components/compendium/CatalogTabs.jsx` (the search's own text, `printedCardText`, keeps "Priority slider": it is
+  what a search matched before the rebuild, not a printed line, and moving it would change which rows a search shows);
+  row 109, "No institution matches this search. Clear it to see the list." Row 90 is the town lane's (the adding page).
+  Rows 100 to 103, 105 to 108 kept. THE CHOICE, FOR STRIKING: "small counts in words in those sentences" read as the
+  town lane's rows 95 to 97; row 107 "{n} institutions" kept as ruled. Cases re-aimed, each with a note:
+  `tests/ui/compendiumInstitutionsPage.test.jsx`, `tests/ui/compendiumGrammar.test.jsx`. Run by name (39 Compendium
+  files): 233 pass, 1 red, `tests/domain/compendiumSearch.test.js` "matches tiers, routes and threats on the tiers tab",
+  red on the base too. Pictures old beside new (the Mill's fold opened by its address; a search with no match), at 1440
+  and 390: `pictures/s2-{old,new}-{fold,nomatch}-{1440,390}.jpg`.
 - The cases moved to the ruled lines, each with a note "RE-AIMED to the ruled line (row N of the apple pass, ruled by
   the chair at 12:18 UTC on 2026-12-19)", no assertion's sense changed: `tests/components/shareSettingsWords.test.js`,
   `tests/components/partyLinkShareDialog.test.jsx`, `tests/security/editPageSharing.test.jsx`,
@@ -46,6 +55,8 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
 
 ## FOR THE MERGER (WORDS NEW 2)
 
+- `src/components/compendium/CatalogTabs.jsx` (CURES AFTER 15's and the town fit's lanes touch it): one label in
+  `InstitutionFacts` with a comment line above it, and the no-match line.
 - `src/copy/sharing.js` (keys `chronicleLine`, `linkCaption`, `narrated`, `narratedOnWithheld`, `narratedOnOpen`,
   `narratedOff`, `changes`) and `src/copy/shareSettings.js` (keys `choicePublicNote`, `choiceLinkNote`, `toLinkNote`,
   `galleryTitleNote`): the closed EDIT PAGE 6's files, which EDIT TABS 6 may touch for the Sharing form's presses; only
@@ -126,6 +137,8 @@ or `public/` changes on this lane before that ruling.
 
 - WORDS NEW 2, S3: the eight case files named under WORDS NEW 2: THE BUILD, each pinned line moved to its ruled line
   (rows 33, 34, 35, 37, 49, 58, 59, 80, 81, 82); the cause: the chair's ruling of 12:18 UTC on 2026-12-19.
+- WORDS NEW 2, S2: `tests/ui/compendiumInstitutionsPage.test.jsx` and `tests/ui/compendiumGrammar.test.jsx`, old
+  "Priority slider", new "Priority"; the cause: row 104 of the same ruling.
 - `tests/components/forgingScreen.test.jsx` and `tests/components/pipelineRevealSteps.test.jsx`: `STEP_IDS`, old
   `resolveNeighbour`, new `generateEconomy`; the cause: the ruled row 6 takes that step's label away.
 
@@ -149,12 +162,8 @@ beside new at 1440 and 390 under `pictures/`; one message to the chair a push wi
 stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 
 1. DONE: S1 (`f19d826ccf20`).
-2. DONE but row 71: S3 but its town rows (this push; its sha in the chair's message). ROW 71 IS A STOP SENT TO THE
-   CHAIR: build it only as the chair rules (`src/components/editKit/PartMarks.jsx` line 79, its `aria-label` and
-   `title`; its pins: `tests/components/editKitHistory.test.jsx` 74, `tests/security/editTabsNpcs.test.jsx` 196,
-   `tests/security/editPageNameOnly.test.jsx` 252). Read the chair's file (Z entries newer than 12:34) for the ruling.
-3. S2 (`src/components/compendium/CatalogTabs.jsx`): the fold's label "Priority" (rows 90 and 104, the display in
-   `InstitutionFacts`), and row 109's line as drafted; words for small counts.
+2. DONE: S3 but its town rows (`191a71f0bfdd`); row 71 kept as it stands by the chair's word of 12:52.
+3. DONE: S2 (the push after S3; its sha in the chair's message).
 4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); THE LIBRARY'S LETTERS: its two sentences at 14 px, its
    samples' label and facts in `#6B5340` (by the swatch, no colour written by hand). Rows 111, 112, 116 are the owner's
    and stay unchanged.
