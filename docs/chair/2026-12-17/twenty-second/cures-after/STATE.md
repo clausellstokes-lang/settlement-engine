@@ -50,9 +50,23 @@ for now) as its first unit; start file `START-SUCCESSOR.txt` at the record's `bb
 took the lane at `deadeb0db73509db01bb6e34551aafbfd2ff37ac` (read by name; checkout equal). Its pushes continue the table below
 from 40.
 
+CURES AFTER 10 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `a6bcd31e8cfa`, sha256 `53f5e946...6647f2`, matched) took the lane at `a83a5bb8beaab7f2a22c3e7555562299b0468608` (read by name;
+checkout equal). Its pushes continue the table below from 45.
+
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
+(pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
+45: the two browser cases re-pointed to absence hold TWO branches (see the section CURES AFTER 10). DONE, push 46: (3) P2's remains (the pictures with the two contact sheets, first paint, the census's last column; see the section CURES AFTER 10). NEXT, IN ORDER: (4) THE LIST: the merger's items (21) and (22) of TO FIX AFTERWARDS
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md` on `lane/fifth-join-2026-12-13`, at its tip by name): (21) the style law's
+allow list's two dead keys: MEASURE which sentences they allowed and what stands there now, cure by the walker's own rule, red first; a
+sentence about prices or plans goes to the chair; (22) the arrow strip's declared marker: MEASURE AND SEND what the register declares,
+what the file holds and which commit moved it; change no picture and no register row. Then CURES AFTER 8'S NEXT (b), MEASURE AND
+SEND: THAT MESSAGE ENDS THE TURN; (c) and (d) on the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER.
 
 CURES AFTER 9'S PLACE (read first; it supersedes what follows where they differ). CURES AFTER 9 CLOSED AT ITS LINE after push 43.
 THE OWNER'S ORDER (about 23:30 UTC on 2026-12-18): "For now we can hide the purple buttons because that's for launch". P1 (the census,
@@ -281,7 +295,11 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 43 | (this commit) | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
+| 47 | (this commit) | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
+| 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
+| 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
+| 44 | `a83a5bb8beaa` | CURES AFTER 9: the census's row 27 corrected (the chair's word of 00:43 UTC) |
+| 43 | `f2c7d3e76` | CURES AFTER 9: the merger's `ad37110a916b` merged; P2 part 2: row 4 (the campaign's menu of one), its case; `visual-polish` (a) re-pointed; STATE; CURES AFTER 9 CLOSED |
 | 42 | `6ceff6f3bba6` | CURES AFTER 9: P2, the browser re-point of `look-buttons-guarantees` (ii); STATE |
 | 41 | `8efb294e9b16` | CURES AFTER 9: UNIT P2 part 1: the switch, the shared Button, the teaser, the AI pass, the dialog, the Account, Pricing, the moment card; the new cases; one line in 21 unit files; STATE |
 | 40 | `65cb0e1c106d` | CURES AFTER 9: UNIT P1, the census of the launch skin (`LAUNCH-CENSUS-P1.md`), a measure, nothing built; STATE |
@@ -905,6 +923,72 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 10
+
+PUSH 45, THE CHAIR'S WORD (2): THE BROWSER CASES RE-POINTED TO ABSENCE KEEP THEIR OLD ASSERTIONS FOR A BUILD THAT SHOWS THE LAUNCH
+CONTROLS.
+- HOW THE BRANCH IS READ: `e2e/support/launchControls.js` (new) exports `launchControlsShownInBuild()`: Vite's own `loadEnv` for the
+  mode the browser cases' servers run (`e2e`, every `webServer` of `playwright.config.js`; `E2E_VITE_MODE` names another), prefix
+  `VITE_`, which merges the mode's env files with `process.env` taking precedence exactly as the build does, handed to the site's own
+  `launchControlsShown` (`src/lib/launchGate.js`). Never read from the page. A server already running and reused with other settings
+  than the runner's would not be seen: the scratch configs set `reuseExistingServer: false`.
+- `e2e/look-buttons-guarantees.spec.js`: `if (LAUNCH_SHOWN) test('the launch skin: its letters are painted above its ground, ...')`
+  with its comment and body as at `8efb294e9^` (push 41's parent); `if (!LAUNCH_SHOWN) test('the launch skin, hidden until launch:
+  ...')` as at push 42. `e2e/visual-polish.spec.js`: in the loop, `if (LAUNCH_SHOWN) test('(a) ... holds its label and pill at ...')`
+  as at `0294a9bba` (before push 43) and `if (!LAUNCH_SHOWN) test('(a) ... draws no launch-locked button until launch at ...')` as at
+  push 43; the constant `EPS` returns (the shown branch reads it). Each branch's lines, from its title line to its closing line, were
+  compared by a script with the old commit's: EQUAL, all four (43, 21, 46 and 29 lines). One test registers per place; none skipped.
+- PROVED, by name, through the scratch browser config (the container's chromium, traces off, the one LOCAL server, not reused):
+  HIDDEN (the e2e build as it is): 3 of 3 green (the absence case; (a) at 1024 and 1440). SHOWN (`VITE_LAUNCH_CONTROLS_SHOWN=true`
+  for the runner and its server, once): 3 of 3 green (the paint case; (a) at 1024 and 1440), the old assertions whole. CROSS (the
+  runner reading shown, its server forced hidden): 3 of 3 red, so the branches assert different things and the reading decides.
+
+PUSH 46, THE CHAIR'S WORD (3): P2'S REMAINS.
+- (a) THE PICTURES, in `pictures/launch-p2/` (38 files): `<scene>-<width>-before.png` and `-after.png` for nine scenes at 1440 and
+  390, and `contact-sheet-1440.png`, `contact-sheet-390.png` (each scene's before beside after, labelled; look at these first).
+  BEFORE: the merged base `ad37110a916b`; AFTER: this lane at `c39425447112`. Each built `vite build --mode e2e` (the Gallery from a
+  second build of each tree with the configured backend's dummy settings, its answers fixed by the script), served by `vite
+  preview`, the clock and the random stream fixed (`e2e/support/pageProof.js` `stillInit`), motion reduced. The scripts that made
+  them are filed: `tools/launchP2Pictures.shots.mjs`, `tools/launchP2Pictures.sheet.mjs` (records, not tests). The scenes:
+  `library-frozen` (three active, one frozen by the plan); `pricing` (the whole page, the window as tall as the page);
+  `account-subscription` (free; the whole page); `dossier-actions` (the maker's page with its Actions box); `gallery` (a Gallery
+  settlement's page, signed out); `narrative`; `rumors` (World, then "Rumors & News": the desktop strip at 1440, the phone strip at
+  390); `launch-dialog`; `campaign-menu` (a premium viewer, one folder; the menu opened where it is drawn). WHAT THE PICTURES SHOW
+  THAT THE PLAN DID NOT FORESEE: (i) THE NARRATIVE BUTTONS AND THE WELCOME CARD ARE NOT DRAWN on this build's maker page, before or
+  after (the header strip's flag is off, and the rail's narrate line is hidden while purchases are closed by `hideNotYetUsable`):
+  the scene shows the place; rows 21 and 22 are held by their unit cases. (ii) NO PLAIN "At launch" LINE IS DRAWN on any page the
+  script reached (the maker's page, a draft signed out and signed in, a Gallery visit): `hideNotYetUsable` folds them on the maker's
+  page. So the dialog was opened BEFORE from the frozen row's "Export PDF" (row 2, a gated Button), and AFTER that door is hidden and
+  the dialog cannot be reached from a page drawn today: the after picture is the same row with nothing to press (row 39's OK in its
+  own kind is held by its unit case). (iii) The Actions box on the maker's page holds "Share" alone, before and after. The rows
+  known by their catalogue ids: asked of the chair by message; nothing of the pictures was chosen to carry or leave any row of a
+  catalogue.
+- (b) FIRST PAINT, once, `npx vite build` then `VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` in each tree: raw
+  1,322,978 against the merged base's 1,322,866 (+112); gzip 415,798 against 415,781 (+17); Brotli 348,462 against 348,341 (+121);
+  the engine chunk 950,002 in both. Ceilings 1,175,492 / 373,999 / 313,994 / 909,928, all four already red on the base (L25); none
+  raised. The rise is FOR THE OWNER'S SIGNING. (`CampaignFolder.jsx` is not in first paint; the rise is part 1's switch and Button.)
+- (c) THE TABLE OF FORTY ROWS: `LAUNCH-CENSUS-P1.md` carries one column more, "what a reader sees now (P2, pushes 41 to 44)", on all
+  41 rows (40 and 27a). Not sent by message.
+
+PUSH 47, THE MERGER'S (21) AND (22) OF TO FIX AFTERWARDS (`lane/fifth-join-2026-12-13` at `ad37110a916b`).
+- (21) `tests/lint/styleLaw.walker.test.js` "the allow-list holds no dead key": red on this lane's tip (2 dead, `src/copy/en.js ::
+  the-engine`). MEASURED: `pricingPitch.wanderer.lineWorldbuilder` allowed "Try the simulator, full size. Three saves is enough to see
+  if the coherence holds." (since PLAIN BUILD 4, `db6a525f16`, 2026-12-14); strict B 1 (`448845b6bd`, 2026-12-16) made it "For a
+  worldbuilder trying it out.", which carries no such phrase. `accountFaq.aiOrSim.a` allowed "... spends credits to turn the
+  simulation into prose ..."; PLAIN LAST 3 (`32553d2d32`, 2026-12-14) made it "the simulated settlement", and strict G 2
+  (`0974f4a3e4`, 2026-12-16) "Not unless you narrate it. A settlement's population, powers, supply chains, and hooks are worked out
+  without AI. ...": neither carries the phrase. CURED BY THE WALKER'S OWN RULE ("a dead entry cannot sit here"): the two keys out of
+  `ALLOW` in `scripts/lib/style-law-scan.mjs`. No sentence changed, none worded; the baseline and its counts untouched (an allowance
+  that matches nothing counts nothing). Green after: the walker 20 of 20. PLANT: `accountFaq.aiOrSim.a` put back reds the case; out
+  again, the file's sha256 equal. `tests/lint/oneList.walker.test.js` ("THE REGISTER ONLY SHRINKS") is red 1 of 9 with the cure and
+  without it alike: not of this change, left; `appVoice.walker` green.
+- (22) `tests/build/aiMediaProvenance.test.js` "every file marked present carries every marker it declares": MEASURED, NOTHING
+  CHANGED (no picture, no register row). The register (`scripts/ai-media-provenance.json`) declares for
+  `public/brand/arrow/arrow-strip.webp` `markers: present` with five required markers; the file holds NONE of the five (all five
+  lost, not one). The file at `56e99bbcc7^` (70,230 bytes) held all five; the commit that moved it is `56e99bbcc7` (2026-12-16, "The
+  header's painted \"Create\" becomes \"Forge\"", the owner's repaint), after it 69,618 bytes with none. It is the same cause as
+  L16 (a) (the credit chunk the committed injector adds is gone), held for the owner. Sent to the chair by message.
+
 ## CURES AFTER 9: UNIT P2 (THE LAUNCH SKIN HIDDEN; the chair's ruling of 00:08 UTC on 2026-12-19)
 
 THE RULING, as received: WHILE THE SWITCH IS OFF, THE LAUNCH SKIN IS DRAWN NOWHERE. (A) a control that only launch opens is not
@@ -1313,6 +1397,9 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (CURES AFTER 10, push 46) FIRST PAINT ON THE MERGED TREE WITH P2: raw +112, gzip +17, Brotli +121 bytes beside the merged base
+  `ad37110a916b`, a closure already over its ceilings (L25); `tests/build/vendorPdfLazy.test.js` holds it; no ceiling raised.
 
 - (CURES AFTER 8, the chair's word (2) of 23:43 UTC on 2026-12-18) THE LEGITIMACY WORD, HELD FOR THE OWNER, NOTHING BUILT. The word
   (`powerStructure.publicLegitimacy.label`, with `.governanceFractured`) is stored at birth as the band of the score. EIGHT WRITERS

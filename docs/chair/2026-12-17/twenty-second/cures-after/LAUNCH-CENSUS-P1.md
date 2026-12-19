@@ -25,49 +25,53 @@ skinned element, so they draw nothing once the element is not drawn). Every row 
 
 ## THE CENSUS (D = drawn on today's site; C = behind a closed door or a constant off, not drawn; X = no caller)
 
-| # | page | the control's words | skin | what a press does today | what stands round it only for it | hidden: can the reader still do or learn it? |
-|---|---|---|---|---|---|---|
-| 1 | Library, a frozen row at the limit (`SettlementCard` 383-392) D | "Upgrade" + pill | S1 | nothing (disabled) | the line "You have N active settlements, the limit." in the same row | the line stays true alone (a state); nothing lost that works |
-| 2 | Library, a frozen row (`SettlementCard` 535-547) D | "Export PDF" | S1 gated | opens the launch dialog | none | yes for staff (not gated); a reader loses only the dialog |
-| 3 | Library, bulk bar (`BulkActionBar` 151) D | "Export" | S1 gated | the launch dialog | none | as 2 |
-| 4 | Library, a campaign's "Books and export" menu (`CampaignFolder` 270-293) D | "World book", "Player book", "Campaign PDF" | S1 gated | the launch dialog | the menu's own button "Books and export" stays, holding only "Import notes" | Import stays; the menu's name then speaks of exports it no longer holds: FOR THE CHAIR (no word may change) |
-| 5 | Account, Subscription, free (`AccountSubscriptionSection` 143-152) D | "See Cartographer" + pill | S1 | nothing (disabled) | its own wrapper div | the plan is still read on Pricing |
-| 6 | Account, Subscription, credit packs (`AccountSubscriptionSection` 204-233) D | three raw tiles: credits, price, "each", pill | S3 `data-skin` | nothing (disabled) | the packs' heading and intro above the three tiles | all three hidden leaves the heading over nothing: FOR THE CHAIR (hide the block whole by the same switch) |
-| 7 | Account, auto-reload (`AccountAutoReloadPanel` 180-184) D | "Save auto-reload" + pill | S1 | nothing (disabled) | the panel's fields above it | the panel stays with fields and no save: FOR THE CHAIR |
-| 8 | Account, seat transfer (`AccountSeatTransferPanel` 288-315) D only for a nominee | "Accept: email me a code"; "Verify and pay $99" + pill | S1 | nothing (disabled) | the incoming transfer's card and the code field | the card stands with no act: FOR THE CHAIR |
-| 9 | Account, referral accepted (`ReferralRedeemBlocks` 233-242) D | t('account.redeemChoosePurchase') + pill | S1 | nothing | the accepted line above it | the line stays true alone |
-| 10 | header account menu (`AccountMenu` 497-500) D, free tier | "Upgrade" + pill (MenuRow is a Button) | S1 | nothing (aria-disabled) | none | "Plan & credits" stays above it |
-| 11 | Pricing, the plan's CTA (`PricingBands` 88-107) D | Cartographer's purchase label + pill | S1 | nothing (disabled) | the plan's column | the plan is still read; its column ends with no button |
-| 12 | Pricing, credit packs table (`PricingTierCards` PackRow 92-107) D | "Buy for $N" + pill | S1 | nothing (disabled) | the row's pack and per-credit cells | the prices stay read; the buy cell is empty |
-| 13 | Pricing, a money cell / an "also" line (`PricingBands` 140, `PricingTierCards` 75) D | the pill alone in a text cell | pill, no skin | none | none | not a control: NOT HIDDEN unless the chair rules the pill too |
-| 14 | Pricing moment card (`PricingMomentCard` 193-205) D | "See Cartographer" + pill | S1 | nothing (disabled) | the card's pitch above it | the card stands with no act: FOR THE CHAIR |
-| 15 | Purchase pop-up, three pack tiles (`PurchaseModal` 281) D | raw `<button>`s with the pill | pill, no skin | nothing | none | NOT SKINNED |
-| 16 | Purchase pop-up, auto-reload consent (`PurchaseModal` 308) D | label with the pill | pill, no skin | none | none | NOT SKINNED (a consent: the chair's) |
-| 17 | Purchase pop-up, "Subscribe to Cartographer" (`PurchaseModal` 351) D | raw `<button>` + pill | pill, no skin | nothing | the sentence "Buying credits often? ... for N credits a month." | NOT SKINNED |
-| 18 | dossier export unlock (`ExportUnlockDialog` 64-71) D | "Continue to checkout" + pill nested in a span | pill, no skin | nothing | the dialog | NOT SKINNED |
-| 19 | export ladder (`DossierLadderModal` 169) D | a rung's label + pill nested | pill, no skin | nothing | the rung's description | NOT SKINNED |
-| 20 | dossier AI error, credits (`DossierSessionNotices` 61-64) D | "View plans" + pill | S1 | nothing (disabled) | the error line stays (it has its own words) | the error stays readable |
-| 21 | a dossier: AI pass (`DossierNarrativeButtons` 54, 108) D | "Generate Narrative (N credits)", "Regenerate (N credits)" | S1 `variant="launch"` BY DESIGN (X-39) | IT WORKS: runs the narrative and spends credits | the free toggle "View Narrative" beside Regenerate | NO: hiding it removes a working paid feature. NOT LAUNCH-LOCKED: FOR THE CHAIR (my reading: out of the order) |
-| 22 | a dossier: welcome card (`WelcomeCreditCard` 173) D | "Narrate this settlement" | S1 `variant="launch"` | IT WORKS: the one free narrative | the card "One free narrative", "Cost: 5 credits / This one: free", "Maybe later" | NO: the card is there only for it. NOT LAUNCH-LOCKED: FOR THE CHAIR |
-| 23 | a dossier, Actions box: the export (`DossierRail` 289 via `editModeVerbs`/`computeItems`) D | "Export dossier" / t('export.primaryCta'), state "At launch" | NOT SKINNED (lk-act) | the launch dialog | none | FOR THE CHAIR: no purple, so outside the order as written |
-| 24 | a dossier, Actions box: "Edit dossier" (`editModeVerbs` 22, `NextActionRail` 237) D, free tier | "Edit dossier", "At launch" | NOT SKINNED | nothing (disabled) | none | if hidden, a free reader cannot learn Edit mode exists: FOR THE CHAIR |
-| 25 | a dossier, Actions box: a purchase rung (`NextActionRail` lockForLaunch 269) D | the rung + pill on its hint | NOT SKINNED | nothing | none | as 23 |
-| 26 | forge box: "Export PDF" (`ExportDraftButton` with `BoxVerb`) D | "Export PDF", "At launch" | NOT SKINNED | the launch dialog | none | as 23. With a plain Button host (`Control`) it would be S1 |
-| 27 | a dossier, tab strip: Rumors and News as a teaser (`useLaunchTones`, `IndexTabs` `is-launch`, `MobileTabStrip`) D | the tab "Rumors" | S2 / S3 | opens the tab: for the maker THE TOWN'S OWN RUMORS, then the Realm's mark | the whole tab | NO: hiding the tab hides the town's own rumors from the maker. FOR THE CHAIR (my reading: draw the tab in its ordinary ink, not hide it) |
-| 27a | CORRECTION (the chair's word of 00:43 UTC on 2026-12-19) | row 27 was wrong: the Rumors tab is drawn in plain ink already (CURES LOOK 2 unit (28)); only War and Faith take the launch tone, and both are hidden by their constants | | | | nothing built |
-| 28 | War, Faith tabs as teasers (same) C | (WAR_TAB_SHOWN, FAITH_TAB_SHOWN false) | S2 | | | not drawn |
-| 29 | Faith upsell `Verb launch` (`FaithSection` 277) C | "Awaken the pantheon" | S2 | | its sentence | Realm door closed |
-| 30 | deity upsells (`DeityAssignmentPanel` 196, 211; `EventComposerDeityField` 102) C | "Upgrade..." Buttons + pill INSIDE A SENTENCE | S1 | | the sentence around it ("... to author and assign deities.") | Custom content door closed; the day it opens, rule (b) hides the sentence with it |
-| 31 | Create, place in region (`PlaceInRegionCard` 74) C | "Upgrade" | S1 | | | Realm/custom doors closed |
-| 32 | Landing, Realm CTA (`LandingBelowFold` 717) C | t('realm.cta') | S1 | | its caption | Realm door closed |
-| 33 | Realm gate, map export, instant world (`RealmLockedGate`, `IconButton`, `InstantWorldEntry`) C | | S1/S3 | | | Realm door closed |
-| 34 | Custom content (`CustomContentGate`, `CustomContentEditor`, `ContentPackBar`, `CampaignContentBindingLifecycle`, Compendium tile) C | | S1/S3 | | | Custom content door closed |
-| 35 | `LaunchGatedExport` with `gated` and an engine-absent `sentence` (`CustomContentPanel`, `InstantWorldEntry`, binding sample) C | | S1 | the dialog with that sentence | | these are NOT purchases but unbuilt paths in the skin; behind closed doors today |
-| 36 | `BuyThisDossier` C | | S1 | | | `BUY_THIS_DOSSIER_ON` false |
-| 37 | `SettlementDetailActions` X | | S1 | | | no caller draws it |
-| 38 | `ActionRail` launch row X | | S3 | | | its one host (`NextActionRail`'s panel) is drawn through `DossierRail`, which uses ActionLine (row 23) |
-| 39 | the launch dialog's own "OK" (`AvailableAtLaunchDialog` 86) | "OK" | S1 `variant="launch"` | closes the dialog | the dialog | opens only from a gated control: unreachable once they are hidden |
-| 40 | samples (`samples/look/*`) X | | `--lk-launch-` | | | not routed |
+THE LAST COLUMN (CURES AFTER 10, the chair's word of 02:06 UTC on 2026-12-19, (3) (c)): what a reader sees now with the switch
+off, P2 built: hidden; drawn in its own kind; unchanged; not reachable. Read from the code and from the pictures in
+`pictures/launch-p2/` beside STATE.
+
+| # | page | the control's words | skin | what a press does today | what stands round it only for it | hidden: can the reader still do or learn it? | what a reader sees now (P2, pushes 41 to 44) |
+|---|---|---|---|---|---|---|---|
+| 1 | Library, a frozen row at the limit (`SettlementCard` 383-392) D | "Upgrade" + pill | S1 | nothing (disabled) | the line "You have N active settlements, the limit." in the same row | the line stays true alone (a state); nothing lost that works | hidden (the button; the line "You have 3 active settlements, the limit." stays) |
+| 2 | Library, a frozen row (`SettlementCard` 535-547) D | "Export PDF" | S1 gated | opens the launch dialog | none | yes for staff (not gated); a reader loses only the dialog | hidden |
+| 3 | Library, bulk bar (`BulkActionBar` 151) D | "Export" | S1 gated | the launch dialog | none | as 2 | hidden |
+| 4 | Library, a campaign's "Books and export" menu (`CampaignFolder` 270-293) D | "World book", "Player book", "Campaign PDF" | S1 gated | the launch dialog | the menu's own button "Books and export" stays, holding only "Import notes" | Import stays; the menu's name then speaks of exports it no longer holds: FOR THE CHAIR (no word may change) | hidden for a viewer whose exports are closed: the menu is not drawn and "Import notes" stands in its place, drawn in its own kind |
+| 5 | Account, Subscription, free (`AccountSubscriptionSection` 143-152) D | "See Cartographer" + pill | S1 | nothing (disabled) | its own wrapper div | the plan is still read on Pricing | hidden |
+| 6 | Account, Subscription, credit packs (`AccountSubscriptionSection` 204-233) D | three raw tiles: credits, price, "each", pill | S3 `data-skin` | nothing (disabled) | the packs' heading and intro above the three tiles | all three hidden leaves the heading over nothing: FOR THE CHAIR (hide the block whole by the same switch) | hidden (the block whole, heading and intro with it) |
+| 7 | Account, auto-reload (`AccountAutoReloadPanel` 180-184) D | "Save auto-reload" + pill | S1 | nothing (disabled) | the panel's fields above it | the panel stays with fields and no save: FOR THE CHAIR | hidden (the panel whole), except for an account whose stored setting is on: the panel stays, its save once the box is unticked |
+| 8 | Account, seat transfer (`AccountSeatTransferPanel` 288-315) D only for a nominee | "Accept: email me a code"; "Verify and pay $99" + pill | S1 | nothing (disabled) | the incoming transfer's card and the code field | the card stands with no act: FOR THE CHAIR | hidden (the code field with its button); the statement of the offer stays |
+| 9 | Account, referral accepted (`ReferralRedeemBlocks` 233-242) D | t('account.redeemChoosePurchase') + pill | S1 | nothing | the accepted line above it | the line stays true alone | hidden |
+| 10 | header account menu (`AccountMenu` 497-500) D, free tier | "Upgrade" + pill (MenuRow is a Button) | S1 | nothing (aria-disabled) | none | "Plan & credits" stays above it | hidden ("Plan & credits" stays) |
+| 11 | Pricing, the plan's CTA (`PricingBands` 88-107) D | Cartographer's purchase label + pill | S1 | nothing (disabled) | the plan's column | the plan is still read; its column ends with no button | hidden (the button; the plan's column stands) |
+| 12 | Pricing, credit packs table (`PricingTierCards` PackRow 92-107) D | "Buy for $N" + pill | S1 | nothing (disabled) | the row's pack and per-credit cells | the prices stay read; the buy cell is empty | hidden (the buy cells and the buy column's head; the prices stay) |
+| 13 | Pricing, a money cell / an "also" line (`PricingBands` 140, `PricingTierCards` 75) D | the pill alone in a text cell | pill, no skin | none | none | not a control: NOT HIDDEN unless the chair rules the pill too | unchanged |
+| 14 | Pricing moment card (`PricingMomentCard` 193-205) D | "See Cartographer" + pill | S1 | nothing (disabled) | the card's pitch above it | the card stands with no act: FOR THE CHAIR | hidden (the card whole) |
+| 15 | Purchase pop-up, three pack tiles (`PurchaseModal` 281) D | raw `<button>`s with the pill | pill, no skin | nothing | none | NOT SKINNED | unchanged |
+| 16 | Purchase pop-up, auto-reload consent (`PurchaseModal` 308) D | label with the pill | pill, no skin | none | none | NOT SKINNED (a consent: the chair's) | unchanged |
+| 17 | Purchase pop-up, "Subscribe to Cartographer" (`PurchaseModal` 351) D | raw `<button>` + pill | pill, no skin | nothing | the sentence "Buying credits often? ... for N credits a month." | NOT SKINNED | unchanged |
+| 18 | dossier export unlock (`ExportUnlockDialog` 64-71) D | "Continue to checkout" + pill nested in a span | pill, no skin | nothing | the dialog | NOT SKINNED | unchanged |
+| 19 | export ladder (`DossierLadderModal` 169) D | a rung's label + pill nested | pill, no skin | nothing | the rung's description | NOT SKINNED | unchanged |
+| 20 | dossier AI error, credits (`DossierSessionNotices` 61-64) D | "View plans" + pill | S1 | nothing (disabled) | the error line stays (it has its own words) | the error stays readable | hidden (the button; the error line stays) |
+| 21 | a dossier: AI pass (`DossierNarrativeButtons` 54, 108) D | "Generate Narrative (N credits)", "Regenerate (N credits)" | S1 `variant="launch"` BY DESIGN (X-39) | IT WORKS: runs the narrative and spends credits | the free toggle "View Narrative" beside Regenerate | NO: hiding it removes a working paid feature. NOT LAUNCH-LOCKED: FOR THE CHAIR (my reading: out of the order) | drawn in its own kind (`variant="ai"`) |
+| 22 | a dossier: welcome card (`WelcomeCreditCard` 173) D | "Narrate this settlement" | S1 `variant="launch"` | IT WORKS: the one free narrative | the card "One free narrative", "Cost: 5 credits / This one: free", "Maybe later" | NO: the card is there only for it. NOT LAUNCH-LOCKED: FOR THE CHAIR | drawn in its own kind (`variant="ai"`; the card whole) |
+| 23 | a dossier, Actions box: the export (`DossierRail` 289 via `editModeVerbs`/`computeItems`) D | "Export dossier" / t('export.primaryCta'), state "At launch" | NOT SKINNED (lk-act) | the launch dialog | none | FOR THE CHAIR: no purple, so outside the order as written | unchanged |
+| 24 | a dossier, Actions box: "Edit dossier" (`editModeVerbs` 22, `NextActionRail` 237) D, free tier | "Edit dossier", "At launch" | NOT SKINNED | nothing (disabled) | none | if hidden, a free reader cannot learn Edit mode exists: FOR THE CHAIR | unchanged |
+| 25 | a dossier, Actions box: a purchase rung (`NextActionRail` lockForLaunch 269) D | the rung + pill on its hint | NOT SKINNED | nothing | none | as 23 | unchanged |
+| 26 | forge box: "Export PDF" (`ExportDraftButton` with `BoxVerb`) D | "Export PDF", "At launch" | NOT SKINNED | the launch dialog | none | as 23. With a plain Button host (`Control`) it would be S1 | unchanged |
+| 27 | a dossier, tab strip: Rumors and News as a teaser (`useLaunchTones`, `IndexTabs` `is-launch`, `MobileTabStrip`) D | the tab "Rumors" | S2 / S3 | opens the tab: for the maker THE TOWN'S OWN RUMORS, then the Realm's mark | the whole tab | NO: hiding the tab hides the town's own rumors from the maker. FOR THE CHAIR (my reading: draw the tab in its ordinary ink, not hide it) | unchanged (the row was wrong: see 27a) |
+| 27a | CORRECTION (the chair's word of 00:43 UTC on 2026-12-19) | row 27 was wrong: the Rumors tab is drawn in plain ink already (CURES LOOK 2 unit (28)); only War and Faith take the launch tone, and both are hidden by their constants | | | | nothing built | unchanged |
+| 28 | War, Faith tabs as teasers (same) C | (WAR_TAB_SHOWN, FAITH_TAB_SHOWN false) | S2 | | | not drawn | not reachable |
+| 29 | Faith upsell `Verb launch` (`FaithSection` 277) C | "Awaken the pantheon" | S2 | | its sentence | Realm door closed | not reachable |
+| 30 | deity upsells (`DeityAssignmentPanel` 196, 211; `EventComposerDeityField` 102) C | "Upgrade..." Buttons + pill INSIDE A SENTENCE | S1 | | the sentence around it ("... to author and assign deities.") | Custom content door closed; the day it opens, rule (b) hides the sentence with it | not reachable |
+| 31 | Create, place in region (`PlaceInRegionCard` 74) C | "Upgrade" | S1 | | | Realm/custom doors closed | not reachable |
+| 32 | Landing, Realm CTA (`LandingBelowFold` 717) C | t('realm.cta') | S1 | | its caption | Realm door closed | not reachable |
+| 33 | Realm gate, map export, instant world (`RealmLockedGate`, `IconButton`, `InstantWorldEntry`) C | | S1/S3 | | | Realm door closed | not reachable |
+| 34 | Custom content (`CustomContentGate`, `CustomContentEditor`, `ContentPackBar`, `CampaignContentBindingLifecycle`, Compendium tile) C | | S1/S3 | | | Custom content door closed | not reachable |
+| 35 | `LaunchGatedExport` with `gated` and an engine-absent `sentence` (`CustomContentPanel`, `InstantWorldEntry`, binding sample) C | | S1 | the dialog with that sentence | | these are NOT purchases but unbuilt paths in the skin; behind closed doors today | not reachable |
+| 36 | `BuyThisDossier` C | | S1 | | | `BUY_THIS_DOSSIER_ON` false | not reachable |
+| 37 | `SettlementDetailActions` X | | S1 | | | no caller draws it | not reachable |
+| 38 | `ActionRail` launch row X | | S3 | | | its one host (`NextActionRail`'s panel) is drawn through `DossierRail`, which uses ActionLine (row 23) | not reachable |
+| 39 | the launch dialog's own "OK" (`AvailableAtLaunchDialog` 86) | "OK" | S1 `variant="launch"` | closes the dialog | the dialog | opens only from a gated control: unreachable once they are hidden | drawn in its own kind (`variant="primary"`); its doors are gated controls, hidden, so not reached from any page drawn today |
+| 40 | samples (`samples/look/*`) X | | `--lk-launch-` | | | not routed | not reachable |
 
 ## WHAT THE CHAIR RULES BEFORE P2
 

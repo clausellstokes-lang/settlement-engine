@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { DOOR, openDoors } from './support/openDoors.js';
+import { launchControlsShownInBuild } from './support/launchControls.js';
 
 /**
  * e2e/visual-polish.spec.js: THE SMALL VISUAL DEFECTS, measured in a real layout engine.
@@ -24,6 +25,15 @@ import { DOOR, openDoors } from './support/openDoors.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium suite: it sets its own viewports');
 
+/** Sub-pixel slack for comparisons between independently rounded boxes. */
+const EPS = 1;
+
+/* (a) HAS TWO BRANCHES, ONE RUNS (the chair's word of 02:06 UTC on 2026-12-19, (2)): which one is read in Node from the
+   build's own settings by the site's own switch (e2e/support/launchControls.js, launchControlsShown), never from the page.
+   Where the build shows the launch controls, the label-and-pill guarantee as it stood before the re-point, letter for
+   letter; where it hides them, their absence. */
+const LAUNCH_SHOWN = launchControlsShownInBuild();
+
 async function settleRoute(page) {
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
   await page.evaluate(() => document.fonts.ready);
@@ -36,7 +46,54 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900 }]) {
-  test(`(a) the Realm sidebar's locked gate draws no launch-locked button until launch at ${viewport.width}px`, async ({ page }) => {
+  if (LAUNCH_SHOWN) test(`(a) the Realm sidebar's locked gate holds its label and pill at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    // The Realm stands behind its door (src/lib/underDevelopment.js): this arm opens that one
+    // door for its own page (e2e/support/openDoors.js); every other door stays closed.
+    await openDoors(page, [DOOR.REALM]);
+    await page.goto('/realm');
+    await settleRoute(page);
+    // ⚠ THE SUBJECT MOVED, AND THE DEFECT MOVED WITH IT. Owner defect (a) was the Instant
+    // World card's LOCKED button, whose label and "Available at launch" pill could not wrap
+    // inside the Realm's 240px sidebar and spilled out of both sides. Since 7a203fc36 ("The
+    // desktop Realm gate is as honest as the phone's, and both doors are true") the palette
+    // withholds that card from a non-entitled viewer and draws RealmLockedGate in its place.
+    // And the card's guard, `canManageCampaigns`, is the SAME predicate as its own
+    // `canGenerate`, so `premiumReachClosed` is always false at the one live mount: the
+    // LOCKED Instant World button is unreachable on the live surface by construction, and
+    // this arm's anonymous visit could never reach it again. That commit's own body says
+    // where the measurement went — "Its wrap site follows the pill from RealmDashboard to
+    // RealmLockedGate in the census" — so the arm follows it, to the live locked control in
+    // the same 240px sidebar, with the same label, pill and wrap to measure. The card's own
+    // contract stays pinned in jsdom (tests/components/launchLock.upsells.test.jsx).
+    const card = page.getByTestId('realm-palette-locked');
+    await expect(card).toBeVisible({ timeout: 20_000 });
+    const button = card.getByRole('button', { name: /See Cartographer/i });
+    await expect(button).toBeVisible();
+    await expect(button.locator('[data-launch-pill]')).toHaveCount(1);
+    const box = await button.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      const card_ = el.closest('[data-testid="realm-palette-locked"]').getBoundingClientRect();
+      // The label is a text node, so the content box is a Range over the button's contents.
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+      return {
+        left: b.left, right: b.right,
+        contentLeft: Math.min(...rects.map((r) => r.left)),
+        contentRight: Math.max(...rects.map((r) => r.right)),
+        cardLeft: card_.left, cardRight: card_.right,
+        wrap: getComputedStyle(el).flexWrap,
+      };
+    });
+    expect(box.contentLeft, 'the label starts inside the button').toBeGreaterThanOrEqual(box.left - EPS);
+    expect(box.contentRight, 'the pill ends inside the button').toBeLessThanOrEqual(box.right + EPS);
+    expect(box.left).toBeGreaterThanOrEqual(box.cardLeft - EPS);
+    expect(box.right).toBeLessThanOrEqual(box.cardRight + EPS);
+    expect(box.wrap).toBe('wrap');
+  });
+
+  if (!LAUNCH_SHOWN) test(`(a) the Realm sidebar's locked gate draws no launch-locked button until launch at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     // The Realm stands behind its door (src/lib/underDevelopment.js): this arm opens that one
     // door for its own page (e2e/support/openDoors.js); every other door stays closed.
