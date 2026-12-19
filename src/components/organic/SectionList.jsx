@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Surface } from './Manuscript.jsx';
 import './sectionList.css';
 
@@ -182,16 +182,18 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
  * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, place?: string, children: React.ReactNode }} props
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, place?: string|null, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = 'page', children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, place = null, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
   const [marked, setMarked] = useState(0);
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
-  // R1 (EDIT TABS 5): the jump field's id stable from mount to mount, by the list's place, which its caller knows (one list per place)
-  const selectId = `lk-sl-jump-${String(place).replace(/[^A-Za-z0-9_-]/g, '')}`;
+  // R1 (EDIT TABS 5): the jump field's id stable from mount to mount where the caller hands the list's place (one list per place);
+  // a list handed no place keeps a document-unique id
+  const autoId = useId();
+  const selectId = place ? `lk-sl-jump-${String(place).replace(/[^A-Za-z0-9_-]/g, '')}` : `lk-sl-jump${autoId.replace(/[^A-Za-z0-9_-]/g, '')}`;
   // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
   // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
   // J6: on a dossier page the list stands always, "Pages" alone where the page draws no other part

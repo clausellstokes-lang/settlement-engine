@@ -139,12 +139,14 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   stray `input` inside `.lk-sl-jump` (`src/components/organic/SectionList.jsx`) reds both ways by name; the file's sha256 equal after.
   SIGNED BY THE SEAT (below).
 - UNIT R1 (EDIT TABS 5; the chair's message of 06:18 UTC, in its word of 07:26 UTC): THE JUMP FIELD'S ID made stable. In
-  `src/components/organic/SectionList.jsx` the select's id is `lk-sl-jump-<place>` (a prop `place`, default `page`, in place of
-  `useId`; the label's `for` is the same id); `src/components/organic/DossierRail.jsx` hands it the list's place, which it knows
+  `src/components/organic/SectionList.jsx` the select's id is `lk-sl-jump-<place>` (a prop `place`, default none, where none keeps
+  the `useId` id; the label's `for` is the same id); `src/components/organic/DossierRail.jsx` hands it the list's place, which it knows
   (`draft`, `saved` or `visit`: one list per page). No fragment navigation touched. `servedVeilAddresses` (h) and `servedStaleAddresses`
   (p) untouched and green; `editPagePreview` green (32 of 32 with the new case). CASE `tests/ui/sectionListJumpId.test.jsx`: the same id
   on a second mount, label bound; two lists at two places hold two ids. Red on the old id (the second mount), green after. Pushed
-  `81bb018cefc0`.
+  `81bb018cefc0`. CORRECTED AT READY: at `81bb018cefc0` the default place (`page`) gave two lists handed no place one id, and
+  `sectionListLive` R7 (two lists, two selects' names) went red; now a list handed no place keeps its `useId` id (unique in the
+  document) and a list handed a place holds `lk-sl-jump-<place>` (stable). R7 green; the served cases and the new case green.
 - UNIT R2 (EDIT TABS 5; the chair's word of 07:26 UTC, its YES to the one row asked by EDIT TABS 4 under KEPT STOP (5)): in
   `tests/security/printedFiguresOnPlayersPage.test.js`, case "a hidden power has one writer and one category", the table
   `NOT_A_POWER` holds one row more: `src/components/editKit/editKitState.js` with the one line `: [...rest, { address, hidden: true }];`
@@ -828,8 +830,7 @@ for striking.
 - (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
   order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
   it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
-  (R1, EDIT TABS 5) Beside those: in the first, the prop `place` (its type, its default) and the `selectId` line (with `useId` gone
-  from the react import); in the second, `place={...}` on the same line that mounts the list.
+  (R1, EDIT TABS 5) Beside those: in the first, the prop `place` (its type, its default) and the lines that make `selectId`; in the second, `place={...}` on the same line that mounts the list.
 
 - `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
   handed to `ConstraintWords`; lines 172 and 173, a tie's description and tension handed to `TieFieldWords` in their own frames;
