@@ -499,11 +499,12 @@ configured dev server with its dummy sign-in service); run it by name on the joi
    WITHDRAWN by the owner's word of about 18:16 UTC and nothing of either was built. (GT) MOVED TO CURES AFTER 18 by the chair's
    message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of
    18:47 UTC); CURES AFTER 18's copy of it was taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3).
-   NEXT: build nothing until the chair sends merge 20's sha by message; then (M20): a plain merge of it into this lane (no rebase, no rewrite), pushed
-   alone, then (SG)'s cases by name again on that tree: `e2e/signin-boxes.spec.js`, the band case of
-   `e2e/paper-edge-straightness.spec.js` (`-g "head band"`), and the unit files `tests/build/paperEdge.test.js`,
-   `tests/design/signinBlotGap.test.jsx`, `tests/components/lookSiteIconWords.test.jsx`, `tests/design/signinSheet.test.jsx`,
-   `tests/design/blotGrey.test.js`. Then one line "DONE" with the tip. Nothing else is ordered.
+   (M20) WITHDRAWN by the chair at 19:41 UTC on 2026-12-19: merge 21 takes this lane at `be16a742e3a2` directly. Before the
+   withdrawal reached it, FIXES 5 made a plain merge of merge 20 (`2c3cd4a4ba7e`) locally, clean, NEVER PUSHED, and ran (SG)'s
+   cases by name on it, all green: the five unit files (paperEdge, signinBlotGap, lookSiteIconWords, signinSheet, blotGrey) 62
+   of 62, `e2e/signin-boxes.spec.js` 2 of 2, the band case of `e2e/paper-edge-straightness.spec.js` 2 of 2; the local merge was
+   then thrown away. THE CHAIR STOPPED EVERY SEAT at 19:45 UTC by the owner's order (another account takes over). FIXES 5
+   STOPPED with this STATE: nothing is owed on this lane; a successor starts from a seating message of the next chair.
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
