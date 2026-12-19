@@ -1,3 +1,29 @@
+# SPELLING 2: STATE (a builder of the twenty-fourth chair, successor of SPELLING 1 on this lane)
+
+Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 23:32 UTC on 2026-12-19 (session
+session_01ACmDYWor3EuP2bx3xG75fL). Read in at 23:36 UTC: the lane stood at `1d0eef4b7eea` as named; START-SUCCESSOR.txt
+sha256 matched; the record at `4049abba163c`. THE CHAIR'S WORD OF 23:32 UTC governs SPELLING 1's RESUME PLAN where they
+differ: units (i), (ii), (iii), (v), then (vi) BY ITS COUNT ALONE, sent by message, which ends the turn; (iv), (S3),
+(S4), the pictures and DONE only after the chair's word and one plain merge of the combined copy at the sha it names.
+
+## SPELLING 2's PUSHES
+
+| unit | sha | what |
+|---|---|---|
+| (i) | the push carrying this line | THE ONE LIST'S RULE `british` RE-AIMED BY THE OWNER'S ORDER, NOT WEAKENED (Z-33 point 9, the chair's ruling of 18:08 UTC): it keeps the -ise arm alone (`normalis`, `organis`, `recognis`; the -ize ending is kept, the owner may strike that); its 30 rows of the -our and -re forms left `tests/lint/oneList.register.json` with a note naming the owner's word; the ceiling 143 to 113, by exactly those 30 lines (SIGNED BY THE SEAT, N-96); the plant now "organised", red when the arm is taken out, the file's sha256 equal after. The case was red on `1d0eef4b7eea` (two arms: 17 loose British lines, one row grown) and is green after. |
+
+## SPELLING 2's RESUME PLAN (it governs; SPELLING 1's plan below is history where they differ)
+
+1. Read as SPELLING 1's plan step 1 says, with `COMMON-TWENTY-FOURTH.md`, AA-1 and every later AA entry naming SPELLING.
+2. DONE: (i). NEXT: (ii) "Defense" printed "Defence" through one print-step map keyed by the stored value (the four
+   label places of section (a) below; the view key 'Systems/Defense' and every comparison stay); its case red first, a
+   plant; a place printing from served data that needs a file under `supabase/`: STOP by message. Then (iii) the -ise
+   forms a person reads to -ize, measured first, never a stored word. Then (v) THE HELD lines in one commit, each
+   register row re-keyed by identity through `scripts/presumed-things-door.mjs` under one new `after-base:` reason,
+   the count equal; send each row old beside new. Then (vi) the COUNT of print steps alone, by message: ENDS THE TURN.
+3. After the chair's word: one plain merge of the combined copy at the named sha; then (iv) with (S3), (S4), pictures,
+   DONE, as SPELLING 1's plan (iv) to (ix) give them.
+
 # SPELLING 1: STATE (a builder of the twenty-third chair, successor of FIXES 2 on this lane)
 
 Lane `lane/fixes-2-2026-12-19`. Seated by the chair's word of 17:09 UTC on 2026-12-19 (the owner: "Do British spelling

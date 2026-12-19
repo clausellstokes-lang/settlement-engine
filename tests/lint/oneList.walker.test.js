@@ -7,7 +7,9 @@
  * but "Try again"; "Refresh" (it is "Reload"); "Retry"; "Customer Support" (it is "Support"); "the Narrative Layer"
  * and "narrative credits" (the Surveyor; credits); "Founder Charter"; "Mark Canon" (it is "Canonize"); "fork" and
  * "gallery import" (it is "Copy"); "slot" (a saved settlement); "PREMIUM"; "tier" (a plan; a size); and the British
- * spelling where the app speaks (point 4 (h)), on a CLOSED list.
+ * spelling where the app speaks (point 4 (h)), on a CLOSED list. THE LAST RULE IS RE-AIMED BY THE OWNER'S ORDER (the
+ * owner's word of 2026-12-19, "British spelling everywhere"; the chair's ruling of 18:08 UTC, Z-33 point 9): it
+ * keeps the -ise forms alone (the -ize ending is kept); the -our and -re forms are the one spelling now.
  *
  * THE REACH is the app-voice walker's (`tests/lint/appVoice.walker.test.js`: `src/copy` and `src/components`, read
  * as `scripts/lib/style-law-scan.mjs` `extractUnits` reads them, never a comment), LESS A SETTLEMENT'S PAGE in every
@@ -30,8 +32,8 @@ import { extractUnits } from '../../scripts/lib/style-law-scan.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REGISTER = JSON.parse(readFileSync(join(ROOT, 'tests/lint/oneList.register.json'), 'utf8'));
 
-/** THE CEILING: the register's lines at its first writing. It only falls. */
-const CEILING_LINES = 143;
+/** THE CEILING: the register's lines. It only falls. */
+const CEILING_LINES = 113; // 143 at its first writing; 30 lines of the -our and -re rows left with the owner's order of 2026-12-19
 
 /** THE RULES: each a closed list, each with a line it must catch (the plant) and a cured line it must not. */
 export const RULES = Object.freeze([
@@ -50,8 +52,12 @@ export const RULES = Object.freeze([
   { id: 'slot', re: /\bslots?\b/gi, plant: 'Free a slot', cured: 'Delete a saved settlement' },
   { id: 'premium', re: /\bPREMIUM\b/g, plant: 'PREMIUM plan', cured: 'Cartographer plan' },
   { id: 'tier', re: /\btiers?\b/gi, plant: 'Free tier holds 3 saves.', cured: 'The free plan holds 3 saved settlements.' },
-  { id: 'british', re: /\b(?:neighbour|colour|favour|behaviour|honour|centre|normalis|organis|recognis)\w*/gi,
-    plant: 'with a neighbour active', cured: 'with a neighbor active' },
+  // RE-AIMED BY THE OWNER'S ORDER, NOT WEAKENED (the owner's word of about 17:00 UTC on 2026-12-19, "British spelling
+  // everywhere"; the chair's ruling of 18:08 UTC, Z-33 point 9): the rule keeps its -ise arm alone, the -ize ending
+  // being kept; its -our and -re forms are the one spelling now, and the case of the one spelling forbids the
+  // American side.
+  { id: 'british', re: /\b(?:normalis|organis|recognis)\w*/gi,
+    plant: 'Your settlements, organised by campaign', cured: 'Your settlements, organized by campaign' },
 ]);
 
 /** THE REACH: the app-voice walker's. */
