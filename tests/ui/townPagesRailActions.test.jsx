@@ -5,8 +5,7 @@
  * removed because it has no purpose on this page").
  *
  * HELD: (1) THE GENERAL WAY: a page drawn inside the bookmark that hands its actions makes the bookmark's "Actions" list exactly
- * those, in the order handed, and nothing else; the committing one is drawn in the house button's gold blot, the others as
- * plain lines; when the page closes, the actions are as before. (2) THE ADDING PAGE: no "Save" and no "Cancel" is drawn outside
+ * those, in the order handed, and nothing else, each a line like every other action (no blot, no form of its own); when the page closes, the actions are as before. (2) THE ADDING PAGE: no "Save" and no "Cancel" is drawn outside
  * the bookmark; its actions there are exactly "Save" then "Cancel", no "Edit"; Save rests until a pick stands, then can be
  * pressed. (3) ONE LINE A FACT: where the size's line names the people needed, the population's line of the same number is
  * not drawn.
@@ -42,7 +41,7 @@ afterEach(cleanup);
 
 const railWords = (container) => [...container.querySelectorAll('.lk-dr__actions .lk-dr__verbs > li')].map((li) => li.textContent.trim());
 const ACTS = [
-  { id: 'p-commit', words: 'Keep', onAction: () => {}, commit: true },
+  { id: 'p-commit', words: 'Keep', onAction: () => {} },
   { id: 'p-leave', words: 'Leave', onAction: () => {} },
 ];
 function Handing() { useHandRailActions(ACTS); return <p>a page</p>; }
@@ -58,13 +57,15 @@ function Host() {
 }
 
 describe('a page hands the bookmark its own actions (the general way)', () => {
-  test('the bookmark lists exactly the handed actions, the committing one in its gold blot; closed, the actions are as before', async () => {
+  test('the bookmark lists exactly the handed actions, each a line like every other; closed, the actions are as before', async () => {
     const { container, getByText } = render(<Host />);
     await waitFor(() => expect(railWords(container)).toEqual(['Keep', 'Leave']));
-    const commit = container.querySelector('.lk-dr__actions .lk-dr__act--commit button');
-    expect(commit?.textContent).toBe('Keep');
-    expect(commit.className, 'the committing action wears the gold blot').toMatch(/\bsf-blot\b/);
-    expect(container.querySelectorAll('.lk-dr__actions .lk-dr__act--commit'), 'one gold action a page').toHaveLength(1);
+    // each handed act is a line like every other action: no blot and no form of its own
+    const lines = [...container.querySelectorAll('.lk-dr__actions .lk-dr__verbs > li')];
+    for (const li of lines) {
+      expect(li.querySelector('.lk-act__press'), 'drawn by the kit\'s line').toBeTruthy();
+      expect(li.querySelector('.sf-blot'), 'no blot on a handed act').toBeNull();
+    }
     fireEvent.click(getByText('close page'));
     await waitFor(() => expect(railWords(container)).toEqual(['Before']));
   });
@@ -73,7 +74,7 @@ describe('a page hands the bookmark its own actions (the general way)', () => {
 const forge = () => generateSettlementPipeline({ settType: 'village', terrainOverride: 'hills', tradeRouteAccess: 'river', culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: 'town-pages-2', customContent: {} });
 
 describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
-  test('no Save or Cancel outside the bookmark; its actions are Save then Cancel, no Edit; Save rests until a pick stands', async () => {
+  test('no Save or Cancel outside the bookmark; its actions are Save then Cancel, no Edit; Save a line like every other and rests until a pick stands', async () => {
     const settlement = forge();
     watch.store.setState((d) => {
       d.savedSettlements = [{ id: 's1', name: settlement.name, timestamp: '2026-12-19T00:00:00.000Z', settlement }];
@@ -94,8 +95,9 @@ describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
     const outside = [...container.querySelectorAll('button')].filter((b) => !b.closest('.lk-dr') && !b.closest('.lk-dr-row__more')).map((b) => b.textContent.trim());
     expect(outside).not.toContain('Save');
     expect(outside).not.toContain('Cancel');
-    const save = () => container.querySelector('.lk-dr__actions .lk-dr__act--commit button');
-    expect(save()?.textContent).toBe('Save');
+    const save = () => [...container.querySelectorAll('.lk-dr__actions .lk-act__press')].find((b) => b.textContent.trim() === 'Save');
+    expect(save(), 'Save is a line of the bookmark').toBeTruthy();
+    expect(container.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();
     expect(save().disabled, 'Save rests until a pick stands').toBe(true);
     const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
     fireEvent.click(choice.querySelector('.tp-act button'));

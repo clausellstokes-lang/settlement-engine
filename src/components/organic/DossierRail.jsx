@@ -9,7 +9,6 @@ import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
 import { ActionLine } from './ActionLine.jsx';
-import Button from '../primitives/Button.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
@@ -71,12 +70,12 @@ import './dossierRail.css';
  * mode or the dossier should exist in the actions of the bookmark"; the twenty-third chair's rule: THE PAGE HOLDS CHOICES; THE
  * BOOKMARK HOLDS THE PAGE'S ACTIONS). A page drawn inside the rail hands its actions by `useHandRailActions(acts)`; while it stands,
  * the bookmark's "Actions" lists EXACTLY those, in the order handed, and nothing else; when it closes, the actions are as before.
- * One act: `{ id, words, onAction, disabled?, busy?, commit? }`; `commit` marks the page's one committing action, drawn in its gold
- * blot (the house button's main ink); every other is a plain line. A made draft's page hands its controls its own way (`draft`).
- * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean, commit?: boolean }} HandedAct
+ * One act: `{ id, words, onAction, disabled?, busy? }`, drawn LIKE EVERY OTHER ACTION, one line by the kit's verb, no form of its
+ * own ((B3) as changed by the owner through the town chair, 2026-12-19). A made draft's page hands its controls its own way (`draft`).
+ * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean }} HandedAct
  */
 const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null) => void)} */ (null));
-/** @param {HandedAct[]} acts the page's actions, the committing one first */
+/** @param {HandedAct[]} acts the page's actions, the one that commits first, the one that leaves last */
 export function useHandRailActions(acts) {
   const hand = useContext(HandRailActs);
   useLayoutEffect(() => { hand?.(acts); }, [hand, acts]);
@@ -304,13 +303,6 @@ function Verbs({ acts, place }) {
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
         };
-        if (a.commit) {
-          return (
-            <li key={a.id} className="lk-dr__act lk-dr__act--commit">
-              <Button id={line.id} variant="primary" onClick={a.onAction} disabled={line.disabled}>{a.words}</Button>
-            </li>
-          );
-        }
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
             {a.node ?? (a.gate ? <LaunchGatedExport block><GatedLine {...line} /></LaunchGatedExport> : <ActionLine {...line} />)}

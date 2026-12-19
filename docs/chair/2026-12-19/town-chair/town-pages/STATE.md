@@ -113,7 +113,7 @@ reads a description through `institutionDescShown`).
 | The seat of government in {town} stays empty. (was "stands empty") | - |
 | Some services are no longer offered. (was a LEFT line; now names Services under Changed) | - |
 | Some words still name what was taken in. | - |
-| {person} still works for an institution that is gone. (was "worked for a house", then "worked for an institution") | - |
+| {person} is still listed with an institution that is gone. (the twenty-third chair's word of 07:38; was "still works for an institution that is gone") | - |
 | {institution} still has no person of its own. (was "No person was made for {institution}.") | - |
 | One more thing stays as it was. (was "One more thing is left as it was.") | - |
 | {town} already has this institution. | "{town} already exports it." (townFit) |
@@ -171,6 +171,24 @@ the Institutions page's head), `2-at-rest`, `3-pick-fits` (a Crafts row opened, 
 
 ## TOWN PAGES 2 (seated 2026-12-19 at about 07:35 UTC; succeeds TOWN PAGES 1 at `bf02adacafcf731b4cfd30998274e10927804077`, read by name, equal)
 
+### THE ORDERS SINCE THE SEATING (the town chair's messages; THE SEATING MESSAGE IS NO LONGER THE WHOLE OF THE ORDERS)
+
+- THE TWENTY-THIRD CHAIR, 07:38 UTC: one LEFT line changes: "{person} still works for an institution that is gone." becomes
+  "{person} is still listed with an institution that is gone." (DONE). The other LEFT lines pass as drafts. "Changed" names a
+  page by the label its page carries, read from the dossier's own list of pages (OutputContainer.jsx), never typed by hand,
+  where one small change does it; else the typed names are named FOR THE MERGER (DONE: named, below).
+- THE OWNER, 07:39 and 07:41 UTC: "No, everything is consistent": (B3) AS CHANGED: in the bookmark every action is drawn
+  alike: "Save" a line in the same form as every other, NO GOLD BLOT, no mark or form of its own; "Cancel" the same; Save
+  first, Cancel last; at rest Save drawn as the bookmark draws any action that cannot be pressed (DONE). "Don't worry about
+  this, this is why we made the bookmark sections collapsible": (B5) IS STRUCK WHOLE: nothing for the phone's row, nothing for a
+  short window (begun, thrown away, nothing of it pushed).
+- THE OWNER, about 08:00 UTC: "Simply actions in the bookmark have to match the page they are on": THE RULE OF (B2): a page
+  hands the bookmark its own actions; nothing built for a line that stands across pages; the `commit` field TAKEN OUT (nothing
+  else needed it). No new case pins the "Edit" line or the mode beyond what stands (the owner ordered "Edit" out of the bookmark
+  everywhere, to be built later on Edit mode's branch).
+- THE STOP COMES AT ABOUT 08:35 UTC; by 08:30 push only what stands whole and green; a unit half done is pushed as nothing and
+  written into the RESUME PLAN.
+
 ### UNIT B: THE PAGE'S ACTIONS IN THE BOOKMARK (the owner's order of about 07:30 UTC; (B1) to (B4), (B6), (B7), the one-fact line)
 
 - (B1) On an adding page the bookmark's "Actions" lists exactly "Save", then "Cancel"; no "Edit", nothing else. The page's own
@@ -179,10 +197,10 @@ the Institutions page's head), `2-at-rest`, `3-pick-fits` (a Crafts row opened, 
 - (B2) THE GENERAL WAY, in `src/components/organic/DossierRail.jsx`: a context the rail provides round its page and a hook
   `useHandRailActions(acts)`; a page drawn inside the rail hands its actions, and while it stands the rail's actions are EXACTLY
   those, in the order handed (they replace every other line: the rungs, "Edit", edit mode's verbs); when the page closes the
-  rail's own lines return. One act `{ id, words, onAction, disabled?, busy?, commit? }`. The quill's editing page and the
+  rail's own lines return. One act `{ id, words, onAction, disabled?, busy? }`. The quill's editing page and the
   Sharing form can hand theirs the same way. SectionList.jsx is NOT changed.
-- (B3) `commit: true` draws the act as the house button's main ink (`Button variant="primary"`: the gold blot), one a page;
-  "Cancel" a plain line. Words, states and handlers to the letter: Save rests until a pick stands, "Saving..." while it runs;
+- (B3) AS CHANGED: every handed act is drawn by the bookmark's own line (`ActionLine`), as every other action; no blot, no
+  form of its own (the first push `b132df7a` drew Save in a gold blot; taken out at the next push). Words, states and handlers to the letter: Save rests until a pick stands, "Saving..." while it runs;
   Cancel asks once with a change taken (the leave guard as before).
 - (B4) A failure of Save is drawn on the page, at its head under the heading (`data-town-save-fault`, `role="alert"`, the
   drafted `refusalLine`), never in the bookmark; before, it stood in the pick's panel. Save asks no question; Cancel's question
@@ -191,7 +209,8 @@ the Institutions page's head), `2-at-rest`, `3-pick-fits` (a Crafts row opened, 
   the population's line of the same number is not drawn (the first line stands). No word of `townFit.js` changed.
 
 CASES (run by name, green): `tests/ui/townPagesRailActions.test.jsx` (3, NEW; RED FIRST on `bf02adac`: 3 failed, then green:
-the general way, the adding page's Save then Cancel in the bookmark alone with Save's rest and its gold, one line a fact);
+the general way, each handed act a line like every other with no blot, the adding page's Save then Cancel in the bookmark
+alone with Save's rest, one line a fact);
 `tests/security/townPagesOneDoor.test.jsx` (2) RE-AIMED BY PLACE ONLY: the page now stands inside the rail, and Save is found in
 the bookmark's actions; every assertion as before (one press, one write through the one door); `tests/ui/townPagesAddMark.test.jsx` (6).
 
@@ -222,14 +241,17 @@ No red is this unit's: each stands alike on the prior tip.
 
 ### FOR THE MERGER (TOWN PAGES 2)
 
-- `src/components/organic/DossierRail.jsx`: line 1 (`createContext`, `useContext` added to the react import); line 12 (the
-  house `Button` imported); lines 69 to 85 (the context `HandRailActs` and `useHandRailActions`, with their comment, before
-  `const ACTIONS`); lines 307 to 313 in `Verbs` (a `commit` act drawn as `Button variant="primary"` in an
-  `lk-dr__act--commit` line); lines 405 to 407 (the `handed` state: handed acts replace the actions); line 410 (`drafted`
-  is false while a page has handed); lines 502 and 504 (`HandRailActs.Provider` round `SectionList`).
+- `src/components/organic/DossierRail.jsx`: line 1 (`createContext`, `useContext` added to the react import); lines 68 to 84 (the context `HandRailActs` and `useHandRailActions`, with their comment, before
+  `const ACTIONS`); lines 397 to 399 (the `handed` state: handed acts replace the actions); line 402 (`drafted`
+  is false while a page has handed); lines 494 and 496 (`HandRailActs.Provider` round `SectionList`).
 - `src/components/townPages/TownAddingPage.jsx` (mine): the top row gone, the acts handed, `saveFault` at the head,
   `oneLinePerFact`.
 - `tests/security/houseDescReadCensus.test.js`: one row added (the page's read).
+- A LINE TO KEEP IN STEP: the pages' names under "Changed" are TYPED in `src/copy/townPages.js :: PART_PAGE` (Economics,
+  Outlook, Resources, Power, Defense, Services, Overview, Relationships, Crisis, History, Institutions) and "NPCs" in
+  `TownAddingPage.jsx :: summary`. The dossier's list (`OutputContainer.jsx :: TABS`, not exported; Crisis and Relationships
+  are not in it, drawn by their own pages) cannot be read from the copy file by one small change (importing the dossier into a
+  copy file would pull the whole dossier in), so each typed name must match its page's label there.
 
 ## THE CRISES' PAGE: NOT BEGUN (TOWN PAGES 1 closed at its line before starting it; the town chair's word of 07:13 UTC
 let it start)
@@ -260,11 +282,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 is at work (seate
    `--no-verify`, never a pull request.
 3. DONE: unit 1 (the institutions' adding page) and UNIT B (its actions in the bookmark, above).
 4. OPEN, IN ORDER:
-   (B5) THE PHONE AND THE SHORT SCREEN: on the phone's docked row draw the committing act by name ("Save") beside "Actions"
-   (one tap): the `more` node handed to SectionList in DossierRail.jsx may become a fragment of the commit's button and the
-   `details`, so SectionList is not changed (another builder is changing it); on a desk window too short for the whole
-   bookmark, the section links scroll inside it so the actions never fall below the window's edge (measure first:
-   `holdWholeLines` and `--lk-bm-least` in DossierRail.jsx, `dossierRail.css`). Pushed alone.
+   (B5) IS STRUCK WHOLE BY THE OWNER: build nothing of it.
    (4) THE CRISES' PAGE, by the design below, on the same frame (it hands Save and Cancel by `useHandRailActions` as the
    institutions' page does). THE OPEN QUESTION IS RULED (for striking): on the maker's own page with Edit mode on (nowhere
    else), the Crisis page is listed also where the town holds no crisis, showing its head with the plus and nothing else new;

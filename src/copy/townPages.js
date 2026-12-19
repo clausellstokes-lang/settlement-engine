@@ -83,7 +83,7 @@ export function leftPlace(cause, thing, town) {
     case 'not_taken_in': return { left: `${thing} stays and is not taken in.` };
     case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
-    case 'handler_house_gone': return { left: `${thing} still works for an institution that is gone.` };
+    case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
     case 'face_not_made': return { left: `${thing} still has no person of its own.` };
     default: return { left: 'One more thing stays as it was.' };
   }

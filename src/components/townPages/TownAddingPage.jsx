@@ -195,11 +195,11 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     institution: choice.name, needs: choice.sizes?.population ?? null });
 
   const blocked = openFault || (custom ? 'custom_content_held' : null);
-  // THE PAGE'S ACTIONS ARE THE BOOKMARK'S (TOWN PAGES 2, (B1) to (B3)): "Save", the one committing action in its gold blot, then
-  // "Cancel"; their words, states and handlers as they stood on the page's own row, which is gone.
+  // THE PAGE'S ACTIONS ARE THE BOOKMARK'S (TOWN PAGES 2, (B1) to (B3)): "Save", then "Cancel", each a line like every other action;
+  // their words, states and handlers as they stood on the page's own row, which is gone.
   const saveOff = working || !count || !!blocked;
   const acts = useMemo(() => [
-    { id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff, commit: true },
+    { id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff },
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
   ], [saving, saveOff, working, count, held]);
