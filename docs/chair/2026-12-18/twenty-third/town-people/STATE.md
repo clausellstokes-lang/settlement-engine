@@ -54,7 +54,10 @@ looks like.
 19. A1's PASSES AFTER THE GOALS, with one find for the chair; THE CLOSE OF TOWN PEOPLE 3: `2ec480bfdc5d`.
 20. TOWN PEOPLE 4: A1's REST (the political overlay, the security case, the goods roster's row):
     `86d2c87b5a4bc7b7280a4ab41652a70d82103be6`, sent to the town chair.
-21. TC-1 point 2's MEASURE FIRST (the very rare secret's share), with a STOP for the town chair: this push.
+21. TC-1 point 2's MEASURE FIRST (the very rare secret's share), with a STOP for the town chair:
+    `d96799741060de3b7251adf9341cf61460b575e5`. RULED by the town chair (02:26 UTC): the share WITHDRAWN, NOTHING BUILT.
+22. THE TWO THINGS OWED ON THE OVERLAY (the town chair, 02:06 and 02:26 UTC): the rate explained; the merge's secret
+    lines and the misfit settle measured and run for the newcomer: this push, its sha sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -296,6 +299,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P2) the real door, loaded at the first change: a person of the forged thorp removed and saved once | same | as above | |
 | (P2) (b) the working copy and the door are no eager modules; the door asked for by a dynamic import alone | `tests/build/townEditSessionLazy.test.js` | the file does not load at `6088c08e74be` (no module) | a static import of the door planted: 1 red; sha `49f144efc71f1a07` before and after |
 | A1's REST, THE POLITICAL OVERLAY (TOWN PEOPLE 4): 24 chained adds on each of the fourteen towns: R1 at every add; some newcomer carries the overlay's secret, its frame naming a person of the town; some its presentation; no newcomer's secret one another holds | `tests/domain/townEdit/addPersonOverlay.test.js` (about 6 s) | RED at `2ec480bfdc5d` (no newcomer carries the frame) | the secret not written: red; the presentation not written: red; the held secrets emptied: red (a repeated secret on the thorp); sha `65c08ebbda6b8341` before and after |
+| THE MERGE'S SECRET LINES AND THE MISFIT SETTLE, for the newcomer: over the same 336 adds, each asked again of the newcomer moves nothing; `secret_repeated` listed once, pinned | `tests/domain/townEdit/addPersonOverlay.test.js` (its second case, and the pin in its first) | RED at push 20's tree (`86d2c87b5a4b`): 2 moved (the misfit settle, the hills village; the merge, the riverside town) | the merge's secret not kept: red (the pin); the settle not run: red; `secret_repeated` not listed: red (a repeated secret); sha `c922e87db92a2974` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -487,7 +491,31 @@ so no line of the simulator changes. Measured (a scratch case, removed after):
 On the adds no secret and no "How they deal" line another person holds. The guard of the presentation's draw adds the
 line it keeps into the set it is handed (as 5c found): the add hands it a copy. NAMED, NOT BUILT, NOT MEASURED: the
 enrichment's draw-free settle of a secret that misfits its holder (`npc/factionLeaderSecret.js :: settleMisfitSecrets`)
-and the carry of a town with no market (`withoutMarketWords`) are not run for the newcomer.
+and the carry of a town with no market (`withoutMarketWords`) are not run for the newcomer. (BUILT since: below.)
+
+THE RATE (the town chair asked why 60 of 336 adds against 59 of 477 born faces): AN ARTEFACT OF THE MEASURE. Its
+scratch prototype ran the overlay on each add's result without keeping that newcomer's secret, so the next newcomer
+found the overlay's four frames (names masked) less held than they are. The build, chained (each newcomer's secret
+held by the next), writes a secret on 25 of 336 (faces 13 of 168, none 12 of 168; a frame naming another 15), under
+the born 59 of 477: the frames are held town wide, most already by born people. The add asks the overlay of no card the
+forge would not: the forge asks it of every face it births, and a newcomer is born by the same birth (with none, at
+the same rate). No cure owed.
+
+THE ENRICHMENT'S TWO DRAW-FREE PASSES OVER SECRETS, MEASURED AND BUILT (the town chair, 02:06 UTC): asked again of each
+newcomer after the 336 adds at push 20's tree, THE MERGE'S SECRET LINES (`npcGenerator.js :: mergeNPCLists`, the
+enrichment's next step after the overlay: a secret naming a thieves' guild the town lacks rewritten to the local
+underworld or an outside interest, and merchants rewritten to households where the town holds no market,
+`withoutMarketWords`) would move 1 (a thieves' guild, the riverside town); THE MISFIT SETTLE (`npc/factionLeaderSecret.js
+:: settleMisfitSecrets`, right after the memberships land) would move 1 (the hills village). Both write one card with
+the rest held. BUILT in the add: the merge (step 2b) on the newcomer alone on its own stream (`merge`), its one roll
+writing nothing now, the newcomer's secret alone kept; the settle (step 3-) after the memberships with the others
+handed as copies. A FIND OF THE BUILD: the merge's rewrite can make a secret another person holds (the riverside town:
+a newcomer's "thieves' guild" line rewritten to an earlier newcomer's "a powerful outside interest" line; the birth
+refuses held lines in the form they are held, and cannot see a line that only becomes held once rewritten). So the
+overlay and the merge now run inside the re-birth (attempt 0 on the labels `overlay`, `merge`; a re-birth `n` on
+`overlay-<n>`, `merge-<n>`), a secret held once rewritten is a clash, and where every try repeats it the add stands
+and its `left` lists the newcomer, `secret_repeated` (choice 14's bound (b), the same road). On the 336 adds: 1 such,
+pinned.
 
 A FIND, SENT TO THE CHAIR (its word asked, the pass kept meanwhile): over 336 chained adds (24 a town, the fourteen
 towns) 8 newcomers are dealt a very rare secret, while the same reader (`rareRowOf`) finds 1 among the 492 born people,
@@ -534,7 +562,14 @@ THE BORN CASTS, the writer asked again with no one kept (its own receipt): 418 e
 odds: deeds 0, natures 0, ties 1; each with a row standing; 1 dealt (the 1 born). AT THE WRITER'S OWN ODDS (1 in 200 a
 person, each of the three families) the born 418 would pass about 6.3 times and passed once; the 336 newcomers would
 pass about 5.0 times, and 6 were dealt. So six of the seven are of families counted by the person, each at the
-person's own odds: by the ruling's own condition, a STOP. Nothing is built for the share until the town chair's word.
+person's own odds: by the ruling's own condition, a STOP.
+
+RULED BY THE TOWN CHAIR (02:26 UTC on 2026-12-19), NOTHING BUILT: the measure refutes the cause read; the share of TC-1
+point 2 is WITHDRAWN. The newcomer stands at the writer's own per-person odds, which is one born person's rate; the
+one deal by the place (the hamlet, the only eligible person of its cast) is the place's own pass reaching the first
+person who can carry it, as at a birth, at most once a town: it STANDS. The pass is kept; choice 22 stands as written.
+A CORRECTION: the born count on these fourteen towns falls UNDER the writer's odds (1 seen against about 6.3); the
+newcomers do not exceed them. The find of TOWN PEOPLE 3 above (8 against 1) read the born count as the rate.
 
  (a STOP sent to the chair, TOWN PEOPLE 2)
 
@@ -617,6 +652,14 @@ battery already found at birth) and nothing else. Told to the chair.
     member reveal): a full share and a member's reveal publish the card whole by the owner's own choice, for a born
     card alike.
 
+25. (TOWN PEOPLE 4) The overlay and the merge run inside the re-birth, so a "How they deal" line the overlay draws that
+    another person prints is a clash too (it was listed only, at push 20); attempt 0 keeps push 20's labels.
+26. (TOWN PEOPLE 4) A secret held once the merge has rewritten it is a clash, and after the last try is kept and listed
+    (`secret_repeated`), never refused; the forge itself has no such hold on its rewrite.
+
+THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
+22 ALL STAND (22 as TC-1 point 2 amended it; that amendment WITHDRAWN at 02:26 UTC, so 22 stands as written).
+
 ## FOR THE MERGER
 
 - `src/domain/townEdit/kindTable.js`: each kind's builder adds ONE line; the lines join one by one, in any order.
@@ -689,12 +732,12 @@ TOWN PEOPLE 4 AT WORK. A successor on another account starts here alone.
    `lane/chair-2026-11-08`) for entries after Z-11 naming TOWN PEOPLE, and the town chair's record
    (`lane/town-chair-2026-12-19`). Messages go to the town chair's session, named in the seat's seating message; the
    twenty-third chair's word governs. The rulings by message stand in this STATE. ASKED AND NOT YET ANSWERED: the very
-   rare secret's rate (choice 22: the town chair rules it; until then nothing is built on that pass or changed in it).
+   rare secret's rate: RULED, nothing built, the pass kept (02:26 UTC).
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY; choice 14's two bounds; A1 WHOLE (the table; the hidden
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
-4a. WAITING ON THE TOWN CHAIR: the STOP of TC-1 point 2 (the section above). Its word decides whether the share is
-   built, and how.
+4a. DONE since: TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
+   and the misfit settle, built).
 5. NEXT, (P3), a person's attributes, another option, per `START-TOWN-PEOPLE-1.txt` on the chair's record: for each
    attribute the site prints, in the simulator's order (MEASURE.md (M5): gender and name; title; temperament and flaw;
    secret; standing; presentation; hooks; tie; goal), one function that lists the options that fit what is above it,
