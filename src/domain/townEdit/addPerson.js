@@ -14,6 +14,8 @@
  *   2. THE BODY: people/representatives.js's birth of one face (`generateSingleNPC`, the title's lines settled, the one
  *      hook, the holder's form of the title), reading the lines the town's people already hold (their tells, speech,
  *      hooks, goals and secrets) so that none is used twice. A drawn name another person carries is drawn again.
+ *      2a. THE POLITICAL OVERLAY (narrativeGenerator.js :: buildPoliticalNarrative), the forge's first step of the
+ *      cast's enrichment: a secret and, on a roll, a presentation, the rest of the town's held.
  *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js); the ranks the
  *      town's people hold are not dealt again. A3: the newcomer takes the rank after the last where the forge ranks
  *      every member of a power (fewer than three, all ranked), and the importance band of its best rank.
@@ -46,7 +48,10 @@ import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
 import { birthFactsOf } from '../facts/factsOf.js';
 import { resolveGenerationContentProfile } from '../generationContentProfile.js';
-import { generateSingleNPC } from '../../generators/npcGenerator.js';
+import { generateCrimeLevel, generateSingleNPC, getStressHistory } from '../../generators/npcGenerator.js';
+import { genSettSummary } from '../../generators/narrativeGenerator.js';
+import { random01 } from '../../generators/helpers.js';
+import { factsOf } from '../facts/factsOf.js';
 import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
@@ -206,6 +211,24 @@ function apply(settlement, change) {
   for (let attempt = 1; clash(card) && attempt < NAME_TRIES; attempt += 1) card = birth(attempt);
   if (!typed && names.has(text(card.name))) return { ok: false, code: 'name_taken' };
   if (typed) card.name = typed;
+
+  // 2a. A1's REST, THE POLITICAL OVERLAY (narrativeGenerator.js :: buildPoliticalNarrative, the first step of the forge's
+  // cast enrichment, before the memberships): a secret by generateCrimeLevel, the secrets of the rest of the town held,
+  // then on a roll a presentation by getStressHistory, their "How they deal" lines held (a copy: the guard adds the line
+  // it keeps); the newcomer's card alone written, on its own stream
+  onStream(stream.fork('overlay'), () => {
+    const cast = [...people, card];
+    const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
+    const heldSecrets = new Set(people.map((p) => text(rec(p.secret).what)).filter(Boolean));
+    const crimeLevel = generateCrimeLevel(card, people.length, summary, cast, heldSecrets);
+    const secret = crimeLevel || card.secret;
+    if (secret && random01(0.4)) {
+      const heldLines = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
+      const stressVariant = getStressHistory(secret, heldLines);
+      if (stressVariant) card.presentation = stressVariant;
+    }
+    if (crimeLevel) card.secret = crimeLevel;
+  });
   // choice 14's bound (b) (the chair, 23:58 UTC): a line still held after the last try stands, and is listed
   const repeated = dealingHeld.has(heldCardLine(text(rec(card.presentation).behaviour)));
 
@@ -226,7 +249,7 @@ function apply(settlement, change) {
   // them, and are never dealt (a criminal face is no agent)
   const crimHouseNames = new Set(criminalHousesOf(settlement).map((h) => String(rec(h).name || '')));
   const crimFaces = people.filter((p) => rec(p.institution).kind === 'house' && crimHouseNames.has(String(rec(p.institution).key || '')));
-  dealAllegiances(settlement, [card, ...crimFaces], /** @type {any} */ (stream.fork('allegiance')));
+  dealAllegiances(settlement, [card, ...crimFaces], /** @type {import('../people/allegiance.js').DealStream} */ (/** @type {unknown} */ (stream.fork('allegiance'))));
 
   // 3b. A3 (the chair, 21:02 UTC on 2026-12-18): THE RANK AFTER THE LAST where the forge ranks every member of the power
   // (castPowers.js :: rankPowers ranks three a power: a power whose members all hold a rank and number fewer than three

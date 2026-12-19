@@ -1,0 +1,52 @@
+/**
+ * ADD A PERSON, A1's REST: THE POLITICAL OVERLAY of the forge's cast enrichment (narrativeGenerator.js ::
+ * buildPoliticalNarrative: a secret by npcGenerator.js :: generateCrimeLevel, then by a roll a presentation by
+ * getStressHistory) for the newcomer alone (TOWN PEOPLE 4). Over chained adds on the fourteen towns: some newcomer
+ * carries a secret of the overlay's frame naming another person of the town, some a presentation of the overlay's
+ * modes; no newcomer's secret is one another person holds; R1 holds at every add.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+
+const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
+const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
+const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { NPC_PRESENTATION_MODES } = await import('../../../src/data/npcData.js');
+
+/** The overlay's frame that names another person (generateCrimeLevel's first branch). */
+const FRAME = /^(Knows something about (.+?) that |Was present when (.+?) did something |Owes (.+?) a debt |Has been reading (.+?)'s correspondence)/;
+const MODES = new Set(['dangerous_presents_safe', 'compromised_presents_professional', 'significant_presents_ordinary']
+  .flatMap((k) => /** @type {Record<string, any[]>} */ (NPC_PRESENTATION_MODES)[k]).map((p) => p.behaviour));
+
+/** @type {any[]} */
+let towns;
+beforeAll(() => { towns = forgeTowns(); }, 120_000);
+
+describe('town editor: the political overlay, for the newcomer alone', () => {
+  test('chained adds: some newcomer carries the overlay\'s secret and presentation; nothing the delta does not list changes', () => {
+    let framed = 0, presented = 0;
+    for (const town of towns) {
+      let s = town.settlement;
+      const house = s.institutions.find((/** @type {any} */ i) => s.npcs.some((/** @type {any} */ n) => n.institution?.kind === 'house' && n.institution.key === i.name));
+      const face = s.npcs.find((/** @type {any} */ n) => n.institution?.key === house.name).institution.title;
+      for (let i = 0; i < 24; i += 1) {
+        const change = i % 2 ? { kind: 'add-person', role: 'the fishmonger', institution: null } : { kind: 'add-person', role: face, institution: house.name };
+        const result = applyTownChange(frozenSave(s), change);
+        expect(result.ok, `${town.label} add ${i}: ${result.code}`).toBe(true);
+        expect(unlistedDifferences(s, result.town.settlement, result.delta), `${town.label} add ${i}`).toEqual([]);
+        const card = result.town.settlement.npcs.find((/** @type {any} */ n) => n.id === result.delta[0].thing.id);
+        const what = String(card.secret?.what ?? '');
+        expect(s.npcs.map((/** @type {any} */ n) => n.secret?.what), `${town.label} add ${i}`).not.toContain(what);
+        const m = FRAME.exec(what);
+        if (m) {
+          framed += 1;
+          const named = m[2] ?? m[3] ?? m[4] ?? m[5];
+          expect(s.npcs.map((/** @type {any} */ n) => n.name), `${town.label} add ${i}: names a person of the town`).toContain(named);
+        }
+        if (MODES.has(card.presentation?.behaviour)) presented += 1;
+        s = result.town.settlement;
+      }
+    }
+    expect(framed, 'some newcomer carries the overlay\'s secret').toBeGreaterThan(0);
+    expect(presented, 'some newcomer carries the overlay\'s presentation').toBeGreaterThan(0);
+  }, 180_000);
+});
