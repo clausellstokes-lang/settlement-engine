@@ -388,7 +388,7 @@ at `12cd8b0fd8cd` (no file of this lane's own): the same 15 reds there, the same
 | file | red | whose |
 | --- | --- | --- |
 | `tests/lint/densityCreateBoundary.walker.test.js` | 1 (the ordering half, above) | this lane's row; the cure is the walker's list |
-| `tests/lint/boundCardLinesReaders.walker.test.js` | 1 (`src/domain/townEdit/personAttribute.js` reads NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES undeclared) | the people's (red on their tip) |
+| `tests/lint/boundCardLinesReaders.walker.test.js` | 1 (`src/domain/townEdit/personAttribute.js` reads NPC_PLOT_HOOKS, NPC_PRESENTATION_MODES undeclared) | this lane's by the join (the town chair, 07:59 UTC); its row is the walker's HELD list: FOR THE MERGER |
 | `tests/lint/presumptionClasses.walker.test.js` | 2 (7 new lines in components and roadmapLedger.js; 2 stale rows) | not a town lane's (red on the people's tip) |
 | `tests/lint/proseWiringCensus.walker.test.js` | 9 (the census's pinned figures, the committed JSON stale) | not a town lane's (red on the people's tip) |
 | `tests/lint/sovereigntyLightingContract.walker.test.js` | 2 (the park debt; the estate's file count 4529 here, 4507 there, pinned 3996) | not a town lane's (red on the people's tip) |
@@ -986,6 +986,13 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## FOR THE MERGER
 
+- TOWN HOUSE 5, THE BOUND CARD LINES' WALKER (the town chair, 07:59 UTC; NAMED, NOT BUILT: the register stands in the
+  walker's own file): `tests/lint/boundCardLinesReaders.walker.test.js` > "every reader of the twelve rows' tables reads
+  through heldCardLine or is declared before the pass" names `src/domain/townEdit/personAttribute.js (NPC_PLOT_HOOKS,
+  NPC_PRESENTATION_MODES)`. personAttribute.js reads those rows on a FINAL record and through the helper (`heldCardLine`,
+  imported from `data/people/personMention.js`), so its row is the walker's `HELD` list: add
+  `'src/domain/townEdit/personAttribute.js'` to `const HELD = Object.freeze([...])` in that file (its other arm then
+  checks the helper is used, which it is). No case re-aimed.
 - TOWN HOUSE 5, THE WALKER'S ROW (the twenty-third chair's YES of 07:28 UTC; a file of no town lane): ONE row added to
   `src/domain/density/densityCreateBoundary.js :: PIPELINE_REACHERS`, after `src/store/settlementRederiveAction.js`:
   `'src/domain/townEdit/houseWorking.js'`, class `DERIVED`, `payloadAwaitedBy: ['src/store/townEditSession.js']`, and
@@ -1077,7 +1084,8 @@ None.
 TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28, `1842658445ba`);
 (B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30, READ, STANDS); THE WORKING COPY ARMS THE PAYLOADS (push 31, READ, STANDS); THE WALKER'S ROW AND THE FILES BY NAME
 (push 32). NEXT: the town chair's word. OPEN: the walker's ordering half (FOR THE MERGER: its consumer list, not this
-lane's file); the five reds of other lanes in THE LINT AND SECURITY FILES BY NAME. OPEN, NOTHING BUILT: a mint's add for a raised
+lane's file); the bound card lines' walker's HELD row (FOR THE MERGER, named, not built); the four reds of other
+lanes in THE LINT AND SECURITY FILES BY NAME. OPEN, NOTHING BUILT: a mint's add for a raised
 power only a mint faces (`power_faces_not_made`, one case on the fourteen towns), which needs a power-face branch in the
 people's add (their file); the role_empty roles of an added crisis (4) are the cast's own absences, not measured
 further. Cases to run first, by name: every file under `tests/domain/townEdit/` (32 files) with
