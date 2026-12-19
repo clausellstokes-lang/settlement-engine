@@ -39,6 +39,13 @@ arm, red on the words alone; cured. Plants: the copy's clause out of the guard: 
 red (one column changed); 225's sha256 equal after each (`4c6a4e3824d3...`). Run by name: serverOwnedColumns 16 of 16;
 editModeSharedCopy E5 and S4 green.
 
+## (3), (6) AND (4)'S MEASURE (EDIT MODE 14; by message only)
+
+(3) THE COST OF A PLAIN READ: measured and sent to the chair by message; nothing changed; the bound is not raised. (6) a sixth unit
+the chair gave by message, a measure: "what the rule of weight writes is held back as the house is"; measured and sent by message;
+nothing built. (4) THE HELD UNIT (B): its measure (4.6) sent by message, with a scratch trial of one part of its smallest build;
+nothing of (4) is built or pushed. Their particulars are in those messages alone; a successor asks the chair.
+
 Before EDIT MODE 14, EDIT MODE 13's head:
 
 
@@ -1016,8 +1023,12 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 14 (seated at `842f42ac159a`). DONE: (1) THE CHRONICLE WIDENED (`0a8855dfedb6`); (2) THE CENSUS (its push; the chair's
-word awaited). NEXT, IN ORDER, EACH ITS OWN PUSH, by the order the chair sent by message (a successor asks the chair for it): (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
+EDIT MODE 14 (seated at `842f42ac159a`), CLOSED AT ITS LINE (this STATE's commit). DONE: (1) THE CHRONICLE WIDENED (`0a8855dfedb6`,
+read whole by the chair and standing); (2) THE CENSUS (`d1972d1c2e14`; the chair reads it); (3) and (6) measures and (4)'s measure,
+sent by message. NEXT FOR A SUCCESSOR, in order: (4) THE HELD UNIT (B), BUILT FROM THE MEASURE ALREADY SENT (ask the chair for the
+order of units, its (4.1) to (4.12), the measure, the scratch trial's reds and the chair's word on them), cases labelled
+"(B) (EDIT MODE 14)" (read as the successor's own label if the chair says so), push, message, END THE TURN; then (5) THE REMOVAL'S
+HELD LINES; (3)'s and (6)'s cures only on the chair's word. AS IT STOOD BEFORE THE CLOSE: (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
 before the chair's word; never raise the bound. (4) THE HELD UNIT (B): measure first by message, then build, cases labelled
 "(B) (EDIT MODE 14)", re-aims noted "RE-AIMED (B) (EDIT MODE 14)"; push, message, END THE TURN. (5) THE REMOVAL'S HELD LINES. Still
 held: K6-S (4); (C) and (D) wait for the chair's word. Base figures on this tip (run by name): editModeSharedCopy 133 of 133; the 23
