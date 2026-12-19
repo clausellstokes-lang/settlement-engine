@@ -52,8 +52,9 @@ looks like.
 17. A3, THE NEWCOMER'S RANK, with the importance band: `f47d66b0f7665f452556505b108f8fb8a6f24910`, sent to the chair.
 18. A1's FIRST LINE, THE HIDDEN ALLEGIANCE: `dc9a015b28e7ed24e6d8496aaada8cd495d44656`, sent to the chair.
 19. A1's PASSES AFTER THE GOALS, with one find for the chair; THE CLOSE OF TOWN PEOPLE 3: `2ec480bfdc5d`.
-20. TOWN PEOPLE 4: A1's REST (the political overlay, the security case, the goods roster's row): this push, its sha
-    sent to the town chair.
+20. TOWN PEOPLE 4: A1's REST (the political overlay, the security case, the goods roster's row):
+    `86d2c87b5a4bc7b7280a4ab41652a70d82103be6`, sent to the town chair.
+21. TC-1 point 2's MEASURE FIRST (the very rare secret's share), with a STOP for the town chair: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -508,7 +509,34 @@ lines (secret, stakes, goals, hooks, handler) and no hidden power's name in its 
 lacks, and no veiled title on it. A born card with no house is a power's minted office holder, which carries fewer
 lines, so a newcomer with none is held to every born card. GREEN. A finding was sent to the town chair by message.
 
-## THE EMPTY SEAT AND THE BATTERY (a STOP sent to the chair, TOWN PEOPLE 2)
+## TC-1 point 2: THE VERY RARE SECRET'S SHARE, THE MEASURE FIRST (TOWN PEOPLE 4; a STOP sent to the town chair)
+
+THE TOWN CHAIR'S RULING (TC-1 point 2, on `lane/town-chair-2026-12-19`, written 02:02 UTC on 2026-12-19, found on
+the record after push 20): a family counted BY THE PLACE (`masters`, `outsiders`) is taken for the newcomer only where
+a keyed reading falls under one share in N, N the people the writer's receipt names eligible in the cast; MEASURE
+FIRST which family each newcomer dealt a very rare secret fell under; IF A FAMILY COUNTED BY THE PERSON (`deeds`,
+`natures`, `ties`) CARRIES ANY OF THE EXCESS, STOP AND SEND THE FACTS.
+
+MEASURED (scratch cases, removed after), at push 20's tree (the overlay in place), over the same 336 chained adds:
+7 newcomers dealt (8 at `2ec480bfdc5d`, before the overlay):
+
+| town | add | family | counted by | eligible in the whole cast (no one kept) |
+|---|---|---|---|---|
+| thorp/plains/road | 12 | deeds | the person | 9 of 15 |
+| hamlet/forest/isolated | 0 | masters | the place | 1 of 6 |
+| town/riverside/road | 20 | deeds | the person | 51 of 56 |
+| city/coastal/port | 10 | natures | the person | 62 of 67 |
+| metropolis/riverside/port | 13 | deeds | the person | 90 of 96 |
+| metropolis/hills/road | 8 | natures | the person | 79 of 88 |
+| metropolis/hills/road | 13 | deeds | the person | 84 of 93 |
+
+THE BORN CASTS, the writer asked again with no one kept (its own receipt): 418 eligible of 492; passed the person's
+odds: deeds 0, natures 0, ties 1; each with a row standing; 1 dealt (the 1 born). AT THE WRITER'S OWN ODDS (1 in 200 a
+person, each of the three families) the born 418 would pass about 6.3 times and passed once; the 336 newcomers would
+pass about 5.0 times, and 6 were dealt. So six of the seven are of families counted by the person, each at the
+person's own odds: by the ruling's own condition, a STOP. Nothing is built for the share until the town chair's word.
+
+ (a STOP sent to the chair, TOWN PEOPLE 2)
 
 5a's measure, as cases: where the seat stands empty (the thorp `amend-m2-0`, the hamlet `amend-m2-1`), the record's
 battery goes red by the removal: `battery.seat-holder`, `seat_unfilled: nobody holds the seat of <power>`, written by
@@ -665,6 +693,8 @@ TOWN PEOPLE 4 AT WORK. A successor on another account starts here alone.
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY; choice 14's two bounds; A1 WHOLE (the table; the hidden
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
+4a. WAITING ON THE TOWN CHAIR: the STOP of TC-1 point 2 (the section above). Its word decides whether the share is
+   built, and how.
 5. NEXT, (P3), a person's attributes, another option, per `START-TOWN-PEOPLE-1.txt` on the chair's record: for each
    attribute the site prints, in the simulator's order (MEASURE.md (M5): gender and name; title; temperament and flaw;
    secret; standing; presentation; hooks; tie; goal), one function that lists the options that fit what is above it,
