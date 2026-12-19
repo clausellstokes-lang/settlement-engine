@@ -97,7 +97,33 @@ STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST TRACK: (2) (5b) as worded belo
 sha; merge that tip by one plain merge, a conflict STOPS); (4) (9) last, as CURES AFTER 14'S PLACE words it. If merge 16's sha has not
 come when (2) is pushed, go on with (4) and take (3) when the sha comes. (5b) BUILT AS THE CHAIR RULED AT 11:49 UTC (THE CANDIDATE),
 push 77 (the section CURES AFTER 15). (7) DONE, push 78: merge 16 (`f3ae7b029160`) taken by one plain merge (clean, `3574aa340`), then
-C8 (a) built (the section CURES AFTER 15). NEXT, LAST: (9), THE BOOKMARK'S CURRENT SECTION LINK, as CURES AFTER 14'S PLACE words it. HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
+C8 (a) built (the section CURES AFTER 15). NEXT, LAST: (9), THE BOOKMARK'S CURRENT SECTION LINK, as CURES AFTER 14'S PLACE words it:
+BUILT BY CURES AFTER 15 (push 79, the section CURES AFTER 15). CURES AFTER 15 CLOSED after push 79: EVERY UNIT OF ITS SEATING MESSAGE IS
+BUILT ((5b), (7) with merge 16, (9)). STILL HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine`
+golden; the Gallery switch's +94 bytes. OPEN FOR THE CHAIR TO RULE (sent by message, not built): a pressed option's last letter at the
+fading edge of its blot at 0 and 1 px a side ((5b), push 77). A SUCCESSOR waits for the chair's next word.
+
+THE CHAIR'S WORDS OF 12:15 AND 12:32 UTC (by message, received after the close; push 78 READ WHOLE AND STANDING; push 77's gaps STAND):
+THE FINDING IS A FAULT, the words win. ORDER: (9) (DONE, push 79); then (5c), ITS OWN PUSH; then (31), MEASURE FIRST BY MESSAGE.
+(5c) WORD FOR WORD (12:15): "on every row of options on the Compendium, each side's padding is the smallest that puts every letter of a
+pressed option, and of an option under the pointer, on ink darker than mid grey (your count, 0 on every option, as on the tip), while
+no two blots share a pixel and each reacting area meets its paint. The Powers row has room at 1440, so it stays on one line. Where the
+Institutions row cannot hold its letters and one line together, the letters win and the row wraps evenly, no option alone on a line.
+Same tools, same cases, red first; pictures old above new at 1440 and 390." (12:32: "Powers stays on one line; Institutions wraps evenly
+if it must; no two blots share a pixel.") CURES AFTER 15'S (5c) MEASURE, BEGUN, NOT FINISHED (its context line): with
+`tools/n5bLegible.measure.mjs` (LT=384, mid grey) on the built site: PRESSED, at rest: the tip `d42104eefd76` (padding 8) 0 on every option
+of Institutions, Powers, Operations; push 77's tree (Institutions 1 px, Powers 0 px) "Village" 2, "Magic" 4, every other 0. UNDER THE
+POINTER the tool's count is NOT ZERO ON THE TIP (5 to 38 per option, e.g. Operations "Mechanical" 38, whose picture shows every letter on
+the ink): the pointer mode's ground capture is wrong (likely the hover blot not standing in the second capture); MAKE IT RIGHT FIRST (e.g.
+capture the ground by hiding the words with `visibility` on a clone, or read the ground from a capture with the words' colour set equal to
+the ink), check it gives 0 on the tip, then search the padding per row. THE ROOM AT 1440 WITH THE GAP 30 (row 554 px): Powers 547.9 px at
+0 px a side, so ONE LINE HOLDS ONLY AT 0 px (at 1 px a side, 561.9 px: it wraps); if 0 px cannot hold the letters, Powers cannot stay on one
+line at 30 px: SAY SO TO THE CHAIR (its word assumed room). Institutions: 1 px 543.2 px, 2 px 557.2 px (wraps): it wraps evenly (4 + 3)
+above 1 px. The cases to change: `tests/ui/compendiumFiltersOneLine.test.jsx` (the pads) and, if a row wraps at 1440, its title.
+(31) WORD FOR WORD (12:32): "NEW ITEM (31), SECURITY CLASS, MEASURE FIRST BY MESSAGE: a settlement saved during this visit shows no
+Sharing page until the Library list has been read. The smallest cure, if the measure bears it out: after a save, the store's list holds
+the row exactly as a Library read would. Send the measure and end your turn; build only on my word." (12:15 adds: "the save keeps its id
+alone, and the store's list holds no row for it ... nothing else of the save moves"; the chair reads it whole before it merges.) HISTORY OF (5b), push 76: THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
 share pixels ON THE LANE'S TIP ALREADY (Institutions "Village" chosen, the pointer on "Town": 68; Powers "Magic"/"Criminal": 73;
 Operations "Macro"/"Mechanical": 41); push 73's measure had tried the pointer beside the FIRST option chosen alone. THE ORDER'S ONE-LINE
 CURE WAS BUILT IN THE TREE AND NOT PUSHED (it puts both rows on one line at 1440 but leaves pairs meeting: up to 38, two of them new:
@@ -611,7 +637,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 78 | `3574aa340` (merge 16), (this commit) | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
+| 79 | (this commit) | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
+| 78 | `3574aa340` (merge 16), `40e84d21b212` | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
 | 77 | `fc5e5781fd4e` | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
 | 76 | `288fdb188e20` | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
 | 75 | `d42104eefd76` | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
@@ -1375,6 +1402,31 @@ red. THE BROWSER SPEC `e2e/library-card-menu.spec.js` (push 64's, a paid account
 file's one warning stands as before). PICTURES `pictures/c8a-empty-menu/c8a-empty-menu-{1440,390}-old-new.png` (a Wanderer's one draft, no
 campaign: OLD the merged tree before the unit, built, one "Actions" control; NEW after, built, none; tool `tools/c8aEmptyMenu.pictures.mjs`).
 THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
+
+PUSH 79, (9), THE BOOKMARK'S CURRENT SECTION LINK (the chair's word of 09:54 UTC, word for word in CURES AFTER 14'S PLACE). MEASURED on the
+built site (a Wanderer's forged draft at 1440, the pointer on the current section's link "The settlement"): OLD the words' ink rgb(27, 20,
+8), weight 700, the patch transparent (no blot); every other link of the list turns black. THE CAUSE as the chair named it: the late
+sheet's rule of black under the pointer (`src/styles/blot.css`, block (a)) leaves out every `[aria-current]`. THE CURE, in `blot.css`
+block (a) alone (five rule heads of the one rule): `:not([aria-current]:not([aria-current="false"]))` becomes
+`:not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"]))`: a current one stays out but inside the bookmark's section links;
+the grey's rule (b), the fade and every other sheet unchanged; at rest the link stays bold as before; no grey added. NEW: the words
+rgb(251, 245, 230), weight 700, the patch rgb(27, 20, 8). THE CASE `tests/design/blotCurrentSectionLink.test.js` (jsdom; the rule's own
+selector, its `:hover` taken off, asked of a document): the current section link reached, another section link reached, a current press
+outside the list not reached, a current tab not reached: RED FIRST (the current link not reached), green after. PLANT: the hover head's
+token put back: the case red (and `blotGrey` (2)); taken out, `blot.css`'s sha256 equal after. RE-AIMED: `tests/design/blotGrey.test.js`
+(2), the one pinned token, with a RE-AIMED note. FOR THE MERGER: `src/styles/blot.css` is BLOT EACH's sheet; only the five tokens of
+block (a) and its comment change. THE 17 FILES (BLOT EACH's blot files on this tree and every file naming `blot.css` or `lk-sl-list`), by
+name after: 4 red, the same 4 red on the tree before (`powerTabSwitch` x3, `sectionListLive` R8), none this unit's. PICTURES
+`pictures/p9-current-link/p9-current-link-pointer-{1440,390}.png` (OLD above, the lane's tip before the unit built; NEW below, after,
+built; tool `tools/p9CurrentLink.pictures.mjs`): at 1440 the pointer on the link; AT 390 THE LIST OF LINKS IS NOT DRAWN ON THE PAGE (the
+current link is not visible there, and nothing hovers on a phone): the picture shows the page as it stands, unchanged. THIS LANE DOES NOT
+HOLD EVERYTHING OF THE COMBINED COPY.
+
+## CURES AFTER 15 CLOSED
+
+CURES AFTER 15 CLOSED after push 79. BUILT: (5b) (push 76 measured and stopped; push 77 built as ruled at 11:49); (7) merge 16 and C8 (a)
+(push 78); (9) (push 79). CHOICES FOR STRIKING: the rows' side padding passed by `CatalogTabs.jsx` (push 77); the four re-aimed cases of
+C8 (a) given a card that may make a campaign (push 78); (9)'s cure in BLOT EACH's sheet (push 79).
 
 ## CURES AFTER 14
 
