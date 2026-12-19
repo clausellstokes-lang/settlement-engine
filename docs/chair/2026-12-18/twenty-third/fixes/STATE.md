@@ -143,6 +143,9 @@ two stacked actions is the smallest at which no two rectangles meet, at either w
 can touch its neighbour. After the cure, on a build of it: no pair of the form's actions meets, by rectangle or by
 pixel. One rule of `src/styles/signinSheet.css` (the sheet's own stylesheet); the shared Button is not touched, no word
 moves. Sign-in family: for the chair's reading whole. Pictures: `pictures/class-v-gap/` (8 files).
+READ WHOLE at 15:29 UTC: IT STANDS. THE CASE OWED, built after: `tests/design/signinBlotGap.test.jsx` holds (1) the
+sheet's actions are drawn as blots and (2) the rule stands at every width for both columns, at 12 px or more. Red on
+`b87edc25` (the rule absent), green at the tip; a plant of 11 px reds it, taken out, the stylesheet's sha256 shown equal.
 
 ## THE CHROME AND THE GALLERY, CLASS (v): v-3 AND v-12 BUILT; v-1 STOPPED (pushed with this STATE)
 
@@ -194,7 +197,7 @@ No line is touched by both.
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
    file, this STATE, then the chair's file from Z-26 on for entries naming FIXES 1. A ruling there on a STOP above
    comes before anything else.
-2. CLOSED AT THE TIP `67249d43` (15:36 UTC on 2026-12-19): classes (i) and (v), every row the chair took, the sign-in
+2. CLOSED (the tip after the gap's case, see the lane's log; the seat cure `67249d43`) (15:36 UTC on 2026-12-19): classes (i) and (v), every row the chair took, the sign-in
    form's gap and the current seat's reach, are pushed. ONE THING WAITS ON THE CHAIR: whether the current seat's word
    must stand wholly on its blot's ink on the two narrowest seats (Forge, Library); build only on its word, as written.
    Row i-3 (not built, the census misread the ground) and v-1 (the owner's hairline) wait on nothing unless ruled.
