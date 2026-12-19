@@ -41,7 +41,7 @@ tables or draws changes; codes, never sentences.
 TOWN PEOPLE 6 (seated 2026-12-19 by the town chair's seating message, the same start file, sha256 matched) took the
 lane at `f3a7edbd0198a6d7aea27b3fa948d4eedfac0804`, read by name and equal; its predecessor's (D-3) push landed after the
 seating, and by the town chair's ruling (03:53 UTC) the lane stands on it (`4d56382fa235`). THE TOWN CHAIR'S ORDER, newer
-than this STATE: (A) CHOICES 30 TO 37 STAND. (B) (D-3) PAUSED (the owner ordered the Regenerate button removed; below).
+than this STATE: (A) CHOICES 30 TO 37 STAND. (B) (D-3) PAUSED, then DROPPED (below).
 (C) the four attributes that remain, standing, temperament, title, name, each pushed alone, its full sha to the town
 chair, no turn end between them; every printed key of the personality an attribute or named as carried under one; the
 name measured first and the count sent; an attribute's change writes no history, no event and nothing of the tick
@@ -90,12 +90,15 @@ name measured first and the count sent; an attribute's change writes no history,
 29. (P3) THE SECRET: `ee005778e851470dd04719e5dae4adff8cbfab69`, sent to the town chair.
 30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, `f3a7edbd0198`.
 31. (D-3) THE DOOR'S MIRROR, by the town chair's order of 03:36 UTC (the twenty-third chair's ruling), read after the
-    close: `4d56382fa235`. PAUSED (below).
+    close: `4d56382fa235`. DROPPED (below), undone by push 36.
 32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW:
     `e74bb43df01f0880e8c43a3b8876d27d03e6441d`, sent to the town chair.
 33. (P3) THE TITLE (no option fits): `a27843cb16e19e913e9a58b22c7f7d19cc94b90c`, sent to the town chair.
 34. (P3) THE NAME, its measure sent first: `fd72dc01066826714a3c91aa812b01508f2fc2eb`, sent to the town chair.
-35. STANDING AND THE TITLE into ENGINE_WORKED (the town chair, 03:55 and 04:12 UTC): this push, sent to the town chair.
+35. STANDING AND THE TITLE into ENGINE_WORKED (the town chair, 03:55 and 04:12 UTC):
+    `cf477576abd8ddb1ac53f1ad747af36870332c7e`, sent to the town chair.
+36. THE MIRROR UNDONE (the twenty-third chair, 04:19 UTC): one new commit reverting `4d56382fa235` in `door.js` and
+    `door.test.js`; STATE's lines of it marked DROPPED rather than reverted (STATE moved on since): this push, sent.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -154,17 +157,12 @@ the key or repeat it is compared as a plain part. A key holding `undefined` is t
 difference when it names the same thing with the same op; a change line without a field covers every field of the
 thing.
 
-THE DOOR'S MIRROR (D-3, TOWN PEOPLE 5): where a kind's change moves the record's map of the forge's institution
-toggles (`settlement._config._institutionToggles`), the door writes a COPY of that map into the returned row's own key
-`institutionToggles`; the handed save is never changed; a record whose map did not move leaves the row's key as it was,
-and a row with no such key gains none. MEASURED FIRST (the store read, nothing changed): the store's saved entry holds
-the forge's four toggle bags as four keys of its own (`institutionToggles`, `categoryToggles`, `goodsToggles`,
-`servicesToggles`: `lib/saves.js :: spreadToggles` from the cloud row's one `toggles` bundle, `bundleToggles` back), and
-the row's `institutionToggles` is the same map, keyed `<size>::<shelf>::<name>`, that the forge is handed as
-`_institutionToggles` (`settlementGenerateAction.js`, from `toggleSlice.js`); the loader hands the four bags as they
-stand (`SettlementDetail.jsx`). So the row's key is written from the record's map alone; the other three bags are not
-touched. A value the institutions' kinds write is `{ require: true }` or `{ allow: false }` alone, where the forge page
-writes three fields: kept as written (the town chair's TC-6 point 3: extra or missing fields are honoured).
+THE DOOR'S MIRROR (D-3): DROPPED (the twenty-third chair, 04:19 UTC on 2026-12-19: the owner ordered the Library's
+"Apply Saved Configuration & Regenerate" control removed, so no control loads a saved town's settings into the create
+page). Built by TOWN PEOPLE 5 at `4d56382fa235`, undone by push 36: the door returns `{ ...save, settlement }` and
+touches no other key of the row. FOR THE RECORD, measured: the store row's `institutionToggles` is the same map as the
+record's `_config._institutionToggles`, keyed alike; the four toggle bags stand as four keys of the store row, bundled
+only on the durable row (`lib/saves.js :: bundleToggles`, `spreadToggles`).
 
 ## WHAT IS BUILT
 
@@ -505,7 +503,6 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE PRESENTATION: on the fourteen towns, every fifth person: listed drawing nothing (twice the same, the town frozen), the current the impression, `rows` beside the options, three lines each, the person's own left out; a chosen option and an ask through the door: R1, one delta line, the stored row the listed one; the reflexives bound and the town's pairs pass moving nothing after; the same ask twice the same. A RECORD MADE FOR IT: a titled row whose line another person prints is not offered beside a free one | `tests/domain/townEdit/personAttributePresentation.test.js` (about 12 s) | RED at `3e2a0a336bbd` (`not_built`) | the person's own not left out: red; the pairs' pass not run in the row: red; the reflexives not bound: red; the row not written: red; the held filter taken out: red (the made record); sha `407b84d77c8b25ba` before and after |
 | (P3) THE TIE: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the target's id, neither the person nor the current target; a forced tie (handler, minted face) offers none (some met); a chosen option and an ask through the door: R1; the tie from the person to the chosen person, by its id; the first delta line the tie's; afterwards no goal of the town aims as a tie's goal at a person with no open tie of its kind (beyond the town as forged); a rumour naming the old pair moved where no tie between them stands; the same ask twice the same; some tie's goal dealt again | `tests/domain/townEdit/personAttributeTie.test.js` (about 10 s) | RED at `3e0a02e224c5` (`not_built`) | a goal never dealt again: red; the forced tie not refused: red; the rumour not written again: red; the tie not written: red; sha `7b06a9897b2b35b2` before and after |
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
-| (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
 | (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
 | ENGINE_WORKED: standing and the title each in `ENGINE_WORKED`, out of `PERSON_ATTRIBUTES`; on the fourteen towns, every fifth person, the lister, a value and an ask each answered `engine_worked` | `tests/domain/townEdit/personAttributeEngineWorked.test.js` (the title's file of push 33, moved and rewritten) | RED at `fd72dc010668` (no `ENGINE_WORKED`: standing `not_built`, the title listed) | the answer taken out: 2 red; the title out of the list: 1 red; sha `26301c2f7bcb1294` before and after (then a comment's word, to `b2ab4d3cb1198ad2`) |
 | (P3) THE NAME: a typed name's refusals (a line break, an unseen character, too long, another's name, blank) and one taken folded; A RECORD MADE FOR IT: the history, the receipt, the assistant's and the maker's words naming the person held equal and each listed by its code and address; on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the bare name, the born name of the pool, no carried name offered; an option, an ask and a typed name through the door: R1, the id kept, the first delta line `attribute_set` on `name`, no present string names the old name, every string that did now names the new one, the held lines listed one for one, history equal; the same ask twice the same | `tests/domain/townEdit/personAttributeName.test.js` | RED at `a27843cb16e1` (`not_built`) | the follow not run: red; the held keys rewritten: red; a carried name offered: red; A4's character check off: red; the pool's slice wrong: red; the maker's words rewritten: red; sha `1e6eff2e17c346f8` before and after (then a lint cleanup, an unused argument, to `10a9c55cf67541eb`) |
@@ -945,8 +942,6 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
   UTC on 2026-12-19), `R | l | none | member | src/domain/townEdit/addPerson.js`, between the rows of
   `supply/supplyTownInputs.js` and `undercity/monotoneComponents.js`; the roster's own cases (`vendorPdfLazy.test.js`,
   "the goods migration roster matches the tree") green by name. A lane that adds another consumer adds its own row.
-- `src/domain/townEdit/door.js` (D-3): the mirror of the record's toggle map into the returned row's
-  `institutionToggles`, ten lines before the door's last return, and its paragraph in the head.
 - `src/store/townEditSession.js` is composed by no store file; a page imports it from a lazy chunk only
   (`tests/build/townEditSessionLazy.test.js`).
 - `src/domain/townEdit/delta.js :: THING_KINDS` and `tests/helpers/townEditProof.js :: COLLECTIONS`: a builder whose
@@ -992,20 +987,12 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 - `tests/domain/townEdit/removePerson.test.js`, the empty seat's case: old, the seat stays empty after an add (A3 not
   built); new, the newcomer holds it; cause, A3, as the RESUME PLAN of TOWN PEOPLE 2 said it would flip.
 
-## PAUSED (the town chair, 03:48 and 03:53 UTC on 2026-12-19: the owner ordered the Regenerate button removed; the twenty-third chair rules whether the mirror stays)
+## DROPPED (the twenty-third chair, 04:19 UTC on 2026-12-19, through the town chair)
 
-- (D-3) THE DOOR'S MIRROR stands in the tree as TOWN PEOPLE 5 pushed it (`4d56382fa235`): it copies the record's whole
-  toggle map over the returned row's `institutionToggles`. A second build, TOWN PEOPLE 6's, is set aside unpushed
-  (`f29df5a71277`, a local branch of that seat's checkout): it follows only the moved keys and keeps the row's other
-  toggles (choice 38 there), five cases (3 red first; four plants). TO BE RULED IF THE MIRROR STAYS. Nothing is built on
-  either. MEASURED, kept: the store row's `institutionToggles` is the same map as the record's `_config._institutionToggles`,
-  keyed alike; the four toggle bags stand as four keys of the store row, bundled only on the durable row (`bundleToggles`).
-
-## OWED AFTER EDIT MODE'S ROUND (the twenty-third chair's word; not built)
-
-- The Save's write of the row's `institutionToggles` (the working copy's "Save" writes `settlement` and `timestamp`
-  alone today) and the allow list's line for it (`SAVED_SETTLEMENT_PATCH_KEYS`), on a lane that then holds the combined
-  copy.
+- (D-3) THE DOOR'S MIRROR: TOWN PEOPLE 5's build (`4d56382fa235`) undone by push 36; TOWN PEOPLE 6's set-aside build
+  (`f29df5a71277`, never pushed) dropped with it. The OWED AFTER EDIT MODE'S ROUND items of the mirror (the Save's write
+  of the row's `institutionToggles`, the allow list's line) are dropped too; nothing of the editor writes the row's
+  toggles.
 
 ## FOR THE OWNER
 
@@ -1021,8 +1008,8 @@ None.
 ## RESUME PLAN
 
 TOWN PEOPLE 5 CLOSED at its line on push 30 (the goal, the presentation, the tie and the secret built; standing,
-temperament, title and name NOT built), then built (D-3) the door's mirror on push 31 by the town chair's order. A
-successor on another account starts here alone, at 5a.
+temperament, title and name NOT built), then built (D-3) the door's mirror on push 31 (since DROPPED and undone, push
+36). TOWN PEOPLE 6 from push 32. A successor on another account starts here alone, at 4c.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
@@ -1048,11 +1035,20 @@ successor on another account starts here alone, at 5a.
    printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
    (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). THE NAME (push
    34, the measure sent first). STANDING AND THE TITLE ENGINE_WORKED (push 35). NEXT, IN ORDER (the town chair, 04:24
-   UTC): (2) OWED ON THE NAME: a case that the hides and words keyed by the person's id are untouched by a rename, and
+   UTC): (2) OWED ON THE NAME, STOPPED (sent to the town chair, about 04:40 UTC; waits on its word): THE SITE HAS A
+   RENAME OF A PERSON that writes the same fields by another rule: `SettlementDetailEditNames.jsx` ->
+   `settlementRenameHelpers.js :: renameNpcImpl` -> `factionRename.js :: applyPersonRename` (guard `personRename.js ::
+   personNameRefusal`, five refusals; then `applyNpcRenameToSettlement` over NPC_CASCADE_BUCKETS through
+   `townRename.js :: personNameRewrite`, shielded and fail-closed, the keyed goals' and edges' own rule, the maker's typed
+   value kept and the ledger's `originalValue` moved), then the AI narrative by `applyCosmeticRename`. This lane's
+   `followName` is a plain whole-word substitution and holds `_userEdits` whole. PROPOSED, NOT BUILT: the name kind
+   calls `applyPersonRename` on the door's copy, its delta from the buckets touched, its refusal's kind a code, this
+   lane's left of history, receipts and words kept, the options and A4 kept. Both key the hides by id
+   (`galleryMemberKey` falls back to a name slug only for a card with no id). Still owed after the word: a case that
+   the hides and words keyed by the person's id are untouched by a rename, and the hides and words keyed by the person's id are untouched by a rename, and
    `leftOnRow` listing any hide or word on the row keyed by NAME; in STATE, by symbol, the site's own rename of a person
    if one exists and how this kind differs (STOP and send the facts if the two write one field by two rules); (3) ONE
-   NEW COMMIT UNDOING the mirror's commit `4d56382fa235` (git revert; the mirror DROPPED by the twenty-third chair,
-   04:19 UTC); then END THE TURN with the list of kinds, codes and symbols a person's page needs (at most 250 words),
+   NEW COMMIT UNDOING the mirror's commit `4d56382fa235` (DONE, push 36); then END THE TURN with the list of kinds, codes and symbols a person's page needs (at most 250 words),
    the lane's cases by name with any red known, and the context. Add
    `tests/domain/townEdit/personAttributeTemperament.test.js`, `personAttributeEngineWorked.test.js` and
    `personAttributeName.test.js` (same folder) to step 2's list.

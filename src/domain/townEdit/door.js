@@ -18,12 +18,7 @@
  *   - a canon town is refused (`canon_locked`, by `isCanonSave`, D3) before any kind runs;
  *   - the same town and the same change give the same result, every time (a kind may draw only
  *     from streams keyed by what it is handed, never from a clock or Math.random);
- *   - a kind's delta is checked for shape, and a malformed one is refused (`bad_delta`);
- *   - D-3 (the twenty-third chair's ruling of 03:36 UTC on 2026-12-19): where a change moves the record's map of the
- *     forge's institution toggles (`settlement._config._institutionToggles`, as the institutions' kinds write it), the
- *     returned row carries the same map under its own key `institutionToggles` (the store row's bag the forge is handed
- *     as `_institutionToggles`), a copy, so the working copy carries it and Cancel throws it away. ONE KEY ONLY: the
- *     row's other bags and every other key as they were; a record whose map did not move leaves the row's key untouched.
+ *   - a kind's delta is checked for shape, and a malformed one is refused (`bad_delta`).
  *
  * THE REFUSAL CODES OF THE DOOR: `no_settlement`, `canon_locked`, `bad_change`, `unknown_kind`,
  * `kind_failed` (the kind threw; `detail` is the fault's message), `bad_delta`, `bad_left`. A kind refuses with codes of its own, handed through as they are.
@@ -133,15 +128,7 @@ export function runTownChange(kinds, save, change) {
   }
   const leftWrong = leftFault(left);
   if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
-  /** @type {Record<string, unknown>} */
-  const town = { ...row, settlement: result.settlement };
-  const togglesOf = (/** @type {unknown} */ record) => {
-    const config = record && typeof record === 'object' ? /** @type {Record<string, unknown>} */ (record)._config : null;
-    return config && typeof config === 'object' ? /** @type {Record<string, unknown>} */ (config)._institutionToggles : undefined;
-  };
-  const moved = togglesOf(result.settlement);
-  if (JSON.stringify(moved ?? null) !== JSON.stringify(togglesOf(settlement) ?? null)) town.institutionToggles = deepClone(moved ?? {});
-  return { ok: true, town, delta: result.delta, left };
+  return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta, left };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
