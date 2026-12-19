@@ -1238,8 +1238,8 @@ export const en = Object.freeze({
     inputLabel:   'Go to a page, a settlement or an NPC',
     placeholder:  'Go to a page, a settlement or an NPC…',
     resultsLabel: 'Results',
-    pageHint:     'Page',
-    goTo:         'Go to {label}',
+    pageHint:     'page',
+    goTo:         '{label} page, go to {label}',
     emptyNoMatch: 'No page, settlement or NPC by that name.',
   },
 

@@ -124,7 +124,7 @@ export default function SurveyorGlossary({ id, children, style }) {
         onKeyDown={onKeyDown}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`What is “${entry.term}”?`}
+        aria-label={`${typeof label === 'string' ? label : entry.term}, what is “${entry.term}”?`}
         style={{
           display: 'inline', minHeight: 0, padding: 0, border: 'none', background: 'transparent',
           color: 'inherit', fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit',

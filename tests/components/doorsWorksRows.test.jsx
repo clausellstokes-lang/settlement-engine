@@ -121,7 +121,7 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
 
   test("row 7: the palette offers no map lens command; its Realm page entry stays", () => {
     render(<CommandPalette onClose={() => {}} />);
-    expect(screen.getByRole('option', { name: 'Go to Realm' })).toBeTruthy();
+    expect(screen.getByRole('option', { name: 'Realm page, go to Realm' })).toBeTruthy();
     for (const q of ['toggle', 'on the map', 'travelers', 'roads']) {
       typeInPalette(q);
       expect(lensOptions(), q).toEqual([]);
