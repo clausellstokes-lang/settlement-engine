@@ -45,8 +45,8 @@ describe('(1) the page\'s sheet draws the kit\'s pair at the right end of a row\
     expect(PAGE).not.toMatch(/::marker/);
   });
   it('folded: the up triangle; open: the down triangle; the kit\'s own pair, its face and its ink; never a sideways one', () => {
-    const kitShut = mark(rule(KIT, '.lk-secfold__summary::after'));
-    const kitOpen = mark(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after'));
+    const kitShut = mark(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after'));
+    const kitOpen = mark(rule(KIT, 'details.lk-secfold[open] > .lk-secfold__summary::after'));
     expect(kitShut).toBe('▴');
     expect(kitOpen).toBe('▾');
     expect(mark(rule(PAGE, SHUT))).toBe(kitShut);

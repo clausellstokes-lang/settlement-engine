@@ -34,7 +34,7 @@
  */
 import React from 'react';
 import { describe, test, expect, beforeAll, afterEach } from 'vitest';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
@@ -72,9 +72,11 @@ afterEach(() => { cleanup(); });
 function foldOf(container, title) {
   // THE KIT'S SECTION FOLD (LOOK SUMMARY 1, 2026-12-14): a rebuilt tab folds a section as a <details> whose summary is the
   // head, spelled in the owner's case (deviceChoices :: headCase); it is open on first paint where `open` is set.
-  const kit = [...container.querySelectorAll('details.lk-secfold')]
-    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
-  if (kit) return { button: kit.querySelector('summary'), host: kit, open: kit.open === true };
+  // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): a settlement's section does not fold. The kit's section is found by its
+  // head's line and is its own host; it stands open, always (`open` is reported as true, the head's line as the `button`).
+  const kit = [...container.querySelectorAll('.lk-secfold')]
+    .find((d) => (d.querySelector(':scope > .lk-secfold__summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  if (kit) return { button: kit.querySelector(':scope > .lk-secfold__summary'), host: kit, open: kit.tagName === 'DETAILS' ? kit.open === true : true };
   const button = [...container.querySelectorAll('button')].find((b) => (b.textContent || '').includes(title));
   if (button) return { button, host: button.closest('div'), open: button.getAttribute('aria-expanded') === 'true' };
   // THE KIT'S SECTION FOLD (LOOK SYSTEMS 3, the rebuilt Defense tab): a <details> whose summary is the head, in the kit's
@@ -156,21 +158,20 @@ describe('THE FIRST-PAINT LAW — the four cured positions reach a reader with n
     // that could never hold the fold's children, every "not inside the fold" assertion in
     // this file would be true for the wrong reason. So: the container is proved to be the
     // one that GAINS the fold's children when the header is clicked.
+    // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): the section no longer folds, so the guard proves the host is the
+    // section's OWN container by its children standing in it on first paint (the head's line alone does not hold them), and the
+    // cured position still outside it. OLD: shut on first paint, its children absent, a click on the head opening it.
     const { container } = render(e(DefenseTab, { settlement: TOWNS[0], narrativeNote: null, publicDossier: false }));
-    const shut = foldOf(container, 'Supporting Capabilities');
-    expect(shut, 'the Supporting Capabilities fold is gone').toBeTruthy();
-    expect(shut.open, 'the fold is not shut on first paint, so this arm proves nothing').toBe(false);
-    const before = shownOf(shut);
-    // anchored: `after` below is asserted to contain a string absent here, on the same node
-    expect(before).not.toContain('Legal Infrastructure');
-    fireEvent.click(shut.button);
     const opened = foldOf(container, 'Supporting Capabilities');
+    expect(opened, 'the Supporting Capabilities section is gone').toBeTruthy();
+    expect(opened.open, 'the section stands open on first paint').toBe(true);
+    const head = opened.button.textContent;
+    // anchored: `after` below is asserted to contain a string absent here, on the same section
+    expect(head).not.toContain('Legal Infrastructure');
     const after = shownOf(opened);
-    expect(opened.open, 'the click did not open the fold').toBe(true);
-    expect(after.length, 'the container did not gain the fold\'s children, so it is the wrong node')
-      .toBeGreaterThan(before.length);
+    expect(after.length, 'the host does not hold the section\'s children, so it is the wrong node').toBeGreaterThan(head.length);
     expect(after).toContain('Legal Infrastructure');
-    // …and the cured position is STILL outside it, in BOTH fold states.
+    // …and the cured position is STILL outside it.
     expect(opened.host.querySelector('[data-testid="defense-supporting-lines"]')).toBeNull();
     expect(container.querySelector('[data-testid="defense-supporting-lines"]')).toBeTruthy();
   });

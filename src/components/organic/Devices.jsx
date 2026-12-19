@@ -569,21 +569,22 @@ export function Fold({ summary, children, open = false }) {
 }
 
 /**
- * A SECTION FOLD (F2, the proving Economics tab, 2026-12-05): a section whose head is its own control, kept where the live
- * page folds a section (its "▲/▼" header button). A <details> whose summary is the section head at the head size, the
- * "?" pill beside it when the live page prints one; `open` is the live section's first-paint state (the live
- * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by the kit's own sheet
- * (src/styles/organicDevices.css) since unit K5, with the fold's rule, its room and its 44 px target.
+ * A SECTION OF A SETTLEMENT'S PAGE (F2, the proving Economics tab, 2026-12-05). IT DOES NOT FOLD (CURES AFTER 12, unit C7; the
+ * owner's words of 2026-12-19: "sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point
+ * 5): a plain heading at the head size, the "?" pill beside it when the page prints one, over a body that always stands. The
+ * head is no control and draws no fold's mark. The head's line and the body keep their class names (`lk-secfold__summary`,
+ * `lk-secfold__body`) so that a sheet placing a mark in the head's line still matches, and the heading keeps its id (the
+ * bookmark's section links go to it). An `open` handed by a tab is no longer read: every section stands open.
  */
-export function SectionFold({ head, pill = null, open = true, id, headCase = DEVICE_CHOICES.headCase, children }) {
+export function SectionFold({ head, pill = null, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (
-    <details className="lk-secfold" open={open}>
-      <summary className="lk-sechead lk-secfold__summary">
+    <div className="lk-secfold">
+      <div className="lk-sechead lk-secfold__summary">
         <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
         {pill && <InfoPill text={pill} />}
-      </summary>
+      </div>
       <div className="lk-secfold__body">{children}</div>
-    </details>
+    </div>
   );
 }
 

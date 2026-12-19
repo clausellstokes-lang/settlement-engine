@@ -338,9 +338,10 @@ describe('THE PUBLIC GATE — the economy desk stays silent on a public dossier'
    * RE-AIMED (TABS SWITCH C 5, signed by the chair, T-44 point 4 (d) (B) and (C)): the switched tab draws no track; it
    * prints the food as an account, one row per channel with its figure. The runs' lines left with the track; each channel
    * is read as the account's row, its name then its figure as the text runs ("Imported169"), inside the food fold found
-   * by its address (C 4's form for the flows fold); the sentences and the closing sum stay.
+   * by its address (C 4's form for the flows fold); the sentences and the closing sum stay. RE-AIMED BY CURES AFTER 12 (C7):
+   * the section is no disclosure, so it is found by its class.
    */
-  const FOOD_ACCOUNT_ROWS = (container) => [...(container.querySelector('#economics-food')?.closest('details')
+  const FOOD_ACCOUNT_ROWS = (container) => [...(container.querySelector('#economics-food')?.closest('.lk-secfold')
     ?.querySelectorAll('.lk-account__row') || [])].map((row) => row.textContent);
 
   test('the account prints every channel the record credits, and its Short row is the residual the sentence states', () => {
