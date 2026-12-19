@@ -67,8 +67,22 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   and 390: `pictures/s4-{old,new}-library-{out,in}-{1440,390}.jpg`. Row 118 is reached only by a town made canon
   before the switch closed: no picture.
 
+- THE SIGN-IN TABS' INK, BUILT (the push after S4; SIGN-IN CLASS, read whole by the chair before it joins): in the tab
+  lines of `src/components/auth/AuthPanel.jsx` alone, the current tab's letters `GOLD_DEEP` (gold-700, `#8C6F32`), the
+  other tab's `swatch['#6B5340']`; the underline (the gold), weights, sizes, words and boxes unchanged. MEASURED BY
+  PIXELS on the dev server (e2e mode, signed out), each word's own ground (its text box, the letters made transparent),
+  the ink against its worst pixel, each tab current in turn, at 1440 and 390, old and new alike on every ground pixel
+  255 251 245: OLD the current tab 2.33 to 1, the other 3.57; NEW the current tab 4.59 to 1, the other 6.94. Both reach
+  4.5 to 1. The 38 files that name the sign-in panel, run by name: 359 pass. No case pinned the tabs' ink. Pictures old
+  beside new, each tab current: `pictures/ink-{old,new}-tabs-{signin,create}-{1440,390}.jpg`. The scratch measure: a
+  Playwright script opens "Sign in" from the header, presses each tab, reads the word's text box by a Range, sets its
+  colour transparent, screenshots that box, decodes it in a canvas, and takes the lowest WCAG ratio of the computed ink
+  against every pixel.
+
 ## FOR THE MERGER (WORDS NEW 2)
 
+- `src/components/auth/AuthPanel.jsx` (PAPER 5 works on the sign-in dialog's checks): the theme import and the tab
+  button's `color` line, with two comment lines above it.
 - `src/components/settlements/SettlementCard.jsx` (one line), `SaveQuotaMeter.jsx` (one span's style),
   `SampleDashboard.jsx` and `SampleCard.jsx` (a size and two inks, their imports).
 - `src/components/compendium/CatalogTabs.jsx` (CURES AFTER 15's and the town fit's lanes touch it): one label in
@@ -183,13 +197,8 @@ stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 1. DONE: S1 (`f19d826ccf20`).
 2. DONE: S3 but its town rows (`191a71f0bfdd`); row 71 kept as it stands by the chair's word of 12:52.
 3. DONE: S2 (`4e18e86f03a7`).
-4. DONE: S4 with the Library's letters (the push after S2; its sha in the chair's message).
-5. THE SIGN-IN TABS' INK, its own push, SIGN-IN CLASS (read whole by the chair before it joins): in the tab lines of
-   `src/components/auth/AuthPanel.jsx` alone, ink only: the current tab's letters take `GOLD_DEEP` (gold-700,
-   `#8C6F32`), the other tab's take `swatch['#6B5340']`; underline, weights, sizes, words and boxes unchanged. Measure by
-   pixels (each word's own ground, its worst pixel, at 1440 and 390, old beside new; old: the current tab 2.33 to 1,
-   the other 3.57 to 1). Each must reach 4.5 to 1 on its worst pixel; if either does not, push nothing and send the
-   measure.
+4. DONE: S4 with the Library's letters (`ef63a0b8c005`).
+5. DONE: THE SIGN-IN TABS' INK (the push after S4; its sha in the chair's message): 4.59 and 6.94 to 1.
 6. S5's changed rows (134, 140 measured first: each press's wait names its step, "Signing in..." under Sign in,
    "Creating account..." under Create account, a press that cannot be named keeps "Working..."; 143, 144 in
    `src/copy/en.js` `auth`). Row 139 is the owner's, unchanged. SECURITY CLASS.

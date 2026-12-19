@@ -21,7 +21,7 @@
  */
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
-import { GOLD, SECOND, MUTED, BORDER, sans, SP, FS } from '../theme.js';
+import { GOLD, GOLD_DEEP, SECOND, MUTED, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { isConfigured } from '../../lib/supabase.js';
 import { getTierDisplayName } from '../../config/pricing.js';
 import { flag } from '../../lib/flags.js';
@@ -292,7 +292,9 @@ export default function AuthPanel({
                 borderBottom: mode === id ? `2px solid ${GOLD}` : '2px solid transparent',
                 cursor: 'pointer',
                 fontSize: FS.sm, fontWeight: mode === id ? 700 : 500,
-                color: mode === id ? GOLD : MUTED, fontFamily: sans,
+                // THE TABS' INK (the chair's word of 12:29 UTC on 2026-12-19): the current tab's letters in the tokens' active
+                // gold (gold-700), the other tab's in the samples' ink; the rule under the current tab stays the gold.
+                color: mode === id ? GOLD_DEEP : swatch['#6B5340'], fontFamily: sans,
                 // Mobile 44px tap floor (the primitive's floor doesn't reach this
                 // raw segment, so it is applied inline). Desktop unchanged.
                 ...(isMobile ? { minHeight: 44 } : null),
