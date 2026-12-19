@@ -63,7 +63,7 @@ const TableView = lazy(() => import('./TableView.jsx'));
 // (§777's survivor). The band is a sibling leaf; the drawer stays lazy inside.
 const PublicSimulationBand = lazy(() => import('./dossier/PublicSimulationBand.jsx'));
 const DossierSearchBar = lazy(() => import('./dossier/DossierSearchBar.jsx')); // X-19b: the dossier search (bar + results), both lazy
-const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened
+const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.jsx')); const EditingPage = lazy(() => import('./editKit/EditingPage.jsx')); const TownAddingPage = lazy(() => import('./townPages/TownAddingPage.jsx')); // THE EDITING PAGE (EDIT KIT 2, K5), its chunk loaded only when opened // TOWN PAGES 1: an adding page, its chunk loaded only when opened
 // STRIP-1 (owner ruling, ODQ §725): the legacy settlement-map tab is GONE from the
 // product. The dossier's tab set is Summary / Systems / World / Notes — there is no
 // fifth Map tab, no MapTabShell specifier, and no map body to keep off first paint.
@@ -72,7 +72,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -242,7 +242,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, editedCount = 0, chip = null, barVisit = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && editKit.editing ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page in Edit mode alone
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -937,9 +937,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
-        <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
-        <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
-          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
+        {!addingKind && <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>}
+        {!addingKind && <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
+          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />}
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
         <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
           {/* ── Banners above tab content ────────────────────────────────────────
@@ -1035,7 +1035,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 {searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ pinnedIds, onTogglePin, canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : renderTab()}
+                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => setTownAdding(null)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>
               </div>
             </FeatureErrorBoundary>

@@ -1,0 +1,52 @@
+/** @vitest-environment jsdom */
+/**
+ * THE PLUS MARK (TOWN PAGES 1; the owner's words: "In the institution tab, somewhere appropriate, they can have a (+) symbol").
+ * Drawn only on the maker's own saved page with Edit mode on, where the dossier provides the adding pages' door, on a town
+ * that is not canon; anywhere else nothing at all (no mark, no name). Pressed, it opens its kind's adding page.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(mocks.store);
+  useStore.getState = () => mocks.store;
+  return { useStore };
+});
+
+import AddMark from '../../src/components/townPages/AddMark.jsx';
+import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
+import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+
+afterEach(cleanup);
+const KIT_ON = { ...INERT_KIT, owner: true, editing: true };
+const row = (over = {}) => ({ id: 's1', settlement: { name: 'Eisenhausen' }, ...over });
+
+function draw({ kit = KIT_ON, door = { saveId: 's1', open: vi.fn() }, rows = [row()] } = {}) {
+  mocks.store = { savedSettlements: rows };
+  const view = render(
+    <EditKitContext.Provider value={kit}>
+      <TownPagesOpen.Provider value={door}><AddMark kind="institution" label="Add an institution" /></TownPagesOpen.Provider>
+    </EditKitContext.Provider>,
+  );
+  return { ...view, door };
+}
+
+describe('the plus mark', () => {
+  test('on the maker\'s own page in Edit mode it is drawn, named, and opens its kind\'s page', () => {
+    const { getByRole, door } = draw();
+    const plus = getByRole('button', { name: 'Add an institution' });
+    fireEvent.click(plus);
+    expect(door.open).toHaveBeenCalledWith('institution');
+  });
+  test.each([
+    ['a reader\'s page (the inert kit)', { kit: INERT_KIT }],
+    ['the maker\'s page out of Edit mode', { kit: { ...KIT_ON, editing: false } }],
+    ['a page with no adding pages\' door', { door: null }],
+    ['a canon town', { rows: [row({ phase: 'canon' })] }],
+    ['a row the store does not hold', { rows: [] }],
+  ])('draws nothing on %s', (_name, opts) => {
+    const { container } = draw(opts);
+    expect(container.innerHTML).toBe('');
+  });
+});

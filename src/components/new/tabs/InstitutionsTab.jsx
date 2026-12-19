@@ -218,7 +218,7 @@ export function InstitutionsTab({ settlement, canAuthor = false, publicDossier =
   const ctx = { settlement, sets, marks, audience: publicDossier ? 'reader' : 'owner', canAuthor, powers, roster };
   return (
     <Surface as="article" className="lk-page lk-houses-page">
-      <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /></div>
+      <div className="lk-houses-head"><InfoPill text={SECTION_HELP.institutions} /><AddMark kind="institution" label={TOWN_PAGE_WORDS.addInstitution} /></div>
       {marks.ordinaryLine && <p className="lk-houses-line lk-i">{marks.ordinaryLine}</p>}
       <Roll entries={houses} ctx={ctx} />
       {fabric.length > 0 && (
@@ -376,3 +376,4 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
 
 export default React.memo(InstitutionsTab);
 import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 2, unit (6): each house's eye through the kit; at the end of the file, so no cited line moves
+import AddMark from '../../townPages/AddMark.jsx'; import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js'; // TOWN PAGES 1: the plus that opens the institutions' adding page (Edit mode, the maker's own page alone); at the end of the file, so no cited line moves
