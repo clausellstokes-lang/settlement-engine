@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 3 closed at its line at `bcbbbcfb` with this STATE; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
+# EDIT PAGE: STATE (EDIT PAGE 4 at work, seated 2026-12-19 at the tip `299e20e7`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -214,6 +214,18 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   back to draw while closed): red, sha256 equal after. The first-paint cases (`tests/build/firstPaintNonJs.test.js`) skip without a
   built tree here; the push's hook builds and verifies the tree. `launchLock.upsells` "GalleryDetail ... locked" was red on the
   base and stays red (it cannot find the press either way). U5 (B) THE CENSUS of the words that say editing is paid: below.
+- EDIT PAGE 4 seated 2026-12-19 at about 02:05 UTC at the tip `299e20e7` (the chair's seating message; START-SUCCESSOR.txt's
+  sha256 matched). The RESUME PLAN's point 1 run by name: 117 of 117 across the nine files it lists.
+- U4-P, BUILT (EDIT PAGE 4; the chair's order of 01:54 UTC on 2026-12-19, BY MESSAGE ONLY, its particulars in no pushed file). By
+  label: THE SHARING FORM DRAWS THE SWITCH BY THE KIT'S ONE READING, AND A PRESS OF IT IS ONE UPDATE OF THE ROW. UNIT M2 first: a
+  plain merge, by name, of `lane/edit-kit-2026-12-18` at `72840eba` (the kit's switch unit); no file met (none of its files changed
+  on this lane since `5a8a190f`). Then `MakerSharing.jsx` alone: the form's own reading of the switch is gone; it reads the kit's
+  functions over the row it is handed and the record it is handed (the same object the kit's hook is handed in
+  `SettlementDetail.jsx`). NO WORD CHANGED. Cases `tests/security/editPageSwitch.test.jsx` (15 of 15): ten RED FIRST on the merge
+  `52c0098c` (a scratch worktree, the file copied in), five pins green there as the old form also held them (each named in the
+  file); twelve plants in the form, each red, taken out with the file's sha256 equal (`5a34ea03...2144`). The neighbours by name:
+  EPS 24, MSL 30, makerCommunity, shareSettingsWords, makerDescriptionPaper, editPageLockedShare and the kit's switch and eye files:
+  green; lint clean on the two files.
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -385,6 +397,8 @@ DRAFTED, for the chair:
     the part before `HistoryEventCard` (not inside it: its hooks forbid an early return); (4) one import line at the file's end.
   - `src/components/new/tabs/OverviewTab.jsx`: (1) the Overview's tensions map line, changed in place; (2) one import line at
     the file's end.
+- `src/components/gallery/MakerSharing.jsx` (U4-P): the form reads the kit's `switchDrawn` and `overridesAfterSwitch` (the kit's
+  lane at `72840eba` or later); this lane holds the kit's lane at `72840eba` by a plain merge.
 - `tests/security/editPageNameOnly.test.jsx`, its G-P1 cases: A CASE THAT MUST RUN ON THE MERGED TREE (where the kit's marks hang
   on the tabs): green in the join and red on the merged tree stops the merge.
 
@@ -534,33 +548,26 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 3 CLOSED AT ITS CONTEXT LINE (past two thirds when U4-P's order came; by that order it did not begin U4-P). Built and
-pushed by EDIT PAGE 3, in order: U3r the readers' side with G-P1's pin `97cf7092`; UNIT M the kit's lane merged at `5a8a190f`,
-`500c79ac`; UNIT D the Description on the paper `ba1c9441`; its three cures and (6) the pictures retaken `5b3f9328`; U5 (A) Import
-hidden and (B) the census `bcbbbcfb`; this STATE. Every unit is with the chair for reading. Before it: EDIT PAGE 1 through U2g;
-EDIT PAGE 2 U2h to U2k and its cures `385828f2`.
+EDIT PAGE 4 AT WORK. Built and pushed by EDIT PAGE 4: UNIT M2 (the kit's lane merged at `72840eba`) and U4-P, in one push. Every
+unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE
+2 U2h to U2k and its cures (`385828f2`); EDIT PAGE 1 through U2g.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
    `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24, `tests/security/editPageLockedShare.test.jsx` 8,
-   `tests/security/editPageNameOnly.test.jsx` 25, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/makerDescriptionPaper.test.jsx`
-   9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js` 4, `tests/components/shareSettingsWords.test.js`,
-   `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on this lane since UNIT M). Browser specs through a
-   scratch config outside the tree (the repository's config, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces
-   off, one worker): `e2e/draft-share-line.spec.js` (3), `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. NEXT: U4-P, THE CHAIR'S ORDER OF 01:54 UTC ON 2026-12-19, BY MESSAGE ONLY (ask the chair to send it whole; nothing of its
-   particulars stands in a pushed file). By label: THE SHARING FORM DRAWS THE SWITCH BY THE KIT'S ONE READING, AND A PRESS OF IT IS
-   ONE UPDATE OF THE ROW. It begins with a plain merge, by name, of `lane/edit-kit-2026-12-18` at
-   `72840eba0ea99106c23be14de9206121bd5f796c` (the kit's switch unit); a file met that is not the kit's own is a STOP. It ends in ONE
-   push whose message to the chair (the sha, the cases' counts, which object the record is, any line found untrue, the context used)
-   ends the turn. No word changes in it; `src/lib/gallery.js` and every file under `src/components/editKit/` are not touched; P1,
-   HIDDEN-1, HIDDEN-2, G-P10 and the two questions stand. FOR THE MERGER, when built: the form reads the kit's `switchDrawn` and
-   `overridesAfterSwitch` (the kit's lane at `72840eba` or later).
-3. THEN what the chair orders after U4-P. The words of U5 (B) are the owner's: none is built. Pictures: the README in `pictures/`
-   says how each was staged (local-data build, `settlement_mock_auth`, a town forged and saved, fields staged in
-   `dnd_settlement_saves`, the plan's lock as both `accessState` and `access_state`, a narration as `aiData.narrativeMode =
-   'narrated'`; the readers' pages from a build configured with the mock backend's address and its reads routed in the browser).
-4. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
+   `tests/security/editPageNameOnly.test.jsx` 25, `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx`
+   30, `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js`
+   4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
+   this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
+   `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
+   `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
+2. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE (the seating of EDIT PAGE 4, point 5 (4)): the lines of `src/lib/gallery.js` for the
+   readers' pages, as the server's builder names them through the chair; then the pictures. The words of U5 (B) are the owner's:
+   none is built. Pictures: the README in `pictures/` says how each was staged (local-data build, `settlement_mock_auth`, a town
+   forged and saved, fields staged in `dnd_settlement_saves`, the plan's lock as both `accessState` and `access_state`, a narration
+   as `aiData.narrativeMode = 'narrated'`; the readers' pages from a build configured with the mock backend's address and its reads
+   routed in the browser).
+3. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
    every file under `supabase/`, `src/components/editKit/`, `src/domain/editKit/`, `src/domain/townEdit/`; the blot's source; the
    page's twin of the served projection (`publicSafe.js`, `galleryVeil.js`). THE LINE ON THE LOCKED CARD (`frozenStopNote`) IS HELD
    FOR THE OWNER as built. In a tab file under `src/components/new/tabs/` this lane writes only the lines named under FOR THE
