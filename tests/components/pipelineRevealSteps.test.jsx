@@ -31,7 +31,8 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const STEP_IDS = ['resolveResources', 'resolveStress', 'resolveNeighbour', 'assembleInstitutions'];
+// RE-AIMED (WORDS NEW 1, the chair's ruling of 11:58 UTC on 2026-12-19): resolveNeighbour has no label now, so a labelled step stands in its place.
+const STEP_IDS = ['resolveResources', 'resolveStress', 'generateEconomy', 'assembleInstitutions'];
 const state = {
   pipelineHistory: STEP_IDS.map(id => ({ id })),
   settlement: { name: 'Spitzplatz', tier: 'town' },

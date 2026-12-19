@@ -83,18 +83,19 @@ describe('the block drawn on the card that says what a regeneration changed', ()
   };
   it('one line a thing, under its label, in the card\'s own form', async () => {
     const html = await draw({ preservedCanon: [{ type: 'npc', label: 'Bram' }], hand });
-    expect(html).toContain('Your hides and words (7)');
+    // RE-AIMED to the ruled lines (rows 81 and 82 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(html).toContain('Your hidden parts and edits (7)');
     for (const line of ['Still hidden: Anselm, new here', 'Still hidden: Ada and Bram, a new tie', 'Still hidden: The toll, a new conflict',
-      'Still hidden: The Long Flood, regenerated', 'No longer shown: Ada&#x27;s secret', 'Your words kept: Founding',
-      'Your words wait: The Fire is gone. They return if it does.']) expect(html).toContain(line);
+      'Still hidden: The Long Flood, regenerated', 'No longer shown: Ada&#x27;s secret', 'Your edit kept: Founding',
+      'Your edit waits: The Fire is gone. It returns if it does.']) expect(html).toContain(line);
   });
   it('shown only where a list holds a thing; the rest of the card is as it was', async () => {
     const delta = { preservedCanon: [{ type: 'npc', label: 'Bram' }] };
     const empty = { hidden: [], showingsTaken: [], wordsStand: [], wordsGone: [] };
     expect(await draw({ ...delta, hand: empty })).toBe(await draw(delta));
-    expect(await draw({ ...delta, hand: { ...empty, showingsTaken: [{ name: 'Ada' }] } })).toContain('Your hides and words (1)');
+    expect(await draw({ ...delta, hand: { ...empty, showingsTaken: [{ name: 'Ada' }] } })).toContain('Your hidden parts and edits (1)');
     // a regeneration that changed nothing else still tells the maker where the hand stands
-    expect(await draw({ hand: { ...empty, wordsGone: [{ part: 'card:event:x', name: 'The Fire' }] } })).toContain('Your words wait: The Fire is gone.');
+    expect(await draw({ hand: { ...empty, wordsGone: [{ part: 'card:event:x', name: 'The Fire' }] } })).toContain('Your edit waits: The Fire is gone.');
     expect(await draw({ hand: empty })).toBe('');
   });
 });

@@ -20,13 +20,14 @@ describe('the share settings, word for word', () => {
     expect({ ...SHARE_SETTINGS }).toEqual({
       saveFirst: 'Save first to share.',
       choicePublic: 'Public',
-      choicePublicNote: 'Listed in the Gallery. Anyone can find it.',
+      // RE-AIMED to the ruled lines (rows 33, 34, 37 and 49 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19):
+      choicePublicNote: 'Listed in the Gallery, where anyone can find it.',
       choiceLink: 'Private link',
-      choiceLinkNote: 'For your players. Not listed; anyone with the link can open it.',
+      choiceLinkNote: 'Not listed. Anyone with the link can open it.',
       choiceStop: 'Stop sharing',
       choiceStopNote: 'Only you can open it until you share it again.',
       toPublicNote: 'Your private link will open the public page.',
-      toLinkNote: 'It leaves the Gallery. Its Gallery address stops working.',
+      toLinkNote: 'It leaves the Gallery, and its Gallery address stops working.',
       applyShare: 'Share',
       applySave: 'Save',
       applyToPublic: 'Switch to Public',
@@ -36,7 +37,7 @@ describe('the share settings, word for word', () => {
       frozenStopNote: 'A frozen settlement cannot be shared again until you reactivate it.',
       saved: 'Saved',
       galleryTitle: 'Gallery title',
-      galleryTitleNote: 'Blank uses the settlement name.',
+      galleryTitleNote: 'Left blank, it takes the settlement’s name.',
       summary: 'Summary',
       summaryNote: 'Shown whole on its Gallery card.',
       description: 'Description',
@@ -113,7 +114,8 @@ describe('the new name and the other ruled rows, where the site prints them', ()
 
   test('the consistency error says share (row 17) and a failed upload says its remedy (row 50)', () => {
     expect(t('errors.publishBlocked', { count: 1, issues: 'issue', details: 'X' })).toBe('Can’t share yet: 1 consistency issue to resolve: X');
-    expect(read('src/components/gallery/CoverImageField.jsx')).toContain("setError(e.message || 'Upload failed. Try again.');");
+    // RE-AIMED to the ruled line (row 58 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(read('src/components/gallery/CoverImageField.jsx')).toContain("setError(e.message || 'Could not upload the image. Try again.');");
   });
 
   test('the automatic tags print the dossier’s words, never the code names (row 32)', () => {

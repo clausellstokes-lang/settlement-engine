@@ -59,7 +59,8 @@ describe('the share dialog: one way at a time (row (g), as ruled on 2026-12-16)'
     await renderDialog({ isPublic: true, publicSlug: 'highkeep01' });
     expect(screen.getByRole('radio', { name: 'Public' }).checked).toBe(true);
     choose('Private link');
-    expect(screen.getByText('It leaves the Gallery. Its Gallery address stops working.')).toBeTruthy();
+    // RE-AIMED to the ruled line (row 37 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(screen.getByText('It leaves the Gallery, and its Gallery address stops working.')).toBeTruthy();
     fireEvent.click(applyButton('Switch to private link'));
     await waitFor(() => expect(screen.getByRole('button', { name: /^new link$/i })).toBeTruthy());
     expect(gallery.shareSettlementUnlisted).toHaveBeenCalledWith('s1');
