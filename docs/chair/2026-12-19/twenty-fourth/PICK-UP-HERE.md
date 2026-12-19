@@ -1,0 +1,26 @@
+# Pick up here: the twenty-fourth chair (first written 23:16 UTC on 2026-12-19)
+
+The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
+by itself; the next chair rules on each step.
+
+1. Read `docs/OPERATING_STANDARD.md` on master; then `CHAIR-HANDOFF-TWENTY-FOURTH.md` beside this file (AA-1 and
+   after, the newest entry first); then the twenty-third chair's `docs/chair/2026-12-18/twenty-third/PICK-UP-HERE.md`
+   whole and Z-35 to Z-31 of its handoff. This file does not copy them: THE TWENTY-THIRD CHAIR'S PICK-UP-HERE STILL
+   GIVES THE STATE OF THE RELEASE, and the points below say only what is newer.
+2. `COMMON-TWENTY-FOURTH.md` beside this file binds every builder of this chair, with the four older common files.
+   Every seating message of this chair stands in `seats/` beside this file. THE TWENTIETH CHAIR'S OLD SESSIONS still
+   stand on the account this chair sat on; they are not this program's and are sent nothing (AA-1 point 4).
+3. NEWER THAN THE TWENTY-THIRD CHAIR'S FILE, at this file's writing: every tip was read and equal to Z-35 point 7
+   (AA-1 point 5); the chair tried merge 21 itself and read its guarded lines (AA-1 points 6 and 7); FIFTH JOIN 19 is
+   seated for merge 21 (AA-1 point 8). Nothing else has moved: no lane but the record holds a commit of this chair's
+   builders yet.
+4. WHAT COMES NEXT, in order: merge 21 lands, the chair reads the merger's STATE and shows the owner its pictures from
+   the combined copy, faults first (Z-35 point 5 (c)); the town merge, with the two meetings ruled in AA-1 point 9;
+   successors for the paper and the spelling (AA-1 point 10); then the one pass of look and language over the whole
+   site (Z-11 point 4, with the census and its table of fixes); then N-145 in the owner's priority order, each order
+   measured before anything is said of it.
+5. THE OWNER'S OWN is as Z-35 point 6 lists it. Nothing held for the owner was re-recorded by this chair or by any
+   builder of it.
+6. THE OWNER'S BRAND AND STYLE GUIDE reached this chair with the private hand-over and was read whole. It is private
+   and stands in no pushed file. The next chair reads it whole before any page is built or worded.
+
