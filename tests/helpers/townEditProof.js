@@ -10,7 +10,8 @@
  *
  * HOW A DIFFERENCE IS NAMED (by the thing, never by its position in a list):
  *   - the lists of COLLECTIONS below are matched item by item by their key (a person by `id`, a
- *     tie by `id`, an institution by `name`, a power by `faction`): an item only after is an
+ *     tie by `id`, an institution by `name`, a power by `faction`, an export and an import by the label
+ *     itself, a list of plain labels): an item only after is an
  *     `add` of that thing, only before a `remove`, and in both a `change` with `field` = each
  *     top key of the item that differs;
  *   - when the items common to before and after stand in another order, that is a `change` of
@@ -33,6 +34,8 @@ export const COLLECTIONS = Object.freeze([
   { path: ['relationships'], kind: 'tie', key: 'id' },
   { path: ['institutions'], kind: 'institution', key: 'name' },
   { path: ['powerStructure', 'factions'], kind: 'power', key: 'faction' },
+  { path: ['economicState', 'primaryExports'], kind: 'export', key: '' },
+  { path: ['economicState', 'primaryImports'], kind: 'import', key: '' },
 ]);
 
 const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -66,7 +69,7 @@ function keyedOrNull(list, key) {
   if (!Array.isArray(list)) return null;
   const map = new Map();
   for (const item of list) {
-    const k = isPlain(item) ? item[key] : undefined;
+    const k = key === '' ? item : isPlain(item) ? item[key] : undefined;
     if (typeof k !== 'string' || !k || map.has(k)) return null;
     map.set(k, item);
   }

@@ -149,6 +149,7 @@ export function unitLines(stored, parts, units, cause, late) {
     const [part, field] = unit.path;
     if (!Object.hasOwn(parts, part)) continue;
     if (part === 'powerStructure' && field === 'factions') continue;
+    if (part === 'economicState' && (field === 'primaryExports' || field === 'primaryImports')) continue;
     const id = `${part}|${field ?? ''}`;
     const line = byField.get(id) || { op: /** @type {'change'} */ ('change'), thing: { kind: 'part', name: part }, ...(field !== undefined && sameShape(stored[part], parts[part]) ? { field } : {}), cause, units: [] };
     line.units.push(unit.path.join('.') + (unit.key !== undefined ? `[${unit.key}]` : ''));
@@ -173,7 +174,31 @@ export function unitLines(stored, parts, units, cause, late) {
     const orderAfter = [...am.keys()].filter((k) => bm.has(k));
     if (!sameJson(orderBefore, orderAfter)) powerLines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause });
   }
-  return [...byField.values(), ...powerLines];
+  const goods = Object.hasOwn(parts, 'economicState') ? goodsLines(rec(stored.economicState), rec(parts.economicState), cause) : [];
+  return [...byField.values(), ...powerLines, ...goods];
+}
+
+/**
+ * The export and import lines between two economic states (the goods kinds, TOWN HOUSE 4): each label added or
+ * removed is its own thing (`export`, `import`, by label); the labels both hold standing in another order is a change
+ * of the list's order (the proof's grain).
+ * @param {Rec} before @param {Rec} after @param {string} cause
+ * @returns {DeltaLine[]}
+ */
+export function goodsLines(before, after, cause) {
+  /** @type {DeltaLine[]} */
+  const out = [];
+  const labels = (/** @type {unknown} */ v) => (Array.isArray(v) ? v.map((x) => String(x)) : []);
+  for (const [field, kind] of /** @type {const} */ ([['primaryExports', 'export'], ['primaryImports', 'import']])) {
+    const a = labels(before[field]);
+    const b = labels(after[field]);
+    for (const l of a) if (!b.includes(l)) out.push({ op: 'remove', thing: { kind, label: l }, cause });
+    for (const l of b) if (!a.includes(l)) out.push({ op: 'add', thing: { kind, label: l }, cause });
+    const oa = a.filter((l) => b.includes(l));
+    const ob = b.filter((l) => a.includes(l));
+    if (oa.join('\u0000') !== ob.join('\u0000')) out.push({ op: 'change', thing: { kind: 'part', name: `economicState.${field}` }, field: 'order', cause });
+  }
+  return out;
 }
 
 /** Both plain objects: the proof names a difference by its second key. @param {unknown} a @param {unknown} b */

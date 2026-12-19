@@ -1,0 +1,121 @@
+/**
+ * TOWN HOUSE 4: THE GOODS KINDS (the town chair's TC-1 point 6 (a) to (c)): add-export, remove-export, add-import,
+ * remove-import, each `{ label }`, written through the settings' `customTradeGoods` in both homes and worked by the
+ * working with the two lists set back after the narratives step. Every change through the door, R1 by the proof.
+ * Also (T)'s case (b): the save handed to the door keeps its settings letter for letter.
+ */
+import { describe, it, expect, beforeAll } from 'vitest';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { holdsCustomContent, workTown } from '../../../src/domain/townEdit/houseWorking.js';
+import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { forgeTowns, frozenSave } from './townEditTowns.js';
+
+let towns = [];
+const town = (label) => towns.find((t) => t.label === label).settlement;
+const low = (s) => String(s).toLowerCase();
+const holds = (list, label) => (list || []).some((l) => low(l) === low(label));
+const settings = (s) => structuredClone([s.config, s._config]);
+const change = (s, c) => {
+  const save = frozenSave(s);
+  const r = applyTownChange(save, c);
+  expect(r.ok, `${c.kind} ${c.label}: ${r.code}`).toBe(true);
+  expect(unlistedDifferences(save.settlement, r.town.settlement, r.delta), `${c.kind} ${c.label}`).toEqual([]);
+  return r;
+};
+
+beforeAll(() => { towns = forgeTowns(); }, 600_000);
+
+describe('the goods kinds', () => {
+  it('add-export: the list holds it, the settings carry it, every line listed, left by code', () => {
+    const s = town('village/hills/river');
+    const r = change(s, { kind: 'add-export', label: 'Wool cloth' });
+    const eco = r.town.settlement.economicState;
+    expect(holds(eco.primaryExports, 'Wool cloth')).toBe(true);
+    expect(r.delta).toContainEqual({ op: 'add', thing: { kind: 'export', label: 'Wool cloth' }, cause: 'added_by_maker' });
+    for (const home of ['config', '_config']) {
+      expect(r.town.settlement[home].customTradeGoods).toEqual({ exports: ['Wool cloth'] });
+      expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: home }, field: 'customTradeGoods', cause: 'maker_good' });
+    }
+    expect(r.left).toContainEqual({ thing: { kind: 'export', label: 'Wool cloth' }, cause: 'not_in_income' });
+    expect(r.left).toContainEqual({ thing: { kind: 'export', label: 'Wool cloth' }, cause: 'not_held_at_tick' });
+    expect(r.town.settlement.history).toEqual(s.history);
+    expect(r.town.settlement.npcs).toEqual(s.npcs);
+  });
+
+  it('remove-export and remove-import on each of the fourteen towns: gone, history held, R1', () => {
+    for (const t of towns) {
+      const s = t.settlement;
+      for (const [kind, list] of [['remove-export', 'primaryExports'], ['remove-import', 'primaryImports']]) {
+        const label = (s.economicState[list] || [])[0];
+        if (!label) continue;
+        const r = change(s, { kind, label });
+        expect(holds(r.town.settlement.economicState[list], label), `${t.label} ${kind} ${label}`).toBe(false);
+        expect(r.delta, `${t.label} ${kind}`).toContainEqual({ op: 'remove', thing: { kind: kind.slice(7), label }, cause: 'removed_by_maker' });
+        expect(r.town.settlement.history, t.label).toEqual(s.history);
+        expect(r.town.settlement.npcs, t.label).toEqual(s.npcs);
+      }
+    }
+  }, 600_000);
+
+  it('the trade lists held (K-2): with the hold a good the settings take out stays out of the working; without it, it comes back', () => {
+    const s = town('town/desert/crossroads');
+    const changed = { ...s, config: { ...s.config, customTradeGoods: { removed: ['Grain'] } } };
+    expect(holds(workTown(changed, s.institutions, { holdTradeLists: true }).economicState.primaryImports, 'Grain')).toBe(false);
+    expect(holds(workTown(changed, s.institutions).economicState.primaryImports, 'Grain')).toBe(true);
+  });
+
+  it('a removal takes out a good the working cannot see (put there by the record\'s narratives step)', () => {
+    const s = town('town/mountain/mountain_pass');
+    expect(holds(workTown(s, s.institutions, { holdTradeLists: true }).economicState.primaryImports, 'Clay and raw materials')).toBe(false);
+    const r = change(s, { kind: 'remove-import', label: 'Clay and raw materials' });
+    expect(holds(r.town.settlement.economicState.primaryImports, 'Clay and raw materials')).toBe(false);
+    expect(r.delta).toContainEqual({ op: 'remove', thing: { kind: 'import', label: 'Clay and raw materials' }, cause: 'removed_by_maker' });
+  });
+
+  it('add-import: the list holds it and the settings carry it; R1', () => {
+    const s = town('town/riverside/road');
+    const r = change(s, { kind: 'add-import', label: 'Dyestuffs' });
+    expect(holds(r.town.settlement.economicState.primaryImports, 'Dyestuffs')).toBe(true);
+    expect(r.town.settlement._config.customTradeGoods).toEqual({ imports: ['Dyestuffs'] });
+  });
+
+  it('an add and its removal, and a removal and its add back, leave the settings letter for letter', () => {
+    const s = town('village/hills/river');
+    const added = change(s, { kind: 'add-export', label: 'Wool cloth' }).town.settlement;
+    expect(settings(change(added, { kind: 'remove-export', label: 'Wool cloth' }).town.settlement)).toEqual(settings(s));
+    const first = s.economicState.primaryImports[0];
+    const removed = change(s, { kind: 'remove-import', label: first }).town.settlement;
+    expect(removed._config.customTradeGoods).toEqual({ removed: [first] });
+    expect(settings(change(removed, { kind: 'add-import', label: first }).town.settlement)).toEqual(settings(s));
+  });
+
+  it('refusals by code', () => {
+    const s = town('village/hills/river');
+    const save = frozenSave(s);
+    expect(applyTownChange(save, { kind: 'add-export', label: '  ' })).toEqual({ ok: false, code: 'bad_good' });
+    expect(applyTownChange(save, { kind: 'add-import', label: 'x'.repeat(81) })).toEqual({ ok: false, code: 'bad_good' });
+    expect(applyTownChange(save, { kind: 'add-export', label: low(s.economicState.primaryExports[0]) })).toEqual({ ok: false, code: 'good_held' });
+    expect(applyTownChange(save, { kind: 'remove-import', label: 'Wool cloth' })).toEqual({ ok: false, code: 'good_not_held' });
+  });
+
+  it('a hand-added good is not custom content: the town still takes an institution\'s add and removal (TC-1 point 6 (c))', () => {
+    const s = change(town('village/hills/river'), { kind: 'add-export', label: 'Wool cloth' }).town.settlement;
+    expect(holdsCustomContent(s)).toBe(false);
+    const added = change(s, { kind: 'add-institution', name: 'Pawnbroker' }).town.settlement;
+    expect(holds(added.economicState.primaryExports, 'Wool cloth')).toBe(true);
+    change(added, { kind: 'remove-institution', name: 'Brewer' });
+  });
+
+  it('the save handed to the door keeps its settings letter for letter (unit T, case (b))', () => {
+    const s = town('village/hills/river');
+    for (const c of [{ kind: 'add-institution', name: 'Pawnbroker' }, { kind: 'remove-institution', name: 'Brewer' }, { kind: 'add-export', label: 'Wool cloth' }]) {
+      const save = { id: 'save-1', settlement: structuredClone(s), config: structuredClone(s._config) };
+      const before = structuredClone(save);
+      const r = applyTownChange(save, c);
+      expect(r.ok, c.kind).toBe(true);
+      expect(save, c.kind).toEqual(before);
+      expect(r.town.config, c.kind).toEqual(before.config);
+      expect(r.town.settlement._config, c.kind).not.toEqual(before.settlement._config);
+    }
+  });
+});

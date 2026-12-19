@@ -1,4 +1,8 @@
-# TOWN HOUSE 1, 2 AND 3: STATE
+# TOWN HOUSE 1, 2, 3 AND 4: STATE
+
+TOWN HOUSE 4 succeeds TOWN HOUSE 3 from `034a1a85a4ca589e013f954a61fcf77d9c293646`, fast-forwarded to its STATE-only
+`d603f9cbcd41`, seated by THE TOWN CHAIR's builder seating of 02:53 UTC on 2026-12-19 (every message to the town
+chair). Base figures taken from this STATE (COMMON point 16 (d)).
 
 TOWN HOUSE 3 succeeds TOWN HOUSE 2 from `139b75a3f2d5f971542b21fe834c00fa95caae77` (closed at its line), seated by the
 twenty-third chair on 2026-12-19; its seating message holds the chair's word of 02:00 UTC: every message goes to THE
@@ -40,8 +44,10 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 16. TOWN HOUSE 3, UNIT (T) THE TOGGLES (the town chair's ruling on the measure): `4af6b4d38fc0`, sent.
 17. TOWN HOUSE 3, THE PLAIN MERGE of `lane/town-fit-2026-12-18` at `21c6c501ebfd8e7cc56c8da66868d01b0859cb00`:
     `034a1a85a`.
-18. TOWN HOUSE 3 CLOSED (the town chair's word of 02:47 UTC): this push, STATE alone: the facts (i) to (iii) above
+18. TOWN HOUSE 3 CLOSED (the town chair's word of 02:47 UTC): `d603f9cbcd41`, STATE alone: the facts (i) to (iii) above
     for TOWN HOUSE 4.
+19. TOWN HOUSE 4, (A1) AND (A2) MEASURED BY RUN, by message (below, THE ROW'S HOMES BY RUN).
+20. TOWN HOUSE 4, THE GOODS KINDS (the town chair's word of 02:59 UTC): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -328,6 +334,75 @@ returns `{ ...row, settlement }`, so it holds by reading; the case is not writte
   Not run as a measure (read from the two writers).
 
 ### (iii) THE GOODS KINDS' PLAN: the RESUME PLAN, step 4, written whole.
+
+### THE ROW'S HOMES BY RUN (TOWN HOUSE 4, (A1) and (A2); sent by message; scratch scripts not kept)
+
+CORRECTS (i) above in two places, by run on village/hills/river through the real store slices:
+- THE PAGE'S REGENERATE reads the settings from the RECORD's `_config` first, else the row's `config`
+  (`settlements/helpers.js :: applySavedConfigOf`), so a crisis in `stressorEdits` and a good in `customTradeGoods`
+  STAND there; but `settlementGenerateAction.js` (about line 523) hands the forge `_institutionToggles` from the
+  STORE's toggles, set only from the ROW's `institutionToggles`: an added institution is LOST and a removed one
+  RETURNS at the page's Regenerate even with the record's settings written.
+- THE FIRST SAVE (the Library button, `SaveToLibraryButton.jsx`) writes `config: record._config` and NO toggles
+  (`persistProjection.js` is the browser's own persist, not the row's writer). A row with no toggles leaves the
+  store's toggles as the last forge left them at "Apply Saved Configuration & Regenerate" (a find of the page, before
+  the town editor; sent).
+- THE TICK reads the row's `config` (the first save's copy): add LOST, removal RETURNS, crisis LOST, good LOST.
+  TC-3 point 4 (a crisis and a good stand through all four) holds for the record's settings, NOT for the tick.
+- THE TOWN EDITOR'S SAVE (`townEditSession.js :: saveTownEdit`, the people's) writes `{ settlement, timestamp }` to the
+  cached row and `{ settlement }` durably; neither `config` nor `institutionToggles`. The store's allow list
+  (`settlementSliceHelpers.js :: SAVED_SETTLEMENT_PATCH_KEYS`) holds neither; a durable `institutionToggles` alone
+  would blank the other three toggle maps (`lib/saves.js :: bundleToggles`).
+- WITH THE ROW'S HOMES WRITTEN (`row.config` = the record's `_config`, `row.institutionToggles` = its toggles) all
+  four changes stand through both paths.
+(A2) by run: the forge page writes three fields, the editor one; the shape alone tells them apart. A toggle's value
+carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and still obeyed), a local save and list,
+the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
+drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
+
+## THE GOODS KINDS (TOWN HOUSE 4; TC-1 point 6 (a) to (c), the town chair's word of 02:59 UTC), as built
+
+THE KINDS, for the pages' builder (codes, never sentences), `src/domain/townEdit/houseGoods.js`, ONE line in
+`kindTable.js` (four named kinds):
+- `{ kind: 'add-export' | 'remove-export' | 'add-import' | 'remove-import', label }`.
+- REFUSALS: `bad_good` (no words after trimming, or over 80 characters), `good_held` (an add whose list holds the
+  label, case aside), `good_not_held` (a removal whose list does not), `custom_content_held` (as the institutions'
+  kinds: the working cannot carry custom content), and the door's own. Nothing is refused for not fitting.
+- THE DELTA: `add` / `remove` of thing `{ kind: 'export' | 'import', label }`, cause `added_by_maker` /
+  `removed_by_maker`, for every label the change adds or takes out (one label in both lists is two things); the
+  list's order `change` part `economicState.primaryExports|primaryImports` field `order`; every other unit the
+  workings differ on as the institutions' lines are written (part and field, the same cause), the arrival scene
+  among them (part `arrivalScene`); the settings `change` part `config` and `_config` field `customTradeGoods`, cause
+  `maker_good`.
+- LEFT: add-export: export `not_in_income`; an add whose good the working's list does not hold: `folded_under` (a
+  label of the same catalogue good stands) or `beyond_cap`; remove-export: part `economicState` `income_still_names`
+  (where: the label); a removal whose label the stored history names: part `history` `history_names_removed` (where:
+  the label); EVERY goods change: the good `not_held_at_tick` (the tick reads the row's own `config`, which the editor's
+  Save does not write yet; the line goes when the row's homes are written).
+HOW: the settings' `customTradeGoods` (`{ exports, imports, transit, removed }`) is written in `config` and `_config`
+as the toggles are: an add first takes the label out of `removed`, else writes it into its list; a removal first takes
+it out of its list, else writes it into `removed`; an emptied object is taken out, so an add and its removal leave the
+settings letter for letter. The town is worked twice over the SAME roster (`workTown(record)` and `workTown(the
+changed copy)`, both with `holdTradeLists`: the two lists set back after `generateNarratives` to what they were before
+it, K-2) and `takeUnits` over the worked parts and the arrival scene. The two lists are keyed by label
+(`houseWorking.js :: labelKey`, a rule of `UNIT_RULES`, read on the item itself), so a good the record's narratives step
+put in the list, which neither working sees, stays; where a removal names such a good, the kind takes it out of the
+list itself. History, the people and the ties are held.
+THE MEASURE OF TC-1 POINT 6 (c): after `add-export`, `holdsCustomContent` reads the town as NOT custom (no field of a
+hand-added good carries a custom mark): nothing narrowed. The case holds it.
+THE INSTITUTIONS' LINES: `houseAdd.js :: unitLines` now writes the two lists by `goodsLines` (things by label) for
+every kind; the institutions' cases stay green (101 of 101 over ten files, by name).
+CASES, `tests/domain/townEdit/houseGoods.test.js`, 9, through the door, R1 by the proof on every change:
+add-export (the list, the settings, the lines, left); remove-export and remove-import on each of the fourteen towns
+(gone, history and people held); the trade lists held (K-2, `town/desert/crossroads`, Grain: out with the hold, back
+without); a removal of a good the working cannot see (`town/mountain/mountain_pass`, Clay and raw materials);
+add-import; an add and its removal, a removal and its add back (the settings letter for letter); the refusals; a
+hand-added good is not custom content (an institution's add and removal follow); (T)'s case (b), the save handed to
+the door keeps its settings and its row's `config` letter for letter after an add, a removal and a goods change.
+RED FIRST on `d603f9cb`: 7 of the first 7 red (unknown kind). PLANTS, each taken out, sha256 equal after:
+`writeGoods` returns before writing: 5 red; the set-back skipped: 2 red; the take-out of an unseen good skipped: 1 red;
+`goodsLines` dropped from `unitLines`: 6 red; the proof's label key off: 6 red; the door hands the kind the save's
+own record (no copy): 6 red.
 
 ## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
 
@@ -643,6 +718,14 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## CHOICES MADE, FOR STRIKING
 
+19. (TOWN HOUSE 4) The set-back of the two lists is an option of `workTown` (`holdTradeLists`), taken by the goods kinds
+    alone: the institutions' workings are unchanged.
+20. (TOWN HOUSE 4) The two lists keyed by label in `UNIT_RULES` hold for every kind (an institution's change now takes
+    a list item by item, not whole); the institutions' cases are green so.
+21. (TOWN HOUSE 4) A label is held case aside, as the forge's own re-apply matches; the longest label is 80 characters.
+22. (TOWN HOUSE 4) A removal of a good the working cannot see takes it out of the list itself, listed as any removal.
+23. (TOWN HOUSE 4) The arrival scene is taken by units as a worked part of the goods kinds alone (`GOODS_PARTS`).
+
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
    roster), not by calling each function alone: it runs every function in its order on its own stream, so a part
    that moves is a part the functions themselves move.
@@ -680,6 +763,17 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
    (`forcedByToggle`); a full forge from the settings alone, which reads no record, would not hold it.
 
 ## FOR THE MERGER
+
+- TOWN HOUSE 4, `src/domain/townEdit/delta.js` (the people's): `THING_KINDS` two rows, `export: 'label'` and
+  `import: 'label'`; the `DeltaThing` type's `label` and the table's type `'id'|'name'|'label'`; two comment lines.
+- TOWN HOUSE 4, `tests/helpers/townEditProof.js` (the people's): `COLLECTIONS` two rows (`economicState.primaryExports`
+  kind `export`, `economicState.primaryImports` kind `import`, key `''`); `keyedOrNull` reads the item itself where the
+  key is `''`; one comment line.
+- TOWN HOUSE 4, `src/domain/townEdit/kindTable.js`: ONE line, `export { addExport, removeExport, addImport,
+  removeImport } from './houseGoods.js';`.
+- TOWN HOUSE 4, `src/domain/goods.schema.js`: three rows for the fit's files now on this lane (`goodFit.js`,
+  `importFit.js`, `tradeGoodsHeld.js`), as the asking case names them; `tests/build/vendorPdfLazy.test.js` then asks
+  only the people's `addPerson.js` row (red on both sides before this unit).
 
 - `src/domain/townEdit/kindTable.js`: this lane's TWO lines, `export { default as houseAdd } from './houseAdd.js';`
   and `export { default as houseRemove } from './houseRemove.js';`.
@@ -724,6 +818,11 @@ Both cures would change what the simulator forges (every town's births): the own
 None.
 
 ## RESUME PLAN
+
+TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
+(push 20). NEXT, ON THE TOWN CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
+maker's toggle (the town chair's proposal is with the twenty-third chair; build none of it unasked). Cases to run
+first, by name: the six of step 3 below with `houseToggles.test.js` and `houseGoods.test.js`.
 
 A successor on another account starts here alone.
 1. `git fetch origin lane/town-house-2026-12-18` and stand at its tip; `npm ci`.

@@ -112,16 +112,27 @@ function streamRoot(settlement) {
 
 /**
  * Work the town over by the simulator's own functions, from the stored record, over `roster`.
+ * THE TRADE LISTS HELD (the goods kinds, TC-1 point 6 (b), K-2): with `holdTradeLists`, the export and import lists
+ * are set back after the narratives step to what they were before it, so that a good the settings take out is not
+ * put back by a later writer of the forge (the narratives step puts imports back after the last re-apply).
  * @param {Rec} settlement the stored record (read, never changed)
  * @param {unknown[]} roster the roster to hold
+ * @param {{ holdTradeLists?: boolean }} [opts]
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
  */
-export function workTown(settlement, roster) {
+export function workTown(settlement, roster, opts = {}) {
   const config = rec(settlement.config);
   const receipt = rec(settlement.generationCoherenceReceipt);
   const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
+  /** @type {Rec | null} */
+  let tradeLists = null;
   /** @param {string} name @param {Rec} ctx */
   const hold = (name, ctx) => {
+    if (opts.holdTradeLists && isPlain(ctx.economicState)) {
+      const eco = /** @type {Rec} */ (ctx.economicState);
+      if (name === 'generateNarratives' && tradeLists) Object.assign(eco, copy(tradeLists));
+      else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
+    }
     if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) ctx[key] = copy(config[from]);
     if (CRISIS_STEPS.includes(name) && settlement.stress !== undefined) ctx.stress = copy(settlement.stress);
     // the crises as the record holds them (the chair, 00:39 UTC on 2026-12-19): the types read from the record's own
@@ -163,6 +174,15 @@ export function quarrelKey(item) {
 }
 
 /**
+ * A trade good's key: its label, case aside (the forge's own `applyCustomTradeGoodsConfig` matches so). The lists hold
+ * plain labels, so this key reads the item itself.
+ * @param {unknown} item @returns {string}
+ */
+export function labelKey(item) {
+  return String(typeof item === 'string' ? item : rec(item).label ?? '').toLowerCase();
+}
+
+/**
  * THE UNITS, part by part. A path (dots between keys; `[]` for a list's items) names how a list is matched:
  *   - `whole`: the list is ONE unit, taken whole (its figures add up, or its items carry no key);
  *   - a key function: the list's items are matched by that key, each item one unit.
@@ -183,6 +203,8 @@ export const UNIT_RULES = Object.freeze({
   'defenseProfile.institutions.*': (item) => String(item.name ?? ''),
   'economicState.tradeDependencies': (item) => `${String(item.institution ?? '')}|${String(item.good ?? item.resource ?? item.name ?? '')}`,
   'resourceAnalysis.gaps': (item) => `${String(item.institution ?? '')}|${String(item.resource ?? item.name ?? '')}`,
+  'economicState.primaryExports': labelKey,
+  'economicState.primaryImports': labelKey,
 });
 
 /** @param {string[]} path */
@@ -238,15 +260,16 @@ function takeValue(s, a, b, l, path, out) {
 /**
  * A keyed list taken item by item; undefined where a key repeats (the list is then one unit).
  * @param {unknown} s @param {unknown[]} a @param {unknown[]} b @param {unknown} l @param {string[]} path
- * @param {(item: Rec) => string} keyOf @param {TakenUnit[]} out
+ * @param {(item: Rec) => string} rawKey @param {TakenUnit[]} out
  */
-function takeKeyed(s, a, b, l, path, keyOf, out) {
+function takeKeyed(s, a, b, l, path, rawKey, out) {
   const sl = Array.isArray(s) ? s : [];
+  const keyOf = rawKey === labelKey ? labelKey : (/** @type {unknown} */ item) => rawKey(rec(item));
   const index = (/** @type {unknown[]} */ l) => {
     /** @type {Map<string, unknown>} */
     const m = new Map();
     for (const item of l) {
-      const k = keyOf(rec(item));
+      const k = keyOf(item);
       if (m.has(k)) return null;
       m.set(k, item);
     }
@@ -264,7 +287,7 @@ function takeKeyed(s, a, b, l, path, keyOf, out) {
   /** @type {unknown[]} */
   const next = [];
   for (const item of sl) {
-    const k = keyOf(rec(item));
+    const k = keyOf(item);
     if (bm.has(k)) {
       const bItem = bm.get(k);
       const aItem = am.get(k);
@@ -280,8 +303,8 @@ function takeKeyed(s, a, b, l, path, keyOf, out) {
   // the second working's new items, each after the item before it in the second working
   let at = -1;
   for (const item of b) {
-    const k = keyOf(rec(item));
-    const placed = next.findIndex((x) => keyOf(rec(x)) === k);
+    const k = keyOf(item);
+    const placed = next.findIndex((x) => keyOf(x) === k);
     if (placed >= 0) { at = placed; continue; }
     if (am.has(k) && sameJson(am.get(k), item)) continue;
     out.push({ path, key: k, op: am.has(k) ? 'change' : 'add', late: lm.has(k), institution: institutionOf(item) });
@@ -295,14 +318,15 @@ function takeKeyed(s, a, b, l, path, keyOf, out) {
  * THE TAKE: the stored record's worked parts, with every unit the two workings differ on taken from the second.
  * @param {Rec} stored @param {Rec} first @param {Rec} second
  * @param {Rec} [lateRef] the working a unit's `late` mark is read against (default: the first working)
+ * @param {readonly string[]} [partList] the parts taken (default: WORKED_PARTS)
  * @returns {{ parts: Rec, units: TakenUnit[] }} `parts`: the worked parts that changed, as they now stand
  */
-export function takeUnits(stored, first, second, lateRef = first) {
+export function takeUnits(stored, first, second, lateRef = first, partList = WORKED_PARTS) {
   /** @type {TakenUnit[]} */
   const units = [];
   /** @type {Rec} */
   const parts = {};
-  for (const part of WORKED_PARTS) {
+  for (const part of partList) {
     if (sameJson(first[part], second[part])) continue;
     const before = units.length;
     const next = takeValue(stored[part], first[part], second[part], lateRef[part], [part], units);
