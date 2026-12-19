@@ -27,7 +27,7 @@ rows letter for letter and names every element a row answers (page, width, words
 | v-11, v-13 | two switches on the Data and privacy page; a switch's fill is its state (sent with class (v)) |
 | v-12 | the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order (sent with class (v)) |
 
-## CLASS (i), THE FLOORS: BUILT (commit `bfe7eb74263e`, pushed with this STATE)
+## CLASS (i), THE FLOORS: BUILT (commit `bfe7eb74263e`; pushed at `eb2da17ad57e9f3d05111feaa1c1086dad723448`)
 
 Rows i-6, i-15, i-16, i-22, i-23, i-25, i-33, i-36, i-37, i-38, i-41, i-42, i-43, i-44, i-45, i-47, i-48. Each element
 measured by the census's own reader on a build of the base and of this commit (scratch, never committed), old and new,
@@ -60,14 +60,21 @@ PICTURES, old beside new, device scale 1, cropped to the rows' band: `pictures/c
 1440 and 390). The health word's card (i-43, i-44) opens on a press and is not in its picture; its figures above are
 measured with it open.
 
-## CLASS (v), THE BOXES: AT WORK
+## CLASS (v), THE BOXES: BUILT (commit `7391a638`, pushed with this STATE)
 
-v-4 and v-6 (the sign-in form's actions: "Reset password", "Sign in with Google" and "Sign in with Discord", "Email me
-a sign-in link", "Sign in", "Create account", "Continue"): the sheet's actions asked for a corner of 0 by their style,
+v-4 and v-6 (the sign-in form's actions: "Sign in", "Create account", "Continue", "Reset password", "Sign in with
+Discord", "Sign in with Google", "Email me a sign-in link"): the sheet's actions asked for a corner of 0 by their style,
 and the shared Button reads any border key in a caller's style as a look of its own and draws no blot. The cure: the
 sheet's action style asks for no corner (the Button draws none on the site), so each is drawn as the site's blot, its
 line and its fill off. One line of `src/components/auth/sheetControls.jsx`. Sign-in family, look only: for the chair's
-reading whole.
+reading whole. Measured by the census's reader on the dialog over Forge and on /signin, /register and
+/reset-password, at 1440 and 390: every one of these actions was a box (line on four sides, fill #c9a24c for the main
+action, #f4ead0 for the others) and is now the site's blot, at the same place and size to the pixel; the field's
+"Show" and the dialog's "Close" are not touched. The 40 test files that name the sign-in form, run by name: green.
+PICTURES: `pictures/class-v/` (8 files).
+
+STOPS of class (v), sent: v-11 and v-13 (the Data and privacy page's two switches: a switch's fill is its state);
+v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -96,10 +103,8 @@ No line is touched by both.
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
    file, this STATE, then the chair's file from Z-26 on for entries naming FIXES 1. A ruling there on a STOP above
    comes before anything else.
-2. Class (i) is pushed. Class (v): v-4 and v-6 are the only rows to build (the line above, in
-   `src/components/auth/sheetControls.jsx`); then pictures of the sign-in dialog (auth-modal) and the signin, register
-   and reset-password pages at 1440 and 390 under `pictures/class-v/`, then one push and one message to the chair with
-   its sha.
+2. Classes (i) and (v) are pushed, every row not stopped. What is left is the chair's rulings on the STOPS above:
+   build a stopped row only where the chair's file or message rules it taken, as written, and nothing more.
 3. The measure: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same path (it
    imports `src/lib/` by a relative path), `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take
    --only <pages>`; the same for a worktree of the lane's tip. A screenshot was taken after each page's walk by one
