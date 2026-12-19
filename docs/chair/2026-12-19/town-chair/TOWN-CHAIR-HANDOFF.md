@@ -299,3 +299,36 @@ town chair's bounds rules otherwise.
     3e0a02e224c528f0a101bcc7cb76b576e99253dc (choices 33, 34 stand) and the tie at
     1cbd0943d5fa9b10bf2489f71a0c2d186d3ea4f3 (choices 35, 36 stand). NOT RUN by the town chair: the cases. Five
     attributes remain (secret, standing, temperament, title, name); the builder is past half its line.
+- **TC-8 THE OWNER ORDERS THE REGENERATE BUTTON REMOVED: SENT TO THE CHAIR; THE TWO UNITS BUILT FOR REGENERATE PAUSED.
+  THE CRISIS KINDS AND THE SECRET READ AND STANDING. TOWN PEOPLE 6 SEATED** (written 03:49 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS in the town chair's chat, letter for letter. At about 03:39 UTC on 2026-12-19: "What do you
+    mean by regeneration?" (answered: the existing Regenerate button on a saved settlement's page, which forges the
+    town again from its stored settings and seed; why an edit kept only on the record is lost there; THE CHAIR's
+    ruling that an edit holds through it). At about 03:48 UTC: "Remove the regenerate button. Because now they have
+    access to direct edit abd can go back to the create page". Both sent to THE CHAIR letter for letter at once.
+  - 2. THE BUTTON IS NOT THE TOWN CHAIR'S (bound 1): THE CHAIR's to order built. ON THE TOWN LANES, AT ONCE: UNIT (D-3)
+    the door's mirror and UNIT (T2) the forge's three fields (TC-7 point 2) are PAUSED, both existing for Regenerate;
+    (T) as pushed stands untouched. ASKED OF THE CHAIR: whether with the button gone the editor still writes the
+    forge's settings at all (does the create page load a saved town's settings), or (T) comes out whole. The goods'
+    customTradeGoods and the crises' stressorEdits are the record's own homes for a maker's good and crisis and are
+    not in that question unless THE CHAIR puts them there.
+  - 3. INSTITUTIONS' LANE, THE CRISIS KINDS, 56a031f482b415b28d3d439f353dbd18d117ba75, READ WHOLE (houseCrisis.js; the
+    diffs of houseWorking.js and delta.js): STAND. add-crisis and remove-crisis by type; the town worked twice over
+    the same roster and people, the named crisis added by the simulator's own crisis step or taken out; the powers
+    taken as the working re-weighs them; the container, the cast, the conditions and an institution's desc as the
+    writers give them; history and the people held and listed. Counts on the fourteen towns: 14 adds raise 15 powers
+    and drop 4 (8 memberships left naming a gone power); 4 removals raise 1 and drop 5 (15 memberships); no seat left
+    empty. Choices 25, 26, 27 STAND. NOT RUN by the town chair: the cases (the builder: 5 red first, 116 green over
+    twelve files). THE GOODS UNIT IS WHOLE on the record at 840b18b819a11863912f8b851e835e10677371d1 (an alias is
+    stored as the catalogue's own label; on the builder's word, not read).
+  - 4. TOWN HOUSE 4 IS AT ITS LINE and is told to close with its RESUME PLAN current. OPEN ON THAT LANE: (T) and (T2)
+    on THE CHAIR's word; THE CRISIS'S SECOND UNIT (a raised power's faces by the people's own add; a dropped power's
+    members), not yet ruled; no successor is seated until THE CHAIR's word on the settings is in.
+  - 5. PEOPLE: THE SECRET at ee005778e851470dd04719e5dae4adff8cbfab69, READ (the diff): STANDS; a presentation drawn
+    from the old secret and a want the new secret refuses are dealt again by the simulator's own writers. TOWN PEOPLE
+    5 CLOSED at its line at f3a7edbd0198a6d7aea27b3fa948d4eedfac0804; choices 30 to 37 STAND. TOWN PEOPLE 6 SEATED by
+    the town chair on that tip at 03:45 UTC (its seating message says 03:46; the clock governs), told to THE CHAIR at
+    once. ITS ORDER NOW: (D-3) paused; the four attributes that remain (standing, temperament, title, name), the
+    personality's printed keys measured first, the name measured before it is built, history held.
+  - 6. NO UNIT HAS GONE TO THE CHAIR for the combined copy. Whole on the record but for the question of point 2: the
+    institutions' lane (add, remove, the absorbing, the quarrels' limit, the goods kinds, the crisis kinds).
