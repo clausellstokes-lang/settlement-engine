@@ -16,6 +16,13 @@
  * people's `no_face` line for this institution is dropped, since the institution leaves in the same change.
  * `leftOnRow` (read by the door alone, on a copy of the saved row) hands back the people's own `leftOnRow` for each
  * person the removal takes, and the hides and the maker's words that sat on the institution.
+ *
+ * THE SEAT (the chair, 23:45 UTC): where the seat of government had a holder before the change and has none after the
+ * whole change (the working and the people's removals), the kind writes `seat_empty` itself, once.
+ * WORDS THAT SPEAK OF WHAT THE TOWN NO LONGER HOLDS (the same word): each finding of the record's battery that the
+ * change makes new is first met by the cure a kind already has (a goal whose words hold the finding is dealt again);
+ * what is still new after that is LISTED as `words_name_gone`, `where` the battery's own code, its detail and the
+ * address whose words hold it (`<path>:<detail>@<address>`). `seat_unfilled` is told by `seat_empty`, not here.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { dealGoals } from '../../generators/people/goals.js';
@@ -24,6 +31,9 @@ import { unitLines, powersLeft, FACE_MARK } from './houseAdd.js';
 import { ADDED_PERSON_PREFIX } from './addPerson.js';
 import removePersonKind from './removePerson.js';
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../display/galleryVeil.js';
+import { seatCandidatesOf } from '../dossier/seatHolder.js';
+import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { recordBatteryFindings } from '../../generators/recordBatteryFindings.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -134,6 +144,61 @@ function withoutLevers(part, name) {
 }
 
 /**
+ * The root of a removal's own streams: the town's seed forked `town-edit`, `remove-institution` and the name.
+ * @param {Rec} settlement @param {string} name
+ */
+const removalRoot = (settlement, name) => createPRNG(String(settlement._seed ?? settlement.id ?? 'town-edit')).fork('town-edit').fork('remove-institution').fork(name);
+
+/** The battery's findings, each as its saved JSON. @param {Rec} settlement @returns {Set<string>} */
+const findingsOf = (settlement) => new Set(recordBatteryFindings(settlement).map((f) => JSON.stringify(f)));
+
+/**
+ * The findings of the battery on `settlement` that `before` does not hold, but `seat_unfilled` (told by `seat_empty`).
+ * @param {Set<string>} before @param {Rec} settlement
+ * @returns {Rec[]}
+ */
+function newFindings(before, settlement) {
+  return recordBatteryFindings(settlement).map(rec)
+    .filter((f) => !before.has(JSON.stringify(f)) && !String(f.detail).startsWith('seat_unfilled:'));
+}
+
+/**
+ * The first stored address whose words hold a finding's evidence (the trace, the receipt and the request aside).
+ * @param {Rec} settlement @param {Rec} finding
+ * @returns {string | null}
+ */
+function evidenceAt(settlement, finding) {
+  const head = String(finding.evidence ?? '').slice(0, 60);
+  if (!head) return null;
+  /** @type {string | null} */
+  let found = null;
+  const walk = (/** @type {unknown} */ v, /** @type {string} */ at) => {
+    if (found) return;
+    if (typeof v === 'string') { if (v.includes(head)) found = at; return; }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${at}[${i}]`)); return; }
+    if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k);
+  };
+  for (const [key, value] of Object.entries(settlement)) {
+    if (key === 'simulationTrace' || key === 'generationCoherenceReceipt' || key === 'config' || key.startsWith('_')) continue;
+    walk(value, key);
+  }
+  return found;
+}
+
+/**
+ * The thing whose words stand at an address: a person, a tie, or the part.
+ * @param {Rec} settlement @param {string} at
+ * @returns {import('./delta.js').DeltaThing}
+ */
+function thingAt(settlement, at) {
+  const person = /^npcs\[(\d+)\]/.exec(at);
+  if (person) return { kind: 'person', id: String(list(settlement.npcs)[Number(person[1])]?.id) };
+  const tie = /^relationships\[(\d+)\]/.exec(at);
+  if (tie && list(settlement.relationships)[Number(tie[1])]?.id != null) return { kind: 'tie', id: String(list(settlement.relationships)[Number(tie[1])].id) };
+  return { kind: 'part', name: at.split(/[.[]/)[0] };
+}
+
+/**
  * @param {Rec} settlement @param {Rec} change
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
  */
@@ -143,6 +208,8 @@ function apply(settlement, change) {
   const gone = roster.find((i) => String(i.name ?? '') === name);
   if (!gone) return { ok: false, code: 'unknown_institution' };
   const made = madePeopleOf(settlement, name);
+  const seatHeld = Boolean(rec(seatCandidatesOf(settlement)[0]).id);
+  const findingsBefore = findingsOf(settlement);
 
   const leftBefore = powersLeft(settlement);
   const rest = roster.filter((i) => i !== gone);
@@ -207,7 +274,7 @@ function apply(settlement, change) {
   });
   if (redeal.size) {
     const keep = new Set(next.map((p) => String(p.id)).filter((id) => !redeal.has(id)));
-    const stream = createPRNG(String(settlement._seed ?? settlement.id ?? 'town-edit')).fork('town-edit').fork('remove-institution').fork(name);
+    const stream = removalRoot(settlement, name);
     const dealt = list(dealGoals({ ...settlement, npcs: next }, next, list(settlement.relationships), stream, { keep }));
     for (let i = 0; i < next.length; i += 1) {
       const id = String(next[i].id);
@@ -240,6 +307,43 @@ function apply(settlement, change) {
   // the made person's lines, after the institution's own
   delta.push(...person.delta);
   left.push(...person.left);
+
+  // the seat: held before, no holder after the whole change
+  if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id && !left.some((l) => l.cause === 'seat_empty')) {
+    const power = nameOf(governingFactionOf(settlement));
+    if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
+  }
+  // words that speak of what the town no longer holds: a goal that holds a finding is dealt again; the rest listed
+  let fresh = newFindings(findingsBefore, settlement);
+  if (fresh.length) {
+    /** @type {Set<string>} */
+    const regoal = new Set();
+    for (const f of fresh) {
+      const at = evidenceAt(settlement, f);
+      const m = at ? /^npcs\[(\d+)\]\.goal\./.exec(at) : null;
+      if (m) regoal.add(String(list(settlement.npcs)[Number(m[1])].id));
+    }
+    if (regoal.size) {
+      const cards = list(settlement.npcs);
+      const keep = new Set(cards.map((p) => String(p.id)).filter((id) => !regoal.has(id)));
+      const stream = removalRoot(settlement, name).fork('words');
+      const dealt = list(dealGoals(settlement, cards, list(settlement.relationships), stream, { keep }));
+      settlement.npcs = cards.map((p) => {
+        const id = String(p.id);
+        const card = regoal.has(id) ? dealt.find((c) => String(c.id) === id) : null;
+        if (!card || sameJson(card.goal, p.goal)) return p;
+        if (!delta.some((l) => l.thing.kind === 'person' && l.thing.id === id && l.field === 'goal')) {
+          delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_names_gone' });
+        }
+        return { ...p, goal: card.goal };
+      });
+      fresh = newFindings(findingsBefore, settlement);
+    }
+    for (const f of fresh) {
+      const at = evidenceAt(settlement, f) ?? 'unplaced';
+      left.push({ thing: at === 'unplaced' ? { kind: 'part', name: 'unplaced' } : thingAt(settlement, at), cause: 'words_name_gone', where: `${String(f.path)}:${String(f.detail)}@${at}` });
+    }
+  }
   return { ok: true, settlement, delta, left };
 }
 

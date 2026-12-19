@@ -41,6 +41,24 @@ beforeAll(() => {
 const both = (t) => [[t.label, t.name, t.result], ...(t.faced ? [[`${t.label} (made person)`, t.facedName, t.faced]] : [])];
 /** The value at a stored address of the form `a.b[2].c`. */
 const valueAt = (obj, at) => at.split(/\.|\[(\d+)\]/).filter((k) => k !== undefined && k !== '').reduce((v, k) => (v == null ? v : v[k]), obj);
+/**
+ * The battery's new findings after a change that no line of `left` tells: `seat_unfilled` passes by name against
+ * `seat_empty`; a finding of words is passed by its own `words_name_gone` line alone (its path, its detail, and an
+ * address whose words hold its evidence).
+ */
+const unpassedFindings = (before, result) => {
+  const seen = new Set(recordBatteryFindings(before).map((f) => JSON.stringify(f)));
+  const empty = result.left.some((l) => l.cause === 'seat_empty');
+  const words = result.left.filter((l) => l.cause === 'words_name_gone');
+  return recordBatteryFindings(result.town.settlement).filter((f) => !seen.has(JSON.stringify(f)))
+    .filter((f) => !(empty && String(f.detail).startsWith('seat_unfilled:')))
+    .filter((f) => !words.some((l) => {
+      const head = `${f.path}:${f.detail}@`;
+      if (!l.where.startsWith(head)) return false;
+      const text = valueAt(result.town.settlement, l.where.slice(head.length));
+      return typeof text === 'string' && text.includes(String(f.evidence ?? '').slice(0, 60));
+    }));
+};
 /** The towns with an institution that has a made person. */
 const facedTowns = () => towns.filter((t) => t.faced);
 
@@ -112,9 +130,7 @@ describe('remove-institution (H2)', () => {
         const after = result.town.settlement;
         expect(after.generationCoherenceReceipt, label).toEqual(t.save.settlement.generationCoherenceReceipt);
         const seen = new Set(recordBatteryFindings(t.save.settlement).map((f) => JSON.stringify(f)));
-        const empty = result.left.some((l) => l.cause === 'seat_empty');
-        expect(recordBatteryFindings(after).filter((f) => !seen.has(JSON.stringify(f)))
-          .filter((f) => !(empty && String(f.detail).startsWith('seat_unfilled:'))), label).toEqual([]);
+        expect(unpassedFindings(t.save.settlement, result), label).toEqual([]);
       }
     }
     expect(applyTownChange(towns[3].save, { kind: 'remove-institution', name: towns[3].name })).toEqual(towns[3].result);
@@ -135,6 +151,26 @@ describe('remove-institution (H2)', () => {
       expect(t.faced.left.filter((l) => l.cause === 'no_face' && l.thing.name === t.facedName), t.label).toEqual([]);
     }
     expect(applyTownChange(towns[4].save, { kind: 'remove-institution', name: 'No such house' })).toEqual({ ok: false, code: 'unknown_institution' });
+  });
+
+  it('seat_empty is written by the kind where the whole change leaves the seat with no holder (the steward of the hamlet, the royal seat of the city)', () => {
+    for (const [label, name] of [['hamlet/forest/isolated', "Lord's steward"], ['city/coastal/port', 'Royal seat']]) {
+      const t = towns.find((x) => x.label === label);
+      const r = applyTownChange(t.save, { kind: 'remove-institution', name });
+      expect(r.ok, label).toBe(true);
+      expect(r.left.filter((l) => l.cause === 'seat_empty').length, label).toBe(1);
+      expect(unpassedFindings(t.save.settlement, r), label).toEqual([]);
+    }
+  });
+
+  it('words that speak of what the town no longer holds are listed, each by the battery\'s own code and place (a garrison removed)', () => {
+    const t = towns.find((x) => x.label === 'city/coastal/port');
+    const r = applyTownChange(t.save, { kind: 'remove-institution', name: 'Garrison' });
+    expect(r.ok).toBe(true);
+    const words = r.left.filter((l) => l.cause === 'words_name_gone');
+    expect(words.length).toBeGreaterThan(0);
+    for (const l of words) expect(l.where).toMatch(/^battery\.[a-z-]+:.+@\S+$/);
+    expect(unpassedFindings(t.save.settlement, r)).toEqual([]);
   });
 
   it('leftOnRow: a hide on the institution and on its made person are listed by address, the row untouched', () => {

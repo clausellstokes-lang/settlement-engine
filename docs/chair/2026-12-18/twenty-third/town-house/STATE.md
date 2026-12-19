@@ -1,4 +1,8 @@
-# TOWN HOUSE 1: STATE
+# TOWN HOUSE 1 AND 2: STATE
+
+TOWN HOUSE 2 (session_01FE9mEv6vHgAcEekzSmGriA) succeeds TOWN HOUSE 1 from `5f1134d3985603d60bae8e225f414e95e3f74adc`
+(closed at its line), seated by the twenty-third chair on 2026-12-18; its seating message holds the chair's word of
+23:12 UTC (THE ORDER, below the RESUME PLAN). Base figures taken from this STATE (COMMON point 16 (d)): 23 green.
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-house-2026-12-18`, made at
 `8093fd6356009c2da51f7ef6d8a0bc82bd659006` (the door's commit on `lane/town-people-2026-12-18`), with TOWN FIT 1's
@@ -13,7 +17,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
    RULED at 22:24 UTC: THE PAIRED WORKING (below).
 2. (H1) ADD AN INSTITUTION, by the paired working, with its person and the report of the ruling's point 5:
    `c0df5f9d12b4daf7791bbafb4750da9e15b34f54`, sent to the chair (no STOP).
-3. (H2) REMOVE AN INSTITUTION, all but the made person's step, which stands behind one guard: this push.
+3. (H2) REMOVE AN INSTITUTION, all but the made person's step, which stood behind one guard: `e1fc86e72a90`.
+4. TOWN HOUSE 2, THE JOIN (the plain merge of TOWN PEOPLE 2's `c0ed1845`, the made person's step, the seat and the
+   words of the chair's word of 23:45 UTC): this push.
 
 ## (H0) THE MEASURE (reading and running; no file of the product changed)
 
@@ -310,6 +316,50 @@ economy, the powers, the services, the viability, the defence, the conflicts and
 there, so no `counted_late` is written, and the cause is not known. The pairing still takes only what a change moves.
 FOR THE CHAIR.
 
+## THE JOIN (TOWN HOUSE 2), as built
+
+THE MERGE: `c945fcff7`, a plain merge of `c0ed184556cdc588fe3f29ca8c3905b1e261d14d` (TOWN PEOPLE 2's removal of a
+person). ONE resolution in `kindTable.js`: both sides, the people's `removePerson` line first, then `houseAdd` and
+`houseRemove`. `tests/lint/entropyRootCensus.walker.test.js`: both sides had moved 36 -> 37 by one site each; joined
+38 (src/domain) and 50 (whole src), both sites named. No other file of theirs changed. Gates by name green after it.
+
+THE MADE PERSON'S STEP: `madePersonLeaves(settlement, name, made)` calls `removePerson.js`'s `apply` for each person
+`madePeopleOf` gives, in the cast's order (`made` read before the institution leaves the roster, so the editor's own
+person of an added institution is known by its `townEditFace`). It runs AFTER the paired working, on the town as it
+will stand (the chair, 23:45 UTC, point 1). Its delta and `left` are joined after the institution's own, each line
+as given, but THE PEOPLE'S `no_face` LINE FOR THE INSTITUTION THAT LEAVES IS DROPPED (point 3 of the word after the
+close). A refusal of the people's removal refuses the change with its code (`no_seed`). The code
+`awaiting_people_removal` is gone.
+
+`leftOnRow(row, change)`, read by the door alone on a copy of the saved row: the people's own `leftOnRow` for each
+person the removal takes (`hide_on_removed`), then each maker's word in the record (`_userEdits`, `userCanon`) and each
+share veil hide on the institution's card or field (`card:institution:<id>`, `field:institution:<id>:<f>`), as
+`maker_mark_on_removed` by address, untouched. `apply` no longer lists them (read the row nowhere else).
+
+THE CHAIR'S WORD OF 23:45 UTC on the stop of the join, built:
+- (1) the person's removal runs after the working, as built.
+- (2) THE SEAT: where the seat of government had a holder before the change and has none after the whole change, the
+  kind writes `seat_empty` itself, once (thing: the governing power after the change). The battery's `seat_unfilled`
+  passes by name against it. Found on the hamlet's Lord's steward and the city/coastal/port Royal seat: the working
+  hands the government to a new power with no member (`power_without_member`), and the people's own rule, reading the
+  town after the working, found no seat to pass.
+- (3) WORDS THAT SPEAK OF WHAT THE TOWN NO LONGER HOLDS: a new finding of the record's battery after the change is
+  first met by the cure a kind already has (a goal whose words hold the finding is dealt again by `dealGoals`, every
+  other card kept, on the removal's stream forked `words`; delta cause `goal_names_gone`); what is still new is LISTED
+  as `words_name_gone`, thing the person, the tie or the part whose words hold it, `where`
+  `<battery path>:<battery detail>@<address>`. The battery case passes such a finding by its own line alone.
+- The measure of (3) (d) went to the chair by message (script `scripts/join-words.mjs`, not a gate).
+
+THE CASES of the join, in `houseRemove.test.js` (13 cases): every case runs on two removals a town, one with no made
+person and one with (a town with no institution with a made person has the one); the made person leaves, its lines
+after the institution's own, no `no_face` for it; the same change twice gives the same town; `leftOnRow`; the editor's
+own person of an added institution leaves with it; the battery case as ruled (`seat_unfilled` against `seat_empty`,
+words against `words_name_gone`); the seat on the two removals; the words on a garrison removed. RED FIRST on
+`81761a39f` (the made person's step built, the seat and the words not): the battery case, the seat case and the words
+case red. PLANTS, both at once, each taken out, `houseRemove.js` sha256 `a8788ec43915...` before and after: the seat
+line not written, the words lines not written: those three cases red. (The words' stream root was then folded into
+one helper, `removalRoot`, so that the file holds one `createPRNG(` as before; the measure's output was equal.)
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
@@ -329,6 +379,9 @@ FOR THE CHAIR.
    no add of the report and the cases changed the set of powers, so the dealing is not built; it is named here.
 9. (H2) What the town lacks is read from the catalogue's tags `market` and `civic` and from the services' lists; a
    seat of government is not read from the powers (the people's removal rules the seat).
+11. (THE JOIN) `seat_empty` written by the kind names the governing power after the change.
+12. (THE JOIN) A finding's place is the FIRST stored address whose words hold the first 60 characters of its evidence
+   (the trace, the receipt, the request and keys with `_` aside); none found, `@unplaced`.
 10. (H2) A word of a person or a held part that still names the removed institution is listed, not rewritten (the
    goals that AIM at it are dealt again; a goal's words that only mention it are left and listed).
 8. A later regeneration holds the added institution by the forge's own protection of a forced one
@@ -338,8 +391,9 @@ FOR THE CHAIR.
 
 - `src/domain/townEdit/kindTable.js`: this lane's TWO lines, `export { default as houseAdd } from './houseAdd.js';`
   and `export { default as houseRemove } from './houseRemove.js';`.
-- `tests/lint/entropyRootCensus.walker.test.js`: the `createPRNG(` counts 36 -> 37 (src/domain) and 48 -> 49
-  (whole src), one site, `houseRemove.js`; added to TOWN PEOPLE's own move at the merge.
+- `src/domain/townEdit/kindTable.js`: joined with TOWN PEOPLE 2 at `c945fcff7`, the people's line first.
+- `tests/lint/entropyRootCensus.walker.test.js`: joined at 38 (src/domain) and 50 (whole src), two sites named,
+  `removePerson.js` and `houseRemove.js`.
 - `houseWorking.js` imports the forge's entry (`generateSettlementPipeline`) into the domain; no page imports the door
   yet, so no chunk of the build moves; when a page does, the engine comes with it.
 - The fit's commit `a387a07eed32` came by a plain merge, none of its files changed.
@@ -359,6 +413,7 @@ Both cures would change what the simulator forges (every town's births): the own
 
 - `tests/lint/entropyRootCensus.walker.test.js`: `createPRNG(` 36 -> 37 in src/domain and 48 -> 49 whole-src, one
   site: `src/domain/townEdit/houseRemove.js`, the root of the stream a goal aimed at a removed institution is dealt on.
+  JOINED by TOWN HOUSE 2: 37 -> 38 and 49 -> 50 upon TOWN PEOPLE 2's own move (its site `removePerson.js`).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -369,43 +424,44 @@ None.
 A successor on another account starts here alone.
 1. `git fetch origin lane/town-house-2026-12-18` and stand at its tip; `npm ci`.
 2. Read COMMON (the twentieth's, with the twenty-first's, twenty-second's and twenty-third's beside it), this lane's
-   start file, the section THE CHAIR'S RULING OF 22:24 UTC above, and the chair's file
-   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on `lane/chair-2026-11-08` for entries after
-   Z-10 that name TOWN HOUSE.
+   start file, the sections THE CHAIR'S RULING OF 22:24 UTC and THE JOIN above, the two sections of the chair's word
+   below, and the chair's file `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
+   `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
-   tests/domain/townEdit/houseRemove.test.js` (23 green).
-4. WHEN THE CHAIR NAMES TOWN PEOPLE 2's REMOVAL COMMIT: take it by a plain merge, and replace the body of
-   `houseRemove.js :: madePersonLeaves` with a call of the people's own removal for each of `madePeopleOf` (their
-   delta and left joined to the institution's); the guard's case becomes a case that the person leaves; U5's case
-   then runs over institutions with a face too. NEXT, (H3) THE ABSORBING (below). DONE BEFORE, for the record, (H2)
-   as built above; what follows is the plan it was built from:
-5. (H2) REMOVE AN INSTITUTION, a kind `remove-institution` in a file `houseRemove.js`: the paired working with
-   the removed institution moved LAST in the first roster and absent from the second (`pairedWorking`); its name
-   cleaned from every stored field of (H0) (c) (the people's institution keys and goal targets, the services, the
-   trade dependencies and chains, the defence, the layout's landmarks, the resource gaps, a crisis's levers); a hide
-   or a maker's word on it listed in `left` by its address; what the town now lacks (no market, no seat of
-   government, a service no institution offers) in `left` by a code; `counted_late` compared against a working over
-   the roster in its STORED order (the find above); the institution's made person leaves by TOWN PEOPLE 2's removal,
-   taken by a plain merge of the commit the chair names: until then that step stands behind ONE named function that
-   answers a code and writes nothing, so that no institution with a made person is removed before the join. Then
-   (H3), the absorbing, with the fit's `institutionAbsorbs` (the one reading of the ladders).
-6. (H3) THE ABSORBING, by the start file and the seating message's point 5 (4). Use the fit's
-   `institutionAbsorbs(town, name)`, the one reading of the ladders; copy nothing. In `houseAdd.js` before the
-   working:
-   - Where `takesIn` is not empty, each smaller form leaves as `remove-institution` removes one (its made person by
-     the people's removal, so it waits on the same guard). The delta's remove line carries the cause `absorbed` and
-     the taker's name, and the paired working's second roster lacks them.
-   - Where `takenInBy` is not empty, refuse with the code `larger_form_held` and the larger form's name, and seat
-     nothing, UNLESS the change says `{ keepApart: true }`. Then seat it beside the larger form, marked as kept apart
-     the way the simulator marks a forced institution the absorbing must leave alone (`forcedByToggle` already
-     protects it; name the mark in STATE).
-   - Removing the larger form brings no smaller form back.
-   Cases: an absorbing on a town with a ladder pair (the fit's report names 21 such rows for a town of 1,104); the
-   refusal; the kept-apart seat; R1 by the proof.
-7. Near the line: STATE whole, this plan current, every commit pushed, one message to the chair
-   (session_01FE9mEubYxA8vXKc7fexbKy).
+   tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
+4. DONE: (i) THE JOIN (this push). NEXT, in THE ORDER of the chair's word of 23:12 UTC (in the seating message of
+   TOWN HOUSE 2, repeated here):
+   (ii) THE CAUSE ON city/coastal/port, A MEASURE BY MESSAGE, nothing built: the town worked over its own roster in
+   its stored order must come back as its record but for the receipt; it does not. Find the first step after which
+   the working's state differs from the record, and the value that step reads that the record does not hold or holds
+   otherwise; how many of the fourteen towns and of 120 forged towns share it; what it would take to hold it. If it
+   means a class of towns cannot be worked from their records, end the turn and build nothing more on the working.
+   (iii) ONE push of the five things owed on (H1) (THE CHAIR'S WORD ON (H1), below: takeKeyed's `late: am.has(k)`;
+   addPick by catalogue id; the adds that do not fit; custom content refused with `custom_content_held`; the measure
+   4 is (iv)) with the SEAT PARITY, and what is owed on (H2) by the chair's word on `e1fc86e7`: (a) a true copy of the
+   services before the cleaning, so a list the cleaning empties is listed `service_gone` (red first: a constructed
+   town whose one stored line of a list names the institution and which the working does not hold; plant: the old
+   line); (b) choice 10 STRUCK for goals: a goal that names the institution by its target OR BY ITS WORDS is dealt
+   again (one case, red first); (c) the file's head made true: the goals' stream is keyed by the removal (no stream
+   changed); (d) one line here: `memberships: []` for a person the maker placed stands, since an added person's
+   memberships all come through the institution, to change when a kind lets the maker place a person into a power;
+   (e) after the join, a measure by message: remove every institution of the fourteen towns one at a time and count
+   the `name_still_stands` lines by kind of field (a simulator's note, a person's words, a held part's words); no
+   sentences; (f) choice 9 stands.
+   (iv) the measures by message (measure 4 of the word on (H1), custom content, choice 8).
+   (v) (H3) THE ABSORBING, ON THE CHAIR'S WORD AND NOT BEFORE (plan below).
+5. (H3) THE ABSORBING, by the start file. Use the fit's `institutionAbsorbs(town, name)`, the one reading of the
+   ladders; copy nothing. In `houseAdd.js` before the working: where `takesIn` is not empty, each smaller form leaves
+   as `remove-institution` removes one (its made person by the people's removal), the delta's remove line carrying the
+   cause `absorbed` and the taker's name; keep the people's `no_face` where an institution that STAYS loses a person.
+   Where `takenInBy` is not empty, refuse with `larger_form_held` and seat nothing, UNLESS the change says
+   `{ keepApart: true }`: then seat it beside the larger form, marked as kept apart (`forcedByToggle` already protects
+   it; name the mark here). Removing the larger form brings no smaller form back. Cases: an absorbing on a town with a
+   ladder pair; the refusal; the kept-apart seat; R1 by the proof.
+6. Near the line: STATE whole, this plan current, every commit pushed, one message to the chair
+   (session_01FE9mEubYxA8vXKc7fexbKy). A message of the chair's reaches a seat only when its turn ends.
 
-## THE CHAIR'S WORD AFTER THE CLOSE (messages of 22:41 and 22:53 UTC on 2026-12-18; read after this seat's close at its line, so the join is the successor's FIRST unit)
+## THE CHAIR'S WORD AFTER THE CLOSE (messages of 22:41 and 22:53 UTC on 2026-12-18; read after this seat's close at its line, so the join is the successor's FIRST unit). BUILT BY TOWN HOUSE 2 (THE JOIN above); point 7 is (ii) of the RESUME PLAN
 
 1. TAKE `c0ed184556cdc588fe3f29ca8c3905b1e261d14d` on `lane/town-people-2026-12-18` (NOT `db301cc1`) by a PLAIN
    MERGE, on the chair's word. `src/domain/townEdit/kindTable.js` conflicts: keep BOTH sides, the people's
