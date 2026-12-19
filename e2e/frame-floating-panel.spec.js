@@ -59,7 +59,9 @@ test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PIN
 
   test('a signed-out visitor\'s draft', async ({ page }) => {
     await page.goto('/create');
-    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    // RE-AIMED (CURES BROWSER 3), as e2e/draft-actions-box.spec.js was: signed out the forge is the one gold button "Forge a
+    // settlement" (CURES LOOK 3, unit (27)); a member's forge reads "Forge a town"
+    await page.getByRole('button', { name: 'Forge a settlement', exact: true }).click();
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
     await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
     const faults = [];

@@ -24,6 +24,8 @@ import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
+import { exportsOpenFor, selectExportStaff } from '../primitives/exportLaunchGate.js';
+import { launchControlsShown } from '../../lib/launchGate.js';
 import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -67,6 +69,9 @@ function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...r
     </Button>
   );
 }
+// The row draws the launch skin when its teaser hands it `launch`, so the teaser does not draw it while the launch controls are
+// hidden (primitives/LaunchGatedExport.jsx; the owner's word of 2026-12-18).
+ExportItem.launchSkinned = true;
 
 // ── Campaign Folder ──────────────────────────────────────────────────────────
 export function CampaignFolder({
@@ -115,6 +120,11 @@ export function CampaignFolder({
   // and no deity-named arc. Both exporters default it to false, so this read is the
   // unlock, never the gate.
   const faithUnlocked = useStore(resolveFaithUnlocked);
+  // THE OWNER (2026-12-18): while the launch controls are hidden (lib/launchGate.js :: launchControlsShown) the three export
+  // rows of "Books and export" are not drawn for a viewer whose exports are closed; a menu left with one row is not drawn, and
+  // its one row ("Import notes") stands in its place (the chair's ruling of 00:08 UTC on 2026-12-19, row 4).
+  const exportStaff = useStore(selectExportStaff);
+  const menuOfOne = !launchControlsShown() && !exportsOpenFor({ staff: exportStaff });
   const [editing, setEditing] = useState(false);
   const [editDraft, setEditDraft] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -242,7 +252,10 @@ export function CampaignFolder({
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
         {!editing && (
-          <div style={{ display:'flex', gap:2, alignItems:'center' }}>
+          // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
+          // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the
+          // row and the fold fell to a third line).
+          <div style={{ display:'flex', gap:2, alignItems:'center', order: isMobile ? 1 : undefined }}>
             {/* Books and export — one disclosure folds the four sibling export/
                 import doors (World Book / Player Book / Campaign PDF / Import).
                 Each row carries a one-line description so the differences read on
@@ -250,52 +263,62 @@ export function CampaignFolder({
                 works on an empty campaign); the busy label mirrors an in-flight
                 export. The old red variant=danger on PDF is gone with it, so red
                 means destructive-only again on this header (Delete keeps it). */}
-            <div ref={exportMenuRef} style={{ position:'relative' }}>
+            {menuOfOne ? (
               <Button
                 variant="secondary"
                 size="sm"
-                icon={<BookOpen size={10}/>}
-                aria-haspopup="menu"
-                aria-expanded={exportOpen}
-                onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
+                icon={<ScrollText size={10}/>}
+                onClick={(e) => { e.stopPropagation(); setImportOpen(true); }}>
+                Import notes
               </Button>
-              {exportOpen && (
-                <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
-                  {/* The three exports are the launch teaser for every non-staff account
-                      before launch (X-53); Import stays live. */}
-                  <LaunchGatedExport block>
+            ) : (
+              <div ref={exportMenuRef} style={{ position:'relative' }}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon={<BookOpen size={10}/>}
+                  aria-haspopup="menu"
+                  aria-expanded={exportOpen}
+                  onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
+                  {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
+                </Button>
+                {exportOpen && (
+                  <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
+                    {/* The three exports are the launch teaser for every non-staff account
+                        before launch (X-53); Import stays live. */}
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={BookOpen}
+                        label={wbBusy ? 'Binding…' : 'World book'}
+                        desc="the full record, for the DM"
+                        disabled={settlements.length === 0 || wbBusy}
+                        onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
+                    </LaunchGatedExport>
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={BookOpen}
+                        label="Player book"
+                        desc="for the players"
+                        disabled={settlements.length === 0 || wbBusy}
+                        onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
+                    </LaunchGatedExport>
+                    <LaunchGatedExport block>
+                      <ExportItem
+                        Icon={FileText}
+                        label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
+                        desc="a printable dossier"
+                        disabled={settlements.length === 0 || pdfBusy}
+                        onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
+                    </LaunchGatedExport>
                     <ExportItem
-                      Icon={BookOpen}
-                      label={wbBusy ? 'Binding…' : 'World book'}
-                      desc="the full record, for the DM"
-                      disabled={settlements.length === 0 || wbBusy}
-                      onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
-                  </LaunchGatedExport>
-                  <LaunchGatedExport block>
-                    <ExportItem
-                      Icon={BookOpen}
-                      label="Player book"
-                      desc="for the players"
-                      disabled={settlements.length === 0 || wbBusy}
-                      onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
-                  </LaunchGatedExport>
-                  <LaunchGatedExport block>
-                    <ExportItem
-                      Icon={FileText}
-                      label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
-                      desc="a printable dossier"
-                      disabled={settlements.length === 0 || pdfBusy}
-                      onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
-                  </LaunchGatedExport>
-                  <ExportItem
-                    Icon={ScrollText}
-                    label="Import notes"
-                    disabled={false}
-                    onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
-                </div>
-              )}
-            </div>
+                      Icon={ScrollText}
+                      label="Import notes"
+                      disabled={false}
+                      onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
+                  </div>
+                )}
+              </div>
+            )}
             <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>
             <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>
           </div>

@@ -24,6 +24,12 @@ import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+// THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
+// below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
+const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+}));
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { useStore } from '../../src/store/index.js';
 import NextActionRail, * as LIVE_RAIL from '../../src/components/settlement/NextActionRail.jsx';
@@ -72,7 +78,9 @@ const KINDS = [
   ['a published listing', { galleryPublished: true }],
   ['a narrated town (Regenerate)', { narrated: true }],
   ['a staff viewer', { staff: true }],
-  ['a tab with no list (three heads): the rail stands for the actions', { heads: 3 }],
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a tab of three heads now lists them; the tab with no list prints no part (was three heads)
+  // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part
+  ['a tab that prints no part ("Pages" alone): the rail stands for the actions', { heads: 0 }],
 ];
 function setStore(k) {
   useStore.setState({
@@ -264,8 +272,11 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
     expect(container.textContent).not.toMatch(/\bActions\b/); // anchored: the line above proves the subject is there to be searched
     expect(container.querySelectorAll('nav').length, 'the list').toBe(1);
     cleanup();
-    const short = await mount(partOf(P, kind({ save: null, heads: 3 }), handlersOf(kind())));
-    expect(short.container.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'a visitor\'s tab with no list: no rail and no row').toBe(0);
+    // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a visitor's tab with no list prints no part (was three heads, which now list)
+    // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: no rail and no row
+    const short = await mount(partOf(P, kind({ save: null, heads: 0 }), handlersOf(kind())));
+    expect(short.container.querySelectorAll('.lk-dr, .lk-sl-jump').length, 'a visitor\'s tab that prints no part: the rail and the row').toBe(2);
+    expect([...short.container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
   }, 120000);
 });
 
@@ -319,14 +330,16 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
   // is gone; each part of the box has its own head line, "Jump to" over the list and "Actions" over the actions (THE FOLDS, below).
   test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: "Jump to" and one control "Actions"', async () => {
     const P = await loadPart();
-    for (const [heads, labels] of [[5, ['Jump to', 'Actions']], [3, ['Actions']]]) {
+    // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): a page of three heads lists them; "Actions" alone stands on a page that prints no part (was three heads)
+    // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part ("Actions" alone stood on a page of no part)
+    for (const [heads, labels] of [[5, ['Jump to', 'Actions']], [3, ['Jump to', 'Actions']], [0, ['Jump to', 'Actions']]]) {
       const k = kind({ heads });
       setStore(k);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
       expect([...container.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), `${heads} heads: the head lines`).toEqual(labels);
       const row = container.querySelector('.lk-sl-jump');
       expect(row, `${heads} heads: the row`).toBeTruthy();
-      expect(row.querySelectorAll('select').length, `${heads} heads: the select`).toBe(heads >= 4 ? 1 : 0);
+      expect(row.querySelectorAll('select').length, `${heads} heads: the select`).toBe(1);
       expect(row.querySelector('details > summary.lk-dr-row__ctl').textContent).toBe('Actions');
       cleanup();
     }
@@ -350,7 +363,15 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
   test('MOUNTED BY THE PAGE ALONE (THE FRAME\'S SWITCH, LOOK FRAME 8): OutputContainer is the one file of the app that imports the part or its sheet; the list is imported by the rail alone', () => {
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const files = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p));
-    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && /DossierRail(\.jsx)?['"]|dossierRail\.css/.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
+    // RE-AIMED (CURES AFTER 7): an IMPORT of the part or its sheet (a static import, a re-export or a dynamic import), not any
+    // mention of its path: the Guide's GUIDE_CONTROLS (src/components/HowToUse.jsx) names the part's path as data, for the guard
+    // that finds each control word in its file, and imports nothing; the old pattern counted that string as a mount.
+    const IMPORTS_THE_PART = /\b(?:from|import)\s*\(?\s*['"][^'"\n]*(?:\/DossierRail(?:\.jsx)?|\/dossierRail\.css)['"]/;
+    expect(IMPORTS_THE_PART.test("import DossierRail from './organic/DossierRail.jsx';"), 'the pattern finds an import').toBe(true);
+    expect(IMPORTS_THE_PART.test("import './organic/dossierRail.css';"), 'the pattern finds the sheet\'s import').toBe(true);
+    expect(IMPORTS_THE_PART.test("const L = lazy(() => import('./organic/DossierRail'));"), 'the pattern finds a dynamic import').toBe(true);
+    expect(IMPORTS_THE_PART.test("  'Actions': ['src/components/organic/DossierRail.jsx'],"), 'a path named as data is no import').toBe(false);
+    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && IMPORTS_THE_PART.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
@@ -394,11 +415,12 @@ async function fold(c, which) { await act(async () => { fireEvent.click(partOf_(
 describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s mark, the device\'s memory', () => {
   afterEach(() => { vi.restoreAllMocks(); document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
 
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): an owner's tab with no list prints no part (was three heads, which now list).
   test('F1, F2: THE PARTS. The sections and the actions each a native disclosure whose one child line is its words, the press target whole with no control inside; one part where one stands', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     for (const [what, o, parts] of [['an owner\'s tab with a list', {}, [['sections', 'Jump to'], ['actions', 'Actions']]],
-      ['an owner\'s tab with no list', { heads: 3 }, [['actions', 'Actions']]], ['a visitor\'s tab', { save: null }, [['sections', 'Jump to']]]]) {
+      ['an owner\'s tab that prints no part ("Pages" alone; J6)', { heads: 0 }, [['sections', 'Jump to'], ['actions', 'Actions']]], ['a visitor\'s tab', { save: null }, [['sections', 'Jump to']]]]) {
       const k = kind(o);
       setStore(k);
       device();
@@ -416,6 +438,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
         // THE MARK: the kit's section fold's own rule draws it, by its two classes
         expect([d.classList.contains('lk-secfold'), head.classList.contains('lk-secfold__summary')], `${what}: the kit's fold`).toEqual([true, true]);
       }
+      // anchored: the rail's parts are asserted above in this same container, each by its head's words
       expect(container.querySelector('.lk-dr').textContent, `${what}: no "Hide"`).not.toMatch(/\bHide\b/);
       cleanup();
       vi.restoreAllMocks();
@@ -455,12 +478,16 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     // 13:01 UTC on 2026-12-16): a `content` whose value is anything but an empty string ('' or "") fails (a quoted character,
     // an escaped one, attr(), counter(), url()); the empty content of the menu's halo layer passes. CONTROL below.
     const GLYPH_CONTENT = /[\s;{]content:(?!\s*(?:''|"")\s*[;}])/;
+    // anchored: rules is asserted below, in this same case, to hold the head's after rule (the sheet was read)
     expect(rules).not.toMatch(GLYPH_CONTENT);
     expect('.x::after { content: \'▾\'; }', 'control: a quoted glyph fails').toMatch(GLYPH_CONTENT);
     expect('.x::after { content: "\\25BE"; }', 'control: an escaped glyph fails').toMatch(GLYPH_CONTENT);
     expect('.x::after { content: attr(data-mark); }', 'control: attr() fails').toMatch(GLYPH_CONTENT);
+    // anchored: the subject is a literal control string: it proves the pattern lets an empty content pass
     expect('.x::before { content: \'\'; }', 'control: an empty content passes').not.toMatch(GLYPH_CONTENT);
+    // anchored: the subject is a literal control string: it proves the pattern lets an unspaced empty content pass
     expect('.x::before { content:\'\'; z-index: -1; }', 'control: an empty content passes, unspaced').not.toMatch(GLYPH_CONTENT);
+    // anchored: rules is asserted on the next line to hold the head's after rule
     expect(rules).not.toMatch(/[▸▹►▶◂◃◄◀▾▴▼▲]/);
     expect(rules).toMatch(/\.lk-dr__head > summary::after \{ margin-left: auto; \}/);
   });
@@ -470,6 +497,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(rules).toMatch(/\.lk-dr__actions \{[^}]*border-top: 1px solid var\(--_hairline\);/);
     // anchored: the two lines above prove rules holds the box's two rules
     expect(rules.match(/border-bottom/g), 'the one line under a head: "Jump to" open').toHaveLength(1);
+    // anchored: rules is asserted above to hold the box's two hairlines
     expect(rules).not.toMatch(/lk-dossier-card[^{]*\[open\]|lk-sheet-place[^{]*\[open\]|lk-sl-column[^{]*\[open\]/);
   });
 
@@ -477,6 +505,8 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     expect(code.length).toBeGreaterThan(0);
     // anchored: the line above proves code is the part's stripped source
     for (const gone of ['Hide', 'Show sections and actions', 'Show actions', 'Show sections', 'ribbon', 'Ribbon', OLD_KEY, 'shut']) expect(code, gone).not.toContain(gone);
+    expect(rules, 'positive control: the box\'s sheet holds its actions\' rule').toMatch(/\.lk-dr__actions \{/);
+    // anchored: the line above proves rules is the box's live sheet
     for (const gone of ['lk-dr__ribbon', 'lk-dr__spoken', 'lk-dr__hide', 'lk-dr__lift', 'lk-dr__band', 'lk-dr__shade', '108px', 'translateY']) expect(rules, gone).not.toContain(gone);
     expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]), 'the part names no picture').toEqual([]);
     const sharp = (await import('sharp')).default;
@@ -531,11 +561,12 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
       cleanup();
       vi.restoreAllMocks();
     }
-    const k = kind({ heads: 3 }); // no list: the sections' remembered fold is kept by a press of "Actions"
+    // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part: the sections stand with "Pages" alone, so their remembered fold is read, and a press of "Actions" writes both
+    const k = kind({ heads: 0 }); // (J5: no list (no part; RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"), was three heads): the sections' remembered fold is kept by a press of "Actions"
     setStore(k);
     const calls = device({ stored: 'sections' });
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    expect(folded(container)).toEqual([]);
+    expect(folded(container)).toEqual(['sections']); // J6: was [] (the sections not drawn)
     await fold(container, 'actions');
     expect(writes(calls)).toEqual([['set', KEY, 'both']]);
   }, 120000);
@@ -647,7 +678,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
         const words = lines.map((l) => l.querySelector('.lk-act__words')?.textContent);
         expect(lines.length, `${place}: the usable lines stand`).toBeGreaterThan(0);
         expect(lines.filter((l) => l.classList.contains('lk-act--launch')), `${place}: no line waits`).toEqual([]);
-        for (const w of ['Edit dossier', 'Export dossier', 'Narrate with AI']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
+        for (const w of ['Full editor', 'Export dossier', 'Narrate with AI']) expect(words.includes(w), `${place}: ${w}, purchases ${purchases}`).toBe(back);
       }
       cleanup(); vi.unstubAllEnvs();
     }
@@ -669,6 +700,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       const press = line.querySelector(':scope > .lk-act__press');
       const words = press.querySelector('.lk-act__words').textContent;
       expect(face(getComputedStyle(press)), words).toEqual(face(link));
+      // anchored: the same press's words are read live above and its face asserted equal to a link's
       { const d = getComputedStyle(press.querySelector('.lk-act__words')); expect(d.textDecorationLine || d.textDecoration, `${words}: no underline at rest, as a section link`).not.toMatch(/underline/); }
       expect(press.getAttribute('title'), words).toBeNull();
       const mark = line.querySelector(':scope > .lk-act__help');

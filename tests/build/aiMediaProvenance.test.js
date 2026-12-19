@@ -188,6 +188,10 @@ const SHARP_SCRIPTS = {
     mode: 'synthesise',
     reason: 'builds a paper-grain tile from a raw RGBA buffer it generates itself',
   },
+  'gen-parchment.mjs': {
+    mode: 'synthesise',
+    reason: 'builds the parchment trial\'s two tiles from raw RGBA buffers it generates itself',
+  },
   'capture-landing-realm.mjs': {
     mode: 'reencode',
     reason:

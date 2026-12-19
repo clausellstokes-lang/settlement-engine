@@ -67,6 +67,7 @@ import { useSurveyorContext } from './useSurveyorContext.js';
 import { useSurveyorEntitled } from './useSurveyorEntitled.js';
 import { routeDoorPrompt, isAcceptReply } from '../../domain/intent/doorRouter.js';
 import { getSurveyorAiCost } from '../../config/pricing.js';
+import { surveyorButtonShown } from '../../lib/launchGate.js';
 import AnalystReply, { useAnalyst, costLineFor } from '../AiAnalystPanel.jsx';
 import InterviewPanel from '../InterviewPanel.jsx';
 import SurveyorWorkshop, { useWorkshopProposal, ProposalMessage, acceptNote } from './SurveyorWorkshop.jsx';
@@ -204,6 +205,9 @@ export default function SurveyorDoor({ visible = true }) {
 
   return (
     <>
+      {/* THE OWNER (2026-12-19): "Hide the ask the surveyor button for now". While the build hides it
+          (lib/launchGate.js surveyorButtonShown) the tab is not drawn; the rest of the door stands. */}
+      {surveyorButtonShown() && <>
       {/* The marker: no text until hover/focus (the label is a reveal flag; AT reads the
           aria-label regardless). ALWAYS mounted, so the non-modal dismiss can hand focus
           back here; tucked under the composer while that is open (sf-door-tab--open).
@@ -222,6 +226,7 @@ export default function SurveyorDoor({ visible = true }) {
       >
         <span className="sf-door-label" aria-hidden="true">{t('surveyorDoor.label')}</span>
       </Button>
+      </>}
 
       {/* The shell stays MOUNTED while the door is, so a close/reopen keeps the draft;
           it renders nothing while `open` is false. */}

@@ -14,6 +14,7 @@
  */
 import React, { act } from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { cleanup, render, fireEvent } from '@testing-library/react';
 // THE SWITCH (CURES LOOK B 3, unit (64); config/buyThisDossier.js is OFF for release): ON by default here, so every case
 // below holds the control's behaviour as before; the case marked "SWITCH OFF" turns it off and asserts no line is left.
@@ -146,12 +147,17 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
     });
   }
 
-  test('a tab with no list: the box stands for the actions alone, its head line "Actions"', async () => {
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
+  // section links in the bookmark as well"): a page of two heads now lists them, so the tab with no list is a page that prints no
+  // part; was a page of two heads.
+  // RE-AIMED AGAIN BY EDIT TABS 3, unit J6 (the chair's order of 04:19 UTC on 2026-12-19, by the owner's words "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which shoots it to the very top", "Tabs should be renamed to pages"): on a dossier page the list stands always, "Pages" alone where the page prints no part; was: the box stood for the actions alone, its one head line "Actions".
+  test('a tab that prints no part: the box holds "Pages" alone under "Jump to", and the actions under "Actions"', async () => {
     const k = KINDS[0][1];
     setStore(k);
-    const { container } = await mount(railOf(k, draftOf(k), 2));
+    const { container } = await mount(railOf(k, draftOf(k), 0));
     expect(container.querySelector('aside.lk-dr')).toBeTruthy();
-    expect(container.querySelector('.lk-dr summary .lk-dr__label').textContent).toBe('Actions');
+    expect([...container.querySelectorAll('.lk-dr summary .lk-dr__label')].map((l) => l.textContent)).toEqual(['Jump to', 'Actions']);
+    expect([...container.querySelectorAll('.lk-dr .lk-sl-list a')].map((a) => a.textContent)).toEqual(['Pages']);
     expect(boxControls(container)[0].words).toBe('Save to Library');
   });
 
@@ -183,6 +189,7 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     // the draft is the active saved settlement (`activeSaveId` 'save-1'): its save is not offered again (the chair's message of 17:09)
     expect(drawn[0].words, 'the save stays first').toBe('Saved to Library');
     expect(drawn[0].disabled).toBe(true);
+    // anchored: the same box's lines are asserted above, word by word, on this render
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
   });
   test('each does what it did in the bar: the drawer opens; forging calls the roll and reads busy; New calls the exit', async () => {
@@ -217,6 +224,7 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     const { container } = await mount(railOf(k, draftOf(k)));
     const box = boxControls(container);
     expect(box.map((b) => b.words)).toEqual(['Save to Library']);
+    // anchored: the same box is asserted on the line above to hold its one line, 'Save to Library'
     expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
   });
   // REPLACED BY THE CHAIR'S RULING OF 20:17 UTC (rule 4: a line that is a sentence is not a line): the line "Export", unavailable, with
@@ -231,6 +239,8 @@ describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 poi
     expect(line.querySelector(':scope > .lk-act__state').textContent).toBe('Save first');
     expect(line.querySelector('.lk-pill__tip').textContent).toBe(AT_CAP);
     expect(line.querySelector('.lk-act__press').disabled, 'its press is the same act').toBe(false);
+    expect(textOf(container.querySelector('.lk-dr__actions')), 'positive control: the box holds the Export line').toContain('Export');
+    // anchored: the line above proves the same box's words were read
     expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
   });
 });

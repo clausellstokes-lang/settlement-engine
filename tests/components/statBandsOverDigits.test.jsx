@@ -126,12 +126,14 @@ function forEveryCase(body) {
 // ── The ladder itself ────────────────────────────────────────────────────────
 
 
-/** Open the Defense tab's Supporting Capabilities section: the kit's section fold, its head in sentence case (LOOK SYSTEMS 3). */
+/** Open the Defense tab's Supporting Capabilities section: the kit's section fold, its head in sentence case (LOOK SYSTEMS 3).
+ * RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): the section does not fold; it is found by its head's line and asserted to
+ * stand with its body. */
 function openSupporting() {
-  const fold = [...document.querySelectorAll('details.lk-secfold')]
-    .find((d) => /Supporting capabilities/i.test(d.querySelector('summary')?.textContent || ''));
-  expect(fold, 'the Supporting Capabilities fold').toBeTruthy();
-  fold.open = true;
+  const fold = [...document.querySelectorAll('.lk-secfold')]
+    .find((d) => /Supporting capabilities/i.test(d.querySelector(':scope > .lk-secfold__summary')?.textContent || ''));
+  expect(fold, 'the Supporting Capabilities section').toBeTruthy();
+  expect(fold.querySelector(':scope > .lk-secfold__body'), 'its body stands').toBeTruthy();
 }
 
 describe('defenseScoreBands — the one ladder', () => {

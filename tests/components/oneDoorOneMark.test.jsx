@@ -14,6 +14,7 @@
  * where a case opens one by the one helper (tests/helpers/openDoors.js).
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, cleanup, screen } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 

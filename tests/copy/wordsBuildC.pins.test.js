@@ -89,7 +89,9 @@ export const ROWS = [
   ['RULED-4', 'D18', 'src/components/account/AccountDataPrivacySection.jsx', 'erases your data per our privacy policy', null],
   ['RULED-4', 'AC4', 'src/components/account/AccountAiKeysSection.jsx', 'used only server-side, and never shown again', 'encrypted, read only on the server, and not shown again.'],
   ['RULED-4', 'T-1', 'src/components/account/AccountSeatTransferPanel.jsx', 'Transfers\n            are coming under the published terms.', 'if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;'],
-  ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'shown in the chronicle, does not change the mechanics)'],
+  // RE-AIMED (the twenty-second chair's ruling for CURES AFTER 2, L8): the line STRICT K 1 built as ruled (row 25 of
+  // the strict K table); the line it replaced stays absent.
+  ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'Kept as written and shown in the chronicle; they change nothing in play.'],
   // RULED-6: the privacy panel, the image block, the recovery prose, Preferences, deletion.
   ['RULED-6', 'P10', 'src/components/PrivacySettings.jsx', "You're helping improve the generator", 'id="research" title="Generator research"'],
   ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],

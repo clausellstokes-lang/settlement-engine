@@ -297,6 +297,8 @@ describe('a file made for players is made from the same record as the players\' 
       'src/domain/display/realmArcSummary.js': (src) => !/\b(wizardNews|pulseHistory|chronicle)\b/.test(src),
       'src/components/gallery/MapShareEditor.jsx': (src) => /\bbuildRealmArcSummary\(/.test(src) && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
       'src/components/ShareToGallery.jsx': (src) => /\bbuildRealmArcSummary\(/.test(src) && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
+      // EDIT PAGE 1, U2c (the chair's ruling (A) of 18:03 UTC): the live form's listing helper, the same check letter for letter.
+      'src/lib/galleryListingFacts.js': (src) => /\bbuildRealmArcSummary\(/.test(src) && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
       // The Rumors tab (SHARE unit 4): a players' audience reads the player whitelist (settlement and deity names); the
       // realm feed only on the owner's face. Executed on SHARE's own seeds (12 campaigns with rumor ledgers, 1,041 records;
       // 416 renders, the player view and the public dossier): 0 name a hidden power, a hidden house or a withheld title.
@@ -314,6 +316,8 @@ describe('a file made for players is made from the same record as the players\' 
     expect(unread).toEqual([]);
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
     expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
-    expect(rows.length).toBe(17);
+    // 17 -> 18 (EDIT PAGE 1, U2c): the census of readers grows by one reader under the same proof; no ceiling is raised.
+    // When ShareToGallery.jsx goes, its row goes and the pin returns to 17.
+    expect(rows.length).toBe(18);
   });
 });

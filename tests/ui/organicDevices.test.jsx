@@ -197,10 +197,13 @@ describe('the quotation, the feint field, the fold and the verb', () => {
 });
 
 describe('the section fold (F2)', () => {
-  it('a details whose summary is the section head, the pill beside it, open unless told otherwise; no marker printed', () => {
-    expect(html(<SectionFold head="Income Sources" headCase="today">rows</SectionFold>)).toBe('<details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary">'
-      + '<h2 class="lk-sechead__text">Income Sources</h2></summary><div class="lk-secfold__body">rows</div></details>');
-    expect(html(<SectionFold head="Flows" open={false}>x</SectionFold>)).toContain('<details class="lk-secfold">');
+  // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5: a settlement's section does not fold): the section is a plain heading over
+  // a body that always stands, under the same class names; told open={false} it stands open (tests/ui/sectionHeadsDoNotFold.test.jsx).
+  it('a plain heading over its body, the pill beside it, under the old class names; open whatever it is told; no marker printed', () => {
+    expect(html(<SectionFold head="Income Sources" headCase="today">rows</SectionFold>)).toBe('<div class="lk-secfold"><div class="lk-sechead lk-secfold__summary">'
+      + '<h2 class="lk-sechead__text">Income Sources</h2></div><div class="lk-secfold__body">rows</div></div>');
+    expect(html(<SectionFold head="Flows" open={false}>x</SectionFold>)).toBe('<div class="lk-secfold"><div class="lk-sechead lk-secfold__summary">'
+      + '<h2 class="lk-sechead__text">Flows</h2></div><div class="lk-secfold__body">x</div></div>');
     const pilled = html(<SectionFold head="Flows" pill="How the goods move.">x</SectionFold>);
     expect(pilled).toContain('class="lk-pill__q"');
     expect(text(<SectionFold head="Systems Health" headCase="sentence">x</SectionFold>)).toBe('Systems health x');

@@ -10,6 +10,12 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
+// THE CUSTOM CONTENT SWITCH (src/lib/launchGate.js customContentShown; the owner, 2026-12-19: "Hide the custom content
+// button and page"): this file holds the Compendium as it is drawn when the build shows that page, its assertions as they
+// were; the hidden branch is held by tests/ui/compendiumCustomHidden.test.jsx.
+beforeEach(() => { vi.stubEnv('VITE_CUSTOM_CONTENT_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
+
 const storeState = {
   getCustomContentCount: () => 0,
   customContent: { institutions: [], services: [], resources: [], stressors: [], tradeGoods: [], deities: [], factions: [], supplyChains: [] },

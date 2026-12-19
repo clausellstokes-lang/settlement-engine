@@ -180,7 +180,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'NPCs': 'src/components/OutputContainer.jsx',
   'Power': 'src/components/OutputContainer.jsx',
   'Relationships': 'src/components/OutputContainer.jsx',
-  'Open Tonight': 'src/domain/summary/tonightSheet.js',
   'Save to Library': 'src/components/generate/SaveToLibraryButton.jsx',
   'Export PDF': 'src/components/settlements/SettlementCard.jsx',
   'Institutions': 'src/components/generate/LayeredConfigurationPanel.jsx',
@@ -198,7 +197,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'In crisis': 'src/components/library/LibraryToolbar.jsx',
   // The Library card's menu, and the rail's actions on a settlement's page (a Gallery settlement's among them).
   'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
-  'Top': 'src/components/organic/SectionList.jsx',
+  'Pages': 'src/components/organic/SectionList.jsx',
   'Import': 'src/components/gallery/GalleryDetail.jsx',
   'Like': 'src/components/gallery/GalleryDetail.jsx',
   'Add yours': 'src/components/gallery/ReadersSay.jsx',
@@ -209,7 +208,6 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
   'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
-  'Session mode': 'src/components/settlement/NextActionRail.jsx',
   'Share': 'src/components/organic/editModeVerbs.jsx',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
@@ -231,7 +229,6 @@ function QuickStart() {
       <Step>Signed in, choose any size first, or press <Q>Designer mode</Q> to set the details yourself.</Step>
       <Step>In the designer, choose a <Q>Size</Q>, a <Q>Trade route</Q> and a <Q>Terrain</Q>, then press <Q>Forge a settlement</Q>.</Step>
       <Step>Before the session, read the <Q>Overview</Q>, <Q>NPCs</Q> and <Q>Power</Q> tabs.</Step>
-      <Step>At the table, press <Q>Open Tonight</Q> on the <Q>Overview</Q> tab.</Step>
       <Step>Press <Q>Save to Library</Q>.</Step>
       {/* Row 34, RULED by the chair's message of 05:49 UTC on 2026-12-16: the price from the constant the page reads, never typed. */}
       <Step>In the {LIBRARY}, press <Q>Export PDF</Q> on the saved settlement. Cartographer exports any saved settlement; on Wanderer, {SINGLE_DOSSIER_PRICE} unlocks all exports for that settlement.</Step>
@@ -431,7 +428,9 @@ function Reference() {
     ]},
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier',
       // TABLE-2 row 4, ruled by the chair at 10:19 UTC on 2026-12-16.
-      leadLine: <>Use the bookmark to go to any section. <Q>Top</Q> goes back to the tabs.</> } : s)),
+      // The list's first entry renamed "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19; was "Top"); the line's end
+      // the chair's words of 04:19 UTC (was "goes back to the tabs").
+      leadLine: <>Use the bookmark to go to any section. <Q>Pages</Q> goes back to the top, to the list of pages.</> } : s)),
     // TABLE-2 row 7, ruled at 10:19 UTC: a Gallery settlement's last group (OutputContainer.jsx COMMUNITY_GROUP), apart from
     // the dossier's four that the list above mirrors.
     { heading: 'Community', caps: 'Community', rows: [
@@ -455,8 +454,8 @@ function Reference() {
       // TABLE-2 row 16, ruled at 13:15 UTC (ReadersSay.jsx: "Add yours" for a signed-in reader who is not the maker).
       ['Readers say', <>On a Gallery settlement, the phrases its readers picked most. Signed in, press <Q>Add yours</Q> to pick.</>],
       ['Export PDF', 'A printable dossier: a cover, an index, a relationship diagram, NPC cards and an economic appendix.'],
-      // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
-      ['Session mode', <>Among a saved settlement&rsquo;s actions, <Q>Session mode</Q> shows its dossier for play. Esc leaves it.</>],
+      // CURES AFTER 1 (A): the session view is hidden (config/sessionView.js); its entry here and the quick start's step that
+      // pressed its button left with it, the old words in that lane's STATE for the day the switch turns true.
     ]},
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page stands here instead. Each
     // row's label is the Account's own tab for it (T-49 point 4 (d)).

@@ -35,8 +35,19 @@ import { swatch, serif_ } from '../theme.js';
 const RINGS = Object.freeze({
   none: null,
   plain: 'rgba(0,0,0,0.14)',
-  gold: '#c8a44a',
+  gold: swatch['#C9A24C'], // the house's named gold (the chair, 17:03 UTC on 2026-12-18), which the plate's circle reads too
 });
+
+/**
+ * THE CIRCLE AND ITS RING, ONE SOURCE (L29, the kill list's two counts): every circle the house draws for a person reads
+ * its corner and its ring here, the signed-out plate's circle (AccountMenu.jsx) as this avatar does, so the two circles
+ * are the same circle (CURES LOOK B 3, the chair's ruling (u)). `ringOf(name)` is null for 'none'.
+ */
+export const CIRCLE = Object.freeze({ borderRadius: '50%' });
+export const ringOf = (ring) => {
+  const color = RINGS[ring] ?? RINGS.plain;
+  return color ? { boxShadow: `0 0 0 1px ${color}` } : null;
+};
 
 /**
  * @param {Object} props
@@ -56,7 +67,6 @@ export default function PublicAvatar({
 
   const box = Number(size) || (rung === 'micro' ? AVATAR_RUNGS.micro : AVATAR_RUNGS.standard);
   const sources = avatarSources(identity.imageUrl, rung);
-  const ringColor = RINGS[ring] ?? RINGS.plain;
 
   // ONE box style for both arms — this is what makes the swap shift-free.
   const frame = {
@@ -64,11 +74,11 @@ export default function PublicAvatar({
     height: box,
     flexShrink: 0,
     // `square` (ACCOUNT SHEET 1; the Account's own tile alone): no corner rounded. Unset, the circle as before.
-    borderRadius: square ? 0 : '50%',
+    ...(square ? { borderRadius: 0 } : CIRCLE),
     overflow: 'hidden',
     display: 'block',
     position: 'relative',
-    ...(ringColor ? { boxShadow: `0 0 0 1px ${ringColor}` } : null),
+    ...ringOf(ring),
   };
 
   if (!sources) {

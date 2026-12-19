@@ -135,9 +135,10 @@ export function AiOverlayViolations({ violations, onDismiss }) {
             // THE INK BLOTS (U7): the dismiss mark is a small oxblood blot, its words the oxblood's
             style={{
               '--blot-ink': 'var(--oc-btn-blotred)',
-              background: 'var(--blot-fill, var(--oc-btn-blotred))', border: '1px solid var(--blot-line, var(--oc-btn-blotred))',
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              background: 'var(--blot-fill, transparent)', border: '1px solid var(--blot-line, transparent)',
               cursor: 'pointer',
-              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: 'var(--oc-btn-blotredink)',
+              fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, '--blot-words': 'var(--oc-btn-blotredink)', color: 'var(--blot-on, var(--oc-ink-body))',
               padding: '2px 7px',
             }}
           >

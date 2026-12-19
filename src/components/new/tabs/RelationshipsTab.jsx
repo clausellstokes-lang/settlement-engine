@@ -21,6 +21,11 @@ import {
   REL_TYPES, relationshipsPageOf, filteredTiesOf, typeFilterCountOf, emergentWordsOf, contactWordOf, engagementWordOf,
   neighbourWordsOf, connectionLinesOf, tieRoleLineOf, tieHasBody, conflictWordOf,
 } from './relationshipsView.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (2), by the kit's recipe): each tie's and each conflict's eye, and a tie's
+// quill and its words through the kit; inert on every other page (editKit/EditKitContext.jsx).
+import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx';
+import { useEditKit } from '../../editKit/EditKitContext.jsx';
+import { cardPartAddress } from '../../../domain/editKit/partFields.js';
 
 /**
  * tabs/RelationshipsTab.jsx: THE RELATIONSHIPS TAB, SET IN THE KIT'S DEVICES (LOOK WORLD A 3, 2026-12-15; the owner's
@@ -148,17 +153,31 @@ function TieEntry({ rel, settlement, reader }) {
   const hasBody = tieHasBody(rel);
   const roleLine = tieRoleLineOf(rel, settlement, reader);
   const person = (id, name) => (id ? <EntityLink id={id} type="npc" fallback={name} style={LOOK_LINK_STYLE} /> : <MentionText text={name} structural />);
+  // THE TIE'S PART (EDIT TABS 1): its eye's address, the veil's own (`card:relationship:<veil id>`); its marks on the lead's line,
+  // which always stands; its two fields' words through the kit (domain/editKit/kinds/relationships.js).
+  const address = cardPartAddress('relationship', rel);
+  const stands = useFieldStands();
+  const described = rel.description && stands(address, ['description']);
+  const tense = rel.tension && stands(address, ['tension']);
+  // A TIE'S QUILL (the chair's grant of 21:16 UTC, G-T7): its words are printed through the kit in every place that prints them,
+  // here and on the dossier search's tie card; a tie with no words of its own takes its eye alone.
+  const editable = (typeof rel.description === 'string' && !!rel.description) || (typeof rel.tension === 'string' && !!rel.tension);
+  // In Edit mode the marks stand first in the lead's line, so that on a phone they float at the right end of its FIRST line and
+  // the names wrap beside them (the chair's word of 21:16 UTC, point 2); out of it they follow the line like a footnote mark.
+  const { editing } = useEditKit();
+  const marks = address ? <PartMarks address={address} label={`${rel.npc1Name} and ${rel.npc2Name}`} eye quill={editable} /> : null;
   return (
-    <Entry className="lk-relationships-tie" name={person(rel.from, rel.npc1Name)} word={rel.typeName || rel.type}
-      particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}</>}>
+    <Entry className="lk-relationships-tie" name={<>{editing && marks}{person(rel.from, rel.npc1Name)}</>} word={rel.typeName || rel.type}
+      particulars={<>{person(rel.to, rel.npc2Name)}{rel.flagDriven && <> <ClerksWord><span className="lk-mark lk-relationships-mark">◆</span> Emergent</ClerksWord></>}
+        {!editing && marks}</>}>
       {hasBody
         ? <Button className="lk-relationships-press" style={AS_DRAWN} aria-expanded={open} aria-label={`Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}`} onClick={() => setOpen((v) => !v)}>
           <span data-sf-chrome="" className="lk-relationships-roles">{roleLine}</span>
         </Button>
         : <p data-sf-chrome="" className="lk-relationships-roles">{roleLine}</p>}
       {open && hasBody && <div className="lk-relationships-fold">
-        {rel.description && <p><MentionText text={churchLineShown(rel.description, settlement)}/></p>}
-        {rel.tension && <p className="lk-i"><MentionText text={churchLineShown(rel.tension, settlement)}/></p>}
+        {described && <p><FieldWords part={address} field={['description']}><MentionText text={churchLineShown(rel.description, settlement)}/></FieldWords></p>}
+        {tense && <p className="lk-i"><FieldWords part={address} field={['tension']}><MentionText text={churchLineShown(rel.tension, settlement)}/></FieldWords></p>}
       </div>}
     </Entry>
   );
@@ -170,9 +189,13 @@ function TieEntry({ rel, settlement, reader }) {
  * Hooks page (X-2).
  */
 function ConflictEntry({ conflict: c }) {
+  // THE CONFLICT'S PART (EDIT TABS 1): an eye by the veil's own address (`card:conflict:<veil id>`), no quill: its stakes are a word
+  // the engine picks, its sentence is printed elsewhere and not here, its parties and issue are its identity.
+  const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}</>}>
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}
+        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
       {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
     </Entry>

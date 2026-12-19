@@ -25,8 +25,10 @@ describe('the chosen option is a black blot (B4)', () => {
         const b = one(<Button variant={variant} {...{ [attr]: on }}>Pick</Button>);
         expect(b.classList.contains('sf-blot'), variant).toBe(true);
         expect(b.style.getPropertyValue('--blot-ink'), variant).toBe(BLACK);
-        expect(b.style.border, variant).toBe(`1px solid var(--blot-line, ${BLACK})`);
-        expect(b.style.color, variant).toBe(asColour('var(--oc-btn-blotchosenink)'));
+        // BLOT EACH 1 (B1): no line and no fill until the late sheet; the words' colour is the ink's own through --blot-on
+        expect(b.style.border, variant).toBe('1px solid var(--blot-line, transparent)');
+        expect(b.style.getPropertyValue('--blot-words'), variant).toBe('var(--oc-btn-blotchosenink)');
+        expect(b.style.color, variant).toBe(asColour('var(--blot-on, var(--oc-ink-body))'));
         cleanup();
       }
     });

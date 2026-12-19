@@ -13,6 +13,7 @@
  * Each read carries its presence control.
  */
 import { test, expect } from '@playwright/test';
+import { launchControlsShownInBuild } from './support/launchControls.js';
 
 const PAGES = ['/', '/create', '/pricing'];
 const WIDTHS = [1440, 390];
@@ -137,11 +138,18 @@ test('G4 in forced colours a blot-bound button is a plain box with a line, its p
   await ctx.close();
 });
 
+/* THE LAUNCH SKIN: TWO BRANCHES, ONE RUNS (the chair's word of 02:06 UTC on 2026-12-19, (2)). Which one is read in Node
+   from the build's own settings by the site's own switch (e2e/support/launchControls.js, launchControlsShown), never
+   from the page. Where the build shows the launch controls, the paint guarantee runs as it stood before the re-point,
+   letter for letter; where it hides them, their absence. So the paint guarantee returns by itself the day the controls
+   are shown. */
+const LAUNCH_SHOWN = launchControlsShownInBuild();
+
 /* THE LAUNCH SKIN AS A BLOT (the owner's word of 2026-12-15, "also means the purple ones"; the chair's stop of 21:47
    UTC): with the late sheet applied, a pixel inside a letter of a launch-skin button is the letters' gold, not the
    ground's purple; the ground at the button's middle above its letters is the same purple as today's (the sheet
    refused); and the box is the same to the px. Pricing at 1,440, every launch-skin button in view. */
-test('the launch skin: its letters are painted above its ground, its ground the same purple, its box unmoved', async ({ browser }) => {
+if (LAUNCH_SHOWN) test('the launch skin: its letters are painted above its ground, its ground the same purple, its box unmoved', async ({ browser }) => {
   const read = async (refuse) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
@@ -183,4 +191,32 @@ test('the launch skin: its letters are painted above its ground, its ground the 
   expect(blot.gold, 'the letters are painted above the blot\'s ground').toBeGreaterThan(today.gold * 0.8);
   for (let k = 0; k < 3; k++) expect(Math.abs(blot.middle[k] - today.middle[k]), `the ground's channel ${k} at the middle`).toBeLessThanOrEqual(3);
   for (const k of ['x', 'y', 'w', 'h']) expect(Math.abs(blot.box[k] - today.box[k]), `the box: ${k}`).toBeLessThanOrEqual(0.5);
+});
+
+/* THE LAUNCH SKIN AS A BLOT (the owner's word of 2026-12-15, "also means the purple ones"; the chair's stop of 21:47
+   UTC), RE-POINTED BY THE OWNER'S ORDER OF 2026-12-18 ("For now we can hide the purple buttons because that's for launch";
+   the chair's ruling of 00:08 UTC on 2026-12-19, (ii)): the site ships with the launch controls hidden, so the case reads the
+   same place at the same width, Pricing at 1,440, the late sheet applied and refused, and holds that no launch-skin button is
+   drawn there, anchored on the packs table and its rows, which are (a pill in a text cell is no button and stays). The skin's own drawing is held by the
+   unit cases with the switch on (tests/components/buttonLaunchSkin.test.jsx). */
+if (!LAUNCH_SHOWN) test('the launch skin, hidden until launch: Pricing at 1440 draws no launch-skin button, the late sheet applied or refused', async ({ browser }) => {
+  const read = async (refuse) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    if (refuse) await page.route(/blot[^/]*\.css/, (r) => r.abort());
+    await page.goto('/pricing', { waitUntil: 'load', timeout: 45_000 });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForSelector('table.pr-packs tbody tr', { timeout: 30_000 });
+    const out = await page.evaluate(() => ({
+      rows: document.querySelectorAll('table.pr-packs tbody tr').length,
+      skinned: document.querySelectorAll('[data-skin="launch"]').length,
+    }));
+    await ctx.close();
+    return out;
+  };
+  for (const refuse of [true, false]) {
+    const r = await read(refuse);
+    expect(r.rows, `presence control (sheet ${refuse ? 'refused' : 'applied'}): the packs table is drawn`).toBeGreaterThan(0);
+    expect(r.skinned, `no launch-skin button (sheet ${refuse ? 'refused' : 'applied'})`).toBe(0);
+  }
 });

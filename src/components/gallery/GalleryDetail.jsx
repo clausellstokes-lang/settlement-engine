@@ -19,8 +19,7 @@ import { ActionLine } from '../organic/ActionLine.jsx';
 import InkMark from '../primitives/InkMark.jsx';
 import Button from '../primitives/Button.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
-import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
-import ShareToGallery from '../ShareToGallery.jsx';
+import SharingPress from './SharingPress.jsx';
 import GalleryComments from './GalleryComments.jsx';
 import FromTheMaker from './FromTheMaker.jsx';
 import PublicAvatar from '../primitives/PublicAvatar.jsx';
@@ -91,7 +90,6 @@ export default function GalleryDetail({
   // Vote, Share, and Report stay live, but the owner's ShareToGallery listing
   // editor (a full authoring form) defers to desktop.
   const mobile = useIsMobile();
-  const isMobile = useIsMobile();
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const [shared, setShared] = React.useState(false);
   const onShare = async () => {
@@ -204,9 +202,8 @@ export default function GalleryDetail({
   // doesn't already own. A non-premium viewer still sees an "Import (premium)"
   // upgrade next-step (not a dead-end) that routes to pricing.
   const importEligible = dossier.importable && auth?.user && !ownedSave;
-  // Purchases stay closed until launch (lib/launchGate.js): the non-premium
-  // "Import (premium)" step toward pricing is inert and says it waits for launch.
-  // A premium viewer's Import is not a purchase and is unchanged.
+  // Purchases stay closed until launch (lib/launchGate.js): while they are, no Import line is drawn at all (U5 (A), below), so
+  // the non-premium "Import (premium)" step toward pricing stands only once they open.
   const purchasesAreOpen = purchasesOpen();
   const signedIn = !!auth?.user;
   // THE OWNER'S RULE (X-4 point 2 (c)): an action that needs an account keeps its words for a signed-out reader, and its press
@@ -215,11 +212,13 @@ export default function GalleryDetail({
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
   // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
-  const first = importEligible && isPremium
+  // IMPORT HIDDEN WHILE PURCHASES ARE CLOSED (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4): the Import line, in every form,
+  // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
+  const first = !purchasesAreOpen ? null : importEligible && isPremium
     ? { id: 'gv-import', words: imported ? 'Imported' : 'Import', onAction: () => onImport?.(dossier), busy: !!importBusy, disabled: !!imported,
       quiet: !!imported, hint: imported ? null : 'Clone the public-safe version into your library' }
     : importEligible
-      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'), disabled: !purchasesAreOpen, launch: !purchasesAreOpen,
+      ? { id: 'gv-import', words: 'Import (premium)', onAction: () => onNavigate?.('pricing'),
         hint: 'Cartographer can import settlements.' }
       : dossier.importable && !signedIn && !ownedSave
         ? { id: 'gv-import', words: 'Import', onAction: signIn }
@@ -297,41 +296,9 @@ export default function GalleryDetail({
             <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Your gallery listing
             </div>
-            {/* The listing editor (image crop, description, tags, visibility) is a
-                full authoring form, so on mobile it defers to desktop. The public
-                dossier below stays fully readable, and its actions stay live,
-                so a mobile owner can still read and act on their listing. */}
-            {isMobile ? (
-              <DesktopOnlyGate
-                title="Edit your listing on a larger screen"
-                message={null}
-              />
-            ) : (
-              <ShareToGallery
-                saveId={ownedSave.id}
-                isPublic={ownedSave.is_public}
-                publicSlug={ownedSave.public_slug}
-                visibility={ownedSave.visibility}
-                unlistedSlug={ownedSave.unlisted_slug}
-                campaignState={ownedSave.campaignState}
-                settlement={ownedSave.settlement}
-                galleryDescription={ownedSave.gallery_description}
-                gallerySummary={ownedSave.gallery_summary}
-                galleryTitle={ownedSave.gallery_title}
-                galleryImageUrl={ownedSave.gallery_image_url}
-                galleryImageAlt={ownedSave.gallery_image_alt}
-                galleryTags={ownedSave.gallery_tags}
-                galleryShareNarrated={ownedSave.gallery_share_narrated}
-                galleryShareDm={ownedSave.gallery_share_dm}
-                galleryImportable={ownedSave.gallery_importable}
-                galleryMemberOverrides={ownedSave.gallery_member_overrides}
-                // Re-fetch the dossier in place after a save so the public view
-                // reflects the new narrated / DM-visibility choices — WITHOUT a full
-                // page reload (which would land on a fresh gallery URL where saves
-                // aren't hydrated, dropping this very card until you navigate away).
-                onSaved={() => { if (dossier?.slug) onOpen?.(dossier.slug, { replace: true }); }}
-              />
-            )}
+            {/* EDIT PAGE 1 (U2b; the chair's ruling of 17:10 UTC, point 2): the old share panel goes, a second door with no press;
+                one press leads to the town's own page with the Community tab's Sharing open. */}
+            <SharingPress saveId={ownedSave.id} />
           </div>
         )}
         <section style={{ minWidth: 0 }}>

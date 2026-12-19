@@ -1,0 +1,9 @@
+/* GENERATED, do not hand-edit. The late inks, projected from
+   src/design/organic/index.js#organicLateCssRootBlock (LATE_INSTRUMENT in instruments.js).
+   Regenerate: node scripts/gen-organic-vars.mjs
+   Drift-guarded by tests/design/organicVars.test.js. Read by the LATE sheet alone
+   (styles/blot.css imports it), never by the first paint. */
+:root {
+  --oc-btn-blotgrey: #706A5C;
+  --oc-btn-blotgreyink: #FBF5E6;
+}

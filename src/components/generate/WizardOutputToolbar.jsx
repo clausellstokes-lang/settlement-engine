@@ -88,8 +88,10 @@ export function WizardOutputToolbar({
         // floats and scrolls away with the page. zIndex 40 keeps it and its "⋯" menu above the dossier and the
         // feather's hang layer (35), and below the header (z:50), which wins the overlap as the page scrolls under it.
         // THE NAME FIRST ON THE DARK (DRAFT ACTIONS 8, S4; S1's rule on this tree): no "Back" before it, its left edge on the search
-        // line's, the bar's left padding the search row's inset.
-        paddingLeft: '0.5rem',
+        // line's, the bar's left padding the search row's inset: the saved bar's (organic/dossierBar.css, clamp(1rem, 4%, 2.5rem),
+        // since CURES REDS 1 moved the inset from 0.5rem), and the card's one-pixel edge, which this bar stands outside of
+        // (CURES BROWSER 3; e2e/draft-bar-name-first.spec.js).
+        paddingLeft: 'calc(1px + clamp(1rem, 4%, 2.5rem))',
         position: 'relative', zIndex: 40,
       }}
     >

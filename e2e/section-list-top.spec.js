@@ -1,5 +1,7 @@
 /**
- * "TOP", THE SECTION LIST'S FIRST ENTRY (the owner's words of 2026-12-15, X-2 point 3 (b) (ii); DRAFT ACTIONS 7, unit (a)).
+ * "TOP", THE SECTION LIST'S FIRST ENTRY (the owner's words of 2026-12-15, X-2 point 3 (b) (ii); DRAFT ACTIONS 7, unit (a)). ITS WORDS
+ * READ "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19, "Tabs should be renamed to pages"; was "Top"): the three
+ * pins of its words below are re-aimed; nothing else of the file changed.
  * The list gains a first entry, "Top", in the box and in the phone's "Jump to" menu, drawn as the other entries. Pressed, the page
  * goes to its very top as the list's own jumps move, and the keyboard's focus goes to the selected tab; it is never the current
  * entry (the mark and the menu's value stay on a section). Where no list is drawn, none is added (held by
@@ -51,7 +53,7 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     const list = page.locator('aside.lk-dr nav.lk-sl-list');
     await expect(list).toBeVisible();
     const first = list.locator('ol > li').first().locator('a');
-    await expect(first).toHaveText('Top');
+    await expect(first).toHaveText('Pages');
     // drawn as the other entries: the same tag, size, weight, ink and line as a section entry that is not the current one
     const look = await list.locator('ol > li a').evaluateAll((as) => [as[0], as.slice(1).find((a) => !a.hasAttribute('aria-current'))].map((a) => { const s = getComputedStyle(a); return [a.tagName, s.fontSize, s.fontWeight, s.color, s.lineHeight].join('|'); }));
     expect(look[0]).toBe(look[1]);
@@ -72,12 +74,12 @@ test.describe('"Top", the section list\'s first entry (X-2 point 3 (b) (ii))', (
     await madeDraftWithList(page);
     const select = page.locator('.lk-sl-jump select.lk-sl-select');
     await expect(select).toBeVisible();
-    await expect(select.locator('option').first()).toHaveText('Top');
+    await expect(select.locator('option').first()).toHaveText('Pages');
     const before = await select.inputValue();
     expect(before).not.toBe('#top');
     await page.evaluate(() => window.scrollTo(0, 900));
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(300);
-    await select.selectOption({ label: 'Top' });
+    await select.selectOption({ label: 'Pages' });
     await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 5_000 }).toBe(0);
     expect(await focusIsSelectedTab(page)).toBe(true);
     await expect.poll(() => select.inputValue()).not.toBe('#top');

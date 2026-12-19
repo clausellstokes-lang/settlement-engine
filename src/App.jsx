@@ -36,6 +36,7 @@ import {
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
+import { paperOffsets } from './design/paperNumber.js';
 import NavFlowArrow from './components/nav/NavFlowArrow.jsx';
 import ArrowHeader from './components/nav/ArrowHeader.jsx';
 import { FULL_MIN_VIEWPORT } from './components/nav/arrowGeometry.js';
@@ -94,6 +95,15 @@ const EditModeShell = lazy(() => import('./components/edit/EditModeShell.jsx'));
 // before the reference pages"). The bar's own top rule, written once and read twice, so
 // the divider is the same ink as the edge above it and the raw-colour budget is unmoved.
 const BAR_RULE = '1px solid rgba(160,118,42,0.25)';
+
+// THE PHONE BAR'S SEAT (L28, Y-17 point 2 (c)): every seat of the bar below 1024 px, the back-to-top seat with them, is
+// drawn by this one component, so the bar spends one raw button where it spent two. The seats keep the bar's ruled
+// look (CURES LOOK 1, unit (22) item 1): the house Button adds its own press motion and classes, so it is not used
+// here. The markup is the same as when each seat wrote its own element: `type` first, then the seat's own props in
+// the order it passes them; tests/components/navFlowArrows.test.jsx pins it.
+function PhoneBarSeat({ children, ...seat }) {
+  return <button type="button" {...seat}>{children}</button>;
+}
 
 // ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
 // 2026-12-06). When the route's boundary shows its box the tab kept the route's own
@@ -586,6 +596,10 @@ export default function App() {
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
   const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
+  // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
+  // the same edge every time.
+  const paper = pageBg.ground === 'wash' && typeof window !== 'undefined' ? paperOffsets(window.location.pathname) : null;
 
   return (
     <>
@@ -607,13 +621,13 @@ export default function App() {
           // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
           // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
           pageBg.ground === 'wash' ? 'page-wash' : '',
-        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-paper={paper ? '' : undefined}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
         // `none` until the route settles (routeSettled above): `.page-bg` already
         // falls back to none, so the gradient still paints and only the IMAGE waits.
-        style={{ '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
+        style={{ ...(paper && { '--paper-ol': `${paper.l}px`, '--paper-or': `${paper.r}px`, '--paper-ot': `${paper.t}px`, '--paper-ob': `${paper.b}px` }), '--page-bg': routeSettled ? pageBg.url : 'none', position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? undefined : BOTTOM_NAV_H }}
       >
 
         {/* ── The header: the owner's arrow painting (components/nav/ArrowHeader.jsx),
@@ -658,9 +672,8 @@ export default function App() {
               // the flow chevrons carry the same reading without a rule.
               const opensReference = isMobile && i === referenceFrom;
               return (
-                <button
+                <PhoneBarSeat
                   key={id}
-                  type="button"
                   onClick={() => handleNavClick(id)}
                   aria-current={active ? 'page' : undefined}
                   style={{
@@ -719,7 +732,7 @@ export default function App() {
                       Realm is not a seat, so only the first draws and the hairline above
                       says where the working pair ends. */}
                   <NavFlowArrow from={id} to={mobileNav[i + 1]?.id} active={active} />
-                </button>
+                </PhoneBarSeat>
               );
             })}
             {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
@@ -728,7 +741,7 @@ export default function App() {
                 floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
                 UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
                 collapses the fade under reduced motion). */}
-            {isMobile && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</button>}
+            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 

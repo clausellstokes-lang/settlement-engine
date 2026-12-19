@@ -27,7 +27,7 @@ import { deitySnapshotFrom } from '../../../domain/deitySnapshot.js';
 import { MUTED, sans, FS } from '../../theme.js';
 import Button from '../../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../../lib/launchGate.js';
+import { purchasesOpen, customContentShown } from '../../../lib/launchGate.js';
 import { navigate } from '../../../hooks/useRoute.js';
 import { Field } from './Field.jsx';
 import { selectStyle } from './EventComposerConstants.js';
@@ -109,6 +109,9 @@ function UpsellOrEmpty({ label, prompt, canUseCustom, hasDeities, setPurchaseMod
     );
   }
   if (!hasDeities) {
+    // Its one control opens the custom content page: while the build hides that page
+    // (lib/launchGate.js customContentShown) the control and its sentence are not drawn.
+    if (!customContentShown()) return null;
     return (
       <Field label={label}>
         <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5, maxWidth: 320 }}>

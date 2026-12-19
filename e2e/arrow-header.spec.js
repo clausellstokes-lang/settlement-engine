@@ -40,6 +40,9 @@
 import { chromium, test, expect } from '@playwright/test';
 import { layoutArrow } from '../src/components/nav/arrowGeometry.js';
 import { barNav } from '../src/lib/routes.js';
+import { customContentShownInBuild } from './support/launchControls.js';
+
+const CUSTOM_SHOWN = customContentShownInBuild();
 
 /** Sub-pixel slack for comparisons between independently snapped boxes. */
 const EPS = 0.1;
@@ -236,7 +239,7 @@ test.describe('desktop (Chromium)', () => {
     }
     expect(seen).toEqual([
       'Skip to content', 'SettlementForge home',
-      'Create', 'Library', 'Realm', 'Compendium', 'Gallery', 'About',
+      'Forge', 'Library', 'Realm', 'Compendium', 'Gallery', 'About',
       'Sign in',
     ]);
   });
@@ -248,7 +251,7 @@ test.describe('desktop (Chromium)', () => {
     await settleHeader(page);
     const routes = [
       ['Library', '/settlements'], ['Compendium', '/compendium'], ['Gallery', '/gallery'],
-      ['About', '/about/what-this-is'], ['Realm', '/realm'], ['Create', '/create'],
+      ['About', '/about/what-this-is'], ['Realm', '/realm'], ['Forge', '/forge'],
     ];
     for (const [label, path] of routes) {
       await page.locator('header nav button', { hasText: label }).click();
@@ -259,18 +262,41 @@ test.describe('desktop (Chromium)', () => {
 
   // THE OWNER, 2026-11-10 (ruling H3): "clicking the compendium tab when not on the
   // main compendium page brings you back to the main compendium page."
-  test('Compendium from a compendium sub-page returns to the landing', async ({ page }) => {
+  if (CUSTOM_SHOWN) test('Compendium from a compendium sub-page returns to the landing', async ({ page }) => {
     await freshPage(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const sub of ['/compendium/institutions', '/compendium/custom', '/compendium/tier-thorp']) {
       await page.goto(sub, { waitUntil: 'domcontentloaded' });
       await settleHeader(page);
-      await expect(page.getByRole('button', { name: /^Back$/ })).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toBeVisible({ timeout: 15_000 });
       await page.locator('header nav button', { hasText: 'Compendium' }).click();
       await expect(page).toHaveURL(/\/compendium$/);
       await expect(page.getByRole('navigation', { name: 'Compendium sections' })).toBeVisible();
-      await expect(page.getByRole('button', { name: /^Back$/ })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toHaveCount(0);
     }
+  });
+
+  // THE OWNER, 2026-12-19: "Hide the custom content button and page" (src/lib/launchGate.js customContentShown). While the
+  // build hides it, the same guarantee on the two sub-pages that stand, and the custom content page's address lands on the
+  // landing itself, its address replaced. The branch is read from the build's own settings (e2e/support/launchControls.js).
+  if (!CUSTOM_SHOWN) test('Compendium from a compendium sub-page returns to the landing; the hidden custom content page lands there', async ({ page }) => {
+    await freshPage(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const sub of ['/compendium/institutions', '/compendium/tier-thorp']) {
+      await page.goto(sub, { waitUntil: 'domcontentloaded' });
+      await settleHeader(page);
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toBeVisible({ timeout: 15_000 });
+      await page.locator('header nav button', { hasText: 'Compendium' }).click();
+      await expect(page).toHaveURL(/\/compendium$/);
+      await expect(page.getByRole('navigation', { name: 'Compendium sections' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toHaveCount(0);
+    }
+    await page.goto('/compendium/custom', { waitUntil: 'domcontentloaded' });
+    await settleHeader(page);
+    await expect(page.getByRole('navigation', { name: 'Compendium sections' })).toBeVisible({ timeout: 15_000 });
+    await expect(page).toHaveURL(/\/compendium$/);
+    await expect(page.getByRole('button', { name: /^Back to the Compendium$/ })).toHaveCount(0);
+    await expect(page.locator('a[href="/compendium/custom"]')).toHaveCount(0);
   });
 
   // RE-AIMED (DRAFT ACTIONS 8, S4; the chair's word of 22:20 UTC, replacing "on a pinned dossier toolbar the Back button is painted

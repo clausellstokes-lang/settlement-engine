@@ -33,6 +33,11 @@
 .sg .pr-h3-gap { margin-top: var(--space-7, 32px); }
 .sg .pr-none { color: var(--oc-ink-secondary); }  /* a plan's missing cell: the hyphen (row 61, ruled) */
 .sg .pr-packs, .sg .pr-tasks { max-width: 44rem; }
+/* PRICING FILLS ITS PAPER (CURES AFTER 12, unit C4; the chair's rule for narrow and wide, Z-14 point 5, written in
+   src/config/pageBackgrounds.js): Pricing is a wide page, so its three tables take the sheet's whole box. The grammar's table
+   cap (siteGrammar.css `.sg .sg-table`, 44rem) stood over the two caps above, which never drew; this rule outranks it. The prose
+   keeps the reading line. Layout alone: no word, figure, price or order moves. */
+.sg .sg-table.pr-plans, .sg .sg-table.pr-packs, .sg .sg-table.pr-tasks { max-width: none; }
 .sg .pr-packs .pr-buy { width: 15rem; padding-right: 0; padding-left: var(--space-6, 24px); }
 .sg .pr-packs td, .sg .pr-packs th { vertical-align: middle; }
 

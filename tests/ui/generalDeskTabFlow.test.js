@@ -414,9 +414,10 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       }));
       // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the section is the kit's section fold, its head the fold's summary,
       // spelled in the owner's case (deviceChoices :: headCase); the section is the fold.
-      const header = [...container.querySelectorAll('summary')].find((b) => (b.textContent || '').includes('Systems health'));
+      // RE-AIMED BY CURES AFTER 12 (C7, Z-15 point 5): the section does not fold; its head is the head's line, its host the section.
+      const header = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => (b.textContent || '').includes('Systems health'));
       expect(header, `${town.name}: the Systems Health section is gone`).toBeTruthy();
-      const host = header.closest('details');
+      const host = header.closest('.lk-secfold');
       const text = host.textContent || '';
       // THE BARS AND THEIR LABELS STILL RENDER — the datum was never the stack.
       for (const label of BAR_LABELS.slice(0, 3)) expect(text, `${town.name}: the ${label} bar is gone`).toContain(label);

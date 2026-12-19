@@ -33,6 +33,7 @@ vi.mock('../../src/lib/launchGate.js', () => ({
   purchasesOpen: () => gate.open,
   PURCHASES_CLOSED_CODE: 'purchases_not_open',
   purchasesClosedError: () => new Error('closed'),
+  launchControlsShown: () => true, // the launch-locked controls drawn (the owner's word of 2026-12-18)
 }));
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: null }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));

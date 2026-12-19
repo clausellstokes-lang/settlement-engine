@@ -49,6 +49,11 @@ afterEach(() => {
 beforeEach(() => {
   try { localStorage.clear(); } catch { /* jsdom always has it */ }
 });
+// THE SURVEYOR'S BUTTON SWITCH (src/lib/launchGate.js surveyorButtonShown; the owner, 2026-12-19: "Hide the ask the surveyor
+// button for now"): every case above the last describe holds the door as it is drawn when the build shows the tab, its
+// assertions as they were; the last describe holds the hidden branch (the build as it is).
+beforeEach(() => { vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true'); });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 const { storeRef, entitledRef, mobileRef, invokeRef, compileRef } = vi.hoisted(() => ({
   storeRef: { current: { auth: {} } },
@@ -803,5 +808,33 @@ describe('SurveyorDoor — mobile: the keyboard inset and the bottom sheet', () 
     mobileRef.current = true;
     openDoor();
     expect(chat().style.getPropertyValue('--sf-door-kbd-inset')).toBe('0px');
+  });
+});
+
+describe('SurveyorDoor: the tab hidden until the owner opens it (VITE_SURVEYOR_BUTTON_SHOWN unset, the build as it is)', () => {
+  beforeEach(() => { vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', ''); });
+
+  it('the switch hides unless the build says exactly true, and purchases opening does not bring it back', async () => {
+    const { surveyorButtonShown } = await import('../../src/lib/launchGate.js');
+    expect(surveyorButtonShown({ VITE_SURVEYOR_BUTTON_SHOWN: 'true' })).toBe(true);
+    for (const v of [undefined, '', 'false', 'TRUE', '1']) expect(surveyorButtonShown({ VITE_SURVEYOR_BUTTON_SHOWN: v }), String(v)).toBe(false);
+    expect(surveyorButtonShown(null)).toBe(false);
+    expect(surveyorButtonShown({ VITE_PURCHASES_OPEN: 'true', VITE_LAUNCH_CONTROLS_SHOWN: 'true' })).toBe(false);
+  });
+
+  it('an entitled user meets no "Ask the Surveyor" tab, and nothing of the door is drawn', () => {
+    setEntitled(true);
+    render(<SurveyorDoor />);
+    expect(screen.queryByRole('button', { name: /ask the surveyor$/i })).toBeNull();
+    expect(screen.queryByText('Ask the Surveyor')).toBeNull();
+    expect(screen.queryByRole('dialog', { name: 'The Surveyor' })).toBeNull();
+    expect(screen.queryByLabelText(/ask the surveyor about this page/i)).toBeNull();
+  });
+
+  it('shown by the switch, the same user meets the tab again (control)', () => {
+    vi.stubEnv('VITE_SURVEYOR_BUTTON_SHOWN', 'true');
+    setEntitled(true);
+    render(<SurveyorDoor />);
+    expect(doorTab().getAttribute('aria-label')).toBe('Ask the Surveyor');
   });
 });

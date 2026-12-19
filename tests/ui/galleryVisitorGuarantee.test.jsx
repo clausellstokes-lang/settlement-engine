@@ -25,7 +25,7 @@
  * out, opens the sign-in pop-up that exists.
  */
 import React, { act } from 'react';
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, onTestFinished, test, vi } from 'vitest';
 import { cleanup, render, fireEvent, screen, within } from '@testing-library/react';
 
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
@@ -55,6 +55,7 @@ vi.mock('../../src/components/OutputContainer.jsx', async () => {
 
 import { useStore } from '../../src/store/index.js';
 import { listedMakerOf } from '../../src/lib/publicIdentity.js';
+import { swatch } from '../../src/components/theme.js';
 
 const FIXTURE = Object.freeze({
   id: 'zqid-0001', slug: 'zqslug-town', name: 'Zqtitle Listing',
@@ -160,6 +161,7 @@ describe('each control the ruling moves or renames', () => {
   test('the bar carries no living world\'s figure (51), and at its right end the day it was shared, the count of views and (53) the count of comments', async () => {
     const c = await page(SIGNED_OUT);
     const bar = c.container.querySelector('[data-dark-bar]');
+    // anchored: the bar's whole text is asserted exactly below, day, views and comments
     expect(bar.textContent).not.toContain('Living world'); // RE-AIMED (51), the owner's word of 2026-12-16: was toContain('Living world 61')
     const end = [...bar.querySelectorAll('.lk-db__end > :not(.lk-db__dot)')].map((s) => s.textContent);
     // V2 (the chair's order of 01:07 UTC on 2026-12-16): the count of views beside the day, in the same letters
@@ -192,7 +194,7 @@ describe('each control the ruling moves or renames', () => {
     expect(line.querySelector('.lk-db__makername').textContent).toBe('Zqmaker Name');
     const circle = line.querySelector('[data-testid="public-avatar-letter"]');
     expect(circle.getAttribute('aria-hidden')).toBe('true');
-    expect(circle.style.boxShadow).toContain('#c8a44a'); // PublicAvatar's gold ring
+    expect(circle.style.boxShadow).toContain(swatch['#C9A24C']); // PublicAvatar's gold ring: the house's named gold (the chair, 17:03 UTC on 2026-12-18)
     expect(line.querySelector('img')).toBeNull();
     // the facts line beneath it, at the same right end
     expect(line.nextElementSibling.classList.contains('lk-db__end')).toBe(true);
@@ -228,8 +230,9 @@ describe('each control the ruling moves or renames', () => {
   test('(53) no lower sheet and no "Comments" tail: the Community tab\'s pages are handed to the dossier, in order', async () => {
     const c = await page(SIGNED_IN, { ...FIXTURE, moreByCreator: [{ slug: 'zq-other', name: 'Zqother Town', tier: 'village' }] });
     const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
-    expect(links[0][0]).toBe('Top');
-    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Top" is asserted on the line above
+    // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's word of 2026-12-19, "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
+    expect(links[0][0]).toBe('Pages');
+    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Pages" is asserted on the line above
     expect(c.container.querySelector('.gv-sheet')).toBeNull();
     const visit = handed.at(-1).rail.visit;
     expect(visit.tail ?? null).toBeNull();
@@ -264,6 +267,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     const c = await page(SIGNED_IN);
     expect(actionWords(c)).toEqual(['Import', 'Like', 'Copy link', 'How it was made', 'Report']);
     // the like's mark (the owner's word of 2026-12-16: a thumbs-up outline, the up arrow being the fold's): the shared ink mark, unspoken
@@ -280,6 +285,7 @@ describe('each control the ruling moves or renames', () => {
     for (const auth of [SIGNED_IN, SIGNED_OUT]) {
       const c = await page(auth, { ...FIXTURE, importable: false });
       expect(actionWords(c)).toEqual(['Like', 'Copy link', 'How it was made', 'Report']);
+      // anchored: the actions are asserted exactly on the line above
       expect(c.container.textContent).not.toMatch(/forge your own/i);
       cleanup();
     }
@@ -292,6 +298,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('signed out, Import, Vote and Report open the sign-in pop-up that exists', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     for (const words of ['Import', 'Like', 'Report']) {
       const c = await page(SIGNED_OUT);
       const press = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent === words);
@@ -308,6 +316,7 @@ describe('each control the ruling moves or renames', () => {
     expect(sheet.querySelector('h2').textContent).toBe('Description');
     expect(sheet.textContent).toContain('Zqdesc maker words');
     expect(sheet.textContent).toContain('zqtagone');
+    // anchored: the sheet's description and tag are asserted present just above
     expect(sheet.textContent).not.toContain('views'); // V2: the count of views stands on the bar
     const comments = c.container.querySelector('[data-community="community_comments"] #gallery-comments');
     expect(comments).not.toBeNull();
@@ -315,6 +324,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('V4 STRUCK BY THE OWNER (the chair\'s message of 03:49 UTC on 2026-12-16): no button at the settlement sheet\'s foot; the first Actions line carries its control in all four cases', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     // nothing stands between the settlement's page and the lower sheet (RE-AIMED (50): both in the box's column, the sheet right
     // after the tab's page; was: the two sheets as siblings in the page's body)
     let c = await page(SIGNED_IN);
@@ -350,6 +361,8 @@ describe('each control the ruling moves or renames', () => {
   test('(51) no Gallery view and no visitor\'s page prints "Living world"', async () => {
     for (const auth of [SIGNED_OUT, SIGNED_IN]) {
       const c = await page(auth);
+      expect(actionWords(c)).toContain('Like');
+      // anchored: the page's actions are asserted drawn on the line above
       expect(c.container.textContent).not.toMatch(/Living world/i);
       expect(c.container.querySelector('[aria-label^="Aliveness"]')).toBeNull();
       cleanup();
@@ -359,6 +372,8 @@ describe('each control the ruling moves or renames', () => {
     const { join } = await import('node:path');
     const dir = join(process.cwd(), 'src/components/gallery');
     const files = [...readdirSync(dir).filter((f) => /\.jsx?$/.test(f)).map((f) => join(dir, f)), join(process.cwd(), 'src/components/GalleryPage.jsx')];
+    expect(files.length).toBeGreaterThan(1);
+    // anchored: the files are read from disk and counted on the line above; readFileSync throws on a missing one
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/Living world|AlivenessBadge/);
   });
 

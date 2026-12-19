@@ -13,6 +13,7 @@
  */
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 
 const { storeRef, composer } = vi.hoisted(() => ({ storeRef: { current: {} }, composer: { loads: 0 } }));
 vi.mock('../../src/store/index.js', () => {

@@ -19,7 +19,7 @@ import React from 'react';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads, SERVED_OWNER } from './servedRecordPglite.js';
+import { servedRoads, SERVED_OWNER, opensAny } from './servedRecordPglite.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
@@ -101,6 +101,7 @@ async function serve(rec, { eventLog = [], overrides = null } = {}) {
   const slug = r.gallery.public_slug;
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = coalesce($2::jsonb, gallery_member_overrides) where public_slug = $1',
     [slug, overrides ? JSON.stringify(overrides) : null]);
+  if (opensAny(overrides)) await served.press(slug); // 225 (Y-4 point 4): an opening reaches readers at the press; a hide acts at once
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.onLink(`${slug}-link`, () => served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d));
   const map = await served.anon(async () => (await served.q('select public.get_gallery_map($1) as out', [`${slug}-map`]))[0].out);
@@ -115,6 +116,10 @@ async function serveWithoutCure(rec, opts) {
   try {
     await db.exec(`create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[], before jsonb default null) returns jsonb language sql immutable as $$ select value $$;
       create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb) returns jsonb language sql immutable as $$ select overrides $$;`);
+    // 225 (E1 card by card, the chair's ruling of 08:29 UTC): the base also stands without the cut of closed cards' addresses
+    if ((await served.q("select to_regprocedure('public._closed_addresses_cut(jsonb, text[], jsonb)') is not null as on"))[0].on) {
+      await db.exec('create or replace function public._closed_addresses_cut(ov jsonb, closed text[], served jsonb) returns jsonb language sql immutable as $$ select ov $$;');
+    }
     return await serve(rec, opts);
   } finally { await db.exec('rollback'); }
 }

@@ -115,6 +115,7 @@ describe('the one list: the walker', () => {
   test('anti-vacuity: the reach holds the strings and the shell, and leaves out a settlement\'s page', () => {
     expect(FILES.length).toBeGreaterThan(300);
     for (const f of ['src/copy/en.js', 'src/components/AccountMenu.jsx', 'src/components/HowToUse.jsx']) expect(FILES).toContain(f);
+    // anchored: FILES is asserted above to hold over 300 files and three named ones
     expect(FILES).not.toContain('src/components/OutputContainer.jsx');
     expect(FILES.some((f) => f.startsWith('src/components/dossier/'))).toBe(false);
   });
@@ -145,6 +146,7 @@ describe('the one list: the walker', () => {
       const planted = `export const PLANTED = { line: ${JSON.stringify(plant)} };\n`;
       expect(hitsOf(planted, 'planted.js').map((h) => h.rule), `${id} misses its plant`).toContain(id);
       const curedSrc = `export const CURED = { line: ${JSON.stringify(cured)} };\n`;
+      // anchored: the same rule's plant is asserted caught on the line above, so the hit list is live
       expect(hitsOf(curedSrc, 'cured.js').map((h) => h.rule), `${id} catches its cured line`).not.toContain(id);
     }
     expect(hitsOf('export const LOG = "[SettlementsPanel] fork failed:";\n', 'log.js')).toEqual([]);

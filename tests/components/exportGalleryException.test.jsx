@@ -11,6 +11,7 @@
  * publishes; and the gate's own gallery answer (LaunchGatedExport `gallery`) is open.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { applyButton, choose } from '../helpers/shareChoice.js';
 

@@ -34,6 +34,48 @@ export function purchasesOpen(env = import.meta.env) {
 }
 
 /**
+ * Whether the launch-locked controls are drawn in this build. THE OWNER (2026-12-18): "For now we
+ * can hide the purple buttons because that's for launch". So while purchases are closed a control
+ * that only launch opens is not drawn, and the launch skin is drawn nowhere, unless the build
+ * carries VITE_LAUNCH_CONTROLS_SHOWN=true (a missing, empty or misspelled value hides them). Once
+ * purchases are open it hides nothing: at launch the one value of purchasesOpen opens everything.
+ * This changes what is drawn and nothing else: purchasesOpen and the checkout's refusal stand.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function launchControlsShown(env = import.meta.env) {
+  const flags = /** @type {{ VITE_LAUNCH_CONTROLS_SHOWN?: unknown } | null | undefined} */ (env);
+  return purchasesOpen(env) || (Boolean(flags) && flags?.VITE_LAUNCH_CONTROLS_SHOWN === 'true');
+}
+
+/**
+ * Whether the Compendium's custom content tile and page are drawn in this build. THE OWNER
+ * (2026-12-19): "Hide the custom content button and page". Hidden unless the build carries
+ * VITE_CUSTOM_CONTENT_SHOWN=true (a missing, empty or misspelled value hides them): no tile on the
+ * Compendium's front page, its addresses land on the front page, and a control whose one job is to
+ * open it is not drawn. Shown, everything is as it was, its door (lib/underDevelopment.js) included.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function customContentShown(env = import.meta.env) {
+  const flags = /** @type {{ VITE_CUSTOM_CONTENT_SHOWN?: unknown } | null | undefined} */ (env);
+  return Boolean(flags) && flags?.VITE_CUSTOM_CONTENT_SHOWN === 'true';
+}
+
+/**
+ * Whether the "Ask the Surveyor" tab at the window's left edge is drawn in this build. THE OWNER
+ * (2026-12-19): "Hide the ask the surveyor button for now". Hidden unless the build carries
+ * VITE_SURVEYOR_BUTTON_SHOWN=true (a missing, empty or misspelled value hides it); purchases opening
+ * does not bring it back: the owner opens it by hand. Only the tab goes; what it opens stands.
+ * @param {unknown} [env] the build env, import.meta.env by default (a seam for tests)
+ * @returns {boolean}
+ */
+export function surveyorButtonShown(env = import.meta.env) {
+  const flags = /** @type {{ VITE_SURVEYOR_BUTTON_SHOWN?: unknown } | null | undefined} */ (env);
+  return Boolean(flags) && flags?.VITE_SURVEYOR_BUTTON_SHOWN === 'true';
+}
+
+/**
  * The refusal startCheckout throws while purchases are closed.
  * @returns {Error & { code: string }}
  */

@@ -243,10 +243,13 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     const dom = run('look-f3-economics-city');
     const { window } = dom; const doc = window.document;
     const flows = doc.getElementById('economics-flows');
-    expect(flows.closest('details').open).toBe(false); // shut on first paint, as the live section is
+    // RE-AIMED BY CURES AFTER 12 (C7, Z-15 point 5): a settlement's section does not fold, so the head stands in no disclosure
+    // on first paint or after the jump (OLD: shut on first paint, opened by the link).
+    expect(flows.closest('details')).toBeNull();
+    expect(flows.closest('.lk-secfold').querySelector(':scope > .lk-secfold__body'), 'the body stands').toBeTruthy();
     doc.querySelector('nav.lk-f3-list a[href="#economics-flows"]').click();
     await new Promise((r) => setTimeout(r, 5));
-    expect(flows.closest('details').open).toBe(true);
+    expect(flows.closest('details')).toBeNull();
     expect(doc.activeElement).toBe(flows);
     expect(window.location.hash).toBe('#economics-flows');
     const select = doc.querySelector('#lk-f3-jump');

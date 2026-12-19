@@ -27,8 +27,11 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-const LOOP_CAPTION = 'The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.';
-const TICK_CAPTION = 'A seed, your constraints and the prior state feed one deterministic tick.';
+// RE-AIMED (CURES AFTER 7, L43): the two captions as STRICT H 1 built them (docs/chair/2026-12-14/twentieth/strict/H/TABLE.md rows 8
+// and 24), accepted; were 'The simulator derives the dossier; ... the next turn.' and 'A seed, your constraints and the prior state
+// feed one deterministic tick.'
+const LOOP_CAPTION = 'Your conditions forge the dossier; the dossier draws the maps; AI writes the narration from it; play sets the next conditions.';
+const TICK_CAPTION = 'Your conditions and what came before go in; the same start always forges the same settlement.';
 
 async function plates() {
   const About = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
@@ -48,7 +51,8 @@ describe("the five steps' drawing on \"What this is\" (LOOK SITE 5, find (f))", 
     expect(loop).toBeTruthy();
     expect(tick).toBeTruthy();
     const steps = [...loop.querySelectorAll('svg[role="img"] text')].map((t) => t.textContent.trim());
-    for (const word of ['Simulator', 'Dossier', 'Maps', 'AI', 'Play', 'play sets the next constraints']) {
+    // RE-AIMED (CURES AFTER 7, L43; STRICT H 1 rows 10 and 13): 'Simulator' is 'Forge', the arc 'play sets the next conditions'
+    for (const word of ['Forge', 'Dossier', 'Maps', 'AI', 'Play', 'play sets the next conditions']) {
       expect(steps).toContain(word);
     }
   });

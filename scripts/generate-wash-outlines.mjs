@@ -37,6 +37,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
 import { semantic, color } from '../src/design/tokens.js';
+import { paperParams, paperUrl, paperStripSvg, PAPER_STRIP } from '../src/design/paperEdge.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -113,6 +114,48 @@ export const SETTINGS = Object.freeze({
   // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
   // dark bars' own noise and head band. It has no ends and no foot.
   strip: Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [0, 0], head: [34, 34], foot: [0, 0], strip: true, every: true }),
+  // THE FORGING SCREEN'S PAPER (FORGING 1; the twenty-second chair's Y-23 point 3 and drawings/FORGING-BOX.md, "THE EDGE,
+  // TIGHTER"): the paper under the forging screen's words over the journey film dissolves in about half the distance the
+  // pages' paper does and still wanders, by a steeper slope and a third octave inside shorter bands, in place of the one
+  // profile; the frequency by this script's own rule, 0.28 over the mean side band (60 px). A mask, as the pages' own.
+  forging: Object.freeze({ ...FINAL, slope: 1.5, amp: 1.2, oct: 3, f: +(0.28 / 60).toFixed(5), side: [56, 64], head: [44, 50], foot: [52, 60] }),
+  // THE LANDING'S FOG (LANDING FOG 1; the owner's order of 00:32 UTC on 2026-12-19, the twenty-third chair's Z-11 point 8):
+  // each scene of Home's lower part ends at its head and its foot in a fog bank and a layer of wisps ahead of it, never in a
+  // straight line. Written into Home's file (`of`), one image per scene, edge and layer, each seeded by the page's name, the
+  // scene, the edge and the layer, so no two edges are alike. An image is as wide as the window and as tall as its band
+  // (the late sheet sizes it, src/styles/siteLate.css), its field running from nothing at the band's outer end to full at its
+  // inner end over the image's whole height. `head`: the band above the scene (outer end up); `foot`: below it (outer end
+  // down). The dark scene's head masks the scene's own picture, which comes up through it (the chair's (F6)). The bank
+  // keeps the one profile (slope 0.7, amplitude 0.9); a foot's bank (`foot`) a longer wave across with a third octave, so
+  // no stretch of its underside runs straight (the chair's look at the first scene's foot, (F6) point 3); the wisps are
+  // patchier (a steeper slope, a larger amplitude, a finer and more octaved noise) and thin away over the inner `fade` of
+  // their band, so they lie ahead of the bank and never thicken it.
+  'home-fog': Object.freeze({
+    of: 'home',
+    fog: Object.freeze({
+      scenes: Object.freeze({
+        forge: ['head', 'foot'], voice: ['head', 'foot'], realm: ['head', 'foot'], commons: ['head', 'foot'], closer: ['head'],
+      }),
+      bank: Object.freeze({ slope: 0.7, amp: 0.9, f: [0.0032, 0.0065], oct: 2 }),
+      foot: Object.freeze({ slope: 0.7, amp: 0.9, f: [0.0022, 0.0065], oct: 3 }),
+      wisp: Object.freeze({ slope: 1, amp: 1.4, f: [0.0062, 0.013], oct: 3, fade: 0.45, on: ['head', 'foot'] }),
+    }),
+  }),
+  // THE LANDING'S FOUR SHEETS, EACH ITS OWN EDGE (PAPER 1, unit P1; the owner's orders of 2026-12-19, the twenty-third chair's
+  // Z-14 point 3): each cream scene's sheet (`.sf-home-sheet`) takes an outline of its own from the one recipe
+  // (src/design/paperEdge.js), keyed by the scene, written into Home's file (`of`) as `--paper-<scene>`. Its bands
+  // reach as far past the sheet's box as Home's own outline does (the page's `--wash-dl` and the rest, so no box moves) and
+  // run on inward over `inward` px of the sheet's padding (36 px at the sides, 32 at the head and foot), so the fade is
+  // longer and still ends outside the content's box; each sheet draws its own inward reach from its own number.
+  'home-paper': Object.freeze({
+    of: 'home',
+    sheets: Object.freeze(['forge', 'voice', 'realm', 'commons']),
+    inward: Object.freeze({ side: [24, 32], head: [20, 28], foot: [20, 28] }),
+  }),
+  // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2): the four strips of edge, one a side, written into every page's file
+  // (`every`) as `--paper-strip-l`, `-r`, `-t` and `-b`, from the one recipe. A page shifts each along its side by its own
+  // number (src/App.jsx, from its address), and its sheet is the solid paper less the four (src/styles/siteWash.css).
+  'paper-strips': Object.freeze({ every: true, strips: Object.freeze(['l', 'r', 't', 'b']) }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -212,6 +255,58 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
 
+/** One image of the landing's fog (`home-fog`): the outline's own recipe (the field, the noise under its envelope, the
+ *  clamp at the layer's slope and the ease after it) over a field that runs the image's whole height, from nothing at the
+ *  outer end (`up`: the top) to full at the inner end. `fade` (the wisps): the image thins to nothing over that inner share
+ *  of its height, so the layer stands ahead of the bank. Seeded by `key`; its frequencies drawn within 0.85 to 1.15 of the
+ *  layer's own. */
+export function fogSvg(key, layer, up, fade = 0) {
+  const r = rng(fnv(key));
+  const seed = fnv(key) % 100000;
+  const fx = +(layer.f[0] * (0.85 + 0.3 * r())).toFixed(5), fy = +(layer.f[1] * (0.85 + 0.3 * r())).toFixed(5);
+  const k2 = layer.slope, k3 = 2 * layer.amp * layer.slope, k4 = layer.slope * (-0.5 - layer.amp) + 0.5;
+  const [o, i] = up ? ['0', '1'] : ['1', '0'];
+  const thin = fade
+    ? `<linearGradient id="w" x1="0" y1="${o}" x2="0" y2="${i}"><stop offset="${(1 - fade).toFixed(2)}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>`
+      + `<mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#w)"/></mask>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
+    + `<linearGradient id="v" x1="0" y1="${o}" x2="0" y2="${i}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>${thin}`
+    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${fx} ${fy}" numOctaves="${layer.oct}" seed="${seed}" result="n"/>`
+    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
+    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
+    + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(layer.slope)}"/></feComponentTransfer>`
+    + `<feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/></filter></defs>`
+    + `<g${fade ? ' mask="url(#m)"' : ''}><rect width="100%" height="100%" fill="url(#v)" filter="url(#f)"/></g></svg>`;
+}
+
+/** The landing sheets' outlines for Home's file: `--paper-<scene>`, each from the one recipe by its own key, over the page's
+ *  own bands (`p`) and its own inward reach. */
+function sheetVars(c, p) {
+  return c.sheets.map((scene) => {
+    const key = `home:sheet:${scene}`;
+    const r = rng(fnv(`${key}:inward`));
+    const pick = ([a, b]) => Math.round(a + (b - a) * r());
+    const bands = { l: p.dl + pick(c.inward.side), r: p.dr + pick(c.inward.side), t: p.dt + pick(c.inward.head), b: p.db + pick(c.inward.foot) };
+    return `\n  --paper-${scene}: ${paperUrl(paperParams(key, bands))};`;
+  }).join('');
+}
+
+/** The fog's custom properties for Home's file: `--fog-<scene>-<edge>` (the bank) and `--fog-<scene>-<edge>-wisp`. */
+function fogVars(fog) {
+  const url = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  return Object.entries(fog.scenes).map(([scene, edges]) => edges.map((edge) => {
+    const up = edge === 'head';
+    const bank = `\n  --fog-${scene}-${edge}: ${url(fogSvg(`home:fog:${scene}:${edge}:bank`, edge === 'foot' ? fog.foot : fog.bank, up))};`;
+    const wisp = fog.wisp.on.includes(edge)
+      ? `\n  --fog-${scene}-${edge}-wisp: ${url(fogSvg(`home:fog:${scene}:${edge}:wisp`, fog.wisp, up, fog.wisp.fade))};`
+      : '';
+    return bank + wisp;
+  }).join('')).join('');
+}
+
 /** The fixed box of a paper outline (`cells`): the ring's corners around one middle slice across (`q`, from the left
  *  band's slice to the right's) and one down (`pp`, from the head band to the foot band's slice), each a whole number of
  *  the noise's periods at its own frequency. `l` and `r` are the side slices' bands (on a phone, the reach). */
@@ -271,6 +366,12 @@ export function outline(name) {
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
   const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name || c.every).map(([n, c]) => {
+    // the landing's fog: its images alone, no bands of a box
+    if (c.fog) return fogVars(c.fog);
+    // the landing's sheets: their outlines alone
+    if (c.sheets) return sheetVars(c, p);
+    // the pages' strips of edge: their images alone
+    if (c.strips) return `\n  --paper-strip-len: ${PAPER_STRIP.length}px;` + c.strips.map((side) => `\n  --paper-strip-${side}: url("data:image/svg+xml,${encodeURIComponent(paperStripSvg(`page:strip:${side}`, side))}");`).join('');
     const b = params(n);
     // the footer's strip's mask: its head band alone
     if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;

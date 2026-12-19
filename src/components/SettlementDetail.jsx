@@ -1,9 +1,6 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Share2} from 'lucide-react';
-import ShareToGallery from './ShareToGallery.jsx';
-import Button from './primitives/Button.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
 // detail view doesn't pay for export machinery up front.
@@ -17,10 +14,10 @@ const generateFoundryModule = (settlement, ...rest) =>
   Promise.all([import('../foundry/generateFoundryModule.js'), import('../domain/display/printRecord.js')])
     .then(([m, g]) => m.generateFoundryModule(g.printRecordOf(settlement, { audience: 'owner' }), ...rest));
 import { validateDossier } from '../domain/validation/consistency.js';
-import { flag } from '../lib/flags.js';
+import { flag } from '../lib/flags.js'; import { SESSION_VIEW_SHOWN } from '../config/sessionView.js';
 // The shared export seam (campaign assembly + faith premium gate) — one
 // resolver for BOTH export formats so PDF and Foundry can never drift.
-import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival } from './settlementDetail/shareOnArrival.js';
+import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js'; import { shareAskedOnArrival, forgetShareAsk } from './settlementDetail/shareOnArrival.js'; import { usePreviewPage } from './settlementDetail/usePreviewPage.js'; import ReaderPreview from './gallery/ReaderPreview.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
@@ -72,7 +69,6 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { MUTED, SECOND, BORDER, CARD, FS } from './theme';
 import { REL_HEX } from '../domain/display/relationshipColors.js';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
@@ -82,6 +78,9 @@ import EditVerb from './settlement/EditVerb.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+// EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
+import { EditKitContext } from './editKit/EditKitContext.jsx';
+import { useEditKitState, editKitOwnerOf, sharingWayOf, secretsSwitchOf } from './editKit/editKitState.js';
 
 // §67.2: the copy that stood here carried the canonical VALUES but was missing
 // `vassal` and `criminal_network` entirely, so those two live edge types fell to
@@ -180,7 +179,6 @@ export default function SettlementDetail({
   linking, setLinking,
   editNamesOpen, setEditNamesOpen,
   handleLink, removeNeighbour, applyRename,
-  onLoad,
 }) {
   const mobile = useIsMobile();
   const [editingName, setEditingName] = useState(null);  // {type,id,oldName}
@@ -190,7 +188,9 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
-  const [shareOpen, setShareOpen] = useState(shareAskedOnArrival); // the share panel; asked by the address (a made draft's "Share"), one press of the page's own control: settlementDetail/shareOnArrival.js
+  const sessionModeShown = SESSION_VIEW_SHOWN && flag('sessionMode'); // CURES AFTER 1 (A): held off while config/sessionView.js is false
+  const [shareOnArrival] = useState(shareAskedOnArrival); // asked by the address (a made draft's "Share"): the Community tab's Sharing opens once (EDIT PAGE 1, U2): settlementDetail/shareOnArrival.js
+  useEffect(() => { if (shareOnArrival) forgetShareAsk(); }, [shareOnArrival]); // the ask leaves the address once the page stands (L40, EDIT PAGE 2)
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner
@@ -200,6 +200,7 @@ export default function SettlementDetail({
   // this, the OutputContainer's narrative chrome would show "Generate"
   // for a save that already has a narrative on disk.
   const saveId = detail?.saveData?.id || null;
+  const previewPage = usePreviewPage(saveId); // EDIT PAGE 6, (V): the maker's preview stands where the page stood
   const hydrateAiFromSave = useStore(s => s.hydrateAiFromSave);
   const revertCurrentToRaw = useStore(s => s.revertCurrentToRaw);
   const clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -280,6 +281,17 @@ export default function SettlementDetail({
       : null
   ));
   const currentSettlement = liveSettlement || detail.settlement;
+  // EDIT MODE (the design's point (1)): free for any signed-in maker of this saved row, by the same owner scope as the editors
+  // above less the paid gate; its own state lives in the kit's hook, so leaving the page leaves it.
+  const editKitOwner = editKitOwnerOf({ saveId, entry: liveSaveEntry, authId: authenticatedOwnerId, libraryOwnerId: savedLibraryOwnerId });
+  const updateSavedSettlement = useStore(s => s.updateSavedSettlement);
+  const openSignIn = useStore(s => s.setAuthModalOpen);
+  const editKitSharing = React.useMemo(() => ({ way: sharingWayOf(liveSaveEntry), hideAll: secretsSwitchOf(liveSaveEntry) }), [liveSaveEntry]);
+  const editKitState = useEditKitState({ owner: editKitOwner, signedIn: authenticatedOwnerId != null, onSignIn: () => openSignIn?.(true), sharing: editKitSharing,
+    saveId, overrides: liveSaveEntry?.gallery_member_overrides,
+    edits: liveSaveEntry?.dossier_edits, record: currentSettlement, updateSavedSettlement });
+  // the paid full editor and Edit mode never stand together: while the full editor is open, Edit mode's marks are off
+  const editKit = React.useMemo(() => (editMode && editKitState.editing ? { ...editKitState, editing: false } : editKitState), [editMode, editKitState]);
   const network = currentSettlement?.neighbourNetwork || [];
   const chronicleEntries = liveSaveEntry?.aiData?.chronicle;
 
@@ -478,7 +490,9 @@ export default function SettlementDetail({
     }
   };
 
-    return<div data-testid="settlement-detail">
+    // "PREVIEW AS READER" (EDIT PAGE 6, (V1), (V2)): the reader's page of the server's answer alone; the maker's page is not drawn
+    if (previewPage.preview) return <ReaderPreview way={previewPage.preview.way} dossier={previewPage.preview.dossier} onExit={previewPage.exit} />;
+    return<EditKitContext.Provider value={editKit}><div data-testid="settlement-detail" data-edit-kit={editKit.editing ? 'on' : undefined}>
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
@@ -488,7 +502,7 @@ export default function SettlementDetail({
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,
           the chunk loads only while open. */}
-      {sessionOpen && flag('sessionMode') && (
+      {sessionOpen && sessionModeShown && (
         <Suspense fallback={null}>
           <SessionMode
             settlement={currentSettlement}
@@ -498,50 +512,15 @@ export default function SettlementDetail({
         </Suspense>
       )}
 
-      {/* Share to Gallery — revealed by the header's "Share to Gallery" button
-          (in line with Edit Dossier / Export Dossier). The publish flow has an
-          expandable details form, so the header button toggles this panel
-          rather than living inline in the dense button row. Owners only;
-          ShareToGallery self-gates on auth + canonized state. */}
-      {saveId && shareOpen && (
-        <div style={{ borderTop:'1px solid var(--oc-ink-hairline)', padding:'10px 0', marginBottom:14 }}>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:800, color:MUTED, textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:8, display:'flex', alignItems:'center', gap:6 }}>
-            <Share2 size={12}/> Share
-          </div>
-          <ShareToGallery
-            saveId={saveId}
-            isPublic={liveSaveEntry?.is_public} publicSlug={liveSaveEntry?.public_slug}
-            visibility={liveSaveEntry?.visibility} unlistedSlug={liveSaveEntry?.unlisted_slug}
-            settlement={currentSettlement}
-            galleryDescription={liveSaveEntry?.gallery_description}
-            gallerySummary={liveSaveEntry?.gallery_summary}
-            galleryTitle={liveSaveEntry?.gallery_title}
-            galleryImageUrl={liveSaveEntry?.gallery_image_url}
-            galleryImageAlt={liveSaveEntry?.gallery_image_alt}
-            galleryTags={liveSaveEntry?.gallery_tags}
-            campaignState={liveSaveEntry?.campaignState || detail.saveData?.campaignState}
-            galleryShareNarrated={liveSaveEntry?.gallery_share_narrated}
-            galleryShareDm={liveSaveEntry?.gallery_share_dm}
-            galleryImportable={liveSaveEntry?.gallery_importable}
-            galleryMemberOverrides={liveSaveEntry?.gallery_member_overrides}
-          />
-        </div>
-      )}
-
       {/* Edit-mode chrome — hidden in the read-only View, revealed by "Edit
           Dossier". State snapshot, AI polish, event composer, next-action rail,
           provenance, settlement editor, name editing, neighbour links, network
           effects, and the chronicle live behind this gate so View opens to a
           clean dossier. */}
       {editMode && (<>
-      <div style={{display:'flex',gap:8,marginBottom:12,alignItems:'center',flexWrap:'wrap'}}>
-        <Button variant="info" size="sm" onClick={()=>{onLoad({settlement:currentSettlement,config:detail.config,institutionToggles:detail.institutionToggles,categoryToggles:detail.categoryToggles,goodsToggles:detail.goodsToggles||{},servicesToggles:detail.servicesToggles||{},});setDetail(null);}}>
-          ↩ Apply Saved Configuration &amp; Regenerate
-        </Button>
-        <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:SECOND,lineHeight:1.4,flex:1,background:CARD,padding:'4px 8px',border:`1px solid ${BORDER}`}}>
-          Restores settings &amp; runs a fresh generation. The new settlement will differ from the saved one.
-        </span>
-      </div>
+      {/* THE OWNER (2026-12-19): "Remove the regenerate button. Because now they have access to direct edit abd can go back
+          to the create page". The button that loaded the saved settings into the create page, and its line, stood here (CURES
+          AFTER 11, C5). */}
 
       {/* ── Campaign-state engine ─────────────────────────────────────────
             SystemStateBar shows the four-dimension health snapshot,
@@ -736,15 +715,15 @@ export default function SettlementDetail({
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={handleRenameSettlement}
         // Owner order (2026-07-22): the relocated header verbs feed the Actions rail.
-        openSessionMode={flag('sessionMode') ? () => setSessionOpen(true) : undefined}
+        openSessionMode={sessionModeShown ? () => setSessionOpen(true) : undefined}
         exportImage={handleExportImage}
-        openShare={saveId ? () => setShareOpen(v => !v) : undefined}
+        arriveAt={saveId && (shareOnArrival || previewPage.toSharing) ? 'community_sharing' : null}
         galleryPublished={!!liveSaveEntry?.is_public} listing={liveSaveEntry}
         exportAllowed={exportAccess.allowed}
         editVerbs={{ settlement: currentSettlement, saveId, canEdit, toggleEditMode, setPurchaseModalOpen, narrated,
-          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: flag('sessionMode'), onOpenSession: () => setSessionOpen(true),
+          onRevertToRaw: handleRevertToRaw, sessionModeEnabled: sessionModeShown, onOpenSession: () => setSessionOpen(true),
           exportAllowed: exportAccess.allowed, exporting, onOpenExportSheet: () => setExportSheetOpen(true),
-          shareOpen, onToggleShare: () => setShareOpen(v => !v), galleryPublished: liveSaveEntry?.is_public }}
+          galleryPublished: liveSaveEntry?.is_public }}
       />
 
       <ConfirmDialog
@@ -757,5 +736,5 @@ export default function SettlementDetail({
         onCancel={() => setConfirmRevertRaw(false)}
       />
 
-    </div>;
+    </div></EditKitContext.Provider>;
 }

@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
@@ -82,12 +82,12 @@ function settlement() {
 describe('custom supply-chain runtime state presentation', () => {
   it('shows active, blocked, and ineligible states with player-safe reasons on screen', () => {
     render(<EconomicsTab settlement={settlement()} />);
-    // THE SWITCH (T-19): the section folds as the kit's SectionFold, a disclosure whose summary holds the head (sentence case)
+    // THE SWITCH (T-19): the section is the kit's SectionFold, its head in sentence case. RE-AIMED BY CURES AFTER 12 (unit C7,
+    // Z-15 point 5): the section does not fold, so its head's line is found and its body stands with no press.
     const toggle = screen.getByRole('heading', {
       name: /Custom supply chains \(1 active · 2 unavailable\)/,
-    }).closest('summary');
+    }).closest('.lk-secfold__summary');
     expect(toggle).toBeTruthy();
-    fireEvent.click(/** @type {HTMLElement} */ (toggle));
 
     expect(screen.getByText('Active')).toBeTruthy();
     expect(screen.getByText('Blocked')).toBeTruthy();

@@ -68,7 +68,7 @@ function Field({ label, htmlFor, children }) {
 function KindPicker({ value, onChange, canShareCampaign }) {
   const mobile = useIsMobile();
   return (
-    <div role="radiogroup" aria-label="What to share" style={{ display: 'grid', gap: SP.xs }}>
+    <div data-blot-set role="radiogroup" aria-label="What to share" style={{ display: 'grid', gap: SP.xs }}>
       <div style={{ display: 'flex', gap: SP.xs, flexWrap: 'wrap' }}>
         {KIND_OPTIONS.map(([id, label]) => {
           const disabled = id === 'map_with_campaign' && !canShareCampaign;

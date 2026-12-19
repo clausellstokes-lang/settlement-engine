@@ -97,10 +97,12 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
   test('THE OVERLAY\'S ONE CONDITION: a first narration on the maker\'s page stands over the tab\'s content with its progress words', async () => {
     const c = await mount(<OutputContainer settlement={town} readOnly saveId={SAVE} suppressNarrativeCta />);
     await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull());
+    // anchored: the same content is asserted below to hold the progress words once the store narrates
     expect(contentOf(c).textContent).not.toContain(PROGRESS);
     act(() => { useStore.setState({ aiLoading: true, aiRegenerating: false, aiProgress: PROGRESS }); });
     const content = contentOf(c);
     expect(content.textContent).toContain(PROGRESS);
+    // anchored: the tab panel is awaited above and the progress words stand in the content beside it, asserted on the line above
     expect(c.querySelector('[role="tabpanel"]').textContent).not.toContain(PROGRESS);
   }, 120000);
 
@@ -108,8 +110,12 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
     test(`A READER'S PAGE draws no overlay from the store's narration: ${face}`, async () => {
       act(() => { useStore.setState({ aiLoading: true, aiRegenerating: true, aiProgress: PROGRESS }); });
       const c = await visitorPage(shareDm);
+      expect(c.textContent, 'positive control: the reader\'s page is drawn, with the town\'s name').toContain(town.name);
+      // anchored: the line above proves the reader's page text was read
       expect(c.textContent).not.toContain(PROGRESS);
+      // anchored: the reader's page is asserted drawn above, with the town's name
       expect(c.textContent).not.toContain('Regenerating…');
+      // anchored: the reader's page is asserted drawn above, with the town's name
       expect(c.textContent).not.toContain('Weaving…');
     }, 120000);
   }

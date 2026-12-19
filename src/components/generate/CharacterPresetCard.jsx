@@ -157,7 +157,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       <h2 id="cr-character">Archetype</h2>
       {advanced && (
         <div className="cr-groupbox">
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {chip(RANDOM_KEY, active === RANDOM_KEY, chooseRandom, undefined, 'Random')}
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
         <div key={label} className="cr-groupbox">
           <p className="sg-label cr-group">{label}</p>
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {keys.map(key => {
               const a = ARCHETYPES.find(x => x.key === key);
               if (!a) return null;
@@ -176,7 +176,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       ))}
       {advanced && (
         <div className="cr-groupbox">
-          <div className="cr-chips">
+          <div data-blot-set className="cr-chips">
             {chip(CUSTOM_KEY, active === CUSTOM_KEY, chooseCustom, undefined, 'Custom')}
           </div>
         </div>

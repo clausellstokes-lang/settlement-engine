@@ -26,6 +26,7 @@
  * actionsPanelRelocation). The render setups here are the ones those suites use.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); mobile.value = false; });
@@ -227,7 +228,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     const handlers = { onEdit: vi.fn(), onExport: vi.fn(), onPolishAi: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit={false} />);
 
-    const edit = screen.getByRole('button', { name: 'Edit dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
     const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLockedWithPill(edit);
     expectLockedWithPill(exportRung);
@@ -237,7 +238,7 @@ describe('launch lock (dossier): NextActionRail', () => {
       .toBe(`Cartographer${PILL}`);
     // THE OWNER (2026-11-09): the pill alone says "Available at launch". The row's tooltip is its
     // label, not the words a second time, so the reason is said once (name + title + description).
-    for (const [rung, label] of [[edit, 'Edit dossier'], [exportRung, 'Export dossier']]) {
+    for (const [rung, label] of [[edit, 'Full editor'], [exportRung, 'Export dossier']]) {
       expect(rung.getAttribute('title')).toBe(label);
       const said = [rung.getAttribute('aria-label'), rung.getAttribute('title'),
         document.getElementById(rung.getAttribute('aria-describedby')).textContent].join(' | ');
@@ -265,7 +266,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     const handlers = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={handlers} canEdit />);
 
-    const edit = screen.getByRole('button', { name: 'Edit dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
     const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     expectLiveWithoutPill(edit);
     expectLiveWithoutPill(exportRung);
@@ -286,7 +287,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     fireEvent.click(exportRung);
     expect(handlers.onExport).toHaveBeenCalledTimes(0);
     expect(screen.getByRole('dialog', { name: PILL })).toBeTruthy();
-    expectLockedWithPill(screen.getByRole('button', { name: 'Edit dossier' }));
+    expectLockedWithPill(screen.getByRole('button', { name: 'Full editor' }));
   });
 });
 

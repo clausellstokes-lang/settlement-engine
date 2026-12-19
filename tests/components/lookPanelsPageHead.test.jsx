@@ -164,6 +164,8 @@ describe('the dark bar carries the mark of hand-edited prose as one word of its 
   test('without one, nothing is drawn (the prop is additive)', async () => {
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
     const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly />);
+    expect(v.container.textContent, 'positive control: the bar is drawn, with the town\'s name').toContain('Stoneford');
+    // anchored: the line above proves the bar's text was read
     expect(v.container.textContent).not.toContain('Edited');
   });
 });

@@ -47,6 +47,7 @@ describe('the shared dialog in the new look', () => {
     const close = v.getByRole('button', { name: 'Close' });
     expect(close.textContent).toBe('Close');
     noBox(close, 'the close');
+    // anchored: getByRole throws when the dialog is not drawn, and its close is asserted to read 'Close' above
     expect(v.getByRole('dialog').textContent).not.toContain('×');
     fireEvent.click(close);
     expect(closed).toBe(1);

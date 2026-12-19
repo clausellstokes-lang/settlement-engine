@@ -28,8 +28,9 @@ vi.mock('../../src/store/index.js', () => {
 import AboutManifesto from '../../src/components/howto/AboutManifesto.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
-const END = 'That loop is why the war layer ends its own wars.';
-const para = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('live causal variables sit under every'));
+// The paragraph as STRICT H 1 built it, as ruled (`bf97502b5f`): "What changes as time passes".
+const END = 'That is why wars end on their own.';
+const para = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('Once a campaign moves forward, every settlement carries'));
 const marks = (root) => [...root.querySelectorAll('[data-under-development-mark]')];
 
 beforeEach(() => { H.open = null; });

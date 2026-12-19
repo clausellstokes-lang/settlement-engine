@@ -131,7 +131,9 @@ test.describe('Tier 3.7 Flow F — single-dossier recovery', () => {
     await page.goto(`/checkout/success?session_id=${SESSION_ID}&dt=${TOKEN}`);
 
     // Transient-failure UI: "Still confirming…" + a Try-again button.
-    await expect(page.getByRole('heading', { name: /Still confirming your purchase/i })).toBeVisible({ timeout: 30_000 });
+    // RE-AIMED (CURES BROWSER 3): the heading's words are STRICT B's row 184, ruled by the chair's message of 05:35 UTC on 2026-12-16
+    // (OLD "Still confirming your purchase", NEW "The payment is not confirmed yet"; SingleDossierSuccessPage.jsx)
+    await expect(page.getByRole('heading', { name: /The payment is not confirmed yet/i })).toBeVisible({ timeout: 30_000 });
     const retry = page.getByRole('button', { name: /Try again/i });
     await expect(retry).toBeVisible();
 
