@@ -1,4 +1,4 @@
-# EDIT MODE: STATE (EDIT MODE 15; succeeding EDIT MODE 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 17; succeeding EDIT MODE 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 14, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
 pointer at `842f42ac159adce5232ed2950cb115d781890c50`, where EDIT MODE 13 closed (the lane read by name, equal; no newer commit); its
@@ -27,6 +27,23 @@ every read's answer stays the same letter for letter. (5) THE SERVER'S SIDE OF T
 house from a town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS.
 The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
 and before (5). STATUS: (3b), closeHead214 and (5) pushed and standing; CLOSED AT ITS LINE (this STATE's commit). See the RESUME PLAN at the foot.
+
+Seat: EDIT MODE 17, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `5a0e201038436c6366287fa2c8e2d7840db80d53` (read by name, equal; no newer commit); its start file's sha256 matched. Its
+order (the chair's word of 16:12 UTC): THREE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (c1) a finding sent by message, cured under the
+line rule's guarantee; (5b) a finding sent by message, cured under the guarantee of the server's held unit (B); (7) WHAT THE RULE OF
+WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The particulars came by message only; a successor asks the chair. STATUS: see the RESUME
+PLAN at the foot.
+
+## (c1) A FINDING SENT BY MESSAGE, CURED UNDER THE LINE RULE'S GUARANTEE (EDIT MODE 17; the chair's ruling by message)
+
+THE GUARANTEE: the line rule's (a string that names a house the server holds back is held back with it, as the page holds it back),
+reached by one more form of naming, ruled by the chair by message. Built in 225 through the generator: `_closed_cards_cut` (3
+arguments) changed, after the line rule; the table the ruling names, read from the corpus by a new script beside the generator,
+`kindLines.mjs`; no new function, no new grant, nothing new stored. Cases (`editModeSharedCopy`, "(c1) (EDIT MODE 17)"): (1) held
+back whole, no line of it on any road, the rest kept; (2) the control, a copy from before keeps it. Red first on `5a0e2010`: (1) red,
+(2) green. Plant: the table emptied: (1) red; 225's sha256 equal after (`1c7e0fefa3fc...`; `b4b1f1dad10a...` before). Run by name on
+the unit's tree: editModeSharedCopy 155 of 155; closeHead214 12 of 12.
 
 ## (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES (EDIT MODE 16; the chair's word of 15:20 UTC)
 
@@ -1105,11 +1122,20 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 
 ## THE GENERATOR
 
-`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 (with `catalogIds.mjs`, `pageFold.mjs` and, since (B),
-`pageForms.mjs`, each read by node from the page's own code) from the current bodies (run from the repository
+`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 (with `catalogIds.mjs`, `pageFold.mjs`, since (B)
+`pageForms.mjs`, and since (c1) `kindLines.mjs`, each read by node from the page's own code or corpus) from the current bodies (run from the repository
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 17 (seated at `5a0e201038436c6366287fa2c8e2d7840db80d53`). DONE: (c1), a finding sent by message, cured under the line
+rule's guarantee (this commit). NEXT, IN THE CHAIR'S ORDER (16:12 UTC; its particulars by message only, a successor asks the chair):
+(5b) a finding sent by message, cured under the guarantee of the server's held unit (B): the chair RULED on the nine earlier cases
+EDIT MODE 16 stopped on (each re-aimed, every other assertion kept, each note naming the ruling by its label) and on the helper it
+names (dropped from 225, `head225.sql`, the generator, the grants' classes and the wave list); red first, a plant, 225's sha256 equal
+after; closeHead214 and editModeSharedCopy whole by name; one push, one message with each re-aimed case old beside new. THEN (7) WHAT
+THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS (the chair's ruling of 11:41 UTC). Base figures on this tip (run by name):
+editModeSharedCopy 155 of 155; closeHead214 12 of 12. At each push, one line to the chair: the full sha and the context used.
 
 EDIT MODE 16 (seated at `08caa363e9fe`), CLOSED AT ITS LINE (this STATE's commit). DONE, each read whole by the chair and standing: (3b) at
 `ab533afa611b`; closeHead214 re-aimed at `76e7c24aaa0e`; (5) at `4787ec6bb5cc`. Two measures and two findings went to the chair by message

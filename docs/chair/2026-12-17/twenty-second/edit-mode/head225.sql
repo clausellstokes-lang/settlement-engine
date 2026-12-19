@@ -1094,6 +1094,8 @@ declare
   hp text[];
   hforms text[];
   sforms text[];
+  fx text[];
+  blk text;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return case when jsonb_typeof(served) = 'object' then served - 'goneInstitutions' else served end; -- (5) (EDIT MODE 16) sent on no road
@@ -1259,6 +1261,28 @@ begin
     hforms := array(select x from unnest(hforms) as x where not x = any(sforms));
     sforms := array(select y from unnest(sforms) as y where exists (select 1 from unnest(hforms) as x where char_length(y) > char_length(x) and position(x in y) > 0));
     out := public._closed_strings_cut(out, hforms, sforms);
+  end if;
+  -- (c1) (EDIT MODE 17) a finding sent by message, cured under the line rule's guarantee, as the chair ruled it by message (its table
+  -- read by the generator, kindLines.mjs)
+  if jsonb_typeof(out #> array['publicProse', 'blocks', 'defense:criminal']) = 'object' and jsonb_typeof(served -> 'name') = 'string'
+     and btrim(served ->> 'name') <> '' then
+    select coalesce(array_agg(distinct replace(f.line, '{settlement}', btrim(served ->> 'name'))), '{}'::text[]) into fx
+      from (values /*@KIND_LINES@*/) as f(pattern, line)
+     where exists (select 1
+                     from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
+                                               || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v)
+                    where jsonb_typeof(i.v) = 'object'
+                      and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+                      and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+                      and public._house_runs(i.v, f.pattern, true));
+    if cardinality(fx) > 0 then
+      blk := (out #> array['publicProse', 'blocks', 'defense:criminal'])::text;
+      foreach k in array fx loop
+        k := substr(to_jsonb(k)::text, 2, char_length(to_jsonb(k)::text) - 2); -- the line as the block's text writes it
+        blk := replace(replace(blk, ' ' || k, ''), k, '');
+      end loop;
+      out := jsonb_set(out, array['publicProse', 'blocks', 'defense:criminal'], blk::jsonb);
+    end if;
   end if;
   if cardinality(pid) > 0 or cardinality(pname) > 0 then
   -- (E) an open tie keeps itself and a closed person's name, and loses at that end the person's id and every other field

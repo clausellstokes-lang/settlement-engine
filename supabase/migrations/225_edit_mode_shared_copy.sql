@@ -1212,6 +1212,8 @@ declare
   hp text[];
   hforms text[];
   sforms text[];
+  fx text[];
+  blk text;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return case when jsonb_typeof(served) = 'object' then served - 'goneInstitutions' else served end; -- (5) (EDIT MODE 16) sent on no road
@@ -1377,6 +1379,43 @@ begin
     hforms := array(select x from unnest(hforms) as x where not x = any(sforms));
     sforms := array(select y from unnest(sforms) as y where exists (select 1 from unnest(hforms) as x where char_length(y) > char_length(x) and position(x in y) > 0));
     out := public._closed_strings_cut(out, hforms, sforms);
+  end if;
+  -- (c1) (EDIT MODE 17) a finding sent by message, cured under the line rule's guarantee, as the chair ruled it by message (its table
+  -- read by the generator, kindLines.mjs)
+  if jsonb_typeof(out #> array['publicProse', 'blocks', 'defense:criminal']) = 'object' and jsonb_typeof(served -> 'name') = 'string'
+     and btrim(served ->> 'name') <> '' then
+    select coalesce(array_agg(distinct replace(f.line, '{settlement}', btrim(served ->> 'name'))), '{}'::text[]) into fx
+      from (values ('black market', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
+                 ('black market', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
+                 ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the town loses the dues on every load of contraband and stolen goods.'),
+                 ('black market bazaar', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
+                 ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the town''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild chapter', 'The thieves at {settlement} answer to a guild, and the guild decides who works which streets.'),
+                 ('thieves'' guild (powerful)', 'Few thefts at {settlement} are ever written into the town''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
+                 ('thieves'' guild (powerful)', 'The thieves at {settlement} answer to a guild, and the guild decides who works which streets.'),
+                 ('smuggling network', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the town does not collect.'),
+                 ('smuggling network', 'A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.'),
+                 ('smuggling operation', 'Goods moved by smuggling never pass through {settlement}''s toll book, and every load that slips past is a due the town does not collect.'),
+                 ('smuggling operation', 'A smuggling network runs through {settlement}, and some of what is sold in the town never paid a toll.'),
+                 ('multiple criminal', 'Criminal gangs keep a footing at {settlement}, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.'),
+                 ('street gang', 'Criminal gangs keep a footing at {settlement}, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.')) as f(pattern, line)
+     where exists (select 1
+                     from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
+                                               || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v)
+                    where jsonb_typeof(i.v) = 'object'
+                      and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+                      and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+                      and public._house_runs(i.v, f.pattern, true));
+    if cardinality(fx) > 0 then
+      blk := (out #> array['publicProse', 'blocks', 'defense:criminal'])::text;
+      foreach k in array fx loop
+        k := substr(to_jsonb(k)::text, 2, char_length(to_jsonb(k)::text) - 2); -- the line as the block's text writes it
+        blk := replace(replace(blk, ' ' || k, ''), k, '');
+      end loop;
+      out := jsonb_set(out, array['publicProse', 'blocks', 'defense:criminal'], blk::jsonb);
+    end if;
   end if;
   if cardinality(pid) > 0 or cardinality(pname) > 0 then
   -- (E) an open tie keeps itself and a closed person's name, and loses at that end the person's id and every other field
