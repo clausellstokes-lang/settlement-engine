@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 3, closed at its line after J6)
+# EDIT TABS: STATE (EDIT TABS 4, at work: M1 pushed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -14,6 +14,14 @@ written into the sections below where they bind).
 EDIT TABS 3, the successor (security class by guarantee), seated 2026-12-19 at about 02:40 UTC from `dd71474ad11adb67056b3e9b3a71394204f963ad`
 (read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `ddc9a098` (sha256 `53f5e946...47f2`, matched), with EDIT
 TABS 1's start file, the two seating messages before its own, Z-1 to Z-12 and the chair's word of 02:38 UTC in its seating message.
+
+EDIT TABS 4, the successor (security class by guarantee), seated 2026-12-19 at about 05:31 UTC from `a9a4f6122ce785799b422a603648f48abad3c688`
+(read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `d2184324` (sha256 `53f5e946...47f2`, matched), with EDIT
+TABS 1's start file, the three seating messages before its own, Z-13 to Z-15, and the chair's word of 05:31 UTC in its seating
+message: THIS LANE BECOMES THE ONE BRANCH OF EDIT MODE (the page, the other tabs and the server's rules in one tree). Four units now,
+in order: (M1) two plain merges; (J4b-2) the agreement case and three cases of the merged tree; (P) the readers' Power page where no
+power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on the chair's message naming the shas. THE OWNER'S RULE
+(about 04:50 UTC on 2026-12-19): nothing is built that was not ordered; a gap is closed by the smallest thing, named FOR STRIKING.
 
 ## Where the lane stands
 
@@ -54,6 +62,15 @@ TABS 1's start file, the two seating messages before its own, Z-1 to Z-12 and th
   `editPage*` security file, the page's case files the merge brings or changes, every kit case file: 45 files, 392 cases; lint
   clean on the merge's files. EDIT TABS 2's census row of J4a READ BY THE CHAIR AND STANDS (02:38 UTC); the other choices
   for striking stand as built until its word.
+- UNIT M1 (EDIT TABS 4; the chair's word of 05:31 UTC): TWO PLAIN MERGES, by name, in order: the page's lane
+  `lane/edit-page-2026-12-18` at `6e73d5e83434` (`6a4cd4f20`), then the server's lane `lane/edit-mode-2026-12-17` at `64798db5c118`
+  (`2ad7a14f9`). No file met by hand in either; no file changed by hand. By name after both: the files of the RESUME PLAN's point 1
+  (63 files, 812 of 818; the six red are the six listed there as red on the base and here alike: `wordsBuildC.pins` RULED-4 DS4,
+  `powerTabSwitch` three, the "mounted by" cases of `dossierRailLive` and `sectionListLive`); the server's lane's own files as its
+  STATE names them under F2-B, with `rulingPowerWordFollowsShare` (24 files, 539 of 542). The three red there are each red on this
+  lane's own tip before the merges (`a9a4f612`, run by name), so none is a red of the merge: `printedFiguresOnPlayersPage` (one
+  case, unit R), and one case each of `servedVeilAddresses` (h) and `servedStaleAddresses` (p), named to the chair by message with
+  the line that reds them.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -727,36 +744,43 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 3 CLOSED AT ITS LINE (the chair's word of 05:04 UTC on 2026-12-19) at the tip named in its closing message (`ca4da4f8d` and
-the STATE commit after it). DONE AND PUSHED: every tab of the start file's list; the kit merged (`5a6caddf`, `13461adbe3b4`,
-`20779f458d80`, J4a); the page merged (J1 `71682996059e`; J4b part one `56336a0c0b40`; U4-B `6f4a3406ef49`); J5 (the list wherever a
-dossier page prints a part, `b0178717f`; "Pages" in place of "Top", `26bda93e9`; the measure after a pick, `13b11fcdf`; the Guide's
-line, `9e145d683`); J6 (the list on every dossier page, `ca4da4f8d`). The chair received J5 and J6: both stand for the look's merge.
-J2 and J3: measures by message only, in no pushed file, and none goes into one.
+EDIT TABS 4 AT WORK. Its order (the chair's word of 05:31 UTC on 2026-12-19, in its seating message,
+`docs/chair/2026-12-18/twenty-third/seats/SEAT-EDIT-TABS-4.txt` on the chair's record once filed): THIS LANE IS THE ONE BRANCH OF EDIT
+MODE. Build what is ordered and nothing beside it (the owner's rule); a gap is closed by the smallest thing, named FOR STRIKING here.
+DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b part one, J5, J6 (above).
 
 1. `npm ci`. By name, green: every `tests/security/editTabs*.test.jsx`, every `tests/security/editPage*` file, every
    `tests/security/editKit*` and `tests/components/editKit*` file, `tests/ui/dossierSectionLinks.test.jsx`,
-   `tests/ui/dossierSectionLinksPages.test.jsx`, `tests/ui/makerSharingBookmark.test.jsx`, and the twenty files that name the rail or
-   the list (`grep -rln "lk-sl-list\|lk-sl-jump\|DossierRail\|SectionList\|Jump to\|lk-dr-pin" tests`). Red on the base and here
-   alike, not of this lane: `wordsBuildC.pins` (RULED-4 DS4), `powerTabSwitch` (three), the "mounted by" cases of `dossierRailLive`
-   and `sectionListLive`, and in the Guide's files `aboutCurrent`, `deepCraftKillList`, `guideControls`, `oneList`, `rawButtonBaseline`,
-   `sourceCitationIntegrity`.
-2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-13 that name EDIT TABS, in
-   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
-3. J4b PART TWO: NOTHING OF IT IS BUILT. It waits for the chair's message naming a sha of the server's lane
-   (`lane/edit-mode-2026-12-17`) and sending a table, BY MESSAGE ONLY. Then: (a) ONE PLAIN MERGE of the server's lane at that sha, by
-   name; a file of the server's lane met by hand: STOP, name it to the chair, change nothing. (b) ONE AGREEMENT CASE over three layers
-   (the maker's eye, the read, the readers' page), built from the chair's table, red first with a plant, its file under
-   `tests/security/` named `editTabs...`; nothing of the table beyond the case itself, and nothing of J2 or J3, goes into a pushed
-   file (security class by guarantee: a pushed file says WHAT is guaranteed, never HOW). (c) By name green as in point 1 with the
-   server's lane's own cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the chair the
-   full sha pasted from the command's output; that message ends the turn.
-4. THE PAGE'S NEXT UNIT (the History annals, with pictures) or any other lane: merged only at a sha the chair names.
-5. A NOTE, NOTHING TO CHANGE HERE (the chair's word of 05:04 UTC): by the owner's order of about 04:53 UTC on 2026-12-19 a section
-   of a settlement's page folds no more; the builder of the list TO FIX AFTERWARDS changes the kit's section fold alone
-   (`src/components/organic/Devices.jsx`), keeping the class names of the head's line and the heading's id, and no tab file. The
-   bookmark's own two folds stay. The list's readers (`headsIn` reads `h2.lk-sechead__text[id]`) need nothing for it; R6 opens a shut
-   fold round a head only where one stands.
-6. Pictures, if a later unit asks for them: the road in `pictures/README.md` and `pictures/section-links/README.md` (the mock sign-in,
-   forge, "Save to Library", the town's page; to show old beside new on one town, carry the saved row of
-   `dnd_settlement_saves` into the old build's origin before its page loads), from the built site.
+   `tests/ui/dossierSectionLinksPages.test.jsx`, `tests/ui/makerSharingBookmark.test.jsx`, and the files that name the rail or
+   the list (`grep -rln "lk-sl-list\|lk-sl-jump\|DossierRail\|SectionList\|Jump to\|lk-dr-pin" tests`): 63 files, 812 of 818 at M1.
+   Red on the base and here alike, not of this lane: `wordsBuildC.pins` (RULED-4 DS4), `powerTabSwitch` (three), the "mounted by"
+   cases of `dossierRailLive` and `sectionListLive`, and in the Guide's files `aboutCurrent`, `deepCraftKillList`, `guideControls`,
+   `oneList`, `rawButtonBaseline`, `sourceCitationIntegrity`. The server's files (its STATE, F2-B's list, 23 files, with
+   `tests/domain/events/rulingPowerWordFollowsShare.test.js`): 539 of 542 at M1; red: `printedFiguresOnPlayersPage` (one, unit R),
+   `servedVeilAddresses` (h), `servedStaleAddresses` (p) (both red on `a9a4f612` before M1; named to the chair).
+2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-15 that name EDIT TABS, the section links or
+   the Power page, in `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
+3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`).
+4. (J4b-2) NOT BUILT. (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
+   which comes BY MESSAGE ONLY and goes into no pushed file beyond the case; a row where the built site disagrees: change nothing of
+   the kit, the page or the server, send the chair the row with what each layer does, file and line; push the rows that hold, red
+   first, a plant each; its file under `tests/security/` named `editTabs...`. (b) Under `tests/security/`: (i) L4: the server's kinds
+   and fields equal the kit's `PART_KINDS`, name for name, read from the two files; where red because the other tabs' kinds are not
+   yet the server's, DO NOT PUSH IT RED: send the chair the names that differ and write the case's text under FOR THE SERVER'S NEXT
+   UNIT here. (ii) The server's parity case reads the kit's own `closedCardAddresses` and `overridesAfterEye` in place of its copy
+   (that import is this lane's to change by the chair's word; FOR THE MERGER). (iii) The carry's agreement case, as the server's
+   STATE writes it under FOR THE MERGER: THE CARRY'S AGREEMENT CASE.
+5. (P) NOT BUILT. The readers' Power page where no power carries a share: the server's rule, "while any power's card is closed, the
+   read sends no power's share and no power's standing word, and the powers stand A to Z; in every other list a card sent by its
+   name alone stands after the others." Where no power of the roster carries a share: (P1) the bar at the head of "The Powers"
+   (`src/components/new/tabs/power/PowerStrata.jsx :: TheFactions`) not drawn; (P2) the roster in the order sent, no figure and no
+   standing word on a card that carries none; (P3) the seat names the ruler alone; (P4) every other part that draws a share, a rank
+   or a standing from the figures: listed old beside new, sent to the chair, not drawn, each FOR STRIKING. Where shares are carried,
+   all as today to the letter. One case for both branches, red first with a plant. No new word. Pictures at 1440 and 390, both
+   states, a contact sheet (for the chair's eye only).
+6. (R) NOT BUILT. In this tree, by name: `tests/security/printedFiguresOnPlayersPage.test.js` (its case of a hidden power's one
+   writer) and `shareToGalleryReloadSeed` (one case). Where red: find the line; if it is the kit's, the page's or this lane's, cure
+   it by the smallest change that keeps the case's law as written (never re-aimed); else name it to the chair. (R)'s push's message
+   ends the turn, with all four units in one table.
+7. (M2) ONLY on the chair's message naming the shas: the page's lane again, then the server's lane again. Nothing else is merged.
+8. Pictures: the road in `pictures/README.md` (the mock sign-in, forge, "Save to Library", the town's page), from the built site.
