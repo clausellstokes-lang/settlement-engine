@@ -345,4 +345,20 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
       for (const s of shifts) expect(s % STRIP_LENGTH, 'placed apart from the page\'s own').toBeGreaterThan(0);
     }
   });
+  // PAPER 5: a layer reaching past the box's foot made the box overflow itself (a second scroll inside it; red in
+  // e2e/bookmarks-one-spot.spec.js, the Power tab with a long list). The layer ends at the box's foot; its shadow paints the
+  // foot's band, which adds no scroll; the mask reaches past the box over it.
+  it('the box\'s layer ends at the box\'s foot, its foot\'s band its shadow, the mask reaching past the box', () => {
+    const u = unit();
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/\n {4}bottom: 0;\n/);
+    expect(right, 'the right side keeps the left\'s foot').not.toMatch(/bottom:/);
+    expect(left).toMatch(/box-shadow: 0 var\(--wash-box-db\) 0 0 var\(--sem-page-bg\);/);
+    expect(left).toMatch(/mask-clip: no-clip;/);
+    for (const b of [left, right]) {
+      expect(b).toMatch(/mask-size: 100% calc\(100% \+ var\(--wash-box-db\)\),/);
+      expect(b).toMatch(/left calc\(1024px - var\(--paper-ob\)\) bottom calc\(0px - var\(--wash-box-db\)\);/);
+    }
+  });
 });
