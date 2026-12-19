@@ -134,6 +134,10 @@ head = swap(head, '/*@CATALOG_NAMES@*/', cat)
 fold = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/pageFold.mjs'], capture_output=True, text=True, check=True).stdout
 assert len(fold) > 2000, 'the folding is read'
 head = swap(head, '/*@PAGE_FOLD@*/', fold)
+# ((B), EDIT MODE 15) every form the page prints for a house of a name, from the page's own functions
+forms = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/pageForms.mjs'], capture_output=True, text=True, check=True).stdout
+assert forms.count('array[') > 50, 'the forms are read'
+head = swap(head, '/*@PAGE_FORMS@*/', forms)
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
 out += "\n-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────\n"

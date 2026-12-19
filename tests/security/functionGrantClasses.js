@@ -118,6 +118,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_income_words(text[],numeric)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_kinds_cut(jsonb,text[],boolean,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_strings_cut(jsonb,text[],text[])": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
   "_content_environment_valid(jsonb)": 'NOBODY',
@@ -142,6 +143,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_content_record_valid(text,jsonb)": 'NOBODY',
   "_custom_content_reviewed_lifecycle_guard()": 'TRIGGER',
   "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_default_veil(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -219,6 +221,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
   "_party_live_base(settlements)": 'NOBODY',
   "_party_live_stamp()": 'TRIGGER',

@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._default_veil, public._page_house_forms, public._closed_strings_cut, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -719,9 +719,335 @@ as $$
 $$;
 revoke all on function public._hideable_house(jsonb) from public, anon, authenticated;
 
+-- (B) (EDIT MODE 15) WHAT A SHARE HOLDS BACK TO START WITH: the page's one default set (galleryVeil.js :: defaultVeilFor), address
+-- for address, over a record: the static tabs and blocks; each house the veil may hide whole, its card and its depth (a criminal
+-- one also its people); a criminal power's depth; people's secrets and corruption; the hooks of each kind that holds one; a tie of
+-- debt or of leverage whole; every tie's line of tension. Held equal to the page's function by its parity case.
+create or replace function public._default_veil(rec jsonb)
+returns text[]
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  out text[] := array['tab:plot_hooks', 'block:services.criminal', 'block:defense.criminalStructure', 'block:power.criminalUnderside',
+    'block:defense.vulnerabilities', 'block:rumors.dmTruth', 'block:war.truthVsBelief', 'block:housekeeping.structuralIssues',
+    'block:housekeeping.coherenceNotes', 'block:housekeeping.firstSurvey', 'block:housekeeping.receipt', 'block:housekeeping.decrees'];
+  c jsonb;
+  id text;
+  a text;
+  adds text[];
+  kind text;
+begin
+  if jsonb_typeof(rec) is distinct from 'object' then
+    return out;
+  end if;
+  -- the houses of the roster the veil may hide whole: the card and its depth; a criminal house also its people
+  for c in
+    select i.v from jsonb_array_elements(case when jsonb_typeof(rec -> 'institutions') = 'array' then rec -> 'institutions' else '[]'::jsonb end)
+                    with ordinality as i(v, n)
+     where public._hideable_house(i.v) order by i.n
+  loop
+    id := public._gallery_veil_card_id('institution', c);
+    continue when id is null or id = '';
+    adds := array['card:institution:' || id, 'field:institution:' || id || ':description', 'field:institution:' || id || ':function',
+                  'field:institution:' || id || ':services']
+            || case when coalesce(lower(case when jsonb_typeof(c -> 'category') = 'string' then c ->> 'category' end), '') = 'criminal'
+                      or coalesce(lower(case when jsonb_typeof(c -> 'priorityCategory') = 'string' then c ->> 'priorityCategory' end), '') = 'criminal'
+                    then array['field:institution:' || id || ':people'] else '{}'::text[] end;
+    foreach a in array adds loop
+      if char_length(a) + (select count(*) from regexp_split_to_table(a, '') as ch(v) where ascii(ch.v) > 65535) <= 300 and not a = any(out) then
+        out := out || a;
+      end if;
+    end loop;
+  end loop;
+  -- a criminal power's depth
+  for c in
+    select f.v from unnest(array['{powerStructure,factions}', '{factions}']::text[]) with ordinality as h(path, o)
+     cross join lateral jsonb_array_elements(case when jsonb_typeof(rec #> h.path::text[]) = 'array' then rec #> h.path::text[] else '[]'::jsonb end)
+           with ordinality as f(v, ord)
+     where jsonb_typeof(f.v) = 'object' and coalesce(lower(case when jsonb_typeof(f.v -> 'category') = 'string' then f.v ->> 'category' end), '') = 'criminal'
+     order by h.o, f.ord
+  loop
+    id := public._gallery_veil_card_id('faction', c);
+    continue when id is null or id = '';
+    foreach a in array array['field:faction:' || id || ':members', 'field:faction:' || id || ':goals', 'field:faction:' || id || ':conflicts',
+                             'field:faction:' || id || ':description'] loop
+      if char_length(a) + (select count(*) from regexp_split_to_table(a, '') as ch(v) where ascii(ch.v) > 65535) <= 300 and not a = any(out) then
+        out := out || a;
+      end if;
+    end loop;
+  end loop;
+  -- people's secrets; their corruption
+  if exists (select 1 from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) as n(v)
+              where jsonb_typeof(n.v) = 'object' and coalesce(jsonb_typeof(n.v -> 'secret') <> 'null', false)) then
+    out := out || 'class:npc:secret'::text;
+  end if;
+  if exists (select 1 from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) as n(v)
+              where jsonb_typeof(n.v) = 'object'
+                and exists (select 1 from unnest(array['allegiance', 'corrupt', 'corruptionVector', 'corruptTies']) as k(k)
+                             where coalesce(jsonb_typeof(n.v -> k.k) <> 'null', false))) then
+    out := out || 'class:npc:corruption'::text;
+  end if;
+  -- the hooks of each kind that holds one, in the page's order of kinds
+  foreach kind in array array['npc', 'event', 'tension', 'conflict', 'relationship'] loop
+    if exists (
+      select 1 from (
+        select v from jsonb_array_elements(case when kind = 'npc' and jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) as v
+        union all
+        select m.v from jsonb_array_elements(case when kind = 'npc' and jsonb_typeof(rec #> '{powerStructure,factions}') = 'array' then rec #> '{powerStructure,factions}' else '[]'::jsonb end
+                                             || case when kind = 'npc' and jsonb_typeof(rec -> 'factions') = 'array' then rec -> 'factions' else '[]'::jsonb end) as f(v)
+         cross join lateral jsonb_array_elements(case when jsonb_typeof(f.v) = 'object' and jsonb_typeof(f.v -> 'members') = 'array' then f.v -> 'members' else '[]'::jsonb end) as m(v)
+        union all
+        select e.v from unnest(case kind when 'event' then array['{history,historicalEvents}', '{history,eventsTimeline}']
+                                         when 'tension' then array['{history,currentTensions}']
+                                         when 'conflict' then array['{conflicts}', '{powerStructure,conflicts}']
+                                         when 'relationship' then array['{relationships}'] else '{}'::text[] end) as l(path)
+         cross join lateral jsonb_array_elements(case when jsonb_typeof(rec #> l.path::text[]) = 'array' then rec #> l.path::text[] else '[]'::jsonb end) as e(v)) as x(v)
+       where jsonb_typeof(x.v) = 'object' and coalesce(jsonb_typeof(x.v -> 'plotHooks') <> 'null', false)) then
+      out := out || ('class:' || kind || ':hooks');
+    end if;
+  end loop;
+  -- a tie of debt or of leverage, whole; every tie's line of tension
+  for c in
+    select r.v from jsonb_array_elements(case when jsonb_typeof(rec -> 'relationships') = 'array' then rec -> 'relationships' else '[]'::jsonb end)
+           with ordinality as r(v, ord)
+     where jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb])
+     order by r.ord
+  loop
+    id := public._gallery_veil_card_id('relationship', c);
+    continue when id is null or id = '';
+    a := 'card:relationship:' || id;
+    if char_length(a) + (select count(*) from regexp_split_to_table(a, '') as ch(v) where ascii(ch.v) > 65535) <= 300 and not a = any(out) then
+      out := out || a;
+    end if;
+  end loop;
+  if exists (select 1 from jsonb_array_elements(case when jsonb_typeof(rec -> 'relationships') = 'array' then rec -> 'relationships' else '[]'::jsonb end) as r(v)
+              where jsonb_typeof(r.v) = 'object' and coalesce(jsonb_typeof(r.v -> 'tension') <> 'null', false)) then
+    out := out || 'class:relationship:tension'::text;
+  end if;
+  return out;
+end;
+$$;
+revoke all on function public._default_veil(jsonb) from public, anon, authenticated;
+
+-- (B) (EDIT MODE 15) Every form the page prints for a house (veilWithheld.js :: houseFormsOf, the line rule's forms): its stored name,
+-- its name less the catalogue's machinery bracket, its label and its names in each culture (a table the generator reads from the
+-- page's own functions, pageForms.mjs), and the label the event registry prints for its id, else its name.
+create or replace function public._page_house_forms(h jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(distinct f.t) filter (where f.t is not null and btrim(f.t) <> ''), '{}'::text[])
+    from (select case when jsonb_typeof(h -> 'name') = 'string' and (h ->> 'name') <> '' then h ->> 'name' end as nm,
+                 case when jsonb_typeof(h -> 'id') = 'string' and (h ->> 'id') <> '' then h ->> 'id' end as id) as x
+   cross join lateral (
+     select x.nm as t
+     union all
+     select btrim(regexp_replace(x.nm, '\s*\((\d[^)]*|high magic|if walled|word of mouth|commercial|powerful|[a-z]+, \d+(st|nd|rd|th) level)\)\s*$', '', 'i'))
+     union all
+     select unnest(p.forms) from (values ('Access to parish church', array['Access to a house of worship', 'Access to a temple', 'Access to a prayer hall']),
+           ('Advanced water infrastructure', array['Stepwells and great tanks', 'Great waterworks', 'Aqueducts', 'Waterworks', 'Aqueducts and cisterns', 'Town wells']),
+           ('Airship docking (high magic)', array['Airship docking']),
+           ('Ale house', array['Wine house']),
+           ('Alehouse', array['Wine house']),
+           ('Almshouse', array['Feeding house']),
+           ('Annual fair', array['Temple fair']),
+           ('Aqueduct or water system', array['Tanks and water channels', 'Water channels and cisterns', 'Aqueduct', 'Conduits and fountains']),
+           ('Bakers (5-15)', array['Bakers']),
+           ('Bardic college', array['College of music', 'Skalds'' school']),
+           ('Barge and river transport company', array['Canoe transport company']),
+           ('Barracks', array['Warriors'' hall']),
+           ('Black market bazaar', array['Great black market']),
+           ('Blacksmiths (3-10)', array['Blacksmiths']),
+           ('Brothel (red light district)', array['Brothel (pleasure quarter)', 'Brothel (courtesans'' quarter)', 'Brothel quarter', 'Brothels']),
+           ('Burial ground', array['Cremation ground']),
+           ('Burial grounds and charnel house', array['Great burial grounds']),
+           ('Butchers (3-8)', array['Butchers']),
+           ('Caravanserai', array['Merchants'' hostel', 'Merchants'' inn']),
+           ('Carpenters (5-15)', array['Carpenters']),
+           ('Cartographer''s guild', array['Surveyors'' guild']),
+           ('Cartographer''s workshop', array['Surveyor''s workshop']),
+           ('Cathedral (10,000+ only)', array['Great temple', 'Great sanctuary']),
+           ('Cemetery network', array['Cremation and burial grounds']),
+           ('Citadel', array['Castle', 'Acropolis', 'Stronghold', 'Hillfort']),
+           ('Citizen militia', array['Village militia']),
+           ('City granaries', array['Charity granaries']),
+           ('City hall', array['Governor''s palace', 'Great council house', 'Governor''s hall', 'Great council hall', 'Assembly hall']),
+           ('City walls and gates', array['Ramparts and gates']),
+           ('City-state government', array['Republic', 'Free city council']),
+           ('Coaching inn', array['Relay inn']),
+           ('Cobbler', array['Sandal-maker']),
+           ('Cobbler''s guild', array['Sandal-makers'' guild']),
+           ('Colosseum/arena', array['Amphitheatre', 'Great arena']),
+           ('Courthouse', array['Judge''s court']),
+           ('Craft guilds (100-150+)', array['Craft guilds']),
+           ('Craft guilds (30-80)', array['Craft guilds']),
+           ('Craft guilds (5-15)', array['Craft guilds']),
+           ('Daily markets', array['Daily bazaars']),
+           ('Democratic assembly', array['Great assembly', 'People''s assembly', 'Burghers'' assembly', 'Freemen''s assembly', 'Open assembly']),
+           ('District markets (5-10)', array['District markets', 'District bazaars']),
+           ('Docks/port facilities', array['Docks and wharves', 'Landing and boat sheds']),
+           ('Dream parlors (high magic)', array['Dream parlors']),
+           ('Druid Circle', array['Grove Circle']),
+           ('Dwellings (1-8)', array['Dwellings', 'Longhouses', 'Roundhouses']),
+           ('Dwellings (15-100)', array['Dwellings', 'Longhouses', 'Roundhouses']),
+           ('Dwellings (5-25)', array['Dwellings', 'Longhouses', 'Roundhouses']),
+           ('Fence (word of mouth)', array['Fence']),
+           ('Free company hall', array['Mercenary hall']),
+           ('Garrison', array['Retinue', 'Warband']),
+           ('Gates (if walled)', array['Town gates']),
+           ('Gladiatorial school', array['School of arms', 'Wrestling school']),
+           ('Graveyard', array['Burning ground', 'Burial mounds']),
+           ('Great cathedral', array['Grand temple', 'Grand sanctuary']),
+           ('Great library', array['House of knowledge', 'House of books']),
+           ('Guild consortium', array['Council of guilds']),
+           ('Healer (divine, 1st level)', array['Healer']),
+           ('Hedge wizard', array['Village seer']),
+           ('Housing (3500+ households)', array['Housing']),
+           ('Housing (500-4000 households)', array['Housing']),
+           ('Housing (75-650 households)', array['Housing']),
+           ('Inn (multiple)', array['Inns', 'Hostels']),
+           ('Inns and taverns (district)', array['Inns and wine houses (district)']),
+           ('International trade center', array['Office of foreign trade', 'Foreign merchants'' exchange', 'Foreign merchants'' hall', 'Merchants'' house', 'Emporium', 'Merchants'' court', 'Trading hall', 'Strangers'' market']),
+           ('Jeweller', array['Goldsmith', 'Silversmith']),
+           ('Lord''s appointee', array['County office', 'Emir''s appointee', 'Khan''s appointee', 'Lord''s bailiff', 'Jarl''s appointee']),
+           ('Lord''s reeve', array['Lord''s overseer', 'Estate overseer', 'Emir''s overseer', 'Tribute collector', 'Khan''s overseer']),
+           ('Lord''s steward', array['Estate steward', 'Emir''s steward', 'Tribute steward', 'Khan''s steward', 'Jarl''s steward']),
+           ('Major annual fairs', array['Temple fairs']),
+           ('Major monasteries (5-10)', array['Major monasteries', 'Major priests'' schools']),
+           ('Market square', array['Forum', 'Agora']),
+           ('Massive walls and fortifications', array['Great ramparts']),
+           ('Mayor and council', array['Council of ward heads', 'Council of five', 'Magistrates and council', 'Burgomaster and council', 'Chieftain and assembly', 'Council of the kindreds']),
+           ('Merchant guilds (15-40)', array['Merchant guilds']),
+           ('Merchant guilds (3-8)', array['Merchant guilds']),
+           ('Merchant guilds (50-100+)', array['Merchant guilds']),
+           ('Message network (high magic)', array['Message network']),
+           ('Mills (2-5)', array['Mills']),
+           ('Monastery or friary', array['Monastic house', 'Priests'' school']),
+           ('Multiple court buildings', array['Chief judges'' courts', 'High courts']),
+           ('Multiple courthouses', array['Judges'' courts']),
+           ('Multiple criminal factions', array['Rival gangs']),
+           ('Multiple garrisons', array['Retinues', 'Warbands']),
+           ('Multiple market squares', array['Forums', 'Agoras']),
+           ('Multiple monasteries', array['Priests'' schools']),
+           ('Multiple water sources', array['Wells and tanks']),
+           ('Noble governor', array['Prefecture', 'Sultan''s governor', 'Khan''s governor', 'King''s jarl']),
+           ('Opera house', array['Hall of music and dance', 'Hall of music', 'Hall of dance', 'Skalds'' hall', 'Harpers'' hall']),
+           ('Palace/government complex', array['Imperial city', 'Palace', 'Palace and chancery', 'Great hall']),
+           ('Parish burial grounds', array['Burial grounds', 'Cremation grounds', 'Grave fields', 'Kin burial grounds']),
+           ('Parish church', array['House of worship', 'Temple', 'Prayer hall', 'Sacred enclosure']),
+           ('Parish churches (10-30)', array['Houses of worship', 'Temples', 'Prayer halls']),
+           ('Parish churches (2-5)', array['Houses of worship', 'Temples', 'Prayer halls', 'Sacred enclosures']),
+           ('Parish churches (50-100+)', array['Houses of worship', 'Temples', 'Prayer halls', 'Sacred enclosures']),
+           ('Printing house', array['Copying house']),
+           ('Professional city watch', array['Cohorts of the watch']),
+           ('Public bathhouse', array['Sweat bath', 'Public baths', 'Steam bathhouse']),
+           ('Red light district', array['Pleasure quarter', 'Courtesans'' quarter', 'Brothel quarter']),
+           ('Rookery', array['Message loft']),
+           ('Royal seat', array['Palace city', 'Khan''s court', 'Sovereign''s court', 'King''s hall']),
+           ('Sawmill (commercial)', array['Sawmill']),
+           ('Sewage system', array['Sewers']),
+           ('Shepherd collective', array['Common flock', 'Summer pasture']),
+           ('Small hospital', array['Healing temple']),
+           ('Small prison/stocks', array['Small prison']),
+           ('State granary complex', array['Ever-normal granaries', 'Tribute granaries']),
+           ('Taverns (5-20)', array['Taverns', 'Wine houses']),
+           ('Thieves'' guild (powerful)', array['Thieves'' guild']),
+           ('Town council', array['Council of elders', 'Town notables', 'Ward heads'' council', 'Clan council']),
+           ('Town hall', array['Governor''s hall', 'Council house', 'Overseer''s hall', 'Council hall', 'Assembly ground', 'Assembly green']),
+           ('Town walls', array['Earthen ramparts']),
+           ('Travelers'' inn', array['Travelers'' rest house', 'Hostel']),
+           ('Traveling hedge wizard', array['Wandering seer']),
+           ('Village headman', array['Head of kindred']),
+           ('Village reeve', array['Village overseer']),
+           ('Wayside inn', array['Wayside rest house', 'Wayside hostel']),
+           ('Wayside shrine', array['Wayside cairn', 'Holy well']),
+           ('Weekly market', array['Five-day market']),
+           ('Workhouse', array['Labour house'])) as p(k, forms)
+      where x.nm is not null and (p.k = x.nm or lower(p.k) = lower(x.nm))
+     union all
+     select btrim(replace(translate(left(l.last, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') || substr(l.last, 2), '_', ' '))
+       from (values (regexp_replace(coalesce(x.id, x.nm), '^.*\.', ''))) as l(last)
+      where coalesce(x.id, x.nm) is not null) as f(t);
+$$;
+revoke all on function public._page_house_forms(jsonb) from public, anon, authenticated;
+
+-- (B) (EDIT MODE 15) THE LINE RULE (veilWithheld.js :: withholdStringsNamingHiddenHouses): every string of a record in which one of
+-- `hidden` (a withheld house's forms) stands as whole words, the exact form, at a place no form of `longer` (a shown house's longer
+-- forms) covers, is withheld whole: a record's key by its absence, a list's string by its leaving; the row that held it stays.
+create or replace function public._closed_strings_cut(j jsonb, hidden text[], longer text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  s text;
+  h text;
+  f text;
+  p integer;
+  q integer;
+  hit boolean;
+  cover int4range[];
+begin
+  if cardinality(hidden) = 0 or j is null then
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'string' then
+    s := j #>> '{}';
+    if not exists (select 1 from unnest(hidden) as x(t) where position(x.t in s) > 0) then
+      return j;
+    end if;
+    cover := '{}';
+    foreach f in array longer loop
+      continue when position(f in s) = 0;
+      p := 1;
+      loop
+        q := regexp_instr(s, '(?<![[:alnum:]])' || regexp_replace(f, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || '(?![[:alnum:]])', p);
+        exit when q = 0;
+        cover := cover || int4range(q, q + char_length(f));
+        p := q + 1;
+      end loop;
+    end loop;
+    foreach h in array hidden loop
+      continue when position(h in s) = 0;
+      p := 1;
+      loop
+        q := regexp_instr(s, '(?<![[:alnum:]])' || regexp_replace(h, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || '(?![[:alnum:]])', p);
+        exit when q = 0;
+        if not exists (select 1 from unnest(cover) as c(r) where c.r @> int4range(q, q + char_length(h))) then
+          return null; -- withheld whole
+        end if;
+        p := q + 1;
+      end loop;
+    end loop;
+    return j;
+  end if;
+  if jsonb_typeof(j) not in ('object', 'array') or not exists (select 1 from unnest(hidden) as x(t) where position(x.t in j::text) > 0) then
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'object' then
+    return (select coalesce(jsonb_object_agg(e.key, v.v), '{}'::jsonb)
+              from jsonb_each(j) as e
+             cross join lateral (select public._closed_strings_cut(e.value, hidden, longer) as v) as v
+             where v.v is not null);
+  end if;
+  return (select coalesce(jsonb_agg(v.v order by x.n), '[]'::jsonb)
+            from jsonb_array_elements(j) with ordinality as x(e, n)
+           cross join lateral (select public._closed_strings_cut(x.e, hidden, longer) as v) as v
+           where v.v is not null);
+end;
+$$;
+revoke all on function public._closed_strings_cut(jsonb, text[], text[]) from public, anon, authenticated;
+
 -- E1 CARD BY CARD (Y-7 point 4): the cards whose eye is closed, now or at the last press, as 'kind:id'. A card's eye is a
 -- card address whose last writing hides it, or a person's entry that reveals nothing. Beside them, as 'whole:institution:id',
--- every house of the record or the copy that the veil may hide whole: closed, it is not sent at all.
+-- every house of the record or the copy that the veil may hide whole: closed, it is not sent at all. (B) (EDIT MODE 15) On a copy
+-- pressed under the new rules, also what the share holds back to start with (_default_veil): its houses as closed cards, its blocks
+-- by their addresses.
 create or replace function public._closed_cards(s public.settlements)
 returns text[]
 language sql
@@ -751,7 +1077,14 @@ as $$
                          select b.value from jsonb_each(case when jsonb_typeof(r.j #> '{defenseProfile,institutions}') = 'object'
                                                              then r.j #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b) as h
      cross join lateral jsonb_array_elements(case when jsonb_typeof(h.l) = 'array' then h.l else '[]'::jsonb end) as i(v)
-     where public._hideable_house(i.v) and public._gallery_veil_card_id('institution', i.v) is not null) as c;
+     where public._hideable_house(i.v) and public._gallery_veil_card_id('institution', i.v) is not null
+    -- (B) (EDIT MODE 15) on a copy pressed under the new rules, what the share holds back to start with is closed, whatever eye is
+    -- written: each house of the default set, beside its 'whole:', and the default set's blocks, which the cut takes as the page does
+    union all
+    select case when d.a like 'card:institution:%' then 'institution:' || substr(d.a, char_length('card:institution:') + 1) else d.a end
+      from unnest(array[s.data, s.shared_copy -> 'data']) as r(j)
+     cross join lateral unnest(public._default_veil(r.j)) as d(a)
+     where (s.shared_copy -> 'pressed') = 'true'::jsonb and (d.a like 'card:institution:%' or d.a like 'block:%')) as c;
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
 
@@ -849,6 +1182,8 @@ declare
   pwr boolean;
   tail jsonb;
   hp text[];
+  hforms text[];
+  sforms text[];
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return served;
@@ -941,6 +1276,26 @@ begin
     out := jsonb_set(out, p, keep || coalesce((select jsonb_agg(x.v -> 'c' order by (x.v ->> 'k') collate "C", (x.v ->> 'n')::integer)
                                                  from jsonb_array_elements(tail) as x(v)), '[]'::jsonb));
   end loop;
+  -- (B) (EDIT MODE 15) a service a house cut whole offers (its row names the house by its stored name) leaves whole, as the page's
+  -- services eye takes it (galleryVeil.js :: applyVeil, servicesOf)
+  if jsonb_typeof(out -> 'availableServices') = 'object' and exists (select 1 from unnest(closed) as x where x like 'whole:%') then
+    select coalesce(array_agg(distinct h.v ->> 'name'), '{}'::text[]) into names
+      from (select v from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as v
+            union all
+            select i.v from jsonb_each(case when jsonb_typeof(served #> '{defenseProfile,institutions}') = 'object' then served #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
+             cross join lateral jsonb_array_elements(case when jsonb_typeof(b.value) = 'array' then b.value else '[]'::jsonb end) as i(v)) as h(v)
+     where jsonb_typeof(h.v) = 'object' and jsonb_typeof(h.v -> 'name') = 'string' and (h.v ->> 'name') <> ''
+       and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed)
+       and ('institution:' || coalesce(public._gallery_veil_card_id('institution', h.v), '')) = any(closed);
+    if cardinality(names) > 0 then
+      out := jsonb_set(out, '{availableServices}', (
+        select coalesce(jsonb_object_agg(e.key, case when jsonb_typeof(e.value) = 'array'
+                 then (select coalesce(jsonb_agg(r.v order by r.n), '[]'::jsonb) from jsonb_array_elements(e.value) with ordinality as r(v, n)
+                        where not coalesce(jsonb_typeof(r.v) = 'object' and jsonb_typeof(r.v -> 'institution') = 'string' and (r.v ->> 'institution') = any(names), false))
+                 else e.value end), '{}'::jsonb)
+          from jsonb_each(out -> 'availableServices') as e));
+    end if;
+  end if;
   -- (the chair's ruling by message on EDIT MODE 5's find) a closed house of crime or hidden house is withheld wherever the
   -- served record's economy copies it, and a kind it alone gives is not told
   if cardinality(hname) > 0 or cardinality(hspell) > 0 or pwr then
@@ -949,12 +1304,44 @@ begin
                      where not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
                                         where x = any(public._crime_house_spellings(i.v))
                                            or x = lower(btrim(coalesce(case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' end, '')))));
-    out := public._closed_houses_cut(out, hname, hspell, pwr,
+    -- (B) (EDIT MODE 15) the houses the read sends are judged as the page keeps them: a card closed by its eye keeps its floor
+    -- (its catalogue id) there, so it runs only what it runs open; the cut cards are laid back after
+    tail := out -> 'institutions';
+    out := public._closed_houses_cut(
+      case when jsonb_typeof(tail) = 'array' and jsonb_typeof(served -> 'institutions') = 'array'
+           then jsonb_set(out, '{institutions}', (
+                  select coalesce(jsonb_agg(i.v order by i.n), '[]'::jsonb)
+                    from jsonb_array_elements(served -> 'institutions') with ordinality as i(v, n)
+                   where not coalesce(jsonb_typeof(i.v) = 'object'
+                                      and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+                                      and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed), false)))
+           else out end, hname, hspell, pwr,
       (select coalesce(jsonb_agg(i.v), '[]'::jsonb)
          from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
         where jsonb_typeof(i.v) = 'object'
           and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
           and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
+    if jsonb_typeof(tail) = 'array' and jsonb_typeof(served -> 'institutions') = 'array' then
+      out := jsonb_set(out, '{institutions}', public._closed_names_cut(tail, hname));
+    end if;
+  end if;
+  -- (B) (EDIT MODE 15) THE LINE RULE: a string that names a house of the roster cut whole, in any form the page prints for it, is
+  -- withheld whole wherever it stands, as the page withholds it; a form a shown house also carries is the shown house's, and a
+  -- shown house's longer name keeps its place
+  select coalesce(array_agg(distinct f.t), '{}'::text[]) into hforms
+    from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end) as i(v)
+   cross join lateral unnest(public._page_house_forms(i.v)) as f(t)
+   where jsonb_typeof(i.v) = 'object'
+     and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
+     and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed);
+  if cardinality(hforms) > 0 then
+    select coalesce(array_agg(distinct f.t), '{}'::text[]) into sforms
+      from jsonb_array_elements(case when jsonb_typeof(out -> 'institutions') = 'array' then out -> 'institutions' else '[]'::jsonb end) as i(v)
+     cross join lateral unnest(public._page_house_forms(i.v)) as f(t)
+     where jsonb_typeof(i.v) = 'object';
+    hforms := array(select x from unnest(hforms) as x where not x = any(sforms));
+    sforms := array(select y from unnest(sforms) as y where exists (select 1 from unnest(hforms) as x where char_length(y) > char_length(x) and position(x in y) > 0));
+    out := public._closed_strings_cut(out, hforms, sforms);
   end if;
   if cardinality(pid) > 0 or cardinality(pname) > 0 then
   -- (E) an open tie keeps itself and a closed person's name, and loses at that end the person's id and every other field
@@ -994,6 +1381,46 @@ begin
         select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' then r.v - 'ratio' else r.v end order by r.n), '[]'::jsonb)
           from jsonb_array_elements(out #> '{powerStructure,factionRelationships}') with ordinality as r(v, n)));
     end if;
+  end if;
+  -- (B) (EDIT MODE 15) the blocks a share holds back to start with, last, as the page's removers take them (galleryVeil.js ::
+  -- GROUPING_REMOVERS); the defence's vulnerabilities are rows of the structural issues, which leave whole with their block
+  if 'block:services.criminal' = any(closed) and jsonb_typeof(out -> 'availableServices') = 'object' then
+    out := out #- '{availableServices,criminal}';
+  end if;
+  if 'block:defense.criminalStructure' = any(closed) and jsonb_typeof(out #> '{economicState,safetyProfile}') = 'object' then
+    out := out #- '{economicState,safetyProfile,criminalInstitutions}' #- '{economicState,safetyProfile,crimeTypes}';
+  end if;
+  if 'block:power.criminalUnderside' = any(closed) then
+    if jsonb_typeof(out -> 'powerStructure') = 'object' then
+      out := out #- '{powerStructure,criminalCaptureState}';
+      foreach k in array array['factions', 'factionRelationships'] loop
+        continue when jsonb_typeof(out -> 'powerStructure' -> k) is distinct from 'array';
+        out := jsonb_set(out, array['powerStructure', k], (
+          select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'captureState' else f.v end order by f.n), '[]'::jsonb)
+            from jsonb_array_elements(out -> 'powerStructure' -> k) with ordinality as f(v, n)));
+      end loop;
+    end if;
+    if jsonb_typeof(out #> '{economicState,safetyProfile}') = 'object' then
+      out := out #- '{economicState,safetyProfile,blackMarketCapture}';
+    end if;
+    if jsonb_typeof(out #> '{economicState,incomeSources}') = 'array' then
+      out := jsonb_set(out, '{economicState,incomeSources}', (
+        select coalesce(jsonb_agg(r.v order by r.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> '{economicState,incomeSources}') with ordinality as r(v, n)
+         where not coalesce(jsonb_typeof(r.v) = 'object' and (r.v -> 'isCriminal') = 'true'::jsonb, false)));
+    end if;
+  end if;
+  if 'block:housekeeping.structuralIssues' = any(closed) then
+    out := out - 'structuralViolations' - 'structuralSuggestions';
+  end if;
+  if 'block:housekeeping.coherenceNotes' = any(closed) then
+    out := out - 'coherenceNotes';
+  end if;
+  if 'block:housekeeping.receipt' = any(closed) then
+    out := out - 'generationCoherenceReceipt';
+  end if;
+  if 'block:housekeeping.decrees' = any(closed) then
+    out := out - 'decrees' - 'dmLayer';
   end if;
   return out;
 end;

@@ -1,4 +1,4 @@
-# EDIT MODE: STATE (EDIT MODE 14; succeeding EDIT MODE 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 15; succeeding EDIT MODE 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 14, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
 pointer at `842f42ac159adce5232ed2950cb115d781890c50`, where EDIT MODE 13 closed (the lane read by name, equal; no newer commit); its
@@ -9,6 +9,47 @@ WIDENED: on every road the server drops at least every line of the chronicle the
 any road, exactly as what the page holds back is not drawn. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5):
 removing a house from a town frees nothing that was held back while it stood. The order of the units came by message only; a
 successor asks the chair for it. STATUS: see the RESUME PLAN at the foot.
+
+
+Seat: EDIT MODE 15, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `0d358930d882478ff2c6c47e457afd16e9bb368d` (read by name, equal), fast-forwarded by the chair's word to `fcfc832ca1a8`
+(EDIT MODE 14's STATE alone); its start file's sha256 matched. Its order: FOUR UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (4) THE
+SERVER'S HELD UNIT (B), BUILT. THE LAW OF (4): what a share holds back to start with is not sent by the server, on any road, exactly
+as what the page holds back is not drawn. (3b) THE COST OF A PLAIN READ, CURED: a read of one row computes one row, and every read's
+answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a house from a
+town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The order's
+particulars came by message only; a successor asks the chair. STATUS: see the RESUME PLAN at the foot.
+
+## (4) THE SERVER'S HELD UNIT (B) (EDIT MODE 15)
+
+THE GUARANTEE: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is
+not drawn; and a sentence that names a house the server holds back, in any printed form, is held back with it, as the page holds it
+back. Built in 225 through the generator: `_default_veil` (new, NOBODY: the page's one default set, address for address, held equal to
+the page's function by a parity case), `_page_house_forms` (new, NOBODY; its table written by the generator from `pageForms.mjs`),
+`_closed_strings_cut` (new, NOBODY); `_closed_cards` and `_closed_cards_cut` changed. A copy from before is served as before until its
+maker's next press. The table of reds, its classes and the chair's word on them (12:52 UTC) went by message; a finding was sent to the
+chair, and its cure is in this unit by the chair's word.
+Cases (`editModeSharedCopy`, "(B) (EDIT MODE 15)"): (a) a held house not sent on each road; (b) a house of a class the share sends, sent
+as today; (c) at No; (d) each consequence, as the door draws it; (e) a copy from before; (f) the parity case; (g) the private link. Beside
+them, by the chair's word: the twins on the pressed copy of D.2, G (c), the sweep, the chronicle row (1), (r), S5 (2), the line whole with
+A1 and A2, and the stamped join; two cases that keep the pressed road's cover (a written hide of a house of a class the share sends). Red
+first on `fcfc832ca1a8`: 12 of the 16 new cases red (the four green ones are the controls "as today"). RE-AIMED (B) (EDIT MODE 15), each
+labelled in the file: D.2, G (c), the sweep, the chronicle row (1), (r) (its six presses), S5 (2), the line whole with A1 and A2, the
+stamped join (each now reads a copy from before, every assertion kept); F2-B (3) and `ledgerLeakSql` LL-a/b (the new expected value is
+the old less exactly what (B) takes, each removed line by the held row it serves). `veilNamesInCampaignRecord` (12 red with the default
+cut alone) goes green by the cut. Plants, 225's sha256 equal after each (`87f2df639591`): the default set out of the closed cards (red
+(a), (c), (d), (e)); one class's row dropped from the server's set (red (f)); the line rule out (red (a), (c), (d), (e)); and two cures
+the trial found, named to the chair by message, each taken out (red: the sweep's twin; red: the stamped join's cover case).
+Measured with the page's own code over 24 records: the server sends no string the page's line rule drops and drops none that names only
+shown houses; the parity of the default set holds on all 24.
+Run by name on the unit's tree: editModeSharedCopy 149 of 149; and, one run, 25 files: servedVeilWhole, hostedDefaultGrants,
+galleryMapMemberCount, capturedHiddenPowerIds, galleryMakerIdentity, hiddenPowerAnyCase, hiddenPowerAnyCaseOnHistoryTab,
+oldRosterShapeOnPlayersPage, partyLiveVersion, servedFormerNames, servedHeldCopies, servedRefsKept, servedStaleAddresses,
+servedUnmarkedShare, servedVeilHelperGrants, veilNamesInCampaignRecord, servedVeilAddresses, ledgerLeakSql, shareOneWay, galleryUnlisted,
+gallerySanitizer, migration213AccessClosures, closedPowerFigures, servedReadCost, serverOwnedColumns: 477 of 478 (hostedDefaultGrants
+53 of 53 once the two new helpers took their rows); the one red is servedReadCost's case, red the same on the base, (3b)'s.
+
+Before EDIT MODE 15, EDIT MODE 14's head:
 
 ## (1) THE CHRONICLE WIDENED (EDIT MODE 14)
 
@@ -940,7 +981,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
   `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
-  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
+  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_default_veil`, `_page_house_forms`, `_closed_strings_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
   re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
@@ -1018,10 +1059,18 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 
 ## THE GENERATOR
 
-`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 from the current bodies (run from the repository
+`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 (with `catalogIds.mjs`, `pageFold.mjs` and, since (B),
+`pageForms.mjs`, each read by node from the page's own code) from the current bodies (run from the repository
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 15 (seated at `0d358930d882`, on `fcfc832ca1a8`). DONE: (4) THE SERVER'S HELD UNIT (B) (the commit naming "(B) (EDIT MODE
+15)"; the chair reads it whole before the merge). NEXT IN ORDER: (3b) THE COST OF A PLAIN READ, CURED (ask the
+chair for its ruling of 11:41 UTC; `servedReadCost` is red on the base by its own count, the bound never raised), push alone, one
+message, go on; then (5) THE REMOVAL'S HELD LINES; then (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. Each: red
+first, plants, 225's sha256 equal after each, one push, one message to the chair.
+
 
 EDIT MODE 14 (seated at `842f42ac159a`), CLOSED AT ITS LINE (this STATE's commit). DONE: (1) THE CHRONICLE WIDENED (`0a8855dfedb6`,
 read whole by the chair and standing); (2) THE CENSUS (`d1972d1c2e14`; the chair reads it); (3) and (6) measures and (4)'s measure,
