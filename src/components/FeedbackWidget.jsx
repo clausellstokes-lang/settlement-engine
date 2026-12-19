@@ -147,7 +147,8 @@ export default function FeedbackWidget({ visible = true }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: SP.sm }}>
-        <span style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK }}>
+        {/* THE FLOORS (FIXES 1, row i-36; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+        <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: INK }}>
           Feedback &amp; support
         </span>
         {/* ⭐ THE EXIT (owner order, ODQ §934.31). This was a ghost icon-only Button at

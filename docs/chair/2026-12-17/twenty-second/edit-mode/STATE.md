@@ -1,4 +1,143 @@
-# EDIT MODE: STATE (EDIT MODE 12; succeeding EDIT MODE 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 15; succeeding EDIT MODE 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 14, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `842f42ac159adce5232ed2950cb115d781890c50`, where EDIT MODE 13 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): FIVE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (1) THE CHRONICLE
+WIDENED: on every road the server drops at least every line of the chronicle the page drops. (2) THE CENSUS OF SERVER-OWNED COLUMNS
+(the RESUME PLAN's (i)). (3) THE COST OF A PLAIN READ (the RESUME PLAN's (ii)): a measure only, by message; no bound is ever raised.
+(4) THE SERVER'S HELD UNIT (B), THE DEFAULTS' CUT. THE LAW OF (4): what a share holds back to start with is not sent by the server, on
+any road, exactly as what the page holds back is not drawn. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5):
+removing a house from a town frees nothing that was held back while it stood. The order of the units came by message only; a
+successor asks the chair for it. STATUS: see the RESUME PLAN at the foot.
+
+
+Seat: EDIT MODE 15, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `0d358930d882478ff2c6c47e457afd16e9bb368d` (read by name, equal), fast-forwarded by the chair's word to `fcfc832ca1a8`
+(EDIT MODE 14's STATE alone); its start file's sha256 matched. Its order: FOUR UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (4) THE
+SERVER'S HELD UNIT (B), BUILT. THE LAW OF (4): what a share holds back to start with is not sent by the server, on any road, exactly
+as what the page holds back is not drawn. (3b) THE COST OF A PLAIN READ, CURED: a read of one row computes one row, and every read's
+answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a house from a
+town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The order's
+particulars came by message only; a successor asks the chair. STATUS: (4) pushed and standing; CLOSED at (3b)'s start. See the RESUME PLAN at the foot.
+
+Seat: EDIT MODE 16, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `08caa363e9fea77d2cf3c8f829376b53a3a99806` (read by name, equal; no newer commit); its start file's sha256 matched. Its
+order: THREE UNITS, IN THIS ORDER, EACH ITS OWN PUSH: (3b) THE COST OF A PLAIN READ, CURED: a read of one row computes one row, and
+every read's answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a
+house from a town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS.
+The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
+and before (5). STATUS: see the RESUME PLAN at the foot.
+
+## THE CASE THAT STOPPED MERGE 18 (EDIT MODE 16; the chair's word of 14:41 UTC, the cure ruled at 15:07 UTC)
+
+THE GUARANTEE: the case that stopped merge 18 follows the server's rule; the server sends nothing more. `tests/security/closeHead214.pglite.test.js`,
+its two cases red since (B) (`13796e3d`; green on every earlier commit of the lane), RE-AIMED (EDIT MODE 16): their expected is the
+page's own veil of the record as pressed; where the server holds back more, the expected comes up to it, each such place checked held
+in what is served; every other assertion kept. Test only; 225 untouched. The measure and its table went to the chair by message.
+Run by name: closeHead214 12 of 12 (2 red before). Plant: (B)'s default set out of the server's closed cards: both cases red; 225's
+sha256 equal after (`7a354c149747...`).
+
+## (3b) THE COST OF A PLAIN READ, CURED (EDIT MODE 16)
+
+THE GUARANTEE: a read of one row computes one row. Built in 225 through the generator: the listed read, the players' read and the
+import read each filter on the row's own columns beside the laid ones; the tiles select the row's own id. THE LAW, AS THE CHAIR
+READ IT (14:41 UTC): "each row unchanged, and the order unchanged wherever the read's own order fixes it". Checked by running every
+read of 36 security files twice on the same state, with the new bodies and (in a savepoint) the old ones; a plant in the old bodies
+showed the check sees a change. Every read equal but for the order of rows the read's own order leaves tied (ruled (1) by the chair;
+no tie-break built). The measure's table went to the chair by message. Plant: (a) out, the cost case red. 225's sha256
+`87f2df639591...` before, `7a354c149747...` after. Run by name on the unit's tree: servedReadCost 6 of 6 (red 1 on the base); the
+36 files under the check 900 green, the reds being servedReadCost under the doubled counts of the check itself and closeHead214's
+two cases, red the same on the base (the next unit); and nine page files with servedReadCost, 119 of 119.
+
+## (4) THE SERVER'S HELD UNIT (B) (EDIT MODE 15)
+
+THE GUARANTEE: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is
+not drawn; and a sentence that names a house the server holds back, in any printed form, is held back with it, as the page holds it
+back. Built in 225 through the generator: `_default_veil` (new, NOBODY: the page's one default set, address for address, held equal to
+the page's function by a parity case), `_page_house_forms` (new, NOBODY; its table written by the generator from `pageForms.mjs`),
+`_closed_strings_cut` (new, NOBODY); `_closed_cards` and `_closed_cards_cut` changed. A copy from before is served as before until its
+maker's next press. The table of reds, its classes and the chair's word on them (12:52 UTC) went by message; a finding was sent to the
+chair, and its cure is in this unit by the chair's word.
+Cases (`editModeSharedCopy`, "(B) (EDIT MODE 15)"): (a) a held house not sent on each road; (b) a house of a class the share sends, sent
+as today; (c) at No; (d) each consequence, as the door draws it; (e) a copy from before; (f) the parity case; (g) the private link. Beside
+them, by the chair's word: the twins on the pressed copy of D.2, G (c), the sweep, the chronicle row (1), (r), S5 (2), the line whole with
+A1 and A2, and the stamped join; two cases that keep the pressed road's cover (a written hide of a house of a class the share sends). Red
+first on `fcfc832ca1a8`: 12 of the 16 new cases red (the four green ones are the controls "as today"). RE-AIMED (B) (EDIT MODE 15), each
+labelled in the file: D.2, G (c), the sweep, the chronicle row (1), (r) (its six presses), S5 (2), the line whole with A1 and A2, the
+stamped join (each now reads a copy from before, every assertion kept); F2-B (3) and `ledgerLeakSql` LL-a/b (the new expected value is
+the old less exactly what (B) takes, each removed line by the held row it serves). `veilNamesInCampaignRecord` (12 red with the default
+cut alone) goes green by the cut. Plants, 225's sha256 equal after each (`87f2df639591`): the default set out of the closed cards (red
+(a), (c), (d), (e)); one class's row dropped from the server's set (red (f)); the line rule out (red (a), (c), (d), (e)); and two cures
+the trial found, named to the chair by message, each taken out (red: the sweep's twin; red: the stamped join's cover case).
+Measured with the page's own code over 24 records: the server sends no string the page's line rule drops and drops none that names only
+shown houses; the parity of the default set holds on all 24.
+Run by name on the unit's tree: editModeSharedCopy 149 of 149; and, one run, 25 files: servedVeilWhole, hostedDefaultGrants,
+galleryMapMemberCount, capturedHiddenPowerIds, galleryMakerIdentity, hiddenPowerAnyCase, hiddenPowerAnyCaseOnHistoryTab,
+oldRosterShapeOnPlayersPage, partyLiveVersion, servedFormerNames, servedHeldCopies, servedRefsKept, servedStaleAddresses,
+servedUnmarkedShare, servedVeilHelperGrants, veilNamesInCampaignRecord, servedVeilAddresses, ledgerLeakSql, shareOneWay, galleryUnlisted,
+gallerySanitizer, migration213AccessClosures, closedPowerFigures, servedReadCost, serverOwnedColumns: 477 of 478 (hostedDefaultGrants
+53 of 53 once the two new helpers took their rows); the one red is servedReadCost's case, red the same on the base, (3b)'s.
+
+Before EDIT MODE 15, EDIT MODE 14's head:
+
+## (1) THE CHRONICLE WIDENED (EDIT MODE 14)
+
+THE GUARANTEE: on every road the server drops at least every line of the chronicle the page drops. Built in 225 through the
+generator: THE ONE GATHERING (`_closed_house_forms`, new, NOBODY), which the house cut (`_closed_cards_cut`, its three gatherings
+of spellings replaced by reads of it, behaviour unchanged) and the chronicle cut (`_closed_chronicle_cut`) both read; the page's
+own letter folding (`_page_fold`, new, NOBODY; its map written by the generator from `pageFold.mjs`); the listed read and its
+preview pass every record the read serves or forges from. Cases (`editModeSharedCopy`, "THE CHRONICLE WIDENED (EDIT MODE 14)"):
+seven rows, one line each, on the listed read, its preview and the map's member read; and inclusion (every line the page hides,
+given each record the road serves or forges from, the server drops). EDIT MODE 13's parity case becomes inclusion, as ordered.
+Red first on `842f42ac`: three rows red on every road that serves them, inclusion red; plants (a) out: its row red on three roads;
+(b) out: its two rows red, inclusion red; 225's sha256 equal after each (`1f6a008e4bf1...`). The particulars of the rows went to
+the chair by message.
+Run by name on the unit's tree: editModeSharedCopy 133 of 133; and, one run, 456 of 456 over servedVeilWhole, hostedDefaultGrants,
+galleryMapMemberCount, capturedHiddenPowerIds, galleryMakerIdentity, hiddenPowerAnyCase, hiddenPowerAnyCaseOnHistoryTab,
+oldRosterShapeOnPlayersPage, partyLiveVersion, servedFormerNames, servedHeldCopies, servedRefsKept, servedStaleAddresses,
+servedUnmarkedShare, servedVeilHelperGrants, veilNamesInCampaignRecord, servedVeilAddresses, ledgerLeakSql, shareOneWay,
+galleryUnlisted, gallerySanitizer, migration213AccessClosures, closedPowerFigures (23 files).
+
+## (2) THE CENSUS OF SERVER-OWNED COLUMNS (EDIT MODE 14; the RESUME PLAN's (i), by the cure the chair chose)
+
+THE GUARANTEE: every column of the saved settlements table stands in the census by what the server enforces; 225's three columns
+(`dossier_edits`, `shared_copy`, `shared_at`) are SERVER: an owner's direct write of any of them is refused. Built: 225's two
+refusals also carry 212's words (E5 and S4 still match); `tests/security/serverOwnedColumns.pglite.test.js`: `changed()` gains a
+jsonb arm (a list gains one entry of a well-formed shape, anything else one key, so only the server's ownership can refuse it), and
+the three columns are classed SERVER. Red first on `0a8855df`: the census red (the three columns unclassed); with the classes and the
+arm, red on the words alone; cured. Plants: the copy's clause out of the guard: red (two columns changed); the edits' clause out:
+red (one column changed); 225's sha256 equal after each (`4c6a4e3824d3...`). Run by name: serverOwnedColumns 16 of 16;
+editModeSharedCopy E5 and S4 green.
+
+## (3), (6) AND (4)'S MEASURE (EDIT MODE 14; by message only)
+
+(3) THE COST OF A PLAIN READ: measured and sent to the chair by message; nothing changed; the bound is not raised. (6) a sixth unit
+the chair gave by message, a measure: "what the rule of weight writes is held back as the house is"; measured and sent by message;
+nothing built. (4) THE HELD UNIT (B): its measure (4.6) sent by message, with a scratch trial of one part of its smallest build;
+nothing of (4) is built or pushed. Their particulars are in those messages alone; a successor asks the chair.
+
+Before EDIT MODE 14, EDIT MODE 13's head:
+
+
+Seat: EDIT MODE 13, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `fd678155438ff9b95fbcf72e715b7a254270f8eb`, where EDIT MODE 12 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): ONE SECURITY UNIT, THE RESUME PLAN'S (B), THE DEFAULTS' CUT. THE
+LAW: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn.
+The particulars came by message only; a successor asks the chair. RULINGS THAT REACHED EDIT MODE 13 BY MESSAGE, in labels: 09:26 UTC,
+(B)'s measure read and its STOP answered: (1) the chronicle, built first and pushed alone; (2) a finding sent by EDIT MODE 13 is cured
+by (1); (3) then the default set in a second push alone; (4) the re-aims, named; (5), (6), (7). Never pushed; a successor asks the chair.
+STATUS: (1) THE CHRONICLE pushed at `d87a7bf19a96`. EDIT MODE 13 CLOSED at its line (this STATE's commit). Next: the RESUME PLAN at the foot.
+
+## THE CHRONICLE (EDIT MODE 13; the chair's ruling by message of 09:26 UTC, its point 1)
+
+ONE MORE CONSEQUENCE THE SERVER MATCHES (THE CHRONICLE): a read's chronicle names no house the cut removes, by the page's own rule.
+Built in 225 through the generator: `_closed_chronicle_cut` (new, NOBODY), called where the reads build their chronicle.
+Cases (`editModeSharedCopy`, "THE CHRONICLE (EDIT MODE 13)"): (1) a house closed by a written hide, every road, the control with
+nothing closed; (2) parity with the page's rule over the fixture. Red first: both red with the cut taken out of 225 (the plant, which
+is the base's behaviour); taken out, 225's sha256 equal (`6709e68109e1...`). A FINDING WAS SENT TO THE CHAIR BY MESSAGE; it is cured
+by this unit (the chair's ruling of 09:26 UTC, point 2).
+
+Before EDIT MODE 13, EDIT MODE 12's head:
 
 Seat: EDIT MODE 12, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
 pointer at `63dfe94199d273850a94c4d7b342cf59ed998194`, where EDIT MODE 11 closed (the lane read by name, equal; no newer commit); its
@@ -695,6 +834,20 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 14, (2)) CHOICE FOR STRIKING: `serverOwnedColumns`'s jsonb arm builds, for a list, one entry of an edit's own
+  well-formed shape: a value of no shape is refused first by the edits' own check, with its own words, so the census could not ask
+  the guard. Named to the chair in the push's message.
+
+- (EDIT MODE 14, (1)) `tests/security/functionGrantClasses.js`: two rows, NOBODY, `_closed_house_forms(jsonb,text[])` and
+  `_page_fold(text)`, the functions 225 adds. `editModeSharedCopy` "THE CHRONICLE (EDIT MODE 13)": its parity case made inclusion, as
+  the order says, with the lines naming no closed house asserted kept. 225's @rollback list names `_closed_house_forms`, `_page_fold`
+  and `_closed_chronicle_cut` (the last was missing). `_closed_chronicle_cut` keeps its signature; its second argument may be an array
+  of records.
+
+- (EDIT MODE 13, the chronicle) `tests/security/functionGrantClasses.js`: one row, NOBODY, `_closed_chronicle_cut(jsonb,jsonb,text[])`, the
+  function 225 adds. `tests/security/galleryMapMemberCount.pglite.test.js`: one stub, `_closed_chronicle_cut`, as the file stubs every
+  helper the map's read calls, pointing at its own test.
+
 - (EDIT MODE 12, L4) `editModeSharedCopy` "E1 E3 E7": old, an entry of a person's secret laid with the other entries and never
   sent; new, that entry is refused at the write (a person is now a kind the server holds, and its kind lists no secret), asserted
   alone, and the other three entries laid as before; every other assertion kept. Named to the chair in the push's message.
@@ -857,7 +1010,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
   `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
-  `_closed_addresses_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
+  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_closed_house_forms`, `_page_fold`, `_default_veil`, `_page_house_forms`, `_closed_strings_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
   re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
@@ -935,10 +1088,58 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 
 ## THE GENERATOR
 
-`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 from the current bodies (run from the repository
+`gen225.py`, `head225.sql` and `tail225.sql` beside this file build 225 (with `catalogIds.mjs`, `pageFold.mjs` and, since (B),
+`pageForms.mjs`, each read by node from the page's own code) from the current bodies (run from the repository
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) at `ab533afa611b` (read whole by the chair, standing); closeHead214 re-aimed (this
+push; the chair reads it). NEXT: a measure by message only (the chair's word of 15:07 UTC; a successor asks the chair), then (5), then
+(7). AS IT STOOD BEFORE: FIRST:
+closeHead214 (`tests/security/closeHead214.pglite.test.js`, two cases red on this lane, green on merge 17 `e194d5ee`): find by message
+which of the lane's commits beyond merge 17 turns them red and what differs; the bound: nothing the server holds back today is sent
+again; if the server holds back more than the case expects, the expected comes up to the server's rule, every other assertion kept,
+with a note naming the ruling; if the server sends anything the client's projection holds back, STOP by message, build nothing.
+Measure and proposed cure in one message; build in the tree, push nothing until the chair rules. THEN (5), THEN (7), each red
+first, plants, 225's sha256 equal after each, one push, one message. The lane joins at merge 19 only with closeHead214 cured.
+
+EDIT MODE 15 (seated at `0d358930d882`, on `fcfc832ca1a8`), CLOSED at (3b)'s start by the chair's word (this STATE's commit). DONE:
+(4) THE SERVER'S HELD UNIT (B) at `13796e3dc073`, read whole by the chair and standing; the lane joins the combined copy at `13796e3d` in
+merge 18. THE PARTICULARS OF (3b), (5) AND (7) COME FROM THE CHAIR BY MESSAGE ONLY: a successor asks the chair for them, builds nothing
+before it has them. Base figures on this tip (run by name): editModeSharedCopy 149 of 149; the 25 files under (4) above 477 of 478
+(servedReadCost's one case red, the same on the base: (3b)'s). NEXT IN ORDER: (3b) THE COST OF A PLAIN READ, CURED (ask the
+chair for its ruling of 11:41 UTC; `servedReadCost` is red on the base by its own count, the bound never raised), push alone, one
+message, go on; then (5) THE REMOVAL'S HELD LINES; then (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. Each: red
+first, plants, 225's sha256 equal after each, one push, one message to the chair.
+
+
+EDIT MODE 14 (seated at `842f42ac159a`), CLOSED AT ITS LINE (this STATE's commit). DONE: (1) THE CHRONICLE WIDENED (`0a8855dfedb6`,
+read whole by the chair and standing); (2) THE CENSUS (`d1972d1c2e14`; the chair reads it); (3) and (6) measures and (4)'s measure,
+sent by message. NEXT FOR A SUCCESSOR, in order: (4) THE HELD UNIT (B), BUILT FROM THE MEASURE ALREADY SENT (ask the chair for the
+order of units, its (4.1) to (4.12), the measure, the scratch trial's reds and the chair's word on them), cases labelled
+"(B) (EDIT MODE 14)" (read as the successor's own label if the chair says so), push, message, END THE TURN; then (5) THE REMOVAL'S
+HELD LINES. RULED BY THE CHAIR AFTER THE CLOSE (11:20 and 11:41 UTC, by message; a successor asks the chair for them): (2) read whole
+and standing, its choice accepted; (3) and (6) measures standing; THE ORDER OF WORK: (4) build, then (3b) the cure of the plain read's
+cost (by the chair's ruling, a push of its own, answers unchanged letter for letter, no ceiling raised), then (5), then (7) "what the
+rule of weight writes is held back as the house is" (its particulars by message only). AS IT STOOD BEFORE THE CLOSE: (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
+before the chair's word; never raise the bound. (4) THE HELD UNIT (B): measure first by message, then build, cases labelled
+"(B) (EDIT MODE 14)", re-aims noted "RE-AIMED (B) (EDIT MODE 14)"; push, message, END THE TURN. (5) THE REMOVAL'S HELD LINES. Still
+held: K6-S (4); (C) and (D) wait for the chair's word. Base figures on this tip (run by name): editModeSharedCopy 133 of 133; the 23
+files above 456 of 456.
+
+EDIT MODE 13 (seated at `fd678155438f`), CLOSED at its line. DONE: (1) THE CHRONICLE at `d87a7bf19a96` (the chair reads it whole before the merge).
+NEXT, BEFORE (B) (the chair's order by message of 09:58 UTC), ONE PUSH OF ITS OWN: two cases red on `fd678155438f`, red the same at this
+tip: `tests/security/serverOwnedColumns.pglite.test.js` (225's three columns stand in no class of its census) and
+`tests/security/servedReadCost.pglite.test.js` (one case: the names helper's calls for an anonymous read, over its bound). NOT BUILT; what
+EDIT MODE 13 measured went to the chair by message; a successor asks the chair for it and for the ruling, then cures each with a plant
+and 225's sha256 equal after, the bound never raised.
+THEN, NOT BUILT: (B), THE DEFAULT SET, ONE SECURITY UNIT IN A PUSH OF ITS OWN, by THE LAW of the seating head above. EDIT MODE 13
+measured it, sent the measure and a STOP by message, and tried a build on a scratch tree that was never pushed; the chair answered at
+09:26 UTC with the build and the re-aims it names, by label (a) to (f). Their particulars, the order's cases (a) to (g) and their plants
+come by message only: a successor asks the chair, and builds nothing of (B) before it has them. Every re-aimed case carries the note
+"RE-AIMED (B) (EDIT MODE 13)". Still held, as before: K6-S (4), (A) below; (C) and (D) wait for the chair's word. Base figures on this
+tip (run by name): editModeSharedCopy 131 of 131; servedVeilWhole 73 of 73; the other files as the push's message lists.
 
 EDIT MODE 12 (seated at `63dfe942`). DONE: (1) E-R at `0bff32d82ac1` (read whole by the chair, standing); (2) L4 (the lane's tip;
 the chair reads it whole before the merge). Both are named to EDIT TABS 4 for plain merges at the shas the chair gives. NOTHING MORE

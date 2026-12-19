@@ -333,7 +333,7 @@ describe('(d) the containing-block and clipping traps', () => {
   test('no overflow clip on the header, any control\'s chain, or the open account menu\'s chain', () => {
     H.storeState = makeState({ auth: { tier: 'free', displayName: 'Wanderer', role: null, user: { id: 'u1' }, loading: false } });
     const { container } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Account menu, Wanderer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Wanderer, Account menu' }));
     const menu = screen.getByRole('menu');
     const starts = [...controls(container), menu];
     expect(starts.length, 'presence control: controls and the menu rendered').toBeGreaterThan(8);

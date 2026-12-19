@@ -18,7 +18,10 @@ import DSButton from '../primitives/Button.jsx';
 import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
-const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
+// THE BOXES (FIXES 1, rows v-4 and v-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): no corner is
+// asked here any more, the shared Button drawing none on the site, so the shared Button no longer reads the sheet's
+// actions as a look of their own and draws each as the site's blot, its line and its fill off. Nothing moves.
+const SHEET_ACTION = Object.freeze({ fontSize: 14 });
 const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeight: 600 });
 
 /**

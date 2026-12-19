@@ -200,7 +200,9 @@ export default function LegalRibbonRow({
           <HouseDevice size={20} alt="" />
         </Button>
       )}
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
+      {/* THE FLOORS (FIXES 1, row i-1, with i-60; the census's table, ruled by the chair at 12:59 UTC and its word of 14:20
+          UTC on 2026-12-19, the chrome is one): the two lines at 14 px on every page, size only. */}
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', fontSize: FS['14'] }}>
         <span>{t('footer.copyright', { year: 2026 })}</span>
         <span style={{ fontStyle: 'italic' }}>{t('footer.antiAi')}</span>
       </div>

@@ -50,7 +50,7 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans } from '../theme.js';
+import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../theme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -227,7 +227,8 @@ export default function AccountIdentitySection() {
         </div>
       </div>
 
-      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
+      {/* THE FLOORS (FIXES 1, row i-15; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the three quiet lines below to the house's #6B5340, ink only. */}
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
         {/* "512 pixels square" rather than "512×512": the × form reads as a MULTIPLIER
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
@@ -238,7 +239,7 @@ export default function AccountIdentitySection() {
       </span>
 
       {!avatarUrl && (
-        <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans }}>
+        <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
           Without an image, your initial shows.
         </span>
       )}
@@ -252,7 +253,7 @@ export default function AccountIdentitySection() {
       />
 
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
-      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
         Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
       </span>
     </div>

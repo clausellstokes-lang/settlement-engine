@@ -26,6 +26,30 @@ import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 // 217 (17), part B: the default set's rows leave a served frozen copy as the page withholds them
 const veiledHeld = (ov, stored) => { const o = JSON.parse(JSON.stringify(ov)); if (o?.$veil?.snapshot) o.$veil.snapshot = veilFieldsOf(o.$veil.snapshot, null, stored, true); return o; };
 
+// RE-AIMED (B) (EDIT MODE 15): the lines (B) takes from the two towns' frozen copies, each by the held row it serves (the blocks of the
+// default set; in the city, its four houses of crime by their cards, with what the cut takes for them)
+const LL_HELD_HOUSES = { 'll-a': [], 'll-b': ['Multiple criminal factions', 'Front businesses', 'Rookery', 'Black market'] };
+const lessHeldByB = (ov, seed) => {
+  const o = JSON.parse(JSON.stringify(ov));
+  const s = o.$veil.snapshot;
+  const sp = s.economicState.safetyProfile;
+  delete sp.crimeTypes; delete sp.criminalInstitutions; // block:defense.criminalStructure
+  delete sp.blackMarketCapture; // block:power.criminalUnderside
+  delete s.availableServices.criminal; // block:services.criminal
+  delete s.coherenceNotes; delete s.structuralSuggestions; delete s.structuralViolations; // the housekeeping blocks
+  const held = LL_HELD_HOUSES[seed];
+  if (held.length) { // card:institution rows of the criminal houses, and their consequences
+    s.institutions = s.institutions.filter((h) => !held.includes(h.name));
+    for (const inst of [s.economicState.compound.inst, sp.compound.inst]) {
+      inst.names = inst.names.filter((n) => !held.map((x) => x.toLowerCase()).includes(n));
+      inst.hasGangInfra = false; inst.hasBlackMarket = false; inst.hasCriminalInst = false;
+    }
+    s.economicState.activeChains = s.economicState.activeChains.filter((c) => c.chainId !== 'black_market');
+    for (const [cat, rows] of Object.entries(s.availableServices)) s.availableServices[cat] = rows.filter((r) => !held.includes(r.institution)); // the houses' services
+  }
+  return o;
+};
+
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const CURE = join(MIGRATIONS_DIR, '204_bare_user_edit_ledgers_public.sql');
 const BACKFILL = resolve(process.cwd(), 'supabase', 'backfills', '204_bare_user_edit_snapshots.backfill.sql');
@@ -166,7 +190,9 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
         expect(worded(reveal.data) + originals(reveal.data)).toBe(0);
         expect(reveal.data.npcs[0]).toHaveProperty('secret');
         const dm = await dossier(`${seed}-dm`);
-        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(veiledHeld(frozen, frozen)));
+        // RE-AIMED (B) (EDIT MODE 15): the DM share's frozen copy is served to anon; the new expected value is the old less exactly
+        // what (B) takes, each line by the held row it serves
+        expect(sorted(dm.gallery_member_overrides)).toBe(sorted(lessHeldByB(veiledHeld(frozen, frozen), seed)));
         expect(worded(dm.data)).toBeGreaterThan(0); // the owner's own share travels whole, by rule
       } catch (e) { failures.push(`${seed}: ${e.message}`); }
     }

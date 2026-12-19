@@ -94,6 +94,11 @@
 
 /* the other ways in, stacked, the full column */
 .sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-2); }
+/* NEIGHBOURING BLOTS NEVER OVERLAP (FIXES 1, the chair's word of 14:49 UTC on 2026-12-19, after rows v-4 and v-6): two of the
+   sheet's actions stacked one under the other stand 12 px further apart, the smallest at which their patches' rectangles do
+   not meet, at 1440 and 390, on the dialog and the three pages, whatever outline each is dealt. Nothing else moves. */
+.sg .sg-signin-form > .sf-blot + .sf-blot,
+.sg .sg-signin-ways > .sf-blot + .sf-blot { margin-top: 12px; }
 
 /* the pop-up (SITE-PAGE SIGNIN 7): the sign-in dialog's panel stands in a `.sg` wrapper of its own; the dialog's body
    already sets the panel's margins (it is the dialog's frame), so the root's page padding is zeroed there, at the

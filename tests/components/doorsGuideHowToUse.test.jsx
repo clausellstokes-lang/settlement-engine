@@ -45,6 +45,8 @@ function markAfter(c, tail) {
 }
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
 // STRICT I 1, row 98 (the chair's ruling of 05:49 UTC on 2026-12-16): the press named first, then the panel's own sentences.
+// RE-AIMED BY THE CHAIR'S RULING OF 17:19 UTC ON 2026-12-19 (merge 19 taken into CURES AFTER's lane): the lane's Share line
+// (push 90) stands over EDIT TABS 7's unit (c2).
 const SHARE_LEAD = 'To share a saved settlement, open “Sharing” in its “Community” tab and press “Share”. After a change, press “Update shared page”.'; // CURES AFTER 17, (33) (5)
 const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share').nextElementSibling;
 
