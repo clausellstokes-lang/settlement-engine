@@ -243,10 +243,11 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   const [makerOf, setMakerOf] = useState(/** @type {string|null} */ (ownerNow && saveId != null ? String(saveId) : null));
   if (ownerNow && saveId != null && makerOf !== String(saveId)) setMakerOf(String(saveId));
   const owner = !!ownerNow || (!signedIn && saveId != null && makerOf === String(saveId));
-  // Edit mode's on and off belongs to one page and one viewer: a new page, or the maker no longer the viewer, finds it off
+  // ALWAYS ON FOR THE MAKER (EDIT TABS 6, unit (b); the owner's standard (vii) of 2026-12-19): "Edit" left the bookmark; on the
+  // maker's own saved page the eye, the quill and the plus are drawn always, and for no one else. The open part belongs to one
+  // page and one viewer: a new page, or the maker no longer the viewer, finds none open.
   const key = `${saveId ?? ''}|${owner ? 1 : 0}`;
-  const [mode, setMode] = useState({ key, on: false });
-  const editing = mode.key === key && mode.on;
+  const editing = owner;
   // an eye pressed shows at once, held over the row it was pressed on; the row as the store holds it wins once it changes
   const [held, setHeld] = useState(/** @type {{ base: unknown, value: object } | null} */ (null));
   // an eye whose write failed: its part and the act that failed; it leaves at the next press of any of the kit's marks
@@ -327,6 +328,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     openPart: (address) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) setOpen({ key, address }); },
     closePart: () => setOpen(null),
     savePart,
-    toggleEditing: () => { setFailed(null); setOpen(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
+    // kept in the kit's frozen shape; with Edit mode always on for the maker it turns nothing on or off (unit (b))
+    toggleEditing: () => { setFailed(null); setOpen(null); },
   }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, openAddress, savePart, shown, sharing]);
 }

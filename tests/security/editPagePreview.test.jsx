@@ -53,6 +53,10 @@ import { PreviewHost } from './editPagePreviewHost.jsx';
 import { leavePreview, takeForm } from '../../src/components/gallery/readerPreview.js';
 import { SHARING, PREVIEW_WORD, EXIT_PREVIEW } from '../../src/copy/sharing.js';
 import { resolveLocation, viewToPath } from '../../src/lib/routes.js';
+import { InRail, pressOf } from './editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 const ME = { user: { id: 'zq-maker' } };
 /** THE MAKER'S OWN: words its save holds that no answer below holds. */
@@ -73,12 +77,12 @@ beforeEach(() => { sent.length = 0; ownRow = null; asked.length = 0; statusRead.
 afterEach(() => { cleanup(); vi.clearAllMocks(); leavePreview(); takeForm('zq-save'); });
 
 async function page() {
-  await act(async () => { render(<PreviewHost saveId="zq-save"><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></PreviewHost>); });
+  await act(async () => { render(<PreviewHost saveId="zq-save"><InRail><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></InRail></PreviewHost>); });
 }
 const previewStands = () => waitFor(() => expect(document.querySelector('[data-reader-preview]')?.textContent || '').toMatch(/Zq Town/), { timeout: 12000 });
 async function enter(way) {
   if (way === 'link') await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
+  await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
   await previewStands();
   await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
 }
@@ -172,7 +176,7 @@ describe('(e) the address says preview', () => {
   test('a load of the address with no preview asked: the settlement\'s page, the address replaced with its own, never the maker\'s page under the word', async () => {
     window.history.replaceState(null, '', '/settlements/zq-save/preview');
     let p = null;
-    await act(async () => { render(<PreviewHost saveId="zq-save">{(pp) => { p = pp; return <MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} />; }}</PreviewHost>); });
+    await act(async () => { render(<PreviewHost saveId="zq-save">{(pp) => { p = pp; return <InRail><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></InRail>; }}</PreviewHost>); });
     await waitFor(() => expect(window.location.pathname).toBe('/settlements/zq-save'));
     expect(document.querySelector('[data-sharing-form]'), 'the form').not.toBeNull();
     expect(p.toSharing, 'the page opens on the Sharing form').toBe(true);
@@ -202,14 +206,14 @@ describe('(f) "Exit preview": the form as it was left, and the focus', () => {
     await act(async () => { fireEvent.change(screen.getByLabelText(SHARING.galleryTitle), { target: { value: typed.title } }); });
     await act(async () => { fireEvent.change(screen.getByLabelText(SHARING.summary), { target: { value: typed.summary } }); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
+    await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
     await previewStands();
     await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: EXIT_PREVIEW })[0]); });
     await waitFor(() => expect(document.querySelector('[data-sharing-form]')).not.toBeNull());
     expect(screen.getByRole('button', { name: SHARING.private }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByLabelText(SHARING.title).value).toBe(typed.title);
     expect(screen.getByLabelText(SHARING.summary).value).toBe(typed.summary);
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: SHARING.preview }));
+    expect(document.activeElement).toBe(pressOf(SHARING.preview));
     expect(sent.filter((c) => c.write || c.rpc), 'nothing written by the preview or its exit').toEqual([]);
   }, 30000);
 });
@@ -218,18 +222,18 @@ describe('(g) where no answer comes the page does not become the preview', () =>
   test.each([[{ data: null, error: null }], [{ data: null, error: { message: 'no' } }]])('answer %j: the form stays, the address stays', async (answer) => {
     statusRead.preview = answer;
     await page();
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
+    await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
     await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
     expect(previewAsked.length, 'anchored: the server was asked').toBe(1);
     expect(document.querySelector('[data-sharing-form]')).not.toBeNull();
     expect(document.querySelector('[data-reader-preview]')).toBeNull();
     expect(window.location.pathname).toBe('/settlements/zq-save');
-    expect(screen.getByRole('button', { name: SHARING.preview }).disabled, 'the press is free again').toBe(false);
+    expect(pressOf(SHARING.preview).disabled, 'the press is free again').toBe(false);
     // (V9) 3: the press's own error, where the form draws its other press errors; cleared at the next press
     expect(SHARING.previewFailed).toBe('Could not open the preview. Try again.');
     expect(document.querySelector('.ms-error[role="alert"]')?.textContent).toBe(SHARING.previewFailed);
     statusRead.preview = { data: ROW, error: null };
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.preview })); });
+    await act(async () => { fireEvent.click(pressOf(SHARING.preview)); });
     await previewStands();
     expect(document.body.textContent).not.toContain(SHARING.previewFailed);
   }, 30000);
@@ -246,7 +250,7 @@ describe('(V9) "Exit preview" leaves in one press; the preview never stands from
     await waitFor(() => expect(document.querySelector('[data-sharing-form]')).not.toBeNull());
     expect(document.querySelector('[data-reader-preview]')).toBeNull();
     expect(window.location.pathname + window.location.hash).toBe('/settlements/zq-save');
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: SHARING.preview }));
+    expect(document.activeElement).toBe(pressOf(SHARING.preview));
   }, 30000);
 
   test('the settlement\'s page left while the preview stands: coming back to the preview address opens the Sharing form, not the older answer', async () => {
@@ -255,7 +259,7 @@ describe('(V9) "Exit preview" leaves in one press; the preview never stands from
     cleanup(); // the page is left (the top bar, another town)
     expect(window.location.pathname, 'anchored: the address was the preview\'s').toBe('/settlements/zq-save/preview');
     let p = null;
-    await act(async () => { render(<PreviewHost saveId="zq-save">{(pp) => { p = pp; return <MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} />; }}</PreviewHost>); });
+    await act(async () => { render(<PreviewHost saveId="zq-save">{(pp) => { p = pp; return <InRail><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></InRail>; }}</PreviewHost>); });
     await waitFor(() => expect(window.location.pathname).toBe('/settlements/zq-save'));
     expect(document.querySelector('[data-reader-preview]')).toBeNull();
     expect(document.querySelector('[data-sharing-form]')).not.toBeNull();
@@ -270,7 +274,7 @@ describe('(V9) "Exit preview" leaves in one press; the preview never stands from
     await act(async () => { render(<PreviewHost saveId="zq-other"><p>other</p></PreviewHost>); });
     cleanup();
     window.history.replaceState(null, '', '/settlements/zq-save/preview');
-    await act(async () => { render(<PreviewHost saveId="zq-save"><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></PreviewHost>); });
+    await act(async () => { render(<PreviewHost saveId="zq-save"><InRail><MakerSharing saveId="zq-save" save={SAVE} settlement={RECORD} auth={ME} /></InRail></PreviewHost>); });
     await waitFor(() => expect(window.location.pathname).toBe('/settlements/zq-save'));
     expect(document.querySelector('[data-reader-preview]')).toBeNull();
   }, 30000);

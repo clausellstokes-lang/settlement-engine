@@ -49,6 +49,10 @@ import MakerSharing from '../../src/components/gallery/MakerSharing.jsx';
 import { SHARING } from '../../src/copy/sharing.js';
 import { SHARE_SETTINGS } from '../../src/copy/shareSettings.js';
 import { useStore } from '../../src/store/index.js';
+import { InRail, pressOf } from './editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 const ME = { user: { id: 'zq-maker' } };
 const RECORD = { name: 'Zq Town', npcs: [
@@ -84,7 +88,7 @@ function Live() {
 }
 async function mount(r, aiData = null) {
   seat(r, aiData);
-  await act(async () => { render(<Live />); });
+  await act(async () => { render(<InRail><Live /></InRail>); });
 }
 const hideGroup = () => within(screen.getByRole('group', { name: SHARING.hideAll }));
 const yes = () => hideGroup().getByRole('button', { name: SHARING.yes });
@@ -117,7 +121,7 @@ describe('(a) the form draws what the kit gives over the store\'s row', () => {
     await mount(row(undefined, null));
     expect(drawnAs()).toEqual(['false', 'false']);
     expect([yes().disabled, no().disabled]).toEqual([true, true]);
-    expect(screen.getByRole('button', { name: SHARING.update }).disabled).toBe(true);
+    expect(pressOf(SHARING.update).disabled).toBe(true);
     await act(async () => { fireEvent.click(yes()); fireEvent.click(no()); });
     expect(writes()).toEqual([]);
   });
