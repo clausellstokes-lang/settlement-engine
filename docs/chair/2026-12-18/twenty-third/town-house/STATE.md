@@ -32,7 +32,10 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
     `49ecbae4cf0d9e3c33063391fadc01ed4dda6be3`, sent to the town chair.
 11. TOWN HOUSE 3, (H3) THE ABSORBING: `d768e6743e4f532c59065bdfcb5f013123f2dde8`, sent to the town chair.
 12. TOWN HOUSE 3, THE THREE THINGS THE TOWN CHAIR'S WORD OF 02:03 UTC BOUND TO (H3)'s PUSH (that word reached this
-    seat only after push 11): this push, STATE alone.
+    seat only after push 11): `9015aa9fd5b3b2aad8879b773f2535e66e7d5a73`. (H3) READ WHOLE BY THE TOWN CHAIR: IT
+    STANDS, choices 15 to 18 stand.
+13. TOWN HOUSE 3, (b) of the town chair's word of 02:20 UTC (the rows kept out, checked): this push, STATE alone.
+    NEXT: THE MEASURE OF TC-1 POINT 7, given, by message alone, nothing built; its message ends the turn.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -207,6 +210,12 @@ THE TOWN CHAIR'S WORD OF 02:03 UTC, answered (push 12):
   `src/copy/townFit.js` (the fit's file) and `src/domain/townEdit/addPerson.js` (the people's). It asks no row for a
   file of this lane (`houseAdd.js`, `houseRemove.js`, `houseWorking.js`), so `src/domain/goods.schema.js` is not
   changed here.
+- THE ROWS THE STANDING RULE KEEPS OUT (the town chair, 02:20 UTC, (b)): checked by catalogue id, every row the cases
+  of `houseAbsorb.test.js` and `houseLimits.test.js` name is none of the three ids; the second absorbing case's rows
+  are `thieves_guild_powerful`, `black_market_bazaar` and `contract_killer`. The case stands as written.
+- HOW MANY CASES OF THIS LANE CHANGE THE SET OF POWERS: of the absorbing's six, none (above); of the add's report, its
+  cases and measure 4 (1,694 adds), the set moves only where the working hands the government to a new power
+  (`power_without_member`, measure 4's count by message), never in a case of the limit or the absorbing.
 - THE TWO UNITS THE WEIGHT WILL ARRIVE THROUGH: `houseWorking.js :: UNIT_RULES['powerStructure.factions']` and
   `UNIT_RULES['economicState.incomeSources']`, both `'whole'`, taken by `takeUnits` from the second working that
   `workTown` makes by `generateSettlementPipeline` (its own steps `generatePower` and `generateEconomy`).
