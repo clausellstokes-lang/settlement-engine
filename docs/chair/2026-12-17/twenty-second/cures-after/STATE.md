@@ -100,6 +100,12 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
+CURES AFTER 17 CLOSED AT ITS LINE after push 90 (read this first). BUILT: (31) push 85 (stands); (33) push 86 (stands), merge 18 and (1)
+push 87, (2) push 88 (security class, the chair reads it whole), (4) push 89, (5) push 90 (words, the chair reads them). NOT BUILT: (3)
+`wordsBuildC.pins`, a STOP by message (the proof does not hold). HELD AND RED BY NAME: `phoneChromeFloor.census` FOR THE OWNER'S SIGNING;
+`presumedThings` (the town merge's list); `aiMediaProvenance` (the owner's); `sourceCitationIntegrity`'s new citations; red on merge 18
+and not this lane's: `settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). A SUCCESSOR waits for the chair's word.
+
 CURES AFTER 17'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 15:03 UTC ON
 2026-12-19 (the seating message): pushes 80, 81, 83 stand; push 82 holds (31)'s measure; merge 18 takes the lane at `16679644d98d`; DO NOT
 REBASE OR REWRITE THE LANE; build what is written and nothing beside it, a gap closed by the smallest thing and named FOR STRIKING. UNITS
@@ -128,7 +134,7 @@ it rules.
 THE CHAIR'S WORD OF 15:58 UTC (by message): push 86 STANDS. MERGE 18 TAKEN INTO THE LANE BY ONE PLAIN MERGE (clean), commit `e152ef6892f4`.
 THEN, EACH ITS OWN PUSH, IN THIS ORDER: (1) `deepCraftKillList`: no ceiling raised; the edit kit's two borderRadius and two boxShadow
 resets taken out where the shared drawing gives none (a reset the look needs: STOP with file and line); rgba lowered to 115: DONE, push 87
-(with the merge). (2) DONE, push 88: (3) STOP, by message: (4) DONE, push 89: `publicIdentitySingleRender`: the two self-view readers (`AccountMenu.jsx`, `App.jsx`) added to the manifest by its
+(with the merge). (2) DONE, push 88: (3) STOP, by message: (4) DONE, push 89: (5) DONE, push 90: `publicIdentitySingleRender`: the two self-view readers (`AccountMenu.jsx`, `App.jsx`) added to the manifest by its
 own idiom, each with its reason; if either draws the circle for anyone but the signed-in member: STOP; the chair reads it whole. (3)
 `wordsBuildC.pins`: re-pin only with proof in STATE that the register's change since the pin is the re-keyed row alone and no word on a
 screen moved; else STOP. (4) `sourceCitationIntegrity`: delete the cleared baseline row (a shrink); no other lane's note written; the
@@ -742,7 +748,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 89 | (this commit) | CURES AFTER 17: (33) (4) `sourceCitationIntegrity`: the cleared baseline row deleted (a shrink); the 80 new past-end citations stay red by name |
+| 90 | (this commit) | CURES AFTER 17: (33) (5) the Guide's Share and Gallery listing lines name the Sharing page in the Community tab, "Share" then "Update shared page"; the entry's sentences from the Sharing page's words; STATE: CURES AFTER 17 closed at its line |
+| 89 | `cce23cb28daa` | CURES AFTER 17: (33) (4) `sourceCitationIntegrity`: the cleared baseline row deleted (a shrink); the 80 new past-end citations stay red by name |
 | 88 | `8f5973cb9fe1` | CURES AFTER 17: (33) (2) `publicIdentitySingleRender`: two self-view readers added to the manifest, each with its reason (security class: read whole by the chair) |
 | 87 | `e152ef6892f4`, `e0f2dcfd44df` | CURES AFTER 17: merge 18 taken by one plain merge; (33) (1) `deepCraftKillList`: the edit kit's two radius and two shadow resets out (the shared button gives none), rgba ceiling 118 to 115 |
 | 86 | `6491d027c14b` | CURES AFTER 17: (33), the launch switch's four test files: `launchControlsShown` drawn in their harness, as 21 other files have it (6 cases red on merge 18 and on the lane, green after) |
@@ -1485,6 +1492,20 @@ PUSH 89, (33) (4) `sourceCitationIntegrity`: the one cleared baseline row (`m2-r
 grew past 460) deleted from `tests/lint/.source-citation-baseline.json`, a shrink. The 80 new citations past the end of shrunk files, in
 closed lanes' notes, are not written and the baseline grows by none: "no NEW past-EOF citation" STAYS RED BY NAME, on the list. Before:
 2 of 18 red; after: 1.
+PUSH 90, (33) (5), WORDS (the chair reads them at once and strikes if needed). `src/components/HowToUse.jsx`:
+- Share: OLD "To share a saved settlement, press “Share” on its page." NEW "To share a saved settlement, open “Sharing” in its “Community”
+  tab and press “Share”. After a change, press “Update shared page”."
+- The entry's sentences after it: OLD the old share panel's six ("Public dossiers appear in the gallery." ... "A settlement can be listed
+  in the gallery and have an unlisted link at the same time."); NEW three: "Mark Canon before sharing the dossier publicly." (row 20, kept),
+  "It stays the same until you make a new link." "It shows the settlement as of your last update." (the Sharing page's link caption).
+- Gallery listing: OLD "... open “Manage gallery” from its dossier or its gallery page." NEW "... open “Sharing” in its “Community” tab."
+  (the rest of the line unchanged).
+- The Guide's control register: "Manage gallery" out; "Share", "Update shared page", "Sharing" to `src/copy/sharing.js`; "Community" to
+  `src/components/OutputContainer.jsx`. The Custom content line untouched.
+CASES MOVED WITH THE WORDS (N-96 (c)): `tests/components/aboutCurrent.test.jsx` reads the Sharing page's words (`src/copy/sharing.js`) with
+the canon gate's line in `ShareToGallery.jsx`; `tests/components/doorsGuideHowToUse.test.jsx`'s lead line. Before: `aboutCurrent` 1 and
+`guideControls` 1 red; after: 22 of 22 with `doorsGuideHowToUse`. `settlementQuickGuide` (1) is red on merge 18 before and after, not this
+unit's. FOR STRIKING: the entry's three sentences; the test's two files.
 ## CURES AFTER 16
 
 PUSH 80, (5c), EVERY LETTER ON THE INK (the chair's words of 12:15, 12:32 and 13:02 UTC, word for word in the RESUME PLAN). ALL ON THE
@@ -1715,6 +1736,10 @@ name after: 4 red, the same 4 red on the tree before (`powerTabSwitch` x3, `sect
 built; tool `tools/p9CurrentLink.pictures.mjs`): at 1440 the pointer on the link; AT 390 THE LIST OF LINKS IS NOT DRAWN ON THE PAGE (the
 current link is not visible there, and nothing hovers on a phone): the picture shows the page as it stands, unchanged. THIS LANE DOES NOT
 HOLD EVERYTHING OF THE COMBINED COPY.
+
+## CURES AFTER 17 CLOSED
+
+CURES AFTER 17 CLOSED after push 90, as the RESUME PLAN's head says.
 
 ## CURES AFTER 16 CLOSED
 
@@ -2850,6 +2875,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- ((33), CURES AFTER 17) `tests/components/phoneChromeFloor.census.test.js` (2), HELD FOR THE OWNER'S SIGNING by the chair's word of 15:58
+  UTC: the share panel left the dossier's imports (Edit mode's work), so the stored route rows would move: /forge OLD 292 NEW 257;
+  /settlements OLD 480 NEW 454; /gallery OLD 329 NEW 294; the walk's floor OLD 1340 NEW 1308. Nothing re-recorded; red by name.
 
 - ((31), CURES AFTER 17) THE SIGN-UP SAVE PATH (`src/store/index.js`, the save after sign-up that stamps through `setActiveSaveId`): LEFT
   OUT by the chair's word of 15:03 UTC: the same read there would raise the first paint by 183 bytes, a size the owner signs. Nothing of

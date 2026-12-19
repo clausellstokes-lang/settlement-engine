@@ -45,7 +45,7 @@ function markAfter(c, tail) {
 }
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
 // STRICT I 1, row 98 (the chair's ruling of 05:49 UTC on 2026-12-16): the press named first, then the panel's own sentences.
-const SHARE_LEAD = 'To share a saved settlement, press “Share” on its page.';
+const SHARE_LEAD = 'To share a saved settlement, open “Sharing” in its “Community” tab and press “Share”. After a change, press “Update shared page”.'; // CURES AFTER 17, (33) (5)
 const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share').nextElementSibling;
 
 beforeEach(() => { H.open = null; });
