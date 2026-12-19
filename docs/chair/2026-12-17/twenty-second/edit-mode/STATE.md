@@ -1,4 +1,13 @@
-# EDIT MODE: STATE (EDIT MODE 9, closed at its line; succeeding EDIT MODE 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 10, at work; succeeding EDIT MODE 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 10, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
+2026-12-19 at about 01:05 UTC by pointer at `692726430abe37c2f7229e439dec9a39249e5e33`, where EDIT MODE 9 closed; its start
+file's sha256 matched. Its order (the seating message): (1) one message: the grants' classes of every function of 225, and a
+measure of the page's twin for S3; (2) on the chair's word, the classes, then the twin, each pushed alone; (3) K6-S (4); (4) a plan
+of the defaults' cut, by message; (5) the rest of point 7. RULINGS THAT REACHED EDIT MODE 10 BY MESSAGE, in labels, by time: 01:14
+UTC, A the grants' classes; B the twin follows the server (measure and proposal only, nothing built); C K6-S (4) by name; D the
+defaults' cut (a plan only); the order. Never pushed; a successor asks the chair for them.
+STATUS: (1) MEASURED AND SENT TO THE CHAIR BY MESSAGE (security class); nothing built; the chair's word awaited.
 
 Seat: EDIT MODE 9, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 22:30 UTC by pointer at `bb776621be4a1f5868502330ef6fadfeab8f3166`, where EDIT MODE 8 closed; its start
