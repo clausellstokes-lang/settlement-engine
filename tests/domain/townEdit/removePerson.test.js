@@ -131,14 +131,14 @@ describe('town editor: remove a person', () => {
     }
   });
 
-  test('R-7, A3\'s first half: after the seat stands empty, a person added into the governing power\'s house is read by the seat\'s reader', () => {
+  test('R-7, A3: after the seat stands empty, a person added into the governing power\'s house holds the seat again', () => {
     const s = towns[0].settlement;
     const holder = seatCandidatesOf(s)[0];
     const emptied = remove(s, holder.id).town.settlement;
     const result = applyTownChange(frozenSave(emptied), { kind: 'add-person', role: holder.institution.title, institution: holder.institution.key });
     expect(result.ok, result.code).toBe(true);
-    // A3 (the newcomer's rank) is not yet built: the newcomer stands unranked, so the seat stays empty until it is
-    expect(seatCandidatesOf(result.town.settlement)[0]?.id ?? null).toBe(null);
+    // A3: the governing power has no member left, so the newcomer takes its rank 1 and holds the seat again
+    expect(seatCandidatesOf(result.town.settlement)[0]?.id ?? null).toBe(result.delta[0].thing.id);
   });
 
   test('R-9\'s pin: no person ever answers to a removed person\'s key; the maker\'s words and the share\'s hides on them are listed and left as they are', () => {

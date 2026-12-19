@@ -38,7 +38,8 @@ and (P3).
 13. Q-1 to Q-5 found empty by construction, pinned; the close of TOWN PEOPLE 2: `6088c08e74be`.
 14. TOWN PEOPLE 3: (P2) THE WORKING COPY: `703b62e494d1c847cf55b8760061af341536cba7`, sent to the chair.
 15. CHOICE 14's TWO BOUNDS: `3f00253521ea803d00bed6c14f1b5a5e100ef174`, sent to the chair.
-16. A1's TABLE, alone: this push.
+16. A1's TABLE, alone: `e77aec52acf300720f331bc86fcfaf8ad0751e1b`, sent to the chair.
+17. A3, THE NEWCOMER'S RANK, with the importance band: this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -265,6 +266,8 @@ receipt's page prints its checks and counts, never a finding's evidence.
 
 | CHOICE 14 (a): the first birth forced to a held line, so a re-birth is drawn (births counted by a wrapped `generateSingleNPC`); the typed name, the role (or its holder's form) and the institution stand | `tests/domain/townEdit/addPersonRebirth.test.js` (one forged village, `amend-m2-2`) | GREEN at `703b62e494d1` (the bound held by construction; the case pins it) | the institution dropped on a re-birth: red; the typed name not kept on a re-birth: red; sha `9b55c52631c15618` before and after |
 | CHOICE 14 (b): every birth forced to a held line: eight births, the add stands, the line kept, `left` the newcomer under `dealing_repeated`, R1 holds | same | RED at `703b62e494d1` (the add handed no `left`) | `left` never written: red; sha equal |
+| A3: on the fourteen towns, six faced houses each: the newcomer's rank in each power is the one after the last where every member holds a rank and they number fewer than three (1 where none is left), else none; its importance the band of its best rank, `minor` with none; R1 holds; some ranked and some not | `tests/domain/townEdit/addPerson.test.js` | RED at `e77aec52acf3` (no rank written) | no rank written: red; a fourth rank allowed: red; the band not read: red; sha `bc805b6b9b0b0115` before and after (taken before the one type cast the strict gate asked; no behaviour) |
+| R-7, A3: after the seat stands empty, a person added into the governing power's house holds it again (the case flipped, as the RESUME PLAN said) | `tests/domain/townEdit/removePerson.test.js` | RED at `e77aec52acf3` | no rank written: red; sha equal |
 | (P2) the copy begins, shows open, is not in the persist projection; one at a time; an unknown row, a frozen row (`settlement: null`) and a canon row refused | `tests/store/townEditSession.test.js` | the file does not load at `6088c08e74be` (no module) | (held by the cases below) |
 | (P2) THE DOOR ALONE: a kind the copy never heard of carried through `runTownChange`, step by step, refusals handed through, stepped back down to the saved town, the saved row never changed | same | as above | |
 | (P2) a second change while one is worked is refused | same | as above | the in-flight check taken out: red; sha `49f144efc71f1a07` before and after |
@@ -433,8 +436,8 @@ standing) IS CARRIED ALIKE. The fields that differ:
 
 | field | born faces (of 477) | born, none (of 15) | added face (of 14) | added, none (of 14) | the forge's writer | what A1 does |
 |---|---|---|---|---|---|---|
-| `importance` | 477 | 15 | 0 | 0 | `castPowers.js :: rankPowers`, its last loop: the tier's band (`rungBandsForTier`) from the card's best rank, `minor` where it holds none; draw-free | dealt by that rule, with A3 |
-| `memberships[].rank` | 175 | 14 | 0 | 0 | `rankPowers`: three per power, under its floors and a draw | A3: the rank after the last where the forge ranks every member of the power |
+| `importance` | 477 | 15 | 0 | 0 | `castPowers.js :: rankPowers`, its last loop: the tier's band (`rungBandsForTier`) from the card's best rank, `minor` where it holds none; draw-free | DONE with A3: 14 and 14 after |
+| `memberships[].rank` | 175 | 14 | 0 | 0 | `rankPowers`: three per power, under its floors and a draw | DONE, A3: the rank after the last where the forge ranks every member of the power: 3 of 14 added faces after (the other powers hold unranked members) |
 | `structuralPosition`, `activeConstraint`, `settlementCondition` | 49 | 4 | 0 | 0 | `npcStructure.js :: enrichNPCsWithStructure`: the cards in the top cut by a relevance score that reads the standing | ALREADY dealt by that writer in the add (the newcomer's card alone kept); with A3's rank the newcomer is weighed as the forge weighs a card |
 | `allegiance` (its eight keys: power, house, vector, via, handler, share, veiled, covert) | 19 | 0 | 0 | 0 | `domain/people/allegiance.js :: dealAllegiances` (a roll per card on a fork keyed by its id, among the town's criminal houses with a face), then `assignHandlers`; the seam rewrites the dealt card's short goal | dealt to the newcomer alone on its own stream (the criminal faces beside it never draw), the handler by `assignHandlers` with every other allegiance put back as the removal does; the receipts not written (the birth's record). Choice 6 struck for it |
 | `generatedAs`, `legitimacyContribution`, `stabilityContribution`, `status` | 0 | 5 | 0 | 0 | `factionRoles.js`: the powers' minted office holders, a kind of person of its own | not owed: an added person is no minted office holder |
@@ -469,8 +472,8 @@ battery already found at birth) and nothing else. Told to the chair.
 2. The proof of R1 lives under `tests/helpers/` (only cases use it), not under `src/`.
 3. STRUCK by the chair (D-1): a kind that throws is now caught as `kind_failed`.
 4. The order of a list is a change of its own (`field: 'order'`); a person added at the end moves no order.
-5. An added person's memberships carry no rank: the ranks the town's people hold are not dealt again (dealing them
-   would move other people's cards).
+5. STRUCK BY A3 (the chair, 21:02 UTC): an added person's memberships carry the rank after the last where the forge
+   ranks every member; the ranks the town's people hold are still not dealt again.
 6. An added person is dealt no hidden allegiance, no very rare secret, and no political overlay of the forge's
    whole-cast enrichment; the "How they deal" pass of the pairs is not run for them. Each could be added as its own
    step on the newcomer's stream.
@@ -511,6 +514,13 @@ battery already found at birth) and nothing else. Told to the chair.
 18. (TOWN PEOPLE 3, P2) "Save" with no step taken writes nothing and closes the edit (`written: false`).
 19. (TOWN PEOPLE 3, P2) The mark compared is the row's `timestamp` AND its record (measured: two writers move the
     record without the timestamp). A public prose stamp landing during an edit counts as a move (the safe side).
+
+20. (TOWN PEOPLE 3, A3) "Where the forge ranks every member" read as: every member of the power holds a rank and they
+    number fewer than three (`RANKS`), so the newcomer takes the next; a newcomer into the governing power at rank 1
+    is not given the office's title in its `role` (the forge's dual hat does that for its own leader): the seat's
+    reader reads it by rank alone.
+21. (TOWN PEOPLE 3) A3 built before A1's lines (N-96 (b), a choice of order): `importance` and the structural lines
+    read the rank.
 
 ## FOR THE MERGER
 
@@ -575,11 +585,13 @@ TOWN PEOPLE 3 holds the lane. A successor on another account starts here alone.
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY (the chair's (a) to (e)), its functions named above for
    the pages' builder.
 5. DONE: CHOICE 14's TWO BOUNDS (`addPersonRebirth.test.js`, `dealing_repeated`).
-6. A1's TABLE PUSHED (above). NEXT, as the RESUME PLAN of TOWN PEOPLE 2 gave it and the chair's word orders it: A1 (the full-detail table first,
-   pushed ALONE; then each printed line dealt to the newcomer by its writer; the security case on the reader's page, a
-   find BY MESSAGE ONLY) with A3 (the newcomer's rank after the last held where the forge ranks every member; then the
-   empty seat's case in `removePerson.test.js` flips: an add into the governing power holds the seat again); then
-   (P3), a person's attributes, another option (a re-birth there never draws again an attribute the maker chose).
+6. A1's TABLE PUSHED (above); A3 DONE (rank and importance; the empty seat's case flipped). NEXT: A1's lines, by the
+   table: the hidden allegiance (`dealAllegiances` on the newcomer alone, the criminal faces beside it, then
+   `assignHandlers` with every other allegiance put back; the dealt card's short goal as the seam rewrites it; no
+   receipt), then measure and deal choice 6's other three (the very rare secret by `dealRareSecrets` with every other
+   card kept; the political overlay; the pairs' "How they deal" pass), each named to the chair where its writer cannot
+   deal one card; then THE SECURITY CASE (a reader's page shows of the newcomer no field it does not show of a born
+   face; a find BY MESSAGE ONLY). Then (P3), a person's attributes, another option (a re-birth there never draws again an attribute the maker chose).
    End the turn after (P3)'s push, at a STOP, or at a find that needs the chair's word.
 7. Every push's full sha goes to the chair at once. Messages to the chair only, by `send_message`, to the chair's
    session that the successor's seating message names.

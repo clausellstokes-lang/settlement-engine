@@ -14,8 +14,9 @@
  *   2. THE BODY: people/representatives.js's birth of one face (`generateSingleNPC`, the title's lines settled, the one
  *      hook, the holder's form of the title), reading the lines the town's people already hold (their tells, speech,
  *      hooks, goals and secrets) so that none is used twice. A drawn name another person carries is drawn again.
- *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js), with no rank:
- *      the ranks the town's people hold are not dealt again.
+ *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js); the ranks the
+ *      town's people hold are not dealt again. A3: the newcomer takes the rank after the last where the forge ranks
+ *      every member of a power (fewer than three, all ranked), and the importance band of its best rank.
  *   4. THE STANDING: the structural pass (npcStructure.js) over the town's people with the newcomer; only the
  *      newcomer's card is kept.
  *   5. THE TIE: people/ties.js :: drawTies with the newcomer alone as its source, every other person a target.
@@ -50,6 +51,8 @@ import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
+import { RANKS } from '../../generators/people/castPowers.js';
+import { RUNG_KEYS, rungBandsForTier } from '../density/densityRungs.js';
 import { heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
 import { drawTies } from '../../generators/people/ties.js';
@@ -214,6 +217,17 @@ function apply(settlement, change) {
       .filter((b) => Number(b.share) > 0 && powers.has(String(b.faction)))
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
   }
+
+  // 3b. A3 (the chair, 21:02 UTC on 2026-12-18): THE RANK AFTER THE LAST where the forge ranks every member of the power
+  // (castPowers.js :: rankPowers ranks three a power: a power whose members all hold a rank and number fewer than three
+  // takes the newcomer next; a power with no member left takes it first, so the seat is held again); every other power
+  // leaves it unranked. Then the importance band of its best rank, by rankPowers' own rule (draw-free)
+  for (const m of list(card.memberships)) {
+    const ranks = people.flatMap((p) => list(p.memberships).filter((x) => x.power === m.power).map((x) => x.rank));
+    if (ranks.length < RANKS && ranks.every((r) => Number.isInteger(r))) m.rank = ranks.length ? Math.max(...ranks.map(Number)) + 1 : 1;
+  }
+  const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
+  card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
 
   // 4. THE STANDING (npcStructure.js), only the newcomer's card kept
   const standing = list(enrichNPCsWithStructure([...people, card], settlement)).find((c) => c.id === id) || card;

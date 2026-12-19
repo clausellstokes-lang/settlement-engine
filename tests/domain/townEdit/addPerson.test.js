@@ -20,6 +20,7 @@ const { settleTitleLines, titleLinesFor } = await import('../../../src/generator
 const { birthFactsOf } = await import('../../../src/domain/facts/factsOf.js');
 const { resolveGenerationContentProfile } = await import('../../../src/domain/generationContentProfile.js');
 const { resolveGenerationWorldLaw } = await import('../../../src/generators/generationContext.js');
+const { RUNG_KEYS, rungBandsForTier } = await import('../../../src/domain/density/densityRungs.js');
 
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
@@ -158,4 +159,33 @@ describe('town editor: add a person', () => {
     }
     expect(add('Hilde Brook').ok).toBe(true);
   });
+
+  test('A3: the newcomer takes the rank after the last where the forge ranks every member of the power (three at most), and the importance band of its best rank', () => {
+    let ranked = 0;
+    let unranked = 0;
+    for (const town of towns) {
+      const s = town.settlement;
+      const faced = s.institutions.filter((i) => s.npcs.some((n) => n.institution?.kind === 'house' && n.institution.key === i.name)).slice(0, 6);
+      for (const house of faced) {
+        const role = s.npcs.find((n) => n.institution?.key === house.name).institution.title;
+        const result = applyTownChange(frozenSave(s), { kind: 'add-person', role, institution: house.name });
+        expect(result.ok, `${town.label} ${house.name}: ${result.code}`).toBe(true);
+        expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
+        const card = result.town.settlement.npcs.find((n) => n.id === result.delta[0].thing.id);
+        for (const m of card.memberships) {
+          const ranks = s.npcs.flatMap((p) => (p.memberships || []).filter((x) => x.power === m.power).map((x) => x.rank));
+          const every = ranks.every((r) => Number.isInteger(r)) && ranks.length < 3;
+          const expected = every ? (ranks.length ? Math.max(...ranks) + 1 : 1) : null;
+          expect(m.rank, `${town.label} ${house.name} in ${m.power}`).toBe(expected);
+          if (expected === null) unranked += 1; else ranked += 1;
+        }
+        const best = card.memberships.reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || m.rank < acc) ? m.rank : acc), null);
+        expect(card.importance).toBe(best === null ? 'minor' : rungBandsForTier(s.tier)[RUNG_KEYS[best - 1]]);
+      }
+      const loose = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
+      expect(loose.town.settlement.npcs.find((n) => n.id === loose.delta[0].thing.id).importance).toBe('minor');
+    }
+    expect(ranked, 'some newcomer is ranked').toBeGreaterThan(0);
+    expect(unranked, 'some newcomer is not').toBeGreaterThan(0);
+  }, 120_000);
 });
