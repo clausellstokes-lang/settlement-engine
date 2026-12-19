@@ -1180,7 +1180,9 @@ fetch the record first and read the entries newer than Z-27 that name EDIT TABS)
       its field 93 and the select 93 wide (its text "Who can see this" cut); the "Actions" control (`.lk-dr-row__more`, flex none)
       184 wide, of which its summary (`.lk-dr-row__ctl lk-secfold__summary`, inline-flex) is 164 though its words are "Actions" and
       the mark; its menu is absolute (196 wide) and takes no room. On the Economy page, with no "Actions", the field is 276 wide and
-      "Income sources" whole. SO THE CAUSE IS THE CLOSED CONTROL'S SUMMARY TAKING ABOUT TWICE ITS WORDS' WIDTH; read why (the kit's
+      "Income sources" whole. THE CHAIR'S OWN MEASURE (its message of 13:52 UTC, read after this seat's close): a free maker's
+      saved town at 390 by 844, merge 16 (`f3ae7b029160`) drew the field 197 px wide, merge 17 (`e194d5ee`) 93 px, both with
+      `.lk-sl-select` and `.lk-sl-jump__field` at flex 0 1 auto: measure old beside new, which rule or prop moved. SO THE CAUSE IS THE CLOSED CONTROL'S SUMMARY TAKING ABOUT TWICE ITS WORDS' WIDTH; read why (the kit's
       section fold's summary rules in `src/components/organic/organicDevices.css`, `.lk-secfold__summary`, against
       `src/components/organic/dossierRail.css`, `.lk-dr-row__ctl`) and cure it by the smallest rule in `dossierRail.css` (the
       row's file) so that the control is as wide as its words and mark; no word, no colour, no size of letters changes. A case red
@@ -1191,7 +1193,8 @@ fetch the record first and read the entries newer than Z-27 that name EDIT TABS)
   (R1s) THE RE-AIM (Z-27 point 5): `e2e/bookmarks-one-spot.spec.js`, its first case ("one spot at 1,440 by 900 and 1,920 by 1,080: a
       made draft, then its saved page") presses `details[data-part="actions"] > summary` on the saved face, and a free maker's saved
       page draws no actions part since "Edit" left the bookmark (the owner's order of about 07:45 UTC): re-aim it by that order, as
-      its own small push, every other assertion kept, with a note "RE-AIMED (EDIT TABS ..., the owner's order of about 07:45 UTC:
+      its own small push after (P45), every other assertion kept (the chair, 14:17 UTC: on a face that draws an actions part it presses
+      its head as before; on a free maker's saved page it finds no actions part drawn), with a note "RE-AIMED (EDIT TABS ..., the owner's order of about 07:45 UTC:
       "Edit" left the bookmark; a free maker's saved page draws no actions part)" (e.g. `press` folds only the parts that stand).
       Run it on the built site by a scratch config; its short-window case stays red (ruled).
   THEN one line "DONE" with the tip to the chair.
