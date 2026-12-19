@@ -180,11 +180,16 @@ describe('HomeLanding — scrollable landing', () => {
     for (const section of cream) {
       expect(section.style.paddingBottom, `${section.id} tail height`).toBe(`${tailPx}px`);
       const style = renderedStyle(section);
-      expect(style.WebkitMaskImage, `${section.id} carries the prefixed mask too`).toBe(style.maskImage);
-      expect(style.maskImage, `${section.id} fades its tail`).toMatch(new RegExp(`^linear-gradient\\(.+ calc\\(100% - ${tailPx}px\\), transparent\\)$`));
+      // RE-AIMED (LANDING FOG 1, the owner's order of 2026-12-19): the tail no longer fades by a straight mask on the
+      // scene; the scene hands its tail's height to its fog bank (siteLate.css, THE LANDING'S FOG), whose foot thins
+      // from the tail's top through the scene's outline. e2e/landing-fog.spec.js measures what the browser paints.
+      expect(style['--sf-tail'], `${section.id} hands its tail to the fog`).toBe(`${tailPx}px`);
+      expect(style.maskImage, `${section.id} draws no straight mask of its own`).toBeUndefined();
+      expect(style.WebkitMaskImage, `${section.id} draws no prefixed straight mask`).toBeUndefined();
     }
     const closer = container.querySelector('#closer');
     expect(renderedStyle(closer).maskImage).toBeUndefined();
+    expect(renderedStyle(closer)['--sf-tail']).toBeUndefined();
     const grids = [...container.querySelectorAll('#forge > .sf-home-sheet > div, #realm > .sf-home-sheet > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
     expect(grids.length).toBe(2);
     for (const grid of grids) {

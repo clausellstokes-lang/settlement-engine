@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:12 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:28 UTC.
 
 ## WHAT IS BUILT
 
@@ -22,19 +22,56 @@ at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on 
   bank inside the dark scene's top) for the closer. 19 images. `--check` passes; `tests/build/washOutlines.test.js`
   green (58). wash-home.css: 11,260 B to 53,094 B raw (1,076 to 2,466 gzipped as a file); it rides the lazy chunk only.
 
+- THE MERGE: the combined copy's tip `ad37110a916b` (the thirteenth merge's first batch) taken by a plain merge at
+  `ccd22cf24`, by the chair's word of 01:20 UTC: at the end of SETTINGS both rows stand, `forging` first, `home-fog`
+  after; the generated sheets written by the generator on the merged tree (only wash-home.css differs from the tip);
+  `--check` passes; washOutlines green (63). THE BASE FOR 'OLD' IN EVERY PICTURE AND RED FIRST IS `ad37110a916b`.
+- (F2) THE STILL EDGE, in `src/styles/siteLate.css` (THE LANDING'S FOG, at its end) and the scenes' wrappers in
+  `LandingBelowFold.jsx`:
+  - each cream scene lays no ground of its own; its veil (the same tone, 0.9) is its BANK, `::before`, painted past the
+    box: flat from 24 px above the box's top (`--fog-slack`) to 24 px below the tail's top (60 px below the sheet), and
+    beyond both a band of 15vh (`--fog-bank`) thinning to nothing through the scene's own outline; its WISPS, `::after`,
+    the same tone at 0.6, in a band of 21vh (`--fog-wisp`) out from each edge, thinning away over the band's inner 45%;
+  - the dark scene: an opaque bank of the scrim's dark (rgb 20 14 5) across its head, 48 px flat (twice the slack), its
+    head band of 15vh thinning up into the film, its under band of 180 px (`--fog-under`) thinning down into the scene's
+    picture (under the light words it only darkens, so their contrast can only rise); its wisps above at 0.66. At any
+    strength under full the film above and the picture below differ and draw a line (tried at 0.9: a line);
+  - nothing takes room: the layers are absolutely placed; `position: relative` and `isolation: isolate` on the scenes
+    move no box; the voice's two hairlines keep their pixel, drawn transparent;
+  - the sheet's paper in the tail: the fade the scene's mask gave it is carried on the paper's own mask (the chair's word
+    of 01:20 UTC), so the sheet reads as before;
+  - print: the scene's flat veil back, no fog.
+
 ## CASES (red first, plants)
 
 None yet: (F4).
 
 ## RE-AIMED CASES, OLD BESIDE NEW
 
-None yet: the two tail pins (`tests/ui/homeLanding.test.jsx` "cream stops fade their empty tails...",
-`e2e/visual-polish.spec.js` (c)) are re-aimed with (F2).
+- `tests/ui/homeLanding.test.jsx`, "cream stops fade their empty tails into the film, and the two-column track never
+  exceeds its column". OLD: each cream scene's inline mask is `linear-gradient(... calc(100% - 84px), transparent)`,
+  prefixed and unprefixed equal; the closer has none. NEW: each cream scene hands `--sf-tail: 84px` to its fog and
+  draws no straight mask of its own (neither prefixed nor unprefixed); the closer has neither. Its other assertions
+  (the 84 px padding, the scenes' order, the capped track) stand unchanged. Green (48).
+- `e2e/visual-polish.spec.js` (c), "every cream stop fades its empty tail into the film, so no plain strip sits under
+  the shaft". OLD: computed padding 84px and computed mask `linear-gradient(rgb(...) calc(100% - 84px), rgba(0, 0, 0,
+  0))`. NEW: padding 84px; the scene's own ground transparent and no mask; its `::before` (the bank) is the veil
+  `rgba(247, 240, 228, 0.9)`, masked by three layers (the head's generated image, the flat veil, the foot's generated
+  image), reaching past the scene's foot, its foot band `100% 195px` at 1440 by 900 (15vh + 84 - 24: it thins from the
+  tail's top). What the browser paints is measured by the new spec of (F4). Green on the built tip.
 
 ## CHOICES MADE, FOR STRIKING
 
-1. The slide runs on the browser's own scroll-driven timeline, no script: Chrome and Edge 115 and after, Safari 26; every
+1. (Stands for now, the chair's word of 01:20 UTC.) The slide runs on the browser's own scroll-driven timeline, no script: Chrome and Edge 115 and after, Safari 26; every
    other browser shows the still edge.
+
+2. The fog's reach: the bank thins over 15vh (135 px at 900) past each end, the wisps reach 21vh (189 px); the chair's
+   first figure was about a fifth of the window (180 px). By eye on the built site.
+3. The voice's hairline at its head (1 px, `BORDER`) is drawn no more: it was the straight line at that scene's head.
+   Its pixel stays (transparent), so no box moves. Its foot hairline was already faded to nothing by the old mask.
+4. The dark scene's head: an opaque dark bank, 48 px flat, thinning 15vh up and 180 px down into the scene's picture
+   (under "SET OUT" and above the heading). It darkens the top of the scene's picture.
+5. The wisps' strength: 0.6 of the cream's tone at most (0.66 of the dark's).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -46,6 +83,12 @@ None yet.
 
 ## FOR THE MERGER
 
+- `scripts/generate-wash-outlines.mjs`: this lane already holds the combined copy's row `forging` (merged at
+  `ccd22cf24`), so its SETTINGS meets nothing when the lane is joined; `wash-home.css` is regenerated, not merged.
+- `src/components/home/LandingBelowFold.jsx`, the scenes' wrappers alone: lines 194 to 202 (the comment of THE FADED
+  TAIL and `creamTail`, which replaces `creamTailFade` and returns `{ '--sf-tail': '84px' }`), line 574 (`const tail =
+  creamTail(isMobile);`), lines 655 to 656 (the voice's style: its two hairlines `1px solid transparent`).
+- `src/styles/siteLate.css`: one block appended at the end (THE LANDING'S FOG); nothing above it changed.
 - `src/styles/wash/wash-home.css` is generated: on a conflict, run `node scripts/generate-wash-outlines.mjs` on the
   merged tree, never merge it by hand.
 
@@ -53,12 +96,12 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. STOPPED AT 01:12 UTC, waiting for the chair's word: the combined copy's tip `ad37110a916b` (the thirteenth merge's
-   first batch, pushed) does NOT merge clean into this lane: `scripts/generate-wash-outlines.mjs` conflicts at the end of
-   SETTINGS, where this lane added the row `home-fog` and FORGING 1 (`8968df646`) added the row `forging`. Purely
-   additive: both rows kept, in either order, then the generator run and `--check` would resolve it. The merge was
-   aborted; nothing of it is on the lane. Proceed only on the chair's word.
-3. Done: (F0), (F1). Next: (F2) the still edge in `src/styles/siteLate.css` and the scenes' wrappers in
-   `src/components/home/LandingBelowFold.jsx` (BEFORE the first change to either, read the combined copy's tip by name
-   and take the thirteenth merge's first batch by a plain merge if its STATE says it is pushed); then (F3) the slide,
-   (F4) the cases, (F5) the pictures.
+2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2). Next: (F3) the slide (scroll-driven
+   `view()` timeline on each scene, keyframes of translateY on `::before` (plus and minus the slack) and `::after`
+   (wider), only under `(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)` and `@supports
+   (animation-timeline: view())`); (F4) the cases (a new `e2e/landing-fog.spec.js` and a unit case for the fog's
+   outlines), red first on `ad37110a916b`; (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
+   (F5)'s push with the pictures' paths ends the turn.
+3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
+   chromium, base URL a `vite preview` of a `vite build --mode e2e`), run with NODE_PATH at the repository's
+   node_modules; never committed.

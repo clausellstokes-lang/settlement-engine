@@ -367,3 +367,114 @@
   .sf-home-listings > :first-child { padding-top: 0; }
   .sf-home-listings > * + * { border-left: 0; border-top: 1px solid var(--oc-ink-hairline); }
 }
+
+/* ── THE LANDING'S FOG (LANDING FOG 1; the owner's order of 00:32 UTC on 2026-12-19, "I need that to creep up like a fog
+   or cloud as it scrolls organically and out"; the twenty-third chair's Z-11 point 8) ──────────────────────────────────
+   Each scene of Home's lower part ends at its head and its foot in fog, never in a straight line. The cream scene's veil
+   (the paper's tone at nine parts in ten) moves from the scene's own ground to its BANK, a layer painted past the scene's
+   box: flat veil from just above the box's top to just below the last line of its content, exactly as before under every
+   word, and beyond those two ends a band that thins to nothing through the scene's own generated outline
+   (`--fog-<scene>-head`, `--fog-<scene>-foot`, written into Home's file by scripts/generate-wash-outlines.mjs). Ahead of
+   the bank a second layer, the WISPS, thinner and patchier (`--fog-<scene>-<edge>-wisp`). The dark scene the same in its
+   own dark: an opaque bank across its head, thinning up into the film and down into the scene's own picture
+   (`--fog-closer-under`), with its wisps above. Nothing takes room: the layers are absolutely placed, every box stands
+   where it stood, and the travel legs, which drive the film, are not touched. The bank's ends keep `--fog-slack` past the
+   box's top and past the tail's top, so that a slide of that much (the scroll's, below) never lifts the veil from a word.
+   The tail's height is the scene's own (`--sf-tail`, set by LandingBelowFold.jsx from the same figure as its padding). */
+.page-wash[data-wash="home"] {
+  --fog-bank: 15vh;      /* the bank's thinning band past each end */
+  --fog-wisp: 21vh;      /* the wisps' band, from the box's edge outward */
+  --fog-slack: 24px;     /* the flat veil kept past each end of the content's room, and the slide's reach */
+  --fog-under: 180px;    /* the dark bank's thinning inside the dark scene's top (it only darkens: the light words gain) */
+}
+.page-wash[data-wash="home"] .sf-landing-scene-cream,
+.page-wash[data-wash="home"] .sf-landing-scene-dark {
+  position: relative;
+  isolation: isolate;
+}
+.page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: transparent; }
+.page-wash[data-wash="home"] .sf-landing-scene-cream::before,
+.page-wash[data-wash="home"] .sf-landing-scene-cream::after,
+.page-wash[data-wash="home"] .sf-landing-scene-dark::before,
+.page-wash[data-wash="home"] .sf-landing-scene-dark::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+/* THE BANK: the head's band, the flat veil (one pixel over each band, so no seam), the foot's band. */
+.page-wash[data-wash="home"] .sf-landing-scene-cream::before {
+  top: calc(0px - var(--fog-bank) - var(--fog-slack));
+  bottom: calc(0px - var(--fog-bank));
+  background-color: rgba(247, 240, 228, 0.9);
+  -webkit-mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
+          mask-image: var(--fog-head), linear-gradient(#000, #000), var(--fog-foot);
+  -webkit-mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
+          mask-size: 100% var(--fog-bank), 100% calc(100% - 2 * var(--fog-bank) - var(--sf-tail, 84px) + var(--fog-slack) + 2px), 100% calc(var(--fog-bank) + var(--sf-tail, 84px) - var(--fog-slack));
+  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+          mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+}
+/* THE WISPS: the head's above the box, the foot's below it, nothing between. */
+.page-wash[data-wash="home"] .sf-landing-scene-cream::after {
+  top: calc(0px - var(--fog-wisp));
+  bottom: calc(0px - var(--fog-wisp));
+  background-color: rgba(247, 240, 228, 0.6);
+  -webkit-mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
+          mask-image: var(--fog-head-wisp), var(--fog-foot-wisp);
+  -webkit-mask-size: 100% var(--fog-wisp);
+          mask-size: 100% var(--fog-wisp);
+  -webkit-mask-position: 0 0, 0 100%;
+          mask-position: 0 0, 0 100%;
+}
+/* THE DARK: a bank of the scrim's own dark across the head, opaque where the film above and the picture below meet, so
+   that they meet unseen (at any lesser strength the two sides differ and draw a line); it thins up into the film and
+   down into the picture (under the scene's words,
+   over its picture: it only darkens what stands behind light words, so their contrast can only rise); the wisps above
+   it. The scene's foot meets the footer: no fog there. */
+.page-wash[data-wash="home"] .sf-landing-scene-dark::before {
+  top: calc(0px - var(--fog-bank) - var(--fog-slack));
+  height: calc(var(--fog-bank) + 2 * var(--fog-slack) + var(--fog-under));
+  background-color: rgb(20, 14, 5);
+  -webkit-mask-image: var(--fog-closer-head), linear-gradient(#000, #000), var(--fog-closer-under);
+          mask-image: var(--fog-closer-head), linear-gradient(#000, #000), var(--fog-closer-under);
+  -webkit-mask-size: 100% var(--fog-bank), 100% calc(2 * var(--fog-slack) + 2px), 100% var(--fog-under);
+          mask-size: 100% var(--fog-bank), 100% calc(2 * var(--fog-slack) + 2px), 100% var(--fog-under);
+  -webkit-mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+          mask-position: 0 0, 0 calc(var(--fog-bank) - 1px), 0 100%;
+}
+.page-wash[data-wash="home"] .sf-landing-scene-dark::after {
+  top: calc(0px - var(--fog-wisp));
+  height: var(--fog-wisp);
+  background-color: rgba(20, 14, 5, 0.66);
+  -webkit-mask-image: var(--fog-closer-head-wisp);
+          mask-image: var(--fog-closer-head-wisp);
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+/* Each scene its own outline. */
+.page-wash[data-wash="home"] #forge { --fog-head: var(--fog-forge-head); --fog-foot: var(--fog-forge-foot); --fog-head-wisp: var(--fog-forge-head-wisp); --fog-foot-wisp: var(--fog-forge-foot-wisp); }
+.page-wash[data-wash="home"] #voice { --fog-head: var(--fog-voice-head); --fog-foot: var(--fog-voice-foot); --fog-head-wisp: var(--fog-voice-head-wisp); --fog-foot-wisp: var(--fog-voice-foot-wisp); }
+.page-wash[data-wash="home"] #realm { --fog-head: var(--fog-realm-head); --fog-foot: var(--fog-realm-foot); --fog-head-wisp: var(--fog-realm-head-wisp); --fog-foot-wisp: var(--fog-realm-foot-wisp); }
+.page-wash[data-wash="home"] #commons { --fog-head: var(--fog-commons-head); --fog-foot: var(--fog-commons-foot); --fog-head-wisp: var(--fog-commons-head-wisp); --fog-foot-wisp: var(--fog-commons-foot-wisp); }
+/* THE SHEET'S PAPER IN THE TAIL, AS BEFORE: the scene's straight mask once faded the paper's dissolve below the sheet over
+   the tail; with that mask gone the same fade is carried on the paper itself (the chair's word of 01:20 UTC), so the
+   sheet reads exactly as it did. */
+.page-wash[data-wash="home"] .sf-landing-scene-cream .sf-home-sheet::before {
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat,
+    linear-gradient(#000 calc(100% - var(--wash-db)), transparent calc(100% - var(--wash-db) + var(--sf-tail, 84px))) 0 0 / 100% 100% no-repeat;
+  -webkit-mask-composite: source-in;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat,
+    linear-gradient(#000 calc(100% - var(--wash-db)), transparent calc(100% - var(--wash-db) + var(--sf-tail, 84px))) 0 0 / 100% 100% no-repeat;
+          mask-composite: intersect;
+}
+@media print {
+  .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(247, 240, 228, 0.9); }
+  .page-wash[data-wash="home"] .sf-landing-scene-cream::before,
+  .page-wash[data-wash="home"] .sf-landing-scene-cream::after,
+  .page-wash[data-wash="home"] .sf-landing-scene-dark::before,
+  .page-wash[data-wash="home"] .sf-landing-scene-dark::after { content: none; }
+}
