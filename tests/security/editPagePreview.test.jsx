@@ -105,7 +105,7 @@ function kindOf(el) {
   if (el.matches('[role="tab"]')) return el.closest('[role="tablist"]')?.getAttribute('aria-label') === 'Dossier tabs' ? 'sub tab' : 'tab';
   if ((el.textContent || '').trim() === EXIT_PREVIEW && el.matches('button.lk-act__press')) return 'exit';
   if (el.matches('summary.lk-secfold__summary') && el.closest('aside.lk-dr, .lk-dr-row') && /^(Actions|Jump to)$/.test((el.textContent || '').trim())) return 'bookmark fold';
-  if (el.closest('.lk-sl-list') && el.matches('a[href^="#"], button')) return 'section link';
+  if ((el.closest('.lk-sl-list') && el.matches('a[href^="#"], button')) || (el.closest('.lk-sl-jump') && el.matches('select'))) return 'section link';
   if (el.matches('summary') || el.matches('[aria-expanded]')) return 'row that opens';
   // the players' page's own "How it was made", which opens the record of the town's making to read (named for striking)
   if (el.matches('button[title="How it was made"]')) return 'row that opens';

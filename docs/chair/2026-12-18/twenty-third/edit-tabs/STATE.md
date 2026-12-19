@@ -133,6 +133,11 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   `closedCardAddresses` and `overridesAfterEye` (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of its copy, and the two
   names only the copy used (`clampVeilDeltas`, `parseVeilAddress`) leave its galleryVeil import: 129 of 129 green. By name after:
   `servedVeilWhole`, `editTabsCarryAgreement`, `editTabsAgreement`, `editTabsPowerNoShare`: 84 of 84 green.
+- UNIT C (EDIT TABS 5; the chair's ruling of 07:04 UTC, in its word of 07:26 UTC: THE JUMP FIELD IS A SECTION LINK, and the section
+  links stay in the preview): in `tests/security/editPagePreview.test.jsx` the one line of `kindOf` that names a section link now
+  also names the `select` inside `.lk-sl-jump`, and nothing wider. Red before (b) and (c), both ways; green after, 17 of 17. Plant: a
+  stray `input` inside `.lk-sl-jump` (`src/components/organic/SectionList.jsx`) reds both ways by name; the file's sha256 equal after.
+  SIGNED BY THE SEAT (below).
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -750,6 +755,10 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
   row, `src/components/editKit/editKitState.js` ("the kit's switch as drawn: which people hold a secret, read to draw 'Hide all
   secrets'; prints nothing"), the file the kit's closing tip changed. Every assertion kept.
 
+- EDIT TABS 5, unit C: `tests/security/editPagePreview.test.jsx` (the page's case, the page's lane closed and taken whole into this
+  one) changed in the one line of `kindOf`, by the chair's ruling of 07:04 UTC on 2026-12-19 ("THE JUMP FIELD IS A SECTION LINK, and
+  the section links stay in the preview"), given in its word of 07:26 UTC. Signed by the seat, EDIT TABS 5.
+
 ## CHOICES MADE, FOR STRIKING
 
 - A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
@@ -899,7 +908,7 @@ EDIT TABS 5 AT WORK (the chair's word of 07:26 UTC, newer than everything below 
        (ii) THE PARITY IMPORT: in `tests/security/editModeSharedCopy.pglite.test.js` the kit's `closedCardAddresses` and
        `overridesAfterEye` imported (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of the copy: DONE, 129 of 129;
        the four named after it green (84 of 84). Pushed.
-  (C) `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
+  (C) DONE (pushed): `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
       with the section links; the case's own plant after it (red), then green; SIGNED BY THE SEAT with the chair's word of 07:04 UTC.
   (R) R1: the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
       R2: in `tests/security/printedFiguresOnPlayersPage.test.js`, `NOT_A_POWER`, the one row for `src/components/editKit/editKitState.js`
