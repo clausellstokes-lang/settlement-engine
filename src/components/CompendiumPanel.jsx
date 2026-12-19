@@ -149,8 +149,10 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   //   /compendium/<section-slug> → a SECTION page: Back, the title, its search, its body.
   //   /compendium/<entry-id>     → an ENTRY page (V-19 long tail): its section's page,
   //                                scrolled to the entry, with the entry's own head.
-  // An entry id that is not in the index resolves to null and lands on the landing; a
-  // REMOVED id (REMOVED_ENTRY_IDS above) also has its dead address replaced below.
+  // An entry id that is not in the index resolves to null and lands on the landing, its dead
+  // address replaced below (a REMOVED id, REMOVED_ENTRY_IDS above, among them): the landing
+  // stands on the long sheet and an entry page on the narrow one (config/pageBackgrounds.js), so
+  // the landing never shows under an entry's address.
   const entryFromRoute = routeEntry
     ? COMPENDIUM_INDEX.find((e) => e.id === routeEntry) || null
     : null;
@@ -162,9 +164,9 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   const section = activeTab ? SECTION_BY_TAB[activeTab] || null : null;
 
   useEffect(() => {
-    if (!standalone || !routeEntry || !REMOVED_ENTRY_IDS.has(routeEntry)) return;
+    if (!standalone || !routeEntry || (entryFromRoute && !REMOVED_ENTRY_IDS.has(routeEntry))) return;
     navigate('compendium', { replace: true, scroll: false });
-  }, [standalone, routeEntry]);
+  }, [standalone, routeEntry, entryFromRoute]);
   // OLD LINKS KEEP WORKING (ruling H5). Before the owner's word of 2026-11-10 a
   // section was `/compendium?tab=<id>` (or a bare `#anchor` that ANCHOR_TO_TAB maps to a
   // tab) and custom content was `?mode=custom` (a valid `?cat=` implied it). Each is

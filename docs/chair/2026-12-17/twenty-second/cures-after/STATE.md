@@ -102,7 +102,8 @@ ALONE, FAST TRACK (build without waiting), then (c) and (d) of the older plan on
   by the walker's own rule, red first: the site's spelling is the one the Compendium's page uses in its title; a quoted control's
   label and its quote change together; a word about a plan or a price goes to the chair.
 Each message says the context used; past two thirds, the RESUME PLAN is brought current first and the chair seats a successor.
-CURES AFTER 10 BROUGHT THIS PLAN CURRENT AT ABOUT TWO THIRDS OF ITS LINE (push 50), BEFORE C1.
+CURES AFTER 10 BROUGHT THIS PLAN CURRENT AT ABOUT TWO THIRDS OF ITS LINE (push 50). C1 DONE (push 51, after the merge of
+`5c76a110ed2d`). NEXT: C2, then C3, then (26).
 
 CURES AFTER 10'S PLACE (read first; it supersedes what follows where they differ). THE CHAIR'S WORD OF 02:06 UTC ON 2026-12-19: (1) P2
 (pushes 41 to 44) READ WHOLE BY THE CHAIR AND STANDS, its choices with it; the lane at `a83a5bb8beaa` is with the merger. (2) DONE, push
@@ -340,7 +341,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 50 | (this commit) | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
+| 51 | `a0c57290fb` (merge of `5c76a110ed2d`), (this commit) | CURES AFTER 10: C1, the Compendium's section and entry pages on the narrow sheet; an unknown entry's address replaced; the case; pictures; STATE |
+| 50 | `9870b1013e2e` | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
 | 49 | `e6d49a7a8140` | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
 | 48 | `c609ae9f72a3` | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
 | 47 | `3ba307a74d4b` | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
@@ -972,6 +974,28 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 10
+
+PUSH 51, C1, THE PAPER (the chair's word of 03:33 UTC). THE MERGE FIRST: the combined copy's `5c76a110ed2d` merged plainly (no
+file met; this lane's push 47 is in it), so before and after differ by C1 alone.
+- THE CURE: `src/config/pageBackgrounds.js` `VIEW_GROUNDS.compendium`: `section` and `entry` from `working` to `reading`; `hub` stays
+  `working`; `custom` keeps its ground. No new outline (the wash's outline is cut to the sheet by `siteWash.css`); no painting touched.
+- A SECOND CHANGE THE FIRST NEEDS (CHOICE, FOR STRIKING): the router reads ANY `/compendium/<slug>` that is no section as an entry,
+  and an entry not in the index draws the front page; on the narrow sheet that would be long text on narrow paper. So
+  `CompendiumPanel.jsx` now replaces such an address with `/compendium` (the rule it already had for the five removed ids, widened to
+  every id not in the index; the removed ids still replaced). Before, such an address kept itself and showed the front page.
+- CASE `tests/ui/compendiumLongOrNarrow.test.jsx` (2): red on the base (2 of 2), green after; plants (the section back to `working`;
+  the replacement narrowed back to the removed ids) red 2 of 2, both files' sha256 equal after. Run beside it, green: compendiumHubs,
+  viewGrounds, pageBackgrounds, washOutlines, viewPageGround, pageBackgroundsAssets. `tests/config/viewPages.test.js` red 1 ("/forge"
+  not in its table of addresses): the same without C1, not of this unit, left.
+- MEASURED AT 1440 (the built site, e2e mode; the paper is `main::before`, its box from its own computed `left` and `width`): ABOUT,
+  paper 307 to 1132, text 443 to 995: inner room 136 left, 137 right. EVERY SECTION PAGE (all eleven: one sheet rule) and the entry
+  `tier-thorp` AFTER: paper 298 to 1136, text 443 to 997: 145 and 139 (the Compendium's outline is 9 px wider on the left than
+  About's: its own wash's measures). BEFORE: paper 99 to 1335: 344 and 338. The front page unchanged (paper 99 to 1335, text 248 to
+  1192). AT 390 nothing moves: the paper -101 wide 586 and the text 20 to 370 on every page, before and after (the phone rule sets
+  the core by the screen, not the sheet).
+- No stored pin moved (no golden, no stored picture or size reads the Compendium's sheet).
+- PICTURES `pictures/c1-paper/` (before: `5c76a110ed2d`; after: this lane): `c1-<page>-<width>-<before|after>.png` for institutions,
+  economy (a prose section), a-z, entry (`tier-thorp`) and front, at 1440 and 390.
 
 PUSH 45, THE CHAIR'S WORD (2): THE BROWSER CASES RE-POINTED TO ABSENCE KEEP THEIR OLD ASSERTIONS FOR A BUILD THAT SHOWS THE LAUNCH
 CONTROLS.
