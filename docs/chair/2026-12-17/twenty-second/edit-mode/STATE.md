@@ -576,6 +576,12 @@ their red cases had stopped early at the base, so the base times were short. One
   servedHeldCopies (l) and (n), servedVeilWhole R13 and C17 part B). A share that begins still copies the hides as they stand, a
   frozen page included.
 
+## FOR THE MERGER: TWO OLDER CASES THAT TURN GREEN ONLY IN THE MERGED TREE (the chair's word of 00:19 UTC, A4)
+
+`servedVeilWhole` R13's twin ("chain against client") and `ledgerLeakSql` LL-6 hold parity with the page's projection of an old
+reveal; they are left as written and are red on this lane alone, until the page reads an old reveal as the server does (S3 (vi)).
+Green in the merged tree, or no merged tree is pushed.
+
 ## FOR THE MERGER: THE CARRY'S AGREEMENT CASE (K6-S, EDIT MODE 9)
 
 One case to be written in the merged tree: the page's carry of a regeneration of people (`src/domain/display/veilRegeneration.js` on
@@ -610,13 +616,23 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
   `share_settlement_unlisted`, `rotate_settlement_unlisted_slug`.
 
+## FOR THE OWNER
+
+- (EDIT MODE 9, the stamped join) When the catalogue gains or renames an institution, a later database change refreshes 225's table
+  of the catalogue's names and ids (`_catalog_names`); until it does, the server withholds more, never less.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
 
 ## THE CHAIR'S RULINGS (kept here for a successor)
 
-RULINGS THAT REACHED EDIT MODE 9 BY MESSAGE, in labels, by time (22:54 and 23:06 UTC reached it at 23:36 UTC, after the second
+RULINGS THAT REACHED EDIT MODE 9 BY MESSAGE, in labels, by time: 00:19 UTC on 2026-12-19, `90b19854` and `9ab56e5b` read whole and
+standing (the catalogue table choice stands); A1 the trigger's order pinned by behaviour; A2 a member's entry that hides the person
+is a hide on every row, marked or not (G2 carries it in the entry's spelling and marks no row; G1 there too); A3 the two writes in
+either order pinned; A4 the four older cases (two re-pointed to both halves, two left red for the merger); C K6-S (4) THE SMALLER
+RULE (an entry of a bound kind carries the names it was saved under, written by the server, applying only while they stand); the
+order. (22:54 and 23:06 UTC reached it at 23:36 UTC, after the second
 push): 22:54 UTC, the find on a renamed house ruled (the stamped join, both sides; the custom corner; where the server cannot tell
 it takes away); S3 (i)'s reading stands (the copy's mark: no press writes a mark of its own, so `before_225` stands); the order.
 23:06 UTC, `fc3a9814` read whole and standing; the custom corner and the empty pattern. 22:33 UTC, the find on the chains (A1 the join as the engine's,
@@ -677,11 +693,21 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 9 is at work; read the lane by name. THE CHAINS' UNIT (6j) IS DONE (EDIT MODE 9's first push); S3 WITH K6-S (3) (6k) IS
-DONE (its second push), so (a) below is done; THE STAMPED JOIN (6j2) IS DONE (its third push, built after the second because
-the chair's word of 22:54 UTC reached it then). Steps 5 to 6 and 6b's (1), (3) and (5) are done (below). WHAT IS NEXT, IN THE CHAIR'S ORDER, EACH RULED BY MESSAGE (THE CHAIR SENDS IT AGAIN): (a) S3 (the old per-person reveal read
-as the secret's eye shown and no more, under a laid copy) WITH K6-S (3) (two rules in the guard when people or history are
-regenerated), ONE SECURITY UNIT, one push that ends the turn; (b) K6-S (4), a plan by message only; (c) point 7 below. Earlier
+EDIT MODE 9 is at work (its context past two thirds at 00:20 UTC on 2026-12-19); read the lane by name. DONE BY EDIT MODE 9: the
+chains (6j, `fc3a9814`), S3 with K6-S (3) (6k, `90b19854`), the stamped join (6j2, `9ab56e5b`); the plan of K6-S (4) by message,
+ruled at 00:19 UTC (the smaller rule). WHAT IS NEXT, IN THE CHAIR'S ORDER OF 00:19 UTC (particulars by message; the chair sends them
+again), each push's sha to the chair, none ending the turn: (1) ONE SECURITY UNIT: A1 a case that a share beginning in the write that
+moves the people copies the kept hides, with a plant renaming the trigger to run after the guard; A2 G2 (and G1) on an unmarked row,
+carried in the entry's own spelling, the row left unmarked, red first; A3 the people and the hides in two writes, each order pinned.
+(2) A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
+letter; a copy a press took: the secret alone), each named in STATE old against new; that tip is the one the chair names to the
+merger, so send with it the deploy's order for the owner (225 applied before the site that reads it is deployed, STATE's Z-7 point 14;
+the rehearsal's wave for 218 to 225 written first, FOR THE MERGER). (3) ONE SECURITY UNIT: K6-S (4), THE SMALLER RULE: an edit entry of
+a bound kind (a person; a tie, both ends; a conflict naming people; any other kind whose key can come to mean another thing) carries
+`of`, the names it was saved under, written by `save_dossier_part` alone from the record; the check refuses a client's `of` and a bound
+entry without one; every read that places an edit and the status apply it only while those names stand, else nowhere, kept; cases:
+another person at the key, the same person again, a rename, a tie with one end replaced, a removed person, a client's `of`; FOR THE
+MERGER one agreement case with the page. (4) Then point 7 below. Earlier
 history follows. The order before 20:24 UTC was the chair's of 19:47 UTC.
 E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
 
