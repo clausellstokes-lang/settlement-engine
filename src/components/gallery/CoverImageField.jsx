@@ -80,7 +80,7 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
     } catch (e) {
-      setError(e.message || 'Upload failed. Try again.');
+      setError(e.message || 'Could not upload the image. Try again.');
     } finally {
       setBusy(false);
     }
@@ -113,7 +113,7 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
     return (
       <div style={{ display: 'grid', gap: SP.xs }}>
         <div style={{ position: 'relative', width: '100%', aspectRatio: String(COVER_ASPECT), overflow: 'hidden', border: `1px solid ${BORDER2}`, background: CARD_ALT }}>
-          <img src={value} alt={alt || 'Gallery cover'} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img src={value} alt={alt || 'Cover image'} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
         <div style={{ display: 'flex', gap: SP.sm }}>
           <Button variant="ghost" size="sm" onClick={() => inputRef.current?.click()}>
@@ -149,7 +149,7 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
         }}
       >
         <span style={{ color: INK, fontWeight: 800 }}>Choose an image</span>
-        <span style={{ color: MUTED }}>JPEG, PNG, WebP, or GIF · up to 8&nbsp;MB.</span>
+        <span style={{ color: MUTED }}>JPEG, PNG, WebP or GIF, up to 8&nbsp;MB.</span>
       </div>
       {error && <ErrorLine text={error} />}
       <input ref={inputRef} type="file" accept="image/*" onChange={onPick} aria-label="Choose a cover image file" style={{ display: 'none' }} />

@@ -198,6 +198,9 @@ Read from the source: the marks draw only while Edit mode is on, and the measure
 
 ### S3-F. The town editor's pages (read on `lane/town-pages-2026-12-19` at `1398195effaa`, TOWN PAGES 4's files)
 
+BUILT BY THE TOWN LANE'S BUILDER, NOT ON THIS LANE (the chair's word of 12:34 UTC on 2026-12-19): rows 84 to 99 stand on
+TOWN PAGES 4's files; rows 95 to 97 are ruled (with "the town" for the second "it") and TOWN PAGES 4 builds them.
+
 | # | Where | File (on that lane) | Kind | As it stands | Verdict | As it will stand | Reason |
 |---|---|---|---|---|---|---|---|
 | 84 | The plus mark on Institutions, Crisis and Economics, spoken and hover; the adding page's heading | `townPages.js` (`addInstitution`, `addCrisis`, `addTrade`); `AddMark.jsx` 53; `TownAddingPage.jsx` 204 | action; label | Add an institution; Add a crisis; Add a trade good | KEPT | the same | A verb and its object; the heading names the page's task (T48-3(h) form). |

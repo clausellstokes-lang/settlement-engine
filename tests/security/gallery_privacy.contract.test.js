@@ -198,7 +198,8 @@ describe('gallery client chronicle contract', () => {
 
   it('discloses the public chronicle in the share flow', () => {
     const share = readFileSync(SHARING_WORDS, 'utf8');
-    expect(share).toMatch(/event chronicle \(event titles and summaries\) is publicly visible/);
+    // RE-AIMED to the ruled line (row 35 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the Gallery page shows each event's title and summary
+    expect(share).toMatch(/The Gallery page shows your settlement\u2019s chronicle: each event\u2019s title and summary\./);
   });
 });
 

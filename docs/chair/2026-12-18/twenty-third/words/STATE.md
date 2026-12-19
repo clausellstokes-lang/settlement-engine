@@ -1,4 +1,61 @@
-# WORDS NEW 1: STATE
+# WORDS NEW 2 (succeeding WORDS NEW 1): STATE
+
+THE SEAT NOW: WORDS NEW 2, seated by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy) on 2026-12-19, succeeding
+WORDS NEW 1 at `39feb6706b4de5de3e0f3d8005b75de63e3e7c8e`, read by name and matched at seating; its start file
+`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt` on the chair's record at `b9b9d108ae2c`, sha256
+`53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`, matched. NEWER THAN THE RESUME PLAN BELOW: THE
+CHAIR'S WORD OF 12:34 UTC ON 2026-12-19 (in the seating message): the build in this order, each part its own push, fast
+track: S3 but its town rows; S2; S4 with the Library's letters; THE SIGN-IN TABS' INK (sign-in class); S5's changed
+rows. Each part: the words exactly as ruled and nothing beside them; a case that pinned an old line moves to the ruled
+line with a note naming the ruling; no case deleted, skipped or weakened; pictures old beside new at 1440 and 390.
+SECURITY CLASS BY GUARANTEE for every push that changes a line of Sharing, the preview, the eyes, the regeneration
+report, the sign-in family or S5: a ruled word that would claim a protection, move a line of a plan, a price, money,
+legal text or consent, or weaken what a page tells a maker about what it shows, is a STOP sent to the chair.
+
+## WORDS NEW 2: THE BUILD
+
+- S3 BUT ITS TOWN ROWS, BUILT (this push), but ROW 71, which is SENT TO THE CHAIR AS A STOP and not built (see below).
+  Rows built: 33, 34, 37, 49 (`src/copy/shareSettings.js`); 35, 40, 46, 47, 59 (`src/copy/sharing.js`); 52, 53
+  (`src/components/gallery/DescriptionOnPaper.jsx`: the field's spoken name "Description", the toolbar's
+  "Formatting"); 56, 57, 58 (`src/components/gallery/CoverImageField.jsx`); 80 (`src/components/editKit/EditingField.jsx`);
+  81, 82 (`src/domain/editKit/regenerationReportLines.js`). Kept as they stand by the ruling: 39's note, 43, 68; the
+  owner's, unchanged: 83. Rows whose ruled line is "the same" change nothing. Rows 84 to 99 and S3-G are the town lane's
+  (marked so in TABLE.md). The old share dialog (`ShareToGallery.jsx`, `UnlistedShareBar.jsx`,
+  `GalleryDescriptionEditor.jsx`) carries its own written copies of some old lines; they are not the ruled rows' files
+  and are not changed; where the old dialog reads a shared word (`toLinkNote`), it now reads the ruled line.
+- ROW 71 IS A STOP (`PartMarks.jsx`, "Edited: readers see your words" to "Edited"): the ruled word takes away the mark's
+  statement that readers see the edit, which the chair's word of 12:34 lists as a STOP (a line that weakens what a page
+  tells a maker about what it shows). Sent to the chair; nothing of row 71 is built until the chair rules.
+- The cases moved to the ruled lines, each with a note "RE-AIMED to the ruled line (row N of the apple pass, ruled by
+  the chair at 12:18 UTC on 2026-12-19)", no assertion's sense changed: `tests/components/shareSettingsWords.test.js`,
+  `tests/components/partyLinkShareDialog.test.jsx`, `tests/security/editPageSharing.test.jsx`,
+  `tests/security/gallery_privacy.contract.test.js`, `tests/ui/makerSharingFromBefore.test.jsx`,
+  `tests/ui/makerSharingLive.test.jsx`, `tests/components/editKitPage.test.jsx`, `tests/security/editKitRegenReport.test.js`.
+- RUN BY NAME (29 files): 302 pass, 5 red, and the same 5 red on the base (a worktree at `39feb6706b4d`):
+  `tests/design/deepCraftKillList.test.js` (3), `tests/lint/negativeAssertionAnchor.walker.test.js` (1, its list of
+  files equal old and new), `tests/components/editKitHistory.test.jsx` (1, the founding's quill). Not this lane's.
+- PICTURES old beside new from the dev server in its e2e mode (the mock seam of a paid maker, as
+  `e2e/edit-mode-verbs-in-the-box.spec.js`; no real account), a town forged, saved and opened, Community, Sharing, Public
+  then Private, at 1440 by 900 and 390 by 844: `pictures/s3-old-sharing-{public,private}-{1440,390}.jpg` and
+  `pictures/s3-new-sharing-...`.
+- HOW TO REBUILD THE SCRATCH TOOL: a Playwright script (outside the tree) that sets `settlement_mock_auth` in
+  localStorage to a premium mock user, goes to `/create`, presses "Forge a town", "Save to Library", opens
+  `/settlements/<id>`, presses the tabs "Community" then "Sharing", "Public" then "Private", and takes a full page JPEG at
+  quality 72, deviceScaleFactor 1; the old tree in a detached worktree of the base, each served by `npx vite --mode e2e
+  --port <n> --strictPort`.
+
+## FOR THE MERGER (WORDS NEW 2)
+
+- `src/copy/sharing.js` (keys `chronicleLine`, `linkCaption`, `narrated`, `narratedOnWithheld`, `narratedOnOpen`,
+  `narratedOff`, `changes`) and `src/copy/shareSettings.js` (keys `choicePublicNote`, `choiceLinkNote`, `toLinkNote`,
+  `galleryTitleNote`): the closed EDIT PAGE 6's files, which EDIT TABS 6 may touch for the Sharing form's presses; only
+  those values moved here.
+- `src/components/gallery/DescriptionOnPaper.jsx` (two `aria-label`s), `src/components/gallery/CoverImageField.jsx`
+  (three strings), `src/components/editKit/EditingField.jsx` (the circle arrow's label, title and its comment),
+  `src/domain/editKit/regenerationReportLines.js` (three strings).
+
+## THE RECORD OF WORDS NEW 1 (closed), WHICH STILL BINDS
+
 
 The seat: WORDS NEW 1, a words builder of the twenty-third chair (the chair's session is
 session_01FE9mEubYxA8vXKc7fexbKy). The lane: `lane/words-2026-12-19`, made at the sixteenth merge
@@ -67,6 +124,8 @@ or `public/` changes on this lane before that ruling.
 
 ## SIGNED BY THE SEAT (N-96), the build
 
+- WORDS NEW 2, S3: the eight case files named under WORDS NEW 2: THE BUILD, each pinned line moved to its ruled line
+  (rows 33, 34, 35, 37, 49, 58, 59, 80, 81, 82); the cause: the chair's ruling of 12:18 UTC on 2026-12-19.
 - `tests/components/forgingScreen.test.jsx` and `tests/components/pipelineRevealSteps.test.jsx`: `STEP_IDS`, old
   `resolveNeighbour`, new `generateEconomy`; the cause: the ruled row 6 takes that step's label away.
 
@@ -83,30 +142,31 @@ chair reads them whole before they merge. The person's page (S3-G, rows 150 to 1
 
 ## RESUME PLAN (for a successor on another account, which holds none of this account's messages)
 
-THE BUILD, ON THIS LANE, ONE PUSH A PART, in this order; each part with the cases that pin its words moved to the ruled
-words and nothing else in them moved, red first where a case can be; pictures old beside new at 1440 and 390 under
-`pictures/`; one message to the chair a push, then go on.
+THE BUILD, ON THIS LANE, ONE PUSH A PART, in the order of the chair's word of 12:34 UTC on 2026-12-19; each part with the
+cases that pin its words moved to the ruled words, a note naming the ruling, nothing else in them moved; pictures old
+beside new at 1440 and 390 under `pictures/`; one message to the chair a push with its full sha. Run cases by name with
+`--maxWorkers=3`, through `sh scripts/gate-tail.sh`; the hook runs the gates. The words are in TABLE.md's "As it will
+stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 
-1. DONE: S1 (`src/copy/en.js` `pipelineSteps`): the trailing ellipsis off the nine step lines that stay; the
-   `resolveNeighbour` key taken out (row 6). Row 17 kept. Find the pins: `grep -rn "Reading the land\|Binding neighbors\|pipelineSteps" tests e2e`.
-2. S3 but its town rows (84 to 99 and 150 to 158 are not built here): rows 33, 34, 35, 37 (`src/copy/shareSettings.js`
-   `choicePublicNote`, `choiceLinkNote`, `toLinkNote`; `src/copy/sharing.js` `chronicleLine`), 40 (`linkCaption` in two
-   sentences), 46 and 47 (`narrated`, `narratedOnWithheld`, `narratedOnOpen`, `narratedOff`), 49
-   (`galleryTitleNote`), 52 and 53 (`src/components/gallery/DescriptionOnPaper.jsx`: the field's spoken name
-   "Description", the toolbar's "Formatting"), 56, 57, 58 (`src/components/gallery/CoverImageField.jsx`), 59
-   (`changes`), 71 (`src/components/editKit/PartMarks.jsx`: "Edited"), 80 (`EditingField.jsx`: "Put back the
-   original"), 81 and 82 (`src/domain/editKit/regenerationReportLines.js`). The words are in TABLE.md's "As it will
-   stand" column. SECURITY CLASS.
-3. S2 (`src/components/compendium/CatalogTabs.jsx`): the fold's label "Priority" (row 104, the display in
-   `InstitutionFacts`), and row 109's line.
-4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); the Library's letters as ruled.
-5. S5's changed rows (134, 140 measured first, 143, 144 in `src/copy/en.js` `auth`). SECURITY CLASS.
-6. AFTER S4, ITS OWN PUSH (the chair's word of 12:29 UTC on 2026-12-19; SIGN-IN CLASS, read whole by the chair before
-   it joins): THE SIGN-IN TABS' INK, in the tab lines of `src/components/auth/AuthPanel.jsx` alone, ink only: the current
-   tab's letters take `GOLD_DEEP` (gold-700, `#8C6F32`), the other tab's take `swatch['#6B5340']`; no colour written by
-   hand; underline, weights, sizes, words and boxes unchanged. Measure by pixels as PAPER 4 did (each word's own ground,
-   its worst pixel, at 1440 and 390, old beside new; old: the current tab 2.33 to 1, the other 3.57 to 1). Each must
-   reach 4.5 to 1 on its worst pixel; if either does not, push nothing and send the measure. Pictures old beside new.
-7. S3-G (rows 150 to 158) is RULED and is TOWN PAGES 4's to build; nothing of it here.
-8. Each push: the three gates run in the hook; send the chair the full sha.
-WORDS NEW 1 CLOSED AT ITS CONTEXT LINE after S1's build (`f19d826ccf2045f72d623fa166ad0b96d7ea322c`); the next unit is 2.
+1. DONE: S1 (`f19d826ccf20`).
+2. DONE but row 71: S3 but its town rows (this push; its sha in the chair's message). ROW 71 IS A STOP SENT TO THE
+   CHAIR: build it only as the chair rules (`src/components/editKit/PartMarks.jsx` line 79, its `aria-label` and
+   `title`; its pins: `tests/components/editKitHistory.test.jsx` 74, `tests/security/editTabsNpcs.test.jsx` 196,
+   `tests/security/editPageNameOnly.test.jsx` 252). Read the chair's file (Z entries newer than 12:34) for the ruling.
+3. S2 (`src/components/compendium/CatalogTabs.jsx`): the fold's label "Priority" (rows 90 and 104, the display in
+   `InstitutionFacts`), and row 109's line as drafted; words for small counts.
+4. S4: row 118 (`SettlementCard.jsx` "Canon: names locked"); THE LIBRARY'S LETTERS: its two sentences at 14 px, its
+   samples' label and facts in `#6B5340` (by the swatch, no colour written by hand). Rows 111, 112, 116 are the owner's
+   and stay unchanged.
+5. THE SIGN-IN TABS' INK, its own push, SIGN-IN CLASS (read whole by the chair before it joins): in the tab lines of
+   `src/components/auth/AuthPanel.jsx` alone, ink only: the current tab's letters take `GOLD_DEEP` (gold-700,
+   `#8C6F32`), the other tab's take `swatch['#6B5340']`; underline, weights, sizes, words and boxes unchanged. Measure by
+   pixels (each word's own ground, its worst pixel, at 1440 and 390, old beside new; old: the current tab 2.33 to 1,
+   the other 3.57 to 1). Each must reach 4.5 to 1 on its worst pixel; if either does not, push nothing and send the
+   measure.
+6. S5's changed rows (134, 140 measured first: each press's wait names its step, "Signing in..." under Sign in,
+   "Creating account..." under Create account, a press that cannot be named keeps "Working..."; 143, 144 in
+   `src/copy/en.js` `auth`). Row 139 is the owner's, unchanged. SECURITY CLASS.
+7. S3-G and rows 95 to 97 are the town lane's; nothing of them here.
+8. A STOP (a ruled word that would claim a protection, move a line of a plan, price, money, legal text or consent, or
+   weaken what a page tells a maker about what it shows): send it to the chair and end the turn.

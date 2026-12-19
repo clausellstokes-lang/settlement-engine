@@ -257,8 +257,9 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
 
   test('under "Gallery title" on Public, and under "Title" on Private: the note, letter for letter', async () => {
     await mount(NEW);
-    expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Blank uses the settlement name.');
-    expect(SHARE_SETTINGS.galleryTitleNote).toBe('Blank uses the settlement name.');
+    // RE-AIMED to the ruled line (row 49 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Left blank, it takes the settlement’s name.');
+    expect(SHARE_SETTINGS.galleryTitleNote).toBe('Left blank, it takes the settlement’s name.');
     await press(SHARING.private);
     expect(under(SHARING.title).textContent).toBe(SHARE_SETTINGS.galleryTitleNote);
   });
