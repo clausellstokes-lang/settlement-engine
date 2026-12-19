@@ -15,7 +15,9 @@ the lane's one writer now. FIXES 1's start file and seating bind it, with the ch
 FIXES 4 (seated by the chair's word of 16:51 UTC on 2026-12-19, from FIXES 3's closing tip `ad5f058dd3f1`; start file
 `START-SUCCESSOR.txt` at `6138312784d1`, sha256 `53f5e946...47f2`, matched) is the lane's one writer now. FIXES 1's start
 file, the seating messages of FIXES 1 and 3, Z-29 to Z-31 and the chair's word of 16:51 UTC bind it. Its units (M18), (M19)
-and (BK) are the section below named UNIT (BK); (LD) and (SC) (Z-31 point 7) wait after it.
+and (BK) are the section below named UNIT (BK) ((BK) withdrawn and reverted); then (LD) and (BK3), each its section below.
+FIXES 4 CLOSED AT ITS LINE (about 18:40 UTC on 2026-12-19) with this STATE: every commit pushed; (SG) and (GT) wait for a successor
+(RESUME PLAN, step 3).
 
 ## THE INTAKE (the measure first)
 
@@ -374,16 +376,28 @@ out, a comment in its place; `SectionList.jsx` is not touched.
 2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, (BK) at `0f23b368b2cb` (WITHDRAWN by the owner's word
    of 18:02 UTC and reverted), (LD) at `ed4980b03763` (section UNIT (LD)), then the revert of (BK) and (BK3) (section UNIT
    (BK3)). Nothing of (BK)'s gaps is owed: nothing inside the bookmark draws a blot.
-3. NEXT, in order, each its own push, red first, a plant, pictures old (merge 19) beside new at 1440 and 390 (the chair's
-   messages of 17:12, 17:19 and 17:37 UTC): (SC) at 390 the sign-in sheet's "Close" still shows its box: draw it as the
-   site's blot by its name, its own outline, its words and place as they are. (SI) the sign-in sheet's "Sign in" and
-   "Create account" drawn by the same rule as (BK): the chosen one wears the black blot at rest, grey while the pointer is
-   on the other, nothing grey with the pointer on the chosen one or off both, black at rest on a touch screen; each its own
-   outline, no box, no gold; look alone, no word, order, behaviour or line of sign-in moves (this replaces the 17:12 line
-   that the tabs keep their folder shape). (GT) while the one switch hides the Gallery's Maps and Campaigns tabs, the
-   Gallery draws no tab row (the lone "Settlements" label is not drawn); with the switch showing them, the row as it was;
-   the cases that pin the lone tab move with a note naming the ruling. ANY FILE UNDER `src/components/auth/` OR OF THE
-   SIGN-IN SHEET'S OWN: ITS OWN COMMIT, named in STATE FOR THE CHAIR'S READING before it merges.
+3. NEXT, in order, each its own push (the chair's messages of 18:16 and 18:38 UTC; (SC) and (SI) WITHDRAWN by the owner's word
+   of about 18:16 UTC, "Also revert the sign in back to its boxes and regular buttons. That is the only place it's allowed to be
+   geometric"; nothing of either was built):
+   (SG) THE SIGN-IN POP-UP (the desk's and the phone's) goes back to its boxes and regular buttons as it was before the new look
+   touched it: boxed fields, regular buttons with their boxes, "Close" in its box, its tabs as drawn then; no blot and no paper
+   edge on it or inside it, left out of the blot and paper rules by its own container (`[aria-labelledby="auth-modal-title"]`,
+   `.sg-signin-modal`, `.paper-pop[data-paper-pop="sign-in"]`); drawing only: no word, behaviour or line of sign-in moves.
+   MEASURE FIRST which commits changed its drawing. Begun by FIXES 4 (read only, nothing built): the pop-up is
+   `src/components/AuthModal.jsx` (imports `siteGrammar.css`, `signinSheet.css`, `paperPop.css`; renders
+   `src/components/auth/AuthPanel.jsx` and `auth/sheetControls.jsx` inside `.sg.sg-signin-modal`, in `.paper-pop`); commits
+   seen: `d9cd16ef0` (PAPER 3 (4b), its paper edge, 2026-12-19), `d21ccdef2` (BLOT 1, grey and black under the pointer),
+   `e05e50980` (FIXES 1, class (v): its stacked actions as blots 12 px apart; this lane's own), `9ebd0947e` and `71b7252c5`
+   (CURES LOOK B 3 and CURES LOOK 5 (l), 2026-12-16: the sheets in the new look). THIS CHECKOUT IS SHALLOW (308 commits): the
+   commit that first put the pop-up into the new look (the grammar's `sg-*`) is earlier; fetch deeper (`git fetch --deepen=400
+   origin lane/fixes-2026-12-19`) and find it with `git log --no-merges -S"sg-signin-modal" -- src/components/AuthModal.jsx`
+   and the same over `src/components/auth/`. Every file under `src/components/auth/` that changes: its own commit, named in
+   STATE FOR THE CHAIR'S READING before it merges. A case red first with a plant; pictures old (merge 19) beside new at 1440 and
+   390. The case `tests/design/signinBlotGap.test.jsx` (FIXES 1) pins the sheet's actions as blots 12 px apart: it moves with a
+   note naming the owner's word.
+   (GT) while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
+   label is not drawn); with the switch showing them, the row as it was; drawing only; the cases that pin the lone tab move
+   with a note naming the ruling (the chair's message of 17:19 UTC).
 4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
    Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
