@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 02:20 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 02:31 UTC. CLOSED at 02:31 UTC by the chair's word of 02:30 UTC.
 
 ## WHAT IS BUILT
 
@@ -191,9 +191,26 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0) to (F6), and the merge of `ad37110a916b`. The lane waits for the chair's reading and the owner's strikes
-   (CHOICES MADE, FOR STRIKING). Was next: (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
-   (F5)'s push with the pictures' paths ends the turn.
+2. CLOSED. Done: (F0) to (F6) and the merge of `ad37110a916b`. The chair looked at (F6) at 02:30 UTC and it stands at
+   `d4033c8cb916`; the lane joins the combined copy in the round after the one then running, at that sha. Nothing more
+   is ordered. The owner is shown the site today, the first build and the fixed build side by side, with two notes of the
+   chair's: the dark scene's picture shows faintly over the town's houses where it crosses them, and the foot's mist
+   reaches a little lower over the painting. Both stand unless the owner strikes them.
+   IF THE OWNER STRIKES THE DARK HEAD (a successor, on the chair's word; look work, the fast track):
+   - make the dark head plain dark mist with no picture in the thinning: in `src/styles/siteLate.css` (THE DARK), keep the
+     scene's own ground on the scene (drop the `@media screen` rule that sets it to `none`) and turn the `::before` into a
+     layer of the scrim's tone alone over the reach above the box (`top: calc(0px - var(--fog-bank))`, `height:
+     var(--fog-bank)`, `background-color: rgba(20, 14, 5, 0.66)`, masked by `--fog-closer-head` alone at `100% 100%`),
+     never opaque and never darker than the scene's top (0.66); the picture's straight top then stands under that mist's
+     inner end, so judge by eye at 1440 and 1920 whether a line shows and say so; re-aim `e2e/landing-fog.spec.js` (g)
+     to that layer (its colour the scrim's tone at 0.66, the scene's own ground the picture), old beside new.
+   IF THE OWNER STRIKES THE FOOT'S REACH: the cream bank's band is `--fog-bank` (15vh) at both ends; give the foot its own
+   figure (a `--fog-foot-bank` used in the cream `::before`'s `bottom` and its foot mask size, the head left at 15vh), or
+   lower the foot's wave (`foot` in the generator's `home-fog` row: `f[0]` back toward 0.0032, `oct` 2), then
+   `node scripts/generate-wash-outlines.mjs`, `--check`, and re-aim the visual-polish (c) pin of the foot's mask size
+   (`100% 195px` at 1440 by 900 is 15vh + 84 - 24) and `tests/build/landingFog.test.js`'s foot arm, old beside new.
+   Either way: build with `vite build --mode e2e`, look on `vite preview`, run the fog spec, the visual-polish arms, the
+   landingFog, washOutlines and homeLanding cases by name, retake the frames named, push, message the chair.
 3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
    chromium, base URL a `vite preview` of a `vite build --mode e2e`), run with NODE_PATH at the repository's
    node_modules; never committed.
