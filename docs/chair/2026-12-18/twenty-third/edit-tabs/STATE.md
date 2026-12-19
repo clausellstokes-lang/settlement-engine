@@ -138,6 +138,22 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   also names the `select` inside `.lk-sl-jump`, and nothing wider. Red before (b) and (c), both ways; green after, 17 of 17. Plant: a
   stray `input` inside `.lk-sl-jump` (`src/components/organic/SectionList.jsx`) reds both ways by name; the file's sha256 equal after.
   SIGNED BY THE SEAT (below).
+- UNIT R1 (EDIT TABS 5; the chair's message of 06:18 UTC, in its word of 07:26 UTC): THE JUMP FIELD'S ID made stable. In
+  `src/components/organic/SectionList.jsx` the select's id is `lk-sl-jump-<place>` (a prop `place`, default `page`, in place of
+  `useId`; the label's `for` is the same id); `src/components/organic/DossierRail.jsx` hands it the list's place, which it knows
+  (`draft`, `saved` or `visit`: one list per page). No fragment navigation touched. `servedVeilAddresses` (h) and `servedStaleAddresses`
+  (p) untouched and green; `editPagePreview` green (32 of 32 with the new case). CASE `tests/ui/sectionListJumpId.test.jsx`: the same id
+  on a second mount, label bound; two lists at two places hold two ids. Red on the old id (the second mount), green after. Pushed
+  `81bb018cefc0`.
+- UNIT R2 (EDIT TABS 5; the chair's word of 07:26 UTC, its YES to the one row asked by EDIT TABS 4 under KEPT STOP (5)): in
+  `tests/security/printedFiguresOnPlayersPage.test.js`, case "a hidden power has one writer and one category", the table
+  `NOT_A_POWER` holds one row more: `src/components/editKit/editKitState.js` with the one line `: [...rest, { address, hidden: true }];`
+  (the kit's writer of one eye, `overridesAfterEye`: a veil delta of a card's address; it mints no power and writes no stored record
+  of one). That exact line and no other; nothing else in the case changed. Red before, green after. SIGNED BY THE SEAT (below).
+- UNIT R3 (EDIT TABS 5): `tests/components/shareToGalleryReloadSeed.test.jsx`, its one red case ("all <ShareToGallery mounts pass
+  ..."): the line is the page's (EDIT PAGE 1, U2b, `0fbd21cae`, the old share panel unmounted, so the census finds no mount and wants
+  three). ALREADY RULED (the page's STATE, its table row 16 and item 7): it stays red by name with the old panel and goes with it.
+  Nothing changed; named to the chair.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -759,6 +775,10 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
   one) changed in the one line of `kindOf`, by the chair's ruling of 07:04 UTC on 2026-12-19 ("THE JUMP FIELD IS A SECTION LINK, and
   the section links stay in the preview"), given in its word of 07:26 UTC. Signed by the seat, EDIT TABS 5.
 
+- EDIT TABS 5, unit R2: `tests/security/printedFiguresOnPlayersPage.test.js` (not this lane's), one row added to `NOT_A_POWER` for
+  `src/components/editKit/editKitState.js`'s line `: [...rest, { address, hidden: true }];`, by the chair's word of 07:26 UTC on
+  2026-12-19 (YES to the one row, asked under KEPT STOP (5)). Signed by the seat, EDIT TABS 5.
+
 ## CHOICES MADE, FOR STRIKING
 
 - A person's part is found in the town's roster (`npcs`) alone; the powers' rosters hold copies of the same people, so a part found
@@ -808,6 +828,8 @@ for striking.
 - (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
   order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
   it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
+  (R1, EDIT TABS 5) Beside those: in the first, the prop `place` (its type, its default) and the `selectId` line (with `useId` gone
+  from the react import); in the second, `place={...}` on the same line that mounts the list.
 
 - `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
   handed to `ConstraintWords`; lines 172 and 173, a tie's description and tension handed to `TieFieldWords` in their own frames;
@@ -910,9 +932,10 @@ EDIT TABS 5 AT WORK (the chair's word of 07:26 UTC, newer than everything below 
        the four named after it green (84 of 84). Pushed.
   (C) DONE (pushed): `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
       with the section links; the case's own plant after it (red), then green; SIGNED BY THE SEAT with the chair's word of 07:04 UTC.
-  (R) R1: the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
-      R2: in `tests/security/printedFiguresOnPlayersPage.test.js`, `NOT_A_POWER`, the one row for `src/components/editKit/editKitState.js`
-      holding `: [...rest, { address, hidden: true }];` (the chair's YES of 07:26 UTC; SIGNED BY THE SEAT); R3: `shareToGalleryReloadSeed`.
+  (R) R1 DONE (pushed): the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
+      R2 DONE (pushed): in `tests/security/printedFiguresOnPlayersPage.test.js`, `NOT_A_POWER`, the one row for `src/components/editKit/editKitState.js`
+      holding `: [...rest, { address, hidden: true }];` (the chair's YES of 07:26 UTC; SIGNED BY THE SEAT); R3 DONE: `shareToGalleryReloadSeed`, the page's line, red by ruling
+      (the page's STATE, row 16, item 7), nothing changed.
   (READY) by name: point 1's files with `editPagePreview`, `editPageSharing`, the server's files with the carry's case; lint clean on
       every changed file; FOR THE MERGER's SettlementDetail entry as the chair worded it; then ONE LINE "READY" to the chair.
   OPEN, ONLY ON THE CHAIR'S WORD AFTER READY: (M3) a plain merge of the combined copy at a sha the chair names; unit P's pictures;
