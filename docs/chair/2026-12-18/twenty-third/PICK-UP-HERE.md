@@ -193,3 +193,9 @@ by itself; the next chair rules on each step.
    pictures are shown, two faults ordered to FIXES 4 (point 7). The owner's four words since Z-30 are ruled: the
    bookmark's chosen blot (FIXES 4), the list for striking (the American spelling struck), British spelling everywhere
    (SPELLING 1), a person's page (to TOWN CHAIR 2) (points 9 to 12). Eight seats at work.
+32. SINCE Z-32 (2026-12-19): READ Z-32 FIRST, THEN Z-31 AND Z-30. The owner's two words of about 17:17 are ruled and
+   with FIXES 4: the Gallery's lone label hidden, the sign-in sheet's tabs as blots (point 2). PAPER 6 closed; PAPER 7
+   seated (point 3). The spelling's measure is ruled: a stored word stays letter for letter, and its printed form
+   turns British only at a print step (point 4). CURES AFTER 18's push 94 stands (point 5). The server half's (5b)
+   stands (point 6). The other tabs' (A11) and (MC1) stand; (TW) builds (point 7). FIXES 4 took merge 19 (point 8).
+   The person's page is measured and ruled (point 9). Merge 20 waits for the server half's (7) (point 10).

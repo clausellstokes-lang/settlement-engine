@@ -3861,3 +3861,94 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     (SPELLING 1 at work); master `813e14228b42`.
   - 14. FOR THE NEXT CHAIR: the hand-over stays ready at every entry. At the owner's measure the chair stops every
     builder, pushes the record, and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-32 THE OWNER'S TWO WORDS OF ABOUT 17:17 RULED: THE GALLERY'S LONE LABEL HIDDEN, THE SIGN-IN SHEET'S TABS AS
+  BLOTS; PAPER 6 CLOSED, PAPER 7 SEATED; THE SPELLING'S MEASURE RULED: A STORED WORD STAYS LETTER FOR LETTER; THE
+  LIST'S PUSH 94 STANDS; THE SERVER HALF'S (5b) STANDS; THE OTHER TABS' (A11) AND (MC1) STAND; FIXES 4 TAKES MERGE 19;
+  THE PERSON'S PAGE MEASURED AND RULED (written 17:37 UTC on 2026-12-19).**
+  - 1. Z-31 IS PUSHED: the record stood at `11a5d34924f179c89c9b9b0ed9589b44132daa0d` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-31 AND Z-30. Since Z-31 the owner has given two words, ruled in point 2.
+  - 2. THE OWNER'S TWO WORDS OF ABOUT 17:17 UTC. (GT) "And in the gallery you can hide the settlements label at the
+    top as it is redundant with the rest of the page": RULED YES. While the Gallery's Maps and Campaigns stay hidden,
+    its lone "Settlements" label is drawn nowhere; it comes back with them at launch. Only what is drawn changes. (SI)
+    "Sign in and create account should then have the black ink blots with grey as an indicator on the sign in pop up
+    don't you agree?": RULED YES. On the sign-in sheet's two tabs, "Sign in" and "Create account", the chosen one
+    wears the black blot; pointing at the other turns it black and the chosen one grey; no box, no gold: the same rule
+    as the bookmark's (Z-31 point 9). The chair's earlier line to FIXES 4, that those tabs keep their folder shape,
+    falls by the owner's word. Both were ordered to FIXES 4 at 17:19 UTC; any file of the sign-in family is its own
+    commit, FOR THE CHAIR'S READING before it merges.
+  - 3. THE PAPER. PAPER 6 CLOSED at its line, out of room: its close `5902c2196d9c2d32c200d3bdc5c83fac048e0529`, its
+    STATE `7fd1297fbf9027dd55cd7bfd5661d69d9cf4c731` with the RESUME PLAN. Its (2), the joint of the bar and the box,
+    and its (3), the grain, stand (Z-31 point 4). PAPER 7 SEATED at 17:20 UTC from `7fd1297fbf90` (sentcheck EQUAL;
+    its start message is filed beside this entry as `seats/SEAT-PAPER-7.txt`): first (3b), the three look cases the
+    grain turned red, re-aimed to read the paper at the same spot with a tolerance no wider than the grain's own
+    spread, no assertion dropped; then (4), the contact sheet against merge 19.
+  - 4. THE SPELLING (the owner's word, Z-31 point 11). SPELLING 1 took merge 19 by a fast-forward and pushed (S0), its
+    measure, at `6c1ca1f5f9e0da1691cc88fdf85c272984956216`: READ. The places to change: the site's own lines about a
+    hundred; money, legal text, sign-in and consent four; a settlement's page about five hundred and seventy-five;
+    more by meaning, read one by one. The map is tabled and untouched; the look's samples, which no route serves, are
+    untouched; nothing under `supabase/` is touched (FOR THE OWNER). THE CHAIR'S RULINGS at about 17:35 UTC: (a) a
+    label that is also a stored value: the label "Defense" is printed "Defence", and the stored category stays letter
+    for letter wherever it is a value. (b) THE RULE OF STORED WORDS: a word that a saved town, a stored row, a share,
+    the server or custom content's schema holds or matches stays letter for letter, never renamed and never aliased at
+    load; changing what saves and shares match on is the owner's alone. Its printed form turns British only at a print
+    step that leaves the key untouched both ways; the builder counts those print steps first and sends the counts by
+    message. (c) A name met only in the source (one name in several files; a description that keys its own table)
+    changes in every place together, one commit per name; a generated file only by the project's own script; the
+    one-spelling case proves that every pair still meets. (d) A string that the readers' pages or the server match
+    changes only in its own commit, every place together, with the security cases green before and after, read by the
+    chair before it merges; or it is left and listed. (e) THE ONE SPELLING IS ONE: an -ise form a person reads becomes
+    -ize where it is not a stored word; words that are -ise in every spelling stay, and analyse and paralyse keep
+    -yse. (f) FOR STRIKING: toward and afterward become towards and afterwards; draft animals become draught animals;
+    a written draft stays. (g) THE EDGE BUNDLES: the chair ran the engine bundle's replay case on merge 19 itself at
+    17:34 UTC: red there already, three of its seven; the spelling adds no red of that kind; no bundle is built (FOR
+    THE OWNER). The forged words' changes join the owner's one signing with the golden master. Lines about money,
+    legal text, sign-in and consent come to the chair before they merge.
+  - 5. THE LIST TO FIX AFTERWARDS. CURES AFTER 18's (M19) met merge 19 in two files, the Guide's lines on sharing and
+    their case, and STOPPED for the chair. RULED 17:19 UTC: the lane's side in all four places (push 90's lines, Z-31
+    point 2), merge 19's comment over "Share" in the Guide's list of controls kept, and the case's note naming the
+    ruling. Push 94 at `b8242f6aae5231fa55fcbb673ff9fd06e0c802a2`, the merge alone: READ, IT STANDS. The chair's
+    trial: the plain merge meets in those two files alone, and the pushed tree differs from it in those two alone. By
+    the builder's run, 195 of the 196 files named green; the one red is the source citations' held arm, red by name
+    and smaller than before; its baseline does not grow. The builder goes on with the table of cases red on merge 19
+    and green on merge 18.
+  - 6. THE SERVER HALF. EDIT MODE 17's (5b) at `5d08a778165e7083e6467dd660174211db38a58e`: READ WHOLE, IT STANDS: a
+    finding sent by message, cured under the guarantee of the server's held unit (B). The builder goes on with (7).
+    Merge 20 is named once (7) is read.
+  - 7. THE OTHER TABS. EDIT TABS 8 took merge 19 at `16278783d24bcedecae551a9aaadef61efc399e2` with its (P45) and
+    (R1s) work: READ. Its (A11) at `af25c1a419a9df0ab6c7c7fe2cef64aa2370af2f`, one more row of a security case: READ
+    WHOLE, IT STANDS, under this guarantee: WHAT A SHARE HOLDS BACK TO START WITH IS NOT SENT BY THE SERVER, ON ANY
+    ROAD, EXACTLY AS WHAT THE PAGE HOLDS BACK IS NOT DRAWN. Its (MC1), the server half's (c1) taken by one plain merge
+    at `23c2cc1a4f079a340628368cff4371e372278992`: READ, its tree equals the plain merge's, IT STANDS (STATE
+    `4950aa9cc17146151ee83e90fbe552d1150fda14`). (TW), the page twin of a finding sent by message, cured under the
+    line rule's guarantee: RULED by message; it builds now, red first, and the chair reads it whole before any merge.
+  - 8. FIXES 4 took merge 19 by one plain merge at `0e0b2ffe1b21a1530f64e53ac1bcc883fbbd8daf`: READ, its tree equals
+    the plain merge's, IT STANDS. It builds (BK) the bookmark's chosen blot, (LD) the phone Library's date on one
+    line, (SC) the sign-in sheet's "Close" without a box, then (SI) and (GT) of point 2.
+  - 9. THE PERSON'S PAGE (Z-31 point 12). TOWN CHAIR 2 seated TOWN PAGES 6 in TOWN PAGES 5's place (TC-61 at
+    `e20bb306cf11ce3c1948bf945dd33ddef81c6b39`; its start message is filed on the town chair's record). Its measure,
+    nothing built, went to the chair (TC-62 at `f51504ab0847c886a5f4e4cfec99e8fd3643fa04`), its readers' part by
+    message only. RULED at about 17:24 UTC (TC-63 at `c3bc4f456a8727a62c61388f5b50c7dd08382f23`): (a) a person added
+    by hand starts blank but for a name; an institution's face is still drawn whole; a moved case keeps any readers'
+    guard, with a typed value. (b) The readers' files of the institution's Connection row are opened for it: the
+    maker's side red first, the readers' side from the real answer with a plant, read whole by the chair before any
+    merge. (c) THE BOUNDS PASSED, in letters, FOR STRIKING: role 40, temperament 30, flaw 30, each goal 160, secret
+    200, presentation 160, hook 180. (d) THE WORDS PASSED: "{Heading} in your own words", "Set", the three refusal
+    lines, "Connections:". (e) "Defense" printed on the town lane becomes "Defence"; its keys stay. THE TOWN MERGE'S
+    TRIAL: TOWN CHAIR 2's trial on merge 19 met two places, each taken from both sides; TOWN PAGES 5 had counted more
+    meetings at the weight step on an older base; the merger's own run decides.
+  - 10. MERGE 20 IS NOT YET NAMED. It waits for the server half's (7), read by the chair; then it takes the look's
+    lanes as read (edit-mode, edit-tabs, fixes, cures-after, paper, fixes-2); after it, the town merge (the house's,
+    the pages', and the weight's last). Its pictures go to the owner from the combined copy.
+  - 11. THE SEATS: nine at work: EDIT MODE 17, EDIT TABS 8, CURES AFTER 18, FIXES 4, SPELLING 1, PAPER 7, TOWN CHAIR 2
+    with TOWN PAGES 6, and the merger, FIFTH JOIN 18, waiting for merge 20. The next chair's private hand-over was
+    refreshed at 17:22 UTC. The stop order stands at the owner's measure.
+  - 12. THE TIPS at 17:37 UTC: the record `11a5d34924f1` before this entry; the combined copy `50766d2305f3` (merge
+    19); edit-mode `5d08a778165e` (EDIT MODE 17 at work); edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9`
+    (closed); edit-tabs `4950aa9cc171` (EDIT TABS 8 at work); cures-after `b8242f6aae52` (CURES AFTER 18 at work);
+    paper `7fd1297fbf90` (PAPER 7 at work); blot-each `41e7e358c532` (done; merged in merge 15); town-house
+    `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages `dcc4ea25d0fa` (TOWN PAGES 6 at
+    work); town-chair `c3bc4f456a87` (TOWN CHAIR 2 at work); town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words
+    `151d80378df4` (WORDS NEW 2 closed; taken in merge 18); census `46e94ce55622` (CENSUS 1 closed); fixes
+    `0e0b2ffe1b21` (FIXES 4 at work); fixes-2 `6c1ca1f5f9e0` (SPELLING 1 at work); master `813e14228b42`.
+  - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry. At the owner's measure the chair stops every
+    builder, pushes the record, and gives the owner the zip and the opening message (Z-19 point 1).
