@@ -12,7 +12,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { cardPartAddress, partFields } from '../../domain/editKit/partFields.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { personOf } from '../new/tabs/peopleView.js';
-import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine, personPartLine, newPersonLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -51,6 +51,11 @@ const PARTS = Object.freeze([
   ['goal-short', 'goal', 'short'], ['goal-long', 'goal', 'long'], ['secret', 'secret', null],
   ['presentation', 'presentation', null], ['hook', 'hook', null], ['tie', 'tie', null],
 ]);
+/** The refusals of a whole town (the door takes no change to it), under which the constraint's link still stands. */
+const REFUSED_TOWN = new Set(['canon_locked', 'custom_content_held']);
+/** Each part's heading as "What changes" names it (a part's words are never printed there). */
+const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
+  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.presentation, hook: W.hook, tie: W.tie });
 /** The parts whose present words this page does not print. */
 const UNPRINTED = new Set(['goal-short', 'goal-long', 'secret']);
 /** The sections in the page's order: an id, the bookmark's words, the parts it holds and their sub-heads. */
@@ -192,8 +197,32 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   ], [saving, saveOff, working, count, held]);
   useHandRailActions(acts);
 
-  const shown = useMemo(() => (count ? summarize({ delta: steps.flatMap((s) => s.delta || []), left: steps.flatMap((s) => s.left || []) }, base, town) : null),
-    [count, steps, base, town, summarize]);
+  // "WHAT CHANGES" (the twenty-third chair, 12:11 UTC, (4)): a new person by name and role, each step by the person's name and the
+  // part's heading, never a part's words; the rest of the change (ties, what is left as it was) as every adding page prints it
+  const shown = useMemo(() => {
+    if (!count) return null;
+    const all = summarize({ delta: steps.flatMap((s) => s.delta || []), left: steps.flatMap((s) => s.left || []) }, base, town);
+    const people = Array.isArray(town?.npcs) ? town.npcs : [];
+    const named = (id) => people.find((p) => p && String(p.id) === String(id))?.name || '';
+    const added = [];
+    const changed = [];
+    const newNames = new Set();
+    for (const s of steps) {
+      const c = s.change || {};
+      if (c.kind === 'add-person') {
+        const line = (s.delta || []).find((d) => d.op === 'add' && d.thing?.kind === 'person');
+        const name = line ? named(line.thing.id) : '';
+        if (name) { newNames.add(name); added.push(newPersonLine(name, roleWords(String(c.role || '')))); }
+      } else if (c.kind === 'set-person-attribute') {
+        const head = PART_HEAD[c.part ? `${c.attribute}:${c.part}` : c.attribute] || PART_HEAD[c.attribute];
+        const line = head ? personPartLine(named(c.id), head) : null;
+        if (line && !changed.includes(line)) changed.push(line);
+      }
+    }
+    const machinery = new Set(['NPCs', ...people.map((p) => p?.name).filter(Boolean)]);
+    return { ...all, added: [...added, ...all.added.filter((w) => !newNames.has(w) && !machinery.has(w))],
+      changed: [...changed, ...all.changed.filter((w) => !machinery.has(w))] };
+  }, [count, steps, base, town, summarize]);
   const heading = fresh ? W.addPerson : (card?.name || '');
   const nameOf = (id) => (Array.isArray(town?.npcs) ? town.npcs : []).find((p) => p && String(p.id) === String(id))?.name || '';
   const instName = (name) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
@@ -248,6 +277,11 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
       {body}
     </section>
   );
+  // THE CONSTRAINT (the twenty-third chair, (A)): the field the quill opened, a link to the kit's editing page as before; only while
+  // no step waits, so a step is never thrown away by leaving for that page
+  const constraintSection = card && field && field.lead && !count && kit.owner && kit.hasPart(address) ? section('constraint', field.lead, (
+    <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{W.editConstraint}</Button></p>
+  )) : null;
   const institutions = Array.isArray(base?.institutions) ? base.institutions.filter((i) => i && i.name) : [];
 
   return (
@@ -256,7 +290,13 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         <h2 className="ek-page__heading">{heading}</h2>
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
-      {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
+      {blocked ? (
+        <>
+          <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p>
+          {/* A TOWN THE DOOR REFUSES (the twenty-third chair, 12:11 UTC, (3)): the constraint is still reached, as the quill reached it */}
+          {REFUSED_TOWN.has(blocked) && constraintSection && <div className="tp-list">{constraintSection}</div>}
+        </>
+      ) : (
         <div className="tp-body">
           <div className="tp-list">
             {fresh && section('role', W.role, card ? <p className="tp-name tp-current">{roleWords(role)}</p> : (
@@ -280,11 +320,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             {card && SECTIONS.map(([id, words, parts]) => section(id, words, parts.map(([key, sub]) => roll(key, sub))))}
             {card && engine && section('standing', W.standing, engine.standing ? <p className="tp-current">{engine.standing}</p> : null)}
             {card && engine && section('title', W.title, engine.title ? <p className="tp-current">{engine.title}</p> : null)}
-            {/* THE CONSTRAINT (the twenty-third chair, (A)): the field the quill opened, a link to the kit's editing page as before; only
-                while no step waits, so a step is never thrown away by leaving for that page */}
-            {card && field && field.lead && !count && kit.owner && kit.hasPart(address) && section('constraint', field.lead, (
-              <p className="tp-act"><Button variant="secondary" size="sm" data-town-constraint="" onClick={() => kit.openPart(address)}>{W.editConstraint}</Button></p>
-            ))}
+            {constraintSection}
           </div>
           <aside className="tp-pick" aria-live="polite">
             {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}

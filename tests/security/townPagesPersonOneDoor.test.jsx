@@ -115,7 +115,16 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
       { kind: 'set-person-attribute', id: person.id, attribute: 'hook', value: hook },
       { kind: 'set-person-attribute', id: person.id, attribute: 'temperament', part: 'flaw', value: flaw },
     ]);
-    expect(container.querySelector('.tp-changes').textContent).toContain('NPCs');
+    // "WHAT CHANGES" NAMES THE PERSON AND THE PART, never a part's words (the twenty-third chair, 12:11 UTC, (4))
+    const longs = await waitOptions(container, 'goal-long');
+    const goal = longs[0].textContent;
+    fireEvent.click(longs[0]);
+    await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(3), { timeout: 60_000 });
+    const changes = container.querySelector('.tp-changes');
+    const items = [...changes.querySelectorAll('li')].map((li) => li.textContent);
+    expect(items).toEqual(expect.arrayContaining([`${person.name}: Hook`, `${person.name}: Flaw`, `${person.name}: Goal, in life`]));
+    expect(items).not.toContain('NPCs');
+    for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words);
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
 
     fireEvent.click(rail(container, 'Save'));
@@ -127,6 +136,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const saved = watch.writes[0].partial.settlement.npcs.find((p) => p.id === person.id);
     expect(saved.plotHooks[0]).toBe(hook);
     expect(saved.personality.flaw).toBe(flaw);
+    expect(saved.goal.long).toBe(goal);
     expect(openPart).not.toHaveBeenCalled();
     expect(watch.store.getState().townEdit).toBeNull();
   }, 180_000);
@@ -168,6 +178,11 @@ describe('a new person is the same page', () => {
     fireEvent.click(hooks[0]);
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(2), { timeout: 60_000 });
     expect(watch.calls[1].change).toMatchObject({ kind: 'set-person-attribute', attribute: 'hook', value: hook });
+    const items = [...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent);
+    expect(items).toEqual(expect.arrayContaining(['Wenna Hartley, Innkeeper', 'Wenna Hartley: Hook']));
+    expect(items).not.toContain('NPCs');
+    expect(items).not.toContain('Wenna Hartley');
+    expect(container.querySelector('.tp-changes').textContent).not.toContain(hook);
     fireEvent.click(rail(container, 'Save'));
     await waitFor(() => expect(onClose).toHaveBeenCalled(), { timeout: 30_000 });
     expect(watch.writes).toHaveLength(1);

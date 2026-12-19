@@ -55,6 +55,9 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   none: 'None',
   editConstraint: 'Edit the constraint',
   rename: 'Rename',
+  // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
+  goalShortPart: 'Goal, this season',
+  goalLongPart: 'Goal, in life',
   reroll: 'Reroll',
 });
 
@@ -84,6 +87,11 @@ const PART_PAGE = Object.freeze({
 export function partPage(part) {
   return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
 }
+
+/** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
+export const personPartLine = (name, part) => `${name}: ${part}`;
+/** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
+export const newPersonLine = (name, role) => `${name}, ${role}`;
 
 /** @param {string} label an export's label @returns {string} */
 export const exportLine = (label) => `Export: ${label}`;

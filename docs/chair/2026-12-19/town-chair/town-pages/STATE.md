@@ -653,6 +653,24 @@ nothing staged, the dev control hidden; no criminal class's rows, no slavery's, 
 `pictures/person-1440-*` and `pictures/person-390-*`: `1-plus-and-quill`, `2-at-rest`, `3-picks-what-changes` (a hook and a flaw
 picked), `4-after-save`, `5-new-person` (Role Innkeeper, Institution None), `6-out-of-edit-mode` (no plus, no quill).
 
+### THE TWENTY-THIRD CHAIR'S READ OF `bc755f85563c` (12:11 UTC, through the town chair) AND ITS THREE THINGS, BUILT
+
+The kit's four lines, NPCsTab.jsx's four, AddMark.jsx's re-export and NpcLifecycleControls.jsx's two lines STAND; the page and the
+dispatch stand but for (3) and (4). Accepted for striking: no present goal or secret; the overlay editor hidden wherever the door
+stands; choices 1 and 3 to 8 (choice 2 answered by (3)).
+- (3) A TOWN THE DOOR REFUSES (canon, or custom content held): the page draws, under the refusal line, the constraint's section and
+  its link to the kit's editing page on the conditions it has when the page is open; no part is offered. TownPersonPage.jsx alone.
+  CASE: `townPagesPersonQuill` "(3) ... a canon town", red first; plant (the refused branch drops the section) reds it.
+- (4) "WHAT CHANGES" on a person's page: each step as "{name}: {part}" ("Goal, this season", "Goal, in life"), a new person under
+  Added as "{name}, {role}"; "NPCs" and a bare person's name are not printed; no part's words. The institutions' fold untouched.
+  CASES: `townPagesPersonOneDoor` (a third pick, the long goal; the new person's lines), red first; plant (the page's "Changed"
+  keeps the fold's "NPCs") reds 2.
+- (5) Each section of both person pages stands 28 px apart (measured in the browser; before: 0 to 8 px): one css rule.
+Cases now 18 of 18 green. New words (drafts, for THE CHAIR's table WORDS NEW 1): "{name}: {part}" (modelled on the card's
+"Label: value" lines), "{name}, {role}" (modelled on the card's lead "Name, role"), "Goal, this season", "Goal, in life".
+Pictures retaken: `person-{1440,390}-3-picks-what-changes`, `-5-new-person`, and new `-7-canon-constraint` (a canon town, a
+constrained person's page: the refusal and the link; the town marked canon in my copy's own browser storage).
+
 ## RESUME PLAN
 
 TOWN PAGES 4 (about 12:00 UTC): THE PERSON'S PAGE IS BUILT AND PUSHED (above); it waits on the town chair's read and the

@@ -78,3 +78,7 @@
 .tp-typed .lk-search { flex: 1 1 14rem; max-width: 24rem; }
 .tp-option { font-weight: 400; justify-content: flex-start; white-space: normal; line-height: 1.4; }
 .tp-part > .tp-act:last-child { margin-bottom: 0.25rem; }
+/* each section of a person's page stands apart, the new person's as the person's (the twenty-third chair, 12:11 UTC, (5)) */
+.tp-page[data-town-page='person'] .tp-list > .tp-class,
+.tp-page[data-town-page='new-person'] .tp-list > .tp-class { margin: 0 0 1.75rem; }
+.tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }

@@ -51,12 +51,12 @@ const makerKit = async (opts = {}) => {
 };
 
 /** The dossier drawn as a viewer: `kit` the edit kit's value (null: no provider), the dossier's props; the NPCs page opened. */
-async function draw(settlement, { kit = null, props = {} } = {}) {
+async function draw(settlement, { kit = null, props = {}, row = {} } = {}) {
   installMatchMedia(false);
   vi.resetModules();
   const OutputContainer = (await import('../../src/components/OutputContainer.jsx')).default;
   const { EditKitContext } = await import('../../src/components/editKit/EditKitContext.jsx');
-  mocks.storeState.savedSettlements = [{ id: 's1', settlement }];
+  mocks.storeState.savedSettlements = [{ id: 's1', settlement, ...row }];
   const page = (k, p) => (k ? <EditKitContext.Provider value={k}><OutputContainer settlement={settlement} {...p} /></EditKitContext.Provider> : <OutputContainer settlement={settlement} {...p} />);
   const view = render(page(kit, props));
   await screen.findByRole('tab', { name: /Overview/ });
@@ -182,4 +182,23 @@ describe('(iv) with no door the quill is exactly as before', () => {
     expect(openPart).toHaveBeenCalledWith(`card:npc:${galleryMemberKey(constrained)}`);
     expect(pluses()).toHaveLength(0);
   });
+});
+
+describe('(3) a town the door refuses: the constraint is still reached', () => {
+  test('a canon town: the quill opens the person\'s page, the refusal stands, and the constraint\'s link opens the kit\'s editing page', async () => {
+    const town = peopleTown();
+    const person = town.npcs.find((p) => p.activeConstraint);
+    const address = cardPartAddress('npc', person);
+    const openPart = vi.fn();
+    await draw(town, { kit: await makerKit({ held: [address], openPart }), props: { readOnly: true, saveId: 's1' }, row: { phase: 'canon' } });
+    fireEvent.click(quills().find((q) => q.getAttribute('aria-label') === `Edit ${person.name}`));
+    const page = await waitFor(() => { const p = document.querySelector('[data-town-page="person"]'); expect(p).not.toBeNull(); return p; }, { timeout: 30_000 });
+    await waitFor(() => expect(page.querySelector('[role="status"]')?.textContent).toContain('is canon and cannot be changed here.'));
+    const link = page.querySelector('[data-town-constraint]');
+    expect(link, 'the constraint\'s link stands under the refusal').not.toBeNull();
+    expect(page.querySelector('#tp-person-constraint').getAttribute('data-lk-mark')).toBe('Constraint');
+    expect(page.querySelector('[data-town-part]'), 'no part of the person is offered on a refused town').toBeNull();
+    fireEvent.click(link);
+    expect(openPart).toHaveBeenCalledWith(address);
+  }, 60_000);
 });
