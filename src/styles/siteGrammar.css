@@ -205,17 +205,18 @@
   white-space: nowrap; cursor: pointer; text-decoration: none;
 }
 .sg .sg-btn--main {             /* the ONE gold action on a screen */
-  --blot-ink: var(--color-gold-500);
-  background: var(--blot-ink); color: var(--oc-ink-deepest);
-  border: 1px solid var(--blot-line, var(--blot-ink));
+  --blot-ink: var(--color-gold-500); --blot-words: var(--oc-ink-deepest);
+  background: var(--blot-fill, transparent); color: var(--blot-on, var(--oc-ink-body));
+  border: 1px solid var(--blot-line, transparent);
 }
 .sg .sg-btn--plain {            /* a second action: the sepia ink (LOOK BUTTONS 1, B2 (2)) */
-  --blot-ink: var(--oc-btn-blotsepia);
-  background: var(--blot-ink); color: var(--oc-btn-blotsepiaink);
-  border: 1px solid var(--blot-line, var(--blot-ink));
+  --blot-ink: var(--oc-btn-blotsepia); --blot-words: var(--oc-btn-blotsepiaink);
+  background: var(--blot-fill, transparent); color: var(--blot-on, var(--oc-ink-body));
+  border: 1px solid var(--blot-line, transparent);
 }
-/* THE INK BLOTS (LOOK BUTTONS 1, U5): both are a plain box of their ink until the late sheet (src/styles/blot.css,
-   asked for by the shared Button's module) draws them as blots through the same custom properties. */
+/* THE INK BLOTS (LOOK BUTTONS 1, U5): until the late sheet (src/styles/blot.css, asked for by the shared Button's module)
+   draws them as blots through the same custom properties, their words stand alone in the body's ink, with no line and no
+   fill (BLOT EACH 1, (B1)); where masks never draw, or colours are forced, the sheet gives the plain box back. */
 @media (max-width: 600px) { .sg .sg-actions { flex-direction: column; align-items: stretch; } }
 
 /* ------------------------------------------------------------------ 8. THE FORM FIELD */

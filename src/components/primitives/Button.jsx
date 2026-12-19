@@ -110,11 +110,11 @@ const VARIANTS = {
 };
 
 // THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15: "ink blotches that also act as organic button
-// throughout"; the twenty-first chair's B1 to B6). A variant that drew a square is drawn in its INK: at first paint a
-// plain box of the ink (today's box to the px, its words in their new colour), and once the late sheet
+// throughout"; the twenty-first chair's B1 to B6). A variant that drew a square is drawn in its INK: at first paint its
+// words alone in the body's ink, with no line and no fill (BLOT EACH 1, (B1)), and once the late sheet
 // (styles/blot.css, asked for below, never blocking the paint) has arrived, a patch of that ink behind the words,
-// fading to the paper at an uneven edge. The swap moves custom properties only (`--blot-line`, the fill), so nothing
-// moves and no colour changes. The inks are the instrument palette's (design/organic/instruments.js, projected eagerly
+// fading to the paper at an uneven edge. The swap moves custom properties only (`--blot-line`, the fill, `--blot-on`),
+// so nothing moves. The inks are the instrument palette's (design/organic/instruments.js, projected eagerly
 // to --oc-btn-* custom properties); the main action keeps the gold it has. Ghost draws no square and stays as it is.
 const SEPIA = { ink: 'var(--oc-btn-blotsepia)', words: 'var(--oc-btn-blotsepiaink)' };
 const BLOTS = {
@@ -155,7 +155,8 @@ const saysWords = (children) => Children.toArray(children).some((c) => ((typeof 
 // THE LATE SHEET (the chair's ruling on the cost, option (d)): the shapes and the rules that draw a blot are asked for
 // when the page's script starts, by this module itself, and never block the first paint. Where it never arrives the
 // plain box stays: the fallback, not an error.
-if (typeof document !== 'undefined') import('../../styles/blot.css').catch(() => {});
+// With it comes the measuring of each control's hit layer, the size of its patch (BLOT EACH 1, (B1); lib/blotLate.js).
+if (typeof document !== 'undefined') import('../../lib/blotLate.js').catch(() => {});
 
 /**
  * A control carrying the Available-at-launch pill as a direct child is launch-locked. The pill
@@ -272,11 +273,16 @@ export default function Button({
         transition: 'background 120ms ease-out, box-shadow 120ms ease-out, opacity 120ms ease-out',
         whiteSpace: 'nowrap',
         // the blot's ink: the plain box at first paint, the patch once the late sheet has arrived
+        // NO BOX AT ANY MOMENT (BLOT EACH 1, (B1); the owner's words of 2026-12-19, "not to show those borders"): until the
+        // late sheet arrives the words stand alone in the body's ink on the paper, with no line and no fill; the sheet then
+        // turns on the ink's patch and the words' own colour (`--blot-on`). Where masks never draw, or colours are forced,
+        // the sheet gives the plain box back (`--blot-line`, `--blot-fill`).
         ...(ink ? {
-          border: `1px solid var(--blot-line, ${ink.ink})`,
-          '--sf-btn-bg': ink.ink,
+          border: '1px solid var(--blot-line, transparent)',
+          '--sf-btn-bg': 'var(--blot-fill, transparent)',
           '--blot-ink': ink.ink,
-          color: ink.words,
+          '--blot-words': ink.words,
+          color: 'var(--blot-on, var(--oc-ink-body))',
           opacity: 1,
         } : null),
         ...(pick && !chosen ? { ...UNCHOSEN, ...(inert ? { color: WASH.words } : null) } : null),
