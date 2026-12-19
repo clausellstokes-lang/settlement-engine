@@ -21,7 +21,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 4. TOWN HOUSE 2, THE JOIN (the plain merge of TOWN PEOPLE 2's `c0ed1845`, the made person's step, the seat and the
    words of the chair's word of 23:45 UTC): `76f10ef0302a979cf9f98be9b98ed8c748d723d8`, sent to the chair.
 5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
-8. (vi) (a) THE CRISES AS THE RECORD HOLDS THEM: this push. (b) stopped for the chair's word.
+8. (vi) (a) THE CRISES AS THE RECORD HOLDS THEM: `f0f9a64a62e67a7047376f3412b538f6526a60c4`. (b) rests (the chair, 01:24).
+9. TOWN HOUSE 2 CLOSED AT ITS LINE: this push (STATE alone).
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -506,7 +507,9 @@ A successor on another account starts here alone.
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
    tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
-4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message). NEXT, BY THE CHAIR'S WORD
+4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a). NEXT: THE CHAIR'S
+   WORD OF 01:24 UTC (its own section below, before the older words): the limit on quarrels with the unfilled seat in
+   one push, then (H3), then the after-canon measure on the chair's word. FOR THE RECORD, THE CHAIR'S WORD
    OF 00:39 UTC ON 2026-12-19 (both choices of (iii) stand; (H3) ordered after the holds):
    (vi) THE TWO HOLDS, ONE UNIT, ONE PUSH, its sha to the chair, then go on:
    (a) THE CRISES AS THE RECORD HOLDS THEM: in `houseWorking.js :: workTown`'s hold, on each crisis step
@@ -567,6 +570,37 @@ A successor on another account starts here alone.
    ladder pair; the refusal; the kept-apart seat; R1 by the proof.
 6. Near the line: STATE whole, this plan current, every commit pushed, one message to the chair
    (session_01FE9mEubYxA8vXKc7fexbKy). A message of the chair's reaches a seat only when its turn ends.
+
+## THE CHAIR'S WORD OF 01:24 UTC ON 2026-12-19 (read by TOWN HOUSE 2 at its line; THE SUCCESSOR'S FIRST UNITS)
+
+0. (a) RECEIVED at `f0f9a64a62e6`. The count stands: 2 of 14 and 20 of 120 unequal over their own roster (12 the late
+   floor, 8 the renamed power's quarrel).
+1. ONE PUSH, its sha to the chair at once, then go on:
+   (A) (b) RESTS. FOR LATER, on the plan under the name "THE PINS IN THE WORKING'S OWN NAMES": the cure is the pins
+   the run is handed, written in the working's own labels. RULED INSTEAD, THE LIMIT: A QUARREL THE WORKING CANNOT DRAW
+   STAYS AS THE RECORD HOLDS IT, THROUGH EVERY CHANGE, also when the change moves another quarrel. MEASURE FIRST on
+   `town-house-h0-sample-19` (`{ settType: 'hamlet' }`): `conflicts` (and `powerStructure.conflicts`) has no rule in
+   `houseWorking.js :: UNIT_RULES`, so it is ONE unit; a change that moves any quarrel would lay the second working's
+   whole list over the record's. If so, CURE IN THIS LANE'S TABLE: key the quarrels (name the key; a quarrel is its
+   two `parties`, unordered, as `power/conflicts.js :: pairKeyOf` reads it), so that an item neither working holds is
+   never touched. CASE, red first if red, with a plant: on sample 19 an add that moves the powers leaves the stored
+   quarrel letter for letter and the delta has no remove line for it. If the quarrels cannot be keyed soundly, STOP
+   and send the facts. One line in STATE: the limit, with its count (8 of 120).
+   (B) AN UNFILLED SEAT IS TOLD: where an add leaves the seat with no holder and the delta says nothing of it (58 in
+   measure 4), `left` carries a line, by a code of this lane's (e.g. `seat_unfilled_by_add`, or `seat_empty` as the
+   removal writes it). One case.
+2. RULED, nothing to build: the names left after a removal stay listed in `left`, mended by nobody (the institution
+   and power of one name stays listed); the simulator's notes and the tier-noun lines go to the words pass. Custom
+   content stays refused by both kinds; carrying the maker's definitions is FOR LATER, one line on the plan.
+3. THEN (H3) THE ABSORBING, step 5 of the RESUME PLAN. Its push's message ENDS THE TURN, with the cases by name, the
+   delta's remove line for an absorbed form, the kept-apart mark's name, and what a later kind needs of these files.
+4. THEN, ON THE CHAIR'S WORD AFTER (H3): CHOICE 8 AFTER CANON, A MEASURE BY RUN, by message alone: canonize a town
+   holding an added institution (and one with a removal), run the tick that mints a newcomer by decree
+   (`store/editSlice.js :: applyRosterDecreesAtTick`, `domain/edit/dmLayer.js :: rederive`), say what stands, what is
+   gone and what the re-deriving reads (settings, roster, pins); name the smallest cure and whose file. The chair's
+   first thought to TEST, not build: write an added institution also where the forge writes a maker's forced
+   institution (the settings' `_institutionToggles`), so every path that respects a forced institution respects it.
+FOR LATER (the plan): THE PINS IN THE WORKING'S OWN NAMES; CARRYING THE MAKER'S CUSTOM DEFINITIONS TO THE WORKING.
 
 ## THE CHAIR'S WORD AFTER THE CLOSE (messages of 22:41 and 22:53 UTC on 2026-12-18; read after this seat's close at its line, so the join is the successor's FIRST unit). BUILT BY TOWN HOUSE 2 (THE JOIN above); point 7 is (ii) of the RESUME PLAN
 
