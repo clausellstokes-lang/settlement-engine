@@ -4,14 +4,17 @@ Seat: EDIT MODE 11, a builder (security class) of the twenty-third chair (sessio
 about 04:02 UTC by pointer at `68b71cbb04608269a80034b6eaae8de9fed40225`, where EDIT MODE 10 closed (the lane read by name, equal; no
 newer commit); its start file's sha256 matched. Its order (the seating message, point 5): (1) F2-B, one security unit, one push, which
 ends its turn; (2) on the chair's word, the RESUME PLAN's (A), K6-S (4); (3) on the chair's word, (B), a plan by message; then (C); (D)
-throughout. RULINGS THAT REACHED EDIT MODE 11 BY MESSAGE, in labels, by time: 04:02 UTC, F2-B (the read's cure), its order whole.
-Never pushed; a successor asks the chair for them.
-STATUS: F2-B BUILT AND PUSHED (this STATE's commit); the turn ends with its message to the chair. Next: the RESUME PLAN at the foot.
+throughout. RULINGS THAT REACHED EDIT MODE 11 BY MESSAGE, in labels, by time: 04:02 UTC, F2-B (the read's cure), its order whole;
+05:29 UTC, F2-B read whole and standing at `64798db5c118`, F2-B2 ordered (one push), the choices of F2-B taken by the chair, the
+page's part given to the other tabs' successor, the close. Never pushed; a successor asks the chair for them.
+STATUS: CLOSED by the chair's order of 05:29 UTC after F2-B2 (this STATE's commit). Next: the RESUME PLAN at the foot.
 
 ## F2-B, THE READ'S CURE (EDIT MODE 11; the chair's order by message of 04:02 UTC)
 
-THE GUARANTEE: while any power's card is closed, the read sends no power's share, and a card sent by its name alone stands after the
-others in its list. On a copy pressed under the new rules (B1's mark), on the listed read, the import read, the players' read and the
+THE GUARANTEE (the sentence of 05:29 UTC, in place of the older one): while any power's card is closed, the read sends no power's
+share and no power's standing word, and the powers stand A to Z; in every other list a card sent by its name alone stands after the
+others. F2-B read whole by the chair at `64798db5c118b0c23e041829fbdce5254096d218` and standing; F2-B2 (the standing word goes with the
+figure, the chair's message of 05:29 UTC) added in the same statement, both homes. On a copy pressed under the new rules (B1's mark), on the listed read, the import read, the players' read and the
 preview of each way; a copy from before is served as it stands (B3). Built in 225 through the generator (`_closed_cards_cut` takes
 the copy's mark from `_shared_veil_now` and `_shared_veil_frozen`; its two-argument form, which the shared campaign map's member read
 calls, is the cut as before), and in the page's twin (`src/domain/display/printedFigures.js`).
@@ -30,6 +33,10 @@ hostedDefaultGrants 53 of 53; hiddenPowerAnyCase; partyLiveVersion; galleryUnlis
 servedUnmarkedShare; capturedHiddenPowerIds; migration213AccessClosures; galleryMakerIdentity; servedVeilAddresses; servedFormerNames;
 servedRefsKept; galleryMapMemberCount; gallerySanitizer; closedPowerFigures 3 of 3; printedFiguresOnPlayersPage;
 playersRowsCarryOnlyPrintedShare; fractionalRosterPrints: green (23 files, 535 cases, one red before the move, green after).
+F2-B2: (1b) and (2) re-aimed (below, SIGNED BY THE SEAT); (3), (5) unmoved; (6) green as written; plant "the word kept" in 225: (1)
+and (2) red; 225's sha256 equal after (`ffa2f229...`). Run by name on F2-B2's tree: editModeSharedCopy 116 of 116, hiddenPowerAnyCase,
+capturedHiddenPowerIds, closedPowerFigures, printedFiguresOnPlayersPage, playersRowsCarryOnlyPrintedShare, fractionalRosterPrints (174 of
+174), servedVeilWhole 73 of 73: green.
 `tests/domain/events/rulingPowerWordFollowsShare.test.js` green; `tests/components/silentFamilyRenders.test.jsx` red with the same case
 on `68b71cbb` (not this lane's).
 
@@ -639,6 +646,12 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 11, F2-B2, the chair's order of 05:29 UTC) `editModeSharedCopy` F2-B (1b): old, the open rows keep their standing word
+  (`[['Ark Wardens', 'Significant'], ['Salt Ring', null], ['Town Council', 'Dominant']]`); new, no row carries one
+  (`[['Ark Wardens', null], ['Salt Ring', null], ['Town Council', null]]`); (1f) adds the word to the keys no served record holds.
+  (2): old, the open row's keys `category, desc, faction, powerLabel` and its word `Significant`; new, `category, desc, faction`, the
+  word's assertion gone with the word.
+
 - (EDIT MODE 11, F2-B) `servedVeilWhole` R13 (c), (e), its helper `lessClosed`: old, a closed person kept by name in its own place;
   new, on the pressed copy the case reads, the closed person after the others in its list (the rule of F2-B). Told to the chair
   old beside new in the push's message.
@@ -681,6 +694,8 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT MODE 11, F2-B) THE FOUR BELOW ARE TAKEN BY THE CHAIR'S WORD OF 05:29 UTC (and every power's row A to Z, the tie kept, the
+  notes untouched, a person's membership kept, the older form for every read that is not a pressed copy's).
 - (EDIT MODE 11, F2-B) The figures of the rule bear while the closed cards name any power; the order bears on every pressed copy; with
   no power closed the powers are as today to the byte, and with nothing closed the whole read is.
 - (EDIT MODE 11, F2-B) A closed card that has no name (a conflict, a tie) is not sent today; it stands nowhere, and the others keep
@@ -871,10 +886,14 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 11: F2-B BUILT AND PUSHED (this STATE's commit is the lane's tip; read the lane by name). The chair names that tip to the
-merger. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE: (A) below (whether it is still built as planned is the chair's to say, since the
-owner has ordered a button of the regeneration family off the page); then (B), a plan by message, which ends the turn; then (C); (D)
-throughout. Base figures on this tip (run by name): editModeSharedCopy 116 of 116; servedVeilWhole 73 of 73; hostedDefaultGrants 53 of
+EDIT MODE 11 CLOSED at the chair's order of 05:29 UTC: F2-B (`64798db5c118`, read whole and standing) and F2-B2 (this STATE's commit,
+the lane's tip; read the lane by name). For a successor on another account:
+- K6-S (4), (A) below, is STILL HELD for the chair's word.
+- THE DEFAULTS' CUT, (B) below, is STILL HELD for the chair's word.
+- "THE SERVER'S KINDS BROUGHT TO THE KIT'S" (L4) is NOT BUILT and is the next unit of this lane once the chair orders it; its
+  particulars come by message.
+- (C) and (D) below as they stand. The page's part of F2-B (where no power carries a share, the readers' Power page states none) is the
+  other tabs' successor's, by the chair's word. Base figures on this tip (run by name): editModeSharedCopy 116 of 116; servedVeilWhole 73 of 73; hostedDefaultGrants 53 of
 53; the other files as listed under F2-B. A DEPLOY MUST NOT GO BEFORE: migration 225 applied (after 224); and the site that reads it
 carrying this lane's twin (`printedFigures.js`) with the page builder's hand-off of the read's `pressed` (`src/lib/gallery.js`).
 EDIT MODE 10's plan, as it stood:

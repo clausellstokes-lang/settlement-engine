@@ -2814,10 +2814,11 @@ describe("B4 of 03:25 UTC: the crossing; 225's step closes every old opening onc
   });
 });
 
-// F2-B (EDIT MODE 11; the chair's order by message of 04:02 UTC on 2026-12-19): while any power's card is closed, the read sends
-// no power's share, and a card sent by its name alone stands after the others in its list. Every road: the listed read, the import
-// read, the players' read, the preview of each way; a copy from before as it stands (B3); then the page's twin.
-describe("F2-B of 04:02 UTC: while any power's card is closed, the read sends no power's share, and a card sent by its name alone stands after the others in its list", () => {
+// F2-B and F2-B2 (EDIT MODE 11; the chair's orders by message of 04:02 and 05:29 UTC on 2026-12-19): while any power's card is
+// closed, the read sends no power's share and no power's standing word, and the powers stand A to Z; in every other list a card
+// sent by its name alone stands after the others. Every road: the listed read, the import read, the players' read, the preview of
+// each way; a copy from before as it stands (B3); then the page's twin.
+describe("F2-B of 04:02 UTC and F2-B2 of 05:29 UTC: while any power's card is closed, the read sends no power's share and no power's standing word, and the powers stand A to Z; in every other list a card sent by its name alone stands after the others", () => {
   let w;
   const T = '00000000-0000-0000-0000-00000000f2b1';
   const HALL = { faction: 'Town Council', category: 'government', power: 50, rawPower: 45, powerLabel: 'Dominant', isGoverning: true, desc: 'HALL WORDS' };
@@ -2887,11 +2888,11 @@ describe("F2-B of 04:02 UTC: while any power's card is closed, the read sends no
       if (road !== 'import') expect(rec.pressed, `${road}: a pressed copy`).toBe(true);
       expect(facs(rec).map((f) => Object.keys(f).filter((k) => k === 'power' || k === 'rawPower')), `${road} (1a)`).toEqual([[], [], []]);
       expect(facs(rec).map((f) => [f.faction, f.powerLabel ?? null]), `${road} (1b)`)
-        .toEqual([['Ark Wardens', 'Significant'], ['Salt Ring', null], ['Town Council', 'Dominant']]);
+        .toEqual([['Ark Wardens', null], ['Salt Ring', null], ['Town Council', null]]);
       expect(facs(rec)[1], `${road} (1c)`).toEqual({ faction: 'Salt Ring' });
       expect(rec.data.powerStructure.factionRelationships.map((r) => 'ratio' in r), `${road} (1d)`).toEqual([false]);
       expect(rec.data.powerStructure.factionRelationships[0].narrative, `${road} (1e)`).toBe('They quarrel.');
-      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|ratio)":|% of power/);
+      expect(JSON.stringify(rec.data), `${road} (1f)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":|% of power/);
     }
   });
 
@@ -2899,8 +2900,7 @@ describe("F2-B of 04:02 UTC: while any power's card is closed, the read sends no
     await set([card('faction', RING), card('faction', HALL)]);
     for (const [road, rec] of Object.entries(await roads())) {
       expect(facs(rec).map((f) => [f.faction, Object.keys(f).sort()]), road).toEqual([
-        ['Ark Wardens', ['category', 'desc', 'faction', 'powerLabel']], ['Salt Ring', ['faction']], ['Town Council', ['faction']]]);
-      expect(facs(rec)[0].powerLabel, road).toBe('Significant');
+        ['Ark Wardens', ['category', 'desc', 'faction']], ['Salt Ring', ['faction']], ['Town Council', ['faction']]]);
     }
   });
 

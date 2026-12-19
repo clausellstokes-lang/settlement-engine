@@ -252,7 +252,7 @@ const REVEALED = (hidden, p = POWER) => {
 const REVEAL = (snapshot) => writeShareVeil({ npc_1: { revealDm: true } }, [], snapshot ? { mode: 'snapshot', at: AT, snapshot } : undefined);
 /** A served record less what the closed people (by key) no longer send (E1 card by card): a closed person is sent by its
  * name alone in every home, and not at all where it has no name. */
-// F2-B (EDIT MODE 11): on a copy pressed under the new rules, a card sent by its name alone stands after the others in its list
+// F2-B (EDIT MODE 11): on a copy pressed under the new rules, in every other list a card sent by its name alone stands after the others
 const lessClosed = (rec, keys) => {
   if (!keys.length) return rec;
   const cut = (l) => (Array.isArray(l) ? [...l.filter((c) => !(c && typeof c === 'object' && keys.includes(galleryMemberKey(c)))),
