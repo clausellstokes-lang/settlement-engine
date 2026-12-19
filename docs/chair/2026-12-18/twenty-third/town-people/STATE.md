@@ -91,7 +91,9 @@ name measured first and the count sent; an attribute's change writes no history,
 30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, `f3a7edbd0198`.
 31. (D-3) THE DOOR'S MIRROR, by the town chair's order of 03:36 UTC (the twenty-third chair's ruling), read after the
     close: `4d56382fa235`. PAUSED (below).
-32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW: this push, sent to the town chair.
+32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW:
+    `e74bb43df01f0880e8c43a3b8876d27d03e6441d`, sent to the town chair.
+33. (P3) THE TITLE (no option fits): this push, sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -316,6 +318,14 @@ stream (`dealGoalPart`; a long sharing a re-dealt short's family too; its crisis
 (`temperament_goal_redealt`); the very rare secret asked again (`secret_unfit`). FOUND: THE TIE DOES NOT READ THE
 PERSONALITY (`ties.js`, `tieKind.js`: no trait is read; 5a's note was wrong), so no tie moves.
 
+BUILT (TOWN PEOPLE 6): THE TITLE (`title`), MEASURED FIRST: THE TITLE IS NOT DRAWN. A house's face is its one face
+(`representatives.js :: faceOfInstitution`; one person, one face), the seat's its governing power's (`seatMintTitleFor`),
+a cultural title the culture's one word for the role (`npcGenerator.js :: pickCulturalTitle`, a lookup, the world law's
+neutral fallback the role), each in its holder's form by the gender (`titleForHolder`). What stands above the title (the
+house, the seat, the role, the gender) leaves exactly one, the person's own. So by the town chair's rule (2) the lister
+gives NO OPTION (`options: []`, the current beside) and a change is refused: a value `not_an_option`, an ask `no_option`;
+the maker is left with typed words (the Edit kit's quill). Nothing below is reached (choice 42).
+
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
 your kind, with `{ kind: 'add-person', role, institution, name? }` or `{ kind: 'remove-person', id }`. Each reads
@@ -461,6 +471,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
 | (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
 | (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
+| (P3) THE TITLE: on the fourteen towns, every fifth person: the lister `{ ok: true, options: [], current }`; another person's title as a value refused `not_an_option`; an ask refused `no_option` | `tests/domain/townEdit/personAttributeTitle.test.js` | RED at `e74bb43df01f` (`not_built`) | the town's other titles offered: red; sha `8418484b50eedda9` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -864,6 +875,10 @@ battery already found at birth) and nothing else. Told to the chair.
     old traits (a line some other writer made is not read as the traits'), and a PERSONALITY goal off the new cluster is
     dealt again by an even draw among that part's options of every family (choice 31's draw), not within the family.
 
+42. (TOWN PEOPLE 6, P3) The title is built as an attribute that offers nothing (rule (2)'s `no_option`), not left
+    `not_built` nor offered from another role's or another house's titles: another title is another face, which is
+    the add's and the removal's, not an attribute's.
+
 THE TOWN CHAIR'S ORDER OF 03:46 UTC on 2026-12-19 (TOWN PEOPLE 6's seating): CHOICES 30 TO 37 STAND.
 
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
@@ -918,7 +933,7 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 ## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 6
 
 - `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: `temperament` added beside the five built;
-  cause, the temperament built.
+  cause, the temperament built. Then `title`; cause, the title built.
 
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
@@ -986,8 +1001,9 @@ successor on another account starts here alone, at 5a.
 4c. DONE by TOWN PEOPLE 6: THE TEMPERAMENT AND THE FLAW (push 32). STANDING WAITS ON THE TOWN CHAIR'S WORD (asked at
    about 04:00 UTC: the band is fixed by the role and the office, not drawn; the one roll is the figure inside the band,
    printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
-   (a) the figure inside the band; (b) the band; (c) who stands first of a power). NEXT: title, then name. Add
-   `tests/domain/townEdit/personAttributeTemperament.test.js` to step 2's list.
+   (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). NEXT: the name
+   (measure first, the count sent). Add `tests/domain/townEdit/personAttributeTemperament.test.js` and
+   `tests/domain/townEdit/personAttributeTitle.test.js` to step 2's list.
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
    pools: MEASURE.md (M5) and `npcGenerator.js :: generateSingleNPC`, `poolMap.js :: titleLinesFor`,
