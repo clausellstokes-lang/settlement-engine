@@ -37,8 +37,8 @@ written into the sections below where they bind).
   head on the entry; both import lines) and `PowerTab.jsx` (both import lines); no line of either side dropped or reworded; the
   tree equals git's own merge tree but at those two places. By name green: every case of these tabs and `editPageNameOnly` (174),
   the kit's fifteen case files (111); lint clean. FOR THE MERGER: those two files as settled here.
-- UNIT J2 (the chair, 00:20 UTC): a measure, BY MESSAGE ONLY, in a scratch copy outside the tree; nothing of it is pushed. When sent,
-  this line says only that a measure was sent.
+- UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
+  outside the tree and is thrown away.
 - Pictures of NPCs and Relationships: TAKEN from the built site, `pictures/` beside this file with a README, faults first (the eye
   cannot hide on the e2e build, there being no server; the kit's failure line breaks a person's head line; a tie's eye on a phone).
 
@@ -530,8 +530,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-NEXT: J2 (above), a measure by message only, the chair's order of 00:20 UTC on 2026-12-19, whose text is the chair's message (a
-successor asks the chair for it); its message ends the turn.
+NEXT: the chair's word after J2 (a measure, sent by message). Nothing else is ordered.
 
 DONE AND PUSHED, EVERY TAB OF THE START FILE'S LIST: (1) NPCs, (2) Relationships, (3) Power (read and stands), (4) Overview (not yet
 read by the chair), (5) Economics, Resources, Outlook, Defense (no mark), (6) Institutions (eyes), Services, Magic, Crisis,
