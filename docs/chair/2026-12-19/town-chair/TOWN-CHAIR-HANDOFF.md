@@ -1035,3 +1035,14 @@ town chair's bounds rules otherwise.
     row: a changed attribute is held back on every road as the forged one at the same place, the secret above all.
     Words as drafts with the build.
   - 3. ORDERED TO TOWN PAGES 3 whole, with pictures (no secret written in a picture).
+- **TC-39 THE PERSON'S PAGE STOPPED ON THE QUILL; PUT TO THE CHAIR; A SUCCESSOR FORESEEN** (written 11:01 UTC on 2026-12-19)
+  - 1. TOWN PAGES 3 stopped on (A) as ordered; STATE and RESUME PLAN at 977cff311dbdd732c8b76d8730b15aa1b42eec1e;
+    nothing of the person's page built. ITS MEASURE: the quill's target is src/components/editKit/PartMarks.jsx's one
+    onClick (kit.openPart) for every part on every page; moving a person's quill needs three lines there (the door's
+    hook, its import, the handler) or a member of the kit's value (two files); and a person's card draws a quill only
+    where a constraint stands and the record holds the part, so most cards have none.
+  - 2. PUT TO THE CHAIR: PartMarks.jsx opened for three lines (a person's quill opens the person's page where the door
+    stands; kit.openPart elsewhere, as today) and one line in NPCsTab.jsx drawing the quill on every person's card for
+    the maker by the one reading; readers and the preview as today, held by a case red first; FOR THE MERGER.
+  - 3. TOWN PAGES 3 is near its line. At its close the town chair seats TOWN PAGES 4 on the same lane from its RESUME
+    PLAN, THE CHAIR's ruling in the seating message (THE CHAIR told; a successor, not a second builder).
