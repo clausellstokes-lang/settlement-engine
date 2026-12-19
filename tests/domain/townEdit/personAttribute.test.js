@@ -62,7 +62,7 @@ describe('town editor: a person\'s hook, another option', () => {
     expect(applyTownChange(save, { kind: 'set-person-attribute', id: 'npc_nobody', attribute: 'hook' })).toEqual({ ok: false, code: 'unknown_person' });
     expect(applyTownChange(save, { kind: 'set-person-attribute', id, attribute: 'mood' })).toEqual({ ok: false, code: 'unknown_attribute' });
     expect(applyTownChange(save, { kind: 'set-person-attribute', id, attribute: 'hook', value: 'A line of no pool.' })).toEqual({ ok: false, code: 'not_an_option' });
-    for (const word of PERSON_ATTRIBUTES.filter((a) => !['hook', 'goal', 'presentation'].includes(a))) expect(applyTownChange(save, { kind: 'set-person-attribute', id, attribute: word })).toEqual({ ok: false, code: 'not_built' });
+    for (const word of PERSON_ATTRIBUTES.filter((a) => !['hook', 'goal', 'presentation', 'tie'].includes(a))) expect(applyTownChange(save, { kind: 'set-person-attribute', id, attribute: word })).toEqual({ ok: false, code: 'not_built' });
     expect(applyTownChange(frozenSave(towns[4].settlement, { phase: 'canon' }), { kind: 'set-person-attribute', id, attribute: 'hook' }).code).toBe('canon_locked');
   }, 120_000);
 });

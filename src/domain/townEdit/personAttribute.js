@@ -16,7 +16,8 @@
  * BUILT SO FAR: `hook` (the person's one plot hook) and `goal` (TOWN PEOPLE 5: its two parts, the season's and the
  * life's, each chosen alone by the change's `part`, 'short' when absent; the lister takes `{ part }` as a fourth
  * argument) and `presentation` (the three lines of a first impression, chosen by the impression; the lister gives the
- * rows beside the options, `rows`, and the pool they come from, `pool`: 'title' or 'category'). The other attributes of the order answer `not_built` until they are built, each by its own step here.
+ * rows beside the options, `rows`, and the pool they come from, `pool`: 'title' or 'category') and `tie` (the person's
+ * one outgoing tie, its other end chosen by id; its kind, strength and words the tie writer's). The other attributes of the order answer `not_built` until they are built, each by its own step here.
  *
  * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
@@ -31,6 +32,13 @@ import { filterDeclared } from '../facts/drawDeclared.js';
 import { birthFactsOf } from '../facts/factsOf.js';
 import { resolveGenerationContentProfile } from '../generationContentProfile.js';
 import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
+import { drawTies } from '../../generators/people/ties.js';
+import { onStream } from '../../generators/people/representatives.js';
+import { genRelNarrative } from '../../generators/powerGenerator.js';
+import { generatePressureSentence } from '../../generators/narrativeGenerator.js';
+import { allegianceOf } from '../people/allegiance.js';
+import { TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
+import { wholeNameTest } from './removePerson.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
@@ -200,14 +208,54 @@ function presentationRows(settlement, card) {
   return { pool: 'category', rows };
 }
 
-/** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions, goal: goalOptions, presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression) };
+/**
+ * THE TIE'S OPTIONS: the people the tie writer (`ties.js :: drawTies`) may draw as the person's target: every other person
+ * of the town, the current target left out; none where the writer forces the target (an agent's tie to its handler on
+ * the roster, a power's minted face's to the seat). Drawing nothing. @param {Rec} settlement @param {Rec} card @returns {string[]}
+ */
+function tieOptions(settlement, card) {
+  const people = list(settlement.npcs).filter((p) => p.id != null);
+  const handler = allegianceOf(card)?.handler;
+  if ((handler != null && people.some((p) => String(p.id) === String(handler) && p.id !== card.id)) || rec(card.institution).kind === 'power') return [];
+  const own = rec(list(settlement.relationships).find((t) => t.id === `tie_${card.id}`));
+  return people.filter((p) => p.id !== card.id && String(p.id) !== String(own.to ?? '')).map((p) => String(p.id));
+}
 
-/** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @returns {string | null} */
-function currentOf(attribute, card, opts) {
+/** Whether a goal aimed as a tie's goal still stands on an open tie of its kind. @param {Rec[]} ties @param {Rec} holder @param {Rec} intent */
+function tieGoalStands(ties, holder, intent) {
+  const sub = /** @type {Record<string, { from: string, to: string }>} */ (/** @type {unknown} */ (TIE_TYPE_TO_GOAL_SUBKIND));
+  const target = String(rec(intent.target).id ?? '');
+  return ties.some((t) => t.covert !== true && t.handler !== true && ((t.from === holder.id && String(t.to) === target && sub[String(t.type)]?.from === intent.kind) || (t.to === holder.id && String(t.from) === target && sub[String(t.type)]?.to === intent.kind)));
+}
+
+/**
+ * One part of a person's goal dealt again from that part's own options (`goalCandidates`), on the stream handed: the long
+ * never of the short's family. @param {Rec} settlement @param {Rec} card @param {'short' | 'long'} part @param {{ random: () => number }} stream
+ * @returns {boolean} whether one was dealt
+ */
+function dealGoalPart(settlement, card, part, stream) {
+  const goal = rec(card.goal);
+  const shortFamily = part === 'long' ? text(rec(rec(goal.intent).short).family) : undefined;
+  const options = goalCandidates(settlement, card, part, shortFamily);
+  if (!options.length) return false;
+  const took = options[Math.floor(stream.random() * options.length)];
+  card.goal = { ...goal, [part]: took.text, intent: { ...rec(goal.intent), [part]: took.intent } };
+  if (part === 'short') {
+    const note = took.intent.family === 'CRISIS' ? took.crisisNote : null;
+    if (note) card.stressNote = note; else delete card.stressNote;
+  }
+  return true;
+}
+
+/** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
+const LISTERS = { hook: hookOptions, goal: goalOptions, tie: tieOptions, presentation: (settlement, card) => presentationRows(settlement, card).rows.map((r) => r.impression) };
+
+/** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @param {Rec} settlement @returns {string | null} */
+function currentOf(attribute, card, opts, settlement) {
   if (attribute === 'hook') return (Array.isArray(card.plotHooks) && text(card.plotHooks[0])) || null;
   if (attribute === 'goal') return text(rec(card.goal)[String(opts.part)]) || null;
   if (attribute === 'presentation') return text(rec(card.presentation).impression) || null;
+  if (attribute === 'tie') { const to = rec(list(settlement.relationships).find((t) => t.id === `tie_${card.id}`)).to; return to == null ? null : String(to); }
   return null;
 }
 
@@ -230,9 +278,9 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const o = word === 'goal' ? { part } : {};
   if (word === 'presentation') {
     const { pool, rows } = presentationRows(rec(settlement), card);
-    return { ok: true, options: rows.map((r) => r.impression), current: currentOf(word, card, o), rows, pool };
+    return { ok: true, options: rows.map((r) => r.impression), current: currentOf(word, card, o, rec(settlement)), rows, pool };
   }
-  return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o) };
+  return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o, rec(settlement)) };
 }
 
 /**
@@ -305,10 +353,61 @@ function apply(settlement, change) {
       }
     }
   }
-  // one that no longer stands is listed, not dealt again (no writer deals one card's rare secret alone)
-  if (rare) {
-    const standing = rareRowsStandingFor(settlement, people, list(settlement.relationships), id, { seed: String(seed), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
-    if (!standing[rare.family].some((r) => r.key === rare.row.key)) left.push({ thing: { kind: 'person', id }, cause: 'secret_unfit' });
+  /** the people whose very rare secret is asked again after the change */
+  const asked = [id];
+  if (attribute === 'tie') {
+    // the tie drawn again by its writer with the person alone its source and the chosen person its only target, on the
+    // change's stream: its kind, strength and words the writer's; it stands where the old tie stood
+    const ties = list(settlement.relationships);
+    const at = ties.findIndex((t) => t.id === `tie_${id}`);
+    const old = at >= 0 ? ties[at] : null;
+    const target = people.find((p) => String(p.id) === value);
+    const key = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`);
+    const pair = people.filter((p) => p === card || p === target);
+    const powers = rec(settlement.powerStructure);
+    const [tie] = drawTies(pair, { config: rec(settlement.config), institutions: list(settlement.institutions), tier: settlement.tier, government: powers.government ?? null }, key.fork('tie'), { sources: new Set([card.id]) });
+    const next = at >= 0 ? ties.map((t, k) => (k === at ? tie : t)) : [...ties, tie];
+    settlement.relationships = next;
+    delta.push(old ? { op: 'change', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' } : { op: 'add', thing: { kind: 'tie', id: `tie_${id}` }, cause: 'attribute_set' });
+    const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
+    if (target) asked.push(String(target.id));
+    if (oldTo) asked.push(String(oldTo.id));
+    // below the tie: a goal aimed as a tie's goal at a person with whom its holder no longer stands in such a tie (the
+    // person's, the old target's), dealt again from that part's own options, the short first, then a long sharing its family
+    for (const holder of [card, oldTo]) {
+      if (!holder) continue;
+      for (const part of /** @type {const} */ (['short', 'long'])) {
+        const it = rec(rec(rec(holder.goal).intent)[part]);
+        const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
+        if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(next, holder, it))) continue;
+        const hid = String(holder.id);
+        if (dealGoalPart(settlement, holder, part, key.fork(`goal-${hid}-${part}`))) delta.push({ op: 'change', thing: { kind: 'person', id: hid }, field: 'goal', cause: 'tie_goal_redealt' });
+        else left.push({ thing: { kind: 'person', id: hid }, cause: 'goal_unfit' });
+      }
+    }
+    // the rumour of the prominent tie, then the pressure line that reads it, each written again by its writer only where
+    // it names the old pair and no tie between them stands
+    if (oldTo && String(oldTo.id) !== value && !next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id))) {
+      const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
+      const namesPair = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return tests.every((re) => !!re && re.test(t)); };
+      if (settlement.prominentRelationship && namesPair(settlement.prominentRelationship)) {
+        settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
+        delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });
+      }
+      if (settlement.pressureSentence && namesPair(settlement.pressureSentence)) {
+        settlement.pressureSentence = onStream(key.fork('pressure'), () => generatePressureSentence(settlement)) ?? null;
+        delta.push({ op: 'change', thing: { kind: 'part', name: 'pressureSentence' }, cause: 'line_named_old_tie' });
+      }
+    }
+  }
+  // a very rare secret one no longer holds by the writer's own reading is listed, not dealt again (no writer deals one
+  // card's rare secret alone)
+  for (const who of asked) {
+    const holder = people.find((p) => String(p.id) === who);
+    const row = who === id ? rare : rareRowOf(rec(holder).secret);
+    if (!row) continue;
+    const standing = rareRowsStandingFor(settlement, people, list(settlement.relationships), who, { seed: String(seed), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
+    if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
   }
   return { ok: true, settlement, delta, left };
 }
