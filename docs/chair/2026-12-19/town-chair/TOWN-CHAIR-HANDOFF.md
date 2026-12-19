@@ -652,3 +652,28 @@ town chair's bounds rules otherwise.
   - 7. THE TIPS AT THIS WRITING, read by name: lane/town-house-2026-12-18 at 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8;
     lane/town-pages-2026-12-19 at bf02adacafcf731b4cfd30998274e10927804077. PICK-UP-HERE.md beside this file is the
     RESUME PLAN for a town chair on another account.
+- **TC-16 THE OWNER STRIKES THE GOLD BLOT AND THE SHORT SCREEN FROM THE BOOKMARK ORDER; TWO MORE ORDERS OF THE OWNER'S FOR
+  LATER; THE STOP MOVES TO ABOUT 08:35 UTC** (written 07:53 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS TO THE CHAIR on the bookmark order (TC-15 point 3), as THE CHAIR gave them letter for letter.
+    At about 07:38 UTC, on the line that the committing action keeps its gold blot: "No, everything is consistent".
+    At about 07:39 UTC, on the short window: "Don't worry about this, this is why we made the bookmark sections
+    collapsible". THEREFORE: (B3) AS CHANGED: IN THE BOOKMARK EVERY ACTION IS DRAWN ALIKE: no gold blot, no mark or
+    form of its own for Save; Save first, Cancel last; words, states and handlers to the letter. (B5) IS STRUCK
+    WHOLE: nothing for the phone's row, nothing for a short window, the bookmark's folds as they are. WHAT STANDS:
+    (B1), (B2), (B3) as changed, (B4), (B6), (B7) and the one-fact line. Both changes reached TOWN PAGES 2 at once.
+  - 2. TWO ORDERS OF THE OWNER'S, about 07:45 and 07:50 UTC, by THE CHAIR, FOR THE RECORD; NOTHING CHANGES IN THE TOWN
+    BUILDERS' UNITS NOW. (a) "there shouldn't be edit in the bookmark ... I say remove it": "Edit" leaves the bookmark
+    everywhere; on the maker's own saved page the eye, the quill and the plus are drawn always, as Edit mode draws
+    them today; built on Edit mode's branch after it merges, by a builder of THE CHAIR's on the next account. For the
+    town lanes: (B1) stands; the Crisis page's rule "with Edit mode on" (TC-15 point 5) will read "on the maker's own
+    saved page" when that lands; no new case pins the Edit line or the mode beyond what stands today. (b) "Yes" to
+    "Update shared page" in the bookmark on every page of a shared settlement while changes wait: ordered later with
+    the Sharing form's actions; for the town lanes: (B2)'s one general way is written so that a line handed by the
+    page and a line that stands across pages can stand in one list, said in STATE FOR THE MERGER; nothing built.
+  - 3. THE CLOCK (THE CHAIR, 07:52 UTC): THE STOP COMES AT ABOUT 08:35 UTC. By 08:30 each builder has pushed what
+    stands whole and green; a unit half done is pushed as nothing and written into its RESUME PLAN. Both builders are
+    told. At the STOP the town chair pushes this record and sends THE CHAIR one line with its sha and each lane's
+    tip. PICK-UP-HERE.md beside this file is the plan for a town chair on another account; the tips it names are
+    brought current in the entry written at the stop.
+  - 4. STILL TO COME at this writing: from TOWN PAGES 2 the (B1) push with its pictures (its sha to THE CHAIR in one
+    line), then the crises' page as far as it stands whole; from TOWN HOUSE 5 the walker's row and the table.
