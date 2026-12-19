@@ -777,3 +777,36 @@ town chair's bounds rules otherwise.
     The first unit to seat is a pages' builder on the pages' tip of point 2, by the order of TC-18 point 5 (the
     Save picture looked at; THE CRISES' PAGE with its plus as THE CHAIR ruled it; trade goods; a new person and a
     person's one page). The domain needs no builder until THE CHAIR's read or the merger sends work back.
+- **TC-20 THE SECOND TOWN CHAIR SEATED; TOWN PAGES 2's LAST PUSH LOOKED AT AND IT STANDS; TOWN PAGES 3 TO BE SEATED ON THE
+  CRISES' PAGE** (written 08:50 UTC on 2026-12-19)
+  - 1. SEATED by THE CHAIR at 08:47 UTC on 2026-12-19, on the owner's word to THE CHAIR of that minute ("Seat the second
+    chair for the town editor"). This record read by name at b6b0d17a8623ae6bd249069d28d4ae3cc48e3fed, equal to the
+    checkout letter for letter. READ: PICK-UP-HERE.md whole; TC-11 to TC-19 whole; the operating standard on master;
+    THE CHAIR's COMMON-TWENTY-THIRD.md and Z-16 to Z-18 where they name the town editor (no Z entry after Z-18 at
+    lane/chair-2026-11-08 e1535774baae69490f1b0837e8ce2321a06ec183); the pages' STATE at its tip, its RESUME PLAN whole.
+    THE TIPS, read by name: lane/town-pages-2026-12-19 at dc4f592dc2b009d0fe33b4ffd9257558dae17df5;
+    lane/town-house-2026-12-18 at 792a7dd090e4ec72bb2a290b2ce35a997b1ee56f; both as TC-19 point 2 names them.
+  - 2. THE OWNER'S NEWEST WORDS ON THE BOOKMARK, as THE CHAIR gave them in the seating message, letter for letter:
+    about 08:00 UTC "Simply actions in the bookmark have to match the page they are on"; about 07:45 UTC "Also there
+    shouldn't be edit in the bookmark."; about 08:15 UTC "On the bookmark I saw economic flows (3 active) Please remove
+    the 3 active in the bookmark. Economic flows is section header. Please do this for all counterparts accross the
+    dossier."; about 08:05 UTC "exit preview (if viewing any preview page in preview) persists in the bookmark until
+    exited." FOR THE TOWN LANES: an adding page's bookmark holds Save then Cancel alone, drawn alike, no Edit; its
+    section links show a name only, never a count; the preview draws no plus and no adding page. The dossier's own
+    section list (SectionList.jsx) is Edit mode's builder's, not the town lanes'.
+  - 3. TOWN PAGES 2's LAST PUSH, dc4f592dc2b009d0fe33b4ffd9257558dae17df5, LOOKED AT (TC-19 point 3): RULED, IT STANDS.
+    What it is: STATE and the two retaken pictures 1440-4-before-save-fit and 390-4-before-save-fit; no code (the
+    diff of 9ff9415f860f..dc4f592dc2b0 holds STATE, the two pictures and the stray debug picture's removal). LOOKED AT:
+    both retaken pictures: with a pick standing, Save and Cancel in the bookmark's Actions wear one ink, no gold, no
+    form of its own, nothing else in Actions, no Edit. READ IN THE SOURCE (by grep, not whole): a disabled act in
+    src/components/organic/actionLine.css wears the secondary ink (the rest ink), an enabled one the ordinary ink;
+    DossierRail.jsx passes a handed act's disabled through; so the builder's measure (rest ink at rest, Cancel's ink
+    once a pick stands) agrees with the code. Nothing run by the town chair. NO FAULT FOUND.
+  - 4. THE PLAN, by PICK-UP-HERE.md section 5 and THE CHAIR's seating message: seat TOWN PAGES 3 on the pages' lane at
+    dc4f592dc2b009d0fe33b4ffd9257558dae17df5, by pointer to START-SUCCESSOR.txt (sha256 checked by the town chair:
+    53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2), its seating message filed at
+    seats/SEAT-TOWN-PAGES-3.txt beside this file (the guarantee letter for letter). ITS FIRST UNIT: THE CRISES' PAGE,
+    its plus as THE CHAIR ruled it (TC-18 point 3), measured first, its reader and preview case red first; its push
+    ends its turn and comes here; THE CHAIR reads the change before it merges. Then trade goods (the plus's place
+    measured and sent here first), then a new person and a person's one page, each on the town chair's word. ONE
+    builder seated; the second only if the pages or THE CHAIR's read send work back to the domain, THE CHAIR told first.

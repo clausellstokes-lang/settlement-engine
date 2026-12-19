@@ -1,4 +1,7 @@
-# Pick up here: the town chair (rewritten 08:20 UTC on 2026-12-19; a RESUME PLAN for a SUCCESSOR TOWN CHAIR)
+# Pick up here: the town chair (a RESUME PLAN for a SUCCESSOR TOWN CHAIR; brought current by the SECOND town chair, see the newest TC entry)
+
+NOW (TC-20 and after): THE SECOND TOWN CHAIR SITS, seated by THE CHAIR at 08:47 UTC on 2026-12-19. If you are reading
+this as its successor, the newest TC entry names what is seated and every tip; the rest of this file is the plan.
 
 THE FIRST TOWN CHAIR CLOSED ON THE CHAIR'S WORD OF 08:19 UTC ON 2026-12-19, its context near its line. The program
 goes on: the owner moved the week's stop and told THE CHAIR to do more on this account and then prepare to switch
@@ -22,7 +25,10 @@ the lanes' final tips: read it first, then this file whole.
   page's actions into the bookmark; "Left as it was" and "Changed" ruled by THE CHAIR. TC-16 (07:53): THE OWNER
   strikes the gold blot and the short screen. TC-17 (08:05): the domain's reds named for the merger; messages that
   join a running turn do not arrive. TC-18 (08:15): the bookmark's actions as the owner has them, shown to the
-  owner; the crises' page's plus RULED BY THE CHAIR; the check on Save's ink owed.
+  owner; the crises' page's plus RULED BY THE CHAIR; the check on Save's ink owed. TC-19 (08:24): the first town chair
+  closed. TC-20 (the second town chair): seated; TOWN PAGES 2's last push (Save's ink) looked at and STANDS; the
+  owner's newest bookmark words (no Edit, no count on a section link, the actions match the page, the preview draws
+  no adding page); TOWN PAGES 3 to be seated on the crises' page by seats/SEAT-TOWN-PAGES-3.txt.
 
 ## 0a. Every open question, and whose it is
 
@@ -84,8 +90,8 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
   TC-9 point 7, TC-10, TC-11 points 3 to 5, TC-12 points 3 and 4, TC-14 points 3 to 5.
 - THE PAGES: lane/town-pages-2026-12-19 (base lane/edit-page-2026-12-18 at
   c6a8740e11d9785b6a7c6420edf44c1d017ccd12, then lane/edit-tabs-2026-12-18 at
-  a9a4f6122ce785799b422a603648f48abad3c688 and the domain, by plain merges). Its tip: dc4f592dc2b009d0fe33b4ffd9257558dae17df5 (TC-19 point 2); no
-  builder seated. The institutions' adding page is built, its actions in the bookmark (TC-13 to TC-19); the crises'
+  a9a4f6122ce785799b422a603648f48abad3c688 and the domain, by plain merges). Its tip: dc4f592dc2b009d0fe33b4ffd9257558dae17df5 (TC-19 point 2); TOWN
+  PAGES 3 seated there by the second town chair (TC-20, TC-21: the newest entry names the tip). The institutions' adding page is built, its actions in the bookmark (TC-13 to TC-19); the crises'
   page is next. STATE and RESUME PLAN:
   docs/chair/2026-12-19/town-chair/town-pages/STATE.md on that lane. The seating message
   seats/SEAT-TOWN-PAGES-1.txt beside this file is the brief for a successor on it (SECURITY CLASS BY GUARANTEE; the
@@ -94,13 +100,14 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
-- ON THE PAGES, in this order (TC-18 points 3 to 5): FIRST the small check on Save's ink in the bookmark (TC-18
-  point 4); then THE CRISES' PAGE, its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
+- ON THE PAGES, in this order (TC-18 points 3 to 5; TC-20): the check on Save's ink is DONE AND STANDS (TC-20 point 3);
+  THE CRISES' PAGE (the first unit of TOWN PAGES 3, seats/SEAT-TOWN-PAGES-3.txt), its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
   maker alone, no heading, no new line a reader sees; the page listed for the maker where the town holds no crisis; a
   reader's page and the preview exactly as today, held by a case red first; THE CHAIR reads the change before it
   merges); then trade goods (its plus measured first, the same conditions); then a new person and a person's one
   page with its bookmark. Each page to the first page's frame: Save then Cancel in the bookmark's Actions, drawn like
-  every other action, and nothing else there (the owner's order: the page holds choices, the bookmark holds the
+  every other action, and nothing else there; no Edit; a section link shows its name only, never a count (TC-20
+  point 2) (the owner's order: the page holds choices, the bookmark holds the
   page's actions; TC-15 point 3, TC-16 point 1, TC-17 point 1). Each page's push ends its builder's turn and goes to
   THE CHAIR with the words' table and the pictures' paths. The institutions' adding page is BUILT and was shown to
   the owner twice by THE CHAIR (TC-13 to TC-18).
@@ -137,7 +144,7 @@ two equal but for the app's stamp (TC-12).
 - A builder is a separate session, seated by create_session with the seating message as the prompt, the repository
   as source_url, the lane's tip (the FULL sha) as source_revision, the lane as outcome_branch; a successor is seated
   on the same branch from its predecessor's STATE and RESUME PLAN; the model for a seating message is
-  seats/SEAT-TOWN-PAGES-1.txt beside this file and THE CHAIR's seats/SEAT-TOWN-HOUSE-3.txt on its record.
+  seats/SEAT-TOWN-PAGES-1.txt and seats/SEAT-TOWN-PAGES-3.txt beside this file and THE CHAIR's seats/SEAT-TOWN-HOUSE-3.txt on its record.
 - A message of yours reaches a builder only when its turn ends, or when you send it as an interrupt. THE PRIORITY
   THAT JOINS A RUNNING TURN WAS SEEN NOT TO ARRIVE (TC-17 point 4): never rely on it; ask a builder in work to say
   an order back in one line.
