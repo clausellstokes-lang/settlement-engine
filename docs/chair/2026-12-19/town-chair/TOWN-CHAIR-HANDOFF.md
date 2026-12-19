@@ -1304,3 +1304,11 @@ town chair's bounds rules otherwise.
     tests/lint/goalPrintSites.walker.test.js, and the secret's line on the maker's page with one class row in
     tests/security/editTabsNpcsSecretEye.test.jsx, both FOR THE MERGER; or (2) the two lines start empty. PUT TO THE
     CHAIR (security class); the town chair proposes (1). The builder builds every other line meanwhile.
+- **TC-67 THE CHAIR PASSES (PB); THE CYCLE TO BE BROKEN; THE PRESENT GOAL AND SECRET RULED** (written 17:48 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 17:47 UTC: (PB) 0a1d18e21c76 STANDS (THE CHAIR read the moved cases and drawnAdd.js itself);
+    the name pool change accepted, for striking. THE CYCLE: broken by one small module both files import (FORMAT_CLASS,
+    TYPED_NAME_MAX, namePoolOf). (PT): YES to (1): the goal lines through npcGoalShownOf with one THROUGH row in
+    goalPrintSites (a withheld goal starts empty); the secret's line on the maker's own editing page alone with one class
+    row in editTabsNpcsSecretEye, one case on the real answer that no reader's page or preview draws it, with a plant;
+    both rows FOR THE MERGER. SECURITY CLASS: the class row, the page's guard and the red first go to THE CHAIR by message
+    before (b) is pushed. Sent to TOWN PAGES 6.
