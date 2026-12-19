@@ -11,6 +11,7 @@ ee7fc9ed...9357, matched). Base: the combined copy `lane/fifth-join-2026-12-13` 
 |---|---|---|
 | (B0) measure | sent to the chair by message | n/a |
 | (B1) the area that reacts, and no box | BUILT, pushed | see the push message (this commit) |
+| (U) every control unique by its own markup (the chair's order of 07:52 UTC) | BUILT, pushed | the commit after 0eb8909f55df |
 | (B5) a blot's outline depended on the store's state on five guarded pages; cured at its root (the chair's order of 07:23 UTC) | BUILT, pushed | the commit after 7c4345f786a9 |
 | (B4) the inks file moved out of the outlines' folder (the chair's ruling (i) of 06:02 UTC) | BUILT, pushed | the commit after a3a8ea7d58de |
 | (B3) the hand-written buttons draw no box before the late sheet (the chair's word of 05:48 UTC) | BUILT, pushed | the commit after 1ab8a63aafaf |
@@ -165,6 +166,33 @@ Unit files of the touched components: 385 green, and 3 red that are red on the (
 (`editorHalo.test.jsx` A2a and A2b; `launchLock.upsells.test.jsx` GalleryDetail import). Not mine.
 FIRST PAINT, before and after (B3): html 7,257 / 7,257; blocking CSS 22,907 / 22,907; entry and preload JS 1,323,125 /
 1,323,125. No ceiling raised.
+
+## (U) THE KEY IS A FUNCTION OF THE CONTROL'S OWN MARKUP ALONE (the chair's order of 07:52 UTC)
+
+(U2) BUILT in `src/lib/blotDeal.js` `nameOf`. After the control's classes and words, the key also takes its own stable
+attributes where it has them: `aria-label`, `href`, `value`, `name`, each with figures taken out. Never an id made at mount,
+never its place, never anything of the page or the store.
+(U1) beside (U4), on the built site at 1440: the pairs of controls in one document that wear the same outline.
+
+| page | dealt | pairs before (U2) | pairs after (U2) |
+|---|---|---|---|
+| landing | 16 | 1 (2x "Forge a settlement") | 1 (the same two) |
+| Create | 19 | 0 | 0 |
+| Library (signed in; the mock store holds no cards) | 9 | 0 | 0 |
+| Gallery | 12 | 0 | 0 |
+| Compendium front | 8 | 0 | 0 |
+| Compendium section (the first) | 9 | 0 | 0 |
+| a settlement's page (a made draft) | 25 / 24 | 0 | 0 |
+| Community tab's Sharing form | not reached (a draft has no Community tab; it needs a saved town) | | |
+
+ACCEPTED, NAMED (the second table): the landing's two "Forge a settlement" controls are the same in classes, words, label,
+target, value and name, so they keep one outline. Nothing more was built for them.
+(U3) The five guarded files, run by name with one worker, before (U2) at 0eb8909f55df and after: 4/4, 3/3, 7/7, 5/5, 8/8
+green both times. `tests/components/blotDealStable.test.jsx` holds the stability (an empty store, then a filled one: markup
+equal) and adds one case: the same words with different targets or labels wear different outlines. That case is red with a
+plant that drops the attributes from the key. The plant is out, and the file's sha256 is equal before and after
+(435c210087aa9d8190fbe97497006eddbea65a2a381307d7f35e065cee5668db). `e2e/blot-each.spec.js`: 5 green (its name now carries
+the same attributes).
 
 ## (B5) THE STORE-STATE FINDING (the chair's order of 07:23 UTC; by label only)
 

@@ -45,6 +45,21 @@ describe('a blot\'s outline is a function of its own stable name', () => {
     expect(markup(filled.container)).toBe(before);
   });
 
+  it('(U2) the same words with different targets or labels wear different outlines', () => {
+    const r = render(
+      <div>
+        <a className="sf-btn" data-sf-words="" href="/create">Open</a>
+        <a className="sf-btn" data-sf-words="" href="/library">Open</a>
+        <Button variant="secondary" aria-label="Open the map">Open</Button>
+        <Button variant="secondary" aria-label="Open the ledger">Open</Button>
+      </div>,
+    );
+    dealAll();
+    const calm = [...r.container.querySelectorAll('[style*="--blot-own-calm"]')].map((el) => el.style.getPropertyValue('--blot-own-calm'));
+    expect(calm, 'presence control: all four dealt').toHaveLength(4);
+    expect(new Set(calm).size).toBe(4);
+  });
+
   it('a count in the words does not move the outline', () => {
     const a = render(<Button variant="secondary">Open 3 settlements</Button>);
     dealAll();

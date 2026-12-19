@@ -21,14 +21,18 @@ const dealt = new WeakSet();
 /**
  * THE CONTROL'S OWN STABLE NAME, and nothing else (the chair's rule of 07:23 UTC: never of how many controls were drawn before
  * it, of what the store holds, of a measured size, of a count in its label, or of time): its kind (its classes, less the
- * state classes) and its words with every figure taken out (or its label where it has no words). The same control has the
- * same outline on every page, in every state of the store, on every render.
+ * state classes), its words with every figure taken out (or its label where it has no words), and its own stable attributes
+ * where it has them: its label, its target, its value, its name (BLOT EACH 1, (U2)). The same control has the same outline on
+ * every page, in every state of the store, on every render.
  */
 export function nameOf(el) {
   const kind = [...el.classList].filter((c) => !/^(is-|oc-m-)/.test(c)).sort().join('.');
   const raw = (el.textContent || '').trim() || el.getAttribute('aria-label') || '';
-  const words = raw.replace(/[0-9][0-9.,:%]*/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80);
-  return `${kind}|${words}`;
+  const plain = (v) => (v || '').replace(/[0-9][0-9.,:%]*/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80);
+  // (U2) its own stable attributes where it has them: its label, its target, its value, its name (each with figures taken
+  // out); never an id made at mount, never its place, never anything of the page or the store
+  const own = ['aria-label', 'href', 'value', 'name'].map((a) => plain(el.getAttribute(a))).join('|');
+  return `${kind}|${plain(raw)}|${own}`;
 }
 
 /** Deals every control not yet dealt. Returns how many were dealt now. */

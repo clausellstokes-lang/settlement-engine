@@ -33,7 +33,8 @@ async function open(page, path) {
 const outlines = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({
   words: el.textContent.trim().slice(0, 30), calm: el.style.getPropertyValue('--blot-own-calm'), tight: el.style.getPropertyValue('--blot-own-tight'),
   // the control's own stable name (lib/blotDeal.js nameOf): its kind and its words, figures taken out
-  name: `${[...el.classList].filter((c) => !/^(is-|oc-m-)/.test(c)).sort().join('.')}|${((el.textContent || '').trim() || el.getAttribute('aria-label') || '').replace(/[0-9][0-9.,:%]*/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80)}`,
+  name: [[...el.classList].filter((c) => !/^(is-|oc-m-)/.test(c)).sort().join('.'), (el.textContent || '').trim() || el.getAttribute('aria-label') || '',
+    ...['aria-label', 'href', 'value', 'name'].map((a) => el.getAttribute(a) || '')].map((v) => v.replace(/[0-9][0-9.,:%]*/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80)).join('|'),
 })), DEALT);
 
 test.describe('every blot its own outline', () => {
