@@ -1333,3 +1333,14 @@ town chair's bounds rules otherwise.
     PAGES 6 at 18:13: (a) a hook typed or picked replaces ONLY the hook the line shows (the first), the others stay, a
     case red first; a typed secret may replace the whole secret, held back exactly as a drawn one (that part to THE CHAIR
     by message before it is pushed); (b) the misplaced doc comment moved. The builder's two choices for striking stand.
+- **TC-71 (PC) BUILT AND READ; A WALKER ROW PUT TO THE CHAIR; THE BUILDER INTERRUPTED FOR THE MISSED ORDERS** (written 18:41 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 0da4757998f61657036f3a63395bd8b218d6a2f6 (TOWN PAGES 6, push 3). READ WHOLE BY THE
+    TOWN CHAIR (the source diff; cases not whole; nothing run): institutionsHelpers.js gives each row its other people in
+    record order; InstitutionsTab.jsx's two rows print them after the face, "Connections:" from two; no line in the
+    projection or the veils. The readers' case reads the real answer (225, the Gallery, the players' page, both
+    previews) with a plant. IT STANDS ON THE TOWN CHAIR'S READ; sent to THE CHAIR for its whole read of the readers'
+    side. PUT TO THE CHAIR: a verdict row added to tests/lint/nameListColumns.walker.test.js ("signed by the seat under
+    N-96 (a)"), a walker's own file.
+  - 2. THE CHAIR's 17:47 and 18:13 words had not shown in the builder's pushes (the cycle stands; the goal and secret lines
+    still this sitting's alone). INTERRUPTED: the cycle, the goal through npcGoalShownOf, the hook and the comment, then
+    the secret built and held for THE CHAIR's read by message, before "Defence" and the pictures.
