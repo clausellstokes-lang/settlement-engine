@@ -105,6 +105,19 @@ PICTURES: `pictures/class-v/` (8 files).
 STOPS of class (v), sent: v-11 and v-13 (the Data and privacy page's two switches: a switch's fill is its state);
 v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order).
 
+## THE SIGN-IN FORM'S GAP (the chair's word of 14:49 UTC: v-4 and v-6 at `82e8a72f` read whole, IT STANDS, ONE FAULT)
+
+The fault: the stacked actions' blots touched their neighbours. The measure: CURES AFTER 14's `n5Blots.measure.mjs`
+(on `lane/cures-after-2026-12-17`, beside its STATE), copied to scratch with its pages set to the dialog over Forge,
+/signin, /register and /reset-password at 1440 and 390. Before the cure, pixels shared (both blots painted): Sign in and
+Reset password about 1,000 to 1,300; Discord and Google about 120; Google and Email me a sign-in link about 440 to
+470; Continue and Sign in (reset-password) about 1,100 to 1,330. The patches are dealt outlines of their own, so the
+count of shared pixels is not even in the gap; the cure is set by the patches' rectangles instead: 12 px more between
+two stacked actions is the smallest at which no two rectangles meet, at either width, on any of the four, so no outline
+can touch its neighbour. After the cure, on a build of it: no pair of the form's actions meets, by rectangle or by
+pixel. One rule of `src/styles/signinSheet.css` (the sheet's own stylesheet); the shared Button is not touched, no word
+moves. Sign-in family: for the chair's reading whole. Pictures: `pictures/class-v-gap/` (8 files).
+
 ## THE CHROME AND THE GALLERY, CLASS (v): v-3 AND v-12 BUILT; v-1 STOPPED (pushed with this STATE)
 
 v-3 (the phone bar's current seat, on every page where the bar is drawn, a settlement's page with it): its gold top line
