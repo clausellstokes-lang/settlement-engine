@@ -92,3 +92,34 @@ town chair's bounds rules otherwise.
     never counted by the economy; services and layout drawn on one stream); K-2's cure and the incomes that do not
     count a hand-added good (both bound 2).
   - 11. THE BUILDERS' SESSIONS are known to the town chair by THE CHAIR's message and stand in no pushed file.
+- **TC-2 THE BUILDERS SEATED BY THE CHAIR. THE QUARRELS' LIMIT AND THE ABSORBING READ AND STANDING. THE POLITICAL
+  OVERLAY ORDERED BUILT. THE MEASURE OF THE THREE CHANNELS ORDERED** (written 02:20 UTC on 2026-12-19)
+  - 1. THE CHAIR's message of 02:02 UTC: TOWN HOUSE 3 on lane/town-house-2026-12-18 and TOWN PEOPLE 4 on
+    lane/town-people-2026-12-18 are seated and answer to the town chair; the goods roster's row is ruled by THE CHAIR
+    as TC-1 point 5 has it; a find marked for THE CHAIR is forwarded as it came and written nowhere; the two seating
+    messages will stand on THE CHAIR's record under seats/ with Z-12, the models for a successor, with one change: a
+    successor of the town chair's is told that its chair is the town chair.
+  - 2. BOTH BUILDERS HOLD TC-1's rulings by message (02:03 UTC).
+  - 3. INSTITUTIONS, PUSH 10, 49ecbae4cf0d9e3c33063391fadc01ed4dda6be3, READ WHOLE (the two source diffs, the cases):
+    STANDS. The quarrels are keyed by their two parties, unordered (houseWorking.js :: quarrelKey in UNIT_RULES), so a
+    quarrel neither working holds is never touched; an add that leaves the seat with no holder lists seat_empty once.
+    Choice 15 (the seat compared over the whole add) STANDS.
+  - 4. INSTITUTIONS, PUSH 11, (H3) THE ABSORBING, d768e6743e4f532c59065bdfcb5f013123f2dde8, READ WHOLE (houseAdd.js
+    whole, houseAbsorb.test.js, the re-aimed case, STATE's new sections): STANDS. A larger form added takes in each
+    smaller form the forge does not protect, by the removal itself, the remove line carrying cause absorbed and by; a
+    protected form stays and is listed not_taken_in; a smaller form added under its larger is refused
+    larger_form_held unless keepApart, then marked townEditKeptApart; removing the larger brings nothing back.
+    Choices 16, 17, 18 STAND. NOT RUN by the town chair: the cases (the builder reports 6 red first, 52 green).
+    OWED in one small push: the goods roster's rows; a check of one case's row against COMMON's rule on the houses of
+    crime; in STATE the count of cases that change the set of powers and the two weight units by symbol.
+  - 5. THE MEASURE OF TC-1 POINT 7 IS ORDERED (the town chair's word, given after the absorbing was read): by run, by
+    message alone, its message ends the builder's turn.
+  - 6. PEOPLE: the political overlay measured by TOWN PEOPLE 4 (it writes the secret and the presentation of the one
+    card it is handed) and ORDERED BUILT as a step of the add on the newcomer's own stream. OWED with its push: why a
+    secret is written on a larger share of adds (60 of 336) than of born faces (59 of 477), cured if the add asks the
+    overlay of a card the forge would not; and the two passes not run for a newcomer (the misfit settle, the
+    market-less town's carry), each measured and run for the newcomer's card alone where it changes any.
+  - 7. STILL NOT READ WHOLE by the town chair: houseWorking.js, houseRemove.js (both read by THE CHAIR), delta.js,
+    removePerson.js, townEditSession.js, the fit's functions. houseWorking.js is read whole with the goods kinds.
+  - 8. NO UNIT HAS GONE TO THE CHAIR for the combined copy yet: the institutions' unit goes when its roster rows are
+    in and the people's push it stands on is read.
