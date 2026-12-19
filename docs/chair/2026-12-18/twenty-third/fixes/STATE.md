@@ -105,6 +105,26 @@ PICTURES: `pictures/class-v/` (8 files).
 STOPS of class (v), sent: v-11 and v-13 (the Data and privacy page's two switches: a switch's fill is its state);
 v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing by the owner's order).
 
+## THE CHROME AND THE GALLERY, CLASS (v): v-3 AND v-12 BUILT; v-1 STOPPED (pushed with this STATE)
+
+v-3 (the phone bar's current seat, on every page where the bar is drawn, a settlement's page with it): its gold top line
+and its faint gold wash off, the seat drawn as the site's blot in the main action's gold, its words the blot's own. In
+`src/App.jsx` (the seat's class, its blot inks, its fill through the blot's own variable). Measured on About, the
+Library, the Gallery and a settlement's page at 390: old a box (top line, wash) with words #c9a24c; new the blot,
+ink #ae8222, words #1b1408, at the same place and size. FOR STRIKING: the blot reaches a little past the seat at its
+sides, under the flow chevron beside "Library".
+
+v-12 (the Gallery's lone tab "Settlements"): its rubric line under the current tab off; it stays marked by its strong
+ink and weight; the line kept transparent, so nothing moves. One line of `src/components/GalleryPage.jsx`. Measured
+at 1440 and 390 on the Gallery, empty and listed: old line B, new no line, the same place and size.
+
+v-1 (the seat's left hairline after Forge and Library): STOPPED, the owner's own order (ODQ section 934.26), sent.
+
+Moved with a note: `tests/components/navFlowArrows.test.jsx`, the seat's attribute pin, the current seat now carries
+the blot's class (old ['type', 'aria-current', 'style'], new ['type', 'class', 'aria-current', 'style']).
+
+Pictures: `pictures/class-v-chrome/` (8 files).
+
 ## SIGNED BY THE SEAT (N-96)
 
 - `tests/components/publicChromeFloor.census.test.js`: the roster row of `src/components/AnonTierTeaser.jsx`, chrome 2
@@ -122,6 +142,9 @@ v-12 (the Gallery's tab "Settlements", in the tab row CURES AFTER 16 is changing
 for letter), `tests/lint/publicIdentitySingleRender.walker.test.js` (1). Red on the base and on this lane alike.
 
 ## FOR THE MERGER
+
+`src/components/guidance/SurveyorGlossary.jsx`: this lane changes the card's sentence and link (sizes, the link's ink);
+FIXES 2 changes the term's spoken name. Different lines.
 
 `src/components/settlements/SettlementCard.jsx`: this lane changes the sizes of four lines (the phone's folded size
 and phase, the date, the size cell, "Saved"); WORDS NEW 2 (merge 18) changes one other line ("Canon: names locked").
