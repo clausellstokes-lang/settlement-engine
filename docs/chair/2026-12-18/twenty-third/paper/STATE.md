@@ -995,6 +995,99 @@ Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
+00000. STOPPED BY THE OWNER'S ORDER (the chair's word of 19:45 UTC on 2026-12-19: stop everything; another account takes over).
+   PAPER 7 pushed (3b) `c170c9409a1b`, (3c) `324565f1b09f` and (4) `d3bcc87b780c` (all READ AND STANDING but (4), sent at 19:1x).
+   WHERE IT STANDS:
+   (3d) BUILT AND CHECKED, NOT PUSHED (the stop came first; the chair's order pushes nothing of an unpushed unit). THE ORDER (the
+   chair's word of 18:59 UTC): docked at 390 and 1024 the column's words showed in the gap under the header's bar more than on the
+   tip before (3c). MEASURED (a sweep of 81 scrolls, 600 to 1,800 px, the column hidden in a second shot, the largest darkening by the
+   column): above the row's top, the same order on both trees (load by load, each forges its own town); INSIDE the row's top 6 px,
+   the tip `c170c9409a1b` 0 at both widths, (3c) up to 131 at 390 and 196 at 1024. Tried and refused: the top band wholly past the
+   row (12 px pales the sub tabs' chosen blot at its foot by up to 6 levels; 9 or 10 px by 1 level); a shallower band (10 or 11 px
+   reads straight: 277 and 741 px). THE CURE: a backing of the row's own paper (`.lk-sl-jump::after`, the same tiles in step with the
+   layer's) under the inner half of the top band, between the side bands. On its build: inside 0 at 390 and 1024 (as the tip); the
+   blot's rows as (3c)'s (one row 241 against 242: load noise, seen on (3c)'s own geometry too; the backing lies below the row's top);
+   the row's run 125 px; `dossier-ground` one paper 2, `section-list-top` 2, `dossier-bookmarks` 3 green; `paperEdge` 32 of 32;
+   red first (no block), PLANT (the backing's height line out: red; `src/styles/siteWash.css` sha256 `81b3664f...5f7e63` equal after).
+   A SUCCESSOR APPLIES THIS DIFF (on `324565f1b09f`'s files, unchanged since), runs `paperEdge` and the design files by name, builds
+   and repeats the measure, then pushes it as (3d) with pictures docked at 390 and 1024 old (`c170c9409a1b`) beside new:
+
+```diff
+diff --git a/src/styles/siteWash.css b/src/styles/siteWash.css
+index 19953b83c..db7ff185a 100644
+--- a/src/styles/siteWash.css
++++ b/src/styles/siteWash.css
+@@ -512,6 +512,28 @@
+     url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px)) calc(2048px - var(--paper-or, 0px)) / 768px 768px repeat,
+     var(--sem-page-bg);
+ }
++/* ── PAPER 7, (3d): THE ROW'S TOP FADE BACKED BY ITS OWN PAPER ─────────────────────────────────────────────────────────
++   (the twenty-third chair's word of 18:59 UTC on 2026-12-19). Docked under the site's header, the column's words showed through
++   the inner half of the row's top fade (measured by the same reading on the built site: up to 196 levels at 1024 and 131 at 390,
++   none on the tip before (3c)). Under that half, between the side bands, a backing of the row's own paper (the same tiles, laid in
++   step with its layer's) covers them: its top meets the fade at the row's own top, its sides and its foot lie where the layer is
++   whole. The layer's bands are unchanged, so the sub tabs' blot at rest is too. */
++.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
++  content: '';
++  position: absolute;
++  z-index: -1;
++  pointer-events: none;
++  top: 0;
++  left: var(--jump-ds);
++  right: var(--jump-ds);
++  height: calc(var(--jump-dt) / 2);
++}
++.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump::after {
++  background:
++    url('/textures/parchment-hair.png') calc(2048px - var(--paper-ot, 0px) - var(--jump-ds)) calc(2048px - var(--paper-ol, 0px) - var(--jump-dt) / 2) / 128px 128px repeat,
++    url('/textures/parchment-clouds.png') calc(2048px - var(--paper-ob, 0px) - var(--jump-ds)) calc(2048px - var(--paper-or, 0px) - var(--jump-dt) / 2) / 768px 768px repeat,
++    var(--sem-page-bg);
++}
+ @media print {
+   .page-wash[data-sheet="dossier"] .dossier-ground::after,
+   .page-wash .lk-dr::before { content: none; }
+diff --git a/tests/build/paperEdge.test.js b/tests/build/paperEdge.test.js
+index a374ec56b..c9948484a 100644
+--- a/tests/build/paperEdge.test.js
++++ b/tests/build/paperEdge.test.js
+@@ -455,4 +455,25 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
+     expect(layer).toMatch(/mask-composite: subtract, add, add, add, add;/);
+     expect(j).not.toMatch(/filter\s*:/);
+   });
++
++  // PAPER 7, (3d) (the twenty-third chair's word of 18:59 UTC on 2026-12-19): docked, the column's words showed through the inner half
++  // of the row's top fade (measured: up to 196 levels at 1024 against none on the tip before (3c)). Under that half, between the side
++  // bands, a backing of the row's own paper (the same tiles, laid in step with its layer's) covers them; its top meets the fade at the
++  // row's top, its sides and foot lie where the layer is whole. The layer's own bands are unchanged, so the sub tabs' blot is too.
++  it('the row\'s top fade is backed inside the row by its own paper, in step with its layer, so no word shows through it docked', () => {
++    const u = unit();
++    const j = u.slice(u.indexOf('PAPER 7, (3d)'));
++    expect(u.indexOf('PAPER 7, (3d)'), 'presence control: the backing\'s block').toBeGreaterThan(0);
++    const back = [...j.matchAll(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump::after \{([^}]*)\}/g)].map((m) => m[1]).join('');
++    expect(back).toMatch(/position: absolute;/);
++    expect(back).toMatch(/z-index: -1;/);
++    expect(back).toMatch(/top: 0;/);
++    expect(back).toMatch(/left: var\(--jump-ds\);/);
++    expect(back).toMatch(/right: var\(--jump-ds\);/);
++    expect(back, 'over the inner half of the top band').toMatch(/height: calc\(var\(--jump-dt\) \/ 2\);/);
++    expect(back).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2\)/);
++    expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2\)/);
++    expect(back).toMatch(/var\(--sem-page-bg\);/);
++    expect(back).not.toMatch(/mask|gradient\(|filter/);
++  });
+ });
+```
+
+   (5): named by the chair's stop message; its order is not on this lane: read the chair's file first.
+   NEXT, BY THE CHAIR'S STOP MESSAGE: merge 20 at `2c3cd4a4ba7e` into this lane (one plain merge; a file that meets: stop), and the
+   four look cases (named by the chair; read the chair's file for which). FOR THE MERGER (the chair's word of 18:59 UTC): (3c)'s layer
+   under the row meets FIXES 4's (BK3), which takes every ink blot out of the bookmark, the phone's "Jump to" row included, at merge
+   21; the files differ, but the docked row is to be pictured on the merged tree.
+   CHOICES FOR STRIKING: CHOICES MADE 7 and 8 below, adopted by the chair ((3b) a to d; (3c) a to d); (3d) adds (e): the backing of the
+   row's own paper under the top band's inner half (its top meets the fade at the row's top: a step of about half a level a row on
+   average, measured, unseen at four times the size).
+   (4)'s three papers at or over 200 px on both trees (landing sheets 1 and 4 at their foot, the Guide's head) wait for the chair.
+
 0000. PAPER 6'S ORDER (the chair's word of 14:18 UTC on 2026-12-19, newer than point 000; the owner's words and rule as point 00
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed, pictures
    old beside new at 1440 and 390 from the built site; the sheet's law and every file of `tests/design/` by name before every
