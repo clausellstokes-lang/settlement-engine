@@ -295,8 +295,120 @@ building anything for it. CASES: the security file takes a crisis arm (the chang
 file a crisis arm. PICTURES as for the institutions. Every refusal code of houseCrisis.js needs a line in `refusalLine`
 (read its head comment for the codes).
 
+## TOWN PAGES 3 (seated 2026-12-19 at about 08:50 UTC by the second town chair; succeeds TOWN PAGES 2 at `dc4f592dc2b009d0fe33b4ffd9257558dae17df5`, read by name, equal)
+
+Its seating message is filed by the town chair (seats/SEAT-TOWN-PAGES-3.txt on `lane/town-chair-2026-12-19`). ORDERS SINCE:
+the town chair, 08:56 UTC: measure what variant 'primary' paints on the chosen size beside the Compendium's chosen size
+filter. MEASURED (dev copy, 1440, computed): both paint the same BLACK blot (`--blot-ink` #1B1408, words rgb(251, 245, 230)),
+not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has read whole and passes as standing the door,
+the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
+diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
+
+### THE MEASURE BEFORE THE CRISES' PAGE (taken on `dc4f592d` before any change)
+
+1. LISTED: `OutputContainer.jsx` line 568, `hasCrisisTab = !playerView && !publicDossier && some stress entry with a type or a
+   label`; line 570 lists `{ id: 'crisis', label: 'Crisis' }` only then. So a reader's page (the players' page, a shared page
+   with no save id, and both kinds of "Preview as reader", which draw `PublicDossierView` or `PartyLinkView`, readOnly with no
+   save id) never lists the Crisis page, crisis or not.
+2. DRAWN: `CrisisTab.jsx` line 194, `if (!sections.length) return null;`: no page head; with no crisis it draws nothing.
+3. THE PLUS'S GATE (`AddMark.jsx`): the kit's owner and Edit mode on, the dossier's door (only with a save id, not the
+   players' view, only for the kit's owner), the saved row held and not canon.
+
+### BUILT: THE CRISES' PAGE (unit 3), AS THE TWENTY-THIRD CHAIR RULED IT AT 08:15 UTC
+
+- THE ONE READING: `AddMark.jsx :: useAddMarkShown(door)`, the plus mark's gate lifted out whole (the same four conditions, no
+  second reading); `AddMark` itself now reads it. The dossier reads the same hook with the door it provides.
+- LISTED FOR THE MAKER: `OutputContainer.jsx` line 568: `hasCrisisTab` is the old condition with `crisisMarkShown ||` before the
+  stress test, inside the reader guards (`!playerView && !publicDossier` stand first, unchanged).
+- THE PLUS: `CrisisTab.jsx`: one `<AddMark kind="crisis" label="Add a crisis" />` first inside the page's Surface, no heading,
+  no new line a reader sees; the early return reads `if (!sections.length && !markShown) return null;` so with no crisis the
+  maker's page draws the mark alone and every other viewer gets null as before.
+- THE PAGE: `TownAddingPage.jsx` with `kind === 'crisis'`: the heading "Add a crisis"; `crisisChoices(base).rows` as one flat
+  roll in the Compendium's order, each row the Compendium's (the name; opened: its note, then "At the table: {hook}"); a pick
+  that fits "Add"; else every reason (`crisisReasonSentence`), the warning (`crisisForceWarning`) and "Add anyway"; the change
+  `{ kind: 'add-crisis', type }` through the working copy (one change, stepped back before another pick); "What changes" as
+  for an institution (a crisis named by its Compendium label); Save then Cancel handed to the bookmark (`useHandRailActions`,
+  unchanged). No size filter (asked for institutions alone).
+- REFUSALS: every code `houseCrisis.js` returns has a drafted line: `unknown_crisis`, `crisis_held`, `crisis_not_held`,
+  `no_seed`, `custom_content_held` (already drafted); the door's own codes as before.
+
+CASES: `tests/ui/townPagesCrisisMark.test.jsx` (NEW, 12; the whole dossier drawn): the maker's page with crises (one plus,
+"Add a crisis", before the first crisis, no heading of its own) and with none (the page listed, the mark alone); FIVE VIEWERS
+(the players' page; a shared page; the preview inside the maker's page, gallery way and players' way; the maker out of Edit
+mode), each with crises (no plus mark in the document) and with none (no Crisis page listed, no plus mark). RED FIRST on
+`dc4f592d`: the two maker cases failed (no mark; no page listed), the ten reader cases green. PLANTS, each taken out, sha256
+equal after: (1) the mark drawn raw in CrisisTab.jsx regardless of the gate: 2 red; (2) the listing's reader guard taken out
+in OutputContainer.jsx: 5 red (every reader's calm town). Run by name and green after: that file, `townPagesAddMark` (6),
+`townPagesRailActions` (3), `townPagesOneDoor` (2), `tests/components/crisisTab.test.jsx` (8).
+
+### THE LINT AND SECURITY TABLE (TOWN PAGES 3): every file under tests/lint and tests/security naming CrisisTab, the town pages, AddMark, TownAddingPage, OutputContainer or the readers' tabs folder (87 files, 821 cases, 27 red in 11 files), run by name on this unit's tree
+
+| file | red now | on TOWN PAGES 2's table (prior tip) |
+|---|---|---|
+| lint/chainPrintSites.walker | 1 of 6 | not in that table; RUN ON `dc4f592d` (a worktree of the base): 1 red alike |
+| lint/finalLinesPrintGate.walker | 1 | 1 |
+| lint/institutionLabelSeam.census | 1 | 1 |
+| lint/loadingNarrationRatchet | 1 | 1 |
+| lint/observedShapeReaders.walker | 6 | 6 |
+| lint/oneList.walker | 1 | 1 |
+| lint/presumptionClasses.walker | 2 | 2 |
+| lint/proseNumerics | 3 | 3 |
+| lint/writerReach.walker | 9 | 9 |
+| security/houseDescReadCensus (the owner's pin, red by name for the owner's signing; this unit adds no reader of a description) | 1 | 1 |
+| security/playerFilesAtRest | 1 | 1 |
+
+No red is this unit's.
+
+### CHOICES MADE, FOR STRIKING (TOWN PAGES 3)
+
+1. The crises' adding page has NO section link in the bookmark: a flat list has no sections; the bookmark reads "Pages" alone.
+2. A crisis row's fold prints the Compendium's two lines and no facts table (the Compendium's crisis page has none).
+3. The `left` codes of a crisis (`history_held`, `not_redealt`, `role_empty`, `stand_in_left`, `words_name_removed`,
+   `power_faces_not_made`) have no drafted line: each falls to the drafted fallback "One more thing stays as it was." (once).
+4. THE READER'S PICTURE: no reader's page and no preview can be reached in my copy (they need the server); the picture is the
+   maker's own page OUT OF EDIT MODE with crises (no plus); the readers and the preview are held by the case.
+
+### WORDS (TOWN PAGES 3; drafts in `src/copy/townPages.js`)
+
+| line | modelled on |
+|---|---|
+| Add a crisis | "Add an institution" (this page's own) |
+| At the table: {hook} | the Compendium's crisis page, "At the table: {crisisHook}" |
+| {town} already faces this crisis. | the fit's "{town} already faces this crisis." (townFit) |
+| {town} does not face this crisis. | the same |
+| This crisis is not in the Compendium. | the fit's "This crisis is not in the Compendium." (townFit) |
+| {town} cannot be changed here. | "{town} is canon and cannot be changed here." (this file) |
+
+### FOR THE MERGER AND THE TWENTY-THIRD CHAIR'S READ (TOWN PAGES 3)
+
+- `src/components/new/tabs/CrisisTab.jsx` (A READERS' FILE, opened by the twenty-third chair's ruling of 08:15 UTC): line 195
+  (`markShown` by `useAddMarkShown(useTownPagesOpen())`), line 196 (the early return also asks `!markShown`), line 199 (the
+  `<AddMark>` line first in the Surface); lines 206 and 207 at the end of the file (the comment and the one import line).
+- `src/components/OutputContainer.jsx`: line 75 (one import added inside the line, `useAddMarkShown`, and its comment); line
+  568 (`crisisMarkShown` and `hasCrisisTab` with `crisisMarkShown ||` inside the reader guards).
+- Mine: `AddMark.jsx` (the gate lifted into `useAddMarkShown`), `TownAddingPage.jsx` (the crisis kind), `copy/townPages.js`,
+  the new case file, the pictures.
+
+### PICTURES (TOWN PAGES 3; my own dev copy of this lane, `--mode e2e`, a free mock maker, two towns forged and saved in the
+browser, nothing staged, the dev control hidden; no criminal class's rows)
+
+`pictures/crisis-1440-*` and `pictures/crisis-390-*`: `1a-plus-with-crisis`, `1b-plus-no-crisis`, `2-at-rest`,
+`3-pick-fits` (Under Siege opened, "Add"), `4-forced-warning` (Slave Revolt: outside the town's themes, the warning, "Add
+anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the Crisis page framed on the new crisis),
+`7-no-plus-out-of-edit-mode`.
+
 ## RESUME PLAN
 
+TOWN PAGES 3 (current at its crises' push, about 09:15 UTC on 2026-12-19): DONE: the crises' page (above), its push ending the
+turn for the town chair's word and the twenty-third chair's read. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
+town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
+preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
+a new person and a person's one page with its bookmark. PICTURE RECIPE as below, with: Edit and Save pressed by script
+(`el.click()` on the button whose text is the word; on a phone they sit in the docked "Actions"); the Crisis page is
+`#sf-tab-crisis` under the "Summary" group; a crisis town is found by forging in fresh browser contexts until `stress` holds one.
+
+THE RESUME PLAN OF TOWN PAGES 2, kept:
 FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this push (about 08:15 UTC on 2026-12-19).
 1. Read TOWN PAGES 2's seating message (the town chair's; filed on `lane/town-chair-2026-12-19` beside SEAT-TOWN-PAGES-1.txt
    if the chair files it), SEAT-TOWN-PAGES-1.txt (it binds whole), the town chair's file (TC entries, newest last) and this STATE.
@@ -338,7 +450,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
    Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
    the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
-6. CASES to run by name after any change: `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
    `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
 
 THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:

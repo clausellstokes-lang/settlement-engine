@@ -72,7 +72,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1
+import { useEditKit } from './editKit/EditKitContext.jsx'; import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; import { TownPagesOpen } from './townPages/townPagesOpen.js'; import { useAddMarkShown } from './townPages/AddMark.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8) // TOWN PAGES 1 // TOWN PAGES 3
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 
@@ -565,7 +565,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // only while a stress entry is active, for the DM alone (its cast names who exploits and who is
   // blamed), painted with the criminal mark. The presence read stays inline: the page's composer
   // is lazy-only.
-  const hasCrisisTab = !playerView && !publicDossier && [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)));
+  const crisisMarkShown = useAddMarkShown(townDoor); const hasCrisisTab = !playerView && !publicDossier && (crisisMarkShown || [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)))); // TOWN PAGES 3: listed for the maker with no crisis, by the plus mark's one reading
   const allTabs = [...baseTabs,
     ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement

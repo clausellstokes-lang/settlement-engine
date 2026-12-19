@@ -22,6 +22,24 @@ function Plus() {
 }
 
 /**
+ * THE PLUS MARK'S ONE READING (TOWN PAGES 3): whether a plus mark is drawn, given the adding pages' door: the edit kit says
+ * the maker owns the page and Edit mode is on, the door stands, and the saved row is held and not canon. The mark reads it
+ * through its door's context; the dossier reads the same with the door it provides (the Crisis page listed for the maker).
+ * @param {import('./townPagesOpen.js').TownPagesDoor | null} door
+ * @returns {boolean}
+ */
+export function useAddMarkShown(door) {
+  const kit = useEditKit();
+  const saveId = door ? door.saveId : null;
+  const canon = useStore((s) => {
+    const rows = Array.isArray(s?.savedSettlements) ? s.savedSettlements : [];
+    const row = saveId == null ? null : rows.find((r) => r && String(r.id) === String(saveId));
+    return row ? isCanonSave(row) : true;
+  });
+  return !!(kit.owner && kit.editing && door && !canon);
+}
+
+/**
  * townPages/AddMark.jsx: THE PLUS MARK that opens an adding page (TOWN PAGES 1; the owner's words: "In the institution tab,
  * somewhere appropriate, they can have a (+) symbol"). Drawn on the maker's own saved page alone, with Edit mode on, on a town
  * that is not canon (the door refuses a canon town), and only where the dossier provides the adding pages' door. Anywhere else
@@ -29,15 +47,8 @@ function Plus() {
  * @param {{ kind: string, label: string }} props
  */
 export default function AddMark({ kind, label }) {
-  const kit = useEditKit();
   const door = useTownPagesOpen();
-  const saveId = door ? door.saveId : null;
-  const canon = useStore((s) => {
-    const rows = Array.isArray(s?.savedSettlements) ? s.savedSettlements : [];
-    const row = saveId == null ? null : rows.find((r) => r && String(r.id) === String(saveId));
-    return row ? isCanonSave(row) : true;
-  });
-  if (!kit.owner || !kit.editing || !door || canon) return null;
+  if (!useAddMarkShown(door)) return null;
   return (
     <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--add" aria-label={label} title={label} data-town-add={kind}
       onClick={() => door.open(kind)}>

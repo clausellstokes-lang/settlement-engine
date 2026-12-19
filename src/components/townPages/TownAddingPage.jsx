@@ -7,13 +7,15 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, stepBackTownEdit, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { institutionChoices } from '../../domain/townEdit/institutionChoices.js';
+import { crisisChoices } from '../../domain/townEdit/crisisChoices.js';
+import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
 import { institutionDescShown } from '../../domain/display/institutionDescShown.js';
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning } from '../../copy/townFit.js';
+import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning, crisisReasonSentence, crisisForceWarning } from '../../copy/townFit.js';
 import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -38,6 +40,8 @@ const sizeWord = (id) => SIZE_LABEL[/** @type {keyof typeof SIZE_LABEL} */ (id)]
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
 /** An institution's name as the dossier prints it for this town (the label seam read through the door). */
 const instName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
+/** A crisis's name as the Compendium prints it (TOWN PAGES 3). @param {string} type */
+const crisisName = (type) => String(STRESS_TYPE_MAP[/** @type {keyof typeof STRESS_TYPE_MAP} */ (type)]?.label || type || '');
 /** The store's own reader and writer, as the working copy takes them (immer drafts). */
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
@@ -89,6 +93,7 @@ function summary(step, before, after) {
       case 'person': return personName(thing.id);
       case 'export': return exportLine(thing.label);
       case 'import': return importLine(thing.label);
+      case 'crisis': return crisisName(thing.type);
       case 'part': return partPage(thing.name);
       case 'tie': return null;
       default: return thing?.name || thing?.label || null;
@@ -136,6 +141,8 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
   const town = base?.name || '';
   const custom = useMemo(() => (base ? holdsCustomContent(base) : false), [base]);
   const choices = useMemo(() => (base && !custom && kind === 'institution' ? institutionChoices(base, { size }) : { count: 0, groups: [] }), [base, custom, kind, size]);
+  const crises = useMemo(() => (base && !custom && kind === 'crisis' ? crisisChoices(base).rows : []), [base, custom, kind]);
+  const heading = kind === 'crisis' ? W.addCrisis : W.addInstitution;
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -162,10 +169,11 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     setWorking(true);
     setRefused(null);
     setShown(null);
-    setPicked(choice.name);
+    setPicked(kind === 'crisis' ? choice.type : choice.name);
     if ((selectTownEdit(get())?.count || 0) > 0) stepBackTownEdit(get, set);
-    const keepApart = forced && choice.fit.reasons.some((r) => r.code === 'absorbed-by');
-    const change = keepApart ? { kind: 'add-institution', name: choice.name, keepApart: true } : { kind: 'add-institution', name: choice.name };
+    const keepApart = kind === 'institution' && forced && choice.fit.reasons.some((r) => r.code === 'absorbed-by');
+    const change = kind === 'crisis' ? { kind: 'add-crisis', type: choice.type }
+      : keepApart ? { kind: 'add-institution', name: choice.name, keepApart: true } : { kind: 'add-institution', name: choice.name };
     const result = await applyTownEditChange(get, set, change);
     setWorking(false);
     if (!result.ok) { setRefused(result.code); return; }
@@ -205,13 +213,42 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
   ], [saving, saveOff, working, count, held]);
   useHandRailActions(acts);
   return (
-    <Surface as="section" className="lk-page ek-page tp-page" aria-label={W.addInstitution} data-town-page={kind}>
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
-        <h2 className="ek-page__heading">{W.addInstitution}</h2>
+        <h2 className="ek-page__heading">{heading}</h2>
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
         <div className="tp-body">
+          {kind === 'crisis' ? (
+            <div className="tp-list">
+              <ul className="tp-roll">
+                {crises.map((choice) => {
+                  const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null, crisis: choice.type };
+                  return (
+                    <li key={choice.type} className={picked === choice.type ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.type}>
+                      <details className="tp-fold">
+                        <summary aria-label={choice.label}><span className="tp-row"><span className="tp-name">{choice.label}</span></span></summary>
+                        <div className="tp-detail">
+                          {choice.note && <p>{choice.note}</p>}
+                          {choice.hook && <p>{W.atTable} {choice.hook}</p>}
+                          {choice.fit.fits ? (
+                            <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, false)}>{W.add}</Button></p>
+                          ) : (
+                            <div className="tp-warn" role="note">
+                              {choice.fit.reasons.map((r) => crisisReasonSentence(r, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-reason">{line}</p>)}
+                              <p className="tp-warning">{crisisForceWarning(town)}</p>
+                              <p className="tp-act"><Button variant="secondary" size="sm" disabled={working} onClick={() => take(choice, true)}>{ADD_ANYWAY}</Button></p>
+                            </div>
+                          )}
+                        </div>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : (
           <div className="tp-list">
             <div className="tp-sizes" role="group" aria-label={W.sizes}>
               {[null, ...SIZES].map((id) => (
@@ -260,10 +297,11 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
               </section>
             ))}
           </div>
+          )}
           <aside className="tp-pick" ref={panelRef} aria-live="polite">
             {picked && (refused || shown) && (
               <>
-                <h3 className="tp-pick__head">{instName(picked, base)}</h3>
+                <h3 className="tp-pick__head">{kind === 'crisis' ? crisisName(picked) : instName(picked, base)}</h3>
                 {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, town)}</p>}
                 {shown && (
                   <div className="tp-changes">

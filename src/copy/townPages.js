@@ -10,6 +10,8 @@
 /** The page's own words. */
 export const TOWN_PAGE_WORDS = Object.freeze({
   addInstitution: 'Add an institution',
+  addCrisis: 'Add a crisis',
+  atTable: 'At the table:',
   adding: 'Adding',
   save: 'Save',
   saving: 'Saving\u2026',
@@ -98,6 +100,10 @@ export function refusalLine(code, town) {
   switch (code) {
     case 'institution_held': return `${town} already has this institution.`;
     case 'unknown_institution': return 'This institution is not in the Compendium.';
+    case 'crisis_held': return `${town} already faces this crisis.`;
+    case 'crisis_not_held': return `${town} does not face this crisis.`;
+    case 'unknown_crisis': return 'This crisis is not in the Compendium.';
+    case 'no_seed': return `${town} cannot be changed here.`;
     case 'custom_content_held': return TOWN_PAGE_WORDS.customContent;
     case 'canon_locked': return `${town} is canon and cannot be changed here.`;
     case 'saved_town_moved': return `${town} was changed somewhere else. Cancel and open it again.`;
