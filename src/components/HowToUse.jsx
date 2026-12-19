@@ -208,7 +208,8 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
   'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
-  'Share': 'src/components/organic/editModeVerbs.jsx',
+  // EDIT TABS 7, unit (c2): the Sharing page hands its bookmark line "Share" (gallery/MakerSharing.jsx, `W.share`) from this file.
+  'Share': 'src/copy/sharing.js',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
@@ -267,7 +268,7 @@ function PowerUser() {
         </ol>
         <Tip>Each stress changes which institutions are likely, what NPCs want, power tensions and safety. Several stresses can apply at once.</Tip>
         <Tip>Forced institutions stay, and excluded ones stay out, when the settlement is forged again.</Tip>
-        <Tip>A forced institution is placed unless the world's rules refuse it. Forced below its usual size, it keeps its own description, and the settlement's other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
+        <Tip>A forced institution is placed unless the world’s rules refuse it. Forced below its usual size, it keeps its own description, and the settlement’s other text might not mention it. Two forced institutions that usually exclude each other both stay.</Tip>
       </div>
 
       <div className="guide-group">
@@ -341,7 +342,7 @@ export const NAV_DESCRIPTIONS = Object.freeze({
   generate: 'Forge a settlement. Signed in, choose Basic or Advanced.', // TABLE-2 row 26, ruled 13:15 UTC
   settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbors, edit, rename and export without limit.',
   // The chair's ruling S4 (2026-11-10): the Realm hub (World Map + Pulse + Chronicle + Pantheon), held by routes.js.
-  realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it.',
+  realm: 'The world map, with the region’s Pulse, Chronicle and Pantheon beside it.',
   compendium: 'How a settlement is forged, what it is made of, and how it runs.',
   gallery: 'Settlements other DMs have listed.',
   'about-what-this-is': 'What SettlementForge is, and this Guide.',
@@ -367,7 +368,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['services', 'Services', 'Services and goods by category, and how available each is.'],
     ['economics', 'Economics', 'Exports, imports, prosperity, supply chains, and what trade depends on.'],
     ['resources', 'Resources', 'Nearby resources and what they mean for the economy.'],
-    ['power', 'Power', 'The government, the leading power, the people\'s standing, and the politics between them.'],
+    ['power', 'Power', 'The government, the leading power, the people’s standing, and the politics between them.'],
     ['defense', 'Defense', 'Walls, garrison, fortifications, and how threats are met.'],
     ['magic', 'Magic', 'How far magic reaches here, its roles, and what depends on it.'],
     ['viability', 'Outlook', 'What is fragile and what will break.'],
@@ -445,7 +446,8 @@ function Reference() {
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
-      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its page. {SHARE_ENTRY}</>],
+      // EDIT TABS 7, unit (c2) (the chair's word of 13:02 UTC, FOR STRIKING): the press stands in the Sharing page's bookmark alone.
+      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab. {SHARE_ENTRY}</>],
       ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
       // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
       ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],

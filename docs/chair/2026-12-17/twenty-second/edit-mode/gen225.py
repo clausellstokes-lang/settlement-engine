@@ -39,9 +39,16 @@ gd = swap(gd, "    public._gallery_unseen_veil_addresses(fin.ov, case when s.gal
           "    -- 225 (E1 card by card): no address that reaches readers names a closed card that is not sent\n"
           "    public._closed_addresses_cut(public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),\n"
           "      public._closed_cards(s), fin.data),\n")
+gd = swap(gd, "    public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end) as chronicle,\n",
+          "    -- 225 (EDIT MODE 13; EDIT MODE 14, THE CHRONICLE WIDENED): the chronicle drops each line naming a house the cut removes, over the\n"
+          "    -- served record and the narrated copy where the share is narrated\n"
+          "    public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end),\n"
+          "      jsonb_build_array(s.data, base.j), public._closed_cards(s)) as chronicle,\n")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
-          "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
+          "  where s.public_slug = dossier_slug\n    and s.is_public = true\n"
+          "    and s0.public_slug = dossier_slug and s0.is_public -- 225 (3b): the row's own columns beside the laid ones, so a read of one row computes one row\n"
+          "    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
 
 # the players' read (217's _party_link_served, 215's get_unlisted_dossier)
 pls = body('217_hidden_power_any_case.sql', 'create or replace function public._party_link_served(s public.settlements)')
@@ -58,7 +65,9 @@ gu = swap(gu, "  ) || public._party_link_served(s)\n  from public.settlements s\
           "  ) || public._party_link_served(s)\n  " + SHARED + "\n")
 gu = swap(gu, "    'live', s.party_live\n  ) || public._party_link_served(s)",
           "    'live', s.party_live,\n    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before\n    'pressed', (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb\n  ) || public._party_link_served(s)")
-gu = swap(gu, "  where s.unlisted_slug = p_slug\n", "  where s.unlisted_slug = p_slug\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
+gu = swap(gu, "  where s.unlisted_slug = p_slug\n", "  where s.unlisted_slug = p_slug\n"
+          "    and s0.unlisted_slug = p_slug -- 225 (3b): the row's own column beside the laid one, so a read of one row computes one row\n"
+          "    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 
 # the players' stamp (215): it moves at a save as before (Y-4 point 5), at a press, and when a hide acts at once
 st = body('215_party_link_live_stamp.sql', 'create or replace function public._party_live_stamp()')
@@ -86,16 +95,22 @@ im = body('217_hidden_power_any_case.sql', 'create or replace function public.im
 im = swap(im, "    public._gallery_veil_fields(imp.j, base.j,\n", "    -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n    -- 225 (S2 (b)): a secret served by its own eye while the switch says Yes\n    public._shared_veil_now(public._secrets_by_eye(public._gallery_veil_fields(imp.j, base.j,\n")
 im = swap(im, "      false) as data", "      false), base.j, s, true), base.j, case when s.gallery_share_dm then null else base.j end, s) as data")
 im = swap(im, "  from public.settlements s\n  cross join lateral (", "  " + SHARED + "\n  cross join lateral (")
-im = swap(im, "    and s.gallery_importable = true\n", "    and s.gallery_importable = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
+im = swap(im, "    and s.gallery_importable = true\n", "    and s.gallery_importable = true\n"
+          "    and s0.public_slug = dossier_slug and s0.is_public -- 225 (3b): the row's own columns beside the laid ones, so a read of one row computes one row\n"
+          "    and s0.shared_copy is not null -- 225: nothing is served before the first press\n")
 
 # the tiles (217): the list and its filters read the copy
 tr = body('217_hidden_power_any_case.sql', 'create or replace function public._gallery_public_tile_rows(')
 tr = swap(tr, "  from public.settlements s\n  -- the columns cut", "  " + SHARED.replace("_shared_row(s0)", "_shared_row(s0, false)") + " -- the tiles read no hide\n  -- the columns cut")
+tr = swap(tr, "as $$\n  select\n    s.id,\n", "as $$\n  select\n    s0.id as id, -- 225 (3b): the row's own id, which a reader's join reaches by its index\n")
 tr = swap(tr, "  where s.is_public = true;", "  where s.is_public = true\n    and s0.shared_copy is not null; -- 225: nothing is listed before the first press")
 
 # the shared campaign map's member read (217): E1 card by card reaches it, though the map's own work is tabled (the chair's
 # ruling by message, D.4): a closed card of a member is sent as on every other read
 mp = body('217_hidden_power_any_case.sql', 'create or replace function public.get_gallery_map(p_slug text)', end='\nend $$;')
+mp = swap(mp, "                     then public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data) else '[]'::jsonb end\n",
+          "                     -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule\n"
+          "                     then public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data), s.data, public._closed_cards(s)) else '[]'::jsonb end\n")
 mp = swap(mp, "      'settlement',  (select public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false)\n",
           "      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read\n"
           "      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false), public._closed_cards(s))\n")
@@ -122,6 +137,14 @@ import subprocess
 cat = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/catalogIds.mjs'], capture_output=True, text=True, check=True).stdout
 assert cat.count('),') > 200, 'the catalogue is read'
 head = swap(head, '/*@CATALOG_NAMES@*/', cat)
+# (EDIT MODE 14, THE CHRONICLE WIDENED) the page's own letter folding, from the page's own runtime
+fold = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/pageFold.mjs'], capture_output=True, text=True, check=True).stdout
+assert len(fold) > 2000, 'the folding is read'
+head = swap(head, '/*@PAGE_FOLD@*/', fold)
+# ((B), EDIT MODE 15) every form the page prints for a house of a name, from the page's own functions
+forms = subprocess.run(['node', 'docs/chair/2026-12-17/twenty-second/edit-mode/pageForms.mjs'], capture_output=True, text=True, check=True).stdout
+assert forms.count('array[') > 50, 'the forms are read'
+head = swap(head, '/*@PAGE_FORMS@*/', forms)
 tail = open('docs/chair/2026-12-17/twenty-second/edit-mode/tail225.sql').read()
 out = head
 out += "\n-- ── 5. the listed read: 223's body, through the copy, and the served edits ──────────────────────────────────────\n"

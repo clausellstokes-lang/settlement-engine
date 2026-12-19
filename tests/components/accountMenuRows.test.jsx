@@ -8,7 +8,7 @@
  * on the plate (components/AccountMenu.jsx) and credits, Upgrade and Admin moved into its
  * menu, which completes the WAI-ARIA menu-button pattern in the same change:
  *   (a) signed out: the plate is one button named "Sign in", on a parchment slip;
- *   (b) signed in: the plate's name is "Account menu" plus its visible name (WCAG 2.5.3);
+ *   (b) signed in: the plate's name is its visible name, then "Account menu" (WCAG 2.5.3; FIXES 2, census row iii-63);
  *   (c) the credits row names the balance ("..., N credits remaining") and routes to pricing;
  *   (d) Upgrade shows for the free tier only: locked with the launch pill while purchases are
  *       closed (aria-disabled, so the arrow keys still reach it, and a click or Enter does
@@ -69,7 +69,7 @@ function renderPlate(props = {}) {
   const view = render(
     <AccountMenu layout={layout} isAnon={false} displayName="Alice" creditBalance={7} unreadCount={0} {...calls} {...props} />,
   );
-  return { ...view, calls, plate: screen.getByRole('button', { name: /^Account menu/ }) };
+  return { ...view, calls, plate: screen.getByRole('button', { name: /(^|, )Account menu/ }) }; // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
 }
 
 const rowNames = () => screen.getAllByRole('menuitem').map((row) => row.getAttribute('aria-label') || row.textContent);
@@ -129,7 +129,7 @@ describe('(a) and (b) the plate and its names', () => {
 
   test('signed in: the plate\'s name contains its visible name, and it declares a menu', () => {
     const { plate } = renderPlate();
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Alice');
+    expect(plate.getAttribute('aria-label')).toBe('Alice, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
     expect(plate.getAttribute('aria-label')).toContain(plate.textContent);
     expect(plate.getAttribute('aria-haspopup')).toBe('menu');
     expect(plate.getAttribute('aria-expanded')).toBe('false');
@@ -156,7 +156,7 @@ describe('(c) the credits row', () => {
   test('names the balance and routes to pricing', () => {
     const { plate, calls } = renderPlate({ creditBalance: 12 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 12 left' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 12 credits left' });
     expect(credits.textContent).toContain('12 credits');
     fireEvent.click(credits);
     expect(calls.onManageSubscription).toHaveBeenCalledTimes(1);
@@ -167,7 +167,7 @@ describe('(c) the credits row', () => {
   test('a balance of one is singular', () => {
     const { plate } = renderPlate({ creditBalance: 1 });
     fireEvent.click(plate);
-    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 left' });
+    const credits = screen.getByRole('menuitem', { name: 'Plan & credits, 1 credit left' });
     expect(credits.textContent).toContain('1 credit');
     expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
   });
@@ -207,7 +207,7 @@ describe('(d) Upgrade: free tier only, and launch-locked', () => {
     const { plate } = renderPlate({ showUpgrade: false });
     fireEvent.click(plate);
     const names = rowNames();
-    expect(names).toEqual(['Account', 'Messages', 'Plan & credits, 7 left']);
+    expect(names).toEqual(['Account', 'Messages', 'Plan & credits, 7 credits left']); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
   });
 });
 
@@ -295,7 +295,7 @@ describe('(f) the menu-button keys', () => {
     expect(focused()).toBe(`Upgrade${AVAILABLE_AT_LAUNCH}`);
     expect(document.activeElement.getAttribute('aria-disabled')).toBe('true');
     fireEvent.keyDown(menu, { key: 'ArrowUp' });
-    expect(focused()).toBe('Plan & credits, 7 left');
+    expect(focused()).toBe('Plan & credits, 7 credits left'); // FIXES 2, census row iii-52 (Z-24 point 7): the spoken name holds the printed balance
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     fireEvent.keyDown(menu, { key: 'ArrowDown' });
     expect(focused()).toBe('Admin panel');
@@ -373,7 +373,7 @@ describe('(g) the slip shows the signed-in name, readable', () => {
     expect(name.textContent).toBe('Aldric Thornby');
     expect(name.title).toBe('Aldric Thornby');
     expect([name.style.textTransform, name.style.letterSpacing]).toEqual(['none', 'normal']);
-    expect(plate.getAttribute('aria-label')).toBe('Account menu, Aldric Thornby');
+    expect(plate.getAttribute('aria-label')).toBe('Aldric Thornby, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
     // Signed out is written as it is printed, no capitals (CURES LOOK 3, unit (27); the chair's words of 10:18 UTC on 2026-12-16).
     cleanup();
     render(<AccountMenu layout={layout} isAnon onSignIn={() => {}} />);
@@ -395,7 +395,7 @@ describe('(g) the slip shows the signed-in name, readable', () => {
       expect(eight.container.querySelector('[data-sf-plate-circle]'), 'the member\'s circle').toBeTruthy();
       expect(nameSpan(eight.plate).style.fontSize).toBe('12px');
       expect(nameSpan(eight.plate).parentElement.style.visibility).toBe('hidden');
-      expect(eight.plate.getAttribute('aria-label')).toBe('Account menu, Wanderer');
+      expect(eight.plate.getAttribute('aria-label')).toBe('Wanderer, Account menu'); // FIXES 2, census row iii-63 (the twenty-third chair, Z-24 point 7): the spoken name begins with the printed name
       cleanup();
       // 5 letters: 33 px at 12 px, under 41: the name at 12 px, no circle.
       const five = renderPlate({ layout: phone, displayName: 'Aldra' });

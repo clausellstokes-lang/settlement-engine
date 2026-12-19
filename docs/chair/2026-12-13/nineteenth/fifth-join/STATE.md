@@ -1,5 +1,100 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 18: STATE (kept current at every push; FIFTH JOIN 17's and earlier sections below are left as they were)
+
+Seat: FIFTH JOIN 18, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:
+session_01FE9mEwnL9RGzPmHt6tzdoK. Seated 2026-12-19 at 15:45 UTC at the lane's tip
+`2836fee819a9a7c885772688fa79d7ec7b88c6df` (checkout equal, read by name; no newer commit); start file
+`prompts/START-SUCCESSOR.txt` on the record at `371ab33a8da6`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
+track) and Z-1 to Z-30. This seat merges and reads; it writes no cure, takes no picture and moves no word.
+
+## THE NINETEENTH MERGE, SIX LANES (the chair's order of 15:44 UTC on 2026-12-19; Z-28 point 4, Z-29 point 3): made upon `2836fee819a9a7c885772688fa79d7ec7b88c6df`
+
+Each lane read by name first (15:47 UTC); each named sha merged, never a tip. Each named sha is an ancestor of its lane's
+tip at reading (edit-mode tip `4787ec6bb5cc`, edit-tabs `aa57d7cca5e7`, fixes `301fd17bb0ce`; the other three tips
+equal to their named shas). The fixes lane's later commits are not taken.
+
+| n | lane | sha merged | merge commit | meetings |
+|---|---|---|---|---|
+| 19 (1) | `lane/edit-mode-2026-12-17` (the server half: the chronicle widened, the census of server-owned columns, the held unit (B), the cost of a plain read, the case that stopped merge 18 re-aimed; migration 225) | `76e7c24aaa0e51035705504074d7e8e58f34a4b7` | `0fba915a43cd` | NONE |
+| 19 (2) | `lane/edit-tabs-2026-12-18` (units (e) and (c2), the measure (f), the pictures) | `feaa470b85ae39bd79b59838036bf33ed3126819` | `cfc52a70bd80` | NONE |
+| 19 (3) | `lane/cures-after-2026-12-17` (pushes 80 to 85) | `25e2a6957f9079c9ae78e30e0ee19db986ba1dbe` | `02d4fd39cbd6` | NONE |
+| 19 (4) | `lane/paper-2026-12-19` (the joint of the bar and the box) | `5b14aee0cbb9db27d9e3381f05e633830250b843` | `4749cd86f44e` | NONE |
+| 19 (5) | `lane/fixes-2026-12-19` (classes (i) and (v), the chrome, the sign-in sheet's gap) | `5e13543f0585b54f1f099857c7c44764e55e9b44` | `074f25bbde41` | NONE |
+| 19 (6) | `lane/fixes-2-2026-12-19` (classes (iii) and (iv)) | `3fd49673dfdcd7bceecb551d90f856a90719267d` | `00b3ed429db2` | NONE |
+
+THE MERGED TREE before this STATE commit is `c66291189b7047b1aebec05d77989df7172e46c4`: EQUAL to the chair's trial tree.
+The six merge commits were made once with a wrong session trailer, never pushed, and made again from `2836fee819a9`
+with this seat's own: the same tree, so every run below stands for it.
+
+THE GUARDED PATHS, `git diff --stat 2836fee819a9 00b3ed429db2`, AS THE CHAIR'S TRIAL FOUND, nothing else:
+- Under `supabase`: `supabase/migrations/225_edit_mode_shared_copy.sql` alone (+549 -33), the edit-mode lane's.
+- Under `src/components/auth`: `sheetControls.jsx` alone (+4 -1), FIXES 1's.
+- Under `tests/security`: six files, every change against merge 18 the edit-mode lane's: `closeHead214`,
+  `editModeSharedCopy`, `functionGrantClasses.js`, `galleryMapMemberCount`, `ledgerLeakSql`, `serverOwnedColumns`
+  (`editModeSharedCopy` was changed on both sides and merged by git; the change against merge 18 equals the edit-mode
+  lane's own change of it).
+
+FIRST, BY NAME, ON THE MERGED TREE: `closeHead214` 12 of 12. The edit-mode lane's five test files in one run (15:49 UTC):
+195 of 196; THE ONE RED a timeout, `editModeSharedCopy` > "the chair's ruling of 22:54 UTC ..." > "parity: every pattern
+of the two chain tables (and the empty one) ...": `Test timed out in 20000ms` on the first, cold run of the file (the
+file took 344 s). Run again, the case alone: green, 11.9 s; the whole file again (15:57 UTC): 149 of 149, the case 11.3
+s, the file 260 s. In the security run below the file is green again. Nothing given more time. Told to the chair.
+
+THE ONE SECURITY RUN on the tree `c66291189b70` (`00b3ed429db2`), `tests/security` whole in three shards, each `--maxWorkers=1` through `sh
+scripts/gate-tail.sh`, side by side as FIFTH JOIN 17 ran them, 16:01 to 16:37 UTC:
+
+| shard | files | tests | red |
+|---|---|---|---|
+| 1/3 | 96: 95 passed, 1 red | 1,114: 1,113 passed, 1 red | `playerFilesAtRest` 1 |
+| 2/3 | 96: 95 passed, 1 red | 1,079: 1,078 passed, 1 red | `houseDescReadCensus` 1 |
+| 3/3 | 95: 94 passed, 1 skipped | 1,393: 1,392 passed, 1 skipped | none |
+| sum | 287 (the whole) | 3,586: 3,583 passed, 1 skipped, 2 red | TWO OF MERGE 18's FOUR KNOWN; NO NEW RED |
+
+Of merge 18's four known reds: `playerFilesAtRest` 1 STAYS RED; `houseDescReadCensus` 1 STAYS RED; `servedReadCost`
+TURNS GREEN; `serverOwnedColumns` TURNS GREEN (both with the edit-mode lane). No case green on merge 18 is red here.
+
+BY NAME AFTER THE MERGE:
+- `npm run lint` exit 0 (0 errors, 49 warnings); `npm run build` exit 0.
+- THE FIRST PAINT (the js and css files `dist/index.html` names, raw bytes summed): merge 18 1,348,666; the merged tree
+  1,348,887. A RISE OF 221 bytes, all in the entry chunk (`index-*.js` 513,058 to 513,279). FOR THE OWNER'S SIGNING; no
+  ceiling raised.
+- `aiMediaProvenance` red, 2 of 29, the same two lines (the owner's).
+- Green: `appVoice`, `styleLaw`, `docCounts`, `oneList`, `homeLanding`.
+- Each lane's own case files (the test files each lane adds or changes since its last merged sha, outside
+  `tests/security`), all green: edit-tabs' `doorsGuideHowToUse`, `dossierSectionLinksPages`, `sectionLinkNames`;
+  cures-after's `prerenderRoutes`, `sitemap`, `aboutSplit`, `compendiumShutDoorOperations`, `freshSaveSharingPage`,
+  `doorsCuresSearchLines`, `aboutManifesto`, `compendiumCustomHidden`, `compendiumEntryCensus`,
+  `compendiumFiltersOneLine`, `compendiumGrammar`, `compendiumHubNavigation`, `compendiumHubs`,
+  `compendiumInstitutionSearch`, `compendiumOneOrder`, `compendiumOperationsHidden`, `compendiumPanel.smoke`; the paper's
+  `paperEdge`; FIXES 1's `navFlowArrows`, `publicChromeFloor.census`; FIXES 2's `accountMenuMessages`, `accountMenuRows`,
+  `arrowHeader`, `doorsWorksRows`, `forcedHouseHelp`, `founderChairBio`, `launchControlsHidden`,
+  `launchLock.libraryHeaderLanding`, `galleryListGuards`, `foundersHall`, `CommandPalette`. With the walkers: 40 files, 607
+  passed, 5 skipped, 2 red, the 2 being `aiMediaProvenance`. The edit-mode lane's own cases are all under `tests/security`.
+- The paper's joint case `e2e/dossier-bar-box-joint.spec.js` (its STATE's PAPER 6 (2)) on the e2e build (chromium,
+  scratch config, traces off): 8 of 8.
+- No red that the orders do not name. Nothing held for the owner was re-recorded.
+
+## FOR THE FIX LIST (merge 19)
+
+- `editModeSharedCopy` > the parity case of the ruling of 22:54 UTC: near its 20 s limit (11 to 12 s alone, over 20 s once
+  on a cold whole-file run). Nothing changed here; for the edit-mode lane's builder if the chair wishes.
+
+## RESUME PLAN (FIFTH JOIN 18; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. A full clone, `npm ci`. Read the four COMMON files and the chair's file
+   `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` (Z-1 and after) on `lane/chair-2026-11-08`.
+2. PUSHED: merges 15 to 18 (FIFTH JOIN 17's sections below). PUSHED: THE NINETEENTH MERGE (six lanes, above), its
+   security run read (two of merge 18's four known reds alone).
+3. NEXT: whatever merge the chair names by message, with its shas; until then nothing of any lane is the merger's. The
+   method: each lane read by name, each sha named merged by a plain merge, never a tip; any meeting a STOP to the chair
+   with both sides; the merged tree compared with the chair's trial tree; the guarded paths (`tests/security`,
+   `supabase`, `src/components/auth`) checked by `git diff --stat` against the order; the changed security files by
+   name first; one security run of `tests/security` whole in three shards of one worker each (about 36 minutes side by
+   side, 287 files); lint, the build, the first paint on both trees, the files the order names and each lane's own
+   cases; push by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; the
+   merged tip's full sha to the chair; end the turn.
+
 # FIFTH JOIN 17: STATE (kept current at every push; FIFTH JOIN 16's and earlier sections below are left as they were)
 
 Seat: FIFTH JOIN 17, a joiner (SECURITY CLASS) of the TWENTY-THIRD chair (session_01FE9mEubYxA8vXKc7fexbKy). Session:

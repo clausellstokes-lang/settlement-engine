@@ -79,12 +79,15 @@ describe('public/sitemap.xml', () => {
   // (/compendium/<slug>); the old ?tab= URLs redirect there, so the sitemap lists the
   // eleven catalog section pages (My Custom Content is per-reader) and no ?tab= URL.
   // The twelfth old ?tab= URL was the dead `deities` section, which this re-key drops.
-  it('canonicalizes home to / and fans the compendium out to its 11 catalog section pages', () => {
+  // RE-AIMED (CURES AFTER 16, item (32)): eleven section pages before; the Operations section is listed only while the build
+  // draws it (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands, so ten, and it is absent.
+  it('canonicalizes home to / and fans the compendium out to its 10 catalog section pages', () => {
     const locs = staticUrls().map((u) => u.loc);
     expect(locs).toContain('https://settlementforge.com/');
     expect(locs).not.toContain('https://settlementforge.com/home');
-    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
-    expect(sections).toHaveLength(11);
+    const sections = COMPENDIUM_SECTIONS.filter((x) => x.tab !== 'custom' && x.tab !== 'operations').map((x) => `https://settlementforge.com/compendium/${x.slug}`);
+    expect(sections).toHaveLength(10);
+    expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/operations', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');
     for (const loc of sections) expect(locs, loc).toContain(loc);
     expect(locs.filter((l) => l.includes('/compendium?tab='))).toEqual([]);
     expectAbsentWithAnchor(locs, 'https://settlementforge.com/compendium/custom', 'https://settlementforge.com/compendium/tiers', 'sitemap section pages');

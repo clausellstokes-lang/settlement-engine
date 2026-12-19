@@ -170,13 +170,15 @@ export function labelledGroupsIn(page) {
 /**
  * J6: the houses' category runs as the Institutions page draws them, in page order: each run that carries a run's address (R12's
  * reading, its words R12's), and each house card that prints its category's word in its margin (`.lk-entry__key`, printed on a
- * run's first card), by that word and the card's own address.
+ * run's first card), by that word and the card's own address. Each name once (UNIT (e)): where two places print one name (the
+ * fabric's roll printing its first card's class again), the link goes to the first.
  */
 export function houseRunsIn(page) {
   const named = new Map(runsIn(page).runs.map((r) => [r.id, r.words]));
   return [...page.querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
     .map((card) => ({ id: card.id, words: named.has(card.id) ? named.get(card.id) : text(card.querySelector(':scope > .lk-entry__key')).trim() }))
-    .filter((r) => r.words);
+    // UNIT (e) (EDIT TABS 7; the chair, 10:38 UTC): each name once, the link to the first place that name heads
+    .filter((r, i, all) => r.words && all.findIndex((o) => o.words === r.words) === i);
 }
 
 /**

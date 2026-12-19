@@ -78,7 +78,10 @@ describe('J6: THE LIST ON THE PAGES THAT HAD NONE', () => {
         const drawn = [...column(c).querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
           .map((card) => [`#${card.id}`, card.id.startsWith('institutions-run-')
             ? card.parentElement.previousElementSibling.querySelector('.lk-group__text').textContent
-            : (card.querySelector(':scope > .lk-entry__key')?.textContent || '').trim()]).filter(([, w]) => w);
+            : (card.querySelector(':scope > .lk-entry__key')?.textContent || '').trim()]).filter(([, w]) => w)
+          // RE-AIMED (EDIT TABS 7, unit (e), the chair's word of 10:38 UTC: "each name once; the link goes to the first place that
+          // name heads"): a run whose word the page already printed takes no second entry (was: every run, a name twice).
+          .filter(([, w], i, all) => all.findIndex(([, o]) => o === w) === i);
         expect(drawn.length, 'the page draws its runs').toBeGreaterThan(3);
         expect(listOf(c)).toEqual([['#top', TOP_LABEL], ...drawn]);
       }, 120000);

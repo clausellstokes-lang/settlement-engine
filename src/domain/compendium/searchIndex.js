@@ -26,6 +26,7 @@ import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
+import { compendiumOperationsShown } from '../../lib/compendiumOperationsGate.js';
 
 /** The reader's word for a size, keyed by the tier token (P38). @type {Readonly<Record<string, string>>} */
 const TIER_WORD = SIZE_LABEL;
@@ -189,7 +190,9 @@ const REL_ENTRIES = CD.relationships.entries.map((r) => ({
 // camelCase opType stays searchable via keywords, and the anchor keeps the
 // op-<slug(opType)> form so existing deep-links survive.
 // A shut door's operations are not found (N-122 point 5 (b)); they come back with the door.
-const OPERATION_ENTRIES = shownOperations(CD.operations.entries).map((o) => ({
+// While the Compendium's Operations section is hidden (lib/compendiumOperationsGate.js compendiumOperationsShown; CURES AFTER 16, item (32))
+// no operation is a search hit or an entry page.
+const OPERATION_ENTRIES = (compendiumOperationsShown() ? shownOperations(CD.operations.entries) : []).map((o) => ({
   id: `op-${slug(o.opType)}`,
   term: o.label,
   category: 'Operation',

@@ -7,7 +7,12 @@
  * (C3 part one's table): Economy and Institutions (the line in the head), Institutions and Living world (the filter
  * before the index), Operations (the figures in its filter, the filter and the legend before the index).
  */
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+// RE-AIMED (CURES AFTER 16, item (32)): the Compendium's Operations section is hidden as the build stands
+// (lib/compendiumOperationsGate.js compendiumOperationsShown; its HIDDEN branch is held by tests/ui/compendiumOperationsHidden.test.jsx).
+// This file reads the section drawn: the build's switch is set on before the modules load (the search index is built at
+// load), and again before each case where the file clears its stubs; every assertion is as it was.
+vi.hoisted(() => { vi.stubEnv('VITE_COMPENDIUM_OPERATIONS_SHOWN', 'true'); });
 import { render, cleanup } from '@testing-library/react';
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');

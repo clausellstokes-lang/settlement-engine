@@ -98,6 +98,66 @@ its label alone (`labelledGroupsIn`). The desk's list and the phone's field draw
   name; not this unit's). Every `tests/security/editPage*`, `editTabs*` and `editKit*` file: 43 files, 367 of 367. Beside them
   `displayEconFlowsMagicFood`, `dossierHouseTwins`, `npcRowLockToggle`: 14 of 14. Lint: 0 on the three files.
 
+## UNIT (e): EACH NAME ONCE ON THE INSTITUTIONS PAGE (EDIT TABS 7; the chair, 10:38 UTC)
+
+THE MEASURE (on `6cecf5370352`, the same 535 links): the doubled name is on the Institutions page for the maker AND for the readers,
+in Edit mode and out of it: "Infrastructure" twice on `dp-metropolis-4`, `dp-city-1` and `dp-town-36` (a run's first card printing its
+category, and the roll "The fabric of the settlement" printing its first card's class again), "Religious" twice on `dp-thorp-2`. No
+other page of the dossier names one name twice.
+
+AS BUILT: `houseRunsIn` (SectionList.jsx) keeps the first entry of each name in page order; the link goes to the first place that name
+heads. No word changed; no readers' file changed.
+
+CASES: NEW in `tests/ui/sectionLinkNames.test.jsx`, "UNIT (e)" (4: `dp-town-36` and `dp-thorp-2`, maker and reader): each name once,
+the list equal to the first card printing each category in page order, the phone's field the same. RED on `6cecf5370352`: 4 of 4
+("each name once: expected 5 to be 6"); GREEN after. PLANT (the filter back to words alone) reds 4 of 4; taken out, sha256 equal
+(`f2dd73dd...827e`). RE-AIMED BY NAME: `tests/ui/dossierSectionLinksPages.test.jsx`, the six Institutions cases, note "RE-AIMED (EDIT
+TABS 7, unit (e) ...)": a run whose word the page already printed takes no second entry. RUN BY NAME: the files naming the list, 532 of
+538, red only the known six of unit (d)'s run; every `tests/security/editPage*`, `editTabs*`, `editKit*`: 367 of 367; lint 0.
+The picture of the bookmark at 1440, old beside new, goes in the pictures' sheet.
+
+## UNIT (c2): THE GUIDE'S LINE ON SHARING (EDIT TABS 7; the chair's word of 13:02 UTC; FOR STRIKING)
+
+AS BUILT: `src/components/HowToUse.jsx`, the Guide's entry "Share": "To share a saved settlement, press <Q>Share</Q> on its page."
+became "To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab." No other word of the Guide moved.
+The Guide's map of quoted controls (`GUIDE_CONTROLS`) names for "Share" `src/copy/sharing.js` (was `organic/editModeVerbs.jsx`, which
+prints it no more): the Sharing page's bookmark line is handed by `gallery/MakerSharing.jsx` as `W.share` from that file and drawn by
+the bookmark, so the word stands as a literal there (FOR STRIKING: the copy file, not the page's file, because the page's file holds
+the word by name only).
+
+CASES: `tests/lint/guideControls.guard.test.js` "each word is printed by its file...": on `3bb6b09e1d1c` it named two words, "Share"
+and "Manage gallery"; now one, "Manage gallery" (not this lane's: `ShareToGallery.jsx`; known red). RE-AIMED BY NAME (words, COMMON
+16 (c)): `tests/components/doorsGuideHowToUse.test.jsx`, `SHARE_LEAD` (note "RE-AIMED (EDIT TABS 7, unit (c2) ...)"). RUN BY NAME: the
+24 files naming the Guide and the guard: 188 of 196; red only the eight red on `3bb6b09e1d1c` with the Guide as it stood
+(`aboutCurrent` 1, `deepCraftKillList` 3, `guideControls` 1, `oneList` 1, `sourceCitationIntegrity` 2; the same eight cases, run
+by name on the base; `guideControls`'s one case now names one word where it named two). Lint 0.
+
+## UNIT (f): THE BOOKMARK'S ONE SPOT AT A SHORT WINDOW, A MEASURE BY MESSAGE ONLY (EDIT TABS 7; Z-24 point 5; nothing built)
+
+On the built site (`vite build --mode e2e`, `vite preview`), new (`3ff5bffeb27b`) beside old (`f3ae7b029160`), the repository's
+mock sign-in (a free maker), a made draft then its saved page, at 1440 by 560 and 1440 by 360, scroll 0 and 240, the section links
+folded by their own line. Sent to the chair by message (about 14:10 UTC):
+- THE QUESTION: at 560 every action of the box is inside the window and the topmost element at its centre, on both faces, old and
+  new. At 360 the made draft's last action, "Start over", and its "?" lie under the footer strip (their foot 327, the strip's top
+  306), old and new alike; the five above them hold. The saved page draws no action at all for a free maker on new (its one line,
+  "Edit", left in unit (b)), one on old, whole.
+- THE CASE `e2e/bookmarks-one-spot.spec.js`, run unchanged on new: its short window case (1440 by 360, `scrolls` true) PINS THE
+  STRUCK REFINEMENT (its list scrolling inside the box so that the actions stay whole); red at 360 alone on the made draft (the box
+  overflows; "Start over" and the "?" under the footer). Its first case ("one spot at 1,440 by 900...") is red on new for another
+  reason: on the saved face it presses the actions part's head, and the free maker's saved page now draws no actions part (unit (b)).
+  Its Power case passes. Named to the chair; nothing in the case or the product changed.
+
+## THE PICTURES AND THE CHECK (ix) (EDIT TABS 7)
+
+`pictures/edit-tabs-7/contact-sheet.jpg` with its `README.md`: the built site, old (`f3ae7b029160`) beside new (`3ff5bffeb27b`), a
+paid maker by the mock sign-in: the bookmark on the Economy page at 1440 (unit (d)), on the Institutions page at 1440 (unit (e)), a
+dossier page at 390 with its row and its "Actions", the Sharing page not shared at 1440 and 390 and on Private, the quill's editing
+page at 1440 and 390. LIMITS, said in the README: the e2e build has no server, so "Share" and "Preview as reader" end in their failure
+lines at the page's head (pictured); the shared state and a page of the preview could not be pictured; nothing was staged.
+THE CHECK (ix): SEEN in the preview's own component in the test runner (scratch, not committed): two stored test towns, both ways
+(the Gallery's, the private link's), every tab of every group, 68 pages: the bookmark holds "Exit preview" and nothing else on each.
+ALL HOLD IT; nothing was cured.
+
 ## Where the lane stands
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
@@ -838,6 +898,9 @@ Pictures: `pictures/section-links/j6/` with its README and two contact sheets (o
 
 ## WORDS, old beside new
 
+- (EDIT TABS 7, unit (c2), FOR STRIKING) The Guide's entry "Share": old "To share a saved settlement, press “Share” on its page.",
+  new "To share a saved settlement, press “Share” on its Sharing page, in the Community tab."
+
 - (EDIT TABS 7, unit (d), the owner's order) The bookmark's section links, on the desk's list and in the phone's field, every page:
   old "Economic flows (3 active)", new "Economic flows"; and every counterpart in the table of UNIT (d) above (a count, a note after a
   colon, Defense's tally, a closing mark dropped from the link). The heads on the pages keep their words.
@@ -1105,22 +1168,27 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT TABS 7 DONE: every unit of its order pushed; the lane waits for the chair's word (the next merge takes (c) with (d), (e), (c2)).
 EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where they differ). ORDER: (d), (e), (c2), then THE PICTURES
 with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
 "DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
-  (d) DONE (this push): see UNIT (d) above.
-  NEXT (e): on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
+  (d) DONE (`6cecf5370352`): see UNIT (d) above.
+  (e) DONE (`3bb6b09e1d1c`): see UNIT (e) above. As ordered, for the record: on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
       "Infrastructure" twice: `houseRunsIn` (SectionList.jsx) takes a run's first card's margin word, and the roll "The fabric of the
       settlement" (InstitutionsTab.jsx) prints its first card's class again. The cure in SectionList.jsx: each name once, the link to
       the first place that name heads. No word changed; no readers' file changed. A case red first (`dossierSectionLinksPages` has the
       harness: `open(seed, face, 'systems', 'institutions')`), a plant, sha256 equal; one picture of the bookmark at 1440 old beside new
       (with the pictures' sheet).
-  THEN (c2): `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
+  (c2) DONE (this push): see UNIT (c2) above. As ordered: `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
       settlement, press <Q>Share</Q> on its Sharing page, in the Community tab."; the Guide's map of quoted controls to their files
       names the file where the Sharing page's bookmark line is drawn (`src/components/gallery/MakerSharing.jsx` hands it, the line is
       drawn by `src/components/organic/DossierRail.jsx`), so the guard holding a quoted control equal to its page keeps holding. No
       other word of the Guide moves. FOR STRIKING.
-  THEN THE PICTURES (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
+  (f) DONE (measured, sent by message; see UNIT (f) above). As ordered: (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
+      bookmark's one spot (`e2e/bookmarks-one-spot.spec.js`) is red at a short window, on the paper's base and tip alike; the owner
+      struck the short screen's scrolling (Z-18 point 12); so (f) asks one thing: with the section links folded, can every action be
+      seen and pressed, and does the case pin the struck refinement (if so, name it; the chair rules; nothing in it changes).
+  PICTURES DONE (this push; see THE PICTURES AND THE CHECK (ix) above). As ordered: (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
       Library"), old (`f3ae7b029160`) beside new, one contact sheet: the bookmark at 1440 and 390 on a dossier page (the Economy page's
       links among them), the Sharing page shared and not shared, the quill's editing page, a page of the preview; the check (ix) SEEN on
       every tab of the preview (a tab lacking "Exit preview": the smallest cure in the pictures' push, FOR STRIKING; all holding it:

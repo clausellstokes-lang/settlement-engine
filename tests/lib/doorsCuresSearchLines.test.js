@@ -89,7 +89,9 @@ describe('every door closed: the ruled lines', () => {
 
   test('no baked page carries an open line; the Guide\'s page bakes its closed line', async () => {
     const pages = await bakedPages();
-    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(200); // 311 less the 80 shut doors' operations (PLAIN LAST 1)
+    // RE-AIMED (CURES AFTER 16, item (32)): more than 200 before; while the build hides the Compendium's Operations section
+    // (lib/compendiumOperationsGate.js compendiumOperationsShown) neither it nor any operation's page is baked: 80 fewer (151 baked).
+    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(140); // 311 less the 80 shut doors' operations (PLAIN LAST 1), less the 80 of the hidden section
     const guide = pages.find(([path]) => path === '/about/guide');
     expect(guide, 'anchor: the Guide\'s page is baked').toBeTruthy();
     expect(ogDescription(guide[1])).toBe(CLOSED.guide);

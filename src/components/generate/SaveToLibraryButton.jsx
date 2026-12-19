@@ -69,6 +69,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       // Bind the returned id into the store BEFORE the success chrome so a
       // re-render sees the draft as saved (activeSaveId set).
       if (typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
+      // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
+      import('../../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(saveId)).catch(() => {});
       setSaved(true);
       clearDraft();
       setTimeout(() => setSaved(false), 3000);

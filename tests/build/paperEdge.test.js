@@ -316,8 +316,10 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   it('the card\'s ring is laid aside and a layer of its own in the card\'s place is cut by the page\'s four strips', () => {
     const u = unit();
     expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ border-image: none; \}/);
-    const body = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] :has\(> \.dossier-ground\):not\(\.lk-sheet-place \*\)::after \{([^}]*)\}/.exec(u)?.[1] || '';
-    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sheet-place::after,\n/);
+    // RE-AIMED BY PAPER 5 (cure 2): the layer is the card's own pseudo, placed by the card's place (its nearest placed
+    // ancestor), no longer the place's; every property read below is kept letter for letter
+    const body = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sheet-place,\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] :has\(> \.dossier-ground\):not\(\.lk-sheet-place \*\) \{ position: relative; isolation: isolate; \}/);
     expect(body).toMatch(/z-index: -1;/);
     expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
     expect(body).toMatch(/left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
@@ -325,6 +327,21 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/);
     expect(u).toMatch(/@media \(max-width: 600px\) \{\n {2}\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}/);
     expect(u).not.toMatch(/filter\s*:/);
+  });
+  // PAPER 5, cure 2: the layer is drawn by the card, so it is shown and hidden with the card (red in
+  // e2e/dossier-sheet-head.spec.js, which reads the sheet alone: the card and the bar shown, everything else hidden); at a phone
+  // its sides are flat paper past the window's edge, as the ring's were (on a shared page, whose card stands in from the
+  // window, the torn sides showed beside the dark bar, wider than the dark: red there at 390).
+  it('the layer is the card\'s own, and at a phone its sides are flat paper past the window, its head and foot torn', () => {
+    const u = unit();
+    expect(u).not.toMatch(/\.lk-sheet-place::after|:has\(> \.dossier-ground\)(:not\(\.lk-sheet-place \*\))?::after/);
+    expect(u).toMatch(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{\n {2}content: '';/);
+    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u)?.[1] || '';
+    const side = /\.dossier-ground::after \{([^}]*)\}/.exec(phone)?.[1] || '';
+    expect(side).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(side).not.toMatch(/--paper-strip-[lr]\)/);
+    expect(side).toMatch(/mask-composite: subtract, add;/);
+    expect(u).toMatch(/@media print \{\n {2}\.page-wash\[data-sheet="dossier"\] \.dossier-ground::after,\n/);
   });
   it('a saved card\'s parent takes the card\'s place and width, the card filling it', () => {
     const rail = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'dossierRail.css'), 'utf8');
@@ -361,5 +378,22 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
       expect(b).toMatch(/mask-size: 100% calc\(100% \+ var\(--wash-box-db\)\),/);
       expect(b).toMatch(/left calc\(1024px - var\(--paper-ob\)\) bottom calc\(0px - var\(--wash-box-db\)\);/);
     }
+  });  // PAPER 6: THE JOINT OF THE BAR AND THE BOX (red in e2e/dossier-bar-box-joint.spec.js (v), a straight row beyond the sheet:
+  // at the bar's top, the end of the page layer's 12 px head fade drawn by the head strip 2,048 px long; on the box's side at
+  // the bar's foot, the end of the box's top fade, varying with the page's number). The head strip is drawn 128 px long, at
+  // the desk and at a phone; the box's top strip 256 px long, its top band 20 px higher.
+  it('the head strip is drawn short, and the box\'s top strip short with its band raised, so no fade ends on one row', () => {
+    const u = unit();
+    const desk = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u)?.[1] || '';
+    const side = /\.dossier-ground::after \{([^}]*)\}/.exec(phone)?.[1] || '';
+    expect(desk).toMatch(/var\(--wash-dr\) var\(--paper-strip-len\),\n {4}128px 12px, var\(--paper-strip-len\) var\(--wash-db\);/);
+    expect(side).toMatch(/mask-size: 100% 100%, 128px 12px, var\(--paper-strip-len\) var\(--wash-db\);/);
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/\n {4}top: calc\(0px - var\(--wash-box-dt\) - 20px\);\n/);
+    expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/);
+    expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
+    expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 256px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
   });
 });
