@@ -18,7 +18,7 @@ SERVER'S HELD UNIT (B), BUILT. THE LAW OF (4): what a share holds back to start 
 as what the page holds back is not drawn. (3b) THE COST OF A PLAIN READ, CURED: a read of one row computes one row, and every read's
 answer stays the same letter for letter. (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES. THE LAW OF (5): removing a house from a
 town frees nothing that was held back while it stood. (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The order's
-particulars came by message only; a successor asks the chair. STATUS: see the RESUME PLAN at the foot.
+particulars came by message only; a successor asks the chair. STATUS: (4) pushed and standing; CLOSED at (3b)'s start. See the RESUME PLAN at the foot.
 
 ## (4) THE SERVER'S HELD UNIT (B) (EDIT MODE 15)
 
@@ -1065,8 +1065,11 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 15 (seated at `0d358930d882`, on `fcfc832ca1a8`). DONE: (4) THE SERVER'S HELD UNIT (B) (the commit naming "(B) (EDIT MODE
-15)"; the chair reads it whole before the merge). NEXT IN ORDER: (3b) THE COST OF A PLAIN READ, CURED (ask the
+EDIT MODE 15 (seated at `0d358930d882`, on `fcfc832ca1a8`), CLOSED at (3b)'s start by the chair's word (this STATE's commit). DONE:
+(4) THE SERVER'S HELD UNIT (B) at `13796e3dc073`, read whole by the chair and standing; the lane joins the combined copy at `13796e3d` in
+merge 18. THE PARTICULARS OF (3b), (5) AND (7) COME FROM THE CHAIR BY MESSAGE ONLY: a successor asks the chair for them, builds nothing
+before it has them. Base figures on this tip (run by name): editModeSharedCopy 149 of 149; the 25 files under (4) above 477 of 478
+(servedReadCost's one case red, the same on the base: (3b)'s). NEXT IN ORDER: (3b) THE COST OF A PLAIN READ, CURED (ask the
 chair for its ruling of 11:41 UTC; `servedReadCost` is red on the base by its own count, the bound never raised), push alone, one
 message, go on; then (5) THE REMOVAL'S HELD LINES; then (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. Each: red
 first, plants, 225's sha256 equal after each, one push, one message to the chair.
