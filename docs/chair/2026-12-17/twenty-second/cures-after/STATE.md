@@ -111,12 +111,12 @@ A to Z entries print the store's operation manifest (`OPERATIONS` in `src/store/
 them by ONE switch, as the Gallery's Maps and Campaigns tabs are hidden (`galleryMapsCampaignsShown`): no tile, no section page, no A to
 Z entry, no search hit; the section's address draws what the Compendium draws for a section it does not have. DRAWN ONLY: the manifest,
 its generator (`scripts/generate-compendium-data.mjs`), the generated data and the store's completeness test stay unchanged. Red first;
-a plant; pictures old beside new of the Compendium's front page and its A to Z. NEXT.
+a plant; pictures old beside new of the Compendium's front page and its A to Z. DONE, push 81 (the section CURES AFTER 16).
 (4) (31), SECURITY CLASS, MEASURE FIRST, BY MESSAGE: a settlement saved during this visit shows no Sharing page until the Library's list
 is read. Measure on the built site and by the code: what the Sharing page draws for such a save before and after the Library is read,
 and whether "Hide all secrets" then starts on Yes; the file and the line that decide it. The smallest cure to name, not to build: after
 a save, the store's list holds the row as a Library read would. SEND THE MEASURE AND THE CURE BY MESSAGE; THAT MESSAGE ENDS THE TURN.
-Build nothing of (31) before the chair's word.
+Build nothing of (31) before the chair's word. NEXT.
 HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine` golden (stays red); the Gallery switch's
 first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded"
 banner (C5); the Guide's line naming Custom content under a plan; Mossgate's painting and the "Narrate" colour. vitest with
@@ -669,7 +669,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 80 | (this commit) | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
+| 81 | (this commit) | CURES AFTER 16: (32): the Compendium's Operations hidden by one switch (`compendiumOperationsShown`, `VITE_COMPENDIUM_OPERATIONS_SHOWN`): no tile, no section page, no A to Z entry, no search hit, no prerendered page or sitemap row; a half-row group of one tile takes one column; drawn only; cases red first, plants; 12 cases re-aimed; pictures old beside new |
+| 80 | `69c04bef4f31` | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
 | 79 | `3ce4ae7e5c59` | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
 | 78 | `3574aa340` (merge 16), `40e84d21b212` | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
 | 77 | `fc5e5781fd4e` | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
@@ -1383,6 +1384,40 @@ as named at pushes 68 and 77). Lint clean. PICTURES `pictures/n5c-letters/n5c-{i
 the lane's tip built; NEW below, after, built; at 1440 the tip's worst option pressed, "Village" or "Magic", and the pointer on its right
 neighbour; at 390 at rest with the tip's worst pressed, "Metropolis" or "Magic"; tool `tools/n5cLegible.pictures.mjs`). THIS LANE DOES
 NOT HOLD EVERYTHING OF THE COMBINED COPY: the chair takes the owner's pictures there.
+
+PUSH 81, (32), THE COMPENDIUM'S OPERATIONS, HIDDEN (the chair's word of 13:02 UTC, word for word in the RESUME PLAN; FOR STRIKING).
+THE SWITCH: `compendiumOperationsShown` in a file of its own, `src/lib/compendiumOperationsGate.js` (no imports), true only when the build
+carries `VITE_COMPENDIUM_OPERATIONS_SHOWN=true`, as `galleryMapsCampaignsShown` (outside a Vite build, the prerender and the sitemap, it
+reads `process.env`). A file of its own and not `launchGate.js`, because `launchGate.js` is in the first paint: the first paint's files
+measure 1,348,621 bytes on the built tip and after, unchanged. READERS: `src/components/CompendiumPanel.jsx` (the front page's tiles
+without Operations; `/compendium/operations` lands on the front page with its address replaced, as `/compendium/custom` does hidden;
+`?tab=operations` and `#operations` read as a removed tab or an unknown anchor); `src/components/compendium/CompendiumDashboard.jsx` (no
+operation in the A to Z; the loop's head kept as the store's walker reads it); `src/domain/compendium/searchIndex.js` (no operation entry:
+no search hit and no entry page, an operation's own address landing on the front page as an unknown entry does);
+`scripts/prerender-routes.mjs` and `scripts/generate-sitemap.mjs` (the section listed only while drawn); `public/sitemap.xml` regenerated
+by its own generator (80 rows out: the section and its 79 operations). A GAP CLOSED BY THE SMALLEST THING, FOR STRIKING: with the tile
+gone, "How it works" held "Living world" alone in a half-row of two columns, leaving an empty column before the A to Z at 1440;
+`src/styles/compendiumPage.css` (at 901 px and wider) gives a half-row group of ONE tile one column. DRAWN ONLY: the manifest, its
+generator, the generated data and the store's completeness test unchanged (asserted: the generated data still holds every operation).
+MEASURED ON THE BUILT SITE (`tools/c32Operations.measure.mjs`; `pictures/c32-operations-hidden/measure-{old,new}.txt`): OLD 11 tiles,
+`/compendium/operations` draws the section, the A to Z 148 entries of which 79 operations, a search for "Load" lists three operations;
+NEW 10 tiles, every address of the section lands on the front page, the A to Z 69 entries and none an operation, no search hit.
+THE CASE `tests/ui/compendiumOperationsHidden.test.jsx` (9 cases: the switch; hidden: no tile, the one-tile group's column, the section's
+address, an operation's address and the older forms, the A to Z, the search with the prerender and the sitemap, drawn only; shown:
+everything as it was): RED FIRST on the tip (the file does not load there: the switch's module is absent); green after, 9 of 9. PLANTS
+(one run): the index, the tiles, the A to Z and the one-tile rule each put back: 5 red; taken out, the four files' sha256 equal after.
+RE-AIMED (each with a RE-AIMED note, every other assertion kept): the Operations section read DRAWN (the switch set on before the modules
+load, and before each case where the file clears its stubs): `tests/ui/compendiumGrammar.test.jsx`, `compendiumHubNavigation`,
+`compendiumHubs`, `compendiumInstitutionSearch`, `compendiumOneOrder`, `compendiumPanel.smoke`, `compendiumEntryCensus`,
+`tests/components/compendiumShutDoorOperations.test.jsx`; the counts (SIGNED BY THE SEAT): `tests/ui/compendiumCustomHidden.test.jsx`,
+`tests/build/prerenderRoutes.test.js`, `tests/build/sitemap.test.js`, `tests/lib/doorsCuresSearchLines.test.js`. THE 134 TEST FILES THAT
+NAME THE PANEL, THE DASHBOARD, THE HUBS, THE INDEX, THE SEARCH, THE SITEMAP, THE PRERENDER, THE GATES, THE OPERATIONS OR THE SHEET, by name
+on the tip (worktree) and after: the same reds on both, none this unit's (`launchLock.upsells`, `compendiumSearch`, `houseNameCallers.scan`,
+`guideControls.guard`, `observedShapeReaders.walker` x6, and the four of push 80). Lint clean; the type ratchet holds. PICTURES
+`pictures/c32-operations-hidden/c32-{front,a-z}-{1440,390}-old-new.png` (OLD left, the lane's tip built; NEW right, after, built; tool
+`tools/c32Operations.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY. NAMED, NOT BUILT (a word, the chair's): the
+About page's mechanism band says the Compendium's "Operations" lists them all, its count and a link to `/compendium?tab=operations`, which
+now lands on the front page (`src/components/howto/AboutManifesto.jsx`).
 
 ## CURES AFTER 15
 
@@ -2506,6 +2541,11 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- ((32), CURES AFTER 16) The whole unit (the chair's word closing a gap). The switch in its own file, not `launchGate.js` (the first
+  paint). The prerender and the sitemap drop the section while hidden (a served page of it would be a section page). A half-row group of
+  one tile takes one column at 901 px and wider (the gap the hidden tile left). Twelve cases re-aimed: eight read the section drawn,
+  four counts.
+
 - ((5c), CURES AFTER 16) THE LETTERS WIN: Powers and Institutions no longer stand on one line at 1440; both wrap 4 + 3, a row of seven
   options held to 340 px (`compendiumPage.css`). The padding's two numbers changed in `CatalogTabs.jsx` (where push 77 put them), not in
   `compendiumPage.css` as the order named: a sheet cannot beat the Button's inline padding without `!important`. A pressed option turned
@@ -2555,6 +2595,11 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- ((32), CURES AFTER 16) Counts moved by exactly the rows the hidden section takes out: the Compendium's tiles 11 to 10 hidden and 12 to
+  11 with custom content shown (`compendiumCustomHidden`); the prerendered section pages 11 to 10 (`prerenderRoutes`); the sitemap's
+  section pages 11 to 10 (`sitemap`); the baked pages' anchor 200 to 140 (151 baked, 80 fewer: `doorsCuresSearchLines`);
+  `public/sitemap.xml` regenerated by its generator (80 rows out).
 
 - (CURES AFTER 11, C5) `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored OLD 481, NEW 480; the walk's floor
   OLD 1341, NEW 1340: the Library detail's one sized line left with its button.

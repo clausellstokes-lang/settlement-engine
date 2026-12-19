@@ -61,6 +61,12 @@
 .sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
 .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sg .cx-hub-groups .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3)); }
+/* a half-row group of ONE tile takes one column, so no empty column stands between it and the next group (CURES AFTER 16,
+   item (32): with the Operations tile hidden, "How it works" holds "Living world" alone) */
+@media (min-width: 901px) {
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) { grid-column: span 1; }
+  .sg .cx-hub-groups > section.cx-half:has(.cx-tiles > li:only-child) .cx-tiles { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 900px) {
   .sg .cx-hub-groups { grid-template-columns: 1fr; }
   .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: auto; }

@@ -130,9 +130,12 @@ describe('prerender — pure render (build head == runtime head, the single sour
 
   // The owner's word of 2026-11-10: each compendium section is its own page, so each
   // catalog section bakes its own head (the runtime's compendiumSectionHead).
+  // RE-AIMED (CURES AFTER 16, item (32)): eleven section pages before; the Operations section is prerendered only while the
+  // build draws it (lib/compendiumOperationsGate.js compendiumOperationsShown), hidden as the build stands, so ten, and it is absent.
   it('every compendium catalog section page bakes its own head', () => {
-    expect(PRERENDERED_SECTION_SLUGS).toHaveLength(11);
+    expect(PRERENDERED_SECTION_SLUGS).toHaveLength(10);
     expectAbsentWithAnchor(PRERENDERED_SECTION_SLUGS, 'custom', 'tiers', 'prerendered compendium sections');
+    expectAbsentWithAnchor(PRERENDERED_SECTION_SLUGS, 'operations', 'tiers', 'prerendered compendium sections');
     for (const slug of PRERENDERED_SECTION_SLUGS) {
       const html = renderSection(SHELL, slug);
       const h = compendiumSectionHead(slug);
