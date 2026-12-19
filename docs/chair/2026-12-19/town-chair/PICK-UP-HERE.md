@@ -77,16 +77,16 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 4. Where each lane stands (read every tip by name before you rely on it)
 
-- THE DOMAIN: lane/town-house-2026-12-18. Named to THE CHAIR at 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8; ONE MORE
-  PUSH IS ORDERED on it (the register's row for the red walker, and a table of the lint and security files run by
-  name): the newest TC entry names the tip after it. It holds the people's lane (lane/town-people-2026-12-18, merged,
+- THE DOMAIN: lane/town-house-2026-12-18 at 792a7dd090e4ec72bb2a290b2ce35a997b1ee56f (TC-19 point 2); no builder
+  seated; its reds for the merger in section 5a. It holds the people's lane (lane/town-people-2026-12-18, merged,
   not written again) and the fit's lane (closed). STATE and RESUME PLAN:
   docs/chair/2026-12-18/twenty-third/town-house/STATE.md and .../town-people/STATE.md on that lane. What it is:
   TC-9 point 7, TC-10, TC-11 points 3 to 5, TC-12 points 3 and 4, TC-14 points 3 to 5.
 - THE PAGES: lane/town-pages-2026-12-19 (base lane/edit-page-2026-12-18 at
   c6a8740e11d9785b6a7c6420edf44c1d017ccd12, then lane/edit-tabs-2026-12-18 at
-  a9a4f6122ce785799b422a603648f48abad3c688 and the domain, by plain merges). The institutions' adding page is built
-  (TC-13, TC-14); a fix push and then the crises' page are ordered. STATE and RESUME PLAN:
+  a9a4f6122ce785799b422a603648f48abad3c688 and the domain, by plain merges). Its tip: dc4f592dc2b009d0fe33b4ffd9257558dae17df5 (TC-19 point 2); no
+  builder seated. The institutions' adding page is built, its actions in the bookmark (TC-13 to TC-19); the crises'
+  page is next. STATE and RESUME PLAN:
   docs/chair/2026-12-19/town-chair/town-pages/STATE.md on that lane. The seating message
   seats/SEAT-TOWN-PAGES-1.txt beside this file is the brief for a successor on it (SECURITY CLASS BY GUARANTEE; the
   guarantee stands there letter for letter).

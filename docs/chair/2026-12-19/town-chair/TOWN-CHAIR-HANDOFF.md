@@ -750,3 +750,30 @@ town chair's bounds rules otherwise.
   - 5. THE ORDER FOR THE PAGES ON THE NEXT ACCOUNT: point 4; the crises' page by point 3 and the design in the pages'
     STATE; the trade goods' page; a new person and a person's one page with its bookmark; each to the first page's
     frame, Save then Cancel in the bookmark's Actions and nothing else there.
+- **TC-19 THE CLOSE OF THE FIRST TOWN CHAIR, ON THE CHAIR'S WORD OF 08:19 UTC. BOTH BUILDERS CLOSED. THE FINAL TIPS**
+  (written 08:24 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 08:19 UTC: the owner moved the week's stop and the program goes on; the first town chair,
+    its context near its line, closes now; a successor town chair is seated by THE CHAIR at once. In order: every
+    builder pushes what stands whole and green and closes; the pick-up file is written for the successor; the record
+    is pushed; one line goes to THE CHAIR with the record's sha and each town lane's tip.
+  - 2. THE FINAL TIPS, read by name at this writing:
+    THE DOMAIN: lane/town-house-2026-12-18 at 792a7dd090e4ec72bb2a290b2ce35a997b1ee56f. TOWN HOUSE 5 CLOSED there
+    (its last pushes after 627ea8a07a6067ba35361caa186b4ce2ca1d5cd8: the density register's one row at
+    6b0d945318b58cbf744f980e3a2741bc6de2b942, then STATE alone twice; none of the three read by the town chair
+    beyond the builder's reports).
+    THE PAGES: lane/town-pages-2026-12-19 at dc4f592dc2b009d0fe33b4ffd9257558dae17df5. TOWN PAGES 2 CLOSED there (its
+    pushes after 9ff9415f860f3e5bc5e3bbf6e1f3012c4f4cc2e4, which the town chair read: STATE and pictures alone, by
+    its word; not read by the town chair).
+    lane/town-people-2026-12-18 at 12cd8b0fd8cddcdc39c59c530d9438dc005c1503: merged into the domain, not written
+    again.
+  - 3. THE CHECK ON SAVE'S INK (TC-18 point 4) IS ANSWERED BY THE BUILDER'S MEASURE, no code changed: Save wears the
+    bookmark's rest ink at rest and Cancel's ink once a pick stands; picture 4 was retaken at both widths. NOT
+    VERIFIED by the town chair or THE CHAIR: the successor looks at the retaken picture
+    (docs/chair/2026-12-19/town-chair/town-pages/pictures/ on the pages' branch) and names it to THE CHAIR.
+  - 4. THE CORRECTION OF THIS CLOSE: the pick-up file as first pushed at 74fe8a4132b375b3b116adcb116a791c6dab727e
+    quoted a usage figure, which pushed text may not hold; it was taken out at
+    811d604ce2a48ae7dd42e77a2f170968ad97577b.
+  - 5. FOR THE SUCCESSOR TOWN CHAIR: PICK-UP-HERE.md beside this file, whole. NO BUILDER IS SEATED on either town lane.
+    The first unit to seat is a pages' builder on the pages' tip of point 2, by the order of TC-18 point 5 (the
+    Save picture looked at; THE CRISES' PAGE with its plus as THE CHAIR ruled it; trade goods; a new person and a
+    person's one page). The domain needs no builder until THE CHAIR's read or the merger sends work back.
