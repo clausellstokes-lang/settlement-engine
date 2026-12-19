@@ -1,0 +1,45 @@
+/* paperPop.css: A POP-UP'S PAPER (PAPER 3, unit (4); the owner's words of 2026-12-19, "For the entire website no straight
+   edges in the paper. Make it a mixture of fade and torn as we have done. Also no paper's fade or tear should look the same
+   as another's"; the twenty-third chair's word of 09:12 UTC). A pop-up that wears the mark (`.paper-pop`, with its own name
+   in `data-paper-pop`) keeps its box, its ground and every word where they stand; its line is laid aside (its border keeps
+   its width, transparent, in its own module), and its paper runs on past the box as a layer of its own (::before), in the
+   box's own ground, full at the box and fading outward across a band at each side, cut by the pages' four strips of edge
+   (src/styles/paperPopStrips.css, generated) each shifted by the pop-up's own number, so no two pop-ups, and no pop-up and
+   page, wear the same edge. Fixed images, rastered once; no filter; nothing moves. Imported by each pop-up's own module. */
+@import './paperPopStrips.css';
+
+.paper-pop {
+  /* the bands past the box: 80 px at every side */
+  --pop-dl: 80px;
+  --pop-dr: 80px;
+  --pop-dt: 80px;
+  --pop-db: 80px;
+  isolation: isolate;
+}
+/* each pop-up its own number: paperOffsets(`pop:<name>`) (src/design/paperNumber.js), held equal by tests/build/paperEdge.test.js */
+.paper-pop[data-paper-pop="feedback"] { --paper-ol: 380px; --paper-or: 1577px; --paper-ot: 586px; --paper-ob: 1797px; }
+.paper-pop[data-paper-pop="go-to"] { --paper-ol: 1893px; --paper-or: 67px; --paper-ot: 1950px; --paper-ob: 1688px; position: relative; }
+.paper-pop[data-paper-pop="how-it-was-made"] { --paper-ol: 1006px; --paper-or: 491px; --paper-ot: 286px; --paper-ob: 27px; }
+
+.paper-pop::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(-1px - var(--pop-dt));
+  bottom: calc(-1px - var(--pop-db));
+  left: calc(-1px - var(--pop-dl));
+  right: calc(-1px - var(--pop-dr));
+  background: inherit;
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--pop-dl) var(--paper-strip-len), var(--pop-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--pop-dt), var(--paper-strip-len) var(--pop-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
+
+@media print {
+  .paper-pop::before { content: none; }
+}

@@ -155,6 +155,27 @@
           mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
   will-change: transform;
 }
+/* ITS OWN EDGE (PAPER 3, unit (4); the owner's words of 2026-12-19, "no paper's fade or tear should look the same as
+   another's" and "seamlessly, not rushed"): the paper less the pages' four strips of edge (its file's `--paper-strip-*`,
+   P2), each shifted by its own number (paperOffsets('/gallery#gone'), src/design/paperNumber.js, held equal by
+   tests/build/paperEdge.test.js); at the desk its two sides drawn over bands 240 px wider, outward, as a reading page's
+   (siteWash.css, unit P5): the box, its words and their place stay as they stand. */
+.gv-gone__wash { --paper-ol: 1564px; --paper-or: 1978px; --paper-ot: 288px; --paper-ob: 649px; --gone-dl: var(--wash-dl); --gone-dr: var(--wash-dr); }
+@media (min-width: 601px) {
+  .gv-gone__wash { --gone-dl: calc(var(--wash-dl) + 240px); --gone-dr: calc(var(--wash-dr) + 240px); }
+}
+.gv-gone__wash::before {
+  left: calc(0px - var(--gone-dl)); right: calc(0px - var(--gone-dr));
+  -webkit-mask: none;
+          mask: none;
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--gone-dl) var(--paper-strip-len), var(--gone-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
 .sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
 .gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
 .sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }

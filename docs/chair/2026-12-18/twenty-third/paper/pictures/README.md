@@ -28,3 +28,9 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 
 - `forge-1440-ring-beside-layer.jpg`: a made draft at `/forge`, 1440 by 900; left the page as it stands (the card's
   ring), right the candidate injected in the browser (a layer of its own under the card). Nothing of it is built.
+
+## p4/ : the papers inside pages (PAPER 3, unit (4))
+
+- `CONTACT-SHEET-P4.jpg`: look here first. "How it was made", "Go to", "Feedback & support" and the Gallery's gone page at
+  1440, then "Go to", "Feedback & support" and the gone page at 390; the combined copy at `8b5130350a1a` left, new right.
+- `<paper>-<width>-old.jpg`, `<paper>-<width>-new.jpg`: each shot alone.

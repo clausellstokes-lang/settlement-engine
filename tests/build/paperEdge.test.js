@@ -215,3 +215,56 @@ describe('the parchment, on trial', () => {
     }
   });
 });
+
+// PAPER 3, unit (4): THE PAPERS INSIDE PAGES (the twenty-third chair's word of 09:12 UTC on 2026-12-19). The Gallery's gone
+// page and the pop-ups that showed a straight run (the census in STATE) each take an edge of their own: the strips of P2,
+// placed by each paper's own number, so no two alike; the pop-ups' strips come in a file of their own (they stand outside
+// every page's wash), written by the generator and checked with its files.
+const POPS = ['feedback', 'go-to', 'how-it-was-made'];
+describe('the papers inside pages, each its own edge', () => {
+  const readPop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
+  it('each pop-up is placed by its own number, and no two papers share a placing', () => {
+    const pop = readPop();
+    const keys = POPS.map((name) => {
+      const m = new RegExp(`\\[data-paper-pop="${name}"\\] \\{[^}]*--paper-ol: (\\d+)px; --paper-or: (\\d+)px; --paper-ot: (\\d+)px; --paper-ob: (\\d+)px;`).exec(pop);
+      expect(m, `${name}: its own placing`).not.toBeNull();
+      const o = paperOffsets(`pop:${name}`);
+      expect([m[1], m[2], m[3], m[4]].map(Number), `${name}: dealt from its own number`).toEqual([o.l, o.r, o.t, o.b]);
+      return [o.l, o.r, o.t, o.b].join(':');
+    });
+    const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
+    const g = /\.gv-gone__wash \{[^}]*--paper-ol: (\d+)px; --paper-or: (\d+)px; --paper-ot: (\d+)px; --paper-ob: (\d+)px;/.exec(gone);
+    expect(g, 'the gone page: its own placing').not.toBeNull();
+    const o = paperOffsets('/gallery#gone');
+    expect([g[1], g[2], g[3], g[4]].map(Number)).toEqual([o.l, o.r, o.t, o.b]);
+    expect(new Set([...keys, [o.l, o.r, o.t, o.b].join(':')]).size).toBe(POPS.length + 1);
+  });
+  it('each pop-up\'s paper past its box is cut by the four strips, the box\'s own ground inherited, and runs no filter', () => {
+    const pop = readPop();
+    expect(pop).toMatch(/@import '\.\/paperPopStrips\.css';/);
+    const body = /\.paper-pop::before \{([^}]*)\}/.exec(pop)?.[1] || '';
+    expect(body).toMatch(/background: inherit;/);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(body).toMatch(/mask-composite: subtract, add, add, add;?/);
+    expect(pop).not.toMatch(/filter\s*:/);
+    const strips = readFileSync(join(OUT_DIR, '..', 'paperPopStrips.css'), 'utf8');
+    const page = readFileSync(join(OUT_DIR, 'wash-terms.css'), 'utf8');
+    for (const side of ['l', 'r', 't', 'b']) {
+      const re = new RegExp(`--paper-strip-${side}: (url\\([^)]*\\));`);
+      expect(re.exec(strips)?.[1], `${side}: the pages' own strip`).toBe(re.exec(page)?.[1]);
+    }
+  });
+  it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
+    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
+    for (const [name, f] of Object.entries(files)) {
+      const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
+      expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
+      expect(src, f).toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+    }
+  });
+  it('the gone page draws its sides over the long fade and cuts its paper by the four strips', () => {
+    const gone = readFileSync(join(OUT_DIR, '..', '..', 'components', 'gallery', 'galleryVisit.css'), 'utf8');
+    expect(gone).toMatch(/\.gv-gone__wash::before \{[^}]*mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(gone).toMatch(/--gone-dl: calc\(var\(--wash-dl\) \+ 240px\);/);
+  });
+});
