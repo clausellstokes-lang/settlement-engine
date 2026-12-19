@@ -23,6 +23,7 @@
 import React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
+import { TIER_LABELS } from '../../src/components/new/design.js';
 
 // ── The controllable matchMedia fake (the shape tests/ui/authMobileReflow.test.jsx uses,
 //    which `useIsMobile`'s shared store reads through). `useIsMobile` memoizes ONE store per
@@ -109,7 +110,8 @@ describe('the library ledger at phone width', () => {
     // ⭐ AND THE FOLDED FACTS ARE STILL ON THE PAGE. Collapsing a ledger is not dropping a
     // column: the tier and the phase moved into the settlement cell.
     const text = container.textContent || '';
-    expect(text).toContain('town');
+    // RE-AIMED (CURES AFTER 1, L12): the cell prints the tier by its label (`TIER_LABELS`, "Town"), not the stored key.
+    expect(text).toContain(TIER_LABELS.town);
     expect(text).toContain('Saved');
   });
 

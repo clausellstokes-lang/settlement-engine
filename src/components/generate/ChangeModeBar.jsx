@@ -50,7 +50,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
       </Button>
       <span>·</span>
       <span id={nameId}>Designer mode</span>
-      <div role="group" aria-labelledby={nameId} className="cr-modes-group">
+      <div data-blot-set role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button
             key={o.id}

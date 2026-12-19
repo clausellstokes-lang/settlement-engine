@@ -18,7 +18,28 @@ const SAVES_KEY = 'dnd_settlement_saves';
 const WIDTHS = [1280, 1440];
 const LEAST = 36;
 
-/** The leftmost ink of the tab's page against the panel's left edge, in whole pixels. */
+// RE-AIMED BY THE CHAIR'S RULING OF 22:06 UTC ON 2026-12-18 (CURES BROWSER 3): THE CASE ASSERTS ITS OWN REASON, IN TWO ARMS. Where the
+// bookmarks stand inside the sheet (the box reaching over the sheet's left edge), the text begins at least 36 px in, so they clear every
+// word. Where the box stands open in the margin, outside the sheet, the text begins at the kit page's own inset (`.lk-page`'s side
+// padding, LOOK CHROME 1), and that inset equals the Overview's at the same width.
+
+/** Where the bookmarks' box stands against the sheet: 'inside' where it reaches over the panel's left edge, 'margin' where it stands
+ *  open wholly left of it, null where no box is drawn. */
+function placement() {
+  const panel = document.querySelector('[role="tabpanel"]');
+  const aside = document.querySelector('aside.lk-dr');
+  if (!aside || getComputedStyle(aside).display === 'none' || aside.getBoundingClientRect().width === 0) return null;
+  return aside.getBoundingClientRect().right > panel.getBoundingClientRect().left + 0.5 ? 'inside' : 'margin';
+}
+
+/** The kit page's own side inset on the open tab: its `.lk-page`'s left padding, measured from the panel's edge. */
+function pageInset() {
+  const panel = document.querySelector('[role="tabpanel"]');
+  const pg = panel.querySelector('.lk-page');
+  return pg.getBoundingClientRect().left - panel.getBoundingClientRect().left + parseFloat(getComputedStyle(pg).paddingLeft);
+}
+
+/** The leftmost ink of the tab's page against the panel's left edge (`raw`), and in whole pixels (`inside`). */
 function inkInside() {
   const panel = document.querySelector('[role="tabpanel"]');
   const edge = panel.getBoundingClientRect().left;
@@ -33,7 +54,7 @@ function inkInside() {
   for (const field of panel.querySelectorAll('textarea')) {
     ink = Math.min(ink, field.getBoundingClientRect().left + parseFloat(getComputedStyle(field).paddingLeft || '0'));
   }
-  return Math.floor(ink - edge);
+  return { inside: Math.floor(ink - edge), raw: ink - edge };
 }
 
 test.describe('THE NOTES TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
@@ -58,18 +79,31 @@ test.describe('THE NOTES TAB BEGINS ITS TEXT 36 PX INSIDE THE SHEET', () => {
     const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
     expect(id).toBeTruthy();
     const found = [];
+    const faults = [];
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/settlements/${encodeURIComponent(id)}`);
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+      await page.waitForTimeout(400);
+      const overviewInset = await page.evaluate(pageInset);
       await page.click('#sf-group-notes');
       for (const tab of ['dm_notes', 'ai_notes']) {
         await page.click(`#sf-tab-${tab}`);
         await expect(page.locator(`#sf-panel-${tab} textarea`)).toBeVisible();
-        found.push(`${width} ${tab}: ${await page.evaluate(inkInside)}`);
+        const where = await page.evaluate(placement);
+        const ink = await page.evaluate(inkInside);
+        const inset = await page.evaluate(pageInset);
+        expect(where, `${width} ${tab}: presence control: the bookmarks' box is drawn`).not.toBeNull();
+        if (where === 'inside') {
+          if (ink.inside < LEAST) faults.push(`${width} ${tab}: the box stands inside the sheet and the text begins ${ink.inside} px in (${LEAST} owed)`);
+        } else {
+          if (Math.abs(ink.raw - inset) > 1) faults.push(`${width} ${tab}: the box stands in the margin and the text begins ${ink.raw.toFixed(1)} px in, not at the page's inset ${inset.toFixed(1)}`);
+          if (Math.abs(inset - overviewInset) > 0.5) faults.push(`${width} ${tab}: the page's inset ${inset.toFixed(1)} is not the Overview's ${overviewInset.toFixed(1)}`);
+        }
+        found.push(`${width} ${tab}: ${where}`);
       }
     }
-    expect(found.filter((line) => Number(line.split(': ')[1]) < LEAST)).toEqual([]);
+    expect(faults).toEqual([]);
     expect(found).toHaveLength(4);
   });
 });

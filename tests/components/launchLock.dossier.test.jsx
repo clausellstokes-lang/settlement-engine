@@ -26,6 +26,7 @@
  * actionsPanelRelocation). The render setups here are the ones those suites use.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); mobile.value = false; });

@@ -67,6 +67,7 @@
 import { expect, test } from '@playwright/test';
 import { staticUrls } from '../scripts/generate-sitemap.mjs';
 import { BOTTOM_NAV_ATTR } from '../src/lib/chromeInsets.js';
+import { ABOUT_UNITS } from '../src/lib/aboutMapping.js';
 
 /** The narrowest common phone. Narrower than the 391px the walk used, deliberately. */
 test.use({ viewport: { width: 375, height: 812 } });
@@ -177,8 +178,9 @@ test.describe('phone layout — no horizontal overflow at 375px', () => {
     expect(ROUTES.length, 'the public route enumeration is empty — has ROUTES or the '
       + 'sitemap generator moved?').toBeGreaterThanOrEqual(8);
     expect(ROUTES, 'the landing page is not in the sweep').toContain('/');
+    // RE-AIMED (CURES BROWSER 1): Create's page is /forge since STRICT L 1 unit (F) (the owner's word of 2026-12-16).
     expect(ROUTES, 'the Create page — where the overflow was found — is not in the sweep')
-      .toContain('/create');
+      .toContain('/forge');
   });
 
   for (const route of ROUTES) {
@@ -481,6 +483,10 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     const clean = await unreachable(page);
     expect(clean.reachedEnd, reachEndReport('/', clean)).toBe(true);
     expect(clean.under, 'presence control: the landing is clean before the plant').toEqual([]);
+    expect(await page.evaluate((attr) => {
+      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      return !!a && getComputedStyle(a).visibility === 'hidden';
+    }, BOTTOM_NAV_ATTR), 'presence control: at the landing\'s own end the bar\'s "Scroll to top" seat stands hidden').toBe(true);
 
     const cleanHeight = clean.reachHeight;
     // A SEPARATE TASK from the plant below, so the scroll event this queues is dispatched
@@ -525,6 +531,11 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     });
 
     const planted = await unreachable(page);
+    // the bar's own "Scroll to top" seat, hidden at the landing's own end and shown at the grown page's end (below)
+    const arrowShown = await page.evaluate((attr) => {
+      const a = document.querySelector(`[${attr}] [aria-label="Scroll to top"]`);
+      return !!a && getComputedStyle(a).visibility === 'visible';
+    }, BOTTOM_NAV_ATTR);
     expect(planted.reachedEnd, reachEndReport('/ (with a late-growing block planted)', planted))
       .toBe(true);
     expect(
@@ -540,16 +551,20 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     expect(planted.under[0].name).toBe('PLANTED under the bar, after the growth');
     expect(planted.under[0].past, 'the plant sits under the bar by the bar\'s own height')
       .toBe(planted.barHeight);
+    // RE-AIMED (CURES BROWSER 1): on a phone the "Scroll to top" arrow is the bottom bar's last seat (CURES LOOK 1, unit (22)
+    // item 1, the chair's order of 01:18 UTC on 2026-12-16), so it is no longer one of the page's own controls; its arrival
+    // at the grown page's end is read from the bar's seat instead, which App.jsx shows at `y > 400`.
     expect(
       planted.pageControls,
-      'the page\'s own controls should be the clean landing plus the two plants plus exactly '
-      + 'one more. The third is the product\'s own "Scroll to top" affordance: App.jsx shows '
-      + 'it at `y > 400`, and the landing\'s own end is 281px, so it is absent from the clean '
-      + 'measurement and present once the plant has grown the page past three thousand. Its '
-      + 'arrival is itself evidence that the loop came to rest at the GROWN page\'s end and '
-      + 'not at the landing\'s own. A count of +2 here means the growth never happened; '
+      'the page\'s own controls should be the clean landing plus the two plants, and no more: '
       + 'anything larger means the page gained a control this control does not know about.',
-    ).toBe(clean.pageControls + 3);
+    ).toBe(clean.pageControls + 2);
+    expect(
+      arrowShown,
+      'the bar\'s "Scroll to top" seat shows at `y > 400` and the landing\'s own end is 281px, so it is hidden at the '
+      + 'clean measurement and shown once the plant has grown the page past three thousand. Its arrival is itself '
+      + 'evidence that the loop came to rest at the GROWN page\'s end and not at the landing\'s own.',
+    ).toBe(true);
   });
 });
 
@@ -844,19 +859,22 @@ test.describe('phone layout: the Surveyor tab shows its own words at 390px', () 
     // The guide's cards measured under the tab at rest: each card's four inset corners are its own.
     await page.goto('/about/guide');
     await settle(page, '/about/guide');
-    const cards = await page.evaluate(() => {
+    // RE-AIMED (CURES BROWSER 1): the two index links read the units' headings since STRICT I 1 (the Guide built by its
+    // table; "Quick start" and "Power user" became "Forge your first settlement" and "Shape a settlement").
+    const CARD_NAMES = ['quick', 'power'].map((id) => ABOUT_UNITS.find((u) => u.id === id).heading);
+    const cards = await page.evaluate((names) => {
       const out = {};
       for (const a of document.querySelectorAll('a')) {
         const name = (a.textContent || '').trim();
-        const key = ['Quick start', 'Power user'].find((k) => name.startsWith(k));
+        const key = names.find((k) => name.startsWith(k));
         if (!key || out[key]) continue;
         const r = a.getBoundingClientRect();
         const own = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && (el === a || a.contains(el)); };
         out[key] = [own(r.left + 2, r.top + 2), own(r.right - 2, r.top + 2), own(r.left + 2, r.bottom - 2), own(r.right - 2, r.bottom - 2)];
       }
       return out;
-    });
-    expect(Object.keys(cards).sort(), 'the guide no longer draws the two cards the tab lay over').toEqual(['Power user', 'Quick start']);
+    }, CARD_NAMES);
+    expect(Object.keys(cards).sort(), 'the guide no longer draws the two cards the tab lay over').toEqual([...CARD_NAMES].sort());
     for (const [key, corners] of Object.entries(cards)) {
       expect(corners, `a corner of the guide's "${key}" card is under the tab`).toEqual([true, true, true, true]);
     }
@@ -966,11 +984,12 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await rest();
       await page.locator('a[href="/compendium/tiers"]').first().click();
       await check('a compendium section');
-      await tapBack('a compendium section', 'Back');
+      // RE-AIMED (CURES BROWSER 1): the Compendium's way back reads "Back to the Compendium" (STRICT E 1)
+      await tapBack('a compendium section', 'Back to the Compendium');
       // 2. A compendium entry, opened by its address as a link is followed.
       await page.goto('/compendium/tier-thorp');
       await check('a compendium entry');
-      await tapBack('a compendium entry', 'Back');
+      await tapBack('a compendium entry', 'Back to the Compendium');
       // 3. A gallery hub.
       await page.goto('/gallery/at-war');
       await check('a gallery hub');
@@ -987,7 +1006,9 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
       await page.getByRole('button', { name: /Saved to Library/ }).waitFor({ timeout: 15_000 });
       await rest();
-      await tapBack('a made settlement', 'Back');
+      // RE-AIMED (CURES BROWSER 1): a made draft's bar draws no "Back" (DRAFT ACTIONS 8, S4; its way back to the form is the
+      // box's "Change settings"; e2e/draft-bar-name-first.spec.js): nothing of the page for the tab to cover there
+      expect(await centreOf('Back'), 'a made settlement: the bar draws no way back').toBeNull();
       // 5. A saved settlement opened from the Library.
       const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).name);
       expect(saved, 'anti-vacuity: the settlement was saved').toBeTruthy();
@@ -1019,7 +1040,9 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
  * Escape listener on the document shut the menu with the panel, so the control was gone and the
  * focus fell to the page's body. Red at c12f558f45.
  */
-test.describe('phone layout: the draft\'s "How this was simulated" keeps the focus at 390px', () => {
+// RE-AIMED (CURES BROWSER 1): the control, its panel and its tooltip read "How it was made" since PLAIN DOSSIER 1 unit 2, row D1
+// (it read "How this was simulated").
+test.describe('phone layout: the draft\'s "How it was made" keeps the focus at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test('SIM-FOCUS: from the draft\'s menu the keyboard opens the panel, and Escape or its close hands the focus back', async ({ page }) => {
@@ -1046,16 +1069,21 @@ test.describe('phone layout: the draft\'s "How this was simulated" keeps the foc
       const a = document.activeElement;
       return a === document.body ? 'the page\'s body' : (a?.getAttribute('aria-label') || a?.textContent || '').trim();
     });
-    const panel = page.getByRole('dialog', { name: 'How this was simulated' });
-    const menu = page.getByRole('menu', { name: 'Draft actions' });
+    const panel = page.getByRole('dialog', { name: 'How it was made' });
+    // RE-AIMED (CURES BROWSER 1): on a phone the draft's actions stand in the docked row's "Actions" menu, the box's own
+    // lines in the box's order (DRAFT ACTIONS 7 S3, X-4 point 2 (c); src/components/organic/DossierRail.jsx), where the
+    // toolbar's "More draft actions" menu held them. The keyboard opens it and walks its lines to the control.
+    const menu = page.locator('.lk-dr-row__menu');
+    const opener = page.locator('.lk-dr-row__more > summary');
 
-    await page.getByRole('button', { name: 'More draft actions', exact: true }).focus();
+    await opener.focus();
     await page.keyboard.press('Enter');
-    await expect(menu).toHaveCount(1);
+    await expect(menu).toBeVisible();
     // The control is drawn lazily; the walk begins once it stands in the menu.
-    await expect(menu.getByRole('button', { name: 'How this was simulated' })).toBeVisible();
-    await page.keyboard.press('Tab');
-    expect(await focused(), 'the keyboard does not reach the control from the menu').toBe('How this was simulated');
+    await expect(menu.getByRole('button', { name: 'How it was made' })).toBeVisible();
+    const lines = await menu.locator('button, a[href]').count();
+    for (let i = 0; i < lines && (await focused()) !== 'How it was made'; i += 1) await page.keyboard.press('Tab');
+    expect(await focused(), 'the keyboard does not reach the control from the menu').toBe('How it was made');
 
     for (const shut of ['Escape', 'its close']) {
       await page.keyboard.press('Enter');
@@ -1064,7 +1092,7 @@ test.describe('phone layout: the draft\'s "How this was simulated" keeps the foc
       if (shut === 'Escape') await page.keyboard.press('Escape');
       else await panel.getByRole('button', { name: 'Close', exact: true }).press('Enter');
       await expect(panel, `${shut} did not shut the panel`).toHaveCount(0);
-      expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How this was simulated');
+      expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How it was made');
     }
   });
 });

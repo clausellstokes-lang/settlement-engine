@@ -1,0 +1,17 @@
+/**
+ * config/bookmarkLines.js: TWO SWITCHES OF THE BOOKMARK'S ACTIONS (EDIT PAGE 6, unit (A); the owner's words of about 04:49 UTC
+ * on 2026-12-19, ordered by the twenty-third chair at 04:58 UTC). Each is closed for release, follows no other switch, and is a
+ * constant of the code, not a flag of the flag registry, so that no address and no stored setting can open it. The owner opens
+ * one by its one line.
+ *
+ * CANONIZE_LINE_SHOWN ("Gide the canonize for campaign but to"): while closed, no control whose words are the line
+ * `detail.canonizeCta` is drawn (`settlement/NextActionRail.jsx :: computeItems`, the one source of the bookmark's box and of
+ * its docked row). Nothing else of a town's standing changes: no handler, gate or stored value is touched.
+ *
+ * FULL_EDITOR_LINE_SHOWN ("Why is there an edit and full editor button? That's highly redundant"): while closed, the paid
+ * editor's line "Full editor" is drawn for no one (`organic/DossierRail.jsx`, `organic/editModeVerbs.jsx`). Nothing of the
+ * gate changes: who may edit, the purchase's window and every check stay; only the line is not drawn. While the paid editor's
+ * mode is on, its line "Stop Editing" is still drawn.
+ */
+export const CANONIZE_LINE_SHOWN = false;
+export const FULL_EDITOR_LINE_SHOWN = false;

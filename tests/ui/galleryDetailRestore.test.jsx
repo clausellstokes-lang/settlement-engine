@@ -9,12 +9,14 @@
  * Heavy children are stubbed so the pin isolates GalleryDetail's own chrome.
  */
 import { describe, test, expect, afterEach, vi } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, waitFor } from '@testing-library/react';
 
 let mobile = false;
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => mobile }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
-vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => null }));
+// The dossier is stubbed; the stub keeps the rail the page hands it, so a case can read the page's own acts.
+const handed = vi.hoisted(() => ({ rail: null }));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: (p) => { handed.rail = p.rail; return null; } }));
 vi.mock('../../src/components/gallery/GalleryComments.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryMoreByCreator.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () => null }));
@@ -38,7 +40,7 @@ const baseDossier = {
   voteState: {}, reactionState: {},
 };
 
-afterEach(() => { cleanup(); mobile = false; state.savedSettlements = []; });
+afterEach(() => { cleanup(); mobile = false; state.savedSettlements = []; handed.rail = null; });
 
 describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
   // RE-AIMED (GALLERY VISITOR 1, (45)(b); the owner's word of about 05:40 UTC on 2026-12-16, "No:" to the visitor page keeping
@@ -48,6 +50,11 @@ describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
     const GalleryDetail = (await import('../../src/components/gallery/GalleryDetail.jsx')).default;
     const { container } = render(<GalleryDetail dossier={baseDossier} auth={{ user: { id: 'u1' }, tier: 'anon' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
     expect(screen.queryByRole('button', { name: /forge your own/i })).toBeNull();
+    // positive control: the page's own acts are handed to the dossier, and the list begins with Like (no first line)
+    await waitFor(() => expect(handed.rail?.visit?.acts?.length, 'the page handed its acts').toBeGreaterThan(0));
+    expect(handed.rail.visit.acts.map((a) => a.id)).toEqual(expect.arrayContaining(['gv-vote', 'gv-copy']));
+    expect(handed.rail.visit.acts[0].id, 'the list begins with Like').toBe('gv-vote');
+    // anchored: the page's acts are asserted above to be handed and to begin with Like, so no forge line stands among them
     expect(container.textContent).not.toMatch(/forge your own/i);
   });
 

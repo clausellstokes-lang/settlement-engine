@@ -23,11 +23,12 @@ import { AuthPageShell, Input } from '../../src/components/auth/authUI.jsx';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe('AuthPageShell — the wordmark home link (#7)', () => {
-  test('renders the wordmark as a crawlable /create anchor that navigates on click', () => {
+  // RE-AIMED (CURES AFTER 7): STRICT L 1 unit (F), "Create" becomes "Forge": the page's address is /forge (/create its alias)
+  test('renders the wordmark as a crawlable /forge anchor that navigates on click', () => {
     render(<AuthPageShell title="Sign in">form</AuthPageShell>);
     const home = screen.getByRole('link', { name: /SettlementForge home/i });
     // Crawlable + middle-click-friendly: a real href, not a bare button.
-    expect(home.getAttribute('href')).toBe('/create');
+    expect(home.getAttribute('href')).toBe('/forge');
     fireEvent.click(home);
     // Click is intercepted into the SPA navigator (default navigation suppressed).
     expect(navigate).toHaveBeenCalledWith('generate');

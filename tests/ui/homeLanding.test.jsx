@@ -180,11 +180,16 @@ describe('HomeLanding — scrollable landing', () => {
     for (const section of cream) {
       expect(section.style.paddingBottom, `${section.id} tail height`).toBe(`${tailPx}px`);
       const style = renderedStyle(section);
-      expect(style.WebkitMaskImage, `${section.id} carries the prefixed mask too`).toBe(style.maskImage);
-      expect(style.maskImage, `${section.id} fades its tail`).toMatch(new RegExp(`^linear-gradient\\(.+ calc\\(100% - ${tailPx}px\\), transparent\\)$`));
+      // RE-AIMED (LANDING FOG 1, the owner's order of 2026-12-19): the tail no longer fades by a straight mask on the
+      // scene; the scene hands its tail's height to its fog bank (siteLate.css, THE LANDING'S FOG), whose foot thins
+      // from the tail's top through the scene's outline. e2e/landing-fog.spec.js measures what the browser paints.
+      expect(style['--sf-tail'], `${section.id} hands its tail to the fog`).toBe(`${tailPx}px`);
+      expect(style.maskImage, `${section.id} draws no straight mask of its own`).toBeUndefined();
+      expect(style.WebkitMaskImage, `${section.id} draws no prefixed straight mask`).toBeUndefined();
     }
     const closer = container.querySelector('#closer');
     expect(renderedStyle(closer).maskImage).toBeUndefined();
+    expect(renderedStyle(closer)['--sf-tail']).toBeUndefined();
     const grids = [...container.querySelectorAll('#forge > .sf-home-sheet > div, #realm > .sf-home-sheet > div')].filter((el) => /380px/.test(el.style.gridTemplateColumns));
     expect(grids.length).toBe(2);
     for (const grid of grids) {
@@ -638,6 +643,8 @@ describe('HomeLanding: the free line is its sentence alone; the way to the plans
       expect(free.textContent).toBe('Free. No account needed.');
       expect(within(free).queryAllByRole('button')).toHaveLength(0);
       expect(landing.voice.pricingLink).toBeUndefined();
+      expect(container.querySelector('.sf-landing-hero').textContent, 'positive control: the hero holds its reassurance').toContain(landing.hero.reassure);
+      // anchored: the line above proves the hero's text was read
       expect(container.querySelector('.sf-landing-hero').textContent).not.toMatch(/pricing/i);
       if (isMobile) return;
       await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
@@ -832,6 +839,7 @@ describe("HomeLanding: the closing heading is today's (the owner's veto of 2026-
     expect(h2.firstChild.nodeType).toBe(3);
     expect(h2.textContent).toBe(landing.closer.h2);
     // The base 6fbd84e61's style, and nothing more: no text-wrap of step 7.
+    // anchored: the same heading's style is asserted on the next line, size, weight and leading
     expect(h2.getAttribute('style')).not.toMatch(/text-wrap/);
     expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['44px', '600', '1.15']);
   });
@@ -849,6 +857,8 @@ describe("HomeLanding: the Realm's paragraph is the ruled line (the strict pass,
     expect(landing.realm.body2).toBeUndefined();
     const panel = screen.getByText(ruled).parentElement;
     expect([...panel.querySelectorAll('p')].map((p) => p.textContent)).toEqual([ruled]);
+    expect(container.querySelector('#realm').textContent, 'positive control: the realm prints the ruled line').toContain(ruled);
+    // anchored: the line above proves the realm's text was read
     expect(container.querySelector('#realm').textContent).not.toContain('Then advance time.');
   });
 });
@@ -941,6 +951,7 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
     const { container } = renderLanding({ isMobile: false });
     expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.cta })).toBeTruthy();
     expect(container.querySelector('a[href="#forge"]')).toBeNull();
+    // anchored: the hero's button is asserted in the same hero two lines above
     expect(container.querySelector('.sf-landing-hero').textContent).not.toMatch(/follow the road/i);
     expect(landing.hero.scrollCue).toBeUndefined();
     expect(container.querySelector('.sf-landing-hero svg')).toBeNull();
@@ -951,12 +962,16 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
       // At a desk the below fold mounts: its "No account needed" is a line of the signed-in face too.
       if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+      // anchored: the hero's member button is asserted on this same render below
       expect(container.textContent).not.toContain(landing.hero.reassure);
+      // anchored: the hero's member button is asserted on this same render below
       expect(container.textContent).not.toMatch(/No account needed/);
       // anchored: the hero's first button is drawn on the same render, in the member's words (part two, row M1).
       expect(within(container.querySelector('.sf-landing-hero')).getByRole('button', { name: landing.hero.ctaMember })).toBeTruthy();
       // The visitor's limit is not drawn for a member (part two, row M3), nor the closer's "first".
+      // anchored: the hero's member button is asserted on this same render above
       expect(container.textContent).not.toContain(forgeCeiling());
+      // anchored: the hero's member button is asserted on this same render above
       expect(container.textContent).not.toContain(landing.hero.cta);
       expect(within(container.querySelector('.sf-landing-hero')).queryByText(/pricing/i)).toBeNull();
     });
@@ -998,6 +1013,7 @@ describe('HomeLanding: the Gallery\'s copy line stands over the published rows a
     // anchored: the curated strip is asserted present on this same render
     expect(await screen.findByRole('heading', { name: 'Sample settlements' })).toBeTruthy();
     const commons = container.querySelector('#commons');
+    // anchored: the strip's heading is asserted above on this same render
     expect(commons.textContent).not.toContain(line);
     // the strip's own teasers stand inside its own section; nothing of the app's stands between the heading and it
     const lead = [...commons.querySelectorAll('p')].filter((p) => !p.closest('section section'));
@@ -1015,7 +1031,9 @@ describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const sizes = [...container.querySelectorAll('*')].map((el) => el.style.fontSize).filter(Boolean);
     expect(sizes.length).toBeGreaterThan(10);
+    // anchored: sizes is asserted above to hold more than ten
     expect(sizes).not.toContain('14.5px');
+    // anchored: sizes is asserted above to hold more than ten
     expect(sizes, 'the narrated passage is card prose, as the sample\'s').not.toContain('16px');
     expect(screen.getByText(landing.hero.sub).style.fontSize).toBe('17px');
     expect(screen.getByText(landing.forge.body).style.fontSize).toBe('17px');

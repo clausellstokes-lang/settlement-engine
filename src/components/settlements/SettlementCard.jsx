@@ -32,6 +32,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
@@ -585,13 +586,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   {menuOpen && (
                     <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER_STRONG}`, minWidth:200, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
                       {/* Canonize (draft → canon) or a static Canon marker. */}
-                      {!isCanon ? (
+                      {/* HIDDEN WHILE THE CANONIZE SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1b)) */}
+                      {!isCanon ? (CANONIZE_LINE_SHOWN && (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
                           icon={<BookMarked size={13} color={GOLD}/>}
                           style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                           Canonize
                         </Button>
-                      ) : (
+                      )) : (
                         <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'6px 8px', fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:GOLD_TXT }}>
                           <BookMarked size={12}/> Canon. Names locked
                         </div>

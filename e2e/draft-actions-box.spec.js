@@ -13,6 +13,7 @@
  * (5) A DIALOG A CONTROL OPENS FROM THE BOX stands over the page: the export's sheet is the topmost element at its centre.
  */
 import { test, expect } from '@playwright/test';
+import { BUY_THIS_DOSSIER_ON } from '../src/config/buyThisDossier.js';
 
 const AUTH = (o) => ({
   user: { id: 'mock-draft-actions', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
@@ -32,7 +33,9 @@ async function madeDraft(page, viewport, auth = null) {
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, auth);
   }
   await page.goto('/create');
-  await page.getByRole('button', { name: /^Forge a town/ }).click();
+  // RE-AIMED (CURES BROWSER 1): signed out the title is the one gold button "Forge a settlement" (CURES LOOK 3, unit (27));
+  // a member's forge reads "Forge a town"
+  await page.getByRole('button', auth ? { name: /^Forge a town/ } : { name: 'Forge a settlement', exact: true }).click();
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
   await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
 }
@@ -172,9 +175,14 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
       await list.getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
       if (docked && !(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
-      await expect(list.getByRole('button', { name: 'Unlock exports' })).toBeVisible();
+      // RE-AIMED TO THE SWITCH (CURES BROWSER 1): the purchase line is "Buy this dossier"'s, hidden for release by
+      // src/config/buyThisDossier.js (CURES LOOK B 3, unit (64), the owner's word of 2026-12-16): while it is off no line
+      // is drawn for it, and the saved lines are measured; turned on, the purchase line is measured as it stood.
+      if (BUY_THIS_DOSSIER_ON) await expect(list.getByRole('button', { name: 'Unlock exports' })).toBeVisible();
+      else await expect(list.getByRole('button', { name: 'Unlock exports' }), 'the purchase is hidden: no line for it').toHaveCount(0);
       const saved = await lines(page);
-      expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock exports');
+      if (BUY_THIS_DOSSIER_ON) expect(saved.map((x) => x.words), 'positive control: the purchase line after the save is measured').toContain('Unlock exports');
+      else expect(saved.map((x) => x.words).some((w) => /Saved to Library/.test(w)), 'positive control: the saved line is measured').toBe(true);
       for (const x of saved) expect(x, `saved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
     });
   }

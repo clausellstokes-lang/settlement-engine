@@ -65,8 +65,9 @@
  * except the ONE that is, which is named with its arithmetic.
  *
  * THE CENSUS, BY VERDICT, so a reader can check the paragraph above against the rows
- * rather than trusting it: 20 rows = 13 one-source + 3 derived + 3 layout + 1 reported (the switch of the Economics tab took
- * out its seven: five derived, two one-source).
+ * rather than trusting it: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported (the switch of the Economics tab took
+ * out its seven: five derived, two one-source; LOOK WORLD A 1 and TABS SWITCH F 1 took three more; the walk widened to the
+ * kit's JSX Rating and the timeline's ticks brought two back, CURES AFTER 8, 2026-12-18).
  * (The sentence above said "the two that are" and had done since before the §934.29
  * consist cured `overview-power-fill`; REPORTED_DISAGREEMENTS below has held exactly
  * one member since, and ARM 5 pins it. A docstring figure nothing asserts is the
@@ -158,6 +159,25 @@ const CHART_CENSUS = Object.freeze([
   // ── POWER
   // `power-standing-rung` (the ladder's rung bar and its figure) left with the old Power tab's code at its switch (TABS
   // SWITCH F 1): the rebuilt tab draws a rung as the kit's Rating, its measure alone and no figure (E-66 point 4).
+  // A RUN THAT PRINTS NO FIGURE (CURES AFTER 8, the chair's ruling of 22:55 UTC on 2026-12-18): the rung is drawn as
+  // `<Rating word={null} level={Math.round(rung.standing * 100)} />`, with no word and no figure beside it, so there is
+  // nothing for it to disagree with and it takes no row. It is PINNED below (THE RUNG ARM): the day a word or a figure is
+  // printed beside it, the detector discovers it and ARM 1 reds until it has a row.
+  {
+    // BROUGHT BACK BY THE WIDENED WALK (CURES AFTER 8, the chair's rulings of 22:55 and 23:08 UTC on 2026-12-18): the kit's
+    // Rating drawn in JSX, the run beside the word.
+    id: 'power-legitimacy-rating',
+    path: 'src/components/new/tabs/PowerTab.jsx', dim: 'level',
+    drawn: 'leg.score',
+    figure: 'leg.label',
+    verdict: 'reported',
+    why: 'THE WORD IS STORED AT BIRTH AS THE BAND OF THE SCORE; LATER WRITERS MOVE THE SCORE AND KEEP THE WORD.'
+      + ' factionDynamics.js computePublicLegitimacy stores `label: band.label` from `legitimacyBandFor(score)`;'
+      + ' eight tick writers (worldPulse momentum, upswing, commons voice, generosity, traditions, religion state,'
+      + ' assize, events/mutateWorld) write `{ ...pl, score: nextScore }` and keep the stored label, so the Power tab'
+      + ' draws the stored word beside the moved score: born 46 "Tolerated", one tick of -2 draws 44 beside "Tolerated"'
+      + ' where the band of 44 is "Contested". The cure is the page\'s read (the chair\'s ruling of 23:08 UTC).',
+  },
   {
     id: 'power-strata-distribution',
     path: 'src/components/new/tabs/power/PowerStrata.jsx', dim: 'flex',
@@ -201,6 +221,22 @@ const CHART_CENSUS = Object.freeze([
   },
   // ── HISTORY: the strip is the kit's timeline since LOOK WORLD A 1 (2026-12-14); its ticks are placed through the
   // kit's own custom property, and the place and the printed age stay one arithmetic (historyView.js :: timelineOf).
+  {
+    // BROUGHT BACK BY THE WIDENED WALK (CURES AFTER 8, the chair's ruling of 22:55 UTC on 2026-12-18): the tick's place
+    // (`at`, the share of the track) and its label (`words`, the years ago) are minted together in the view leaf from one
+    // field, `yearsAgo`: the place as (age - yearsAgo) / age, clamped, the label as `${yearsAgo}y`. `through` pins the place.
+    id: 'history-timeline-tick',
+    path: 'src/components/new/tabs/HistoryTab.jsx', dim: 'at',
+    drawn: 'p.at',
+    figure: 'p.words',
+    verdict: 'derived',
+    via: {
+      module: 'src/components/new/tabs/historyView.js',
+      symbol: 'timelineOf',
+      field: 'at: te.pct / 100, open: te.open, words: `${te.yearsAgo}',
+      through: { module: 'src/components/new/tabs/historyView.js', link: 'Math.round(((age - te.yearsAgo) / age) * 100)' },
+    },
+  },
   // ── THE GRANARY GAUGE (engine sections)
   {
     id: 'granary-gauge',
@@ -322,6 +358,9 @@ const CHART_CENSUS = Object.freeze([
  */
 const REPORTED_DISAGREEMENTS = Object.freeze([
   'overview-food-security-bar',
+  // GROWN 1 → 2 by the chair's ruling (A) of 23:08 UTC on 2026-12-18 (CURES AFTER 8): found by the widened walk; its cure,
+  // the page reading the band of the score, is ordered as its own unit, which takes it out of this set when it lands.
+  'power-legitimacy-rating',
 ]);
 
 // ── THE DETECTOR (shared by the live walk and the anti-vacuity plants) ────────
@@ -391,6 +430,31 @@ function scanChartSites(source, path) {
     const value = level.value;
     if (!value || isLiteral(value) || isLiteralChoice(value) || (value.type === 'Identifier' && value.name === 'undefined')) return;
     found.push({ path, dim: 'level', drawn: oneLine(source.slice(value.range[0], value.range[1])), line: value.loc.start.line });
+  });
+  // THE KIT'S RATING DRAWN IN JSX (CURES AFTER 8, the chair's ruling of 22:55 UTC on 2026-12-18): `<Rating word={w} level={x} />`
+  // is the same run beside the same word as the register row above, handed as attributes. A computed level beside a word that
+  // is not a literal null is a chart; a word of null prints no figure (the rung, pinned below as a run with no figure).
+  visit(ast, (node) => {
+    if (node.type !== 'JSXOpeningElement') return;
+    const attr = (name) => node.attributes.find((a) => a.type === 'JSXAttribute' && a.name?.name === name);
+    const level = attr('level'); const word = attr('word');
+    if (!level || !word) return;
+    const value = level.value?.type === 'JSXExpressionContainer' ? level.value.expression : null;
+    if (!value || isLiteral(value) || isLiteralChoice(value) || value.type === 'JSXEmptyExpression') return;
+    const said = word.value?.type === 'JSXExpressionContainer' ? word.value.expression : word.value;
+    if (!said || (isLiteral(said) && said.value === null)) return;
+    found.push({ path, dim: 'level', drawn: oneLine(source.slice(value.range[0], value.range[1])), line: value.loc.start.line });
+  });
+  // THE KIT'S TIMELINE TICK (the same ruling): the kit's Timeline places each tick by its `at` (a share of the track, drawn as
+  // `--lk-at`) beside its `label`; an object handing a computed `at` beside a `label` is a drawn proportion.
+  visit(ast, (node) => {
+    if (node.type !== 'ObjectExpression') return;
+    const keyOf = (p) => (p.type === 'Property' && !p.computed ? (p.key?.name ?? p.key?.value) : null);
+    const at = node.properties.find((p) => keyOf(p) === 'at');
+    if (!at || !node.properties.some((p) => keyOf(p) === 'label')) return;
+    const value = at.value;
+    if (!value || isLiteral(value) || isLiteralChoice(value)) return;
+    found.push({ path, dim: 'at', drawn: oneLine(source.slice(value.range[0], value.range[1])), line: value.loc.start.line });
   });
   return found;
 }
@@ -539,7 +603,11 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
   });
 
   it('ARM 1b — the census is non-trivial and every row is well-formed', () => {
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(20);
+    // SET TO THE LIVE COUNT, 20 → 19 (CURES AFTER 8, 2026-12-18, the chair's ruling of 22:55 UTC, after the walk was widened):
+    // LOST `history-timeline-dot` and `history-timeline-year-label` (LOOK WORLD A 1, `d09b37a12`, merge 56) and
+    // `power-standing-rung` (TABS SWITCH F 1, `76976ceea`, merge 65); BROUGHT BACK by the widening `power-legitimacy-rating`
+    // and `history-timeline-tick`. 17 + 2 = 19.
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(19);
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -578,7 +646,10 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 4 — a derived run comes through a leaf that reads the figure’s own field', () => {
     const derived = CHART_CENSUS.filter((r) => r.verdict === 'derived');
-    expect(derived.length).toBeGreaterThanOrEqual(3); // THE SWITCH: 5 to 3, the five derived rows of the food bar left with the bar
+    // THE SWITCH: 5 to 3, the five derived rows of the food bar left with the bar. SET TO THE LIVE COUNT, 3 → 2 (CURES AFTER 8,
+    // 2026-12-18, the chair's ruling of 22:55 UTC, after the walk was widened): LOST the two History rows (LOOK WORLD A 1,
+    // `d09b37a12`, merge 56); BROUGHT BACK `history-timeline-tick`. 1 + 1 = 2.
+    expect(derived.length).toBeGreaterThanOrEqual(2);
     for (const row of derived) {
       const consumer = codeOf(row.path);
       expect(consumer.includes(row.via.symbol), `${row.id}: ${row.path} no longer reads ${row.via.symbol}`).toBe(true);
@@ -644,6 +715,35 @@ describe('guard-the-guard: the detector and the agreement predicate are not vacu
     ].join('\n');
     // anchored: the same detector discovers the computed row just above, so empty here measures the form, not the walk.
     expect(scanChartSites(literal, 'src/inert.jsx')).toEqual([]);
+  });
+
+  it('THE KIT\'S RATING IN JSX: a computed level beside a word is discovered; a literal level or a null word is not', () => {
+    const drawn = "export const R = () => <Rating word={leg.label} level={leg.score} />;";
+    expect(scanChartSites(drawn, 'src/planted.jsx').map((s) => `${s.dim}|${s.drawn}`)).toEqual(['level|leg.score']);
+    const inert = [
+      "export const A = () => <Rating word={w} level={40} />;",
+      "export const B = () => <Rating word={null} level={Math.round(r.standing * 100)} />;",
+      "export const C = () => <Rating level={r.score} />;",
+    ].join('\n');
+    // anchored: the same detector discovers the computed rating just above, so empty here measures the form, not the walk.
+    expect(scanChartSites(inert, 'src/inert.jsx')).toEqual([]);
+  });
+
+  it('THE KIT\'S TIMELINE TICK: a computed place beside its label is discovered; a literal place is not', () => {
+    const drawn = "export const pts = strip.points.map((p) => ({ at: p.at, label: p.words }));";
+    expect(scanChartSites(drawn, 'src/planted.jsx').map((s) => `${s.dim}|${s.drawn}`)).toEqual(['at|p.at']);
+    const inert = "export const pts = [{ at: 0.5, label: 'Now' }, { at: p.at, title: 'no label' }];";
+    // anchored: the same detector discovers the computed tick just above, so empty here measures the form, not the walk.
+    expect(scanChartSites(inert, 'src/inert.jsx')).toEqual([]);
+  });
+
+  it('THE RUNG ARM: the Power tab\'s rung is drawn with no word and no figure beside it, and a figure there would be discovered', () => {
+    const tab = oneLine(sourceOf('src/components/new/tabs/PowerTab.jsx'));
+    const rung = 'rows={rungs.map((rung, j) => ({ rank: j + 1, name: rung.name, measure: <Rating word={null} level={Math.round(rung.standing * 100)} /> }))}';
+    expect(tab, 'the rung row hands a rank, a name and the measure alone, its word null').toContain(rung);
+    // the day a word is printed beside it, the widened walk finds it (and ARM 1 reds until it has a row)
+    const worded = `export const S = () => <Schedule ${rung.replace('word={null}', 'word={rung.word}')} />;`;
+    expect(scanChartSites(worded, 'src/planted.jsx').map((s) => s.drawn)).toEqual(['Math.round(rung.standing * 100)']);
   });
 
   it('a planted DISAGREEMENT is refused and a planted agreement is accepted', () => {

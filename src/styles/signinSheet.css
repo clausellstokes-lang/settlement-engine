@@ -111,6 +111,7 @@
 /* a field is an underline (siteGrammar.css, unit (22) item 2): one rule beneath, no box and no ground; its size, its press
    area and its focus outline kept */
 .sg .sg-signin-sheet .sg-signin-input { border: 0; border-bottom: 1px solid var(--oc-btn-border); background: transparent; padding-left: 0; }
-/* the actions: centred together, each at its own width, at the desk and on a phone (where the grammar stretches them) */
+/* the actions: centred together, each at its own width, at the desk and on a phone (where the grammar's alignment by kind
+   sets them at the row's start, `.sg.sg .sg-actions`: one class more here, so the sheet's centre wins in every build order) */
 .sg .sg-signin-sheet .sg-actions { justify-content: center; margin-top: var(--space-2); }
-@media (max-width: 600px) { .sg .sg-signin-sheet .sg-actions { align-items: center; } }
+@media (max-width: 600px) { .sg.sg .sg-signin-sheet .sg-actions { align-items: center; } }

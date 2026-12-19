@@ -12,7 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { INK, BODY, MUTED, SECOND, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import { AUTO_RELOAD_DEFAULTS, AUTO_RELOAD_LIMITS } from '../../lib/autoReloadClient.js';
 
@@ -109,6 +109,10 @@ export default function AccountAutoReloadPanel({ auth }) {
   }, [form, saving, storedEnabled]);
 
   if (!signedIn) return null;
+  // THE OWNER (2026-12-18): the launch-locked controls are not drawn while the switch is off (lib/launchGate.js ::
+  // launchControlsShown). Enabling is launch-locked, so the panel whole is not drawn, its fields with it (the chair's ruling of
+  // 00:08 UTC on 2026-12-19, row 7), unless the stored setting is on: turning it off is never a purchase and stays possible.
+  if (!launchControlsShown() && !storedEnabled) return null;
 
   return (
     <Section title="Auto-reload">

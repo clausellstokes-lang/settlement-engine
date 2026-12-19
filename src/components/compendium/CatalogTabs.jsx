@@ -18,6 +18,8 @@ import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { institutionSizes } from '../../domain/townEdit/institutionSizes.js';
+import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES } from '../../copy/townFit.js';
 
 // Banded concepts render their full ladder from the generated artifact (every rung
 // NAMED + a one-line reading). A tab pulls only the ladders routed to it.
@@ -151,7 +153,7 @@ export function PowerTab_({ search='' }) {
       ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
       ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
     ]} />
-    <div className="cx-filters">
+    <div data-blot-set className="cx-filters">
       {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (
@@ -398,13 +400,21 @@ const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').sli
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 // An institution's catalogue text (its description), read in one place for the search's two readers.
 const catalogText = (i) => i.desc || '';
+// TOWN FIT 1 (F4, the chair's ruling of 20:19 UTC on 2026-12-18): the row's "Size" prints the institution's span of
+// sizes from the catalogue (`institutionSizes`, worded by `copy/townFit.js :: sizeSpan`: "Village", "Town and larger",
+// "Hamlet to village"), and the fold's first fact line "People" prints the population a row asks, where it asks one.
+const spanOf = (inst) => { const s = institutionSizes(inst.name); return s ? sizeSpan(s) : tierLabel(institutionFacts(inst).size); };
+const peopleOf = (inst) => { const n = institutionSizes(inst.name)?.population; return typeof n === 'number' ? peopleValue(n) : null; };
+/** The filter's sizes, smallest first; null keeps every size. */
+const FILTER_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 // The text an institution's card printed before the rebuild, in its order and as the browser joined it (no
 // space between parts): its name, "Core" when it always generates, its class, its text, then each fact line
 // "<label>: <value>". The search reads it (InstitutionsTab `shown`) so a search shows the rows it showed.
 function printedCardText(inst) {
   const f = institutionFacts(inst);
   const lines = [
-    ['Size', tierLabel(f.size)],
+    ['Size', spanOf(inst)],
+    [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority slider', f.priority && cap(f.priority)],
     ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
     ['Services', f.services && f.services.join(', ')],
@@ -416,6 +426,7 @@ function printedCardText(inst) {
 function InstitutionFacts({ inst, addressOf }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
+    [PEOPLE_LABEL, peopleOf(inst)],
     ['Priority slider', f.priority && cap(f.priority)],
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
@@ -443,6 +454,10 @@ export function InstitutionsTab({ _config, search }) {
       Object.entries(catData||{}).map(([name, props]) => ({ name, category:cat, ...props }))
     ).filter(i => { if(!i.name||seen.has(i.name)) return false; seen.add(i.name); return true; });
   }, [catalog]);
+  // THE FILTER BY SIZE (F4): "All sizes" keeps every entry; a size keeps each entry the catalogue lists at that size.
+  // The search and the filter narrow together.
+  const [size, setSize] = useState(null);
+  const pool = useMemo(() => (size ? all.filter((i) => (institutionSizes(i.name)?.sizes || []).includes(size)) : all), [all, size]);
   // An institution's printed name (case folded) to its anchor; an entry never links to itself.
   const anchorByName = useMemo(() => new Map(all.map((i) => [institutionDisplayName(i).toLowerCase(), institutionAnchor(i.name)])), [all]);
   const addressOf = (name, from) => {
@@ -452,13 +467,13 @@ export function InstitutionsTab({ _config, search }) {
   const filtered = useMemo(() => {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
-    if (!search) return all;
+    if (!search) return pool;
     const q = search.toLowerCase();
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return all.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
-  }, [all, search]);
+    return pool.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
+  }, [pool, search]);
   // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
   // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text
   // held the typed string; now a class is one block (its heading and its roll), which that filter keeps or hides
@@ -499,9 +514,13 @@ export function InstitutionsTab({ _config, search }) {
       <p>
         {search
           ? <><strong>{shown.length}</strong> results</>
-          : <><strong>{all.length}</strong> institutions</>}
+          : <><strong>{pool.length}</strong> institutions</>}
       </p>
       <p>Each institution appears more or less often as its priority slider moves. A Core institution always appears at its size.</p>
+    </div>
+    <div className="cx-filters">
+      {[null, ...FILTER_SIZES].map((id) => (
+        <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
     </div>
     {filtered.length === 0 ? (
       <p className="sg-notice">
@@ -518,7 +537,7 @@ export function InstitutionsTab({ _config, search }) {
               core={inst.required ? 'Core' : null}
               coreTitle="Always appears at this size."
               open={!!search}
-              fact={{ label: 'Size', value: tierLabel(institutionFacts(inst).size) }}>
+              fact={{ label: 'Size', value: spanOf(inst) }}>
               {inst.desc && <p>{inst.desc}</p>}
               <InstitutionFacts inst={inst} addressOf={addressOf} />
             </RollRow>))}

@@ -290,6 +290,7 @@ describe('THE SECTION LIST, LIVE: R3, R5, R10 (where it stands), the third and t
     // pins nothing of its own (tests/ui/dossierRailLive.test.jsx holds the rail's pin)
     // anchored: the lines above prove d holds the list's desk rules
     expect(d).not.toMatch(/\.lk-sl-list \{[^}]*position: sticky/);
+    // anchored: d is asserted above to hold the list's desk rules
     expect(d).not.toMatch(/\.lk-sl-column \{/); // the column is placed by no desk rule: it is the sheet's whole width
     expect(d).toMatch(/\.lk-sl-jump \{ display: none; \}/);
     // anchored: the desk rules are asserted inside the container query above; no rule anywhere asks the window's width

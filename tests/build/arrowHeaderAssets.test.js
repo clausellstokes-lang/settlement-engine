@@ -344,8 +344,10 @@ describe('(d) cuts, wood runs and words', () => {
   });
 
   it('CONTROL: the lettering detector fires inside a word and stays quiet on the wood beside it', () => {
-    expect(lettered(600)).toBe(true);
-    expect(plain(600)).toBe(false);
+    // Column 604 is the middle of Forge's lettering (the owner's repaint of 2026-12-16; 600, the
+    // middle of the Create it replaced, now falls between two letters).
+    expect(lettered(604)).toBe(true);
+    expect(plain(604)).toBe(false);
     expect(lettered(558)).toBe(false);
   });
 });

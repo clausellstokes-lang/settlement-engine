@@ -115,7 +115,9 @@ describe('the landing prose quotes the fixture it is about', () => {
     // X-3 4 (a) (ii): the line takes the product's own word for the act. RE-AIMED by CURES LOOK 4 (h1)(c): the plate's dummy
     // control (`realm.clockCta`) left the landing with its key; the word is the Realm's own control's, "Advance time".
     expect(landing.realm.body1).toContain('Advance time and it answers.');
+    // anchored: the same line is asserted word for word above
     expect(landing.realm.body1).not.toContain(fixture.town.name);
+    // anchored: the same line is asserted word for word above
     expect(landing.realm.body1).not.toMatch(/\bweek (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/);
     expect(landing.realm.body2).toBeUndefined();
   });
@@ -264,6 +266,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // needs. Was: "the commons body offers a town the curated trio actually carries".
   it('the Gallery\'s line names no town and says that copying is Cartographer\'s', () => {
     expect(landing.commons.body).toBe('Copy any of them into your Library with Cartographer.');
+    // anchored: the same line is asserted word for word on the line above
     expect(landing.commons.body).not.toContain(fixture.town.name);
   });
 

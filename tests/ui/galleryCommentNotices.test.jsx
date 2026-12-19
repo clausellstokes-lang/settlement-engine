@@ -87,7 +87,8 @@ describe('R2: the notices in Messages', () => {
   it('with no notices, no list and no heading', async () => {
     const none = { ...noticeService(0), listMyGalleryCommentNotices: vi.fn().mockResolvedValue([]) };
     render(<OperatorMessagesProvider service={service()} noticeService={none}><AccountMessagesSection /></OperatorMessagesProvider>);
-    await screen.findByText('You have no messages from SettlementForge.');
+    // RE-AIMED (CURES AFTER 7): STRICT G TABLE.md row 137, RULED and built (G 2): the empty state reads "No messages."
+    await screen.findByText('No messages.');
     expect(screen.queryByRole('heading', { name: 'Replies and mentions' })).toBeNull();
   });
 

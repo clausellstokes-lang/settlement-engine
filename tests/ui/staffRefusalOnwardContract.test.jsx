@@ -29,7 +29,8 @@ describe('the staff-only refusal (P27)', () => {
     expect(links).toHaveLength(1);
     const [onward] = links;
     expect(onward.textContent).toBe('Forge a settlement');
-    expect(onward.getAttribute('href')).toBe('/create');
+    // RE-AIMED (CURES AFTER 7): STRICT L 1 unit (F): the Forge page's address is /forge (/create its alias)
+    expect(onward.getAttribute('href')).toBe('/forge');
     expect(onward.style.color).toBe('inherit');
     expect(onward.style.textDecoration).toContain('underline');
     fireEvent.click(onward);

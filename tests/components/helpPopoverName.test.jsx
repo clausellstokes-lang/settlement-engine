@@ -76,8 +76,10 @@ describe('the mark is the shared Button, and its corner is nought and its words 
     const { closed, open } = draw({ topic: 'tier' });
     for (const html of [closed, open]) {
       expect(html).toContain('border-radius: 0px; --sf-btn-bg:');
+      // anchored: the same markup is asserted on the line above to carry the corner at 0px
       expect(html).not.toContain('border-radius: 4px; --sf-btn-bg:');
       expect(html).toContain('font-size: 14px; font-weight: 800; cursor: pointer;');
+      // anchored: the same markup is asserted on the line above to carry the words at 14px
       expect(html).not.toContain('font-size: 11px; font-weight: 800; cursor: pointer;');
     }
   });

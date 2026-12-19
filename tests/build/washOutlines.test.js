@@ -90,6 +90,7 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
   for (const [face, url, p, reach] of [['desk', o.desk, o.params, null], ['phone', o.phoneMask, o.phone, 32]]) {
     it(`${face}: the image has a fixed width and height, not the card's (no 100%)`, () => {
       const r = root(url);
+      // anchored: r is the image's root tag, matched above (exec throws on a miss), and its width and height are asserted numbers below
       expect(r).not.toMatch(/width="100%"|height="100%"/);
       const w = +/ width="(\d+)"/.exec(r)?.[1], h = +/ height="(\d+)"/.exec(r)?.[1];
       expect(w, r).toBeGreaterThan(0);
@@ -182,7 +183,13 @@ describe('each outline keeps the stylesheet law', () => {
    GROUND 4's trials). A straight ramp cut off at both ends by the clamp is what an eye finds at the paper's end. EVERY
    outline eases its alpha after the clamp by one transfer table (smootherstep): at both ends of the band the change
    from step to step is near nothing, and nowhere is it steeper than the eased curve's own. One profile for every row:
-   slope 0.7, noise amplitude 0.9, the noise's frequency 0.28 over the row's mean side band. */
+   slope 0.7, noise amplitude 0.9, the noise's frequency 0.28 over the row's mean side band.
+   ONE NAME WITH A PROFILE OF ITS OWN (FORGING 1; the owner's order of Y-23 point 3 in the twenty-second chair's file, its
+   drawing's THE EDGE, TIGHTER; the twenty-third chair's ruling of 16:30 UTC on 2026-12-18): the forging screen's paper,
+   `forging`, dissolves in about half the distance and still wanders, by slope 1.5, amplitude 1.2 and three octaves
+   inside shorter bands. Every other name keeps the one profile, pinned as before; `forging` is pinned to the drawing's
+   own figures; and the names with a profile of their own are exactly `forging`. */
+const OWN_PROFILE = Object.freeze({ forging: Object.freeze({ slope: 1.5, amp: 1.2, oct: 3, side: [56, 64], head: [44, 50], foot: [52, 60] }) });
 describe('the seamless fade: every outline eases its alpha after the clamp, by one profile', () => {
   const body = (u) => decodeURIComponent(/data:image\/svg\+xml,([^"]*)/.exec(u)[1]);
   const table = (s) => (/<feFuncA type="table" tableValues="([^"]+)"\/>/.exec(s)?.[1] || '').split(' ').filter(Boolean).map(Number);
@@ -195,15 +202,17 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
         const t = table(s);
         expect(t.length).toBeGreaterThanOrEqual(17);
         const steps = t.slice(1).map((v, k) => v - t[k]);
-        // the clamp's own range at the profile's slope maps to exactly nothing and exactly opaque paper
-        const lo = Math.floor((0.5 - 0.7 / 2) * (t.length - 1)), hi = Math.ceil((0.5 + 0.7 / 2) * (t.length - 1));
+        // the clamp's own range at the profile's slope maps to exactly nothing and exactly opaque paper (a name with a
+        // profile of its own: by its own slope; at a slope over 1 the range is the whole table)
+        const k = OWN_PROFILE[name]?.slope ?? 0.7;
+        const lo = Math.max(0, Math.floor((0.5 - k / 2) * (t.length - 1))), hi = Math.min(t.length - 1, Math.ceil((0.5 + k / 2) * (t.length - 1)));
         expect(t.slice(0, lo + 1).every((v) => v === 0)).toBe(true);
         expect(t.slice(hi).every((v) => v === 1)).toBe(true);
         // eased: near nothing where the ramp begins and ends; never steeper than smootherstep's middle (1.875 a unit)
         const live = steps.slice(lo, hi);
         expect(live[0]).toBeLessThan(0.01);
         expect(live[live.length - 1]).toBeLessThan(0.01);
-        expect(Math.max(...steps)).toBeLessThanOrEqual(1.875 / (0.7 * (t.length - 1)) + 1e-3);
+        expect(Math.max(...steps)).toBeLessThanOrEqual(1.875 / (Math.min(1, k) * (t.length - 1)) + 1e-3);
         expect(steps.every((d) => d >= 0)).toBe(true);
       }
     });
@@ -222,7 +231,7 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
     });
   }
   it('one profile: slope 0.7, amplitude 0.9, the frequency 0.28 over the mean side band, the side band about 95', () => {
-    for (const name of WASH_NAMES) {
+    for (const name of WASH_NAMES.filter((n) => !OWN_PROFILE[n])) {
       const p = outline(name).params;
       expect([p.slope, p.amp]).toEqual([0.7, 0.9]);
       // (the bookmarks' box, written into the dossier's file, keeps its own noise and takes the ease alone: its STATE)
@@ -231,6 +240,26 @@ describe('the seamless fade: every outline eases its alpha after the clamp, by o
       // the drawn frequency lies within the seeded spread (0.85 to 1.15) of 0.28 over 95
       expect(p.fx).toBeGreaterThanOrEqual(0.85 * 0.28 / 95 - 1e-5); expect(p.fx).toBeLessThanOrEqual(1.15 * 0.28 / 95 + 1e-5);
     }
+  });
+  it('forging: its own profile, the drawing\'s figures exactly (Y-23): slope 1.5, amplitude 1.2, three octaves, side 56 to 64, head 44 to 50, foot 52 to 60', () => {
+    const c = OWN_PROFILE.forging;
+    expect(WASH_NAMES).toContain('forging');
+    const o = outline('forging'), p = o.params;
+    expect([p.slope, p.amp, p.oct]).toEqual([c.slope, c.amp, c.oct]);
+    for (const [v, [a, b]] of [[p.dl, c.side], [p.dr, c.side], [p.dt, c.head], [p.db, c.foot]]) {
+      expect(v).toBeGreaterThanOrEqual(a); expect(v).toBeLessThanOrEqual(b);
+    }
+    // the frequency by the generator's own rule: 0.28 over the mean side band, within the seeded spread
+    const f = 0.28 / ((c.side[0] + c.side[1]) / 2);
+    for (const v of [p.fx, p.fy]) { expect(v).toBeGreaterThanOrEqual(0.85 * f - 1e-5); expect(v).toBeLessThanOrEqual(1.15 * f + 1e-5); }
+    // the generator's own row says the same
+    expect(SETTINGS.forging).toMatchObject({ slope: c.slope, amp: c.amp, oct: c.oct, side: c.side, head: c.head, foot: c.foot });
+  });
+  it('the names with a profile of their own are exactly `forging`: a second one reds here', () => {
+    const own = WASH_NAMES.filter((n) => { const p = outline(n).params; return p.slope !== 0.7 || p.amp !== 0.9; });
+    expect(own).toEqual(Object.keys(OWN_PROFILE));
+    // anchored: the one profile is read from the same outlines
+    expect(WASH_NAMES.filter((n) => !own.includes(n)).length).toBe(WASH_NAMES.length - 1);
   });
 });
 

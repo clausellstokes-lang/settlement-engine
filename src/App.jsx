@@ -95,6 +95,15 @@ const EditModeShell = lazy(() => import('./components/edit/EditModeShell.jsx'));
 // the divider is the same ink as the edge above it and the raw-colour budget is unmoved.
 const BAR_RULE = '1px solid rgba(160,118,42,0.25)';
 
+// THE PHONE BAR'S SEAT (L28, Y-17 point 2 (c)): every seat of the bar below 1024 px, the back-to-top seat with them, is
+// drawn by this one component, so the bar spends one raw button where it spent two. The seats keep the bar's ruled
+// look (CURES LOOK 1, unit (22) item 1): the house Button adds its own press motion and classes, so it is not used
+// here. The markup is the same as when each seat wrote its own element: `type` first, then the seat's own props in
+// the order it passes them; tests/components/navFlowArrows.test.jsx pins it.
+function PhoneBarSeat({ children, ...seat }) {
+  return <button type="button" {...seat}>{children}</button>;
+}
+
 // ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
 // 2026-12-06). When the route's boundary shows its box the tab kept the route's own
 // title, as if the page were there. The box names itself by its own heading through
@@ -658,9 +667,8 @@ export default function App() {
               // the flow chevrons carry the same reading without a rule.
               const opensReference = isMobile && i === referenceFrom;
               return (
-                <button
+                <PhoneBarSeat
                   key={id}
-                  type="button"
                   onClick={() => handleNavClick(id)}
                   aria-current={active ? 'page' : undefined}
                   style={{
@@ -719,7 +727,7 @@ export default function App() {
                       Realm is not a seat, so only the first draws and the hairline above
                       says where the working pair ends. */}
                   <NavFlowArrow from={id} to={mobileNav[i + 1]?.id} active={active} />
-                </button>
+                </PhoneBarSeat>
               );
             })}
             {/* THE BACK-TO-TOP ARROW, ON A PHONE, IS THE BAR'S LAST SEAT (CURES LOOK 1, unit (22) item 1; the chair's order of
@@ -728,7 +736,7 @@ export default function App() {
                 floating arrow's own. Measured: at 360 the five seats and this one fit with no seat cut. ITS ROOM IS KEPT AT ALL TIMES (the chair, 02:41
                 UTC): no seat moves; the arrow fades within it, hidden from sight, press and reading order while it does not show (a11y.css
                 collapses the fade under reduced motion). */}
-            {isMobile && <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</button>}
+            {isMobile && <PhoneBarSeat onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} title="Back to top" aria-label="Scroll to top" style={{ flex: 'none', width: 44, minHeight: 44, padding: 0, background: 'transparent', border: 'none', borderTop: '2px solid transparent', color: GOLD, fontSize: FS['16'], fontFamily: sans, cursor: 'pointer', opacity: showScrollTop ? 1 : 0, visibility: showScrollTop ? 'visible' : 'hidden', transition: 'opacity 0.2s, visibility 0.2s' }}>↑</PhoneBarSeat>}
           </nav>
         )}
 

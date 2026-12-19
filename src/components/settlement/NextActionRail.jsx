@@ -41,6 +41,7 @@ import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { t } from '../../copy/index.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 
 /**
  * @param {Object} props
@@ -180,7 +181,8 @@ export function computeItems({
       onClick: handlers.onSave,
     });
   } else if (phase === 'draft' && handlers.onCanonize) {
-    items.push({
+    // HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A1)): the rung is not drawn; nothing else moves.
+    if (CANONIZE_LINE_SHOWN) items.push({
       id: 'canonize', primary: true, Icon: BookMarked,
       label: t('detail.canonizeCta'),
       hint:  t('detail.canonizeHint'),

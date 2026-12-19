@@ -23,7 +23,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { launchControlsShown, purchasesOpen } from '../../lib/launchGate.js';
 import { GOLD, GOLD_SOFT, INK, BORDER, sans, serif_, FS, SP, swatch, BODY, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import Button from '../primitives/Button.jsx';
@@ -139,6 +139,9 @@ export default function PricingMomentCard() {
   // opens sign-in, and accounts stay open, so it is untouched.
   const purchasesAreOpen = purchasesOpen();
   const launchLocked = isUpgrade && !purchasesAreOpen;
+  // THE OWNER (2026-12-18): a pitch whose only act is launch-locked is not drawn while the launch controls are hidden
+  // (lib/launchGate.js :: launchControlsShown; the chair's ruling of 00:08 UTC on 2026-12-19, row 14).
+  if (launchLocked && !launchControlsShown()) return null;
 
   return (
     <div

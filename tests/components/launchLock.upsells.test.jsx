@@ -20,6 +20,7 @@
  * existing suites use.
  */
 import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
+import.meta.env.VITE_LAUNCH_CONTROLS_SHOWN = 'true'; // the launch-locked controls drawn (lib/launchGate.js :: launchControlsShown; the owner's word of 2026-12-18)
 import { render, screen, cleanup, within } from '@testing-library/react';
 
 // ── Shared mocks ─────────────────────────────────────────────────────────────
