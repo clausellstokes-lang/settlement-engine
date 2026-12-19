@@ -21,6 +21,7 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 4. TOWN HOUSE 2, THE JOIN (the plain merge of TOWN PEOPLE 2's `c0ed1845`, the made person's step, the seat and the
    words of the chair's word of 23:45 UTC): `76f10ef0302a979cf9f98be9b98ed8c748d723d8`, sent to the chair.
 5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
+8. (vi) (a) THE CRISES AS THE RECORD HOLDS THEM: this push. (b) stopped for the chair's word.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -523,6 +524,14 @@ A successor on another account starts here alone.
    A COPY OR NEEDS A FILE NOT THIS LANE'S, STOP AND SEND THE FACTS. CASE, red first, with a plant, on one of the eight
    forged towns: `town-house-h0-sample-19` (`{ settType: 'hamlet' }`, power "Military/Guard" renamed "Military
    Party"; the record holds a quarrel, the working none). Others: samples 20, 25, 26, 31, 43, 67, 109.
+   BUILT BY TOWN HOUSE 2: (a), in `houseWorking.js :: workTown` (the crisis hold also sets the types),
+   `tests/domain/townEdit/houseWorking.test.js` (2 cases: city/coastal/port equal in every worked part; a constructed
+   town with its crisis taken out holds none after the confirm pass), red first on `bd393ae83`, one plant (the types'
+   hold skipped) reds both, sha256 equal after. (b) STOPPED, facts sent to the chair: rewriting the held people's
+   memberships to the working's own label in `ctx.npcs` after `generateNarratives` (one bounded step, from the
+   simulator's table `data/factionLabelSiblings.js` read backward) does NOT reach the quarrels' draw: in the working
+   `assembleSettlement` still reads the pinned names there (the coherence seam's held-roster path is the suspect, not
+   yet read); the code and its case were taken out, nothing of (b) is pushed. WAIT FOR THE CHAIR'S WORD ON (b).
    (c) THE COUNT AGAIN by `scripts/cause-own-roster.mjs 0 14 120` (and the scratch "held" count), by message, the
    figures as they come out; the chair expects the late floor alone (2 of 14, 12 of 120).
    (v) THEN (H3) THE ABSORBING, step 5. Its push's message ENDS THE TURN, with: the cases by name, what the delta's

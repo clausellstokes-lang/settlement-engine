@@ -5,7 +5,7 @@
  * A change of the roster takes from the simulator only what the change moves:
  *   1. `workTown(settlement, roster)` works the town over BY THE SIMULATOR'S OWN FUNCTIONS, in their order, on their
  *      own streams, starting from the STORED RECORD: its settings (`config`), its land (`config.nearbyResources...`),
- *      its crises, its isolation, its people and ties, and the roster handed in. The forge's run is called with the
+ *      its crises (the container and their types, as the record's settings hold them), its isolation, its people and ties, and the roster handed in. The forge's run is called with the
  *      record's own settings and a watcher that only sets the held parts back after each step that would draw them
  *      again; the streams are rooted in the record's `_seed` (or its id), a field the record holds.
  *   2. The town is worked twice: once over the roster as the record holds it (the first working) and once over the
@@ -124,6 +124,17 @@ export function workTown(settlement, roster) {
   const hold = (name, ctx) => {
     if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) ctx[key] = copy(config[from]);
     if (CRISIS_STEPS.includes(name) && settlement.stress !== undefined) ctx.stress = copy(settlement.stress);
+    // the crises as the record holds them (the chair, 00:39 UTC on 2026-12-19): the types read from the record's own
+    // settings, so that a crisis the forge drew and its confirm pass dropped is not drawn again into the working
+    if (CRISIS_STEPS.includes(name)) {
+      const effective = rec(ctx.effectiveConfig);
+      const types = Array.isArray(config.stressTypes) ? copy(config.stressTypes) : [];
+      ctx.stressTypes = types;
+      effective.stressTypes = copy(types);
+      effective.stressType = config.stressType ?? null;
+      if (config.migrationDirection !== undefined) effective.migrationDirection = copy(config.migrationDirection);
+      else delete effective.migrationDirection;
+    }
     if (name === 'isolationPass' || name === 'coherenceRepairPass') {
       if (settlement.isolationSupport !== undefined) ctx.isolationSupport = copy(settlement.isolationSupport);
       ctx.generationRepairs = copy(Array.isArray(receipt.repairs) ? receipt.repairs : []);
