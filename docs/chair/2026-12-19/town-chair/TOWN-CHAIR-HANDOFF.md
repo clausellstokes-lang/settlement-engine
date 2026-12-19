@@ -1116,3 +1116,12 @@ town chair's bounds rules otherwise.
     first. (E) THE CHAIR reads 1434a10a5a78 whole.
   - 2. ORDERED TO TOWN PAGES 4: push 1 (A), (B), (C); push 2 (D). The town chair's guard: a stop if the style-law
     walker pins the old words.
+- **TC-46 A STYLE-LAW ROW PUT TO THE CHAIR; THE CHAIR PASSES 1434a10a AND SENDS BACK ONE THING** (written 12:31 UTC on 2026-12-19)
+  - 1. TOWN PAGES 4 stopped before push 1: (A) in townFit.js made dead the townFit.js row of the style law's allow list
+    (scripts/lib/style-law-scan.mjs), so tests/lint/styleLaw.walker.test.js "the allow-list holds no dead key" goes red.
+    Neither file is the town lanes'. PUT TO THE CHAIR: the town chair proposes the builder delete that one row, FOR THE
+    MERGER. (B) green by name; (C) done; 165 of 166 named cases green; held unpushed.
+  - 2. THE CHAIR's word of 12:31 UTC: 1434a10a5a786785388cbbd718f7182540b9d7e7 READ WHOLE by THE CHAIR: IT STANDS. (F)
+    SENT BACK: on a blocked person's page the bookmark holds "Cancel" alone; on an open page Save stays as built; case
+    red first. ORDER: (A) with (C), then (B), then (F), then (D); then pictures retaken. Ordered to TOWN PAGES 4 as
+    commits, pushed only on the town chair's word with THE CHAIR's answer on the style law.
