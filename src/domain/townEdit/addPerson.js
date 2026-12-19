@@ -220,11 +220,11 @@ function apply(settlement, change) {
     const cast = [...people, card];
     const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
     const heldSecrets = new Set(people.map((p) => text(rec(p.secret).what)).filter(Boolean));
-    const crimeLevel = generateCrimeLevel(card, people.length, summary, cast, heldSecrets);
+    const crimeLevel = generateCrimeLevel(card, people.length, summary, cast, /** @type {null} */ (/** @type {unknown} */ (heldSecrets))); // the writer's `held` is typed by its default (null); it reads a Set
     const secret = crimeLevel || card.secret;
     if (secret && random01(0.4)) {
       const heldLines = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
-      const stressVariant = getStressHistory(secret, heldLines);
+      const stressVariant = getStressHistory(secret, /** @type {null} */ (/** @type {unknown} */ (heldLines)));
       if (stressVariant) card.presentation = stressVariant;
     }
     if (crimeLevel) card.secret = crimeLevel;
