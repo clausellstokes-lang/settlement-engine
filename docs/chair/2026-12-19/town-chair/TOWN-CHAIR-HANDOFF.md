@@ -1194,3 +1194,12 @@ town chair's bounds rules otherwise.
     read. FOR THE NEXT TOWN BUILDER, reopening nothing: src/copy/townFit.js's comment above FORCE_WARNING calls each
     warning "two sentences", and each is now one. The town chair stays idle. Merge 3 waits for EDIT MODE 15's unit
     (5); THE CHAIR sends its word when it comes.
+- **TC-56 THE CHAIR'S WHOLE READING DONE; TWO NOTES FOR THE TOWN MERGE** (written 13:26 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 13:26 UTC: read whole on lane/town-pages-2026-12-19 at a590b400c229: door.js,
+    tests/domain/townEdit/addPersonReader.test.js, townEditSession.js, TownAddingPage.jsx. THEY STAND. PICK-UP-HERE's
+    "WAITS ON THE CHAIR" read is DONE.
+  - 2. FOR THE TOWN MERGE, NOTHING BUILT NOW: (1) the first town builder after the server's unit (5) changes
+    TownAddingPage.jsx's "Priority slider" to "Priority" (rows 90 and 104 of THE CHAIR's words table, as the
+    Compendium's fold), any case that pins it re-aimed, with a note; (2) src/components/organic/SectionList.jsx is
+    changed on the pages' lane and by EDIT TABS 7's (d) (section links names only): the merger meets it at the town
+    merge, the pages' links following (d). The town chair stays idle.

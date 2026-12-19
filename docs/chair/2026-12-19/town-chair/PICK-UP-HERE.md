@@ -107,6 +107,10 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
   THE TOWN CHAIR IS IDLE by THE CHAIR's word of 12:59 UTC, for the owner's strikes and merge 3's questions; a successor
   builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-4.txt is the model). The lane joins at the town editor's own
   merge, only with or after EDIT MODE 15's server units (5) and (7). A successor town chair: read TC-40 to the newest.
+  THE CHAIR'S WHOLE READING IS DONE (TC-56). FOR THE TOWN MERGE (TC-55, TC-56), nothing built now: (1) the first town builder
+  after the server's unit (5) makes TownAddingPage.jsx's "Priority slider" read "Priority", any pinning case re-aimed with a
+  note, and may fix townFit.js's "two sentences" comment; (2) SectionList.jsx meets EDIT TABS 7's (d) at the town merge, the
+  pages' links following (d).
 - ON THE PAGES, in this order (TC-18 points 3 to 5; TC-20): the check on Save's ink is DONE AND STANDS (TC-20 point 3);
   THE CRISES' PAGE (the first unit of TOWN PAGES 3, seats/SEAT-TOWN-PAGES-3.txt), its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
   maker alone, no heading, no new line a reader sees; the page listed for the maker where the town holds no crisis; a
