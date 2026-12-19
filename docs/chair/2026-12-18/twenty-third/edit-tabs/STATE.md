@@ -132,6 +132,21 @@ and "Manage gallery"; now one, "Manage gallery" (not this lane's: `ShareToGaller
 (`aboutCurrent` 1, `deepCraftKillList` 3, `guideControls` 1, `oneList` 1, `sourceCitationIntegrity` 2; the same eight cases, run
 by name on the base; `guideControls`'s one case now names one word where it named two). Lint 0.
 
+## UNIT (f): THE BOOKMARK'S ONE SPOT AT A SHORT WINDOW, A MEASURE BY MESSAGE ONLY (EDIT TABS 7; Z-24 point 5; nothing built)
+
+On the built site (`vite build --mode e2e`, `vite preview`), new (`3ff5bffeb27b`) beside old (`f3ae7b029160`), the repository's
+mock sign-in (a free maker), a made draft then its saved page, at 1440 by 560 and 1440 by 360, scroll 0 and 240, the section links
+folded by their own line. Sent to the chair by message (about 14:10 UTC):
+- THE QUESTION: at 560 every action of the box is inside the window and the topmost element at its centre, on both faces, old and
+  new. At 360 the made draft's last action, "Start over", and its "?" lie under the footer strip (their foot 327, the strip's top
+  306), old and new alike; the five above them hold. The saved page draws no action at all for a free maker on new (its one line,
+  "Edit", left in unit (b)), one on old, whole.
+- THE CASE `e2e/bookmarks-one-spot.spec.js`, run unchanged on new: its short window case (1440 by 360, `scrolls` true) PINS THE
+  STRUCK REFINEMENT (its list scrolling inside the box so that the actions stay whole); red at 360 alone on the made draft (the box
+  overflows; "Start over" and the "?" under the footer). Its first case ("one spot at 1,440 by 900...") is red on new for another
+  reason: on the saved face it presses the actions part's head, and the free maker's saved page now draws no actions part (unit (b)).
+  Its Power case passes. Named to the chair; nothing in the case or the product changed.
+
 ## Where the lane stands
 
 - (1) NPCs: BUILT. First push `bbb5ee625b82`; the chair's ruling of 19:39 UTC built in `0f14d8ea944d` (the quill on the constraint
@@ -1157,11 +1172,11 @@ with the check (ix) seen; each pushed alone; at each push one line to the chair 
       names the file where the Sharing page's bookmark line is drawn (`src/components/gallery/MakerSharing.jsx` hands it, the line is
       drawn by `src/components/organic/DossierRail.jsx`), so the guard holding a quoted control equal to its page keeps holding. No
       other word of the Guide moves. FOR STRIKING.
-  NEXT (f) (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
+  (f) DONE (measured, sent by message; see UNIT (f) above). As ordered: (Z-24 point 5 of the chair's file, 13:14 UTC), A MEASURE BY MESSAGE ONLY, nothing built: the end-to-end case of the
       bookmark's one spot (`e2e/bookmarks-one-spot.spec.js`) is red at a short window, on the paper's base and tip alike; the owner
       struck the short screen's scrolling (Z-18 point 12); so (f) asks one thing: with the section links folded, can every action be
       seen and pressed, and does the case pin the struck refinement (if so, name it; the chair rules; nothing in it changes).
-  THEN THE PICTURES (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
+  NEXT THE PICTURES (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
       Library"), old (`f3ae7b029160`) beside new, one contact sheet: the bookmark at 1440 and 390 on a dossier page (the Economy page's
       links among them), the Sharing page shared and not shared, the quill's editing page, a page of the preview; the check (ix) SEEN on
       every tab of the preview (a tab lacking "Exit preview": the smallest cure in the pictures' push, FOR STRIKING; all holding it:
