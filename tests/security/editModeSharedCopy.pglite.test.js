@@ -1966,14 +1966,22 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
   });
 });
 
-/** THE KIT'S EYE WRITER, letter for letter from `src/components/editKit/editKitState.js` on lane/edit-kit-2026-12-18 at
- * 20e09e08c533 (`closedCardAddresses`, `overridesAfterEye`), over this lane's galleryVeil.js, which equals the kit's. FOR THE MERGER:
- * once the lanes join, import the kit's two functions here in place of this copy. */
+/** THE KIT'S EYE WRITER, letter for letter from `src/components/editKit/editKitState.js` on lane/edit-tabs-2026-12-18 at
+ * a8febcd7f58b (`closedCardAddresses`, `overridesAfterEye`; E-R, EDIT MODE 12: the kit's reader as it stands there), over this lane's
+ * galleryVeil.js, which equals the kit's. FOR THE MERGER: once the lanes join, import the kit's two functions here in place of this copy. */
 function kitClosedCardAddresses(overrides) {
   const out = new Set();
-  for (const d of readShareVeil(overrides).deltas) {
+  const veil = readShareVeil(overrides);
+  for (const d of veil.deltas) {
     const p = parseVeilAddress(d.address);
     if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  }
+  // A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC on 2026-12-18): on a row the
+  // veil never marked, the reader above reads no entry, so the entries are read here; the server enforces them on both
+  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) {
+      if (entry && typeof entry === 'object' && /** @type {any} */ (entry).revealDm === false) out.add(`card:npc:${key}`);
+    }
   }
   return out;
 }
@@ -2098,6 +2106,84 @@ describe("the chair's message of 18:57 UTC (C 1 (a), (m), E3b): one eye moved, o
     expect(said((await roads()).listed, ['SECRET UNIFORM']), 'opened after a press that did not send it: it waits for the press').toEqual([]);
     await w.owner('select public.update_shared_page($1)', [E]);
     expect(said((await roads()).listed, ['SECRET UNIFORM']), 'pressed: sent').toEqual(['SECRET UNIFORM']);
+  });
+});
+
+describe("E-R (EDIT MODE 12): the server reads a card's eye as the maker's page reads it, on every row", () => {
+  let w;
+  const ANA = { id: 'era', name: 'Ana Moss', role: 'ROLE ANA', secret: 'SECRET ANA', goal: 'GOAL ANA' };
+  const BO = { id: 'erb', name: 'Bo Moss', role: 'ROLE BO', secret: 'SECRET BO', goal: 'GOAL BO' };
+  const KA = galleryMemberKey(ANA);
+  const KB = galleryMemberKey(BO);
+  const CA = `card:npc:${KA}`;
+  const CB = `card:npc:${KB}`;
+  const eyeAfter = async (ov, address, closed) => (await w.q('select public._eye_after($1::jsonb, $2, $3) as v', [JSON.stringify(ov), address, closed]))[0].v;
+  const same = (a, b) => JSON.stringify(sortKeys(a ?? null)) === JSON.stringify(sortKeys(b ?? null));
+  beforeAll(async () => { w = await boot(); }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('(a) that row, open pressed: the row after equals the kit\'s overridesAfterEye of it', async () => {
+    const row = { [KA]: { revealDm: false } };
+    expect(kitClosedCardAddresses(row).has(CA), "the kit reads the card closed").toBe(true);
+    const got = await eyeAfter(row, CA, false);
+    expect(sortKeys(got)).toEqual(sortKeys(JSON.parse(JSON.stringify(kitOverridesAfterEye(row, CA)))));
+    expect(kitClosedCardAddresses(got).has(CA), 'opened').toBe(false);
+  });
+
+  it('(b) that row, close pressed: the row is as it was', async () => {
+    for (const row of [{ [KA]: { revealDm: false } }, { [KA]: { revealDm: false, allowImport: false }, x: 3 }]) {
+      expect(await eyeAfter(row, CA, true)).toEqual(row);
+    }
+  });
+
+  it('(c) a row with two such entries: opening one leaves the other closed, before and after', async () => {
+    const row = { [KA]: { revealDm: false }, [KB]: { revealDm: false } };
+    expect(kitClosedCardAddresses(row).has(CB), 'before').toBe(true);
+    const got = await eyeAfter(row, CA, false);
+    expect(same(got, kitOverridesAfterEye(row, CA)), "the kit's writing").toBe(true);
+    expect(kitClosedCardAddresses(got).has(CA), 'the one opened').toBe(false);
+    expect(kitClosedCardAddresses(got).has(CB), 'the other, after').toBe(true);
+    expect(await eyeAfter(got, CB, true), 'the other, as the server reads it after: closed').toEqual(got);
+  });
+
+  it('(d) THE CROSSING HOLDS: on a share from before the new rules, the maker opens that eye; the read changes only at the update, then the person is sent open', async () => {
+    const SQL = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+    const S10 = (() => { const at = SQL.indexOf('-- ── 10.'); return SQL.slice(at, SQL.indexOf(';\n', at) + 1); })();
+    const WORDS = ['Ana Moss', 'ROLE ANA', 'SECRET ANA', 'GOAL ANA', 'Bo Moss', 'ROLE BO', 'SECRET BO', 'GOAL BO'];
+    const rows = [];
+    let n = 0;
+    for (const dm of [false, true]) for (const way of ['gallery', 'link']) {
+      n += 1;
+      const id = `00000000-0000-0000-0000-0000000${String(7100 + n).padStart(5, '0')}`;
+      const slug = `er-${n}`;
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides, gallery_share_dm, is_public, public_slug, unlisted_slug, visibility)
+        values ($1, $2, 'Moss', 'town', $3::jsonb, true, $4::jsonb, $5, $6, $7, $8, $9)`,
+      [id, OWNER, JSON.stringify({ name: 'Moss', tier: 'town', npcs: [ANA, BO] }), JSON.stringify({ [KA]: { revealDm: false } }), dm, way === 'gallery',
+        way === 'gallery' ? slug : null, way === 'link' ? slug : null, way === 'gallery' ? 'public' : 'unlisted']);
+      rows.push({ id, slug, way, dm });
+    }
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q("update public.settlements set shared_copy = null where name = 'Moss'");
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(S10);
+    const served = async (r) => (r.way === 'gallery'
+      ? { listed: said((await w.gallery(r.slug))?.data, WORDS), import: said((await w.imported(r.slug))?.data, WORDS) }
+      : { players: said((await w.players(r.slug))?.dossier, WORDS) });
+    // Ana's words served, spelled as Bo's: an open person is served as Bo is
+    const asBo = (v) => Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.filter((x) => x.startsWith('Ana') || x.endsWith('ANA')).map((x) => x.replace('Ana', 'Bo').replace('ANA', 'BO'))]));
+    const onlyBo = (v) => Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.filter((x) => x.startsWith('Bo') || x.endsWith('BO'))]));
+    for (const r of rows) {
+      const tag = `${r.way}, switch at ${r.dm ? 'No' : 'Yes'}`;
+      const before = await served(r);
+      expect((await w.q("select shared_copy ? 'before_225' as b from public.settlements where id = $1", [r.id]))[0].b, `${tag}: a copy from before`).toBe(true);
+      expect(Object.values(asBo(before)).every((l) => l.length === 1), `${tag}: positive control, the person is sent closed (name alone) before`).toBe(true);
+      await w.owner('select public.set_dossier_eye($1, $2, false)', [r.id, CA]);
+      const ov = (await w.q('select gallery_member_overrides as o from public.settlements where id = $1', [r.id]))[0].o;
+      expect(kitClosedCardAddresses(ov).has(CA), `${tag}: the press of open moved the eye`).toBe(false);
+      expect(await served(r), `${tag}: no change until the update`).toEqual(before);
+      await w.owner('select public.update_shared_page($1)', [r.id]);
+      const after = await served(r);
+      expect(asBo(after), `${tag}: after the update, sent as an open person is`).toEqual(onlyBo(after));
+    }
   });
 });
 

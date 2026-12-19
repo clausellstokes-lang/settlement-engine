@@ -1,4 +1,24 @@
-# EDIT MODE: STATE (EDIT MODE 11; succeeding EDIT MODE 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 12; succeeding EDIT MODE 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 12, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `63dfe94199d273850a94c4d7b342cf59ed998194`, where EDIT MODE 11 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): TWO SECURITY UNITS, EACH ONE PUSH, IN THIS ORDER: (1) E-R, the
+eye's reading; (2) L4, the server's kinds brought to the kit's. The particulars of (1) came by message only; a successor asks the chair.
+STATUS: AT WORK. (1) E-R pushed (this STATE's commit). Next: (2) L4, the RESUME PLAN at the foot.
+
+## E-R, THE EYE'S READING (EDIT MODE 12; the chair's order by message)
+
+THE GUARANTEE: the server reads a card's eye as the maker's page reads it, on every row. Built in 225 through the generator, in the
+card branch of `_eye_after` alone (`_veil_read` and `_veil_write` unmoved). MEASURED FIRST and sent to the chair by message before
+anything was built. Cases (`editModeSharedCopy`, "E-R (EDIT MODE 12)", (a) to (d)), each red first on `63dfe942` (the cure taken out:
+the plant P1, which is the base's 225), (c) red also with a second plant (P2) in 225's writer; 225's sha256 equal after the plants
+(`129bb604658c...`). The case file's copy of the kit's `closedCardAddresses` now stands letter for letter as the kit's at
+`a8febcd7f58b` on lane/edit-tabs-2026-12-18; with it the existing parity case ("the server writes exactly what the kit's
+overridesAfterEye writes") was red on the base and is green on the cure. (d), the crossing, is a new case (no existing case held it).
+Run by name on the unit's tree: editModeSharedCopy 120 of 120; servedVeilWhole 73 of 73. THE CHECK ALSO ORDERED (the function that
+writes every eye at once) was read and its answer sent to the chair by message; nothing of it changed.
+
+Before E-R, EDIT MODE 11's head:
 
 Seat: EDIT MODE 11, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 at
 about 04:02 UTC by pointer at `68b71cbb04608269a80034b6eaae8de9fed40225`, where EDIT MODE 10 closed (the lane read by name, equal; no
@@ -885,6 +905,19 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 12 AT WORK (seated at `63dfe942`). DONE: (1) E-R (its commit; read the lane by name). NEXT: (2) L4, THE SERVER'S KINDS
+BROUGHT TO THE KIT'S, ONE SECURITY UNIT, ONE PUSH: the four kinds the kit's `PART_KINDS` (src/domain/editKit/partFields.js and its
+`kinds/` on lane/edit-tabs-2026-12-18 at `a8febcd7f58b`) holds and 225's `_edit_part_at` and `_edit_part_fields` do not: `card:npc:`
+(kind person, list `npcs`, field `activeConstraint`); `card:relationship:` (kind tie, list `relationships`, fields `description`,
+`tension`); `part:overview.arrival` (kind arrival, home the record itself, field `arrivalScene`); `part:overview.origin` (kind origin,
+home the record itself, field `settlementReason`), written in the spelling of the three, through the one path, in head225.sql and the
+generator. THE GUARANTEE: a part written by the maker is held back from readers exactly as the forged words at the same place are held
+back; writing a part opens nothing. Its cases (a) to (h) and the text case (`tests/security/editTabsServerKinds.test.js`, EDIT TABS
+4's, run in a scratch worktree of that lane with this 225 laid over it, never pushed) came by message; a successor asks the chair.
+`save_dossier_part` and `set_dossier_eye` keep their names, parameters and answers; a change of either, or of a read's answer's
+shape, is named to the chair before its push. L3 (above, Open) is met by case (b).
+EDIT MODE 11's plan, as it stood:
 
 EDIT MODE 11 CLOSED at the chair's order of 05:29 UTC: F2-B (`64798db5c118`, read whole and standing) and F2-B2 (this STATE's commit,
 the lane's tip; read the lane by name). For a successor on another account:

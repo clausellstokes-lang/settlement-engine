@@ -439,9 +439,15 @@ begin
       return ov;
     end if;
   else
-    -- a card's eye, as the kit reads it (closedCardAddresses): the last writing of the address among the share's deltas
+    -- a card's eye, as the kit reads it (closedCardAddresses): the last writing of the address among the share's deltas; and (E-R,
+    -- the server reads a card's eye as the maker's page reads it, on every row) on a row the veil never marked, closed where the
+    -- address is a person's card and that person's own entry hides the person
     now_closed := coalesce((select (x.d -> 'hidden') = 'true'::jsonb from jsonb_array_elements(ds) with ordinality as x(d, n)
-                             where x.d ->> 'address' = address order by x.n desc limit 1), false);
+                             where x.d ->> 'address' = address order by x.n desc limit 1), false)
+                  or coalesce(address ~ '^card:npc:.+$' and jsonb_typeof(ov) = 'object' and jsonb_typeof(ov -> '$veil') is distinct from 'object'
+                      and substr(address, char_length('card:npc:') + 1) <> '$veil'
+                      and jsonb_typeof(ov -> substr(address, char_length('card:npc:') + 1)) = 'object'
+                      and (ov -> substr(address, char_length('card:npc:') + 1) -> 'revealDm') = 'false'::jsonb, false);
     if now_closed = closed then
       return ov;
     end if;
