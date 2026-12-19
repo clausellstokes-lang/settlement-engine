@@ -234,7 +234,8 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitle + checkbox (the sign-in's own subtitle left with the plain surface's S2):
     expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free account saves your settlements and opens every size.');
-    expect(t('auth.rememberMe')).toBe('Remember me on this device');
+    // RE-AIMED to the ruled line (row 134 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(t('auth.rememberMe')).toBe('Stay signed in on this device');
     expect(t('auth.localMode')).toBe('Sign-in is off here.');
   });
 });

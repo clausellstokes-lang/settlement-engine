@@ -79,8 +79,25 @@ legal text or consent, or weaken what a page tells a maker about what it shows, 
   colour transparent, screenshots that box, decodes it in a canvas, and takes the lowest WCAG ratio of the computed ink
   against every pixel.
 
+- S5'S CHANGED ROWS, BUILT BUT ROWS 143 AND 144 (the push after the ink; SECURITY CLASS): row 134, "Stay signed in on
+  this device" (`src/copy/en.js` `auth.rememberMe`); row 140, MEASURED FIRST: the dialog's one submit press
+  (`AuthPanel.jsx`) runs the sign-in or the account's creation by its mode, so its wait is named, "Signing in..." under
+  Sign in and "Creating account..." under Create account (two new keys of `auth.button`); the presses of the reset
+  flow (`ForgotPasswordFlow.jsx`) and of the new password page (`SetNewPasswordPage.jsx`) cannot be named by this row
+  and keep "Working..."; "Sending..." kept. Row 139 the owner's, unchanged. ROWS 143 AND 144 ARE A STOP SENT TO THE
+  CHAIR, NOTHING OF THEM BUILT: their ruled "Too many attempts. Try again later." is a retired form of the one list
+  (T-49 point 4), and `tests/lint/oneList.walker.test.js` "every retired word in the reach is a row of the register"
+  goes red on it; building it would need a register row that lets the file off that guard (a kept stop). Cases moved:
+  `tests/copy/copy.test.js` and `e2e/flow-b-auth-credits-ai.spec.js` (row 134), each with a note. Run by name (the
+  sign-in panel's 38 files, the copy tests and the files that read `auth.*` of `en.js`): every red is red on the base
+  too (vendorPdfLazy 1, wordsBuildC.pins 1, docCounts 1, aboutCurrent 1, galleryPage 2, oneList.walker's "only
+  shrinks" 1, sourceCitationIntegrity 2). Pictures, the dialog at the base beside it now:
+  `pictures/s5-{old,new}-signin-{1440,390}.jpg` (the old is the base, so its tabs' ink is the old ink too). The waits
+  are not pictured: the local build holds no server, so its presses do not wait.
+
 ## FOR THE MERGER (WORDS NEW 2)
 
+- `src/copy/en.js` (`auth.button`: two keys and a comment; `auth.rememberMe`).
 - `src/components/auth/AuthPanel.jsx` (PAPER 5 works on the sign-in dialog's checks): the theme import and the tab
   button's `color` line, with two comment lines above it.
 - `src/components/settlements/SettlementCard.jsx` (one line), `SaveQuotaMeter.jsx` (one span's style),
@@ -172,6 +189,8 @@ or `public/` changes on this lane before that ruling.
 - WORDS NEW 2, S4: `tests/ui/bookmarkLinesSwitch.test.jsx` (old "Canon. Names locked", new "Canon: names locked") and
   `tests/components/lookSiteLibrarySample.test.jsx` (the label's ink, old MUTED, new `swatch['#6B5340']`); the cause:
   row 118 and the Library's letters of the same ruling.
+- WORDS NEW 2, S5: `tests/copy/copy.test.js` and `e2e/flow-b-auth-credits-ai.spec.js`, old "Remember me on this
+  device", new "Stay signed in on this device"; the cause: row 134 of the same ruling.
 - `tests/components/forgingScreen.test.jsx` and `tests/components/pipelineRevealSteps.test.jsx`: `STEP_IDS`, old
   `resolveNeighbour`, new `generateEconomy`; the cause: the ruled row 6 takes that step's label away.
 
@@ -198,10 +217,12 @@ stand" column, with the chair's ruling of 12:18 (written whole above) over them.
 2. DONE: S3 but its town rows (`191a71f0bfdd`); row 71 kept as it stands by the chair's word of 12:52.
 3. DONE: S2 (`4e18e86f03a7`).
 4. DONE: S4 with the Library's letters (`ef63a0b8c005`).
-5. DONE: THE SIGN-IN TABS' INK (the push after S4; its sha in the chair's message): 4.59 and 6.94 to 1.
-6. S5's changed rows (134, 140 measured first: each press's wait names its step, "Signing in..." under Sign in,
-   "Creating account..." under Create account, a press that cannot be named keeps "Working..."; 143, 144 in
-   `src/copy/en.js` `auth`). Row 139 is the owner's, unchanged. SECURITY CLASS.
+5. DONE: THE SIGN-IN TABS' INK (`563f331606a8`): 4.59 and 6.94 to 1.
+6. DONE but rows 143 and 144: S5's rows 134 and 140 (the push after the ink). ROWS 143 AND 144 ARE A STOP SENT TO THE
+   CHAIR: build them only as the chair rules (their words in TABLE.md's row; the guard that refuses "Try again later.":
+   `tests/lint/oneList.walker.test.js`, its register `tests/lint/oneList.register.json`). Read the chair's file (Z
+   entries newer than 12:34) for the ruling. After that: nothing is left of this lane's build; close by
+   START-SUCCESSOR point 7.
 7. S3-G and rows 95 to 97 are the town lane's; nothing of them here.
 8. A STOP (a ruled word that would claim a protection, move a line of a plan, price, money, legal text or consent, or
    weaken what a page tells a maker about what it shows): send it to the chair and end the turn.

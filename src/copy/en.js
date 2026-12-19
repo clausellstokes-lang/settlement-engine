@@ -213,6 +213,9 @@ export const en = Object.freeze({
     },
     button: {
       working:        'Working...',
+      // Row 140 of the apple pass (the chair's ruling of 12:18 UTC on 2026-12-19): each press's wait names its step.
+      signingIn:      'Signing in...',
+      creatingAcct:   'Creating account...',
       sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
@@ -327,7 +330,7 @@ export const en = Object.freeze({
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
-    rememberMe: 'Remember me on this device',
+    rememberMe: 'Stay signed in on this device',
     localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',

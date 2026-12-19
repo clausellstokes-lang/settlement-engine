@@ -337,7 +337,7 @@ export default function AuthPanel({
 
       <AuthCTAButton onClick={submit} disabled={loading}>
         {loading
-          ? t('auth.button.working')
+          ? (mode === 'signup' ? t('auth.button.creatingAcct') : t('auth.button.signingIn'))
           : (mode === 'signup' ? t('auth.button.createAcct') : t('auth.button.signIn'))}
       </AuthCTAButton>
 
