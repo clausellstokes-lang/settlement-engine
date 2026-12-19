@@ -269,3 +269,38 @@ describe('the papers inside pages, each its own edge', () => {
     expect(gone).toMatch(/--gone-dl: calc\(var\(--wash-dl\) \+ 240px\);/);
   });
 });
+
+// PAPER 4, (4c): THE SIGN-IN DIALOG'S DARK HEAD BAND (the twenty-third chair's word of 10:24 UTC on 2026-12-19): its sides and
+// its top torn by drawing alone, by a number of its own; the dialog's first child is the band (so the rule takes the band
+// and nothing else), and no line of the sign-in family's file changes for it.
+describe('the sign-in dialog\'s head band, its own torn edge', () => {
+  const pop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
+  const HEAD = '.paper-pop[data-paper-pop="sign-in"] > div:first-child';
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  it('the band is placed by its own number, unlike every other paper\'s', () => {
+    const m = new RegExp(`${esc(HEAD)} \\{[^}]*--head-ol: (\\d+)px; --head-or: (\\d+)px; --head-ot: (\\d+)px;`).exec(pop());
+    expect(m, 'the band: its own placing').not.toBeNull();
+    const o = paperOffsets('pop:sign-in:head');
+    expect([m[1], m[2], m[3]].map(Number)).toEqual([o.l, o.r, o.t]);
+    const others = [...POPS.map((n) => `pop:${n}`), '/gallery#gone'].map((k) => { const x = paperOffsets(k); return [x.l, x.r, x.t].join(':'); });
+    expect(others).not.toContain([o.l, o.r, o.t].join(':'));
+  });
+  it('a layer of the band\'s own ground runs past its top and sides, cut by the strips, deep enough to tear, no filter', () => {
+    const body = new RegExp(`${esc(HEAD)}::before \\{([^}]*)\\}`).exec(pop())?.[1] || '';
+    expect(body).toMatch(/background: inherit;/);
+    expect(body).toMatch(/z-index: -1;/);
+    expect(body).toMatch(/top: calc\(0px - var\(--head-d\)\);[^}]*bottom: 0;[^}]*left: calc\(0px - var\(--head-ds\)\);[^}]*right: calc\(0px - var\(--head-ds\)\);/s);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\);/);
+    expect(body).toMatch(/mask-composite: subtract, add, add;/);
+    const d = Number(/--head-d: (\d+)px;/.exec(pop())?.[1]);
+    expect(d, 'the torn band at least 24 px deep').toBeGreaterThanOrEqual(24);
+    expect(pop()).not.toMatch(/filter\s*:/);
+  });
+  it('the dialog\'s first child is the dark head band, its ground and words where they stood', () => {
+    const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
+    const m = /data-paper-pop="sign-in"[\s\S]*?>\s*\{\/\* Header \*\/\}\s*<div style=\{\{([\s\S]*?)\}\}>\s*<h2 id="auth-modal-title"/.exec(src);
+    expect(m, 'the band is the dialog\'s first element').not.toBeNull();
+    expect(m[1]).toMatch(/background: `linear-gradient\(to right, \$\{INK\}, \$\{INK_DEEP\}\)`/);
+  });
+});
+

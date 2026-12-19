@@ -153,6 +153,48 @@ test(`/forge at ${W}: no side of the page's paper reads as a straight line, its 
   }
 });
 
+// THE SIGN-IN DIALOG'S DARK HEAD BAND (PAPER 4, (4c); the twenty-third chair's word of 10:24 UTC: its top read 418 px
+// straight at 1440 on the combined copy at f3ae7b029160): the band and its own layer inked alone, black on white; across the
+// band's top (its corners' 12 per cent left out) no contour at 15, 50 or 85 per cent reads as a straight line.
+for (const width of [1440, 390]) {
+  test(`/signin at ${width}: the sign-in dialog's dark head band has no straight top`, async ({ browser }) => {
+    test.setTimeout(150_000);
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    const st = await makeSettlement(process.cwd());
+    await prepare(page, { path: '/signin', server: 'e2e' }, st, `paper-edge@/signin@${width}`);
+    await page.goto('/signin', { waitUntil: 'load', timeout: 45_000 });
+    await settle(page);
+    const band = page.locator('[data-paper-pop="sign-in"] > div').first();
+    await expect(band, 'presence control: the dialog shows its band').toBeVisible({ timeout: 30_000 });
+    const b = await band.boundingBox();
+    await page.addStyleTag({ content: `
+      html, body, body * { background: transparent !important; box-shadow: none !important; border-color: transparent !important; color: transparent !important; outline: none !important; }
+      html, body, .oc-m-warmdim { background: #fff !important; backdrop-filter: none !important; }
+      [data-paper-pop="sign-in"]::before { content: none !important; }
+      [data-paper-pop="sign-in"] > div:first-child, [data-paper-pop="sign-in"] > div:first-child::before { background: #000 !important; }
+      [data-paper-pop="sign-in"] > div:first-child * , [data-paper-pop="sign-in"] > div:not(:first-child) { visibility: hidden !important; }
+    ` });
+    await page.waitForTimeout(300);
+    const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+    await ctx.close();
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+    const strength = (x, y) => 1 - data[(y * info.width + x) * info.channels] / 255;
+    const x0 = Math.ceil(b.x + b.width * 0.12), x1 = Math.floor(b.x + b.width * 0.88);
+    const yMid = Math.floor(b.y + b.height / 2);
+    for (const L of LEVELS) {
+      const top = [];
+      for (let x = x0; x <= x1; x++) {
+        let yt = null;
+        for (let y = Math.max(0, Math.floor(b.y) - 60); y <= yMid; y++) if (strength(x, y) >= L) { yt = y; break; }
+        top.push(yt);
+      }
+      expect(top.filter((v) => v != null).length, `presence control: the band's top at ${L} is read across its middle`).toBeGreaterThan(200);
+      expect(longestRun(top), `/signin@${width} the band's top@${L}: longest run inside ${BAND} px`).toBeLessThan(STRAIGHT);
+    }
+  });
+}
+
 test('two Compendium pages (one kind, one outline before each page took its number) paint different edges', async ({ browser }) => {
   test.setTimeout(150_000);
   const [a, b] = [await inked(browser, PAGES[2]), await inked(browser, PAGES[3])];

@@ -464,6 +464,37 @@ BUILT:
   (10:24 UTC): it is (4c) in the RESUME PLAN.
 - Pictures: `pictures/p4b/CONTACT-SHEET-P4b.jpg`.
 
+### PAPER 4, (4c): THE SIGN-IN DIALOG'S DARK HEAD BAND, TORN SIDES AND TOP (the chair's word of 10:24 UTC; drawing alone)
+
+- `src/components/AuthModal.jsx`: NO LINE MOVED. The rule takes the band as the dialog's first child
+  (`.paper-pop[data-paper-pop="sign-in"] > div:first-child`), held by a case that the band is that child.
+- `src/styles/paperPop.css`: one block after the four pop-ups' numbers and one print line: the band takes `position:
+  relative` and a layer of its own (::before, `background: inherit`, so the band's own gradient), `z-index: -1` (it paints
+  under the band's own ground, so inside the band's box every pixel is as before), reaching past the band's top by 32 px and
+  past its sides by 32 px (16 px at 600 px and under: the dialog stands about 20 px from the window there), its bottom at the
+  band's bottom; masked by the solid less the pages' strips left, right and top (from `paperPopStrips.css`, already on
+  `.paper-pop`), drawn 768 px long (at 2048 the wander at that depth stayed under 4 px: 290 px straight), placed by
+  `paperOffsets('pop:sign-in:head')` = 828, 378, 378, written as constants.
+- THE MEASURE (my inker: the band and its layer black on white alone; top read across its middle, the corners' 12 per cent
+  out; at 15, 50, 85 per cent): OLD (`f3ae7b029160`) 363 px at 1440 / 297 at 390 (the whole top a line); NEW 84 / 84. Tried
+  first, not taken: 20 and 28 px at 2048 long (310, 285); the mask on the band itself with `mask-clip: no-clip` (its left strip
+  did not take its negative place in Chromium: a straight dark column at the left).
+- No box moved: the band 511,107.8 418x72 at 1440 and 20.5,102.3 349x76 at 390, equal old and new. INSIDE THE BAND'S BOX THE
+  PIXELS ARE EQUAL old and new at both widths (difference box none): the words' contrast is the old figure, the title and
+  Close in gold `#C9A24C` on `#1B1408` 7.61 and on `#2C2210` 6.52 (floor 4.5), old = new. No word, button, field, label, focus
+  order or size moved.
+- CASES, RED FIRST: `tests/build/paperEdge.test.js` gains three (the band's own number, unlike every other paper's; its layer
+  past the top and sides, cut by three strips, at least 24 px deep, its ground inherited, no filter; the dialog's first child is
+  the band with its gradient): on the tree before, 2 red (the third is the presence control, green on both). PLANT: `--head-ol`
+  828 made 829: the placing case red; taken out, sha256 `f8c1e43b...7554d1` equal. `e2e/paper-edge-straightness.spec.js` gains
+  "/signin at 1440" and "/signin at 390: the sign-in dialog's dark head band has no straight top": on the e2e build of
+  `f3ae7b029160` both RED (317 and 265 px at 15 per cent), on this tree both green (scratch config, traces off). Green by name
+  also: `paperEdgeLaw`, `styleLaw.walker`, `organicMaterial` (54 of 54 with `paperEdge`).
+- Pictures: `pictures/p4c/CONTACT-SHEET-P4c.jpg` and each shot alone (`signin-old|new-1440|390.jpg`).
+- FOR STRIKING: the 32 px (16 at a phone's sides); the strips 768 px long; the band's dark now reaching past its box (its box
+  unchanged); the side spills end flat at the band's foot, outside the box (24 to 32 px each; the order named the sides and
+  the top; the foot meets the form and was left).
+
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
 - `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
@@ -534,6 +565,8 @@ BUILT:
   drawer's shadow line); `src/components/gallery/galleryVisit.css`: one block after `.gv-gone__wash::before`.
 - PAPER 3, unit (4b): `src/components/AuthModal.jsx` (the import line and its comment after `signinSheet.css`; the
   theme import without `BORDER`; the dialog's class line; its border and overflow line); `src/styles/paperPop.css` one line.
+- PAPER 4, (4c): `src/styles/paperPop.css` one block after the four numbers, one phone block and the print line; no line
+  of `AuthModal.jsx`; `e2e/paper-edge-straightness.spec.js` two cases before the two-page case.
 - PAPER 3, Forge's head: `src/styles/siteWash.css` one block before the parchment's ("PAPER 3: THE FORGE'S HEAD");
   `e2e/paper-edge-straightness.spec.js` one case before the two-page case.
 
@@ -572,10 +605,10 @@ Nothing.
    first, plants (sha256 equal after), no ceiling raised, no box moved, no word changed, pictures old beside new at 1440
    and 390 from the built site.
    (2) DONE (PAPER 4): one plain merge of the combined copy at `f3ae7b029160aeb61be317c4ff56032ce4948952`.
-   (3) NEXT: (4c) below, the sign-in dialog's dark head band, torn sides and top, BY DRAWING ALONE; its words' contrast
+   (3) DONE (PAPER 4, (4c) above): the sign-in dialog's dark head band, torn sides and top, BY DRAWING ALONE; its words' contrast
    floor written beside the old figure; a case red first (the band's longest straight run), a plant; pictures at 1440 and
    390; every moved line of `src/components/AuthModal.jsx` named to the chair.
-   (4) (5) below: a settlement's page its own edge (a paper layer of its own outside the card's clip, painted once) and the
+   (4) NEXT: (5) below: a settlement's page its own edge (a paper layer of its own outside the card's clip, painted once) and the
    bookmark's box its own edge; the scroll measured again on the built page (if p95 or frames over 33 ms pass the base's by
    more than a tenth: push nothing of it, send the measure); pictures (one saved settlement at 1440 and 390 old beside
    new, two saved settlements side by side, a made draft at `/forge`); MEASURE ONLY the two inline grounds of
