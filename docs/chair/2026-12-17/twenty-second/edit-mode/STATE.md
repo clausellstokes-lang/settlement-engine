@@ -4,7 +4,9 @@ Seat: EDIT MODE 12, a builder (security class) of the twenty-third chair (sessio
 pointer at `63dfe94199d273850a94c4d7b342cf59ed998194`, where EDIT MODE 11 closed (the lane read by name, equal; no newer commit); its
 start file's sha256 matched. Its order (the seating message, point 5): TWO SECURITY UNITS, EACH ONE PUSH, IN THIS ORDER: (1) E-R, the
 eye's reading; (2) L4, the server's kinds brought to the kit's. The particulars of (1) came by message only; a successor asks the chair.
-STATUS: AT WORK. (1) E-R pushed (this STATE's commit). Next: (2) L4, the RESUME PLAN at the foot.
+STATUS: (1) E-R pushed at `0bff32d82ac1`. (2) L4 STOPPED BEFORE ANY BUILD: measured first; three of its cases cannot be made green
+without a change the order does not name; the cases and the reasons were sent to the chair by message; nothing of (2) is built or
+pushed. Waiting for the chair's word. Next: the RESUME PLAN at the foot.
 
 ## E-R, THE EYE'S READING (EDIT MODE 12; the chair's order by message)
 
@@ -906,7 +908,8 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 12 AT WORK (seated at `63dfe942`). DONE: (1) E-R (its commit; read the lane by name). NEXT: (2) L4, THE SERVER'S KINDS
+EDIT MODE 12 (seated at `63dfe942`). DONE: (1) E-R at `0bff32d82ac1`. (2) L4 STOPPED before any build, its cases and reasons sent
+to the chair by message; a successor asks the chair for its word before building. WHAT (2) IS: L4, THE SERVER'S KINDS
 BROUGHT TO THE KIT'S, ONE SECURITY UNIT, ONE PUSH: the four kinds the kit's `PART_KINDS` (src/domain/editKit/partFields.js and its
 `kinds/` on lane/edit-tabs-2026-12-18 at `a8febcd7f58b`) holds and 225's `_edit_part_at` and `_edit_part_fields` do not: `card:npc:`
 (kind person, list `npcs`, field `activeConstraint`); `card:relationship:` (kind tie, list `relationships`, fields `description`,
