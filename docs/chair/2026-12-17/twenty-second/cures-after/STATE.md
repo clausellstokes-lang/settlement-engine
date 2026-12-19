@@ -85,6 +85,10 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
+CURES AFTER 14 CLOSED AT ITS LINE after push 73 (built: (6) C3 part two, (26), merge 15 with (4) (27), (5) as ruled (B); NOT BUILT,
+FOR A SUCCESSOR, IN THIS ORDER: (7) C8 (a) on merge 16's sha, which the chair sends; then (9) the bookmark's current section link;
+both as CURES AFTER 14'S PLACE below words them). The lane holds merge 15; a successor takes merge 16 by one plain merge.
+
 CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 09:30 UTC (the
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
@@ -577,7 +581,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 73 | (this commit) | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
+| 74 | (this commit) | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
+| 73 | `bcc5ad2bf` | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
 | 72 | `23c0aac44481` | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
 | 71 | `4bc12e1f2b8a` | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
 | 70 | `f211ce071` (merge of `b2a7eba2b900`), `10d97efb4c` | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
