@@ -21,6 +21,14 @@ const change = (s, c, label = '') => {
   return r;
 };
 const powers = (s) => (s.powerStructure?.factions || []).map((f) => f.faction);
+// RE-AIMED BY THE SECOND UNIT (TOWN HOUSE 5, the town chair's ruling of 04:26 UTC): the people move by the landing's
+// difference and a gone power's people leave, each listed; every person no delta line names is held letter for letter
+const named = (r) => new Set(r.delta.filter((l) => l.thing.kind === 'person').map((l) => l.thing.id));
+const heldPeople = (s, next, r) => {
+  const n = named(r);
+  const kept = s.npcs.filter((p) => !n.has(p.id));
+  expect(next.npcs.filter((p) => !n.has(p.id))).toEqual(kept);
+};
 
 beforeAll(() => { towns = forgeTowns(); }, 600_000);
 
@@ -37,11 +45,15 @@ describe('the crisis kinds', () => {
       expect(next.config.stressTypes, t.label).toContain(type);
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.added, t.label).toContainEqual({ type });
       expect(next.history, t.label).toEqual(s.history);
-      expect(next.npcs, t.label).toEqual(s.npcs);
+      heldPeople(s, next, r);
       expect(r.delta, t.label).toContainEqual({ op: 'add', thing: { kind: 'crisis', type }, cause: 'crisis_added' });
       expect(r.left, t.label).toContainEqual({ thing: { kind: 'part', name: 'npcs' }, cause: 'not_redealt' });
       for (const p of powers(next).filter((p) => !powers(s).includes(p))) {
-        expect(r.left, `${t.label} ${p}`).toContainEqual({ thing: { kind: 'power', name: p }, cause: 'power_faces_not_made' });
+        // a raised power the houses face has members by the landing; one only a mint could face is listed
+        const faced = next.npcs.some((x) => (x.memberships || []).some((m) => m.power === p));
+        const listed = r.left.some((l) => l.cause === 'power_faces_not_made' && l.thing.name === p);
+        const leaderless = r.left.some((l) => l.cause === 'power_without_member' && l.thing.name === p);
+        expect(faced || listed || leaderless, `${t.label} ${p}`).toBe(true);
       }
     }
   }, 600_000);
@@ -59,7 +71,7 @@ describe('the crisis kinds', () => {
       expect(next.config.stressTypes, t.label).not.toContain(type);
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.resolved, t.label).toContain(type);
       expect(next.history, t.label).toEqual(s.history);
-      expect(next.npcs, t.label).toEqual(s.npcs);
+      heldPeople(s, next, r);
     }
     expect(n).toBeGreaterThan(2);
   }, 600_000);
