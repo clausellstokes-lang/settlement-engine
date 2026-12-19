@@ -89,7 +89,7 @@ CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
 that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
-DONE, push 68 (the section CURES AFTER 14). NEXT: (26) as CURES AFTER 10'S PLACE below words it. (4), (5) and (7) as the section
+DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). NEXT: (4) and (5) on merge 15, then (7) as the section
 CURES AFTER 14 repeats the seating message's words. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
@@ -568,7 +568,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 68 | (this commit) | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
+| 69 | (this commit) | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
+| 68 | `98f5ab837f8f` | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
 | 67 | `1263396bc996` | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
 | 66 | `9afec40aa3e6` | CURES AFTER 13: C8 (b)'s addition by the chair's ruling of 09:17 UTC: the menu held above the phone's bottom bar; its case red first, a plant; STATE |
 | 65 | `85403541f230` | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
@@ -1267,6 +1268,32 @@ CHOICES MADE, FOR STRIKING (gaps closed by the smallest thing): (a) Operations' 
 counted among its opening lines, before the count; (b) the Institutions size filter drawn also where a search leaves no row (as
 before; the notice under it); (c) "the rule" of the order (a ruled line after the search) is NOT added: the chair has not ruled it
 (push 59); (d) on Size and region the room above a heading moves from 48 to 32 px with the kit's heading.
+
+PUSH 69, (26), THE MERGER'S (as CURES AFTER 10'S PLACE words it): `tests/lint/oneList.walker.test.js` "THE REGISTER ONLY SHRINKS" RED
+on the lane's tip `98f5ab837f8f` ("british src/components/HowToUse.jsx 1 -> 2 Link a Neighbouring Settlement"): the Guide holds the
+label twice, its controls' map key (line 192, beside `src/components/SettlementDetail.jsx`) and its step's quote (line 276); the
+register counted one. CURED BY THE WALKER'S OWN RULE: the site's spelling is the one the Compendium's page uses in its title
+("Neighbors"; the Guide's own heading above the step reads "Link settlements as neighbors"); a quoted control's label and its quote
+change together. THE WORDS, OLD BESIDE NEW (the owner's to veto):
+
+| where | old | new |
+|---|---|---|
+| a saved settlement's edit face, the link's control (`src/components/SettlementDetail.jsx` line 621) | Link a Neighbouring Settlement | Link a Neighboring Settlement |
+| the Guide, "Link settlements as neighbors", step 1 (`src/components/HowToUse.jsx` line 276) | press "Link a Neighbouring Settlement". | press "Link a Neighboring Settlement". |
+| the Guide's map of controls to files (line 192; not printed) | 'Link a Neighbouring Settlement' | 'Link a Neighboring Settlement' |
+
+The walker green after (5 of 5); the register's row now meets 0 of its 1 and is reported "cured, to take out at the join" by the
+walker's own text: FOR THE MERGER (row `british` / `src/components/HowToUse.jsx` / "Link a Neighbouring Settlement" in
+`tests/lint/oneList.register.json`), left in place here. PLANT: the Guide's two lines put back: the walker red again ("1 -> 2");
+taken out, `HowToUse.jsx`'s sha256 equal after. RE-AIMED (COMMON 16 (a), a test pinning a sentence moved to the ruled one):
+`tests/components/lookPanelsEditFace.test.jsx`, the link's control found by /Link a Neighboring Settlement/, its note naming the old.
+THE 42 FILES THAT NAME `SettlementDetail.jsx` OR `HowToUse` (first 40 by search), the walker and that case, run by name: 4 red, the
+same 4 red on the tip (`aboutCurrent`, `deepCraftKillList`, `sourceCitationIntegrity.walker` ARM 2, `dossierBarLive`), none this
+unit's. Lint clean. FOR THE MERGER: Edit mode's branch holds the same line of `SettlementDetail.jsx` with the same three lines around
+it (measured at `22fca51922ae`), so the line merges clean. PICTURES `pictures/oneList-26/guide-link-neighbor-{1440,390}.png` (the
+Guide's step, old (built before C3, the Guide unmoved by it) beside new, built; tool `tools/oneList26Pictures.shots.mjs`); the
+settlement's own control is not pictured (it stands on a saved settlement's edit face; its case above holds its words). THIS LANE
+DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
 
 ## CURES AFTER 13
 
