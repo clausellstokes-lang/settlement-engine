@@ -23,6 +23,8 @@ export const SHARING = Object.freeze({
   newLink: SHARE_SETTINGS.newLink,
   newLinkFailed: SHARE_SETTINGS.newLinkFailed,
   linkCaption: 'It stays the same until you make a new link, and it shows the settlement as of your last update.',
+  /** On Private, above the sentence below it (U4-W, the chair's words of 02:55 UTC on 2026-12-19). */
+  privateNoSecrets: 'A private link shows no secrets, even one whose eye is open.',
   /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
   privateWithholds: 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.',
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */

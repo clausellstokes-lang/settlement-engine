@@ -240,6 +240,13 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   dossierWordsHold, dossierStateProseProjection, silentFamilyRenders), none new.
 - PICTURES (EDIT PAGE 4, the chair's order of 02:29 UTC): `pictures/u4p-*` (eight window captures at 1440 and 390, two contact
   sheets), STAGED; README section, faults first.
+- THE CHAIR'S READING OF 02:55 UTC: UNIT A and the pictures of `74fb349a` READ WHOLE AND STAND.
+- U4-W, WORDS ON PRIVATE (EDIT PAGE 4; the chair's words of 02:55 UTC, under the owner's deferral of the held words), BUILT: on
+  Private, under "Hide all secrets", one new line above the sentence that stood there, its own entry of the copy file
+  (`SHARING.privateNoSecrets`); the sentence and the line on hiding stay as they were, each read from its one entry. Nothing on
+  Public, no control and no write changes. Case in EPS (25 of 25), pinning the line word for word, RED FIRST on `74fb349a`; four
+  plants (the line out; the line on Public too; the line below the sentence; a word of it changed in the copy file), each red,
+  the files' sha256 equal after. Pictures of the Private state retaken (staged), the contact sheets rebuilt.
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -300,7 +307,7 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 | the switch | a row update of `gallery_share_dm` (Yes is false); readers see it at the press (Y-5) |
 | the status | `shared_page_status` (U2f), read as `shared` and `up_to_date` alone; asked on opening and after each write |
 
-## Cases (`tests/security/editPageSharing.test.jsx`): 24 of 24
+## Cases (`tests/security/editPageSharing.test.jsx`): 25 of 25 (U4-W added one, EDIT PAGE 4)
 
 Red first: on the base `05ab163e` the file fails to load (`MakerSharing.jsx` absent): red.
 
@@ -358,6 +365,10 @@ DRAFTED, for the chair:
 - dropped from the maker's form (they stay in `ShareToGallery.jsx`): the notes on Reveal DM,
   import, per-member visibility, Snapshot or Live, the event chronicle line and the AI overlay line, as the design's
   point (7) removes their controls.
+
+- U4-W (EDIT PAGE 4), the chair's words, FOR THE OWNER: (none) -> "A private link shows no secrets, even one whose eye is open."
+  (on Private, above "Players who open this link do not see what the settlement hides by default, such as criminal
+  institutions.", which stands letter for letter).
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -564,13 +575,14 @@ Nothing.
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
 EDIT PAGE 4 AT WORK. Built and pushed by EDIT PAGE 4: UNIT M2 (the kit's lane merged at `72840eba`) and U4-P, in one push
-(`56336a0c`, read whole by the chair and standing); then UNIT A (the annals, `4dfeb87c`) and the pictures, in a second push. Every
+(`56336a0c`, read whole by the chair and standing); then UNIT A (the annals, `4dfeb87c`) and the pictures, in a second push
+(`74fb349a`, read and standing); then U4-W (the line on Private) with its pictures, in a third push. Every
 unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE
 2 U2h to U2k and its cures (`385828f2`); EDIT PAGE 1 through U2g.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
-   `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24, `tests/security/editPageLockedShare.test.jsx` 8,
+   `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 25, `tests/security/editPageLockedShare.test.jsx` 8,
    `tests/security/editPageNameOnly.test.jsx` 29, `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx`
    30, `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js`
    4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
@@ -578,7 +590,8 @@ unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D a
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
 2. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE: the lines of `src/lib/gallery.js` for the readers' pages, as the server's builder
-   names them through the chair. UNIT A and its pictures are with the chair for reading. The words of U5 (B) are the owner's:
+   names them through the chair; build nothing toward them before that word. U4-W and its pictures are with the chair for
+   reading. The words of U5 (B) are the owner's:
    none is built. Pictures: the README in `pictures/` says how each was staged (local-data build, `settlement_mock_auth`, a town
    forged and saved, fields staged in `dnd_settlement_saves`, the plan's lock as both `accessState` and `access_state`, a narration
    as `aiData.narrativeMode = 'narrated'`; the readers' pages from a build configured with the mock backend's address and its reads

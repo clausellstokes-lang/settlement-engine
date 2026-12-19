@@ -346,6 +346,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <span id="ms-hide" className="ms-label">{W.hideAll}</span>
         {/* P1: on Private the players' page is made from the town's public form alone, so the pair is fixed on Yes and says
             what the link withholds; choosing Private writes nothing, and the row's switch shows again on Public */}
+        {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
         <p className="ms-hint" data-sharing-switch-line="">{onPrivate ? W.privateWithholds : W.hideAllLine}</p>
         <p className="ms-hint" data-sharing-hiding="">{t('gallery.hidingIsNotProtection')}</p>
         <div className="ms-picks">

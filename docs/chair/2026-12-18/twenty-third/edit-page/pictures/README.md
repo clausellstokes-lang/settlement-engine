@@ -91,3 +91,8 @@ institutions `slave_market` or `slave_market_district`, or the trade good `ensla
 | `switch-no-eye-open` | (ii) No drawn over a stored Yes: one secret's eye is open. |
 | `switch-private-chosen` | (iii) Private chosen: Yes drawn, No not pressable, the private link's line. |
 | `annals-name-only-after-dated` | (iv) The History tab's annals on the Gallery's page: the event served by its name alone stands after every dated event, under no heading, with the people's gap above it. |
+
+RETAKEN AFTER U4-W (EDIT PAGE 4, 19 December 2026), STAGED as above: `u4p-desk-switch-private-chosen-staged.jpg` and
+`u4p-phone-switch-private-chosen-staged.jpg` show Private chosen with the new line "A private link shows no secrets, even one
+whose eye is open." above the sentence on what the link withholds; the phone's is scrolled so the Public and Private row is in
+view (fault 1 above no longer applies to (iii)). Both contact sheets are rebuilt with them.
