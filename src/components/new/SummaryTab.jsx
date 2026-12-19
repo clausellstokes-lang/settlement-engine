@@ -155,7 +155,7 @@ function SummaryTab({ settlement:r }) {
       `\n**${characterSentence(r)}**`,
       `\n**Power:** ${allFactions.slice(0,3).map(f=>`${f.faction} (${f.power}%)`).join(', ')}. ${ps?.stability||''}`,
       `**Economy:** ${eco.prosperity||'?'} - ${eco.economicComplexity||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${exportsAsPrinted(r).join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,
-      `**Defense:** ${dp.readiness?.label||'Unknown'}`,
+      `**Defence:** ${dp.readiness?.label||'Unknown'}`,
       `\n**Key NPCs:**`,...topNPCs.map(v=>{
         const traits=normalizeNpcTraits(v).filter(t=>t.visibility!=='gm').slice(0,4).map(t=>`${t.label}: ${t.value}`).join('; ');
         return `- ${v.name} (${v.title||v.role||'NPC'}): ${traits || 'No visible traits listed'}`;

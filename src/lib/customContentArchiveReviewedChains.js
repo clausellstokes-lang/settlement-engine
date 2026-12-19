@@ -40,7 +40,7 @@ export function validateReviewedSupplyChainArchiveGraph(graph) {
     const priorChainId = chainIdByDefinition.get(reviewedRevision.definitionId);
     if (priorChainId != null && priorChainId !== chainId) {
       throw new TypeError(
-        'A reviewed artifact cannot change canonical chain identity.',
+        'A reviewed artefact cannot change canonical chain identity.',
       );
     }
     chainIdByDefinition.set(reviewedRevision.definitionId, chainId);
@@ -75,12 +75,12 @@ export function validateReviewedSupplyChainArchiveGraph(graph) {
     const head = graph.revisionById.get(definition.headRevisionId);
     const chainId = head?.data?.chainId;
     if (!chainId) {
-      throw new TypeError('A reviewed artifact head is unavailable.');
+      throw new TypeError('A reviewed artefact head is unavailable.');
     }
     const existing = definitionByCurrentChainId.get(chainId);
     if (existing && existing !== definition.id) {
       throw new TypeError(
-        'Archive reviewed artifact head identity is duplicated.',
+        'Archive reviewed artefact head identity is duplicated.',
       );
     }
     definitionByCurrentChainId.set(chainId, definition.id);

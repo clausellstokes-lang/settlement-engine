@@ -95,7 +95,8 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
   it('maker, a rumor ledger: a kit page; the town\'s rumors under a section head, each an entry with the kit\'s fold; the realm\'s two groups with their counts, each rumor an entry, its DM truth the kit\'s fold; no box of the old tab', () => {
     const { container } = render(<RumorsTab settlement={town()} saveId="home" {...FACES.maker} />);
     expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
-    expect(heads(container)).toEqual(['Rumors in Homestead']);
+    // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
+    expect(heads(container)).toEqual(['Rumours in Homestead']);
     expect(container.querySelectorAll('[data-testid="town-rumors"] .lk-entry[data-testid="town-rumor"]'), 'each of the town\'s rumors an entry').toHaveLength(WORDS.length);
     expect(container.querySelectorAll('[data-testid="town-rumor"] details.lk-fold'), 'the maker\'s fold the kit\'s').toHaveLength(WORDS.length);
     const groups = [...container.querySelectorAll('h3.lk-group')].map((g) => g.textContent);
@@ -118,7 +119,7 @@ describe('the Rumors and News tab in the kit\'s devices, on every face', () => {
     useStore.__set({ campaigns: [] });
     const { container } = render(<RumorsTab settlement={town()} saveId="home" {...FACES.maker} />);
     expect(container.querySelector(PAGE), 'the kit page').toBeTruthy();
-    expect(heads(container)).toEqual(['Rumors in Homestead']);
+    expect(heads(container)).toEqual(['Rumours in Homestead']);
     expect(container.querySelector('[data-testid="rumors-teaser"] [data-under-development-mark]'), 'the launch skin\'s mark').toBeTruthy();
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);

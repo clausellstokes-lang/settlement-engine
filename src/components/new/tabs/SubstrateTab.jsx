@@ -47,13 +47,13 @@ import NameColumns from '../../primitives/NameColumns.jsx';
 // VARIABLE_LABEL, kept here so the display layer owns its own copy).
 const VAR_LABEL = {
   food_security: 'Food', // GS-3a (G1 U2, ODQ §934.101): the score reads the food balance and reserves, the chains as a mean (causalState.js :: deriveFoodSecurity); ruling 4's "Food supply chains" retired with the chain sum
-  labor_capacity: 'Labor capacity',
+  labor_capacity: 'Labour capacity',
   public_legitimacy: 'Public legitimacy',
   ruling_authority: 'Ruling authority',
   faction_power: 'Strength of the powers',
   trade_connectivity: 'Trade connectivity',
   healing_capacity: 'Healing capacity',
-  defense_readiness: 'Defense readiness',
+  defense_readiness: 'Defence readiness',
   criminal_opportunity: 'Criminal opportunity',
   religious_authority: 'Religious authority',
   housing_pressure: 'Housing pressure',

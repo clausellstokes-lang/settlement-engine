@@ -740,9 +740,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 1
-                ? `Its ${s.settlement.neighbourNetwork.length} neighbor links go with it. This cannot be undone.`
+                ? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`
                 : (s.settlement?.neighbourNetwork||[]).length === 1
-                  ? 'Its neighbor link goes with it. This cannot be undone.'
+                  ? 'Its neighbour link goes with it. This cannot be undone.'
                   : 'This cannot be undone.'}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}

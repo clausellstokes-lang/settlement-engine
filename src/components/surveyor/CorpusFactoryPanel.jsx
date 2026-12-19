@@ -163,7 +163,7 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
       {list.length > 0 && (
         <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
           <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            Staging catalog · {approvedCount}/{list.length} approved
+            Staging catalogue · {approvedCount}/{list.length} approved
           </span>
           {list.map((c) => (
             <div key={c.id} data-testid="corpus-candidate"

@@ -45,7 +45,7 @@ export function EventComposerTargetField({
   const mayDraw = customContentMayDraw();
   if (type === 'ADD_INSTITUTION') {
     return (
-      <Field label="Institution" hint={target ? `Adding: ${target}` : 'Pick from the catalog'}>
+      <Field label="Institution" hint={target ? `Adding: ${target}` : 'Pick from the catalogue'}>
         {target && (
           <div style={pickedChipStyle(mobile)}>
             <span>{target}</span>
@@ -65,7 +65,7 @@ export function EventComposerTargetField({
   }
   if (type === 'APPLY_STRESSOR') {
     return (
-      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : (mayDraw ? 'Pick from the full catalog (incl. custom)' : 'Pick from the full catalog')}>
+      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : (mayDraw ? 'Pick from the full catalogue (incl. custom)' : 'Pick from the full catalogue')}>
         {target && (
           <div style={pickedChipStyle(mobile)}>
             <span>{stressorPick?.name || target}</span>
