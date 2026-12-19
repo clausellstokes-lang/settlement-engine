@@ -19,11 +19,9 @@ SHARED = "from public.settlements s0\n  cross join lateral public._shared_row(s0
 
 # the listed read (223)
 gd = body('223_gallery_maker_picture.sql', 'create function public.get_gallery_dossier(dossier_slug text)')
-gd = swap(gd, "  maker_avatar text\n)", "  maker_avatar text,\n  dossier_edits jsonb,\n  pressed boolean\n)")
+gd = swap(gd, "  maker_avatar text\n)", "  maker_avatar text,\n  pressed boolean\n)")
 gd = swap(gd, "         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\\.webp)$') end as maker_avatar\n",
           "         then ap.avatar_key::text || '/' || substring(ap.avatar_url from '([0-9a-f]{16}\\.webp)$') end as maker_avatar,\n"
-          "    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged\n"
-          "    public._served_edits(s.dossier_edits, base.j, fin.data, s.gallery_member_overrides) as dossier_edits,\n"
           "    -- (B1, EDIT MODE 10) whether the copy served was taken under the new rules (a press, or a share that began); false for a copy from before\n"
           "    (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb as pressed\n")
 gd = swap(gd, "    select public._gallery_veil_fields(srv.data, base.j, hides.o, false) as data,",
@@ -52,7 +50,6 @@ gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\
 
 # the players' read (217's _party_link_served, 215's get_unlisted_dossier)
 pls = body('217_hidden_power_any_case.sql', 'create or replace function public._party_link_served(s public.settlements)')
-pls = swap(pls, "    'dossier', fin.j\n  )", "    'dossier', fin.j,\n    -- 225: the maker's edited words, each only where the thing it replaces is served unchanged\n    'dossier_edits', public._served_edits(s.dossier_edits, base.j, fin.j, s.gallery_member_overrides)\n  )")
 pls = swap(pls, "  cross join lateral (select public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false) as j\n",
            "  -- 225: what the copy's hides or the hides as they stand now hide is not sent (protective changes act at once)\n"
            "  cross join lateral (select public._shared_veil_now(public._gallery_veil_fields(page.j, base.j,\n      public._gallery_veil_drawn(s.gallery_member_overrides, base.j, page.j, null), false), base.j, base.j, s) as j\n")

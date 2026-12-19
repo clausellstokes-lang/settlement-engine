@@ -22,12 +22,12 @@
 -- listed nowhere. The copy keeps the maker's hides as stored, the retiring frozen page of X-24 ($veil.snapshot, its time and
 -- its mode) included: a row in that mode is served as it was served before 225 until the maker's Sharing writes the mode away.
 -- WHAT ACTS AT ONCE (section 3): a thing is sent only if the last press sent it and its eye is open now.
--- An edit is served only where the thing it replaces is served, unchanged, by the same read (_served_edits): a part
--- the maker hid, a secret the switch keeps back and a name the veil masks take their edits with them.
+-- (5b) (EDIT MODE 17) a finding sent by message, cured under the guarantee of the server's held unit (B): the copy keeps the
+-- maker's edits as they stood at the press, and the maker's own read holds them, as the chair ruled by message.
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._default_veil, public._page_house_forms, public._closed_strings_cut, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_house_forms, public._page_fold, public._closed_chronicle_cut, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._default_veil, public._page_house_forms, public._closed_strings_cut, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -2121,23 +2121,6 @@ create trigger trg_dossier_carry_people
   before update on public.settlements
   for each row execute function public._dossier_people_kept();
 
--- An edit is served only where its part is in the record and in what the read serves, found by its own address in each, and
--- the read serves the words it replaces unchanged. (`overrides` is kept for the reads' calls.)
-create or replace function public._served_edits(edits jsonb, raw jsonb, served jsonb, overrides jsonb)
-returns jsonb
-language sql
-stable
-set search_path = public, pg_temp
-as $$
-  select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
-    from jsonb_array_elements(case when jsonb_typeof(edits) = 'array' then edits else '[]'::jsonb end)
-         with ordinality as e(v, n)
-   cross join lateral (select public._edit_field_path(raw, e.v ->> 'part', e.v -> 'field') as r,
-                              public._edit_field_path(served, e.v ->> 'part', e.v -> 'field') as s) as at
-   where jsonb_typeof(e.v) = 'object' and at.r is not null and at.s is not null
-     and (served #> at.s) = (raw #> at.r);
-$$;
-revoke all on function public._served_edits(jsonb, jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── 4. the press: Update shared page (and the first Share) ───────────────────────────────────────────
 -- THE PRESS OPENS NOTHING (the chair's message of 17:12 UTC on 2026-12-18): the press writes the retiring frozen page (X-24:
