@@ -370,8 +370,10 @@
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground { border-image: none; }
 .page-wash[data-sheet="dossier"][data-paper] .lk-sheet-place,
 .page-wash[data-sheet="dossier"][data-paper] :has(> .dossier-ground):not(.lk-sheet-place *) { position: relative; isolation: isolate; }
-.page-wash[data-sheet="dossier"][data-paper] .lk-sheet-place::after,
-.page-wash[data-sheet="dossier"][data-paper] :has(> .dossier-ground):not(.lk-sheet-place *)::after {
+/* THE LAYER IS THE CARD'S OWN (PAPER 5): drawn by the card, so it is shown and hidden with the card
+   (e2e/dossier-sheet-head.spec.js reads the sheet alone: the card and the bar shown, all else hidden); placed by the card's
+   place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip */
+.page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -392,6 +394,16 @@
 /* at a phone the layer's sides lie past the window's edges, as the ring's did: they add no scroll width */
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"][data-paper] main#main-content { overflow-x: clip; }
+  /* and its sides are flat paper reaching past the window's edge, as the ring's were (PAPER 5: on a page whose card stands
+     in from the window, a shared page's, the torn sides showed beside the dark bar, wider than the dark;
+     e2e/dossier-sheet-head.spec.js, the phone's read): the head and the foot keep their tear */
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+    mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-t), var(--paper-strip-b);
+    mask-size: 100% 100%, var(--paper-strip-len) 12px, var(--paper-strip-len) var(--wash-db);
+    mask-position: 0 0, left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+    mask-repeat: no-repeat, repeat-x, repeat-x;
+    mask-composite: subtract, add;
+  }
 }
 @media (min-width: 80rem) {
   .page-wash[data-paper] .lk-dr { border-image: none; isolation: isolate; --box-len: 768px; }
@@ -428,7 +440,6 @@
   }
 }
 @media print {
-  .page-wash[data-sheet="dossier"] .lk-sheet-place::after,
-  .page-wash[data-sheet="dossier"] :has(> .dossier-ground)::after,
+  .page-wash[data-sheet="dossier"] .dossier-ground::after,
   .page-wash .lk-dr::before { content: none; }
 }

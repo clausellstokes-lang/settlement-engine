@@ -13,7 +13,7 @@ PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating messa
 so the merge is a fast-forward; no file met.
 
 PAPER 5 seated on 2026-12-19 at about 12:20 UTC at `51232a5df6ae` (its seating message's point 5, the chair's word of 12:20
-UTC, is its order: units (2) to (6), see RESUME PLAN point 000). Updated 13:40 UTC: (2) and (3) sent; (4) run; cure 1 pushed at `4f8fb9fda0b7`, its shadow mended by cure 1b (this push).
+UTC, is its order: units (2) to (6), see RESUME PLAN point 000). Updated 13:43 UTC: (2) and (3) sent; (4) run; cure 1 `4f8fb9fda0b7`, cure 1b `2ada639a9613`, cure 2 in this push.
 
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
@@ -626,6 +626,30 @@ BUILT:
   `styleLaw.walker`, `siteGrammarSheet`, `organicMaterial`, `washOutlines` (145, 2 skipped); the Power case of
   `bookmarks-one-spot` green on the build.
 
+- CURE 2, `dossier-sheet-head` (`src/styles/siteWash.css`, PAPER 4's block): the case reads THE SHEET ALONE (`body *` hidden,
+  the card and the bar shown); the page's layer was the pseudo of the card's place, so it was hidden there, and on the tip the
+  case read no paper beside the dark: made and saved at 1440 and 1920 red, shared at 1440, 1920 and 390 red. (TRIED AND
+  REFUSED: `visibility: visible` on the place's layer: it showed the paper in `footer-strip-fade`'s own isolation, red there.)
+  THE CURE: the layer is the card's own `::after` (the place keeps `position: relative; isolation: isolate`, so it is the
+  card's nearest placed ancestor and the layer lies where it lay; an absolute pseudo placed by an ancestor of the card is
+  clipped by none of the card's own clip, at a phone included). THE SAME PIXELS: the whole window on one load, made and saved
+  at 1440, 1920 and 390, at 0 and 1,200 px of scroll: equal but for sparse dots of raster in the side band at made 1920 and
+  six levels at a phone's corner. THEN SHARED AT 390 STAYED RED ((b) the phone: the sheet's edge not dark on the bar's rows):
+  a shared page's card stands 28 px in from the window, so the torn sides showed in the window beside the dark bar, wider than
+  the dark. AT A PHONE THE SIDES ARE NOW FLAT PAPER PAST THE WINDOW'S EDGE, as the ring's were (the head and the foot keep
+  their tear); on the made and saved pages they lay past the window already.
+- CASES, RED FIRST: `paperEdge.test.js` one case (the layer the card's own, no place pseudo; the phone's sides flat; the print
+  line): red on the tip's sheet; PLANT: the layer's selector set back to `.lk-sheet-place::after`: red; taken out, sha256
+  `e231a82f...42a9f` equal. RE-AIMED (PAPER 4's case "the card's ring is laid aside and a layer of its own..."): its body read
+  from `.dossier-ground::after` and its `.lk-sheet-place::after,` line read as the place's own positioning rule; every property
+  assertion kept letter for letter. `e2e/dossier-sheet-head.spec.js` 9 of 9 green on the build (shared through a dev server on
+  :5174 with the playwright config's own dummy settings; on the base 3 of 3 shared green, on the tip 3 of 3 red);
+  `footer-strip-fade` 6, `dossier-bookmarks-box` 9, `paper-edge-straightness` 8 green. By name: `paperEdge`, `paperEdgeLaw`,
+  `styleLaw.walker`, `siteGrammarSheet`, `organicMaterial`, `washOutlines`, `dossierBookmarks`, `dossierBookmarksSide` (164).
+- Picture: `pictures/paper5-card-layer/CONTACT-SHEET-CARD-LAYER.jpg` (a shared page, the proof fixture, the tip beside the
+  cure; 1440 equal pixel for pixel; at 390 the sides now paper to the window's edge).
+- FOR STRIKING: the phone's sides flat paper (the old ring's; the smallest cure found for the phone's read); the re-aim above.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -671,6 +695,9 @@ BUILT:
 
 ## FOR THE MERGER
 
+- PAPER 5, cure 2: `src/styles/siteWash.css` PAPER 4's block: the layer's two selectors made one (`.dossier-ground::after`) with
+  its comment, the print line likewise, and one rule added in the phone's block; `tests/build/paperEdge.test.js` one case and
+  one re-aimed read.
 - PAPER 5, cure 1 and 1b: `src/styles/siteWash.css`, the box's two `::before` rules in PAPER 4's block (the left's foot, border image,
   mask clip, size and foot place; the right's size and foot place); `tests/build/paperEdge.test.js` one case at the foot.
 - PAPER 3, unit (4): `scripts/generate-wash-outlines.mjs` (after `fileOf`, `POP_FILE` and `popStrips()`; two lines at the
@@ -720,9 +747,10 @@ Nothing.
    (2) DONE, SENT: the sign-in dialog's lowest control reachable, old and new (not a stop). (3) DONE, SENT: the dialog's ink
    measured (both tabs under 4.5, old = new); nothing cured, it waits for the chair's word.
    (4) THE FOUR SPECS RUN (table in PAPER 5, (4)). CURE 1 (the box's foot) PUSHED; CURE 1b (its band by a border image, not a
-   shadow) PUSHED. A CURE 2 FOUND, NOT YET PUSHED: `dossier-sheet-head` reads the sheet alone with everything but the card and
-   the bar hidden, which hid the page's layer (its place's pseudo); `visibility: visible` on the layer's rule (the card's paper
-   shown with the card) made made and saved green at 1440, 1920 and 390. NEXT: `dossier-bar-box-joint` (4 red, the
+   shadow) PUSHED. CURE 2 (`dossier-sheet-head`: the layer the card's own pseudo;
+   the phone's sides flat) PUSHED. NEXT: `dossier-bar-box-joint` (4 of 8 red, which faces vary with the page's number: (v) a straight
+   row at the bar's top beyond the sheet, the end of the page layer's 12 px head fade, on the dark painting; read it with
+   `vrows.cjs`, which runs the (v) read before and after a candidate sheet on one load). NEXT: `dossier-bar-box-joint` (4 red, the
    paper's), then `dossier-sheet-head` made and saved at 1440 and 1920 (red, the paper's): each its own push, red first, no
    assertion moved. The short window of `bookmarks-one-spot` is red on the base too: named, not cured.
    (5) THEN: the grain under a settlement's page and the bookmark's box (the two inline grounds of `OutputContainer.jsx` give
