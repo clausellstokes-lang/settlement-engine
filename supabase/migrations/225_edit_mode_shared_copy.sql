@@ -1214,6 +1214,7 @@ declare
   sforms text[];
   fx text[];
   blk text;
+  wdrop boolean := false;
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return case when jsonb_typeof(served) = 'object' then served - 'goneInstitutions' else served end; -- (5) (EDIT MODE 16) sent on no road
@@ -1309,6 +1310,35 @@ begin
     out := jsonb_set(out, p, keep || coalesce((select jsonb_agg(x.v -> 'c' order by (x.v ->> 'k') collate "C", (x.v ->> 'n')::integer)
                                                  from jsonb_array_elements(tail) as x(v)), '[]'::jsonb));
   end loop;
+  -- (7) (EDIT MODE 17) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS: for a house the cut holds back whole, the power
+  -- entry that names it (its own power, its person included) is not sent, and the power rule below engages as for a closed power's
+  -- card; the income line written for it is not sent, as a held house's forged income line is not
+  if cardinality(hname) > 0 then
+    foreach k in array array['powerStructure.factions', 'factions'] loop
+      hp := string_to_array(k, '.');
+      continue when jsonb_typeof(out #> hp) is distinct from 'array';
+      if exists (select 1 from jsonb_array_elements(out #> hp) as f(v)
+                  where jsonb_typeof(f.v) = 'object'
+                    and (lower(btrim(case when jsonb_typeof(f.v -> 'faction') = 'string' then f.v ->> 'faction' else '' end)) = any(hname)
+                         or lower(btrim(case when jsonb_typeof(f.v -> 'institution') = 'string' then f.v ->> 'institution' else '' end)) = any(hname))) then
+        wdrop := true;
+        out := jsonb_set(out, hp, (
+          select coalesce(jsonb_agg(f.v order by f.n), '[]'::jsonb)
+            from jsonb_array_elements(out #> hp) with ordinality as f(v, n)
+           where not (jsonb_typeof(f.v) = 'object'
+                      and (lower(btrim(case when jsonb_typeof(f.v -> 'faction') = 'string' then f.v ->> 'faction' else '' end)) = any(hname)
+                           or lower(btrim(case when jsonb_typeof(f.v -> 'institution') = 'string' then f.v ->> 'institution' else '' end)) = any(hname)))));
+      end if;
+    end loop;
+    if jsonb_typeof(out #> '{economicState,incomeSources}') = 'array' then
+      out := jsonb_set(out, '{economicState,incomeSources}', (
+        select coalesce(jsonb_agg(r.v order by r.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> '{economicState,incomeSources}') with ordinality as r(v, n)
+         where not coalesce(jsonb_typeof(r.v) = 'object' and jsonb_typeof(r.v -> 'institution') = 'string'
+                            and (lower(btrim(r.v ->> 'institution')) = any(hname)
+                                 or lower(btrim(case when jsonb_typeof(r.v -> 'source') = 'string' then r.v ->> 'source' else '' end)) = any(hname)), false)));
+    end if;
+  end if;
   -- (B) (EDIT MODE 15) a service a house cut whole offers (its row names the house by its stored name) leaves whole, as the page's
   -- services eye takes it (galleryVeil.js :: applyVeil, servicesOf)
   if jsonb_typeof(out -> 'availableServices') = 'object' and exists (select 1 from unnest(closed) as x where x like 'whole:%') then
@@ -1440,7 +1470,7 @@ begin
   end if;
   -- (F2-B, F2-B2) while any power's card is closed, the read sends no power's share and no power's standing word, and the
   -- powers stand A to Z
-  if placed and exists (select 1 from unnest(closed) as x where x like 'faction:%') then
+  if placed and (wdrop or exists (select 1 from unnest(closed) as x where x like 'faction:%')) then -- (7) (EDIT MODE 17) wdrop
     foreach k in array array['powerStructure.factions', 'factions'] loop
       hp := string_to_array(k, '.');
       continue when jsonb_typeof(out #> hp) is distinct from 'array';

@@ -3877,3 +3877,98 @@ describe("(5b) (EDIT MODE 17): a finding sent by message, cured under the guaran
     expect((await w.q("select shared_copy -> 'dossier_edits' as e from public.settlements where id = $1", [T]))[0].e).toEqual([NAMED, PLAIN]);
   });
 });
+
+describe('(7) (EDIT MODE 17): what the rule of weight writes is held back as the house is', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-0000000017f1';
+  const T2 = '00000000-0000-0000-0000-0000000017f2';
+  const AT = '2026-12-01T00:00:00.000Z';
+  // the rule of weight's shape, built by hand (its builder's lane): a power of a house's own and an income line of its own
+  const HOUSE = { id: 'w17h', name: 'Night Market', category: 'criminal', facets: { clandestine: 'clandestine' } };
+  const FORGED = { id: 'w17f', name: 'Lantern Cellar', catalogId: 'black_market', category: 'criminal' };
+  const MILL = { id: 'w17m', name: 'Great Mill', category: 'economy' };
+  const town = (house, person, forged) => ({
+    name: 'Weight Ford', tier: 'town', npcs: [{ id: 'w17n', name: 'Ida', role: 'Reeve' }],
+    institutions: [{ id: 'w17o', name: 'Tallow Hall', category: 'economy' }, house, ...(forged ? [FORGED] : [])],
+    powerStructure: { factions: [{ faction: 'Town Council', category: 'government', power: 50 }, { faction: 'Abbey of Lys', category: 'religious', power: 20 },
+      { faction: house.name, power: 30, own: true, institution: house.name, person }] },
+    economicState: { incomeSources: [{ source: 'Grain tithe', percentage: 64 }, { source: house.name, percentage: 25, institution: house.name },
+      ...(forged ? [{ source: 'Black Market Revenue', percentage: 11, isCriminal: true, desc: 'Untaxed trade, fencing and theft bring money in here, but it goes to the criminals who run them and the treasury sees none of it.' }] : [])] },
+  });
+  const TOWN = town(HOUSE, 'Mara Vane', true);
+  const OPEN = town(MILL, 'Ida Reeve', false);
+  const HIDE = (h) => ({ address: `card:institution:${CARD_KINDS.institution.idOf(h)}`, hidden: true });
+  const POWER = { address: `card:faction:${CARD_KINDS.faction.idOf(TOWN.powerStructure.factions[0])}`, hidden: true };
+  const set = (id, deltas, frozenOf) => w.q('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1',
+    [id, JSON.stringify(writeShareVeil({}, deltas, { mode: 'snapshot', at: AT, snapshot: JSON.parse(JSON.stringify(frozenOf)) }))]);
+  const roads = async (id, realm) => {
+    const slug = (await w.q('select public_slug from public.settlements where id = $1', [id]))[0].public_slug;
+    const g = await w.gallery(slug);
+    const out = { listed: g?.data, frozen: g?.gallery_member_overrides?.$veil?.snapshot, import: (await w.imported(slug))?.data };
+    out.previewGallery = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'gallery']))[0].v?.data;
+    out.map = ((await w.anon('select public.get_gallery_map($1) as out', [realm]))[0].out?.members || [])[0];
+    await w.owner('select public.share_settlement_unlisted($1)', [id]);
+    out.previewLink = (await w.owner('select public.preview_shared_page($1, $2) as v', [id, 'link']))[0].v?.dossier;
+    out.players = (await w.players((await w.q('select unlisted_slug from public.settlements where id = $1', [id]))[0].unlisted_slug))?.dossier;
+    await w.owner('select public.publish_settlement($1)', [id]);
+    return out;
+  };
+  const powersOf = (v) => {
+    const r = v && typeof v === 'object' && v.settlement && typeof v.settlement === 'object' ? v.settlement : v;
+    return r?.powerStructure?.factions ?? null;
+  };
+  const incomeOf = (v) => {
+    const r = v && typeof v === 'object' && v.settlement && typeof v.settlement === 'object' ? v.settlement : v;
+    return r?.economicState?.incomeSources ?? null;
+  };
+  beforeAll(async () => {
+    w = await boot();
+    for (const [id, data, realm] of [[T, TOWN, 'w17-realm'], [T2, OPEN, 'w17-open']]) {
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, 'Weight Ford', 'town', $3::jsonb, true)`,
+        [id, OWNER, JSON.stringify(data)]);
+      await w.owner('select public.publish_settlement($1)', [id]);
+      await w.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+        values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), realm]);
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  const press = async (id, deltas, data) => { await set(id, deltas, data); await pressKeepingFrozen(w, id); };
+  const held = async (deltas) => {
+    await press(T, deltas, TOWN);
+    const all = await roads(T, 'w17-realm');
+    expect(Object.keys(all).sort()).toEqual(['frozen', 'import', 'listed', 'map', 'players', 'previewGallery', 'previewLink']);
+    for (const [road, v] of Object.entries(all)) {
+      expect(v, `${road} is served`).toBeTruthy();
+      expect(said(v, ['Mara Vane', 'Night Market']), road).toEqual([]);
+      const powers = powersOf(v);
+      expect(powers.filter((f) => f && typeof f === 'object' && ('own' in f || 'person' in f || 'institution' in f)), `${road}: no entry of a house's own`).toEqual([]);
+      expect(powers.length, `${road}: the town's own powers stay`).toBe(2);
+      const income = incomeOf(v);
+      expect(income.filter((r) => r?.percentage === 25 || 'institution' in (r || {})), `${road}: no line of the house's own`).toEqual([]);
+      expect(income.filter((r) => r?.percentage === 11), `${road}: the forged held house's line is cut whole here, so this one is`).toEqual([]);
+      expect(income.filter((r) => r?.percentage === 64), `${road}: positive control, the town's own line`).toHaveLength(1);
+      if (road === 'map') continue;
+      expect(powers.filter((f) => ['power', 'rawPower', 'powerLabel'].some((k) => k in (f || {}))), `${road}: no share, no standing word`).toEqual([]);
+      expect(powers.map((f) => f.faction), `${road}: A to Z`).toEqual(['Abbey of Lys', 'Town Council']);
+    }
+    return all;
+  };
+
+  it('(i), (ii) a held house: its own power, its person and its income line are sent on no road; the power rule engages where it stands', async () => {
+    const all = await held([HIDE(HOUSE)]);
+    expect(powersOf(all.map).map((f) => [f.faction, f.power]), 'the map keeps its own cut').toEqual([['Town Council', 50], ['Abbey of Lys', 20]]);
+  });
+
+  it('(i), (ii) a held house with a power\'s card closed: the same; the map drops the entry whole', async () => {
+    const all = await held([HIDE(HOUSE), POWER]);
+    expect(powersOf(all.map).map((f) => f.faction), 'the map keeps its own cut').toEqual(['Town Council', 'Abbey of Lys']);
+  });
+
+  it('(iii) the open case stays whole on every road', async () => {
+    await press(T2, [], OPEN);
+    for (const [road, v] of Object.entries(await roads(T2, 'w17-open'))) {
+      expect(powersOf(v), road).toEqual(OPEN.powerStructure.factions);
+      expect(incomeOf(v), road).toEqual(OPEN.economicState.incomeSources);
+    }
+  });
+});
