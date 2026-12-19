@@ -112,8 +112,9 @@ LANE; merge nothing unless the chair names a sha; build what is written and noth
 named FOR STRIKING. UNITS IN ORDER, EACH ITS OWN PUSH: (3) `wordsBuildC.pins` RE-PINNED BY PROOF: DONE, push 91 (the section CURES
 AFTER 18): one row moved, traced to `e474954e03`. (R18) MEASURED (the section CURES AFTER 18) and IN PART BUILT, push 92: the two
 test-only re-aims (`settlementQuickGuide` 1, `foundingWorlds` 2), each traced to a ruled commit. `evictedSaveRenewalOrder` (5): a stale
-probe of the sign-in banner; its re-aim is a case of sign-in and a save's order, so THE MEASURE WENT TO THE CHAIR BY MESSAGE AND NOTHING OF
-IT IS BUILT: a successor builds it only as the chair rules. The unit as the seating message gave it:
+probe of the sign-in banner, measured and sent to the chair; RULED at 16:44 UTC (BUILD IT as named) and BUILT, push 93. THE CHAIR'S
+WORDS: push 91 STANDS (16:37 UTC); push 92 STANDS (16:44 UTC). (R18) IS DONE. NEXT: (M19), WAIT FOR MERGE 19'S SHA from the chair.
+The unit as the seating message gave it:
 (R18) the three files red on merge 18 that are no lane's own:
 `settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). MEASURE FIRST, by name, on `2836fee819a9` and on merge
 17 (`e194d5ee`): each red's cause, the commit that brought it, the smallest cure that keeps the case's intent; a case pinning a line a
@@ -780,7 +781,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 92 | (this commit) | CURES AFTER 18: (R18) the measure of the three files red on merge 18; `settlementQuickGuide` and `foundingWorlds` re-aimed to their ruled commits (test files alone, plants); `evictedSaveRenewalOrder` sent to the chair, not built; STATE |
+| 93 | (this commit) | CURES AFTER 18: (R18) `evictedSaveRenewalOrder`: the notice read by its ruled start, "You were signed out", in its two probes, as the chair ruled at 16:44 UTC (test file alone, red first, a plant); STATE |
+| 92 | `818ed0524e11` | CURES AFTER 18: (R18) the measure of the three files red on merge 18; `settlementQuickGuide` and `foundingWorlds` re-aimed to their ruled commits (test files alone, plants); `evictedSaveRenewalOrder` sent to the chair, not built; STATE |
 | 91 | `85b7a720e062` | CURES AFTER 18: (3) `wordsBuildC.pins`: the one stale hand-banked row re-pinned to merge 18's hash, with a note naming `e474954e03` (the chair's ruling of 16:16 UTC); STATE |
 | 90 | `5a16d34ff36a` | CURES AFTER 17: (33) (5) the Guide's Share and Gallery listing lines name the Sharing page in the Community tab, "Share" then "Update shared page"; the entry's sentences from the Sharing page's words; STATE: CURES AFTER 17 closed at its line |
 | 89 | `cce23cb28daa` | CURES AFTER 17: (33) (4) `sourceCitationIntegrity`: the cleared baseline row deleted (a shrink); the 80 new past-end citations stay red by name |
@@ -1477,6 +1479,12 @@ PUSH 92, (R18), THE THREE FILES RED ON MERGE 18 THAT ARE NO LANE'S OWN. MEASURED
 | `tests/ui/evictedSaveRenewalOrder.test.jsx` (5) | the case finds the eviction notice by the text "Signed out"; the notice's ruled line now reads "You were signed out: your account signed in on another device. ..." (lower case), so every arm reads `banner: false` though the notice shows | `2a4e0474ba` (STRICT J 1, the held rows built as the chair ruled them, 04:17 and 05:36 UTC on 2026-12-16) | NOT BUILT: a case of sign-in and a save's order, so SENT TO THE CHAIR BY MESSAGE first. The smallest cure named: the probe reads "You were signed out"; tried in a scratch worktree on merge 18, 5 of 5 green, every other assertion as it is; no product file moves |
 
 After push 92: `settlementQuickGuide` and `foundingWorlds` 24 of 24; lint clean. No product file moves.
+
+PUSH 93, (R18) `evictedSaveRenewalOrder`, RULED BY THE CHAIR AT 16:44 UTC ("BUILD IT as you named it"; the notice's line on merge 18,
+`SessionEvictedBanner.jsx:43`, does not move). The file reads the notice by its ruled start, "You were signed out", in both places it
+read "Signed out": the banner probe and the filter that keeps the notice out of what the page says; one const with a note naming
+`2a4e0474ba` (STRICT J 1). Every other assertion as it was. Red first: 5 of 5 red on merge 18 with the old probe. After: 5 of 5; lint
+clean. Plant: the notice not mounted in the harness, 5 of 5 red; the file's sha256 equal after (`1b8102119b964095`). No product file moves.
 
 ## CURES AFTER 17
 
@@ -2861,6 +2869,8 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- ((R18), CURES AFTER 18, by the chair's ruling of 16:44 UTC) `tests/ui/evictedSaveRenewalOrder.test.jsx`: the notice's probe
+  "Signed out" to "You were signed out" in its two places (`2a4e0474ba`).
 - ((R18), CURES AFTER 18) `tests/domain/settlementQuickGuide.test.js`: two Norse expectations "the Town hall" to "the Assembly
   ground" (the ruled table `105a2cb875`). `tests/components/foundingWorlds.test.jsx`: the faces probe `--sf-btn-bg` to `--blot-ink` (`f06cdb496a`).
 - ((3), CURES AFTER 18) `tests/copy/wordsBuildC.pins.test.js` HAND_BANKED `after-base: site-library-2026-12`: the
