@@ -495,6 +495,68 @@ BUILT:
   unchanged); the side spills end flat at the band's foot, outside the box (24 to 32 px each; the order named the sides and
   the top; the foot meets the form and was left).
 
+### PAPER 4, UNIT (5): A SETTLEMENT'S PAGE ITS OWN EDGE, AND THE BOOKMARK'S BOX ITS OWN (the chair's word of 11:26 UTC)
+
+- THE PAGE (`src/styles/siteWash.css`, one block at the foot, "PAPER 4, unit (5)"): under the page's number the card's ring
+  is laid aside (`border-image: none`) and a layer of its own lies under the card IN THE CARD'S PLACE: a made draft's
+  `.lk-sheet-place` (it holds the bar and the card); on a saved or shared page the card's own parent
+  (`:has(> .dossier-ground):not(.lk-sheet-place *)`, no JSX line). The place takes `position: relative; isolation:
+  isolate`; its `::after`, `z-index: -1`, reaches past it by the ring's bands (12 px at the head, under the dark bar's own
+  layer; `--wash-dl`, `--wash-dr`, `--wash-db`), in the page tone, masked by the solid less the pages' four strips shifted by
+  the page's number (a saved town's address `/settlements/<id>` gives each town its own; every made draft at `/forge` shares
+  one). At 600 px and under `main#main-content` clips its x overflow (the layer's sides lie past the window as the ring's did;
+  without it the page scrolled 20 px sideways at 390: measured).
+- A SAVED CARD'S PLACE (`src/components/organic/dossierRail.css`, one block after the 80rem block, NEW LINES ONLY): the card's
+  parent takes the card's place and width by the same three rules (`--lk-bm-room`; the width at 80rem and up; the width where
+  the box stands), so the card fills it. FIRST TRIED by adding the parent to the existing rules: it broke a pinned rule of
+  `tests/ui/dossierBookmarksSide.test.jsx`, so the rules stand untouched and the block is apart. `:has()` cannot nest: the box
+  form reads `:has(> .lk-dossier-card .lk-dr-frame--box)`.
+- TRIED AND REFUSED BY THE MEASURE: the layer placed on the card by CSS anchors (`anchor-name`, `position-anchor`): frames
+  over 33 ms 6, 8, 9 against the base's 1, 0, 2 (the layer re-laid on every scroll). Not used; a case holds that no anchor is.
+- THE BOX (`src/styles/siteWash.css`, same block, at 80rem and up): `.page-wash[data-paper] .lk-dr` lays its ring aside and
+  takes `isolation: isolate`; its `::before` reaches past its free sides by `--wash-box-dl` (or `-dr` at the right),
+  `--wash-box-dt`, `--wash-box-db`, masked by three strips drawn 768 px long, placed 1,024 px from the page's own placing (so
+  the box never wears its page's edge). Its inner side (where it meets the sheet) keeps no band, as before.
+- NO BOX MOVED (`tools/rects.cjs`: the same load, read before and after the unit's CSS injected, on the e2e build of
+  `f3ae7b029160`): the card, the bookmark's box, every link, button and fold head in the box, the tabs, the first headings and
+  the page's scroll width EQUAL, on a saved page and on a made draft, at 1440, 1920 (saved) and 390.
+- THE SCROLL (PAPER 3's measure: a made draft at `/forge`, 1440 by 900, wheel 15 down and 15 up, frames by
+  requestAnimationFrame, three runs):
+
+| | mean frame | p95 | max | frames over 33 ms |
+|---|---|---|---|---|
+| base (the e2e build of `f3ae7b029160`) | 16.9, 16.7, 17.1 ms | 16.8, 16.8, 16.8 | 33.3 to 33.4 | 4, 1, 6 |
+| base, an earlier set the same hour | 16.7, 16.7, 16.8 | 16.8, 16.7, 16.8 | 16.8 to 33.4 | 1, 0, 2 |
+| this unit (built) | 17.0, 16.7, 16.7 ms | 16.8, 16.8, 16.8 | 16.8 to 33.4 | 5, 0, 1 |
+| (anchored layer, refused) | 17.8 to 18.5 | 16.8 | 83 to 100 | 6, 8, 9 |
+| (PAPER 3's injected layer, 09:24) | 16.7 | 16.7 to 16.8 | 16.8 to 33.3 | 1, 0, 0 |
+
+  The bar (p95 or frames over 33 ms passing the base's by more than a tenth): p95 equal; slow frames 6 in all against the
+  base's 11 and 3. PASSES. (The figures were taken on a build whose saved-card rule stood inside the old rules; the final
+  form apart is the same rule, read equal by `tools/rects.cjs` with its text injected.)
+- STRAIGHTNESS (my inker, a saved page at 1440): the page layer's sides 94 to 158 px; its head lies under the dark bar's own
+  torn layer (read alone it is a 12 px band, straight, hidden). The box's free side 61 to 123 px, its top and foot 30 to 42
+  (the box is 184 px wide); its inner side reads 353 straight where it meets the sheet's paper, as the old ring's (349).
+- THE TWO INLINE GROUNDS OF `OutputContainer.jsx`, MEASURED ONLY (nothing built): (1) line 886, the card
+  (`.dossier-ground.lk-dossier-card`): `background: var(--sem-page-bg)`, rgb 251 245 230, opaque over the card's whole box
+  (992 by 2286 on a made draft at `/forge`, 1440; the same element on every saved and shared page); (2) line 944, the tabs'
+  content wrapper (`position: relative; minHeight: 300`): the same tone, opaque, 990 by 2045 under the search row and the tab
+  strip, holding the bookmark's frame and the tab's page. BOTH COVER ANY PARCHMENT laid under the card: a texture on the
+  page's layer shows only in the bands past the card. Sent to the chair.
+- CASES, RED FIRST (`tests/build/paperEdge.test.js`, 3 more, 26 in all): the card's ring laid aside and the layer in its place
+  cut by the four strips, no anchor, the phone's clip; the saved card's parent takes its place; the box's layer cut by strips
+  placed apart from its page's. On the tree before: 3 red. PLANT: the box's left strip placed at 2048 (its page's own
+  placing): red; taken out, `src/styles/siteWash.css` sha256 `2ba49917...be336` equal. Green by name: `paperEdgeLaw`,
+  `styleLaw.walker`, `siteGrammarSheet`, `organicMaterial`, `washOutlines`, `dossierBookmarks`, `dossierBookmarksSide` (162).
+- NOT RUN, FOR THE SUCCESSOR: the browser specs that read the dossier's paper (`e2e/dossier-sheet-head.spec.js`,
+  `e2e/dossier-bar-box-joint.spec.js`, `e2e/dossier-bookmarks-box.spec.js`, `e2e/bookmarks-one-spot.spec.js`): run them by name
+  under the scratch config on this tree; a look case red that the hook does not demand is listed and left (fast track).
+- Pictures: `pictures/p4-5/CONTACT-SHEET-P4-5.jpg`: a saved settlement at 1440 and 390, the same load old beside new (the
+  unit's CSS injected on the e2e build of `f3ae7b029160`); the page's foot; two saved settlements side by side and a made draft
+  at `/forge`, from the built tree.
+- FOR STRIKING: the parchment is not laid on a settlement's page or the box (the order named their edge); the box's 768 px
+  and its 1,024 px shift; the phone's x clip on a settlement's page.
+
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
 - `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
@@ -565,6 +627,9 @@ BUILT:
   drawer's shadow line); `src/components/gallery/galleryVisit.css`: one block after `.gv-gone__wash::before`.
 - PAPER 3, unit (4b): `src/components/AuthModal.jsx` (the import line and its comment after `signinSheet.css`; the
   theme import without `BORDER`; the dialog's class line; its border and overflow line); `src/styles/paperPop.css` one line.
+- PAPER 4, unit (5): `src/styles/siteWash.css` one block at the foot ("PAPER 4, unit (5)"); `src/components/organic/dossierRail.css`
+  one block after the 80rem block (new lines only; no existing line changed); no line of `OutputContainer.jsx`, of a tab file,
+  or of a saved town's card.
 - PAPER 4, (4c): `src/styles/paperPop.css` one block after the four numbers, one phone block and the print line; no line
   of `AuthModal.jsx`; `e2e/paper-edge-straightness.spec.js` two cases before the two-page case.
 - PAPER 3, Forge's head: `src/styles/siteWash.css` one block before the parchment's ("PAPER 3: THE FORGE'S HEAD");
@@ -608,12 +673,19 @@ Nothing.
    (3) DONE (PAPER 4, (4c) above): the sign-in dialog's dark head band, torn sides and top, BY DRAWING ALONE; its words' contrast
    floor written beside the old figure; a case red first (the band's longest straight run), a plant; pictures at 1440 and
    390; every moved line of `src/components/AuthModal.jsx` named to the chair.
-   (4) NEXT: (5) below: a settlement's page its own edge (a paper layer of its own outside the card's clip, painted once) and the
+   (4) DONE (PAPER 4, UNIT (5) above; e2e specs of the dossier's paper not run, named there): a settlement's page its own edge (a paper layer of its own outside the card's clip, painted once) and the
    bookmark's box its own edge; the scroll measured again on the built page (if p95 or frames over 33 ms pass the base's by
    more than a tenth: push nothing of it, send the measure); pictures (one saved settlement at 1440 and 390 old beside
    new, two saved settlements side by side, a made draft at `/forge`); MEASURE ONLY the two inline grounds of
    `OutputContainer.jsx`, written here and sent.
-   (5) LAST: (6) below on the final tree, old being `f3ae7b029160`, one contact sheet.
+   (5) NEXT, LAST: (6) below on the final tree, old being `f3ae7b029160`, one contact sheet: every page's paper old beside new,
+   each with its longest straight run (the inker of PAPER 3's tools; unit (3)'s table of PAPER 2 is the pattern), the papers
+   inside pages and the sign-in band and a settlement's page among them. Then the close (START-SUCCESSOR point 7).
+   PAPER 4's TOOLS (scratch, lost with its container; rebuild): `headink.cjs` (the sign-in band inked: hide all, paint the
+   dialog's first child and its ::before black), `runs.py` (top/left/right contours at 15/50/85 per cent, longest run inside
+   4 px, corners' 12 or 20 per cent out), `saved.cjs` (mock auth `settlement_mock_auth` of a free user, `/create`, "Forge a
+   town", "Save to Library", then `/settlements/<id>` from `dnd_settlement_saves`), `rects.cjs` (the same load read before and
+   after injecting a CSS file), `scroll.cjs` (the measure above), each against `vite preview` of `vite build --mode e2e`.
 
 0. PAPER 3'S ORDER (the chair's word of 09:12 UTC on 2026-12-19, newer than everything below; the chair holds it in
    `seats/` on its record). Build what is written and nothing beside it; a gap is closed by the smallest thing, named

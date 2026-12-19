@@ -304,3 +304,45 @@ describe('the sign-in dialog\'s head band, its own torn edge', () => {
   });
 });
 
+
+// PAPER 4, unit (5): A SETTLEMENT'S PAGE ITS OWN EDGE AND THE BOOKMARK'S BOX ITS OWN (the twenty-third chair's word of 11:26 UTC
+// on 2026-12-19). The card's ring is laid aside under the page's number and a layer of its own lies in the card's place, cut by
+// the four strips by the page's number; placed by its place's box, never by an anchor (an anchored layer was re-laid on every
+// scroll: measured); the saved card's parent takes the card's place; the box's ring laid aside for a layer cut by strips
+// shifted from the page's own placing.
+describe('a settlement\'s page and its bookmark\'s box, each its own edge', () => {
+  const wash = () => readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
+  const unit = () => wash().slice(wash().indexOf('PAPER 4, unit (5)'));
+  it('the card\'s ring is laid aside and a layer of its own in the card\'s place is cut by the page\'s four strips', () => {
+    const u = unit();
+    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground \{ border-image: none; \}/);
+    const body = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] :has\(> \.dossier-ground\):not\(\.lk-sheet-place \*\)::after \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(u).toMatch(/\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sheet-place::after,\n/);
+    expect(body).toMatch(/z-index: -1;/);
+    expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(body).toMatch(/left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
+    expect(body).toMatch(/left: calc\(0px - var\(--wash-dl\)\);[^}]*right: calc\(0px - var\(--wash-dr\)\);/s);
+    expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/);
+    expect(u).toMatch(/@media \(max-width: 600px\) \{\n {2}\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}/);
+    expect(u).not.toMatch(/filter\s*:/);
+  });
+  it('a saved card\'s parent takes the card\'s place and width, the card filling it', () => {
+    const rail = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'dossierRail.css'), 'utf8');
+    expect(rail).toMatch(/\n:has\(> \.lk-dossier-card\):not\(\.lk-sheet-place \*\) \{ --lk-bm-box: 12rem; --lk-bm-room: calc\(var\(--lk-bm-box\) \+ 2rem\); \}/);
+    expect(rail).toMatch(/ {2}:has\(> \.lk-dossier-card\):not\(\.lk-sheet-place \*\) \{\n {4}--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\)\);\n {4}box-sizing: border-box; width: var\(--_lk-w\);\n {4}margin-left: calc\(\(100% - var\(--_lk-w\)\) \/ 2\);/);
+    expect(rail).toMatch(/:has\(> \.lk-dossier-card \.lk-dr-frame--box\):not\(\.lk-sheet-place \*\) \{\n {4}--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
+  });
+  it('the box\'s ring is laid aside and its layer is cut by strips placed apart from its page\'s', () => {
+    const u = unit();
+    expect(u).toMatch(/\.page-wash\[data-paper\] \.lk-dr \{ border-image: none; isolation: isolate; --box-len: 768px; \}/);
+    const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
+    expect(left).toMatch(/var\(--paper-strip-l\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    expect(right).toMatch(/var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
+    for (const b of [left, right]) {
+      const shifts = [...b.matchAll(/calc\((\d+)px - var\(--paper-o[lrtb]\)\)/g)].map((m) => Number(m[1]));
+      expect(shifts, 'three strips placed').toHaveLength(3);
+      for (const s of shifts) expect(s % STRIP_LENGTH, 'placed apart from the page\'s own').toBeGreaterThan(0);
+    }
+  });
+});
