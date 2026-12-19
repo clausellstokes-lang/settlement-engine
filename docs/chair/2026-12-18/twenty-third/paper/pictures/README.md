@@ -17,3 +17,9 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 - `CONTACT-SHEET-P2.jpg`: look here first. Two Compendium sections (Economy, Powers) and Terms, old and new at 1440 by
   900, and the two sections at 390 wide. On the base both sections wear one and the same edge; on the new, each its own.
 - `<page>-old-<width>.jpg`, `<page>-new-<width>.jpg`: the pages themselves.
+
+## p3/ : the parchment on trial (unit P3)
+
+- `CONTACT-SHEET-P3.jpg`: look here first. The Compendium's Economy page and the landing's first scene, old and new,
+  then four enlargements at four times (old left, new right): under words and in a margin, on each page.
+- `<page>-old-1440.jpg`, `<page>-new-1440.jpg`, `<page>-<words|margin>-x4-old-new.png`.

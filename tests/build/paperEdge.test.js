@@ -6,7 +6,7 @@
  * own outline (no box moves) while ending outside the sheet's padding.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { paperParams, paperSvg, PAPER_EASE } from '../../src/design/paperEdge.js';
 import { outline, OUT_DIR, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
@@ -98,5 +98,120 @@ describe('every page\'s sheet, its own edge', () => {
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('mask-composite: subtract, add, add, add, add;');
     expect(wash).toMatch(/\.page-wash\[data-paper\]:not\(\[data-sheet="dossier"\]\) main#main-content::before,/);
+  });
+});
+
+/* P3: THE PARCHMENT, ON TRIAL. Two tiles made ahead of time under the material law's own ceiling; one list, the one name the
+   owner strikes; the wrapper of a page it names carries `data-parchment`; no filter in the browser. */
+
+describe('the parchment, on trial', () => {
+  const TEX = join(OUT_DIR, '..', '..', '..', 'public', 'textures');
+  it('both tiles exist and clear the material law\'s tile ceiling (4,200 bytes)', () => {
+    for (const f of ['parchment-clouds.png', 'parchment-hair.png']) {
+      const size = statSync(join(TEX, f)).size;
+      expect(size).toBeGreaterThan(0);
+      expect(size).toBeLessThanOrEqual(4200);
+    }
+  });
+  it('P6: no trial is left: every paper takes the parchment, the pages by their number and the landing\'s four sheets', () => {
+    const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
+    expect(app).not.toMatch(/PARCHMENT_TRIAL|data-parchment/);
+    const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
+    expect(wash).toContain('.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {\n  background:');
+    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
+    expect(late).toContain('.page-wash[data-wash="home"] .sf-home-sheet::before {\n  --parch-reach-l');
+  });
+  it('P6: no two papers carry the same clouds (each paper\'s tiles placed by its own number)', async () => {
+    const { ROUTES } = await import('../../src/lib/routes.js').catch(() => ({}));
+    const paths = (ROUTES || []).map((r) => r.path).filter((p) => typeof p === 'string' && !p.includes(':'));
+    expect(paths.length, 'presence control: the routes are read').toBeGreaterThan(20);
+    const T = 768, key = (o) => `${((o.b % T) + T) % T}:${((o.r % T) + T) % T}:${((o.l % T) + T) % T}`;
+    const pages = paths.map((p) => key(paperOffsets(p)));
+    expect(new Set(pages).size, 'every address its own clouds').toBe(pages.length);
+    const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
+    const sheets = SCENES.map((scene) => {
+      const m = new RegExp(`#${scene} \\{ --sheet-pl: (\\d+)px; --sheet-pr: (\\d+)px; --sheet-pt: (\\d+)px; --sheet-pb: (\\d+)px; \\}`).exec(late);
+      expect(m, `${scene}: its own placing`).not.toBeNull();
+      const o = paperOffsets(`/home#${scene}`);
+      expect([m[1], m[2], m[3], m[4]].map(Number), `${scene}: dealt from its own number`).toEqual([o.l, o.r, o.t, o.b]);
+      return key(o);
+    });
+    expect(new Set([...sheets, ...pages]).size).toBe(sheets.length + pages.length);
+  });
+  it('the sheets lay the tiles only under the mark, and run no filter', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const css = readFileSync(join(OUT_DIR, '..', f), 'utf8');
+      const rules = [...css.matchAll(/([^{}]+)\{[^{}]*parchment-(?:clouds|hair|margin-[lr])\.png[^{}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
+      expect(rules.length, f).toBeGreaterThan(0);
+      for (const r of rules) expect(r).toMatch(/\[data-paper\]|\[data-wash="home"\] \.sf-home-sheet::before/);
+      expect(css).not.toMatch(/filter\s*:/);
+    }
+  });
+  /* P3b (PAPER 2; the chair's ruling of 05:45 UTC on 2026-12-19). */
+  const parchmentRules = (f) => [...readFileSync(join(OUT_DIR, '..', f), 'utf8').matchAll(/([^{}]+)\{([^{}]*parchment-[a-z-]+\.png[^{}]*)\}/g)];
+  it('no toning parallel to a side: no parchment rule lays a gradient', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const rules = parchmentRules(f);
+      expect(rules.length, f).toBeGreaterThan(0);
+      for (const [, sel, body] of rules) expect(body, `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/);
+    }
+  });
+  /* P3c (PAPER 2; the chair's order of 06:33 UTC): the stains at about half their strength, no patch with a hard edge,
+     thinning with the paper; a real fine grain under the words, the words' contrast held at the site's floor (4.5). */
+  const pixels = async (file) => {
+    const sharp = (await import('sharp')).default;
+    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { W: info.width, H: info.height, alpha: (x, y) => data[(y * info.width + x) * 4 + 3], data };
+  };
+  it('the margins\' stains: two tiles under the ceiling, half strength, soft, thin at the paper\'s edge, nothing before the words, their end wandering', async () => {
+    for (const side of ['l', 'r']) {
+      const file = join(TEX, `parchment-margin-${side}.png`);
+      expect(statSync(file).size).toBeLessThanOrEqual(4200);
+      const { W, H, alpha } = await pixels(file);
+      const across = (x) => (side === 'l' ? x : W - 1 - x);
+      let peak = 0, edgePeak = 0, innerPeak = 0, jump = 0; const ends = [];
+      for (let y = 0; y < H; y++) {
+        let end = 0;
+        for (let x = 0; x < W; x++) {
+          const a = alpha(x, y), t = across(x) / (W - 1);
+          peak = Math.max(peak, a);
+          if (t <= 0.04) edgePeak = Math.max(edgePeak, a);
+          if (t >= 0.9) innerPeak = Math.max(innerPeak, a);
+          if (a >= 8) end = Math.max(end, across(x));
+          if (x + 1 < W) jump = Math.max(jump, Math.abs(a - alpha(x + 1, y)));
+          jump = Math.max(jump, Math.abs(a - alpha(x, (y + 1) % H)));
+        }
+        ends.push(end);
+      }
+      expect(peak, `${side}: seen, at about half the second try's 60`).toBeGreaterThanOrEqual(24);
+      expect(peak, `${side}: seen, at about half the second try's 60`).toBeLessThanOrEqual(36);
+      expect(jump, `${side}: no patch has a hard edge (neighbours differ by at most 3 of 255)`).toBeLessThanOrEqual(3);
+      expect(edgePeak, `${side}: thin where the paper thins`).toBeLessThanOrEqual(4);
+      expect(innerPeak, `${side}: nothing at the words' side`).toBe(0);
+      expect(Math.max(...ends) - Math.min(...ends), `${side}: the stains' end wanders`).toBeGreaterThanOrEqual(W * 0.15);
+    }
+  });
+  it('a fine grain under the words: the grain tile carries grain, faint, and the words keep the site\'s floor', async () => {
+    const file = join(TEX, 'parchment-hair.png');
+    expect(statSync(file).size).toBeLessThanOrEqual(4200);
+    const g = await pixels(file), c = await pixels(join(TEX, 'parchment-clouds.png'));
+    let lit = 0, gmax = 0, cmax = 0, gRgb = null, cRgb = null;
+    for (let i = 0; i < g.W * g.H; i++) { const a = g.data[i * 4 + 3]; if (a > 0) lit++; if (a > gmax) { gmax = a; gRgb = [...g.data.slice(i * 4, i * 4 + 3)]; } }
+    for (let i = 0; i < c.W * c.H; i++) { const a = c.data[i * 4 + 3]; if (a > cmax) { cmax = a; cRgb = [...c.data.slice(i * 4, i * 4 + 3)]; } }
+    expect(lit / (g.W * g.H), 'grain covers the tile').toBeGreaterThanOrEqual(0.2);
+    const over = (bg, ink, a) => bg.map((v, i) => v + (ink[i] - v) * (a / 255));
+    const lin = (v) => { const u = v / 255; return u <= 0.03928 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4; };
+    const lum = ([r, gg, b]) => 0.2126 * lin(r) + 0.7152 * lin(gg) + 0.0722 * lin(b);
+    const ratio = (x, y) => { const [hi, lo] = [lum(x), lum(y)].sort((m, n) => n - m); return (hi + 0.05) / (lo + 0.05); };
+    const worst = over(over([251, 245, 230], cRgb, cmax), gRgb, gmax); // the paper (--sem-page-bg), the darkest cloud, the darkest grain
+    expect(ratio([0x6b, 0x53, 0x40], worst), 'the faintest text token (--oc-ink-secondary) on the worst pixel').toBeGreaterThanOrEqual(4.5);
+  });
+  it('the margins are laid on the trial\'s sheets, one strip at each side, sized short of the words', () => {
+    for (const f of ['siteWash.css', 'siteLate.css']) {
+      const bodies = parchmentRules(f).map((m) => m[2]).join('\n');
+      expect(bodies, f).toMatch(/parchment-hair\.png'\).*?\/ 128px 128px repeat/);
+      expect(bodies, f).toMatch(/parchment-margin-l\.png'\) left 0 top .*?\/ var\(--parch-reach-l\) 768px repeat-y/);
+      expect(bodies, f).toMatch(/parchment-margin-r\.png'\) right 0 top .*?\/ var\(--parch-reach-r\) 768px repeat-y/);
+    }
   });
 });

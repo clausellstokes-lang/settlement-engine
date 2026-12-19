@@ -15,3 +15,4 @@ export function paperOffsets(address) {
   const r = rng(fnv(`${address}:paper`)), L = STRIP_LENGTH;
   return { l: Math.floor(r() * L), r: Math.floor(r() * L), t: Math.floor(r() * L), b: Math.floor(r() * L) };
 }
+

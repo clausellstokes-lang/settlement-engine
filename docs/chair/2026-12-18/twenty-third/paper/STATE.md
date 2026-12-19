@@ -1,9 +1,11 @@
-# PAPER 1: STATE
+# PAPER 1 AND PAPER 2: STATE
 
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
-Look work on the fast track. Updated 05:40 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) pushed after it.
+Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
+PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 07:09 UTC: P6 (the parchment on every paper) in this push; unit (3) pushed at `9e02bd5a1fb9`. Before: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
+`3d0ebb35b75c`; the combined copy merged at `3c42b4742b95` and P5 (the long fade on reading pages) in this push.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -99,15 +101,268 @@ page's size. CHOSEN: (b).
   shift): to be built next, by the settlement's id; the forging screen and the Gallery's gone page (one paper each; in
   P4 with the papers inside pages); the browser case of the measure under `e2e/`.
 
+### P3, THE PARCHMENT, ON TRIAL (two pages; a settlement's page not yet)
+
+- `scripts/gen-parchment.mjs` (new): two tiles made ahead of time into `public/textures/`: `parchment-clouds.png`
+  (256 px, soft clouds of a warm brown, alpha at most 18 of 255, drawn at 768 px so they read as clouds; 675 bytes) and
+  `parchment-hair.png` (512 px, single-pixel hairs of 3 to 8 px, alpha 22 of 255, gathered in patches; 383 bytes). Under
+  the material law's tile ceiling (4,200). No filter in the browser; nothing from or over a painting.
+- `src/design/paperNumber.js`: `PARCHMENT_TRIAL = ['/home', '/compendium/economy']`, THE ONE NAME: empty it and no page
+  shows the parchment. `src/App.jsx` sets `data-parchment` on the wrapper of a page it names.
+- `src/styles/siteWash.css` (pages) and `src/styles/siteLate.css` (the landing's first cream scene, `#forge`): under
+  `[data-parchment]` the paper's layer takes the two tiles (placed by the page's own offsets on a page; at 0 on the
+  landing's one sheet) and the edges a little yellowed at the sides (the lighter gold, 22 per cent, in the bands, gone 60
+  px inside them) and a little darker at the head and foot (the strong ink, 5 per cent).
+- CONTRAST, computed on the worst pixel (the darkest cloud with a hair on it, rgb 227 216 199 against the paper's 251 245
+  230): the strong ink 14.37 to 11.29; the secondary ink (`--oc-ink-secondary`, the faintest text token) 6.57 to 5.17.
+  Every floor (4.5) holds. (A first trial at alpha 26 and 30 gave 4.36 for the secondary ink and was lowered.)
+- Boxes on the Compendium page at 1440 and 390 and on the landing's four sheets: equal to the base.
+- Pictures: `pictures/p3/CONTACT-SHEET-P3.jpg`, with each page old beside new and four enlargements at four times (under
+  words and in a margin, on each page).
+- Cases in `tests/build/paperEdge.test.js` (3 more, 11 in all): the tiles exist under the ceiling; the trial is one list
+  and the wrapper takes its mark from it; the tiles are laid only under the mark and no sheet runs a filter.
+- SIGNED BY THE SEAT (N-96 (a)): `tests/build/aiMediaProvenance.test.js`, the sharp roster: one row added,
+  `gen-parchment.mjs`, mode `synthesise`, worded as the grain's (the script my unit adds).
+- A SETTLEMENT'S PAGE IS NOT ON THE TRIAL: its card's paper inside the box is painted by two inline grounds in
+  `src/components/OutputContainer.jsx` (the card, line 885, and the wrapper inside it, line 943), which no sheet can
+  lay a texture under without `!important`; a layer behind the card needed `position: relative` on the card and moved the
+  box by one pixel, so it was taken out. Named to the chair: the texture there needs those two grounds moved into a sheet
+  rule (the Edit mode builders change that page).
+
+### P3b, THE PARCHMENT'S SECOND TRY (PAPER 2; the chair's ruling of 05:45 UTC and its word of 05:55 UTC)
+
+- (a) NO TONING PARALLEL TO A SIDE: the four gradients (yellowed sides, darker head and foot) are gone from both rules
+  (`src/styles/siteWash.css`, `src/styles/siteLate.css`). The edge takes no tone of its own; the torn outline alone shapes it.
+- (b) THE PARCHMENT SEEN OUTSIDE THE WORDS: two new generated tiles, `public/textures/parchment-margin-l.png` and
+  `-r.png` (128 by 256, seamless along; 3,367 and 3,976 bytes, under the 4,200 ceiling), stronger clouds of a warm umber (at
+  most 60 of 255) that run full at the paper's side and ease to exactly nothing along a WANDERING line (between 26 and 76 per
+  cent across, nothing past 88). Laid as one strip down each side, `repeat-y`, sized `--parch-reach-l/-r`: on a page at the
+  desk the band plus 200 px (the words stand about 240 px inside the band on Economy from 1024 px up, measured), on the
+  landing's sheet the band plus its 36 px padding. AT A PHONE a page keeps the faint layer alone (the words fill the paper).
+- FOUND AND MENDED: the generator's hash (FNV-1a) barely moved for a change in a slot's last character, so the old clouds
+  tile varied along x alone and ran in UPRIGHT STREAKS (seen at 390). `parchment-clouds.png` is re-made with a mixed hash at
+  the same peak (as made: at most 9 of 255, before and after). FOUND, NOT MENDED (FOR THE CHAIR): `parchment-hair.png` is
+  fully transparent as made by P3 (every pixel's alpha 0), so the hairs were never seen; left as it is.
+- (c) The same two pages behind the same one name (`PARCHMENT_TRIAL` untouched).
+- (d) Made by `scripts/gen-parchment.mjs` alone; no filter; nothing from or over a painting.
+- CONTRAST (worst pixel; paper 251 245 230; the predecessor's figures were computed on the nominal 18 and 22, which the
+  tiles never reached: strong 14.37 to 11.29, secondary 6.57 to 5.17):
+
+| ground | rgb | strong | body | secondary |
+|---|---|---|---|---|
+| plain paper | 251 245 230 | 14.37 | 9.95 | 6.57 |
+| P3 under words, as made | 246 239 223 | 13.69 | 9.48 | 6.26 |
+| P3b under words | 246 239 223 | 13.69 | 9.48 | 6.26 |
+| P3b margin's darkest (no word stands there) | 221 206 179 | 10.07 | 6.97 | 4.60 |
+
+- No box moves: backgrounds of the sheet's own layer alone change.
+- The landing at 1440: the margins show only in the sheet's fade, since its words begin at its 36 px padding; weakly seen
+  there. The landing at 390 shows its dark first scene (the cream scenes are not mounted at a phone).
+- Cases (`tests/build/paperEdge.test.js`, 3 more, 14 in all), RED FIRST on `503a378713d8` (all three red): no parchment rule
+  lays a gradient; the margins' tiles under the ceiling, strong at the paper's side, nothing at the words' side, their end
+  wandering; one strip at each side sized by `--parch-reach-l/-r`. The older case's rule parser now reads a rule body
+  without a brace (it had swallowed a media block's inner rule). Green by name with `tests/design/paperEdgeLaw.test.js`
+  and `tests/design/organicMaterial.test.js`.
+- Pictures: `pictures/p3b/CONTACT-SHEET-P3b.jpg` (both pages at 1440 and 390, old plain paper beside new) and four
+  enlargements at twice the size (`economy-left`, `economy-head`, `landing-left`, `landing-head`, old beside new).
+
+### P3c, THE PARCHMENT'S THIRD TRY (PAPER 2; the chair's order of 06:33 UTC, after its look at P3b: better, no straight
+### band, but the texture only in the margins reading as stains, worst at the right; plain under the words; the landing
+### barely changed; the phone not at all. P3b DOES NOT SPREAD; nothing of it moves until the chair says so)
+
+- (a) THE MARGINS' STAINS AT HALF STRENGTH, SOFT, THIN WHERE THE PAPER THINS: peak 30 of 255 (was 60); a smooth ramp on a
+  smoother noise (cells 48 and 24 of a 128 by 192 tile), no neighbouring pixels differing by more than 3 of 255; the strength
+  rises from nothing at the paper's very edge over the band (where the paper's own mask thins it too) and eases out along
+  the wandering line before the words, as in P3b.
+- (b) A REAL FINE GRAIN UNDER THE WORDS: `parchment-hair.png` (bare since P3) now carries a grain: single pixels of a dark
+  brown at 5, 9 and 14 of 255 over 40 per cent of a 128 px tile (4,094 bytes), drawn at 128 px in both rules (pages and the
+  landing's sheet). The phone takes it (the pages' rule at every width).
+- The clouds under the words unchanged (at most 9 of 255). The file keeps its name `parchment-hair.png` (FOR STRIKING: a
+  rename moves three rules and the roster for no gain to a visitor).
+- CONTRAST (worst pixel; the site's floor for body text 4.5, `tests/design/contrast.test.js`):
+
+| ground | rgb | strong | body | secondary |
+|---|---|---|---|---|
+| plain paper | 251 245 230 | 14.37 | 9.95 | 6.57 |
+| P3c under words (darkest cloud and darkest grain) | 237 229 213 | 12.50 | 8.65 | 5.72 |
+| P3c margin's darkest (no word stands there) | 225 213 192 | 10.80 | 7.48 | 4.94 |
+
+- Cases (`tests/build/paperEdge.test.js`, 15 in all): P3b's margins case rewritten to P3c's bounds (peak 24 to 36; no
+  neighbour jump over 3; at most 4 at the paper's edge; nothing at the words' side; the end wandering); a new grain case (the
+  tile carries grain over at least 20 per cent; the secondary ink on the worst pixel at least 4.5, computed from the tiles'
+  own pixels); the rules draw the grain at 128 px. RED FIRST on `1efd809965b0`: all three red. Green by name with
+  `tests/design/paperEdgeLaw.test.js` and `tests/design/organicMaterial.test.js`.
+- Pictures: `pictures/p3c/CONTACT-SHEET-P3c.jpg` (both pages at 1440 and 390, plain paper beside new); enlargements at twice
+  the size: Economy's left side, head and words, the landing's left side and head, and Economy at 390.
+- The landing at 1440 changes little beyond the grain: its words begin at its padding (as P3b found). The landing at 390
+  shows its dark first scene.
+
+### P6, THE PARCHMENT ON EVERY PAPER (PAPER 2; the chair's orders of 06:46 and 07:03 UTC: P3c spreads; the owner may strike)
+
+- THE TRIAL'S ONE NAME IS GONE: `PARCHMENT_TRIAL` out of `src/design/paperNumber.js`; `src/App.jsx` loses its import, its
+  `parchment` const and the wrapper's `data-parchment`. The pages' rules key on `data-paper` (every page's sheet on the
+  wash, at the desk and at a phone); the landing's rule takes all four sheets (it had matched none: its selector put the
+  mark above the wrapper that carried it).
+- EACH PAPER ITS OWN CLOUDS: a page's tiles are placed by its own number (the offsets of P2); the landing's four sheets each
+  by `paperOffsets('/home#<scene>')`, written into `src/styles/siteLate.css` as `--sheet-pl/-pr/-pt/-pb` and held equal by
+  the case.
+- The margins' reach on a wide (working) sheet is its band plus 40 px (the words stand about 55 px inside its band); on a
+  reading sheet the long band (P5) plus 40; on the landing the band plus its 36 px padding.
+- THE GRAIN LESS EVEN (cheap): a slower noise (cells of 32 and 16 px) gathers and thins it in patches; 3,989 bytes (was
+  4,094); at most 14 of 255; 39 per cent of the tile lit.
+- CONTRAST, every kind measured in the browser: the paper's tone is the same on every kind (rgb 251 245 230 on reading,
+  working and the landing's sheets; no paper lies on a dark ground); the inks found on them: body 74 59 34, strong 44 34 16,
+  secondary 107 83 64. Worst pixels (the tiles' own maxima):
+
+| kind | ground | strong | body | secondary |
+|---|---|---|---|---|
+| any, plain paper | 251 245 230 | 14.37 | 9.95 | 6.57 |
+| reading, working, the landing: under words (cloud 9, grain 14) | 237 229 213 | 12.50 | 8.65 | 5.72 |
+| the margins' darkest (no word stands there) | 225 213 192 | 10.80 | 7.48 | 4.94 |
+
+- NOT ON IT: a settlement's page and the bookmark's box (they wait with (4)); the papers inside pages (P4).
+- Cases: `tests/build/paperEdge.test.js` 16: the trial's case replaced by "no trial is left" and a new "no two papers carry the
+  same clouds" (every route's address and the landing's four sheets, by their placing modulo the tiles), both RED FIRST with
+  the late sheet as it stood at `9e02bd5a1fb9` (3 red), green; P3c's cases green; `e2e/paper-edge-straightness.spec.js` 5
+  green; `tests/design/paperEdgeLaw.test.js`, `tests/design/organicMaterial.test.js` green.
+- Pictures: `pictures/p6/CONTACT-SHEET-P6.jpg` (Terms, the Compendium, the Gallery, the Library and the landing at 1440, Terms
+  and Economy at 390, plain paper beside P6) and two enlargements at twice the size (the Gallery's margin, Terms' words).
+
+### UNIT (3), EVERY PAGE'S SHEET OLD BESIDE NEW WITH ITS LONGEST STRAIGHT RUN (PAPER 2; on the merged tree with P5)
+
+- OLD: the page with its wrapper's `data-paper` removed in the browser (the page's own outline, as before P2; P5 goes with
+  it); NEW: as built. The run: the measure of P0 on the inked sheet (both sides and the head, at 15, 50 and 85 per cent,
+  in a window 1440 by 2000), the worst of the three places.
+
+| page | old: longest run | new: longest run |
+|---|---|---|
+| `/terms` | 380 px (left@0.15) | 130 px (head@0.15) |
+| `/privacy` | 390 px (right@0.85) | 186 px (head@0.15) |
+| `/signin` | not on a sheet here (/signin) | |
+| `/first-hundred` | 386 px (left@0.85) | 127 px (head@0.15) |
+| `/about` | 276 px (head@0.15) | 153 px (head@0.15) |
+| `/roadmap` | 841 px (right@0.85) | 126 px (head@0.15) |
+| `/about/guide` | 393 px (right@0.85) | 198 px (head@0.15) |
+| `/forge` | 282 px (head@0.85) | 221 px (head@0.15) **AT OR OVER 200** |
+| `/pricing` | 365 px (left@0.85) | 186 px (head@0.15) |
+| `/compendium` | 323 px (left@0.15) | 158 px (right@0.15) |
+| `/compendium/economy` | 402 px (right@0.85) | 148 px (head@0.85) |
+| `/gallery` | 349 px (right@0.15) | 180 px (head@0.15) |
+| `/settlements` | 284 px (left@0.5) | 156 px (right@0.15) |
+| `/account` | not on a sheet here (/signin?next=%2Faccount) | |
+| `/screen` | 284 px (left@0.5) | 156 px (right@0.15) |
+
+- FOUND, FOR THE CHAIR: Forge's page (`/forge`, the wizard's sheet) keeps a run of 221 px ACROSS ITS HEAD at 15 per cent:
+  its head is the one place on the pages still reading straight by the measure (the head strip drawn over that sheet's
+  wide head, at its own shallow band). Not mended (unit (3) is pictures; a mend would be the head strip's depth there).
+- `/signin` draws no sheet of the wash here; `/account` sends a visitor without an account to sign in: not shot.
+- Picture: `pictures/u3/CONTACT-SHEET-UNIT3.jpg` (each page at 1440, old beside new, its run on its label).
+
+### P5, EVERY NARROW READING PAGE TAKES THE LONG FADE (PAPER 2; the chair's order of 06:44 UTC, upon the combined copy)
+
+- TAKEN IN FIRST, BY ONE PLAIN MERGE: `lane/fifth-join-2026-12-13` at `3c42b4742b95` (round four; it holds P1 and P2 at
+  `2cb1ef8fac9e`), merged without a meeting file (merge commit `5dd195dc7`).
+- THE MEASURE, inked (the sheet's paper alone, black on white), 1440, five heights down each side: the fade's width in px
+  from 2 to 98 per cent of the paper's strength; the last column the gap from where the paper is full to the nearest word
+  (the words never on thinned paper). `/refunds` reads two heights only (a short page). OLD is the combined copy as it
+  stands; NEW is P5.
+
+| page | sheet | left, old | left, new | right, old | right, new | words from the full paper, old / new (L, R) |
+|---|---|---|---|---|---|---|
+| `/terms` | reading | 65, 58, 62, 61, 67 | 241, 214, 230, 226, 247 | 78, 76, 62, 67, 54 | 269, 266, 218, 230, 189 | 49, 51 / 64, 67 |
+| `/privacy` | reading | 78, 69, 66, 64, 63 | 267, 235, 224, 221, 213 | 64, 67, 57, 66, 61 | 234, 246, 209, 242, 223 | 51, 51 / 69, 68 |
+| `/refunds` | reading | -, -, -, 69, 54 | -, -, -, 254, 198 | -, -, -, 53, 76 | -, -, -, 183, 267 | 52, 57 / 73, 85 |
+| `/about` | reading | 57, 62, 61, 54, 69 | 203, 224, 222, 193, 249 | 63, 60, 45, 69, 73 | 233, 220, 166, 252, 265 | 54, 51 / 81, 66 |
+| `/about/guide` | reading | 58, 65, 75, 70, 63 | 211, 233, 269, 250, 229 | 68, 54, 70, 61, 58 | 248, 197, 255, 225, 213 | 50, 48 / 67, 63 |
+| `/roadmap` | reading | 70, 59, 55, 74, 67 | 252, 211, 197, 264, 239 | 61, 66, 72, 76, 62 | 206, 224, 243, 257, 210 | 52, 54 / 72, 76 |
+| `/first-hundred` | reading | 58, 64, 62, 74, 57 | 205, 229, 222, 262, 204 | 71, 73, 70, 71, 71 | 258, 266, 254, 257, 258 | 53, 53 / 75, 76 |
+| `/founders` | reading | 61, 55, 58, 63, 57 | 218, 193, 206, 224, 206 | 72, 67, 71, 55, 63 | 262, 245, 261, 201, 230 | 53, 51 / 76, 74 |
+| `/set-new-password` | reading | 71, 81, 80, 64, 67 | 241, 279, 274, 217, 231 | 74, 79, 79, 78, 76 | 254, 271, 271, 264, 263 | 99, 98 / 117, 116 |
+| `/verify-email` | reading | 75, 68, 68, 70, 78 | 257, 230, 232, 240, 268 | 60, 45, 46, 58, 62 | 207, 155, 158, 204, 214 | 99, 104 / 120, 137 |
+| `/checkout/success` | reading | 82, 70, 62, 64, 68 | 280, 236, 213, 218, 234 | 75, 75, 72, 65, 70 | 265, 266, 251, 226, 247 | 52, 50 / 70, 69 |
+| `/no-such-page` | reading | 60, 60, 62, 65, 73 | 216, 215, 224, 233, 263 | 70, 65, 59, 63, 67 | 256, 237, 215, 230, 244 | 50, 49 / 65, 64 |
+| `/screen` | working | 59, 45, 63, 78, 60 | 59, 45, 63, 78, 60 | 73, 72, 45, 60, 72 | 73, 72, 45, 60, 72 | 55, 57 / 55, 57 |
+| `/compendium/economy` | reading | 71, 67, 67, 64, 68 | 240, 224, 226, 216, 233 | 56, 75, 59, 60, 75 | 198, 266, 208, 211, 263 | 51, 50 / 66, 69 |
+
+- THE CURE (`src/styles/siteWash.css`, one block before the parchment's): at the desk (601 px and up), a reading sheet under
+  its number draws its two sides over bands 240 px wider than its outline's own (`--paper-dl`, `--paper-dr`), OUTWARD: its
+  inner side stays where it stood, so the words stand farther from the fade than before (gaps 49 to 57 px became 63 to 85),
+  and each page's four strips, shifted by its own number, are drawn on the wider bands (each page keeps its own edge). Every
+  reading page's side now fades over 155 to 280 px (was 45 to 82). No box moves and no width scrolls (the first heading's box
+  and the page's scroll width measured equal, old and new, at 390, 700, 1024, 1280, 1440 and 1920). The head and the foot
+  are as they were. At a phone nothing changes (the paper runs past the window's edges).
+- NOT REACHED, FOR THE CHAIR: the DM screen with no settlement (`/screen`) stands on a WORKING sheet (wide, the Library's
+  wash), not a reading one: its paper stands 106 px from the window at 1440, so a fade of the Compendium's kind would run off
+  the window; and a rule for it alone would also take the Library's pages. Its sides still fade over 45 to 78 px.
+- THE PARCHMENT on Economy (now a reading page by the merge): its margins' strips now reach `--paper-dl` plus 40 px (the
+  merge narrowed Economy: the strips' old reach, the band plus 200 px, would have passed under its words). P3c's pictures
+  were shot before the merge.
+- Cases: `tests/design/paperEdgeLaw.test.js` gains two (the reading rule at the desk widens both bands by at least 200 px; the
+  sheet, its inner side fixed, and the strips drawn on the wider bands), RED FIRST on the merge (both red), green.
+  `e2e/paper-edge-straightness.spec.js` gains the browser's floor: on Terms, Privacy, Economy and Powers each side fades
+  over at least 150 px at five heights (the old figures, 45 to 82, sit under it); the five cases green under the scratch
+  config. Also green by name: `tests/build/paperEdge.test.js`, `tests/design/siteGrammarSheet.test.js`,
+  `tests/build/washOutlines.test.js`.
+- Pictures: `pictures/p5/CONTACT-SHEET-P5.jpg`: Terms, Privacy and the Guide at 1440 and 390, the combined copy beside P5.
+
+### (4) A SETTLEMENT'S PAGE ITS OWN EDGE: MEASURED, NOT BUILT (PAPER 2, by the chair's order: "If the scroll measure says
+### the page would drag, build nothing of it, send the measure and go on")
+
+- The candidate, the only one that changes no line of `src/components/OutputContainer.jsx` (the card clips its overflow, so
+  a layer of its own past the box is cut): a mask on the card (`.dossier-ground`, `mask-clip: no-clip`), its ring made
+  plain paper and cut by the four strips shifted by the page's number. Tried as an injected sheet only; nothing committed.
+- The measure: a made draft's page at `/forge`, 1440 by 900, the e2e build, the container's Chromium; the wheel 15 notches
+  down and 15 up, frames timed by requestAnimationFrame, three runs each.
+
+| | mean frame | p95 | max | frames over 33 ms |
+|---|---|---|---|---|
+| base | 16.9 to 17.1 ms | 16.7 to 16.8 | 33.4 | 4, 4, 9 |
+| mask on the card | 25.7 to 27.4 ms | 150 to 167 | 217 to 283 | 10, 24, 30 |
+
+- Software raster inflates the absolute figures; the ratio, about nine times at p95, says the tall masked card is
+  re-rastered on scroll. Sent to the chair at about 06:21 UTC.
+- ALREADY THERE: on a settlement's page the wrapper carries `data-paper` and the offsets from the address, so a saved town
+  (`/settlements/<id>`) already has its number by id; every made draft at `/forge` shares one.
+- WHAT IT NEEDS: a paper layer of its own outside the card's clip, in `OutputContainer.jsx` or `organic/dossierRail.css`.
+- RULED BY THE CHAIR (06:33 UTC): A SETTLEMENT'S OWN EDGE WAITS. It is built AFTER EDIT MODE STANDS IN THE COMBINED COPY,
+  upon that copy, by the paper's builder then; the mask on the card is refused by the measure above. Every made draft at
+  `/forge` shares one edge; a saved town has its number by its id (`/settlements/<id>`).
+
+### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
+
+- `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
+  pages (Economy, Powers): the sheet's paper inked alone black on white; the contours at 15, 50 and 85 per cent along both
+  sides' middles and across the head's; every longest run inside 4 px under 200 px (each read's presence control: more than
+  300 px read). The same page loaded again: the same offsets and the same pixels (sha256 of the inked shot). Two Compendium
+  pages: different offsets, and their left sides part by more than 2 px along more than 100 of their first 400 rows.
+- Green under a scratch config (the container's browser, traces off, the e2e build served by `vite preview`).
+- RED BY A PLANT: P2's rule in `src/styles/siteWash.css` disabled (its two selectors prefixed), rebuilt: the four page
+  cases red (Powers' left side at 15 per cent: a run of 323 px). Taken out; the file's sha256 `605335e3...6f3d91`, equal.
+  The two-page case was not run under the plant (it was reworded after it).
+- The desk only (at a phone a page's paper runs edge to edge past the window); the papers inside pages wait for (c).
+- Red on the merged tree before P6 (checked in a worktree at `9e02bd5a1fb9`), not mine: `tests/ui/homeLanding.test.jsx`, two
+  cases of the gold and plain blot fill (`var(--blot-fill, transparent)` where `var(--oc-btn-blotsepia)` is pinned), from
+  the combined copy's blot lane.
+- Red on the base, not mine: `tests/lint/chainPrintSites.walker.test.js` names `src/domain/townEdit/goodFit.js` (the town
+  lanes' file).
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
   scripts/generate-blot-outlines.mjs --check` names `src/styles/blot/blot-inks.css` as not written by the generator, on
   the base itself (checked in a worktree at `5c76a110ed2d`). BLOT EACH 1's files; named to the chair.
+- `tests/build/aiMediaProvenance.test.js`: "every media file on disk is registered with an origin"
+  (`public/brand/seal-hot-wax.png`) and "every file marked present carries every marker it declares"
+  (`public/brand/arrow/arrow-strip.webp`), both red on the base in the same worktree. Not mine.
 
 ## CHOICES MADE, FOR STRIKING
 
-1. The recipe lives at `src/design/paperEdge.js`, not under `src/design/organic/`: the material law's filter ban scans
+1. THE RECIPE'S PLACE, FOR STRIKING (the chair's ruling of 05:04 UTC: it stands on the condition that the law is held by a
+   case). The case: `tests/design/paperEdgeLaw.test.js` (3): (a) the recipe is read by the generator alone; (b) no sheet
+   applies a paper's image as a filter; (c) the entry carries only the number (`src/design/paperNumber.js`), which writes
+   no image and no filter. RED FIRST: on the base, (a) is red (no reader; the module does not exist there). PLANT: an
+   import of `paperSvg` from the recipe in `src/App.jsx` reds (a); taken out, `src/App.jsx`'s sha256 equal. The recipe
+   lives at `src/design/paperEdge.js`, not under `src/design/organic/`: the material law's filter ban scans
    that folder, and the recipe writes a turbulence inside a mask image (as the wash's generator does). In P1 it runs
    only in the generator.
 2. The tear's strength (the paper keeps 82 to 88 per cent outside the line) and its softness; the wander's two sizes;
@@ -116,6 +371,18 @@ page's size. CHOSEN: (b).
 4. P2's way (b), strips shifted by the address, over way (a), the recipe in the browser.
 5. The address is the page's path alone (no search, no hash); two addresses that differ only in their search share an
    edge.
+7. P3's strengths: the clouds' peak 18 of 255, the hairs' 22, the yellowing 22 per cent of the lighter gold and the
+   darkening 5 per cent of the strong ink, each reaching 60 px inside the band; the clouds at 768 px, the hairs' tile 512.
+8. P3's trial on two pages (the landing's first scene and Economy), not three: see the settlement's page above.
+10. P3c: the stains' peak 30 and their rise over the band; the grain's three strengths (5, 9, 14) and its share (40 per
+   cent); the grain file keeping the name `parchment-hair.png`.
+12. P6: the landing's four placings dealt from `/home#<scene>`; the wide sheet's margin reach (band plus 40); the grain's
+   patches (cells 32 and 16, a shift of a quarter).
+11. P5: 240 px added to each side band (the floor in the law case 200, in the browser 150 px of fade); outward, the inner side
+   fixed; the phone unchanged; `/screen` left (a working sheet).
+9. P3b (PAPER 2): the margins' peak 60 of 255 and their umber (140 96 36); the reach (band plus 200 px on a page, band plus
+   36 px on the landing); the phone left with the faint layer alone; the clouds tile re-made by a mixed hash (FOR STRIKING:
+   the smallest mend of the upright streaks; the order did not name it).
 6. The solid layer of the pages' mask is drawn in the page tone's token (any opaque colour is a full mask; the sheet's
    law bans a colour literal).
 
@@ -132,6 +399,14 @@ page's size. CHOSEN: (b).
 - `src/styles/siteWash.css`: one block appended at the foot.
 - Every `src/styles/wash/wash-*.css`: generated; regenerate rather than merge by hand.
 - No line of `src/config/pageBackgrounds.js` changed.
+- P6: `src/App.jsx` three lines removed (the import's name, the `parchment` const with its comment, the wrapper's
+  `data-parchment`); `src/design/paperNumber.js` the trial's export and comment removed; the parchment's blocks in
+  `src/styles/siteWash.css` (heading, selectors) and `src/styles/siteLate.css` (the landing's rule, four placing lines).
+- P5: one block added to `src/styles/siteWash.css` before the parchment's ("PAPER 2, unit P5"); the parchment's desk rule's
+  two reach lines changed.
+- P3b: the P3 parchment block of `src/styles/siteWash.css` rewritten (its comment, one rule, one new desk media block);
+  the P3 rule of `src/styles/siteLate.css` rewritten in place; `scripts/gen-parchment.mjs`; the tiles under
+  `public/textures/parchment-*` are generated: regenerate rather than merge by hand.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -139,15 +414,49 @@ Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
-1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-14 and
-   every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to this branch's tip; run `npm ci`.
-2. P1 and P2's pages are pushed. Next: (a) A SETTLEMENT'S PAGE its own edge by its id: its paper is the card's border
-   image (`src/styles/siteWash.css` section 6, `wash-dossier`), a ring which takes no shift; ways open: a second set of
-   strips drawn as a mask on a layer of paper behind the card (as the pages' are), keyed by the settlement's id, or
-   choosing among generated rings (which cannot keep every settlement unique). The Edit mode builders change that page:
-   change the paper's rules alone and list each line under FOR THE MERGER. Pictures of two settlements side by side
-   (a settlement's page needs a signed-in account in the browser; the e2e build may hold a fixture, look first).
-   (b) a browser case under `e2e/` with the measure of straightness, and a reload case.
-3. Then P3 (the parchment trial on three pages, behind one name; its message ends the turn), then P4 on the chair's word.
+1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file
+   (`prompts/START-PAPER-1.txt`), Z-14 and every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to
+   this branch's tip; run `npm ci`. The base figures above are yours (N-96 (d)).
+2. P1, P2 (pages), P3 and P3b (PAPER 2) are pushed. NEXT, by the chair's word of 05:55 UTC: P3b waits for the chair
+   and the owner (it does not spread before the owner has seen it); then (0) after ONE PLAIN MERGE of the combined copy at
+   the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above);
+   RULED: it waits until Edit mode stands in the combined copy, then is built upon that copy. (b) IS BUILT (see (5) above).
+   THE COMBINED COPY IS MERGED (round four, `3c42b4742b95`) AND P5 IS PUSHED. UNIT (3) IS PUSHED (its push after P5; the chair asked
+   for it again AFTER P6, showing P5 and P6 together: redo its contact sheet on this tree, the tool in point 4). P6 IS PUSHED
+   (the parchment on every paper); IF THE CHAIR WRITES THAT THE OWNER STRIKES THE PARCHMENT: empty it as point 2 says (the
+   rules under the parchment's heading in both sheets, the four tiles, the script, its roster row, the cases). /screen is
+   not this lane's (the chair, 07:03). Forge's head run (221 px) awaits the chair.
+   P3c (the parchment's third try) IS PUSHED: it waits for the chair's look and the owner's; nothing of the parchment spreads
+   before that. LEFT: (0) on the chair's sha; (c), the papers
+   inside pages, on the chair's word; the parchment's fate on the owner's look.
+   OLDER TEXT FOLLOWS: P3's message to the chair asked whether the parchment spreads: READ THE CHAIR'S
+   ANSWER ON THE RECORD FIRST. If it spreads: add the addresses (or make the mark general) in `PARCHMENT_TRIAL`, keeping
+   every contrast figure above the floor; if struck, empty the list and remove the tiles, the script, its roster row and the
+   rules under `[data-parchment]`.
+3. OPEN, in this order unless the chair rules otherwise:
+   THE CHAIR'S RULING OF 05:45 UTC: P1 and P2 STAND and join (the merger takes the lane at `2cb1ef8fac9e`). P3 DOES NOT
+   SPREAD AND DOES NOT JOIN AS BUILT: (1) the yellowed sides and darker head and foot draw a soft straight band parallel
+   to each side, which is a line; (2) the parchment cannot be seen at reading size. The trial's list is left as it is.
+   (P3b) FOR THE SUCCESSOR: (a) no toning parallel to a side: the edge's tone, if any, follows the torn outline's own shape
+   and nothing else; (b) the clouds strong enough OUTSIDE the words' column to read as parchment at arm's length, as faint
+   as now under words, every contrast floor held; (c) the same two pages behind the same one name; pictures of the whole
+   page at 1440 and 390, old beside new. The two inline grounds in `OutputContainer.jsx` are the Edit mode builders' and
+   wait for the chair's word after Edit mode joins.
+   (0) OWED BY THE CHAIR'S WORD OF 05:04 UTC: P2's picture set of EVERY page's sheet (each kind on the wash), old beside
+   new, each with its longest straight run beside it (the measure above, inked on what the browser paints), in one contact
+   sheet under `pictures/p2/`. Only three pages were shot before the word arrived.
+   (a) A SETTLEMENT'S PAGE ITS OWN EDGE by its id (the address `/settlements/<id>` already tells saved towns apart; a made
+   draft stands at `/forge`). Its paper is the card's border-image ring (`src/styles/siteWash.css` section 6,
+   `wash-dossier`), which takes no shift. Measured: a mask on the card with `mask-clip: no-clip` does act past the card's
+   box in Chromium (content inside the box untouched), but the bookmarks' box is a sticky child of the card painted
+   outside its box at 1280 px and up (left by default, right under `.lk-dr-frame--right`), so the mask must leave that
+   side's strip off there and keep a solid layer wide enough to cover the box; and masking the whole tall card may cost
+   paint on scroll: MEASURE a scroll before building. Change the paper's rules alone and list each line under FOR THE
+   MERGER (the Edit mode builders change that page).
+   (b) a browser case under `e2e/` with the measure of straightness (above) on painted pages, and a reload case.
+   (c) P4, the papers inside pages (the forging screen, the Gallery's gone page, the bookmarks' box, pop-ups and cards
+   on a painting), on the chair's word.
 4. Tools used (in scratch, not committed): an inking script that sets a mask on a black box on white in a blank page,
-   screenshots it and reads contours; the browser at `/opt/pw-browsers/chromium` with playwright from `node_modules`.
+   screenshots it and reads the contours (the measure); the browser at `/opt/pw-browsers/chromium` with playwright from
+   `node_modules`; a made settlement's page is reached on the e2e build by pressing "Forge this exact village" on the
+   landing's first scene and waiting about 15 seconds. The landing's address is `/home`.
