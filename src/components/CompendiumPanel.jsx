@@ -119,7 +119,7 @@ const ANCHOR_TO_TAB = Object.freeze({
  * @param {string} search  location.search
  * @param {string} hash    location.hash
  * @param {boolean} [customShown] whether the build draws the custom content page (lib/launchGate.js)
- * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/launchGate.js)
+ * @param {boolean} [operationsShown] whether the build draws the Operations section (lib/compendiumOperationsGate.js)
  * @returns {{ section?: string, search: string, hash: string }|null}
  */
 export function legacyCompendiumTarget(search, hash, customShown = customContentShown(), operationsShown = compendiumOperationsShown()) {

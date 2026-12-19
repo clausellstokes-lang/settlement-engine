@@ -119,6 +119,15 @@ a save, the store's list holds the row as a Library read would. SEND THE MEASURE
 Build nothing of (31) before the chair's word. MEASURED, push 82: the measure and the cure SENT TO THE CHAIR BY MESSAGE (security
 class: by guarantee, its particulars in the message alone); NOTHING OF (31) BUILT. A SUCCESSOR WAITS FOR THE CHAIR'S WORD ON (31) and builds
 only what it rules (tool `tools/c31Sharing.measure.mjs` re-measures on the built site).
+THE CHAIR'S WORDS OF 14:17 AND 14:43 UTC (by message): push 80 STANDS (its three choices for striking); push 81 STANDS (the whole unit for
+striking). (32b) THE ABOUT BAND: the mechanism band's paragraph naming the Compendium's Operations, its count and its link
+(`AboutManifesto.jsx`) drawn only while `compendiumOperationsShown()` is on; no word moves; cases moved with a note; pictures of the band
+old beside new at 1440 and 390; with it the JSDoc slip in `legacyCompendiumTarget` (the switch is in `lib/compendiumOperationsGate.js`).
+DONE, push 83. THEN (31)'s measure by message (ALREADY SENT with push 82, before the 14:43 word). THEN (33), QUEUED: five cases red on merge
+17's tip, run by name (`libraryMobile`, `libraryRowDateAndDelete`, `settlementCardSignals`, `publicIdentitySingleRender`, `sellingDoors`;
+three not in the merger's notes: `libraryMobile`, `settlementCardSignals`, `publicIdentitySingleRender`): ONCE MERGE 18 LANDS (the chair
+names it; fetch `lane/fifth-join-2026-12-13` by name), run each by name on it, find what turned it red, cure what a merge broke; a case
+that pins something the owner struck or holds stays red by name with a note. One push, then one message.
 HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine` golden (stays red); the Gallery switch's
 first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded"
 banner (C5); the Guide's line naming Custom content under a plan; Mossgate's painting and the "Narrate" colour. vitest with
@@ -671,7 +680,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 82 | (this commit) | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
+| 83 | (this commit) | CURES AFTER 16: (32b): the About band's Operations paragraph drawn only while the section is; the JSDoc slip; cases moved with a note, one case added; pictures old beside new |
+| 82 | `6ef6d503f323` | CURES AFTER 16: STATE alone and the (31) measuring tool: (31) measured, sent to the chair by message, nothing built |
 | 81 | `50898f3c27d0` | CURES AFTER 16: (32): the Compendium's Operations hidden by one switch (`compendiumOperationsShown`, `VITE_COMPENDIUM_OPERATIONS_SHOWN`): no tile, no section page, no A to Z entry, no search hit, no prerendered page or sitemap row; a half-row group of one tile takes one column; drawn only; cases red first, plants; 12 cases re-aimed; pictures old beside new |
 | 80 | `69c04bef4f31` | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
 | 79 | `3ce4ae7e5c59` | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
@@ -1421,6 +1431,19 @@ on the tip (worktree) and after: the same reds on both, none this unit's (`launc
 `tools/c32Operations.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY. NAMED, NOT BUILT (a word, the chair's): the
 About page's mechanism band says the Compendium's "Operations" lists them all, its count and a link to `/compendium?tab=operations`, which
 now lands on the front page (`src/components/howto/AboutManifesto.jsx`).
+
+PUSH 83, (32b), THE ABOUT BAND (the chair's ruling of 14:43 UTC). `src/components/howto/AboutManifesto.jsx`: the mechanism band's
+paragraph "The Compendium's Operations lists all {n}, each with its class and whether it can be undone." (its link
+`/compendium?tab=operations`) drawn only while `compendiumOperationsShown()` (`lib/compendiumOperationsGate.js`) is on; no word moves,
+nothing else of the band changes. `src/components/CompendiumPanel.jsx`: `legacyCompendiumTarget`'s JSDoc names
+`lib/compendiumOperationsGate.js`. CASES: `tests/ui/compendiumOperationsHidden.test.jsx` one case added (hidden: the band drawn, the
+paragraph and its link absent) and its SHOWN case extended (the link drawn): RED FIRST on the lane's tip before the unit (1 red, the new
+case), green after, 10 of 10; PLANT (the paragraph drawn always): 1 red; taken out, the file's sha256 equal after. MOVED WITH A NOTE
+naming the ruling (the switch set on before the modules load, every assertion kept): `tests/ui/aboutManifesto.test.jsx` (3 cases read
+the paragraph), `tests/components/aboutSplit.test.jsx` (1 case reads its link). THE 26 TEST FILES NAMING THE ABOUT PAGES, by name on the
+tip before and after: the same 6 red, none this unit's. The first paint's files: 1,348,621 bytes, unchanged. PICTURES
+`pictures/c32b-about-band/c32b-about-band-{1440,390}-old-new.png` (OLD left, built; NEW right, built; tool
+`tools/c32bAboutBand.pictures.mjs`). THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY.
 
 PUSH 82, (31), MEASURED FIRST, BY MESSAGE (security class; the chair's word of 13:02 UTC). The measure (on the built site and by the
 code: the Sharing page of a save made during the visit, before and after the Library's list is read, and the "Hide all secrets"

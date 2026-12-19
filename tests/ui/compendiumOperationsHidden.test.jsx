@@ -115,6 +115,15 @@ describe('HIDDEN (the build as it is)', () => {
     }
   });
 
+  it('the About page\'s mechanism band draws no paragraph naming the Operations (CURES AFTER 16, (32b))', async () => {
+    vi.resetModules();
+    const { default: AboutManifesto } = await import('../../src/components/howto/AboutManifesto.jsx');
+    const { container } = render(<AboutManifesto />);
+    expect(container.textContent, 'anchor: the band is drawn').toContain('How a settlement is forged');
+    expect(container.textContent).not.toContain(', each with its class and whether it can be undone.');
+    expect(container.querySelector('a[href="/compendium?tab=operations"]')).toBeNull();
+  });
+
   it('drawn only: the generated data still holds every operation', () => {
     expect(CD.operations.entries.length).toBeGreaterThan(0);
     expect(CD.operations.entries.some((o) => o.opType === firstOp().opType)).toBe(true);
@@ -137,5 +146,9 @@ describe('SHOWN (VITE_COMPENDIUM_OPERATIONS_SHOWN=true): everything as it was', 
     const az = render(<panel.default standalone routeSection="a-z" />);
     expect(az.container.querySelector('#az').textContent).toContain(firstOp().label);
     expect(index.COMPENDIUM_INDEX.some((e) => e.tab === 'operations')).toBe(true);
+    az.unmount();
+    const { default: AboutManifesto } = await import('../../src/components/howto/AboutManifesto.jsx');
+    const about = render(<AboutManifesto />);
+    expect(about.container.querySelector('a[href="/compendium?tab=operations"]')).not.toBeNull();
   });
 });
