@@ -79,7 +79,10 @@
 
 /* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
    folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
-   The row carries one fact (the size) under the roll's head; the index carries each class's count. ---- */
+   The row carries one fact (the size) under the roll's head; the index carries each class's count.
+   THE FOLD'S MARK (TOWN FIT 4, unit F; the site's rule for folds): the kit's pair (organicDevices.css,
+   .lk-secfold__summary::after), up while folded and down while open, at the right end of the row's head in a slot of
+   one width, so a roll's facts stand in one column under its head word; the browser's own marker is not drawn. ---- */
 .sg .cx-lead { margin: 0 0 var(--space-6); }
 .sg .cx-lead p { margin: 0 0 var(--space-2); }
 .sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
@@ -87,14 +90,16 @@
 .sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
 .sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
-.sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); color: var(--oc-ink-secondary); }
-.sg .cx-fold summary { display: list-item; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
-.sg .cx-fold summary::marker { color: var(--oc-ink-secondary); }
-.sg .cx-row { display: inline-flex; width: calc(100% - 1.2em); justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); padding-right: 1.5rem; color: var(--oc-ink-secondary); }
+.sg .cx-fold > summary { display: flex; align-items: baseline; list-style: none; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
+.sg .cx-fold > summary::-webkit-details-marker { display: none; }
+.sg .cx-fold > summary::after { content: '▴'; flex: 0 0 1.5rem; margin-left: auto; text-align: right; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .cx-fold[open] > summary::after { content: '▾'; }
+.sg .cx-row { display: flex; flex: 1 1 auto; min-width: 0; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
 .sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
 .sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); }
 .sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
-.sg .cx-body { padding: 0 0 var(--space-4) 1.2em; }
+.sg .cx-body { padding: 0 0 var(--space-4); }
 .sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
 .sg .cx-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 var(--space-4); }
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
@@ -107,7 +112,6 @@
 @media (max-width: 600px) {
   .sg .cx-facts > div { grid-template-columns: 1fr; }
   .sg .cx-facts dt { font-size: 14px; } /* the floor of writing: 14 px at every width */
-  .sg .cx-body { padding-left: 0; }
 }
 
 /* ---- E. THE ENTRY'S FIELD LISTS (the sample's `entry-new.html`, SITE-PAGE COMPENDIUM 5): a tier's band under its
