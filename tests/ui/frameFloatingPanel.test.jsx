@@ -116,7 +116,11 @@ describe('ON EVERY FACE (the four faces of the page)', () => {
       const c = await open();
       // RE-AIMED BY CURES REDS 1 (T-21 point 3 (c): LOOK SUMMARY 1 rebuilt the Overview to the look's sample, five section heads,
       // so the opening tab now prints a list): the case reads a tab that prints none, Plot Hooks; what it asserts is unchanged.
-      const plain = [...c.querySelectorAll('[role="tab"]')].find((t) => t.textContent === 'Plot Hooks');
+      // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have
+      // the section links in the bookmark as well"): Plot Hooks' heads now list, however few; the case reads a tab that prints no
+      // part, Outlook (was Plot Hooks).
+      await act(async () => { fireEvent.click(c.querySelector('#sf-group-systems')); }); // Outlook stands in the Systems group
+      const plain = [...c.querySelectorAll('[role="tab"]')].find((t) => t.textContent === 'Outlook');
       expect(plain, 'the tab that prints no list').toBeTruthy();
       await act(async () => { fireEvent.click(plain); });
       await waitFor(() => expect(plain.getAttribute('aria-selected')).toBe('true'));
@@ -149,9 +153,12 @@ describe('OPEN AT REST, WITH "Hide" (T-26 point 2 (f)); ONE PANEL; NOTHING TO SH
     expect(c.querySelector('.lk-dr__actions')).toBeNull();
     expect([...c.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), 'its one head line (BOX FOLDS 1, in place of the spoken "Show sections")').toEqual(['Jump to']);
   });
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
+  // section links in the bookmark as well"): a reader's page of three heads now lists them; the page with no list prints no part
+  // (was three heads).
   test('A READER\'S PAGE WITH NO LIST AND NO ACTION draws no panel', async () => {
     device();
-    const c = await mount(rail({ owner: false, n: 3 }));
+    const c = await mount(rail({ owner: false, n: 0 }));
     expect(c.querySelector('.lk-dr, .lk-dr-pin')).toBeNull();
     expect([...c.querySelector('.lk-sl-sheet').children].map((e) => e.className)).toEqual(['lk-sl-column']);
   });

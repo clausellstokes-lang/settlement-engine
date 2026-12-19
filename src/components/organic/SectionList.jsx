@@ -29,6 +29,11 @@ import './sectionList.css';
  *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
  *     the page holds four categories or more and twelve houses or more (R12); else no list and no row; but where the rail
  *     hands actions (`more`) the rail and the row stand for them.
+ *     ON A DOSSIER PAGE (`dossier`, handed by organic/DossierRail.jsx alone; the owner's words of 2026-12-19, "So every dossier
+ *     page should have the section links in the bookmark as well"; EDIT TABS 3, unit J5) THE LIST STANDS WHEREVER THE PAGE
+ *     PRINTS ANY PART: where the rule of four lists, the same entries in the same order; else the page's parts in page order
+ *     (its section heads and its marked parts, as `partsIn` reads them), however few; where it prints none, its group labels,
+ *     however few; where none, the houses' category runs, however few. A page that prints no part has no list (`dossierEntriesIn`).
  *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
  *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
  *     fourth condition).
@@ -107,6 +112,20 @@ export function entriesIn(page, names = null) {
 }
 
 /**
+ * R9 ON A DOSSIER PAGE (EDIT TABS 3, unit J5): the rule of four's entries where it lists; else the page's parts, however few;
+ * else its group labels, however few; else its category runs, however few; else none. Read from what the page prints (R2).
+ */
+export function dossierEntriesIn(page, names = null) {
+  const listed = entriesIn(page, names);
+  if (listed.length >= LIST_MIN) return listed;
+  const parts = partsIn(page).map((p) => ({ id: p.id, words: names?.[p.id] ?? p.words }));
+  if (parts.length) return parts;
+  const groups = groupsIn(page);
+  if (groups.length) return groups;
+  return runsIn(page).runs;
+}
+
+/**
  * R4 · WHICH ENTRY IS MARKED: the sample's MARK_SOURCE (SECTION LIST 3), rule for rule. `y` the scroll's place, `screen`
  * the screen's height, `length` the page's length, `heads` each head's place on the page, `foot` the dock's foot on the
  * screen (on a narrow sheet the "Jump to" row's foot, while it shows), `pick` the entry the reader picked (-1 for none).
@@ -132,9 +151,9 @@ const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.
  * The list and the row round a tab's page. In the rail (organic/DossierRail.jsx, its only user) it is handed two more: `rail`,
  * which draws the margin round the list (handed the list, or null where none stands), and `more`, the row's control at its
  * right, whose presence makes the rail and the row stand though no list does (R9).
- * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, children: React.ReactNode }} props
+ * @param {{ name: string, names?: Record<string, string>|null, rail?: ((list: React.ReactNode) => React.ReactNode)|null, more?: React.ReactNode, tail?: { href: string, words: string }|null, after?: React.ReactNode, few?: boolean, dossier?: boolean, children: React.ReactNode }} props
  */
-export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, children }) {
+export default function SectionList({ name, names = null, rail = null, more = null, tail = null, after = null, few = false, dossier = false, children }) {
   const rootRef = useRef(null);
   const pageRef = useRef(null);
   const [entries, setEntries] = useState([]);
@@ -142,7 +161,8 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
   const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
   // `few` (GALLERY VISITOR 1, unit (53)): a Community tab's page lists its one or two parts (the host's word; no other page hands it)
-  const listed = entries.length >= (few ? 1 : LIST_MIN);
+  // `dossier` (EDIT TABS 3, unit J5): a dossier page lists whatever parts it prints, however few (R9 on a dossier page)
+  const listed = entries.length >= (few || dossier ? 1 : LIST_MIN);
   const stands = listed || !!more;
   const ids = entries.map((e) => e.id);
   const idsRef = useRef(ids);
@@ -153,13 +173,13 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page) return undefined;
-    const read = () => setEntries((was) => { const now = few ? partsIn(page) : entriesIn(page, names); return same(was, now) ? was : now; });
+    const read = () => setEntries((was) => { const now = few ? partsIn(page) : dossier ? dossierEntriesIn(page, names) : entriesIn(page, names); return same(was, now) ? was : now; });
     read();
     if (typeof MutationObserver === 'undefined') return undefined;
     const watch = new MutationObserver(read);
     watch.observe(page, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['id', 'class'] });
     return () => watch.disconnect();
-  }, [names, few]);
+  }, [names, few, dossier]);
 
   /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header), read
    * from what pins the list: the rail round it (the margin's element), or the list itself where it stands alone. */

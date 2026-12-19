@@ -227,10 +227,13 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     expect([LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES]).toEqual([4, 4, 12]);
   });
 
-  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): under four, no list; but where actions stand the rail and the row stand for them; with none, neither', async () => {
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
+  // section links in the bookmark as well"): the rail is the dossier's, where a page of three heads now lists them
+  // (tests/ui/dossierSectionLinks.test.jsx); the page with no list prints no part. Was: "under four, no list", a page of three heads.
+  test('R9 · IN THE RAIL (LOOK FRAME 6, unit R1): a page that prints no part, no list; but where actions stand the rail and the row stand for them; with none, neither', async () => {
     const Rail = await railPart();
     expect(Rail, 'the rail\'s part is built').toBeTruthy();
-    const page = <div className="lk-page"><Heads n={3} /></div>;
+    const page = <div className="lk-page"><Heads n={0} /></div>;
     // RE-AIMED (CURES LOOK 4, unit (k)): the action handed is Share (was Export, now hidden while exports wait for launch)
     const withActions = (await mount(<Rail name="Hand" save={{ id: 'look-save', aiData: {} }} handlers={{ onShare: () => {} }} settlement={{ name: 'Dunham' }}>{page}</Rail>)).container;
     expect(withActions.querySelectorAll('nav.lk-sl-list, select').length).toBe(0);

@@ -146,10 +146,13 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
     });
   }
 
+  // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the
+  // section links in the bookmark as well"): a page of two heads now lists them, so the tab with no list is a page that prints no
+  // part; was a page of two heads.
   test('a tab with no list: the box stands for the actions alone, its head line "Actions"', async () => {
     const k = KINDS[0][1];
     setStore(k);
-    const { container } = await mount(railOf(k, draftOf(k), 2));
+    const { container } = await mount(railOf(k, draftOf(k), 0));
     expect(container.querySelector('aside.lk-dr')).toBeTruthy();
     expect(container.querySelector('.lk-dr summary .lk-dr__label').textContent).toBe('Actions');
     expect(boxControls(container)[0].words).toBe('Save to Library');

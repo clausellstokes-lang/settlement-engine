@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 3, after J4b part one)
+# EDIT TABS: STATE (EDIT TABS 3, after J5)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -451,6 +451,99 @@ on these tabs); the cases pin that the rule keeps it so. Plants, each taken out 
 G-T6 for unit (5): no tab file, view file or kit file changed, so no existing case of the four tabs can move; none deleted, skipped,
 weakened or given more time. The linter on the five new files: clean.
 
+## UNIT J5: THE SECTION LINKS ON EVERY DOSSIER PAGE (EDIT TABS 3; the chair's word of 03:14 UTC on 2026-12-19)
+
+THE OWNER'S WORDS, letter for letter, on 2026-12-19: at about 03:00 UTC, on a picture of the Sharing form, "Also this is missing the
+section links bookmarks:"; at about 03:13 UTC, "So every dossier page should have the section links in the bookmark as well".
+
+### The measure (a), before any change
+
+Read on this lane's tip `939ea3d941df` by the list's own readers (`headsIn`, `partsIn`, `groupsIn`, `runsIn`) over the page's column
+at rest, every tab the strip offers, on two of the stored test towns (`tests/fixtures/surveyFinalTowns.json`: the metropolis
+`dp-metropolis-4` and the thorp `dp-thorp-2`), as the maker's saved page, the private link's page and a Gallery settlement's page;
+Crisis on both towns with a siege forced (it stands only in a crisis). War and Faith are hidden on the site and were not reached. Each
+cell: heads / marked parts / addressed group labels / category runs (categories, houses); then whether "Jump to" lists today.
+
+| page | metropolis, maker | metropolis, readers (link and Gallery alike) | thorp, maker | thorp, readers | "Jump to" today |
+|---|---|---|---|---|---|
+| Overview | 4 / 0 / 0 / 0 | the same | 4 / 0 / 0 / 0 | the same | lists |
+| Crisis (siege forced) | 1 / 0 / 0 / 0 | not read | 1 / 0 / 0 / 0 | not read | none |
+| Foundations | 1 / 0 / 0 / 0 | the same | 1 / 0 / 0 / 0 | the same | none |
+| Plot Hooks | 5 / 0 / 0 / 0 | the same | 2 / 0 / 0 / 0 | the same | metropolis lists; thorp none |
+| Institutions | 0 / 0 / 0 / 0 (11c, 104h) | the same | 0 / 0 / 0 / 0 (5c, 8h) | the same | none |
+| Services | 11 | the same | 4 | the same | lists |
+| Economics | 5 | the same | 4 | the same | lists |
+| Resources | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Power | 8 | 7 | 6 | 5 | lists |
+| Defense | 4 | the same | 4 | the same | lists |
+| Magic | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Outlook | 0 / 0 / 0 / 0 | the same | 0 | the same | none |
+| NPCs | 0 / 0 / 0 / 0 (ten group labels, none addressed) | the same | 0 | the same | none |
+| Relationships | 2 / 0 / 0 / 0 | the same | 0 / 0 / 0 / 0 | the same | none |
+| Daily Life | 0 | the same | 0 | the same | none |
+| Traditions | 0 | the same | 0 | the same | none |
+| History | 3 / 0 / 0 / 0 | the same | 3 | the same | none |
+| Rumors & News | 1 | 0 | 1 | 0 | none |
+| DM Notes, AI Notes, Versions (maker alone) | 1 each | not drawn | 1 each | not drawn | none |
+| Chronicle (maker; empty on a new town) | 0 | not drawn | 0 | not drawn | none |
+| Community, Sharing (maker; EDIT PAGE 4's) | 0 (on the built site) | not drawn | | | none |
+| Community, Comments (maker) | 0 / 2 / 0 / 0 | | | | lists (the page's allowance) |
+| Gallery Community, Description and Comments (readers) | by the page's code: 2 heads and 2 marks | | | | lists (the page's allowance) |
+| The quill's editing page (one kind looked at, the Overview's) | drawn in the dossier's place, without the rail: 0 | | | | none |
+
+### The law (b) to (e), as built
+
+- `src/components/organic/SectionList.jsx`: `dossierEntriesIn` (the rule of four's entries where it lists; else the page's parts by
+  `partsIn`, however few; else its group labels, however few; else its category runs, however few; else none) and a prop `dossier`,
+  with which the list stands at one entry or more. The reading of the page is unchanged (R2): the same four readers, after each render
+  and each change of the page. Mounted bare, the list keeps the rule of four.
+- `src/components/organic/DossierRail.jsx`: hands `dossier` (the rail is mounted round the dossier's tab alone). Nothing else.
+- The look of the box, the list and the row: unchanged. The phone's docked row stands wherever the list does (R5, unchanged).
+- THE SHARING PAGE (f): the page's allowance `few` reads `partsIn`; the dossier law reads the same on a page whose parts are heads
+  under four and marks, with or without the allowance (a case holds it). The two could differ only on a page of four heads or more
+  beside marks, or of four addressed group labels and fewer heads; no such Community page exists today.
+- THE LOOK'S SAMPLES (g): no sample file changed. The look's rail sample mounts the live rail (`LookRailMount.jsx`), so it follows
+  the law; its guards stay green.
+
+### Pages that print no part (named to the chair; nothing built on them)
+
+Institutions, Outlook, NPCs, Daily Life, Traditions, Chronicle (empty), Relationships on the thorp, Rumors & News on a readers' page,
+the Community tab's Sharing page (EDIT PAGE 4's; its U4-B gives it parts), and the quill's editing page (the kit's, drawn without the
+rail). Pictures: `pictures/section-links/*-no-part.jpg`.
+
+### Cases
+
+NEW, `tests/ui/dossierSectionLinks.test.jsx` (9): one head lists it (box and docked row); three heads list the three; group labels
+alone; category runs under the old floors; R2, a part taken off takes its entry, and a page left with no part has no list and no row;
+a page the rule of four listed is listed entry for entry as before (five heads, four heads beside marks, two heads and four group
+labels, runs over their floors); the reading itself; a Community page the same with `few` or without; the list mounted bare keeps the
+rule of four. RED FIRST on the base `939ea3d941df` (the file copied into a scratch worktree there): 7 red, 2 green (the two that
+pin what stands). PLANTS, each taken out and the file's sha256 shown equal after: the parts step removed (5 red); the dossier held to
+four (6 red); the group step removed (1 red); the runs step removed (1 red); parts read before the rule of four (1 red); the page read
+once (1 red); the rail handing no `dossier` (6 red).
+
+R9'S GUARDS RE-AIMED, OLD BESIDE NEW (a ruled change of one law, the owner's words above), each with its note in place:
+
+| file | case | old | new |
+|---|---|---|---|
+| `tests/components/draftActionsInTheBox.test.jsx` | a tab with no list: the box stands for the actions alone | a page of two heads | a page of no part |
+| `tests/ui/dossierBookmarks.test.jsx` | (g) NOTHING TO SHOW | a reader's page of three heads | a reader's page of no part |
+| `tests/ui/dossierRailLive.test.jsx` | the kinds' row "a tab with no list" | three heads | no part (its words "(three heads)" now "(no part)") |
+| same | ON A VISITOR'S PAGE, the visitor's tab with no list | three heads | no part |
+| same | THE HEAD LINES | 5 heads and 3 heads ("Actions" alone); the select at four heads or more | 5, 3 (now "Jump to" and "Actions") and 0 ("Actions" alone); the select at one head or more |
+| same | F1, F2, an owner's tab with no list | three heads | no part |
+| same | F5, the remembered fold kept with no list | three heads | no part |
+| `tests/ui/frameFloatingPanel.test.jsx` | ON EVERY FACE (three faces): a tab that prints no list | Plot Hooks | Outlook (the Systems group opened first) |
+| same | A READER'S PAGE WITH NO LIST AND NO ACTION | three heads | no part |
+| `tests/ui/sectionListLive.test.jsx` | R9 IN THE RAIL | "under four, no list", three heads | "a page that prints no part, no list", no heads |
+
+No other case changed; none deleted, skipped or given more time. RED ON THE BASE AND ON THIS TREE ALIKE, NOT OF THIS LANE, LEFT:
+`wordsBuildC.pins` (RULED-4 DS4), `dossierRailLive` and `sectionListLive` (each a case of what imports the rail and the list),
+`powerTabSwitch` (three cases). By name green after: the twenty files that name the rail or the list, every `editPage*` and
+`editTabs*` security file, the Gallery and maker pages' case files, `editKitBookmarkLine`; lint clean.
+
+Pictures: `pictures/section-links/` with its README (old is this lane's base `939ea3d941df`).
+
 ## WORDS, old beside new
 
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
@@ -538,6 +631,10 @@ for striking.
 
 ## FOR THE MERGER
 
+- (J5) `src/components/organic/SectionList.jsx` and `src/components/organic/DossierRail.jsx` (the look's files, changed by the chair's
+  order of 03:14 UTC): in the first, the R9 lines of the header, `dossierEntriesIn`, the prop `dossier` and the three lines that read
+  it; in the second, the one word `dossier` on the line that mounts the list. Nothing else in either file.
+
 - `src/components/new/npcComponents.jsx` (the chair's grants of 20:22 and 21:16 UTC): line 563, the constraint's lead and words
   handed to `ConstraintWords`; lines 172 and 173, a tie's description and tension handed to `TieFieldWords` in their own frames;
   and one import line added at the end of the file (`import { ConstraintWords, TieFieldWords } from './tabs/personFieldWords.jsx';`),
@@ -552,7 +649,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 3 at work. DONE AND PUSHED: every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
+EDIT TABS 3 at work. DONE AND PUSHED: J5 (the section links on every dossier page); every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
 `20779f458d80` and its closing tip by J4a; the page at `71682996059e` (J1) and at `56336a0c0b40` (J4b part one). J2 and J3, measures
 by message only: sent; nothing of them is in any pushed file and none goes into one.
 
@@ -570,8 +667,11 @@ by message only: sent; nothing of them is in any pushed file and none goes into 
    class by guarantee: a pushed file says WHAT is guaranteed, never HOW). By name green as in point 1, with the server's lane's own
    cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the chair the full sha pasted
    from the command's output.
-4. THE PAGE'S NEXT UNIT (a small change of the History tab's annals, with pictures): taken by a plain merge only when the chair
+4. J5, THE SECTION LINKS ON EVERY DOSSIER PAGE: BUILT AND PUSHED (its section above). If the chair rules on the pages that print no
+   part or on the Sharing page's U4-B, take that push by a plain merge only when the chair names its sha, and run
+   `tests/ui/dossierSectionLinks.test.jsx` with the page's cases.
+5. THE PAGE'S NEXT UNIT (a small change of the History tab's annals, with pictures): taken by a plain merge only when the chair
    names its sha.
-5. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
+6. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
    forge; "Save to Library"; the town's page; the tab's group then the tab; the bookmark's "Edit" by a dispatched click, inside
    `.lk-dr-row__more` where that menu shows; a hide STAGED in the saved entry's `gallery_member_overrides`), from the built site.
