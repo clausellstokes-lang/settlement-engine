@@ -488,3 +488,45 @@ town chair's bounds rules otherwise.
     seat, turn ended, told to push nothing to the lane until the town chair's word.
   - 6. THE NEXT UNITS: (i) the pages, on THE CHAIR's answer to point 2; (ii) a mint's add, if ordered; (iii) whatever
     THE CHAIR's read of the lane sends back.
+- **TC-12 THE CHAIR RELEASES THE ADDING PAGES; TOWN PAGES 1 SEATED. A FAULT UNDER THE PAGES FOUND AND CURED: THE APP'S
+  OWN TOWNS WERE REFUSED. THE DOMAIN'S NAMED SHA MOVES** (written 06:21 UTC on 2026-12-19)
+  - 1. THE CHAIR's words of 05:18 and 05:47 UTC: the owner's order lifts the bound on the adding pages; every other
+    bound stands. ONE seat, TOWN PAGES 1, on a branch lane/town-pages-2026-12-19; with TOWN HOUSE 5 the town chair's
+    count is whole and the program's ten are full: nobody else is seated. THE BASE: lane/edit-page-2026-12-18 at
+    c6a8740e11d9785b6a7c6420edf44c1d017ccd12 (it holds the combined copy at 5c76a110ed2d89b59ebde6da8c25565f30a126fb),
+    then two plain merges: lane/edit-tabs-2026-12-18 at a9a4f6122ce785799b422a603648f48abad3c688 and the domain.
+    SECURITY CLASS BY GUARANTEE, the guarantee letter for letter in the seating message. THE OWNER'S RULE of
+    2026-12-19, by THE CHAIR: the owner said "You are adding things that were not requested"; NOTHING IS BUILT THAT THE
+    OWNER DID NOT ASK FOR; a gap is closed by the smallest thing, named for striking. The order of the work, what the
+    page wears, the look's public sources, the words in one copy file sent as a table beside the site's own lines,
+    the six pictures at two widths: all in the seating message, filed at seats/SEAT-TOWN-PAGES-1.txt beside this file
+    (read whole by THE CHAIR and passed as it stands). Nothing is shown to the owner by the town chair: THE CHAIR
+    looks first.
+  - 2. TOWN PAGES 1 SEATED by the town chair at 05:49 UTC on that base (told to THE CHAIR). Its branch after the two
+    merges: lane/town-pages-2026-12-19 at 8e0948a6b30bdf9918337e3a2fcbf7e857450edd, no file met. THAT PUSH RAN NO HOOK
+    (the checkout had no install and no hooks path; the builder said so): ordered to set the hooks and to run by name
+    what the hook would have run on that tip; the result is OWED and goes to THE CHAIR with the first page. Two notes
+    of THE CHAIR's sent to it: two hidden things are hidden only after its base (its pictures will show them until
+    THE CHAIR retakes them); in the routes' file, the bar and the bookmark it changes as few lines as it can and
+    names each FOR THE MERGER.
+  - 3. A FAULT UNDER THE PAGES, found by TOWN PAGES 1 on its dev build: EVERY TOWN FORGED IN THE APP WAS REFUSED
+    custom_content_held by every kind that asks. The app's forge stamps even a plain town with a provenance object;
+    houseWorking.js :: holdsCustomContent read any provenance as custom; the builders' cases never met it, their
+    towns coming from the bare pipeline, which writes none. THE TOWN CHAIR HAD NAMED THE FAULTY SHA
+    (950a5bc9645261598af9f1ac0fe26d67107ec23a) TO THE CHAIR: said to THE CHAIR at once, which had not passed it on
+    and holds the lane back until a cured sha is named.
+  - 4. THE CURE, lane/town-house-2026-12-18 at 54f21f6507e54813b80ba4a7cc84d38789536885, READ WHOLE (the diff of
+    houseWorking.js, the helper houseAppTowns.js): STANDS. A provenance counts as custom content only where its
+    materializedDefinitions names one; the custom-land read and the materialized walk are unchanged. Measured: the
+    fourteen case towns forged as the app forges them equal the bare pipeline's in every key but the stamp, so there
+    is no second fault and every case over the bare towns stands for the app's. New cases:
+    tests/domain/townEdit/houseAppTown.test.js (4). By the builder's word, not run by the town chair: red first 3 of
+    4, two plants, all 37 named files 634 passed, 28 skipped. THIS IS NOW THE DOMAIN'S NAMED SHA FOR THE COMBINED
+    COPY (told to THE CHAIR); TC-11 point 5 stands for the rest. The pages' builder takes it by a plain merge; its
+    pictures, staged meanwhile and labelled so, are retaken unstaged.
+  - 5. THE LESSON, for whoever chairs next: a green count over towns made by the bare pipeline does not cover a town
+    made as the app makes it; the lane now pins the two equal but for the stamp.
+  - 6. THE NEXT UNITS: (i) the institutions' adding page (its push ends the builder's turn; the town chair reads it
+    whole and sends THE CHAIR the sha, the words' table and the pictures' paths); (ii) crises, trade goods, a new
+    person and a person's one page, each push ending a turn; (iii) THE CHAIR may order a close within hours: the
+    pages' STATE on its branch (docs/chair/2026-12-19/town-chair/town-pages/STATE.md) holds its RESUME PLAN.
