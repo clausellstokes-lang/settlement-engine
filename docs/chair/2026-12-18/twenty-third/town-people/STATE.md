@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26, closed at its line on push 30, then (D-3) on push 31 by the town chair's later order)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26, closed at its line on push 30, then (D-3) on push 31 by the town chair's later order; TOWN PEOPLE 6 from push 32)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -37,6 +37,15 @@ simulator's writer where it has one, on a stream keyed by the change, else liste
 (the stored lines that name a person, by kind of field, on the fourteen towns), the count sent before it is built.
 (C) a kind's hook on the saved row for the settings is not this lane's. (D) no line of the simulator's own writers,
 tables or draws changes; codes, never sentences.
+
+TOWN PEOPLE 6 (seated 2026-12-19 by the town chair's seating message, the same start file, sha256 matched) took the
+lane at `f3a7edbd0198a6d7aea27b3fa948d4eedfac0804`, read by name and equal; its predecessor's (D-3) push landed after the
+seating, and by the town chair's ruling (03:53 UTC) the lane stands on it (`4d56382fa235`). THE TOWN CHAIR'S ORDER, newer
+than this STATE: (A) CHOICES 30 TO 37 STAND. (B) (D-3) PAUSED (the owner ordered the Regenerate button removed; below).
+(C) the four attributes that remain, standing, temperament, title, name, each pushed alone, its full sha to the town
+chair, no turn end between them; every printed key of the personality an attribute or named as carried under one; the
+name measured first and the count sent; an attribute's change writes no history, no event and nothing of the tick
+(TC-6). (D) nothing changes what a newly forged town looks like; codes, never sentences.
 
 ## Pushes
 
@@ -81,7 +90,8 @@ tables or draws changes; codes, never sentences.
 29. (P3) THE SECRET: `ee005778e851470dd04719e5dae4adff8cbfab69`, sent to the town chair.
 30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, `f3a7edbd0198`.
 31. (D-3) THE DOOR'S MIRROR, by the town chair's order of 03:36 UTC (the twenty-third chair's ruling), read after the
-    close: this push, its full sha sent to the town chair.
+    close: `4d56382fa235`. PAUSED (below).
+32. TOWN PEOPLE 6: (A) and the PAUSED lines written; (P3) THE TEMPERAMENT AND THE FLAW: this push, sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -284,6 +294,28 @@ POST-PASS (`refuseWantsBesideSecrets`, every other person kept), the person's go
 (`goal_refused_beside_secret`). The very rare secret is replaced by the choice; the overlay's framed secrets (naming
 another person) and the very rare rows are not offered (choice 37).
 
+BUILT (TOWN PEOPLE 6): THE TEMPERAMENT (`temperament`), MEASURED FIRST: of the card's `personality` (`dominant`, `flaw`,
+`modifier`, `tell`, `speech`) THE SITE PRINTS TWO, the temperament (`dominant`, "Temperament": `entityLinks.js ::
+normalizeNpcTraits`, the PDF's and the journal's slice `pdf/lib/viewModel.js`) and the flaw ("Flaw", the same readers);
+the modifier is printed nowhere (read only by the goals' cluster, the very rare secret and the world's pulse), the tell
+and the speech never (X-48). So ONE ATTRIBUTE WITH TWO PARTS, chosen by `part`: 'temperament' (absent: this) and 'flaw'
+(the flaw CARRIED UNDER the temperament, as the goal's two parts; choice 39); `unknown_part` for any other word, the
+modifier, the tell and the speech among them. THE OPTIONS, from the birth's pools (`npcGenerator.js ::
+generateReligionType`): the temperament's, `NPC_PERSONALITY_TRAITS.positive` less any the simulator would make yield:
+to the flaw (`temperamentAdmitting`), to the secret (`temperamentYieldsToSecret`), or beside which the misfit settle
+would move the secret (`admitsSecretRow`'s temperament reading); the flaw's, `.negative`, every one (the temperament
+yields to the flaw, never the flaw to it). The person's own left out. A change writes `personality` (one key; the
+modifier, the tell and the speech kept). BELOW: after a flaw, the temperament yields BY THE SIMULATOR'S TWO DRAW-FREE
+WRITERS in their order (`temperament_yields`), and a yielded temperament beside which the misfit settle would move the
+secret is listed (`secret_misfit`: that settle reads a birth's note the stored town does not carry); a "How they deal"
+line an untitled face's category row takes from the traits, written again by its writer (`dealingLineFor`, then the
+town's pass, every other person kept) only where the stored line is that writer's own for the old traits
+(`temperament_dealing_redealt`); a goal of the PERSONALITY family whose cluster (the flaw's, else the temperament's,
+else the modifier's: `goals.js`) no longer is the person's, dealt again from that part's own options on the change's
+stream (`dealGoalPart`; a long sharing a re-dealt short's family too; its crisis note with it), else `goal_unfit`
+(`temperament_goal_redealt`); the very rare secret asked again (`secret_unfit`). FOUND: THE TIE DOES NOT READ THE
+PERSONALITY (`ties.js`, `tieKind.js`: no trait is read; 5a's note was wrong), so no tie moves.
+
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
 your kind, with `{ kind: 'add-person', role, institution, name? }` or `{ kind: 'remove-person', id }`. Each reads
@@ -428,6 +460,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE TIE: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the target's id, neither the person nor the current target; a forced tie (handler, minted face) offers none (some met); a chosen option and an ask through the door: R1; the tie from the person to the chosen person, by its id; the first delta line the tie's; afterwards no goal of the town aims as a tie's goal at a person with no open tie of its kind (beyond the town as forged); a rumour naming the old pair moved where no tie between them stands; the same ask twice the same; some tie's goal dealt again | `tests/domain/townEdit/personAttributeTie.test.js` (about 10 s) | RED at `3e0a02e224c5` (`not_built`) | a goal never dealt again: red; the forced tie not refused: red; the rumour not written again: red; the tie not written: red; sha `7b06a9897b2b35b2` before and after |
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
 | (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
+| (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -821,6 +854,18 @@ battery already found at birth) and nothing else. Told to the chair.
     not offered: neither is a pool the person's own draw reaches. A row the guild rewrite reads is refused, as the misfit
     settle refuses it for a replacement, rather than rewritten.
 
+39. (TOWN PEOPLE 6, P3) The temperament is ONE attribute with two parts (`part`: 'temperament', 'flaw'), as the goal is
+    (choice 30): `PERSON_ATTRIBUTES` keeps the site's order unchanged; the modifier, printed nowhere, is not offered.
+40. (TOWN PEOPLE 6, P3) The temperament's options leave out a temperament beside which the misfit settle would move the
+    person's secret (`admitsSecretRow`): the secret stands above it, as the simulator's yields have it. A temperament
+    that yields after a new flaw is taken from the simulator's yields alone; where it lands on such a one, the secret is
+    kept and listed `secret_misfit` (the settle reads a birth's note the stored town does not carry).
+41. (TOWN PEOPLE 6, P3) A "How they deal" line is written again only where the stored line is the writer's own for the
+    old traits (a line some other writer made is not read as the traits'), and a PERSONALITY goal off the new cluster is
+    dealt again by an even draw among that part's options of every family (choice 31's draw), not within the family.
+
+THE TOWN CHAIR'S ORDER OF 03:46 UTC on 2026-12-19 (TOWN PEOPLE 6's seating): CHOICES 30 TO 37 STAND.
+
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
 22 ALL STAND (22 as TC-1 point 2 amended it; that amendment WITHDRAWN at 02:26 UTC, so 22 stands as written).
 
@@ -870,6 +915,11 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 - `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: old, every attribute but `hook`; new, every
   attribute but `hook` and `goal`; cause, the goal built. Then `presentation`, `tie` and `secret` added beside them; cause, each built.
 
+## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 6
+
+- `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: `temperament` added beside the five built;
+  cause, the temperament built.
+
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
 - `townEditCounters` on the town's record: `{ person: <the next number> }`, the counter of D2. Nothing else is
@@ -881,6 +931,15 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
   held lines (`heldCardLine`) on both sides; cause, the newcomer's lines are now bound as a born card's are.
 - `tests/domain/townEdit/removePerson.test.js`, the empty seat's case: old, the seat stays empty after an add (A3 not
   built); new, the newcomer holds it; cause, A3, as the RESUME PLAN of TOWN PEOPLE 2 said it would flip.
+
+## PAUSED (the town chair, 03:48 and 03:53 UTC on 2026-12-19: the owner ordered the Regenerate button removed; the twenty-third chair rules whether the mirror stays)
+
+- (D-3) THE DOOR'S MIRROR stands in the tree as TOWN PEOPLE 5 pushed it (`4d56382fa235`): it copies the record's whole
+  toggle map over the returned row's `institutionToggles`. A second build, TOWN PEOPLE 6's, is set aside unpushed
+  (`f29df5a71277`, a local branch of that seat's checkout): it follows only the moved keys and keeps the row's other
+  toggles (choice 38 there), five cases (3 red first; four plants). TO BE RULED IF THE MIRROR STAYS. Nothing is built on
+  either. MEASURED, kept: the store row's `institutionToggles` is the same map as the record's `_config._institutionToggles`,
+  keyed alike; the four toggle bags stand as four keys of the store row, bundled only on the durable row (`bundleToggles`).
 
 ## OWED AFTER EDIT MODE'S ROUND (the twenty-third chair's word; not built)
 
@@ -924,6 +983,11 @@ successor on another account starts here alone, at 5a.
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
 4a. DONE since: (P3)'s FIRST PART (the framework and the hook); THE GOAL, THE PRESENTATION, THE TIE and THE SECRET (TOWN PEOPLE 5); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
    and the misfit settle, built).
+4c. DONE by TOWN PEOPLE 6: THE TEMPERAMENT AND THE FLAW (push 32). STANDING WAITS ON THE TOWN CHAIR'S WORD (asked at
+   about 04:00 UTC: the band is fixed by the role and the office, not drawn; the one roll is the figure inside the band,
+   printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
+   (a) the figure inside the band; (b) the band; (c) who stands first of a power). NEXT: title, then name. Add
+   `tests/domain/townEdit/personAttributeTemperament.test.js` to step 2's list.
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
    pools: MEASURE.md (M5) and `npcGenerator.js :: generateSingleNPC`, `poolMap.js :: titleLinesFor`,
