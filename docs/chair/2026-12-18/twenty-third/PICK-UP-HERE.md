@@ -119,3 +119,12 @@ by itself; the next chair rules on each step.
    sha, a walker's row (point 11). THE OWNER'S ORDER ON THE BOOKMARK'S ACTIONS, the chair's rule and refinements, and
    what is ordered where (points 12 and 13). What the owner has been told and what is owed (point 14); the tips (point
    15); what is owed in order, the live sessions, the stop, and a correction of the chair's own (point 16).
+19. SINCE Z-19 (2026-12-19): READ Z-19 FIRST, THEN Z-18 AND Z-17. Z-19 IS A CHECKPOINT AND NOT THE LAST ENTRY: by the
+   owner's order the chair carries on on this account to the line the owner named, then stops every builder and
+   prepares the take-over (points 1 and 17). Round six landed (point 5). Merge 2 is begun on this account in two
+   merges: the blots (merge 15) now, Edit mode's one branch (merge 16) once it is READY (points 3, 4 and 13). The
+   owner's orders on the bookmark (points 6 to 8). The owner's word on two of the chair's faults (point 9). The
+   Gallery's Maps and Campaigns are hidden by one switch (point 10). The crises' page is ruled and the town editor's
+   second chair is seated with its first builder (points 11 and 12). The chair's reading of Edit mode's lines about
+   money, legal text, sign-in and consent (point 14). The landing's two red cases ruled (point 15). Two corrections of
+   the chair's own (point 16). What the next chair does first if the take-over comes before another entry (point 19).
