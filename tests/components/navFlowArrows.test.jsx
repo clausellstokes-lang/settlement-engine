@@ -480,4 +480,21 @@ describe("THE PHONE BAR'S SEATS ARE ONE COMPONENT (L28)", () => {
     expect(tabletSeats.map((b) => b.tagName), 'six destinations and no arrow on the tablet').toEqual(Array(6).fill('BUTTON'));
     expect(tabletSeats.map(attrs).slice(1)).toEqual(Array(5).fill(['type', 'style']));
   });
+
+  // THE CURRENT SEAT'S BLOT KEEPS TO ITS SEAT (FIXES 1, the chair's word of 15:14 UTC on 2026-12-19, after row v-3): the blot
+  // is the seat's ::before, inset by calc(-1px - var(--blot-rx)) at its sides and calc(-1px - var(--blot-ry)) at its head and
+  // foot (styles/blot.css). It stays inside the bar's band (an inset of 0 or more at head and foot) and inside its own seat,
+  // clear of the flow chevron, a 6 px square turned 45 degrees on the seam between two seats, which reaches
+  // 6 * sqrt(2) / 2, about 4.25 px, to each side of it (an inset of 5 px or more at the sides). Measured in the browser too
+  // (FIXES 1's STATE): no pixel of the blot outside the seat's box, none under the chevron.
+  test('the current seat holds its blot inside its own box, clear of the chevron', () => {
+    H.isMobile = true;
+    const phone = render(<App />);
+    const seat = phone.container.querySelector('nav[aria-label="Primary"] [aria-current="page"]');
+    expect(seat.className).toContain('sf-blot');
+    const inset = (v) => -1 - parseFloat(v);
+    expect(inset(seat.style.getPropertyValue('--blot-ry')), 'head and foot inside the bar').toBeGreaterThanOrEqual(0);
+    expect(inset(seat.style.getPropertyValue('--blot-rx')), 'sides clear of the chevron').toBeGreaterThanOrEqual(Math.ceil(6 * Math.SQRT2 / 2));
+    phone.unmount();
+  });
 });

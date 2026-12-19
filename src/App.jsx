@@ -701,7 +701,10 @@ export default function App() {
                     // 2026-12-19, the chrome is one): the current seat is drawn as the site's blot, in the main action's gold,
                     // its fill and its line off (the line kept transparent, so nothing moves); its words take the blot's own.
                     background: active ? 'var(--blot-fill, transparent)' : 'transparent',
-                    ...(active ? { '--blot-ink': 'var(--oc-btn-blotgold)', '--blot-words': 'var(--oc-btn-blotgoldink)' } : null),
+                    // ITS BLOT KEEPS TO ITS SEAT (the chair's word of 15:14 UTC on 2026-12-19): the patch's reach set so it stands
+                    // inside the bar's band, head to foot (an inset of 0), and inside its own seat, clear of the flow chevron on the
+                    // seam (an inset of 5 px at each side; the chevron reaches about 4.25 px past the seam). The word does not move.
+                    ...(active ? { '--blot-ink': 'var(--oc-btn-blotgold)', '--blot-words': 'var(--oc-btn-blotgoldink)', '--blot-rx': '-6px', '--blot-ry': '-1px' } : null),
                     // LONGHANDS ONLY (design/edgedBox.js's law, ODQ §934.22 item 4a): the
                     // retired `border: 'none'` sat beside a varying `borderTop`, and the
                     // left edge now varies too. Four sides, each written once.
