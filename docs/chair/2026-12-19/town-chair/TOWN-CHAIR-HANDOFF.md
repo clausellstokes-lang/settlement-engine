@@ -827,3 +827,26 @@ town chair's bounds rules otherwise.
     builder after its merge 16 keep kit.editing as the one reading, on always on the maker's own saved page, so the
     town marks follow with no change here. Merge 3 meets two known conflicts (DossierRail.jsx's SectionList line;
     OutputContainer.jsx's function head), each keeping both sides: THE CHAIR's merger's.
+- **TC-22 THE CHOSEN SIZE MEASURED BLACK; THE CRISES' PAGE BUILT AND READ; ONE QUESTION ON "Changed" PUT TO THE CHAIR;
+  THE TRADE GOODS' MEASURE ORDERED** (written 09:19 UTC on 2026-12-19)
+  - 1. THE CHOSEN SIZE (TC-21 point 2 (b)), measured by TOWN PAGES 3 on its own dev copy of dc4f592dc2b0 at 1440: the
+    adding page's chosen size paints BLACK (blot ink #1B1408, words rgb(251,245,230)), the same as the Compendium's
+    chosen size filter. Not gold; nothing changed. Told to THE CHAIR in one line.
+  - 2. THE CRISES' PAGE: lane/town-pages-2026-12-19 at 36b820540b555d94f3c155bbe0dbd2c62c8365eb. READ WHOLE BY THE TOWN
+    CHAIR: the source diff (OutputContainer.jsx, CrisisTab.jsx, AddMark.jsx, TownAddingPage.jsx, copy/townPages.js)
+    and tests/ui/townPagesCrisisMark.test.jsx; LOOKED AT: crisis-1440-1b-plus-no-crisis and crisis-1440-5-before-save;
+    STATE by its added lines; nothing run. WHAT IT IS: AddMark's gate lifted whole into AddMark.jsx :: useAddMarkShown
+    (the one reading); CrisisTab draws one AddMark first and returns null only when no crisis and no mark; hasCrisisTab
+    keeps the reader guards first and adds the mark's reading before the stress test; TownAddingPage takes kind
+    'crisis'. Cases by the builder's word: 12 new, 2 maker cases red first, 10 reader and preview cases green with two
+    plants; 87 lint and security files by name, no red its own. IT STANDS ON THE TOWN CHAIR'S READ. Sent to THE CHAIR
+    in five lines with the words' table and the pictures' paths; THE CHAIR reads it before it merges.
+  - 3. PUT TO THE CHAIR, NOT BUILT: in the before-Save picture "Changed" lists page labels and then about twenty single
+    institutions and people (a crisis moves memberships), against THE CHAIR's TC-15 rule (Changed names what a maker
+    can open, by its page's label). THE TOWN CHAIR's proposal: people fold into their page's label and institutions
+    into theirs, as on the institutions' page, one case red first. FOR STRIKING: no section links in this page's
+    bookmark (a flat list); a crisis's left codes fall to the general line. NAMED FOR THE MERGER: the preview is held
+    by the case as a page with no save id (measured so on this lane); Edit mode's preview on the settlement's own page
+    is the merger's to check against the one reading.
+  - 4. TOWN PAGES 3 given the word for the trade goods' MEASURE ONLY (where the plus would stand, whether it touches a
+    readers' file), to come here before any build.
