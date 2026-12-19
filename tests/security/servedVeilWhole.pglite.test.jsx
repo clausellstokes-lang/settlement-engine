@@ -366,12 +366,17 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     const forms = formsOf([POWER]);
     const rec = REVEALED(true);
     const mo = { npc_1: { revealDm: true } };
-    const s = await serve(rec, mo);
-    const client = toPublicSafe(clone(rec), { memberOverrides: mo });
-    const chainNpc = s.gallery.data.npcs.find((n) => n.id === 'npc_1');
-    const clientNpc = client.npcs.find((n) => n.id === 'npc_1');
-    expect(hitsOf(clientNpc, forms), 'the client').toEqual([]);
-    expect({ goal: clientNpc.goal, secret: clientNpc.secret }, 'chain against client').toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
+    // RE-POINTED TO BOTH HALVES (the chair's word of 03:25 UTC, B5): (i) on a copy that carries the mark of before 225, the old call and
+    // its two assertions letter for letter; (ii) under a copy a press took, the same two assertions, the client reading the read's own
+    // signal that its copy was pressed under the new rules (B1, B2)
+    for (const [label, opts, pressed] of [['a copy from before', { before225: true }, false], ['a pressed copy', {}, true]]) {
+      const s = await serve(rec, mo, opts);
+      const client = pressed ? toPublicSafe(clone(rec), { memberOverrides: mo, pressed: true }) : toPublicSafe(clone(rec), { memberOverrides: mo });
+      const chainNpc = s.gallery.data.npcs.find((n) => n.id === 'npc_1');
+      const clientNpc = client.npcs.find((n) => n.id === 'npc_1');
+      expect(hitsOf(clientNpc, forms), `${label}: the client`).toEqual([]);
+      expect({ goal: clientNpc.goal, secret: clientNpc.secret }, `${label}: chain against client`).toEqual({ goal: chainNpc.goal, secret: chainNpc.secret });
+    }
     expect(toPublicSafe(clone(rec), { full: true, memberOverrides: mo }).npcs[0].secret, 'Reveal DM: the whole share as written').toBe(rec.npcs[0].secret);
     expect(toPublicSafe(clone(REVEALED(false)), { memberOverrides: mo }).npcs[0].secret, 'a town that hides nothing').toBe(REVEALED(false).npcs[0].secret);
   }, 600_000);

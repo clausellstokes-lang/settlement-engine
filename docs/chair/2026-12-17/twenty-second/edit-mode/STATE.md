@@ -1,4 +1,4 @@
-# EDIT MODE: STATE (EDIT MODE 10, at work; succeeding EDIT MODE 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 10, closed at the chair's word; succeeding EDIT MODE 9, 8, 7, 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 10, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-19 at about 01:05 UTC by pointer at `692726430abe37c2f7229e439dec9a39249e5e33`, where EDIT MODE 9 closed; its start
@@ -10,8 +10,12 @@ defaults' cut (a plan only); the order. Never pushed; a successor asks the chair
 RULINGS, CONTINUED: 01:46 UTC, A the classes built as proposed; B the twin ruled (B1 the read says which rules its copy was
 pressed under; B2 the twin by that signal; B3 struck from the proposal; B4 the crossing of a marked row, a measure only; B5 the two
 older cases, their assertions to the chair before any change); the order.
-STATUS: (1) MEASURED AND SENT (01:30 UTC). (2) A, THE GRANTS' CLASSES: BUILT (below, "The grants' classes"). B1 TO B3: BUILT (below, "B1 to B3"); B4
-measured and B5's two assertions sent to the chair by message; nothing of either built.
+RULINGS, CONTINUED: 02:21 UTC, unit A read whole and standing; the moved assertion stands. 03:25 UTC, B1 to B3 received, B1's shape
+stands; B4's step ruled in (every row that holds it, shared or not); B5 both re-aims stand as written; the 14 red unit files named in
+STATE; one push; then close.
+STATUS: CLOSED by the chair's order of 03:25 UTC after its last push (this STATE's commit). Built: A (the grants' classes), B1 to B3
+(the read's signal; the page's twin), B4 (the crossing's step, the status's signal), B5 (the two older cases, green on this lane).
+Next, for a successor: the RESUME PLAN at the foot.
 
 ## The grants' classes (EDIT MODE 10; the chair's word of 01:46 UTC)
 
@@ -23,7 +27,9 @@ re-states keep their rows. Red first: `hostedDefaultGrants` 31 of 53 red at `afe
 granted to anon in 225: 31 red; taken out, 225's sha256 equal. `migration213AccessClosures` 19 of 19 and `galleryMakerIdentity` 51 of
 51, before and after.
 SIGNED BY THE SEAT (N-96): `hostedDefaultGrants.pglite.test.js`: the SIGNED_IN_ONLY pin moves from 4 to 9 rows, each named (the five
-above); the chain to 212's list names the three staff functions of 213 by name, since 225's five are not on that chain.
+above); the chain to 212's list: old `...Object.keys(SIGNED_IN_ONLY).filter((k) => !k.startsWith('_')).sort()`, new the three staff
+functions of 213 by name (`set_curated`, `set_featured`, `set_featured_map`), since 225's five are not on that chain; on that chain the old
+expression gave the same three (stands, the chair's word of 02:21 UTC). A unit read whole and standing at `8ef0265d1dc553623b3ebb900605e5122a74c4ed`.
 
 Seat: EDIT MODE 9, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 22:30 UTC by pointer at `bb776621be4a1f5868502330ef6fadfeab8f3166`, where EDIT MODE 8 closed; its start
@@ -88,6 +94,45 @@ The 164 unit files that read the two changed modules: 14 files red, the same 14 
 SIGNED BY THE SEAT (N-96): `hiddenPowerAnyCase`: the byte-equal comparison with 216 sets aside `pressed` beside `dossier_edits`.
 FOR THE MERGER: `src/lib/gallery.js` (the page's builder's) hands the read's `pressed` to the two calls in `sanitizeDossier`, and the
 players' read's `pressed` into the row `fetchPartyLinkDossier` builds; named to the chair by message.
+
+## B4 and B5 (EDIT MODE 10; the chair's message of 03:25 UTC)
+
+THE CROSSING, A GUARANTEE: what a share's readers could not see before the new rules, they cannot see after them until the maker, on
+the new site, opens it and then updates the shared page.
+- 225's step 10b, after section 10, once: on every row that holds it, shared or not, the secrets switch goes to Yes, every entry's old
+  reveal is taken out and every written show of a secret is taken out. Every hide stays; no word, card or other column is touched, the
+  time of the row's last change included (the trigger that writes it is held off for that one statement); the copies section 10 took
+  are not touched. Run again, it finds no row.
+- The status (`shared_page_status`) answers `pressed`: true when the copy readers are served was taken under the new rules, false for a
+  copy from before, null when the town is not shared. The maker's form reads it to say that its served copy is from before.
+Cases (`editModeSharedCopy`, "B4 of 03:25 UTC"), each with a plant, each file's sha256 equal after: nothing widens at the step (every
+road, every shape, the unmarked row; the copy and the row's time untouched): the row's time moved by the step: red. The step's marks
+(the switch, no old reveal, no written show, every hide kept) and a second run that changes nothing: the switch kept: red; the old
+reveals kept: red; the written shows kept: red. After the first press nothing private is sent, on the listed, import and players'
+reads, and a row not shared now begins on Yes: the same three plants: red. The status's signal: a constant true: red.
+B5: `servedVeilWhole` (the twin, R13) and `ledgerLeakSql` (LL-6) re-pointed to both halves (below, SIGNED BY THE SEAT), both green on
+this lane: the twin's pressed half with the page's twin off: red; LL-6's pressed half with the old reveal left on the laid hides: red.
+Run by name on the unit's tree: editModeSharedCopy 110 of 110; servedVeilWhole 73 of 73; ledgerLeakSql 8 of 8; hiddenPowerAnyCase 18;
+partyLiveVersion 35; galleryUnlisted 22; servedHeldCopies 4; servedStaleAddresses 5; shareOneWay 23; hostedDefaultGrants 53;
+servedUnmarkedShare 1; capturedHiddenPowerIds 8.
+
+THE 14 UNIT FILES RED ON `8ef0265d` (the tip before B), each with the same red count on this unit's tree; none changed by this lane:
+| file | red | what its red case holds (not this lane's) |
+|---|---|---|
+| tests/components/pdfCureIncomeMixServed.test.jsx | 2 | the players' page's income mix against stored towns |
+| tests/components/pdfCureLeadingExportRoutes.test.jsx | 1 | the quick guide's leading export over named towns |
+| tests/components/pdfCureRoutes3.test.jsx | 1 | the players' surface handing the rail a record |
+| tests/design/organicHousesTowns.test.jsx | 2 | the houses sample pages' frozen towns against a fresh birth |
+| tests/domain/display/tensionCause.test.js | 1 | a crime sentence on three named births |
+| tests/domain/faultsBirth.test.js | 1 | fishing grounds on a river and on the sea |
+| tests/domain/supplyLineWord.test.js | 1 | the look corpus's word counts |
+| tests/generators/faultsNeed.test.js | 1 | a need list's refusal over towns |
+| tests/lint/writerReach.walker.test.js | 9 | the writer-with-no-reader ratchet and its frozen register |
+| tests/security/playerFilesAtRest.test.js | 1 | the census of players' feeds, with its count pin |
+| tests/store/lifecycleRoundTrip.test.js | 2 | the persisted families' register and the anonymous draft |
+| tests/ui/dossierWordsHold.test.jsx | 1 | the dossier look against every tab's words |
+| tests/ui/lookPatternGuard.test.jsx | 2 | the table of states through the product's roads |
+| tests/ui/sectionListLive.test.jsx | 1 | the section list's mount |
 
 ## Where the lane stands
 
@@ -290,7 +335,8 @@ refused with an error):
   would change nothing readers are sent, and the maker's edits, the switch and the Sharing fields stand as pressed; null when
   not shared); `unsent_edits` (a list: each of the maker's edits that readers are not yet sent, as it stands now, and for a field
   readers still see edited that the maker has put back, `{part, field, removed: true}`); `switch_differs` (true when the secrets switch
-  readers are sent differs from the switch now). One eye closed since the press, or closed and opened again, leaves `up_to_date`
+  readers are sent differs from the switch now). `pressed` (B4 (f); EDIT MODE 10): true when the copy readers are served was taken under the
+  new rules, false for a copy from before, null when not shared. One eye closed since the press, or closed and opened again, leaves `up_to_date`
   true; an edit, a put-back, an opening of a thing the last press did not send, the switch either way, or a Sharing field typed
   makes it false. On the private link's way the Sharing fields are not sent to readers, but a typed field still makes it false.
 
@@ -560,6 +606,14 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 10, B5, the chair's word of 03:25 UTC) `servedVeilWhole`, the twin (R13): old, one read with the owner's old reveal and the
+  client's call without the signal, goal and secret equal; new, (i) on a copy marked before 225 the old call and its two assertions
+  letter for letter, (ii) on a pressed copy the same two assertions with the read's own signal.
+- (EDIT MODE 10, B5) `ledgerLeakSql` LL-6: old, the served hides equal the client's clamp of the frozen copy, one secret in it, its time,
+  no worded edit or original word; new, (i) on the copy section 10 takes the old assertions letter for letter, (ii) on a copy a share
+  that begins takes the entry's old reveal not served, no goal and no hook in the frozen copy, the same time, no worded edit or original
+  word. Nothing of the old arm is dropped.
+
 - (EDIT MODE 7) 225: the edits' check moves out of `_dossier_edits_guard` into a trigger of its own, `_dossier_edits_check`, which
   runs as its owner, since the refusal reads the record's parts through helpers no writer may call; the guard keeps the copy's
   lock and the share that begins. Cause: D1's refusal.
@@ -652,11 +706,12 @@ their red cases had stopped early at the base, so the base times were short. One
   servedHeldCopies (l) and (n), servedVeilWhole R13 and C17 part B). A share that begins still copies the hides as they stand, a
   frozen page included.
 
-## FOR THE MERGER: TWO OLDER CASES THAT TURN GREEN ONLY IN THE MERGED TREE (the chair's word of 00:19 UTC, A4)
+## FOR THE MERGER: THE TWO OLDER CASES (the chair's word of 00:19 UTC, A4; re-pointed at 03:25 UTC, B5)
 
-`servedVeilWhole` R13's twin ("chain against client") and `ledgerLeakSql` LL-6 hold parity with the page's projection of an old
-reveal; they are left as written and are red on this lane alone, until the page reads an old reveal as the server does (S3 (vi)).
-Green in the merged tree, or no merged tree is pushed.
+`servedVeilWhole` R13's twin and `ledgerLeakSql` LL-6 are re-pointed to both halves and green on this lane (EDIT MODE 10). The page's
+builder hands the read's `pressed` to the two calls in `src/lib/gallery.js :: sanitizeDossier` (`toPublicSafe(..., { pressed })`,
+`projectShareVeil(..., { pressed, full: dmFull })`) and puts the players' read's `pressed` into the row `fetchPartyLinkDossier` builds;
+the maker's form reads the status's `pressed` for the chair's line about a copy from before.
 
 ## FOR THE MERGER: THE CARRY'S AGREEMENT CASE (K6-S, EDIT MODE 9)
 
@@ -769,23 +824,30 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 9 closed at its line; its last push is the lane's tip; read the lane by name. (1) and (2) below are DONE; START AT (3). DONE BY EDIT MODE 9: the
-chains (6j, `fc3a9814`), S3 with K6-S (3) (6k, `90b19854`), the stamped join (6j2, `9ab56e5b`); the plan of K6-S (4) by message,
-ruled at 00:19 UTC (the smaller rule). WHAT IS NEXT, IN THE CHAIR'S ORDER OF 00:19 UTC (particulars by message; the chair sends them
-again), each push's sha to the chair, none ending the turn: (1) ONE SECURITY UNIT: A1 a case that a share beginning in the write that
-moves the people copies the kept hides, with a plant renaming the trigger to run after the guard; A2 G2 (and G1) on an unmarked row,
-carried in the entry's own spelling, the row left unmarked, red first; A3 the people and the hides in two writes, each order pinned:
-DONE (EDIT MODE 9's fifth push). (2) DONE (EDIT MODE 9's sixth push): A4: `servedVeilWhole` R2 FROZEN and the class re-pointed to both halves (a copy marked before 225: the old assertion letter for
-letter; a copy a press took: the secret alone), each named in STATE old against new; that tip is the one the chair names to the
-merger, so send with it the deploy's order for the owner (225 applied before the site that reads it is deployed, STATE's Z-7 point 14;
-the rehearsal's wave for 218 to 225 written first, FOR THE MERGER). (3) ONE SECURITY UNIT: K6-S (4), THE SMALLER RULE: an edit entry of
-a bound kind (a person; a tie, both ends; a conflict naming people; any other kind whose key can come to mean another thing) carries
-`of`, the names it was saved under, written by `save_dossier_part` alone from the record; the check refuses a client's `of` and a bound
-entry without one; every read that places an edit and the status apply it only while those names stand, else nowhere, kept; cases:
-another person at the key, the same person again, a rename, a tie with one end replaced, a removed person, a client's `of`; FOR THE
-MERGER one agreement case with the page. (4) Then point 7 below. Earlier
-history follows. The order before 20:24 UTC was the chair's of 19:47 UTC.
-E10 IS NOT THIS LANE'S: it is placed with the page (EDIT PAGE 1).
+EDIT MODE 10 CLOSED at the chair's order of 03:25 UTC; its last push (this STATE's commit) is the lane's tip; read the lane by name.
+DONE BY EDIT MODE 10: A, the grants' classes (`8ef0265d1dc553623b3ebb900605e5122a74c4ed`, read whole by the chair and standing); B1 to B3,
+the read's signal and the page's twin (`be32844b97e089c5cd130ae823adccddc8cccb04`); B4, the crossing's step and the status's signal, and
+B5, the two older cases re-pointed (the last push). The chair reads B1 to B5 whole before the merge round. WHAT IS NEXT, IN THE CHAIR'S
+ORDER (its seating message of EDIT MODE 10, points (3) to (5); the particulars come again by message; a successor asks the chair):
+(A) K6-S (4), THE SMALLER RULE, ONE SECURITY UNIT, ONE PUSH: an edit entry of a bound kind (a person; a tie, both ends; a conflict naming
+people; any other kind whose key can come to mean another thing, each named in STATE) carries `of`, the names it was saved under,
+written by `save_dossier_part` alone from the record; the check refuses a client's `of` and a bound entry without one; every read that
+places an edit and the status apply it only while those names stand, else nowhere, kept; a rename stops the words until the page saves
+the entry again; the namesake limit is G1's, named in STATE; cases red first with plants: another person at the key, the same person
+again, a rename, a tie with one end replaced, a removed person, a client's `of`; FOR THE MERGER one agreement case with the page. A
+change of `save_dossier_part`'s parameters or answer is named to the chair before its push, which ends the turn.
+(B) THE DEFAULTS' CUT, A PLAN BY MESSAGE ONLY, WHICH ENDS THE TURN; build nothing before the chair's word. The guarantee to come, in one
+sentence for a pushed file: "what a share holds back to start with, and every block or tab the maker hides, is not sent." The plan: the
+one default set address by address (the page's `defaultVeilFor` is the source; a parity case pins the server's copy); what each read
+sends for it today; where the cut stands; the eye writer's change by which an eye on such a card can be written shown (the kit's
+`overridesAfterEye` must equal it); what a copy from before keeps; its cost.
+(C) Then point 7 below: E11 as PLACE, THEN CUT; the two small cures; the status's cost on the largest town; E3 by kind, E6, E8, E9.
+(D) Keep 225's wave under FOR THE MERGER current whenever a function of 225 is added or re-created, and every new function of 225 classed
+in `tests/security/functionGrantClasses.js` in the same push (the chair reads the classes first).
+Base figures on this tip (run by name): editModeSharedCopy 110 of 110; servedVeilWhole 73 of 73; ledgerLeakSql 8 of 8; hostedDefaultGrants
+53 of 53; the other whole-chain files as listed under "B1 to B3" and "B4 and B5". The 14 unit files red on `8ef0265d` are listed under
+"B4 and B5" and are not this lane's.
+Earlier history follows. E10 IS NOT THIS LANE'S: it is placed with the page.
 
 1. Read the chair's record (`git fetch origin lane/chair-2026-11-08`), `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`,
    for entries newer than Z-9 naming EDIT MODE. The particulars of E1, G-P11, E11's served form, D1, L1 to L4, S1 to S6 were given

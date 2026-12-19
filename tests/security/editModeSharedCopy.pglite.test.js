@@ -2687,3 +2687,128 @@ describe("B1 to B3 of 01:46 UTC: the read says which rules its copy was pressed 
     expect(out.filter(([, drawn, today, same]) => JSON.stringify(drawn) !== JSON.stringify(today) || !same), 'as it stands').toEqual([]);
   });
 });
+
+// B4 (the chair's message of 03:25 UTC on 2026-12-19; EDIT MODE 10): THE CROSSING. What a share's readers could not see before the new
+// rules, they cannot see after them until the maker, on the new site, opens it and then updates the shared page. 225's step 10b, read
+// from the migration and run here as it runs there, once, after section 10.
+describe("B4 of 03:25 UTC: the crossing; 225's step closes every old opening once, and nothing widens at the step or at the first press", () => {
+  let w;
+  const ANA = { id: 'b4a', name: 'Ana Rook', role: 'Reeve', secret: 'SECRET ANA', goal: 'GOAL ANA', plotHooks: ['HOOK ANA'], allegiance: 'ALLEGIANCE ANA' };
+  const BO = { id: 'b4b', name: 'Bo Rook', role: 'Smith', secret: 'SECRET BO', goal: 'GOAL BO', plotHooks: ['HOOK BO'], allegiance: 'ALLEGIANCE BO' };
+  const CY = { id: 'b4c', name: 'Cy Rook', role: 'Ferry hand', secret: 'SECRET CY' };
+  const KA = galleryMemberKey(ANA);
+  const KC = galleryMemberKey(CY);
+  const SEC = `field:npc:${KA}:secret`;
+  const WORDS = ['SECRET ANA', 'GOAL ANA', 'HOOK ANA', 'ALLEGIANCE ANA', 'SECRET BO', 'GOAL BO', 'HOOK BO', 'ALLEGIANCE BO', 'SECRET CY'];
+  const SQL = readFileSync(new URL('../../supabase/migrations/225_edit_mode_shared_copy.sql', import.meta.url), 'utf8');
+  const S10 = (() => { const at = SQL.indexOf('-- ── 10.'); return SQL.slice(at, SQL.indexOf(';\n', at) + 1); })();
+  const STEP = (() => {
+    const at = SQL.indexOf('-- ── 10b.');
+    const endMark = 'enable trigger set_updated_at_settlements;';
+    return SQL.slice(at, SQL.indexOf(endMark, at) + endMark.length);
+  })();
+  // each shape: [label, the entries, the deltas, the switch at No, marked by the veil]; Cy's card is closed and Cy's secret's eye written
+  // hidden on every marked row (hides that must stay)
+  const SHAPES = [
+    ['(i) an old reveal, Yes', { [KA]: { revealDm: true } }, [], false, true],
+    ["(ii) a secret's eye written shown, Yes", {}, [{ address: SEC, hidden: false }], false, true],
+    ['(iii) the switch at No', {}, [], true, true],
+    ['(iv) an old reveal, No', { [KA]: { revealDm: true } }, [], true, true],
+    ['the unmarked row, an old reveal, Yes', { [KA]: { revealDm: true } }, [], false, false],
+    ['the unmarked row, the switch at No', {}, [], true, false],
+    ['the unmarked row, an old reveal, No', { [KA]: { revealDm: true } }, [], true, false],
+  ];
+  const rows = [];
+  beforeAll(async () => {
+    w = await boot();
+    let n = 0;
+    for (const [label, entries, deltas, dm, marked] of SHAPES) for (const way of ['gallery', 'link']) {
+      n += 1;
+      const id = `00000000-0000-0000-0000-0000000${String(5000 + n).padStart(5, '0')}`;
+      const ov = marked ? writeShareVeil({ ...entries, [KC]: { revealDm: false } }, [...deltas, { address: `field:npc:${KC}:secret`, hidden: true }]) : { ...entries };
+      await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides, gallery_share_dm, is_public, public_slug, unlisted_slug, visibility)
+        values ($1, $2, 'Rook', 'town', $3::jsonb, true, $4::jsonb, $5, $6, $7, $8, $9)`,
+      [id, OWNER, JSON.stringify({ name: 'Rook', tier: 'town', npcs: [ANA, BO, CY] }), JSON.stringify(ov), dm, way === 'gallery',
+        way === 'gallery' ? `b4g-${n}` : null, way === 'link' ? `b4l-${n}` : null, way === 'gallery' ? 'public' : 'unlisted']);
+      rows.push({ id, label: `${label}, ${way}`, way, slug: way === 'gallery' ? `b4g-${n}` : `b4l-${n}`, marked });
+    }
+    // a row not shared now that holds all three: it must begin on Yes
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable, gallery_member_overrides, gallery_share_dm)
+      values ($1, $2, 'Rook Unshared', 'town', $3::jsonb, true, $4::jsonb, true)`,
+    ['00000000-0000-0000-0000-000000005999', OWNER, JSON.stringify({ name: 'Rook Unshared', tier: 'town', npcs: [ANA, BO, CY] }),
+      JSON.stringify(writeShareVeil({ [KA]: { revealDm: true } }, [{ address: SEC, hidden: false }]))]);
+    // the copies section 10 takes: every row shared before 225
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q("update public.settlements set shared_copy = null where name = 'Rook'");
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(S10);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  const served = async (r) => (r.way === 'gallery'
+    ? [said((await w.gallery(r.slug))?.data, WORDS), said((await w.imported(r.slug))?.data, WORDS)]
+    : [said((await w.players(r.slug))?.dossier, WORDS), []]);
+  const stored = async (id) => (await w.q('select gallery_share_dm as dm, gallery_member_overrides as ov, updated_at::text as at, shared_copy as c from public.settlements where id = $1', [id]))[0];
+
+  it('(d) nothing widens at the step: on every shape and the unmarked row, each road serves after the step what it served before, or less; the copy is untouched', async () => {
+    const before = [];
+    for (const r of rows) before.push({ r, s: await served(r), row: await stored(r.id) });
+    expect(before.some(({ s }) => s[0].length), 'positive control: a copy from before serves some private line').toBe(true);
+    await w.db.exec(STEP);
+    const wider = [];
+    for (const { r, s, row } of before) {
+      const after = await served(r);
+      const now = await stored(r.id);
+      if (after.some((road, i) => road.some((x) => !s[i].includes(x)))) wider.push(r.label);
+      expect(now.c, `${r.label}: the copy is not touched`).toEqual(row.c);
+      expect(String(now.at), `${r.label}: the time of the row's last change is not touched`).toBe(String(row.at));
+    }
+    expect(wider).toEqual([]);
+  });
+
+  it('(a), (c): the switch is at Yes, no old reveal and no written show of a secret stands, every hide stays; run again, the step changes nothing', async () => {
+    const ids = [...rows.map((r) => r.id), '00000000-0000-0000-0000-000000005999'];
+    const once = [];
+    for (const id of ids) once.push(await stored(id));
+    for (const [i, row] of once.entries()) {
+      const label = rows[i]?.label ?? 'the row not shared now';
+      expect(row.dm, `${label}: the switch`).toBe(false);
+      expect(Object.entries(row.ov ?? {}).filter(([k, v]) => k !== '$veil' && v && v.revealDm !== undefined && v.revealDm !== false), `${label}: no old reveal`).toEqual([]);
+      expect(readShareVeil(row.ov).deltas.filter((d) => /^field:npc:.+:secret$/.test(d.address) && d.hidden === false), `${label}: no written show`).toEqual([]);
+      if (rows[i]?.marked) {
+        expect(row.ov[KC], `${label}: Cy's closed card stays`).toEqual({ revealDm: false });
+        expect(readShareVeil(row.ov).deltas, `${label}: Cy's hidden secret stays`).toContainEqual({ address: `field:npc:${KC}:secret`, hidden: true });
+      }
+    }
+    await w.db.exec(STEP);
+    for (const [i, id] of ids.entries()) expect(await stored(id), `run again: ${rows[i]?.label ?? 'the row not shared now'}`).toEqual(once[i]);
+  });
+
+  it("(e) after the first press, at Yes, nothing private is sent on any shape, on the listed, import and players' reads; the row not shared now begins on Yes", async () => {
+    const told = [];
+    for (const r of rows) {
+      await w.owner('select public.update_shared_page($1)', [r.id]);
+      const s = await served(r);
+      if (s.some((road) => road.length)) told.push([r.label, s]);
+    }
+    expect(told).toEqual([]);
+    await w.owner('select public.publish_settlement($1)', ['00000000-0000-0000-0000-000000005999']);
+    const slug = (await w.q('select public_slug from public.settlements where id = $1', ['00000000-0000-0000-0000-000000005999']))[0].public_slug;
+    expect([said((await w.gallery(slug)).data, WORDS), said((await w.imported(slug)).data, WORDS)], 'the row not shared now, begun').toEqual([[], []]);
+  });
+
+  it("(f) the maker's form can tell: the status says whether the copy served was taken under the new rules", async () => {
+    const T = '00000000-0000-0000-0000-000000005a01';
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, 'Rook Status', 'town', $3::jsonb)`,
+      [T, OWNER, JSON.stringify({ name: 'Rook Status', tier: 'town', npcs: [ANA] })]);
+    const status = async () => (await w.owner('select public.shared_page_status($1) as v', [T]))[0].v;
+    expect((await status()).pressed, 'not shared').toBeNull();
+    await w.owner('select public.publish_settlement($1)', [T]);
+    expect((await status()).pressed, 'a share that begins').toBe(true);
+    await w.q('alter table public.settlements disable trigger trg_dossier_edits_guard');
+    await w.q('update public.settlements set shared_copy = null where id = $1', [T]);
+    await w.q('alter table public.settlements enable trigger trg_dossier_edits_guard');
+    await w.q(S10);
+    expect(await status(), 'a copy from before: not up to date until the press').toMatchObject({ pressed: false, up_to_date: false });
+    await w.owner('select public.update_shared_page($1)', [T]);
+    expect((await status()).pressed, 'after the press').toBe(true);
+  });
+});

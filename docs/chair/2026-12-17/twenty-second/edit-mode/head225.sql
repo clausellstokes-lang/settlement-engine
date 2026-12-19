@@ -1746,7 +1746,7 @@ begin
   way := case when r.is_public then 'gallery' when r.unlisted_slug is not null then 'link' end;
   if way is null or r.shared_copy is null then
     return jsonb_build_object('shared', false, 'way', null, 'shared_at', r.shared_at, 'up_to_date', null,
-                              'unsent_edits', '[]'::jsonb, 'switch_differs', false);
+                              'unsent_edits', '[]'::jsonb, 'switch_differs', false, 'pressed', null);
   end if;
   -- what readers are sent now, and what they would be sent after a press now, times aside
   if way = 'gallery' then
@@ -1780,7 +1780,9 @@ begin
     'up_to_date', (now_read - 'updated_at' - 'published_at') is not distinct from (next_read - 'updated_at' - 'published_at')
                   and jsonb_array_length(unsent) = 0 and not switch_differs and not fields_differ,
     'unsent_edits', unsent,
-    'switch_differs', switch_differs);
+    'switch_differs', switch_differs,
+    -- (B4 (f), EDIT MODE 10) whether the copy readers are served was taken under the new rules; false: a copy from before
+    'pressed', (r.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
 end;
 $$;
 revoke all on function public.shared_page_status(uuid) from public, anon;

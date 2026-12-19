@@ -22,6 +22,31 @@ update public.settlements s
  where (s.is_public or s.unlisted_slug is not null)
    and s.shared_copy is null;
 
+-- ── 10b. THE CROSSING (B4; EDIT MODE 10): what a share's readers could not see before the new rules, they cannot see after them
+-- until the maker, on the new site, opens it and then updates the shared page. Once, after section 10, on every row that holds
+-- it, shared or not: the secrets switch goes to Yes, every entry's old reveal is taken out and every written show of a secret is
+-- taken out. Every hide stays; no word, card or other column is touched (the time of the row's last change included); the copy
+-- section 10 took is not touched. Run again, it finds no row.
+alter table public.settlements disable trigger set_updated_at_settlements;
+with closed as (
+  select s.id,
+         case when jsonb_typeof(r.o #> '{$veil,deltas}') = 'array'
+              then jsonb_set(r.o, '{$veil,deltas}', coalesce((
+                     select jsonb_agg(t.d order by t.n)
+                       from jsonb_array_elements(r.o #> '{$veil,deltas}') with ordinality as t(d, n)
+                      where not (jsonb_typeof(t.d) = 'object' and (t.d ->> 'address') ~ '^field:npc:.+:secret$'
+                                 and (t.d -> 'hidden') = 'false'::jsonb)), '[]'::jsonb))
+              else r.o end as o
+    from public.settlements s
+   cross join lateral (select public._reveals_off(s.gallery_member_overrides) as o) as r)
+update public.settlements s
+   set gallery_share_dm = false,
+       gallery_member_overrides = c.o
+  from closed c
+ where c.id = s.id
+   and (s.gallery_share_dm is true or s.gallery_member_overrides is distinct from c.o);
+alter table public.settlements enable trigger set_updated_at_settlements;
+
 comment on column public.settlements.dossier_edits is
   '225: the maker''s edited words, a list of {part, field, html, font, size, ink}, named by the part; checked on every write by _dossier_edits_check; one part saved by save_dossier_part. Also the mark of which parts were edited.';
 comment on column public.settlements.shared_copy is
