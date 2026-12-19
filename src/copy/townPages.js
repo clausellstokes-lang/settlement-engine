@@ -54,7 +54,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   chooseRole: 'Choose a role',
   institution: 'Institution',
   none: 'None',
-  rename: 'Rename',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
   goalShortPart: 'Goal, this season',
   goalLongPart: 'Goal, in life',
@@ -147,6 +146,10 @@ export function refusalLine(code, town, detail) {
     case 'bad_name': return 'This name has a character that cannot be used.';
     case 'unknown_person': return `This person is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Pick another.';
+    // THE MAKER'S OWN WORDS ((PT), the twenty-third chair's words passed at 17:25 UTC on 2026-12-19)
+    case 'words_too_long': return `This can be at most ${typeof detail === 'number' ? detail : 30} characters.`;
+    case 'words_refused': return 'These words cannot be used. Pick others.';
+    case 'bad_words': return 'This has a character that cannot be used.';
     case 'no_option': return 'Nothing else fits here.';
     case 'unknown_attribute':
     case 'unknown_part':

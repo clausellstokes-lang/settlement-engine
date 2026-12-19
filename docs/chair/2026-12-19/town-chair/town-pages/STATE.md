@@ -739,6 +739,46 @@ THE CHAIR'S WORD OF 17:25 UTC passed the measure: (PB), (PT) with bounds and wor
   `townPagesTradeMark` "a town with goods: one plus mark first in the Trade Profile", red alike on the base `dcc4ea25`
   (a worktree, run by name). Lint clean on the changed files.
 
+### BUILT: (PT) ONE LINE PER PART, THE MAKER'S OWN WORDS (push 2; THE CHAIR's re-ruling on the owner's word of about 17:39 UTC)
+
+- THE DOMAIN. `personAttribute.js`: `{ kind: 'set-person-attribute', id, attribute, part?, typed }` for the temperament, the
+  flaw, each goal part, the secret, the presentation and the hook. Words equal to an option offered on the line are that
+  option (the engine's own, through the option's path, with all that follows); other words are written at the option's place
+  (the personality's word; the goal's part with that part's intent taken away; the secret's words with nothing beside them;
+  the presentation's first line; the one hook), printed as written, read by nothing downstream (delta cause
+  `attribute_typed`); empty words empty the line. The tie has no line (`not_an_option`). `addPerson.js`: `typedWords` (the guard
+  a typed name passes: `bad_words`, `words_too_long` with the bound, `words_refused`), `TYPED_BOUNDS` (role 40, temperament
+  30, flaw 30, each goal part 160, secret 200, presentation 160, hook 180) and `typedBound` (the larger of the bound and the
+  longest option offered on the line: A BOUND NEVER CUTS A POOL OPTION). MEASURED: the longest static pool lines (temperament
+  13, flaw 12, hook 123, presentation 125, secret 128, role 29) are all inside the bounds, so no bound rose; a composed line
+  (a goal or hook naming people) longer than its bound raises that line's bound when offered. `add-person` takes
+  `roleTyped: true`: a role the simulator does not know is the maker's own words (guarded, bound 40), draws nothing, and the
+  card has no category, so the hook, presentation and secret offer no options under it (their pools are keyed by the role).
+- THE PAGE (`TownPersonPage.jsx`, both pages): every part but the tie is ONE LINE on paper with no box (a hairline under it,
+  `townPages.css :: .tp-line-edit`), named by its section's or sub-head's own heading; Enter or leaving the line writes its
+  words as one step. A pool option pressed is written into the same line and wears the house's chosen blot (the shared
+  Button's own, `data-blot-set` for the grey under the pointer); once the line's words change, no option is marked. The
+  role on the add page is the same line with the simulator's roles as its options (filtered by the line's words); a role
+  matching an option's words goes as that role, other words as `roleTyped`. "Rename" is gone (the name is its line).
+  Refusals in the passed words.
+- CASES: `tests/domain/townEdit/personTyped.test.js` (9): red on the (PB) tip (all 9), green after; plant (a typed secret also
+  written into the public personality) reds it and the reader case; sha256 equal after. `addPersonReader.test.js` KEEPS ITS
+  READERS' GUARD with typed values: each newcomer takes a typed secret, goal (both parts) and hook, each held to be absent
+  from the reader's projection exactly as a drawn one (it reds on that plant). `tests/security/townPagesPersonOneDoor.test.jsx`:
+  two new cases (a person's line: the option written into it with the blot, words changed, Enter writes them as the maker's,
+  the refusal's words, the bound; a new person with a typed role: blank lines, no options for hook, presentation, secret),
+  red on the (PB) tip; plant (the page sends the maker's words as an option) reds the first; sha256 equal after; its old two
+  cases RE-AIMED (each with a note): the options are the house's picks, the role and the name are lines.
+- RUN BY NAME: the 46 files of push 1 with personTyped, goalPrintSites, editTabsNpcsSecretEye, editTabsNpcsWordsOneWay and
+  styleLaw: 52 files, 763 of 763 green (townPagesTradeMark green this time: its red of push 1 is not steady).
+- OPEN, ASKED OF THE TOWN CHAIR: whether the goal's and the secret's lines show the person's present words (a goal print site
+  reads through `npcGoalShownOf` by another lane's walker; the secret's print places are classed by another lane's census).
+  UNTIL ANSWERED: TOWN PAGES 4's choice 1 stands: those three lines start empty and show only words written in this sitting.
+
+FOR STRIKING (PT): the blot marks an option chosen in this sitting (a lister leaves the option a person holds out of its list,
+so a forged person's present option is on the line but no row of it wears the blot); a typed presentation writes the first
+line only, its other two lines stay; the roles' list is filtered by the role line's words.
+
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
 1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
@@ -751,7 +791,8 @@ THE CHAIR'S WORD OF 17:25 UTC passed the measure: (PB), (PT) with bounds and wor
 ## RESUME PLAN
 
 TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
-(push 1); NEXT (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+(push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
+"Set"), its goal and secret lines OPEN on the town chair's answer; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
 secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
 "These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
 one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows

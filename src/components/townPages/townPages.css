@@ -84,3 +84,12 @@
 .tp-page[data-town-page='new-person'] .tp-class > select.lk-search { display: block; width: 100%; max-width: 24rem; }
 /* a refused person's page: the refusal line and the Constraint section parted by the page's own section gap */
 .tp-page[data-town-page='person'] .tp-line + .tp-list { margin-top: 1.75rem; }
+
+/* THE MAKER'S OWN WORDS ((PT), the owner's word of about 17:39 UTC on 2026-12-19): ONE LINE per part, on paper with no box: the
+   page's serif in the body ink, a hairline under it as a ruled line, the line growing with its words; focus darkens the rule */
+.tp-line-edit { display: block; width: 100%; box-sizing: border-box; margin: 0 0 0.5rem; padding: 0.25rem 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--_ink); font-family: var(--_serif); font-size: inherit; line-height: 1.4; resize: none;
+  overflow: hidden; field-sizing: content; min-height: 2rem; box-shadow: inset 0 -1px 0 var(--_hairline); }
+.tp-line-edit:focus { outline: none; box-shadow: inset 0 -2px 0 var(--_ink); }
+.tp-line-edit:disabled { color: var(--_ink-secondary); }
+.tp-roll--roles { max-height: 18rem; overflow-y: auto; }

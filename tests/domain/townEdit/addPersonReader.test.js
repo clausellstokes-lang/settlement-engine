@@ -20,6 +20,14 @@ function paths(v, at = '', out = new Set()) {
   return out;
 }
 
+/** The maker's own words for the private lines ((PT)): attribute, part, words. */
+const TYPED_PRIVATE = Object.freeze([
+  ['secret', null, 'Keeps a second ledger of every debt the council forgave'],
+  ['goal', 'short', 'See the old mill turning again before the first frost'],
+  ['goal', 'long', 'Leave a name on the bridge stones that outlasts the town'],
+  ['hook', null, 'Needs a courier who can carry a sealed letter past the toll bridge'],
+]);
+
 /** @type {any[]} */
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
@@ -41,6 +49,17 @@ describe('town editor: a reader sees of a newcomer no field it does not see of a
           expect(result.ok, `${town.label}: ${result.code}`).toBe(true);
           added.push({ id: result.delta[0].thing.id, house });
           s = result.town.settlement;
+          // (PB) AND (PT), the twenty-third chair's rulings of 17:05 UTC on 2026-12-19: the add is blank, so the guard holds the
+          // maker's own words in place of the drawn ones: a typed secret, goal and hook on the newcomer, each held back from a
+          // reader exactly as a drawn one at the same place
+          const id = result.delta[0].thing.id;
+          for (const [attribute, part, words] of TYPED_PRIVATE) {
+            const typed = applyTownChange(frozenSave(s), { kind: 'set-person-attribute', id, attribute, ...(part ? { part } : {}), typed: `${words} (${id}, round ${round})` });
+            expect(typed.ok, `${town.label}: ${typed.code}`).toBe(true);
+            s = typed.town.settlement;
+          }
+          const typedCard = s.npcs.find((/** @type {any} */ n) => n.id === id);
+          expect(typedCard.secret.what, 'the typed secret stands at the drawn one\'s place').toMatch(/^Keeps a second ledger/);
         }
       }
       const pub = toPublicSafe(s);

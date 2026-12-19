@@ -26,7 +26,8 @@
  * every attribute of `PERSON_ATTRIBUTES` is built. The standing and the title are the engine's working (`ENGINE_WORKED`),
  * answered `engine_worked` (TOWN PEOPLE 6, the town chair's ruling).
  *
- * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `engine_worked`, `not_built`, `unknown_part` (a goal's part that is
+ * REFUSALS (the maker's words, `typed`): `bad_words`, `words_too_long` (detail: the line's bound), `words_refused`, `not_an_option`
+ * (an attribute with no line of words). REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `engine_worked`, `not_built`, `unknown_part` (a goal's part that is
  * neither 'short' nor 'long', or a temperament's that is neither 'temperament' nor 'flaw'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
  * the maker is left with typed words), `no_seed`; for a typed name, the add's own: `bad_name`, `name_too_long` (detail:
  * TYPED_NAME_MAX), `name_refused` (the civility guard), `name_taken`.
@@ -51,7 +52,7 @@ import { generatePressureSentence } from '../../generators/narrativeGenerator.js
 import { allegianceOf } from '../people/allegiance.js';
 import { PERSONALITY_CLUSTER_OF, TIE_TYPE_TO_GOAL_SUBKIND } from '../../data/people/goalFamilies.js';
 import { wholeNameTest } from './removePerson.js';
-import { FORMAT_CLASS, TYPED_NAME_MAX } from './addPerson.js';
+import { FORMAT_CLASS, TYPED_NAME_MAX, typedBound, typedWords } from './addPerson.js';
 import { checkCivility } from '../../lib/civility.js';
 import { NAMING_DATA } from '../../data/namingData.js';
 import { applyPersonRename } from '../factionRename.js';
@@ -79,6 +80,16 @@ export const PERSON_ATTRIBUTES = Object.freeze(['name', 'temperament', 'secret',
  */
 export const ENGINE_WORKED = Object.freeze(['standing', 'title']);
 /** What is never offered (X-48): how a person looks, talks or fidgets. */
+/**
+ * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
+ * on 2026-12-19): `{ kind: 'set-person-attribute', id, attribute, part?, typed }` writes the maker's words on the line of one
+ * of these attributes. Words equal to an option offered there are that option, the engine's own, with all that follows
+ * from it; other words are printed as written and read by nothing downstream, under the guard a typed name passes
+ * (addPerson.js :: typedWords, the line's bound never cutting an option); empty words empty the line.
+ */
+export const TYPED_ATTRIBUTES = Object.freeze(['temperament', 'secret', 'presentation', 'hook', 'goal']);
+/** The options that need a known role (a typed role's card has no category): not offered under a typed role. */
+const NEEDS_A_ROLE = Object.freeze(['hook', 'presentation', 'secret']);
 export const NEVER_OFFERED = Object.freeze(['looks', 'physical', 'age', 'build', 'feature', 'clothes', 'tell', 'speech']);
 
 /** @param {unknown} v @returns {Rec} */
@@ -537,6 +548,7 @@ export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   if (word === 'goal' && !GOAL_PARTS.includes(/** @type {string} */ (part))) return { ok: false, code: 'unknown_part' };
   if (word === 'temperament' && !Object.hasOwn(TEMPERAMENT_PARTS, String(part))) return { ok: false, code: 'unknown_part' };
   const o = word === 'goal' || word === 'temperament' ? { part } : {};
+  if (NEEDS_A_ROLE.includes(word) && !text(card.category)) return { ok: true, options: [], current: currentOf(word, card, o, rec(settlement)) };
   if (word === 'presentation') {
     const { pool, rows } = presentationRows(rec(settlement), card);
     return { ok: true, options: rows.map((r) => r.impression), current: currentOf(word, card, o, rec(settlement)), rows, pool };
@@ -560,6 +572,17 @@ function apply(settlement, change) {
   const attribute = String(change.attribute);
   const id = String(change.id);
   const options = 'options' in listed ? listed.options : [];
+  if (change.typed !== undefined) {
+    if (!TYPED_ATTRIBUTES.includes(attribute)) return { ok: false, code: 'not_an_option' };
+    const raw = typeof change.typed === 'string' ? change.typed : '';
+    const asOption = raw.trim().replace(/ {2,}/g, ' ');
+    // a pool option left as chosen stays the engine's own option
+    if (asOption && options.includes(asOption)) {
+      const { typed: _typed, ...picked } = change;
+      return apply(settlement, { ...picked, value: asOption });
+    }
+    return writeTyped(settlement, change, attribute, id, typedBound(lineOf(attribute, change.part), options), raw);
+  }
   const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
   const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
   let value;
@@ -761,6 +784,52 @@ function apply(settlement, change) {
     if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
   }
   return { ok: true, settlement, delta, left };
+}
+
+/** A line's key in TYPED_BOUNDS. @param {string} attribute @param {unknown} part */
+const lineOf = (attribute, part) => (attribute === 'temperament' ? (part === 'flaw' ? 'flaw' : 'temperament') : attribute === 'goal' ? (part === 'long' ? 'goal-long' : 'goal-short') : attribute);
+
+/**
+ * THE MAKER'S WORDS WRITTEN ((PT)): each at the place its attribute's option is stored (the temperament and the flaw in the
+ * personality, a goal's part in the goal with that part's intent taken away, the secret's words with nothing beside them, the
+ * presentation's first line, the one hook); nothing below is dealt again. Empty words empty the place.
+ * @param {Rec} settlement @param {Rec} change @param {string} attribute @param {string} id @param {number} bound @param {string} raw
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: number }}
+ */
+function writeTyped(settlement, change, attribute, id, bound, raw) {
+  const guarded = typedWords(raw, bound);
+  if ('code' in guarded) return 'detail' in guarded ? { ok: false, code: guarded.code, detail: guarded.detail } : { ok: false, code: guarded.code };
+  const words = guarded.words;
+  const card = /** @type {Rec} */ (list(settlement.npcs).find((p) => String(p.id) === id));
+  /** @type {string} */
+  let field = attribute;
+  if (attribute === 'temperament') {
+    field = 'personality';
+    const key = TEMPERAMENT_PARTS[change.part === 'flaw' ? 'flaw' : 'temperament'];
+    const personality = { ...rec(card.personality), [key]: words };
+    if (!words) delete personality[key];
+    card.personality = personality;
+  } else if (attribute === 'goal') {
+    const part = change.part === 'long' ? 'long' : 'short';
+    const intent = { ...rec(rec(card.goal).intent) };
+    delete intent[part];
+    /** @type {Rec} */
+    const goal = { ...rec(card.goal), [part]: words, intent };
+    if (!words) delete goal[part];
+    if (!Object.keys(intent).length) delete goal.intent;
+    card.goal = goal;
+  } else if (attribute === 'secret') {
+    if (words) card.secret = { what: words }; else delete card.secret;
+  } else if (attribute === 'presentation') {
+    /** @type {Rec} */
+    const presentation = { ...rec(card.presentation), impression: words };
+    if (!words) delete presentation.impression;
+    card.presentation = presentation;
+  } else if (attribute === 'hook') {
+    field = 'plotHooks';
+    if (words) card.plotHooks = [words]; else delete card.plotHooks;
+  }
+  return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'person', id }, field, cause: 'attribute_typed' }], left: [] };
 }
 
 /**

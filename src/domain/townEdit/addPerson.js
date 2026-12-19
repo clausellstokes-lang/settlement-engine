@@ -41,7 +41,10 @@
  * and under `secret_repeated` where every birth's secret, once the merge rewrote it, is one another person holds.
  * A re-birth never draws again what the maker gave: the typed name, the role, the institution (bound (a)).
  *
- * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
+ * THE MAKER'S ROLE ((PT)): `roleTyped: true` takes a role the simulator does not know as the maker's own words, under the
+ * guard a typed name passes (`typedWords`, bound TYPED_BOUNDS.role); it draws nothing and the card has no category.
+ *
+ * REFUSALS: `unknown_role`, `unknown_institution`, `bad_words`, `words_too_long`, `words_refused` (a typed role), `name_refused` (the civility guard), `name_taken` (a typed name
  * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break, a control
  * character or one that does not show), `no_seed`.
  */
@@ -89,6 +92,32 @@ export const COUNTERS_KEY = 'townEditCounters';
 export const TYPED_NAME_MAX = 60;
 /** A character of the format class, which does not show (A4: a name is visible characters). */
 export const FORMAT_CLASS = /\p{Cf}/u;
+/**
+ * THE MAKER'S OWN WORDS ((PT), the twenty-third chair's ruling of 17:05 UTC, re-ruled on the owner's word of about 17:39 UTC
+ * on 2026-12-19): the bound of each line, in visible characters, passed at 17:25 UTC. A BOUND NEVER CUTS A POOL OPTION: the
+ * line's bound is the larger of this and the longest option offered there (`typedBound`).
+ */
+export const TYPED_BOUNDS = Object.freeze(/** @type {Record<string, number>} */ ({ role: 40, temperament: 30, flaw: 30, 'goal-short': 160, 'goal-long': 160, secret: 200, presentation: 160, hook: 180 }));
+/** @param {string} line a line's key (TYPED_BOUNDS) @param {unknown[]} [options] the options offered on it @returns {number} */
+export function typedBound(line, options = []) {
+  return Math.max(TYPED_BOUNDS[line] || 0, ...options.map((o) => [...String(o)].length));
+}
+/** A line break, a control character or one that does not show. @param {string} raw */
+const unseenIn = (raw) => [...raw].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); });
+/**
+ * The maker's words on a line, under the guard a typed name passes: a line break, a control or an unseen character
+ * `bad_words`; past the bound `words_too_long` (detail: the bound); the civility guard `words_refused`. Spaces trimmed and
+ * folded; empty words are an empty line.
+ * @param {unknown} raw @param {number} bound @returns {{ code: string, detail?: number } | { words: string }}
+ */
+export function typedWords(raw, bound) {
+  const s = typeof raw === 'string' ? raw : '';
+  if (unseenIn(s)) return { code: 'bad_words' };
+  const words = s.trim().replace(/ {2,}/g, ' ');
+  if ([...words].length > bound) return { code: 'words_too_long', detail: bound };
+  if (words && checkCivility(words).blocked) return { code: 'words_refused' };
+  return { words };
+}
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
@@ -361,9 +390,17 @@ function apply(settlement, change) {
   const houseName = change.institution == null ? null : String(change.institution);
   const house = houseName === null ? null : institutions.find((i) => String(i.name || '') === houseName) || null;
   if (houseName !== null && !house) return { ok: false, code: 'unknown_institution' };
-  const role = text(change.role);
   const face = house ? faceOfInstitution(house) : null;
-  if (!role || !(Object.hasOwn(POOL_BY_TITLE, role) || role === face)) return { ok: false, code: 'unknown_role' };
+  let role = text(change.role);
+  // (PT): a role in the maker's own words (`roleTyped`) draws nothing; a role the simulator knows stays its own, typed or picked
+  const known = !!role && (Object.hasOwn(POOL_BY_TITLE, role) || role === face);
+  const roleTyped = change.roleTyped === true && !known;
+  if (roleTyped) {
+    const words = typedWords(change.role, typedBound('role', addablePersonRoles()));
+    if ('code' in words) return 'detail' in words ? { ok: false, code: words.code, detail: words.detail } : { ok: false, code: words.code };
+    if (!words.words) return { ok: false, code: 'unknown_role' };
+    role = words.words;
+  } else if (!known) return { ok: false, code: 'unknown_role' };
 
   const rawName = typeof change.name === 'string' ? change.name : '';
   if ([...rawName].some((ch) => { const c = ch.codePointAt(0) ?? 0; return c < 0x20 || (c >= 0x7f && c <= 0x9f) || c === 0x2028 || c === 0x2029 || FORMAT_CLASS.test(ch); })) return { ok: false, code: 'bad_name' };
@@ -386,7 +423,7 @@ function apply(settlement, change) {
   }
 
   const family = house ? familyOfInstitution(house) : null;
-  const pool = poolFor(role, family?.shelf ?? null);
+  const pool = roleTyped ? { category: null } : poolFor(role, family?.shelf ?? null);
   const worldLaw = resolveGenerationWorldLaw(null, config);
   const magicFunctions = typeof worldLaw?.magicFunctions === 'function' ? worldLaw.magicFunctions() : true;
   /** @type {Rec} */
@@ -395,7 +432,8 @@ function apply(settlement, change) {
     name,
     role,
     title: role,
-    category: pool.category === 'magic' && !magicFunctions ? 'other' : pool.category,
+    // a typed role has no category: the options that need a known role are not offered under it (personAttribute.js)
+    ...(roleTyped ? {} : { category: pool.category === 'magic' && !magicFunctions ? 'other' : pool.category }),
     institution: house ? { kind: 'house', key: houseName, family: family?.key ?? null, title: role, veiled: isHideableHouse(house) } : null,
     memberships: [],
   };

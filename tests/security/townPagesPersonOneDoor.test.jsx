@@ -83,7 +83,8 @@ function drawPage(settlement, kind, kit) {
   );
   return { ...view, onClose };
 }
-const options = (container, part) => [...container.querySelectorAll(`[data-town-part="${part}"] .tp-option`)];
+// RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
+const options = (container, part) => [...container.querySelectorAll(`[data-town-part="${part}"] [data-town-choice] button`)];
 const rail = (container, words) => [...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words);
 const waitOptions = (container, part) => waitFor(() => { const o = options(container, part); expect(o.length).toBeGreaterThan(0); return o; }, { timeout: 60_000 });
 const sectionsOf = (container) => [...container.querySelectorAll('[data-town-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'));
@@ -99,7 +100,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const { container, onClose } = drawPage(settlement, `person:${galleryMemberKey(person)}`, kit);
 
     const hooks = await waitOptions(container, 'hook');
-    expect(container.querySelector('[data-town-part="name"] input').maxLength, 'the name field keeps the door\'s limit').toBe(TYPED_NAME_MAX);
+    expect(container.querySelector('[data-town-part="name"] textarea').maxLength, 'the name\'s line keeps the door\'s limit').toBe(TYPED_NAME_MAX); // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
     expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint']);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
     expect(container.querySelector('[data-town-constraint]'), 'the link stands while no step waits').not.toBeNull();
@@ -168,12 +169,14 @@ describe('a new person is the same page', () => {
     seedStore(settlement);
     const { container, onClose } = drawPage(settlement, 'person', { ...INERT_KIT, owner: true, editing: true });
     expect(sectionsOf(container)).toEqual(['Role', 'Institution', 'Name']);
-    const role = container.querySelector('select[aria-label="Role"]');
+    // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks: the role's line and its options, the name's line
+    const role = container.querySelector('[data-town-part="role"] textarea');
     await waitFor(() => expect(role.disabled).toBe(false), { timeout: 60_000 });
     // (D) the name field keeps the limit the door refuses at (the twenty-third chair, 12:28 UTC)
-    expect(container.querySelector('input[aria-label="Name"]').maxLength).toBe(TYPED_NAME_MAX);
-    fireEvent.change(role, { target: { value: 'the innkeeper' } });
-    fireEvent.change(container.querySelector('input[aria-label="Name"]'), { target: { value: 'Wenna Hartley' } });
+    expect(container.querySelector('[data-town-part="name"] textarea').maxLength).toBe(TYPED_NAME_MAX);
+    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"] button'));
+    expect(role.value, 'the option chosen is written into the role\'s line').toBe('Innkeeper');
+    fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     const hooks = await waitOptions(container, 'hook');
     expect(sectionsOf(container)).toEqual(['Role', 'Institution', 'Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']);
@@ -194,5 +197,64 @@ describe('a new person is the same page', () => {
     expect(added).toBeTruthy();
     expect(added.plotHooks[0]).toBe(hook);
     expect(JSON.stringify(watch.writes[0].partial.settlement)).toBe(JSON.stringify(watch.calls[1].result.town.settlement));
+  }, 180_000);
+});
+
+describe('(PT) one line per part, on paper: a pool option is written into it, and its words can be changed there', () => {
+  test('a person\'s page: the maker\'s words on a line go through the door as the maker\'s; an option\'s own words as the option; no second line, no "Set"', async () => {
+    const settlement = forge();
+    const person = settlement.npcs.find((p) => p.id != null && p.plotHooks?.length);
+    seedStore(settlement);
+    const { container } = drawPage(settlement, `person:${galleryMemberKey(person)}`, { ...INERT_KIT, owner: true, editing: true });
+    const hooks = await waitOptions(container, 'hook');
+    const lineOf = (part) => container.querySelector(`[data-town-part="${part}"] textarea`);
+    // ONE LINE per part but the tie, named by its heading; no box drawn as a field, no second line, no "Set", no "in your own words"
+    for (const part of ['name', 'temperament', 'flaw', 'presentation', 'hook']) expect(container.querySelectorAll(`[data-town-part="${part}"] textarea, [data-town-part="${part}"] input`), part).toHaveLength(1);
+    expect(container.querySelectorAll('[data-town-part="tie"] textarea')).toHaveLength(0);
+    expect(container.querySelector('[data-town-page]').textContent).not.toMatch(/in your own words|\bSet\b/);
+    expect(lineOf('hook').getAttribute('aria-labelledby')).toBe('tp-person-hook-head');
+    expect(lineOf('hook').className).toBe('tp-line-edit');
+    // what stands is on the line, and its option wears the chosen blot
+    expect(lineOf('hook').value).toBe(person.plotHooks[0]);
+    // a pool option chosen is written into the line, and wears the blot
+    const pickWords = hooks.find((b) => b.textContent !== person.plotHooks[0]).textContent;
+    fireEvent.click(hooks.find((b) => b.textContent === pickWords));
+    await waitFor(() => expect(lineOf('hook').value).toBe(pickWords), { timeout: 60_000 });
+    expect(options(container, 'hook').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent)).toEqual([pickWords]);
+    expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'hook', value: pickWords });
+    // its words changed on the same line: no option is marked; Enter writes the maker's words through the door
+    fireEvent.change(lineOf('hook'), { target: { value: `${pickWords} And the toll keeper knows.` } });
+    expect(options(container, 'hook').filter((b) => b.getAttribute('aria-pressed') === 'true')).toHaveLength(0);
+    fireEvent.keyDown(lineOf('hook'), { key: 'Enter' });
+    await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(2), { timeout: 60_000 });
+    expect(watch.calls.at(-1).change).toEqual({ kind: 'set-person-attribute', id: person.id, attribute: 'hook', typed: `${pickWords} And the toll keeper knows.` });
+    expect(lineOf('hook').value).toBe(`${pickWords} And the toll keeper knows.`);
+    expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain(`${person.name}: Hook`);
+    expect(container.querySelector('.tp-changes').textContent).not.toContain('toll keeper');
+    // words past the bound are held at the line (its limit the larger of the bound and the longest option)
+    expect(lineOf('flaw').maxLength).toBe(30);
+    // the guard's refusal is printed in its words
+    fireEvent.change(lineOf('flaw'), { target: { value: 'un\u200Bseen' } });
+    fireEvent.keyDown(lineOf('flaw'), { key: 'Enter' });
+    await waitFor(() => expect(container.querySelector('[data-town-refusal="bad_words"]')).not.toBeNull(), { timeout: 60_000 });
+    expect(container.querySelector('[data-town-refusal="bad_words"]').textContent).toBe('This has a character that cannot be used.');
+    expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
+  }, 180_000);
+
+  test('a new person: a role in the maker\'s words goes as typed; the person starts blank; under a typed role the hook, presentation and secret offer nothing', async () => {
+    const settlement = forge();
+    seedStore(settlement);
+    const { container } = drawPage(settlement, 'person', { ...INERT_KIT, owner: true, editing: true });
+    const role = container.querySelector('[data-town-part="role"] textarea');
+    await waitFor(() => expect(role.disabled).toBe(false), { timeout: 60_000 });
+    fireEvent.change(role, { target: { value: 'Keeper of the eel weir' } });
+    fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
+    fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
+    await waitFor(() => expect(container.querySelector('[data-town-part="temperament"] textarea')).not.toBeNull(), { timeout: 60_000 });
+    expect(watch.calls[0].change).toEqual({ kind: 'add-person', role: 'Keeper of the eel weir', roleTyped: true, institution: null, name: 'Wenna Hartley' });
+    await waitFor(() => expect(options(container, 'flaw').length).toBeGreaterThan(0), { timeout: 60_000 });
+    for (const part of ['temperament', 'flaw', 'goal-short', 'goal-long', 'secret', 'presentation', 'hook']) expect(container.querySelector(`[data-town-part="${part}"] textarea`).value, part).toBe('');
+    for (const part of ['hook', 'presentation', 'secret']) expect(options(container, part), part).toHaveLength(0);
+    expect([...container.querySelectorAll('.tp-changes li')].map((li) => li.textContent)).toContain('Wenna Hartley, Keeper of the eel weir');
   }, 180_000);
 });
