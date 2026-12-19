@@ -98,7 +98,9 @@ name measured first and the count sent; an attribute's change writes no history,
 35. STANDING AND THE TITLE into ENGINE_WORKED (the town chair, 03:55 and 04:12 UTC):
     `cf477576abd8ddb1ac53f1ad747af36870332c7e`, sent to the town chair.
 36. THE MIRROR UNDONE (the twenty-third chair, 04:19 UTC): one new commit reverting `4d56382fa235` in `door.js` and
-    `door.test.js`; STATE's lines of it marked DROPPED rather than reverted (STATE moved on since): this push, sent.
+    `door.test.js`; STATE's lines of it marked DROPPED rather than reverted (STATE moved on since):
+    `62d9b2ede858258e88934f6d715af2b039270153`, sent.
+37. THE NAME BY THE SITE'S OWN RENAME (the town chair's ruling on the name's STOP): this push, sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -354,10 +356,21 @@ the town's size slices them (`namePoolOf`, exported; a 'mixed' town's every cult
 add holds one (A4: `bad_name`, `name_too_long` with detail, the civility guard's `name_refused`, `name_taken`; nothing
 left `not_an_option`). An ask is an even draw among the options (choice 27). THE NAME FOLLOWED (the town chair's word
 (3)): the person's `name` set (`attribute_set`), then every stored string of the present naming them by whole name
-takes the new name in the old one's place (`name_followed`: a person's field, a tie whole, a part whole). HELD AND
-LISTED, one `left` line per string with its address: the history (`history_names_old`), the forge's receipts
-(`receipt_names_old`), the settings (`settings_name_old`), the assistant's and the maker's canon words
-(`words_name_old`: `aiOverlays`, `userCanon`), the maker's own words on any card (`makers_words_name_old`). No history,
+follows BY THE SITE'S OWN RENAME (push 37, the town chair's ruling on the name's STOP: ONE WRITER): `factionRename.js
+:: applyPersonRename` on the door's copy, its guard first (`personRename.js :: personNameRefusal`), then its cascade
+(`applyNpcRenameToSettlement` over its buckets: npcs, relationships, interSettlementRelationships, stress, stressors,
+prominentRelationship, pressureSentence, _userEdits; its shielded rule `townRename.js :: personNameRewrite`, which also
+moves the family name said alone; the keyed goals' and edges' own rule; the maker's edited words by its ledger rule).
+A GUARD'S REFUSAL refuses the change: another card's name `name_taken`; else `name_held_<kind>`, the kinds
+`institution`, `power`, `quarter`, `town`, `text`. THE DELTA from what it touched: `attribute_set` on the person's
+`name`, then `name_followed` on each person's changed field, each tie whole, each part whole. LISTED IN LEFT, never
+written, one line per string still naming the old name after it, with its address: the history (`history_names_old`),
+the receipts (`receipt_names_old`), the settings (`settings_name_old`), the assistant's copy on the record
+(`ai_copy_name_old`: `aiOverlays`), the maker's canon (`words_name_old`: `userCanon`), any other line the writer's
+shields hold (`still_names_old`); on the ROW (the kind's `leftOnRow`), the save's narrative copy (`ai_copy_name_old`,
+`aiData`); and where the record holds a neighbour link, a neighbour's contacts in another saved town
+(`neighbour_contacts_name_old`). THE HIDES ARE KEYED BY THE PERSON'S ID (`publicSafe.js :: galleryMemberKey`; a name
+slug only for a card with no id, which no forged card is), and a rename never moves an id: nothing is needed. No history,
 event or tick is written (TC-6). `addPerson.js :: FORMAT_CLASS` is exported (one word) for A4's one source.
 
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
@@ -505,7 +518,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
 | (P3) THE TEMPERAMENT AND THE FLAW: the modifier, the tell and the speech refused as parts (`unknown_part`); on the fourteen towns, every fifth person, each part: listed drawing nothing (twice the same), the current the stored key, every option of the birth's pool, none denying the flaw or yielding to the secret, the flaw's every other row; a chosen option and an ask through the door: R1, the first delta line `attribute_set` on `personality`, every line on the person, the modifier, the tell and the speech kept, history equal; after a flaw the temperament admits it (some yield, `temperament_yields`); a PERSONALITY goal off the new cluster listed `goal_unfit` (some dealt again); some "How they deal" line written again; the same ask twice the same | `tests/domain/townEdit/personAttributeTemperament.test.js` | RED at `4d56382fa235` (`not_built`) | the lister's filter taken out: red; the yield not run: red; the goal not dealt again: red; the line not written again: red; the personality not written: red; sha `6cb443bd343b0b0b` before and after |
 | ENGINE_WORKED: standing and the title each in `ENGINE_WORKED`, out of `PERSON_ATTRIBUTES`; on the fourteen towns, every fifth person, the lister, a value and an ask each answered `engine_worked` | `tests/domain/townEdit/personAttributeEngineWorked.test.js` (the title's file of push 33, moved and rewritten) | RED at `fd72dc010668` (no `ENGINE_WORKED`: standing `not_built`, the title listed) | the answer taken out: 2 red; the title out of the list: 1 red; sha `26301c2f7bcb1294` before and after (then a comment's word, to `b2ab4d3cb1198ad2`) |
-| (P3) THE NAME: a typed name's refusals (a line break, an unseen character, too long, another's name, blank) and one taken folded; A RECORD MADE FOR IT: the history, the receipt, the assistant's and the maker's words naming the person held equal and each listed by its code and address; on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the bare name, the born name of the pool, no carried name offered; an option, an ask and a typed name through the door: R1, the id kept, the first delta line `attribute_set` on `name`, no present string names the old name, every string that did now names the new one, the held lines listed one for one, history equal; the same ask twice the same | `tests/domain/townEdit/personAttributeName.test.js` | RED at `a27843cb16e1` (`not_built`) | the follow not run: red; the held keys rewritten: red; a carried name offered: red; A4's character check off: red; the pool's slice wrong: red; the maker's words rewritten: red; sha `1e6eff2e17c346f8` before and after (then a lint cleanup, an unused argument, to `10a9c55cf67541eb`) |
+| (P3) THE NAME: a typed name's refusals (a line break, an unseen character, too long, another's name, blank) and one taken folded; A POWER'S NAME refused `name_held_power` (the guard's shield); A RECORD MADE FOR IT: the history, the receipt, the record's and the row's narrative copies naming the person held equal and listed by code and address, the row's hides keyed by id and its narrative copy untouched; on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the bare name, the born name of the pool, no carried name offered; an option, an ask and a typed name through the door: R1, the id kept, the first delta line `attribute_set` on `name`, THE TOWN AFTER EQUAL TO `applyPersonRename`'s ON THE SAME TOWN, every string still naming the old name listed by its address, history equal; the same ask twice the same | `tests/domain/townEdit/personAttributeName.test.js` | RED at `62d9b2ede858` (push 34's substitution): 3 red (the site's rename moves a family name said alone, "as Fischbach's own", which the substitution missed; a power's name taken; the copies not listed) | the guard's refusal ignored: red; nothing listed: red; the row's copy unlisted: red; the ties out of the delta: 2 red; sha `171c448fb7e875f7` before and after (then a type's narrowing, to `91ec56756281e99a`). NOT REACHED: the writer's by-id handling of twins (no namesakes on the fourteen towns) |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -911,11 +924,11 @@ battery already found at birth) and nothing else. Told to the chair.
 
 42. STRUCK by the town chair (04:12 UTC): the title is ENGINE_WORKED, answered `engine_worked`; no typed title.
 
-43. (TOWN PEOPLE 6, P3) The name follows by SUBSTITUTION of the whole name in each present string (the removal's walk
-    run in reverse), not by asking each line's writer again: a line's other words stay as forged. The given name alone
-    is not read as the person.
-44. (TOWN PEOPLE 6, P3) Held, never rewritten: besides the history and the maker's own words, the forge's receipts and
-    settings and the assistant's and the maker's canon words (`aiOverlays`, `userCanon`), each line listed; the name's
+43. STRUCK by the town chair (the name's STOP): the name follows by the site's own rename (`applyPersonRename`), one
+    writer, not by a substitution of this lane's.
+44. (TOWN PEOPLE 6, P3; amended by the ruling on the STOP: the maker's edited words now move by the site's ledger rule)
+    Listed, never written by the kind: the history, the forge's receipts and settings, the assistant's and the maker's
+    canon words (`aiOverlays`, `userCanon`), each line; the name's
     pool slices the family names by size as `pickFirst` does (a copy of its six shares, pinned by every born name being
     of the pool).
 
@@ -994,6 +1007,12 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
   of the row's `institutionToggles`, the allow list's line) are dropped too; nothing of the editor writes the row's
   toggles.
 
+## OWED TO THE PAGES (the town chair, on the name's STOP; not built now)
+
+- The Save may run the store's own rename steps beyond the one record, which the door does not: the save's narrative
+  copy (`applyCosmeticRename`, listed `ai_copy_name_old`) and a neighbour's contacts in another saved town (listed
+  `neighbour_contacts_name_old`).
+
 ## FOR THE OWNER
 
 - THE ROLE-NAMED FACE (the chair, 22:42 UTC; nothing built, a cure moves what is forged): the simulator names some
@@ -1035,7 +1054,8 @@ temperament, title and name NOT built), then built (D-3) the door's mirror on pu
    printed nowhere as words; the card's standing row is "first of <power>", worked out from the ranks. Readings put:
    (a) the figure inside the band; (b) the band; (c) who stands first of a power). THE TITLE (push 33). THE NAME (push
    34, the measure sent first). STANDING AND THE TITLE ENGINE_WORKED (push 35). NEXT, IN ORDER (the town chair, 04:24
-   UTC): (2) OWED ON THE NAME, STOPPED (sent to the town chair, about 04:40 UTC; waits on its word): THE SITE HAS A
+   UTC): (2) OWED ON THE NAME: STOPPED, RULED (the town chair: ONE WRITER) AND BUILT (push 37; the paragraph BUILT ...
+   THE NAME above). THE FACTS OF THE STOP, kept: THE SITE HAS A
    RENAME OF A PERSON that writes the same fields by another rule: `SettlementDetailEditNames.jsx` ->
    `settlementRenameHelpers.js :: renameNpcImpl` -> `factionRename.js :: applyPersonRename` (guard `personRename.js ::
    personNameRefusal`, five refusals; then `applyNpcRenameToSettlement` over NPC_CASCADE_BUCKETS through
@@ -1048,7 +1068,8 @@ temperament, title and name NOT built), then built (D-3) the door's mirror on pu
    the hides and words keyed by the person's id are untouched by a rename, and the hides and words keyed by the person's id are untouched by a rename, and
    `leftOnRow` listing any hide or word on the row keyed by NAME; in STATE, by symbol, the site's own rename of a person
    if one exists and how this kind differs (STOP and send the facts if the two write one field by two rules); (3) ONE
-   NEW COMMIT UNDOING the mirror's commit `4d56382fa235` (DONE, push 36); then END THE TURN with the list of kinds, codes and symbols a person's page needs (at most 250 words),
+   NEW COMMIT UNDOING the mirror's commit `4d56382fa235` (DONE, push 36). NOTHING OF THE PERSON'S ATTRIBUTES REMAINS
+   ORDERED. Then END THE TURN with the list of kinds, codes and symbols a person's page needs (at most 250 words),
    the lane's cases by name with any red known, and the context. Add
    `tests/domain/townEdit/personAttributeTemperament.test.js`, `personAttributeEngineWorked.test.js` and
    `personAttributeName.test.js` (same folder) to step 2's list.

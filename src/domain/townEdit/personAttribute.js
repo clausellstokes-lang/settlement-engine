@@ -54,6 +54,7 @@ import { wholeNameTest } from './removePerson.js';
 import { FORMAT_CLASS, TYPED_NAME_MAX } from './addPerson.js';
 import { checkCivility } from '../../lib/civility.js';
 import { NAMING_DATA } from '../../data/namingData.js';
+import { applyPersonRename } from '../factionRename.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
@@ -436,63 +437,68 @@ function typedName(raw, people, card) {
   return { name };
 }
 
-/** The keys of the record a rename holds and lists, never rewrites (the history; the forge's own receipts and settings; the assistant's and the maker's words). */
-const NAME_HELD = Object.freeze(/** @type {Record<string, string>} */ ({ history: 'history_names_old', generationCoherenceReceipt: 'receipt_names_old', simulationTrace: 'receipt_names_old', config: 'settings_name_old', _config: 'settings_name_old', aiOverlays: 'words_name_old', userCanon: 'words_name_old' }));
+/**
+ * The keys of the record the site's rename does not write and this kind lists where they still name the old name: the
+ * history (held, TC-6), the forge's receipts and settings, the assistant's narrative copy on the record, the maker's canon.
+ */
+const NAME_HELD = Object.freeze(/** @type {Record<string, string>} */ ({ history: 'history_names_old', generationCoherenceReceipt: 'receipt_names_old', simulationTrace: 'receipt_names_old', config: 'settings_name_old', _config: 'settings_name_old', aiOverlays: 'ai_copy_name_old', userCanon: 'words_name_old' }));
+/** The guard's refusal kind as a code: another card's name `name_taken`, else `name_held_<kind>` (institution, power, quarter, town, text). @param {{ kind?: unknown }} refused */
+const nameRefusalCode = (refused) => (refused.kind === 'person' ? 'name_taken' : `name_held_${String(refused.kind || 'text')}`);
+/** Every string under a value, with its path. @param {unknown} v @param {string} at @param {Array<[string, string]>} out */
+const stringsAt = (v, at, out) => {
+  if (typeof v === 'string') out.push([at, v]);
+  else if (Array.isArray(v)) v.forEach((x, i) => stringsAt(x, `${at}[${i}]`, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) stringsAt(x, at ? `${at}.${k}` : k, out);
+  return out;
+};
 
 /**
- * THE NAME FOLLOWED (the town chair's word (3)): every stored string of the present that names the person by whole name
- * (the removal's own walk, `wholeNameTest`) takes the new name in the old one's place; a key of NAME_HELD and the maker's
- * own words (`_userEdits`) are held, each line listed by code. The person's own name is set before. Changes the record.
- * @param {Rec} settlement @param {string} oldName @param {string} newName
- * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ * THE NAME FOLLOWED BY THE SITE'S OWN RENAME (the town chair's ruling on the name's STOP): `factionRename.js ::
+ * applyPersonRename` on the door's copy, with its guard (`personRename.js :: personNameRefusal`): its buckets, its
+ * shielded rule (`townRename.js :: personNameRewrite`) and its ledger rule for the maker's edited words. The delta is
+ * built from what it touched (a person's field, a tie whole, a part whole); what still names the old name after it is
+ * listed by code (NAME_HELD by key, else `still_names_old`), never written. Changes the record in place.
+ * @param {Rec} settlement @param {Rec} card @param {string} newName
+ * @returns {{ ok: true, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
  */
-function followName(settlement, oldName, newName) {
-  const test = wholeNameTest(oldName);
+function renameByTheSitesWriter(settlement, card, newName) {
+  const id = String(card.id);
+  const oldName = text(card.name);
+  const before = structuredClone(settlement);
+  const result = applyPersonRename(settlement, oldName, newName, null, id);
+  if (result.refused) return { ok: false, code: nameRefusalCode(result.refused) };
   /** @type {DeltaLine[]} */
-  const delta = [];
+  const delta = [{ op: 'change', thing: { kind: 'person', id }, field: 'name', cause: 'attribute_set' }];
+  const was = new Map(list(before.npcs).map((p) => [String(p.id), p]));
+  for (const p of list(settlement.npcs)) {
+    const q = rec(was.get(String(p.id)));
+    for (const field of new Set([...Object.keys(q), ...Object.keys(p)])) {
+      if (String(p.id) === id && field === 'name') continue;
+      if (JSON.stringify(q[field]) !== JSON.stringify(p[field])) delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field, cause: 'name_followed' });
+    }
+  }
+  const ties = new Map(list(before.relationships).map((t) => [String(t.id), t]));
+  for (const t of list(settlement.relationships)) if (JSON.stringify(ties.get(String(t.id))) !== JSON.stringify(t)) delta.push({ op: 'change', thing: { kind: 'tie', id: String(t.id) }, cause: 'name_followed' });
+  for (const key of new Set([...Object.keys(before), ...Object.keys(settlement)])) {
+    if (key === 'npcs' || key === 'relationships') continue;
+    if (JSON.stringify(before[key]) !== JSON.stringify(settlement[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
+  }
   /** @type {LeftLine[]} */
   const left = [];
-  if (!test) return { delta, left };
-  const every = new RegExp(test.source, 'gu');
-  /** @type {(v: unknown, at: string, held: string | null) => unknown} */
-  const walk = (v, at, held) => {
-    if (typeof v === 'string') {
-      if (!test.test(v)) return v;
-      if (held) { left.push({ thing: at.startsWith('npcs[') ? { kind: 'person', id: String(rec(list(settlement.npcs)[Number(/^npcs\[(\d+)\]/.exec(at)?.[1])]).id) } : { kind: 'part', name: at.split(/[.[]/)[0] }, cause: held, where: at }); return v; }
-      return v.replace(every, () => newName);
+  const test = wholeNameTest(bareName(oldName));
+  if (test) {
+    for (const [path, str] of stringsAt(settlement, '', [])) {
+      if (!test.test(str)) continue;
+      const key = path.split(/[.[]/)[0];
+      const at = /^npcs\[(\d+)\]/.exec(path);
+      const thing = at ? { kind: 'person', id: String(rec(list(settlement.npcs)[Number(at[1])]).id) } : { kind: 'part', name: key };
+      left.push({ thing, cause: NAME_HELD[key] ?? 'still_names_old', where: path });
     }
-    if (Array.isArray(v)) { let moved = false; const out = v.map((x, i) => { const y = walk(x, `${at}[${i}]`, held); if (y !== x) moved = true; return y; }); return moved ? out : v; }
-    if (v && typeof v === 'object') {
-      let moved = false;
-      /** @type {Rec} */
-      const out = {};
-      for (const [k, x] of Object.entries(v)) { const y = walk(x, at ? `${at}.${k}` : k, held || (k === '_userEdits' ? 'makers_words_name_old' : null)); if (y !== x) moved = true; out[k] = y; }
-      return moved ? out : v;
-    }
-    return v;
-  };
-  for (const key of Object.keys(settlement)) {
-    if (key === 'npcs') {
-      settlement.npcs = list(settlement.npcs).map((p, i) => {
-        const next = /** @type {Rec} */ (walk(p, `npcs[${i}]`, null));
-        if (next !== p) for (const field of Object.keys(next)) if (next[field] !== p[field]) delta.push({ op: 'change', thing: { kind: 'person', id: String(p.id) }, field, cause: 'name_followed' });
-        return next;
-      });
-      continue;
-    }
-    if (key === 'relationships') {
-      settlement.relationships = list(settlement.relationships).map((t, i) => {
-        const next = /** @type {Rec} */ (walk(t, `relationships[${i}]`, null));
-        if (next !== t) delta.push({ op: 'change', thing: { kind: 'tie', id: String(t.id) }, cause: 'name_followed' });
-        return next;
-      });
-      continue;
-    }
-    const value = settlement[key];
-    const next = walk(value, key, NAME_HELD[key] ?? null);
-    if (next !== value) { settlement[key] = next; delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' }); }
   }
-  return { delta, left };
+  // beyond the one record (the store's rename reaches them; the door changes one town's record only): a neighbour's
+  // contacts in another saved town, listed where the record holds a neighbour link
+  if (list(settlement.neighbourNetwork).length || list(settlement.interSettlementRelationships).length) left.push({ thing: { kind: 'person', id }, cause: 'neighbour_contacts_name_old', where: 'neighbourNetwork' });
+  return { ok: true, delta, left };
 }
 
 /** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
@@ -651,13 +657,11 @@ function apply(settlement, change) {
     }
   }
   if (attribute === 'name') {
-    // the name set, then every stored line of the present that named the person follows it; the history held and listed
-    const oldName = bareName(card.name);
-    card.name = value;
-    const followed = followName(settlement, oldName, value);
-    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'name', cause: 'attribute_set' });
-    for (const line of followed.delta) if (!(line.thing.kind === 'person' && String(rec(line.thing).id) === id && line.field === 'name')) delta.push(line);
-    left.push(...followed.left);
+    // the name set and followed by the site's own rename; what it does not write is listed
+    const renamed = renameByTheSitesWriter(settlement, card, value);
+    if ('code' in renamed) return { ok: false, code: renamed.code };
+    delta.push(...renamed.delta);
+    left.push(...renamed.left);
   }
   if (attribute === 'temperament') {
     const part = change.part === 'flaw' ? 'flaw' : 'temperament';
@@ -758,4 +762,17 @@ function apply(settlement, change) {
   return { ok: true, settlement, delta, left };
 }
 
-export default { kind: SET_PERSON_ATTRIBUTE, apply };
+/**
+ * What a rename leaves on the saved ROW (read by the door alone): the save's narrative copy (`aiData`), which the store's
+ * rename moves by `applyCosmeticRename` and the door does not, listed where it names the old name (`ai_copy_name_old`).
+ * @param {Rec} row @param {Rec} change @returns {LeftLine[]}
+ */
+function leftOnRow(row, change) {
+  if (change.attribute !== 'name') return [];
+  const card = list(rec(row.settlement).npcs).find((p) => String(p.id) === String(change.id));
+  const test = card ? wholeNameTest(bareName(card.name)) : null;
+  if (!card || !test) return [];
+  return stringsAt(row.aiData, 'aiData', []).filter(([, str]) => test.test(str)).map(([where]) => ({ thing: { kind: 'person', id: String(card.id) }, cause: 'ai_copy_name_old', where }));
+}
+
+export default { kind: SET_PERSON_ATTRIBUTE, apply, leftOnRow };
