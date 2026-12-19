@@ -1411,3 +1411,23 @@ town chair's bounds rules otherwise.
   - 1. TOWN PAGES 6 CLOSED at f55417f997917629eddf7aabc0226f0a44555d44, its RESUME PLAN current, no further push. THE TOWN
     MERGE TAKES town-pages AT THAT SHA (order TC-60). NO BUILDER IS SEATED; the town chair is idle for the owner's strikes
     and the town merge's questions; a builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-6.txt the newest model).
+- **TC-84 STOP, ON THE OWNER'S ORDER; THE TOWN LANES' LAST TIPS** (written 19:45 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 19:45 UTC: STOP. The owner's order: stop everything now; another account takes over. Nothing
+    more is ruled and no one is seated. NO BUILDER IS SEATED (TOWN PAGES 6 closed at f55417f99791).
+  - 2. THE TIPS, in the town merge's order (TC-60): lane/town-house-2026-12-18 at 792a7dd090e4ec72bb2a290b2ce35a997b1ee56f;
+    lane/town-pages-2026-12-19 at f55417f997917629eddf7aabc0226f0a44555d44; lane/town-weight-2026-12-18 at
+    b958f360e5ebd61e8b77d6a506b9676e0602a9c7, LAST.
+  - 3. UNBUILT: on town-house and town-pages, nothing of any order. On town-weight, its golden master's fifty rows held
+    for the owner's one signing (not re-recorded). Named for the merger, not built: the walkers' own reds of TC-17
+    (densityCreateBoundary ordering half, boundCardLinesReaders HELD row) and the four not the town lanes'; the
+    houseDescReadCensus total, the owner's pin.
+  - 4. CHOICES ADOPTED FOR STRIKING (the owner's to strike): TOWN PAGES 3's and 4's as accepted (no section link on the
+    crises' page; a crisis's left codes to the general line; held imports not listed; small need labels; no present goal
+    or secret printed was later reversed by THE CHAIR's 17:47 yes; the overlay editor hidden wherever the door stands);
+    "parts of the town"; the name pool from both lists for a card with no gender; "empty words take the first hook away";
+    a typed role as the row's honorific; the chosen blot on an option chosen this sitting only; a typed presentation's
+    first line only; the blank person keeps its rank's band and takes no standing line.
+  - 5. WAITS FOR THE CHAIR: the town merge after merge 21, in the order of TC-60 (meetings TC-57: OutputContainer.jsx and
+    DossierRail.jsx, "take both"; the weight lane last, its golden red by name at that step alone), only with or after
+    the server's units (5) and (7). PICK-UP-HERE.md beside this file is the resume plan for a town chair on the next
+    account.

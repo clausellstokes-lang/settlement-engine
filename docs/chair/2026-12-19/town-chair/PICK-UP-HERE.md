@@ -100,6 +100,9 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
+- STOPPED (TC-84, 19:45 UTC on 2026-12-19, on the owner's order; another account takes over): read TC-84 FIRST. No builder
+  seated. Tips: town-house 792a7dd090e4, town-pages f55417f99791, town-weight b958f360e5eb (last). The town merge waits
+  for THE CHAIR after merge 21.
 - NOW (TC-54 to TC-59; the town merge's order tried in TC-57 and TC-58, to be tried again on merge 19; the newest word; it governs over the older lines below): EVERY ORDERED PAGE IS BUILT on the pages' lane
   (lane/town-pages-2026-12-19 at f55417f997917629eddf7aabc0226f0a44555d44, TOWN PAGES 6 closed there; its work TC-61 to TC-83; NO BUILDER SEATED): crises, trade goods, the seam of weight, the
   cure's town-editor side (by message only; label alone in files), the person's page and a new person, the words and
