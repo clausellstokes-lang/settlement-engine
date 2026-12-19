@@ -144,6 +144,29 @@ describe('town editor: the one door', () => {
     expect(() => kindsByWord({ a: { kind: 'x' } })).toThrow(/kind module/);
   });
 
+  test('D-3: the door mirrors a moved institution toggle map into the returned row; the handed save unchanged; an unmoved record leaves the row', () => {
+    const toggle = { kind: 'test-toggle', apply(/** @type {any} */ s, /** @type {any} */ c) {
+      s._config = { ...(s._config || {}), _institutionToggles: { ...((s._config || {})._institutionToggles || {}), [c.key]: { require: true } } };
+      return { ok: true, settlement: s, delta: [{ op: 'change', thing: { kind: 'part', name: '_config' }, field: '_institutionToggles', cause: 'maker_toggle' }] };
+    } };
+    const kinds = kindsByWord({ toggle, renameGoal });
+    const bags = { institutionToggles: { 'town::Economy::Mill': { allow: true, require: false, forceExclude: false } }, categoryToggles: { Economy: { allow: false } }, goodsToggles: { grain: true }, servicesToggles: { inn: true } };
+    const base = makeSave({ ...bags });
+    base.settlement._config = { _institutionToggles: { ...bags.institutionToggles } };
+    const save = deepFreeze(base);
+    const before = JSON.stringify(save);
+    const out = runTownChange(kinds, save, { kind: 'test-toggle', key: 'town::Crafts::Smithy' });
+    expect(out.ok).toBe(true);
+    expect(out.town.institutionToggles).toEqual(out.town.settlement._config._institutionToggles);
+    expect(out.town.institutionToggles).not.toBe(out.town.settlement._config._institutionToggles);
+    expect(out.town.institutionToggles['town::Crafts::Smithy']).toEqual({ require: true });
+    for (const bag of ['categoryToggles', 'goodsToggles', 'servicesToggles']) expect(out.town[bag]).toBe(save[bag]);
+    expect(JSON.stringify(save)).toBe(before);
+    // an unmoved record: the row's key as it was, and a row with no such key gains none
+    expect(runTownChange(kinds, save, CHANGE).town.institutionToggles).toBe(save.institutionToggles);
+    expect(Object.hasOwn(runTownChange(KINDS, deepFreeze(makeSave()), CHANGE).town, 'institutionToggles')).toBe(false);
+  });
+
   test('the real door over the real table: a canon town is refused, an unknown kind is refused', () => {
     expect(applyTownChange(deepFreeze(makeSave({ phase: 'canon' })), { kind: 'add-person' })).toEqual({ ok: false, code: 'canon_locked' });
     expect(applyTownChange(deepFreeze(makeSave()), { kind: 'no-such-kind' })).toEqual({ ok: false, code: 'unknown_kind' });

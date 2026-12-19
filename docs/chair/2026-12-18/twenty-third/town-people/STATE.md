@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26, closed at its line on push 30)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26, closed at its line on push 30, then (D-3) on push 31 by the town chair's later order)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -79,7 +79,9 @@ tables or draws changes; codes, never sentences.
 27. (P3) THE PRESENTATION: `3e0a02e224c528f0a101bcc7cb76b576e99253dc`, sent to the town chair.
 28. (P3) THE TIE: `1cbd0943d5fa9b10bf2489f71a0c2d186d3ea4f3`, sent to the town chair.
 29. (P3) THE SECRET: `ee005778e851470dd04719e5dae4adff8cbfab69`, sent to the town chair.
-30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, this push.
+30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, `f3a7edbd0198`.
+31. (D-3) THE DOOR'S MIRROR, by the town chair's order of 03:36 UTC (the twenty-third chair's ruling), read after the
+    close: this push, its full sha sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -137,6 +139,18 @@ change of `{ kind: 'part', name: '<the list's path, dots between>' }` with `fiel
 the key or repeat it is compared as a plain part. A key holding `undefined` is the same as no key. A line covers a
 difference when it names the same thing with the same op; a change line without a field covers every field of the
 thing.
+
+THE DOOR'S MIRROR (D-3, TOWN PEOPLE 5): where a kind's change moves the record's map of the forge's institution
+toggles (`settlement._config._institutionToggles`), the door writes a COPY of that map into the returned row's own key
+`institutionToggles`; the handed save is never changed; a record whose map did not move leaves the row's key as it was,
+and a row with no such key gains none. MEASURED FIRST (the store read, nothing changed): the store's saved entry holds
+the forge's four toggle bags as four keys of its own (`institutionToggles`, `categoryToggles`, `goodsToggles`,
+`servicesToggles`: `lib/saves.js :: spreadToggles` from the cloud row's one `toggles` bundle, `bundleToggles` back), and
+the row's `institutionToggles` is the same map, keyed `<size>::<shelf>::<name>`, that the forge is handed as
+`_institutionToggles` (`settlementGenerateAction.js`, from `toggleSlice.js`); the loader hands the four bags as they
+stand (`SettlementDetail.jsx`). So the row's key is written from the record's map alone; the other three bags are not
+touched. A value the institutions' kinds write is `{ require: true }` or `{ allow: false }` alone, where the forge page
+writes three fields: kept as written (the town chair's TC-6 point 3: extra or missing fields are honoured).
 
 ## WHAT IS BUILT
 
@@ -413,6 +427,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | (P3) THE PRESENTATION: on the fourteen towns, every fifth person: listed drawing nothing (twice the same, the town frozen), the current the impression, `rows` beside the options, three lines each, the person's own left out; a chosen option and an ask through the door: R1, one delta line, the stored row the listed one; the reflexives bound and the town's pairs pass moving nothing after; the same ask twice the same. A RECORD MADE FOR IT: a titled row whose line another person prints is not offered beside a free one | `tests/domain/townEdit/personAttributePresentation.test.js` (about 12 s) | RED at `3e2a0a336bbd` (`not_built`) | the person's own not left out: red; the pairs' pass not run in the row: red; the reflexives not bound: red; the row not written: red; the held filter taken out: red (the made record); sha `407b84d77c8b25ba` before and after |
 | (P3) THE TIE: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the target's id, neither the person nor the current target; a forced tie (handler, minted face) offers none (some met); a chosen option and an ask through the door: R1; the tie from the person to the chosen person, by its id; the first delta line the tie's; afterwards no goal of the town aims as a tie's goal at a person with no open tie of its kind (beyond the town as forged); a rumour naming the old pair moved where no tie between them stands; the same ask twice the same; some tie's goal dealt again | `tests/domain/townEdit/personAttributeTie.test.js` (about 10 s) | RED at `3e0a02e224c5` (`not_built`) | a goal never dealt again: red; the forced tie not refused: red; the rumour not written again: red; the tie not written: red; sha `7b06a9897b2b35b2` before and after |
 | (P3) THE SECRET: on the fourteen towns, every fifth person: listed drawing nothing (twice the same), the current the words, `rows` beside, none another holds, the person's own left out, a category row admitted to the holder; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the stored secret the listed row; the simulator's want refusal finds nothing after; a presentation drawn from the old secret's words dealt again or listed (some dealt); some want refused; the same ask twice the same | `tests/domain/townEdit/personAttributeSecret.test.js` (about 12 s) | RED at `1cbd0943d5fa` (`not_built`) | the held filter taken out: red; the misfit filter taken out: red; the post-pass not run: red; the presentation not dealt again: red; the secret not written: red; sha `fba736c8c82d2901` before and after |
+| (D-3) THE DOOR'S MIRROR: a kind of the case's own moves the record's toggle map: the returned row carries the same map, a copy; the other three bags the same objects; the handed save equal after; an unmoved record leaves the row's key the same object; a row with none gains none | `tests/domain/townEdit/door.test.js` | RED at `f3a7edbd0198` (the row's map not moved) | the mirror written whatever moved: 2 red; no copy: red; sha `bf1108825a0750f7` before and after |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -827,6 +842,8 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
   UTC on 2026-12-19), `R | l | none | member | src/domain/townEdit/addPerson.js`, between the rows of
   `supply/supplyTownInputs.js` and `undercity/monotoneComponents.js`; the roster's own cases (`vendorPdfLazy.test.js`,
   "the goods migration roster matches the tree") green by name. A lane that adds another consumer adds its own row.
+- `src/domain/townEdit/door.js` (D-3): the mirror of the record's toggle map into the returned row's
+  `institutionToggles`, ten lines before the door's last return, and its paragraph in the head.
 - `src/store/townEditSession.js` is composed by no store file; a page imports it from a lazy chunk only
   (`tests/build/townEditSessionLazy.test.js`).
 - `src/domain/townEdit/delta.js :: THING_KINDS` and `tests/helpers/townEditProof.js :: COLLECTIONS`: a builder whose
@@ -865,6 +882,12 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
 - `tests/domain/townEdit/removePerson.test.js`, the empty seat's case: old, the seat stays empty after an add (A3 not
   built); new, the newcomer holds it; cause, A3, as the RESUME PLAN of TOWN PEOPLE 2 said it would flip.
 
+## OWED AFTER EDIT MODE'S ROUND (the twenty-third chair's word; not built)
+
+- The Save's write of the row's `institutionToggles` (the working copy's "Save" writes `settlement` and `timestamp`
+  alone today) and the allow list's line for it (`SAVED_SETTLEMENT_PATCH_KEYS`), on a lane that then holds the combined
+  copy.
+
 ## FOR THE OWNER
 
 - THE ROLE-NAMED FACE (the chair, 22:42 UTC; nothing built, a cure moves what is forged): the simulator names some
@@ -879,7 +902,8 @@ None.
 ## RESUME PLAN
 
 TOWN PEOPLE 5 CLOSED at its line on push 30 (the goal, the presentation, the tie and the secret built; standing,
-temperament, title and name NOT built). A successor on another account starts here alone.
+temperament, title and name NOT built), then built (D-3) the door's mirror on push 31 by the town chair's order. A
+successor on another account starts here alone, at 5a.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
