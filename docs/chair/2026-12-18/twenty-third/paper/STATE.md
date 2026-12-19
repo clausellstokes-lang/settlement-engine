@@ -19,7 +19,8 @@ UTC, is its order: units (2) to (6), see RESUME PLAN point 000). PAPER 5 CLOSED 
 PAPER 6 seated on 2026-12-19 at about 14:20 UTC at `8f0beaee69e4` (its seating message's point 5, the chair's word of 14:18
 UTC, is its order: units (2) the joint, (3) the grain under a settlement's page and the box, (4) the last contact sheet; see
 RESUME PLAN point 0000). Unit (2), THE JOINT, pushed (`5b14aee0cbb9`, then `afd6b8d70e75`); unit (3), THE GRAIN, pushed
-(`51b89b481263`). PAPER 6 CLOSED NEAR ITS LINE at about 16:55 UTC: (4), the last contact sheet, NOT BEGUN: RESUME PLAN point 0000 (4).
+(`51b89b481263`). PAPER 6 CLOSED NEAR ITS LINE at about 16:55 UTC: (3b), the three look cases re-aimed to grained paper (the chair's word of 16:44 UTC), and (4), the last contact sheet, NOT BEGUN:
+RESUME PLAN point 0000 (3b).
 
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
@@ -869,7 +870,17 @@ Nothing.
    moves; the scroll measured again (PAPER 4's measure): p95 or frames over 33 ms past the base's by more than a tenth: push
    nothing, send the measure. Every moved line of `OutputContainer.jsx` FOR THE MERGER. Pictures: a saved page and a made draft
    at `/forge`, 1440 and 390.
-   (4) NEXT, LAST, NOT BEGUN (a successor starts HERE): (0) of the RESUME PLAN on the final tree, old being merge 17
+   (3b) FIRST, NOT BEGUN (a successor starts HERE; the chair's words of 16:44 and 16:55 UTC, reaching PAPER 6 after its close; the
+   chair read (2), its follow-up and (3) whole: they stand): the three look reds the grain made are this lane's own; CURE THEM BEFORE
+   (4): `e2e/dossier-sheet-head.spec.js` (d1), `e2e/dossier-ground.spec.js` "one paper" (made at 1440), `e2e/dossier-bookmarks-box.spec.js`
+   "across the meeting". Re-aim each case to grained paper, each keeping its intent (the words clear under the band; one paper;
+   nothing across the meeting): READ THE PAPER AT THE SAME SPOT (e.g. the same pixel with the bar's layer or the box hidden, or the
+   page's layer alone), NOT ONE SAMPLED TONE; widen no tolerance beyond the grain's own measured spread, its numbers stated. Each
+   case red first on the grain's build, then a plant; delete, skip or weaken none. ONE push, one message with each case old beside
+   new. Merge 19 is pushed at `50766d2305f39dc80220a2dde8e16ba398fc9975`: MERGE NOTHING INTO THIS LANE; the next merge takes the
+   lane at its tip. The specs need e2e builds served by `vite preview` and the scratch config (tools above); the shared faces of
+   `dossier-sheet-head` and `dossier-ground` need the configured server on :5174 (PAPER 5's line for it).
+   (4) THEN, LAST, NOT BEGUN: (0) of the RESUME PLAN on the final tree, old being merge 17
    `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
    run (THE MEASURE OF STRAIGHTNESS at this file's head; PAPER 2's unit (3) table is the pattern; the inker of PAPER 3's tools:
    inject a sheet that hides `body *`, shows the one paper and paints it, or its pseudo, black on white, screenshot, read the
