@@ -2,7 +2,7 @@
 
 Seated 00:57 UTC on 2026-12-19 by the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy); start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-LANDING-FOG-1.txt` on the chair's record (sha256 matched). Branch made
-at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 01:54 UTC.
+at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on the fast track. Updated 02:03 UTC.
 
 ## WHAT IS BUILT
 
@@ -67,6 +67,13 @@ at `3dec08d4758393696e4a9768750d8d9b81c29c67` (the twelfth merge). Look work on 
   510,261 B both, its first style sheet byte for byte equal, every other script it names byte for byte equal. The only
   bytes that differ are hashed file names inside the entry and the page (the lazy chunks' new hashes, same length).
   `tests/build/firstPaintNonJs.test.js` measures `dist/` after the full build (the hook's run); skipped by name here.
+
+- (F5) THE PICTURES, under `pictures/` beside this file, with a README in plain words: at 1440 by 900 and at 1920 by
+  1080, the forge's arrival (5) and leaving (5, the last two under the header) and the closer's arrival (5; it never
+  leaves, the page ends on it), each a file of three frames: OLD taken on `ad37110a916b` built, NEW with the slide and
+  NEW as the still edge, both on this lane's tip as pushed with (F4) (`09e38f13c7e1`, built), scroll positions under
+  each; and a recording of one slow scroll at 1440 (`1440-slow-scroll-forge-to-voice.webm`). 31 files, 12 MB. The page's
+  text on both builds names neither of the two rows the start file excludes (checked).
 
 ## CASES (red first, plants)
 
@@ -154,7 +161,8 @@ None yet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file, Z-11 and
    any later Z entry naming LANDING FOG, then this file.
-2. Done: (F0), (F1), the merge of `ad37110a916b` (by the chair's word), (F2), (F3), (F4). Next: (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
+2. Done: (F0) to (F5), and the merge of `ad37110a916b`. The lane waits for the chair's reading and the owner's strikes
+   (CHOICES MADE, FOR STRIKING). Was next: (F5) the pictures, old on `ad37110a916b`, under `pictures/` beside this file.
    (F5)'s push with the pictures' paths ends the turn.
 3. Browser cases in the container: a scratch config outside the tree (`testDir` the repository's `e2e`, the container's
    chromium, base URL a `vite preview` of a `vite build --mode e2e`), run with NODE_PATH at the repository's
