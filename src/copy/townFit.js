@@ -151,8 +151,7 @@ export const ADD_ANYWAY = 'Add anyway';
 /**
  * THE WARNING beside "Add anyway" (as drawn), two sentences, `{town}` filled with the town's name: `forceWarningNotPlaced` for an
  * institution that does not fit; `forceWarningNeverPlaced` where a reason carries `forgeRefuses` (the forge's own force refuses
- * it). Held in one object so the style law's allow list can name these two keys and no other
- * (`scripts/lib/style-law-scan.mjs :: ALLOW`, the chair's ruling of 20:45 UTC on 2026-12-18).
+ * it). The warnings use no word of the machinery.
  */
 export const FORCE_WARNING = Object.freeze({
   forceWarningNotPlaced: '{town} would not be forged with it, so parts of the town may stop adding up.',

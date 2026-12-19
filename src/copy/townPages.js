@@ -88,9 +88,9 @@ export function partPage(part) {
   return PART_PAGE[/** @type {keyof typeof PART_PAGE} */ (part)] || null;
 }
 
-/** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 /** The constraint's link: "Edit {its heading}", the quill's form. @param {string} heading */
 export const editPartLine = (heading) => `Edit ${heading}`;
+/** A person's step in "What changes": the person's name and the part's heading. @param {string} name @param {string} part */
 export const personPartLine = (name, part) => `${name}: ${part}`;
 /** A new person in "What changes": the name and the role. @param {string} name @param {string} role */
 export const newPersonLine = (name, role) => `${name}, ${role}`;
