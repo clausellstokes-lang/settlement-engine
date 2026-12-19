@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, at work: M1 pushed)
+# EDIT TABS: STATE (EDIT TABS 4, at work: M1 and J4b-2 part (iii) pushed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -71,6 +71,16 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   lane's own tip before the merges (`a9a4f612`, run by name), so none is a red of the merge: `printedFiguresOnPlayersPage` (one
   case, unit R), and one case each of `servedVeilAddresses` (h) and `servedStaleAddresses` (p), named to the chair by message with
   the line that reds them.
+- UNIT J4b-2 (EDIT TABS 4; the chair's word of 05:31 UTC), AS IT STANDS: (iii) THE CARRY'S AGREEMENT CASE BUILT AND PUSHED,
+  `tests/security/editTabsCarryAgreement.pglite.test.js`: the page's carry (`carryVeilAcrossRegeneration`) run through the server's
+  `_people_kept` (old record, new record, old hides, the carry's hides) comes out unchanged over the kit's regeneration table, row for
+  row (13 rows, records made so that a person the report keeps bears the same name at its new key), with two positive controls. Green
+  on the merged tree; two plants, each red, both in `src/domain/display/veilRegeneration.js` (a kept person's writings not carried; a
+  showing on a replaced person kept), the file's sha256 equal after (`1ba93c4a...f953`). (i) L4 WRITTEN AND RUN: RED, because the
+  other tabs' kinds are not yet the server's (the three kinds both hold agree key for key); NOT PUSHED; the names that differ sent to
+  the chair; the case's text stands below under FOR THE SERVER'S NEXT UNIT. (ii) THE PARITY CASE READING THE KIT'S OWN FUNCTIONS:
+  BUILT AND RUN: red on one row of its table; NOT PUSHED (the server's case file stands as it was, its sha256 equal); the row sent to
+  the chair by message. THE AGREEMENT CASE OVER THREE LAYERS: NOT BUILT; the chair's table had not reached this seat.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -738,6 +748,86 @@ for striking.
 - `src/domain/editKit/partFields.js` (EDIT KIT 2's file, changed beside it): one import line (`import { TAB_KINDS } from
   './kinds/index.js';`) after the import of `CARD_KINDS`, and one line `...TAB_KINDS,` at the end of `PART_KINDS`. Nothing else.
 
+## FOR THE SERVER'S NEXT UNIT
+
+- (EDIT TABS 4, J4b-2 (i)) L4, THE SERVER'S KINDS AGAINST THE KIT'S: red on this tree because 225's `_edit_part_at` and
+  `_edit_part_fields` hold three kinds (the founding, an event, a tension) and the kit's `PART_KINDS` seven. THE KINDS THE SERVER
+  DOES NOT YET HOLD, by the address each is found by: `card:npc:` (kind `person`, list `npcs`, field `activeConstraint`);
+  `card:relationship:` (kind `tie`, list `relationships`, fields `description`, `tension`); `part:overview.arrival` (kind `arrival`,
+  home the record itself, field `arrivalScene`); `part:overview.origin` (kind `origin`, home the record itself, field
+  `settlementReason`). The three both hold agree key for key. The case, to be pushed green with the server's unit that brings these
+  kinds, as `tests/security/editTabsServerKinds.test.js` (its text, letter for letter):
+
+```js
+/**
+ * L4 (EDIT TABS 4, by the chair's word of 05:31 UTC on 2026-12-19): THE SERVER'S KINDS AND FIELDS EQUAL THE KIT'S `PART_KINDS`,
+ * NAME FOR NAME. A part the kit lets the maker edit is found by the server by the same address, at the same home, with the same
+ * fields, key for key; and the server finds no part the kit does not name. Read from the two files: the kit's `PART_KINDS`
+ * (src/domain/editKit/partFields.js) and migration 225's `_edit_part_at` and `_edit_part_fields`.
+ */
+import { describe, test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
+
+const ROOT = join(__dirname, '..', '..');
+const SQL = readFileSync(join(ROOT, 'supabase/migrations/225_edit_mode_shared_copy.sql'), 'utf8');
+
+/** The body of one function of 225, by name (its last definition). @param {string} name */
+function bodyOf(name) {
+  const at = SQL.lastIndexOf(`create or replace function public.${name}(`);
+  expect(at, name).toBeGreaterThan(-1);
+  const open = SQL.indexOf('$$', at);
+  return SQL.slice(open + 2, SQL.indexOf('$$', open + 2));
+}
+const arr = (s) => [...s.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+
+/** The server's kinds: the address each is found by ('part:<keys>' or 'card:<kind>:'), its home, and its fields. */
+function serverKinds() {
+  const out = {};
+  const fields = bodyOf('_edit_part_fields');
+  for (const m of fields.matchAll(/when part (=|like) '([^']+)' then array\[([^\]]*)\]/g)) {
+    const key = m[1] === '=' ? m[2] : m[2].replace(/_%$/, '');
+    out[key] = { fields: arr(m[3]) };
+  }
+  const at = bodyOf('_edit_part_at');
+  for (const m of at.matchAll(/if part = '([^']+)' then\s*return case when jsonb_typeof\(rec #> '\{([^}]*)\}'\)/g)) {
+    (out[m[1]] ||= {}).home = m[2].split(',');
+  }
+  const cards = {};
+  for (const m of at.matchAll(/when part like 'card:([a-z]+):_%' then '([a-z]+)'/g)) cards[m[2]] = `card:${m[1]}:`;
+  const homes = at.match(/home := case kind ([\s\S]*?) end;/);
+  expect(homes, 'the homes of the cards').toBeTruthy();
+  const named = [...homes[1].matchAll(/when '([a-z]+)' then array\[([^\]]*)\]/g)];
+  const other = homes[1].match(/else array\[([^\]]*)\]/);
+  for (const kind of Object.keys(cards)) {
+    const hit = named.find((m) => m[1] === kind);
+    (out[cards[kind]] ||= {}).lists = [arr(hit ? hit[2] : other[1])];
+  }
+  return out;
+}
+
+/** The kit's kinds in the same terms. */
+function kitKinds() {
+  const out = {};
+  for (const k of Object.values(PART_KINDS)) {
+    const key = k.card ? `card:${k.card}:` : k.address;
+    out[key] = { fields: k.fields.map(([f]) => f), ...(k.card ? { lists: k.lists.map((l) => [...l]) } : { home: [...k.home] }) };
+  }
+  return out;
+}
+
+describe('L4: the server finds the parts the kit names, name for name', () => {
+  test('the same kinds, each by the same address, at the same home, with the same fields key for key', () => {
+    const server = serverKinds();
+    const kit = kitKinds();
+    expect(Object.keys(server).length).toBeGreaterThan(0);
+    expect(Object.keys(server).sort()).toEqual(Object.keys(kit).sort());
+    for (const key of Object.keys(kit)) expect(server[key], key).toEqual(kit[key]);
+  });
+});
+```
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
@@ -761,7 +851,8 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
 2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-15 that name EDIT TABS, the section links or
    the Power page, in `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
 3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`).
-4. (J4b-2) NOT BUILT. (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
+4. (J4b-2) PART (iii) PUSHED (the carry's agreement case); (i) red, its text under FOR THE SERVER'S NEXT UNIT, not pushed; (ii) red
+   on one row, not pushed, sent to the chair; (a) NOT BUILT, waiting for the chair's table by message. The order as given: (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
    which comes BY MESSAGE ONLY and goes into no pushed file beyond the case; a row where the built site disagrees: change nothing of
    the kit, the page or the server, send the chair the row with what each layer does, file and line; push the rows that hold, red
    first, a plant each; its file under `tests/security/` named `editTabs...`. (b) Under `tests/security/`: (i) L4: the server's kinds
