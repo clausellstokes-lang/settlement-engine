@@ -41,6 +41,26 @@ stored copy, golden, picture or ceiling).
   (vi) paper 45 (all HELD); 289 rows, 114 HELD. Point 4 (the operation manifest on the Compendium) named, not fixed.
   The sha is the commit that adds this line.
 
+## THE CHAIR'S RULING OF THE TABLE OF FIXES (12:59 UTC on 2026-12-19, by message; 158831121d1e received)
+
+- (i) floors: the site's own pages, every row not HELD TAKEN as proposed; the sign-in dialog's two tabs stay WORDS NEW
+  2's; a settlement's page (its rows): NOT NOW, kept listed for the owner's later word.
+- (ii) ii-1 (a settlement's page): NOT NOW, listed; ii-2 HELD (the control is hidden; its Guide step waits with it);
+  ii-3 to ii-10: NOT THE LIST'S THING, no fix.
+- (iii) case and spoken names: every row not HELD on the site's own pages TAKEN; no line the owner ruled moves;
+  About's machinery words join (iii).
+- (iv) marks: every row not HELD TAKEN; quotes follow the form that wins (straight), FOR STRIKING; American spelling
+  TAKEN.
+- (v) boxes and words on two kinds of control: every row not HELD TAKEN; the two NOT A FIX rows stand.
+- (vi) paper with no mask: HELD for PAPER 5's contact sheet.
+- OUT stays out, by count. account-subscription and checkout-success are money pages: OUT. account-ai: its lines
+  named to the chair by message first, read by the chair before any build.
+- Point 4: the Compendium's Operations section and its A to Z entries HIDDEN by one switch, drawn only (FOR STRIKING;
+  the fix list's next builder builds it); the manifest, its generator and the store's test unchanged.
+- NEXT, MINE: when the chair sends merge 17's sha, run the census again on that tip (build, take P1 to P3, report) and
+  rebuild FIXES.md with these rulings written into its rows, each row's state TAKEN, NOT NOW, HELD or OUT; push; send
+  the counts per class; close at the line with a RESUME PLAN. A new builder builds the TAKEN rows from that table.
+
 ## FINDINGS SENT BY MESSAGE
 
 None. The maker's page and the readers' pages the local build serves were compared at P2 (off the record): no
@@ -85,6 +105,8 @@ For a successor on another account, holding none of this account's messages.
 6. Commit by explicit paths under `docs/chair/2026-12-18/twenty-third/census/`; push by
    `git push origin HEAD:refs/heads/lane/census-2026-12-19` (never forced, never --no-verify); send the chair the
    full sha with the counts.
+6b. AFTER THE RULING (see THE CHAIR'S RULING above): wait for merge 17's sha from the chair; then steps 3 to 6 on that
+   tip, then `fixes.mjs` taught the ruling's states, then push and the counts.
 7. When R1 to R6 stand whole for P1 to P3: one message with the path and the counts; that message ends the turn.
    DONE at P3. FIXES.md pushed after it (rebuild it from a later census by `node docs/chair/2026-12-18/twenty-third/census/fixes.mjs`). What is left is the chair's ruling of the fixes, and a run again on a later tip (the same commands;
    TOWN PAGES 4's pages join the Edit mode walk when a tip holds them; the preview needs a build with a server, or an
