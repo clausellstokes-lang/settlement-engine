@@ -890,3 +890,8 @@ town chair's bounds rules otherwise.
     institutions' adding page, on the pages' lane alone. ORDERED: TOWN PAGES 3 measures it on its lane AFTER the trade
     goods' build and cures it by the smallest thing, one case red first. TO BE SENT to TOWN PAGES 3 with the town
     chair's read of the trade goods' push (held until then, so the builder's queue holds one unit at a time).
+- **TC-26 A MEASURE ORDERED BY THE CHAIR, BY MESSAGE ONLY** (written 09:32 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 09:32 UTC, BY MESSAGE ONLY: "a measure of the removal's held lines", for TOWN PAGES 3 right
+    after the trade goods' push and before the person's page; measure only, nothing built; its result goes by message
+    to the town chair and on to THE CHAIR, never into a pushed file. To be sent with the town chair's read of the
+    trade goods' push, then the doubled link of TC-25.
