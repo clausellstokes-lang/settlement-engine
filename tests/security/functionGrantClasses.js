@@ -111,6 +111,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_closed_chronicle_cut(jsonb,jsonb,text[])": 'NOBODY', // 225 (the chronicle, EDIT MODE 13)
   "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_ids_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_income_words(text[],numeric)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)

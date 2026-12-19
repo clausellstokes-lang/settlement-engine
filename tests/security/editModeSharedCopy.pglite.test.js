@@ -16,7 +16,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { writeShareVeil, CARD_KINDS, readShareVeil, clampVeilDeltas, parseVeilAddress } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { projectShareVeil, applyVeil, resolveVeil, veilChronicle } from '../../src/domain/display/galleryVeil.js';
 import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
 import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
 import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
@@ -3241,5 +3241,61 @@ describe("F2-B of 04:02 UTC and F2-B2 of 05:29 UTC: while any power's card is cl
         expect(names(drawn.npcs), `${road} (6c)`).toEqual(names(rec.data.npcs));
       }
     }
+  });
+});
+
+describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches; a house the cut removes is named by no line of a read\'s chronicle', () => {
+  let w;
+  const T = '00000000-0000-0000-0000-0000000013c1';
+  const HELD = { id: 'c13h1', name: 'Night Market', category: 'criminal', desc: 'MARKET WORDS' };
+  const OPEN = { id: 'c13h2', name: 'Wool Hall', category: 'economy' };
+  const LOG = [
+    { id: 'e1', appliedAt: '2026-01-01T00:00:00.000Z', narrativeSummary: 'The Night Market was raided by the watch.' },
+    { id: 'e2', appliedAt: '2026-01-02T00:00:00.000Z', narrativeSummary: 'night market prices rose.' },
+    { id: 'e3', appliedAt: '2026-01-03T00:00:00.000Z', narrativeSummary: 'The Wool Hall held a fair.' },
+    { id: 'e4', appliedAt: '2026-01-04T00:00:00.000Z', narrativeSummary: 'Rain fell for a week.' },
+    { id: 'e5', appliedAt: '2026-01-05T00:00:00.000Z', narrativeSummary: 'The Night Marketeers sang.' },
+  ];
+  const TOWN = { name: 'Chronicle Ford', tier: 'town', npcs: [{ id: 'c13n', name: 'Ada', role: 'Reeve' }], institutions: [HELD, OPEN] };
+  const slugs = async () => (await w.q('select public_slug, unlisted_slug from public.settlements where id = $1', [T]))[0];
+  const lines = (chron) => (chron || []).map((e) => e.narrativeSummary);
+  beforeAll(async () => {
+    w = await boot();
+    await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_member_overrides, campaign_state, gallery_importable)
+      values ($1, $2, 'Chronicle Ford', 'town', $3::jsonb, $4::jsonb, $5::jsonb, true)`,
+      [T, OWNER, JSON.stringify(TOWN), JSON.stringify(writeShareVeil({}, [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }])),
+        JSON.stringify({ phase: 'canon', eventLog: LOG })]);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('a house closed by a written hide: on every road no line of the chronicle names it; every other line stays, in order', async () => {
+    const listed = await w.gallery((await slugs()).public_slug);
+    const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
+    const keep = ['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.'];
+    expect(lines(listed.chronicle), 'the listed read').toEqual(keep);
+    expect(lines(preview.chronicle), 'the preview of the Gallery\'s page').toEqual(keep);
+    const imported = await w.imported((await slugs()).public_slug);
+    await w.owner('select public.share_settlement_unlisted($1)', [T]);
+    const players = await w.players((await slugs()).unlisted_slug);
+    await w.owner('select public.publish_settlement($1)', [T]);
+    for (const [road, v] of Object.entries({ listed, preview, players, imported })) {
+      expect(said(v, ['Night Market was', 'night market prices', 'MARKET WORDS']), road).toEqual([]);
+    }
+    // the control: the house open, the lines naming it are sent
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(writeShareVeil({}, []))]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+    const open = await w.gallery((await slugs()).public_slug);
+    expect(lines(open.chronicle).length, 'nothing closed: every line').toBe(LOG.length);
+    await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
+      JSON.stringify(writeShareVeil({}, [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }]))]);
+    await w.owner('select public.update_shared_page($1)', [T]);
+  });
+
+  it('parity: the lines the server drops are the lines the page\'s veilChronicle hides when it is given the whole record', async () => {
+    const listed = await w.gallery((await slugs()).public_slug);
+    const pageVeiled = applyVeil(toPublicSafe(TOWN), resolveVeil([], [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }]));
+    const pageKeeps = veilChronicle(pageVeiled, LOG).map((e) => e.narrativeSummary);
+    expect(lines(listed.chronicle)).toEqual(pageKeeps);
   });
 });

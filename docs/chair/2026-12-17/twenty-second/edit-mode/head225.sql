@@ -753,6 +753,47 @@ as $$
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
 
+-- (EDIT MODE 13, the chair's ruling of 09:26 UTC) ONE MORE CONSEQUENCE THE SERVER MATCHES, THE CHRONICLE: a read's chronicle drops
+-- each line naming a house the cut removes, by the page's own rule (galleryVeil.js :: veilChronicle over applyVeil's hidden houses):
+-- each such house of the record's list of houses gives its name and its id, and each as the event registry prints it
+-- (printedAsTarget); a line whose summary holds one of them as whole words, in any case, is withheld. `rec` is the record before the
+-- cut, `closed` the read's closed cards.
+create or replace function public._closed_chronicle_cut(chron jsonb, rec jsonb, closed text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  names text[];
+begin
+  if jsonb_typeof(chron) is distinct from 'array' or cardinality(closed) = 0 then
+    return chron;
+  end if;
+  select coalesce(array_agg(distinct n.t), '{}'::text[]) into names
+    from jsonb_array_elements(case when jsonb_typeof(rec -> 'institutions') = 'array' then rec -> 'institutions' else '[]'::jsonb end) as i(v)
+   cross join lateral (values (public._gallery_veil_card_id('institution', i.v))) as k(id)
+   cross join lateral unnest(array[case when jsonb_typeof(i.v -> 'name') = 'string' then i.v ->> 'name' else '' end,
+                                   case when jsonb_typeof(i.v -> 'id') = 'string' then i.v ->> 'id' else '' end]) as f(x)
+   cross join lateral (values (regexp_replace(f.x, '^.*\.', ''))) as l(last)
+   cross join lateral unnest(array[f.x, btrim(replace(case when l.last ~ '^[a-z]' then upper(left(l.last, 1)) || substr(l.last, 2) else l.last end,
+                                                       '_', ' '))]) as n(t)
+   where jsonb_typeof(i.v) = 'object'
+     and ('whole:institution:' || coalesce(k.id, '')) = any(closed) and ('institution:' || coalesce(k.id, '')) = any(closed)
+     and btrim(n.t) <> '';
+  if cardinality(names) = 0 then
+    return chron;
+  end if;
+  return (select coalesce(jsonb_agg(e.v order by e.n), '[]'::jsonb)
+            from jsonb_array_elements(chron) with ordinality as e(v, n)
+           where not (jsonb_typeof(e.v) = 'object' and jsonb_typeof(e.v -> 'narrativeSummary') = 'string'
+                      and exists (select 1 from unnest(names) as m(t)
+                                   where (e.v ->> 'narrativeSummary')
+                                         ~* ('(^|[^A-Za-z0-9])(' || regexp_replace(m.t, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || ')($|[^A-Za-z0-9])'))));
+end;
+$$;
+revoke all on function public._closed_chronicle_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
+
 -- (F2-B, EDIT MODE 11) The sort key of a name, as the page's own order of names reads it (src/design/organic/lookOrder.js ::
 -- compareNames), compared under collate "C".
 create or replace function public._name_order_key(name text)

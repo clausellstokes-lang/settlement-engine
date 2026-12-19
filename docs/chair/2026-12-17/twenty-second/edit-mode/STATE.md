@@ -1,4 +1,24 @@
-# EDIT MODE: STATE (EDIT MODE 12; succeeding EDIT MODE 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 13; succeeding EDIT MODE 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2 and 1)
+
+Seat: EDIT MODE 13, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
+pointer at `fd678155438ff9b95fbcf72e715b7a254270f8eb`, where EDIT MODE 12 closed (the lane read by name, equal; no newer commit); its
+start file's sha256 matched. Its order (the seating message, point 5): ONE SECURITY UNIT, THE RESUME PLAN'S (B), THE DEFAULTS' CUT. THE
+LAW: what a share holds back to start with is not sent by the server, on any road, exactly as what the page holds back is not drawn.
+The particulars came by message only; a successor asks the chair. RULINGS THAT REACHED EDIT MODE 13 BY MESSAGE, in labels: 09:26 UTC,
+(B)'s measure read and its STOP answered: (1) the chronicle, built first and pushed alone; (2) a finding sent by EDIT MODE 13 is cured
+by (1); (3) then the default set in a second push alone; (4) the re-aims, named; (5), (6), (7). Never pushed; a successor asks the chair.
+STATUS: (1) THE CHRONICLE pushed (this STATE's commit). Next: (B)'s default set, the RESUME PLAN at the foot.
+
+## THE CHRONICLE (EDIT MODE 13; the chair's ruling by message of 09:26 UTC, its point 1)
+
+ONE MORE CONSEQUENCE THE SERVER MATCHES (THE CHRONICLE): a read's chronicle names no house the cut removes, by the page's own rule.
+Built in 225 through the generator: `_closed_chronicle_cut` (new, NOBODY), called where the reads build their chronicle.
+Cases (`editModeSharedCopy`, "THE CHRONICLE (EDIT MODE 13)"): (1) a house closed by a written hide, every road, the control with
+nothing closed; (2) parity with the page's rule over the fixture. Red first: both red with the cut taken out of 225 (the plant, which
+is the base's behaviour); taken out, 225's sha256 equal (`6709e68109e1...`). A FINDING WAS SENT TO THE CHAIR BY MESSAGE; it is cured
+by this unit (the chair's ruling of 09:26 UTC, point 2).
+
+Before EDIT MODE 13, EDIT MODE 12's head:
 
 Seat: EDIT MODE 12, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated 2026-12-19 by
 pointer at `63dfe94199d273850a94c4d7b342cf59ed998194`, where EDIT MODE 11 closed (the lane read by name, equal; no newer commit); its
@@ -695,6 +715,10 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 13, the chronicle) `tests/security/functionGrantClasses.js`: one row, NOBODY, `_closed_chronicle_cut(jsonb,jsonb,text[])`, the
+  function 225 adds. `tests/security/galleryMapMemberCount.pglite.test.js`: one stub, `_closed_chronicle_cut`, as the file stubs every
+  helper the map's read calls, pointing at its own test.
+
 - (EDIT MODE 12, L4) `editModeSharedCopy` "E1 E3 E7": old, an entry of a person's secret laid with the other entries and never
   sent; new, that entry is refused at the write (a person is now a kind the server holds, and its kind lists no secret), asserted
   alone, and the other three entries laid as before; every other assertion kept. Named to the chair in the push's message.
@@ -857,7 +881,7 @@ unit by the builder of the owner's deploy list. 225's, for that builder:
   `_edit_field_path`, `_edit_item_mark`, `_veil_address_ok`, `_veil_clamp`, `_veil_read`, `_veil_write`, `_eye_after`,
   `_shared_overrides`, `_shared_row`, `_hideable_house`, `_closed_cards`, `_closed_cards_cut` (two forms), `_name_order_key`, `_closed_houses_cut`, `_runs_pattern`, `_catalog_names`, `_custom_house`, `_house_runs`,
   `_closed_income_words`, `_crime_house_spellings`, `_closed_kinds_cut`, `_closed_names_cut`, `_closed_ids_cut`,
-  `_closed_addresses_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
+  `_closed_addresses_cut`, `_closed_chronicle_cut`, `_shared_veil_now`, `_shared_veil_frozen`, `_secrets_by_eye`, `_secret_shown_keys`, `_reveals_off`,
   `_people_by_key`, `_people_kept`, `_dossier_people_kept`, `_served_edits`, `_without_frozen_page`;
   re-stated: `get_gallery_dossier` (dropped and created), `_party_link_served`, `get_unlisted_dossier`, `_party_live_stamp`,
   `import_gallery_dossier`, `_gallery_public_tile_rows`, `get_gallery_summaries`, `get_gallery_map`, `publish_settlement`,
@@ -939,6 +963,14 @@ its cause lies when the bookmark is rebuilt (Y-3 point 5). Y-4 points 2, 4, 5 an
 root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); each change is asserted to land once.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT MODE 13 (seated at `fd678155438f`). DONE: (1) THE CHRONICLE (this STATE's commit; the chair reads it whole before the merge).
+NOT BUILT, NEXT: (B), THE DEFAULT SET, ONE SECURITY UNIT IN A PUSH OF ITS OWN, by THE LAW of the seating head above. EDIT MODE 13
+measured it, sent the measure and a STOP by message, and tried a build on a scratch tree that was never pushed; the chair answered at
+09:26 UTC with the build and the re-aims it names, by label (a) to (f). Their particulars, the order's cases (a) to (g) and their plants
+come by message only: a successor asks the chair, and builds nothing of (B) before it has them. Every re-aimed case carries the note
+"RE-AIMED (B) (EDIT MODE 13)". Still held, as before: K6-S (4), (A) below; (C) and (D) wait for the chair's word. Base figures on this
+tip (run by name): editModeSharedCopy 131 of 131; servedVeilWhole 73 of 73; the other files as the push's message lists.
 
 EDIT MODE 12 (seated at `63dfe942`). DONE: (1) E-R at `0bff32d82ac1` (read whole by the chair, standing); (2) L4 (the lane's tip;
 the chair reads it whole before the merge). Both are named to EDIT TABS 4 for plain merges at the shas the chair gives. NOTHING MORE

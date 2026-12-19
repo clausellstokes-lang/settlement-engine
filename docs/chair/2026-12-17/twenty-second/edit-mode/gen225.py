@@ -39,6 +39,10 @@ gd = swap(gd, "    public._gallery_unseen_veil_addresses(fin.ov, case when s.gal
           "    -- 225 (E1 card by card): no address that reaches readers names a closed card that is not sent\n"
           "    public._closed_addresses_cut(public._gallery_unseen_veil_addresses(fin.ov, case when s.gallery_share_dm then null else base.j end, fin.data),\n"
           "      public._closed_cards(s), fin.data),\n")
+gd = swap(gd, "    public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end) as chronicle,\n",
+          "    -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule\n"
+          "    public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end),\n"
+          "      s.data, public._closed_cards(s)) as chronicle,\n")
 gd = swap(gd, "  from public.settlements s\n  join public._gallery_public_tile_rows()", "  " + SHARED + "\n  join public._gallery_public_tile_rows()")
 gd = swap(gd, "  where s.public_slug = dossier_slug\n    and s.is_public = true\n  limit 1;",
           "  where s.public_slug = dossier_slug\n    and s.is_public = true\n    and s0.shared_copy is not null -- 225: nothing is served before the first press\n  limit 1;")
@@ -96,6 +100,9 @@ tr = swap(tr, "  where s.is_public = true;", "  where s.is_public = true\n    an
 # the shared campaign map's member read (217): E1 card by card reaches it, though the map's own work is tabled (the chair's
 # ruling by message, D.4): a closed card of a member is sent as on every other read
 mp = body('217_hidden_power_any_case.sql', 'create or replace function public.get_gallery_map(p_slug text)', end='\nend $$;')
+mp = swap(mp, "                     then public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data) else '[]'::jsonb end\n",
+          "                     -- 225 (EDIT MODE 13): the chronicle drops each line naming a house the cut removes, by the page's own rule\n"
+          "                     then public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data), s.data, public._closed_cards(s)) else '[]'::jsonb end\n")
 mp = swap(mp, "      'settlement',  (select public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false)\n",
           "      -- 225 (E1 card by card): a closed card is sent by its name alone, as on every read\n"
           "      'settlement',  (select public._closed_cards_cut(public._gallery_veil_fields(p.j, s.data, public._gallery_veil_drawn(s.gallery_member_overrides, s.data, p.j, null), false), public._closed_cards(s))\n")
