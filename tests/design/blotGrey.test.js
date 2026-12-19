@@ -41,7 +41,7 @@ describe('the grey blot, as the late sheet writes it', () => {
 
   it('(3) the grey: inside a marked set, by :has(), in the late ink', () => {
     expect(grey).toMatch(/\[data-blot-set\]:has\([^{]*:hover\)\s*:is\([^{]*\)[^{]*::before \{\s*background-color: var\(--oc-btn-blotgrey\);/);
-    expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot', 'blot-inks.css'), 'utf-8')).toContain('--oc-btn-blotgrey: #706A5C;');
+    expect(readFileSync(resolve(process.cwd(), 'src', 'styles', 'blot-inks.css'), 'utf-8')).toContain('--oc-btn-blotgrey: #706A5C;');
     expect(grey).not.toMatch(/#[0-9a-fA-F]{3,8}\b/); // no raw colour in these rules: the names' file holds them
   });
 

@@ -52,10 +52,12 @@ export default function GalleryReactionChips({ state, onReact, busyKey = null, i
             size="sm"
             className="sf-blot gv-reaction"
             style={{
-              '--sf-btn-bg': REACTION_INK[pressed ? 'given' : 'rest'].ink,
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              '--sf-btn-bg': 'var(--blot-fill, transparent)',
               '--blot-ink': REACTION_INK[pressed ? 'given' : 'rest'].ink,
-              border: `1px solid var(--blot-line, ${REACTION_INK[pressed ? 'given' : 'rest'].ink})`,
-              color: REACTION_INK[pressed ? 'given' : 'rest'].words,
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': REACTION_INK[pressed ? 'given' : 'rest'].words,
+              color: 'var(--blot-on, var(--oc-ink-body))',
               fontSize: FS['14'],
             }}
             aria-pressed={pressed}

@@ -112,11 +112,13 @@ function GaugeStation({ value, label, active, onClick, onHover, alone = false })
         background: 'transparent', border: '1px solid transparent',
         cursor: 'pointer',
         textAlign: 'center', fontFamily: sans,
-        color: inked ? CHOSEN_WORDS : INK,
+        color: inked ? 'var(--blot-on, var(--oc-ink-body))' : INK,
+        // BLOT EACH 1 (B3): no line and no fill until the late sheet; the chosen words in the body's ink until then
         ...(inked ? {
-          border: `1px solid var(--blot-line, ${CHOSEN_INK})`,
+          border: '1px solid var(--blot-line, transparent)',
           '--sf-btn-bg': CHOSEN_INK,
-          backgroundColor: 'var(--blot-fill, var(--sf-btn-bg))',
+          '--blot-words': CHOSEN_WORDS,
+          backgroundColor: 'var(--blot-fill, transparent)',
           '--blot-ink': CHOSEN_INK,
         } : null),
       }}

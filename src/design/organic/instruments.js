@@ -52,7 +52,7 @@ export const INSTRUMENT = Object.freeze({
 // The grey is the chosen black THINNED, as ink is thinned with water: sixty-two parts of `blotChosen` in a hundred upon
 // the paper. Lighter than the black (3.40:1 between them), darker than the wash of a press that cannot be pressed
 // (3.92:1), lighter than the sepia's words and set apart from it by the paper's words. It is read by the LATE sheet
-// alone (styles/blot.css), so it is projected to its own late file (styles/blot/blot-inks.css), never to the eager
+// alone (styles/blot.css), so it is projected to its own late file (styles/blot-inks.css), never to the eager
 // :root block: the first paint carries not a byte of it.
 export const LATE_INSTRUMENT = Object.freeze({
   blotGrey:    '#706A5C',  // the chosen one while another choice of its set is under the pointer (4.94 page, 4.49 card)
