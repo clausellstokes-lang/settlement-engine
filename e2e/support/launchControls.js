@@ -10,7 +10,7 @@
  */
 import { loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
-import { launchControlsShown, customContentShown } from '../../src/lib/launchGate.js';
+import { launchControlsShown, customContentShown, surveyorButtonShown } from '../../src/lib/launchGate.js';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 
@@ -22,4 +22,9 @@ export function launchControlsShownInBuild() {
 /** @returns {boolean} true when the site under test draws the Compendium's custom content tile and page (the same reading) */
 export function customContentShownInBuild() {
   return customContentShown(loadEnv(process.env.E2E_VITE_MODE || 'e2e', ROOT, 'VITE_'));
+}
+
+/** @returns {boolean} true when the site under test draws the "Ask the Surveyor" tab (the same reading) */
+export function surveyorButtonShownInBuild() {
+  return surveyorButtonShown(loadEnv(process.env.E2E_VITE_MODE || 'e2e', ROOT, 'VITE_'));
 }

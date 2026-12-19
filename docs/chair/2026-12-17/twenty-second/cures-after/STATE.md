@@ -72,6 +72,10 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 `vite build --mode e2e` on 4301 and 4302):
 - C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC: "Hide the custom content button and page"), as CURES AFTER 10'S PLACE
   below words it. DONE, push 52 (the section CURES AFTER 11).
+- C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8 of the chair's file, newer than the seating message, which named five units: the
+  record puts C6 between C2 and C5). THE OWNER (about 04:22 UTC, letter for letter): "Hide the ask the surveyor button for now".
+  Hidden, not removed, by ONE SWITCH OF ITS OWN in the launch family, closed unless opened, NOT following the purchases' switch;
+  only the tab goes; every other control that opens a Surveyor panel listed for the chair. DONE, push 53.
 - C5, ONE CONTROL TAKEN OFF THE LIBRARY'S DETAIL. THE OWNER (about 03:48 UTC, letter for letter): "Remove the regenerate button.
   Because now they have access to direct edit abd can go back to the create page". In `src/components/SettlementDetail.jsx`, in the
   block the Library's detail shows in its edit state, the button "Apply Saved Configuration & Regenerate" (with its arrow) and the
@@ -109,7 +113,7 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER. (22) stays held. A find
 about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No word on a screen is the seat's until the chair rules
 it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
-hook runs it. NEXT: C5.
+hook runs it. C2 DONE (push 52), C6 DONE (push 53). NEXT: C5, then C4, C3, (26).
 
 CURES AFTER 10'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 03:33 UTC ON
 2026-12-19 (by message). (0) Pushes 46 to 49 received; 47 stands and is in the combined copy since round three:
@@ -393,7 +397,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 52 | (this commit) | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
+| 53 | (this commit) | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
+| 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
 | 51 | `a0c57290fb` (merge of `5c76a110ed2d`), (this commit) | CURES AFTER 10: C1, the Compendium's section and entry pages on the narrow sheet; an unknown entry's address replaced; the case; pictures; STATE |
 | 50 | `9870b1013e2e` | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
 | 49 | `e6d49a7a8140` | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
@@ -1028,6 +1033,33 @@ server centres them on the base too (its style order differs), so no browser cas
 
 ## CURES AFTER 11
 
+PUSH 53, C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8; the owner, about 04:22 UTC on 2026-12-19: "Hide the ask the surveyor button
+for now").
+- THE SWITCH AND WHERE THE OWNER FLIPS IT: `src/lib/launchGate.js :: surveyorButtonShown(env)`, true only when the build carries
+  `VITE_SURVEYOR_BUTTON_SHOWN=true`; purchases opening (and the launch controls' switch) do not bring it back. The owner sets
+  `VITE_SURVEYOR_BUTTON_SHOWN=true` in the host's environment for the build and redeploys.
+- BUILT: `src/components/surveyor/SurveyorDoor.jsx` draws its tab (the Button "Ask the Surveyor", `sf-door-tab`) only while the switch
+  is on; the rest of the door (the shell, its panels, the entitlement gate) is untouched and stays mounted. The Account's parts,
+  the Surveyor's panels and every line about a plan or a price: untouched.
+- EVERY OTHER CONTROL THAT OPENS ONE OF ITS PANELS (read: `<SurveyorWorkshop`, `<InterviewPanel`, the analyst, the shell are mounted
+  only inside `SurveyorDoor.jsx`; no other file opens them): NONE. With the tab hidden nothing on the site opens the Surveyor's chat or
+  its panels. (`guidance/SurveyorGlossary.jsx` is the glossary card of the dossier's terms, not the AI Surveyor: not touched.)
+- CASES: `tests/components/surveyorDoor.test.jsx` holds both branches: one block at its head stubs the setting on for every case
+  as written (assertions letter for letter); a new last describe (3) holds the switch's reading, the hidden tab for an entitled
+  user (no tab, no shell, no composer) and the shown control. RED FIRST on push 52's tree: 2 of 48 red (the two hidden cases); after
+  48 of 48. PLANT (the tab drawn whatever the switch): 1 red; out again, the file's sha256 equal. Neighbours green by name:
+  `surveyorDoorPress`, `surveyorPanelsLazy`, `uiA11yContract.walker`, `surveyorProposalCard`, `doorsWorksSurveyor`,
+  `launchControlsShown`. BROWSER `e2e/phone-horizontal-overflow.spec.js`: its six Surveyor cases (P41, P41b, P43, P44, P42, P42-B)
+  run `if (SURVEYOR_SHOWN)`, bodies letter for letter; one new describe `if (!SURVEYOR_SHOWN)` holds no tab at 390 and 1440 for an
+  admitted session; the branch read in Node by `e2e/support/launchControls.js :: surveyorButtonShownInBuild()`. PROVED through the
+  scratch config: hidden 2 of 2 green; shown (`VITE_SURVEYOR_BUTTON_SHOWN=true` for runner and server, one worker) 8 of 8 green; cross
+  (runner shown, server hidden) P41 red.
+- FIRST PAINT: the e2e build's entry chunk 510,546 bytes against push 52's 510,459 (+87 raw; the switch in `launchGate.js`); against
+  the merged base 510,373 (+173 for C1, C2 and C6). No ceiling raised. FOR THE OWNER'S SIGNING.
+- PICTURES `pictures/c6-surveyor-hidden/c6-create-admitted-<w>-<before|after>.png`: the create page for an admitted (staff mock)
+  session, before with the tab, after without, at 1440 and 390.
+- NO WORD CHANGED, ADDED OR CUT.
+
 PUSH 52, C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC on 2026-12-19: "Hide the custom content button and page").
 - WHICH SWITCH, AND WHERE THE OWNER FLIPS IT. Not the door: `src/lib/underDevelopment.js` is code only (no setting opens it) and,
   opened, it shows the page's working body, not "everything as today"; the door stays closed and untouched. A switch of the launch
@@ -1520,6 +1552,10 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- (C6, CURES AFTER 11) Only the tab is withheld inside the door; the door's shell and panels stay mounted (unreachable without the
+  tab), so nothing of the Surveyor's own files but the one line moves. The door's case holds the shown branch by one block at its
+  head (the cheaper form), the hidden branch in its last describe.
+
 - (C2, CURES AFTER 11) The switch is a new one of the launch family (`customContentShown`, `VITE_CUSTOM_CONTENT_SHOWN`), not the
   door: the door is code only and, opened, would not give back "everything as today". It does not follow `purchasesOpen`: launch
   does not bring the page back by itself.
@@ -1612,7 +1648,7 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 ## FOR THE OWNER'S SIGNING
 
 - (C2, CURES AFTER 11) FIRST PAINT: the e2e build's entry chunk OLD 510,373 bytes (the merged base `5c76a110ed2d`), NEW 510,459 (+86
-  raw; the custom content switch in `src/lib/launchGate.js`, with C1). Held by `tests/build/vendorPdfLazy.test.js` (already red on
+  raw; the custom content switch in `src/lib/launchGate.js`, with C1); with C6's switch 510,546 (+173 in all). Held by `tests/build/vendorPdfLazy.test.js` (already red on
   the base, L25); no ceiling raised.
 
 - (CURES AFTER 10, the chair's word of 03:33 UTC) `tests/lint/writerReach.walker.test.js`: the frozen corpus `shapeCount` 1,746 and
