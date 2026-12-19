@@ -30,7 +30,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 9. TOWN HOUSE 2 CLOSED AT ITS LINE: `139b75a3f2d5` (STATE alone).
 10. TOWN HOUSE 3, THE LIMIT ON QUARRELS AND THE UNFILLED SEAT TOLD (the word of 01:24 UTC, point 1):
     `49ecbae4cf0d9e3c33063391fadc01ed4dda6be3`, sent to the town chair.
-11. TOWN HOUSE 3, (H3) THE ABSORBING: this push; its message ends the turn.
+11. TOWN HOUSE 3, (H3) THE ABSORBING: `d768e6743e4f532c59065bdfcb5f013123f2dde8`, sent to the town chair.
+12. TOWN HOUSE 3, THE THREE THINGS THE TOWN CHAIR'S WORD OF 02:03 UTC BOUND TO (H3)'s PUSH (that word reached this
+    seat only after push 11): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -195,6 +197,19 @@ first row by name on town/riverside/road that takes in: each smaller form gone u
 RED FIRST on `49ecbae4c`: all 6 red. PLANTS, three at once, taken out, sha256 of `houseAdd.js` equal after: the
 refusal skipped, the protection skipped, the taking in skipped: 5 of 6 red (the kept-apart case is no plant's
 target).
+
+THE TOWN CHAIR'S WORD OF 02:03 UTC, answered (push 12):
+- CHOICE 7 THROUGH THE ABSORBING: of the six cases, NONE changes the SET of powers (the five that change the town:
+  the taverns, the thieves' guild, the daily markets, the reeve kept apart, the taverns removed again; the sixth is
+  a refusal and writes nothing); no `power_without_member` or `membership_power_gone` line in any. Choice 7 stands
+  unread against a case that moves the set.
+- THE GOODS ROSTER: `tests/build/vendorPdfLazy.test.js` run by name: red, and the rows it asks for are
+  `src/copy/townFit.js` (the fit's file) and `src/domain/townEdit/addPerson.js` (the people's). It asks no row for a
+  file of this lane (`houseAdd.js`, `houseRemove.js`, `houseWorking.js`), so `src/domain/goods.schema.js` is not
+  changed here.
+- THE TWO UNITS THE WEIGHT WILL ARRIVE THROUGH: `houseWorking.js :: UNIT_RULES['powerStructure.factions']` and
+  `UNIT_RULES['economicState.incomeSources']`, both `'whole'`, taken by `takeUnits` from the second working that
+  `workTown` makes by `generateSettlementPipeline` (its own steps `generatePower` and `generateEconomy`).
 
 WHAT A LATER KIND (A CRISIS, A TRADE GOOD) NEEDS OF THIS LANE'S FILES:
 - `houseWorking.js :: takeUnits(stored, first, second)` works for any change; `pairedWorking` takes two ROSTERS, so a
