@@ -206,10 +206,12 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Canonize': 'src/components/settlements/SettlementCard.jsx',
   'Books and export': 'src/components/settlements/CampaignFolder.jsx',
   'Import notes': 'src/components/settlements/CampaignFolder.jsx',
-  'Manage gallery': 'src/components/ShareToGallery.jsx',
   'Report': 'src/components/gallery/GalleryDetail.jsx',
   // EDIT TABS 7, unit (c2): the Sharing page hands its bookmark line "Share" (gallery/MakerSharing.jsx, `W.share`) from this file.
   'Share': 'src/copy/sharing.js',
+  'Update shared page': 'src/copy/sharing.js',
+  'Sharing': 'src/copy/sharing.js',
+  'Community': 'src/components/OutputContainer.jsx',
   'Sign out everywhere': 'src/components/account/AccountSecuritySection.jsx',
   'Subscription': 'src/components/account/AccountNav.jsx',
   'Save and verify': 'src/components/account/AccountAiKeysSection.jsx',
@@ -395,15 +397,13 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 // switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
 export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
 
-// The sharing entry's sentences, each verbatim from the share panel (ShareToGallery.jsx). HELD (STRICT I 1's table):
-// a line that says what a share shows is built on the chair's ruling of that line alone.
+// The sharing entry's sentences, each verbatim from the Sharing page's words (src/copy/sharing.js, and the canon gate's line in ShareToGallery.jsx). HELD (STRICT I 1's table):
+// a line that says what a share shows is built on the chair's ruling of that line alone. CURES AFTER 17, (33) (5), the chair's
+// word of 15:58 UTC on 2026-12-19: the old share panel's sentences left with that panel; the private link's caption stands.
 export const SHARE_ENTRY_SENTENCES = Object.freeze([
-  'Public dossiers appear in the gallery.',
-  'Your name and email stay private.',
-  `${t('canon.markCanon')} before sharing the dossier publicly.`,
-  'An unlisted link is for your players.',
-  'It stays the same for as long as this settlement exists, and it always shows your latest changes.',
-  'A settlement can be listed in the gallery and have an unlisted link at the same time.',
+  `${t('canon.markCanon')} before sharing the dossier publicly.`, // row 20, ruled: the gate's own line (ShareToGallery.jsx)
+  'It stays the same until you make a new link.',
+  'It shows the settlement as of your last update.',
 ]);
 const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 
@@ -446,9 +446,8 @@ function Reference() {
       // sentences (ShareToGallery.jsx). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       // Row 98, RULED by the chair's message of 05:49 UTC on 2026-12-16: one sentence first, then the panel's own, word for word.
-      // EDIT TABS 7, unit (c2) (the chair's word of 13:02 UTC, FOR STRIKING): the press stands in the Sharing page's bookmark alone.
-      ['Share', <>To share a saved settlement, press <Q>Share</Q> on its Sharing page, in the Community tab. {SHARE_ENTRY}</>],
-      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Manage gallery</Q> from its dossier or its gallery page. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
+      ['Share', <>To share a saved settlement, open <Q>Sharing</Q> in its <Q>Community</Q> tab and press <Q>Share</Q>. After a change, press <Q>Update shared page</Q>. {SHARE_ENTRY}</>],
+      ['Gallery listing', <>To change a listed settlement or remove it from the Gallery, open <Q>Sharing</Q> in its <Q>Community</Q> tab. There you set its cover image, description, tags and visibility. Drop a cover image on its box or choose a file; it is cropped to landscape.</>],
       // TABLE-2 rows 10, 11 and 13, ruled at 10:19 UTC: a Gallery settlement's acts stand in its page's "Actions".
       ['Reports', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Report</Q>. Beside a comment, press <Q>Report</Q>. It sends your reason and any notes for review.</>],
       ['Import', <>On a Gallery settlement, open <Q>Actions</Q> and press <Q>Import</Q> to copy it into your {LIBRARY}.</>],

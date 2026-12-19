@@ -553,12 +553,6 @@
       "targetLines": 428
     },
     {
-      "from": "docs/chair/2026-12-11/eighteenth/engine-step/data/m2-readers.md",
-      "cite": "src/components/new/tabs/OverviewTab.jsx:441,460",
-      "target": "src/components/new/tabs/OverviewTab.jsx",
-      "targetLines": 428
-    },
-    {
       "from": "docs/chair/2026-11-17/bar8/BAR8-PDF-2-HANDBACK.md",
       "cite": "InstitutionsTab.jsx:386",
       "target": "src/components/new/tabs/InstitutionsTab.jsx",

@@ -87,7 +87,8 @@ describe('ABOUT-CURRENT — the dossier tab list is the dossier', () => {
 
 describe('ABOUT-CURRENT — the sharing entry claims only what the share panel says', () => {
   it('every sentence appears verbatim in the share panel', () => {
-    const panel = read('src/components/ShareToGallery.jsx').replace(/\s+/g, ' ');
+    // CURES AFTER 17, (33) (5): the Sharing page's words, with the canon gate's line that ShareToGallery.jsx keeps.
+    const panel = `${read('src/copy/sharing.js')} ${read('src/components/ShareToGallery.jsx')}`.replace(/\s+/g, ' ');
     for (const sentence of SHARE_ENTRY_SENTENCES) {
       // The canon sentence is interpolated in the panel from the same copy key.
       const probe = sentence.replace(/^Mark Canon /, '');
