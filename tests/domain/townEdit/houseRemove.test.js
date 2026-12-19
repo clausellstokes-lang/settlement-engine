@@ -219,6 +219,29 @@ describe('remove-institution (H2)', () => {
     }
   });
 
+  it('(a) a list whose one stored line names the removed institution, which the working does not hold, is listed service_gone', () => {
+    const t = towns[2];
+    const named = new Set(Object.values(t.settlement.availableServices).flat().map((l) => l.institution));
+    const house = t.settlement.institutions.find((i) => !madePeopleOf(t.settlement, i.name).length && !named.has(i.name));
+    const services = { ...structuredClone(t.settlement.availableServices), rare: [{ name: 'A held line', desc: 'held', institution: house.name }] };
+    const r = applyTownChange(frozenSave({ ...t.settlement, availableServices: services }), { kind: 'remove-institution', name: house.name });
+    expect(r.ok).toBe(true);
+    expect(r.town.settlement.availableServices.rare).toEqual([]);
+    expect(r.left).toContainEqual({ thing: { kind: 'part', name: 'availableServices' }, cause: 'service_gone', where: 'rare' });
+  });
+
+  it('(b) a goal that names the removed institution by its words, not its target, is dealt again', () => {
+    const t = towns[2];
+    const house = t.settlement.institutions.find((i) => !madePeopleOf(t.settlement, i.name).length);
+    const npcs = structuredClone(t.settlement.npcs);
+    const at = npcs.findIndex((p) => p.institution?.key !== house.name && p.goal);
+    npcs[at].goal = { ...npcs[at].goal, short: `Win the favour of ${house.name} before the season turns.` };
+    const r = applyTownChange(frozenSave({ ...t.settlement, npcs }), { kind: 'remove-institution', name: house.name });
+    expect(r.ok).toBe(true);
+    expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'person', id: npcs[at].id }, field: 'goal', cause: 'goal_aimed_at_removed' });
+    expect(r.town.settlement.npcs[at].goal.short).not.toContain(house.name);
+  });
+
   it('U8: a canon town is refused at the door', () => {
     const t = towns[0];
     expect(applyTownChange(frozenSave(t.settlement, { phase: 'canon' }), { kind: 'remove-institution', name: t.name }))

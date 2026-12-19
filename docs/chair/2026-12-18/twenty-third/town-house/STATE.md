@@ -19,7 +19,9 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
    `c0df5f9d12b4daf7791bbafb4750da9e15b34f54`, sent to the chair (no STOP).
 3. (H2) REMOVE AN INSTITUTION, all but the made person's step, which stood behind one guard: `e1fc86e72a90`.
 4. TOWN HOUSE 2, THE JOIN (the plain merge of TOWN PEOPLE 2's `c0ed1845`, the made person's step, the seat and the
-   words of the chair's word of 23:45 UTC): this push.
+   words of the chair's word of 23:45 UTC): `76f10ef0302a979cf9f98be9b98ed8c748d723d8`, sent to the chair.
+5. (ii) THE CAUSE ON city/coastal/port, a measure by message (below, THE CAUSE).
+6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2): this push.
 
 ## (H0) THE MEASURE (reading and running; no file of the product changed)
 
@@ -360,6 +362,64 @@ case red. PLANTS, both at once, each taken out, `houseRemove.js` sha256 `a8788ec
 line not written, the words lines not written: those three cases red. (The words' stream root was then folded into
 one helper, `removalRoot`, so that the file holds one `createPRNG(` as before; the measure's output was equal.)
 
+## THE CAUSE ON city/coastal/port (the word after the close, point 7; sent by message, nothing built)
+
+Script `scripts/cause-own-roster.mjs` (the first step of the working off its holds, against the forge's own steps).
+CAUSE 1, STEP `stressConfirmPass`, VALUE `effectiveConfig.stressTypes` (and `ctx.stressTypes`): the forge drew
+`under_siege` at `resolveStress` and the confirm pass dropped it against the roster, so the record holds no crisis and
+`config.stressTypes` []. The working draws `under_siege` again from the stored settings, its hold puts the empty crisis
+back, and the confirm pass returns early on an empty container, so it never re-stamps the types: the economy, the
+powers, the defence and the conflicts read a siege the record does not hold. TO HOLD IT: the crisis hold also sets
+the types (`stressTypes`, `stressType`, `migrationDirection`) from the record's own `config`; tried in scratch, the town
+comes back equal in every worked part. CAUSE 2, STEP `assembleSettlement :: generateConflicts`, VALUE the people's
+`memberships[].power`: the close renames a power after the quarrels are drawn ("Military/Guard" to "Military Party");
+the pinned people carry the new name, so no rival tie crosses two powers in the working. TO HOLD IT: read the held
+people's memberships through the working's own rename at the close before the draw. COUNTS: cause 1 in 1 of the
+fourteen and 2 of 120 forged; cause 2 in 0 of the fourteen and 8 of 120; the late institutions 2 and 12; unequal in
+all 3 and 21 (one town in two rows). No class is unworkable. Neither hold is built: the chair rules.
+
+## (iii) THE CHAIR'S WORD ON (H1) OF 23:04 UTC AND ON (H2), as built (TOWN HOUSE 2)
+
+(H1):
+1. `houseWorking.js :: takeKeyed`, a new item of the second working: `late: lm.has(k)` (the item the stored record
+   lacks and the late working holds). In an add the late working IS the first (`lm` reads as `am`); in a removal it is
+   the stored order's working, which (H2) built the mark on. Red first: a constructed `takeUnits` case. Plant: the
+   old line (`late: false`), red; sha256 equal after.
+2. `addPick` (the case file and `h1-report.mjs`) leaves out `slave_market` and `slave_market_district` BY CATALOGUE ID
+   (`catalogIdForName`), with a case that no town's pick is one of them. The picks did not move.
+3. ADDS THAT DO NOT FIT, through the door, each with U1, U2, (iii), (iv) and the receipt: (a) on town/riverside/road
+   (a floor town), the middle row by name of its size that does not fit for a missing need (`needs-institution`);
+   (b) on village/hills/river, the middle row by name whose smallest size is the city's, seated `outOfTier` with
+   `nativeTier: 'city'`; (c) on town/riverside/road, the first row by name that would take in an institution the town
+   holds: TODAY IT IS SEATED BESIDE IT AND NOTHING IS TAKEN IN; (H3) will change it. THE BATTERY'S NEW FINDINGS: NONE
+   in any of the three (each case pins the empty set).
+4. (the measure, by message, step (iv) of the plan.)
+5. CUSTOM CONTENT, choice 4 struck: `add-institution` AND `remove-institution` refuse a town that holds custom content
+   with `custom_content_held` and write nothing (both stand on the working, which runs with none). THE MARKS READ
+   (`houseWorking.js :: holdsCustomContent`): `customContentProvenance`; `config.nearbyResourcesCustom`; any object of
+   the record (the trace aside) that `isMaterializedCustomContent` reads as custom (`isCustom`, `custom`,
+   `source: 'custom'`, `customDefinitionId`, `customDefinitionCategory`). On the simulator's own fixture
+   (`tests/fixtures/customContentReferencePack.js`, a town) the marks found are: one institution, one service line
+   (`availableServices.information`), one trade good's endpoint (`economicState.customTradeEndpoints.exports`), one
+   resource's definition (`config.nearbyResourceDefinitions`) and `config.nearbyResourcesCustom`; no custom power or
+   crisis stood in that town, and the same read covers them. Red first on that fixture; plant: the refusal out, red.
+SEAT PARITY: three rows forced by the forge's own setting (`_institutionToggles`, `<size>::<shelf>::<name>`:
+Pawnbroker in a village, in size; Opera house in a village, out of size; Smuggling operation in a town, a house of
+crime that is not one of the two ids), compared key by key with `seatInstitution`: EQUAL but the editor's mark and the
+desc's variant (choice 3). No fault of the seat; nothing cured.
+(H2), the chair's word on `e1fc86e7`:
+- (a) the services: a true copy is kept before the cleaning, so a list the cleaning empties is listed `service_gone`.
+  Red first: a constructed town whose one stored line of a list names an institution with no line in the workings.
+  Plant: the old line, red.
+- (b) CHOICE 10 STRUCK FOR GOALS: a goal that names the institution by its target OR BY ITS WORDS (whole words, the
+  people's own `wholeNameTest`) is dealt again. Red first: a constructed person's goal naming it in words. Plant: the
+  words' test out, red. Sha256 of `houseRemove.js` equal after both plants.
+- (c) the file's head says the goals are dealt on a stream keyed by the removal (as the code does); no stream changed.
+- (d) `memberships: []` for a person the maker placed in the removed institution stands, because an added person's
+  memberships all come through the institution: TO CHANGE when a kind lets the maker place a person into a power.
+- (e) the count of `name_still_stands` by kind of field: a measure by message, step (iv) of the plan.
+- (f) choice 9 stands.
+
 ## CHOICES MADE, FOR STRIKING
 
 1. The floor is measured by the simulator's own forge run again with the roster held (a watcher that only sets the
@@ -379,6 +439,10 @@ one helper, `removalRoot`, so that the file holds one `createPRNG(` as before; t
    no add of the report and the cases changed the set of powers, so the dealing is not built; it is named here.
 9. (H2) What the town lacks is read from the catalogue's tags `market` and `civic` and from the services' lists; a
    seat of government is not read from the powers (the people's removal rules the seat).
+13. (iii) `late: lm.has(k)` in place of the word's `am.has(k)`: equal in an add; in a removal the late mark reads
+   against the stored order's working, as (H2) built it.
+14. (iii) The custom-content refusal is given to `remove-institution` as well as to `add-institution`: both stand on the
+   working, which cannot carry custom content.
 11. (THE JOIN) `seat_empty` written by the kind names the governing power after the change.
 12. (THE JOIN) A finding's place is the FIRST stored address whose words hold the first 60 characters of its evidence
    (the trace, the receipt, the request and keys with `_` aside); none found, `@unplaced`.
@@ -429,7 +493,8 @@ A successor on another account starts here alone.
    `lane/chair-2026-11-08` for entries after Z-10 that name TOWN HOUSE.
 3. Run `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/houseAdd.test.js
    tests/domain/townEdit/houseRemove.test.js tests/domain/townEdit/removePerson.test.js` (green).
-4. DONE: (i) THE JOIN (this push). NEXT, in THE ORDER of the chair's word of 23:12 UTC (in the seating message of
+4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii) (this push). NEXT: (iv) the measures by message, then (v)
+   (H3) on the chair's word. THE ORDER AS SEATED, for the record of the chair's word of 23:12 UTC (in the seating message of
    TOWN HOUSE 2, repeated here):
    (ii) THE CAUSE ON city/coastal/port, A MEASURE BY MESSAGE, nothing built: the town worked over its own roster in
    its stored order must come back as its record but for the receipt; it does not. Find the first step after which

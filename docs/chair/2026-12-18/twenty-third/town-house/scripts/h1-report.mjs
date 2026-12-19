@@ -15,11 +15,14 @@ const { generateSettlementPipeline } = await imp('src/generators/generateSettlem
 const { institutionChoices } = await imp('src/domain/townEdit/institutionChoices.js');
 const { seatInstitution } = await imp('src/domain/townEdit/houseAdd.js');
 const { pairedWorking } = await imp('src/domain/townEdit/houseWorking.js');
+const { catalogIdForName } = await imp('src/data/institutionalCatalog.js');
+/** The catalogue rows this program leaves out of every example, by their catalogue id. */
+const LEFT_OUT = new Set(['slave_market', 'slave_market_district']);
 
 const specs = [...TOWN_SPECS, { label: 'town/forged', seed: 'town-house-h0-town', config: { settType: 'town' } }];
 export function addPick(town) {
   const rows = institutionChoices(town, { size: town.tier }).groups.flatMap((g) => g.rows)
-    .filter((x) => x.fit?.fits && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length && !/slave/.test(x.name))
+    .filter((x) => x.fit?.fits && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length && !LEFT_OUT.has(catalogIdForName(x.name)))
     .sort((a, b) => (a.name < b.name ? -1 : 1));
   return rows[Math.floor(rows.length / 2)]?.name ?? null;
 }

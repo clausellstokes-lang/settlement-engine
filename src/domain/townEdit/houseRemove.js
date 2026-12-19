@@ -8,8 +8,8 @@
  * WHAT IT DOES: the paired working (houseWorking.js), the removed institution moved LAST in the first roster and absent
  * from the second, the `late` mark read against a working over the roster in its stored order; then its name is
  * cleaned from every stored field that holds it: the service lines that still name it, a crisis's levers, a person
- * the MAKER added and placed there (who stays, without a place), a handler's house, and a goal that aims at it (dealt
- * again by the simulator's own writer on a stream keyed by the removal and the person). What the town now lacks, a
+ * the MAKER added and placed there (who stays, without a place), a handler's house, and a goal that names it, by its
+ * target or by its words (dealt again by the simulator's own writer on a stream keyed by the removal). What the town now lacks, a
  * hide or a maker's word that sat on it, and a held part's words that still name it are LISTED in `left`, never mended
  * and never laid on another thing. ITS MADE PERSON leaves by TOWN PEOPLE 2's removal of a person (removePerson.js), on
  * the town as it stands once the institution has left, its delta and `left` joined after the institution's own; the
@@ -26,10 +26,10 @@
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { dealGoals } from '../../generators/people/goals.js';
-import { pairedWorking, lateInstitutions, sameJson } from './houseWorking.js';
+import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
 import { unitLines, powersLeft, FACE_MARK } from './houseAdd.js';
 import { ADDED_PERSON_PREFIX } from './addPerson.js';
-import removePersonKind from './removePerson.js';
+import removePersonKind, { wholeNameTest } from './removePerson.js';
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../display/galleryVeil.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
@@ -204,6 +204,7 @@ function thingAt(settlement, at) {
  */
 function apply(settlement, change) {
   const name = typeof change.name === 'string' ? change.name : '';
+  if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
   const roster = list(settlement.institutions);
   const gone = roster.find((i) => String(i.name ?? '') === name);
   if (!gone) return { ok: false, code: 'unknown_institution' };
@@ -234,10 +235,11 @@ function apply(settlement, change) {
   };
 
   // 1. the service lines that still name it (a stored line the first working did not hold)
-  const services = rec(settlement.availableServices);
+  // a true copy is kept before the cleaning, so a list the cleaning empties is listed below as `service_gone`
+  const services = { ...rec(settlement.availableServices) };
   for (const [key, lines] of Object.entries(services)) {
     if (!Array.isArray(lines) || !lines.some((l) => rec(l).institution === name)) continue;
-    if (!Object.hasOwn(parts, 'availableServices')) { stored.availableServices = settlement.availableServices; }
+    if (!Object.hasOwn(stored, 'availableServices')) stored.availableServices = structuredClone(settlement.availableServices);
     services[key] = lines.filter((l) => rec(l).institution !== name);
     settlement.availableServices = { ...services };
     partLine('availableServices', key, 'institution_removed');
@@ -252,6 +254,7 @@ function apply(settlement, change) {
   }
   // 3. the people: the maker's own placed there stay without a place; a handler's house; a goal that aims at it
   const people = list(settlement.npcs);
+  const byWords = wholeNameTest(name);
   /** @type {Set<string>} */
   const redeal = new Set();
   const next = people.map((p) => {
@@ -269,7 +272,8 @@ function apply(settlement, change) {
       left.push({ thing: { kind: 'person', id: String(p.id) }, cause: 'handler_house_gone', where: name });
     }
     const intent = rec(rec(p.goal).intent);
-    if ([intent.short, intent.long].some((g) => rec(rec(g).target).id === name)) redeal.add(String(p.id));
+    const words = [rec(p.goal).short, rec(p.goal).long].filter((g) => typeof g === 'string');
+    if ([intent.short, intent.long].some((g) => rec(rec(g).target).id === name) || (byWords && words.some((g) => byWords.test(g)))) redeal.add(String(p.id));
     return card;
   });
   if (redeal.size) {

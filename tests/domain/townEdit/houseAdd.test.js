@@ -5,7 +5,10 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
-import { pairedWorking } from '../../../src/domain/townEdit/houseWorking.js';
+import { pairedWorking, takeUnits } from '../../../src/domain/townEdit/houseWorking.js';
+import { catalogIdForName } from '../../../src/data/institutionalCatalog.js';
+import { eligibleCustomContent } from '../../../src/domain/customContentSchema.js';
+import { customContentReferencePack } from '../../fixtures/customContentReferencePack.js';
 import { seatInstitution, addRosters, ADDED_MARK } from '../../../src/domain/townEdit/houseAdd.js';
 import { institutionChoices } from '../../../src/domain/townEdit/institutionChoices.js';
 import { institutionSizes } from '../../../src/domain/townEdit/institutionSizes.js';
@@ -17,13 +20,22 @@ import { forgeTowns, frozenSave } from './townEditTowns.js';
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 let towns = [];
 
+/** The catalogue rows this program leaves out of every example and fixture, by their catalogue id. */
+const LEFT_OUT = new Set(['slave_market', 'slave_market_district']);
+/** Every catalogue row a town may be offered at a size ('all' for every size), the rows LEFT_OUT left out. */
+const offered = (town, size = town.tier) => institutionChoices(town, { size: size === 'all' ? null : size }).groups.flatMap((g) => g.rows)
+  .filter((x) => !LEFT_OUT.has(catalogIdForName(x.name)));
+const byName = (a, b) => (a.name < b.name ? -1 : 1);
+const middle = (rows) => rows.sort(byName)[Math.floor(rows.length / 2)];
 /** The add each town takes: the middle row, by name, of the rows at its size that fit and stand on no ladder with it. */
 function addPick(town) {
-  const rows = institutionChoices(town, { size: town.tier }).groups.flatMap((g) => g.rows)
-    .filter((x) => x.fit?.fits && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length && !/slave/.test(x.name))
-    .sort((a, b) => (a.name < b.name ? -1 : 1));
-  return rows[Math.floor(rows.length / 2)].name;
+  return middle(offered(town).filter((x) => x.fit?.fits && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length)).name;
 }
+/** The battery's new findings after a change, as the set of their paths. */
+const newFindingPaths = (before, after) => {
+  const seen = new Set(recordBatteryFindings(before).map((f) => JSON.stringify(f)));
+  return [...new Set(recordBatteryFindings(after).filter((f) => !seen.has(JSON.stringify(f))).map((f) => f.path))].sort();
+};
 const sum = (rows, key) => rows.reduce((a, r) => a + (Number(r[key]) || 0), 0);
 
 beforeAll(() => {
@@ -157,6 +169,10 @@ describe('add-institution (H1)', () => {
     expect(r.town.settlement.npcs.find((p) => p.id === person.id)).toEqual(person);
   });
 
+  it('no town\'s pick is a row left out by its catalogue id', () => {
+    for (const t of towns) expect(LEFT_OUT.has(catalogIdForName(t.name)), t.label).toBe(false);
+  });
+
   it('a row the town\'s size does not list is seated as the row of the nearest size that lists it', () => {
     const big = institutionSizes('Opera house');
     const seat = seatInstitution('Opera house', 'thorp');
@@ -164,5 +180,75 @@ describe('add-institution (H1)', () => {
     const small = institutionSizes('Local fence');
     const low = seatInstitution('Local fence', 'metropolis');
     expect(low.nativeTier ?? 'metropolis').toBe(small.sizes.includes('metropolis') ? 'metropolis' : small.largest);
+  });
+});
+
+describe('add-institution: the chair\'s word on (H1) of 23:04 UTC', () => {
+  /** U1, U2, (iii), (iv) and the receipt, for one add through the door; the set of new battery paths. */
+  function heldAdd(t, name) {
+    const r = applyTownChange(t.save, { kind: 'add-institution', name });
+    expect(r.ok, `${t.label} ${name}`).toBe(true);
+    const before = t.save.settlement;
+    const after = r.town.settlement;
+    expect(unlistedDifferences(before, after, r.delta), name).toEqual([]);
+    const added = new Set(r.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id));
+    expect(after.npcs.filter((p) => !added.has(p.id)), name).toEqual(before.npcs);
+    expect(applyTownChange(t.save, { kind: 'add-institution', name }), name).toEqual(r);
+    expect(sum(after.powerStructure.factions, 'power'), name).toBe(sum(before.powerStructure.factions, 'power'));
+    expect(sum(after.economicState.incomeSources, 'percentage'), name).toBe(sum(before.economicState.incomeSources, 'percentage'));
+    expect(after.generationCoherenceReceipt, name).toEqual(before.generationCoherenceReceipt);
+    return { r, paths: newFindingPaths(before, after) };
+  }
+
+  it('takeKeyed: a new item the stored record lacks and the first working holds is late', () => {
+    const line = (desc) => ({ institution: 'A house', name: 'A service', desc });
+    const { units } = takeUnits({ availableServices: { food: [] } }, { availableServices: { food: [line('one way')] } }, { availableServices: { food: [line('another')] } });
+    expect(units).toEqual([{ path: ['availableServices', 'food'], key: 'A house|A service', op: 'change', late: true, institution: 'A house' }]);
+  });
+
+  it('(a) an add the fit says does not fit at the town\'s own size, for a missing need, on a floor town', () => {
+    const t = towns.find((x) => x.seed === 'amend-m2-4');
+    const row = middle(offered(t.settlement).filter((x) => !x.fit.fits && x.fit.sizeSteps === 0
+      && x.fit.reasons.some((why) => why.code === 'needs-institution') && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length));
+    const { paths } = heldAdd(t, row.name);
+    expect(paths).toEqual([]);
+  });
+
+  it('(b) an add two sizes above the town\'s, on village/hills/river, seated out of its size', () => {
+    const t = towns.find((x) => x.label === 'village/hills/river');
+    const row = middle(offered(t.settlement, 'all').filter((x) => institutionSizes(x.name)?.smallest === 'city'
+      && !x.absorbs.takesIn.length && !x.absorbs.takenInBy.length));
+    const { r, paths } = heldAdd(t, row.name);
+    const seat = r.town.settlement.institutions.find((i) => i.name === row.name);
+    expect([seat.outOfTier, seat.nativeTier]).toEqual([true, 'city']);
+    expect(paths).toEqual([]);
+  });
+
+  it('(c) an add on a ladder with an institution the town holds: today it is seated beside it and nothing is taken in', () => {
+    const t = towns.find((x) => x.label === 'town/riverside/road');
+    const row = offered(t.settlement, 'all').filter((x) => x.absorbs.takesIn.length).sort(byName)[0];
+    const { r, paths } = heldAdd(t, row.name);
+    for (const held of row.absorbs.takesIn) expect(r.town.settlement.institutions.some((i) => i.name === held.name), held.name).toBe(true);
+    expect(paths).toEqual([]);
+  });
+
+  it('custom content: a town that holds custom content is refused with custom_content_held, and nothing is written', () => {
+    const settlement = generateSettlementPipeline({ settType: 'town', tradeRouteAccess: 'crossroads', terrainOverride: 'plains' }, null,
+      { seed: 'reference-pack-town', customContent: eligibleCustomContent(customContentReferencePack(), { tier: 'town' }) });
+    const save = frozenSave(settlement);
+    expect(applyTownChange(save, { kind: 'add-institution', name: 'Pawnbroker' })).toEqual({ ok: false, code: 'custom_content_held' });
+    const house = settlement.institutions[0].name;
+    expect(applyTownChange(save, { kind: 'remove-institution', name: house })).toEqual({ ok: false, code: 'custom_content_held' });
+  });
+
+  it('SEAT PARITY: the seat equals the forge\'s own forced institution key by key, but the editor\'s mark and the desc\'s variant', () => {
+    for (const [name, size] of [['Pawnbroker', 'village'], ['Opera house', 'village'], ['Smuggling operation', 'town']]) {
+      const seat = seatInstitution(name, size);
+      const forged = generateSettlementPipeline({ settType: size, _institutionToggles: { [`${size}::${seat.category}::${name}`]: { require: true } } }, null,
+        { seed: `parity-${name}`, customContent: {} }).institutions.find((i) => i.name === name);
+      expect(forged, name).toBeTruthy();
+      const keys = [...new Set([...Object.keys(forged), ...Object.keys(seat)])].filter((k) => k !== ADDED_MARK && k !== 'desc');
+      expect(Object.fromEntries(keys.map((k) => [k, seat[k]])), name).toEqual(Object.fromEntries(keys.map((k) => [k, forged[k]])));
+    }
   });
 });

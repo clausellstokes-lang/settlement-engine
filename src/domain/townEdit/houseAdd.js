@@ -4,7 +4,8 @@
  * THE CHANGE: `{ kind: 'add-institution', name }`, `name` one name of the catalogue, of any size. A name the town's
  * size does not list is seated as the catalogue's row of the NEAREST size that lists it (TOWN FIT 1's
  * `institutionSizes`, the one reading of the sizes). Refused only where the town already holds an institution of that
- * name (`institution_held`, D2) or the catalogue holds no such name (`unknown_institution`); NEVER for not fitting.
+ * name (`institution_held`, D2) or the catalogue holds no such name (`unknown_institution`), and a town that holds
+ * custom content (`custom_content_held`: the working cannot carry it); NEVER for not fitting.
  *
  * WHAT IT DOES:
  *   1. seats the row as the simulator seats a forced institution (`source: 'forced'`, `forcedByToggle: true`, its
@@ -21,7 +22,7 @@
  */
 import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
 import { institutionSizes } from './institutionSizes.js';
-import { pairedWorking, lateInstitutions, sameJson } from './houseWorking.js';
+import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
 import addPerson from './addPerson.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -170,6 +171,7 @@ export function powersLeft(settlement) {
  */
 function apply(settlement, change) {
   const name = typeof change.name === 'string' ? change.name : '';
+  if (holdsCustomContent(settlement)) return { ok: false, code: 'custom_content_held' };
   const roster = list(settlement.institutions);
   if (roster.some((i) => String(i.name ?? '') === name)) return { ok: false, code: 'institution_held' };
   const seat = seatInstitution(name, String(settlement.tier || 'town'));

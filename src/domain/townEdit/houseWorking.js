@@ -23,6 +23,7 @@
  * Nothing here reads the store, the browser, the network or a clock.
  */
 import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
+import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -54,6 +55,29 @@ export function sameJson(a, b) {
     if (!sameJson(ar[k], br[k])) return false;
   }
   return true;
+}
+
+/**
+ * Does the town hold custom content? The working runs with no custom content (`customContent: {}`), so a kind that
+ * stands on it refuses such a town (`custom_content_held`, the chair's word on (H1) of 23:04 UTC). Read from the
+ * record's own marks: the provenance of its custom content (`customContentProvenance`), the custom land of its
+ * settings (`config.nearbyResourcesCustom`), and any object of the record a custom definition materialized
+ * (`isMaterializedCustomContent`: an institution, a service line, a trade good's endpoint, a resource's definition, a
+ * power, a crisis). The trace is not read.
+ * @param {Rec} settlement
+ * @returns {boolean}
+ */
+export function holdsCustomContent(settlement) {
+  if (settlement.customContentProvenance) return true;
+  const land = rec(settlement.config).nearbyResourcesCustom;
+  if (Array.isArray(land) && land.length) return true;
+  const walk = (/** @type {unknown} */ v) => {
+    if (Array.isArray(v)) return v.some(walk);
+    if (!v || typeof v !== 'object') return false;
+    if (isMaterializedCustomContent(v)) return true;
+    return Object.values(v).some(walk);
+  };
+  return Object.entries(settlement).some(([key, value]) => key !== 'simulationTrace' && walk(value));
 }
 
 /** The steps that would set the roster again; after each, the held roster is put back. */
@@ -235,7 +259,7 @@ function takeKeyed(s, a, b, l, path, keyOf, out) {
     const placed = next.findIndex((x) => keyOf(rec(x)) === k);
     if (placed >= 0) { at = placed; continue; }
     if (am.has(k) && sameJson(am.get(k), item)) continue;
-    out.push({ path, key: k, op: am.has(k) ? 'change' : 'add', late: false, institution: institutionOf(item) });
+    out.push({ path, key: k, op: am.has(k) ? 'change' : 'add', late: lm.has(k), institution: institutionOf(item) });
     next.splice(at + 1, 0, copy(item));
     at += 1;
   }
