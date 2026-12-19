@@ -78,11 +78,12 @@
 @media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4); } }
 
 /* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
-   folding the entry's own text. Built by `compendium/CompendiumRoll.jsx`. The row carries one fact (the size)
-   under the roll's head. The index by class is no longer drawn in the sheet: its classes are the page's bookmark
-   (section D below). ---- */
+   folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
+   The row carries one fact (the size) under the roll's head; the index carries each class's count. ---- */
 .sg .cx-lead { margin: 0 0 var(--space-6); }
 .sg .cx-lead p { margin: 0 0 var(--space-2); }
+.sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary); margin-left: 0.4em; }
 .sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
 .sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
@@ -122,54 +123,3 @@
   .sg .sg-fields.cx-side > div { grid-template-columns: 112px 1fr; column-gap: var(--space-3); row-gap: 0; }
   .sg .sg-fields.cx-side > div.cx-long { grid-template-columns: 1fr; row-gap: var(--space-1); }
 }
-
-/* ---- D. THE BOOKMARK (TOWN FIT 3, unit B; `compendium/CompendiumBookmark.jsx`): the section page's classes in the form
-   of the dossier's bookmark (organic/dossierRail.css and organic/sectionList.css, never changed or copied whole): where
-   the window holds it beside the reading sheet (70rem and wider: the sheet's 666 px and a box of 12rem with its 2rem of
-   room on each side), a box outside the sheet, hung from a pin of no size at the sheet's left edge and sticky under the
-   site's header, its head line "Jump to" over the list, the entry on show in the names' ink, bold; narrower, the one row
-   "Jump to" docked under the site's header. THE SHEET DOES NOT MOVE: the pin has no width and no height, and the box
-   stands outside the sheet. No filled box, icon, stripe, pill, corner or shadow; the paper is the page's own tone. ---- */
-.sg .cx-bm-pin { display: none; }
-.sg .cx-bm-row {
-  position: sticky; top: var(--sf-header-h, 0px); z-index: 2; display: flex; align-items: center; min-height: 2.75rem;
-  margin: 0 0 var(--space-5); background-color: var(--sem-page-bg); border-bottom: 1px solid var(--oc-ink-hairline);
-}
-.sg .cx-bm-row__line { position: relative; display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
-.sg .cx-bm-row__line::after {
-  content: '\25B4'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
-  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary);
-}
-.sg .cx-bm-row__label { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-secondary); white-space: nowrap; }
-.sg .cx-bm-row__select {
-  appearance: none; -webkit-appearance: none; display: block; flex: 1 1 auto; min-width: 0; min-height: 2.75rem; margin: 0;
-  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
-  font-family: 'Lora', Georgia, serif; font-size: 16px; color: var(--oc-ink-strong); text-overflow: ellipsis;
-}
-/* A press lands the class's heading below the site's header, and below the docked row where it shows. */
-.sg section > h2[id^="class-"] { scroll-margin-top: calc(var(--sf-header-h, 0px) + 2.75rem + var(--space-4)); }
-@media (min-width: 70rem) {
-  .sg .cx-bm-row { display: none; }
-  .sg section > h2[id^="class-"] { scroll-margin-top: calc(var(--sf-header-h, 0px) + var(--space-4)); }
-  .sg .cx-bm-pin {
-    display: block; position: sticky; top: calc(var(--sf-header-h, 0px) + var(--space-5)); z-index: 2;
-    width: 0; height: 0; margin: 0 0 0 calc(0px - (var(--space-8) + var(--space-2)));
-  }
-  .sg .cx-bm {
-    position: absolute; top: 0; right: 0; width: 12rem; box-sizing: border-box; padding: 0 1.5rem 0.25rem;
-    max-height: calc(100vh - var(--sf-header-h, 0px) - var(--space-5) * 2); overflow-y: auto;
-    background-color: var(--sem-page-bg);
-  }
-  .sg .cx-bm__head {
-    margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--oc-ink-hairline);
-    font-family: 'Nunito', system-ui, sans-serif; font-size: 15px; font-weight: 700; color: var(--oc-ink-secondary); white-space: nowrap;
-  }
-  .sg .cx-bm__list ol { list-style: none; margin: 0; padding: 0.75rem 0; }
-  .sg .cx-bm__list a {
-    display: block; padding: 0.3rem 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 15px; line-height: 1.35;
-    color: var(--oc-ink-body); text-decoration: none;
-  }
-  .sg .cx-bm__list a:hover { text-decoration: underline; text-decoration-color: var(--oc-ink-hairline); text-underline-offset: 0.16em; }
-  .sg .cx-bm__list a[aria-current] { color: var(--oc-ink-deepest); font-weight: 700; }
-}
-@media print { .sg .cx-bm-pin, .sg .cx-bm-row { display: none !important; } }

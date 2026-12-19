@@ -5,7 +5,6 @@
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
 import { Fragment } from 'react';
 import { slugify } from '../../kernel/slugify.js';
-import { useBookmarkItems } from './CompendiumBookmark.jsx';
 //
 // SEARCH: the panel's in-place filter (CompendiumPanel.jsx, `data-compendium-filter-root`) keeps or hides
 // each child of the page whole. A class is a `section` (its h2 and its roll: two children), so a search
@@ -16,17 +15,21 @@ import { useBookmarkItems } from './CompendiumBookmark.jsx';
 export const classAnchor = (word) => `class-${slugify(word)}`;
 
 /**
- * The index: its items, one to each class's heading, in the page's order, HANDED TO THE PAGE'S BOOKMARK
- * (CompendiumBookmark.jsx; TOWN FIT 3, unit B, the owner's word in the chair's order of 23:41 UTC on 2026-12-18: the row
- * of classes with their counts goes, the bookmark doing the same thing). It draws nothing in the sheet. An item's
- * `count` is no longer printed (the bookmark's entries are the words alone; the count line keeps the page's figure);
- * `whole` (the A to Z's) is kept in the call's shape and changes nothing: the bookmark lists the classes that hold a row
- * now on every page.
+ * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
+ * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
+ * An index whose items narrow with the search (every section's but the A to Z's, which passes `whole`) is kept by the
+ * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With no items it is not
+ * kept, and the filter hides it as before.
  */
-// eslint-disable-next-line no-unused-vars -- `whole` stays in the callers' shape (their files are not this unit's)
 export function SectionIndex({ label, items, whole = false }) {
-  useBookmarkItems(label, items);
-  return null;
+  return (
+    <nav className="sg-index" aria-label={label} data-filter-keep={whole || !items.length ? undefined : ''}>
+      {items.map(({ id, word, count }) => (
+        <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
+          {count != null && <span className="cx-count">{count}</span>}</span>
+      ))}
+    </nav>
+  );
 }
 
 /**

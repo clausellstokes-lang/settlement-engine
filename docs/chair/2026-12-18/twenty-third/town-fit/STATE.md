@@ -1,6 +1,8 @@
-# TOWN FIT: STATE (TOWN FIT 1, then TOWN FIT 2, then TOWN FIT 3)
+# TOWN FIT: STATE (TOWN FIT 1, then TOWN FIT 2, then TOWN FIT 3, then TOWN FIT 4)
 
-Seat now: TOWN FIT 3, seated at about 23:22 UTC on 2026-12-18 from the tip `26ec615c2ef0e71910ff261e00573875a3999fc0`
+Seat now: TOWN FIT 4, seated at about 00:29 UTC on 2026-12-19 from the tip `095f4e3327dee41da7cdf85eedd9781162e16250`
+(TOWN FIT 3's close), by START-SUCCESSOR.txt (sha256 `53f5e946...47f2`, matched); TOWN FIT 1's start file binds it.
+Seat before it: TOWN FIT 3, seated at about 23:22 UTC on 2026-12-18 from the tip `26ec615c2ef0e71910ff261e00573875a3999fc0`
 (TOWN FIT 2's close), by START-SUCCESSOR.txt (sha256 `53f5e946...47f2`, matched); TOWN FIT 1's start file binds it.
 Seat before it: TOWN FIT 2, seated at about 21:35 UTC on 2026-12-18 from the tip `a387a07eed32c0cb201cf1f2f6c638045d51a3dd`
 (TOWN FIT 1's close), by START-SUCCESSOR.txt (sha256 `53f5e946...47f2`, matched); TOWN FIT 1's start file binds it.
@@ -28,7 +30,8 @@ record (sha256 `5f8a4c9d69ffd2adf4e82cc1c7235fd278f1d4f81a6b87ff96db9579d385943a
 | (F7) the goods' words as RULED at 22:55 UTC ("exports"), and (d) the fit as an IMPORT with its words drafted | built, cases green, plants shown | `e7a744a24` |
 | (F7) (d) RULED at 23:11 UTC as built; the import's words as ruled and the import's warning, with its one key on the allow row | built, cases green, plants shown | this push |
 | THE KINDS TO COME: A MEASURE (the chair's point 3 of 23:11 UTC; its four points of 23:21 UTC) | MEASURED (TOWN FIT 3): `MEASURE-KINDS.md` beside this file, with `scripts/kinds-lib.mjs`, `k-crisis.mjs`, `k-steps.mjs`, `k-people.mjs`, `k-readers.mjs`, `k-goods.mjs`; the answers sent to the chair by message; nothing under `src` changed | `148f2aa41` |
-| UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | BUILT (TOWN FIT 3): cases green, red first on the base, a plant shown; pictures under `pictures/bookmark/`; NOT YET READ BY THE CHAIR | this push |
+| UNIT B, the Compendium's bookmark, then the row goes (the chair's order of 23:41 UTC) | BUILT (TOWN FIT 3) at `095f4e3327dee41da7cdf85eedd9781162e16250`, then TAKEN BACK on the owner's word (unit R below); its pictures stand under `pictures/bookmark/`, marked as taken back | `095f4e332` |
+| UNIT R, unit B taken back (the chair's word of 00:28 UTC on 2026-12-19) | BUILT (TOWN FIT 4): the six files under `src/` and `tests/` equal to `f37b2ccad`; cases green | this push |
 | UNIT F, the folds' triangle (the chair's order of 23:41 UTC) | NOT BEGUN: the successor's first unit | |
 
 ## THE FUNCTIONS, IN PLAIN WORDS (for the pages' builder and the institutions' builder)
@@ -600,7 +603,24 @@ Red on the base as well (run in a scratch worktree at `6cfc7a8a1`, before (F4)),
 the record); in the lint, `errorCopyBaseline`, `oneList.walker`, `sourceCitationIntegrity.walker` and the styleLaw
 case "the allow-list holds no dead key". Each with the same count of failures with and without this unit.
 
-## UNIT B, THE COMPENDIUM'S BOOKMARK (TOWN FIT 3), IN PLAIN WORDS
+## UNIT R, UNIT B TAKEN BACK (TOWN FIT 4; the chair's word of 00:28 UTC on 2026-12-19)
+
+THE OWNER, at about 00:27 UTC on 2026-12-19: the bookmark is for the dossier only; the page that should get one is the
+page on which a maker adds an institution to a town, in a town's Edit mode, which a later builder builds. THE
+COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS. The misreading was the chair's (O1 below).
+
+- The six files unit B changed under `src/` and `tests/` are returned to `f37b2ccad` by one new commit on top (no
+  history rewritten): `src/components/CompendiumPanel.jsx`, `src/components/compendium/CompendiumRoll.jsx`,
+  `src/styles/compendiumPage.css`, `tests/ui/compendiumGrammar.test.jsx`, `tests/ui/compendiumSizeFilter.test.jsx`,
+  and `src/components/compendium/CompendiumBookmark.jsx`, which goes.
+- THE PROOF: `git diff f37b2ccad HEAD -- src tests` prints nothing. The cases unit B re-pointed stand again letter for
+  letter as first written. Run by name after: `compendiumGrammar` 42 of 42, `compendiumSizeFilter` 10 of 10 (STATE's
+  figure for (F4)), `compendiumInstitutionsPage` 5 of 5; each green by name as STATE records them before unit B.
+- UNIT B'S SOURCE STANDS IN HISTORY at `095f4e3327dee41da7cdf85eedd9781162e16250`, for the builder of the adding page
+  to draw from; its description below is kept as history. `pictures/bookmark/` pictures a thing taken back, and its
+  README says so in its first line.
+
+## UNIT B, THE COMPENDIUM'S BOOKMARK (TOWN FIT 3), IN PLAIN WORDS (TAKEN BACK BY UNIT R; HISTORY)
 
 - NEW FILE `src/components/compendium/CompendiumBookmark.jsx`. The panel wraps a section page's filter root in it
   (`CompendiumPanel.jsx`, the grammar's section frame). It draws, in the sheet, a pin of no size and in it the box:
@@ -643,6 +663,15 @@ case "the allow-list holds no dead key". Each with the same count of failures wi
 - STORED PICTURES OR SIZES THAT WOULD MOVE: none known; no browser spec was run.
 
 ## RESUME PLAN
+
+TOWN FIT 4 (seated 00:29 UTC on 2026-12-19) BUILT UNIT R: unit B is taken back on the owner's word (see UNIT R above;
+THE COMPENDIUM HAS NO BOOKMARK AND KEEPS ITS ROW OF CLASSES WITH THEIR COUNTS; point 2's UNIT B and its PICTURES' line
+"on a phone the docked row opened" are overruled). UNIT F (point 2) IS NEXT, then ONE MEASURE in STATE for the builder
+of the adding page (how a caller would draw a section's roll without `SectionIndex`'s row, with its classes handed to a
+bookmark of the caller's: which part, which prop, and what the roll lacks for it today), nothing built. UNIT F's
+pictures: Institutions at rest from the top (the row of classes with their counts in both), one row open among folded
+rows, A to Z, one more section; before beside after at 1440 and 390. UNIT F's message, with the two shas, the
+pictures' paths and the census, ends the turn.
 
 TOWN FIT 3 MEASURED THE KINDS TO COME (`MEASURE-KINDS.md`, at `148f2aa41`) and sent the chair its answers; THE CHAIR'S
 RULING ON THE KINDS COMES LATER, AND NOTHING OF THEM IS BUILT BEFORE IT. TOWN FIT 3 BUILT UNIT B (this push) AND CLOSED

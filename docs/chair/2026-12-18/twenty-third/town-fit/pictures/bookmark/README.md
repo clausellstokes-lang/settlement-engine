@@ -1,5 +1,7 @@
 # The Compendium's bookmark (TOWN FIT 3, unit B)
 
+TAKEN BACK: these pictures show a thing taken back on the owner's word (TOWN FIT 4, unit R); the Compendium has no bookmark.
+
 Taken from this lane's own build (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and at 390 by 844, two
 pixels to a point. Each name says the section page, the width, and whether it is before the change or after it.
 

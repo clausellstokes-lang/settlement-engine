@@ -10,7 +10,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent, within } from '@testing-library/react';
 import { InstitutionsTab } from '../../src/components/compendium/CatalogTabs.jsx';
-import CompendiumBookmark from '../../src/components/compendium/CompendiumBookmark.jsx'; // TOWN FIT 3, unit B: the page's bookmark, which the index's items reach
 import { distinctInstitutions, institutionAnchor } from '../../src/components/compendium/institutionSearchEntries.js';
 import { institutionSizes } from '../../src/domain/townEdit/institutionSizes.js';
 import { sizeSpan } from '../../src/copy/townFit.js';
@@ -19,10 +18,7 @@ afterEach(cleanup);
 
 const rowsOf = (c) => [...c.querySelectorAll('ul.cx-roll > li[id^="inst-"]')];
 const countLine = (c) => Number(c.querySelector('.cx-lead strong').textContent);
-// TOWN FIT 3, unit B: the index's counts are no longer printed (the owner's word); re-pointed to the rows displayed under the
-// classes the page's bookmark lists (was: the sum of the counts beside the index's classes).
-const shownEl = (el) => { for (let e = el; e; e = e.parentElement) if (e.style?.display === 'none') return false; return true; };
-const indexSum = (c) => [...c.querySelectorAll('nav.cx-bm__list a')].reduce((sum, a) => sum + [...c.querySelector(`h2[id="${a.getAttribute('href').slice(1)}"]`).parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl).length, 0);
+const indexSum = (c) => [...c.querySelectorAll('nav.sg-index .cx-ix')].reduce((sum, el) => sum + (Number((el.textContent.match(/(\d+)\s*$/) || [])[1]) || 0), 0);
 const press = (c, word) => fireEvent.click(within(c.querySelector('.cx-filters')).getByRole('button', { name: word }));
 
 describe('the size line and the people line', () => {
@@ -58,7 +54,7 @@ describe('the filter by size', () => {
     expect(countLine(container)).toBe(282);
   });
   it.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a size keeps each entry listed at it (%s)', (size) => {
-    const { container } = render(<CompendiumBookmark><InstitutionsTab search="" /></CompendiumBookmark>);
+    const { container } = render(<InstitutionsTab search="" />);
     const word = { thorp: 'Thorpe', hamlet: 'Hamlet', village: 'Village', town: 'Town', city: 'City', metropolis: 'Metropolis' }[size];
     press(container, word);
     const want = distinctInstitutions().filter((i) => institutionSizes(i.name).sizes.includes(size)).map((i) => institutionAnchor(i.name));
@@ -70,7 +66,7 @@ describe('the filter by size', () => {
     expect(rowsOf(container)).toHaveLength(282);
   });
   it('the search and the filter narrow together', () => {
-    const { container } = render(<CompendiumBookmark><InstitutionsTab search="guild" /></CompendiumBookmark>);
+    const { container } = render(<InstitutionsTab search="guild" />);
     const searched = rowsOf(container).map((li) => li.id);
     press(container, 'Metropolis');
     const both = rowsOf(container).map((li) => li.id);
