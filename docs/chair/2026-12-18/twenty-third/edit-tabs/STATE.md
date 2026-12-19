@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, at work: M1, J4b-2 (iii) and M1b pushed)
+# EDIT TABS: STATE (EDIT TABS 4, at work: M1, J4b-2 (iii), M1b and the page's final merge pushed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -89,6 +89,13 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   page's lane at `c6a8740e11d9` itself (run by name there): `wordsBuildC.pins` "after-base: site-library-2026-12" and
   `dossierFrameSwitch` two (the owner's verbs counted on a page whose bookmark now hides two lines); `dossierRailLive` now green.
   The server's files with the carry's case: 540 of 543, the same three red as at M1 (unit R).
+- THE PAGE'S LANE, FINAL (EDIT TABS 4; the chair's message of 06:45 UTC: EDIT PAGE 6 closed at `074ab3f8402e`, a descendant of
+  `c6a8740e11d9`): one plain merge, no file met by hand. By name after it: point 1's files with `editPagePreview` (17) and
+  `editPageSharing` (25): 67 files, 875 of 884. Red as before: `powerTabSwitch` three, `sectionListLive` "mounted by",
+  `wordsBuildC.pins` site-library, `dossierFrameSwitch` two. NEW, A RED OF THE MERGE (green on `074ab3f8402e` alone, run by name):
+  `editPagePreview` (b) and (c), both ways: the preview's census of controls meets the bookmark's jump field, drawn on every dossier
+  page by this lane's J6 (`src/components/organic/SectionList.jsx`, the line `const listed = dossier || ...`), and names it no
+  kind. Named to the chair; nothing changed (the case is the page's).
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -859,7 +866,7 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
 2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-15 that name EDIT TABS, the section links or
    the Power page, in `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
 3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`). (M1b) DONE: `d5403bded7` (server at
-   `63dfe94199d2`), `6c7bac6649` (page at `c6a8740e11d9`). THE PAGE'S LANE COMES ONCE MORE, on the chair's message, with the preview.
+   `63dfe94199d2`), `6c7bac6649` (page at `c6a8740e11d9`). THE PAGE'S LANE FINAL at `074ab3f8402e` (merged; the chair's message of 06:45 UTC). Nothing more is merged.
 4. (J4b-2) PART (iii) PUSHED (the carry's agreement case); (i) red, its text under FOR THE SERVER'S NEXT UNIT, not pushed; (ii) red
    on one row, not pushed, sent to the chair; (a) NOT BUILT, waiting for the chair's table by message. The order as given: (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
    which comes BY MESSAGE ONLY and goes into no pushed file beyond the case; a row where the built site disagrees: change nothing of
