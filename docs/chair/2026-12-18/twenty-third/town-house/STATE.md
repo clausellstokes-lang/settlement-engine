@@ -62,7 +62,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 27. TOWN HOUSE 5, (A) THE CRISIS'S SECOND UNIT MEASURED, by message (below). 28. TOWN HOUSE 5, (B1) THE PLAIN MERGE of
     `lane/town-people-2026-12-18` at `12cd8b0fd8cddcdc39c59c530d9438dc005c1503` (below, THE SECOND JOIN): `1842658445ba`.
     29. TOWN HOUSE 5, (B2) THE CRISIS'S SECOND UNIT (below): `950a5bc96452`. READ BY THE TOWN CHAIR: STANDS, choices 38 to
-    41 stand. 30. TOWN HOUSE 5, THE APP'S TOWNS EDITABLE (below, the town chair's word of 06:09 UTC): this push.
+    41 stand. 30. TOWN HOUSE 5, THE APP'S TOWNS EDITABLE (below, the town chair's word of 06:09 UTC): `54f21f6507e5`,
+    READ WHOLE, STANDS. 31. TOWN HOUSE 5, THE WORKING COPY ARMS THE PAYLOADS (below, the word of 07:04 UTC): this push.
 26. TOWN HOUSE 4 CLOSED (the town chair's word of 03:49 UTC; the crisis kinds and the goods unit read and standing): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
@@ -375,6 +376,25 @@ CORRECTS (i) above in two places, by run on village/hills/river through the real
 carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and still obeyed), a local save and list,
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
+
+## THE WORKING COPY ARMS THE PAYLOADS (TOWN HOUSE 5, the town chair's word of 07:04 UTC), as built
+
+THE FAULT (found by the pages' builder): on a town opened by its address every kind came back `kind_failed` through the
+working copy. MEASURED, red first: a town under the living-content law (`config._livingContentLawVersion: 2`, as every
+town the app forges carries) fails in the bare door with `kind_failed`, detail "roster payload not loaded"
+(`livingContentSeam.js :: livingContentRosterFor`), and through `applyTownEditChange` likewise. The door stays pure and
+synchronous. CURE, `src/store/townEditSession.js :: loadDoor` alone (the people's file, this lane's by the join): the
+real door's load first awaits `densityCreateBoundary.js :: loadGenerationLawPayloads` by a dynamic import, then imports
+the door; a failed load is asked again at the next change (`door_unavailable` as before). A door handed in for a case
+is not armed (cases only). CASE `tests/store/townEditSessionPayloads.test.js` (1, its own file so the payload's slot
+starts empty): the bare door fails unarmed; the working copy arms the payload and the change stands. RED FIRST on
+`54f21f6507e5`; PLANT (the loader skipped) red; sha256 `07741301...c1bd` equal after. GREEN BY NAME:
+`townEditSession.test.js`, `townEditSessionLazy.test.js` (the lazy pin stands), `vendorPdfLazy.test.js`.
+A RED THAT STANDS ON THE LANE BEFORE THIS PUSH, NOT REPAIRED (a file not this lane's; sent to the town chair):
+`tests/lint/densityCreateBoundary.walker.test.js` > "every module that reaches the pipeline is classified" names
+`src/domain/townEdit/houseWorking.js` (red at `54f21f6507e5` too; the hook did not stop the earlier pushes). The row it
+asks for, in `src/domain/density/densityCreateBoundary.js :: PIPELINE_REACHERS`: class DERIVED (the working re-works
+an existing town from its own record and mints no law), `payloadAwaitedBy: ['src/store/townEditSession.js']`.
 
 ## THE APP'S TOWNS EDITABLE (TOWN HOUSE 5, the town chair's word of 06:09 UTC), as built
 
@@ -1023,12 +1043,14 @@ None.
 ## RESUME PLAN
 
 TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28, `1842658445ba`);
-(B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30). NEXT: the town chair's word. OPEN, NOTHING BUILT: a mint's add for a raised
+(B2) THE CRISIS'S SECOND UNIT (push 29, READ, STANDS); THE APP'S TOWNS EDITABLE (push 30, READ, STANDS); THE WORKING COPY ARMS THE PAYLOADS (push 31).
+NEXT: the town chair's word; OPEN: the walker's row for houseWorking.js (above, a file not this lane's). OPEN, NOTHING BUILT: a mint's add for a raised
 power only a mint faces (`power_faces_not_made`, one case on the fourteen towns), which needs a power-face branch in the
 people's add (their file); the role_empty roles of an added crisis (4) are the cast's own absences, not measured
 further. Cases to run first, by name: every file under `tests/domain/townEdit/` (32 files) with
 `tests/store/townEditSession.test.js`, `tests/build/townEditSessionLazy.test.js`, `tests/build/vendorPdfLazy.test.js`
-and `tests/lint/entropyRootCensus.walker.test.js`: 634 passed, 28 skipped.
+and `tests/lint/entropyRootCensus.walker.test.js`: 634 passed, 28 skipped; with
+`tests/store/townEditSessionPayloads.test.js` (1). KNOWN RED: `tests/lint/densityCreateBoundary.walker.test.js` (above).
 
 TOWN HOUSE 4 CLOSED near its line (the town chair's word of 03:49 UTC). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE:
 1. (T) AND (T2) ARE PAUSED. (T) stands as pushed (`4af6b4d38fc0`). THE TWENTY-THIRD CHAIR'S RULING OF 03:36 UTC, as

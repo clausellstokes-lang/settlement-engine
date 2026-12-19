@@ -61,13 +61,22 @@ export const TOWN_EDIT_KEY = 'townEdit';
 
 /** @type {Promise<{applyTownChange: TownDoor}>|null} */
 let doorPromise = null;
-/** The door, asked for at the first change; a failed load is asked for again at the next. */
+/**
+ * The door, asked for at the first change; a failed load is asked for again at the next. The simulator's lazy
+ * payloads are armed first (densityCreateBoundary.js :: loadGenerationLawPayloads, as every module that can reach the
+ * simulator awaits them): the door is pure and synchronous, and a town born under a law whose payload is lazy (the
+ * living-content law) would otherwise fail in the working (TOWN HOUSE 5, the town chair's word of 07:04 UTC on
+ * 2026-12-19). Idempotent and memoized by the loader itself.
+ */
 function loadDoor() {
   if (!doorPromise) {
-    doorPromise = import('../domain/townEdit/door.js').catch((fault) => {
-      doorPromise = null;
-      throw fault;
-    });
+    doorPromise = import('../domain/density/densityCreateBoundary.js')
+      .then((boundary) => boundary.loadGenerationLawPayloads())
+      .then(() => import('../domain/townEdit/door.js'))
+      .catch((fault) => {
+        doorPromise = null;
+        throw fault;
+      });
   }
   return doorPromise;
 }
