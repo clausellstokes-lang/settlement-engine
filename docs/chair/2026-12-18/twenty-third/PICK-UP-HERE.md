@@ -100,3 +100,13 @@ by itself; the next chair rules on each step.
    11). The fix list's successor builds the section folds' removal first (point 5). How a chair's message reaches a
    builder (point 12). The tips and what is not yet read (point 13); what the chair owes, in order, and the state for
    a takeover (point 14).
+17. SINCE Z-17 (2026-12-19): READ Z-17 FIRST, THEN Z-16. MERGE 1 LANDED: the combined copy stands at round four and
+   the owner has seen it from the combined copy, with two faults named (point 1 and 2). Round five, the unique blots,
+   is named (point 3). The parchment's third try spreads to every paper by the chair's decision, the owner's to strike
+   (points 4 to 6). The preview is read whole and stands; its builder is closed (point 7). TWO SERVER GAPS OF EDIT
+   MODE were found, ruled and seated as EDIT MODE 12; the first is built, read whole and stands, the second is being
+   built and is read whole by the chair before it is merged (point 8). Edit mode is one branch and what is still open
+   on it, with what the merger will meet (point 9). The section folds are removed and wait for a round (point 10). The
+   town house is cured at a new sha that replaces the one Z-16 names (point 11). What the owner has been told and what
+   is owed in one line each (point 12); what is not read whole (point 13); the tips (point 14); what is owed in order,
+   the live sessions, and a correction of the chair's own (point 15).
