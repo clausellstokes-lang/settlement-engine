@@ -66,3 +66,28 @@ The local build has no server to keep a field, so the form's own failure line wo
 second after typing stops): the Description's pictures are taken before it runs, and no picture shows that line.
 Measured in the same run at both widths: the area at rest 101 px tall (four lines and its padding); the area holding the focus
 carries the same ring as the Summary (solid 3 px, the house's gold, 2 px off).
+
+## The secrets switch and the annals (EDIT PAGE 4, after U4-P and the annals unit; 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. On the phone, in (i) and (ii), the picture is scrolled to the secrets group, so the top of "Who can see this" (Public and
+   Private) is cut off under the site's fixed bar.
+2. The address shown is the local preview's (`localhost:4301`) and its slug a staged one; the town was never shared to a server.
+3. In (iv) the name-only event sits under the last dated event's rule with the people's gap above it, so on the phone it reads
+   as a line, a gap and then the name.
+4. Each state is STAGED: (i) to (iii) by setting the saved town's sharing fields in the browser's own saves (a local-data build,
+   a test maker by `settlement_mock_auth`, a town forged and saved); in (ii) one secret's eye is written shown in the saved
+   overrides. (iv) is the Gallery's page from a build configured with the mock backend's address, its read answered in the
+   browser by that same town with one event cut to its name, as the server's cut sends a closed card. No server was written to.
+
+`u4p-<desk|phone>-<what>-staged.jpg`, window captures from the BUILT site at 1440 by 900 and 390 by 844, and one contact sheet
+per width, `u4p-contact-sheet-desk.jpg` and `u4p-contact-sheet-phone.jpg`, each picture labelled. Checked in the same run: the
+pair as drawn (Yes and No pressed or not, No disabled on Private) and the annals' order; none of the pictured pages carries the
+institutions `slave_market` or `slave_market_district`, or the trade good `enslaved_people`.
+
+| `<what>` | what it shows |
+|---|---|
+| `switch-yes` | (i) "Hide all secrets" with Yes drawn: the stored switch is Yes and no secret's eye is open. |
+| `switch-no-eye-open` | (ii) No drawn over a stored Yes: one secret's eye is open. |
+| `switch-private-chosen` | (iii) Private chosen: Yes drawn, No not pressable, the private link's line. |
+| `annals-name-only-after-dated` | (iv) The History tab's annals on the Gallery's page: the event served by its name alone stands after every dated event, under no heading, with the people's gap above it. |

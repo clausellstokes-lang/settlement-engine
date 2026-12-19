@@ -226,6 +226,20 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   file); twelve plants in the form, each red, taken out with the file's sha256 equal (`5a34ea03...2144`). The neighbours by name:
   EPS 24, MSL 30, makerCommunity, shareSettingsWords, makerDescriptionPaper, editPageLockedShare and the kit's switch and eye files:
   green; lint clean on the two files.
+- THE CHAIR'S READING OF 02:29 UTC: U4-P READ WHOLE AND STANDS. EDIT PAGE 3's choices for striking ruled: the two tab lines beyond
+  the bound STAND; the roster A to Z STANDS; the people's filter and count STAND; the people's gap STANDS; UNIT D's rule darkening
+  under focus STANDS unless the owner strikes it on the picture; A NAME-ONLY EVENT FIRST IN THE ANNALS IS STRUCK.
+- UNIT A, THE ANNALS (EDIT PAGE 4, the chair's strike), BUILT `4dfeb87c`: a name-only event stands AFTER the dated annals, in the
+  record's order, under no heading, with the same gap above it as the people's names after the groups. The annals' line of
+  `HistoryTab.jsx` changed in place (the dated events by the page's own sort, a name-only one drawing nothing there; then the
+  name-only events of the record by `NameOnlyCards`), `NameOnlyCards` added to its import line; one rule in `nameOnlyCard.css`.
+  The map still runs over `sortedEvents`, so the name-list census keeps its ruled key. Case in `editPageNameOnly` (29 of 29), one
+  per reader's page (the Gallery's, the players', "Preview as reader" both ways), RED FIRST on `56336a0c` (4 red); two plants (the
+  name-only events drawn before the dated; the gap's rule out), each 4 red, the files' sha256 equal after. Every test file naming
+  `HistoryTab` or the name-only part (39) run: the reds are those of the base `56336a0c` (rawColorLiteral 858, styleShorthand,
+  dossierWordsHold, dossierStateProseProjection, silentFamilyRenders), none new.
+- PICTURES (EDIT PAGE 4, the chair's order of 02:29 UTC): `pictures/u4p-*` (eight window captures at 1440 and 390, two contact
+  sheets), STAGED; README section, faults first.
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -356,8 +370,8 @@ DRAFTED, for the chair:
 - The address is shown only for the way the town is shared now; choosing the other way shows its hint alone until the press.
 - Look (U2e): room under the presses (3rem), so they stand clear of the dark footer's edge.
 - Look: labels in the kit's small capitals; fields drawn as an underline; the form at most 40rem wide.
-- (EDIT PAGE 3, U3r) A name-only event stands where the page's own sort puts a card with no years (first in the annals); the sort
-  is not changed. A name-only power moves the roster to A to Z by the page's own rule for a row that prints no share. The people's
+- (EDIT PAGE 3, U3r) A name-only event first in the annals: STRUCK by the chair (02:29 UTC); built after the dated annals (UNIT A).
+  A name-only power moves the roster to A to Z by the page's own rule for a row that prints no share. The people's
   page filter narrows the names after the groups as it narrows the groups. The people's count in the head counts them too.
 - (EDIT PAGE 3, look) The people's names after the groups take a group's gap above them and the person row's padding.
 
@@ -393,8 +407,9 @@ DRAFTED, for the chair:
   - `src/components/new/tabs/PowerTab.jsx`: (1) in `ThePowers`, the first line inside `seatShownOf(powers).map(...)`; (2) in
     `TheFactions`, the first line inside `rosterShownOf(roster, settlement).map(...)`; (3) one import line at the file's end.
   - `src/components/new/tabs/HistoryTab.jsx`: (1) in `TensionRow`, its first line; (2) in `HistoryTab`, the `strip` line,
-    changed in place: the strip made of the open events; (3) the annals' map line, changed in place: a name-only event handed to
-    the part before `HistoryEventCard` (not inside it: its hooks forbid an early return); (4) one import line at the file's end.
+    changed in place: the strip made of the open events; (3) the annals' map line, changed in place (EDIT PAGE 4, UNIT A): the
+    dated events by `HistoryEventCard`, a name-only one drawing nothing there, then `<NameOnlyCards kind="event" ...>` over the
+    record's events, after them; (4) one import line at the file's end (`NameOnlyCards` added to it by UNIT A).
   - `src/components/new/tabs/OverviewTab.jsx`: (1) the Overview's tensions map line, changed in place; (2) one import line at
     the file's end.
 - `src/components/gallery/MakerSharing.jsx` (U4-P): the form reads the kit's `switchDrawn` and `overridesAfterSwitch` (the kit's
@@ -548,21 +563,22 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 4 AT WORK. Built and pushed by EDIT PAGE 4: UNIT M2 (the kit's lane merged at `72840eba`) and U4-P, in one push. Every
+EDIT PAGE 4 AT WORK. Built and pushed by EDIT PAGE 4: UNIT M2 (the kit's lane merged at `72840eba`) and U4-P, in one push
+(`56336a0c`, read whole by the chair and standing); then UNIT A (the annals, `4dfeb87c`) and the pictures, in a second push. Every
 unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE
 2 U2h to U2k and its cures (`385828f2`); EDIT PAGE 1 through U2g.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start files (EDIT PAGE 1's and
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
    `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 24, `tests/security/editPageLockedShare.test.jsx` 8,
-   `tests/security/editPageNameOnly.test.jsx` 25, `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx`
+   `tests/security/editPageNameOnly.test.jsx` 29, `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx`
    30, `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js`
    4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
    this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE (the seating of EDIT PAGE 4, point 5 (4)): the lines of `src/lib/gallery.js` for the
-   readers' pages, as the server's builder names them through the chair; then the pictures. The words of U5 (B) are the owner's:
+2. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE: the lines of `src/lib/gallery.js` for the readers' pages, as the server's builder
+   names them through the chair. UNIT A and its pictures are with the chair for reading. The words of U5 (B) are the owner's:
    none is built. Pictures: the README in `pictures/` says how each was staged (local-data build, `settlement_mock_auth`, a town
    forged and saved, fields staged in `dnd_settlement_saves`, the plan's lock as both `accessState` and `access_state`, a narration
    as `aiData.narrativeMode = 'narrated'`; the readers' pages from a build configured with the mock backend's address and its reads
