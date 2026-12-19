@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, closed at its line after unit P)
+# EDIT TABS: STATE (EDIT TABS 5, at work: units M2, C, R, READY)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -22,6 +22,13 @@ message: THIS LANE BECOMES THE ONE BRANCH OF EDIT MODE (the page, the other tabs
 in order: (M1) two plain merges; (J4b-2) the agreement case and three cases of the merged tree; (P) the readers' Power page where no
 power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on the chair's message naming the shas. THE OWNER'S RULE
 (about 04:50 UTC on 2026-12-19): nothing is built that was not ordered; a gap is closed by the smallest thing, named FOR STRIKING.
+
+
+EDIT TABS 5, the successor (security class by guarantee), seated 2026-12-19 at about 07:26 UTC from `729742ded6be` (read by name;
+one commit of EDIT TABS 4's STATE beyond the expected `a5ca24391bda`, the exception of its seating message), by `START-SUCCESSOR.txt`
+on the chair's record at `6e1819c1` (sha256 `53f5e946...47f2`, matched), with the chain before it and the chair's word of 07:26 UTC:
+four units in order, (M2) the server's lane at `fd678155438f` with the text case and the parity import, (C) the census line, (R)
+three reds, (READY). After READY only on the chair's word: (M3), unit P's pictures, the agreement row T2p.
 
 ## Where the lane stands
 
@@ -118,6 +125,10 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   (both branches): red on the base (the coup word drawn), green after; plant (`noShare` forced false) red; `PowerTab.jsx` sha256 equal
   after. The tab's 57 case files by name: 15 red, the same 15 red on the tip before the change (run there by name), none of this unit.
   PICTURES (1440 and 390, both states, a contact sheet): NOT TAKEN; left to the successor (RESUME PLAN).
+- UNIT M2 (EDIT TABS 5; the chair's word of 07:26 UTC on 2026-12-19, its seating message): ONE PLAIN MERGE of the server's lane
+  `lane/edit-mode-2026-12-17` at `fd678155438f` (E-R and L4; final for this join), no file met. With it (i) THE TEXT CASE
+  `tests/security/editTabsServerKinds.test.js`, the text under FOR THE SERVER'S NEXT UNIT with the one line changed by the chair's
+  ruling (an empty home read as an empty list: `home = m[2] ? m[2].split(',') : []`): green, 1 of 1.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -878,6 +889,23 @@ describe('L4: the server finds the parts the kit names, name for name', () => {
 Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT TABS 5 AT WORK (the chair's word of 07:26 UTC, newer than everything below where they differ). ORDER, each pushed alone:
+  (M2) DONE: the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, and (i) the text case `editTabsServerKinds` (green), pushed.
+       (ii) THE PARITY IMPORT: in `tests/security/editModeSharedCopy.pglite.test.js` the kit's `closedCardAddresses` and
+       `overridesAfterEye` imported (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of the copy. NEXT.
+       Then by name: `editModeSharedCopy`, `servedVeilWhole`, `editTabsCarryAgreement`, `editTabsAgreement`, `editTabsPowerNoShare`.
+  (C) `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
+      with the section links; the case's own plant after it (red), then green; SIGNED BY THE SEAT with the chair's word of 07:04 UTC.
+  (R) R1: the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
+      R2: in `tests/security/printedFiguresOnPlayersPage.test.js`, `NOT_A_POWER`, the one row for `src/components/editKit/editKitState.js`
+      holding `: [...rest, { address, hidden: true }];` (the chair's YES of 07:26 UTC; SIGNED BY THE SEAT); R3: `shareToGalleryReloadSeed`.
+  (READY) by name: point 1's files with `editPagePreview`, `editPageSharing`, the server's files with the carry's case; lint clean on
+      every changed file; FOR THE MERGER's SettlementDetail entry as the chair worded it; then ONE LINE "READY" to the chair.
+  OPEN, ONLY ON THE CHAIR'S WORD AFTER READY: (M3) a plain merge of the combined copy at a sha the chair names; unit P's pictures;
+      one row of the agreement case (the preview's answer, both ways, equals the readers' answer right after an update).
+  HELD, NOT THIS LANE'S: one row held for the server's unit (B), by message only.
+
 
 EDIT TABS 4 CLOSED AT ITS LINE after unit P (`2c7260fcc609`). THE CHAIR'S MESSAGES OF 06:33, 06:55 AND 07:04 UTC REACHED IT AFTER ITS
 CLOSE; THEIR ORDER, FOR A SUCCESSOR, IN THIS ORDER (each pushed alone; then ONE LINE "READY" to the chair with the full sha, what is red by
