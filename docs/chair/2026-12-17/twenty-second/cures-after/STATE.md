@@ -295,7 +295,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 48 | (this commit) | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
+| 49 | (this commit) | CURES AFTER 10: the pictures' README (the rows no picture carries, checked); STATE |
+| 48 | `c609ae9f72a3` | CURES AFTER 10: (b) measured: `writerReach`'s shapes and `pageCensus`'s P17, nothing re-recorded; STATE |
 | 47 | `3ba307a74d4b` | CURES AFTER 10: the merger's (21): the style law's allow list loses its two dead keys, red first, a plant; (22) measured; STATE |
 | 46 | `14d2a5bed911` | CURES AFTER 10: P2's remains: the nine scenes before beside after at 1440 and 390 with two contact sheets (`pictures/launch-p2/`), first paint beside the merged base's, the census's last column; STATE |
 | 45 | `c39425447112` | CURES AFTER 10: the chair's word (2): `look-buttons-guarantees`' launch skin case and `visual-polish` (a) each hold two branches, read in Node from the build's settings; STATE |
@@ -962,8 +963,8 @@ PUSH 46, THE CHAIR'S WORD (3): P2'S REMAINS.
   page. So the dialog was opened BEFORE from the frozen row's "Export PDF" (row 2, a gated Button), and AFTER that door is hidden and
   the dialog cannot be reached from a page drawn today: the after picture is the same row with nothing to press (row 39's OK in its
   own kind is held by its unit case). (iii) The Actions box on the maker's page holds "Share" alone, before and after. The rows
-  known by their catalogue ids: asked of the chair by message; nothing of the pictures was chosen to carry or leave any row of a
-  catalogue.
+  no picture carries: named by the chair at 02:21 UTC by id; the one town every scene draws holds none of them (searched by id and
+  by word); `pictures/launch-p2/README.md` says so (push 49).
 - (b) FIRST PAINT, once, `npx vite build` then `VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` in each tree: raw
   1,322,978 against the merged base's 1,322,866 (+112); gzip 415,798 against 415,781 (+17); Brotli 348,462 against 348,341 (+121);
   the engine chunk 950,002 in both. Ceilings 1,175,492 / 373,999 / 313,994 / 909,928, all four already red on the base (L25); none
