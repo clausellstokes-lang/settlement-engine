@@ -245,6 +245,12 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
 
 ## SIGNED BY THE SEAT (N-96), EDIT KIT 3
 
+- `tests/security/editKitSwitch.test.jsx`, re-aimed by the chair's ruling of 01:41 UTC, OLD beside NEW: the No case, OLD "every
+  secret's own writing taken out, shown and hidden, with every old true", NEW "only the secrets' own writings that read hidden go;
+  every shown writing and every old true stand, deep-equal; nothing else moves; twice equals once", with one case more (No then
+  Yes takes the kept shown writings and old trues out); the last close's cases, OLD the store's writer called, NEW the server's
+  writer called once with the row and Yes and the store laid only after it resolves, a rejecting writer laying nothing, and no
+  call from a card's eye, at a stored Yes, while a secret reads open, or on a private link.
 - `tests/store/updateSavedSettlementAllowlist.test.js`: its census `CENSUS_KEYS` gains `dossier_edits`, the row this lane's
   own key adds (the chair's word of 23:49 UTC).
 
@@ -436,7 +442,11 @@ J. DONE, each pushed alone, in this order: K6.1 (1) (a) to (d) with K6.1 (2) (`5
 K. (ii) THE SWITCH AS DRAWN (the chair's ruling of 01:13 UTC on 2026-12-19): BUILT, EDIT KIT 3, one push: `switchDrawn`,
    `overridesAfterSwitch`, the last close in the eye's door, and `cardEyeState` with the kit's `cardEye` (editKitState.js) and its
    drawing in PartMarks.jsx. Case `tests/security/editKitSwitch.test.jsx` 13, red first on `2f7ebf42`; eight plants, each red,
-   sha256 equal after. STILL ON THE CHAIR'S WORD AND NOT BEFORE (BY LABEL ONLY): (i) THE NAME RULE FOR THE MAKER'S WORDS, when
+   sha256 equal after. TWO CHANGES (the chair's ruling of 01:41 UTC), one push: (A) the last close writes the server's row
+   first, through `writeSwitchToRow(saveId, hideAll)` (`src/lib/dossierEdits.js`, the switch alone by the Sharing form's own
+   path), the hook's writer `setSwitch`, and lays the store only once it has resolved; (B) a press of No takes nothing from
+   readers before the update. Cases `editKitSwitch.test.jsx` 14 and `editKitSwitchWriter.test.js` 2, red first on `5cd86f03`;
+   six plants, each red, sha256 equal after. STILL ON THE CHAIR'S WORD AND NOT BEFORE (BY LABEL ONLY): (i) THE NAME RULE FOR THE MAKER'S WORDS, when
    the server's shape stands.
    Nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
    chair's message; it runs first, by name, all green at this push: tests/security/editKitCarry.test.js, editKitCarryFold.test.js,

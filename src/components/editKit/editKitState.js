@@ -4,7 +4,7 @@ import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
-import { saveDossierPart, setDossierEye } from '../../lib/dossierEdits.js';
+import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 
 /**
@@ -176,20 +176,22 @@ export function switchDrawn({ save, overrides, record, way }) {
 }
 
 /**
- * THE OVERRIDES AFTER A PRESS OF THE SWITCH (the same ruling): Yes takes out every secret's own writing that reads shown, and
- * every entry's old true; every hide stays, a secret's own included. No takes out every secret's own writing, shown and hidden,
- * and every entry's old true. Nothing else of the overrides changes; a row that holds nothing to take out comes back as it was
- * (unmarked where it was unmarked). The form writes the switch and these overrides in one update of the row.
+ * THE OVERRIDES AFTER A PRESS OF THE SWITCH (the same ruling, as changed at 01:41 UTC): Yes takes out every secret's own
+ * writing that reads shown, and every entry's old true; every hide stays, a secret's own included. No takes out only the
+ * secrets' own writings that read hidden; every shown writing and every old true stay until the next update. Nothing else of
+ * the overrides changes; a row that holds nothing to take out comes back as it was (unmarked where it was unmarked). The form writes the switch and these overrides in one update of the row.
  * @param {unknown} overrides @param {boolean} hideAll @returns {unknown}
  */
 export function overridesAfterSwitch(overrides, hideAll) {
   if (!isObj(overrides)) return overrides;
   const veil = readShareVeil(overrides);
-  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => isSecretAddress(d.address) && (hideAll ? !d.hidden : true);
+  // HIDING ACTS AT ONCE, SHOWING WAITS FOR THE UPDATE (the chair's ruling of 01:41 UTC): Yes takes the shown writings and the old
+  // trues out; No takes out only the hidden writings, so nothing leaves readers' pages before the next update
+  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden);
   const raw = veil.marked && Array.isArray(/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) ? /** @type {any[]} */ (/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) : [];
   const stored = raw.filter((d) => isObj(d) && typeof d.address === 'string' && typeof d.hidden === 'boolean');
   const dropDeltas = stored.some(goes);
-  const trueKeys = Object.keys(overrides).filter((k) => k !== VEIL_OVERRIDE_KEY && isObj(overrides[k]) && overrides[k].revealDm === true);
+  const trueKeys = hideAll ? Object.keys(overrides).filter((k) => k !== VEIL_OVERRIDE_KEY && isObj(overrides[k]) && overrides[k].revealDm === true) : [];
   if (!dropDeltas && !trueKeys.length) return overrides;
   /** @type {Record<string, unknown>} */
   const out = { ...overrides };
@@ -234,7 +236,7 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
 export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
-  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart }) {
+  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
   // makes no call. Another account signed in is no maker.
@@ -284,14 +286,19 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
       updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
       // THE LAST CLOSE (the chair's ruling of 01:13 UTC): a secret's own eye closed while the stored switch is No, and no secret's
       // own eye of the record open any more: the stored switch is written Yes, the hides untouched; a failure undoes nothing
+      // the server's row first, by the Sharing form's own path; the store is laid only once the server has answered, so the page
+      // never says Yes while the server says No; a refusal lays nothing, undoes nothing and draws nothing
       if (secret && act === 'hide' && sharing?.hideAll === false && !anySecretOpen(answer, record, false, String(sharing?.way))) {
-        try { updateSavedSettlement?.(saveId, { gallery_share_dm: false }); } catch { /* the row reads No with every secret hidden, which is true */ }
+        try {
+          await setSwitch(saveId, true);
+          updateSavedSettlement?.(saveId, { gallery_share_dm: false });
+        } catch { /* the row reads No with every secret hidden, which is true */ }
       }
     } catch {
       setHeld(null);
       setFailed({ address, act });
     }
-  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, updateSavedSettlement, cardEye, record]);
+  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, setSwitch, updateSavedSettlement, cardEye, record]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.

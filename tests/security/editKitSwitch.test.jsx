@@ -64,12 +64,20 @@ describe('2. the overrides after a press of the switch', () => {
     expect({ ...untouched(out), d: undefined }).toEqual({ ...untouched(o), d: undefined, e: undefined });
     expect(overridesAfterSwitch(out, true)).toEqual(out);
   });
-  it('No: every secret\'s own writing taken out, shown and hidden, with every old true; nothing else changes', () => {
+  it('No: only the secrets\' own writings that read hidden go; every shown writing and every old true stand; nothing else moves', () => {
     const o = rich();
     const out = overridesAfterSwitch(o, false);
-    expect(readShareVeil(out).deltas.filter((d) => /:secret$/.test(d.address))).toEqual([]);
-    expect({ ...untouched(out), d: undefined }).toEqual({ ...untouched(o), d: undefined, e: undefined });
+    expect(readShareVeil(out).deltas.filter((d) => /:secret$/.test(d.address))).toEqual([{ address: S('a'), hidden: false }]);
+    expect(out.d).toEqual(o.d);
+    expect(out.e).toEqual(o.e);
+    expect(untouched(out)).toEqual(untouched(o));
     expect(overridesAfterSwitch(out, false)).toEqual(out);
+  });
+  it('No then Yes: Yes takes the kept shown writings and old trues out', () => {
+    const after = overridesAfterSwitch(overridesAfterSwitch(rich(), false), true);
+    expect(readShareVeil(after).deltas.filter((d) => /:secret$/.test(d.address))).toEqual([]);
+    expect(after.d).toEqual({ allowImport: false });
+    expect(after.e).toBeUndefined();
   });
   it('a row the veil never marked, holding nothing to take out, comes back as it was, unmarked', () => {
     const o = { a: { revealDm: false } };
@@ -86,42 +94,47 @@ describe('2. the overrides after a press of the switch', () => {
   });
 });
 
-describe('3. the last close', () => {
-  const setup = (stored, overrides) => {
+describe('3. the last close writes the server\'s row, and the store only after it', () => {
+  const setup = (stored, overrides, { way = 'public', setSwitch = vi.fn(async () => null) } = {}) => {
     const update = vi.fn();
     const setEye = vi.fn(async (_id, address, closed) => (address.endsWith(':secret') ? secretWritten(overrides, address, closed) : overridesAfterEye(overrides, address)));
-    const sharing = { way: 'public', hideAll: stored === undefined ? null : !stored };
-    const { result } = renderHook(() => useEditKitState({ owner: true, saveId: 's1', overrides, edits: [], record, sharing, setEye, updateSavedSettlement: update }));
-    return { result, update, setEye };
+    const sharing = { way, hideAll: stored === undefined ? null : !stored };
+    const { result } = renderHook(() => useEditKitState({ owner: true, saveId: 's1', overrides, edits: [], record, sharing, setEye, setSwitch, updateSavedSettlement: update }));
+    return { result, update, setEye, setSwitch };
   };
   const switchWrites = (update) => update.mock.calls.filter(([, p]) => 'gallery_share_dm' in p);
-  it('fires on the last close of a secret\'s own eye while the stored switch is No, and writes Yes alone', async () => {
-    const o = marked({ address: S('a'), hidden: true });
-    const { result, update } = setup(true, o);
-    await act(async () => { await result.current.toggleHide(S('b')); });
+  it('the last close calls the writer once with the row and Yes, and lays the store only when it has resolved', async () => {
+    let resolve;
+    const setSwitch = vi.fn(() => new Promise((r) => { resolve = r; }));
+    const { result, update } = setup(true, marked({ address: S('a'), hidden: true }), { setSwitch });
+    await act(async () => { result.current.toggleHide(S('b')); await Promise.resolve(); await Promise.resolve(); });
+    expect(setSwitch).toHaveBeenCalledTimes(1);
+    expect(setSwitch).toHaveBeenCalledWith('s1', true);
+    expect(switchWrites(update)).toEqual([]); // not before the server answers
+    await act(async () => { resolve(null); await Promise.resolve(); });
     expect(switchWrites(update)).toEqual([['s1', { gallery_share_dm: false }]]);
   });
-  it('fires on no other press: one secret still open, a card\'s eye, the stored switch Yes', async () => {
+  it('a rejecting writer: the store stays at No, the eye stays closed, no failure drawn', async () => {
+    const setSwitch = vi.fn(async () => { throw new Error('refused'); });
+    const { result, update } = setup(true, marked({ address: S('a'), hidden: true }), { setSwitch });
+    await act(async () => { await result.current.toggleHide(S('b')); });
+    expect(setSwitch).toHaveBeenCalledTimes(1);
+    expect(switchWrites(update)).toEqual([]);
+    expect(result.current.secretEye(S('b')).closed).toBe(true);
+    expect(result.current.failedEye(S('b'))).toBe(null);
+  });
+  it('no call from a card\'s eye, at a stored Yes, while a secret still reads open, or on a private link', async () => {
     const one = setup(true, null);
     await act(async () => { await one.result.current.toggleHide(S('a')); });
-    expect(switchWrites(one.update)).toEqual([]);
     const all = marked({ address: S('a'), hidden: true }, { address: S('b'), hidden: true });
     const card = setup(true, all);
     await act(async () => { await card.result.current.toggleHide('card:npc:a'); });
-    expect(switchWrites(card.update)).toEqual([]);
     const yes = setup(false, marked({ address: S('a'), hidden: true }, { address: S('b'), hidden: false }));
     await act(async () => { await yes.result.current.toggleHide(S('b')); });
     expect(yes.setEye).toHaveBeenCalledWith('s1', S('b'), true); // a close, while the stored switch is Yes
-    expect(switchWrites(yes.update)).toEqual([]);
-  });
-  it('its failed write undoes nothing and draws no failure', async () => {
-    const o = marked({ address: S('a'), hidden: true });
-    const update = vi.fn((id, p) => { if ('gallery_share_dm' in p) throw new Error('refused'); });
-    const setEye = vi.fn(async (_id, address, closed) => secretWritten(o, address, closed));
-    const { result } = renderHook(() => useEditKitState({ owner: true, saveId: 's1', overrides: o, edits: [], record, sharing: { way: 'public', hideAll: false }, setEye, updateSavedSettlement: update }));
-    await act(async () => { await result.current.toggleHide(S('b')); });
-    expect(result.current.secretEye(S('b')).closed).toBe(true);
-    expect(result.current.failedEye(S('b'))).toBe(null);
+    const priv = setup(true, marked({ address: S('a'), hidden: true }), { way: 'private' });
+    await act(async () => { await priv.result.current.toggleHide(S('b')); });
+    for (const x of [one, card, yes, priv]) { expect(x.setSwitch).not.toHaveBeenCalled(); expect(switchWrites(x.update)).toEqual([]); }
   });
 });
 
