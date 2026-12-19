@@ -25,15 +25,18 @@ describe('(1) the kit\'s sheet draws the section fold, unscoped', () => {
     expect(rule(KIT, '.lk-secfold')).toMatch(/padding: 1\.2rem 0 0\.9rem/);
     expect(rule(KIT, '.lk-secfold__body')).toMatch(/padding-top: 0\.4rem/);
   });
+  // RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5: a settlement's section does not fold): the pointer, the browser's marker
+  // hidden and the marker shut and open stand on a disclosure under the kit's classes (the bookmark's two folds), each value
+  // letter for letter; the head's height of 44 px stays on every head. A plain head's lack of them: sectionHeadsDoNotFold.test.jsx.
   test('its pointer and its target of 44 px, the browser\'s marker hidden', () => {
-    expect(rule(KIT, '.lk-secfold__summary')).toMatch(/cursor: pointer/);
+    expect(rule(KIT, 'details.lk-secfold > .lk-secfold__summary')).toMatch(/cursor: pointer/);
     expect(rule(KIT, '.lk-secfold__summary')).toMatch(/min-height: 2\.75rem/);
-    expect(rule(KIT, '.lk-secfold__summary')).toMatch(/list-style: none/);
-    expect(rule(KIT, '.lk-secfold__summary::-webkit-details-marker')).toMatch(/display: none/);
+    expect(rule(KIT, 'details.lk-secfold > .lk-secfold__summary')).toMatch(/list-style: none/);
+    expect(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::-webkit-details-marker')).toMatch(/display: none/);
   });
   test('its marker, shut and open', () => {
-    expect(rule(KIT, '.lk-secfold__summary::after')).toMatch(/content: '▴'/);
-    expect(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after')).toMatch(/content: '▾'/);
+    expect(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after')).toMatch(/content: '▴'/);
+    expect(rule(KIT, 'details.lk-secfold[open] > .lk-secfold__summary::after')).toMatch(/content: '▾'/);
   });
   test('the summary\'s margin 0 outranks the section head\'s own margin by standing after it', () => {
     expect(KIT.indexOf('\n.lk-secfold__summary {')).toBeGreaterThan(KIT.indexOf('\n.lk-sechead {'));
@@ -50,11 +53,11 @@ describe('(2) the ledger\'s sheet draws none of it', () => {
 describe('(3) the marker\'s two marks are the kit\'s small fold\'s', () => {
   test('shut and open, the same marks in the same face, size and ink', () => {
     const mark = (r) => (r.match(/content: '([^']*)'/) || [])[1];
-    expect(mark(rule(KIT, '.lk-secfold__summary::after'))).toBe(mark(rule(KIT, '.lk-fold__summary::after')));
-    expect(mark(rule(KIT, '.lk-secfold[open] > .lk-secfold__summary::after'))).toBe(mark(rule(KIT, '.lk-fold[open] > .lk-fold__summary::after')));
+    expect(mark(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after'))).toBe(mark(rule(KIT, '.lk-fold__summary::after')));
+    expect(mark(rule(KIT, 'details.lk-secfold[open] > .lk-secfold__summary::after'))).toBe(mark(rule(KIT, '.lk-fold[open] > .lk-fold__summary::after')));
     for (const part of ['font-family: var(--_sans)', 'font-size: var(--lk-t5)', 'color: var(--_ink-secondary)']) {
       expect(rule(KIT, '.lk-fold__summary::after')).toContain(part);
-      expect(rule(KIT, '.lk-secfold__summary::after')).toContain(part);
+      expect(rule(KIT, 'details.lk-secfold > .lk-secfold__summary::after')).toContain(part);
     }
   });
 });

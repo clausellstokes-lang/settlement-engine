@@ -55,6 +55,12 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 02:06 UTC ON 2026
 record's `a6bcd31e8cfa`, sha256 `53f5e946...6647f2`, matched) took the lane at `a83a5bb8beaab7f2a22c3e7555562299b0468608` (read by name;
 checkout equal). Its pushes continue the table below from 45.
 
+CURES AFTER 12 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 05:37 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `d21843245b07`, sha256 `53f5e946...6647f2`, matched) took the lane at `2390f3e0ee95846279a410f3b3cd995eb2cf3f57` (read by
+name: one STATE-only commit of CURES AFTER 11's beyond the expected `472d12205dad`, the exception of its seating message; told to
+the chair). Its pushes continue the table below from 57; its work is in the section CURES AFTER 12 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -67,6 +73,50 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
+CURES AFTER 12'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 05:37 UTC ON
+2026-12-19 (by seating message). C2, C6, C5 (pushes 52 to 54) read whole by the chair and STAND; the lane at `472d12205dad` is named to
+the merger. THE OWNER'S RULE (about 04:50 UTC): "You are adding things that were not requested": BUILD WHAT IS ORDERED AND NOTHING
+BESIDE IT; a gap is closed by the smallest thing, named FOR STRIKING in STATE and in the message. FOUR UNITS, IN THIS ORDER, EACH
+PUSHED ALONE, FAST TRACK (one message with each push's full sha, asking nothing, then go on), each with cases red first, plants
+(sha256 equal after), pictures old (the merged base `5c76a110ed2d89b59ebde6da8c25565f30a126fb`, built) beside new (built) at 1440 and
+390:
+- C7, A SECTION OF A SETTLEMENT'S PAGE DOES NOT FOLD (ruled as CURES AFTER 11'S PLACE below words it, points (a) to (g); pictures framed on
+  the page's sections with the bookmark's box out of the frame). DONE, push 57 (the section CURES AFTER 12).
+- C4 PART TWO, as CURES AFTER 11'S PLACE below words it: the rule written in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS` (no
+  row moves), the built-site case with the tolerance proposed under C4's table, and THE ONE BREAK CURED: PRICING FILLS ITS PAPER, by
+  layout alone (no word, figure, price, promise, plan's order or line about a plan changes; the purchase's gate untouched). SEND THE
+  CHAIR PRICING OLD BESIDE NEW IN THE SAME MESSAGE AS THE PUSH'S SHA, before anything else of C4 is pushed. The Gallery's list measured
+  WITH TILES before anything of it changes; the DM screen with no settlement measured SIGNED IN; where a measure cannot be had on the
+  local build, say so and change nothing there. DONE, push 58 (the section CURES AFTER 12).
+- C8, NEXT, BEFORE C3'S BUILD (THE CHAIR'S WORD OF 06:57 UTC ON 2026-12-19, by message, received after this seat's close; two finds of the
+  Sharing page's builder; ONE SMALL UNIT, ONE PUSH): (a) A CARD'S MENU THAT WOULD HOLD NO LINE DRAWS NO CONTROL: in the Library, a
+  draft's card opens an empty "Actions" menu because the Canonize line is hidden by its switch; where the menu's lines, as the switches
+  stand, are none, the menu's control is not drawn; nothing else of the card moves; no switch changes; who may do what stays to the
+  letter. A case red first on a draft's card, green after; a plant. (b) THE LIBRARY CARD'S "Actions" MENU IS CLIPPED by the Library's
+  scrolling list at 1440: MEASURE FIRST (which box clips it, at 1440 and 390, first card and last card); cure by the smallest thing that
+  lets the open menu stand whole over the list; IF THE SMALLEST THING IS NOT SMALL (the menu needs a layer of its own), STOP, write the
+  measure here and send it to the chair: it rules. Pictures old beside new of both at 1440 and 390; one message with the sha. ALSO BY
+  THAT WORD: push 57 (C7) received and stands; C7 joins the combined copy at the sha the chair names, so DO NOT REBASE OR REWRITE THE
+  LANE; the `neighbourMirrorLine` golden stays red for the owner's signing, re-record nothing; each message says the context used.
+- C3, ONE ORDER ON EVERY SECTION PAGE, as CURES AFTER 10'S PLACE below words it. PART ONE, THE MEASURE, DONE (push 59: the table in
+  the section CURES AFTER 12; the tool `tools/c3Order.measure.mjs`, addresses as the front page links them). NEXT, FOR A SUCCESSOR:
+  PART TWO, THE BUILD, from that table: the heads stand alike already; move Economy's and Institutions' italic line out of the head
+  into the opening lines (words letter for letter, body face and size); on every page put the count line after the opening lines,
+  then the categories with bare numbers, then the filter directly above its list (Institutions and Living world have the filter
+  before the categories; Operations' filter carries numbers in brackets); one heading class for a section's heading (Size and
+  region's `h2.cx-sec` against the bare `h2` elsewhere: measure which is the kit's and take it). Files by reading:
+  `src/components/CompendiumPanel.jsx` and the section bodies under `src/components/compendium/` (`CatalogTabs.jsx`,
+  `CatalogHubs.jsx`, `RegistryHubs.jsx`, `CompendiumRoll.jsx`), `src/styles/compendiumPage.css`. NO WORD CHANGES. Pictures old
+  beside new at 1440 and 390 of every page that moves; one message with the sha and the table.
+- (26), THE MERGER'S, as CURES AFTER 10'S PLACE below words it.
+Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER. LEFT AS THEY ARE,
+by the chair's word: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded" banner (C5's list); the Guide's line that
+names Custom content under a plan. A find about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No word on a
+screen is the seat's until the chair rules it. HOW C7'S PICTURES WERE MADE (reuse for C4): worktree of the merged base, `vite build
+--mode e2e` in each tree (the new one with `--outDir <scratch>`), `vite preview --mode e2e` on 4301 (old) and 4302 (new), then
+`tools/c7Pictures.shots.mjs` and `tools/c7Pictures.sheet.mjs`. The container is short of memory: run vitest with `--maxWorkers=3` and
+one heavy run at a time.
+
 CURES AFTER 11'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 04:17 UTC ON
 2026-12-19 (by seating message). C1 (push 51) RECEIVED AND STANDS, its two choices with it. FIVE UNITS, IN THIS ORDER, EACH PUSHED
 ALONE, FAST TRACK (one message to the chair with each push's full sha, asking nothing, then go on), each with its cases red first, its
@@ -75,6 +125,9 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 `vite build --mode e2e` on 4301 and 4302):
 - C2, CUSTOM CONTENT HIDDEN, NOT REMOVED (the owner, 03:22 UTC: "Hide the custom content button and page"), as CURES AFTER 10'S PLACE
   below words it. DONE, push 52 (the section CURES AFTER 11).
+- (C6's brief by message, read after the close: it asked the pictures of one settlement page where the tab stood (taken: the create
+  page, the tab stands there alike) and the first paint not heavier: it is +87 raw on the e2e entry (the switch sits in `launchGate.js`,
+  which first paint carries), named to the chair and FOR THE OWNER'S SIGNING; a successor may add the settlement page's picture.)
 - C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8 of the chair's file, newer than the seating message, which named five units: the
   record puts C6 between C2 and C5). THE OWNER (about 04:22 UTC, letter for letter): "Hide the ask the surveyor button for now".
   Hidden, not removed, by ONE SWITCH OF ITS OWN in the launch family, closed unless opened, NOT following the purchases' switch;
@@ -118,7 +171,22 @@ about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No
 it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
 hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). C4 PART ONE, THE MEASURE, DONE (push 55: the table in the
 section CURES AFTER 11; the tool `tools/cures11Widths.measure.mjs`). CURES AFTER 11 CLOSED AT ITS LINE after push 55.
-NEXT, FOR A SUCCESSOR, IN ORDER: C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
+NEXT, FOR A SUCCESSOR, IN ORDER (THE CHAIR'S ORDER OF 04:55 UTC: C2, C6, C5, C7, C4, C3, (26)): FIRST C7, THE DOSSIER'S SECTIONS DO
+NOT FOLD (by message after this seat's close; the owner, about 04:53 UTC, on a picture of the History page with "Current tensions (2)"
+and "Founding" folding: "Also this image shows that sections in the dossier itself are collapsible. They should not be. Remove
+those."). RULED BY THE CHAIR: (a) the kit's section fold (`src/components/organic/Devices.jsx :: SectionFold`, used by nine tab files)
+draws no native disclosure: its head a plain heading, its body always standing, no fold's mark, the head no control (no pointer, no
+focus stop, no press target, nothing a screen reader hears as a control); change the component and the sheets that draw the mark;
+CHANGE NO TAB FILE. (b) Keep the class names of the head's line and of the body on the plain form; the heading keeps its id (the
+bookmark's section links go to it). (c) Every section stands open, one folded at first paint too: list those (page, section) under
+CHOICES MADE, FOR STRIKING, with each page's height before and after at 1440 and 390. (d) THE BOOKMARK'S OWN TWO FOLDS ("Jump to",
+"Actions") STAY, with their mark and memory; they are drawn by the same two classes today (`organic/DossierRail.jsx`): separate them so
+the box keeps its folds to the pixel. (e) An entry that opens to show its own detail (the kit's `Fold`, a row) is not a section and
+stays; the Compendium's folds stay. (f) Cases red first with plants (a section's head is no control and no disclosure on each of the
+nine tabs; the bookmark's two folds still fold and remember); a case that pinned a section's fold is re-aimed old beside new here,
+none deleted, skipped or weakened; a stored picture or size this moves FOR THE OWNER'S SIGNING, not re-recorded. (g) Pictures at
+1440 and 390, old beside new, with a contact sheet: History, Economy and one page that had a section folded at first paint. One
+message with the sha; go on. THEN C4 PART TWO: (1) the Gallery's list measured WITH TILES (the configured build with the Gallery's
 backend stubbed, as `tools/launchP2Pictures.shots.mjs :: stubGallery` does; the local build has no Gallery rows, so its 741 is an
 empty list's); (2) (i) the rule written once in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS`, each row's width with its
 reason in a word or two (every row of `VIEW_GROUNDS` already holds the width the rule gives it: no row moves); (ii) the one browser
@@ -408,7 +476,12 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 55 | (this commit) | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
+| 60 | (this commit) | CURES AFTER 12: STATE alone: the chair's C8 (06:57 UTC, received after the close) written into the RESUME PLAN |
+| 59 | `49fea46d7148` | CURES AFTER 12: C3 part one, the measure of the eleven section pages' order, one table; nothing built; STATE; CURES AFTER 12 CLOSED |
+| 58 | `3b03fd31a835` | CURES AFTER 12: C4 part two: the rule for narrow and wide written in `pageBackgrounds.js`, each row's reason; the built-site case `e2e/page-widths-rule.spec.js`; PRICING FILLS ITS PAPER (one rule in `pricingPage.css`); the Gallery measured with tiles; pictures; STATE |
+| 57 | `bc20ce6939a9` | CURES AFTER 12: C7, a settlement's sections do not fold: the kit's `SectionFold` a plain heading over a standing body; the mark, pointer and marker on a disclosure alone (the bookmark's two folds, byte-equal); the new case; 15 files re-aimed; pictures; STATE |
+| 56 | `2390f3e0ee95` | STATE alone: the chair's C7 (04:55 UTC, received after the close) written into the RESUME PLAN |
+| 55 | `472d12205dad` | CURES AFTER 11: C4 part one, the widths measured at 1440 on the built site, one table; the tool; STATE; CURES AFTER 11 CLOSED |
 | 54 | `c2c783d681fb` | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
 | 53 | `e096ecb25ef3` | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
 | 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
@@ -1044,6 +1117,133 @@ server centres them on the base too (its style order differs), so no browser cas
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
 
+## CURES AFTER 12
+
+CURES AFTER 12 CLOSED NEAR ITS LINE after push 59 (C7 and C4 part two built; C3's measure pushed; C3's build and (26) for a successor,
+by the RESUME PLAN's CURES AFTER 12'S PLACE).
+
+PUSH 59, C3 PART ONE, THE MEASURE (nothing built). At 1440 on the built site (this lane after push 58), by `tools/c3Order.measure.mjs`:
+the sheet's parts in their order on each section page, down to the first part of the list. EVERY PAGE'S HEAD IS ALREADY ONE ORDER:
+the stamp "Back to the Compendium" (`div.cx-back`), the head (`header.sg-head`: the crumb "COMPENDIUM <SECTION>", then the title),
+the label "SEARCH THIS SECTION" over the search field (`div.cx-hubsearch`); NO RULE between the head and the body on any page. THE
+BODIES:
+
+| page (address) | in the head after the title | the body's parts, in order |
+|---|---|---|
+| Size and region (`tiers`) | nothing | opening line (`cx-note`); the sizes (`dl.sg-fields`); sections under `h2.cx-sec` (trade routes, monster threat, terrain), each with its line and fields. No count, no categories, no filter |
+| Economy (`economy`) | AN ITALIC LINE "How prosperity is made, traded, and stressed" (to move to the opening lines) | an empty `div`; the categories with numbers (`nav.sg-index`, "Prosperity 7 ..."); the sections. No count line, no filter |
+| Powers (`powers`) | nothing | opening line (`cx-note`); categories with numbers (`nav.sg-index`); the filter ("All Economic Military ...", `cx-filters`); the list. Holds the order |
+| Institutions (`institutions`) | AN ITALIC LINE "Every institution a settlement ca..." (to move) | the count line and opening together (`cx-lead`, "282 institutions Each institution appears ..."); THE FILTER ("All sizes Thorpe ...") BEFORE the categories (`nav.sg-index`, "Economy 80 ..."); the sections. Breaks: filter not directly above its list |
+| Magic and religion (`magic-and-religion`) | nothing | categories with numbers (`nav.sg-index`); sections under a bare `h2`. No opening line, no count, no filter |
+| Stress and stability (`stress`) | nothing | the categories as a plain `div` ("Stresses 15 Settlement Stability 4 ...", not the `nav.sg-index` the others use); the sections |
+| Calamity (`calamity`) | nothing | an anchor `div`; opening line (`cx-note`); categories with numbers (`nav.sg-index`); the sections. Holds |
+| Neighbors (`neighbours`) | nothing | the opening line as a plain `div` ("Before a settlement is forged ..."); the sections |
+| Operations (`operations`) | nothing | an anchor; two opening lines (`cx-note`); the count line "79 operations" (`cx-lead`); then (below the measure's cut) its filter, whose words carry counts in brackets (the chair's measure) |
+| Living world (`living-world`) | nothing | an anchor; opening line (`cx-note`); A FILTER ("Show keys", `cx-filters`) BEFORE the categories (`nav.sg-index`, "The 16 measures 16 ..."). Breaks as Institutions |
+| A to Z (`a-z`) | nothing | the letters with numbers as a plain `div` ("A 9 B 5 C 21 ..."); the list |
+
+WHAT THE ORDER ASKS, BY THIS TABLE: (1) Economy's and Institutions' italic lines leave the head for the opening lines; (2) the count
+line ("282 institutions", "79 operations", and the A to Z's "148 entries" by the chair's measure) after the opening lines, its number
+bold and noun plain; (3) the categories as one device (`nav.sg-index`) on Stress, A to Z, and wherever a plain `div` draws them; (4)
+the filter directly above its list (Institutions, Living world), no numbers in it (Operations); (5) one heading class (Size and
+region's `h2.cx-sec` against the bare `h2` elsewhere). "The rule" of the order stands on no page today: the smallest reading is the
+grammar's `hr.sg-rule` after the search; for the chair to rule before it is added (FOR STRIKING if built).
+
+PUSH 58, C4 PART TWO, ONE RULE FOR NARROW AND WIDE (the owner, about 04:10 UTC: "I would ask that you set consistent rules on what
+pages get narrow layout/format vs wide"; Z-14 point 5).
+- THE MEASURES PART ONE OWED (`tools/c4Measure.mjs`, at 1440 on the built sites): THE GALLERY WITH TILES (the configured build,
+  `VITE_SUPABASE_URL=https://mock.supabase.co`, its backend answered from fixed data, twelve tiles): the list `working 200-1240`, words
+  248 to 1192; the hubs `/gallery/tier/village` and `/gallery/at-war` the same: ALL HOLD, nothing of them changed. THE DM SCREEN WITH NO
+  SETTLEMENT: NOT MEASURABLE BY ANY ADDRESS: `src/lib/routes.js :: redirectForView` sends `/screen` to `/settlements` for everyone
+  (signed in as a paid mock account it lands on the Library); nothing changed there.
+- (i) THE RULE, WRITTEN ONCE in `src/config/pageBackgrounds.js` beside `WASH_WIDTHS` (points (a) to (g) of the chair's rule), and each
+  row of `VIEW_GROUNDS` carries its reason in a few words as a comment (`// narrow: one column`, `// wide: a grid of tiles`, ...). NO
+  ROW MOVED (the table's values letter for letter; `viewGrounds` green; `viewPages`' one red is red on the tip alike).
+- (ii) THE CASE ON THE BUILT SITE `e2e/page-widths-rule.spec.js` (10 at 1440): every narrow page (14 addresses) on the reading sheet,
+  box inside 385 to 1055, words inside 435 to 1005; every wide page (Create's three, the Library and the Account signed in, Pricing,
+  the Compendium's front page; the Gallery's list and a hub on the configured server with `stubGalleryBackend`) on the working
+  sheet, box 200 to 1240 (2 px), words from no later than 256 and reaching 1144 (the tolerance proposed under part one's table).
+  RED FIRST on this lane after push 57 (built): 1 of 10 red, Pricing alone ("words 248,952"). After: 10 of 10. PLANT (the new rule's
+  `max-width: none` set to 50rem, built apart): Pricing red ("words 248,1048"); taken out, sha256 equal. Run through a scratch config
+  outside the repository against `vite preview` of `vite build --mode e2e` on 4302 and of the configured build on 5174.
+- (iii) THE CURE, LAYOUT ALONE: `src/styles/pricingPage.css`, ONE NEW RULE `.sg .sg-table.pr-plans, .sg .sg-table.pr-packs, .sg
+  .sg-table.pr-tasks { max-width: none; }`. MEASURED CAUSE: the grammar's `.sg .sg-table { max-width: 44rem }` (siteGrammar.css, not
+  this lane's) stood over Pricing's own caps (`.pr-plans` 50rem, `.pr-packs, .pr-tasks` 44rem), which never drew: every table stopped
+  at 952. Now the three tables run 248 to 1192; the prose keeps the reading line (248 to 800). No word, figure, price, promise, plan's
+  order or line about a plan changed; the purchase's gate untouched (no source file of Pricing changed). At 390 the page is
+  BYTE-EQUAL old and new (the phone rule already unset the caps); at 1440 the page is 44 px shorter (4750 to 4706: the plan rows wrap
+  less). Neighbours by name: `pricingGround`, `siteGrammarSheet`, `publicChromeFloor.census`, `launchControlsHidden.pricing`,
+  `launchLock.pricing` green; `pricingPageBands` one red, red on the tip alike; browser `visual-polish` (b) and `look-buttons-swap` on
+  the new build, 8 of 8 green.
+- PICTURES `pictures/c4-pricing-fills/c4-pricing-<1440|390>-<before|after>.png` (the whole page; before the merged base) and the two
+  contact sheets.
+- FOR THE MERGER: `src/config/pageBackgrounds.js` (comments only, beside `WASH_WIDTHS` and at each row's end) and
+  `src/styles/pricingPage.css` (one rule after the packs' cap).
+- NO WORD ON A SCREEN CHANGED, ADDED OR CUT.
+
+PUSH 57, C7, A SECTION OF A SETTLEMENT'S PAGE DOES NOT FOLD (the owner, about 04:53 UTC on 2026-12-19, on a picture of the History
+page: "Also this image shows that sections in the dossier itself are collapsible. They should not be. Remove those."; Z-15 point 5).
+- BUILT (a), (b): `src/components/organic/Devices.jsx :: SectionFold` draws `<div class="lk-secfold">`, its head `<div class="lk-sechead
+  lk-secfold__summary">` holding the `<h2 class="lk-sechead__text" id=...>` (id kept) and the "?" pill where printed, then `<div
+  class="lk-secfold__body">`, always drawn. No disclosure, no press, no focus stop, no expanded state; an `open` a tab hands is no
+  longer read. NO TAB FILE CHANGED. `src/styles/organicDevices.css`: the head keeps `min-height: 2.75rem; margin: 0` on every head (so
+  nothing moves but the mark); the pointer, the browser's marker hidden and the mark shut and open stand on
+  `details.lk-secfold > .lk-secfold__summary` alone. `src/styles/a11y.css`: the pointer's underline rule names
+  `summary.lk-secfold__summary` (five lists), so a plain head takes no hover sign.
+- (d) THE BOOKMARK'S TWO FOLDS ("Jump to", "Actions"; `organic/DossierRail.jsx`, NOT CHANGED) are `<details>` under the same two
+  classes, so the element-qualified rules keep their mark, pointer and target. MEASURED on the built sites at 1440, the saved village:
+  the box's picture is BYTE-EQUAL old and new, open (sha256 `f0016de528d9...`, 12,430 bytes) and folded (`5b86fd0ee7d8...`, 2,492
+  bytes); marks "▾" open, "▴" folded, pointer on both. Memory: untouched code; `tests/ui/dossierRailLive.test.jsx` green.
+- (e) The kit's `Fold` (an entry's own detail), the rows' folds (the threat rows keep their mark in the pictures), the Compendium's
+  and the Gallery's folds: untouched.
+- (f) CASE `tests/ui/sectionHeadsDoNotFold.test.jsx` (15): the component told open and told shut; each of the nine tabs on generated
+  towns (Viability handed one first survey with an issue and a warning, the shape `viabilityTabAdjudication` hands it), no section a
+  disclosure, no head a control, the heading's id, the body standing; each tab file draws its sections by the kit's one component; the
+  sheets' mark and pointer on a disclosure alone; the bookmark's two folds and the kit's mark on them. RED FIRST on the lane's tip
+  `2390f3e0ee95`: 14 of 15 red (the one green: the import case, true already). After: 15 of 15. PLANTS: the disclosure put back in
+  `SectionFold`: 11 red; the mark's rule put back unqualified: 2 red; each taken out, sha256 equal.
+- RE-AIMED, OLD BESIDE NEW (none deleted, skipped or weakened; each marked in the file `RE-AIMED BY CURES AFTER 12` or `C7`):
+
+  | file | OLD | NEW |
+  |---|---|---|
+  | `tests/ui/organicDevices.test.jsx` | the section a `<details open>` with a `<summary>`; told shut, `<details class="lk-secfold">` | the plain markup letter for letter, told open and told shut alike |
+  | `tests/ui/sectionFoldKit.test.js` | pointer, marker hidden, mark shut and open on `.lk-secfold__summary` | the same values on `details.lk-secfold > .lk-secfold__summary`; the 44 px target still on every head |
+  | `tests/design/compendiumFoldMark.test.jsx`, `galleryFoldMark.test.jsx` | the kit's pair read from `.lk-secfold__summary::after` | read from `details.lk-secfold > ...::after` (the same pair) |
+  | `tests/ui/defenseTabFlow.test.js` | `openSection` / `openIfShut` find `details.lk-secfold` and set `open` | find `.lk-secfold` by its head's line and assert its body stands; the forces head read from `.lk-secfold__summary` |
+  | `tests/components/statBandsOverDigits.test.jsx` | `openSupporting` opens the fold | finds the section, asserts its body stands |
+  | `tests/components/customSupplyChainActivationPresentation.test.jsx` | the head's `summary` clicked open | the head's line found; no press needed |
+  | `tests/ui/mountFirstPaint.test.jsx` | `foldOf` finds `details.lk-secfold`; the guard: shut at first paint, a click opens it and the host gains its children | `foldOf` finds `.lk-secfold` (open always); the guard: the host holds "Legal Infrastructure" at first paint beyond its head, the cured position still outside it |
+  | `tests/ui/economicsLedgerProves.test.jsx` | sections walked and found as `details`/`summary` | walked as `details, .lk-secfold` (the walk over disclosures alone would have gone silently empty of sections), found as `.lk-secfold`/`.lk-secfold__summary` |
+  | `tests/components/economicsFoodBalanceRowOneHome.test.jsx`, `tests/ui/economicsTabFlow.test.js`, `tests/ui/supplyLineWordSurfaces.test.jsx` | the section by `closest('details')` | by `closest('.lk-secfold')` |
+  | `tests/ui/generalDeskTabFlow.test.js` | Systems health's head a `summary`, its host `closest('details')` | the head's line, its host `closest('.lk-secfold')` |
+  | `tests/components/institutionsInverted.test.jsx` (4) | Services' "Lodging" folded by its head, reopened by its row's focus, left folded by another's | the category no disclosure; its row stands at first paint and after either focus |
+  | `tests/design/organicSectionList.test.jsx` R6 | the sample's flows shut at first paint, the link opens it | the head in no disclosure before and after the link; the body stands; focus and address as before |
+
+- NEIGHBOURS by name (298 files that read the nine tabs, the bookmark, the kit, its sheet or `a11y.css`; one run on this tree, the reds
+  run again on the lane's tip): every red left is red on the tip alike, case for case, but the golden under FOR THE OWNER'S SIGNING.
+  (The run reported 287 of 298 files: the container killed a worker for lack of memory once; the 19 files of the unit and the 8 above
+  were run again by name, green but the golden.)
+- (c) THE SECTIONS THAT STOOD FOLDED AT FIRST PAINT, NOW OPEN (FOR STRIKING): by source, Defense "Supporting capabilities" (always),
+  "Criminal architecture & public order" (unless order is elevated, crime organized or a qualifier shown); Economics "Economic flows"
+  (unless a line is disrupted), "Shadow economy" (unless 15% or more), "Custom supply chains" (always); Resources "Export potential",
+  "Resource effects" (always); Outlook "By-design contradictions", "Warnings" (always). ON THE PICTURED VILLAGE (page height, old to
+  new, `pictures/c7-sections-do-not-fold/heights.json`):
+
+  | page | folded at first paint on the village | 1440 | 390 |
+  |---|---|---|---|
+  | History | none (marks only) | 1829 to 1829 | 2293 to 2293 |
+  | Economics | Economic flows | 2366 to 2845 | 3042 to 3536 |
+  | Defense | Criminal architecture & public order; Supporting capabilities | 2491 to 2934 | 3004 to 3528 |
+  | Resources | Export potential | 1798 to 1880 | 2332 to 2431 |
+  | Outlook | none (the village draws no section there) | 1024 to 1024 | 1162 to 1162 |
+
+- (g) PICTURES `pictures/c7-sections-do-not-fold/c7-<history|economics|defense>-<1440|390>-<before|after>.png`, each framed on the tab's
+  panel (the bookmark's box out of the frame), and `contact-sheet-1440.png`, `contact-sheet-390.png`; tools `tools/c7Pictures.shots.mjs`,
+  `tools/c7Pictures.sheet.mjs`.
+- FOR THE MERGER: `src/styles/a11y.css` (five selector lists, `.lk-secfold__summary` to `summary.lk-secfold__summary`) and
+  `src/styles/organicDevices.css` (the section's rules, lines 64 to 75): if another lane's sheet changed those lines, keep both.
+- NO WORD CHANGED, ADDED OR CUT (the fold's mark is drawn by a sheet, not printed).
+
 ## CURES AFTER 11
 
 PUSH 55, C4 PART ONE, THE MEASURE (nothing built). At 1440 on the built site (this lane after push 54, `vite build --mode e2e`, `vite
@@ -1643,6 +1843,15 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- (C4, CURES AFTER 12) Each row's reason is a comment, not a new field, so the table's shape is unchanged. Pricing's cure is one rule
+  that outranks the grammar's table cap for Pricing's three tables alone; the two older caps in that sheet (never drawn) are left
+  as they stand. The case leaves out the DM screen (no address reaches it) and a settlement's page and the landing (their own width).
+
+- (C7, CURES AFTER 12) The plain head keeps its height of 44 px (`min-height: 2.75rem`), so a section's place does not move where it
+  was open; only the mark goes. The bookmark's folds are separated from the sections by element-qualified rules (`details.lk-secfold >
+  ...`), not by new class names: the box is byte-equal and `DossierRail.jsx` is not touched. The section's wrapper is a `<div>` (no new
+  landmark). Every section once folded at first paint stands open: the list and heights in the section CURES AFTER 12, (c).
+
 - (C6, CURES AFTER 11) Only the tab is withheld inside the door; the door's shell and panels stay mounted (unreachable without the
   tab), so nothing of the Surveyor's own files but the one line moves. The door's case holds the shown branch by one block at its
   head (the cheaper form), the hidden branch in its last describe.
@@ -1740,6 +1949,10 @@ CURES AFTER 4'S CHOICES, FOR STRIKING (kept here, beside its signed moves):
 - (L17, CURES AFTER 4) the inline script's row names its const and the const it carries in one row, so the script passes whole.
 
 ## FOR THE OWNER'S SIGNING
+
+- (C7, CURES AFTER 12) `tests/ui/neighbourMirrorLine.test.js` "the dark golden": the Relationships tab's dark surface OLD 1,144 bytes
+  (sha256 `ff74e399...bcb05`), NEW 1,120 bytes (the section's `<details>`/`<summary>` now `<div>`s; no word moves). Red on this lane,
+  not re-recorded; the lane's hook does not run it.
 
 - (C2, CURES AFTER 11) FIRST PAINT: the e2e build's entry chunk OLD 510,373 bytes (the merged base `5c76a110ed2d`), NEW 510,459 (+86
   raw; the custom content switch in `src/lib/launchGate.js`, with C1); with C6's switch 510,546 (+173 in all). Held by `tests/build/vendorPdfLazy.test.js` (already red on

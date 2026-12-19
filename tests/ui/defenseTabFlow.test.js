@@ -61,12 +61,14 @@ const opts = (s) => ({
   seed: String(pickKeyOf(s, s?._seed ?? s?.id ?? '')), audience: 'dm', tierNoun: tierNounFor(s?.tier),
 });
 
-/** Open a collapsed section by its title (the kit's section fold, its head in the kit's sentence case: LOOK SYSTEMS 3). */
+/** Open a collapsed section by its title (the kit's section fold, its head in the kit's sentence case: LOOK SYSTEMS 3).
+ * RE-AIMED BY CURES AFTER 12 (unit C7, Z-15 point 5): a settlement's section does not fold, so the section is found by its head's
+ * line and asserted to stand with its body; there is nothing to open. */
 function openSection(container, title) {
-  const fold = [...container.querySelectorAll('details.lk-secfold')]
-    .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
-  expect(fold, `no collapsible section titled ${title}`).toBeTruthy();
-  fold.open = true;
+  const fold = [...container.querySelectorAll('.lk-secfold')]
+    .find((d) => (d.querySelector(':scope > .lk-secfold__summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
+  expect(fold, `no section titled ${title}`).toBeTruthy();
+  expect(fold.querySelector(':scope > .lk-secfold__body'), `the section ${title} stands with its body`).toBeTruthy();
 }
 
 let port;
@@ -311,12 +313,8 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
 describe('UX consolidation — Defense (T2-20..T2-23)', () => {
   // Opens each fold only when it is shut (the kit's section fold, open or not), because the
   // criminal fold opens itself on an elevated town and a blind click would shut it.
-  const openIfShut = (container, title) => {
-    const fold = [...container.querySelectorAll('details.lk-secfold')]
-      .find((d) => (d.querySelector('summary')?.textContent || '').toLowerCase().includes(title.toLowerCase()));
-    expect(fold, `no collapsible section titled ${title}`).toBeTruthy();
-    if (!fold.open) fold.open = true;
-  };
+  // RE-AIMED BY CURES AFTER 12 (unit C7): every section stands open; the helper finds it and asserts its body stands.
+  const openIfShut = (container, title) => openSection(container, title);
   const dmText = (s) => {
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     openIfShut(container, 'Criminal Architecture');
@@ -423,7 +421,7 @@ describe('T2-24 — magic does not function: no arcane provision, no magic-depen
     cleanup();
     const { container } = render(e(DefenseTab, { settlement: s, narrativeNote: null }));
     expectPresentThenAbsent(liveText, container.textContent, 'Arcane defense', 'the arcane force group where magic does not function');
-    const toggle = [...container.querySelectorAll('summary')].find((b) => /Armed forces & fortifications/.test(b.textContent));
+    const toggle = [...container.querySelectorAll('.lk-secfold__summary')].find((b) => /Armed forces & fortifications/.test(b.textContent)); // the head's line (C7: no summary)
     expect(toggle.textContent).toContain('Armed forces & fortifications');
     expect(toggle.textContent).not.toMatch(/\d+ arcane/); // anchored: the forces header is on this render
     expect(container.textContent, 'the forces body opens by default').toContain('Standing forces');

@@ -43,7 +43,7 @@ const figure = (t, re) => { const m = t.match(re); return m ? Number(m[1].replac
  */
 const rowOf = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const sec = container.querySelector('#economics-food')?.closest('details');
+  const sec = container.querySelector('#economics-food')?.closest('.lk-secfold'); // C7 (CURES AFTER 12): the section is no disclosure; found by its class
   const rows = [...(sec?.querySelectorAll('.lk-account__row') || [])]
     .map((tr) => [tr.querySelector('.lk-account__name')?.textContent || '', tr.querySelector('.lk-account__fig')?.textContent || '']);
   unmount();

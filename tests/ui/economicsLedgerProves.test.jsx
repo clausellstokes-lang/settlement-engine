@@ -456,8 +456,10 @@ const NEEDS = 'Needed, and not brought in: ';
  */
 function rowListFaults(liveSections, twin) {
   const faults = [];
-  for (const d of twin.querySelectorAll('details')) {
-    const head = d.querySelector('summary h2')?.textContent;
+  // RE-AIMED BY CURES AFTER 12 (unit C7): a section is no disclosure now, so the walk takes the sections by their class beside
+  // every disclosure it took before; the head is read from a disclosure's summary or a section's head line alike.
+  for (const d of twin.querySelectorAll('details, .lk-secfold')) {
+    const head = d.querySelector('summary h2, .lk-secfold__summary h2')?.textContent;
     const flows = /^Economic flows/.test(head || '');
     const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')], 'roll'])
       .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')], 'account']))
@@ -494,7 +496,7 @@ function rowListFaults(liveSections, twin) {
  * with the count of its cards, its cards in that order, and no card under a label prints its kind.
  */
 function flowGroupFaults(cards, twin) {
-  const flows = [...twin.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
+  const flows = [...twin.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7: the section by its class
   if (!flows) return cards.length ? ['flows: the twin draws no flows section'] : [];
   const want = orderByGroup(cards, FLOW_ORDER).map((g) => `${lower(g.label)} ${g.members.length}: ${g.members.map((c) => lower(c.name)).join(' | ')}`);
   const got = [];
@@ -601,18 +603,18 @@ async function arithmeticOf(rec, props, voices) {
   // The shares: Income Sources' figures, in order, are the record's.
   // The income head: "Income sources" on the owner's page, the FIGURES words in the head's case on a players' page.
   const incomeHeads = ['Income sources', sentenceCase(PRINTED_FIGURE_WORDS.incomeTitle)];
-  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => incomeHeads.includes(td.closest('details')?.querySelector('summary')?.textContent)).map((td) => td.textContent);
+  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => incomeHeads.includes(td.closest('.lk-secfold')?.querySelector('.lk-secfold__summary')?.textContent)).map((td) => td.textContent);
   const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
   if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
   // The flows: the head's count and every filter word against the entries it shows.
-  const flows = [...c.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
+  const flows = [...c.querySelectorAll('.lk-secfold')].find((d) => /^Economic flows/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
   if (flows) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
     const all = entries();
     const impaired = all.filter((e) => wordOf(e) === 'Supply disrupted').length; // W3 (LOOK LEDGER 10)
     const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Supply disrupted').length;
-    const head = flows.querySelector('summary h2').textContent;
+    const head = flows.querySelector('.lk-secfold__summary h2').textContent;
     const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} disrupted` : ''})` : impaired > 0 ? ` (${impaired} disrupted)` : '';
     if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
@@ -671,7 +673,7 @@ describe('(e) THE CUSTOM CHAINS: A to Z by the printed name, whatever their stat
     const rec = { ...T, economicState: { ...T.economicState, customChains: chains } };
     const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...STATES.owner.props} />, rec, 'owner');
     await openEverything(view.container);
-    const fold = [...view.container.querySelectorAll('details')].find((d) => /^Custom supply chains/.test(d.querySelector('summary')?.textContent || ''));
+    const fold = [...view.container.querySelectorAll('.lk-secfold')].find((d) => /^Custom supply chains/.test(d.querySelector('.lk-secfold__summary')?.textContent || '')); // C7
     const rows = [...fold.querySelectorAll('.lk-entry__lead')].map((p) => [ownText(p.querySelector('.lk-entry__name')), p.querySelector('.lk-word')?.textContent]);
     cleanup();
     expect(rows).toEqual([['amber road', 'Blocked'], ['mead hall', 'Active'], ['zinc works', 'Active']]);
