@@ -234,7 +234,7 @@ phone pictures the docked row's "Actions" stands open (Save, Cancel inside it), 
 | lint/proseNumerics | 30 | 3 | 3 | 3 | 2 | the edit page's lane |
 | lint/proseWiringCensus.walker | 79 | 9 | 9 | 9 | 9 | both parents |
 | lint/writerReach.walker | 52 | 9 | 9 | 9 | 9 | both parents |
-| security/houseDescReadCensus | 2 | 1 (was 2) | 2 | 1 | 1 | ROW: THIS LANE'S, CURED by the register's own row (`TownAddingPage.jsx institutionDescShown`, 1, its reason). TOTAL: red on both parents (their merged rows sum 20 against the owner's pinned 19); with the row it reads 21. The owner's figure is not mine to move: named to the town chair |
+| security/houseDescReadCensus (THE PIN STAYS RED BY NAME FOR THE OWNER'S SIGNING, with the lane's own row counted: 21) | 2 | 1 (was 2) | 2 | 1 | 1 | ROW: THIS LANE'S, CURED by the register's own row (`TownAddingPage.jsx institutionDescShown`, 1, its reason). TOTAL: red on both parents (their merged rows sum 20 against the owner's pinned 19); with the row it reads 21. The owner's figure is not mine to move: named to the town chair |
 | security/playerFilesAtRest | 9 | 1 | 1 | 1 | 1 | both parents |
 
 No red is this unit's: each stands alike on the prior tip.
@@ -306,7 +306,20 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 3. DONE: unit 1 (the institutions' adding page) and UNIT B (its actions in the bookmark, above).
 4. OPEN, IN ORDER:
    (B5) IS STRUCK WHOLE BY THE OWNER: build nothing of it.
-   (4) THE CRISES' PAGE: OPEN FOR THE NEXT CHAIRS; NOT BUILT ON THIS ACCOUNT (the town chair, 08:12 UTC: "Build nothing of it").
+   (0) THE CHECK ON SAVE'S INK (the twenty-third chair, 08:13 UTC): DONE AND MEASURED, nothing to change. In the browser at
+   1440: at rest Save is disabled and wears the bookmark's rest ink, rgb(107, 83, 64); when a pick stands Save is enabled and
+   wears rgb(74, 59, 34), the same as Cancel. The earlier picture 4 was taken before Save's state had turned; picture 4 RETAKEN
+   at 1440 and 390 (`1440-4-before-save-fit`, `390-4-before-save-fit`) after the pick stood. No code changed.
+   (4) THE CRISES' PAGE: RULED BY THE TWENTY-THIRD CHAIR AT 08:15 UTC, NOT BUILT ON THIS ACCOUNT.
+   THE RULING: YES, AS THE TOWN CHAIR WROTE IT. For the maker alone, on the maker's own saved page, CrisisTab.jsx draws ONE plus
+   mark at the top of the page, with no heading and no new line a reader sees; where the town holds no crisis the page is listed
+   for the maker and draws that mark alone. CONDITIONS: "the maker's own saved page" is read by the kit's one reading and by no
+   second reading; a reader's page and the preview draw exactly as today, held by a case red first (no plus mark in a reader's
+   or the preview's document, with crises and without); the twenty-third chair reads the change before it merges, because it
+   changes a readers' file. THE SAME RULE MEETS THE TRADE GOODS' PAGE: measured first by whoever builds it, the plus where the
+   goods are listed, the same conditions.
+   THE ORDER OF THE NEXT PAGES: crises; trade goods; a new person and a person's one page.
+   What follows is the record of the question before the ruling.
    THE TWO FACTS: (a) the page is listed only where a crisis stands: `OutputContainer.jsx` line 568, `hasCrisisTab`; (b)
    `CrisisTab.jsx` has no page head and returns null with no crisis (line 194).
    THE TOWN CHAIR'S PROPOSAL, NOT RULED (the cure changes a file a reader's page draws, which the twenty-third chair reads
