@@ -65,7 +65,8 @@ describe('U4-B: the list reads the parts the Sharing page prints', () => {
     for (const { words, href } of e) {
       const part = document.getElementById(href.slice(1));
       expect(part, `${words}: an address on the page`).not.toBeNull();
-      expect(part.querySelector('.ms-label').textContent, `${words}: its own part`).toBe(words);
+      expect(part.closest('.ms-group, .ms-field').querySelector('.ms-label'), `${words}: its own part's label`).toBe(part);
+      expect(part.textContent, `${words}: its own words`).toBe(words);
     }
   });
 
@@ -96,6 +97,20 @@ describe('U4-B: the list reads the parts the Sharing page prints', () => {
     await mount();
     expect(entries().map((x) => x.words)).not.toContain(SHARING.narrated);
     expect(entries().map((x) => x.words)).toEqual(drawn());
+  });
+
+  test('a pick takes the focus as a tab\'s head takes it: to the part\'s label alone, never round the whole part', async () => {
+    await mount();
+    for (const { words, href } of entries()) {
+      const link = [...document.querySelectorAll('nav.lk-sl-list a')].find((a) => a.getAttribute('href') === href);
+      await act(async () => { fireEvent.click(link); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+      const at = document.activeElement;
+      expect(at.classList.contains('ms-label'), `${words}: the focus on the label`).toBe(true);
+      expect(at.textContent, `${words}: the label's own words`).toBe(words);
+      expect(at.querySelector('input, textarea, button, select, [contenteditable]'), `${words}: no control inside what holds the focus`).toBeNull();
+    }
+    expect(sent).toEqual([]);
   });
 
   test('a pick makes no write and moves the focus to its part', async () => {

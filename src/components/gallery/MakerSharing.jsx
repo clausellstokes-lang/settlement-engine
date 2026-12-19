@@ -311,14 +311,17 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   };
   const askProps = { busy, failed: askFailed, onCancel: closeAsk, cancelRef };
   // U4-B: each part the form draws under a label of its own names itself to the bookmark's "Jump to" list (the list reads the
-  // parts the page prints: organic/SectionList.jsx :: partsIn); a part folded away on Private carries no address
+  // parts the page prints: organic/SectionList.jsx :: partsIn); a part folded away on Private carries no address. THE LABEL
+  // CARRIES IT (EDIT PAGE 5): a pick takes the focus to the part's label as a tab's pick takes it to the section's head.
   const part = (/** @type {string} */ key, /** @type {string} */ words, drawn = true) => (drawn ? { id: `ms-part-${key}`, 'data-lk-mark': words } : {});
+  // a group's label keeps the id its group is named by, and carries the group's mark beside it
+  const head = (/** @type {string} */ id, /** @type {string} */ words) => ({ id, 'data-lk-mark': words });
   const wayNote = way === 'private' && choice === 'public' ? W.toPublicNote : (way === 'public' && choice === 'private' ? W.toLinkNote : null);
 
   return (
     <div className="ms-form" data-sharing-form="">
-      <div className="ms-group" role="group" aria-labelledby="ms-who" {...part('who', W.whoCanSee)}>
-        <span id="ms-who" className="ms-label">{W.whoCanSee}</span>
+      <div className="ms-group" role="group" aria-labelledby="ms-who">
+        <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
         <div className="ms-picks">
           <Button variant="secondary" size="sm" aria-pressed={choice === 'public'} onClick={() => pickWay('public')}>{W.public}</Button>
           <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => pickWay('private')}>{W.private}</Button>
@@ -345,8 +348,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         {address && onPrivate && <p className="ms-hint" data-sharing-link-caption="">{W.linkCaption}</p>}
       </div>
 
-      <div className="ms-group" role="group" aria-labelledby="ms-hide" {...part('hide', W.hideAll)}>
-        <span id="ms-hide" className="ms-label">{W.hideAll}</span>
+      <div className="ms-group" role="group" aria-labelledby="ms-hide">
+        <span className="ms-label" {...head('ms-hide', W.hideAll)}>{W.hideAll}</span>
         {/* P1: on Private the players' page is made from the town's public form alone, so the pair is fixed on Yes and says
             what the link withholds; choosing Private writes nothing, and the row's switch shows again on Public */}
         {onPrivate && <p className="ms-hint" data-sharing-private-secrets="">{W.privateNoSecrets}</p>}
@@ -359,8 +362,8 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       </div>
 
       {hasNarrative && (
-        <div className="ms-group" role="group" aria-labelledby="ms-narrated" {...part('narrated', W.narrated)}>
-          <span id="ms-narrated" className="ms-label">{W.narrated}</span>
+        <div className="ms-group" role="group" aria-labelledby="ms-narrated">
+          <span className="ms-label" {...head('ms-narrated', W.narrated)}>{W.narrated}</span>
           <div className="ms-picks">
             <Button variant="secondary" size="sm" aria-pressed={narrated} onClick={() => pickNarrated(true)}>{W.yes}</Button>
             <Button variant="secondary" size="sm" aria-pressed={!narrated} onClick={() => pickNarrated(false)}>{W.no}</Button>
@@ -369,28 +372,28 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         </div>
       )}
 
-      <label className="ms-field" htmlFor="ms-title" {...part('title', choice === 'public' ? W.galleryTitle : W.title)}>
-        <span className="ms-label">{choice === 'public' ? W.galleryTitle : W.title}</span>
+      <label className="ms-field" htmlFor="ms-title">
+        <span className="ms-label" {...part('title', choice === 'public' ? W.galleryTitle : W.title)}>{choice === 'public' ? W.galleryTitle : W.title}</span>
         <span className="ms-hint" data-sharing-note="title">{SHARE_SETTINGS.galleryTitleNote}</span>
         <input id="ms-title" className="ms-input" aria-label={choice === 'public' ? W.galleryTitle : W.title} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} onBlur={() => keepFields()}
           placeholder={settlement?.name || ''} />
       </label>
 
       <div className="ms-public" hidden={choice !== 'public'}>
-        <label className="ms-field" htmlFor="ms-summary" {...part('summary', W.summary, choice === 'public')}>
-          <span className="ms-label">{W.summary}</span>
+        <label className="ms-field" htmlFor="ms-summary">
+          <span className="ms-label" {...part('summary', W.summary, choice === 'public')}>{W.summary}</span>
           <span className="ms-hint" data-sharing-note="summary">{SHARE_SETTINGS.summaryNote}</span>
           <textarea id="ms-summary" className="ms-input ms-summary" aria-label={W.summary} rows={2} value={summary} maxLength={SUMMARY_LIMIT}
             onChange={(e) => setSummary(Array.from(e.target.value).slice(0, SUMMARY_LIMIT).join(''))} onBlur={() => keepFields()} />
           <span className="ms-count" data-sharing-summary-count="">{Array.from(summary).length} / {SUMMARY_LIMIT}</span>
         </label>
-        <div className="ms-field" {...part('description', W.description, choice === 'public')}>
-          <span className="ms-label">{W.description}</span>
+        <div className="ms-field">
+          <span className="ms-label" {...part('description', W.description, choice === 'public')}>{W.description}</span>
           <span className="ms-hint" data-sharing-note="description">{SHARE_SETTINGS.descriptionNote}</span>
           <DescriptionOnPaper value={description} onChange={setDescription} />
         </div>
-        <div className="ms-field" {...part('cover', W.cover, choice === 'public')}>
-          <span className="ms-label">{W.cover}</span>
+        <div className="ms-field">
+          <span className="ms-label" {...part('cover', W.cover, choice === 'public')}>{W.cover}</span>
           <CoverImageField value={imageUrl} onChange={(v) => { setImageUrl(v); keepFields({ imageUrl: v }); }} ownerId={auth?.user?.id} settlementId={saveId}
             alt={settlement?.name || ''} />
         </div>

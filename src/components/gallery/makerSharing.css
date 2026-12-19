@@ -4,6 +4,8 @@
 .ms-form { display: grid; gap: 1.25rem; max-width: 40rem; padding-bottom: 3rem; font-family: 'Nunito', system-ui, sans-serif; color: var(--oc-ink-body); }
 .ms-group, .ms-field { display: grid; gap: 0.4rem; min-width: 0; }
 .ms-label { font-size: 14px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-deepest); }
+/* EDIT PAGE 5: a part's label holds the focus after a pick, as a tab's section head does, so it is as wide as its words */
+.ms-label { justify-self: start; }
 .ms-picks { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .ms-hint { margin: 0; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
 .ms-address { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }

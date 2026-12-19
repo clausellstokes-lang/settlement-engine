@@ -271,6 +271,15 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   file was settled by hand. Cases: `tests/security/editPagePressedSignal.pglite.test.jsx`, 4 of 4, red first on the merged base,
   each held by a plant taken out with the file's sha256 shown equal. The particulars went to the chair by message.
 
+## THE SECOND UNIT (EDIT PAGE 5, the fast track): A PICKED PART TAKES THE FOCUS AS A TAB'S HEAD DOES
+
+- BUILT: after a pick in the bookmark's list, the Sharing page's part gives the focus to its label, which is drawn as a tab's section
+  head is drawn after a pick: on the phone the site's own ring round the label's words alone, at 1440 no ring (measured, both
+  widths; pictures `g2-*` with the README). Nothing of the list changed (`SectionList.jsx` untouched).
+- Cases: `tests/ui/makerSharingBookmark.test.jsx`, 6 of 6: one case added (the focus on the label, its own words, no control in it),
+  red on `889d5c74` with the re-aimed first case; two plants (a field's mark put back on the whole part; a group's mark put back on
+  the group), each red, `MakerSharing.jsx` sha256 equal after.
+
 ## U2, what is built
 
 - The maker's own page of a saved settlement shows the Community tab from the first save, with two sub tabs, "Sharing"
@@ -398,6 +407,9 @@ DRAFTED, for the chair:
   one user. No icon roster test exists in the tree to tell (searched by name).
 - The address is shown only for the way the town is shared now; choosing the other way shows its hint alone until the press.
 - Look (U2e): room under the presses (3rem), so they stand clear of the dark footer's edge.
+- (EDIT PAGE 5, look) A part's label carries its address and its mark, so the focus after a pick lands on the label; a group's label
+  keeps the id its group is named by (the addresses of the three groups read `#ms-who`, `#ms-hide`, `#ms-narrated`; the fields'
+  stay `#ms-part-*`). A label is as wide as its words (`justify-self: start`), so the ring hugs them as it hugs a head.
 - Look: labels in the kit's small capitals; fields drawn as an underline; the form at most 40rem wide.
 - (EDIT PAGE 3, U3r) A name-only event first in the annals: STRUCK by the chair (02:29 UTC); built after the dated annals (UNIT A).
   A name-only power moves the roster to A to Z by the page's own rule for a row that prints no share. The people's
@@ -446,12 +458,18 @@ DRAFTED, for the chair:
     the file's end.
 - `src/components/gallery/MakerSharing.jsx` (U4-P): the form reads the kit's `switchDrawn` and `overridesAfterSwitch` (the kit's
   lane at `72840eba` or later); this lane holds the kit's lane at `72840eba` by a plain merge.
+- `src/components/gallery/MakerSharing.jsx` (EDIT PAGE 5): the seven marks moved from each part onto its label, one helper line
+  added; `makerSharing.css`: one rule under `.ms-label`.
 - `src/components/gallery/MakerSharing.jsx` (U4-B): an `id` and a `data-lk-mark` on each labelled part (seven attributes and one
   helper line); the list's file is not changed.
 - `tests/security/editPageNameOnly.test.jsx`, its G-P1 cases: A CASE THAT MUST RUN ON THE MERGED TREE (where the kit's marks hang
   on the tabs): green in the join and red on the merged tree stops the merge.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- EDIT PAGE 5, `tests/ui/makerSharingBookmark.test.jsx` "on Public: the entries are the labels drawn...": old, the address's
+  element holds a label with the entry's words; new, the address's element is its part's label and reads the entry's words. Cause:
+  the second unit (the address moved onto the label).
 
 - EDIT PAGE 2, U2i, re-aimed where a case pressed "Stop sharing" or "New link" once and expected the call (every other assertion
   kept): `tests/ui/makerSharingLive.test.jsx` "Stop sharing writes no row and clears no other choice" and "\"New link\" on Private
@@ -599,7 +617,8 @@ Nothing.
 
 EDIT PAGE 5 AT WORK, seated 2026-12-19 at `6f4a3406` (EDIT PAGE 4's close; its units U4-W and U4-B read by the chair and standing).
 Built and pushed by EDIT PAGE 5: G1 (the readers' pages follow the server's signal), upon a plain merge of
-`lane/edit-mode-2026-12-17` at `be32844b`, in one push; with the chair for reading. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A,
+`lane/edit-mode-2026-12-17` at `be32844b`, in one push (`889d5c74`); then the second unit (a picked part takes the focus as a
+tab's head does) with its pictures, in a second push; both with the chair for reading. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A,
 U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE 2 U2h to U2k and its cures
 (`385828f2`); EDIT PAGE 1 through U2g.
 
@@ -607,18 +626,15 @@ U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbb
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
    `npm ci`. By name: `tests/security/editPagePressedSignal.pglite.test.jsx` 4, `tests/security/editPageSharing.test.jsx` 25,
    `tests/security/editPageLockedShare.test.jsx` 8, `tests/security/editPageNameOnly.test.jsx` 29,
-   `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/makerSharingBookmark.test.jsx` 5,
+   `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx` 30, `tests/ui/makerSharingBookmark.test.jsx` 6,
    `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js` 4,
    `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
    this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. NEXT, the second unit, on the fast track (the chair's word of 03:27 UTC on 2026-12-19): on the phone, after a pick in the
-   bookmark's list, a Sharing page's part is drawn with the site's focus ring round the whole part. A picked part takes the focus
-   as a tab's head does and is drawn as a tab's head is drawn after a pick: measure what a tab's head draws at 390 and at 1440,
-   make the Sharing page's parts equal to it, and change nothing of the list. Cases red first with plants; pictures at 390 and
-   1440, old beside new, under `pictures/` with the README. The list's first entry reads "Tabs" by the owner's word: another
-   builder changes it in the list itself; this lane's cases read that entry by the list's own constant.
+2. THE SECOND UNIT (the focus after a pick, on the fast track) IS BUILT and pushed with its pictures; with the chair for
+   reading. The picture script was a scratch file outside the tree (lost with this container); the README says how each picture
+   was staged and what was measured. Nothing else is ordered: wait for the chair's word.
 3. ON THE CHAIR'S WORD AND NOT BEFORE: one line on the Sharing form for a share whose served copy is older than the new rules (the
    words are the chair's, by message); a later plain merge of the server's lane at the sha the chair names. Merge no other lane.
 4. NOT THIS LANE'S: the Description's toolbar of the old editor (`GalleryDescriptionEditor.jsx`, still drawn by the Realm map);
