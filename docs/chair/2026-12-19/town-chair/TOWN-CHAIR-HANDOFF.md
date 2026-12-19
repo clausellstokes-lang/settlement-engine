@@ -1166,3 +1166,9 @@ town chair's bounds rules otherwise.
     side, the person's page and a new person, the words and fixes since. TOWN PAGES 4 holds its seat, turn ended,
     building nothing without the town chair's word. OPEN, THE CHAIR's: three nits (TC-50, this entry), the owner's eye,
     merge 3 (the lane joins only with or after EDIT MODE 15's server units (5) and (7)).
+- **TC-52 THE CHAIR PASSES ffc284e12308; THREE COMMENT NITS ORDERED CURED** (written 12:55 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:56 UTC: ffc284e12308 read whole by THE CHAIR, IT STANDS (TYPED_NAME_MAX is 60, the
+    refusal's number). The nits cured in ONE commit of comments alone by TOWN PAGES 4: personPartLine's doc comment
+    back above it; townFit.js's comment no longer cites the allow row; the style law's comment lines for the townFit.js
+    row go with it (FOR THE MERGER). "parts of the town" STANDS (Z-23). The town lanes join at the town editor's own
+    merge, not merge 17. The look-nit of TC-51 (the gap under the refusal) sent to THE CHAIR, not yet ruled.
