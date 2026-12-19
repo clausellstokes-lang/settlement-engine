@@ -12,6 +12,11 @@ FIXES 3 (seated by the chair's word of 15:51 UTC on 2026-12-19, from FIXES 1's c
 the lane's one writer now. FIXES 1's start file and seating bind it, with the chair's word of 15:51 and its ruling of
 16:01 UTC. Its unit (L) is the section below of that name.
 
+FIXES 4 (seated by the chair's word of 16:51 UTC on 2026-12-19, from FIXES 3's closing tip `ad5f058dd3f1`; start file
+`START-SUCCESSOR.txt` at `6138312784d1`, sha256 `53f5e946...47f2`, matched) is the lane's one writer now. FIXES 1's start
+file, the seating messages of FIXES 1 and 3, Z-29 to Z-31 and the chair's word of 16:51 UTC bind it. Its units (M18), (M19)
+and (BK) are the section below named UNIT (BK); (LD) and (SC) (Z-31 point 7) wait after it.
+
 ## THE INTAKE (the measure first)
 
 The census's own `fixes.mjs`, run in scratch with one line added to write each row's elements, gives the same TAKEN
@@ -209,6 +214,60 @@ the blot's class (old ['type', 'aria-current', 'style'], new ['type', 'class', '
 
 Pictures: `pictures/class-v-chrome/` (8 files).
 
+## UNIT (BK), FIXES 4: THE BOOKMARK'S CURRENT SECTION LINK WEARS THE CHOSEN BLOT AT REST (the owner's word of about 16:50 UTC, "Bookmark has no ink block in it"; the chair's ruling of 16:51 UTC, for striking)
+
+(M18) a plain merge of merge 18 `2836fee819a9`, pushed alone at `8a8385d6bb5764a1d8d5356120543a3268b5043a` (made before
+Z-31 point 9 was read: the chair's message of 16:54 UTC, merge 19 in place of merge 18, had not reached the seat). (M19) a
+plain merge of merge 19 `50766d2305f3`, pushed alone at `0e0b2ffe1b21a1530f64e53ac1bcc883fbbd8daf`. (BK) built on that tree.
+
+Files: `src/styles/blot.css` (one new block at rest; in the hover block one property read through `--blot-rest-ink`, one
+reach read through `--blot-list-ry`, one grey rule); `e2e/bookmark-current-section-blot.spec.js` (new, the case); pictures
+under `pictures/bk/`. `sectionList.css`, `a11y.css` and `SectionList.jsx` are NOT touched (no attribute was needed: the
+grey is found by `:has()` on the list itself).
+
+The look: the current link wears the chosen black (`--oc-btn-blotchosen`) at rest, its own tight outline (dealt by its name,
+`lib/blotDeal.js`), no box, its words in `--oc-btn-blotchosenink`, bold as before; with the pointer on another link of the
+list that link goes black and the current one grey (`--oc-btn-blotgrey`); pointer on the current one or off the list,
+nothing grey. Outside the hover rule, so a touch screen shows the black at rest. No gold, no word, size, weight, order or
+place moved; the actions part, "Jump to" and "Pages" as they were; the keyboard's ring as it is.
+
+The case, by name, through a scratch config (container browser, traces off; never committed), against built copies: RED on
+the lane's tip `0e0b2ffe1b21` (3 of 3 fail: no patch at rest), GREEN on (BK) (3 of 3), PLANT (`--blot-rest-ink` at rest set
+to transparent) RED 3 of 3, `blot.css` sha256 `f6cb9fac...b00f` equal after. The blot's vitest cases by name
+(buttonInkBlot, organicVars, blotNoBoxBeforeSheet, blotGrey, blotCurrentSectionLink): 41 of 41 green.
+
+THE MEASURE (built copy, device scale 1; every link made current in turn, 5 on a settlement's page and 6 on the Sharing
+page; glyph pixels by the link's words drawn black over the paper with no patch; full ink = within 6 of the patch's core):
+
+| width | page | state | letters of the current link off full ink | patch pixels on a neighbour's words |
+|---|---|---|---|---|
+| 1440 | settlement (5 links) | at rest | 0 | 0 |
+| 1440 | settlement | pointer on another link (current grey 112,106,92) | 0 | 0 (the pointed link's black too) |
+| 1440 | settlement | pointer on the current link | 0 | 0 |
+| 1440 | Sharing (6 links) | at rest / another / current | 0 / 0 / 0 (see 3 below) | 0 / 0 / 0 |
+| 1024 | both | all | no desk list stands (see 1 below) | |
+| 390 | both | field open | the browser's own list (see 2 below) | |
+
+Merge 18, same measure: with the pointer on the current link its black stood on a neighbour's words by 2 px, and with the
+pointer on another link by 2 to 4 px (reach 9 px); at rest no patch.
+
+GAPS, FOR THE CHAIR: (1) at 1024 by 768 the desk list does not stand: the bookmark's container is under 60rem there and it
+draws the "Jump to" row, as at 390. (2) The phone's jump field (and the 1024 row) is the browser's own select: its open list
+is drawn by the browser and the system, and no rule of a page's sheet reaches it; nothing of (BK) is built there and its
+closed field is as it was; sent to the chair. (3) With the pointer on the current link "Who can see this", the house's
+hover underline (a11y.css, not a letter) stands on the patch's fade for 28 px; every letter stands on full ink.
+
+Pictures (`pictures/bk/`, merge 19 old beside new, each with a three-times crop): the desk list at 1440 at rest and with
+the pointer on another link, on a settlement's page and on the Sharing page; the jump row at 390 (the field shut: the
+browser's open list is not drawn into a page's picture). 12 files.
+
+## CHOICES MADE, FOR STRIKING (FIXES 4)
+
+- The patch's reach above and below each bookmark link is 8 px (`--blot-list-ry`; was the tight outline's 9 px): measured,
+  9 px puts patch pixels on a neighbour's words, 6 px leaves letters on the fade; 8 px over 7 px keeps the hover underline
+  off the fade on more links. The other links' black under the pointer takes the same 8 px.
+- The touch case is run at 1440 on a touch screen (no hover), since the desk list does not stand at a phone's width.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - FIXES 3: `tests/components/navFlowArrows.test.jsx`, the seats' attribute pin: the current seat's attributes back to
@@ -238,18 +297,29 @@ FIXES 2 changes the term's spoken name. Different lines.
 and phase, the date, the size cell, "Saved"); WORDS NEW 2 (merge 18) changes one other line ("Canon: names locked").
 No line is touched by both.
 
+`src/styles/blot.css` (FIXES 4, (BK)): one new block before the hover block (the bookmark's current section link at rest), the
+hover block's first rule's `--blot-hover-ink` now `var(--blot-rest-ink, transparent)`, its patch's reach above and below now
+`var(--blot-list-ry, var(--blot-tight-ry))`, and one grey rule at the hover block's end. Equal to merge 19's file before (BK).
+
 ## RESUME PLAN (for a builder on another account, alone)
 
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
-   files (START-SUCCESSOR.txt, then START-FIXES-1.txt), this STATE, then the chair's file from Z-26 on for entries naming
-   FIXES. A ruling there comes before anything else.
-2. DONE by FIXES 3 (16:07 UTC on 2026-12-19): unit (L), answered by (B), pushed in one commit with its case, its plant and
-   its pictures (section UNIT (L) above). Nothing of unit (L) is left to build. FIXES 1's classes (i) and (v), the
-   sign-in form's gap and its case stand as before. Row i-3 and v-1 wait on nothing unless ruled. The nineteenth merge
-   takes this lane at `5e13543f0585` (named before unit (L)); the chair names any later sha.
-3. Nothing waits on the lane. A new unit comes only by the chair's word.
-4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: Playwright
-   with `executablePath: '/opt/pw-browsers/chromium'`, traces off, device scale 1; `npm run build` then `npx vite preview`
-   for a built site; a second checkout as a worktree outside the tree with `node_modules` linked (same lockfile).
+   files (START-SUCCESSOR.txt, then START-FIXES-1.txt), the seats' messages under `docs/chair/2026-12-18/twenty-third/seats/`
+   (FIXES 1, 3 and 4), this STATE's head, CHOICES MADE, FOR THE MERGER and this plan, then the chair's file from Z-29 on for
+   entries naming FIXES. A ruling there comes before anything else.
+2. DONE by FIXES 4: (M18) at `8a8385d6bb57`, (M19) at `0e0b2ffe1b21`, then (BK) pushed in one commit with its case, plant
+   and pictures (section UNIT (BK) above). Gap (2) of that section (the phone's field is the browser's own) was sent to the
+   chair: build nothing there until it rules.
+3. NEXT, in order, each its own push, red first, a plant, pictures old (merge 19) beside new: (LD) the phone Library's date
+   breaks after the time, its "PM" alone on a second line (one line on merge 18); (SC) the sign-in sheet's "Close" still
+   shows its box (Z-31 point 7). Their files and order came to FIXES 4 by the chair's message of 16:54 UTC; read the record
+   for the chair's words on them, and send the chair one line naming each file before it is touched.
+4. Tests by name only, through `sh scripts/gate-tail.sh npx vitest run --maxWorkers=3 <files>`. Browser runs: a scratch
+   Playwright config outside the tree (`testDir` the repository's `e2e`, `baseURL` from the environment,
+   `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off), against `npx vite build --mode e2e --outDir
+   <scratch>` served by `npx vite preview --outDir <scratch> --port <n>`; an old copy as a worktree outside the tree with
+   `node_modules` linked. The (BK) measure: a free maker by `settlement_mock_auth`, a town forged and saved once, its
+   storage copied into each copy's origin; pixels by drawing the links' words black with no patch, the paper alone, and the
+   patch alone.
 5. The measure of the census: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same
    path, `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take --only <pages>`. Never committed.
