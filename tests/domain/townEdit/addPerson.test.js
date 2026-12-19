@@ -16,10 +16,25 @@ const { addablePersonRoles, TYPED_NAME_MAX } = await import('../../../src/domain
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
 const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { MANNERISMS, SPEECH_PATTERNS } = await import('../../../src/data/npcData.js');
+const { settleTitleLines, titleLinesFor } = await import('../../../src/generators/people/poolMap.js');
+const { birthFactsOf } = await import('../../../src/domain/facts/factsOf.js');
+const { resolveGenerationContentProfile } = await import('../../../src/domain/generationContentProfile.js');
+const { resolveGenerationWorldLaw } = await import('../../../src/generators/generationContext.js');
+const { RUNG_KEYS, rungBandsForTier } = await import('../../../src/domain/density/densityRungs.js');
+const { heldCardLine } = await import('../../../src/data/people/personMention.js');
 
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
 
+/** Is every presentation line the title admits in this town held? (each row settled alone: kept as is, it is admitted) */
+function titleLinesSpent(s, title, held) {
+  const lines = titleLinesFor(title);
+  if (!lines) return false;
+  const worldLaw = resolveGenerationWorldLaw(null, s.config || {});
+  const town = { facts: birthFactsOf({ institutions: s.institutions, config: s.config || {}, tier: s.tier }, worldLaw), boundaries: resolveGenerationContentProfile(s.config || {}).boundaries, held: new Set() };
+  const admitted = lines.presentations.filter((row) => settleTitleLines({ presentation: { ...row } }, title, town).presentation.impression === row.impression);
+  return admitted.every((row) => held.has(row.behaviour));
+}
 const faced = (s) => s.institutions.find((i) => s.npcs.some((n) => n.institution?.kind === 'house' && n.institution.key === i.name));
 
 describe('town editor: add a person', () => {
@@ -45,14 +60,20 @@ describe('town editor: add a person', () => {
         // none of its lines is one another person of the town already holds
         const others = s.npcs;
         // a tell or speech repeats only where the town already holds every line of its pool (as the forge does)
-        const tells = new Set(others.map((n) => n.personality?.tell));
-        const speech = new Set(others.map((n) => n.personality?.speech));
-        if (MANNERISMS.some((l) => !tells.has(l))) expect(tells.has(card.personality.tell), town.label).toBe(false);
-        if (SPEECH_PATTERNS.some((l) => !speech.has(l))) expect(speech.has(card.personality.speech), town.label).toBe(false);
+        // (TOWN PEOPLE 3) read in the HELD form (personMention.js :: heldCardLine): a printed line is bound to its person
+        // ("himself"), the pool's is not, so a printed comparison misses a repeat and counts a spent pool as unspent
+        const tells = new Set(others.map((n) => heldCardLine(n.personality?.tell)));
+        const speech = new Set(others.map((n) => heldCardLine(n.personality?.speech)));
+        if (MANNERISMS.some((l) => !tells.has(heldCardLine(l)))) expect(tells.has(heldCardLine(card.personality.tell)), town.label).toBe(false);
+        if (SPEECH_PATTERNS.some((l) => !speech.has(heldCardLine(l)))) expect(speech.has(heldCardLine(card.personality.speech)), town.label).toBe(false);
         expect(others.map((n) => n.plotHooks?.[0])).not.toContain(card.plotHooks[0]);
         if (card.secret) expect(others.map((n) => n.secret?.what)).not.toContain(card.secret.what);
         expect(others.map((n) => n.goal?.short)).not.toContain(card.goal.short);
         expect(others.map((n) => n.name)).not.toContain(card.name);
+        // 5c (the chair, 21:36 UTC): the "How they deal" line too, through the title's settle step
+        // (a repeat only where every line the title's declarations admit in this town is already held, as the forge repeats)
+        const held = new Set(others.map((n) => n.presentation?.behaviour));
+        if (card.presentation?.behaviour && !titleLinesSpent(s, card.title, held)) expect([...held], town.label).not.toContain(card.presentation.behaviour);
       }
     }
   });
@@ -141,4 +162,33 @@ describe('town editor: add a person', () => {
     }
     expect(add('Hilde Brook').ok).toBe(true);
   });
+
+  test('A3: the newcomer takes the rank after the last where the forge ranks every member of the power (three at most), and the importance band of its best rank', () => {
+    let ranked = 0;
+    let unranked = 0;
+    for (const town of towns) {
+      const s = town.settlement;
+      const faced = s.institutions.filter((i) => s.npcs.some((n) => n.institution?.kind === 'house' && n.institution.key === i.name)).slice(0, 6);
+      for (const house of faced) {
+        const role = s.npcs.find((n) => n.institution?.key === house.name).institution.title;
+        const result = applyTownChange(frozenSave(s), { kind: 'add-person', role, institution: house.name });
+        expect(result.ok, `${town.label} ${house.name}: ${result.code}`).toBe(true);
+        expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
+        const card = result.town.settlement.npcs.find((n) => n.id === result.delta[0].thing.id);
+        for (const m of card.memberships) {
+          const ranks = s.npcs.flatMap((p) => (p.memberships || []).filter((x) => x.power === m.power).map((x) => x.rank));
+          const every = ranks.every((r) => Number.isInteger(r)) && ranks.length < 3;
+          const expected = every ? (ranks.length ? Math.max(...ranks) + 1 : 1) : null;
+          expect(m.rank, `${town.label} ${house.name} in ${m.power}`).toBe(expected);
+          if (expected === null) unranked += 1; else ranked += 1;
+        }
+        const best = card.memberships.reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || m.rank < acc) ? m.rank : acc), null);
+        expect(card.importance).toBe(best === null ? 'minor' : rungBandsForTier(s.tier)[RUNG_KEYS[best - 1]]);
+      }
+      const loose = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
+      expect(loose.town.settlement.npcs.find((n) => n.id === loose.delta[0].thing.id).importance).toBe('minor');
+    }
+    expect(ranked, 'some newcomer is ranked').toBeGreaterThan(0);
+    expect(unranked, 'some newcomer is not').toBeGreaterThan(0);
+  }, 120_000);
 });

@@ -14,8 +14,11 @@
  *   2. THE BODY: people/representatives.js's birth of one face (`generateSingleNPC`, the title's lines settled, the one
  *      hook, the holder's form of the title), reading the lines the town's people already hold (their tells, speech,
  *      hooks, goals and secrets) so that none is used twice. A drawn name another person carries is drawn again.
- *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js), with no rank:
- *      the ranks the town's people hold are not dealt again.
+ *      2a. THE POLITICAL OVERLAY (narrativeGenerator.js :: buildPoliticalNarrative), the forge's first step of the
+ *      cast's enrichment: a secret and, on a roll, a presentation, the rest of the town's held.
+ *   3. THE MEMBERSHIPS: the institution's backing, as the forge lands a face's (people/castPowers.js); the ranks the
+ *      town's people hold are not dealt again. A3: the newcomer takes the rank after the last where the forge ranks
+ *      every member of a power (fewer than three, all ranked), and the importance band of its best rank.
  *   4. THE STANDING: the structural pass (npcStructure.js) over the town's people with the newcomer; only the
  *      newcomer's card is kept.
  *   5. THE TIE: people/ties.js :: drawTies with the newcomer alone as its source, every other person a target.
@@ -25,6 +28,11 @@
  *
  * THE DELTA: the person added, the tie added, and the counter's change. No other person's card changes: the tie is
  * stored in the town's list of ties, not on the card at its other end.
+ *
+ * WHAT IT LEAVES (`left`): the newcomer, under `dealing_repeated`, where every one of the eight births repeated a "How
+ * they deal" line another person prints (choice 14's bound (b), the chair, 23:58 UTC on 2026-12-18): the add stands;
+ * and under `secret_repeated` where every birth's secret, once the merge rewrote it, is one another person holds.
+ * A re-birth never draws again what the maker gave: the typed name, the role, the institution (bound (a)).
  *
  * REFUSALS: `unknown_role`, `unknown_institution`, `name_refused` (the civility guard), `name_taken` (a typed name
  * another person of the town carries), `name_too_long` (detail: TYPED_NAME_MAX), `bad_name` (a line break, a control
@@ -41,14 +49,25 @@ import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { dealDoubledNiches, houseBacksOf } from '../dossier/powerSupport.js';
 import { birthFactsOf } from '../facts/factsOf.js';
 import { resolveGenerationContentProfile } from '../generationContentProfile.js';
-import { generateSingleNPC } from '../../generators/npcGenerator.js';
+import { generateCrimeLevel, generateSingleNPC, getStressHistory, mergeNPCLists } from '../../generators/npcGenerator.js';
+import { settleMisfitSecrets, withoutMarketWords } from '../../generators/npc/factionLeaderSecret.js';
+import { hasMarketInstitution } from '../facts/market.js';
+import { genSettSummary } from '../../generators/narrativeGenerator.js';
+import { random01 } from '../../generators/helpers.js';
+import { factsOf } from '../facts/factsOf.js';
 import { deriveTradeCommodity } from '../../generators/tradeCommodity.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
 import { drawCardHooks, onStream } from '../../generators/people/representatives.js';
 import { hookPoolFor, POOL_BY_TITLE, poolFor, settleTitleLines } from '../../generators/people/poolMap.js';
+import { RANKS } from '../../generators/people/castPowers.js';
+import { assignHandlers, criminalHousesOf, dealAllegiances } from '../people/allegiance.js';
+import { RUNG_KEYS, rungBandsForTier } from '../density/densityRungs.js';
+import { boundReflexives, heldCardLine } from '../../data/people/personMention.js';
 import { enrichNPCsWithStructure } from '../../generators/npcStructure.js';
 import { drawTies } from '../../generators/people/ties.js';
-import { dealGoals } from '../../generators/people/goals.js';
+import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
+import { dealRareSecrets } from '../../generators/people/rareSecrets.js';
+import { dealingLinesOfTown } from '../../generators/people/dealingLinesOfTown.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -61,7 +80,7 @@ export const COUNTERS_KEY = 'townEditCounters';
 /** A typed person's name is 1 to this many characters (A4, the chair's ruling of 21:32 UTC on 2026-12-18). */
 export const TYPED_NAME_MAX = 60;
 /** A character of the format class, which does not show (A4: a name is visible characters). */
-const FORMAT_CLASS = /\p{Cf}/u;
+export const FORMAT_CLASS = /\p{Cf}/u;
 /** How many times a drawn name another person carries is drawn again before the change is refused. */
 const NAME_TRIES = 8;
 
@@ -116,7 +135,7 @@ export function nextAddedPersonId(settlement, people) {
 
 /**
  * @param {Rec} settlement @param {Rec} change
- * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[] } | { ok: false, code: string, detail?: number }}
+ * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: import('./delta.js').LeftLine[] } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
   const seed = settlement._seed ?? settlement.id;
@@ -165,15 +184,15 @@ function apply(settlement, change) {
   };
   // A2 (the chair, 21:02 UTC): the town's people's "How they deal" lines held, as the forge's reroll holds the kept
   // people's (regenerationPreservation.js :: keptDealingOf), so a titled face's line is none another person holds
-  const dealingHeld = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
+  const dealingHeld = new Set(people.map((p) => heldCardLine(text(rec(p.presentation).behaviour))).filter(Boolean)); // the held form (personMention.js), as a drawn line reads
   /** @returns {Rec} */
   const birth = (/** @type {number} */ attempt) => {
     const registry = heldLinesOf(people);
     const titleTown = { facts: birthFactsOf({ institutions, config, tier }, worldLaw), boundaries: resolveGenerationContentProfile(config).boundaries, held: registry.secrets };
     const card = rec(onStream(stream.fork(`face-${attempt}`), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: dealingHeld },
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, registry, worldLaw, { hook: false, title: role, heldDealing: new Set(dealingHeld) },
     )));
-    settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)));
+    settleTitleLines(card, role, /** @type {Parameters<typeof settleTitleLines>[2]} */ (/** @type {unknown} */ (titleTown)), dealingHeld); // 5c: the settle step holds the town's "How they deal" lines too
     card.id = id;
     card.title = role;
     card.role = role;
@@ -187,12 +206,44 @@ function apply(settlement, change) {
     if (held !== card.title) { card.title = held; if (!Object.hasOwn(FACES_127, role)) card.role = held; }
     return card;
   };
-  let card = birth(0);
+  // 2a. A1's REST, THE POLITICAL OVERLAY (narrativeGenerator.js :: buildPoliticalNarrative, the first step of the forge's
+  // cast enrichment, before the memberships): a secret by generateCrimeLevel, the secrets of the rest of the town held,
+  // then on a roll a presentation by getStressHistory, their "How they deal" lines held (a copy: the guard adds the line
+  // it keeps); the newcomer's card alone written, on its own stream.
+  // 2b. THE MERGE'S SECRET LINES (npcGenerator.js :: mergeNPCLists, the enrichment's next step): a secret naming a
+  // thieves' guild the town lacks, or merchants where it holds no market, rewritten draw-free; the merge's one roll
+  // writes nothing now, and is taken on the newcomer's own stream; the newcomer's secret alone is kept
+  const heldSecrets = new Set(people.map((p) => text(rec(p.secret).what)).filter(Boolean));
+  const enrich = (/** @type {Rec} */ c, /** @type {number} */ attempt) => {
+    const at = attempt ? `-${attempt}` : '';
+    onStream(stream.fork(`overlay${at}`), () => {
+      const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
+      const crimeLevel = generateCrimeLevel(c, people.length, summary, [...people, c], /** @type {null} */ (/** @type {unknown} */ (new Set(heldSecrets)))); // the writer's `held` is typed by its default (null); it reads a Set
+      const secret = crimeLevel || c.secret;
+      if (secret && random01(0.4)) {
+        const heldLines = new Set(people.map((p) => text(rec(p.presentation).behaviour)).filter(Boolean));
+        const stressVariant = getStressHistory(secret, /** @type {null} */ (/** @type {unknown} */ (heldLines)));
+        if (stressVariant) c.presentation = stressVariant;
+      }
+      if (crimeLevel) c.secret = crimeLevel;
+    });
+    const merged = rec(onStream(stream.fork(`merge${at}`), () => list(mergeNPCLists([{ ...c }], list(rec(settlement.powerStructure).factions), institutions, tier, config))[0]));
+    if (merged.secret !== undefined) c.secret = merged.secret;
+    return c;
+  };
+  // a drawn name another person carries, a "How they deal" line another person prints (a title row's twin words,
+  // which the first draw's hold does not see), or a secret another person holds once the merge has rewritten it, is born
+  // again on the next stream; a name still taken after the last try is refused, a line or a secret still held is kept
+  // (its pool is spent, as the forge repeats a line only then)
+  const clash = (/** @type {Rec} */ c) => (!typed && names.has(text(c.name))) || dealingHeld.has(heldCardLine(text(rec(c.presentation).behaviour))) || heldSecrets.has(text(rec(c.secret).what));
+  let card = enrich(birth(0), 0);
+  for (let attempt = 1; clash(card) && attempt < NAME_TRIES; attempt += 1) card = enrich(birth(attempt), attempt);
+  if (!typed && names.has(text(card.name))) return { ok: false, code: 'name_taken' };
   if (typed) card.name = typed;
-  for (let attempt = 1; !typed && names.has(text(card.name)); attempt += 1) {
-    if (attempt >= NAME_TRIES) return { ok: false, code: 'name_taken' };
-    card = birth(attempt);
-  }
+  // choice 14's bound (b) (the chair, 23:58 UTC): a line still held after the last try stands, and is listed
+  const repeated = dealingHeld.has(heldCardLine(text(rec(card.presentation).behaviour)));
+  // the same bound for a secret the merge's rewrite makes one another person holds: it stands, and is listed
+  const secretRepeated = heldSecrets.has(text(rec(card.secret).what));
 
   // 3. THE MEMBERSHIPS (castPowers.js :: landMemberships, one face, rank not dealt)
   if (house && !isNoPowerInstitution(house)) {
@@ -206,6 +257,44 @@ function apply(settlement, change) {
       .map((b) => ({ power: b.faction, rank: null, share: Math.round(Number(b.share) * 10000) / 10000, veiled: veiled.has(String(b.faction)) }));
   }
 
+  // 3-. THE MISFIT SECRET (npc/factionLeaderSecret.js :: settleMisfitSecrets, the enrichment's draw-free pass right after
+  // the memberships land): a secret its holder is not admitted to takes the next admitted line no card of the town
+  // holds, a town with no market carried; the others handed as copies, so only the newcomer's card can move
+  settleMisfitSecrets([...people.map((p) => ({ ...p })), card], { carry: hasMarketInstitution(institutions) ? undefined : withoutMarketWords });
+
+  // 3a. A1, THE HIDDEN ALLEGIANCE (allegiance.js :: dealAllegiances, the forge's A2, after the memberships and before the
+  // ranks): the newcomer alone rolls, on its own stream; the town's criminal faces stand beside it, as the roll needs
+  // them, and are never dealt (a criminal face is no agent)
+  const crimHouseNames = new Set(criminalHousesOf(settlement).map((h) => String(rec(h).name || '')));
+  const crimFaces = people.filter((p) => rec(p.institution).kind === 'house' && crimHouseNames.has(String(rec(p.institution).key || '')));
+  dealAllegiances(settlement, [card, ...crimFaces], /** @type {import('../people/allegiance.js').DealStream} */ (/** @type {unknown} */ (stream.fork('allegiance'))));
+
+  // 3b. A3 (the chair, 21:02 UTC on 2026-12-18): THE RANK AFTER THE LAST where the forge ranks every member of the power
+  // (castPowers.js :: rankPowers ranks three a power: a power whose members all hold a rank and number fewer than three
+  // takes the newcomer next; a power with no member left takes it first, so the seat is held again); every other power
+  // leaves it unranked. Then the importance band of its best rank, by rankPowers' own rule (draw-free)
+  for (const m of list(card.memberships)) {
+    const ranks = people.flatMap((p) => list(p.memberships).filter((x) => x.power === m.power).map((x) => x.rank));
+    if (ranks.length < RANKS && ranks.every((r) => Number.isInteger(r))) m.rank = ranks.length ? Math.max(...ranks.map(Number)) + 1 : 1;
+  }
+  const best = list(card.memberships).reduce((acc, m) => (Number.isInteger(m.rank) && (acc === null || Number(m.rank) < acc) ? Number(m.rank) : acc), /** @type {number|null} */ (null));
+  card.importance = best === null ? 'minor' : rungBandsForTier(tier)[/** @type {'head' | 'middle' | 'lowest'} */ (RUNG_KEYS[best - 1])];
+
+  // 3c. A1: the newcomer's handler by the allegiance's own rule (assignHandlers, the forge's A4, after the ranks), every
+  // other person's allegiance put back as it was (the rule re-deals any allegiance whose handler is unset; copies, since
+  // it writes in place)
+  /** @type {import('./delta.js').LeftLine[]} */
+  const left = [];
+  if (card.allegiance) {
+    const kept = new Map(people.map((p) => [String(p.id), p.allegiance === undefined ? undefined : structuredClone(p.allegiance)]));
+    assignHandlers([...people, card], settlement);
+    for (const p of people) {
+      const was = kept.get(String(p.id));
+      if (was === undefined) delete p.allegiance; else p.allegiance = was;
+    }
+    if (card.allegiance && !text(rec(card.allegiance).handler)) left.push({ thing: { kind: 'person', id }, cause: 'handler_none' });
+  }
+
   // 4. THE STANDING (npcStructure.js), only the newcomer's card kept
   const standing = list(enrichNPCsWithStructure([...people, card], settlement)).find((c) => c.id === id) || card;
   card = standing;
@@ -217,8 +306,20 @@ function apply(settlement, change) {
 
   // 6. THE GOAL, every other person kept
   const kept = new Set(people.map((p) => String(p.id)));
-  const dealt = list(dealGoals(settlement, cast, relationships, stream.fork('goals'), { keep: kept })).find((c) => c.id === id);
+  const goaled = list(dealGoals(settlement, cast, relationships, stream.fork('goals'), { keep: kept }));
+  const dealt = goaled.find((c) => c.id === id);
   if (dealt) card = dealt;
+
+  // 7. A1, THE FORGE'S PASSES AFTER THE GOALS, every other person kept (generateSettlementPipeline.js, the regeneration's
+  // tail): the very rare secret (people/rareSecrets.js :: dealRareSecrets, a family the town has not filled), a want its
+  // secret refuses (goals.js :: refuseWantsBesideSecrets), the reflexives bound (personMention.js :: boundReflexives), and
+  // the town's pass of the "How they deal" pairs (people/dealingLinesOfTown.js); keyed on the town's seed and the card's id
+  const after = [...people, card];
+  const rare = list(dealRareSecrets(settlement, after, relationships, { seed: String(seed), keep: kept, worldLaw }));
+  const refused = list(refuseWantsBesideSecrets(settlement, rare, relationships, { keep: kept, receiptsOf: goaled }));
+  const bound = refused.map((c) => (c.id === id ? rec(boundReflexives(c)) : c));
+  const paired = list(dealingLinesOfTown(bound, String(seed), { keep: kept }));
+  card = paired.find((c) => c.id === id) || card;
 
   settlement.npcs = [...people, card];
   settlement.relationships = relationships;
@@ -227,7 +328,9 @@ function apply(settlement, change) {
   const delta = [{ op: 'add', thing: { kind: 'person', id }, cause: 'added' }];
   for (const tie of ties) delta.push({ op: 'add', thing: { kind: 'tie', id: String(tie.id) }, cause: 'tie_of_added' });
   delta.push({ op: 'change', thing: { kind: 'part', name: COUNTERS_KEY }, cause: 'counter' });
-  return { ok: true, settlement, delta };
+  if (repeated) left.push({ thing: { kind: 'person', id }, cause: 'dealing_repeated' });
+  if (secretRepeated) left.push({ thing: { kind: 'person', id }, cause: 'secret_repeated' });
+  return { ok: true, settlement, delta, left };
 }
 
 export default { kind: ADD_PERSON, apply };

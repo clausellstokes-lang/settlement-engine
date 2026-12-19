@@ -843,7 +843,13 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // whole-src, ONE site: src/domain/townEdit/houseRemove.js, the root of the stream on which a goal that aimed at a
     // removed institution is dealt again, createPRNG of the town's seed, forked 'town-edit', 'remove-institution' and
     // the institution's name. Re-read from this file's own red run.
-    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(38);
+    // RE-RECORDED 2026-12-19 BY TOWN PEOPLE 4 (signed by the seat under N-96 (a)): 37 -> 38 in src/domain and 49 -> 50
+    // whole-src, ONE site and nothing else: src/domain/townEdit/personAttribute.js, the root of an ask for another option,
+    // createPRNG of the town's seed, forked 'town-edit', 'attribute', the attribute, the person and the ask's count.
+    // JOINED 2026-12-19 BY TOWN HOUSE 5 (the plain merge of lane/town-people-2026-12-18 at 12cd8b0f; signed by the seat under N-96 (a)):
+    // 38 -> 39 in src/domain and 50 -> 51 whole-src, the two sites above together, houseRemove.js and personAttribute.js, each
+    // re-recorded on its own lane from 37 and 49; no other site.
+    expect(count((f) => f.startsWith('src/domain/'), /createPRNG\(/)).toBe(39);
     // 45 → 46 on 2026-09-19: the store's size-gate draw (src/store/settlementGenerateAction.js,
     // lane 35 car 11) aims a capped account's 'random' size on its OWN stream —
     // createPRNG(`${seed}:size-gate`) — before the pipeline runs, so not one draw of the
@@ -861,7 +867,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // 47 -> 48 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 1).
     // 48 -> 49 on 2026-12-18 for the SAME single site as the domain figure above (TOWN PEOPLE 2).
     // 49 -> 50 on 2026-12-18 for the SAME single site as the domain figure above (TOWN HOUSE 1, houseRemove.js; joined by TOWN HOUSE 2).
-    expect(count(() => true, /createPRNG\(/)).toBe(50);
+    // 49 -> 50 on 2026-12-19 for the SAME single site as the domain figure above (TOWN PEOPLE 4).
+    // 50 -> 51 on 2026-12-19 for the SAME two sites as the domain figure above (the join by TOWN HOUSE 5).
+    expect(count(() => true, /createPRNG\(/)).toBe(51);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

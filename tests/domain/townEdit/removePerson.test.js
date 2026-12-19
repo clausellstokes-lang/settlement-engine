@@ -51,6 +51,10 @@ describe('town editor: remove a person', () => {
         stillListed += listed.size;
         expect(still.filter((at) => !listed.has(at)), `${town.label} ${person.id}`).toEqual([]);
         for (const line of result.delta) expect(CAUSES.has(line.cause), line.cause).toBe(true);
+        // Q-1 (the chair, 23:45 UTC): only a quarrel naming the person is touched; the dealer names powers alone, so
+        // every quarrel stays letter for letter and none names the person
+        expect(after.conflicts).toEqual(s.conflicts);
+        expect(JSON.stringify(after.conflicts ?? [])).not.toContain(person.id);
         // R-6: each power the person stood in keeps its ranks unbroken, 1 up to at most 3
         for (const m of person.memberships || []) {
           const ranks = after.npcs.flatMap((n) => (n.memberships || []).filter((x) => x.power === m.power && typeof x.rank === 'number').map((x) => x.rank)).sort();
@@ -127,14 +131,14 @@ describe('town editor: remove a person', () => {
     }
   });
 
-  test('R-7, A3\'s first half: after the seat stands empty, a person added into the governing power\'s house is read by the seat\'s reader', () => {
+  test('R-7, A3: after the seat stands empty, a person added into the governing power\'s house holds the seat again', () => {
     const s = towns[0].settlement;
     const holder = seatCandidatesOf(s)[0];
     const emptied = remove(s, holder.id).town.settlement;
     const result = applyTownChange(frozenSave(emptied), { kind: 'add-person', role: holder.institution.title, institution: holder.institution.key });
     expect(result.ok, result.code).toBe(true);
-    // A3 (the newcomer's rank) is not yet built: the newcomer stands unranked, so the seat stays empty until it is
-    expect(seatCandidatesOf(result.town.settlement)[0]?.id ?? null).toBe(null);
+    // A3: the governing power has no member left, so the newcomer takes its rank 1 and holds the seat again
+    expect(seatCandidatesOf(result.town.settlement)[0]?.id ?? null).toBe(result.delta[0].thing.id);
   });
 
   test('R-9\'s pin: no person ever answers to a removed person\'s key; the maker\'s words and the share\'s hides on them are listed and left as they are', () => {

@@ -42,16 +42,20 @@ describe('the limit on quarrels', () => {
 });
 
 describe('the unfilled seat told', () => {
-  it('thorp/plains/road (amend-m2-0): an add that leaves the seat with no holder lists seat_empty once', () => {
+  // RE-AIMED BY THE JOIN (TOWN HOUSE 5, the plain merge of lane/town-people-2026-12-18 at 12cd8b0f; the town chair's
+  // ruling of 04:54 UTC on 2026-12-19): the people's add now ranks a newcomer first in a governing power with no member
+  // (A3, the twenty-third chair, 2026-12-18), so the add's own person holds the seat again and seat_empty is not listed.
+  // houseAdd.js's seat_empty line stands for an add that makes no person (STATE: whether the fourteen towns reach it).
+  it('thorp/plains/road (amend-m2-0): the add that moves the seat leaves it held by the person the add made, seat_empty not listed', () => {
     const spec = TOWN_SPECS.find((t) => t.seed === 'amend-m2-0');
     const s = generateSettlementPipeline(spec.config, null, { seed: spec.seed, customContent: {} });
     expect(seatCandidatesOf(s)[0]?.id).toBeTruthy();
     const r = applyTownChange(frozenSave(s), { kind: 'add-institution', name: 'Head-of-household consensus' });
     expect(r.ok).toBe(true);
-    expect(seatCandidatesOf(r.town.settlement)[0]?.id ?? null).toBe(null);
-    const seat = r.left.filter((l) => l.cause === 'seat_empty');
-    expect(seat).toHaveLength(1);
-    expect(seat[0].thing.kind).toBe('power');
+    const added = r.delta.filter((l) => l.op === 'add' && l.thing.kind === 'person').map((l) => l.thing.id);
+    expect(added).toHaveLength(1);
+    expect(seatCandidatesOf(r.town.settlement)[0]?.id ?? null).toBe(added[0]);
+    expect(r.left.filter((l) => l.cause === 'seat_empty')).toEqual([]);
     expect(sameJson(r.town.settlement.institutions.slice(0, -1), s.institutions)).toBe(true);
   });
 });

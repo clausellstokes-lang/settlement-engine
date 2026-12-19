@@ -1,4 +1,8 @@
-# TOWN HOUSE 1, 2, 3 AND 4: STATE
+# TOWN HOUSE 1, 2, 3, 4 AND 5: STATE
+
+TOWN HOUSE 5 succeeds TOWN HOUSE 4 at `8259879b53f793e3510edd611ea93375cdf470fc` (read by name, equal; no fast-forward),
+seated by THE TOWN CHAIR on 2026-12-19 (every message to the town chair; the twenty-third chair stays the chair of
+record). Base figures taken from this STATE (COMMON point 16 (d)).
 
 TOWN HOUSE 4 succeeds TOWN HOUSE 3 from `034a1a85a4ca589e013f954a61fcf77d9c293646`, fast-forwarded to its STATE-only
 `d603f9cbcd41`, seated by THE TOWN CHAIR's builder seating of 02:53 UTC on 2026-12-19 (every message to the town
@@ -55,6 +59,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
     the crisis kinds' first measure (STOPPED, below): `840b18b819a1`. THE GOODS UNIT IS WHOLE on the record.
 24. TOWN HOUSE 4, THE CRISIS KINDS (the town chair's way (a) of 03:33 UTC): `56a031f482b4`.
 25. TOWN HOUSE 4, STATE: (T2) paused by the owner's order of 03:48 UTC: `186485be0c8e`.
+27. TOWN HOUSE 5, (A) THE CRISIS'S SECOND UNIT MEASURED, by message (below). 28. TOWN HOUSE 5, (B1) THE PLAIN MERGE of
+    `lane/town-people-2026-12-18` at `12cd8b0fd8cddcdc39c59c530d9438dc005c1503` (below, THE SECOND JOIN).
 26. TOWN HOUSE 4 CLOSED (the town chair's word of 03:49 UTC; the crisis kinds and the goods unit read and standing): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
@@ -367,6 +373,44 @@ CORRECTS (i) above in two places, by run on village/hills/river through the real
 carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and still obeyed), a local save and list,
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
+
+## THE SECOND JOIN (TOWN HOUSE 5, (B1), the town chair's word of 04:50 UTC), as built
+
+A plain merge of `lane/town-people-2026-12-18` at `12cd8b0fd8cddcdc39c59c530d9438dc005c1503` (the people's attributes
+whole; the door's mirror (D-3) undone there, so `door.js` holds none). RESOLUTIONS, each keeping both sides:
+`src/domain/townEdit/kindTable.js` (every line of both, the people's first); `src/domain/goods.schema.js` (both lanes'
+rows, in path order); `tests/lint/entropyRootCensus.walker.test.js` (both comments kept, the counts joined: 38 -> 39
+in src/domain and 50 -> 51 whole-src, the two sites houseRemove.js and personAttribute.js, each recorded on its own
+lane from 37 and 49; SIGNED BY THE SEAT, N-96 (a)). `delta.js` and `tests/helpers/townEditProof.js` merged with no
+conflict: the people's file plus this lane's export, import and crisis rows. No other line of the people's files moved.
+ONE CASE MOVED BY THE JOIN (STOPPED, sent; the town chair RULED (a) at 04:54 UTC): `houseLimits.test.js`, the unfilled
+seat on thorp/plains/road (amend-m2-0). The people's add now ranks a newcomer first in a governing power with no member
+(A3), so the add of Head-of-household consensus leaves the seat HELD by the person the add made; re-aimed in the merge
+commit: the holder is the delta's added person, `seat_empty` not listed. `houseAdd.js`'s `seat_empty` line stands for
+an add that makes no person: NOT REACHED on the fourteen towns (every catalogue row with no face, a seat face or no
+power, 45 rows, added to each town holding a seat: 524 adds, none lists `seat_empty`); the constructed coverage in
+`houseRemove.test.js` and `removePerson.test.js` stays.
+CASES BY NAME after the merge: the people's 21 files (door, proof, addPerson and its five, removePerson,
+personAttribute and its seven, townEditSession and its lazy case) with `vendorPdfLazy.test.js` (the goods roster: GREEN
+now) and the census walker: 147 passed, 28 skipped; this lane's 14 files (house*, crisisFit, goodFit, importFit,
+institution*): 477 passed after the re-aim.
+
+## THE CRISIS'S SECOND UNIT (TOWN HOUSE 5, (A) measured; RULED by the town chair at 04:26 UTC; (B2) TO BUILD)
+
+MEASURED (the fourteen towns, the door's add-crisis and remove-crisis, then `castPowers.js :: landMemberships` over the
+result): adds raise 15 powers (9 faced by house shares, 32 people, draw-free; 0 by a mint; 6 War Councils faceless at
+the forge too) and drop 4 (8 memberships named a gone power, 3 of them the dropped Landed Gentry's own mint); removals
+raise 1 (a lordless Landed Gentry the forge would face by a mint, CLAIMANT_FACE) and drop 5 (15 memberships; minted
+people: 1 mint, 1 temporary, 2 structural). The landing moves held memberships between unchanged powers (a siege takes
+the garrison from Military/Guard to War Council). THE FLOOR: the landing over a stored town differs for 7 of 492 people.
+addPerson cannot make a power's face (a mint is institution kind `power`, share 1): no lane has a mint's add.
+RULED: (1) apply ONLY the difference between the landing over the town before the change and after it, draw-free; a
+person so moved: change person, field `memberships`, cause `landing_moved`; the floor never touched (a case); ranks
+close up draw-free as the removal's re-deal does; a raised power's first as the forge's floor gives it. (2) the people
+a gone power minted (its mints) and a removed crisis's temporary person LEAVE by the people's own removal, cause
+`power_dropped` or `crisis_removed`; a refusal of the removal refuses the change; structural people stay. (3) a
+mint-only face is NOT BUILT: `power_faces_not_made` stays for that power alone (FOR LATER); `power_without_member`
+stays where the forge gives no face; `membership_power_gone` and `stand_in_left` go where the unit cures them.
 
 ## THE CRISIS KINDS (TOWN HOUSE 4; TC-1 point 6 (d), the town chair's way (a) of 03:33 UTC), as built
 
@@ -902,6 +946,14 @@ Both cures would change what the simulator forges (every town's births): the own
 None.
 
 ## RESUME PLAN
+
+TOWN HOUSE 5 (newest; governs the steps below): DONE (A) by message; (B1) THE SECOND JOIN (push 28). NEXT: (B2) THE
+CRISIS'S SECOND UNIT as RULED above, in `houseCrisis.js` (and `houseAdd.js` only if a shared helper must move), red
+first, plants with sha256 equal, R1 on the fourteen towns both ways; its push's message (counts: powers raised and
+dropped, memberships moved, people who left, each LEFT code's count; the lane's cases by name, any red, the context)
+ENDS THE TURN. The forge's temporary rule is `crisisLifecycle.js :: withoutTemporaryPeopleOf` (not exported: read it,
+copy nothing into the simulator). Cases to run first, by name: the 14 files of this lane and the people's 21 (THE
+SECOND JOIN above).
 
 TOWN HOUSE 4 CLOSED near its line (the town chair's word of 03:49 UTC). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE:
 1. (T) AND (T2) ARE PAUSED. (T) stands as pushed (`4af6b4d38fc0`). THE TWENTY-THIRD CHAIR'S RULING OF 03:36 UTC, as
