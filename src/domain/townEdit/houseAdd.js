@@ -56,7 +56,7 @@ import addPerson from './addPerson.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { institutionAbsorbs } from './institutionAbsorbs.js';
-import houseRemove from './houseRemove.js';
+import { removeUnweighed } from './houseRemove.js'; // TOWN PAGES 3: one seam a change (the twenty-third chair, 10:33 UTC on 2026-12-19)
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -290,7 +290,7 @@ function apply(settlement, change) {
       absorbedLeft.push({ thing: { kind: 'institution', name: smaller.name }, cause: 'not_taken_in', where: name });
       continue;
     }
-    const taken = houseRemove.apply(settlement, { kind: 'remove-institution', name: smaller.name });
+    const taken = removeUnweighed(settlement, { kind: 'remove-institution', name: smaller.name }); // TOWN PAGES 3: one seam a change
     if (!taken.ok) return taken;
     for (const line of taken.delta) {
       absorbedDelta.push(line.op === 'remove' && line.thing.kind === 'institution' && line.thing.name === smaller.name
@@ -343,5 +343,5 @@ function apply(settlement, change) {
   return { ok: true, settlement, delta, left };
 }
 
-export default { kind: ADD_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => weightSeam(apply(s, c)) /* TOWN PAGES 3: the seam of weight */ };
+export default { kind: ADD_INSTITUTION, apply: (/** @type {any} */ s, /** @type {any} */ c) => { const was = structuredClone(s?.powerStructure?.factions ?? []); return weightSeam(apply(s, c), was); } /* TOWN PAGES 3: the seam of weight */ };
 import { weightSeam } from './weightSeam.js'; // TOWN PAGES 3: the seam of weight (the twenty-third chair, 09:52 UTC on 2026-12-19); at the end of the file, so no cited line moves

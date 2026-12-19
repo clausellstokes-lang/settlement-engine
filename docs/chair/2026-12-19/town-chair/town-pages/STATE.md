@@ -304,6 +304,27 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### BUILT: THE SEAM'S FOUR THINGS (unit 8; the twenty-third chair's order of 10:33 UTC, before the doubled link)
+
+1. ONE SEAM A CHANGE: `houseRemove.js` exports its own apply unweighed at its end (`removeUnweighed`); the absorbing step in
+   `houseAdd.js` (line 293) calls it (the import at line 59, in place of the default's), so the seam runs once, on the town the whole
+   change leaves. The seam also lists once a line the change lists twice word for word (the absorbed removal and the add both write
+   the toggles' line), adds no line the change already lists for the same thing, op and field, and lists a power the rule laid
+   before against what the record held (the kinds' wrapper hands it the powers before the change; a kind's removal of a power the
+   seam lays again is dropped). CASE (weightSeam.test.js, new): two too-big institutions, then an absorbing add: one `not_fit` line
+   with the final count, no line twice, every difference listed.
+2. WARNINGS: `leftPlace` returns `{ warn }` for `not_fit` and `larger_hold_most`; `summary` gathers them; the page prints them
+   first in what a pick changes, above its heading, no heading of their own, in the fit warning's form (`.tp-warn`, `.tp-warning`,
+   `data-town-warn`). Render case: `tests/ui/townPagesWeightWarn.test.jsx`.
+3. WORDS (drafts): "{Count} institutions are too big for {town}." (`countWords`: Two to Nine, "Ten or more" from ten); "Institutions
+   too big for {town} hold most of its power." Cases on both (the same file).
+4. weightSeam.test.js case 3 also holds `economicState.incomeSources` equal to the forged town's after the add and the removal:
+   GREEN.
+RED FIRST (the five source files as at `8c3b48a3`): 3 of 9 red (the words, the render, one seam). PLANTS, each taken out, sha256 of the
+five files equal after: P1 the absorbing step through the seamed removal (1 red); P2 the warning a left line again (2 red); P3 the
+count in figures (2 red).
+FOR THE MERGER: `houseAdd.js` lines 59, 293 and 346; `houseRemove.js` line 387 and its last two lines; `weightSeam.js`.
+
 ### THE DOUBLED "Infrastructure" LINK: MEASURED, NOT CURED; STOPPED (unit 7; the twenty-third chair's order of 09:30 UTC)
 
 THE MEASURE (my own dev copy of `de0e90ee`, 1440, Tulumtepec, the maker in Edit mode; the bookmark's section links read from the
@@ -526,7 +547,8 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 
 TOWN PAGES 3 (current at its seam of weight push, about 10:20 UTC on 2026-12-19): DONE: the crises' page (stands), "Changed"
 naming pages, the trade goods' page, a measure of the removal's held lines (by message only), the seam of weight, the removal's held lines: the cure, the town
-editor's side (above). STOPPED: the doubled "Infrastructure" link (above): not on the adding page; the town chair rules. NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+editor's side (above). STOPPED: the doubled "Infrastructure" link (above): not on the adding page; the town chair rules. Then the seam's four things
+(above). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
 first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
 town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
 preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
@@ -576,7 +598,7 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this
 5. PICTURES: the picture script is not kept in the tree; the recipe of TOWN PAGES 1 (point 5 below in its first form) holds, with: the
    Institutions page is under the "Systems" group of the row of pages; on the phone press the plus by script (`el.click()`),
    the docked row covers it for a pointer; a forced pick: any row whose `.tp-warn` says "people or more".
-6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx`, `tests/ui/townPagesTradeMark.test.jsx`, `tests/domain/townEdit/weightSeam.test.js`, `tests/domain/townEdit/removalHeldLines.test.js` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
+6. CASES to run by name after any change: `tests/ui/townPagesCrisisMark.test.jsx`, `tests/ui/townPagesChanged.test.jsx`, `tests/ui/townPagesTradeMark.test.jsx`, `tests/domain/townEdit/weightSeam.test.js`, `tests/domain/townEdit/removalHeldLines.test.js`, `tests/ui/townPagesWeightWarn.test.jsx` (TOWN PAGES 3), `tests/ui/townPagesRailActions.test.jsx`, `tests/security/townPagesOneDoor.test.jsx`,
    `tests/ui/townPagesAddMark.test.jsx`, `tests/security/houseDescReadCensus.test.js` (its total red is the parents').
 
 THE RESUME PLAN OF TOWN PAGES 1, kept for its recipes:

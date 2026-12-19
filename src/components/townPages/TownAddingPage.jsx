@@ -126,13 +126,16 @@ export function summary(step, before, after) {
   if (ties && !lists.change.includes('NPCs')) lists.change.push('NPCs');
   const town = after?.name || before?.name || '';
   const left = [];
+  /** @type {string[]} */
+  const warn = [];
   for (const line of step.left) {
     const place = leftPlace(line.cause, named(line.thing) || '', town, typeof line.where === 'string' ? line.where : '');
     if (!place) continue;
+    if ('warn' in place) { if (!warn.includes(place.warn)) warn.push(place.warn); continue; }
     if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
     if (!left.includes(place.left)) left.push(place.left);
   }
-  return { added: lists.add, changed: lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w)), removed: lists.remove, left };
+  return { added: lists.add, changed: lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w)), removed: lists.remove, left, warn };
 }
 
 /**
@@ -380,6 +383,7 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
                 {refused && <p className="tp-line" role="status" data-town-refusal={refused}>{refusalLine(refused, town)}</p>}
                 {shown && (
                   <div className="tp-changes">
+                    {shown.warn.length > 0 && <div className="tp-warn" role="note" data-town-warn="">{shown.warn.map((w) => <p key={w} className="tp-warning">{w}</p>)}</div>}
                     <p className="tp-changes__head">{W.changes}</p>
                     {[[W.added, shown.added], [W.changed, shown.changed], [W.removed, shown.removed], [W.leftAsItWas, shown.left]].filter(([, list]) => list.length).map(([label, list]) => (
                       <div key={label} className="tp-changes__part">

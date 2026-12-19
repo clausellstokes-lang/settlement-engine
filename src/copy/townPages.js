@@ -73,7 +73,7 @@ export const importLine = (label) => `Import: ${label}`;
  * it was", with "still" or "stays"; a line that reports a change names the page it changed under "Changed". `thing` is
  * already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
  * @param {string} cause @param {string} thing @param {string} town the town's name @param {string} [where] the line's `where`
- * @returns {null | { changed: string } | { left: string }}
+ * @returns {null | { changed: string } | { left: string } | { warn: string }}
  */
 export function leftPlace(cause, thing, town, where = '') {
   switch (cause) {
@@ -90,12 +90,15 @@ export function leftPlace(cause, thing, town, where = '') {
     case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
     case 'handler_house_gone': return { left: `${thing} is still listed with an institution that is gone.` };
     case 'face_not_made': return { left: `${thing} still has no person of its own.` };
-    // THE SEAM OF WEIGHT (TOWN PAGES 3): the twenty-third chair's two drafts of TOWN WEIGHT 1
-    case 'not_fit': return { left: `${where} institutions do not fit ${town}'s size.` };
-    case 'larger_hold_most': return { left: `Institutions larger than ${town} hold most of its power.` };
+    // THE SEAM OF WEIGHT (TOWN PAGES 3): two WARNINGS (the twenty-third chair, 10:33 UTC), printed first, above the lists
+    case 'not_fit': return { warn: `${countWords(Number(where))} institutions are too big for ${town}.` };
+    case 'larger_hold_most': return { warn: `Institutions too big for ${town} hold most of its power.` };
     default: return { left: 'One more thing stays as it was.' };
   }
 }
+
+/** A count of institutions in words, from two (the warning is never drawn for one): Two to Nine, then "Ten or more". @param {number} n */
+export const countWords = (n) => (n >= 10 ? 'Ten or more' : ['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][n] || String(n));
 
 /**
  * THE LINE FOR A REFUSAL, by its code (the door's, a kind's or the working copy's).

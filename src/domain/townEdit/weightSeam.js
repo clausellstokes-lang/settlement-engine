@@ -55,9 +55,11 @@ export function simulatorsFigures(settlement) {
  * THE SEAM: lays the rule of weight onto an institution kind's result.
  * @template {{ ok: boolean, settlement?: Rec, delta?: any[], left?: any[] }} R
  * @param {R} result a kind's result
+ * @param {unknown} [wasFactions] the powers the record held before the change (the kind's wrapper hands them): a power the
+ *   rule laid before, which the kind's working does not hold, is listed against what the record held
  * @returns {R}
  */
-export function weightSeam(result) {
+export function weightSeam(result, wasFactions = []) {
   if (!result || !result.ok || !result.settlement) return result;
   const settlement = /** @type {Rec} */ (result.settlement);
   const base = simulatorsFigures(settlement);
@@ -83,31 +85,42 @@ export function weightSeam(result) {
   });
   const prosperity = w.prosperity.after ?? eco.prosperity;
 
-  const delta = [...(result.delta || [])];
+  // one change, one list: a line the change lists twice word for word (an absorbing add's removal and the add both writing the
+  // toggles) is listed once
+  /** @type {any[]} */
+  const delta = (result.delta || []).filter((l, i, all) => all.findIndex((x) => same(x, l)) === i);
+  const thingKey = (/** @type {any} */ t) => `${t?.kind}|${t?.name ?? t?.id ?? t?.label ?? t?.type ?? ''}`;
+  // no line listed twice: a line the change already lists for the same thing, op and field stands for the seam's
+  const add = (/** @type {any} */ l) => { if (!delta.some((d) => d.op === l.op && thingKey(d.thing) === thingKey(l.thing) && d.field === l.field)) delta.push(l); };
   const left = [...(result.left || [])];
   if (!same(oldFactions, factions)) {
     settlement.powerStructure = { ...ps, factions };
     // each power as the kinds list one (houseAdd.js :: unitLines): a change by its field, an add, a removal, the order
     const key = (/** @type {Rec} */ f) => String(f.faction ?? '');
-    const bm = new Map(oldFactions.map((f) => [key(f), f]));
+    const heldBefore = [...oldFactions, ...list(wasFactions).filter((f) => laid(f) && !oldFactions.some((o) => key(o) === key(f)))];
+    const bm = new Map(heldBefore.map((f) => [key(f), f]));
     const am = new Map(factions.map((f) => [key(f), f]));
     for (const [k, f] of bm) {
-      if (!am.has(k)) { delta.push({ op: 'remove', thing: { kind: 'power', name: k }, cause: 'weighed' }); continue; }
+      if (!am.has(k)) { add({ op: 'remove', thing: { kind: 'power', name: k }, cause: 'weighed' }); continue; }
       const g = rec(am.get(k));
       for (const field of new Set([...Object.keys(f), ...Object.keys(g)])) {
-        if (!same(f[field], g[field])) delta.push({ op: 'change', thing: { kind: 'power', name: k }, field, cause: 'weighed' });
+        if (!same(f[field], g[field])) add({ op: 'change', thing: { kind: 'power', name: k }, field, cause: 'weighed' });
       }
     }
-    for (const k of am.keys()) if (!bm.has(k)) delta.push({ op: 'add', thing: { kind: 'power', name: k }, cause: 'weighed' });
+    for (const k of am.keys()) if (!bm.has(k)) add({ op: 'add', thing: { kind: 'power', name: k }, cause: 'weighed' });
+    for (let i = delta.length - 1; i >= 0; i -= 1) {
+      const l = delta[i];
+      if (l.op === 'remove' && l.thing?.kind === 'power' && am.has(String(l.thing.name)) && bm.has(String(l.thing.name))) delta.splice(i, 1);
+    }
     if (!same([...bm.keys()].filter((k) => am.has(k)), [...am.keys()].filter((k) => bm.has(k)))) {
-      delta.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause: 'weighed' });
+      add({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause: 'weighed' });
     }
   }
   const nextEco = { ...eco, incomeSources, prosperity };
   if (!same(oldLines, incomeSources) || !same(eco.prosperity, prosperity)) {
     settlement.economicState = nextEco;
-    if (!same(oldLines, incomeSources)) delta.push({ op: 'change', thing: { kind: 'part', name: 'economicState' }, field: 'incomeSources', cause: 'weighed' });
-    if (!same(eco.prosperity, prosperity)) delta.push({ op: 'change', thing: { kind: 'part', name: 'economicState' }, field: 'prosperity', cause: 'weighed' });
+    if (!same(oldLines, incomeSources)) add({ op: 'change', thing: { kind: 'part', name: 'economicState' }, field: 'incomeSources', cause: 'weighed' });
+    if (!same(eco.prosperity, prosperity)) add({ op: 'change', thing: { kind: 'part', name: 'economicState' }, field: 'prosperity', cause: 'weighed' });
   }
   const tooBig = first.institutions.filter((r) => r.sizeWeight > 0 && !r.countedApart).length;
   if (tooBig >= 2) left.push({ thing: { kind: 'part', name: 'institutions' }, cause: 'not_fit', where: String(tooBig) });

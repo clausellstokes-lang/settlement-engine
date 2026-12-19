@@ -17,6 +17,7 @@ import { institutionLadderEvicts } from '../../../src/data/institutionLadders.js
 import { ALL_CATALOG_NAMES } from '../../../src/domain/institutions/institutionCategory.js';
 import { isCriminalInstitution } from '../../../src/domain/people/cardVeil.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
+import { institutionAbsorbs } from '../../../src/domain/townEdit/institutionAbsorbs.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { frozenSave } from './townEditTowns.js';
 
@@ -85,6 +86,7 @@ describe('the seam of weight', () => {
     expect(s.powerStructure.factions.some((f) => f.own)).toBe(false);
     expect(s.powerStructure.factions.map((f) => [f.faction, f.power])).toEqual(road.powerStructure.factions.map((f) => [f.faction, f.power]));
     expect(s.economicState.prosperity).toEqual(road.economicState.prosperity);
+    expect(s.economicState.incomeSources).toEqual(road.economicState.incomeSources);
   });
 
   it('a second add counts no weight twice: the first institution\'s weight is the rule\'s for the two, not laid on top of itself', () => {
@@ -131,5 +133,26 @@ describe('the seam of weight', () => {
     expect(second.left).toContainEqual({ thing: { kind: 'part', name: 'institutions' }, cause: 'not_fit', where: '2' });
     const ownShare = sum(second.town.settlement.powerStructure.factions.filter((f) => f.own), 'power');
     expect(second.left.some((l) => l.cause === 'larger_hold_most')).toBe(ownShare > 50);
+  });
+
+  it('one seam a change: after two too-big adds, an absorbing add lists one not_fit line, with the final count, and no line twice', () => {
+    const one = pick(road, 2, { notPublicWork: true });
+    const two = pick(road, 2, { notPublicWork: true, skip: [one] });
+    const a = add(road, one);
+    const b = applyTownChange(frozenSave(a.town.settlement), { kind: 'add-institution', name: two, keepApart: true });
+    const town = b.town.settlement;
+    // an add that takes in a smaller form the town holds and the forge does not protect
+    const big = ALL_CATALOG_NAMES.find((n) => !town.institutions.some((i) => i.name === n) && !/slave/i.test(n) && !isCriminalInstitution({ name: n })
+      && institutionAbsorbs(town, n).takesIn.some((x) => !x.protected && town.institutions.some((i) => i.name === x.name)));
+    expect(big).toBeTruthy();
+    const r = applyTownChange(frozenSave(town), { kind: 'add-institution', name: big });
+    expect(r.ok).toBe(true);
+    expect(r.delta.some((l) => l.cause === 'absorbed')).toBe(true);
+    const notFit = r.left.filter((l) => l.cause === 'not_fit');
+    const final = weighTown(simulatorsFigures(r.town.settlement)).institutions.filter((x) => x.sizeWeight > 0 && !x.countedApart).length;
+    expect(notFit).toEqual([{ thing: { kind: 'part', name: 'institutions' }, cause: 'not_fit', where: String(final) }]);
+    const keys = r.delta.map((l) => [l.op, l.thing.kind, l.thing.name ?? l.thing.id ?? l.thing.label ?? l.thing.type, l.field, l.cause, l.where ?? ""].join(" "));
+    expect(keys.filter((k, i) => keys.indexOf(k) !== i).join(' + ')).toBe('');
+    expect(unlistedDifferences(town, r.town.settlement, r.delta).map((d) => `${d.op} ${d.at}`).join(' + ')).toBe('');
   });
 });
