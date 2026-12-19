@@ -334,6 +334,11 @@ among its 52), rawColorLiteral 1, printedFiguresOnPlayersPage 1; every other fil
   branch keeping the report (`preservation = _preservation;`), and after the delta the report put on it as `delta.hand`.
 - K6.1 (3) (EDIT KIT 3): `src/components/primitives/RegenerationDeltaCard.jsx`, GRANTED for the block alone: one import, the
   block's lines added to `countItems`, and one `Section` before the summary lines.
+- RED ON THE BASE, NOT THE KIT'S (EDIT KIT 3, measured by name on the tip `f7886f48` and on the combined copy `3dec08d4`, the
+  same assertion on both, nothing changed): `tests/store/lifecycleRoundTrip.test.js` "settlements DB: read columns, writer
+  columns, and no orphaned write" (the read column `gallery_summary` not in its register) and "a clear retires this tab's own
+  draft, and only its own"; `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE" (`HowToUse.jsx` imports the part
+  beside `OutputContainer.jsx`).
 - K6.1 (4) (EDIT KIT 3): EDIT PAGE's "Hide all secrets" reads the eyes through `kitHiddenAddresses`: where it shows a number,
   it hands the saved record as the second argument, so the number counts only things that are there.
 - K6.1 (1) (d) (EDIT KIT 3): `secretWritten` (editKitState.js) is exported, so the page's writing of a secret's eye can be set
@@ -419,7 +424,9 @@ J. DONE, each pushed alone, in this order: K6.1 (1) (a) to (d) with K6.1 (2) (`5
    `dossier_edits` in the store's patch list (`57bfeec5`); a member's hide on every row (`517256a1`); the report's block drawn
    (`4ad0e00f`); K6.1 (4), the count (this push). The one measure more and the answer on the first press of an eye on an
    unmarked row went to the chair by message only.
-K. NEXT: nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
+K. AFTER, EACH ON THE CHAIR'S WORD AND NOT BEFORE (BY LABEL ONLY; particulars come by message): (i) THE NAME RULE FOR THE MAKER'S
+   WORDS, when the server's shape stands; (ii) THE SWITCH AS DRAWN, after a measure running on another lane.
+   Nothing of K6 is left on the kit's side. A successor reads the chair's newest Z entries naming EDIT KIT and waits for the
    chair's message; it runs first, by name, all green at this push: tests/security/editKitCarry.test.js, editKitCarryFold.test.js,
    editKitSecretTrue.test.jsx, editKitRegenReport.test.js, editKitUnmarked.test.jsx, editKitHiddenCount.test.js,
    editKitSecretEye.test.jsx, editKitSignedOut.test.jsx, editKitOneEye.test.jsx, editKitPage.test.jsx, editKitInert.test.jsx;
