@@ -107,6 +107,10 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
   THE TOWN CHAIR IS IDLE by THE CHAIR's word of 12:59 UTC, for the owner's strikes and merge 3's questions; a successor
   builder only on THE CHAIR's word (seats/SEAT-TOWN-PAGES-4.txt is the model). The lane joins at the town editor's own
   merge, only with or after EDIT MODE 15's server units (5) and (7). A successor town chair: read TC-40 to the newest.
+  THE TOWN MERGE'S ORDER, RULED (TC-60): merge 19; edit-mode at the server's (7); town-house 792a7dd090e4; town-pages
+  dcc4ea25d0fa; town-weight b958f360e5eb last. Meetings (TC-57): OutputContainer.jsx and DossierRail.jsx, "take both".
+  NEXT ACT: when THE CHAIR sends merge 19's sha, try the whole order on it (git merge-tree, objects only) and send the one
+  order with its meetings and the files under tests/security, supabase, src/components/auth.
   THE CHAIR'S WHOLE READING IS DONE (TC-56). FOR THE TOWN MERGE (TC-55, TC-56), nothing built now: (1) the first town builder
   after the server's unit (5) makes TownAddingPage.jsx's "Priority slider" read "Priority", any pinning case re-aimed with a
   note, and may fix townFit.js's "two sentences" comment; (2) SectionList.jsx meets EDIT TABS 7's (d) at the town merge, the

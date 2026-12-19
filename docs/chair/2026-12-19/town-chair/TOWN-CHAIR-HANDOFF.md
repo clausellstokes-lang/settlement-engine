@@ -1235,3 +1235,10 @@ town chair's bounds rules otherwise.
     STATE. No case pinned the word (for striking: none written). By the builder's word 45 files, 674 cases green by name.
     Re-tried on merge 18 + edit-mode 4787ec6b + town-house 792a7dd0: the same two meetings only. NO BUILDER SEATED; the
     town chair idle until merge 19's sha, for the last trial of the whole order (TC-57, TC-58).
+- **TC-60 THE TOWN MERGE'S ORDER RULED** (written 16:14 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 16:14 UTC (its "16:04" message was sent at 16:02): the weight lane joins LAST, as proposed.
+    THE ORDER: merge 19 (when it lands); edit-mode at the server's (7) (EDIT MODE 17 seated at 16:14 for (c1), (5b),
+    (7)); town-house 792a7dd090e4; town-pages at TOWN PAGES 5's tip dcc4ea25d0fa; town-weight b958f360e5eb. The merger
+    takes the byte reading after the last step; the golden red by name at that step alone, its rows held for the
+    owner's one signing. WHEN MERGE 19 LANDS: the town chair tries the whole order on it and sends THE CHAIR the one
+    order with the meetings and the security files. The merge is THE CHAIR's merger's.
