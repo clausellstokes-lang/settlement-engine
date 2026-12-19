@@ -213,7 +213,18 @@ none of the owner's verbs" and "THE PLAYER VIEW mounts the bar and the rail, and
    re-aim commit, its security run read (the four known reds alone).
    PUSHED: THE SEVENTEENTH MERGE (four lanes and the one number, above), its security run read (the four known reds
    alone).
-3. NEXT: whatever the chair names, by message with a sha. Same method: the lane read by name, the sha named merged, any
+3. IN HAND (the chair's order of 13:48 UTC on 2026-12-19): THE EIGHTEENTH MERGE upon `e194d5ee4a664675130be0dfd1dfc492131a8cfe`,
+   plain merges at the named shas, in this order: (1) `lane/edit-mode-2026-12-17` at
+   `13796e3dc0736e1194b2105976fa83fbff8e6f55` (the server's lane, migration 225 and `tests/security` among it; first, by
+   name: `editModeSharedCopy`, `ledgerLeakSql`, the function grants guard, `hostedDefaultGrants`, `servedReadCost`,
+   `serverOwnedColumns`); (2) `lane/edit-tabs-2026-12-18` at `6cecf5370352d137147a5d3383f1a746d249fb95`; (3)
+   `lane/words-2026-12-19` at `151d80378df4282dac61067a32463f088184ab2c`; (4) `lane/cures-after-2026-12-17` at
+   `16679644d98d650a31f6d38a2e9605e358473de1`; (5) `lane/paper-2026-12-19` at `2ada639a9613015fda7a08ed896674484240e2bb`.
+   A meeting is settled only where both sides stand whole, otherwise it is a STOP to the chair. Known reds:
+   `playerFilesAtRest`, `houseDescReadCensus`, `servedReadCost`; `serverOwnedColumns` expected GREEN. A security case
+   green on its lane and red on the merged tree stops the merge. Then the guarded paths, one security run, lint, build,
+   the lanes' own files and browser cases, push, STATE in merge 17's form, one message to the chair.
+4. AFTER IT: whatever the chair names, by message with a sha. Same method: the lane read by name, the sha named merged, any
    meeting beyond a ruled one a STOP to the chair with both sides, the guarded paths checked against the order, one
    security run of `tests/security` whole by name in three shards of one worker each (about 45 minutes side by side
    now, 286 files), lint, the build and the files the order names, push by `git push origin
