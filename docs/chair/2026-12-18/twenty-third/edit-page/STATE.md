@@ -277,8 +277,16 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   closed and open), not drawn, opened, after "Edit" as today; edit mode's lines both ways, "Stop Editing" first. Red first by
   plants (each the base's behaviour): the canonize gate taken out, red; the rail's filter taken out, red; edit mode's gate taken
   out, red; edit mode's line dropped for everyone, red; each file's sha256 equal after.
-- First paint: the entry chunk of the built site is 511,653 bytes old and new alike.
-- Pictures: `pictures/a-*` with the README.
+- First paint: the entry chunk of the built site is 511,653 bytes old and new alike (511,885 after the merge below, old and new).
+- Pictures: `pictures/a-*` with the README, retaken after the merge below.
+- THE MERGE OF THE COMBINED COPY (the chair's word of 05:04 UTC, Z-15 point 4, found on the record after unit (A) was pushed): one
+  plain merge of `lane/fifth-join-2026-12-13` at `5c76a110ed2d89b59ebde6da8c25565f30a126fb`. The two files the chair's trial named
+  were settled by hand, no other: `src/components/SettlementDetail.jsx` (the combined copy's `sessionModeShown` line kept beside
+  this lane's two arrival lines; its share panel's state left out, the panel being gone here) and
+  `tests/lint/launchPillHostWrap.walker.test.js` (both sides took the same row out; this lane's comment kept). Checked: every file
+  that differs from the combined copy is one this lane changed. After it, by name, green: the unit's cases and the three re-aimed
+  files, the walker, and every case file the RESUME PLAN lists (203 cases); `dossierRailLive` whole is green (the base red below is
+  cured by the combined copy).
 
 ## CHOICES MADE, FOR STRIKING (EDIT PAGE 6, unit (A))
 
@@ -683,7 +691,7 @@ groups' addresses read by their labels' own ids) stand unless the owner strikes 
 the owner. Before it: EDIT PAGE 4's UNIT M2, U4-P, UNIT A, U4-W, U4-B; EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and
 (B); EDIT PAGE 2 U2h to U2k and its cures; EDIT PAGE 1 through U2g.
 
-WHAT STANDS MERGED FROM OTHER LANES: the server's lane `lane/edit-mode-2026-12-17` at `68b71cbb04608269a80034b6eaae8de9fed40225`
+WHAT STANDS MERGED FROM OTHER LANES: the combined copy `lane/fifth-join-2026-12-13` at `5c76a110` (EDIT PAGE 6, the chair's word of 05:04 UTC); the server's lane `lane/edit-mode-2026-12-17` at `68b71cbb04608269a80034b6eaae8de9fed40225`
 (two plain merges, each by the chair's word: `be32844b` and then `68b71cbb`; neither met a file of this lane); the kit's lane
 `lane/edit-kit-2026-12-18` at `72840eba` (EDIT PAGE 4's UNIT M2). THE NEXT MERGE: a plain merge of the server's lane at the sha
 the chair names once the server's next unit stands, and no other merge without the chair's word.

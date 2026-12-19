@@ -138,12 +138,14 @@ place and its look, the line for a share from before on the way chosen. The swit
 WHERE THESE ARE NOT THE PRODUCT (faults first):
 1. OLD is not the lane's earlier commit: it is the same tree built with the two switches of `src/config/bookmarkLines.js` opened,
    which by the unit's cases draws the lines exactly as before. NEW is the tree as pushed (both closed).
-2. A local-data build with a test maker (`settlement_mock_auth`): "may use the paid editor" is the mock's paid tier, "may not" its
+2. Taken on the lane after its plain merge of the combined copy at `5c76a110` (the chair's word of 05:04 UTC), so "Session mode"
+   is hidden as on the combined copy.
+3. A local-data build with a test maker (`settlement_mock_auth`): "may use the paid editor" is the mock's paid tier, "may not" its
    free tier; purchases closed, as for release. Each run forges its own town, so the towns differ between pictures.
 
 `a-<1440|390>-<paid|free>-<old|new>.jpg`, captures from the BUILT site (`vite build --mode e2e`, then `vite preview`) at 1440 by
 900 and 390 by 844 (twice the pixels), of the bookmark on a saved town that is not canon (at 390 the docked row's "Actions"
-opened). Old, for the paid maker: "Canonize for Campaign", "Session mode", "Edit", "Full editor"; new: "Session mode", "Edit".
-For the free maker the lines read "Session mode", "Edit" old and new alike: today that account is offered neither line before
+opened). Old, for the paid maker: "Canonize for Campaign", "Edit", "Full editor"; new: "Edit". For the free maker the lines read
+"Edit" old and new alike: today that account is offered neither line before
 launch (the canonize rung asks the right to edit; the locked "Full editor" is hidden while purchases are closed).
 `a-contact-sheet.jpg` sets the eight side by side.
