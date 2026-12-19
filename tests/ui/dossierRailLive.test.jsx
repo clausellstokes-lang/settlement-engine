@@ -24,6 +24,12 @@ import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+// THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
+// below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
+const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
+vi.mock('../../src/config/bookmarkLines.js', () => ({
+  get CANONIZE_LINE_SHOWN() { return BL.canonize; }, get FULL_EDITOR_LINE_SHOWN() { return BL.fullEditor; },
+}));
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { useStore } from '../../src/store/index.js';
 import NextActionRail, * as LIVE_RAIL from '../../src/components/settlement/NextActionRail.jsx';

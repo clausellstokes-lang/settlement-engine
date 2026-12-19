@@ -10,6 +10,10 @@
  * RE-AIMED (EDIT PAGE 2, signed under N-96; old beside new in the lane's STATE): the narrative's verb and Export dossier are hidden
  * while purchases are closed (the owner's word of 2026-12-16, CURES LOOK 4 unit (k): DossierRail.jsx :: hideNotYetUsable), and
  * the Gallery's verb is gone from the box (the owner's design, point (7); EDIT PAGE 1, U2): sharing is the Community tab's.
+ * RE-AIMED (EDIT PAGE 6, unit (A2); config/bookmarkLines.js): old, the paid editor was entered and left by its bookmark line
+ * ("Edit dossier", which the kit renamed "Full editor"); new, that line is hidden while its switch is closed, so the case asserts
+ * it is drawn in neither mode, enters the paid editor by the dev server's store seam (`window.__store`, main.jsx), and reads
+ * leaving it by the store and by "Stop Editing" gone. Every other assertion is kept.
  */
 import { test, expect } from '@playwright/test';
 
@@ -54,7 +58,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`at ${viewport.width} edit mode draws no head strip and its verbs stand in the box, in the ruled order, each reached`, async ({ page }) => {
     test.setTimeout(90_000);
     await savedPage(page, viewport);
-    await (await actions(page)).getByRole('button', { name: /^Edit dossier$/ }).click();
+    // RE-AIMED (unit (A2)): was `(await actions(page)).getByRole('button', { name: /^Edit dossier$/ }).click()`
+    await expect((await actions(page)).getByRole('button', { name: /^(Edit dossier|Full editor)$/ }), 'the paid editor\'s line hidden').toHaveCount(0);
+    await page.evaluate(() => window.__store.getState().setEditMode(true));
     const box = await actions(page);
     await expect(box.getByRole('button', { name: /^Stop Editing$/ }), 'positive control: edit mode entered').toBeVisible({ timeout: 10_000 });
 
@@ -86,7 +92,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // THE GALLERY'S VERB: none in the box (re-aimed: was "keeps its own state", pressed when open); STOP EDITING keeps its handler
     await expect((await actions(page)).getByRole('button', { name: 'Share', exact: true })).toHaveCount(0);
     await (await actions(page)).getByRole('button', { name: 'Stop Editing', exact: true }).click();
-    await expect((await actions(page)).getByRole('button', { name: /^Edit dossier$/ }), 'positive control: edit mode left').toBeVisible();
+    // RE-AIMED (unit (A2)): was `expect(... { name: /^Edit dossier$/ }, 'positive control: edit mode left').toBeVisible()`
+    await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: edit mode left').toBe(false);
+    await expect((await actions(page)).getByRole('button', { name: /^Stop Editing$/ }), 'edit mode left: no Stop Editing').toHaveCount(0);
+    await expect((await actions(page)).getByRole('button', { name: /^(Edit dossier|Full editor)$/ }), 'the paid editor\'s line hidden').toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Mark Canon$/ }), 'read mode: the chip alone').toHaveCount(0);
   });
 }

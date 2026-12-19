@@ -1,5 +1,6 @@
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import { BUY_THIS_DOSSIER_ON } from '../../config/buyThisDossier.js';
+import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import PhaseBadge from '../settlement/PhaseBadge.jsx';
 import { BoxVerb } from './DraftActions.jsx';
 
@@ -24,6 +25,8 @@ export function editModeActs(v, narrative) {
     hint: v.canEdit ? 'Stop editing. Fields return to read-only display.' : 'Cartographer',
     onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
   }, ...narrative];
+  // "Full editor" HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)); "Stop Editing" is always drawn.
+  if (!v.canEdit && !FULL_EDITOR_LINE_SHOWN) acts.shift();
   if (v.narrated) acts.push({ id: 'edit-revert', words: 'Revert to Raw', onAction: v.onRevertToRaw, hint: 'Removes the narrative.' });
   acts.push({ id: 'edit-phase', node: <PhaseBadge verbs={BoxVerb} /> });
   if (v.sessionModeEnabled) {

@@ -12,6 +12,7 @@ import { ActionLine } from './ActionLine.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
+import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import { useEditKit } from '../editKit/EditKitContext.jsx';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
@@ -368,6 +369,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
       const line = { id: 'edit-mode', words: 'Edit', onAction: kit.toggleEditing, pressed: kit.editing };
       acts.splice(at >= 0 ? at : Math.min(1, acts.length), 0, line);
     }
+    // THE PAID EDITOR'S LINE, "Full editor", HIDDEN WHILE ITS SWITCH IS CLOSED (config/bookmarkLines.js; EDIT PAGE 6, (A2)): taken
+    // out after "Edit" took its place, so that nothing else moves.
+    if (!FULL_EDITOR_LINE_SHOWN) acts = acts.filter((a) => a.id !== 'edit');
   } else if (visit?.acts) {
     acts = visit.acts;
   }

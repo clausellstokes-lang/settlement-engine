@@ -1,4 +1,4 @@
-# EDIT PAGE: STATE (EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
+# EDIT PAGE: STATE (EDIT PAGE 6 seated 2026-12-19 at `6e73d5e8`; EDIT PAGE 5 CLOSED at its line, seated 2026-12-19 at `6f4a3406`; EDIT PAGE 4 closed near its line at `6f4a3406`; EDIT PAGE 3 closed at its line at `bcbbbcfb`; EDIT PAGE 2 closed at its line at `385828f2`; EDIT PAGE 1 closed at `3a1914b1`)
 
 Seat: EDIT PAGE 1, a builder (SECURITY CLASS BY GUARANTEE) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy),
 seated 2026-12-18 at about 15:55 UTC. Branch: `lane/edit-page-2026-12-18`, made at `05ab163e558eb1ff5cbeeae488f2b3a210bac6ec`
@@ -264,6 +264,31 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
 - U5 IMPORT HIDDEN, THE RULED WORDS: not begun. Of the ruled words, U2 built the private link's line (WORDS (a)).
 - U6 PICTURES: not begun.
 
+## UNIT (A) (EDIT PAGE 6): TWO LINES OF THE BOOKMARK'S ACTIONS HIDDEN (the chair's word of 04:58 UTC on 2026-12-19)
+
+- BUILT. `src/config/bookmarkLines.js` (new): two switches, each a constant of the code, closed, following no other switch.
+  (A1) `CANONIZE_LINE_SHOWN`: closed, `computeItems` (`src/components/settlement/NextActionRail.jsx`, the one source of the
+  bookmark's box and of its docked row) pushes no rung whose words are `detail.canonizeCta`; no handler, gate or stored value
+  touched. (A2) `FULL_EDITOR_LINE_SHOWN`: closed, the paid editor's line "Full editor" is drawn for no one: taken out of the read
+  mode's lines after "Edit" took its place (`src/components/organic/DossierRail.jsx`, so nothing else moves) and out of edit mode's
+  lines where it stood (`src/components/organic/editModeVerbs.jsx`); "Stop Editing" is always drawn; nothing of the gate changes.
+- Cases: `tests/ui/bookmarkLinesSwitch.test.jsx`, 3 of 3: both switches closed as shipped; (A1) closed, not in the box nor the
+  docked row, opened, first in both and nothing else moved; (A2) closed, for a maker who may edit and one who may not (purchases
+  closed and open), not drawn, opened, after "Edit" as today; edit mode's lines both ways, "Stop Editing" first. Red first by
+  plants (each the base's behaviour): the canonize gate taken out, red; the rail's filter taken out, red; edit mode's gate taken
+  out, red; edit mode's line dropped for everyone, red; each file's sha256 equal after.
+- First paint: the entry chunk of the built site is 511,653 bytes old and new alike.
+- Pictures: `pictures/a-*` with the README.
+
+## CHOICES MADE, FOR STRIKING (EDIT PAGE 6, unit (A))
+
+- The samples page's frozen list (`src/components/organic/samples/look/LookRail.jsx`) still names `detail.canonizeCta`: no file of
+  the app imports the samples, so it is drawn nowhere; left untouched.
+- The panel `NextActionRail` (the component, not its `computeItems`) is mounted by no file; it would still draw "Full editor". The
+  bookmark's line is hidden in the rail, after "Edit" takes its place, so that the line's order is not moved.
+- `e2e/edit-mode-verbs-in-the-box.spec.js` enters the paid editor by the dev server's store seam (`window.__store`), since no line
+  of the bookmark enters it while the switch is closed (SIGNED below).
+
 ## G1 (EDIT PAGE 5): THE READERS' PAGES FOLLOW THE SERVER'S SIGNAL
 
 - G1, BUILT: the readers' pages follow the server's rule on a copy pressed under the new rules, and draw an older copy as before.
@@ -434,6 +459,12 @@ DRAFTED, for the chair:
 
 ## FOR THE MERGER
 
+- (EDIT PAGE 6, unit (A)) `src/config/bookmarkLines.js` new; `src/components/settlement/NextActionRail.jsx`: one import, one
+  comment line and the guard on the canonize rung's push; `src/components/organic/DossierRail.jsx`: one import and three lines
+  after the "Edit" line's splice (the kit's lines, this lane's by the chair's word); `src/components/organic/editModeVerbs.jsx`: one
+  import and two lines after the first line's array (the kit's file); `e2e/edit-mode-verbs-in-the-box.spec.js` re-aimed (below);
+  three test files gain the switches' mock, opened (below).
+
 - `src/lib/gallery.js` (G1, EDIT PAGE 5): in `sanitizeDossier`, one comment of two lines and the read's signal before the
   projection, the signal handed to both twins; in `fetchPartyLinkDossier`, one line in the row. The twins themselves are the
   server's lane's (merged at `be32844b`).
@@ -485,6 +516,13 @@ DRAFTED, for the chair:
 
 ## SIGNED BY THE SEAT (N-96)
 
+- EDIT PAGE 6, unit (A): `tests/components/editKitBookmarkLine.test.jsx`, `tests/ui/editModeVerbsInTheBox.test.jsx`,
+  `tests/ui/dossierRailLive.test.jsx`: old, the lines drawn by the code as it was; new, the two switches mocked OPEN in each file
+  (the pattern of the buy switch in the second), so every assertion holds the lines as before; no assertion changed. Cause: unit (A).
+- EDIT PAGE 6, unit (A): `e2e/edit-mode-verbs-in-the-box.spec.js` (red on the base too: it pressed "Edit dossier", which the kit
+  renamed "Full editor"): old, the paid editor entered by that line and its leaving read by that line back; new, the line asserted
+  absent in both modes, the editor entered by the dev store seam, its leaving read by the store and "Stop Editing" gone. 2 of 2.
+
 - EDIT PAGE 5, `tests/ui/makerSharingBookmark.test.jsx` "on Public: the entries are the labels drawn...": old, the address's
   element holds a label with the entry's words; new, the address's element is its part's label and reads the entry's words. Cause:
   the second unit (the address moved onto the label).
@@ -527,6 +565,9 @@ DRAFTED, for the chair:
   lucide import (the share panel's mark) left with the panel.
 
 ## Reds on the base, not this lane's (each red at `05ab163e` too, by the same case)
+
+- (EDIT PAGE 6) `tests/ui/dossierRailLive.test.jsx` "MOUNTED BY THE PAGE ALONE": `src/components/HowToUse.jsx` names the rail's
+  file; red at `6e73d5e8` before unit (A), unchanged by it.
 
 `playerFilesAtRest` (f) (a row of another file), `aboutCurrent`, `errorCopyBaseline` (2), `loadingNarrationRatchet`,
 `oneList.walker`, `dossierRailLive`, `powerTabSwitch` (3), `sectionListLive`.
@@ -633,6 +674,8 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
+EDIT PAGE 6 (seated 2026-12-19 at `6e73d5e8`): see point 3 for where the work stands.
+
 EDIT PAGE 5 CLOSED AT ITS LINE (2026-12-19). Its three units are pushed, read whole by the chair and STANDING: G1 (the readers'
 pages follow the server's signal, `889d5c74`), the focus after a pick in the bookmark's list (`209274fe`, look, fast track), and
 U5-C (the line for a share from before, `293ed215`). Its two choices (the line follows the way chosen on the form; the three
@@ -661,7 +704,10 @@ the chair names once the server's next unit stands, and no other merge without t
    `tests/security/playerFilesAtRest.test.js` (f): red without this lane's last changes too (see "Reds on the base"). On the
    desk, near a page's foot, the bookmark's box fades by its own rule over the window's last 9rem of scroll
    (`dossierRail.css`, every dossier page alike): not a fault of this lane.
-3. NEXT: nothing is ordered. Wait for the chair's word.
+3. NEXT (EDIT PAGE 6, seated 2026-12-19 at `6e73d5e8`; the chair's word of 04:58 UTC, in its seating message on the record,
+   `seats/SEAT-EDIT-PAGE-6.txt`, binding): UNIT (A) BUILT AND PUSHED (see its section; cases `tests/ui/bookmarkLinesSwitch.test.jsx`
+   3, `e2e/edit-mode-verbs-in-the-box.spec.js` 2). UNIT (V), "PREVIEW AS READER" ON THE SETTLEMENT'S OWN PAGE (security class by
+   guarantee), V1 to V10 of that message: NOT YET BUILT. Then (M) on the chair's word alone.
 4. PICTURES: staged from the BUILT site (`vite build --mode e2e`, then `vite preview`), at 1440 by 900 and 390 by 844, twice the
    pixels; a local-data build, a test maker by `settlement_mock_auth`, a town forged and saved, its sharing fields set in the
    browser's own saves (`dnd_settlement_saves`: `is_public`, `public_slug`, `unlisted_slug`, `gallery_share_dm`,
