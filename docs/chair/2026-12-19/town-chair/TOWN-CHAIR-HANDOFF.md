@@ -717,3 +717,36 @@ town chair's bounds rules otherwise.
     acted on them later or said they came late: TC-2 to TC-13 name the cases).
   - 5. THE STOP is expected at about 08:35 UTC. The entry written at it names both lanes' tips; PICK-UP-HERE.md is
     brought current with this entry's points 2 and 4.
+- **TC-18 THE BOOKMARK'S ACTIONS BUILT AS THE OWNER HAS THEM AND SHOWN TO THE OWNER. THE CRISES' PAGE NOT BUILT ON THIS
+  ACCOUNT; ITS PLUS RULED BY THE CHAIR FOR THE NEXT. ONE SMALL CHECK ON SAVE'S INK OWED** (written 08:15 UTC on 2026-12-19)
+  - 1. (B1) AS THE OWNER HAS IT: lane/town-pages-2026-12-19 at 9ff9415f860f3e5bc5e3bbf6e1f3012c4f4cc2e4, READ BY THE TOWN
+    CHAIR (the diff): Save and Cancel are lines like every other action in the bookmark, no gold blot, the commit
+    field taken out of src/components/organic/DossierRail.jsx; one general way, DossierRail.jsx :: useHandRailActions
+    (a page hands its own actions; the bookmark lists exactly those, in order); the page's own row gone; the changed
+    LEFT line in; (B5) thrown away unpushed. THE CHAIR LOOKED AT TWO PICTURES AND SHOWED THE OWNER at 08:12 UTC: it
+    stands by look. The page names under "Changed" STAY TYPED BY HAND (the dossier's list of pages is not exported
+    and lacks two): FOR THE MERGER. A stray debug picture is out at bd00abdb327b2bdd6b479395535b2ed71eb454c7.
+  - 2. FOR THE OWNER'S SIGNING, by THE CHAIR: tests/security/houseDescReadCensus pins an owner-signed total; it is red
+    on both parents of the pages' branch and this lane's own row for the adding page's read is counted on top; the
+    pin is moved by nobody.
+  - 3. THE CRISES' PAGE IS NOT BUILT ON THIS ACCOUNT. TOWN PAGES 2 measured first and stopped: the Crisis page is
+    listed only where a crisis stands (OutputContainer.jsx, hasCrisisTab), and CrisisTab.jsx, a file readers' pages
+    also draw, has NO PAGE HEAD and returns nothing where no crisis stands; so the choice of TC-15 point 5 could not
+    be built as worded. RULED BY THE CHAIR AT 08:15 UTC, FOR THE NEXT ACCOUNT'S BUILDER: for the maker alone, on the
+    maker's own saved page, CrisisTab.jsx draws ONE plus mark at the top of the page, with no heading and no new line
+    a reader sees; where the town holds no crisis the page is listed for the maker and draws that mark alone.
+    CONDITIONS: "the maker's own saved page" is read by the kit's one reading and by no second reading; a reader's
+    page and the preview draw exactly as today, held by a case red first (no plus mark in a reader's or the
+    preview's document, with crises and without); THE CHAIR reads the change before it merges. THE SAME RULE MEETS
+    THE TRADE GOODS' PAGE: measured first by whoever builds it, the plus where the goods are listed, the same
+    conditions.
+  - 4. ONE SMALL CHECK OWED, THE CHAIR's of 08:13 UTC, THE FIRST THING FOR THE PAGES' NEXT BUILDER unless the tip named
+    in the stop's entry holds it: in the pictures 1440-2-at-rest and 1440-4-before-save-fit the word "Save" in the
+    bookmark wears the same ink, lighter than "Cancel". MEASURE the ink of Save at rest and when a pick stands. THE
+    RULE: at rest it wears the bookmark's rest ink and is not pressable; when a pick stands it wears the bookmark's
+    ordinary ink, the same as Cancel; no gold, no form of its own. If the page already does this and picture 4 was
+    taken before a pick stood, retake picture 4 and say so; if not, the smallest change in the handed act's state,
+    one case red first.
+  - 5. THE ORDER FOR THE PAGES ON THE NEXT ACCOUNT: point 4; the crises' page by point 3 and the design in the pages'
+    STATE; the trade goods' page; a new person and a person's one page with its bookmark; each to the first page's
+    frame, Save then Cancel in the bookmark's Actions and nothing else there.

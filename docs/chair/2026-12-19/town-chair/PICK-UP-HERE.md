@@ -59,12 +59,16 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
-- ON THE PAGES, in this order: the first page's fix push (THE CHAIR's word of 07:13 UTC: no dev control in a
-  picture; no picture framed on the criminal class's rows; the after-Save picture on the new row; every line under
-  "Left as it was" names a thing that still stands, a line that reports a change moves under Changed or Removed;
-  "Changed" names only what a maker can open, by its page's name; the domain's await merged and the page's own
-  dropped); then the crises' page; then trade goods; then a new person and a person's one page with its bookmark.
-  Each page's push ends its builder's turn and goes to THE CHAIR with the words' table and the pictures' paths.
+- ON THE PAGES, in this order (TC-18 points 3 to 5): FIRST the small check on Save's ink in the bookmark (TC-18
+  point 4); then THE CRISES' PAGE, its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
+  maker alone, no heading, no new line a reader sees; the page listed for the maker where the town holds no crisis; a
+  reader's page and the preview exactly as today, held by a case red first; THE CHAIR reads the change before it
+  merges); then trade goods (its plus measured first, the same conditions); then a new person and a person's one
+  page with its bookmark. Each page to the first page's frame: Save then Cancel in the bookmark's Actions, drawn like
+  every other action, and nothing else there (the owner's order: the page holds choices, the bookmark holds the
+  page's actions; TC-15 point 3, TC-16 point 1, TC-17 point 1). Each page's push ends its builder's turn and goes to
+  THE CHAIR with the words' table and the pictures' paths. The institutions' adding page is BUILT and was shown to
+  the owner twice by THE CHAIR (TC-13 to TC-18).
 - WAITS ON THE CHAIR: its read WHOLE of the one door and of the first adding page (it has read neither whole; it
   said so to the owner), and of tests/domain/townEdit/addPersonReader.test.js; then the merge of the domain and the
   pages into the combined copy, WHICH IS THE NEXT ACCOUNT'S: nothing of either joined on this one.
