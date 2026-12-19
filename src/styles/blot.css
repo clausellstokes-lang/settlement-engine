@@ -87,6 +87,19 @@
   }
 }
 
+/* THE SIGN-IN POP-UP DRAWS NO INK BLOT (FIXES 5, unit (SG); the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the
+   sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"): a blot of the family inside
+   the dialog draws no patch but the plain box of its ink, its line and its words' colour, as where masks never draw. By the
+   dialog's own container, so a press added there later draws a box too; its actions today are the house's boxes
+   (auth/sheetControls.jsx) and reach none of this. Presses outside the pop-up as they are. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain) { --blot-line: var(--blot-ink); --blot-fill: var(--blot-ink); --blot-on: var(--blot-words); }
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled)) { background-color: var(--blot-fill); }
+    [aria-labelledby="auth-modal-title"] :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before { content: none; }
+  }
+}
+
 /* G4, WHERE MASKS NEVER DRAW OR COLOURS ARE FORCED: the plain box of the ink, its line and its words' colour (BLOT EACH 1: the
    shared Button now draws no line and no fill until this sheet says which). */
 @supports not ((mask-image: none) or (-webkit-mask-image: none)) {
