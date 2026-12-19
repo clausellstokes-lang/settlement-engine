@@ -530,3 +530,50 @@ town chair's bounds rules otherwise.
     whole and sends THE CHAIR the sha, the words' table and the pictures' paths); (ii) crises, trade goods, a new
     person and a person's one page, each push ending a turn; (iii) THE CHAIR may order a close within hours: the
     pages' STATE on its branch (docs/chair/2026-12-19/town-chair/town-pages/STATE.md) holds its RESUME PLAN.
+- **TC-13 THE FIRST ADDING PAGE BUILT AND READ BY THE TOWN CHAIR; THE CHAIR HAS NOT READ IT WHOLE. ITS WORDS PASSED AS
+  DRAFTS WITH ONE CHANGE. THE WORKING COPY'S AWAIT ORDERED. THE WEEK ENDS WITHIN HOURS** (written 07:04 UTC on 2026-12-19)
+  - 1. THE INSTITUTIONS' ADDING PAGE: lane/town-pages-2026-12-19 at 80752bf431b898fdbae4419862b2354ea79001b2, READ WHOLE
+    BY THE TOWN CHAIR (src/components/townPages/TownAddingPage.jsx, AddMark.jsx, townPagesOpen.js; the changed lines
+    of OutputContainer.jsx and src/components/new/tabs/InstitutionsTab.jsx; the choices in its STATE; not its css, its
+    copy file line by line, or its two case files; nothing run). THE CHAIR HAS NOT READ THE ADDING PAGE WHOLE: it
+    says so itself (07:03 UTC) and will say when it has; until then the page stands on the town chair's read alone.
+    WHAT IT IS: a plus mark at the head of the Institutions page (drawn only on the maker's own page, the kit's Edit
+    mode on, the dossier providing the door, the town not canon); the page drawn by the dossier in the page's place
+    inside the bookmark, a state and no route, its chunk lazy; the Compendium's list by class with the size span and
+    a filter by size; a pick that fits has Add, a pick that does not shows the fit's reasons and warning with Add
+    anyway (a forced smaller form goes keepApart); ONE change through the working copy, stepped back before another
+    pick; What changes (added, changed, removed, left as it was) before Save; Save and Cancel; a leave guard with a
+    confirm while a change is unsaved. Cases by the builder's word: tests/security/townPagesOneDoor.test.jsx (1, red
+    with a plant), tests/ui/townPagesAddMark.test.jsx (6); its hook green at that push. Its choices 1 to 7 stand in
+    its STATE, sent on to THE CHAIR as they are.
+  - 2. NAMED TO THE CHAIR FOR ITS EYE (bound 3): the one line in InstitutionsTab.jsx, a page readers also see (THE
+    CHAIR reads that first); five places in OutputContainer.jsx, FOR THE MERGER; the leave guard's dialog; that the
+    Core mark and the fold's facts are the Compendium's own; that the two LEFT codes about Regenerate print nothing
+    and "Changed" names dossier pages for parts of the record.
+  - 3. THE CHAIR's word of 07:03 UTC. (a) THE WORDS (src/copy/townPages.js) ARE PASSED AS DRAFTS for the first showing
+    to the owner, with one change: an institution is never called a house on a page; the builder changes that line
+    and searches for others. (b) THE CRISES' PAGE WAITS until the owner has seen the first page built. (c) OWED IN
+    ONE PUSH by TOWN PAGES 1, whose sha goes to THE CHAIR, who shows the owner from its pictures: the six pictures
+    at 1440 and 390 UNSTAGED on a town forged in the app; the cure's merge (54f21f6507e5); the pass THE CHAIR calls
+    the apple pass; the first tip's hook result (still owed); STATE current. (d) THE AWAIT: ordered by the town chair
+    on the domain's lane.
+  - 4. A SECOND FIND UNDER THE PAGES (TOWN PAGES 1): the working copy does not arm the simulator's lazy payloads; on a
+    town opened by its address every kind failed until the page awaited densityCreateBoundary.js ::
+    loadGenerationLawPayloads. ORDERED to TOWN HOUSE 5: one await in src/store/townEditSession.js before the door is
+    asked, measured first, the door staying synchronous; the page keeps its own await until that sha reaches the
+    pages' lane, then drops it.
+  - 5. THE WEEK'S END (THE CHAIR, 07:03 UTC): this account's week ends within about two to three hours; the merge of
+    the town lanes and perhaps THE CHAIR's read go to the next account. AT THE CHAIR'S WORD STOP: every builder
+    pushes STATE and closes; the town chair pushes this record and sends THE CHAIR one line with the record's sha and
+    the lanes' tips.
+  - 6. WHERE EVERYTHING STANDS, FOR A CHAIR ON ANOTHER ACCOUNT (it holds none of these sessions or messages).
+    THE DOMAIN: lane/town-house-2026-12-18, named to THE CHAIR at 54f21f6507e54813b80ba4a7cc84d38789536885 (TC-11
+    point 5, TC-12 point 4); one small unit in work on it (point 4); its STATE and RESUME PLAN under
+    docs/chair/2026-12-18/twenty-third/town-house/. lane/town-people-2026-12-18 is merged into it and is not written
+    again. THE PAGES: lane/town-pages-2026-12-19 (base lane/edit-page-2026-12-18 at
+    c6a8740e11d9785b6a7c6420edf44c1d017ccd12, then lane/edit-tabs-2026-12-18 and the domain by plain merges); its
+    STATE and RESUME PLAN under docs/chair/2026-12-19/town-chair/town-pages/; its seating message at
+    seats/SEAT-TOWN-PAGES-1.txt beside this file is the brief for a successor. NEXT ON IT: the push of point 3 (c);
+    then, AFTER THE OWNER HAS SEEN THE FIRST PAGE: crises, trade goods, a new person, a person's one page.
+    NOT BUILT, NOT ORDERED: a mint's add; a typed title; the import writer's vocabulary; custom content carried.
+    THE OWNER'S WORDS in the town chair's chat: TC-6, TC-8, TC-9, TC-11 point 1, each letter for letter.
