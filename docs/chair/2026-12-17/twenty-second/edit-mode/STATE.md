@@ -1115,7 +1115,9 @@ EDIT MODE 16 (seated at `08caa363e9fe`), CLOSED AT ITS LINE (this STATE's commit
 `ab533afa611b`; closeHead214 re-aimed at `76e7c24aaa0e`; (5) at `4787ec6bb5cc`. Two measures and two findings went to the chair by message
 only (their particulars are in no file; a successor asks the chair). WHAT IS NEXT, IN THE CHAIR'S ORDER (15:53 UTC; a successor asks the
 chair for the particulars of each, builds nothing without them):
-- (c) A FINDING SENT BY MESSAGE, its smallest cure proposed by message: built only on the chair's word.
+- (c1) A FINDING SENT BY MESSAGE: ITS CURE RULED BY THE CHAIR TO BE BUILT (15:56 UTC; the ruling reached EDIT MODE 16 after its close).
+  Build it FIRST; its particulars, cases and plant came by message only (a successor asks the chair). Record label alone: "a finding sent
+  by message, cured under the line rule's guarantee". Then (5b), then (7).
 - (5b) RULED BY THE CHAIR (15:53 UTC), by message only; its record label alone: "a finding sent by message, cured under the guarantee of
   the server's held unit (B)". EDIT MODE 16 MEASURED its build in scratch (never pushed): nine earlier cases of `editModeSharedCopy`
   turn red with it (two of "225 on the whole chain", three of "the chair's message of 18:57 UTC (D, C 1 (b))", three of "L4 (EDIT MODE
