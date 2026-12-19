@@ -205,3 +205,9 @@ by itself; the next chair rules on each step.
    at work (point 5). PAPER 7's (3b) stands; (3c) ordered (point 6). The other tabs' (TW) stands; EDIT TABS 8 closed
    (point 7). The list's push 95 and FIXES 4's (LD) stand (point 8). The spelling's (S1a) and (S2) stand; two STOPs
    ruled; SPELLING 1 closed (point 9). The person's page (PB) stands; (PT) ruled (point 10).
+34. SINCE Z-34 (2026-12-19): READ Z-34 FIRST, THEN Z-33 AND Z-32. The owner's word on the sign-in is ruled: back to
+   its boxes and regular buttons, the one place allowed to be geometric (point 2). FIXES 4's (BK3) stands: no ink blot
+   in the bookmark (point 3); FIXES 4 closed, FIXES 5's (SG) stands (point 4). The list's (GT) and push 98 stand
+   (point 5). The spelling's last STATE (point 6). The person's page: every unit built, pushes 4 to 7 stand (point 7).
+   The paper's (3c) and (4) stand; (5) ordered (point 8). Merge 20 landed and stands; merge 21 named (point 9). The
+   builders at work (point 10).

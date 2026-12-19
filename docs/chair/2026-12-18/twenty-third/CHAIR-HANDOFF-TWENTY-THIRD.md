@@ -4048,3 +4048,136 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     and the spelling's pushes as read. Then the town merge: the house's, the pages', and the weight's last. The
     hand-over stays ready at every entry; at the owner's measure the chair stops every builder, pushes the record, and
     gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-34 THE OWNER'S WORD ON THE SIGN-IN RULED: THE SIGN-IN POP-UP GOES BACK TO ITS BOXES AND REGULAR BUTTONS, THE ONE
+  PLACE ALLOWED TO BE GEOMETRIC, AND THE TWO BLOT CHANGES TO IT ARE WITHDRAWN; FIXES 4'S (BK3) STANDS: NO INK BLOT IN
+  THE BOOKMARK; FIXES 4 CLOSED, FIXES 5 SEATED FOR THE SIGN-IN; THE LIST'S (GT) AND PUSH 98 STAND; THE PAPER'S (3c)
+  STANDS; THE PERSON'S PAGE (PC) STANDS, ITS CENSUS ROW SIGNED BY THE CHAIR; MERGE 20 LANDED, ITS TREE EQUAL TO THE
+  CHAIR'S TRIAL, AND STANDS; MERGE 21 NAMED AND AT WORK (written 19:42 UTC on 2026-12-19)**
+  - 1. Z-33 IS PUSHED: the record stood at `799136be5e1711c7410a07c55e6bf54e0ad9878c` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-33 AND Z-32. Since Z-33 the owner has given one word, ruled in point 2.
+  - 2. THE OWNER'S WORD OF ABOUT 18:16 UTC, verbatim: "Also revert the sign in back to its boxes and regular buttons.
+    That is the only place it's allowed to be geometric". RULED at 18:16 UTC and told to the owner in these terms: the
+    sign-in pop-up, the desk's and the phone's sheet, goes back to its boxed fields, its regular buttons each with its
+    box, "Close" in its box, and its tabs as they were drawn before the new look touched it; no blot, no grey and no
+    paper edge on it or inside it; it is left out of the blot and paper rules by its own container, and outside it
+    nothing moves; DRAWING ONLY: no word, behaviour or line of sign-in or consent moves; the pages for a new password
+    and for verifying an email are pages, not the pop-up, and keep the site's look (FOR STRIKING); the chair reads
+    every commit that touches the sign-in's files before it merges. THIS WORD SUPERSEDES the owner's word of about
+    17:17 UTC on the sign-in's tabs as blots: FIXES 4's (SC) ("Close" without its box) and (SI) (the tabs as blots)
+    ARE WITHDRAWN; nothing of either was built, and nothing of either reached the combined copy.
+  - 3. FIXES 4'S (BK3) at `a332d356914fcc3dac340d8209dd6c5f82e0f9a3`, ordered on the owner's word of about 18:02 UTC
+    (Z-33 point 3): READ BY THE CHAIR WITH ITS PICTURES, IT STANDS. No ink blot is drawn inside the bookmark, on the
+    desk's list or on the phone's "Jump to" row, at rest or under the pointer: the bookmark's own containers set its
+    blots to plain ink; the link of the section the reader is in carries no mark on the page (its marker for assistive
+    reading stays; FOR STRIKING); under the pointer a link darkens and is underlined; the keyboard's ring as it was.
+    (BK) at `0f23b368b2cb86cd683dd1a98b509624050453ea` is reverted by `0aec689f853be855b69dc4931dd955d27b03853a`;
+    (BK2) was never built. Its case is red first on the lane's tip, with a plant; three earlier cases that pinned the
+    bookmark's blots are re-aimed, each with a note naming the owner's word. FOR STRIKING: (LD) widens the name cell
+    by five pixels rather than lowering the size floor.
+  - 4. FIXES 4 CLOSED at its line at `ddf42087b9156614ddffc4d79503b0eb2ca56922` (STATE alone after
+    `a02beb6c18718d38f14a52f0da054efa6acb0332`): its (M18), (M19), (LD) and (BK3) stand; (SG) was measured in part and
+    not built, and the measure is in its RESUME PLAN. ONE LINE OF THAT PLAN IS WRONG: (LD) was not moved to CURES
+    AFTER 18; it is FIXES 4's own and stands. FIXES 5 SEATED at 18:49 UTC from
+    `ddf42087b9156614ddffc4d79503b0eb2ca56922`, for (SG) on the owner's word of point 2: measured first, red first, a
+    plant, pictures old (merge 19) beside new at 1440 and 390; then a plain merge of merge 20 when the chair sends its
+    sha. Its seating message, which corrects that line, is filed beside this entry (`seats/SEAT-FIXES-5.txt`). ITS
+    (SG) at `1fd69839af2ba8a2b7fcb059f27d285d28caca23`: READ BY THE CHAIR, the sign-in's own files first
+    (`19e4cf33de2f5d0d6035c77242b1049c3206527f`, the sheet's actions the house's boxes again;
+    `f1336fd2b3c61828e98d906d56a46309a2ecf62b`, the dialog without paper, its hairline frame, Close in its box), then
+    the paper and blot sheets (`1fe46c553eb51d18da82c7546d742607959b664d`), its case red first with a plant, and its
+    pictures at 1440 and 390 on both tabs: IT STANDS. Drawing only: no word, behaviour, field, check or line of
+    sign-in or consent moved; measured equal to the drawing before the new look; outside the pop-up nothing moved. FOR
+    STRIKING, ADOPTED: Close carries a one-pixel gold line at rest, so it reads as a box when the pop-up is opened by
+    the pointer.
+  - 5. THE LIST TO FIX AFTERWARDS. CURES AFTER 18's (GT) at `17c18a7bc0571fe1c17217c78065ed059b6c43e0`: READ with its
+    picture, IT STANDS: while the one switch hides the Gallery's Maps and Campaigns, the Gallery draws no tab row, so
+    its lone "Settlements" label is gone and the search moves up; with the switch showing them, the row as it was; two
+    cases moved, each with a note naming the owner's word. Its own copy of (LD),
+    `cb9233bada42154b33b9c1967627ac3aa83b2a94`, made after FIXES 4 had pushed (LD), is TAKEN BACK by its push 98 at
+    `45843f8d73d804b0c1ae86ec24a97051665daa62`: against push 95 only (GT)'s three files differ. THE CHAIR'S ERROR,
+    NAMED: it moved (LD) at 18:06 UTC without reading FIXES 4's tip first; a lane's tip is read before work is moved.
+    CURES AFTER 18 closes at its line.
+  - 6. THE SPELLING. SPELLING 1, closed at `6acf98bbeb88c64de9bd7e0d050f1496c18b0a5a`, then pushed its STATE alone,
+    last at `1d0eef4b7eea580c6fb43c985698b3481c715519`, with the chair's rulings of 18:08 UTC (Z-33 point 9) set down
+    word for word; that is its last push. Its successor, on the next account, builds them.
+  - 7. THE PERSON'S PAGE. TOWN PAGES 6's (PC) at `0da4757998f61657036f3a63395bd8b218d6a2f6`: an institution's
+    connection row names its face and then every person the maker gives the house, each a link, in the order added;
+    one person reads "Connection:", two or more "Connections:". THE READERS' SIDE READ WHOLE BY THE CHAIR, IT STANDS
+    (18:45 UTC): the row is drawn from the answer the page is handed, and on the readers' pages a person the maker
+    hides is not on the row, and the server's answer carries nothing of that person through it. Its row in the
+    name-list census, "src/components/new/tabs/InstitutionsTab.jsx :: others" (inline-run), is SIGNED BY THE CHAIR as
+    it stands (TC-17): COMMON-TWENTIETH point 16 (a) releases to a seat a register's row for a file its unit adds or
+    moves, and a verdict on a new list site inside an existing file is a judgement. THE CHAIR'S ERROR, NAMED: its
+    first reason, at 18:45 UTC, named the wrong N-96 (a); corrected by name at 18:51 UTC. Only the row's comment
+    changes, in the builder's next push. Its push 4 at `7ff00f42776d6b538eeef8226625cbfe3817e670` breaks the import
+    cycle between the add and a person's attributes by one small module both read, nothing moved but where the names
+    live: IT STANDS. Its push 5 at `d35759b945b9fa21f38d480e8d6a0f2172619c5f`: both goal lines read through
+    npcGoalShownOf, with one row in the census of goal prints and its count moved by exactly that row, signed with the
+    chair's word of 17:47 UTC; a typed or picked hook replaces only the hook the line shows, the others kept; FOR
+    STRIKING, empty words take the shown hook away and the next one then shows: IT STANDS. Its push 6 at
+    `881ce3fcf846bc8f1c7e1ade3b64d0c2ac4c7af9`: the secret line: drawn on the maker's own editing page alone; no
+    reader's page and no preview draws a word of it; read by the chair by message, passed at 19:09 UTC: IT STANDS. Its
+    push 7 at `f55417f997917629eddf7aabc0226f0a44555d44`, the last: the page's name "Defence" where "Changed" names
+    it, the town lanes' only American spelling among their own printed words, and its pictures at 1440 and 390 (a new
+    person's page, a blank person, typed lines, an institution's row with two connections): READ, IT STANDS. ITS FOUR
+    CHOICES, ADOPTED FOR STRIKING: a typed role becomes the row's honorific; the chosen blot marks an option chosen in
+    this sitting only; a typed presentation writes its first line only; a person added blank keeps its rank's
+    importance band and takes no standing line. EVERY UNIT ORDERED OF TOWN PAGES 6 IS BUILT AND PUSHED, and it closes
+    at its line; the town merge takes its lane at `f55417f997917629eddf7aabc0226f0a44555d44`. TOWN CHAIR 2 now sends
+    every order to it as an interrupt, since a message waits for a builder's turn to end.
+  - 8. THE PAPER. PAPER 7's (3c) at `324565f1b09f33e2a2e8d2ce2cc93450df011bcc`, ordered at 17:54 UTC: READ WITH ITS
+    CONTACT SHEET, IT STANDS: the phone's "Jump to" row (and the desk's under its width) no longer sits on a flat band
+    with a hairline under it; it lies on the page's own paper with its grain, torn on every side, and docks as before;
+    its case red first, a plant. Its four choices ADOPTED, FOR STRIKING: the hairline made transparent with its width
+    kept; the top tear half past the row and half inside it; the column's words come in through the foot's tear under
+    the docked row; the row's grain meets the page's only through torn bands. One thing is to be measured inside its
+    next unit: a line of the column's words shows faintly in the gap under the header's bar while the row is docked;
+    if more than before (3c), it is cured as (3d), red first; if the same, it goes to the list to fix afterwards. FOR
+    THE MERGER: (3c) meets FIXES 4's (BK3) at merge 21; the docked row is pictured on the merged tree. Its (4) at
+    `d3bcc87b780cc90f3e45ae0ac142bd83d26c2c53`, the last contact sheet, 28 papers inked on merge 19 and on its tip:
+    READ, IT STANDS: 25 alike, the "Jump to" row's longest straight run down to 127 px, nothing stored moved. Three
+    papers read at or over 200 px on both trees (the landing's sheets 1 and 4 at their foot, the Guide's page sheet at
+    its head): ORDERED as (5), each brought under 200 with a wander of its own, no other paper moved, red first, a
+    plant, pictures old beside new.
+  - 9. MERGE 20 LANDED. FIFTH JOIN 18 pushed the combined copy at `2c3cd4a4ba7e230d6a3d69bb8c6d29c314ed4281` (19:38
+    UTC): the six lanes named at 17:45 UTC (Z-33 point 5) merged in order at their named shas, edit-mode at
+    `66c0e71f8997`, edit-tabs at `4950aa9cc171`, cures-after at `b8242f6aae52`, paper at `7fd1297fbf90`, fixes at
+    `0e0b2ffe1b21`, fixes-2 at `6c1ca1f5f9e0`, upon merge 19 at `50766d2305f39dc80220a2dde8e16ba398fc9975`, none
+    meeting; its merged tree is equal to the chair's own trial of the same six merges, and its last commit adds its
+    STATE alone. ITS ONE SECURITY RUN is complete and clean: every security case green but the two census pins already
+    red on merge 19 and held for the owner. The first paint is 200 bytes less than merge 19's. Every other known red
+    was run on both trees and is red on merge 19 too. FOR THE LIST TO FIX AFTERWARDS: three look cases the paper's
+    grain turned red are re-aimed by PAPER 7's (3b), which joins at merge 21; one more, the dossier's head on a saved
+    town at 390 wide, red on merge 20 and green on merge 19, goes to PAPER 7 after its (5). READ BY THE CHAIR, IT
+    STANDS. Its pictures, taken by the chair on the same tree, were shown to the owner at 19:40 UTC, faults first: the
+    phone's "Jump to" row on a flat band with straight edges (cured by (3c), at merge 21) and the Library's date on
+    two lines (cured by (LD), at merge 21); new: the phone bar marks its page by the gold word alone, the Sharing
+    page's row reads "Who can see this" whole, and the paper has its grain. MERGE 21 NAMED to FIFTH JOIN 18 at 19:41
+    UTC, upon `2c3cd4a4ba7e230d6a3d69bb8c6d29c314ed4281`, six lanes in order, each at its named sha: edit-mode at
+    `d42f91851b3c` (EDIT MODE 17's (7b)); edit-tabs at `850f548f0e78` (EDIT TABS 8's (TW)); cures-after at
+    `45843f8d73d8` ((GT) and push 98); paper at `d3bcc87b780c` ((3b), (3c), (4)); fixes at `be16a742e3a2` ((LD),
+    (BK3), (SG)); fixes-2 at `1d0eef4b7eea` (the spelling's STATE alone). The chair's own trial of the six: no
+    meeting. The sign-in's two files are (SG)'s, read by the chair before the naming. One security run; by name the
+    sign-in's two browser cases and the four look cases, on both trees. FIXES 5's (M20) is withdrawn: the merger takes
+    its lane directly.
+  - 10. THE BUILDERS at this entry, five seats of ten: FIFTH JOIN 18 (merge 21); PAPER 7 ((3d) measured first, then
+    (5), then merge 20 into its lane and the four look cases); FIXES 5 (idle, (SG) built and standing); CURES AFTER 18
+    (closing at its line); TOWN CHAIR 2 (idle; TOWN PAGES 6 closed). Closed since Z-32: EDIT MODE 17, EDIT TABS 8,
+    SPELLING 1, FIXES 4, TOWN PAGES 6.
+  - 11. THE TIPS AT 19:42 UTC, each read by name: the record `799136be5e17` before this entry; the combined copy
+    `2c3cd4a4ba7e` (merge 20; merge 21 at work); edit-mode `d42f91851b3c` (EDIT MODE 17 closed); edit-page
+    `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `850f548f0e78` (EDIT TABS 8 closed);
+    cures-after `45843f8d73d8` (CURES AFTER 18 closing); paper `d3bcc87b780c` (PAPER 7 at work); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `f55417f99791` (TOWN PAGES 6 closed, every unit ordered built); town-chair `8f3352ca3ed5`
+    (TOWN CHAIR 2 idle); town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed;
+    taken in merge 18); census `46e94ce55622` (CENSUS 1 closed); fixes `be16a742e3a2` (FIXES 4 closed; FIXES 5 idle,
+    (SG) built); fixes-2 `1d0eef4b7eea` (SPELLING 1 stopped at its line); master `813e14228b42`.
+  - 12. FOR THE NEXT CHAIR: Z-33 point 13 stands but for one line: merge 21 takes FIXES' lane at its tip as read,
+    (LD), (BK3) and (SG), with e2e/signin-one-container run by the merger by name; (SC) and (SI) are withdrawn (point
+    2). When merge 21 lands: check its tree against the six merges of point 9, read its STATE, and take its pictures
+    from the combined copy (the bookmark with no ink blot; the sign-in's boxes with Close's gold line; the Gallery
+    without its lone label; the Library's date; the "Jump to" row on the page's paper, docked). Then the town merge:
+    town-house at `792a7dd090e4`, town-pages at `f55417f99791`, town-weight at `b958f360e5eb`, last. At the owner's
+    measure the chair stops every builder, pushes the record, and gives the owner the zip and the opening message
+    (Z-19 point 1).
