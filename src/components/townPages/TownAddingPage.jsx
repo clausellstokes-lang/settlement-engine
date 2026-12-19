@@ -5,7 +5,6 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, stepBackTownEdit, saveTownEdit, cancelTownEdit, selectTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { loadGenerationLawPayloads } from '../../domain/density/densityCreateBoundary.js';
 import { institutionChoices } from '../../domain/townEdit/institutionChoices.js';
 import { holdsCustomContent } from '../../domain/townEdit/houseWorking.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
@@ -14,7 +13,7 @@ import { institutionDescShown } from '../../domain/display/institutionDescShown.
 import { slugify } from '../../kernel/slugify.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { sizeSpan, PEOPLE_LABEL, peopleValue, ALL_SIZES, reasonSentence, sizeNote, takesInSentence, ADD_ANYWAY, forceWarning } from '../../copy/townFit.js';
-import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftLine, refusalLine } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, partPage, exportLine, importLine, leftPlace, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -89,12 +88,14 @@ function summary(step, before, after) {
     const list = lists[line.thing?.kind === 'part' ? 'change' : line.op];
     if (words && list && !list.includes(words)) list.push(words);
   }
-  if (ties) lists.change.push('Ties between people');
+  if (ties && !lists.change.includes('NPCs')) lists.change.push('NPCs');
   const town = after?.name || before?.name || '';
   const left = [];
   for (const line of step.left) {
-    const words = leftLine(line.cause, named(line.thing) || '', town);
-    if (words && !left.includes(words)) left.push(words);
+    const place = leftPlace(line.cause, named(line.thing) || '', town);
+    if (!place) continue;
+    if ('changed' in place) { if (!lists.change.includes(place.changed)) lists.change.push(place.changed); continue; }
+    if (!left.includes(place.left)) left.push(place.left);
   }
   return { added: lists.add, changed: lists.change.filter((w) => !lists.add.includes(w) && !lists.remove.includes(w)), removed: lists.remove, left };
 }
@@ -148,8 +149,6 @@ export default function TownAddingPage({ kind, saveId, onClose }) {
     setShown(null);
     setPicked(choice.name);
     if ((selectTownEdit(get())?.count || 0) > 0) stepBackTownEdit(get, set);
-    // the simulator's lazy payloads, as every module that can reach it awaits them first (densityCreateBoundary.js)
-    try { await loadGenerationLawPayloads(); } catch { /* the door then refuses, and the page says so */ }
     const keepApart = forced && choice.fit.reasons.some((r) => r.code === 'absorbed-by');
     const change = keepApart ? { kind: 'add-institution', name: choice.name, keepApart: true } : { kind: 'add-institution', name: choice.name };
     const result = await applyTownEditChange(get, set, change);

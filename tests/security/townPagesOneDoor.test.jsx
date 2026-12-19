@@ -41,6 +41,7 @@ vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false 
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
+import { livingContentRosterLoaded } from '../../src/domain/content/livingContentSeam.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -66,9 +67,11 @@ function seedStore(settlement) {
   });
 }
 
-describe('an adding page writes one change to the maker\'s own save through the one door', () => {
-  test('institutions: a pick added and saved is the door\'s town, written once by the saved row\'s writer', async () => {
-    const settlement = generateSettlementPipeline({ settType: 'village', terrainOverride: 'hills', tradeRouteAccess: 'river', culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: 'town-pages-1', customContent: {} });
+const forge = () => generateSettlementPipeline({ settType: 'village', terrainOverride: 'hills', tradeRouteAccess: 'river', culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: 'town-pages-1', customContent: {} });
+
+/** The page on the store's saved row: a pick that fits added, then Save; every write held to the door's town. */
+async function addAndSave(settlement) {
+    watch.calls.length = 0; watch.persisted.length = 0; watch.writes.length = 0;
     seedStore(settlement);
     const rowChanges = [];
     let last = watch.store.getState().savedSettlements;
@@ -104,5 +107,19 @@ describe('an adding page writes one change to the maker\'s own save through the 
     // no other write touched the saved rows: each change of them came inside the writer's one call
     expect(rowChanges).toEqual([1]);
     expect(watch.store.getState().townEdit, 'the working copy is closed after Save').toBeNull();
+}
+
+describe('an adding page writes one change to the maker\'s own save through the one door', () => {
+  // FIRST in the file, so the simulator's lazy payload starts unloaded: a town opened by its address, born under the
+  // living-content law as the app forges every town now; the page arms nothing itself, the working copy does
+  test('institutions, a town under the living-content law opened by its address: the change stands and is saved through the door', async () => {
+    const settlement = forge();
+    for (const home of ['config', '_config']) settlement[home] = { ...settlement[home], _livingContentLawVersion: 2 };
+    expect(livingContentRosterLoaded(), 'the payload starts unloaded').toBe(false);
+    await addAndSave(settlement);
+    expect(livingContentRosterLoaded()).toBe(true);
+  }, 120_000);
+  test('institutions: a pick added and saved is the door\'s town, written once by the saved row\'s writer', async () => {
+    await addAndSave(forge());
   }, 120_000);
 });

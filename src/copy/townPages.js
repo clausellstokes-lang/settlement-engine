@@ -31,26 +31,24 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   customContent: 'This settlement holds custom content, so nothing can be added to it here.',
 });
 
-/** The dossier's page a part of the record is shown on, by the part's name; a part with no page is not listed. */
+/** The dossier page a part of the record is shown on, by the part's name and the page's own name on the bookmark; a part with
+ * no page a maker can open prints nothing. */
 const PART_PAGE = Object.freeze({
   economicState: 'Economics',
-  economicViability: 'Viability',
+  economicViability: 'Outlook',
   resourceAnalysis: 'Resources',
   powerStructure: 'Power',
   'powerStructure.factions': 'Power',
   conflicts: 'Power',
   defenseProfile: 'Defense',
   availableServices: 'Services',
-  spatialLayout: 'Map',
   settlementReason: 'Overview',
   pressureSentence: 'Overview',
   prominentRelationship: 'Relationships',
-  structuralViolations: 'Viability',
-  structuralSuggestions: 'Viability',
-  config: 'Settings',
-  _config: 'Settings',
-  stressors: 'Crises',
-  stress: 'Crises',
+  structuralViolations: 'Outlook',
+  structuralSuggestions: 'Outlook',
+  stressors: 'Crisis',
+  stress: 'Crisis',
   history: 'History',
   institutions: 'Institutions',
 });
@@ -66,25 +64,28 @@ export const exportLine = (label) => `Export: ${label}`;
 export const importLine = (label) => `Import: ${label}`;
 
 /**
- * A LINE FOR WHAT A CHANGE LEAVES AS IT WAS (a `left` line of the door), `thing` already named as the page prints it.
- * The two lines about a Regenerate are not printed (the control is gone): null.
+ * Where a `left` line of the door goes: a thing that STILL STANDS after the change and now looks odd is said under "Left as
+ * it was", with "still" or "stays"; a line that reports a change names the page it changed under "Changed". `thing` is
+ * already named as the page prints it. The two lines about a Regenerate print nothing (the control is gone).
  * @param {string} cause @param {string} thing @param {string} town the town's name
- * @returns {string | null}
+ * @returns {null | { changed: string } | { left: string }}
  */
-export function leftLine(cause, thing, town) {
+export function leftPlace(cause, thing, town) {
   switch (cause) {
     case 'forge_face_at_regenerate':
     case 'larger_form_lost_at_regenerate': return null;
-    case 'power_without_member': return `${thing} has no members.`;
-    case 'membership_power_gone': return `${thing} is still listed in a power that no longer stands.`;
-    case 'not_taken_in': return `${thing} stays and is not taken in.`;
-    case 'seat_passed': return `The seat of government passes to a new holder in ${thing}.`;
-    case 'seat_empty': return `The seat of government in ${town} stands empty.`;
-    case 'service_gone': return 'Some services are no longer offered.';
-    case 'name_still_stands': return 'Some words still name what was taken in.';
-    case 'handler_house_gone': return `${thing} worked for an institution that is gone.`;
-    case 'face_not_made': return `No person was made for ${thing}.`;
-    default: return 'One more thing is left as it was.';
+    // a list of services the change left empty (the domain's STATE: "a list of services left empty"): a change of Services
+    case 'service_gone': return { changed: 'Services' };
+    // the seat of government passed to another holder: a change of Power
+    case 'seat_passed': return { changed: 'Power' };
+    case 'power_without_member': return { left: `${thing} still stands, with no members.` };
+    case 'membership_power_gone': return { left: `${thing} is still listed in a power that no longer stands.` };
+    case 'not_taken_in': return { left: `${thing} stays and is not taken in.` };
+    case 'seat_empty': return { left: `The seat of government in ${town} stays empty.` };
+    case 'name_still_stands': return { left: 'Some words still name what was taken in.' };
+    case 'handler_house_gone': return { left: `${thing} still works for an institution that is gone.` };
+    case 'face_not_made': return { left: `${thing} still has no person of its own.` };
+    default: return { left: 'One more thing stays as it was.' };
   }
 }
 
