@@ -3294,3 +3294,106 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     `813e14228b42`.
   - 14. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-25 THE WORDS' TABLE BUILT WHOLE AND WORDS NEW 2 CLOSED; TOWN WEIGHT 2 CLOSED; THE CHAIR'S OWN READING OF THE
+  TOWN EDITOR'S DOOR, ITS SAVE AND ITS FIRST PAGE; THE PAPER'S CURES 1B AND 2; MERGE 17 LANDED AND MERGE 18 NAMED; THE
+  SERVER'S HELD UNIT (B) STANDS, EDIT MODE 15 CLOSED AND EDIT MODE 16 SEATED; THE SECTION LINKS BY NAME ALONE AND EACH
+  NAME ONCE (written 14:02 UTC on 2026-12-19).**
+  - 1. Z-24 IS PUSHED: the record stood at `0d43cfbbd85e398c8e2a009fa1ad5b534db17d44` before this entry. THIS ENTRY IS
+    A CHECKPOINT; the owner's order of about 08:18 UTC stands (Z-19 point 1). READ THIS ENTRY FIRST, THEN Z-24 AND
+    Z-23. No word of the owner's has come since Z-20.
+  - 2. THE WORDS (WORDS NEW 2), CLOSED. S2 (`4e18e86f03a72e5794a2e998012ba90e29e74431`) and S4 with the Library's
+    letters (`ef63a0b8c005bc432fe01cd4de2c68919f63673f`) read whole (13:11): THEY STAND: "Priority" for "Priority
+    slider" among an institution's facts in the Compendium (the search's own text keeps the old words, a choice for
+    striking); "Clear it to see the list."; the Library's sample letters darker and at 14; "Canon: names locked". The
+    ink of the sign-in dialog's two tabs (`563f331606a80697a5f392e55abfa47b4553f7cc`) read whole as sign-in class
+    (13:16): IT STANDS; both tabs now pass the floor of contrast. S5, rows 134 and 140
+    (`3ad1d73b4b5222217c35c06e126fa5281a66057e`): "Stay signed in on this device", and "Signing in..." or "Creating
+    account..." while the press works: read whole (13:21): IT STANDS. Rows 143 and 144 ruled (a) at 13:23: built as
+    drafted but for "Too many attempts. Try again in a few minutes.", kept in both (the one list's guard refuses the
+    drafted form and no register row is granted); by the same word the two written copies of "Sign-in failed. Please
+    try again." in the sign-in library take "Sign-in did not complete. Try again.". The last push
+    (`151d80378df4282dac61067a32463f088184ab2c`) read whole as sign-in class (13:33): IT STANDS, and WORDS NEW 2
+    CLOSED at it. A comment of the chronicle line and rows 95 and 96 as built
+    (`25a37d29ed0522ef94a43a2ce5861b5c74a61ed3`): IT STANDS. NOTHING IS LEFT OF THE WORDS' TABLE but S3-G and rows 84
+    to 99, which are the town lane's. Its STATE lists its choices for striking.
+  - 3. THE RULE OF WEIGHT (TOWN WEIGHT 2), CLOSED at `b958f360e5ebd61e8b77d6a506b9676e0602a9c7`. Its (b4), pictures of
+    a forest city at 1440 and 390, old beside new, on its lane (`f00721574fd7de16f30949fd1555f977898f0214`), received.
+    Its STOP answered (13:27): in the towns whose shares move, the lines of the Power page that are read from the
+    shares follow the moved shares (the line on the hall in that forest city is the one named); no new words; FOR THE
+    OWNER'S SIGNING with the fifty keys (Z-24 point 9). The size cure stands (Z-24 point 9): first paint +56 raw bytes
+    and +29 gzipped, FOR THE OWNER'S SIGNING; the 15 build guards red before and after the step are named FOR THE
+    MERGER in its STATE (`243acac5b999464e7b63942bc031b0578554266a`). Its choices for striking are in its STATE. The
+    owner's held list (the simulator's late institutions, one stream, the cap, the export, the hand-added goods) is
+    NOT BUILT and stays the owner's to order. The lane joins after the look, with or after the server's unit (7), when
+    the chair names it.
+  - 4. THE TOWN EDITOR (TOWN CHAIR 2). The chair read whole, as security class by guarantee (13:26), on
+    `lane/town-pages-2026-12-19` at `a590b400c2299a4d539424e08bdd1a23613cb679`: the one door of every town change; the
+    case that a thing added is held back from readers exactly as the same thing forged is held back; the working copy
+    and its Save; and the first adding page: THEY STAND. Save writes only the maker's own copy, and nothing reaches
+    readers until "Update shared page". Two notes go to the town merge: the adding page's "Priority slider" takes
+    "Priority" (row 90 of the words), by the first town builder after it; and the bookmark's section list is changed
+    on the pages' lane and by EDIT TABS 7's (d), which meet there.
+  - 5. THE PAPER (PAPER 5). Cure 1b (`2ada639a9613015fda7a08ed896674484240e2bb`): the box's foot is drawn by the
+    paper's own border image in place of a shadow, which the sheet's law forbids, and the paper's edge case is pinned
+    against a shadow: IT STANDS (13:24). Next: the sheet head's line in the end-to-end spec's isolation (a re-aim with
+    a note: the paper's layer is part of the sheet since PAPER 4's unit (5)); then the joint of the bar and the box;
+    then (5) the grain and (6) the sheet. It runs the sheet's law and the design files by name before every push. The
+    short window's red in the bookmark's one spot is red on the base and is not the paper's.
+  - 6. MERGE 17 LANDED (FIFTH JOIN 17) at `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, pushed at 13:42 UTC: edit-tabs
+    `39c759e5`, paper `51232a5d`, cures-after `40e84d21` and words `191a71f0`, each by a plain merge at the named sha,
+    then the architecture note's count of migrations (one number), then its STATE. One meeting of two lanes in one
+    case file, settled by the chair's lines exactly. The ONE security run on the last tree: 3,558 passed, 1 skipped,
+    the four known reds alone, by name. Lint, the build, the voice, the style law, the one list, Home's landing, the
+    lanes' files and the browser cases green. Nothing held was re-recorded. The chair read its STATE: IT STANDS.
+    Pictures 42 to 46 were shown to the owner from it (13:53 UTC), each old beside new: "Edit" gone from the bookmark,
+    a quill on the page; Save and Cancel in the editing page's bookmark; the Sharing page's actions in its bookmark,
+    with its new words; ONE FAULT, picture 45 (on a phone the Sharing page's jump field cut its own words short), sent
+    to EDIT TABS 7 as its own push; and FOR STRIKING, picture 46 (the sign-in dialog's torn and faded edge, which
+    reads as a pale glow on the dark backdrop).
+  - 7. MERGE 18 NAMED (13:48 UTC) to FIFTH JOIN 17, upon `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, each by a plain
+    merge at the named sha, in this order: edit-mode `13796e3dc0736e1194b2105976fa83fbff8e6f55` (security class; its
+    cases first by name); edit-tabs `6cecf5370352d137147a5d3383f1a746d249fb95`; words
+    `151d80378df4282dac61067a32463f088184ab2c`; cures-after `16679644`; paper
+    `2ada639a9613015fda7a08ed896674484240e2bb`. No file of the product is touched by two of them. A security case
+    green on its lane and red on the merged tree stops the merge, and no such tree is pushed. Then ONE security run
+    and ONE push. The held signings unchanged. The owner's pictures come from the merged copy.
+  - 8. THE SERVER (EDIT MODE 15, THEN EDIT MODE 16). Unit (4), THE SERVER'S HELD UNIT (B)
+    (`13796e3dc0736e1194b2105976fa83fbff8e6f55`), read whole by the chair as security class (13:48 UTC): IT STANDS:
+    WHAT A SHARE HOLDS BACK TO START WITH IS NOT SENT BY THE SERVER, ON ANY ROAD, EXACTLY AS WHAT THE PAGE HOLDS BACK
+    IS NOT DRAWN. Built on the lane, not deployed: migration 225 is applied by the owner before the site that reads it
+    is deployed. EDIT MODE 15 CLOSED at `08caa363e9fea77d2cf3c8f829376b53a3a99806`, its RESUME PLAN naming (3b), (5)
+    and (7). EDIT MODE 16 SEATED at 13:59 UTC from that tip; its seating message is filed beside this entry, without
+    the order sent below it by message. Its three units, each its own push: (3b) THE COST OF A PLAIN READ, CURED: a
+    read of one row computes one row, and every read's answer stays the same letter for letter; (5) REMOVING A HOUSE
+    FROM A TOWN FREES NOTHING THAT WAS HELD BACK WHILE IT STOOD (the server's side; the town editor's side is the town
+    lanes'); (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. Its seating message names FIXES 1 and
+    FIXES 2 among the builders beside it: they are seated from merge 17 once the census's table is pushed (point 11).
+  - 9. THE ONE BRANCH OF EDIT MODE (EDIT TABS 7). Unit (d) (`6cecf5370352d137147a5d3383f1a746d249fb95`), read whole
+    (13:44 UTC): IT STANDS: a section link shows the section's name and nothing else, on every page of the dossier, by
+    the owner's word of about 08:15 UTC. Unit (e) (`3bb6b09e1d1c3e897e3156dd4553022f8f2b620b`), read whole (14:00
+    UTC): IT STANDS: on the Institutions page each name once, its link to the first place that name heads (a name had
+    stood twice, for the maker and for readers). Next: (c2); then the phone's fault of picture 45 as its own push, red
+    first on merge 17; then (f) by message; then the pictures.
+  - 10. THE PAPER (PAPER 5). Cure 2 (`fc34b69964d1a8203e565997f25747e251094b30`): the paper's layer lies on the
+    dossier's own ground; on a phone the paper's sides run flat past the window's edge, its head and foot torn: IT
+    STANDS (13:54 UTC), with both choices FOR STRIKING (the flat sides on a phone; the paper's edge case reading the
+    layer where it now lies, every assertion kept). It joins at the merge after 18. Next: the joint of the bar and the
+    box, then (5) the grain and (6) the sheet.
+  - 11. THE CENSUS (CENSUS 1), run again on merge 17 at the chair's word (13:46 UTC): the table of fixes rewritten
+    with each row's state (taken; not now; held, with the builder that holds its file; or out), pushed with its counts
+    by class and state; then it closes. FIXES 1 (the floors of size and ink, then the boxes and the words on controls)
+    and FIXES 2 (one case per kind and the spoken names, with About's words, then the marks of writing) are seated
+    from merge 17 when that table is pushed, their start files filed with the next entry.
+  - 12. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 17 (merging 18); EDIT MODE 16;
+    EDIT TABS 7; CURES AFTER 16; PAPER 5; CENSUS 1; TOWN CHAIR 2 (waiting): seven. Closed since Z-24: WORDS NEW 2,
+    TOWN WEIGHT 2, EDIT MODE 15. Three places free, two of them for FIXES 1 and FIXES 2.
+  - 13. THE TIPS at 14:02 UTC: the record `0d43cfbbd85e` before this entry; the combined copy `f57be2a5b556` (merge
+    17; merge 18 at work); edit-mode `08caa363e9fe` (EDIT MODE 15 closed; EDIT MODE 16 at work); edit-page
+    `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `3ff5bffeb27b` (EDIT TABS 7 at work);
+    cures-after `16679644d98d` (CURES AFTER 16 at work); paper `fc34b69964d1` (PAPER 5 at work); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `a590b400c229` (TOWN PAGES 4 closed); town-chair `ee3b03840869` (TOWN CHAIR 2, waiting);
+    town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed); census
+    `cb61a9557447` (CENSUS 1 at work); master `813e14228b42`.
+  - 14. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).

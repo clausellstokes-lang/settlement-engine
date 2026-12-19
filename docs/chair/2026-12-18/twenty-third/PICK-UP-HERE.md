@@ -161,3 +161,9 @@ by itself; the next chair rules on each step.
    seated (point 5). CURES AFTER 16 seated (point 6). The census's FIXES ruled by class; Operations hidden, for
    striking (point 7). The rule of weight's fifty keys held for the owner's signing; its size cured (point 9). Merge
    17 named (point 10).
+25. SINCE Z-25 (2026-12-19): READ Z-25 FIRST, THEN Z-24 AND Z-23. Z-25 IS A CHECKPOINT. The words' table built whole;
+   WORDS NEW 2 closed (point 2). TOWN WEIGHT 2 closed; the Power page's lines follow the moved shares, for the owner's
+   signing (point 3). The chair's reading of the town editor's door and its first page: they stand (point 4). Merge 17
+   landed; pictures 42 to 46 shown (point 6). Merge 18 named (point 7). The server's held unit (B) stands; EDIT MODE
+   15 closed and EDIT MODE 16 seated (point 8). Section links by name alone, each name once (point 9). The paper's
+   cure 2 stands, for striking (point 10). The census's states; FIXES 1 and FIXES 2 seated after it (point 11).
