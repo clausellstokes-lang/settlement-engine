@@ -447,7 +447,13 @@ export const WALKS = {
     if (opened) { await page.waitForTimeout(300); out.push(await read(page, `${p.id}~folds-open`, `${p.name}, the Sharing form with every fold opened`)); }
     try {
       await page.getByRole('button', { name: 'Preview as reader', exact: true }).first().click({ timeout: 5000 });
-      await page.waitForTimeout(900);
+      await page.waitForTimeout(1500);
+      if (!(await page.locator('[data-reader-preview]').first().isVisible().catch(() => false))) {
+        out.push(await read(page, `${p.id}~preview-pressed`, `${p.name}, after "Preview as reader" is pressed (the preview did not open)`));
+        unreached.push({ name: `${p.name}: the preview as a reader, its tabs and "Exit preview"`, reason: 'the preview asks the server for the reader\'s copy; the local build has none, and the form shows its error line instead (taken as the state ~preview-pressed)' });
+        out[out.length - 1].unreached = unreached;
+        return out;
+      }
       const pv = await WALKS.dossierTabs(page, { ...p, id: `${p.id}~preview`, name: `${p.name}, the preview as a reader`, action: null }, h);
       for (const s of pv) { if (s.unreached) unreached.push(...s.unreached); delete s.unreached; out.push(s); }
       const exit = page.getByRole('button', { name: 'Exit preview', exact: true }).first();

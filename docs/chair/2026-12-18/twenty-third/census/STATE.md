@@ -28,7 +28,11 @@ stored copy, golden, picture or ceiling).
   component's data attribute: the source rules were tightened in P2 and P1 was taken again; nothing of a reader's
   page or of a secret was in it.
 - P2 (a settlement's page as its maker and as a reader, the app's words): with P1 taken again, 72 pages, 316 states;
-  the reader's report dialog at 390 not reached (R6). The sha is the commit that adds this line.
+  the reader's report dialog at 390 not reached (R6). Pushed at `52d1f4ad6d1e2cfcca6104559c95df726b76838e`.
+- P3 (Edit mode, its marks on every tab, the editing page; the Community tab's Sharing form; the preview): R1 to R6
+  stand whole for P1 to P3: 74 pages, 370 states, 49,024 elements over all states (17,024 once each). THE PREVIEW AS A
+  READER IS NOT REACHED in the local build: it asks the server for the reader's copy and the form shows its error line
+  (taken as the state `sharing~preview-pressed`); "Exit preview" with it. The sha is the commit that adds this line.
 
 ## FINDINGS SENT BY MESSAGE
 
@@ -75,3 +79,6 @@ For a successor on another account, holding none of this account's messages.
    `git push origin HEAD:refs/heads/lane/census-2026-12-19` (never forced, never --no-verify); send the chair the
    full sha with the counts.
 7. When R1 to R6 stand whole for P1 to P3: one message with the path and the counts; that message ends the turn.
+   DONE at P3: what is left is the chair's ruling of the fixes, and a run again on a later tip (the same commands;
+   TOWN PAGES 4's pages join the Edit mode walk when a tip holds them; the preview needs a build with a server, or an
+   answered route for the reader's copy, to be taken).

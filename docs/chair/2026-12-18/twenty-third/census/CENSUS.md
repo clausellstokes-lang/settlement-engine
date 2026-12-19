@@ -1,8 +1,8 @@
 # THE CENSUS OF THE SITE'S LOOK AND WORDS (CENSUS 1)
 
-The built site at `f3ae7b029160aeb61be317c4ff56032ce4948952` (the sixteenth merge, `lane/fifth-join-2026-12-13`), two production builds in mode e2e served locally, read by `census.mjs` beside this file from 2026-12-19T12:22:51.656Z to 2026-12-19T12:28:34.179Z (UTC). Parts in this report: all. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.
+The built site at `f3ae7b029160aeb61be317c4ff56032ce4948952` (the sixteenth merge, `lane/fifth-join-2026-12-13`), two production builds in mode e2e served locally, read by `census.mjs` beside this file from 2026-12-19T12:22:51.656Z to 2026-12-19T12:38:49.425Z (UTC). Parts in this report: all. A MEASURE: it reports what stands and proposes nothing; the chair judges. No word on a screen is the census's.
 
-STATES 316 (pages 72, at 1440 and 390). ELEMENTS 42836 over all states (15401 once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written 30065; counted and never written: the town's 3299 (22354 words), the catalogue's 2950 (25162 words), unsure and held on a settlement's page or the landing 6522 (23514 words). Unreached: 8 (R6).
+STATES 370 (pages 74, at 1440 and 390). ELEMENTS 49024 over all states (17024 once each, a row repeated on the states of one page at one width counted once: R1 to R5 count these): written 34354; counted and never written: the town's 3890 (27115 words), the catalogue's 3079 (25543 words), unsure and held on a settlement's page or the landing 7701 (27016 words). Unreached: 10 (R6).
 
 HOW TO READ IT. A place is `state@width`; the states are listed in R6. "Moved by" names the builders whose orders after the sixteenth merge move that row or that page (EDIT TABS 5: the bookmark's actions; PAPER 4: the paper; CURES AFTER 15: the list TO FIX AFTERWARDS; TOWN PAGES 4: the town editor's pages), by the chair's word of 11:36 UTC on 2026-12-19: a row so marked may be a thing being built, not a fault. The source of a string (app, unsure) is told by where the string stands in the tree (census.mjs head). The JSON beside this file (`data/<page>.json`) holds every row with its style.
 
@@ -14,14 +14,14 @@ Against T-49 point 4 of the twentieth chair's file and the owner's words since. 
 
 | word put out | count | places (first ten) and the words they stand in |
 |---|---|---|
-| Generate (for Forge) | 26 | prose: "...pseudonymous id, to make generation better. It does not copy" (account-data); p |
+| Generate (for Forge) | 28 | prose: "...pseudonymous id, to make generation better. It does not copy" (account-data); p |
 | Forge a draft | 0 | |
-| world (for settlement) | 92 | heading: "...canvas to build on and a world to explore" (about); prose: "... the way it is |
+| world (for settlement) | 99 | heading: "...canvas to build on and a world to explore" (about); prose: "... the way it is |
 | save / saves as a thing | 16 | link: "Load AI content from a save" (compendium-a-z); link: "Load state from a save" (comp |
 | slot | 0 | |
 | tier | 12 | prose: "...rove the generator. This tier is off by default (opt-in) and" (privacy); prose: |
 | PREMIUM / Premium | 0 | |
-| seat (for chair) | 46 | prose: "The crown's own seat of government, held by the monarch or b" (compendium-institut |
+| seat (for chair) | 55 | prose: "The crown's own seat of government, held by the monarch or b" (compendium-institut |
 | Founder Charter | 0 | |
 | The Voice | 0 | |
 | Narrative Layer | 8 | prose: "...constraints. An optional Narrative Layer uses language synth" (refunds, terms); |
@@ -36,7 +36,7 @@ Against T-49 point 4 of the twentieth chair's file and the owner's words since. 
 | Guarantee / forbid (for Force / Exclude) | 2 | prose: "...ore or less likely; they guarantee none. They also interact," (about) |
 | Refresh (for Reload) | 4 | link: "Refresh a dossier entitlement" (compendium-a-z); action: "Refresh a dossier entitle |
 | Retry (for Try again) | 4 | link: "Retry campaign changes that failed to sync" (compendium-a-z); action: "Retry campai |
-| cleared (a draft is discarded) | 36 | link: "Clear campaigns" (compendium-a-z); link: "Clear dossier entitlements" (compendium-a |
+| cleared (a draft is discarded) | 48 | link: "Clear campaigns" (compendium-a-z); link: "Clear dossier entitlements" (compendium-a |
 | Vote / votes (for Like) | 0 | |
 
 ### (b) Groups of words for one thing
@@ -45,48 +45,48 @@ Each word counted where it stands as a whole word in the app's own written rows 
 
 | thing | word | count | kinds | places (first six) |
 |---|---|---|---|---|
-| the act of making | Forge | 203 | action 180, prose 13, spoken name 4, hint 2, section link 2, heading 2 | about, account-ai, account-data, account-menu, account-messages, account-preferences +65 |
+| the act of making | Forge | 207 | action 184, prose 13, spoken name 4, hint 2, section link 2, heading 2 | about, account-ai, account-data, account-menu, account-messages, account-preferences +67 |
 | the act of making | Create | 23 | action 17, link 4, heading 2 | auth-modal, compendium-a-z, compendium-operations, forge-anon-cap, reader-report, register |
 | the act of making | Make | 27 | spoken name 22, heading 5 | account-menu, auth-modal, feedback, forge-advanced, forge-anon-cap, forge-member-back +10 |
-| the thing made | settlement | 542 | prose 287, heading 68, action 59, link 34, spoken name 26, section link 20, label 18, hint | about, account-data, account-menu, account-support, auth-modal, compendium-a-z +46 |
+| the thing made | settlement | 581 | prose 289, heading 80, action 59, link 34, spoken name 30, label 24, section link 23, hint | about, account-data, account-menu, account-support, auth-modal, compendium-a-z +48 |
 | the thing made | town | 289 | action 200, prose 62, link 6, hover note 6, spoken name 6, label 4, heading 2, field 2, se | about, account-menu, auth-modal, compendium-a-z, compendium-institutions, compendium-power |
-| the thing made | dossier | 95 | spoken name 43, prose 36, link 6, action 6, heading 4 | about, account-preferences, compendium-a-z, compendium-operations, draft-member, draft +13 |
-| the thing made | world | 86 | prose 25, section link 21, heading 18, spoken name 10, link 6, hint 2, label 2, field 2 | about, compendium-custom, compendium-living-world, compendium-operations, compendium, draf |
-| the thing made | draft | 11 | prose 8, hover note 3 | compendium-institutions, privacy, refunds, saved-menu, saved, terms |
+| the thing made | dossier | 108 | spoken name 56, prose 36, link 6, action 6, heading 4 | about, account-preferences, compendium-a-z, compendium-operations, draft-member, draft +15 |
+| the thing made | world | 93 | section link 28, prose 25, heading 18, spoken name 10, link 6, hint 2, label 2, field 2 | about, compendium-custom, compendium-living-world, compendium-operations, compendium, draf |
+| the thing made | draft | 15 | prose 8, hover note 7 | compendium-institutions, edit, privacy, refunds, saved-menu, saved +2 |
 | the account's door | Sign in | 281 | action 136, spoken name 96, link 16, hover note 14, prose 10, heading 7, error 2 | about, auth-modal, checkout-success, compendium-a-z, compendium-calamity, compendium-econo |
 | the account's door | Sign out | 20 | action 18, prose 2 | account-ai, account-data, account-messages, account-preferences, account-profile, account- |
 | the account's door | Create account | 15 | action 13, heading 2 | auth-modal, forge-anon-cap, reader-report, register, signin-next, signin |
 | the account's door | Sign up | 4 | link 2, action 2 | compendium-a-z, compendium-operations |
 | taking out | Delete | 16 | action 8, prose 6, link 2 | account-data, compendium-a-z, compendium-operations, library |
 | taking out | Remove | 12 | link 4, prose 4, action 4 | compendium-a-z, compendium-institutions, compendium-operations, guide |
-| taking out | Clear | 30 | link 12, action 12, prose 2, hover note 2, spoken name 2 | compendium-a-z, compendium-operations, saved |
+| taking out | Clear | 42 | link 12, action 12, hover note 8, spoken name 8, prose 2 | compendium-a-z, compendium-operations, edit, saved, sharing |
 | bringing in a copy | Copy | 10 | action 4, prose 4, spoken name 2 | account-subscription, reader-public, reader-report, register, reset-password, signin-next  |
 | bringing in a copy | Import | 22 | prose 14, link 4, action 4 | account-data, compendium-a-z, compendium-economy, compendium-institutions, compendium-oper |
-| opening | Open | 14 | label 8, prose 6 | compendium-institutions, compendium-tiers, draft, guide, reader-party, reader-public +1 |
-| opening | View | 26 | hover note 26 | draft, reader-party, reader-public, saved |
-| opening | Go to | 74 | spoken name 68, action 2, field 2, field placeholder 2 | draft, not-found, palette, saved |
-| again | Try again | 8 | error 4, action 4 | account-messages, account-preferences |
+| opening | Open | 16 | label 10, prose 6 | compendium-institutions, compendium-tiers, draft, edit, guide, reader-party +2 |
+| opening | View | 28 | hover note 28 | draft, edit, reader-party, reader-public, saved |
+| opening | Go to | 78 | spoken name 72, action 2, field 2, field placeholder 2 | draft, edit, not-found, palette, saved |
+| again | Try again | 10 | error 6, action 4 | account-messages, account-preferences, sharing |
 | again | Retry | 4 | link 2, action 2 | compendium-a-z, compendium-operations |
 | again | Reload | 2 | action 2 | account-support |
 | again | Refresh | 4 | link 2, action 2 | compendium-a-z, compendium-operations |
 | leaving a dialog | Close | 40 | action 17, spoken name 17, hover note 6 | auth-modal, feedback, library, palette, reader-report, register +3 |
-| leaving a dialog | Cancel | 2 | prose 2 | pricing |
+| leaving a dialog | Cancel | 4 | action 2, prose 2 | edit, pricing |
 | leaving a dialog | Dismiss | 6 | action 2, hover note 2, spoken name 2 | gallery-empty |
-| leaving a dialog | Back | 36 | action 24, link 6, hover note 4, spoken name 2 | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry, compendium-inst |
-| editing | Edit | 9 | action 5, spoken name 2, prose 2 | account-profile, draft, guide, saved-menu, saved |
-| sharing | Share | 20 | action 10, prose 8, heading 2 | forge-anon-cap, gallery-hub-terrain, gallery-hub-tier, gallery-hub-war, gallery, guide +3 |
+| leaving a dialog | Back | 37 | action 24, link 6, hover note 5, spoken name 2 | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry, compendium-inst |
+| editing | Edit | 26 | action 10, spoken name 8, hover note 6, prose 2 | account-profile, draft, edit, guide, saved-menu, saved +1 |
+| sharing | Share | 24 | action 14, prose 8, heading 2 | edit, forge-anon-cap, gallery-hub-terrain, gallery-hub-tier, gallery-hub-war, gallery +5 |
 | a plan | plan | 26 | prose 18, action 2, spoken name 2, label 2, hint 2 | account-menu, account-subscription, compendium-operations, founders, guide, pricing +3 |
 | a plan | tier | 12 | prose 12 | privacy, refunds, terms |
 | a plan | Free | 21 | prose 19, action 2 | compendium-institutions, forge-anon-cap, landing, pricing, register, reset-password +2 |
-| a plan | Wanderer | 100 | spoken name 41, action 20, hover note 20, prose 17, label 2 | account-data, account-menu, account-messages, account-preferences, account-profile, accoun |
+| a plan | Wanderer | 108 | spoken name 45, action 22, hover note 22, prose 17, label 2 | account-data, account-menu, account-messages, account-preferences, account-profile, accoun |
 | a plan | Cartographer | 54 | prose 36, action 7, spoken name 6, hover note 3, label 2 | account-ai, account-subscription, compendium-custom, compendium-institutions, forge-anon-c |
 | a plan | Founder | 16 | prose 6, heading 6, action 4 | account-subscription, account-support, pricing, refunds, terms |
-| the Library | Library | 168 | action 142, prose 14, heading 10, spoken name 2 | about, account-ai, account-data, account-menu, account-messages, account-preferences +65 |
-| the bookmark | Pages | 9 | section link 7, prose 2 | draft-member, draft, guide, reader-party, reader-public, reader-report +1 |
-| the bookmark | Actions | 33 | action 12, spoken name 11, prose 8, label 2 | draft-member, draft, guide, library, reader-public, reader-report +2 |
-| the bookmark | Top | 16 | prose 8, hover note 4, spoken name 4 | compendium-entry, feedback, guide, privacy, refunds, terms |
-| the preview | Preview as reader | 2 | action 2 | saved |
-| the preview | Preview | 2 | action 2 | saved |
+| the Library | Library | 172 | action 146, prose 14, heading 10, spoken name 2 | about, account-ai, account-data, account-menu, account-messages, account-preferences +67 |
+| the bookmark | Pages | 11 | section link 9, prose 2 | draft-member, draft, edit, guide, reader-party, reader-public +3 |
+| the bookmark | Actions | 42 | spoken name 16, action 16, prose 8, label 2 | draft-member, draft, edit, guide, library, reader-public +4 |
+| the bookmark | Top | 18 | prose 8, hover note 5, spoken name 5 | compendium-entry, feedback, guide, privacy, refunds, sharing +1 |
+| the preview | Preview as reader | 6 | action 6 | edit, saved, sharing |
+| the preview | Preview | 6 | action 6 | edit, saved, sharing |
 | the AI | Surveyor | 18 | prose 6, label 4, field 2, spoken name 2, hint 2, heading 2 | about, account-ai, compendium-operations, pricing |
 | the AI | AI | 79 | prose 37, action 10, spoken name 8, link 8, heading 6, label 6, field 4 | about, account-ai, account-data, account-support, compendium-a-z, compendium-operations +8 |
 | the AI | Narrate | 16 | label 6, prose 5, action 5 | landing, pricing, register, reset-password, signin-next, signin |
@@ -97,8 +97,8 @@ Each word counted where it stands as a whole word in the app's own written rows 
 
 | words | as written and drawn, each with where |
 |---|---|
-| about | About [drawn sentence]: action about, action account-ai, action account-data +68 / About [ |
-| actions | Actions [drawn sentence]: action draft-member, action draft, action library +4 / Actions [ |
+| about | About [drawn sentence]: action about, action account-ai, action account-data +70 / About [ |
+| actions | Actions [drawn sentence]: action draft-member, action draft, action edit +6 / Actions [dra |
 | arcane academy | Arcane Academy [drawn title]: link compendium-a-z, action compendium-entry, action compend |
 | arcane | Arcane [drawn sentence]: action compendium-entry, action compendium-powers / Arcane [drawn |
 | besieged holdout | Besieged Holdout [drawn title]: link compendium-a-z, action compendium-entry, action compe |
@@ -106,22 +106,22 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | city | City [drawn sentence]: link compendium-a-z, action compendium-institutions, link gallery-h |
 | civic | Civic [drawn sentence]: action compendium-entry, action compendium-powers / Civic [drawn u |
 | coastal | coastal [drawn lower]: action compendium-calamity / Coastal [drawn upper]: label compendiu |
-| compendium | Compendium [drawn sentence]: action about, link about, action account-ai +72 / Compendium  |
-| cover image | Cover image [drawn sentence]: section link saved / Cover image [drawn upper]: label saved |
+| compendium | Compendium [drawn sentence]: action about, link about, action account-ai +74 / Compendium  |
+| cover image | Cover image [drawn sentence]: section link edit, section link saved, section link sharing  |
 | criminal haven | Criminal Haven [drawn title]: link compendium-a-z, action compendium-entry, action compend |
 | criminal | Criminal [drawn sentence]: section link compendium-entry, action compendium-entry, heading |
 | crusader chapter | Crusader Chapter [drawn title]: link compendium-a-z, action compendium-entry, action compe |
 | defense readiness | Defense readiness [drawn sentence]: action compendium-living-world / Defense Readiness [dr |
-| description | Description [drawn sentence]: section link saved / Description [drawn upper]: label saved |
+| description | Description [drawn sentence]: section link edit, field edit, section link saved +1 / Descr |
 | desert | desert [drawn lower]: action compendium-calamity / Desert [drawn upper]: label compendium- |
 | economic | Economic [drawn sentence]: section link compendium-entry, action compendium-entry, heading |
 | email support | email support [drawn lower]: link about / Email support [drawn sentence]: link checkout-su |
-| exports | Exports [drawn sentence]: label draft, label reader-party, label reader-public +1 / Export |
+| exports | Exports [drawn sentence]: label draft, label edit, label reader-party +2 / Exports [drawn  |
 | forest | forest [drawn lower]: action compendium-calamity / Forest [drawn upper]: label compendium- |
 | frontier outpost | Frontier Outpost [drawn title]: link compendium-a-z, action compendium-entry, action compe |
-| gallery title blank uses the settlement name. | Gallery title Blank uses the settlement name. [drawn upper]: label saved / Gallery title B |
+| gallery title blank uses the settlement name. | Gallery title Blank uses the settlement name. [drawn upper]: label edit, label saved, labe |
 | hamlet | Hamlet [drawn sentence]: link compendium-a-z, action compendium-institutions, link gallery |
-| hide all secrets | Hide all secrets [drawn sentence]: section link saved / Hide all secrets [drawn upper]: la |
+| hide all secrets | Hide all secrets [drawn sentence]: section link edit, section link saved, section link sha |
 | hills | hills [drawn lower]: action compendium-calamity / Hills [drawn upper]: label compendium-ti |
 | holy sanctuary | Holy Sanctuary [drawn title]: link compendium-a-z, action compendium-entry, action compend |
 | lawless frontier | Lawless Frontier [drawn title]: link compendium-a-z, action compendium-entry, action compe |
@@ -132,14 +132,14 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | military | Military [drawn sentence]: section link compendium-entry, action compendium-entry, heading |
 | mining colony | Mining Colony [drawn title]: link compendium-a-z, action compendium-entry, action compendi |
 | mountain | mountain [drawn lower]: action compendium-calamity / Mountain [drawn upper]: label compend |
-| name this moment (optional) | Name this moment (optional) [drawn upper]: label saved / Name this moment (optional) [draw |
+| name this moment (optional) | Name this moment (optional) [drawn upper]: label edit, label saved / Name this moment (opt |
 | neutral | Neutral [drawn sentence]: link compendium-a-z, action compendium-neighbours / Neutral [dra |
 | plains | plains [drawn lower]: action compendium-calamity / Plains [drawn upper]: label compendium- |
 | powers | Powers [drawn upper]: link compendium-entry / Powers [drawn sentence]: heading compendium- |
 | pricing page | pricing page [drawn lower]: link about / Pricing Page [drawn title]: action palette |
 | prosperity | Prosperity [drawn sentence]: section link compendium-economy, heading compendium-economy / |
 | public legitimacy | Public Legitimacy [drawn title]: section link compendium-entry, heading compendium-entry,  |
-| realm | Realm [drawn sentence]: action about, action account-ai, action account-data +67 / Realm [ |
+| realm | Realm [drawn sentence]: action about, action account-ai, action account-data +69 / Realm [ |
 | religious | Religious [drawn sentence]: section link compendium-entry, action compendium-entry, headin |
 | riverside | riverside [drawn lower]: action compendium-calamity / Riverside [drawn upper]: label compe |
 | sample settlements | Sample settlements [drawn sentence]: heading account-menu, heading auth-modal, heading fee |
@@ -150,7 +150,7 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | severe | severe [drawn lower]: action compendium-calamity / Severe [drawn sentence]: action compend |
 | size | Size [drawn upper]: label compendium-institutions, action gallery-empty, action gallery +1 |
 | struggling | Struggling [drawn sentence]: action compendium-economy, field gallery / Struggling [drawn  |
-| summary | Summary [drawn upper]: section link draft-member, section link draft, section link reader- |
+| summary | Summary [drawn upper]: section link draft-member, section link draft, section link edit +6 |
 | terrain | Terrain [drawn sentence]: heading compendium-tiers, field forge-basic / Terrain [drawn upp |
 | the founders’ hall | the Founders’ Hall [drawn mixed]: link first-hundred / The Founders’ Hall [drawn title]: h |
 | thorpe | Thorpe [drawn sentence]: link compendium-a-z, action compendium-institutions, link gallery |
@@ -159,11 +159,11 @@ Each word counted where it stands as a whole word in the app's own written rows 
 | village | Village [drawn sentence]: link compendium-a-z, action compendium-institutions, link galler |
 | wanderer | Wanderer [drawn sentence]: action account-data, action account-menu, action account-messag |
 | wealthy | Wealthy [drawn sentence]: action compendium-economy, field gallery / Wealthy [drawn title] |
-| who can see this | Who can see this [drawn sentence]: section link saved / Who can see this [drawn upper]: la |
+| who can see this | Who can see this [drawn sentence]: section link edit, section link saved, section link sha |
 
 63 sets of words stand in more than one case.
 
-Spoken names that differ from the printed words of their own control: 191 rows; that differ in case alone: 0 rows.
+Spoken names that differ from the printed words of their own control: 242 rows; that differ in case alone: 0 rows.
 
 | printed | spoken | component | places |
 |---|---|---|---|
@@ -175,20 +175,31 @@ Spoken names that differ from the printed words of their own control: 191 rows; 
 | No cap | Weekly cost estimate ($) | input | account-ai |
 | 80 | Warn at % | input | account-ai |
 | C | Account menu, Cartographer | button.oc-m-press.sf-btn[data-sf-words] | account-ai, compendium-custom, forge-paid |
-| Wanderer | Account menu, Wanderer | button.oc-m-press.sf-btn[data-sf-words] | account-data, account-menu, account-messages, account-preferences +16 |
+| Wanderer | Account menu, Wanderer | button.oc-m-press.sf-btn[data-sf-words] | account-data, account-menu, account-messages, account-preferences +18 |
 | W | Account menu, Wanderer | button.oc-m-press.sf-btn[data-sf-words] | account-data, account-menu, account-messages, account-preferences +14 |
 | Plan & credits 0 credits | Plan & credits, 0 left | button.oc-m-press.sf-btn[data-sf-words] | account-menu |
 | Edit | Edit name | button.oc-m-press.sf-btn[data-sf-words] | account-profile |
 | SFC-XXXXXXXXXXXX | Redeem code | input | account-subscription |
 | Show | Show password | button.oc-m-press.sf-btn[data-sf-words] | auth-modal, reader-report, register, set-new-password +2 |
-| ↑ | Scroll to top | button | compendium-entry, feedback, refunds |
-| ? | What this shows | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, reader-party, reader-public +3 |
+| ↑ | Scroll to top | button | compendium-entry, feedback, refunds, sharing |
+| ? | What this shows | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, edit, reader-party +4 |
 | ? | About Sign in to forge again | button.oc-m-press.sf-btn.lk-pill__press | draft |
 | Military/Guard | Go to Military/Guard | button[data-entity-type=faction] | draft |
-| Search services, "healing", "horse", "fence", "wizard"… | Search services | input.lk-search | draft, reader-party, reader-public, saved |
-| Search services, "healing", "horse"… | Search services | input.lk-search | draft, reader-party, reader-public, saved |
+| Search services, "healing", "horse", "fence", "wizard"… | Search services | input.lk-search | draft, edit, reader-party, reader-public +1 |
+| Search services, "healing", "horse"… | Search services | input.lk-search | draft, edit, reader-party, reader-public +1 |
 | Mine | Go to Mine | button[data-entity-type=institution] | draft |
 | Inns | Go to Inns | button[data-entity-type=institution] | draft |
+| Gallery title Blank uses the settlement name. | Gallery title | input.ms-input | edit, saved, sharing |
+| B | Bold | button.oc-m-press.sf-btn[data-sf-words] | edit, saved, sharing |
+| I | Italic | button.oc-m-press.sf-btn[data-sf-words] | edit, saved, sharing |
+| U | Underline | button.oc-m-press.sf-btn[data-sf-words] | edit, saved, sharing |
+| H | Heading | button.oc-m-press.sf-btn[data-sf-words] | edit, saved, sharing |
+| Aa | Lora | button.oc-m-press.sf-btn.sf-blot[data-blot-hit] | edit |
+| Aa | Nunito | button.oc-m-press.sf-btn[data-sf-words] | edit |
+| A | Small | button.oc-m-press.sf-btn[data-sf-words] | edit |
+| A | Body | button.oc-m-press.sf-btn.sf-blot[data-blot-hit] | edit |
+| A | Large | button.oc-m-press.sf-btn[data-sf-words] | edit |
+| Temple | Go to House of worship | button[data-entity-type=institution] | edit, saved |
 | Close | Close feedback | button | feedback |
 | Forge | Back to Forge | button.oc-m-press.sf-btn[data-sf-words] | forge-basic |
 | Random name | Name | input | forge-basic |
@@ -214,17 +225,12 @@ Spoken names that differ from the printed words of their own control: 191 rows; 
 | Contested | Coup risk: Contested | span.lk-power-part | reader-party, reader-public |
 | Like | Sign in to like (0 likes) | button.oc-m-press.sf-btn.lk-act__press[data-blot-hit] | reader-public, reader-report |
 | ↓ | Scroll to bottom | button.oc-m-press.sf-btn.sf-blot[data-blot-hit] | refunds |
-| Gallery title Blank uses the settlement name. | Gallery title | input.ms-input | saved |
-| B | Bold | button.oc-m-press.sf-btn[data-sf-words] | saved |
-| I | Italic | button.oc-m-press.sf-btn[data-sf-words] | saved |
-| U | Underline | button.oc-m-press.sf-btn[data-sf-words] | saved |
-| H | Heading | button.oc-m-press.sf-btn[data-sf-words] | saved |
-| Temple | Go to House of worship | button[data-entity-type=institution] | saved |
 
 ### (d) One set of words on controls of different kinds
 
 | words | controls (kind and component) and where |
 |---|---|
+| A | section link a: compendium-a-z / action button.oc-m-press.sf-btn: edit / action button.oc- |
 | Add a settlement to a campaign | link a: compendium-a-z / action summary: compendium-operations |
 | Allied | link a: compendium-a-z / action summary: compendium-neighbours |
 | Apply a batch of events | link a: compendium-a-z / action summary: compendium-operations |
@@ -233,7 +239,7 @@ Spoken names that differ from the printed words of their own control: 191 rows; 
 | Apply an event | link a: compendium-a-z / action summary: compendium-operations |
 | Apply an import reconciliation command | link a: compendium-a-z / action summary: compendium-operations |
 | Arcane Academy | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
-| B | section link a: compendium-a-z / action button.oc-m-press.sf-btn: saved |
+| B | section link a: compendium-a-z / action button.oc-m-press.sf-btn: edit, saved, sharing / a |
 | Besieged Holdout | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
 | Bulk-set institutions | link a: compendium-a-z / action summary: compendium-operations |
 | Bulk-set services | link a: compendium-a-z / action summary: compendium-operations |
@@ -268,15 +274,15 @@ Spoken names that differ from the printed words of their own control: 191 rows; 
 | Frontier Outpost | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
 | Government | action summary: compendium-entry, compendium-powers / section link a: compendium-instituti |
 | Guard a settlement deletion | link a: compendium-a-z / action summary: compendium-operations |
-| H | section link a: compendium-a-z / action button.oc-m-press.sf-btn: saved |
+| H | section link a: compendium-a-z / action button.oc-m-press.sf-btn: edit, saved, sharing / a |
 | Hamlet | link a: compendium-a-z, gallery-hub-terrain, gallery-hub-tier / action button.oc-m-press.s |
 | Holy Sanctuary | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
 | Hostile | link a: compendium-a-z / action summary: compendium-neighbours |
-| I | section link a: compendium-a-z / action button.oc-m-press.sf-btn: saved |
+| I | section link a: compendium-a-z / action button.oc-m-press.sf-btn: edit, saved, sharing / a |
 | Import a Gallery settlement | link a: compendium-a-z / action summary: compendium-operations |
 | Import account data | link a: compendium-a-z / action summary: compendium-operations |
 | Initialize sign-in | link a: compendium-a-z / action summary: compendium-operations |
-| Institutions | section link button.oc-m-press.sf-btn.lk-tabs__sub: draft, reader-party, reader-public / l |
+| Institutions | section link button.oc-m-press.sf-btn.lk-tabs__sub: draft, edit, reader-party / link a: gu |
 | Invalidate the campaign session | link a: compendium-a-z / action summary: compendium-operations |
 | Lawless Frontier | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
 | Load AI content from a save | link a: compendium-a-z / action summary: compendium-operations |
@@ -344,7 +350,7 @@ Spoken names that differ from the printed words of their own control: 191 rows; 
 | Town | link a: compendium-a-z, gallery-hub-terrain, gallery-hub-war / action button.oc-m-press.sf |
 | Trade Crossroads | link a: compendium-a-z / action summary: compendium-entry, compendium-powers |
 | Trade Partner | link a: compendium-a-z / action summary: compendium-neighbours |
-| U | section link a: compendium-a-z / action button.oc-m-press.sf-btn: saved |
+| U | section link a: compendium-a-z / action button.oc-m-press.sf-btn: edit, saved, sharing / a |
 | Uncanonize the settlement | link a: compendium-a-z / action summary: compendium-operations |
 | Undo last event | link a: compendium-a-z / action summary: compendium-operations |
 | Update a campaign | link a: compendium-a-z / action summary: compendium-operations |
@@ -586,200 +592,210 @@ For each kind of element, every distinct look (face, size to the half pixel, wei
 
 ### A settlement's page (maker, reader, Edit mode, preview)
 
-**action**: 69 looks over 600 elements.
+**action**: 80 looks over 832 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Lora 18px 700 sentence sp normal #1b1408 | 40 | Military/Guard | button summary.lk-fold__summary | draft, reader-party, reader-public, saved |
-| Lora 18px 700 title sp normal #1b1408 | 40 | Beasts & MonstersAdequate | button summary.lk-fold__summary button.oc-m-press.sf-btn | draft, reader-party, reader-public, saved |
-| Lora 16px 700 sentence sp normal #1b1408 | 40 | Military/Guard | button summary.lk-fold__summary | draft, reader-party, reader-public, saved |
-| Lora 16px 700 title sp normal #1b1408 | 40 | Beasts & MonstersAdequate | button summary.lk-fold__summary button.oc-m-press.sf-btn | draft, reader-party, reader-public, saved |
-| Nunito 14px 800 sentence sp normal #2c2210 | 32 | Forge | button.oc-m-press.sf-btn | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 500 sentence sp normal #f4ead0 | 24 | Library | button | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 14px 800 lower sp normal #2c2210 | 22 | (no printed words) | button.oc-m-press.sf-btn | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 14px 700 sentence sp normal #2c2210 | 21 | Actions | summary.lk-dr-row__ctl.lk-secfold__summary button.oc-m-press.sf-btn.lk-verb | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 14px 800 none sp normal #6b5340 | 18 | ? | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 sentence sp normal #2c2210 | 16 | Full relationship web → | button.oc-m-press.sf-btn.lk-verb | draft-member, draft, reader-party, reader-public, saved |
-| Lora 15px 400 title sp normal #4a3b22 | 16 | (not written) | button | draft, reader-party, reader-public, saved |
-| Lora 14px 400 title sp normal #4a3b22 | 16 | (not written) | button | draft, reader-party, reader-public, saved |
-| Lora 14px 400 italic sentence sp normal #6b5340 | 15 | Taverns | button.oc-m-press.sf-btn | draft, reader-party, reader-public, saved |
-| Lora 12px 400 italic sentence sp normal #6b5340 | 15 | Taverns | button.oc-m-press.sf-btn | draft, reader-party, reader-public, saved |
-| Nunito 15px 700 sentence sp normal #6b5340 | 14 | Actions | summary.lk-secfold__summary button.oc-m-press.sf-btn.lk-ledger-filter | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 12px 800 none sp normal #6b5340 | 14 | ? | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 15px 400 sentence sp normal #4a3b22 | 13 | (not written) | button | draft, reader-party, reader-public, saved |
-| Lora 14px 400 sentence sp normal #4a3b22 | 13 | (not written) | button | draft, reader-party, reader-public, saved |
-| Nunito 15px 400 sentence sp normal #4a3b22 | 12 | Edit | button.oc-m-press.sf-btn.lk-act__press | draft-member, draft, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #6b5340 | 12 | Issues (7) | button.oc-m-press.sf-btn.lk-ledger-filter summary.lk-fold__summary | draft, reader-party, reader-public, saved |
-| Nunito 14px 500 sentence sp 0.56px #f4ead0 | 11 | Feedback & support | button.oc-m-press.sf-btn | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 18px 400 sentence sp normal #6b5340 | 9 | Mine | button | draft, saved |
-| Lora 16px 400 sentence sp normal #6b5340 | 9 | Mine | button | draft, saved |
-| Nunito 15px 700 sentence sp normal #1b1408 | 8 | All (22) | button.oc-m-press.sf-btn.lk-ledger-filter button.oc-m-press.sf-btn.lk-verb | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #1b1408 | 8 | All (22) | button.oc-m-press.sf-btn.lk-ledger-filter button.oc-m-press.sf-btn.lk-verb | draft, reader-party, reader-public, saved |
-| 44 more looks, 122 elements, in the JSON | | | | |
+| Nunito 14px 800 sentence sp normal #2c2210 | 54 | Forge | button.oc-m-press.sf-btn button.oc-m-press.sf-btn.ek-tool | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 700 sentence sp normal #1b1408 | 49 | Military/Guard | button summary.lk-fold__summary | draft, edit, reader-party, reader-public, saved |
+| Lora 16px 700 sentence sp normal #1b1408 | 49 | Military/Guard | button summary.lk-fold__summary | draft, edit, reader-party, reader-public, saved |
+| Lora 18px 700 title sp normal #1b1408 | 47 | Beasts & MonstersAdequate | button summary.lk-fold__summary button.oc-m-press.sf-btn | draft, edit, reader-party, reader-public, saved |
+| Lora 16px 700 title sp normal #1b1408 | 47 | Beasts & MonstersAdequate | button summary.lk-fold__summary button.oc-m-press.sf-btn | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 800 lower sp normal #2c2210 | 32 | (no printed words) | button.oc-m-press.sf-btn button.oc-m-press.sf-btn.ek-tool | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 14px 500 sentence sp normal #f4ead0 | 32 | Library | button | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 14px 700 sentence sp normal #2c2210 | 26 | Actions | summary.lk-dr-row__ctl.lk-secfold__summary button.oc-m-press.sf-btn.lk-verb | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 14px 800 sentence sp normal #6b5340 | 22 | Post comment | button.oc-m-press.sf-btn.sf-blot button.oc-m-press.sf-btn | edit, saved, sharing |
+| Nunito 14px 800 none sp normal #6b5340 | 21 | ? | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 14px 800 sentence sp normal #4a3b22 | 21 | Private | button.oc-m-press.sf-btn | edit, saved, sharing |
+| Nunito 15px 700 sentence sp normal #2c2210 | 19 | Full relationship web → | button.oc-m-press.sf-btn.lk-verb | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 15px 400 title sp normal #4a3b22 | 19 | (not written) | button | draft, edit, reader-party, reader-public, saved |
+| Lora 14px 400 title sp normal #4a3b22 | 19 | (not written) | button | draft, edit, reader-party, reader-public, saved |
+| Nunito 15px 700 sentence sp normal #6b5340 | 18 | Actions | summary.lk-secfold__summary button.oc-m-press.sf-btn.lk-ledger-filter | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 14px 400 italic sentence sp normal #6b5340 | 18 | Taverns | button.oc-m-press.sf-btn | draft, edit, reader-party, reader-public, saved |
+| Lora 12px 400 italic sentence sp normal #6b5340 | 18 | Taverns | button.oc-m-press.sf-btn | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 800 none sp normal #6b5340 | 17 | ? | button.oc-m-press.sf-btn.lk-pill__press | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 15px 400 sentence sp normal #4a3b22 | 16 | (not written) | button | draft, edit, reader-party, reader-public, saved |
+| Lora 14px 400 sentence sp normal #4a3b22 | 16 | (not written) | button | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 500 sentence sp 0.56px #f4ead0 | 15 | Feedback & support | button.oc-m-press.sf-btn | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 15px 400 sentence sp normal #4a3b22 | 15 | Edit | button.oc-m-press.sf-btn.lk-act__press | draft-member, draft, edit, reader-public, saved +1 |
+| Nunito 14px 700 sentence sp normal #6b5340 | 15 | Issues (7) | button.oc-m-press.sf-btn.lk-ledger-filter summary.lk-fold__summary | draft, edit, reader-party, reader-public, saved |
+| Lora 18px 400 sentence sp normal #6b5340 | 12 | Mine | button | draft, edit, saved |
+| Lora 16px 400 sentence sp normal #6b5340 | 12 | Mine | button | draft, edit, saved |
+| 55 more looks, 203 elements, in the JSON | | | | |
 
-**empty state**: 3 looks over 12 elements.
-
-| look | elements | example (app's words) | components (first three) | pages (first five) |
-|---|---|---|---|---|
-| Lora 15px 400 italic sentence sp normal #4a3b22 | 4 | (not written) | p.lk-chronicle-empty p.lk-i.lk-traditions-empty | draft, reader-party, reader-public, saved |
-| Lora 14px 400 italic sentence sp normal #4a3b22 | 4 | (not written) | p.lk-chronicle-empty p.lk-i.lk-traditions-empty | draft, reader-party, reader-public, saved |
-| Nunito 14.5px 400 sentence sp normal #4a3b22 | 4 | No comments yet. | p.gv-comments__empty | reader-public, saved |
-
-**field placeholder**: 4 looks over 41 elements.
+**empty state**: 3 looks over 16 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Lora 16px 400 italic sentence sp normal #6b5340 | 29 | Search services, "healing", "horse", "fence", "wizard"… | input.lk-search input.lk-search.lk-versions-field | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 16px 400 sentence sp normal #435463 | 4 | How does this settlement fit your campaign? e.g. an orc warband hold with a militarized cu | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, saved |
-| Lora 16px 400 sentence sp normal #4a3b22 | 4 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, saved |
-| Nunito 16px 400 sentence sp normal #1b1408 | 4 | Add a public comment | textarea.gv-comments__line input.ms-input | saved |
+| Nunito 14.5px 400 sentence sp normal #4a3b22 | 6 | No comments yet. | p.gv-comments__empty | edit, reader-public, saved |
+| Lora 15px 400 italic sentence sp normal #4a3b22 | 5 | (not written) | p.lk-chronicle-empty p.lk-i.lk-traditions-empty | draft, edit, reader-party, reader-public, saved |
+| Lora 14px 400 italic sentence sp normal #4a3b22 | 5 | (not written) | p.lk-chronicle-empty p.lk-i.lk-traditions-empty | draft, edit, reader-party, reader-public, saved |
 
-**field**: 6 looks over 51 elements.
-
-| look | elements | example (app's words) | components (first three) | pages (first five) |
-|---|---|---|---|---|
-| Lora 16px 400 italic sentence sp normal #6b5340 | 29 | Search services | input.lk-search input.lk-search.lk-versions-field | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 16px 400 title sp normal #1b1408 | 6 | (not written) | select.lk-sl-select | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 16px 400 sentence sp normal #1b1408 | 6 | Add a public comment | textarea.gv-comments__line input.ms-input textarea.ms-input.ms-summary | saved |
-| Lora 16px 400 title sp normal #435463 | 4 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, saved |
-| Lora 16px 400 title sp normal #4a3b22 | 4 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, saved |
-| Nunito 15px 400 sentence sp normal #1b1408 | 2 | Gallery description | div.ms-desc__area | saved |
-
-**heading**: 18 looks over 471 elements.
+**error**: 1 looks over 2 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Lora 21px 700 sentence sp normal #1b1408 | 167 | The settlement | h2.lk-sechead__text | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 27px 700 sentence sp normal #1b1408 | 163 | The settlement | h2.lk-sechead__text | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 700 upper sp 1.68px #8b2e2e | 36 | Settlement foundations | h3.lk-group | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 upper sp 1.44201px #8b2e2e | 36 | Settlement foundations | h3.lk-group | draft, reader-party, reader-public, saved |
-| Lora 25.5px 700 sentence sp normal #1b1408 | 10 | (not written) | h1.lk-head__name | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 36px 700 sentence sp normal #1b1408 | 9 | (not written) | h1.lk-head__name | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #8b2e2e | 9 | Raw materials & fuel 3 | h3.lk-group | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 sentence sp normal #8b2e2e | 9 | Raw materials & fuel 3 | h3.lk-group | draft, reader-party, reader-public, saved |
-| Lora 21.5px 700 sentence sp normal #1b1408 | 8 | Readers say | h2.gv-comments__title | reader-public, saved |
-| Lora 27px 700 title sp normal #1b1408 | 4 | (not written) | h2.lk-sechead__text | draft, saved |
-| Lora 21px 700 title sp normal #1b1408 | 4 | (not written) | h2.lk-sechead__text | draft, saved |
-| Lora 27px 700 mixed sp normal #1b1408 | 4 | 27 key NPCs | h2.lk-sechead__text | draft, reader-party, reader-public, saved |
-| Lora 21px 700 mixed sp normal #1b1408 | 4 | 27 key NPCs | h2.lk-sechead__text | draft, reader-party, reader-public, saved |
-| Lora 27px 700 title sp normal #435463 | 2 | (not written) | h2.lk-sechead__text | draft, saved |
-| Lora 21px 700 title sp normal #435463 | 2 | (not written) | h2.lk-sechead__text | draft, saved |
+| Nunito 14px 400 sentence sp normal #8b2e2e | 2 | Could not open the preview. Try again. | p.ms-error | sharing |
+
+**field placeholder**: 4 looks over 61 elements.
+
+| look | elements | example (app's words) | components (first three) | pages (first five) |
+|---|---|---|---|---|
+| Lora 16px 400 italic sentence sp normal #6b5340 | 39 | Search services, "healing", "horse", "fence", "wizard"… | input.lk-search input.lk-search.lk-versions-field | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 16px 400 sentence sp normal #1b1408 | 10 | Add a public comment | textarea.gv-comments__line input.ms-input | edit, saved, sharing |
+| Lora 16px 400 sentence sp normal #435463 | 6 | How does this settlement fit your campaign? e.g. an orc warband hold with a militarized cu | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
+| Lora 16px 400 sentence sp normal #4a3b22 | 6 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
+
+**field**: 8 looks over 83 elements.
+
+| look | elements | example (app's words) | components (first three) | pages (first five) |
+|---|---|---|---|---|
+| Lora 16px 400 italic sentence sp normal #6b5340 | 39 | Search services | input.lk-search input.lk-search.lk-versions-field | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 16px 400 sentence sp normal #1b1408 | 16 | Add a public comment | textarea.gv-comments__line input.ms-input textarea.ms-input.ms-summary | edit, saved, sharing |
+| Lora 16px 400 title sp normal #1b1408 | 8 | (not written) | select.lk-sl-select | draft-member, draft, edit, reader-party, reader-public +3 |
+| Lora 16px 400 title sp normal #435463 | 6 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
+| Lora 16px 400 title sp normal #4a3b22 | 6 | (not written) | textarea.lk-feint.lk-feint--grow.lk-notes-field | draft, edit, saved |
+| Nunito 15px 400 sentence sp normal #1b1408 | 6 | Gallery description | div.ms-desc__area | edit, saved, sharing |
+| Lora 18px 400 sentence sp normal #4a3b22 | 1 | Description | div.ek-field__words.ek-font-lora.ek-size-body | edit |
+| Lora 16px 400 sentence sp normal #4a3b22 | 1 | Description | div.ek-field__words.ek-font-lora.ek-size-body | edit |
+
+**heading**: 18 looks over 595 elements.
+
+| look | elements | example (app's words) | components (first three) | pages (first five) |
+|---|---|---|---|---|
+| Lora 21px 700 sentence sp normal #1b1408 | 210 | The settlement | h2.lk-sechead__text h2.ek-page__heading | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 27px 700 sentence sp normal #1b1408 | 206 | The settlement | h2.lk-sechead__text h2.ek-page__heading | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 14px 700 upper sp 1.68px #8b2e2e | 45 | Settlement foundations | h3.lk-group | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 upper sp 1.44201px #8b2e2e | 45 | Settlement foundations | h3.lk-group | draft, edit, reader-party, reader-public, saved |
+| Lora 25.5px 700 sentence sp normal #1b1408 | 12 | (not written) | h1.lk-head__name | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 21.5px 700 sentence sp normal #1b1408 | 12 | Readers say | h2.gv-comments__title | edit, reader-public, saved |
+| Lora 36px 700 sentence sp normal #1b1408 | 11 | (not written) | h1.lk-head__name | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 14px 700 sentence sp normal #8b2e2e | 11 | Raw materials & fuel 3 | h3.lk-group | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 sentence sp normal #8b2e2e | 11 | Raw materials & fuel 3 | h3.lk-group | draft, edit, reader-party, reader-public, saved |
+| Lora 27px 700 title sp normal #1b1408 | 6 | (not written) | h2.lk-sechead__text | draft, edit, saved |
+| Lora 21px 700 title sp normal #1b1408 | 6 | (not written) | h2.lk-sechead__text | draft, edit, saved |
+| Lora 27px 700 mixed sp normal #1b1408 | 5 | 27 key NPCs | h2.lk-sechead__text | draft, edit, reader-party, reader-public, saved |
+| Lora 21px 700 mixed sp normal #1b1408 | 5 | 27 key NPCs | h2.lk-sechead__text | draft, edit, reader-party, reader-public, saved |
+| Lora 27px 700 title sp normal #435463 | 3 | (not written) | h2.lk-sechead__text | draft, edit, saved |
+| Lora 21px 700 title sp normal #435463 | 3 | (not written) | h2.lk-sechead__text | draft, edit, saved |
 | Crimson Text 36px 750 sentence sp normal #1b1408 | 2 | (not written) | h1 | reader-party |
 | Lora 27px 700 sentence sp normal #c06060 | 1 | Criminal services ( 2 ) | h2.lk-sechead__text | draft |
 | Lora 21px 700 sentence sp normal #c06060 | 1 | Criminal services ( 2 ) | h2.lk-sechead__text | draft |
 
-**hint**: 9 looks over 84 elements.
+**hint**: 9 looks over 118 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Nunito 14px 800 none sp normal #6b5340 | 30 | ? | span.lk-pill.lk-act__help.lk-pill--running span.lk-pill.lk-pill--running | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 12px 800 none sp normal #6b5340 | 26 | ? | span.lk-pill.lk-pill--running | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 14px 400 sentence sp normal #6b5340 | 10 | Listed in the Gallery. Anyone can find it. | p.ms-hint span.ms-hint | saved |
-| Lora 15px 400 sentence sp normal #4a3b22 | 7 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, reader-party, reader-public, saved |
-| Lora 14px 400 sentence sp normal #4a3b22 | 7 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, reader-party, reader-public, saved |
+| Nunito 14px 800 none sp normal #6b5340 | 36 | ? | span.lk-pill.lk-act__help.lk-pill--running span.lk-pill.lk-pill--running | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 12px 800 none sp normal #6b5340 | 32 | ? | span.lk-pill.lk-pill--running | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 14px 400 sentence sp normal #6b5340 | 30 | Listed in the Gallery. Anyone can find it. | p.ms-hint span.ms-hint | edit, saved, sharing |
+| Lora 15px 400 sentence sp normal #4a3b22 | 8 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, edit, reader-party, reader-public, saved |
+| Lora 14px 400 sentence sp normal #4a3b22 | 8 | Surplus from local harvest sold to nearby settlements and passing merchants: steady income | p.lk-foundations-note span.lk-account__note | draft, edit, reader-party, reader-public, saved |
 | Lora 15px 400 italic sentence sp normal #6b5340 | 1 | Notes are kept when the settlement is saved. | p.lk-notes-hint | draft |
 | Lora 14px 400 italic sentence sp normal #6b5340 | 1 | Notes are kept when the settlement is saved. | p.lk-notes-hint | draft |
 | Lora 15px 400 italic sentence sp normal #4a3b22 | 1 | (not written) | td.lk-situation__note | draft |
 | Lora 14px 400 italic sentence sp normal #4a3b22 | 1 | (not written) | td.lk-situation__note | draft |
 
-**label**: 20 looks over 487 elements.
+**label**: 20 looks over 629 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Nunito 12px 700 upper sp 1.20167px #8b2e2e | 138 | Prosperity: | th span.lk-fields__label dt.lk-fields__label | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 14px 700 upper sp 1.4px #8b2e2e | 133 | Prosperity: | th span.lk-fields__label dt.lk-fields__label | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #8b2e2e | 36 | Trade: | dt.lk-fields__label p.lk-roll__label | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 sentence sp normal #8b2e2e | 36 | Trade: | dt.lk-fields__label p.lk-roll__label | draft, reader-party, reader-public, saved |
-| Lora 18px 700 sentence sp normal #1b1408 | 23 | Production | th.lk-account__item | draft, reader-party, reader-public, saved |
-| Lora 16px 700 sentence sp normal #1b1408 | 23 | Production | th.lk-account__item | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 upper sp 0.84px #6b5340 | 13 | Defensive posture | p.lk-entry__label span.lk-entry__label label.lk-versions-label | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 upper sp 0.721003px #6b5340 | 13 | Defensive posture | p.lk-entry__label span.lk-entry__label label.lk-versions-label | draft, reader-party, reader-public, saved |
-| Nunito 14px 900 upper sp 0.84px #1b1408 | 12 | Who can see this | span.ms-label label.ms-field | saved |
-| Lora 14px 400 sentence sp normal #6b5340 | 11 | Who holds and who contests the seat. Open a power to see the institutions behind it. | p.lk-power-caption div.lk-dailylife-caption | draft, reader-party, reader-public, saved |
-| Lora 12px 400 sentence sp normal #6b5340 | 11 | Who holds and who contests the seat. Open a power to see the institutions behind it. | p.lk-power-caption div.lk-dailylife-caption | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 title sp normal #6b5340 | 6 | (not written) | label.lk-sl-jump__row | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 14px 400 italic sentence sp normal #6b5340 | 4 | Each bar shows how ready the settlement is for that threat, as judged at the first survey. | div.lk-defense-caption | draft, reader-party, reader-public, saved |
-| Lora 12px 400 italic sentence sp normal #6b5340 | 4 | Each bar shows how ready the settlement is for that threat, as judged at the first survey. | div.lk-defense-caption | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 none sp normal #6b5340 | 4 | % | th.lk-account__unit | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #6b5340 | 4 | Outputs: | span.lk-entry__label | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 lower sp normal #6b5340 | 4 | (not written) | th.lk-account__unit | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 none sp normal #6b5340 | 4 | % | th.lk-account__unit | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 sentence sp normal #6b5340 | 4 | Outputs: | span.lk-entry__label | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 lower sp normal #6b5340 | 4 | (not written) | th.lk-account__unit | draft, reader-party, reader-public, saved |
+| Nunito 12px 700 upper sp 1.20167px #8b2e2e | 171 | Prosperity: | th span.lk-fields__label dt.lk-fields__label | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 14px 700 upper sp 1.4px #8b2e2e | 166 | Prosperity: | th span.lk-fields__label dt.lk-fields__label | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 14px 700 sentence sp normal #8b2e2e | 45 | Trade: | dt.lk-fields__label p.lk-roll__label | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 sentence sp normal #8b2e2e | 45 | Trade: | dt.lk-fields__label p.lk-roll__label | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 900 upper sp 0.84px #1b1408 | 36 | Who can see this | span.ms-label label.ms-field | edit, saved, sharing |
+| Lora 18px 700 sentence sp normal #1b1408 | 28 | Production | th.lk-account__item | draft, edit, reader-party, reader-public, saved |
+| Lora 16px 700 sentence sp normal #1b1408 | 28 | Production | th.lk-account__item | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 upper sp 0.84px #6b5340 | 17 | Defensive posture | p.lk-entry__label span.lk-entry__label label.lk-versions-label | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 upper sp 0.721003px #6b5340 | 17 | Defensive posture | p.lk-entry__label span.lk-entry__label label.lk-versions-label | draft, edit, reader-party, reader-public, saved |
+| Lora 14px 400 sentence sp normal #6b5340 | 14 | Who holds and who contests the seat. Open a power to see the institutions behind it. | p.lk-power-caption div.lk-dailylife-caption | draft, edit, reader-party, reader-public, saved |
+| Lora 12px 400 sentence sp normal #6b5340 | 14 | Who holds and who contests the seat. Open a power to see the institutions behind it. | p.lk-power-caption div.lk-dailylife-caption | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 title sp normal #6b5340 | 8 | (not written) | label.lk-sl-jump__row | draft-member, draft, edit, reader-party, reader-public +3 |
+| Lora 14px 400 italic sentence sp normal #6b5340 | 5 | Each bar shows how ready the settlement is for that threat, as judged at the first survey. | div.lk-defense-caption | draft, edit, reader-party, reader-public, saved |
+| Lora 12px 400 italic sentence sp normal #6b5340 | 5 | Each bar shows how ready the settlement is for that threat, as judged at the first survey. | div.lk-defense-caption | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 none sp normal #6b5340 | 5 | % | th.lk-account__unit | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 sentence sp normal #6b5340 | 5 | Outputs: | span.lk-entry__label | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 lower sp normal #6b5340 | 5 | (not written) | th.lk-account__unit | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 none sp normal #6b5340 | 5 | % | th.lk-account__unit | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 sentence sp normal #6b5340 | 5 | Outputs: | span.lk-entry__label | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 lower sp normal #6b5340 | 5 | (not written) | th.lk-account__unit | draft, edit, reader-party, reader-public, saved |
 
-**link**: 1 looks over 55 elements.
-
-| look | elements | example (app's words) | components (first three) | pages (first five) |
-|---|---|---|---|---|
-| Nunito 14px 500 sentence sp 0.56px #f4ead0 | 55 | Pricing | a.sf-btn | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-
-**prose**: 114 looks over 1699 elements.
+**link**: 1 looks over 75 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Lora 14px 400 sentence sp normal #4a3b22 | 263 | What is holding, what is strained | p.lk-head__line span.lk-comma__item p | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 15px 400 sentence sp normal #4a3b22 | 260 | What is holding, what is strained | p.lk-head__line span.lk-comma__item p | draft-member, draft, reader-party, reader-public, saved |
-| Lora 16px 400 italic sentence sp normal #4a3b22 | 49 | (not written) | p.lk-dropcap.lk-i p.lk-overview-prose.lk-i p | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 18px 700 sentence sp normal #1b1408 | 49 | Fortifications | span.lk-entry__name span | draft, reader-party, reader-public, saved |
-| Lora 16px 700 sentence sp normal #1b1408 | 49 | Fortifications | span.lk-entry__name span | draft, reader-party, reader-public, saved |
-| Lora 16px 400 sentence sp normal #2c2210 | 48 | Riverside | span span.lk-overview-plain span.lk-fields__value | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 18px 400 sentence sp normal #2c2210 | 46 | Riverside | span span.lk-overview-plain span.lk-fields__value | draft-member, draft, reader-party, reader-public, saved |
-| Lora 18px 400 sentence sp normal #4a3b22 | 46 | Medium | p.lk-prose p.lk-magic-display.lk-prose p.lk-magic-row | draft, reader-party, reader-public, saved |
-| Lora 16px 400 sentence sp normal #4a3b22 | 46 | Medium | p.lk-prose p.lk-magic-display.lk-prose p.lk-magic-row | draft, reader-party, reader-public, saved |
-| Lora 18px 400 italic sentence sp normal #4a3b22 | 45 | (not written) | p.lk-dropcap.lk-i p.lk-overview-prose.lk-i p | draft-member, draft, reader-party, reader-public, saved |
-| Lora 16px 700 sentence sp normal #2c2210 | 41 | Defensible | span.lk-rating__word span p.lk-prose.lk-defense-food | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 18px 700 sentence sp normal #2c2210 | 38 | Defensible | span.lk-rating__word span p.lk-prose.lk-defense-food | draft-member, draft, reader-party, reader-public, saved |
-| Lora 16px 400 title sp normal #2c2210 | 31 | Town | span.lk-overview-caps span.lk-ledger-cap span.lk-fields__value.lk-magic-cap | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 14px 400 italic sentence sp normal #4a3b22 | 31 | No history yet. Save or canonize to start the timeline. | p.lk-head__line.lk-i p.lk-i p.lk-ledger-line.lk-i | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 15px 400 italic sentence sp normal #4a3b22 | 30 | No history yet. Save or canonize to start the timeline. | p.lk-head__line.lk-i p.lk-i p.lk-ledger-line.lk-i | draft-member, draft, reader-party, reader-public, saved |
-| Lora 18px 400 title sp normal #2c2210 | 29 | Town | span.lk-overview-caps span.lk-ledger-cap span.lk-fields__value.lk-magic-cap | draft-member, draft, reader-party, reader-public, saved |
-| Lora 16px 400 lower sp normal #2c2210 | 29 | (not written) | span span.lk-head__part dd.lk-fields__value | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Lora 18px 400 lower sp normal #2c2210 | 27 | (not written) | span span.lk-head__part dd.lk-fields__value | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 800 upper sp 1.4px #8b2e2e | 25 | High | span.lk-word span.lk-entry__name | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 12px 800 upper sp 1.20167px #8b2e2e | 25 | High | span.lk-word span.lk-entry__name | draft-member, draft, reader-party, reader-public, saved |
-| Lora 14px 400 sentence sp normal #6b5340 | 24 | Export | span div div.lk-magic-scope.lk-detail.lk-secondary | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 upper sp 1.12px #6b5340 | 20 | Crafts | span div.lk-entry__key | draft, reader-party, reader-public, saved |
-| Nunito 12px 700 upper sp 0.961338px #6b5340 | 20 | Crafts | span div.lk-entry__key | draft, reader-party, reader-public, saved |
-| Lora 18px 700 title sp normal #1b1408 | 19 | Economic Disparity | span.lk-entry__name span.lk-account__name | draft-member, draft, reader-party, reader-public, saved |
-| Lora 16px 700 title sp normal #1b1408 | 19 | Economic Disparity | span.lk-entry__name span.lk-account__name | draft-member, draft, reader-party, reader-public, saved |
-| 89 more looks, 390 elements, in the JSON | | | | |
+| Nunito 14px 500 sentence sp 0.56px #f4ead0 | 75 | Pricing | a.sf-btn | draft-member, draft, edit, reader-party, reader-public +3 |
 
-**section link (link)**: 5 looks over 194 elements.
+**prose**: 114 looks over 2141 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Nunito 15px 400 sentence sp normal #4a3b22 | 135 | Pages | a | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 sentence sp normal #1b1408 | 51 | The settlement | a | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 title sp normal #1b1408 | 6 | (not written) | a | draft, reader-party, reader-public, saved |
+| Lora 14px 400 sentence sp normal #4a3b22 | 325 | What is holding, what is strained | p.lk-head__line span.lk-comma__item p | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 15px 400 sentence sp normal #4a3b22 | 322 | What is holding, what is strained | p.lk-head__line span.lk-comma__item p | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 400 italic sentence sp normal #4a3b22 | 64 | (not written) | p.lk-dropcap.lk-i p.lk-overview-prose.lk-i p | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 700 sentence sp normal #1b1408 | 62 | Fortifications | span.lk-entry__name span | draft, edit, reader-party, reader-public, saved |
+| Lora 16px 700 sentence sp normal #1b1408 | 62 | Fortifications | span.lk-entry__name span | draft, edit, reader-party, reader-public, saved |
+| Lora 18px 400 italic sentence sp normal #4a3b22 | 60 | (not written) | p.lk-dropcap.lk-i p.lk-overview-prose.lk-i p | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 400 sentence sp normal #2c2210 | 59 | Riverside | span span.lk-overview-plain span.lk-fields__value | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 400 sentence sp normal #4a3b22 | 59 | Medium | p.lk-prose p.lk-magic-display.lk-prose p.lk-magic-row | draft, edit, reader-party, reader-public, saved |
+| Lora 16px 400 sentence sp normal #4a3b22 | 59 | Medium | p.lk-prose p.lk-magic-display.lk-prose p.lk-magic-row | draft, edit, reader-party, reader-public, saved |
+| Lora 18px 400 sentence sp normal #2c2210 | 57 | Riverside | span span.lk-overview-plain span.lk-fields__value | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 700 sentence sp normal #2c2210 | 49 | Defensible | span.lk-rating__word span p.lk-prose.lk-defense-food | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 700 sentence sp normal #2c2210 | 46 | Defensible | span.lk-rating__word span p.lk-prose.lk-defense-food | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 14px 400 italic sentence sp normal #4a3b22 | 43 | No history yet. Save or canonize to start the timeline. | p.lk-head__line.lk-i p.lk-i p.lk-ledger-line.lk-i | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 15px 400 italic sentence sp normal #4a3b22 | 42 | No history yet. Save or canonize to start the timeline. | p.lk-head__line.lk-i p.lk-i p.lk-ledger-line.lk-i | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 400 title sp normal #2c2210 | 38 | Town | span.lk-overview-caps span.lk-ledger-cap span.lk-fields__value.lk-magic-cap | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 400 title sp normal #2c2210 | 36 | Town | span.lk-overview-caps span.lk-ledger-cap span.lk-fields__value.lk-magic-cap | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 400 lower sp normal #2c2210 | 35 | (not written) | span span.lk-head__part dd.lk-fields__value | draft-member, draft, edit, reader-party, reader-public +2 |
+| Lora 18px 400 lower sp normal #2c2210 | 33 | (not written) | span span.lk-head__part dd.lk-fields__value | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 14px 800 upper sp 1.4px #8b2e2e | 30 | High | span.lk-word span.lk-entry__name | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 12px 800 upper sp 1.20167px #8b2e2e | 30 | High | span.lk-word span.lk-entry__name | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 14px 400 sentence sp normal #6b5340 | 29 | Export | span div div.lk-magic-scope.lk-detail.lk-secondary | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 upper sp 1.12px #6b5340 | 24 | Crafts | span div.lk-entry__key | draft, edit, reader-party, reader-public, saved |
+| Nunito 12px 700 upper sp 0.961338px #6b5340 | 24 | Crafts | span div.lk-entry__key | draft, edit, reader-party, reader-public, saved |
+| Lora 18px 700 title sp normal #1b1408 | 23 | Economic Disparity | span.lk-entry__name span.lk-account__name | draft-member, draft, edit, reader-party, reader-public +1 |
+| Lora 16px 700 title sp normal #1b1408 | 23 | Economic Disparity | span.lk-entry__name span.lk-account__name | draft-member, draft, edit, reader-party, reader-public +1 |
+| 89 more looks, 507 elements, in the JSON | | | | |
+
+**section link (link)**: 5 looks over 257 elements.
+
+| look | elements | example (app's words) | components (first three) | pages (first five) |
+|---|---|---|---|---|
+| Nunito 15px 400 sentence sp normal #4a3b22 | 179 | Pages | a | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 15px 700 sentence sp normal #1b1408 | 68 | The settlement | a | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 15px 700 title sp normal #1b1408 | 8 | (not written) | a | draft, edit, reader-party, reader-public, saved |
 | Nunito 14px 400 lower sp normal #f3e7c6 | 1 | 0 comments | a.lk-db__endlink | reader-public |
 | Nunito 12px 400 lower sp normal #f3e7c6 | 1 | 0 comments | a.lk-db__endlink | reader-public |
 
-**section link (tab)**: 14 looks over 368 elements.
+**section link (tab)**: 14 looks over 486 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Nunito 14px 700 sentence sp normal #fbf5e6 | 64 | Overview | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 15px 700 sentence sp normal #fbf5e6 | 63 | Overview | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 14px 700 sentence sp normal #6b5340 | 63 | Foundations | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 15px 700 sentence sp normal #6b5340 | 62 | Foundations | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 upper sp 0.9px #6b5340 | 19 | Systems | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 upper sp 0.9px #1b1408 | 17 | Summary | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, reader-party, reader-public, saved |
+| Nunito 14px 700 sentence sp normal #fbf5e6 | 83 | Overview | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 15px 700 sentence sp normal #fbf5e6 | 82 | Overview | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 14px 700 sentence sp normal #6b5340 | 82 | Foundations | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +3 |
+| Nunito 15px 700 sentence sp normal #6b5340 | 81 | Foundations | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 15px 700 upper sp 0.9px #6b5340 | 28 | Systems | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 14px 700 upper sp 0.842006px #6b5340 | 26 | Summary | button.oc-m-press.sf-btn.lk-tabs__group | edit, saved-menu, saved, sharing |
+| Nunito 15px 700 upper sp 0.9px #1b1408 | 23 | Summary | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, edit, reader-party, reader-public +2 |
 | Nunito 14px 700 upper sp normal #6b5340 | 14 | Systems | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, reader-party, reader-public |
-| Nunito 14px 700 upper sp 0.842006px #6b5340 | 13 | Systems | button.oc-m-press.sf-btn.lk-tabs__group | saved-menu, saved |
 | Nunito 14px 700 upper sp normal #1b1408 | 12 | Summary | button.oc-m-press.sf-btn.lk-tabs__group | draft-member, draft, reader-party, reader-public |
-| Nunito 14px 700 title sp normal #6b5340 | 10 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved-menu +1 |
-| Nunito 15px 700 title sp normal #6b5340 | 9 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, reader-party, reader-public, saved |
-| Nunito 15px 700 title sp normal #fbf5e6 | 8 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 title sp normal #fbf5e6 | 8 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft, reader-party, reader-public, saved |
-| Nunito 14px 700 upper sp 0.842006px #1b1408 | 6 | Summary | button.oc-m-press.sf-btn.lk-tabs__group | saved-menu, saved |
+| Nunito 14px 700 title sp normal #6b5340 | 12 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +2 |
+| Nunito 14px 700 upper sp 0.842006px #1b1408 | 12 | Community | button.oc-m-press.sf-btn.lk-tabs__group | edit, saved-menu, saved, sharing |
+| Nunito 15px 700 title sp normal #6b5340 | 11 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft-member, draft, edit, reader-party, reader-public +1 |
+| Nunito 15px 700 title sp normal #fbf5e6 | 10 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft, edit, reader-party, reader-public, saved |
+| Nunito 14px 700 title sp normal #fbf5e6 | 10 | Rumors & News | button.oc-m-press.sf-btn.lk-tabs__sub | draft, edit, reader-party, reader-public, saved |
 
-**state line**: 3 looks over 7 elements.
+**state line**: 5 looks over 15 elements.
 
 | look | elements | example (app's words) | components (first three) | pages (first five) |
 |---|---|---|---|---|
-| Nunito 14px 400 none sp normal #6b5340 | 3 | 0 | span.lk-act__state span.ms-count | reader-public, saved |
-| Nunito 14px 400 none sp normal #435463 | 2 | 0 / 4000 | p.lk-notes-count | draft, saved |
-| Nunito 12px 400 none sp normal #435463 | 2 | 0 / 4000 | p.lk-notes-count | draft, saved |
+| Nunito 14px 400 none sp normal #6b5340 | 7 | 0 / 4,000 | span.ms-count span.lk-act__state | edit, reader-public, saved, sharing |
+| Nunito 14px 400 none sp normal #435463 | 3 | 0 / 4000 | p.lk-notes-count | draft, edit, saved |
+| Nunito 12px 400 none sp normal #435463 | 3 | 0 / 4000 | p.lk-notes-count | draft, edit, saved |
+| Nunito 14px 700 upper sp 0.84px #8b2e2e | 1 | Editing | span.ek-page__state | edit |
+| Nunito 12px 700 upper sp 0.72px #8b2e2e | 1 | Editing | span.ek-page__state | edit |
 
 ## R3 THE FLOORS (the strict pass, F 14)
 
@@ -841,38 +857,38 @@ A sentence at 14 px or larger, and on a page that is read (a narrow page, Z-14 p
 | prose | span.lk-db__tier | contrast 2 | #c0ae8a on #fbf5e6 | Village · | 1 | reader-report@1440 |  |
 | prose | div.lk-db__name | contrast 1.8 | #d9b566 on #fbf5e6 | (not written) | 1 | reader-report@1440 |  |
 
-### A settlement's page, listed apart: 153 elements under a floor, in 28 groups
+### A settlement's page, listed apart: 206 elements under a floor, in 28 groups
 
 | kind | component | under the floor | ink on ground | example (app's words) | elements | where (first four) | moved by |
 |---|---|---|---|---|---|---|---|
-| prose | span | a sentence under 14 (12) | #f4ead0 on image | Simulated from constraints. | 27 | draft-member@1440, draft-member@390, draft@1440, draft@390 +7 |  |
-| prose | span.lk-word | a sentence under 14 (12) | #8b2e2e on #fbf5e6 | Running | 18 | draft@390, reader-party@390, reader-public@390, saved@390 |  |
-| prose | p.lk-entry__line | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 16 | draft@390, reader-party@390, reader-public@390, saved@390 |  |
-| prose | span | a sentence under 14 (12); contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 11 | reader-party@390, reader-public@390, saved-menu@390, saved@390 |  |
-| prose | span.lk-comma__item | a sentence under 14 (12) | #6b5340 on #fbf5e6 | Magical | 9 | draft@390, reader-party@390, reader-public@390, saved@390 |  |
-| prose | span | contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 8 | reader-party@1440, reader-public@1440, saved@1440 |  |
-| action | button | contrast 1.95 | #c9a24c on #f1e7d2 | Forge | 6 | draft-member@390, draft@390, reader-party@390, reader-public@390 +2 |  |
-| prose | span.lk-history-era | a sentence under 14 (12) | #6b5340 on #fbf5e6 | Recent | 6 | draft@390, reader-party@390, reader-public@390, saved@390 |  |
+| prose | span | a sentence under 14 (12) | #f4ead0 on image | Simulated from constraints. | 37 | draft-member@1440, draft-member@390, draft@1440, draft@390 +11 |  |
+| prose | span.lk-word | a sentence under 14 (12) | #8b2e2e on #fbf5e6 | Running | 22 | draft@390, edit@390, reader-party@390, reader-public@390 +1 |  |
+| prose | p.lk-entry__line | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 20 | draft@390, edit@390, reader-party@390, reader-public@390 +1 |  |
+| prose | span | a sentence under 14 (12); contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 17 | edit@390, reader-party@390, reader-public@390, saved-menu@390 +2 |  |
+| prose | span | contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 14 | edit@1440, reader-party@1440, reader-public@1440, saved@1440 +1 |  |
+| prose | span.lk-comma__item | a sentence under 14 (12) | #6b5340 on #fbf5e6 | Magical | 10 | draft@390, edit@390, reader-party@390, reader-public@390 +1 |  |
+| action | button | contrast 1.95 | #c9a24c on #f1e7d2 | Forge | 8 | draft-member@390, draft@390, edit@390, reader-party@390 +4 |  |
+| prose | span.lk-history-era | a sentence under 14 (12) | #6b5340 on #fbf5e6 | Recent | 7 | draft@390, edit@390, reader-party@390, reader-public@390 +1 |  |
+| action | span | contrast 1.8 | #d9b566 on #fbf5e6 | (not written) | 7 | edit@1440, edit@390, saved-menu@390, saved@1440 +3 |  |
+| prose | span | a sentence under 14 (12) | #6a511f on #fbf5e6 | Saved | 7 | edit@1440, edit@390, saved-menu@390, saved@1440 +3 |  |
 | action | button[data-entity-type=faction] | contrast 3.77 | #a0762a on #fbf5e6 | Military/Guard | 6 | draft@1440, draft@390 |  |
+| prose | span.lk-db__tier | a sentence under 14 (12); contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 6 | edit@390, reader-party@390, reader-public@390, saved-menu@390 +2 |  |
+| prose | div.lk-entry__key | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 5 | draft@390, edit@390, reader-party@390, reader-public@390 +1 |  |
+| prose | span.lk-db__tier | contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 5 | edit@1440, reader-party@1440, reader-public@1440, saved@1440 +1 |  |
 | prose | div | contrast 1.72 | #d9b566 on #f7f0e4 | (not written) | 4 | draft-member@1440, draft-member@390, draft@1440, draft@390 |  |
-| prose | div.lk-entry__key | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 4 | draft@390, reader-party@390, reader-public@390, saved@390 |  |
+| prose | span | a sentence under 14 (12); contrast 3.39 | #9c8068 on #fbf5e6 | (not written) | 4 | edit@1440, edit@390, saved@1440, saved@390 |  |
 | prose | div.lk-db__name | contrast 1.8 | #d9b566 on #fbf5e6 | (not written) | 4 | reader-party@1440, reader-party@390, reader-public@1440, reader-public@390 |  |
-| prose | span.lk-db__tier | a sentence under 14 (12); contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 4 | reader-party@390, reader-public@390, saved-menu@390, saved@390 |  |
+| state line | p.lk-notes-count | a sentence under 14 (12) | #435463 on #fbf5e6 | 0 / 4000 | 3 | draft@390, edit@390, saved@390 | EDIT TABS 5 |
 | prose | span | a sentence under 14 (12) | #2c2210 on #fbf5e6 | (not written) | 3 | draft@390, reader-party@390, reader-public@390 |  |
-| prose | span.lk-db__tier | contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 3 | reader-party@1440, reader-public@1440, saved@1440 |  |
-| prose | span | a sentence under 14 (12) | #6a511f on #fbf5e6 | Saved | 3 | saved-menu@390, saved@1440, saved@390 |  |
-| action | span | contrast 1.8 | #d9b566 on #fbf5e6 | (not written) | 3 | saved-menu@390, saved@1440, saved@390 |  |
+| prose | span.lk-history-open | a sentence under 14 (12) | #1b1408 on #fbf5e6 | (not written) | 3 | draft@390, edit@390, saved@390 |  |
+| prose | span.gv-comments__count | a sentence under 14 (13.6) | #6b5340 on #fbf5e6 | (not written) | 3 | edit@390, reader-public@390, saved@390 |  |
 | prose | div | contrast 1.92 | #c0ae8a on #f7f0e4 | (not written) | 2 | draft-member@1440, draft@1440 |  |
 | prose | div | a sentence under 14 (12); contrast 1.92 | #c0ae8a on #f7f0e4 | (not written) | 2 | draft-member@390, draft@390 |  |
-| state line | p.lk-notes-count | a sentence under 14 (12) | #435463 on #fbf5e6 | 0 / 4000 | 2 | draft@390, saved@390 | EDIT TABS 5 |
-| prose | span.lk-history-open | a sentence under 14 (12) | #1b1408 on #fbf5e6 | (not written) | 2 | draft@390, saved@390 |  |
+| prose | span.lk-versions-count | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 2 | edit@390, saved@390 |  |
 | action | button.oc-m-press.sf-btn | contrast 3.47 | #9c8068 on #faf8f4 | (not written) | 2 | reader-party@1440, reader-party@390 |  |
-| prose | span.gv-comments__count | a sentence under 14 (13.6) | #6b5340 on #fbf5e6 | (not written) | 2 | reader-public@390, saved@390 |  |
-| prose | span | a sentence under 14 (12); contrast 3.39 | #9c8068 on #fbf5e6 | (not written) | 2 | saved@1440, saved@390 |  |
 | prose | span.lk-account__name | a sentence under 14 (12) | #8b2e2e on #fbf5e6 | (not written) | 1 | draft@390 |  |
 | prose | span.lk-db__dot | contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 1 | reader-public@1440 |  |
 | prose | span.lk-db__dot | a sentence under 14 (12); contrast 2 | #c0ae8a on #fbf5e6 | (not written) | 1 | reader-public@390 |  |
-| prose | span.lk-versions-count | a sentence under 14 (12) | #6b5340 on #fbf5e6 | (not written) | 1 | saved@390 |  |
 
 ## R4 CASE AND MARKS
 
@@ -882,21 +898,21 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 
 | kind | sentence | Title | upper (drawn) | small capitals (drawn) | other | Title Case examples (first twelve, with a page) |
 |---|---|---|---|---|---|---|
-| heading | 488 | 39 | 55 | 0 | 8 | "Sign in" (auth-modal); "Public Legitimacy" (compendium-entry); "Criminal Capture" (compen |
-| action | 995 | 379 | 3 | 0 | 300 | "Sign in" (about); "Download JSON" (account-data); "Link Google" (account-security); "Link |
-| section link | 153 | 30 | 0 | 0 | 0 | "Public Legitimacy" (compendium-entry); "Criminal Capture" (compendium-entry); "Magic Leve |
-| link | 370 | 54 | 0 | 0 | 12 | "Sign in" (auth-modal); "Arcane Academy" (compendium-a-z); "Besieged Holdout" (compendium- |
-| label | 123 | 6 | 208 | 0 | 0 | "Pause the Surveyor" (account-ai); "Sort by" (gallery-empty) |
-| field | 97 | 12 | 0 | 0 | 0 | "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Search the Compendium" (comp |
-| hint | 46 | 0 | 0 | 0 | 0 |  |
-| error | 8 | 0 | 2 | 0 | 0 |  |
-| empty state | 4 | 0 | 0 | 0 | 0 |  |
-| page title | 34 | 74 | 0 | 0 | 0 | "About · SettlementForge" (about); "Messages · Account · SettlementForge" (account-message |
-| spoken name | 635 | 155 | 50 | 0 | 0 | "Sign in" (about); "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Go to Mil |
+| heading | 540 | 39 | 65 | 0 | 10 | "Sign in" (auth-modal); "Public Legitimacy" (compendium-entry); "Criminal Capture" (compen |
+| action | 1015 | 383 | 3 | 0 | 326 | "Sign in" (about); "Download JSON" (account-data); "Link Google" (account-security); "Link |
+| section link | 188 | 34 | 0 | 0 | 0 | "Public Legitimacy" (compendium-entry); "Criminal Capture" (compendium-entry); "Magic Leve |
+| link | 374 | 54 | 0 | 0 | 12 | "Sign in" (auth-modal); "Arcane Academy" (compendium-a-z); "Besieged Holdout" (compendium- |
+| label | 135 | 6 | 264 | 0 | 0 | "Pause the Surveyor" (account-ai); "Sort by" (gallery-empty) |
+| field | 111 | 12 | 0 | 0 | 0 | "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Search the Compendium" (comp |
+| hint | 66 | 0 | 0 | 0 | 0 |  |
+| error | 10 | 0 | 2 | 0 | 0 |  |
+| empty state | 6 | 0 | 0 | 0 | 0 |  |
+| page title | 34 | 78 | 0 | 0 | 0 | "About · SettlementForge" (about); "Messages · Account · SettlementForge" (account-message |
+| spoken name | 710 | 165 | 59 | 0 | 0 | "Sign in" (about); "Warn at %" (account-ai); "Pause the Surveyor" (account-ai); "Go to Mil |
 
 ### (b) Full stops and colons
 
-**A full stop on a label or an action**: 14 rows, 7 distinct.
+**A full stop on a label or an action**: 18 rows, 7 distinct.
 
 | row | pages |
 |---|---|
@@ -906,63 +922,63 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | label: "Town 300–2,500 pop." | compendium-tiers |
 | label: "City 2,000–15,000 pop." | compendium-tiers |
 | label: "Metropolis 15,000+ pop." | compendium-tiers |
-| label: "Gallery title Blank uses the settlement name." | saved |
+| label: "Gallery title Blank uses the settlement name." | edit, saved, sharing |
 
-**A colon after a label**: 248 rows, 29 distinct.
+**A colon after a label**: 310 rows, 29 distinct.
 
 | row | pages |
 |---|---|
-| label: "Prosperity:" | draft-member, draft, reader-party, reader-public +3 |
-| label: "Defense:" | draft-member, draft, reader-party, reader-public +3 |
-| label: "Criminal opportunity:" | draft, saved |
-| label: "Law & order:" | draft, saved |
-| label: "Defense readiness:" | draft, reader-party, reader-public, saved |
-| label: "Magical stability:" | draft, reader-party, reader-public, saved |
-| label: "Strength of the powers:" | draft, reader-party, reader-public, saved |
-| label: "Food:" | draft, reader-party, reader-public, saved |
-| label: "Infrastructure condition:" | draft, reader-party, reader-public, saved |
-| label: "Labor capacity:" | draft, reader-party, reader-public, saved |
-| label: "Economic capacity:" | draft, reader-party, reader-public, saved |
-| label: "Healing capacity:" | draft, reader-party, reader-public, saved |
-| label: "Public legitimacy:" | draft, reader-party, reader-public, saved |
-| label: "Ruling authority:" | draft, reader-party, reader-public, saved |
-| label: "Trade:" | draft, reader-party, reader-public, saved |
-| label: "Outputs:" | draft, reader-party, reader-public, saved |
-| label: "Availability:" | draft, reader-party, reader-public, saved |
-| label: "Legality:" | draft, reader-party, reader-public, saved |
-| label: "Institutional control:" | draft, reader-party, reader-public, saved |
-| label: "Service cost:" | draft, reader-party, reader-public, saved |
-| label: "Risk:" | draft, reader-party, reader-public, saved |
-| label: "Religious acceptance:" | draft, reader-party, reader-public, saved |
-| label: "The power:" | draft, reader-party, reader-public, saved |
-| label: "The seat:" | draft, reader-party, reader-public, saved |
-| label: "Stability:" | draft, reader-party, reader-public, saved |
-| label: "Terrain:" | draft, reader-party, reader-public, saved |
-| label: "Access:" | draft, reader-party, reader-public, saved |
-| label: "Culture:" | draft, reader-party, reader-public, saved |
-| label: "Origin:" | draft, reader-party, reader-public, saved |
+| label: "Prosperity:" | draft-member, draft, edit, reader-party +4 |
+| label: "Defense:" | draft-member, draft, edit, reader-party +4 |
+| label: "Criminal opportunity:" | draft, edit, saved |
+| label: "Law & order:" | draft, edit, saved |
+| label: "Defense readiness:" | draft, edit, reader-party, reader-public +1 |
+| label: "Magical stability:" | draft, edit, reader-party, reader-public +1 |
+| label: "Strength of the powers:" | draft, edit, reader-party, reader-public +1 |
+| label: "Food:" | draft, edit, reader-party, reader-public +1 |
+| label: "Infrastructure condition:" | draft, edit, reader-party, reader-public +1 |
+| label: "Labor capacity:" | draft, edit, reader-party, reader-public +1 |
+| label: "Economic capacity:" | draft, edit, reader-party, reader-public +1 |
+| label: "Healing capacity:" | draft, edit, reader-party, reader-public +1 |
+| label: "Public legitimacy:" | draft, edit, reader-party, reader-public +1 |
+| label: "Ruling authority:" | draft, edit, reader-party, reader-public +1 |
+| label: "Trade:" | draft, edit, reader-party, reader-public +1 |
+| label: "Outputs:" | draft, edit, reader-party, reader-public +1 |
+| label: "Availability:" | draft, edit, reader-party, reader-public +1 |
+| label: "Legality:" | draft, edit, reader-party, reader-public +1 |
+| label: "Institutional control:" | draft, edit, reader-party, reader-public +1 |
+| label: "Service cost:" | draft, edit, reader-party, reader-public +1 |
+| label: "Risk:" | draft, edit, reader-party, reader-public +1 |
+| label: "Religious acceptance:" | draft, edit, reader-party, reader-public +1 |
+| label: "The power:" | draft, edit, reader-party, reader-public +1 |
+| label: "The seat:" | draft, edit, reader-party, reader-public +1 |
+| label: "Stability:" | draft, edit, reader-party, reader-public +1 |
+| label: "Terrain:" | draft, edit, reader-party, reader-public +1 |
+| label: "Access:" | draft, edit, reader-party, reader-public +1 |
+| label: "Culture:" | draft, edit, reader-party, reader-public +1 |
+| label: "Origin:" | draft, edit, reader-party, reader-public +1 |
 
 ### (c) The ellipsis
 
-**Three dots**: 4 rows, 1 distinct.
+**Three dots**: 6 rows, 1 distinct.
 
 | row | pages |
 |---|---|
-| field placeholder: "How does this settlement fit your campaign? e.g. an orc warband hold w | draft, saved |
+| field placeholder: "How does this settlement fit your campaign? e.g. an orc warband hold w | draft, edit, saved |
 
-**The ellipsis mark**: 14 rows, 5 distinct.
+**The ellipsis mark**: 16 rows, 5 distinct.
 
 | row | pages |
 |---|---|
 | field placeholder: "sk-ant-…" | account-ai |
-| field placeholder: "Search services, "healing", "horse", "fence", "wizard"…" | draft, reader-party, reader-public, saved |
-| field placeholder: "Search services, "healing", "horse"…" | draft, reader-party, reader-public, saved |
+| field placeholder: "Search services, "healing", "horse", "fence", "wizard"…" | draft, edit, reader-party, reader-public +1 |
+| field placeholder: "Search services, "healing", "horse"…" | draft, edit, reader-party, reader-public +1 |
 | field placeholder: "1 settlement…" | library |
 | field placeholder: "Go to a page, a settlement or an NPC…" | palette |
 
 ### (d) Quotes
 
-**Straight quotes or apostrophes**: 167 rows, 80 distinct.
+**Straight quotes or apostrophes**: 169 rows, 80 distinct.
 
 | row | pages |
 |---|---|
@@ -1028,7 +1044,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | prose: "Turns a whole institution category on or off in the forge's settings." | compendium-operations |
 | 20 more in the JSON | |
 
-**Curly quotes or apostrophes**: 128 rows, 59 distinct.
+**Curly quotes or apostrophes**: 132 rows, 59 distinct.
 
 | row | pages |
 |---|---|
@@ -1042,6 +1058,7 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | prose: "The AI writes from the settlement’s own dossier." | about |
 | prose: "Add your own provider key, and the Surveyor’s tasks run on your provid" | account-ai |
 | prose: "How a settlement’s overall health reads at a glance, on a 0 to 100 sca" | compendium-stress |
+| hint: "Your email stays private. Your settlement’s event chronicle (event tit" | edit, saved, sharing |
 | prose: "The founder chairs are separate: the Founders’ Hall." | first-hundred |
 | link: "the Founders’ Hall" | first-hundred |
 | prose: "That’s all for today." | forge-anon-cap |
@@ -1090,7 +1107,6 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 | prose: "From the Data and privacy section of your Account page you can export " | refunds, terms |
 | prose: "There are 30 chairs in the Founders’ Hall, and there will never be mor" | refunds, terms |
 | prose: "The single dossier PDF. A single dossier is a one-time purchase of a s" | refunds, terms |
-| hint: "Your email stays private. Your settlement’s event chronicle (event tit" | saved |
 
 ### (e) Spellings that are not the American one
 
@@ -1118,98 +1134,102 @@ The app's own words only. (a) Title Case beside sentence case within one kind; (
 
 (a) every control not drawn as an ink blot, by component, with what it shows (a line, a shadow, a fill); (b) every box still drawn around a control; (c) every paper layer whose edge wears no mask (a candidate for a straight edge: the mask is the site's way to dissolve an edge; the pixel measure of the paper's own case is not run here); (d) every page's width at 1440 against the rule of narrow and wide pages (Z-14 point 5; the style guide: reading 666 px, working 1040 px). A tab of a settlement's page keeps its three-sided box of lines (the style guide, Controls, TABS): it is listed and marked so.
 
-### (a) and (b) Controls: 3611 (blots 861; boxes 216; bare words 2534), the header's painted controls left out
+### (a) and (b) Controls: 4004 (blots 1025; boxes 240; bare words 2739), the header's painted controls left out
 
 | component | drawn as | elements | example (app's words) | pages (first four) | moved by |
 |---|---|---|---|---|---|
 | summary | bare words | 1098 | minor | compendium-calamity, compendium-economy, compendium-entry, compendium-institutions +9 | CURES AFTER 15 |
-| button | bare words | 416 | Forge | about, account-ai, account-data, account-menu +67 |  |
-| button.oc-m-press.sf-btn | bare words | 339 | (no printed words) | about, account-ai, account-data, account-menu +67 |  |
-| a | bare words | 226 | A | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry +13 | CURES AFTER 15 |
-| summary.lk-fold__summary | bare words | 119 | Beasts & MonstersAdequate | draft, reader-party, reader-public, saved |  |
-| button.oc-m-press.sf-btn.lk-tabs__sub | bare words | 73 | Foundations | draft-member, draft, reader-party, reader-public +2 |  |
-| button | box (line L) | 56 | Compendium | about, account-ai, account-data, account-menu +52 |  |
+| button | bare words | 457 | Forge | about, account-ai, account-data, account-menu +69 |  |
+| button.oc-m-press.sf-btn | bare words | 378 | (no printed words) | about, account-ai, account-data, account-menu +69 |  |
+| a | bare words | 245 | A | compendium-a-z, compendium-calamity, compendium-economy, compendium-entry +15 | CURES AFTER 15 |
+| summary.lk-fold__summary | bare words | 145 | Beasts & MonstersAdequate | draft, edit, reader-party, reader-public +1 |  |
+| button.oc-m-press.sf-btn.lk-tabs__sub | bare words | 94 | Foundations | draft-member, draft, edit, reader-party +4 |  |
+| button | box (line L) | 58 | Compendium | about, account-ai, account-data, account-menu +54 |  |
+| button.oc-m-press.sf-btn.lk-tabs__group | box (line TRL, fill #fbf5e6) (a tab's box of lines: the style guide) | 48 | Summary | draft-member, draft, edit, reader-party +5 |  |
+| button.oc-m-press.sf-btn.lk-verb | bare words | 48 | Full relationship web → | draft-member, draft, edit, reader-party +2 |  |
 | button.oc-m-press.sf-btn.gx-vote | bare words | 48 | 0 | gallery-hub-terrain, gallery-hub-tier, gallery-hub-war, gallery | PAPER 4, CURES AFTER 15 |
-| button.oc-m-press.sf-btn.lk-verb | bare words | 40 | Full relationship web → | draft-member, draft, reader-party, reader-public +1 |  |
-| button.oc-m-press.sf-btn.lk-tabs__group | box (line TRL, fill #fbf5e6) (a tab's box of lines: the style guide) | 36 | Summary | draft-member, draft, reader-party, reader-public +3 |  |
-| button.oc-m-press.sf-btn.lk-pill__press | bare words | 33 | ? | draft-member, draft, reader-party, reader-public +3 | EDIT TABS 5 |
+| button.oc-m-press.sf-btn.lk-tabs__group | bare words (a tab's box of lines: the style guide) | 40 | Systems | draft-member, draft, edit, reader-party +4 |  |
+| button.oc-m-press.sf-btn.lk-pill__press | bare words | 39 | ? | draft-member, draft, edit, reader-party +4 | EDIT TABS 5 |
+| button | box (line T, fill #c9a24c) | 30 | About | about, account-menu, auth-modal, draft-member +26 |  |
 | button.sf-gauge-station.oc-m-inkdarken.oc-m-press | bare words | 30 | Thorpe 5–30 | account-menu, forge-advanced, forge-member-back, forge-member +2 |  |
 | button.oc-m-press.sf-btn | box (line TRBL, fill #f4ead0) | 30 | Reset password | auth-modal, reader-report, reset-password, signin-next +1 |  |
-| button | box (line T, fill #c9a24c) | 28 | About | about, account-menu, auth-modal, draft-member +24 |  |
-| button.oc-m-press.sf-btn.lk-tabs__group | bare words (a tab's box of lines: the style guide) | 27 | Systems | draft-member, draft, reader-party, reader-public +2 |  |
-| button.oc-m-press.sf-btn.lk-relationships-press | bare words | 24 | the tavern keeper · strong · the tanner | draft, reader-party, reader-public, saved |  |
+| button.oc-m-press.sf-btn.lk-relationships-press | bare words | 28 | the tavern keeper · strong · the tanner | draft, edit, reader-party, reader-public +1 |  |
 | button | box (line TL, fill #c9a24c) | 14 | Compendium | compendium-a-z, compendium-calamity, compendium-custom, compendium-economy +10 | CURES AFTER 15 |
 | button.sheet-fold-head | bare words | 12 | ▴ How does the free first narration work? | account-support | PAPER 4 |
+| button.oc-m-press.sf-btn.lk-ledger-filter | bare words | 12 | Issues (7) | draft, edit, reader-party, reader-public +1 |  |
 | button.oc-m-press.sf-btn | box (line TRBL, fill #c9a24c) | 11 | Sign in | auth-modal, reader-report, register, reset-password +2 |  |
-| button.oc-m-press.sf-btn.lk-ledger-filter | bare words | 10 | Issues (7) | draft, reader-party, reader-public, saved |  |
+| button.oc-m-press.sf-btn.lk-ledger-filter | box (line B) | 10 | All (22) | draft, edit, reader-party, reader-public +1 |  |
 | button | box (line B) | 9 | Sign in | auth-modal, reader-report, register, signin-next +1 |  |
 | button.oc-m-press.sf-btn.acct-nav__plain | bare words | 8 | Sign out | account-ai, account-data, account-messages, account-preferences +4 | PAPER 4 |
-| button.oc-m-press.sf-btn.lk-ledger-filter | box (line B) | 8 | All (22) | draft, reader-party, reader-public, saved |  |
+| summary.lk-secfold__summary | box (line B) | 8 | (not written) | draft-member, draft, edit, reader-party +4 | EDIT TABS 5, CURES AFTER 15 |
+| button.oc-m-press.sf-btn.ek-mark | bare words | 8 | (no printed words) | edit | TOWN PAGES 4 |
 | button.oc-m-press.sf-btn.gx-pic | bare words | 8 | (no printed words) | gallery-hub-terrain, gallery-hub-tier, gallery-hub-war, gallery | PAPER 4, CURES AFTER 15 |
-| summary.lk-secfold__summary | box (line B) | 6 | (not written) | draft-member, draft, reader-party, reader-public +2 | EDIT TABS 5, CURES AFTER 15 |
-| summary.lk-secfold__summary | bare words | 5 | Actions | draft-member, draft, reader-public, reader-report +1 | EDIT TABS 5, CURES AFTER 15 |
-| summary.lk-dr-row__ctl.lk-secfold__summary | bare words | 5 | Actions | draft-member, draft, reader-public, saved-menu +1 | EDIT TABS 5, PAPER 4, CURES AFTER 15 |
+| summary.lk-secfold__summary | bare words | 7 | Actions | draft-member, draft, edit, reader-public +3 | EDIT TABS 5, CURES AFTER 15 |
+| summary.lk-dr-row__ctl.lk-secfold__summary | bare words | 7 | Actions | draft-member, draft, edit, reader-public +3 | EDIT TABS 5, PAPER 4, CURES AFTER 15 |
+| span | bare words | 7 | (not written) | edit, saved-menu, saved, sharing |  |
+| button.oc-m-press.sf-btn.lk-act__press | bare words | 7 | Edit | edit, reader-public, saved-menu | EDIT TABS 5 |
+| div | box (line TRBL, fill #fffbf5) | 6 | (not written) | edit, saved, sharing | EDIT TABS 5 |
+| button.oc-m-press.sf-btn.ek-tool | bare words | 6 | (no printed words) | edit | TOWN PAGES 4 |
 | button | box (line TRBL, fill #e8dcc8) | 4 | (no printed words) | account-data | PAPER 4 |
 | button.oc-m-press.sf-btn | box (line B) | 4 | Settlements | gallery-empty, gallery | PAPER 4, CURES AFTER 15 |
 | button.oc-m-press.sf-btn.gx-copy | bare words | 4 | Share | gallery-hub-terrain, gallery-hub-tier, gallery-hub-war, gallery | PAPER 4, CURES AFTER 15 |
 | a.lk-db__endlink | bare words | 3 | 0 comments | reader-public, reader-report |  |
-| button.oc-m-press.sf-btn.lk-act__press | bare words | 3 | Sign in to add yours | reader-public, saved-menu | EDIT TABS 5 |
-| span | bare words | 3 | (not written) | saved-menu, saved |  |
 | button | box (line TRBL, fill #c9a24c) | 2 | (no printed words) | account-data | PAPER 4 |
 | button | box (line TRBL, fill #efefef) | 2 | Exit Customization | map |  |
 | button.oc-m-press.sf-btn | box (fill #fbf5e6) | 2 | Forge Page | palette |  |
 | button.oc-m-press.sf-btn | box (line TRBL) | 2 | (not written) | reader-party |  |
-| div | box (line TRBL, fill #fffbf5) | 2 | (not written) | saved | EDIT TABS 5 |
 
-Blots: 861; distinct outlines 228; outlines from the generated set (not a control's own) 0, of which seen on more than one state 0.
+Blots: 1025; distinct outlines 240; outlines from the generated set (not a control's own) 0, of which seen on more than one state 0.
 
-### (c) Paper layers: 1285 seen (200 by 120 px or larger); with no mask at the edge 1109, in 43 components
+### (c) Paper layers: 1552 seen (200 by 120 px or larger); with no mask at the edge 1376, in 45 components
 
 | paper layer | times | where (first five) | moved by |
 |---|---|---|---|
-| div.dossier-ground.lk-dossier-card | 164 | draft-member@1440, draft-member@390, draft@1440, draft@390, reader-party@1440 +7 | PAPER 4 |
-| div | 164 | draft-member@1440, draft-member@390, draft@1440, draft@390, reader-party@1440 +7 | PAPER 4 |
-| div.oc-surface.lk-sl | 158 | draft-member@1440, draft-member@390, draft@1440, draft@390, reader-party@1440 +7 | PAPER 4 |
+| div.dossier-ground.lk-dossier-card | 218 | draft-member@1440, draft-member@390, draft@1440, draft@390, edit@1440 +11 | PAPER 4 |
+| div | 216 | draft-member@1440, draft-member@390, draft@1440, draft@390, edit@1440 +11 | PAPER 4 |
+| div.oc-surface.lk-sl | 209 | draft-member@1440, draft-member@390, draft@1440, draft@390, edit@1440 +11 | PAPER 4 |
+| div.parchment-bg.page-painted.scrim-busy[data-wash=dossier] | 174 | edit@1440, edit@390, reader-party@1440, reader-party@390, reader-public@1440 +7 | PAPER 4 |
 | div.sg-plate-ring | 128 | about@1440, about@390, account-menu@1440, account-menu@390, auth-modal@1440 +27 | PAPER 4 |
-| div.parchment-bg.page-painted.scrim-busy[data-wash=dossier] | 120 | reader-party@1440, reader-party@390, reader-public@1440, reader-public@390, reader-report@ +3 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-dark[data-wash=compendium] | 46 | compendium-a-z@1440, compendium-a-z@390, compendium-calamity@1440, compendium-calamity@390 +23 | PAPER 4 |
 | div.parchment-bg.page-bg.is-flow[data-wash=dossier] | 44 | draft-member@1440, draft-member@390, draft@1440, draft@390 | PAPER 4 |
 | div.gv-ground | 37 | reader-public@1440, reader-public@390, reader-report@1440 | PAPER 4 |
 | div.parchment-bg.page-bg.page-wash[data-wash=create] | 24 | account-menu@1440, account-menu@390, auth-modal@1440, auth-modal@390, checkout-success@144 +19 | PAPER 4 |
-| article.oc-surface.lk-page.lk-overview-page | 20 | draft-member@1440, draft-member@390, draft@1440, draft@390, reader-party@1440 +7 | PAPER 4 |
+| article.oc-surface.lk-page.lk-overview-page | 24 | draft-member@1440, draft-member@390, draft@1440, draft@390, edit@1440 +9 | PAPER 4 |
+| article.oc-surface.lk-page.lk-ledger-page | 20 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=account] | 16 | account-ai@1440, account-ai@390, account-data@1440, account-data@390, account-messages@144 +11 | PAPER 4 |
-| article.oc-surface.lk-page.lk-ledger-page | 16 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
+| article.oc-surface.lk-page.gv-community | 14 | edit@1440, edit@390, reader-public@1440, reader-public@390, saved@1440 +3 | PAPER 4 |
+| article.oc-surface.lk-page.lk-notes-page | 12 | draft@1440, draft@390, edit@1440, edit@390, saved@1440 +1 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-busy[data-wash=gallery] | 12 | gallery-empty@1440, gallery-empty@390, gallery-hub-terrain@1440, gallery-hub-terrain@390,  +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-foundations-page[data-testid=substrate-tab] | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-defense-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-houses-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-magic-page[data-testid=magic-tab] | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-outlook-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-power-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-services-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-dailylife-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-history-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-people-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
+| article.oc-surface.lk-page.lk-relationships-page | 10 | draft@1440, draft@390, edit@1440, edit@390, reader-party@1440 +5 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-busy[data-wash=library] | 10 | library-anon@1440, library-anon@390, library-empty@1440, library-empty@390, library@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-notes-page | 8 | draft@1440, draft@390, saved@1440, saved@390 | PAPER 4 |
-| article.oc-surface.lk-page.lk-foundations-page[data-testid=substrate-tab] | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-defense-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-houses-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-magic-page[data-testid=magic-tab] | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-outlook-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-power-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-services-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-dailylife-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-history-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-people-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
-| article.oc-surface.lk-page.lk-relationships-page | 8 | draft@1440, draft@390, reader-party@1440, reader-party@390, reader-public@1440 +3 | PAPER 4 |
 | div.parchment-bg.page-bg.page-wash[data-wash=signin] | 6 | confirm-email@1440, confirm-email@390, set-new-password@1440, set-new-password@390, verify +1 | PAPER 4 |
-| article.oc-surface.lk-page.gv-community | 6 | reader-public@1440, reader-public@390, saved@1440, saved@390 | PAPER 4 |
+| article.oc-surface.lk-page.lk-plothooks-page | 6 | draft@1440, draft@390, edit@1440, edit@390, saved@1440 +1 | PAPER 4 |
+| article.oc-surface.lk-page.lk-rumors-page[data-testid=rumors-tab] | 6 | draft@1440, draft@390, edit@1440, edit@390, saved@1440 +1 | PAPER 4 |
+| article.oc-surface.lk-page.lk-traditions-page[data-testid=traditions-tab] | 6 | draft@1440, draft@390, edit@1440, edit@390, saved@1440 +1 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=about] | 4 | about@1440, about@390, not-found@1440, not-found@390 | PAPER 4 |
-| article.oc-surface.lk-page.lk-plothooks-page | 4 | draft@1440, draft@390, saved@1440, saved@390 | PAPER 4 |
-| article.oc-surface.lk-page.lk-rumors-page[data-testid=rumors-tab] | 4 | draft@1440, draft@390, saved@1440, saved@390 | PAPER 4 |
-| article.oc-surface.lk-page.lk-traditions-page[data-testid=traditions-tab] | 4 | draft@1440, draft@390, saved@1440, saved@390 | PAPER 4 |
+| article.oc-surface.lk-page.lk-versions-page | 4 | edit@1440, edit@390, saved@1440, saved@390 | PAPER 4 |
+| section.oc-surface.lk-page.lk-versions-page[data-testid=generation-receipt] | 4 | edit@1440, edit@390, saved@1440, saved@390 | PAPER 4 |
 | div.parchment-bg.page-bg.page-wash[data-wash=first-hundred] | 4 | first-hundred@1440, first-hundred@390, founders@1440, founders@390 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=terms] | 4 | refunds@1440, refunds@390, terms@1440, terms@390 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm | 2 | admin-refusal@1440, admin-refusal@390 | PAPER 4 |
+| section.oc-surface.lk-page.ek-page[data-edit-kit-page=part:overview.arrival] | 2 | edit@1440, edit@390 | PAPER 4 |
+| div.ek-page__top | 2 | edit@1440, edit@390 | PAPER 4 |
 | div.parchment-bg.page-bg.is-flow[data-wash=create] | 2 | forge-basic@1440, forge-basic@390 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=guide] | 2 | guide@1440, guide@390 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=pricing] | 2 | pricing@1440, pricing@390 | PAPER 4 |
 | div.parchment-bg.page-painted.scrim-calm[data-wash=privacy] | 2 | privacy@1440, privacy@390 | PAPER 4 |
 | div.parchment-bg.page-bg | 2 | realm@1440, realm@390 | PAPER 4 |
 | div.parchment-bg.page-bg.page-wash[data-wash=roadmap] | 2 | roadmap@1440, roadmap@390 | PAPER 4 |
-| article.oc-surface.lk-page.lk-versions-page | 2 | saved@1440, saved@390 | PAPER 4 |
-| section.oc-surface.lk-page.lk-versions-page[data-testid=generation-receipt] | 2 | saved@1440, saved@390 | PAPER 4 |
 
 ### (d) Widths at 1440 (the first state of each page)
 
@@ -1245,6 +1265,7 @@ Blots: 861; distinct outlines 228; outlines from the generated set (not a contro
 | confirm-email | narrow | 0, 1440 | 490 to 950, 460 | 1440 (div.parchment-bg.page-bg.page-wash[data-wash=signin]) | 666 |
 | draft-member | dossier | 0, 1440 | 265 to 1200, 935 | 1440 (div.parchment-bg.page-bg.is-flow[data-wash=dossier]) | (its own) |
 | draft | dossier | 0, 1440 | 265 to 1200, 935 | 1440 (div.parchment-bg.page-bg.is-flow[data-wash=dossier]) | (its own) |
+| edit | dossier | 0, 1440 | 265 to 1176, 911 | 1440 (div.parchment-bg.page-painted.scrim-busy[data-wash=dossier]) | (its own) |
 | feedback | dialog | 0, 1440 | 248 to 1192, 944 | 1440 (div.parchment-bg.page-bg.page-wash[data-wash=create]) | (its own) |
 | first-hundred | narrow | 0, 1440 | 443 to 995, 552 | 1440 (div.parchment-bg.page-bg.page-wash[data-wash=first-hundred]) | 666 |
 | forge-advanced | wide | 0, 1440 | 248 to 1192, 944 | 1440 (div.parchment-bg.page-bg.page-wash[data-wash=create]) | 1040 |
@@ -1281,6 +1302,7 @@ Blots: 861; distinct outlines 228; outlines from the generated set (not a contro
 | saved | dossier | 0, 1440 | 265 to 1176, 911 | 1440 (div.parchment-bg.page-painted.scrim-busy[data-wash=dossier]) | (its own) |
 | screen | narrow | 0, 1440 | 248 to 1192, 944 | 1440 (div.parchment-bg.page-painted.scrim-busy[data-wash=library]) | 666 |
 | set-new-password | narrow | 0, 1440 | 490 to 950, 460 | 1440 (div.parchment-bg.page-bg.page-wash[data-wash=signin]) | 666 |
+| sharing | dossier | 0, 1440 | 265 to 503, 238 | 1440 (div.parchment-bg.page-painted.scrim-busy[data-wash=dossier]) | (its own) |
 | signin-next | narrow | 0, 1440 | 180 to 1260, 1080 | 1440 (section.sf-landing-scene-cream::before) | 666 |
 | signin | narrow | 0, 1440 | 180 to 1260, 1080 | 1440 (section.sf-landing-scene-cream::before) | 666 |
 | terms | narrow | 0, 1440 | 443 to 995, 552 | 1440 (div.parchment-bg.page-painted.scrim-calm[data-wash=terms]) | 666 |
@@ -1295,21 +1317,21 @@ Once each (as R1 to R5 count).
 
 | kind | P1 | P2 | P3 | all |
 |---|---|---|---|---|
-| action | 2951 | 626 | 0 | 3577 |
-| empty state | 0 | 12 | 0 | 12 |
-| error | 12 | 0 | 0 | 12 |
-| field | 166 | 55 | 0 | 221 |
-| field placeholder | 20 | 42 | 0 | 62 |
-| heading | 634 | 477 | 0 | 1111 |
-| hint | 34 | 85 | 0 | 119 |
-| hover note | 90 | 96 | 0 | 186 |
-| label | 320 | 496 | 0 | 816 |
-| link | 1338 | 72 | 0 | 1410 |
-| page title | 130 | 12 | 0 | 142 |
-| prose | 3274 | 1725 | 0 | 4999 |
-| section link | 168 | 574 | 0 | 742 |
-| spoken name | 1389 | 586 | 0 | 1975 |
-| state line | 9 | 8 | 0 | 17 |
+| action | 2951 | 626 | 232 | 3809 |
+| empty state | 0 | 12 | 4 | 16 |
+| error | 12 | 0 | 2 | 14 |
+| field | 166 | 55 | 32 | 253 |
+| field placeholder | 20 | 42 | 20 | 82 |
+| heading | 634 | 477 | 124 | 1235 |
+| hint | 34 | 85 | 34 | 153 |
+| hover note | 90 | 96 | 107 | 293 |
+| label | 320 | 496 | 142 | 958 |
+| link | 1338 | 72 | 24 | 1434 |
+| page title | 130 | 12 | 4 | 146 |
+| prose | 3274 | 1725 | 442 | 5441 |
+| section link | 168 | 574 | 181 | 923 |
+| spoken name | 1389 | 586 | 267 | 2242 |
+| state line | 9 | 8 | 8 | 25 |
 
 ### By page and state
 
@@ -1433,6 +1455,56 @@ Once each (as R1 to R5 count).
 | draft~world~traditions | 390 | anon | 64 | 40 | 1 (2) | 0 (0) | 23 (159) | EDIT TABS 5, PAPER 4, CURES AFTER 15 |
 | draft | 1440 | anon | 159 | 104 | 3 (29) | 11 (123) | 41 (237) | EDIT TABS 5, PAPER 4, CURES AFTER 15 |
 | draft | 390 | anon | 104 | 59 | 3 (29) | 11 (123) | 31 (221) | EDIT TABS 5, PAPER 4, CURES AFTER 15 |
+| edit~community~comments | 1440 | free | 103 | 85 | 1 (1) | 1 (2) | 16 (19) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~community~comments | 390 | free | 65 | 51 | 1 (1) | 2 (3) | 11 (19) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~community~sharing | 1440 | free | 148 | 128 | 2 (2) | 1 (2) | 17 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~community~sharing | 390 | free | 106 | 90 | 2 (2) | 2 (3) | 12 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~editing-page | 1440 | free | 132 | 121 | 1 (1) | 1 (2) | 9 (6) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~editing-page | 390 | free | 100 | 93 | 1 (1) | 2 (3) | 4 (6) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~ai-notes | 1440 | free | 100 | 76 | 1 (1) | 1 (2) | 22 (76) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~ai-notes | 390 | free | 63 | 46 | 1 (1) | 2 (3) | 14 (70) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~chronicle | 1440 | free | 94 | 75 | 1 (1) | 1 (2) | 17 (26) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~chronicle | 390 | free | 58 | 43 | 1 (1) | 2 (3) | 12 (26) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~dm-notes | 1440 | free | 98 | 74 | 1 (1) | 1 (2) | 22 (39) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~dm-notes | 390 | free | 61 | 44 | 1 (1) | 2 (3) | 14 (33) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~versions | 1440 | free | 106 | 84 | 1 (1) | 1 (2) | 20 (33) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~notes~versions | 390 | free | 69 | 51 | 1 (1) | 2 (3) | 15 (33) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~foundations | 1440 | free | 132 | 102 | 1 (1) | 1 (2) | 28 (41) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~foundations | 390 | free | 95 | 69 | 1 (1) | 2 (3) | 23 (41) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~overview | 1440 | free | 152 | 105 | 12 (205) | 1 (2) | 34 (81) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~overview | 390 | free | 112 | 69 | 12 (205) | 2 (3) | 29 (81) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~plot-hooks | 1440 | free | 115 | 79 | 11 (127) | 2 (4) | 23 (59) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~summary~plot-hooks | 390 | free | 76 | 46 | 11 (127) | 3 (5) | 16 (55) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~defense | 1440 | free | 142 | 99 | 12 (297) | 8 (33) | 23 (107) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~defense | 390 | free | 102 | 63 | 12 (297) | 9 (34) | 18 (107) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~economics | 1440 | free | 181 | 107 | 35 (173) | 2 (3) | 37 (130) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~economics | 390 | free | 141 | 72 | 35 (173) | 3 (4) | 31 (128) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~institutions | 1440 | free | 216 | 105 | 48 (247) | 2 (17) | 61 (144) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~institutions | 390 | free | 176 | 70 | 48 (247) | 3 (18) | 55 (143) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~magic | 1440 | free | 124 | 96 | 2 (12) | 6 (11) | 20 (57) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~magic | 390 | free | 85 | 62 | 2 (12) | 7 (12) | 14 (48) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~outlook | 1440 | free | 100 | 82 | 2 (15) | 1 (2) | 15 (20) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~outlook | 390 | free | 64 | 50 | 2 (15) | 2 (3) | 10 (20) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~power | 1440 | free | 180 | 115 | 33 (329) | 1 (2) | 31 (106) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~power | 390 | free | 137 | 76 | 33 (329) | 2 (3) | 26 (106) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~resources | 1440 | free | 143 | 96 | 15 (110) | 4 (5) | 28 (46) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~resources | 390 | free | 104 | 61 | 15 (110) | 5 (6) | 23 (46) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~services | 1440 | free | 167 | 99 | 42 (202) | 2 (14) | 24 (62) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~systems~services | 390 | free | 124 | 63 | 42 (202) | 3 (15) | 16 (58) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~daily-life | 1440 | free | 111 | 80 | 5 (87) | 5 (51) | 21 (91) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~daily-life | 390 | free | 75 | 50 | 5 (87) | 6 (52) | 14 (87) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~history | 1440 | free | 142 | 96 | 14 (140) | 1 (2) | 31 (98) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~history | 390 | free | 103 | 62 | 14 (140) | 2 (3) | 25 (95) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~npcs | 1440 | free | 129 | 88 | 16 (56) | 1 (2) | 24 (76) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~npcs | 390 | free | 90 | 56 | 13 (49) | 2 (3) | 19 (76) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~relationships | 1440 | free | 137 | 87 | 16 (58) | 1 (2) | 33 (118) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~relationships | 390 | free | 100 | 54 | 16 (58) | 2 (3) | 28 (118) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~rumors--news | 1440 | free | 110 | 83 | 4 (38) | 1 (2) | 22 (74) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~rumors--news | 390 | free | 73 | 51 | 4 (38) | 2 (3) | 16 (71) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~traditions | 1440 | free | 106 | 79 | 5 (70) | 2 (3) | 20 (50) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit~world~traditions | 390 | free | 70 | 47 | 5 (70) | 3 (4) | 15 (50) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit | 1440 | free | 152 | 105 | 12 (205) | 1 (2) | 34 (81) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| edit | 390 | free | 112 | 69 | 12 (205) | 2 (3) | 29 (81) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
 | feedback | 1440 | anon | 104 | 80 | 3 (5) | 10 (87) | 11 (33) | PAPER 4 |
 | feedback | 390 | anon | 75 | 51 | 3 (5) | 10 (87) | 11 (33) | PAPER 4 |
 | first-hundred | 1440 | anon | 67 | 67 | 0 (0) | 0 (0) | 0 (0) | PAPER 4 |
@@ -1621,6 +1693,10 @@ Once each (as R1 to R5 count).
 | screen | 390 | free | 53 | 38 | 3 (9) | 4 (74) | 8 (30) | PAPER 4 |
 | set-new-password | 1440 | anon | 76 | 76 | 0 (0) | 0 (0) | 0 (0) | PAPER 4 |
 | set-new-password | 390 | anon | 45 | 45 | 0 (0) | 0 (0) | 0 (0) | PAPER 4 |
+| sharing~preview-pressed | 1440 | free | 148 | 128 | 2 (2) | 1 (2) | 17 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| sharing~preview-pressed | 390 | free | 107 | 91 | 2 (2) | 2 (3) | 12 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| sharing | 1440 | free | 148 | 128 | 2 (2) | 1 (2) | 17 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
+| sharing | 390 | free | 104 | 88 | 2 (2) | 2 (3) | 12 (44) | EDIT TABS 5, PAPER 4, TOWN PAGES 4 |
 | signin-next | 1440 | anon | 198 | 142 | 21 (254) | 10 (87) | 25 (93) | PAPER 4 |
 | signin-next | 390 | anon | 57 | 57 | 0 (0) | 0 (0) | 0 (0) | PAPER 4 |
 | signin | 1440 | anon | 197 | 141 | 21 (254) | 10 (87) | 25 (93) | PAPER 4 |
@@ -1632,7 +1708,7 @@ Once each (as R1 to R5 count).
 | workshop | 1440 | free | 99 | 75 | 3 (5) | 10 (87) | 11 (33) | PAPER 4 |
 | workshop | 390 | free | 67 | 42 | 3 (5) | 11 (88) | 11 (33) | PAPER 4 |
 
-### What the script could not reach: 8
+### What the script could not reach: 10
 
 | place | what | reason |
 |---|---|---|
@@ -1644,6 +1720,8 @@ Once each (as R1 to R5 count).
 | (all) | The town editor's adding pages (institution, crises, trade goods, a person) | TOWN PAGES 4 builds them on lane/town-pages-2026-12-19, which is not in the sixteenth merg |
 | (all) | Every Compendium entry but one | the catalogue's entries are counted, not listed; one entry stands for the entry page's fra |
 | reader-report@390 | The report dialog on a reader's page | the script failed: locator.click: Timeout 8000ms exceeded. |
+| sharing@1440 | A saved settlement, its maker: the preview as a reader, its tabs and "Exit preview" | the preview asks the server for the reader's copy; the local build has none, and the form  |
+| sharing@390 | A saved settlement, its maker: the preview as a reader, its tabs and "Exit preview" | the preview asks the server for the reader's copy; the local build has none, and the form  |
 
 ## LIMITS OF THE MEASURE
 
