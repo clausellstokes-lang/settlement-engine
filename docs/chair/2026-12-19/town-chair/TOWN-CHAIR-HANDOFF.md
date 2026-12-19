@@ -411,3 +411,41 @@ town chair's bounds rules otherwise.
     layout drawn on one stream; the incomes that do not count a hand-added good; K-2.
   - 8. THE CHAIR warns that a STOP of the week's allowance may come within hours: every builder keeps STATE and its
     RESUME PLAN current at every push; this record is brought current after every ruling.
+- **TC-10 A PERSON'S ATTRIBUTES ARE WHOLE: THE NAME ON THE SITE'S OWN RENAME; THE MIRROR UNDONE. THE CRISIS'S SECOND
+  UNIT RULED. THE PEOPLE'S LANE CLOSES INTO THE INSTITUTIONS' LANE** (written 04:50 UTC on 2026-12-19)
+  - 1. PEOPLE'S LANE, lane/town-people-2026-12-18 at 12cd8b0fd8cddcdc39c59c530d9438dc005c1503, READ BY THE TOWN CHAIR
+    (the diffs of door.js and personAttribute.js; the cases not run): (a) STANDING AND THE TITLE read-only
+    (personAttribute.js :: ENGINE_WORKED, answered engine_worked; cf477576abd8ddb1ac53f1ad747af36870332c7e);
+    PERSON_ATTRIBUTES is name, temperament, secret, presentation, hook, tie, goal. (b) THE MIRROR UNDONE by one new
+    commit, 62d9b2ede858258e88934f6d715af2b039270153 (told to THE CHAIR): door.js holds no D-3. (c) THE NAME: the first
+    build (fd72dc01066826714a3c91aa812b01508f2fc2eb) was a plain substitution; the check the town chair ordered found
+    that THE SITE ALREADY HAS A RENAME OF A PERSON writing the same fields by a stricter rule (domain
+    factionRename.js :: applyPersonRename with the guard personRename.js :: personNameRefusal). RULED: ONE WRITER. The
+    kind now calls that writer on the door's copy; its refusals are codes (name_taken, name_held_institution,
+    name_held_power, name_held_quarter, name_held_town, name_held_text); the delta is built from what it touched; LEFT
+    lists by code what still names the old name (history_names_old, receipt_names_old, settings_name_old,
+    ai_copy_name_old, words_name_old, still_names_old) and what the store's rename does beyond the one record
+    (neighbour_contacts_name_old; the save's narrative copy): OWED TO THE PAGES, the Save may run the store's own
+    steps. The options (the culture's pool, none carried) and the typed name's bound and guard stay. Choices 43 and 44
+    stand as the rework leaves them.
+  - 2. THE PEOPLE'S CASES, by the last builder's word: run green by name in its seat: door, proof, townEditSession and
+    its lazy case, addPerson, personAttribute and its Goal, Presentation, Tie, Secret, Temperament, EngineWorked and
+    Name files, personRenameLazy, factionRenameDoorLazy (three of its cases skip without a built dist). NOT RUN in
+    that seat, green at its predecessors' word: removePerson, addPersonRebirth, addPersonAllegiance, addPersonPasses,
+    addPersonOverlay, addPersonReader (THE CHAIR's to read), townEditRemoveRender. No red known on the lane.
+  - 3. THE CRISIS'S SECOND UNIT, MEASURED (TOWN HOUSE 5, the fourteen towns) AND RULED. Of 15 powers a crisis add
+    raises, 9 are given members from existing people by the forge's own landing (32 people), 6 have no face at the
+    forge either; memberships naming a gone power: 8 after adds, 15 after removals; a gone power had minted 3 people
+    (adds) and 4 (removals). The landing over a stored town differs for 7 of 492 people. RULED: only the difference
+    between the landing before and after the change is applied (landing_moved), the floor never touched; ranks close
+    draw-free; the people a gone power minted and a removed crisis's temporary person leave by the people's own
+    removal (power_dropped, crisis_removed); a face that exists only as a mint is NOT BUILT (no lane has a mint's
+    add; power_faces_not_made stays for it, FOR LATER); power_without_member stays where the forge gives none.
+  - 4. ORDERED to TOWN HOUSE 5: a plain merge of the people's lane at 12cd8b0fd8cddcdc39c59c530d9438dc005c1503 into
+    lane/town-house-2026-12-18 (the meeting files named: kindTable.js, delta.js, the proof's helper, the goods roster,
+    the entropy census), its sha to the town chair; then the second unit, whose push ends its turn with the lane's
+    cases by name and the known reds. AFTER THAT MERGE THE INSTITUTIONS' LANE HOLDS THE WHOLE DOMAIN OF THE TOWN
+    EDITOR and is the one branch named to THE CHAIR for the combined copy. TOWN PEOPLE 6 IS CLOSED (told to write
+    nothing more); the people's lane is not written again.
+  - 5. THE NEXT UNITS: (i) the merge and the crisis's second unit; (ii) the town chair reads the merge and the unit and
+    names the lane's sha to THE CHAIR with its cases and reds; (iii) the pages, on THE CHAIR's word only.
