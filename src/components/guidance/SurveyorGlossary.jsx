@@ -86,10 +86,12 @@ function GlossaryCard({ open, entry, onClose }) {
           <IconButton glyph="×" label="Close" tone="ghost" size="sm" onClick={onClose} />
         </header>
         <div style={{ padding: SP.lg, display: 'grid', gap: SP.md }}>
-          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
+          {/* THE FLOORS (FIXES 1, rows i-44 and i-43; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
+              sentence and the link at 14 px, and the link's ink to the house's #6B5340. */}
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'], lineHeight: 1.5 }}>
             {entry.definition}
           </p>
-          <a href={href} style={{ fontSize: FS.sm, color: GOLD, fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          <a href={href} style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Read more in the Compendium
           </a>
         </div>

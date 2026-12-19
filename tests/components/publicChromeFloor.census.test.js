@@ -90,7 +90,9 @@ const ROSTER = Object.freeze({
   },
   'src/components/AnonTierTeaser.jsx': {
     surface: "the /create pricing cards shown once an anonymous visitor is capped — the Founder card's own defect line",
-    chrome: 2, prose: 2, ruled: 0,
+    // chrome 2 → 1, prose 2 → 0 (FIXES 1, rows i-23, i-16 and i-37; the chair's ruling of 12:59 UTC on 2026-12-19): the
+    // unit beside a price, the tagline and the list now draw at 14 px at every width, above the floor.
+    chrome: 1, prose: 0, ruled: 0,
   },
   'src/components/generate/WizardEmptyState.jsx': {
     surface: 'the /create landing frame that mounts the hero and the mode picker',
@@ -309,7 +311,9 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
       'the walk judged no sub-floor sizes at all — the `fontSize` shape it looks for has changed',
     // 10 → 9 (CURES LOOK 2, unit (21)): the one site the words' floor took out of the bottom bar's row (above);
     // 9 → 8 (STRICT C, row M8): the one site that went with WelcomeBackCard's small head (above). No other.
-    ).toBeGreaterThanOrEqual(8);
+    // 8 → 5 (FIXES 1, rows i-16, i-23 and i-37; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the
+    // three sites of AnonTierTeaser.jsx that now draw at 14 px at every width, above the floor (below). No other.
+    ).toBeGreaterThanOrEqual(5);
   });
 
   test('every sub-floor size on these surfaces passes through a helper or carries a ruling', () => {

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { GOLD, INK, BODY, MUTED, SP, FS } from '../theme.js';
+import { GOLD, INK, BODY, SP, FS, swatch } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import Section from './AccountSection.jsx';
@@ -27,7 +27,8 @@ export default function AccountBookmarksSideSection() {
             {words}
           </label>
         ))}
-        <p style={{ fontSize: FS['14'], color: MUTED, margin: 0, lineHeight: 1.5 }}>Kept on this device.</p>
+        {/* THE FLOORS (FIXES 1, row i-22; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
+        <p style={{ fontSize: FS['14'], color: swatch['#6B5340'], margin: 0, lineHeight: 1.5 }}>Kept on this device.</p>
       </fieldset>
     </Section>
   );

@@ -392,8 +392,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               the Open button off the right edge (§934.26: every control reachable on the
               phone, no horizontal page scroll). The two facts are NOT dropped, they move here,
               which is the difference between collapsing a ledger and losing a column. */}
+          {/* THE FLOORS (FIXES 1, rows i-23 and i-42; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
           {mobile && (
-            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS.sm, color:BODY }}>
+            <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
@@ -507,8 +508,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {/* Save metadata — the LEAST table-relevant fact, pushed below.
                 Dropped entirely when no parseable timestamp exists, so an absent
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
+            {/* THE FLOORS (FIXES 1, row i-41; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
             {savedWhen && (
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, display:'flex', alignItems:'center', gap:6 }}>
+              <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6 }}>
                 {savedWhen}
               </div>
             )}
@@ -518,7 +520,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         {/* ── Tier (desktop; folded into the name cell on a phone) */}
         {!mobile && (
         <td style={LEDGER_CELL}>
-          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
+          {/* THE FLOORS (FIXES 1, row i-23; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): 14 px, size only. */}
+          <span style={{ fontSize:FS['14'], color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
         </td>
         )}
 
@@ -538,9 +541,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             as before — the guard yields nothing. */}
         {!mobile && (
         <td style={LEDGER_CELL}>
+          {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
           {isCanon
             ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-            : <span style={{ fontSize:FS.sm, color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
+            : <span style={{ fontSize:FS['14'], color:SECOND }}>{t('lifecycle.labels.saved')}</span>}
           {alreadyDestroyed && (
             <div style={{ ...rubric(mobile), color:swatch.danger, marginTop:2 }}>Destroyed</div>
           )}
