@@ -19,6 +19,11 @@ and (BK) are the section below named UNIT (BK) ((BK) withdrawn and reverted); th
 FIXES 4 CLOSED AT ITS LINE (about 18:40 UTC on 2026-12-19) with this STATE: every commit pushed; (SG) waits for a successor
 (RESUME PLAN, step 3).
 
+FIXES 5 (seated by the chair's word of 18:47 UTC on 2026-12-19, from FIXES 4's closing tip `ddf42087b915`; start file
+`START-SUCCESSOR.txt` at `799136be5e17`, sha256 `53f5e946...47f2`, matched) is the lane's one writer now. FIXES 1's start
+file, the seating messages of FIXES 1, 3 and 4, Z-31 to Z-33 and the chair's word of 18:47 UTC bind it. Its unit (SG) is the
+section below of that name; then (M20) when the chair sends merge 20's sha.
+
 ## THE INTAKE (the measure first)
 
 The census's own `fixes.mjs`, run in scratch with one line added to write each row's elements, gives the same TAKEN
@@ -318,6 +323,43 @@ The case `e2e/library-date-one-line.spec.js` (new): RED on `0e0b2ffe1b21` (2 lin
 lookSiteLibraryList, lookSiteLibraryFinds, settlementCardRealmName, publicChromeFloor green. Pictures: `pictures/ld/` (merge
 19 beside new at 390, and three times).
 
+## UNIT (SG), FIXES 5: THE SIGN-IN POP-UP BACK TO ITS BOXES AND REGULAR BUTTONS (the owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes and regular buttons. That is the only place it's allowed to be geometric"; the chair's word of 18:47 UTC)
+
+THE MEASURE (taken before any file of the product moved; the lane deepened to 12521 commits to reach the first). Two copies
+built and served side by side, the pop-up opened at `/signin` and `/register`, 1440 by 900 and 390 by 844, every control's
+drawn style read in the browser: OLD = `8499a78d9955` (the tree just before the new look's first commit, LOOK SITE 1 unit 1
+`a2ec65e181`, 2026-12-15 02:29 UTC), NEW = this lane's tip `ddf42087b915`. THE POP-UP'S FILES: `src/components/AuthModal.jsx`
+(the dialog, its band, "Close"), `src/components/auth/AuthPanel.jsx` (the tabs, the form), `src/components/auth/sheetControls.jsx`
+(the fields and the actions; its actions, `SheetButton`, `SheetPlainButton` and `SheetOAuthButton`, are drawn nowhere but inside
+AuthPanel, which the pop-up alone renders; the pages for a new password and for verifying an email take only its field and its
+notice). THE RULES THAT REACH IT: `src/styles/paperPop.css` (the dialog's paper and its band's torn edge); `src/styles/blot.css`
+(the actions' patch; its black under the pointer already leaves the pop-up out by its container); `src/styles/signinSheet.css`
+(one rule, the 12 px between stacked blots); `src/styles/siteGrammar.css`: no rule of it draws the pop-up differently from OLD
+(fields, labels and tabs read equal), so it does not move.
+
+| commit | what it changed on the pop-up | the lines that draw it |
+| --- | --- | --- |
+| `a2ec65e181` LOOK SITE 1 (1), 12-15 | the shared button square (Close and the reveal 4 px to 0) | `Button.jsx` borderRadius; seen only on the keyboard's ring |
+| `8b63a84731` LOOK SITE 2 (2d), 12-15 | the close's mark "x" printed as the word "Close" (a word: stays) | `AuthModal.jsx` the close |
+| `98bec58956` LOOK SITE 3 (F2), 12-15 | the reveal on the field's own ground, no tile under the pointer | `sheetControls.jsx` the reveal's style |
+| `6cef059707` LOOK SITE 3 (F4), 12-15 | "Close" the export sheet's verb: underlined, weight 700, no ground under the pointer | `AuthModal.jsx` SHEET_CLOSE |
+| `2b0b9a25c2` LOOK SITE 4 (d), 12-15 | the tabs in sentence case (words: stay) | `AuthPanel.jsx` the tabs |
+| `49719309d5`, `f06cdb496a` LOOK BUTTONS 1, BLOT EACH 1 | the shared Button a blot, no box; the pop-up's actions untouched then (their asked corner made them a look of their own) | `Button.jsx` |
+| `d21ccdef28` BLOT 1, 12-18 | the black under the pointer; the pop-up left out by its container | `blot.css` |
+| `f358372465`, `d9cd16ef0a` PAPER 3 (4), (4b), 12-19 | the dialog's line laid aside (transparent), its paper run on past its box, torn and faded; overflow visible | `AuthModal.jsx` the dialog's mark, border, overflow; `paperPop.css` the sign-in's number |
+| `42a44f92e9` PAPER 4 (4c), 12-19 | the dark band's sides and top torn | `paperPop.css` the band's block |
+| `563f331606` WORDS (ink), 12-19 | the tabs' letters to the floor's ink (2.33 and 3.57 to 1 became 4.59 and 6.94 to 1): a CONTRAST FLOOR, kept | `AuthPanel.jsx` the tabs |
+| `7391a63850` FIXES 1 (v-4, v-6), 12-19 | the five actions turned blots, their line and fill off | `sheetControls.jsx` SHEET_ACTION |
+| `e05e50980c` FIXES 1, 12-19 | stacked blots 12 px further apart | `signinSheet.css` one rule |
+
+Drawn, OLD beside NEW (1440, `/signin`): the dialog's line `1px solid rgb(200,184,154)` / transparent with a torn paper past
+it; the band flat / torn; "Close" no line, a ghost / underlined gold word, no line (the box the owner saw is the keyboard's
+ring, drawn when the pop-up opens by an address; opened by the pointer neither copy draws one); the gold action a gold box
+`rgb(201,162,76)` / a deeper gold patch; each plain action a parchment box `rgb(244,234,208)` with a `rgb(166,134,60)` line /
+a sepia or wash patch; the actions 8 px apart / 20 px; fields, labels, the check and the tabs' drawing equal (the tabs' ink
+the floor's). NOTHING OF THE OLD DRAWING THAT RETURNS FAILS A CONTRAST FLOOR: the actions' words and boxes are the house
+Button's own variant pairs, pinned in `tests/design/contrast.test.js`; "Close" keeps the band's gold.
+
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 
 - (BK3): the bookmark's containers are read as its desk box `.lk-dr` and its phone row `.lk-dr-frame .lk-sl-jump`; a family blot
@@ -395,8 +437,9 @@ out, a comment in its place; `SectionList.jsx` is not touched.
    STATE FOR THE CHAIR'S READING before it merges. A case red first with a plant; pictures old (merge 19) beside new at 1440 and
    390. The case `tests/design/signinBlotGap.test.jsx` (FIXES 1) pins the sheet's actions as blots 12 px apart: it moves with a
    note naming the owner's word.
-   (GT) and (LD) MOVED TO CURES AFTER 18 by the chair's message of 18:06 UTC; (LD) had already been pushed here at
-   `ed4980b03763` (the chair was told). (BK2), ordered at 17:55 UTC, was superseded by (BK3). For (SG), per the chair's 18:16
+   (GT) MOVED TO CURES AFTER 18 by the chair's message of 18:06 UTC. (LD) WAS NOT MOVED: it is this lane's own at
+   `ed4980b03763` and STANDS (Z-33 point 8; the chair's word of 18:47 UTC corrects this line); CURES AFTER 18's copy of it was
+   taken back. (BK2), ordered at 17:55 UTC, was superseded by (BK3). For (SG), per the chair's 18:16
    message: keep the contrast floors and the keyboard's ring; if the old drawing fails a contrast check, keep the box and send
    the chair the figure before changing a colour; the pages for a new password and for verifying an email are pages, not the
    pop-up, and keep the site's look (for striking).
