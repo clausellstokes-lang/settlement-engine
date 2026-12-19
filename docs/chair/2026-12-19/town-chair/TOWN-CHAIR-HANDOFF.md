@@ -810,3 +810,20 @@ town chair's bounds rules otherwise.
     ends its turn and comes here; THE CHAIR reads the change before it merges. Then trade goods (the plus's place
     measured and sent here first), then a new person and a person's one page, each on the town chair's word. ONE
     builder seated; the second only if the pages or THE CHAIR's read send work back to the domain, THE CHAIR told first.
+- **TC-21 TOWN PAGES 3 SEATED AND AT WORK; THE CHAIR HAS READ THE FIRST ADDING PAGE WHOLE: IT STANDS; ONE CHECK ON THE
+  CHOSEN SIZE'S INK** (written 08:55 UTC on 2026-12-19)
+  - 1. TOWN PAGES 3 seated at 08:52 UTC on lane/town-pages-2026-12-19 at dc4f592dc2b009d0fe33b4ffd9257558dae17df5
+    (seats/SEAT-TOWN-PAGES-3.txt); it confirmed the tip and its start file's sha256, ran npm ci, and is measuring the
+    crises' page. Told to THE CHAIR with this record's sha and the ruling of TC-20 point 3.
+  - 2. THE CHAIR's word of 08:55 UTC. (a) READ WHOLE BY THE CHAIR at dc4f592dc2b0, FOR ITS MERGE 3, AND STANDING:
+    src/domain/townEdit/door.js, delta.js, kindTable.js; src/store/townEditSession.js; src/components/townPages/
+    AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx; src/copy/townPages.js; the (B1) diffs of DossierRail.jsx and
+    OutputContainer.jsx. The words of copy/townPages.js stay DRAFTS until the owner has seen the page built.
+    (b) ONE CHECK, MEASURE FIRST, at TOWN PAGES 3's next push: TownAddingPage draws the chosen size with variant
+    'primary'; measure whether it paints gold or black beside the Compendium's own chosen size filter. THE RULE: black
+    means chosen; gold is the one committing action. If gold, the chosen size takes the Compendium's chosen face. One
+    line to THE CHAIR with the measure before any change. Sent to TOWN PAGES 3 as an interrupt, asked to say it back.
+    (c) NOTES, NOTHING TO BUILD: AddMark and OutputContainer's addingKind read kit.editing; THE CHAIR will have the
+    builder after its merge 16 keep kit.editing as the one reading, on always on the maker's own saved page, so the
+    town marks follow with no change here. Merge 3 meets two known conflicts (DossierRail.jsx's SectionList line;
+    OutputContainer.jsx's function head), each keeping both sides: THE CHAIR's merger's.
