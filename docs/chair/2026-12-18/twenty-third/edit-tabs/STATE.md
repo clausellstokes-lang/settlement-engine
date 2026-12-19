@@ -899,6 +899,11 @@ for striking.
 
 ## FOR THE MERGER
 
+- (EDIT TABS 6, unit (b); the chair's word of 12:44 UTC) `tests/ui/bookmarkLinesSwitch.test.jsx` is re-aimed here (A1 and A2: "Edit"
+  gone, the paid editor's line opened in A1 as the anchor's line) and by CURES AFTER 15 (`lane/cures-after-2026-12-17`) in another
+  hunk: keep both.
+- (EDIT TABS 6) The chair read unit (a) whole (12:19 UTC) and unit (b) whole (12:44 UTC): both stand.
+
 - (EDIT TABS 6, unit (a)) `src/components/organic/DossierRail.jsx`: the hook `useHandRailActions` and its lines, LETTER FOR LETTER from
   `lane/town-pages-2026-12-19` at `dc4f592dc2b009d0fe33b4ffd9257558dae17df5` (the same lines in the same places); that lane's
   SectionList line lacks this lane's `place={...}`: keep this lane's line inside the provider. Beside it, this lane changes
