@@ -1,7 +1,41 @@
-# Pick up here: the town chair (rewritten 07:29 UTC on 2026-12-19; a RESUME PLAN for a town chair on another account)
+# Pick up here: the town chair (rewritten 08:20 UTC on 2026-12-19; a RESUME PLAN for a SUCCESSOR TOWN CHAIR)
 
-You hold none of the first town chair's sessions or messages. Everything you need is on the branches named here.
-The newest TC entry of TOWN-CHAIR-HANDOFF.md beside this file may be newer than this plan: read it first, then this.
+THE FIRST TOWN CHAIR CLOSED ON THE CHAIR'S WORD OF 08:19 UTC ON 2026-12-19, its context near its line. The program
+goes on: the owner moved the week's stop (THE CHAIR, 08:19 UTC: "do more until we hit 98% then prepare to switch to
+another account"). You are seated by THE CHAIR, on this account or another; you hold none of the first town chair's
+messages. EVERY BUILDER OF THE FIRST TOWN CHAIR IS CLOSED: seat your own on the lanes' tips; send no order to a
+closed builder. The newest TC entry of TOWN-CHAIR-HANDOFF.md beside this file (the entry written at the close) names
+the lanes' final tips: read it first, then this file whole.
+
+## 0. Every ruling, with its entry and time (read the entry for the words)
+
+- TC-1 (02:00 UTC): the open items and the kinds to come ruled in codes. TC-3 (02:35): the rare secret's share
+  WITHDRAWN on the measure; the toggles ordered. TC-6 (03:20): THE OWNER: no canon, no advancing time; all work for
+  the tick stopped. TC-7 (03:37): THE CHAIR: Regenerate holds, the forge's own shape, the last hand wins (later
+  dropped, TC-9); the goods take the simulator's own words only; a crisis's powers as the working gives them.
+  TC-8 (03:50): THE OWNER: the Regenerate control removed. TC-9 (04:22): THE CHAIR: the Library's control goes, the
+  door's mirror and the three-fields rewrite DROPPED, (T) alone stands; STANDING AND THE TITLE NOT EDITABLE; the
+  whole state. TC-10 (04:51): a person's NAME on the site's own rename (one writer); the crisis's second unit ruled.
+  TC-11 (05:21): the lanes joined; THE OWNER: "Build the adding pages". TC-12 (06:22): the pages released by THE
+  CHAIR; the app's own towns were refused: cured. TC-13 (07:05): the first adding page; the working copy's await.
+  TC-14 (07:12): one walker red all along; THE PUSH HOOK RUNS NO TEST ON A LANE. TC-15 (07:40): THE OWNER: the
+  page's actions into the bookmark; "Left as it was" and "Changed" ruled by THE CHAIR. TC-16 (07:53): THE OWNER
+  strikes the gold blot and the short screen. TC-17 (08:05): the domain's reds named for the merger; messages that
+  join a running turn do not arrive. TC-18 (08:15): the bookmark's actions as the owner has them, shown to the
+  owner; the crises' page's plus RULED BY THE CHAIR; the check on Save's ink owed.
+
+## 0a. Every open question, and whose it is
+
+- THE CHAIR's: its read whole of the one door, of the first adding page (the one line in InstitutionsTab.jsx first)
+  and of tests/domain/townEdit/addPersonReader.test.js; the two walkers' own files (section 5a); the merge of the
+  domain and the pages into the combined copy; the pages' names under "Changed" typed by hand (the dossier's list
+  of pages is not exported).
+- THE OWNER's, through THE CHAIR: the owner-signed total of tests/security/houseDescReadCensus (red on both parents
+  of the pages' branch, the lane's own row counted on top); what the owner strikes on the pages shown; the three
+  finds for the owner (late institutions never counted by the economy; services and layout on one stream; the
+  incomes that do not count a hand-added good).
+- YOURS: the order of the next pages (section 5); whether a mint's add is ever ordered (not ordered now); where the
+  trade goods' plus stands (measured first by its builder, THE CHAIR's conditions of TC-18 point 3).
 
 ## 1. What you are
 
@@ -24,7 +58,8 @@ CHAIR stays the chair of record; on another account the chair that seats you is 
    never a bypassed hook, no pull request. Merging into the combined copy is THE CHAIR's merger's alone.
 6. If the owner writes in your chat: answer only what you did or what a word means, send THE CHAIR the words letter
    for letter at once, and show the owner nothing yourself (THE CHAIR looks first).
-7. Your builders count inside the program's ten; THE CHAIR says how many are yours (two at this writing).
+7. Your builders count inside the program's ten; THE CHAIR says how many are yours (two under the first town chair:
+   one on the domain, one on the pages; the domain needs none now unless THE CHAIR's read sends work back).
 8. THE CHAIR's word STOP: every builder pushes STATE and closes; you push this record and send THE CHAIR one line
    with the record's sha and the lanes' tips.
 9. The adding pages were released by the owner's order "Build the adding pages" (TC-11, TC-12). Every other bound
