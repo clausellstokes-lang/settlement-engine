@@ -198,7 +198,7 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
 | (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
 | (b3) the golden and every other stored figure | DONE by the chair's word (c) of 12:41: no golden on this lane; the 50 keys listed FOR THE OWNER'S SIGNING below; re-recorded nothing, no shift record, no door touched; no other stored figure moves (measured, below) |
-| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | THE SIZE CURED by the chair's yes (1) of 12:59 (below, this push); the pictures next; ends the turn |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | THE SIZE CURED, pushed `f70b1e7b0fc4a42ae390587eef1a6b09789479ea`; THE PICTURES TAKEN (this push); a STOP on point 4: one sentence of the Power page changes (below) |
 
 FOR STRIKING (the smallest thing where the order left a gap):
 - (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
@@ -321,6 +321,24 @@ About 40 lazy page chunks grow by 34 to 133 B each (their import lists). THE BUI
 472 cases): 15 red on both, the same 15, no case changes; among them the first-paint budget of `vendorPdfLazy`
 (1,175,492 raw: red on both, 1,325,518 and 1,325,574), the generation worker's ceiling, `bootSmoke` and
 `firstPaintNonJs`, all red before the step. No guard asked for a row; no ceiling raised; no stored size re-recorded.
+
+(b4) THE PICTURES, `pictures/` beside this file (JPEG, quality 82, from 2x captures): Schwarzwalde, the forest city
+of the golden row `city|germanic|forest|isolated|civilized|golden-master-v3`, its settlement page (the window) and its
+Power page (the whole page), at 1440 and 390, OLD from (b1)'s tip `06fff8b1d89a` built, NEW from `f70b1e7b0fc4` built,
+each `vite build --mode e2e` served by `vite preview` (`scripts/b4-record.mjs`, `scripts/b4-pictures.cjs`). The record
+is laid into a saved entry made on Create by the browser. THIS LANE DOES NOT HOLD EVERYTHING OF THE COMBINED COPY
+(it holds it at `f3ae7b029160`): the pictures are this lane's, not the combined copy's. The Power page's full capture
+draws the fixed foot band over the page part way down (the capture's, not the page's). The criminal class's rows are
+on the Power page as rows among the nine; no picture is framed on them.
+- The settlement page's window: old and new equal byte for byte at both widths; its whole text equal at 1440.
+- The Power page: the shares move (Merchant Guild Council 17 to 11, Merchant Guilds 17 to 18, Military/Guard 13 to 14,
+  Religious Authorities 13 to 14, Craft Guilds 8 to 9, The Independent Bloc 8 to 9, Arcane Orders 6 to 7), and the
+  roster's order moves with them (the governing council from first to fourth). THE STOP: ONE SENTENCE CHANGES (both
+  widths): old "The Guard could now take the hall from the Merchant Guild Council at Schwarzwalde; the Merchant Guild
+  Council keeps it only because the office is still its own." new "Schwarzwalde is waiting. The hall could change
+  hands within the season and the city has already begun arranging itself for both answers." (the page's line read
+  from the shares). Every other word of the page is equal (`pictures/old-1440-power.txt`, `new-1440-power.txt`).
+  Sent to the chair.
 
 ## FOR THE OWNER'S SIGNING
 
