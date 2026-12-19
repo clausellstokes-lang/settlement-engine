@@ -1312,3 +1312,9 @@ town chair's bounds rules otherwise.
     row in editTabsNpcsSecretEye, one case on the real answer that no reader's page or preview draws it, with a plant;
     both rows FOR THE MERGER. SECURITY CLASS: the class row, the page's guard and the red first go to THE CHAIR by message
     before (b) is pushed. Sent to TOWN PAGES 6.
+- **TC-68 THE OWNER: NO INK BLOTS IN THE BOOKMARK** (written 18:04 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORD of about 18:02 UTC, by THE CHAIR: no ink blot anywhere inside the bookmark (section links,
+    "Pages", every action; at rest, under the pointer, current, grey, on touch). Presses on the page keep theirs (the
+    chosen pool option's blot stays). THE CHAIR's FIXES 4 takes out what the combined site draws. CHECKED BY THE TOWN
+    CHAIR: the town lanes' commits to DossierRail.jsx (since their base) draw no blot; nothing to take out; no reply owed
+    to THE CHAIR. TOWN PAGES 6 told to add none.
