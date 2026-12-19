@@ -89,7 +89,7 @@ CURES AFTER 14'S PLACE, NEWEST (read first; it supersedes everything below where
 seating message) and of 09:35 UTC: (8) DONE (push 67); ORDER NOW: (6) C3 part two, then (26); then (4) (27) and (5) THE NEIGHBOURS'
 BLOTS on merge 15, which stands on `lane/fifth-join-2026-12-13` at `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (the chair's sha): merge
 that tip into this lane by ONE plain merge (a conflict STOPS: one line to the chair); then (7) C8 (a) after merge 16. (6) C3 PART TWO:
-DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. NEXT: (5) the neighbours' blots, measure first on this merged tree built; then (7) as the section
+DONE, push 68 (the section CURES AFTER 14). (26): DONE, push 69 (the same section). MERGE 15 TAKEN: `b2a7eba2b900` merged into this lane clean (`f211ce071`). (4) (27): DONE, push 70. (5) MEASURED, push 71: ONE PAIR MEETS (the section CURES AFTER 14); THE CURE IS STOPPED AND SENT TO THE CHAIR (it lies in BLOT EACH 1's files, and no small form of it exists): BUILD NOTHING OF (5) BEFORE THE CHAIR'S WORD. Then (7) as the section
 CURES AFTER 14 repeats the seating message's words. THE LEGITIMACY WORD and (22) stay HELD FOR THE OWNER.
 
 CURES AFTER 13 CLOSED AT ITS LINE after push 65; two rulings came after the close (09:09 and 09:17 UTC): C8 (b)'s bottom bar, DONE
@@ -568,7 +568,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 70 | `f211ce071` (merge of `b2a7eba2b900`), (this commit) | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
+| 71 | (this commit) | CURES AFTER 14: (5) the neighbours' blots measured on the merged tree, built: one pair meets (the pointer on "Thorpe" beside the chosen "All sizes", the Institutions size filter, 1440); the tool, two pictures; the cure stopped for the chair; STATE |
+| 70 | `f211ce071` (merge of `b2a7eba2b900`), `10d97efb4c` | CURES AFTER 14: merge 15 taken by one plain merge (clean); (27) `homeLanding.test.jsx`'s two cases re-aimed to `--blot-ink`, two plants; STATE |
 | 69 | `51d95eb10b7c` | CURES AFTER 14: (26), the one list's register: "Link a Neighbouring Settlement" becomes "Link a Neighboring Settlement", the control's label and the Guide's quote together; one case re-aimed; pictures; STATE |
 | 68 | `98f5ab837f8f` | CURES AFTER 14: (6) C3 part two, one order on every Compendium section page: the line out of the head, the count after the opening lines, the index before the filter, no figure in a filter, one heading; the new case red first, two plants; five cases of `compendiumGrammar` re-aimed; pictures; STATE |
 | 67 | `1263396bc996` | CURES AFTER 13: (8) as ruled at 09:09 UTC: `galleryPage.test.jsx`'s two cases re-aimed to the visitor's page (test file only), two plants; STATE |
@@ -1310,6 +1311,35 @@ red (and case 1, which counts gold too); each taken out, the two source files' a
 (2) on a Gallery tile's "Open" button reddened nothing: that button is not a "Forge your own"; noted, not counted). THE WHOLE FILE AND
 BLOT EACH'S OWN BLOT FILES BY NAME (`blotRecipe`, `blotDealStable`, `buttonInkBlot`, `buttonPickList`, `designPrimitives`, `blotGrey`,
 `blotNoBoxBeforeSheet`, `organicVars`): 125 of 125. No picture: nothing a page draws moves.
+
+PUSH 71, (5) THE NEIGHBOURS' BLOTS, MEASURE FIRST (the rule the chair told the owner: no two ink blots that stand side by side
+overlap). On this lane after merge 15 (`10d97efb4c`), built (`vite build --mode e2e`, `vite preview` on 4310). FIRST, CURES AFTER 13's
+own measure (`tools/m7.measure.mjs`, `.sf-blot` and the grammar's two buttons, patches by their `::before` insets): NONE MEET on any of
+the ten (7, 1; 4, 4; 2, 2; 3, 3; 1, 1 controls). THEN WIDER (`tools/n5Blots.measure.mjs`; raw table `pictures/n5-blots/n5.json`):
+every element whose `::before` paints through a mask is a blot, whether it paints at rest or only under the pointer (BLOT 1's black
+under the pointer); a pair is two that paint at rest, or one under the pointer beside one at rest; where the boxes do not meet and the
+patches' rectangles do, THE PIXELS decide (the region captured bare, with A alone and with B alone; a pixel painted by both is a meeting):
+
+| page | 1440: blots (at rest) / rectangles meeting / pixels meeting | 390: the same |
+|---|---|---|
+| `/` | 18 (15) / 0 / 0 | 1 (1) / 0 / 0 |
+| `/forge` | 7 (5) / 0 / 0 | 6 (5) / 0 / 0 |
+| `/compendium/institutions` | 11 (3) / 2 / **1** | 4 (3) / 0 / 0 |
+| `/pricing` | 6 (4) / 0 / 0 | 5 (4) / 0 / 0 |
+| `/about` | 4 (2) / 0 / 0 | 3 (2) / 0 / 0 |
+
+THE ONE PAIR: on `/compendium/institutions` at 1440, THE POINTER ON "Thorpe" beside the chosen "All sizes" in the size filter: 562
+pixels painted by both (the rectangles' overlap 32 by 55 px). The other rectangle pair (a link of the page's foot under the pointer,
+against "All sizes") shares 0 pixels. NO PAIR MEETS AT REST. THE NUMBERS: the two buttons stand 5 px apart (`.cx-filters` gap 5px);
+each patch reaches 18 px past its box on each side (`::before` insets -11px -18px: the calm outline's reach, which an unchosen option
+under the pointer wears as the chosen one does); the hit layers (`lib/blotReach.js`) are cut at the halfway line (3.5 px), the paint
+is not. The size filter carries no `data-blot-set`, so the chosen one stays black rather than grey (BLOT 1 (b)); grey would meet too.
+Pictures `pictures/n5-blots/n5-institutions-filter-{rest,pointer-on-thorpe}-1440.png` (enlarged twice; tool `tools/n5Blots.picture.mjs`).
+THE CURE IS STOPPED AND SENT TO THE CHAIR, nothing built: (i) every place that draws a blot's reach and outline is BLOT EACH 1's
+(`src/styles/blot.css`, `src/styles/blot/`, the generator), a file not this lane's (kept stop (7)); (ii) no small form exists in the
+outline itself: the two patches stand 5 px apart and reach 18 px; holding them apart means cutting both reaches to about 2.5 px on the
+facing sides (the chosen one's at rest as well, or under the pointer of a neighbour), which squeezes each outline's fade onto its
+words. The candidates, and the measure, went to the chair by message.
 
 ## CURES AFTER 13
 
