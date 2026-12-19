@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26, closed at its line on push 30)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -78,7 +78,8 @@ tables or draws changes; codes, never sentences.
 26. TOWN PEOPLE 5: (A) written; (P3) THE GOAL: `3e2a0a336bbd37188bfae71c20a667338b0750de`, sent to the town chair.
 27. (P3) THE PRESENTATION: `3e0a02e224c528f0a101bcc7cb76b576e99253dc`, sent to the town chair.
 28. (P3) THE TIE: `1cbd0943d5fa9b10bf2489f71a0c2d186d3ea4f3`, sent to the town chair.
-29. (P3) THE SECRET: this push, its full sha sent to the town chair.
+29. (P3) THE SECRET: `ee005778e851470dd04719e5dae4adff8cbfab69`, sent to the town chair.
+30. THE CLOSE OF TOWN PEOPLE 5, at its line (past two thirds of its context): STATE only, this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -877,7 +878,8 @@ None.
 
 ## RESUME PLAN
 
-TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A successor on another account starts here alone.
+TOWN PEOPLE 5 CLOSED at its line on push 30 (the goal, the presentation, the tie and the secret built; standing,
+temperament, title and name NOT built). A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
@@ -909,6 +911,31 @@ TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A s
    `temperament` (below: the secret's fit, the presentation's line), `title`, `name` (every line naming the person:
    the removal's own walk of names shows the reach). Each attribute pushed alone with its case (red first: the
    lister answering `not_built`; a plant), its full sha to the town chair. The last one's push ends the turn.
+5a. FOR THE NEXT FOUR (TOWN PEOPLE 5's notes; read, not built). THE PATTERN of the four built: a test file of its own
+   (`tests/domain/townEdit/personAttribute<Name>.test.js`, every fifth person of the fourteen towns, the lister twice,
+   a value and an ask through the door, R1 by the proof, the writer below checked after, the same ask twice), RED
+   FIRST on `not_built`; the attribute added to `LISTERS` and `currentOf`, its step in `apply`; a pool with rows returns
+   them beside the options (`rows`, `pool`); the word added to the `not_built` sweep of `personAttribute.test.js`
+   (signed below); plants on each filter and writer, the file's sha256 equal after; `npx eslint`, `npx tsc --noEmit`
+   (175 errors on the base, none in this file) and `npm run typecheck:domain:strict` (ceiling 1113) before the commit.
+   The helpers to reuse: `goalCandidates` and `dealGoalPart` (a goal part dealt again under what changed above it),
+   `presentationRows` (the presentation's rows; reads the traits for an untitled face's line), `secretRows` (reads the
+   temperament through `admitsSecretRow`), the `asked` list (the very rare secrets asked again), the change's stream
+   (`base.fork(value-<v> | ask-<n>)`). STANDING: not yet measured which fields the site prints as the standing (the
+   card's `influence`, `power`, `importance`, the structural lines of `npcStructure.js`); measure first. TEMPERAMENT:
+   the card's `personality` holds `dominant`, `flaw` and `modifier` (drawn at birth by `generateReligionType`); by the
+   owner's word (1) every key the site PRINTS is an attribute of its own or named here as carried under one: measure
+   which the person's page prints and say so before building; below it: the secret's fit (`admitsSecretRow`, a venal
+   secret beside a principled temperament: the misfit settle, `settleMisfitSecrets`, is its writer), the untitled
+   face's "How they deal" line (`dealingLineFor`, then `dealingLinesOfTown`), the PERSONALITY goals (`goalCandidates`
+   reads the cluster of flaw, then dominant, then modifier), the tie's kind (`computeRelTension` reads personalities:
+   the tie's writer would draw it again). TITLE: the face's title keys the presentation's and the secret's title rows,
+   the hook pool and the goal's crisis bucket (`faceOfRole`); a measure of what a title change reaches first. NAME: the
+   town chair's word (3): MEASURE FIRST, on the fourteen towns, how many stored lines name a person, by kind of field
+   (the removal's measure `scripts/m-remove.mjs` and its walk `removePerson.js :: names`/`wholeNameTest` are the model),
+   and SEND THE COUNT to the town chair before building; the typed name's bound is A4's (`addPerson.js ::
+   TYPED_NAME_MAX`, the format and control refusals, the civility guard); every line naming the person follows the new
+   name by the removal's own walk, else is listed in `left` by code.
 5b. THE TOWN CHAIR'S WORD OF 02:52 UTC on 2026-12-19 (it read push 23 whole: (P3)'s first part STANDS; choices 27
    and 28 STAND): build the other eight in the order above, each pushed alone, its sha to the town chair in one line,
    NO turn end between them; end the turn only at a find that needs its word, at the line, or after the last. (1)
