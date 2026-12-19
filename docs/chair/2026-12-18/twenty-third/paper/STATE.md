@@ -6,6 +6,9 @@ merge's third round). Seated by the twenty-third chair; start file
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
 PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 07:09 UTC: P6 (the parchment on every paper) in this push; unit (3) pushed at `9e02bd5a1fb9`. Before: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
 `3d0ebb35b75c`; the combined copy merged at `3c42b4742b95` and P5 (the long fade on reading pages) in this push.
+PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating message's point 5 is its order: units (2) to
+(6), see RESUME PLAN). Unit (2): ONE PLAIN MERGE of the combined copy at `8b5130350a1a`: the lane's tip was its ancestor,
+so the merge is a fast-forward; no file met.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -413,6 +416,25 @@ page's size. CHOSEN: (b).
 Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+0. PAPER 3'S ORDER (the chair's word of 09:12 UTC on 2026-12-19, newer than everything below; the chair holds it in
+   `seats/` on its record). Build what is written and nothing beside it; a gap is closed by the smallest thing, named
+   FOR STRIKING. Each unit pushed alone, fast track, pictures from the BUILT site at 1440 and 390, old beside new.
+   (2) DONE: one plain merge of the combined copy at `8b5130350a1a` (a fast-forward).
+   (3) MEASURE ONLY: a settlement's page its own edge by a paper layer of its own outside the card's clip, painted once;
+   scroll measure as in (4) below, base beside candidate as an injected sheet; if the candidate's p95 or its frames over
+   33 ms pass the base's by more than a tenth, build nothing of it.
+   (4) MEASURE, THEN BUILD: P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
+   a painting): the census by the measure of straightness in one table, then each that shows a straight run takes an
+   edge of its own (long fade, soft tear, no two alike, words never on thinned paper, contrast held). A paper on a
+   settlement's page and the bookmark's box wait for (5).
+   (5) AFTER EDIT MODE STANDS IN THE COMBINED COPY (the chair names the sha after merge 16 by message): one plain merge;
+   then, if (3) allowed, a settlement's page its own edge and the bookmark's box its own edge
+   (`src/components/OutputContainer.jsx` and `src/components/organic/dossierRail.css` by the smallest lines, FOR THE
+   MERGER; no tab file; the bookmark's actions, links and folds unmoved by a pixel); the scroll measured again; pictures
+   (one saved settlement at 1440 and 390, two side by side, a made draft at `/forge`); MEASURE ONLY the two inline
+   grounds of `OutputContainer.jsx`.
+   (6) LAST: every page's paper, old (`8b5130350a1a`) beside new, each with its longest straight run, one contact sheet.
 
 1. Read COMMON (twentieth, with the twenty-first, twenty-second and twenty-third beside it), the start file
    (`prompts/START-PAPER-1.txt`), Z-14 and every later Z entry naming PAPER on `lane/chair-2026-11-08`. Fast-forward to
