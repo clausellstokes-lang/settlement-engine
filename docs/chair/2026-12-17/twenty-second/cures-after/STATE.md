@@ -128,7 +128,7 @@ it rules.
 THE CHAIR'S WORD OF 15:58 UTC (by message): push 86 STANDS. MERGE 18 TAKEN INTO THE LANE BY ONE PLAIN MERGE (clean), commit `e152ef6892f4`.
 THEN, EACH ITS OWN PUSH, IN THIS ORDER: (1) `deepCraftKillList`: no ceiling raised; the edit kit's two borderRadius and two boxShadow
 resets taken out where the shared drawing gives none (a reset the look needs: STOP with file and line); rgba lowered to 115: DONE, push 87
-(with the merge). (2) `publicIdentitySingleRender`: the two self-view readers (`AccountMenu.jsx`, `App.jsx`) added to the manifest by its
+(with the merge). (2) DONE, push 88: `publicIdentitySingleRender`: the two self-view readers (`AccountMenu.jsx`, `App.jsx`) added to the manifest by its
 own idiom, each with its reason; if either draws the circle for anyone but the signed-in member: STOP; the chair reads it whole. (3)
 `wordsBuildC.pins`: re-pin only with proof in STATE that the register's change since the pin is the re-keyed row alone and no word on a
 screen moved; else STOP. (4) `sourceCitationIntegrity`: delete the cleared baseline row (a shrink); no other lane's note written; the
@@ -742,7 +742,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 87 | `e152ef6892f4`, (this commit) | CURES AFTER 17: merge 18 taken by one plain merge; (33) (1) `deepCraftKillList`: the edit kit's two radius and two shadow resets out (the shared button gives none), rgba ceiling 118 to 115 |
+| 88 | (this commit) | CURES AFTER 17: (33) (2) `publicIdentitySingleRender`: two self-view readers added to the manifest, each with its reason (security class: read whole by the chair) |
+| 87 | `e152ef6892f4`, `e0f2dcfd44df` | CURES AFTER 17: merge 18 taken by one plain merge; (33) (1) `deepCraftKillList`: the edit kit's two radius and two shadow resets out (the shared button gives none), rgba ceiling 118 to 115 |
 | 86 | `6491d027c14b` | CURES AFTER 17: (33), the launch switch's four test files: `launchControlsShown` drawn in their harness, as 21 other files have it (6 cases red on merge 18 and on the lane, green after) |
 | 85 | `25e2a6957f90` | CURES AFTER 17: (31), security class: a plain fault, no more; the Library's own read right after each fresh save's stamp (one new lazy file); red first, plants; first paint unchanged |
 | 84 | `98d49014baa2` | CURES AFTER 16: STATE alone: the close; (31)'s cure stopped by message, nothing of it pushed; (33) for a successor with the About reds named |
@@ -1468,6 +1469,11 @@ lose `borderRadius: undefined` and `boxShadow: undefined`. THE SHARED DRAWING GI
 `.ek-mark` that the inline value would now override; so the marks draw as before (no picture owed). The rgba ceiling lowered 118 to 115
 (FORGING 1's `PipelineReveal.jsx` -2, PAPER 3's `SimulationDrawer.jsx` -1), a tightening. borderRadius 46 to 44 and boxShadow 50 to 48,
 their ceilings unchanged. Red on merge 18 (3 of 4), green after (4 of 4); the nine security files that mount the kit's marks, 89 of 89.
+PUSH 88, (33) (2) `publicIdentitySingleRender` (the chair's ruling of 15:58 UTC; security class by guarantee, read whole by the chair
+before it is taken): two rows added to the test's manifest of avatar readers, in its own idiom, each with its reason: `src/App.jsx` (it
+reads the signed-in member's own pointer from the store and hands it to the header's account menu; it draws nothing) and
+`src/components/AccountMenu.jsx` (the account menu's own circle, the signed-in member's self-view, through the one renderer). CHECKED
+FIRST: each serves the signed-in member's own circle alone. Nothing else moves. Red on merge 18 (1), green after (5 of 5); lint clean.
 ## CURES AFTER 16
 
 PUSH 80, (5c), EVERY LETTER ON THE INK (the chair's words of 12:15, 12:32 and 13:02 UTC, word for word in the RESUME PLAN). ALL ON THE

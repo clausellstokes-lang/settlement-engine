@@ -53,6 +53,10 @@ const AVATAR_READERS = Object.freeze({
     'The account self-view header, which renders through PublicAvatar.',
   'src/components/AccountPage.jsx':
     'Owns the auth-refresh call whose payload carries avatarUrl through setAuth.',
+  'src/App.jsx':
+    'Passes the signed-in member\'s own pointer from the store to the header\'s account menu; it draws nothing itself.',
+  'src/components/AccountMenu.jsx':
+    'The account menu\'s own circle: the signed-in member\'s self-view, rendered through PublicAvatar.',
   'src/lib/accountData.js':
     'THE DATA-RIGHTS EXPORT (§4). Deliberately NOT routed through publicIdentityOf: '
     + 'an export is the user asking for their OWN data, so it must carry their image '
