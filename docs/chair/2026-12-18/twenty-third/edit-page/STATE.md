@@ -191,6 +191,17 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   skipped. In the built site at 1440 and 390: one row, the two rules from 265 to 905 and from 29 to 361, Bold pressed on the
   blot. MSL, EPS, makerCommunity, the locked share, the words, the a11y walker and wave, lucide: green; `errorCopyBaseline` (2)
   and `oneList` red as on the base, naming no file of this unit. Pictures `pictures/description-*.jpg` (twelve).
+- UNIT D's CURES (the chair, 00:10 UTC), BUILT: (1) THE AREA AT REST IS FOUR LINES TALL: measured in the built site, the site's
+  floor for a focusable thing (`a11y.css`, `[tabindex]:not([tabindex="-1"]) { min-height: 24px }`) outranked the one class that
+  gave 5rem, so the area stood one line tall; the least height is now set through the form and the field
+  (`.ms-form .ms-desc .ms-desc__area`, six em and its padding: four lines at 1.5), 101 px in the built site at both widths; it
+  grows with the words to its own scroll. (2) "Could not save. Try again." in one picture was the staging's: the local build
+  has no server, so the form's keep of a field (900 ms after typing stops) fails; typing alone raises it, no tool's press does.
+  Retaken without it. (3) FOCUS ONE WAY: the area's `outline: none` taken out; it shows the site's ring as the Summary does
+  (measured: the same ring on both); its rule still darkens beside it. Two cases in `makerDescriptionPaper` (9 of 9), each red
+  first on `ba1c9441`, a plant each (the least height on one class; `outline: none` put back), the sheet's sha256 equal after.
+- (6) THE PICTURES RETAKEN: twenty-four window captures at 1440 and 390 (`pictures/desk-*`, `pictures/phone-*`), the Description's
+  six among them; README section.
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -476,7 +487,7 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT PAGE 3 AT WORK: U3r `97cf7092`, UNIT M `500c79ac`, UNIT D (this push), all with the chair for reading. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
+EDIT PAGE 3 AT WORK: U3r `97cf7092`, UNIT M `500c79ac`, UNIT D `ba1c9441`, its cures and (6) the pictures (this push), with the chair for reading; the ask before U4 sent with this push. Built and pushed before it: EDIT PAGE 1 through U2g; EDIT PAGE 2 U2h `07bb8193`, U2i `07c0a5e3`, U2j `9836ed80`,
 U2k `ce72eb40` and its two cures `385828f2` (U2g, U2h, U2k and its cures with the chair for reading). EDIT PAGE 3: U3r, the readers'
 side with G-P1's pin (this push), with the chair for reading.
 
@@ -488,16 +499,10 @@ side with G-P1's pin (this push), with the chair for reading.
    outside the tree that imports the repository's config, sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'`,
    traces off, one worker, the first web server with `cwd` set to the checkout: `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
-2. NEXT, after the chair's message on UNIT D: (6) THE PICTURES RETAKEN (with the Description as UNIT D draws it) at 1440 and 390 from the built site, each a window's capture (never the whole page), with the
-   U2i questions open and closed, the U2h lines standing, scrolled clear of the fixed bars. Build `npx vite build --mode e2e
-   --outDir <scratch>`, serve `npx vite preview --mode e2e --outDir <scratch> --port 4319`, sign in by `settlement_mock_auth`,
-   forge and save a town, stage states in `dnd_settlement_saves` (`unlisted_slug`, `is_public`, `public_slug`,
-   `gallery_share_dm`, `access_state: 'inactive_plan'`), open `/settlements/<id>?share=open` or `/settlements`. The readers'
-   pages (U3r) were pictured from a build configured with `VITE_SUPABASE_URL=https://mock.supabase.co`,
-   `VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e`, `VITE_E2E_LOCAL_DATA=false`, the mock host routed in the browser
-   (`get_gallery_dossier` and `get_unlisted_dossier` answered from a cut record; `e2e/support/pageProof.js :: stubGalleryBackend`
-   is the pattern), opened at `/gallery/<slug>`.
-3. THEN U4 (the switch in step with the eyes): FIRST ask the chair, by message, for the particulars of a secret's own eye, and end
+2. DONE: (6) the pictures retaken (this push). The picture scripts were scratch and are lost with the container; the staging is as
+   the README says (local-data build, `settlement_mock_auth`, a town forged and saved, fields staged in `dnd_settlement_saves`, the
+   plan's lock as both `accessState` and `access_state`, the narration as `aiData.narrativeMode = 'narrated'`).
+3. NEXT: U4 (the switch in step with the eyes): the chair was ASKED for the particulars with this push; wait for its answer. FIRST ask the chair, by message, for the particulars of a secret's own eye, and end
    the turn. A secret's eye is read by ONE reading on the server and in the kit (ruled after EDIT PAGE 2 closed); U4 reads the eyes
    through the kit's one function alone (`secretEyeState`, `sharingWayOf`, `secretsSwitchOf` in `editKitState.js` on the kit's
    lane, read at its tip by name), never by a reading of its own. Then U5 (Import hidden on a Gallery settlement's page while

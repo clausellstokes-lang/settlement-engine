@@ -44,7 +44,8 @@ not pictured apart.
 
 ## The Description on the paper (EDIT PAGE 3, UNIT D; 18 December 2026)
 
-`description-<before|after>-<empty|typed|bold>-<1440|390>.jpg`, window captures of the Sharing form from the BUILT site
+`description-before-<empty|typed|bold>-<1440|390>.jpg` (the AFTER pictures of `ba1c9441` were taken out: the chair's three cures
+of 00:10 UTC changed the area; the after pictures are now `desk-description-*.jpg` and `phone-description-*.jpg`, below), window captures of the Sharing form from the BUILT site
 (local data, a test maker by the browser seam), before the unit (its parent, `500c79ac`) and after it, each with the
 Description empty, with words typed, and with the first word made bold and the caret left in it (Bold pressed). Before: the
 old editor, a box with its own ground, its tools as words, its count in a strip. After: the writing area on the paper with
@@ -53,3 +54,15 @@ right in the Summary's count's form. In the `typed` pictures the area's rule is 
 Measured in the browser at both widths after the unit: the eight tools on one row, none hidden; the tools' rule and the area's
 rule start and end at the same place (1440: 265 to 905; 390: 29 to 361); the area draws no line but the rule beneath and no
 ground of its own; Bold pressed reads as pressed and is the blot.
+
+## The pictures retaken (EDIT PAGE 3, the RESUME PLAN's (6), after UNIT D's cures; 19 December 2026)
+
+Every `desk-*.jpg` (1440 by 900) and `phone-*.jpg` (390 by 844) above is retaken from the BUILT site at `UNIT D`'s cures, each a
+window's capture scrolled clear of the fixed bars, the states STAGED as before in the browser's own saves (the private link,
+the listing, the narration, the plan's lock). The same names as before, and three new:
+`desk-description-empty.jpg`, `-typed.jpg` (three lines, so the area's height shows), `-bold.jpg` (the first word made bold,
+the caret in it, Bold pressed on the blot, the area holding the focus and showing the site's ring), and the same at `phone-`.
+The local build has no server to keep a field, so the form's own failure line would stand after a field's keep runs (about a
+second after typing stops): the Description's pictures are taken before it runs, and no picture shows that line.
+Measured in the same run at both widths: the area at rest 101 px tall (four lines and its padding); the area holding the focus
+carries the same ring as the Summary (solid 3 px, the house's gold, 2 px off).
