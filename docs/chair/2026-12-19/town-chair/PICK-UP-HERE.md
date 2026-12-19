@@ -100,6 +100,13 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
 
 ## 5. What is ordered and not built; what waits, and on whom
 
+- NOW (TC-27, the newest word; it governs over the older lines below): TOWN PAGES 3 on the pages' lane. BUILT AND
+  STANDING by THE CHAIR's read: the crises' page (36b820540b55) and the "Changed" fold with the retakes (2b165fe6f08d).
+  ITS QUEUE, one unit sent at a time by the town chair: (1) the trade goods' page (in work; THE CHAIR opened
+  EconomicsTab.jsx for three lines, TC-24); (2) THE CHAIR's measure of TC-26, BY MESSAGE ONLY (its content is in no
+  pushed file: a successor asks THE CHAIR for it); (3) the seam of weight (TC-27 point 2); (4) the doubled
+  "Infrastructure" link (TC-25); (5) a new person and a person's one page.
+
 - ON THE PAGES, in this order (TC-18 points 3 to 5; TC-20): the check on Save's ink is DONE AND STANDS (TC-20 point 3);
   THE CRISES' PAGE (the first unit of TOWN PAGES 3, seats/SEAT-TOWN-PAGES-3.txt), its plus RULED BY THE CHAIR (one plus mark at the top of CrisisTab.jsx for the
   maker alone, no heading, no new line a reader sees; the page listed for the maker where the town holds no crisis; a
