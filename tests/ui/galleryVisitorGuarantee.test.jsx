@@ -228,8 +228,9 @@ describe('each control the ruling moves or renames', () => {
   test('(53) no lower sheet and no "Comments" tail: the Community tab\'s pages are handed to the dossier, in order', async () => {
     const c = await page(SIGNED_IN, { ...FIXTURE, moreByCreator: [{ slug: 'zq-other', name: 'Zqother Town', tier: 'village' }] });
     const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
-    expect(links[0][0]).toBe('Top');
-    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Top" is asserted on the line above
+    // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's word of 2026-12-19, "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
+    expect(links[0][0]).toBe('Pages');
+    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Pages" is asserted on the line above
     expect(c.container.querySelector('.gv-sheet')).toBeNull();
     const visit = handed.at(-1).rail.visit;
     expect(visit.tail ?? null).toBeNull();

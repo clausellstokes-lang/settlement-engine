@@ -198,7 +198,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'In crisis': 'src/components/library/LibraryToolbar.jsx',
   // The Library card's menu, and the rail's actions on a settlement's page (a Gallery settlement's among them).
   'Actions': ['src/components/settlements/SettlementCard.jsx', 'src/components/organic/DossierRail.jsx'],
-  'Top': 'src/components/organic/SectionList.jsx',
+  'Pages': 'src/components/organic/SectionList.jsx',
   'Import': 'src/components/gallery/GalleryDetail.jsx',
   'Like': 'src/components/gallery/GalleryDetail.jsx',
   'Add yours': 'src/components/gallery/ReadersSay.jsx',
@@ -431,7 +431,8 @@ function Reference() {
     ]},
     ...DOSSIER_TAB_SECTIONS.map((s, i) => (i === 0 ? { ...s, lead: 'Read a dossier',
       // TABLE-2 row 4, ruled by the chair at 10:19 UTC on 2026-12-16.
-      leadLine: <>Use the bookmark to go to any section. <Q>Top</Q> goes back to the tabs.</> } : s)),
+      // The list's first entry renamed "Pages" (EDIT TABS 3, unit J5, the owner's word of 2026-12-19; was "Top").
+      leadLine: <>Use the bookmark to go to any section. <Q>Pages</Q> goes back to the tabs.</> } : s)),
     // TABLE-2 row 7, ruled at 10:19 UTC: a Gallery settlement's last group (OutputContainer.jsx COMMUNITY_GROUP), apart from
     // the dossier's four that the list above mirrors.
     { heading: 'Community', caps: 'Community', rows: [

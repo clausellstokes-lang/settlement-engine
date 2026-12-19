@@ -170,7 +170,8 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     expect(container.querySelectorAll('nav.lk-sl-list ol ol, nav.lk-sl-list ul').length).toBe(0);
     expect(container.querySelector('nav.lk-sl-list').textContent).toBe(TOP_LABEL + list.map((e) => e.words).join(''));
     const top = container.querySelector('nav.lk-sl-list ol > li:first-child a');
-    expect([top.textContent, top.getAttribute('href'), top.getAttribute('aria-current')]).toEqual(['Top', TOP_HREF, null]);
+    // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
+    expect([top.textContent, top.getAttribute('href'), top.getAttribute('aria-current')]).toEqual(['Pages', TOP_HREF, null]);
     const jumps = container.querySelectorAll('.lk-sl-jump');
     expect(jumps.length).toBe(1);
     expect(jumps[0].querySelector('label .lk-sl-jump__label').textContent).toBe(JUMP_LABEL);

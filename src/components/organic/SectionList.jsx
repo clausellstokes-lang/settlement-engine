@@ -47,8 +47,9 @@ import './sectionList.css';
 /** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
 export const JUMP_LABEL = 'Jump to';
 /** The list's first entry, the page's very top (X-2 point 3 (b) (ii)): never the current entry. Its address is the one the
- * browser itself reads as the document's top (`#top`, no element carries it). */
-export const TOP_LABEL = 'Top';
+ * browser itself reads as the document's top (`#top`, no element carries it). Its words "Pages" (EDIT TABS 3, unit J5, by the owner's words of 2026-12-19, "And a common section link called Tabs which shoots it to the very top" and "Tabs should be renamed to pages";
+ * was "Top"). */
+export const TOP_LABEL = 'Pages';
 export const TOP_HREF = '#top';
 /** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
 export const LIST_MIN = 4;
@@ -287,7 +288,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     setMarked(current());
   };
 
-  /** "Top": the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
+  /** "Pages", the first entry: the page goes to its very top as the list's own jumps move (the page's own scroll behaviour, so reduced motion is
    * honoured), the address unchanged, and the keyboard's focus goes to the selected tab of the panel the list stands in. */
   const toTop = () => {
     st.current.pick = -1;

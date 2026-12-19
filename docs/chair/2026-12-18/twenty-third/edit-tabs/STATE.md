@@ -546,6 +546,16 @@ Pictures: `pictures/section-links/` with its README (old is this lane's base `93
 
 ## WORDS, old beside new
 
+- (J5, the chair's DECIDED of Z-13 point 3, the owner's words of 2026-12-19 "And a common section link called Tabs which shoots it to
+  the very top" and "Tabs should be renamed to pages") THE LIST'S FIRST ENTRY, in the box and in the phone's "Jump to" menu: old
+  "Top", new "Pages"; it goes to the page's very top as before (`TOP_LABEL`, `src/components/organic/SectionList.jsx`). THE GUIDE'S
+  LINE that names it (`src/components/HowToUse.jsx`, TABLE-2 row 4): old "Use the bookmark to go to any section. Top goes back to
+  the tabs." new "Use the bookmark to go to any section. Pages goes back to the tabs."; its register row of the word re-keyed
+  'Top' to 'Pages'. The rest of that line ("goes back to the tabs") is unchanged: ASKED OF THE CHAIR whether it should now say
+  pages. The pins of the word moved in the same commit: `tests/ui/sectionListLive.test.jsx` (R1's first entry),
+  `tests/ui/galleryVisitorGuarantee.test.jsx` (53), `e2e/section-list-top.spec.js` (three pins; not run here, no browser case was
+  run for this word).
+
 - No new line. The marks' names are the kit's ("Hide {part}", "Show {part}", "Edit {part}"), the part named as the page prints it:
   the person's name ("Hide Alda Reeve", "Edit Alda Reeve"); a person with no name reads "person" (none in the generator's output).
 - Overview: a tension named as on History, by its kind's word ("Hide Economic"); a conflict by its head as this tab prints it
@@ -669,7 +679,7 @@ by message only: sent; nothing of them is in any pushed file and none goes into 
    from the command's output.
 4. J5, THE SECTION LINKS ON EVERY DOSSIER PAGE: BUILT AND PUSHED (its section above). If the chair rules on the pages that print no
    part or on the Sharing page's U4-B, take that push by a plain merge only when the chair names its sha, and run
-   `tests/ui/dossierSectionLinks.test.jsx` with the page's cases.
+   `tests/ui/dossierSectionLinks.test.jsx` with the page's cases. The first entry's word "Pages": BUILT (WORDS below).
 5. THE PAGE'S NEXT UNIT (a small change of the History tab's annals, with pictures): taken by a plain merge only when the chair
    names its sha.
 6. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
