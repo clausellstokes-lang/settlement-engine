@@ -1388,3 +1388,8 @@ town chair's bounds rules otherwise.
   - 1. THE CHAIR's word of 19:09 UTC, by message: "the secret line: drawn on the maker's own editing page alone; no reader's
     page and no preview draws a word of it; read by the chair by message", PASSED, pushed as it stands, named by that
     label alone in every pushed text. Sent to TOWN PAGES 6 as an interrupt.
+- **TC-80 THE SECRET LINE PUSHED** (written 19:15 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 881ce3fcf846bc8f1c7e1ade3b64d0c2ac4c7af9 (TOWN PAGES 6, push 6): "the secret line: drawn on
+    the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the chair by
+    message". Checked by the town chair against THE CHAIR's conditions: the label alone in pushed prose. Told to THE
+    CHAIR. Next and last: "Defence" with the pictures.
