@@ -192,8 +192,8 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 | (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
 | (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
-| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | STOPPED at the golden (below); the other stored figures measured: none moves |
-| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
+| (b3) the golden and every other stored figure | DONE by the chair's word (c) of 12:41: no golden on this lane; the 50 keys listed FOR THE OWNER'S SIGNING below; re-recorded nothing, no shift record, no door touched; no other stored figure moves (measured, below) |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site; the built sizes old beside new | STOPPED on the built size (below); the pictures not taken |
 
 FOR STRIKING (the smallest thing where the order left a gap):
 - (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
@@ -279,6 +279,79 @@ THE STOP AT (b3), measured on `bb7ef25bb3f6` against (b1)'s tip `06fff8b1d89a` (
   worldFactRederive 1); no case changes. So no other stored figure is found to move; re-recorded: nothing. Not measured
   here: the built sizes (the build is made for (b4)'s pictures) and `e2e/fixtures/` (browser cases, not run).
 - Sent to the chair; (b3)'s golden and (b4) wait for its word.
+
+THE STOP AT (b4), THE BUILT SIZE (kept stop 4, a ceiling that would rise), measured by `npm run build` on (b1)'s tip
+`06fff8b1d89a` (a worktree outside the tree) and on `bb7ef25bb3f6`, the first-paint closure read from `dist/index.html`'s
+module script through every static import (`<scratch>/closure.py`, the vendorPdfLazy method):
+- before the step: 8 files, 1,325,518 B raw, 415,344 gzip (content-identity, data, engine-core, index, kernel and the
+  three vendor chunks);
+- after the step: 24 files, 4,887,850 B raw, 1,432,041 gzip: THE WHOLE ENGINE GOES EAGER (engine, data-lazy,
+  coherence-lazy, engine-core-lazy, custom-registry, custom-schema, the fortune and trouble laws and others).
+- THE CAUSE: `vite.config.js :: computeEngineSharedDomain` files into EAGER engine-core every domain module a generator
+  imports; the pass's import adds exactly this lane's four files (`townWeight.js`, `weightIncomeLines.js`,
+  `weightSizes.js`, `weightWorking.js`), and their imports tie engine-core to the lazy chunks.
+- A CURE TRIED, NOT COMMITTED (`vite.config.js` restored, sha256 equal): the four added to
+  `ENGINE_SHARED_DOMAIN_EXCISIONS` and pinned to a chunk of their own (`town-weight`) beside the trouble law's pin
+  (5 lines): first paint 8 files, 1,326,054 B raw, 415,368 gzip (+536 raw, +24 gzip against before). `vite.config.js` is
+  neither this lane's nor under the two folders; sent to the chair.
+
+## FOR THE OWNER'S SIGNING
+
+- THE GOLDEN MASTER (`tests/fixtures/generator-golden-master.json`): red on all 525 rows on the combined copy before
+  this lane's step ("HELD FOR THE ONE SIGNING", the merger's record). THIS LANE'S STEP MOVES EXACTLY THESE 50 ROWS
+  (hashes before at `06fff8b1d89a` and after at `bb7ef25bb3f6`, `scripts/b3-hash-all.mjs`), the same 50 keys as
+  `tables/dry-run-all.md`; they wait for the one signing with the other 475. The chair's word of 12:41 UTC withdrew
+  the earlier word that they be re-recorded on this lane.
+  - `village|germanic|forest|isolated|civilized|golden-master-v3`
+  - `village|latin|forest|isolated|civilized|golden-master-v3`
+  - `village|celtic|forest|isolated|civilized|golden-master-v3`
+  - `village|arabic|forest|isolated|civilized|golden-master-v3`
+  - `village|norse|forest|isolated|civilized|golden-master-v3`
+  - `village|slavic|forest|isolated|civilized|golden-master-v3`
+  - `village|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `village|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `village|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `village|steppe|forest|isolated|civilized|golden-master-v3`
+  - `village|greek|forest|isolated|civilized|golden-master-v3`
+  - `village|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `town|germanic|forest|isolated|civilized|golden-master-v3`
+  - `town|latin|forest|isolated|civilized|golden-master-v3`
+  - `town|celtic|forest|isolated|civilized|golden-master-v3`
+  - `town|arabic|forest|isolated|civilized|golden-master-v3`
+  - `town|norse|forest|isolated|civilized|golden-master-v3`
+  - `town|slavic|forest|isolated|civilized|golden-master-v3`
+  - `town|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `town|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `town|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `town|steppe|forest|isolated|civilized|golden-master-v3`
+  - `town|greek|forest|isolated|civilized|golden-master-v3`
+  - `town|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `city|germanic|forest|isolated|civilized|golden-master-v3`
+  - `city|latin|forest|isolated|civilized|golden-master-v3`
+  - `city|celtic|forest|isolated|civilized|golden-master-v3`
+  - `city|arabic|forest|isolated|civilized|golden-master-v3`
+  - `city|norse|forest|isolated|civilized|golden-master-v3`
+  - `city|slavic|forest|isolated|civilized|golden-master-v3`
+  - `city|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `city|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `city|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `city|steppe|forest|isolated|civilized|golden-master-v3`
+  - `city|greek|forest|isolated|civilized|golden-master-v3`
+  - `city|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|germanic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|latin|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|celtic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|arabic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|norse|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|slavic|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|east_asian|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|mesoamerican|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|south_asian|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|steppe|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|greek|forest|isolated|civilized|golden-master-v3`
+  - `metropolis|mediterranean|forest|isolated|civilized|golden-master-v3`
+  - `town|germanic|plains|isolated|civilized|golden-master-v3`
+  - `town|germanic|plains|none|civilized|golden-master-v3`
 
 ## RESUME PLAN
 
