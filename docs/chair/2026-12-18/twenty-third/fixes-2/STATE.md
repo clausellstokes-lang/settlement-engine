@@ -3,7 +3,7 @@
 Lane `lane/fixes-2-2026-12-19`, made at the seventeenth merge `e194d5ee4a664675130be0dfd1dfc492131a8cfe`. The table built
 from is FIXES.md at `46e94ce556223b12da93b9c1a4da7dac0877f952` on `lane/census-2026-12-19` (never changed here). Start
 file `docs/chair/2026-12-18/twenty-third/prompts/START-FIXES-2.txt` on the chair's record (sha256 `4241da34...d858`,
-matched). Written 14:29 UTC on 2026-12-19; class (iv) and the chair's Z-27 added 14:53 UTC.
+matched). Written 14:29 UTC on 2026-12-19; class (iv) added 14:46 UTC; the chair's rulings to 14:53 UTC added 14:58 UTC.
 
 ## WHAT IS BUILT
 
@@ -29,33 +29,54 @@ plate's two lookups by name keep their anchor as `(^|, )Account menu`): `tests/c
 Pictures, old beside new, device scale 1: `pictures/iii-go-to-dialog-{1440,390}-{old,new}.png`. The other rows change
 spoken names only; nothing on their pages is drawn differently.
 
-CLASS (iii) STANDS (the chair's Z-27 point 8, read 14:37 UTC). One row is a money row's spoken name (the credits row,
-iii-52): read first by the chair; from now on a money row comes to the chair as a STOP first.
+CLASS (iii) STANDS (the chair, 14:37 UTC; Z-27 point 8). The credits row (iii-52) is a money row's spoken name: read
+first by the chair, it stands; FROM NOW ON A MONEY ROW COMES TO THE CHAIR AS A STOP FIRST.
 
-### Rows of (iii) not built, as the chair ruled them (Z-27 point 8)
+### Rows of (iii) not built, as the chair ruled them
 
 - iii-12, iii-23, iii-24, iii-25, iii-26: page names are proper names and keep their capitals: NOT A FIX, for striking.
-- iii-39: needs a guard's register row: NOT NOW.
-- iii-48 to iii-51: the money fields of the account's caps: NOT NOW, held for the owner.
+- iii-39: needs a guard's register row: NOT NOW, held, for striking.
+- iii-48 to iii-51: money fields (the account's AI caps): NOT NOW, held for the owner (the chair's correction of 14:43).
 - iii-56: on a page ruled out: OUT.
 - NOTHING TO BUILD (FOR STRIKING): iii-42 (the field's spoken name already is its printed words, less the mark);
   iii-54 (the field's printed label is "Name", and its spoken name is "Name"); iii-9 with v-14 (the map is tabled, and
   the words are not in the source).
 - iii-27: no fix proposed by the table.
 
-### Class (iv): the marks (push 2, then reverted by push 3)
+### Class (iv): the marks (push 2, reverted by push 3, restored by push 4)
 
-THE CHAIR'S RULING: the marks in one form, THE STRAIGHT ONE (Z-24 point 7, the start file, Z-27 point 8; FOR STRIKING).
-Push 2 (`68483706cd4a12f6ac6af7ca11cc31f27377653b`) misread it and turned straight apostrophes curly in iv-32, iv-34,
-iv-35, iv-39, iv-40 and iv-41. Push 3 reverts it whole by a new commit (`git revert`, no forced push): every file of the
-product stands as at push 1 (`97be6a9069e0fbdaf791de676079218cadf3947d`), checked by diff.
+THE CHAIR'S RULING, CORRECTED BY ITSELF AT 14:53 UTC: the marks take ONE form, THE CURLY ONE, wherever a name is drawn
+or spoken (FOR STRIKING): the census counted curly in 106 rows and straight in 31, so the smallest change makes the 31
+curly. Its earlier word (Z-24 point 7, the start file, Z-27 point 8) said the straight form; push 3
+(`74ea900b87d1b03841fd07874cbd0d3b4a9aef19`) reverted push 2 on that word, and push 4 restores push 2 whole by a new
+commit (no forced push). Class (iv) at push 2 (`68483706cd4a12f6ac6af7ca11cc31f27377653b`) STANDS (the chair, 14:53).
 
-Every quote row the table marks TAKEN (iv-31, 32, 34, 35, 36, 39, 40, 41) turns a straight mark curly. Under the straight
-form each of them already stands in the one form: NOTHING TO BUILD. The table proposes no row that turns a curly mark
-straight (it counted 106 rows of curly marks and proposed the other way), so none is built: the chair's word is asked.
+| row(s) | where | old | new |
+|---|---|---|---|
+| iv-32 | the Guide, the forced institution's note, `src/components/HowToUse.jsx` | "the world's rules", "the settlement's other text" | "the world’s rules", "the settlement’s other text" |
+| iv-40 | the Guide, the Power entry | "the people's standing" | "the people’s standing" |
+| iv-41 | the Guide, the Realm entry | "the region's Pulse" | "the region’s Pulse" |
+| iv-35 | Create's Basic form, a preset, `src/components/generate/characterPresets.js` | "Merchants' haven" | "Merchants’ haven" |
+| iv-34, iv-39 | the Founders' Hall page's title, `src/lib/routes.js` (the Go-to dialog's row and its spoken name) | "The Founders' Hall" | "The Founders’ Hall" |
+| the chair's word, 14:53 ("curly in every place") | the chair's line field's spoken name, `src/components/account/FounderChairBio.jsx`; the page's description for search engines, `src/lib/seo.js`; the subject of a letter asking for a chair, `src/lib/foundersHall.js` (push 4) | "Founders' Hall" | "Founders’ Hall" |
 
-- iv-43 (the American spelling): the table's new word ("analyzt") is a slip; "analyst" is already the American
-  spelling, and the line is the Pricing page's: NOT BUILT.
+Cases moved: `tests/components/forcedHouseHelp.test.jsx` (the Guide's line, with a note);
+`tests/components/createBasicCensus.expected.json` and `tests/components/createAdvancedCensus.expected.json` (the
+preset's printed and spoken name, four and ten places; the two stored lists hold controls' words and carry no notes,
+so the note is here; edited by hand, not re-recorded); push 4: `tests/components/founderChairBio.test.jsx` (five lookups,
+one note) and `tests/lib/foundersHall.test.js` (with a note).
+
+Pictures, old beside new, device scale 1: `pictures/iv-guide-{forced,power,realm}-{1440,390}-{old,new}.png` (crops at
+the changed lines), `pictures/iv-create-basic-*`, `pictures/iv-go-to-dialog-*` (its new picture also carries class
+(iii)'s change).
+
+### Rows of (iv) not built
+
+- iv-36 ("Monster hunters' lodge"): the presumed-things register banks the literal; the curly form leaves its row stale,
+  so the register would have to change: NOT NOW, held, as the chair ruled iii-39's kind.
+- iv-31: a settlement's page: NOT NOW (the chair, 14:37).
+- iv-43: the table's slip, and the Pricing page's words are the owner's: NOT A FIX (the chair, 14:37).
+- The American spelling: no row is left for this lane (iv-44 and iv-45 are on a settlement's page, NOT NOW).
 - The colon after a label and the ellipsis: the table holds no TAKEN row of either.
 
 ## CHOICES MADE, FOR STRIKING (N-96 point 16 (b))
@@ -66,6 +87,10 @@ straight (it counted 106 rows of curly marks and proposed the other way), so non
 3. iii-34, 37, 63, 64: the table's proposals were cut short or misspelt; built as "{name}, Account menu".
 4. v-15: the rows became options of the shared Button's pick (the secondary kind), so the chosen row wears the chosen
    blot and the hint's gold gives way to the blot's ink on that row only.
+5. iv-32: the census's text of the line stopped short; the line's second straight apostrophe ("settlement's") is
+   turned too, the smallest thing that closes the row.
+6. iv-34, iv-39: the title's apostrophe is turned; its capitals stay (the page names' ruling). By the chair's word "curly
+   in every place" the name's three other printed or spoken places are turned too; comments are left.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -81,17 +106,17 @@ straight (it counted 106 rows of curly marks and proposed the other way), so non
 
 ## FOR THE MERGER
 
-- Nothing shared with another lane's lines so far.
+- `src/components/HowToUse.jsx`: three lines (270, 344, 370) take a curly apostrophe; EDIT TABS 7's unit (c2) changed
+  the Guide's line on sharing in the same file, on other lines.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
 
 1. `git fetch origin lane/fixes-2-2026-12-19` and stand at its tip. Read COMMON (the four files on the chair's record),
    the start file, the chair's file from Z-24 on (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`
    on `lane/chair-2026-11-08`), and this file. Rulings newer than this file that name FIXES 2 bind first.
-2. Class (iii) is pushed and stands. Class (iv) has nothing to build under the straight form; push 3 reverted push 2.
-3. WAITING on the chair's word: whether the curly marks are to be turned straight (no row of the table proposes it).
-   Build only what a ruling orders, each its own push with its cases moved, pictures at 1440 and 390 (device scale 1;
-   the Guide as crops at the changed lines, a full page is too large), and one message to the chair with the full sha.
-   A money row comes to the chair as a STOP first. With no ruling, nothing is left to build: close with this file
-   current.
+2. Classes (iii) and (iv) are pushed and stand; every TAKEN row is built or ruled. NOTHING IS LEFT TO BUILD. The chair's
+   order of 14:53 UTC: send one message with the full sha and stop at the line, with this plan current.
+3. A successor builds only what a newer ruling orders (the chair's file, entries after Z-27 naming FIXES 2), each its
+   own push with its cases moved, pictures at 1440 and 390 (device scale 1; the Guide as crops at the changed lines),
+   one message to the chair with the full sha; a money row goes to the chair as a STOP first.
 4. Run cases by name through `sh scripts/gate-tail.sh` with `--maxWorkers=3`, never through a pipe. `npm ci` first.

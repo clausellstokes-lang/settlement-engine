@@ -78,7 +78,8 @@ describe('THE PRESENCE DISCIPLINE — three arms', () => {
     storeRef.current = { isFounder: () => true };
     supabaseRef.current = deployed('Keeps small towns and long winters, and the people in them.');
     render(<FounderChairBio />);
-    const field = await screen.findByLabelText("Your line in the Founders' Hall");
+    // FIXES 2, class (iv) (the chair, 14:53 UTC): the Founders’ Hall's apostrophe is curly in every place
+    const field = await screen.findByLabelText('Your line in the Founders’ Hall');
     expect(field.value).toContain('Keeps small towns');
     // The arm that makes the two absences above meaningful.
     expect(screen.getByRole('button', { name: /Save your line/ })).toBeTruthy();
@@ -91,7 +92,7 @@ describe('THE BAND (§2 — a plate is not a blog)', () => {
     storeRef.current = { isFounder: () => true };
     supabaseRef.current = deployed('', calls);
     render(<FounderChairBio />);
-    const field = await screen.findByLabelText("Your line in the Founders' Hall");
+    const field = await screen.findByLabelText('Your line in the Founders’ Hall');
     fireEvent.change(field, { target: { value: 'too short' } });
     fireEvent.click(screen.getByRole('button', { name: /Save your line/ }));
     await waitFor(() => expect(screen.getByRole('alert')).toBeTruthy());
@@ -104,7 +105,7 @@ describe('THE BAND (§2 — a plate is not a blog)', () => {
     storeRef.current = { isFounder: () => true };
     supabaseRef.current = deployed('', calls);
     render(<FounderChairBio />);
-    const field = await screen.findByLabelText("Your line in the Founders' Hall");
+    const field = await screen.findByLabelText('Your line in the Founders’ Hall');
     const line = 'A patron of small towns and long winters, and of the people who keep them.';
     fireEvent.change(field, { target: { value: line } });
     fireEvent.click(screen.getByRole('button', { name: /Save your line/ }));
@@ -117,7 +118,7 @@ describe('THE BAND (§2 — a plate is not a blog)', () => {
     storeRef.current = { isFounder: () => true };
     supabaseRef.current = deployed('');
     render(<FounderChairBio />);
-    const field = await screen.findByLabelText("Your line in the Founders' Hall");
+    const field = await screen.findByLabelText('Your line in the Founders’ Hall');
     expect(Number(field.getAttribute('maxlength'))).toBe(HALL_BIO_MAX);
   });
 
@@ -127,7 +128,7 @@ describe('THE BAND (§2 — a plate is not a blog)', () => {
     storeRef.current = { isFounder: () => true };
     supabaseRef.current = deployed('');
     render(<FounderChairBio />);
-    await screen.findByLabelText("Your line in the Founders' Hall");
+    await screen.findByLabelText('Your line in the Founders’ Hall');
     const text = document.body.textContent.toLowerCase();
     for (const claim of ['moderated', 'reviewed before', 'screened', 'filtered']) {
       expect(text.includes(claim), `the bio editor claims "${claim}"`).toBe(false);
