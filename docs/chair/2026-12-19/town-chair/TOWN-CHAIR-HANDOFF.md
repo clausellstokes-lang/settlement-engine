@@ -895,3 +895,25 @@ town chair's bounds rules otherwise.
     after the trade goods' push and before the person's page; measure only, nothing built; its result goes by message
     to the town chair and on to THE CHAIR, never into a pushed file. To be sent with the town chair's read of the
     trade goods' push, then the doubled link of TC-25.
+- **TC-27 THE "Changed" FOLD STANDS; THE RULE OF WEIGHT GIVEN BY THE CHAIR; ITS SEAM ORDERED ON THE PAGES' LANE**
+  (written 09:53 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 2b165fe6f08dc52ef44d5ca7b1891954b2a4945f, READ WHOLE BY THE TOWN CHAIR (the diff
+    of TownAddingPage.jsx :: summary, now exported; tests/ui/townPagesChanged.test.jsx; picture crisis-1440-5 looked
+    at): "Changed" names a changed person, institution, power, good or crisis by its page's label; added and removed
+    things keep their names; red first, one plant, by the builder's word. Crisis pictures 2 to 5 retaken: picture 4
+    forced on "Politically Fractured" (only Slave Revolt is ever outside a town's themes), no crisis picture holds
+    the Slave Revolt row. THE CHAIR, 09:52 UTC: it stands; the fold of powers, goods and crises stands, for striking.
+  - 2. THE RULE OF WEIGHT, THE CHAIR's word of 09:52 UTC (the owner deferred it to THE CHAIR at 00:11 UTC; THE CHAIR
+    showed the owner the dry run's list at 09:50): the rule stands as TOWN WEIGHT 1 built it at
+    5781ffbb15d43b607d96ebc112ddd633a7c4f822 on lane/town-weight-2026-12-18, defaults as ruled, nothing struck.
+    (a) THE SEAM (that lane's RESUME PLAN point 4 (a)) is the town chair's to have built: when the institutions'
+    change adds or removes an institution, weightSeam calls weighTown on the working copy and lays down the powers,
+    incomes and prosperity it returns. (b) The pages' lane takes in lane/town-weight-2026-12-18 at 5781ffbb15d4
+    EXACTLY, by one plain merge (four modules under src/domain/townEdit/: townWeight.js, weightIncomeLines.js,
+    weightSizes.js, weightWorking.js; merge base with the pages' lane 6a69553748aa, read by the town chair); no later
+    tip of that lane without THE CHAIR's word. (c) The seam's cases red first with plants; each covers a forced
+    institution one size too big and two sizes too big, one that stops on a closed road, and the warning lines as
+    drafted. (d) No new words without THE CHAIR's pass. (e) The simulator's side (point 4 (b) there) is TOWN WEIGHT
+    2's, seated by THE CHAIR after its merge 16, for forging alone; it does not touch the seam.
+  - 3. THE PAGES' LANE'S ORDER NOW: the trade goods' page (in work); the measure of TC-26 (by message only); the seam
+    of weight; the doubled link of TC-25; the person's page. One unit sent at a time by the town chair.
