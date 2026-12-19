@@ -157,6 +157,13 @@ plant (its line taken out) and green with it, 19:46 to 19:49 UTC.
 
 ## FOR THE MERGER
 
+- TOWN WEIGHT 2, the chair's word of 13:12 UTC: THE 15 BUILD GUARDS RED BEFORE AND AFTER THE STEP (run by name with
+  `VERIFY_DIST=1` on both builds; nothing re-recorded, no row asked): `tests/build/bootSmoke.test.js` (boot-smoke against
+  dist/); `tests/build/firstPaintNonJs.test.js` (render-blocking CSS under 19,800 B); `tests/build/generationWorkerLazy.test.js`
+  (the worker ceiling); `tests/build/vendorPdfLazy.test.js` 5 (the engine chunk large; first paint raw under 1,175,492,
+  gzip under 373,999, Brotli under 313,994; every consumer declared); `tests/lint/chainPrintSites.walker.test.js` 1;
+  `tests/lint/moduleScopeCwdRatchet.test.js` (A4) 1; `tests/lint/proseCorpusBytes.test.js` 2 (raw exact; gzip band);
+  `tests/lint/sovereigntyLightingContract.walker.test.js` 2; `tests/lint/testRatchet.test.js` 1 (an owner-gated row).
 - TOWN WEIGHT 2: `vite.config.js` (not this lane's file) gains 5 lines: four rows at the end of
   `ENGINE_SHARED_DOMAIN_EXCISIONS` (after `supply/supplyAccount.js`) and one pin line after the trouble law's
   (`return 'town-weight'`). `src/generators/generateSettlementPipeline.js` gains two marked lines (the import after
