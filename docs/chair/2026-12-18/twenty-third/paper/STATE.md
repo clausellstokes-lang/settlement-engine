@@ -4,7 +4,7 @@ Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb`
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
 Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
-PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 06:52 UTC: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
+PAPER 2 seated on 2026-12-19 at `503a378713d8`; P3b pushed (see BUILT, P3b). Updated by PAPER 2 at 07:00 UTC: unit (3) pushed after P5. Before: P3b `d3abe56372d9`; (4) measured, not built, ruled to wait; (5) `1efd809965b0`; P3c
 `3d0ebb35b75c`; the combined copy merged at `3c42b4742b95` and P5 (the long fade on reading pages) in this push.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
@@ -197,6 +197,36 @@ page's size. CHOSEN: (b).
 - The landing at 1440 changes little beyond the grain: its words begin at its padding (as P3b found). The landing at 390
   shows its dark first scene.
 
+### UNIT (3), EVERY PAGE'S SHEET OLD BESIDE NEW WITH ITS LONGEST STRAIGHT RUN (PAPER 2; on the merged tree with P5)
+
+- OLD: the page with its wrapper's `data-paper` removed in the browser (the page's own outline, as before P2; P5 goes with
+  it); NEW: as built. The run: the measure of P0 on the inked sheet (both sides and the head, at 15, 50 and 85 per cent,
+  in a window 1440 by 2000), the worst of the three places.
+
+| page | old: longest run | new: longest run |
+|---|---|---|
+| `/terms` | 380 px (left@0.15) | 130 px (head@0.15) |
+| `/privacy` | 390 px (right@0.85) | 186 px (head@0.15) |
+| `/signin` | not on a sheet here (/signin) | |
+| `/first-hundred` | 386 px (left@0.85) | 127 px (head@0.15) |
+| `/about` | 276 px (head@0.15) | 153 px (head@0.15) |
+| `/roadmap` | 841 px (right@0.85) | 126 px (head@0.15) |
+| `/about/guide` | 393 px (right@0.85) | 198 px (head@0.15) |
+| `/forge` | 282 px (head@0.85) | 221 px (head@0.15) **AT OR OVER 200** |
+| `/pricing` | 365 px (left@0.85) | 186 px (head@0.15) |
+| `/compendium` | 323 px (left@0.15) | 158 px (right@0.15) |
+| `/compendium/economy` | 402 px (right@0.85) | 148 px (head@0.85) |
+| `/gallery` | 349 px (right@0.15) | 180 px (head@0.15) |
+| `/settlements` | 284 px (left@0.5) | 156 px (right@0.15) |
+| `/account` | not on a sheet here (/signin?next=%2Faccount) | |
+| `/screen` | 284 px (left@0.5) | 156 px (right@0.15) |
+
+- FOUND, FOR THE CHAIR: Forge's page (`/forge`, the wizard's sheet) keeps a run of 221 px ACROSS ITS HEAD at 15 per cent:
+  its head is the one place on the pages still reading straight by the measure (the head strip drawn over that sheet's
+  wide head, at its own shallow band). Not mended (unit (3) is pictures; a mend would be the head strip's depth there).
+- `/signin` draws no sheet of the wash here; `/account` sends a visitor without an account to sign in: not shot.
+- Picture: `pictures/u3/CONTACT-SHEET-UNIT3.jpg` (each page at 1440, old beside new, its run on its label).
+
 ### P5, EVERY NARROW READING PAGE TAKES THE LONG FADE (PAPER 2; the chair's order of 06:44 UTC, upon the combined copy)
 
 - TAKEN IN FIRST, BY ONE PLAIN MERGE: `lane/fifth-join-2026-12-13` at `3c42b4742b95` (round four; it holds P1 and P2 at
@@ -352,9 +382,12 @@ Nothing.
    and the owner (it does not spread before the owner has seen it); then (0) after ONE PLAIN MERGE of the combined copy at
    the sha the chair names by message (a file that meets: stop); (a) WAS MEASURED AND NOT BUILT (it drags; see (4) above);
    RULED: it waits until Edit mode stands in the combined copy, then is built upon that copy. (b) IS BUILT (see (5) above).
-   THE COMBINED COPY IS MERGED (round four, `3c42b4742b95`) AND P5 IS PUSHED. NEXT: UNIT (3), every page's sheet old beside
-   new with its longest straight run, on this merged tree (old: the wrapper's `data-paper` removed in the browser shows the
-   page's own outline before P2; new as built; the inking tool and the measure in point 4 below). /screen awaits the chair.
+   THE COMBINED COPY IS MERGED (round four, `3c42b4742b95`) AND P5 IS PUSHED. UNIT (3) IS PUSHED (its push after P5). NEXT: P6, THE
+   PARCHMENT ON EVERY PAPER (the chair's order of 06:46 UTC: P3c spreads to every sheet P1 and P2 inked, each paper its own
+   margin clouds dealt from its number, the grain under the words, the phone too; the trial's name goes; not a settlement's
+   page, not the bookmark's box, not the papers inside pages; contrast on each kind of paper; a less even grain if cheap; a
+   case that no two papers carry the same clouds, red first; pictures of five pages at 1440 and two at 390). /screen and
+   Forge's head await the chair.
    P3c (the parchment's third try) IS PUSHED: it waits for the chair's look and the owner's; nothing of the parchment spreads
    before that. LEFT: (0) on the chair's sha; (c), the papers
    inside pages, on the chair's word; the parchment's fate on the owner's look.
