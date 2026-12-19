@@ -27,7 +27,7 @@
 --
 -- @rollback: re-run 223's get_gallery_dossier (after a drop of this one), 217's _party_link_served, import_gallery_dossier
 -- and _gallery_public_tile_rows and get_gallery_map, 222's get_gallery_summaries, publish_settlement and share_settlement_unlisted, 209's rotate_settlement_unlisted_slug, 215's get_unlisted_dossier and _party_live_stamp; drop function public.update_shared_page,
--- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
+-- public.set_dossier_eye, public._eye_after, public._veil_write, public._veil_read, public._veil_clamp, public._veil_address_ok, public.save_dossier_part, public._dossier_edits_check, public._edit_item_mark, public._edit_field_path, public._edit_part_fields, public._edit_part_at, public._served_edits, public._closed_addresses_cut, public._closed_ids_cut, public._closed_houses_cut, public._runs_pattern, public._house_runs, public._catalog_names, public._custom_house, public._secrets_by_eye, public._secret_shown_keys, public._reveals_off, public._people_by_key, public._people_kept, public._dossier_people_kept, public.preview_shared_page, public.shared_page_status, public._without_frozen_page, public._closed_kinds_cut, public._closed_income_words, public._crime_house_spellings, public._closed_names_cut, public._closed_cards_cut, public._name_order_key, public._closed_cards, public._hideable_house, public._shared_veil_now, public._shared_veil_frozen, public._shared_row, public._shared_overrides, public._dossier_edits_guard;
 -- drop trigger trg_dossier_carry_people on public.settlements; drop trigger trg_dossier_edits_guard on
 -- public.settlements; drop trigger trg_dossier_edits_check on public.settlements; alter table public.settlements drop column shared_at, drop column shared_copy, drop column
 -- dossier_edits.
@@ -734,10 +734,27 @@ as $$
 $$;
 revoke all on function public._closed_cards(public.settlements) from public, anon, authenticated;
 
+-- (F2-B, EDIT MODE 11) The sort key of a name, as the page's own order of names reads it (src/design/organic/lookOrder.js ::
+-- compareNames), compared under collate "C".
+create or replace function public._name_order_key(name text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(string_agg(case when m[1] ~ '^[0-9]+$' then lpad(regexp_replace(m[1], '^0+(?=[0-9])', ''), 40, '0') else m[1] end, '' order by n), '')
+    from regexp_matches(regexp_replace(btrim(regexp_replace(lower(regexp_replace(normalize(coalesce(name, ''), NFD), '[\u0300-\u036f]', '', 'g')),
+                                                            '\s+', ' ', 'g'), ' '), '^(the|an|a) (?=\S)', ''),
+                        '([0-9]+|[^0-9]+)', 'g') with ordinality as x(m, n);
+$$;
+revoke all on function public._name_order_key(text) from public, anon, authenticated;
+
 -- A served record with every closed card cut to its name, in every home of its kind: the card's own id is kept, and
 -- nothing else of it. A card with no name is not sent at all; nor is a house the veil may hide whole. A person's id is
 -- not kept (the chair's ruling by message, D.3).
-create or replace function public._closed_cards_cut(served jsonb, closed text[])
+-- (F2-B, EDIT MODE 11) `placed`, on a copy pressed under the new rules: while any power's card is closed, the read sends no
+-- power's share, and a card sent by its name alone stands after the others in its list.
+create or replace function public._closed_cards_cut(served jsonb, closed text[], placed boolean)
 returns jsonb
 language plpgsql
 immutable
@@ -759,6 +776,8 @@ declare
   hname text[];
   hspell text[];
   pwr boolean;
+  tail jsonb;
+  hp text[];
 begin
   if jsonb_typeof(served) is distinct from 'object' or cardinality(closed) = 0 then
     return served;
@@ -840,6 +859,7 @@ begin
     lst := out #> p;
     continue when jsonb_typeof(lst) is distinct from 'array';
     keep := '[]'::jsonb;
+    tail := '[]'::jsonb;
     for i in 0 .. jsonb_array_length(lst) - 1 loop
       c := lst -> i;
       if jsonb_typeof(c) = 'object' and (kind || ':' || coalesce(public._gallery_veil_card_id(kind, c), '')) = any(closed) then
@@ -855,10 +875,16 @@ begin
           or (kind = 'institution' and ('whole:institution:' || coalesce(public._gallery_veil_card_id(kind, c), '')) = any(closed));
         c := (select jsonb_object_agg(e.key, e.value) from jsonb_each(c) as e
                where e.key = any(names) or (kind <> 'npc' and e.key = 'id' and jsonb_typeof(e.value) = 'string' and (e.value #>> '{}') <> ''));
+        -- (F2-B) a card sent by its name alone stands after the others in its list
+        if placed then
+          tail := tail || jsonb_build_array(jsonb_build_object('k', public._name_order_key(c ->> names[1]), 'n', i, 'c', c));
+          continue;
+        end if;
       end if;
       keep := keep || jsonb_build_array(c);
     end loop;
-    out := jsonb_set(out, p, keep);
+    out := jsonb_set(out, p, keep || coalesce((select jsonb_agg(x.v -> 'c' order by (x.v ->> 'k') collate "C", (x.v ->> 'n')::integer)
+                                                 from jsonb_array_elements(tail) as x(v)), '[]'::jsonb));
   end loop;
   -- (the chair's ruling by message on EDIT MODE 5's find) a closed house of crime or hidden house is withheld wherever the
   -- served record's economy copies it, and a kind it alone gives is not told
@@ -875,9 +901,7 @@ begin
           and ('whole:institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)
           and ('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
   end if;
-  if cardinality(pid) = 0 and cardinality(pname) = 0 then
-    return out;
-  end if;
+  if cardinality(pid) > 0 or cardinality(pname) > 0 then
   -- (E) an open tie keeps itself and a closed person's name, and loses at that end the person's id and every other field
   -- copied from them (its role, its title); a tie's own id made from that person's id goes with it
   if jsonb_typeof(out -> 'relationships') = 'array' then
@@ -896,8 +920,38 @@ begin
                 jsonb_typeof(t.v) = 'object' and ((t.v ->> 'to') = any(pid) or (t.v ->> 'npc2Id') = any(pid) or (t.v ->> 'npc2Name') = any(pname)) as two) as e));
   end if;
   -- (E) and every other home that copies a closed person's id (a cast's role, a lever's holder) loses it
-  return public._closed_ids_cut(out, pid);
+  out := public._closed_ids_cut(out, pid);
+  end if;
+  -- (F2-B) while any power's card is closed, the read sends no power's share
+  if placed and exists (select 1 from unnest(closed) as x where x like 'faction:%') then
+    foreach k in array array['powerStructure.factions', 'factions'] loop
+      hp := string_to_array(k, '.');
+      continue when jsonb_typeof(out #> hp) is distinct from 'array';
+      out := jsonb_set(out, hp, (
+        select coalesce(jsonb_agg(case when jsonb_typeof(f.v) = 'object' then f.v - 'power' - 'rawPower' else f.v end
+                                  order by public._name_order_key(coalesce(case when jsonb_typeof(f.v -> 'faction') = 'string' and (f.v ->> 'faction') <> '' then f.v ->> 'faction' end,
+                                                                           case when jsonb_typeof(f.v -> 'name') = 'string' then f.v ->> 'name' end)) collate "C", f.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> hp) with ordinality as f(v, n)));
+    end loop;
+    if jsonb_typeof(out #> '{powerStructure,factionRelationships}') = 'array' then
+      out := jsonb_set(out, '{powerStructure,factionRelationships}', (
+        select coalesce(jsonb_agg(case when jsonb_typeof(r.v) = 'object' then r.v - 'ratio' else r.v end order by r.n), '[]'::jsonb)
+          from jsonb_array_elements(out #> '{powerStructure,factionRelationships}') with ordinality as r(v, n)));
+    end if;
+  end if;
+  return out;
 end;
+$$;
+revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
+
+-- The cut as every read before the new rules sends it (the shared campaign map's member read among them).
+create or replace function public._closed_cards_cut(served jsonb, closed text[])
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select public._closed_cards_cut(served, closed, false);
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[]) from public, anon, authenticated;
 
@@ -1664,11 +1718,12 @@ begin
      or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
                                                             then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
                      where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
-    return public._closed_cards_cut(out, public._closed_cards(s));
+    return public._closed_cards_cut(out, public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
   end if;
   out := public._gallery_veil_fields(out, stored,
            public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, out, null), false);
-  return public._closed_cards_cut(out, public._closed_cards(s));
+  -- (F2-B) on a copy pressed under the new rules, placed
+  return public._closed_cards_cut(out, public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
 end;
 $$;
 revoke all on function public._shared_veil_now(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;
@@ -1689,11 +1744,11 @@ begin
      or not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(s.gallery_member_overrides #> '{$veil,deltas}') = 'array'
                                                             then s.gallery_member_overrides #> '{$veil,deltas}' else '[]'::jsonb end) as d(v)
                      where jsonb_typeof(d.v) = 'object' and (d.v -> 'hidden') = 'false'::jsonb) then
-    return public._closed_cards_cut(frozen, public._closed_cards(s));
+    return public._closed_cards_cut(frozen, public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
   end if;
   return public._closed_cards_cut(public._gallery_veil_fields(frozen, null,
            public._gallery_veil_drawn((s.shared_copy -> 'gallery_member_overrides') #- '{$veil,snapshot}', record, served, frozen), true),
-           public._closed_cards(s));
+           public._closed_cards(s), (s.shared_copy -> 'pressed') is not distinct from 'true'::jsonb);
 end;
 $$;
 revoke all on function public._shared_veil_frozen(jsonb, jsonb, jsonb, public.settlements) from public, anon, authenticated;

@@ -33,6 +33,7 @@ import { withFactionRenamed } from '../../src/components/settlements/helpers.js'
 import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -251,10 +252,12 @@ const REVEALED = (hidden, p = POWER) => {
 const REVEAL = (snapshot) => writeShareVeil({ npc_1: { revealDm: true } }, [], snapshot ? { mode: 'snapshot', at: AT, snapshot } : undefined);
 /** A served record less what the closed people (by key) no longer send (E1 card by card): a closed person is sent by its
  * name alone in every home, and not at all where it has no name. */
+// F2-B (EDIT MODE 11): on a copy pressed under the new rules, a card sent by its name alone stands after the others in its list
 const lessClosed = (rec, keys) => {
   if (!keys.length) return rec;
-  const cut = (l) => (Array.isArray(l) ? l.flatMap((c) => (c && typeof c === 'object' && keys.includes(galleryMemberKey(c))
-    ? (typeof c.name === 'string' && c.name.trim() ? [{ name: c.name }] : []) : [c])) : l);
+  const cut = (l) => (Array.isArray(l) ? [...l.filter((c) => !(c && typeof c === 'object' && keys.includes(galleryMemberKey(c)))),
+    ...orderByName(l.flatMap((c) => (c && typeof c === 'object' && keys.includes(galleryMemberKey(c))
+      && typeof c.name === 'string' && c.name.trim() ? [{ name: c.name }] : [])), (c) => c.name)] : l);
   const out = clone(rec);
   if (Array.isArray(out.npcs)) out.npcs = cut(out.npcs);
   for (const f of out.powerStructure?.factions || []) if (f && Array.isArray(f.members)) f.members = cut(f.members);

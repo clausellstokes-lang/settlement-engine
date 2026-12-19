@@ -110,6 +110,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_addresses_cut(jsonb,text[],jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_ids_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_income_words(text[],numeric)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -214,6 +215,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
+  "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
   "_party_link_served(settlements)": 'NOBODY',
   "_party_live_base(settlements)": 'NOBODY',
   "_party_live_stamp()": 'TRIGGER',
