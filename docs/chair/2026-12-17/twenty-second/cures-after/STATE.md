@@ -78,6 +78,17 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 
 A successor on another account starts here alone.
 
+CURES AFTER 13 CLOSED AT ITS LINE after push 65. A SUCCESSOR STARTS HERE, IN THIS ORDER (the chair's order of 09:01 UTC, with (7) done):
+(i) (27), the re-aim of `tests/ui/homeLanding.test.jsx`, AS THE CHAIR'S WORD OF 08:55 UTC BELOW WORDS IT, the moment FIFTH JOIN 17
+pushes merge 15 on `lane/fifth-join-2026-12-13` (fetch it by name; on this seat's close its tip was still `8b5130350a1a`, round six:
+merge 15 had NOT landed); merge that tip into this lane by a plain merge (a conflict STOPS: one line to the chair). (ii) (6) C3 PART
+TWO, then (26), as CURES AFTER 12'S PLACE and CURES AFTER 10'S PLACE below word them (NOT STARTED). (iii) (8): the chair's ruling on the
+proposed re-aim of `tests/components/galleryPage.test.jsx` (measured, push 63; build only what the chair rules). (iv) C8 (a), THE
+EMPTY MENU, AS THE FIRST UNIT AFTER MERGE 16 (Edit mode's branch) lands on the combined copy: merge that tip into this lane, then the
+Actions control of `SettlementCard.jsx` drawn only when at least one of its lines would draw, red first with the switch
+(`CANONIZE_LINE_SHOWN`) off on a card whose every line is hidden; it meets push 64's fixed menu in the same file (the menu's block):
+keep both. A message of the chair's reaches a seat only when its turn ends; fetch the record before each unit.
+
 CURES AFTER 13'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 08:34 UTC ON
 2026-12-19 (by seating message), and its word of 08:45 UTC (by message) striking unit (4). (1) C7, C4 part two and C3 part one
 (pushes 57 to 59) joined the combined copy in round six, which stands at `8b5130350a1ade5488d831bb44a2c10fc89d1d07`; DO NOT REBASE OR
@@ -122,7 +133,9 @@ that the lane does not hold everything of the combined copy:
   AFTERWARDS). Case 2 also presses the old card's `getByTitle('Report settlement')`; Report is now the box's line `gv-report`, drawn
   through PublicDossierView's `rail`, which the file stubs. PROPOSED RE-AIM (test file only): case 1 waits for the stub's
   `public-dossier`; case 2's stub draws the rail's `gv-report` node and the case presses "Report"; the rest letter for letter.
-- (7) LAST, MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (not on the lane), each written here with a picture where one
+- (7) DONE BEFORE (6), push 65 (COMMON 16 (b), the order of the work: (6) would not fit whole in what was left of this seat's line;
+  the four findings in the section CURES AFTER 13). The plan's words follow for the record:
+  LAST, MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (not on the lane), each written here with a picture where one
   shows it, NOTHING BUILT: the Institutions page's section links that name "Infrastructure" twice; `/screen` sent to `/settlements`
   for everyone (say whether JOB (A)'s hiding of the session view does it: if so it stays); the `/forge` head's straight run of 221
   px; the neighbours' blots that run together. The four findings to the chair in one message.
@@ -535,7 +548,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 64 | (this commit) | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
+| 65 | (this commit) | CURES AFTER 13: (7) measured on the combined copy, four findings, two pictures; the tool `tools/m7.measure.mjs`; STATE; CURES AFTER 13 CLOSED |
+| 64 | `5ef5acdb8f57` | CURES AFTER 13: C8 (b), the Library card's menu a layer of its own (fixed, placed from its button); its browser case red first, a plant; pictures; STATE |
 | 63 | `351d2d4e1cce` | CURES AFTER 13: STATE alone: the chair's word of 08:55 UTC and (8) measured |
 | 62 | `91192520f079` | CURES AFTER 13: (3) (27) measured and C8 (a) and (b) measured, each a stop sent to the chair, nothing built; the tool `tools/c8Menu.measure.mjs`; STATE |
 | 61 | `6aea0160d479` | CURES AFTER 13: G, the Gallery's Maps and Campaigns tabs hidden by one switch (`galleryMapsCampaignsShown`); its case red first, a plant; three older files' tab cases held on the shown branch; pictures; STATE |
@@ -1181,6 +1195,32 @@ server centres them on the base too (its style order differs), so no browser cas
   PLAN above.
 
 ## CURES AFTER 13
+
+CURES AFTER 13 CLOSED AT ITS LINE after push 65. BUILT: G (push 61), C8 (b) (push 64). MEASURED AND SENT: (27) (push 62; ruled a
+re-aim after merge 15), C8 (a) and (b) (push 62; ruled), (8) (push 63; the chair rules), (7) (push 65). STRUCK BY THE OWNER: (4).
+NOT BUILT: (27)'s re-aim (waits on merge 15), (6) C3 part two, (26), C8 (a) (waits on merge 16).
+
+PUSH 65, (7), MEASURE ONLY, ON THE COMBINED COPY AT `8b5130350a1a` BUILT (`vite build --mode e2e`, `vite preview` on 4310; NOTHING BUILT;
+the tool `tools/m7.measure.mjs`, pictures under `pictures/m7-combined-copy/`):
+- THE INSTITUTIONS PAGE'S SECTION LINKS: on the combined copy the Compendium's `/compendium/institutions` names "Infrastructure" ONCE:
+  eleven links (`nav.sg-index`), Economy, Crafts, Religious, Government, Infrastructure, Defense, Criminal, Magic, Adventuring,
+  Entertainment, Exotic, each to its own `#class-...` (picture `m7-institutions-links-1440.png`). The doubled link the chair named is
+  the town editor's adding page of an institution (Z-18 point 11 (h)), which stands on `lane/town-pages-2026-12-19` and is NOT in the
+  combined copy: it is that page's to measure, nothing of it here.
+- `/screen` SENT TO `/settlements` FOR EVERYONE: `src/lib/routes.js :: redirectForView` (`if (view === 'screen') return { view:
+  'settlements' }`), written for CURES LOOK B 3, unit (63), by the chair's ruling of 11:18 UTC on 2026-12-16 (the DM Screen hidden for
+  release; its route entry and code stay, so taking the line out restores it). IT IS NOT JOB (A): `src/config/sessionView.js`
+  (`SESSION_VIEW_SHOWN = false`) is read only by `OutputContainer.jsx` and `SettlementDetail.jsx` (the session view and session mode),
+  never by the routes. It is a ruled hide: IT STAYS.
+- THE `/forge` HEAD'S STRAIGHT RUN: PAPER 2's own measure (`e2e/paper-edge-straightness.spec.js` with `/forge` as its one page, run
+  against the combined copy's build): left 83 px, right 156 px, HEAD 221 px at the 15 per cent contour (the line is 200): the head of
+  `/forge`'s paper runs straight 221 px (picture `m7-forge-head-1440.png`, the window's top 520 px). The outline and its script are
+  the paper lane's.
+- THE NEIGHBOURS' BLOTS THAT RUN TOGETHER: on the combined copy (which holds BLOT EACH's B1 only; its unique outlines, B2 to B4, are not
+  merged: round five was stopped, Z-18 point 1), each blotted control's painted patch (its box grown by its `::before` insets) set
+  against every other's on `/`, `/forge`, `/compendium/institutions`, `/pricing` and `/about` at 1440 and 390: NO TWO PATCHES MEET where
+  their boxes do not (7, 4, 2, 3 and 1 controls at 1440). The patches that run together were seen on BLOT EACH's own copy (the
+  owner's picture 24, Z-19 point 6), with its unique outlines: not on the combined copy today; they are BLOT EACH's to measure on its tip.
 
 PUSH 64, C8 (b), THE LIBRARY CARD'S MENU STANDS WHOLE (the chair's ruling of 09:01 UTC: "A new maker with one saved settlement cannot
 see the card's menu whole; that is a fault at launch").
