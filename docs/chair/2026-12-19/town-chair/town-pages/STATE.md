@@ -247,6 +247,11 @@ No red is this unit's: each stands alike on the prior tip.
 - `src/components/townPages/TownAddingPage.jsx` (mine): the top row gone, the acts handed, `saveFault` at the head,
   `oneLinePerFact`.
 - `tests/security/houseDescReadCensus.test.js`: one row added (the page's read).
+- (B2) AND A SECOND SOURCE (the twenty-third chair, 07:52 UTC; NOTHING BUILT FOR IT): today a page's handed acts REPLACE the
+  bookmark's list (`if (handed) acts = handed;`). A line that stands ACROSS pages (the owner's order for later: "Update shared
+  page" in the bookmark on every page of a shared settlement while changes wait) would join as a second list computed in
+  DossierRail itself beside `handed`, and the one list drawn would be `[...handed, ...across]` (the page's own first, the
+  across-pages line after), each act in the same shape and drawn by the same `Verbs`; the page's hook does not change.
 - A LINE TO KEEP IN STEP: the pages' names under "Changed" are TYPED in `src/copy/townPages.js :: PART_PAGE` (Economics,
   Outlook, Resources, Power, Defense, Services, Overview, Relationships, Crisis, History, Institutions) and "NPCs" in
   `TownAddingPage.jsx :: summary`. The dossier's list (`OutputContainer.jsx :: TABS`, not exported; Crisis and Relationships
@@ -292,7 +297,7 @@ file a crisis arm. PICTURES as for the institutions. Every refusal code of house
 
 ## RESUME PLAN
 
-FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 is at work (seated about 07:35 UTC on 2026-12-19).
+FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 IS CLOSED at this push (about 08:15 UTC on 2026-12-19).
 1. Read TOWN PAGES 2's seating message (the town chair's; filed on `lane/town-chair-2026-12-19` beside SEAT-TOWN-PAGES-1.txt
    if the chair files it), SEAT-TOWN-PAGES-1.txt (it binds whole), the town chair's file (TC entries, newest last) and this STATE.
 2. `git fetch origin lane/town-pages-2026-12-19`, stand at its tip, `npm ci` FIRST (sets the hook: `git config core.hooksPath`
@@ -301,8 +306,16 @@ FOR A BUILDER ON ANOTHER ACCOUNT, starting alone. TOWN PAGES 2 is at work (seate
 3. DONE: unit 1 (the institutions' adding page) and UNIT B (its actions in the bookmark, above).
 4. OPEN, IN ORDER:
    (B5) IS STRUCK WHOLE BY THE OWNER: build nothing of it.
-   (4) THE CRISES' PAGE: MEASURED AND STOPPED (see "THE CRISES' PAGE: MEASURED" above); wait for the town chair's ruling on
-   where the plus stands on a page with no head, then build by the design below, on the same frame (it hands Save and Cancel by `useHandRailActions` as the
+   (4) THE CRISES' PAGE: OPEN FOR THE NEXT CHAIRS; NOT BUILT ON THIS ACCOUNT (the town chair, 08:12 UTC: "Build nothing of it").
+   THE TWO FACTS: (a) the page is listed only where a crisis stands: `OutputContainer.jsx` line 568, `hasCrisisTab`; (b)
+   `CrisisTab.jsx` has no page head and returns null with no crisis (line 194).
+   THE TOWN CHAIR'S PROPOSAL, NOT RULED (the cure changes a file a reader's page draws, which the twenty-third chair reads
+   first): for the maker alone (the kit's owner, on the maker's own saved page), CrisisTab.jsx draws ONE plus mark at the top
+   of the page, with no heading and no new line a reader sees (its name read by a screen reader from the adding page's own
+   heading words), and where the town holds no crisis the page is listed for the maker and draws that mark alone; a reader's
+   page draws the page exactly as today, held by a case; the page's design otherwise as TOWN PAGES 1 left it (below).
+   ("With Edit mode on" will read "on the maker's own saved page" when the owner's order taking "Edit" out of the bookmark
+   lands on Edit mode's branch: the twenty-third chair, 07:52 UTC.), on the same frame (it hands Save and Cancel by `useHandRailActions` as the
    institutions' page does). THE OPEN QUESTION IS RULED (for striking): on the maker's own page with Edit mode on (nowhere
    else), the Crisis page is listed also where the town holds no crisis, showing its head with the plus and nothing else new;
    measure first how the page draws with no crisis (`hasCrisisTab` in OutputContainer.jsx); if it cannot be drawn without a new
