@@ -779,6 +779,39 @@ FOR STRIKING (PT): the blot marks an option chosen in this sitting (a lister lea
 so a forged person's present option is on the line but no row of it wears the blot); a typed presentation writes the first
 line only, its other two lines stay; the roles' list is filtered by the role line's words.
 
+### BUILT: (PC) THE CONNECTION ROW NAMES EVERY PERSON THE MAKER GIVES AN INSTITUTION (push 3; THE CHAIR's word of 17:25 UTC)
+
+- `src/components/new/tabs/institutionsHelpers.js` (A READERS' FILE, opened for (PC) alone): each house's entry gains
+  `connections`, every other card of the record the page is handed whose house is the row's, in the record's order (the
+  order added), the face not listed again.
+- `src/components/new/tabs/InstitutionsTab.jsx` (A READERS' FILE, opened for (PC) alone), BOTH ROWS (the roll's `House` and
+  the old `InstitutionCard` the dossier search mounts): after the face, each such person as a link, named as the face is
+  (`connectionOf`: the title's honorific, the name), comma-separated; the label "Connections:" from two, else "Connection:"
+  as before; one small helper `connectionsOf` in the file.
+- MEASURED (by message at (M)): a forged town holds one person a house (14 towns), so every forged row reads as today.
+- CASES: `tests/ui/townPagesConnections.test.jsx` (2): the maker's side (an added person after the face, in the order added,
+  "Connections:", the old card the same) RED on push 2's tip; plant (the order reversed) reds it; sha256 equal after. Forged
+  rows exactly as today (one person a row on the drawn page; no second person on any of the fourteen towns) green before and
+  after (a guard). `tests/security/townPagesConnectionsReaders.pglite.test.jsx` (3): THE READERS' SIDE FROM THE REAL ANSWER (the
+  migration chain through 225 under PGlite; the Gallery page, the players' page and both previews, each read by the page's own
+  function; people added through the door to a forged city, the maker's hides laid, the page pressed): a hidden person on no
+  row, with no count and no plural; a veiled house's newcomer on no row; the house's people eye drops them all; the shown
+  person after the face. Red on push 2's tip; PLANT (the rows read from the maker's record instead of the answer) reds both;
+  sha256 equal after.
+- `tests/lint/nameListColumns.walker.test.js`: one verdict row, `InstitutionsTab.jsx :: others` (inline-run), SIGNED BY THE
+  SEAT (N-96 (a): a site its own unit adds). FOR THE MERGER.
+- RUN BY NAME: every file naming InstitutionsTab, institutionsHelpers, institutionsWithServices, the face row or
+  facesByHouse (63 files, the pglite one apart): reds, each red alike on push 2's tip `d19a5c95` (a worktree, by name):
+  bar2ServicesRows 1, crisisStoppedRows 2, forcedHouseNotes 1, institutionsFabricGroup 1, phoneChromeFloor.census 2,
+  silentFamilyRenders 1, organicHousesTowns 2, routeSheetFloors 1, dossierWordsHold 1, supplyStoryLaw BR8 1; and the
+  lane's known reds (writerReach 9, economyReadModelCoverage 1, institutionLabelSeam.census 1, houseDescReadCensus 1,
+  houseNameCallers 1). None mine.
+- A FINDING WAS SENT (at (M), by message, for the twenty-third chair).
+
+FOR THE MERGER AND THE TWENTY-THIRD CHAIR'S READ (TOWN PAGES 6): institutionsHelpers.js (the import of `cardHouseOf`, the
+people-of-house map, the `connections` key); InstitutionsTab.jsx (the `connectionsOf` helper above `runAddressOf`, the
+`House` row's `connections` read and its row, `InstitutionCard`'s `connections` prop and its row); the walker's one row.
+
 ### CHOICES MADE, FOR STRIKING (TOWN PAGES 6)
 
 1. The blank person keeps the rank's importance band (part of A3's rank) and takes no standing line (the standing pass
@@ -792,7 +825,7 @@ line only, its other two lines stay; the roles' list is filtered by the role lin
 
 TOWN PAGES 6 (current): ORDERED BY THE CHAIR'S WORD OF 17:25 UTC, each its own push, each sha to the town chair: (PB) DONE
 (push 1); (PT) DONE (push 2), RE-RULED on the owner's word of about 17:39 UTC (one line per part, no second line, no
-"Set"), its goal and secret lines OPEN on the town chair's answer; WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
+"Set"), its goal and secret lines OPEN on the town chair's answer; (PC) DONE (push 3); WAS: (PT) the typed lines (bounds in visible characters: role 40, temperament 30, flaw 30, each goal part 160,
 secret 200, presentation 160, hook 180; words "{Heading} in your own words", "Set", "This can be at most {n} characters.",
 "These words cannot be used. Pick others.", "This has a character that cannot be used."; a typed secret held as a drawn
 one; a moved case that guarded readers keeps the guard with a typed value); then (PC) (institutionsHelpers.js and both rows
