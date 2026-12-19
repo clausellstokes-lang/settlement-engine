@@ -105,6 +105,13 @@ push 87, (2) push 88 (security class, the chair reads it whole), (4) push 89, (5
 `wordsBuildC.pins`, a STOP by message (the proof does not hold). HELD AND RED BY NAME: `phoneChromeFloor.census` FOR THE OWNER'S SIGNING;
 `presumedThings` (the town merge's list); `aiMediaProvenance` (the owner's); `sourceCitationIntegrity`'s new citations; red on merge 18
 and not this lane's: `settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). A SUCCESSOR waits for the chair's word.
+THE CHAIR'S WORDS AFTER THE CLOSE (by message, 16:04, 16:14, 16:16 UTC): pushes 87, 88 and 89 STAND. A CORRECTION: the message cited
+above as "15:58 UTC" was sent at 15:54 UTC; read 15:54 wherever 15:58 stands. FOR THE SUCCESSOR, FIRST: (33) (3) `wordsBuildC.pins`,
+RULED at 16:16 UTC: re-pin each row of the pin's lists whose literal can be traced, by `git log -S` on merge 18 `2836fee819a9`, to
+`e474954e03` (STRICT F 1, the Library's and the DM Screen's words by the table, 2026-12-16) or to another commit that names a words table;
+pin each to its string as it stands at merge 18, with a note naming that commit; a row that cannot be traced stays red by name. (This
+clone is shallow: fetch deeper history first, e.g. `git fetch --deepen=400 origin lane/fifth-join-2026-12-13`.) Push 90 ((5), words)
+waits for the chair's read.
 
 CURES AFTER 17'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 15:03 UTC ON
 2026-12-19 (the seating message): pushes 80, 81, 83 stand; push 82 holds (31)'s measure; merge 18 takes the lane at `16679644d98d`; DO NOT
