@@ -28,6 +28,17 @@ oldRosterShapeOnPlayersPage, partyLiveVersion, servedFormerNames, servedHeldCopi
 servedUnmarkedShare, servedVeilHelperGrants, veilNamesInCampaignRecord, servedVeilAddresses, ledgerLeakSql, shareOneWay,
 galleryUnlisted, gallerySanitizer, migration213AccessClosures, closedPowerFigures (23 files).
 
+## (2) THE CENSUS OF SERVER-OWNED COLUMNS (EDIT MODE 14; the RESUME PLAN's (i), by the cure the chair chose)
+
+THE GUARANTEE: every column of the saved settlements table stands in the census by what the server enforces; 225's three columns
+(`dossier_edits`, `shared_copy`, `shared_at`) are SERVER: an owner's direct write of any of them is refused. Built: 225's two
+refusals also carry 212's words (E5 and S4 still match); `tests/security/serverOwnedColumns.pglite.test.js`: `changed()` gains a
+jsonb arm (a list gains one entry of a well-formed shape, anything else one key, so only the server's ownership can refuse it), and
+the three columns are classed SERVER. Red first on `0a8855df`: the census red (the three columns unclassed); with the classes and the
+arm, red on the words alone; cured. Plants: the copy's clause out of the guard: red (two columns changed); the edits' clause out:
+red (one column changed); 225's sha256 equal after each (`4c6a4e3824d3...`). Run by name: serverOwnedColumns 16 of 16;
+editModeSharedCopy E5 and S4 green.
+
 Before EDIT MODE 14, EDIT MODE 13's head:
 
 
@@ -746,6 +757,10 @@ their red cases had stopped early at the base, so the base times were short. One
 
 ## SIGNED BY THE SEAT (N-96)
 
+- (EDIT MODE 14, (2)) CHOICE FOR STRIKING: `serverOwnedColumns`'s jsonb arm builds, for a list, one entry of an edit's own
+  well-formed shape: a value of no shape is refused first by the edits' own check, with its own words, so the census could not ask
+  the guard. Named to the chair in the push's message.
+
 - (EDIT MODE 14, (1)) `tests/security/functionGrantClasses.js`: two rows, NOBODY, `_closed_house_forms(jsonb,text[])` and
   `_page_fold(text)`, the functions 225 adds. `editModeSharedCopy` "THE CHRONICLE (EDIT MODE 13)": its parity case made inclusion, as
   the order says, with the lines naming no closed house asserted kept. 225's @rollback list names `_closed_house_forms`, `_page_fold`
@@ -1001,10 +1016,8 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 14 (seated at `842f42ac159a`). DONE: (1) THE CHRONICLE WIDENED (its push). NEXT, IN ORDER, EACH ITS OWN PUSH, by the
-order the chair sent by message (a successor asks the chair for it): (2) THE CENSUS: 225's two refusals also carry 212's words,
-`serverOwnedColumns`'s `changed()` gains a jsonb arm, and 225's three columns are classed SERVER; plant the guard's clause out; push,
-message, END THE TURN. (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
+EDIT MODE 14 (seated at `842f42ac159a`). DONE: (1) THE CHRONICLE WIDENED (`0a8855dfedb6`); (2) THE CENSUS (its push; the chair's
+word awaited). NEXT, IN ORDER, EACH ITS OWN PUSH, by the order the chair sent by message (a successor asks the chair for it): (3) THE COST OF A PLAIN READ: a measure only, by message (`servedReadCost`, one case over its bound); no change
 before the chair's word; never raise the bound. (4) THE HELD UNIT (B): measure first by message, then build, cases labelled
 "(B) (EDIT MODE 14)", re-aims noted "RE-AIMED (B) (EDIT MODE 14)"; push, message, END THE TURN. (5) THE REMOVAL'S HELD LINES. Still
 held: K6-S (4); (C) and (D) wait for the chair's word. Base figures on this tip (run by name): editModeSharedCopy 133 of 133; the 23

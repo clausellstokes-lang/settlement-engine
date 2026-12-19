@@ -159,13 +159,15 @@ begin
   if current_user in ('anon', 'authenticated')
      and (tg_op = 'INSERT' and (new.shared_copy is not null or new.shared_at is not null)
           or tg_op = 'UPDATE' and (new.shared_copy is distinct from old.shared_copy or new.shared_at is distinct from old.shared_at)) then
-    raise exception 'The shared copy is written by Update shared page alone' using errcode = '42501';
+    -- (EDIT MODE 14, THE CENSUS) the words of 212's refusal too: these columns are written by the server alone
+    raise exception 'The shared copy is written by Update shared page alone (settlements.shared_copy and shared_at are written by the server alone)'
+      using errcode = '42501';
   end if;
   -- (the chair's ruling S4 of 19:47 UTC) the edits are written by save_dossier_part alone
   if current_user in ('anon', 'authenticated')
      and (tg_op = 'INSERT' and coalesce(new.dossier_edits, '[]'::jsonb) <> '[]'::jsonb
           or tg_op = 'UPDATE' and new.dossier_edits is distinct from old.dossier_edits) then
-    raise exception 'The edits are written by the save of a part alone' using errcode = '42501';
+    raise exception 'The edits are written by the save of a part alone (settlements.dossier_edits is written by the server alone)' using errcode = '42501';
   end if;
   -- a share that begins is a press: a row that comes to be shared (with no copy, or not shared before this write) takes a
   -- fresh copy in the same write, on every path
