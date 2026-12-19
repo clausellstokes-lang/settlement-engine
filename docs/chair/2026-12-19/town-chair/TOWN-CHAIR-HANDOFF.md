@@ -1156,3 +1156,13 @@ town chair's bounds rules otherwise.
     addPerson.js :: TYPED_NAME_MAX); (F) adding pages ffc284e12308. READ WHOLE BY THE TOWN CHAIR (the src, scripts and
     walker and rail test diffs; the other cases by diff; nothing run). IT STANDS ON THE TOWN CHAIR'S READ; sent to THE
     CHAIR with two nits (a misplaced doc comment in copy/townPages.js; a stale comment in townFit.js). Pictures follow.
+- **TC-51 ALL ORDERED PAGES STAND ON THE LANE; THE PICTURES RETAKEN** (written 12:52 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 012aad90c69c75bad15554c5535f49869620946f (STATE and pictures after ffc284e12308):
+    person pictures 3, 5 and 7 at 1440 and 390 retaken from TOWN PAGES 4's own copy; the town chair looked at 1440-7
+    (the canon refusal, the constraint's link, the bookmark with Cancel alone). One look-nit sent to THE CHAIR: the
+    refusal line and the Constraint heading nearly touch.
+  - 2. WHERE IT STANDS: every ordered unit of the town editor's pages is built, read by the town chair and, but for the
+    last push, read by THE CHAIR: the crises' page, the trade goods' page, the seam of weight, the cure's town-editor
+    side, the person's page and a new person, the words and fixes since. TOWN PAGES 4 holds its seat, turn ended,
+    building nothing without the town chair's word. OPEN, THE CHAIR's: three nits (TC-50, this entry), the owner's eye,
+    merge 3 (the lane joins only with or after EDIT MODE 15's server units (5) and (7)).
