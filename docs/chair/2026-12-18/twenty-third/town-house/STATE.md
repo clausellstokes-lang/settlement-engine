@@ -54,7 +54,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 23. TOWN HOUSE 4, a catalogue import written by the catalogue's own label (the town chair's word of 03:32 UTC), and
     the crisis kinds' first measure (STOPPED, below): `840b18b819a1`. THE GOODS UNIT IS WHOLE on the record.
 24. TOWN HOUSE 4, THE CRISIS KINDS (the town chair's way (a) of 03:33 UTC): `56a031f482b4`.
-25. TOWN HOUSE 4, STATE: (T2) paused by the owner's order of 03:48 UTC: this push.
+25. TOWN HOUSE 4, STATE: (T2) paused by the owner's order of 03:48 UTC: `186485be0c8e`.
+26. TOWN HOUSE 4 CLOSED (the town chair's word of 03:49 UTC; the crisis kinds and the goods unit read and standing): this push, STATE alone.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -901,6 +902,28 @@ Both cures would change what the simulator forges (every town's births): the own
 None.
 
 ## RESUME PLAN
+
+TOWN HOUSE 4 CLOSED near its line (the town chair's word of 03:49 UTC). A SUCCESSOR ON ANOTHER ACCOUNT STARTS HERE:
+1. (T) AND (T2) ARE PAUSED. (T) stands as pushed (`4af6b4d38fc0`). THE TWENTY-THIRD CHAIR'S RULING OF 03:36 UTC, as
+   the town chair sent it: (T2) would make `writeToggles` write exactly the forge page's three fields under the
+   forge's own key, the last hand winning (no taking out, no mark, no former value), so an add then its removal
+   leaves the row excluded; LEFT `forge_face_at_regenerate`, `larger_form_lost_at_regenerate` and the handed-save case
+   stand; the row's own `institutionToggles` mirror is the people's; the Save's write waits. AFTER IT, the owner's
+   order of about 03:48 UTC: "Remove the regenerate button. Because now they have access to direct edit abd can go
+   back to the create page". Whether the editor still writes the forge's settings at all is the twenty-third chair's
+   to rule. Build nothing of (T2) without a new word; write no LEFT code or case about Regenerate.
+2. THE CRISIS'S SECOND UNIT, NOT RULED YET: a raised power's faces by the people's own add (`addPerson.js`), and what
+   becomes of a dropped power's members. The counts it starts from (the fourteen towns): 14 adds raised 15 powers and
+   left 8 memberships whose power is gone; 4 removals dropped 5 powers and left 15 such memberships.
+3. FOR LATER, NOTHING BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it).
+4. FOR THE MERGER (section above), every file of another lane this lane carries rows in: `src/domain/townEdit/delta.js`
+   and `tests/helpers/townEditProof.js` (the people's: THING_KINDS `export`, `import`, `crisis`; COLLECTIONS rows for
+   the two trade lists and `stress` / `stressors`; the label key `''`); `src/domain/townEdit/kindTable.js` (four
+   lines of this lane: houseAdd, houseRemove, houseGoods, houseCrisis); `src/domain/goods.schema.js` (the fit's three
+   rows and `src/copy/townFit.js`'s; the people's `addPerson.js` row arrives with their lane).
+Cases to run first, by name: `houseAdd`, `houseRemove`, `removePerson`, `houseWorking`, `houseLimits`, `houseAbsorb`,
+`houseToggles`, `houseGoods`, `houseCrisis`, `door`, `proof`, `addPerson` under `tests/domain/townEdit/` (116 green at
+`56a031f482b4`).
 
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
 (push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). FOR LATER, NOTHING
