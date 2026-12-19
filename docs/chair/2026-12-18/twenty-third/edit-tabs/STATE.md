@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 6 at work: units (0), (a) to (e) by the chair's word of 11:44 UTC)
+# EDIT TABS: STATE (EDIT TABS 7 at work: units (d), (e), (c2), then the pictures, by the chair's word of 13:02 UTC)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -35,6 +35,68 @@ equal), by `START-SUCCESSOR.txt` on the chair's record at `75450085` (sha256 `53
 Z-20 and Z-21, and the chair's word of 11:44 UTC (its seating message): unit (0) (item (28) of the merger's list), then (a) to (e)
 in order, each pushed alone; with (a) a measure by message only; with (c) the check (ix) of "Exit preview" on every page of the
 preview; pictures last. THE OWNER'S RULE stands: nothing built beside what is written; a gap closed by the smallest thing, FOR STRIKING.
+
+EDIT TABS 7, the successor (security class by guarantee), seated 2026-12-19 at about 13:02 UTC from `ce6d50f7e9f6` (read by name,
+equal), by `START-SUCCESSOR.txt` on the chair's record at `85f62dc2` (sha256 `53f5e946...47f2`, matched), with the chain before it,
+Z-20 to Z-23, and the chair's word of 13:02 UTC (its seating message): unit (d), then (e), then (c2) (the Guide's one line), then the
+pictures with the check (ix) seen; each pushed alone. None of these units is security class.
+
+## UNIT (d): A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE (EDIT TABS 7; the owner's order of about 08:15 UTC on 2026-12-19)
+
+The owner's words: "On the bookmark I saw economic flows (3 active) Please remove the 3 active in the bookmark. Economic flows is
+section header. Please do this for all counterparts accross the dossier." With the chair's line of 09:29 UTC: a closing mark of a
+section's name is not drawn in the link either.
+
+### The measure, before any change (on `ce6d50f7e9f6`)
+
+Every tab of the dossier, four stored test towns (`dp-metropolis-4`, `dp-city-1`, `dp-thorp-2`, `dp-town-36`), the maker's page and a
+private link's reader's page, 535 links read (the desk's list; the phone's field named the same on every page). Links whose words
+differed from the head's name, by page (the town's own figure shown as N):
+
+| Page | Link as drawn (examples) | What it carried | Name drawn now |
+|---|---|---|---|
+| Economics | "Economic flows (N active · N disrupted)", "Economic flows (1 active)" | a count | "Economic flows" |
+| Economics | "Shadow economy: N% of trade unrecorded" | a note | "Shadow economy" |
+| Economics (reader) | "Income sources: shares of the income listed" | a note | "Income sources" |
+| Power | "The powers (N)", reader "The powers (N): shares among the powers listed" | a count, a note | "The powers" |
+| Power | "The seat and its contenders (N)", "The web (N)" | a count | "The seat and its contenders", "The web" |
+| Power | "Who runs this settlement?" | a closing mark | "Who runs this settlement" |
+| Defense | "Armed forces & fortifications1 wall  2 forces  1 charter  5 arcane" | the head's tally (marked chrome) | "Armed forces & fortifications" |
+| Services | "Employment (N)", "Food & drink (N) N disrupted", every category | a count, a state | "Employment", "Food & drink", ... |
+| Outlook | "Critical issues (N)", "Active stress effects (N)" | a count | "Critical issues", "Active stress effects" |
+| NPCs | "Arcane Orders (N)", "Unranked members (N)", every group | a count | "Arcane Orders", "Unranked members", ... |
+| Relationships | "NPC relationships (N)", "Active conflicts (N)" | a count | "NPC relationships", "Active conflicts" |
+| History | "Current tensions (N)", "Major historical events (N)" | a count | "Current tensions", "Major historical events" |
+| Crisis | "Under Siege.", "Infiltrated." | a closing mark | "Under Siege", "Infiltrated" |
+
+Links that ENDED IN A MARK: "Who runs this settlement?" (Power), "Under Siege." and "Infiltrated." (Crisis); none other. Pages whose
+links were already the name alone: Overview, Foundations, Plot Hooks, Institutions, Resources, Magic, Rumors, Campaign Context,
+Timeline. By the code, not in the towns measured: Outlook's "Issues (N)", "By-Design Contradictions (N)", "Warnings (N)" and the
+staff's "Generator checks (staff) (N)" (drawn "Generator checks (staff)"); Defense's "Vulnerabilities (N)"; Economics' "Custom supply
+chains (N active · N unavailable)".
+
+### As built
+
+`src/components/organic/SectionList.jsx` alone, where the link's words are read: `nameOf` (the words up to a note after ": ", up to a
+count in brackets and what follows it, no closing mark at the end), applied to every entry of the page in the one place the entries
+are read (`named`); a head's words read without what the head marks as chrome (`data-sf-chrome`, Defense's tally); a group's entry by
+its label alone (`labelledGroupsIn`). The desk's list and the phone's field draw the same entries. The head on the page keeps its words.
+
+### Cases
+
+- NEW `tests/ui/sectionLinkNames.test.jsx` (18): on `dp-town-36`, maker and reader, eight pages: no link carries a count, a note, a
+  tally or a closing mark, the phone's field names the same, each link is the start of its head's words; the owner's own case and its
+  counterparts by name (the head still printing "(N active"); the crisis named without its full stop. RED on `ce6d50f7e9f6`: 18 of 18.
+  GREEN after: 18 of 18. PLANT: `nameOf` returning the words unchanged reds 14 of 18; taken out, sha256 equal
+  (`4bc654b4...9409` before and after).
+- RE-AIMED BY NAME: `tests/ui/dossierSectionLinksPages.test.jsx`, the six NPCs cases ("...by its printed label and count" now
+  "...by its printed label alone (its count not drawn)"), note "RE-AIMED (EDIT TABS 7, unit (d), the owner's order ...)"; each still
+  holds every group the page draws, in order, and now that the page keeps the count. 14 of 14.
+- RUN BY NAME: the 24 files that name the list (`grep -rln "lk-sl-list|lk-sl-select|lk-sl-jump|SectionList|...|Jump to" tests`): 522 of
+  534 before the re-aim; red only the six re-aimed above and the known: `wordsBuildC.pins` 1, `powerTabSwitch` 3, `sectionListLive` 2
+  (R8 "mounted by nothing", and R5 "the row holds one control Actions": BOTH RED ON `ce6d50f7e9f6` WITH THIS FILE AS IT STOOD, run by
+  name; not this unit's). Every `tests/security/editPage*`, `editTabs*` and `editKit*` file: 43 files, 367 of 367. Beside them
+  `displayEconFlowsMagicFood`, `dossierHouseTwins`, `npcRowLockToggle`: 14 of 14. Lint: 0 on the three files.
 
 ## Where the lane stands
 
@@ -776,6 +838,10 @@ Pictures: `pictures/section-links/j6/` with its README and two contact sheets (o
 
 ## WORDS, old beside new
 
+- (EDIT TABS 7, unit (d), the owner's order) The bookmark's section links, on the desk's list and in the phone's field, every page:
+  old "Economic flows (3 active)", new "Economic flows"; and every counterpart in the table of UNIT (d) above (a count, a note after a
+  colon, Defense's tally, a closing mark dropped from the link). The heads on the pages keep their words.
+
 - (J5, the chair's DECIDED of Z-13 point 3, the owner's words of 2026-12-19 "And a common section link called Tabs which shoots it to
   the very top" and "Tabs should be renamed to pages") THE LIST'S FIRST ENTRY, in the box and in the phone's "Jump to" menu: old
   "Top", new "Pages"; it goes to the page's very top as before (`TOP_LABEL`, `src/components/organic/SectionList.jsx`). THE GUIDE'S
@@ -846,6 +912,15 @@ Unit (5) drafts NO new name: its four tabs take no mark. Unit (6) drafts the hou
 
 ## CHOICES MADE, FOR STRIKING
 
+- (EDIT TABS 7, unit (d)) A question mark ends a name too: "Who runs this settlement?" is drawn "Who runs this settlement" in the
+  link (the chair's line of 09:29 UTC: "a full stop or other closing mark").
+- (EDIT TABS 7, unit (d)) "Reliance on magic, as judged at the first survey" (Magic) is kept whole: no count, no colon, no mark; its
+  words after the comma are read as the head's name, not a note. A comma is no cut.
+- (EDIT TABS 7, unit (d)) A bracket that opens with no figure stays ("Generator checks (staff)", the staff's alone); a bracket that
+  opens with a figure is cut with all after it.
+- (EDIT TABS 7, unit (d)) The rule reaches every entry the list reads from the page, the Community tab's parts included; the host's
+  `tail` entry is drawn as the host hands it.
+
 - (EDIT TABS 6, unit (b)) `toggleEditing` stays in the kit's shape and turns nothing on or off; `bookmarkLinesSwitch` (A1) opens the
   paid editor's line so that its anchor has a line to read; (A2) no longer reads "Full editor"'s place beside "Edit".
 
@@ -898,6 +973,11 @@ The Overview at `1adaf12cab8a` is not yet read by the chair: nothing on this lan
 for striking.
 
 ## FOR THE MERGER
+
+- (EDIT TABS 7, unit (d)) `src/components/organic/SectionList.jsx`: the R1 note in the header; `headText` and `nameOf` after `text`;
+  `headText` in `headsIn` and `partsIn`; `labelledGroupsIn` by its label alone; `named` before `same`; `named(...)` round the entries
+  in the read. Nothing else in the file. `tests/ui/dossierSectionLinksPages.test.jsx` re-aimed (six NPCs cases); new
+  `tests/ui/sectionLinkNames.test.jsx`.
 
 - (EDIT TABS 6, unit (b); the chair's word of 12:44 UTC) `tests/ui/bookmarkLinesSwitch.test.jsx` is re-aimed here (A1 and A2: "Edit"
   gone, the paid editor's line opened in A1 as the anchor's line) and by CURES AFTER 15 (`lane/cures-after-2026-12-17`) in another
@@ -1024,6 +1104,27 @@ describe('L4: the server finds the parts the kit names, name for name', () => {
 Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
+
+EDIT TABS 7 (the chair's word of 13:02 UTC, newer than everything below where they differ). ORDER: (d), (e), (c2), then THE PICTURES
+with the check (ix) seen; each pushed alone; at each push one line to the chair (full sha, context used); after the pictures one line
+"DONE" with the tip. Merge nothing unless the chair names a sha. No word on a screen changes but the Guide's one line of (c2).
+  (d) DONE (this push): see UNIT (d) above.
+  NEXT (e): on the dossier's own Institutions page (in Edit mode, now always on the maker's saved page) the bookmark names
+      "Infrastructure" twice: `houseRunsIn` (SectionList.jsx) takes a run's first card's margin word, and the roll "The fabric of the
+      settlement" (InstitutionsTab.jsx) prints its first card's class again. The cure in SectionList.jsx: each name once, the link to
+      the first place that name heads. No word changed; no readers' file changed. A case red first (`dossierSectionLinksPages` has the
+      harness: `open(seed, face, 'systems', 'institutions')`), a plant, sha256 equal; one picture of the bookmark at 1440 old beside new
+      (with the pictures' sheet).
+  THEN (c2): `src/components/HowToUse.jsx`, "To share a saved settlement, press <Q>Share</Q> on its page." becomes "To share a saved
+      settlement, press <Q>Share</Q> on its Sharing page, in the Community tab."; the Guide's map of quoted controls to their files
+      names the file where the Sharing page's bookmark line is drawn (`src/components/gallery/MakerSharing.jsx` hands it, the line is
+      drawn by `src/components/organic/DossierRail.jsx`), so the guard holding a quoted control equal to its page keeps holding. No
+      other word of the Guide moves. FOR STRIKING.
+  THEN THE PICTURES (`pictures/README.md`'s road: `vite build --mode e2e`, `vite preview`, the mock sign-in, forge, "Save to
+      Library"), old (`f3ae7b029160`) beside new, one contact sheet: the bookmark at 1440 and 390 on a dossier page (the Economy page's
+      links among them), the Sharing page shared and not shared, the quill's editing page, a page of the preview; the check (ix) SEEN on
+      every tab of the preview (a tab lacking "Exit preview": the smallest cure in the pictures' push, FOR STRIKING; all holding it:
+      one line).
 
 EDIT TABS 6 (the chair's word of 11:44 UTC, newer than everything below where they differ). ORDER: (0), (a), (b), (c), (d), (e), each
 pushed alone, red first, a plant each; then the pictures (old `f3ae7b029160` beside new, one contact sheet); then "DONE" to the chair.
