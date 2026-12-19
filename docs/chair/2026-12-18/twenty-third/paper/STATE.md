@@ -3,7 +3,7 @@
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
 `docs/chair/2026-12-18/twenty-third/prompts/START-PAPER-1.txt` on the record (sha256 `26366fa2...f27d0`, matched).
-Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) pushed after it, and its message to the chair ends the seat's turn: the chair says whether it spreads.
+Look work on the fast track. Updated 05:26 UTC on 2026-12-19. P1 pushed at `8323fda41018`; P2 (pages) at `2cb1ef8fac9e`; P3 (the parchment trial) at `3b52acbedb1c`, ruled by the chair at 05:45 UTC: not spread, not joined as built (RESUME PLAN, P3b). The seat closed at the chair's word.
 
 ## THE MEASURE OF STRAIGHTNESS (P0)
 
@@ -186,6 +186,14 @@ Nothing.
    every contrast figure above the floor; if struck, empty the list and remove the tiles, the script, its roster row and the
    rules under `[data-parchment]`.
 3. OPEN, in this order unless the chair rules otherwise:
+   THE CHAIR'S RULING OF 05:45 UTC: P1 and P2 STAND and join (the merger takes the lane at `2cb1ef8fac9e`). P3 DOES NOT
+   SPREAD AND DOES NOT JOIN AS BUILT: (1) the yellowed sides and darker head and foot draw a soft straight band parallel
+   to each side, which is a line; (2) the parchment cannot be seen at reading size. The trial's list is left as it is.
+   (P3b) FOR THE SUCCESSOR: (a) no toning parallel to a side: the edge's tone, if any, follows the torn outline's own shape
+   and nothing else; (b) the clouds strong enough OUTSIDE the words' column to read as parchment at arm's length, as faint
+   as now under words, every contrast floor held; (c) the same two pages behind the same one name; pictures of the whole
+   page at 1440 and 390, old beside new. The two inline grounds in `OutputContainer.jsx` are the Edit mode builders' and
+   wait for the chair's word after Edit mode joins.
    (0) OWED BY THE CHAIR'S WORD OF 05:04 UTC: P2's picture set of EVERY page's sheet (each kind on the wash), old beside
    new, each with its longest straight run beside it (the measure above, inked on what the browser paints), in one contact
    sheet under `pictures/p2/`. Only three pages were shot before the word arrived.
