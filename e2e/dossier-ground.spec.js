@@ -117,6 +117,17 @@ for (const face of FACES) {
    at rest, ten pixels under the dark bar's foot, on each side (at the desk, ten under the dark's wandering foot's band,
    which runs `below` px under the bar's foot: DOSSIER GROUND 7, unit C2). */
 const ONE = 1;        // a channel within this of the token's own
+/* RE-AIMED (PAPER 7, (3b); the twenty-third chair's ruling of 16:44 UTC on 2026-12-19, Z-31 point 4): the page's paper carries the
+   parchment's grain (PAPER 6, (3)), so it is no longer one flat tone. A pixel is read against THE PAPER AT THE SAME SPOT: the same
+   pixel shot with the page's paper layer alone (every other box hidden and the card's own ground taken off, on black), within ONE
+   as before, so a ground of the card's own over the layer is read as before; and that paper itself is
+   the look's page paper, within the grain's own measured spread of the token: below it by at most these levels a channel (red,
+   green, blue), and above it by at most ONE. MEASURED by PAPER 7 on the grain's build (`51b89b481263`), the paper layer alone
+   inside the card, made and saved pages at 1440 and 390, at rest and 1,200 px down: the token 251,245,230; the lowest pixel
+   236,228,211 on every face; the highest the token itself. */
+const GRAIN = [15, 17, 19];
+const PAPER_ONLY = `body { background: #000 !important; } body * { visibility: hidden !important; }
+  .dossier-ground { visibility: visible !important; background: none !important; }`;
 function groundAt() {
   const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
   const card = panel?.closest('.dossier-ground');
@@ -195,7 +206,18 @@ async function readOnePaper(page) {
   const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
   const at = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
-  const off = (x, y) => { const c = at(x, y); return c.every((v, k) => Math.abs(v - g.tone[k]) <= ONE) ? null : `(${x},${y}) ${c.join(',')}`; };
+  // the page's paper layer alone, at the same scroll (RE-AIMED, PAPER 7, (3b): the read was `c` within ONE of the token)
+  const alone = await page.addStyleTag({ content: PAPER_ONLY });
+  const paperPng = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+  await alone.evaluate((n) => n.remove());
+  const paperRaw = await sharp(paperPng).raw().toBuffer({ resolveWithObject: true });
+  const paperAt = (x, y) => { const i = (y * paperRaw.info.width + x) * paperRaw.info.channels; return [paperRaw.data[i], paperRaw.data[i + 1], paperRaw.data[i + 2]]; };
+  const off = (x, y) => {
+    const c = at(x, y), p = paperAt(x, y);
+    const same = c.every((v, k) => Math.abs(v - p[k]) <= ONE);
+    const paper = p.every((v, k) => v >= g.tone[k] - GRAIN[k] && v <= g.tone[k] + ONE);
+    return same && paper ? null : `(${x},${y}) ${c.join(',')} on paper ${p.join(',')}`;
+  };
   // the dark bar's foot: down the two columns three pixels inside the box's sides, from 150 above the box's top, the end
   // of the first run of twenty rows or more dark in both (a made draft's bar stands above the box, a saved or shared
   // page's inside its top; the bar runs the box's width, a dark part of the picture does not)
@@ -245,6 +267,12 @@ async function madePage(browser, width) {
   // the left (its own part, read by its own specs: dossier-bookmarks-box, box-action-lines); the paper under it is read with
   // the box out of sight, so the left band is read where it stood unread before (nothing of the paper changes)
   await page.addStyleTag({ content: 'aside.lk-dr { visibility: hidden !important; }' });
+  // RE-AIMED (PAPER 7, (3b)): the strips pinned at the window's foot (the site's footer at the desk, the phone's bar) paint past their
+  // own box's top (the footer's head dissolving upward through `--wash-strip`, the phone bar's shade), over the paper the read takes
+  // up to their box's top; since the grain made the card's inner grounds give way (PAPER 6, (3)), the read reaches those pixels. They
+  // are their own parts, read by their own specs (footer-strip-fade); the paper under their reach is read with them out of sight,
+  // as the box above (nothing of the paper changes)
+  await page.addStyleTag({ content: '.page-wash > footer, nav[data-sf-bottom-nav] { visibility: hidden !important; }' });
   return { ctx, page };
 }
 

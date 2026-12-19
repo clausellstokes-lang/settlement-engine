@@ -26,6 +26,16 @@ const WINDOWS = [[1440, 900], [1920, 800]]; // 1,920 wide, short enough that the
  * own (the chair's T-34: one colour); and how far a painted pixel may stand from it. A line, a shadow or the picture is not it. */
 const PAPERS = [[251, 245, 230]];
 const NEAR = 2; // ONE colour within 2 (the chair's T-35 point 4 (d); FIRST SCREEN 4)
+/* RE-AIMED (PAPER 7, (3b); the twenty-third chair's ruling of 16:44 UTC on 2026-12-19, Z-31 point 4): the page's paper and the box's
+   own ground carry the parchment's grain (PAPER 6, (3)), so the paper is no longer one flat tone. Each pixel of the row is read
+   against THE PAPER AT THE SAME SPOT: the same row shot with the papers alone (the dossier's card with its paper layer, and the
+   box with its own ground and its layer, every word, control and other box hidden), within NEAR as before; and that paper itself
+   is the page's paper, within the grain's own measured spread of PAPERS: below it by at most GRAIN levels a channel (red, green,
+   blue), above it by at most NEAR. MEASURED by PAPER 7 on the grain's build (`51b89b481263`), at rest and 1,200 px down: the page's
+   paper layer alone inside the card, made and saved pages at 1440 and 390, the lowest pixel 236,228,211 on every face, the highest
+   the paper's own 251,245,230; the box alone (its region, made and saved at 1440 and 1920), 249,243,228 on every pixel. */
+const GRAIN = [15, 17, 19];
+const PAPERS_ALONE = `body * { visibility: hidden !important; } .dossier-ground, aside.lk-dr { visibility: visible !important; }`;
 
 async function makerPage(page) {
   await page.addInitScript((auth) => {
@@ -127,16 +137,29 @@ function measure() {
     seen: cs.visibility !== 'hidden' && cs.opacity !== '0', buried, controls: controls.length };
 }
 
-/** A row of the screenshot's pixels, from x0 to x1 at y: every pixel farther than NEAR from the paper. */
+/** A row of the screenshot's pixels, from x0 to x1 at y: every pixel farther than NEAR from the paper at the same spot, or whose
+ *  paper there is not the page's paper (RE-AIMED, PAPER 7, (3b): it read every pixel against PAPERS within NEAR). */
 async function offPaper(page, x0, x1, y) {
-  const shot = await page.screenshot({ clip: { x: Math.round(x0), y: Math.round(y), width: Math.max(1, Math.round(x1 - x0)), height: 1 } });
-  return page.evaluate(async ({ b64, papers, near }) => {
-    const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
-    const c = document.createElement('canvas'); c.width = img.width; c.height = 1; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
-    const d = g.getImageData(0, 0, img.width, 1).data; const off = [];
-    for (let i = 0; i < img.width; i++) { const p = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]; if (!papers.some((paper) => p.every((v, k) => Math.abs(v - paper[k]) <= near))) off.push(`${i}: ${p.join(',')}`); }
+  const clip = { x: Math.round(x0), y: Math.round(y), width: Math.max(1, Math.round(x1 - x0)), height: 1 };
+  const shot = await page.screenshot({ clip });
+  const alone = await page.addStyleTag({ content: PAPERS_ALONE });
+  const paperShot = await page.screenshot({ clip });
+  await alone.evaluate((n) => n.remove());
+  return page.evaluate(async ({ b64, paperB64, papers, near, grain }) => {
+    const row = async (src) => {
+      const img = new Image(); img.src = `data:image/png;base64,${src}`; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = 1; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      return g.getImageData(0, 0, img.width, 1).data;
+    };
+    const d = await row(b64), q = await row(paperB64); const off = [];
+    for (let i = 0; i < d.length / 4; i++) {
+      const p = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]], under = [q[i * 4], q[i * 4 + 1], q[i * 4 + 2]];
+      const same = p.every((v, k) => Math.abs(v - under[k]) <= near);
+      const paper = papers.some((tone) => under.every((v, k) => v >= tone[k] - grain[k] && v <= tone[k] + near));
+      if (!same || !paper) off.push(`${i}: ${p.join(',')} on paper ${under.join(',')}`);
+    }
     return off;
-  }, { b64: shot.toString('base64'), papers: PAPERS, near: NEAR });
+  }, { b64: shot.toString('base64'), paperB64: paperShot.toString('base64'), papers: PAPERS, near: NEAR, grain: GRAIN });
 }
 
 test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to its side and sticking out', () => {

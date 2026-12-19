@@ -1,4 +1,4 @@
-# PAPER 1 TO PAPER 5: STATE
+# PAPER 1 TO PAPER 7: STATE
 
 Lane `lane/paper-2026-12-19`, made at `5c76a110ed2d89b59ebde6da8c25565f30a126fb` (the combined copy, the thirteenth
 merge's third round). Seated by the twenty-third chair; start file
@@ -750,6 +750,42 @@ BUILT:
 - Pictures: `pictures/paper6-grain/CONTACT-SHEET-GRAIN.jpg` (made and saved, 1440 and 390, the joint's build beside the grain's;
   each load forges its own town) and `ZOOM-1440-OLD-ABOVE-NEW-BELOW.jpg` (the box and the page's head at twice the size).
 
+### PAPER 7, (3b): THE THREE LOOK CASES THE GRAIN TURNED RED, RE-AIMED TO GRAINED PAPER (the chair's ruling of 16:44 UTC, Z-31 point 4)
+
+Seated 17:15 UTC on 2026-12-19 at `7fd1297fbf90`. Each case keeps its intent and now reads THE PAPER AT THE SAME SPOT, never one
+sampled tone; no threshold moved; a tolerance on the paper itself is the grain's own measured spread and no more. Run by name under
+the scratch config against e2e builds (`vite preview`), the shared faces through the configured dev server on :5174.
+
+THE GRAIN'S MEASURED SPREAD (the paper layer alone, every other box hidden, on black; made and saved pages at 1440 and 390, at rest
+and 1,200 px down; build of `51b89b481263`): the token 251,245,230; the lowest pixel 236,228,211 on every face; the highest the token
+itself. So GRAIN = 15, 17, 19 levels below the token a channel (red, green, blue). The bookmark's box alone (its region, made and saved
+at 1440 and 1920): 249,243,228 on every pixel.
+
+| case | old (the tip's spec on the grain's build) | new (on the grain's build) | plant (scratch build, `siteWash.css` sha256 `2cae5458...89338f` equal after) |
+|---|---|---|---|
+| `dossier-sheet-head` (d1), desk | 7 of 9 red: made 1440, 1920; saved 1440, 1920; shared 1440, 1920 ((d1) "columns not full dark over the band or not clear under it", 10 to 37 columns); saved 390 by the phone's (d) ("back 5.0") | 9 of 9 green | a faint dark band (8 per cent) under the bar's middle: made and saved 1440 red, 99 columns |
+| `dossier-sheet-head` (d), phone | (above) | green at 390 on all three faces | a pale strip (4 px) inside the bar's foot at a phone: made 390 red ("back 135"), saved 390 red ("from the dark to the paper") |
+| `dossier-ground` "one paper", made | 1440 and 390 red ("20 of 30 off" and "24 of 30 off": 247,241,226 and the like for 251,245,230) | 1440 and 390 green | the card's own ground made opaque 240,236,220: both red, 18 of 30 off |
+| `dossier-bookmarks-box` "across the meeting" | red at 1440 and 1920 (the card's edge pixel 249,243,227 and 245,238,223) | green (the case "the maker's saved page..."); the made draft's case green | a line of the old edge's colour at the box's near side: red at 1440 and 1920 (200,184,154) |
+
+- `e2e/dossier-sheet-head.spec.js`: two more shots, the sheet less its dark (`PAPER_ONLY`, the bar hidden) on white and on black, give
+  the paper's tone at every pixel (`paperAt`). (d1) and (d2): the dark's share read against the paper at the same pixel (it was one
+  tone, 60 px under the band at the bar's middle column); the 0.98 and 0.02 lines unchanged. The phone's (d): the run is the dark's
+  share at each pixel (unclamped) in levels from the dark to the paper at the run's foot, so its "back 3" and "half the change"
+  are the same levels (it read the tone itself, which the grain moves by up to 7 levels under the blend).
+- `e2e/dossier-ground.spec.js` "one paper": each pixel read against the same pixel with the paper layer alone (every other box hidden,
+  the card's own ground taken off, on black) within ONE, as before; and that paper within GRAIN below the token, ONE above. The read
+  now reaches the window's foot (the grain made the inner grounds give way, so `bare` holds where it did not), where the site's footer
+  (its head rising through `--wash-strip`) and the phone's bar (its shade) paint past their own box: they are hidden for this read as
+  the bookmark's box already was (CURES BROWSER 2's precedent). Made 390, red on the joint's build by its presence control (three
+  heights on the left), is green on the grain's.
+- `e2e/dossier-bookmarks-box.spec.js` "across the meeting": the row shot again with the papers alone (the card with its layer, the box
+  with its own ground and layer, every word and control hidden); each pixel within NEAR (2) of the paper under it, as before, and
+  that paper within GRAIN below the paper's tone, NEAR above.
+- Not mine, unchanged: `dossier-bookmarks-box` "the right side ... saved" at 1920, "Notable connection under div.lk-dr__actions" (red on
+  one run of the new spec, green on the run of the old spec on the same build: it varies with the forged town; PAPER 6 named it red
+  on the base). Lint clean on the three files.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -800,6 +836,12 @@ BUILT:
    the smallest mend of the upright streaks; the order did not name it).
 6. The solid layer of the pages' mask is drawn in the page tone's token (any opaque colour is a full mask; the sheet's
    law bans a colour literal).
+
+7. PAPER 7, (3b), FOR STRIKING: (a) the window's foot strips (the site's footer, the phone's bar) hidden for `dossier-ground`'s one-paper
+   read, as the box was, since their paint past their own box now lies on read pixels; (b) the card's own ground taken off in that
+   read's reference shot, so a ground of the card's own still reads as a second paper; (c) the phone's (d) of `dossier-sheet-head`
+   re-aimed with (d1), though only saved 390 was red there; (d) the reference's paper bound by the grain's spread of the token in
+   `dossier-ground` and `dossier-bookmarks-box`, so a line drawn by a paper layer itself still reds the case.
 
 ## FOR THE MERGER
 
@@ -852,6 +894,11 @@ BUILT:
   the P3 rule of `src/styles/siteLate.css` rewritten in place; `scripts/gen-parchment.mjs`; the tiles under
   `public/textures/parchment-*` are generated: regenerate rather than merge by hand.
 
+- PAPER 7, (3b): three test files only: `e2e/dossier-sheet-head.spec.js` (one const after `SHEET`, two shots and `paperAt` after the
+  black shot, the share's lines in (d), the phone's run line), `e2e/dossier-ground.spec.js` (two consts after `ONE`, `off` in
+  `readOnePaper`, one style line in `madePage`), `e2e/dossier-bookmarks-box.spec.js` (two consts after `NEAR`, `offPaper` rewritten).
+  No product file.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
@@ -870,7 +917,7 @@ Nothing.
    moves; the scroll measured again (PAPER 4's measure): p95 or frames over 33 ms past the base's by more than a tenth: push
    nothing, send the measure. Every moved line of `OutputContainer.jsx` FOR THE MERGER. Pictures: a saved page and a made draft
    at `/forge`, 1440 and 390.
-   (3b) FIRST, NOT BEGUN (a successor starts HERE; the chair's words of 16:44 and 16:55 UTC, reaching PAPER 6 after its close; the
+   (3b) DONE BY PAPER 7 (see "PAPER 7, (3b)" above; pushed alone). WAS: (the chair's words of 16:44 and 16:55 UTC, reaching PAPER 6 after its close; the
    chair read (2), its follow-up and (3) whole: they stand): the three look reds the grain made are this lane's own; CURE THEM BEFORE
    (4): `e2e/dossier-sheet-head.spec.js` (d1), `e2e/dossier-ground.spec.js` "one paper" (made at 1440), `e2e/dossier-bookmarks-box.spec.js`
    "across the meeting". Re-aim each case to grained paper, each keeping its intent (the words clear under the band; one paper;
@@ -880,7 +927,9 @@ Nothing.
    new. Merge 19 is pushed at `50766d2305f39dc80220a2dde8e16ba398fc9975`: MERGE NOTHING INTO THIS LANE; the next merge takes the
    lane at its tip. The specs need e2e builds served by `vite preview` and the scratch config (tools above); the shared faces of
    `dossier-sheet-head` and `dossier-ground` need the configured server on :5174 (PAPER 5's line for it).
-   (4) THEN, LAST, NOT BEGUN: (0) of the RESUME PLAN on the final tree, old being merge 17
+   (4) THEN, LAST, NOT BEGUN (a successor starts HERE; PAPER 7's seating, the chair's word of 17:15 UTC, names the old as merge 19,
+   `50766d2305f39dc80220a2dde8e16ba398fc9975`, NOT merge 17; NO PAINTING made, altered, resized, re-encoded or moved; re-record no
+   stored picture; what moves goes FOR THE OWNER'S SIGNING; then one line "DONE" with the tip): (0) of the RESUME PLAN on the final tree, old being merge 17
    `e194d5ee4a664675130be0dfd1dfc492131a8cfe`, one contact sheet: every page's paper old beside new, each with its longest straight
    run (THE MEASURE OF STRAIGHTNESS at this file's head; PAPER 2's unit (3) table is the pattern; the inker of PAPER 3's tools:
    inject a sheet that hides `body *`, shows the one paper and paints it, or its pseudo, black on white, screenshot, read the
@@ -895,6 +944,12 @@ Nothing.
    `tools/pics.cjs` (old beside new, made and saved, 1440 and 390); `tools/ink.cjs` (the words' inks, then the ground with the
    words hidden, its darkest half per cent of pixels over 225); `tools/scroll.cjs` (the scroll measure); `tools/seam.cjs` (mean
    tone by row across the box's foot).
+   PAPER 7's TOOLS (scratch; rebuild): `pw.scratch.config.cjs` (testDir the repo's `e2e`, `BASE` env as baseURL, `executablePath`
+   `/opt/pw-browsers/chromium`, traces off, one worker, `outputDir` in scratch so nothing lands in the tree); an old spec run from a
+   detached worktree of the tip (`node_modules` linked) by a copy of that config whose testDir is the worktree's `e2e`; scratch specs
+   in a folder with `node_modules` linked, importing `e2e/support/pageProof.js` by its absolute path (the grain's spread: the paper
+   layer alone, `body *` hidden, `.dossier-ground` shown, on black, channel quantiles inside the card); plants appended to
+   `src/styles/siteWash.css` only for a scratch build, the file copied back and its sha256 shown equal.
 
 000. PAPER 5'S ORDER (the chair's word of 12:20 UTC on 2026-12-19, newer than point 00; the owner's words and rule as point 00
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed,
