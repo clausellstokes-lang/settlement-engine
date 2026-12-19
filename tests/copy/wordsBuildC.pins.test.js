@@ -318,7 +318,10 @@ export const HAND_BANKED = {
     // PLAIN REST 1, unit 5: re-keyed by identity from 6b4073c49958532e (D6's "... to show it here." cut).
     ['src/components/screen/DmScreen.jsx', 'house: library', '07912b09d91c0faf'],
     ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
-    ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
+    // RE-PINNED (the chair's ruling of 16:16 UTC on 2026-12-19): from 78021194a1fc27e8; the line drawn now, "This
+    // cannot be undone. {expected} stays in your Library, marked destroyed.", was written by `e474954e03` (STRICT F 1,
+    // the Library's and the DM Screen's words built by the table), by `git log -S` on merge 18 `2836fee819a9`.
+    ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '7868c9ed2bf0df25'],
     // RULED-10 A21: the old row 6f68372971ffaad1 ("... draft save in your library.") left by --shrink.
     ['src/components/surveyor/ConstructionPanel.jsx', 'house: library', 'cc9d4df179c1b3ac'],
   ],

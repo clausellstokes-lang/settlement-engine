@@ -88,6 +88,12 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 15:03 UTC ON 2026
 record's `0a1c2589ac9c`, sha256 `53f5e946...6647f2`, matched) took the lane at `98d49014baa2fefede5d59bbebec05236c11ea5d` (read by name;
 checkout equal). Its pushes continue the table below from 85; its work is in the section CURES AFTER 17 below.
 
+CURES AFTER 18 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 16:22 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `6138312784d1`, sha256 `53f5e946...6647f2`, matched) took the lane at `e53d6f1a731829658cccb5d7e3d4a12baf340b08` (read by name:
+one STATE-only commit of CURES AFTER 17's beyond the expected `5a16d34ff36a`, the exception of its seating message; told to the chair).
+Its pushes continue the table below from 91; its work is in the section CURES AFTER 18 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -99,6 +105,21 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 18'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 16:22 UTC ON
+2026-12-19 (the seating message): pushes 85 to 90 STAND; merge 18 is `2836fee819a9`, merge 19 being made; DO NOT REBASE OR REWRITE THE
+LANE; merge nothing unless the chair names a sha; build what is written and nothing beside it, a gap closed by the smallest thing and
+named FOR STRIKING. UNITS IN ORDER, EACH ITS OWN PUSH: (3) `wordsBuildC.pins` RE-PINNED BY PROOF: DONE, push 91 (the section CURES
+AFTER 18): one row moved, traced to `e474954e03`. NEXT: (R18) the three files red on merge 18 that are no lane's own:
+`settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). MEASURE FIRST, by name, on `2836fee819a9` and on merge
+17 (`e194d5ee`): each red's cause, the commit that brought it, the smallest cure that keeps the case's intent; a case pinning a line a
+ruled order changed is re-aimed with that commit's proof; where the product is wrong, the product's cure at its root. SEND THE MEASURE
+BY ITS TABLE BEFORE ANY CURE THAT CHANGES A LINE A READER SEES, MONEY, LEGAL TEXT, SIGN-IN OR CONSENT, A SAVE OR ITS ORDER, OR A CASE
+UNDER `tests/security/` (that message ends the turn); any other cure: build, push, one message. THEN (M19), when the chair sends merge
+19's sha: a plain merge into the lane, run by name the files the list touches and the files the merge changed, send the table of every
+case red on merge 19 and green on merge 18, with its cause, before any cure. HELD, RED BY NAME, NOT THIS LANE'S: `phoneChromeFloor`'s
+census (FOR THE OWNER'S SIGNING); `presumedThings` (the town merge); `aiMediaProvenance` (the owner's); the 80 citations of
+`sourceCitationIntegrity` (the baseline does not grow). vitest with `--maxWorkers=3`; a fresh container needs `npm ci` first.
 
 CURES AFTER 17 CLOSED AT ITS LINE after push 90 (read this first). BUILT: (31) push 85 (stands); (33) push 86 (stands), merge 18 and (1)
 push 87, (2) push 88 (security class, the chair reads it whole), (4) push 89, (5) push 90 (words, the chair reads them). NOT BUILT: (3)
@@ -755,7 +776,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 90 | (this commit) | CURES AFTER 17: (33) (5) the Guide's Share and Gallery listing lines name the Sharing page in the Community tab, "Share" then "Update shared page"; the entry's sentences from the Sharing page's words; STATE: CURES AFTER 17 closed at its line |
+| 91 | (this commit) | CURES AFTER 18: (3) `wordsBuildC.pins`: the one stale hand-banked row re-pinned to merge 18's hash, with a note naming `e474954e03` (the chair's ruling of 16:16 UTC); STATE |
+| 90 | `5a16d34ff36a` | CURES AFTER 17: (33) (5) the Guide's Share and Gallery listing lines name the Sharing page in the Community tab, "Share" then "Update shared page"; the entry's sentences from the Sharing page's words; STATE: CURES AFTER 17 closed at its line |
 | 89 | `cce23cb28daa` | CURES AFTER 17: (33) (4) `sourceCitationIntegrity`: the cleared baseline row deleted (a shrink); the 80 new past-end citations stay red by name |
 | 88 | `8f5973cb9fe1` | CURES AFTER 17: (33) (2) `publicIdentitySingleRender`: two self-view readers added to the manifest, each with its reason (security class: read whole by the chair) |
 | 87 | `e152ef6892f4`, `e0f2dcfd44df` | CURES AFTER 17: merge 18 taken by one plain merge; (33) (1) `deepCraftKillList`: the edit kit's two radius and two shadow resets out (the shared button gives none), rgba ceiling 118 to 115 |
@@ -1425,6 +1447,20 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 18
+
+PUSH 91, (3) `wordsBuildC.pins`, RE-PINNED BY PROOF (the chair's ruling of 16:16 UTC on 2026-12-19). Red on the lane's tip `e53d6f1a7`
+(1 of 240: `after-base: site-library-2026-12`); of the pin's lists one row alone differs from the register at merge 18. Traced by
+`git log -S` on `2836fee819a9`:
+
+| row | old string | new string | the commit |
+|---|---|---|---|
+| `after-base: site-library-2026-12` / `src/components/settlements/DestroySettlementControl.jsx` / `house: library` | `78021194a1fc27e8` | `7868c9ed2bf0df25` (the register's row for "stays in your Library, marked destroyed.") | `e474954e03` (STRICT F 1, the Library's and the DM Screen's words built by the table): the only commit `git log -S` names for the drawn line "This cannot be undone. {expected} stays in your Library, marked destroyed."; the register's hash came after it with `5ef950fca0` (CURES AFTER 4, push 18, L19), which keyed the row to that line |
+
+Every other row of the pin's three lists equals the register at merge 18; no row stays red. The pin's note in the test names the
+commit. After: 240 of 240; lint clean. No product file moves; no word on a screen moves. The `git log -S` needed deeper history
+(`git fetch --deepen=600 origin lane/fifth-join-2026-12-13`).
 
 ## CURES AFTER 17
 
@@ -2809,6 +2845,8 @@ ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale co
 
 ## SIGNED BY THE SEAT (N-96)
 
+- ((3), CURES AFTER 18) `tests/copy/wordsBuildC.pins.test.js` HAND_BANKED `after-base: site-library-2026-12`: the
+  `DestroySettlementControl.jsx` row `78021194a1fc27e8` to `7868c9ed2bf0df25`, by the chair's ruling of 16:16 UTC (proof: `e474954e03`).
 - ((32), CURES AFTER 16) Counts moved by exactly the rows the hidden section takes out: the Compendium's tiles 11 to 10 hidden and 12 to
   11 with custom content shown (`compendiumCustomHidden`); the prerendered section pages 11 to 10 (`prerenderRoutes`); the sitemap's
   section pages 11 to 10 (`sitemap`); the baked pages' anchor 200 to 140 (151 baked, 80 fewer: `doorsCuresSearchLines`);
