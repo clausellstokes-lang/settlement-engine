@@ -60,7 +60,8 @@ looks like.
     lines and the misfit settle measured and run for the newcomer: `48b8ecf36a1e7f59e09676599891c84bf0bb54f2`, sent.
 23. (P3), FIRST PART: the framework of a person's attributes and THE HOOK: `1e8d423a41208d38a471186b4c4f92c0505c035f`,
     sent. The town chair read push 22 whole (02:39 UTC): IT STANDS; A1 IS CLOSED.
-24. THE CLOSE OF TOWN PEOPLE 4, near its line: STATE only, this push.
+24. THE CLOSE OF TOWN PEOPLE 4, near its line: STATE only, `f294b11e82ed`.
+25. The town chair's word of 02:52 UTC written into the RESUME PLAN (5b): STATE only, this push.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -786,6 +787,16 @@ TOWN PEOPLE 4 CLOSED near its line on push 24. A successor on another account st
    `temperament` (below: the secret's fit, the presentation's line), `title`, `name` (every line naming the person:
    the removal's own walk of names shows the reach). Each attribute pushed alone with its case (red first: the
    lister answering `not_built`; a plant), its full sha to the town chair. The last one's push ends the turn.
+5b. THE TOWN CHAIR'S WORD OF 02:52 UTC on 2026-12-19 (it read push 23 whole: (P3)'s first part STANDS; choices 27
+   and 28 STAND): build the other eight in the order above, each pushed alone, its sha to the town chair in one line,
+   NO turn end between them; end the turn only at a find that needs its word, at the line, or after the last. (1)
+   Every key of the personality the site PRINTS (the flaw among them) is an attribute of its own in PERSON_ATTRIBUTES
+   or is named in STATE as carried under one; say which. (2) Where the simulator HAS a writer for what stands below (a
+   goal under a changed secret, a want its secret refuses, a tie's words), what no longer fits is dealt again by that
+   writer and shown in the delta; `left` only for what has no writer. (3) A NAME changed: every stored line naming the
+   person follows by the removal's own name walk run in reverse where one exists, else listed in `left` by code;
+   MEASURE FIRST how many lines name a person on the fourteen towns and send the count before building the name. Say
+   the context in each sha line once past half.
 2a. Before each unit read the town chair's record (`lane/town-chair-2026-12-19`,
    `docs/chair/2026-12-19/town-chair/TOWN-CHAIR-HANDOFF.md`) and the twenty-third chair's file for newer entries.
 6. Every push's full sha goes to the town chair at once. A find about what a reader's or a player's page could give
