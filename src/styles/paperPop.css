@@ -20,6 +20,7 @@
 .paper-pop[data-paper-pop="feedback"] { --paper-ol: 380px; --paper-or: 1577px; --paper-ot: 586px; --paper-ob: 1797px; }
 .paper-pop[data-paper-pop="go-to"] { --paper-ol: 1893px; --paper-or: 67px; --paper-ot: 1950px; --paper-ob: 1688px; position: relative; }
 .paper-pop[data-paper-pop="how-it-was-made"] { --paper-ol: 1006px; --paper-or: 491px; --paper-ot: 286px; --paper-ob: 27px; }
+.paper-pop[data-paper-pop="sign-in"] { --paper-ol: 1813px; --paper-or: 1446px; --paper-ot: 255px; --paper-ob: 65px; position: relative; }
 
 .paper-pop::before {
   content: '';

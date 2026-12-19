@@ -39,3 +39,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 
 - `CONTACT-SHEET-FORGE-HEAD.jpg`: `/forge` at 1440 (the combined copy left, new right: the head drawn over a band 40 px
   deeper) and at 390 (unchanged).
+
+## p4b/ : the sign-in dialog, its own edge (PAPER 3, unit (4b), the chair's word of 09:56 UTC)
+
+- `CONTACT-SHEET-P4b.jpg`: `/signin` at 1440 and 390, the combined copy at `8b5130350a1a` left, new right.
+- `signin-<width>-old.jpg`, `signin-<width>-new.jpg`: each shot alone.

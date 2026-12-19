@@ -435,6 +435,27 @@ BUILT:
 - Picture: `pictures/forge-head/CONTACT-SHEET-FORGE-HEAD.jpg`.
 - FOR STRIKING: the 40 px; the rule reaching the wizard's steps too (one kind of sheet, one edge rule).
 
+### PAPER 3, UNIT (4b): THE SIGN-IN DIALOG, ITS OWN EDGE (the chair's word of 09:56 UTC: "exactly as the three pop-ups did,
+### by the same `.paper-pop` mark and its own number"; drawing only; the chair reads the diff whole before it merges)
+
+- `src/components/AuthModal.jsx`, drawing only: the sheet's import (one line with its comment); the dialog's class and
+  name (`className="paper-pop" data-paper-pop="sign-in"`); its border `1px solid transparent`; and TWO LINES BEYOND THE
+  WORD, each needed, for the chair's read: `overflow: 'hidden'` became `'visible'` (the box clipped its own layer, so no
+  edge could show; the body below the head owns the scroll and nothing else overflows: the form scrolls inside as before),
+  and `BORDER` left the theme import (no longer read: lint would fail). No word, field, button, order, focus, key, close or
+  behaviour changes; no file of the sign-in's logic is touched.
+- `src/styles/paperPop.css`: one line, the dialog's number (`paperOffsets('pop:sign-in')`) and `position: relative`
+  (without it the layer took the window's backdrop as its box and covered the whole window: seen and mended before push).
+- Measured: the box 510,107 420x686 at 1440 and 19.5,101 351x697 at 390, equal old and new; the heading behind it equal.
+  Longest run 606 / 621 before; 174 (right@0.85) / 117 (foot@0.85) after.
+- CASE: `tests/build/paperEdge.test.js` (the pop-ups' list gains `sign-in`): RED FIRST on the tree before (2 red: its
+  placing, its mark); green. PLANT: its offset `1813` made `1814` in `paperPop.css`: the placing case red; taken out,
+  sha256 `8295bc28...10802` equal. Green by name also: `authModalKeyGuard`, `signinRoadsInPlace`, `signinPromisesAccount`,
+  `signInNextReason`, `authMobileReflow`, `signinSheet`, `pinnedFooter`, `arrowHeader` (109 cases).
+- SEEN, FOR STRIKING: the dark head band now stands inside the paper as a dark block with straight sides (the paper runs
+  on round it); it is the dialog's head, not its edge.
+- Pictures: `pictures/p4b/CONTACT-SHEET-P4b.jpg`.
+
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
 - `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
@@ -503,6 +524,8 @@ BUILT:
   `src/styles/paperPop.css` new; `src/components/FeedbackWidget.jsx`, `src/components/CommandPalette.jsx`,
   `src/components/dossier/SimulationDrawer.jsx`: one import with its comment, one attribute line, the border line (and the
   drawer's shadow line); `src/components/gallery/galleryVisit.css`: one block after `.gv-gone__wash::before`.
+- PAPER 3, unit (4b): `src/components/AuthModal.jsx` (the import line and its comment after `signinSheet.css`; the
+  theme import without `BORDER`; the dialog's class line; its border and overflow line); `src/styles/paperPop.css` one line.
 - PAPER 3, Forge's head: `src/styles/siteWash.css` one block before the parchment's ("PAPER 3: THE FORGE'S HEAD");
   `e2e/paper-edge-straightness.spec.js` one case before the two-page case.
 
@@ -539,7 +562,7 @@ Nothing.
    (3) DONE, MEASURED, THE LAYER PASSES (see PAPER 3, UNIT (3) above): a settlement's page its own edge by a paper layer of its own outside the card's clip, painted once;
    scroll measure as in (4) below, base beside candidate as an injected sheet; if the candidate's p95 or its frames over
    33 ms pass the base's by more than a tenth, build nothing of it.
-   (4) DONE (PAPER 3, UNIT (4) above, and Forge's head after it; the sign-in dialog waits for the chair's word): P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
+   (4) DONE (PAPER 3, UNIT (4) above, Forge's head after it, and (4b) the sign-in dialog by the chair's word): P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
    a painting): the census by the measure of straightness in one table, then each that shows a straight run takes an
    edge of its own (long fade, soft tear, no two alike, words never on thinned paper, contrast held). A paper on a
    settlement's page and the bookmark's box wait for (5).

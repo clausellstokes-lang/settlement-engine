@@ -220,7 +220,8 @@ describe('the parchment, on trial', () => {
 // page and the pop-ups that showed a straight run (the census in STATE) each take an edge of their own: the strips of P2,
 // placed by each paper's own number, so no two alike; the pop-ups' strips come in a file of their own (they stand outside
 // every page's wash), written by the generator and checked with its files.
-const POPS = ['feedback', 'go-to', 'how-it-was-made'];
+// the sign-in dialog joined by the chair's word of 09:56 UTC (unit (4b)), drawing only
+const POPS = ['feedback', 'go-to', 'how-it-was-made', 'sign-in'];
 describe('the papers inside pages, each its own edge', () => {
   const readPop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
   it('each pop-up is placed by its own number, and no two papers share a placing', () => {
@@ -255,7 +256,7 @@ describe('the papers inside pages, each its own edge', () => {
     }
   });
   it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
-    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
+    const files = { feedback: 'FeedbackWidget.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx', 'sign-in': 'AuthModal.jsx' };
     for (const [name, f] of Object.entries(files)) {
       const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
       expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
