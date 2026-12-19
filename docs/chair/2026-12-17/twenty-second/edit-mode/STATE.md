@@ -28,6 +28,15 @@ house from a town frees nothing that was held back while it stood. (7) WHAT THE 
 The particulars came by message only; a successor asks the chair. By the chair's word of 14:41 UTC, closeHead214 comes after (3b)
 and before (5). STATUS: see the RESUME PLAN at the foot.
 
+## THE CASE THAT STOPPED MERGE 18 (EDIT MODE 16; the chair's word of 14:41 UTC, the cure ruled at 15:07 UTC)
+
+THE GUARANTEE: the case that stopped merge 18 follows the server's rule; the server sends nothing more. `tests/security/closeHead214.pglite.test.js`,
+its two cases red since (B) (`13796e3d`; green on every earlier commit of the lane), RE-AIMED (EDIT MODE 16): their expected is the
+page's own veil of the record as pressed; where the server holds back more, the expected comes up to it, each such place checked held
+in what is served; every other assertion kept. Test only; 225 untouched. The measure and its table went to the chair by message.
+Run by name: closeHead214 12 of 12 (2 red before). Plant: (B)'s default set out of the server's closed cards: both cases red; 225's
+sha256 equal after (`7a354c149747...`).
+
 ## (3b) THE COST OF A PLAIN READ, CURED (EDIT MODE 16)
 
 THE GUARANTEE: a read of one row computes one row. Built in 225 through the generator: the listed read, the players' read and the
@@ -1085,7 +1094,9 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) (this push; the chair reads it). NEXT, BY THE CHAIR'S WORD OF 14:41 UTC, FIRST:
+EDIT MODE 16 (seated at `08caa363e9fe`). DONE: (3b) at `ab533afa611b` (read whole by the chair, standing); closeHead214 re-aimed (this
+push; the chair reads it). NEXT: a measure by message only (the chair's word of 15:07 UTC; a successor asks the chair), then (5), then
+(7). AS IT STOOD BEFORE: FIRST:
 closeHead214 (`tests/security/closeHead214.pglite.test.js`, two cases red on this lane, green on merge 17 `e194d5ee`): find by message
 which of the lane's commits beyond merge 17 turns them red and what differs; the bound: nothing the server holds back today is sent
 again; if the server holds back more than the case expects, the expected comes up to the server's rule, every other assertion kept,
