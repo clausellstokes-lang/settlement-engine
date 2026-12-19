@@ -12,6 +12,8 @@ PAPER 3 seated on 2026-12-19 at about 09:20 UTC at `0a1e70771479` (seating messa
 (6), see RESUME PLAN). Unit (2): ONE PLAIN MERGE of the combined copy at `8b5130350a1a`: the lane's tip was its ancestor,
 so the merge is a fast-forward; no file met.
 
+PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
+box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
 PAPER 4 seated on 2026-12-19 at about 11:26 UTC at `bfa8f0d0aa83` (its seating message's point 5, the chair's word of
 11:26 UTC, is its order: units (2) to (5), see RESUME PLAN point 00). Unit (2): ONE PLAIN MERGE of the combined copy at
 `f3ae7b029160` (after merge 16, Edit mode's one branch): no file met; the merge commit's tree equals `git merge-tree` of
