@@ -22,11 +22,18 @@ stored copy, golden, picture or ceiling).
 
 (each push's full sha is sent to the chair the moment it is pushed)
 
-- P1 (the script and the census of the site's own pages): 65 pages, 152 states at 1440 and 390, every state reached; `CENSUS.md` and `data/` hold P1 alone. The sha is the commit that adds this line.
+- P1 `5b1247959bc037ab6b3e337e72e24fdff11fc9fb` (the script and the census of the site's own pages): 65 pages, 152
+  states at 1440 and 390, every state reached. Its data still wrote the sample settlements' names that the site's own
+  pages print (the landing's and Forge's sample, the Gallery's answered listings) and one such name inside a
+  component's data attribute: the source rules were tightened in P2 and P1 was taken again; nothing of a reader's
+  page or of a secret was in it.
+- P2 (a settlement's page as its maker and as a reader, the app's words): with P1 taken again, 72 pages, 316 states;
+  the reader's report dialog at 390 not reached (R6). The sha is the commit that adds this line.
 
 ## FINDINGS SENT BY MESSAGE
 
-None yet.
+None. The maker's page and the readers' pages the local build serves were compared at P2 (off the record): no
+finding to send.
 
 ## CHOICES MADE, FOR STRIKING
 
@@ -37,8 +44,11 @@ None yet.
   `/opt/pw-browsers/chromium` when it stands there (set `CENSUS_PINNED_BROWSER=1` to use the pinned one).
 - A row that repeats on several states of one page at one width counts once in R1 to R5 (the header on every tab);
   R6 counts every state whole.
-- On a settlement's page and the landing, an unsure string of the prose, or longer than six words, is held (counted,
-  never written); any string holding a name of the settlement's record is held even inside the app's own frame.
+- On a settlement's page and the landing, a line that is not an app literal word for word is written only when it is
+  not prose and every word of it is a word the app's own source writes; any line holding a name of a settlement's
+  record (the saved one, the landing's sample, the Gallery's answered listings) is held on every page, even inside the
+  app's own frame; a data attribute's value that may carry a name is not written. `census.mjs refinish --run <dir>`
+  applies the rules again to a run without retaking it (it can only hold more).
 
 ## FOR THE OWNER'S SIGNING
 

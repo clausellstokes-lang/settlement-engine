@@ -166,7 +166,9 @@ function makeClassifier(src, record) {
   };
   // every name of the record (a name, a kind's own name in two words or more): a row that holds one is the town's
   // and is never written, even where the app's own line frames it ("Rumors in {town}")
-  const recNames = new Set([...record].filter((r) => r.length >= 4 && r.split(' ').length <= 12 && /^[A-Z]/.test(r) && !(src.ui.has(r) && !r.includes(' '))));
+  // a one-word string of the record is a name unless the app's own source writes it in lower case somewhere (a size, a kind)
+  const lowerWords = new Set(); for (const x of src.ui) if (/^[A-Za-z][^/_=<>{}]* [^/_=<>{}]*[a-z]$/.test(x)) for (const w of x.match(/\b[a-z]+\b/g) || []) lowerWords.add(w);
+  const recNames = new Set([...record].filter((r) => r.length >= 4 && r.split(' ').length <= 12 && /^[A-Z]/.test(r) && (r.includes(' ') || !lowerWords.has(r.toLowerCase()))));
   const holdsName = (t) => {
     const w = t.split(' ');
     for (let i = 0; i < w.length; i += 1) for (let j = i + 1; j <= Math.min(w.length, i + 8); j += 1) {
@@ -175,7 +177,11 @@ function makeClassifier(src, record) {
     }
     return false;
   };
-  return (t) => {
+  const vocab = new Set(); for (const x of src.ui) for (const w of x.toLowerCase().match(/[a-z]+/g) || []) vocab.add(w);
+  const exact = (t) => { const b = t.replace(/[.:,;!?]+$/, '').trim(); return src.ui.has(t) || src.ui.has(b) || uiLower.has(b.toLowerCase()); };
+  // every word of a line, a glued pair ("NameRole") split at its capital, is a word the app's own source writes
+  const allInVocab = (t) => (t.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z]+/g) || []).every((w) => vocab.has(w));
+  const fn = (t) => {
     const ui = isUi(t); const town = holdsTown(t); const cat = src.cat.has(t);
     if (town && !ui) return 'town';
     if (town || holdsName(t)) return 'unsureHeld';
@@ -183,6 +189,39 @@ function makeClassifier(src, record) {
     if (cat) return 'catalogue';
     return /[A-Za-z]/.test(t) ? 'unsure' : 'app';
   };
+  fn.exact = exact; fn.allInVocab = allInVocab; fn.inRecord = (t) => recNames.has(t) || recNames.has(t.replace(/[.:,;!?]+$/, ''));
+  return fn;
+}
+
+async function classifierFor(tree, st) {
+  const src = sourcesOf(tree);
+  const landing = await import(pathToFileURL(join(tree, 'src/components/home/landingFixture.js')).href).catch(() => ({}));
+  const record = recordStrings(st, recordStrings(landing.fixture || {}, new Set(src.fixtureTown)));
+  // the names the Gallery's answered backend gives its listings (pageProof.stubGalleryBackend) are towns' names too
+  for (const m of readFileSync(join(tree, 'e2e/support/pageProof.js'), 'utf8').matchAll(/const names = \[([^\]]*)\]/g)) for (const n of m[1].matchAll(/'([^']+)'/g)) record.add(n[1]);
+  return makeClassifier(src, record);
+}
+
+/** Apply the source rules again to a run's states (a rule can only hold more: a row already held has no words left). */
+async function refinish() {
+  const tree = resolve(args.tree || process.cwd());
+  const runDir = resolve(args.run);
+  const proof = await import(pathToFileURL(join(tree, 'e2e/support/pageProof.js')).href);
+  const classify = await classifierFor(tree, await proof.makeSettlement(tree));
+  const byId = new Map(PAGES.map((p) => [p.id, p]));
+  let n = 0;
+  for (const f of readdirSync(join(runDir, 'states'))) {
+    const old = JSON.parse(readFileSync(join(runDir, 'states', f), 'utf8'));
+    const p = byId.get(old.page) || { id: old.page, surface: old.surface, moves: old.moves };
+    const rows = old.rows.map((r) => (r.text === undefined ? { ...r, text: undefined } : r));
+    const keep = rows.filter((r) => r.text === undefined);
+    const again = finish({ state: old.state, name: old.name, title: old.title, data: { rows: rows.filter((r) => r.text !== undefined), shutFolds: old.shutFolds, dialogs: old.dialogs, papers: old.papers, layout: old.layout } }, p, old.width, classify);
+    for (const k of Object.keys(again.counted)) { again.counted[k].rows += old.counted[k].rows; again.counted[k].words += old.counted[k].words; }
+    again.rows = [...again.rows, ...keep.map((r) => { const x = { ...r }; delete x.text; scrubComp(x, classify); return x; })];
+    for (const pp of again.papers || []) scrubComp({ get comp() { return pp.id; }, set comp(v) { pp.id = v; } }, classify);
+    writeFileSync(join(runDir, 'states', f), JSON.stringify(again) + '\n'); n += 1;
+  }
+  log(`refinished ${n} states`);
 }
 
 // ───────────────────────────── take ─────────────────────────────
@@ -195,12 +234,7 @@ async function take() {
   const proof = await import(pathToFileURL(join(tree, 'e2e/support/pageProof.js')).href);
   const { chromium } = await import('playwright');
   const st = await proof.makeSettlement(tree);
-  const src = sourcesOf(tree);
-  const landing = await import(pathToFileURL(join(tree, 'src/components/home/landingFixture.js')).href).catch(() => ({}));
-  const record = recordStrings(st, recordStrings(landing.fixture || {}, new Set(src.fixtureTown)));
-  // the names the Gallery's answered backend gives its listings (pageProof.stubGalleryBackend) are towns' names too
-  for (const m of readFileSync(join(tree, 'e2e/support/pageProof.js'), 'utf8').matchAll(/const names = \[([^\]]*)\]/g)) for (const n of m[1].matchAll(/'([^']+)'/g)) record.add(n[1]);
-  const classify = makeClassifier(src, record);
+  const classify = await classifierFor(tree, st);
   const widths = args.widths ? String(args.widths).split(',').map(Number) : WIDTHS;
   const only = args.only ? new Set(String(args.only).split(',')) : null;
   const part = args.part || null;
@@ -250,27 +284,46 @@ async function take() {
   log(`done: ${index.states.length} states, ${index.unreached.length} unreached`);
 }
 
+/** A data attribute's value in a component's name can carry a town's name (data-realm-pin=<town>): it is not written. */
+function scrubComp(r, classify) {
+  if (!r.comp) return;
+  r.comp = r.comp.replace(/=([^\]]+)\]/g, (m, v) => {
+    const cap = v.charAt(0).toUpperCase() + v.slice(1);
+    const parts = v.split(/[-_ ]/).map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+    return classify.inRecord(v) || classify.inRecord(cap) || classify.inRecord(parts.join(' ')) || /^[A-Z]/.test(v) ? '=(value not written)]' : m;
+  });
+}
+
 /** Classify each row's source and take the town's and the catalogue's words out before anything is written. */
 function finish(s, p, w, classify) {
   const counted = { town: { rows: 0, words: 0 }, catalogue: { rows: 0, words: 0 }, unsureHeld: { rows: 0, words: 0 } };
   const words = (t) => (String(t).match(/[A-Za-z][A-Za-z'’-]*/g) || []).length;
   const rows = [];
   for (const r of s.data.rows) {
+    scrubComp(r, classify);
     let source = /^\((empty alt|no printed words)\)$/.test(r.text) ? 'app' : classify(r.text);
     // ON A SETTLEMENT'S PAGE an unsure string is written only where it is a short piece of the frame (a control, a
     // label, a name a device reads) of six words or fewer; any other unsure string there is held: counted, never written
     const frameKinds = /^(action|section link|link|field|field placeholder|hover note|spoken name|page title|label|heading|hint|state line|error|empty state)$/;
     if (source === 'unsure' && (p.surface === 'dossier' || p.surface === 'landing') && (!frameKinds.test(r.kind) || words(r.text) > 6)) source = 'unsureHeld';
+    // ON A SETTLEMENT'S PAGE AND THE LANDING a line that is not an app literal word for word is written only when every
+    // word of it is a word the app's own source writes: a town's name glued into a frame, or a draft whose record the
+    // script does not hold, is held
+    if ((p.surface === 'dossier' || p.surface === 'landing') && (source === 'app' || source === 'unsure') && r.text && !r.text.startsWith('(') && ((!classify.exact(r.text) && (r.kind === 'prose' || !classify.allInVocab(r.text))) || classify.inRecord(r.text))) source = 'unsureHeld';
     r.source = source;
     if (source === 'town' || source === 'catalogue' || source === 'unsureHeld') {
       counted[source].rows += 1; counted[source].words += words(r.text);
       r.words = words(r.text); delete r.text; delete r.of; delete r.fieldLabel; delete r.fieldHint; delete r.placeholder; delete r.href;
     }
+    if (r.of && (p.surface === 'dossier' || p.surface === 'landing') && !r.of.startsWith('(') && !classify.exact(r.of) && !classify.allInVocab(r.of)) r.of = '(not written: not the app\'s own words)';
     if (r.of && classify(r.of) !== 'app' && (p.surface === 'dossier' || p.surface === 'landing' || classify(r.of) === 'town')) r.of = '(not written: not the app\'s own words)';
     for (const k of ['fieldLabel', 'fieldHint', 'placeholder']) if (r[k] && classify(r[k]) !== 'app' && p.surface === 'dossier') r[k] = '(not written)';
     rows.push(r);
   }
-  return { state: s.state, page: p.id, name: s.name || p.name, path: p.path, who: p.who, server: p.server, width: w, part: p.part, surface: p.surface, title: s.title, rows, counted, shutFolds: s.data.shutFolds, dialogs: s.data.dialogs, papers: s.data.papers, layout: s.data.layout, moves: p.moves || [] };
+  const titleSource = s.title ? classify(s.title) : 'app';
+  const title = titleSource === 'app' || titleSource === 'unsure' ? (classify.inRecord && (classify.inRecord(s.title) || !classify.allInVocab(s.title.replace(/SettlementForge/g, '')) && (p.surface === 'dossier')) ? '(not written)' : s.title) : '(not written)';
+  for (const pp of s.data.papers || []) { const o = { comp: pp.id }; scrubComp(o, classify); pp.id = o.comp; }
+  return { state: s.state, page: p.id, name: s.name || p.name, path: p.path, who: p.who, server: p.server, width: w, part: p.part, surface: p.surface, title, rows, counted, shutFolds: s.data.shutFolds, dialogs: s.data.dialogs, papers: s.data.papers, layout: s.data.layout, moves: p.moves || [] };
 }
 
 // ───────────────────────────── walks ─────────────────────────────
@@ -448,6 +501,7 @@ export const ACTIONS = {
 const cmd = process.argv[2];
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (cmd === 'build') build({ tree: args.tree || process.cwd(), work: args.work });
+  else if (cmd === 'refinish') refinish().catch((e) => { console.error(e); process.exit(2); });
   else if (cmd === 'take') take().catch((e) => { console.error(e); process.exit(2); });
   else { console.log('usage: census.mjs build|take (see the head of this file)'); process.exit(2); }
 }
