@@ -14,7 +14,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { writeShareVeil, CARD_KINDS, readShareVeil, clampVeilDeltas, parseVeilAddress } from '../../src/domain/display/galleryVeil.js';
+import { writeShareVeil, CARD_KINDS, readShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
@@ -1969,35 +1969,9 @@ describe("the chair's message of 18:57 UTC (D, C 1 (b)): the maker's words named
   });
 });
 
-/** THE KIT'S EYE WRITER, letter for letter from `src/components/editKit/editKitState.js` on lane/edit-tabs-2026-12-18 at
- * a8febcd7f58b (`closedCardAddresses`, `overridesAfterEye`; E-R, EDIT MODE 12: the kit's reader as it stands there), over this lane's
- * galleryVeil.js, which equals the kit's. FOR THE MERGER: once the lanes join, import the kit's two functions here in place of this copy. */
-function kitClosedCardAddresses(overrides) {
-  const out = new Set();
-  const veil = readShareVeil(overrides);
-  for (const d of veil.deltas) {
-    const p = parseVeilAddress(d.address);
-    if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
-  }
-  // A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC on 2026-12-18): on a row the
-  // veil never marked, the reader above reads no entry, so the entries are read here; the server enforces them on both
-  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
-    for (const [key, entry] of Object.entries(overrides)) {
-      if (entry && typeof entry === 'object' && /** @type {any} */ (entry).revealDm === false) out.add(`card:npc:${key}`);
-    }
-  }
-  return out;
-}
-function kitOverridesAfterEye(overrides, address) {
-  const veil = readShareVeil(overrides);
-  const closed = kitClosedCardAddresses(overrides).has(address);
-  const rest = clampVeilDeltas(veil.deltas).filter((d) => d.address !== address);
-  const p = parseVeilAddress(address);
-  const next = closed
-    ? (p && p.kind === 'npc' ? [...rest, { address, hidden: false }] : rest)
-    : [...rest, { address, hidden: true }];
-  return writeShareVeil(overrides, next);
-}
+/** THE KIT'S EYE WRITER: the kit's own `closedCardAddresses` and `overridesAfterEye` (src/components/editKit/editKitState.js), imported
+ * in place of the copy that stood here (EDIT TABS 5, by the chair's word: the import is the one branch of Edit mode's to change). */
+import { closedCardAddresses as kitClosedCardAddresses, overridesAfterEye as kitOverridesAfterEye } from '../../src/components/editKit/editKitState.js';
 /** The kit's eye moved THAT WAY: unchanged where it already stands so (set_dossier_eye's `closed` is never a toggle). */
 const kitMove = (ov, address, closed) => (kitClosedCardAddresses(ov).has(address) === closed ? ov : kitOverridesAfterEye(ov, address));
 

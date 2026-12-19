@@ -129,6 +129,10 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   `lane/edit-mode-2026-12-17` at `fd678155438f` (E-R and L4; final for this join), no file met. With it (i) THE TEXT CASE
   `tests/security/editTabsServerKinds.test.js`, the text under FOR THE SERVER'S NEXT UNIT with the one line changed by the chair's
   ruling (an empty home read as an empty list: `home = m[2] ? m[2].split(',') : []`): green, 1 of 1.
+  Pushed `507232cf6ace`. (ii) THE PARITY IMPORT: `tests/security/editModeSharedCopy.pglite.test.js` imports the kit's own
+  `closedCardAddresses` and `overridesAfterEye` (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of its copy, and the two
+  names only the copy used (`clampVeilDeltas`, `parseVeilAddress`) leave its galleryVeil import: 129 of 129 green. By name after:
+  `servedVeilWhole`, `editTabsCarryAgreement`, `editTabsAgreement`, `editTabsPowerNoShare`: 84 of 84 green.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -893,8 +897,8 @@ Nothing.
 EDIT TABS 5 AT WORK (the chair's word of 07:26 UTC, newer than everything below where they differ). ORDER, each pushed alone:
   (M2) DONE: the merge of `lane/edit-mode-2026-12-17` at `fd678155438f`, and (i) the text case `editTabsServerKinds` (green), pushed.
        (ii) THE PARITY IMPORT: in `tests/security/editModeSharedCopy.pglite.test.js` the kit's `closedCardAddresses` and
-       `overridesAfterEye` imported (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of the copy. NEXT.
-       Then by name: `editModeSharedCopy`, `servedVeilWhole`, `editTabsCarryAgreement`, `editTabsAgreement`, `editTabsPowerNoShare`.
+       `overridesAfterEye` imported (as `kitClosedCardAddresses`, `kitOverridesAfterEye`) in place of the copy: DONE, 129 of 129;
+       the four named after it green (84 of 84). Pushed.
   (C) `tests/security/editPagePreview.test.jsx`, the one line of `kindOf` (line 108): the jump field (`select` in `.lk-sl-jump`) classed
       with the section links; the case's own plant after it (red), then green; SIGNED BY THE SEAT with the chair's word of 07:04 UTC.
   (R) R1: the jump select's id in `src/components/organic/SectionList.jsx` stable (point 6 below), one case of a second mount;
