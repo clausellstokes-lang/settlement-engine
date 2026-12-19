@@ -2683,3 +2683,186 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     2 (point 12). (g) The weight rule's builder, never seated on this account, and the list of the stored test towns
     it moves, shown to the owner first. (h) Stage two (the wording and the consistency pass); N-145. (i) What is owed
     to the owner (point 16).
+- **Z-20 A CHECKPOINT: MERGE 15 (THE BLOTS) LANDED AND LOOKED AT; MERGE 16 (EDIT MODE'S ONE BRANCH) STOPPED BY THE
+  RULE BEFORE ANY PUSH AND MADE AGAIN FROM A RE-AIMED SOURCE; THE RULE OF WEIGHT GIVEN AND ITS LIST SHOWN TO THE
+  OWNER, ITS BUILDER TO FOLLOW MERGE 16; THE CRISES' PAGE AND THE TRADE GOODS' PAGE READ WHOLE AND SHOWN; EDIT MODE 13
+  CLOSED AND EDIT MODE 14 SEATED; THE FIX LIST HANDED ON, WITH A LESSON ON HOW A MESSAGE REACHES A BUILDER; THE PAPERS
+  INSIDE PAGES (written 10:22 UTC on 2026-12-19).**
+  - 1. Z-19 IS PUSHED: the record stood at `4ca23689c6ca13f1ac6a781909f7dc1485efdb84` before this entry. THIS ENTRY IS
+    A CHECKPOINT; the owner's order of about 08:18 UTC stands (Z-19 point 1). READ THIS ENTRY FIRST, THEN Z-19 AND
+    Z-18.
+  - 2. MERGE 15, THE BLOTS, LANDED. The merger's report: the combined copy stands at
+    `b2a7eba2b9000efd08c98dbb1fd98d650263af9b` (its STATE commit) upon the merge
+    `33e6001ea7bfd215125c75e9585eab24e75032b4`, `lane/blot-each-2026-12-19` at `41e7e358c532` upon `8b5130350a1a`, its
+    tree equal to the chair's trial. The five files of Z-18 point 1, by name first: 27 of 27. THE SECURITY RUN ON THE
+    MERGED COPY, three shards: 3,062 passed, 1 skipped, 2 red, the join's own two (`playerFilesAtRest`;
+    `houseDescReadCensus`, the pinned total). Lint 0 errors; the build exits 0 with 231 route documents;
+    `aiMediaProvenance` red on the same two lines; the `appVoice` walker 4 of 4 and the `styleLaw` walker 21 of 21;
+    the `oneList` walker red on item (26); `homeLanding.test.jsx` red on the two cases of item (27); the blot lane's
+    own files 99 of 99; its browser specs 27 of 27; nothing under `tests/security`, `supabase` or the sign-in changed.
+    THE CHAIR rebuilt its own copy at that tip and compared seven pages, old (round six) beside new, at 1440 and 390,
+    and eight of a settlement page's controls each under the pointer: NO FAULT FROM THE MERGE; to the eye the change
+    is small. SHOWN TO THE OWNER at 09:47 as picture 33, the controls under the pointer, from the combined copy. ONE
+    THING SEEN AND SAID with it: in the bookmark the link of the section the reader is in takes no blot under the
+    pointer (the same before; `src/styles/blot.css` leaves `[aria-current]` out of its hover rules); sent to the fix
+    list at 09:54 as its item (9): that link turns black under the pointer like the others, stays bold at rest, takes
+    no grey, in the bookmark's list alone.
+  - 3. MERGE 16, EDIT MODE'S ONE BRANCH, WAS STOPPED BY THE RULE BEFORE ANY PUSH. EDIT TABS 5 made (M3), the combined
+    copy at `8b5130350a1a` merged into its lane, locally: `src/components/SettlementDetail.jsx` met in exactly its two
+    import lines, neither side taken, none of the names used in the body; lint 0 errors; the security files in three
+    shards. NINE CASES RED ON THE MERGED TREE AND GREEN ON ITS OWN TIP: `tests/security/editPageNameOnly.test.jsx` (8)
+    and `tests/security/editTabsOverview.test.jsx` (1), each reaching for a section's fold (`closest('details')`),
+    which C7 (`bc20ce6939a99e6d78b5e87718639696bc743137`, a settlement's sections fold no more) removed. By the rule a
+    security case green in the join and red on the merged tree stops the merge; nothing of that tree was pushed, and
+    the merger, which was making the same merge from `22fca51922ae`, was told at 09:58 to push nothing of its tree.
+    THE CHAIR'S WORD (09:58): the three cases re-aimed, the anchor moving from the fold to the section's own wrapper
+    (the element holding that section's head and its entries and no other section's), every assertion letter for
+    letter, a RE-AIMED note naming C7 and what each read before, a plant each, sha256 equal after; EDIT TABS 5 pushes
+    (M3) and the re-aim as two commits; the merger makes merge 16 from that tip upon `b2a7eba2b900` by one plain
+    merge, the two re-aimed files by name first, then one security run in three shards before its push. TWO CASES RED
+    BEFORE THE MERGE AND NOT OF IT, on the server's lane at `fd678155438f` and on Edit mode's branch:
+    `tests/security/serverOwnedColumns.pglite.test.js` (migration 225's three new columns stand in no class of its
+    census) and `tests/security/servedReadCost.pglite.test.js` (one case, the mask's calls for an anonymous read);
+    sent at 09:58 to EDIT MODE 13 to cure on its lane, after its first push and before the held set, each column
+    classed by what the server enforces and the bound never raised. MERGE 16 GIVEN WHOLE TO THE MERGER at 10:20: EDIT
+    TABS 5 was waiting on merge 16 while the merger waited on EDIT TABS 5's sha, and the chair's word of 09:58 to EDIT
+    TABS 5 had not reached it inside its running turn. THE CHAIR'S WORD (10:20): the merger merges
+    `lane/edit-tabs-2026-12-18` at `0c83870d1682501ef4508783312ff4bf71130857` (STATE only beyond `22fca51922ae`) upon
+    `b2a7eba2b900` afresh (a conflict beyond the two import lines stops it); it re-aims the nine cases in one commit
+    of test files after the merge commit, by the rule above, with the note "RE-AIMED (merge 16, the chair's word of
+    10:20 UTC)"; one security run in three shards; any red beyond the four known by name stops it; then its push. EDIT
+    TABS 5 pushes nothing for merge 16; it then merges the combined copy in and does (a) to (d) of Z-19 point 8,
+    closing at its line. The two red cases of the server's lane are now EDIT MODE 14's units (2) and (3) (point 7). AT
+    THIS ENTRY MERGE 16 IS IN WORK.
+  - 4. THE FIX LIST HANDED ON. CURES AFTER 13's two last pushes, read whole by the chair, stand: push 66 at
+    `9afec40aa3e6f606f45e91f48e0344519f4f8b91`, C8 (b)'s addition by the chair's word of 09:17 (where the phone's
+    fixed bottom bar stands, the Library card's menu window ends at the bar's top; a browser case at 390, red first);
+    push 67 at `1263396bc9962a56720bdbdd79ceeb3b01df5b0e`, item (8) as ruled at 09:09 (the two cases of
+    `tests/components/galleryPage.test.jsx` re-aimed, the first waiting for the visitor's page and the second pressing
+    the rail's "Report"; the test file alone; RE-AIMED notes naming `3d3b80d515`). CURES AFTER 13 closed at
+    `85403541f2303d32b860aaf031eb96e7d85e7a93` (its (7): four findings, each sent where it belongs) and wrote pushes
+    66 and 67 after its close. A LESSON FOR THE NEXT CHAIR, ON HOW A MESSAGE REACHES A BUILDER: a message sent with
+    the default priority reaches a builder only when its turn ends; CURES AFTER 13 kept its turn, received the chair's
+    rulings of 09:09 and 09:17 after it had closed, built them, and received the chair's word of 09:24 (leave (8) to
+    the successor) only at 09:34. CURES AFTER 14, seated at 09:31 from `9afec40aa3e6` (its seating message filed with
+    this entry), had begun the same (8); a message that interrupts stopped it at 09:35; its (8) was thrown away
+    unpushed and it took `1263396bc996` by a fast-forward. SEND WITH "next" WHEN A BUILDER MUST TAKE A WORD INSIDE ITS
+    RUNNING TURN, AND WITH "now" ONLY TO STOP IT. CURES AFTER 14'S FIRST PUSH, push 68 at
+    `98f5ab837f7090e3026f8a0e5d447f1691b88e69`: C3 part two, one order on every Compendium section page, no word
+    changed (the opening line out of the head and first among the opening lines, every letter kept; the count, the
+    index, the size filter directly above the list; Operations' filter without its bracketed figures, the counts
+    staying in the index); its case `tests/ui/compendiumOneOrder.test.jsx` 5 of 5 red first, a plant, sha256 equal
+    after; five cases of `compendiumGrammar.test.jsx` re-aimed with notes; looked at by the chair and standing; its
+    choices for striking stand (the legend counted among the opening lines; the size filter drawn when a search leaves
+    no row; "the rule" line not built; Size and region's room above a heading 48 px to 32). ITS ORDER OF WORK: (26);
+    (4) item (27) and (5) the neighbours' blots on merge 15; (7) C8 (a) after merge 16; (9) the current section's
+    link.
+  - 5. THE TOWN EDITOR. THE CRISES' PAGE, TOWN PAGES 3 at `36b820540b555d94f3c155bbe0dbd2c62c8365eb`, READ WHOLE BY
+    THE CHAIR at 09:22, stands: one plus at the head of the crises' page for the maker alone on the maker's own saved
+    page (the kit's one reading; the hook before the page's only early return); the page listed for the maker where
+    the town holds no crisis; a reader's page, the shared page, the preview and the maker out of Edit mode as today,
+    held by `tests/ui/townPagesCrisisMark.test.jsx` (12 cases, red first, plants). Its words, drafts: "Add a crisis";
+    "At the table:" (as the Compendium's own); its refusals. THE CHAIR'S RULINGS THEN: "Changed" names a changed thing
+    by its page; the pictures retaken so that the one crisis row that can fall outside a town's themes stands in no
+    picture. BUILT at `2b165fe6f08dc52ef44d5ca7b1891954b2a4945f` (09:34), read whole by the town chair and standing:
+    "Changed" names a changed person, institution, power, good or crisis by its page's label, an added or removed
+    thing by its own name; the forced crisis in the pictures is now "Politically Fractured". SHOWN TO THE OWNER at
+    09:56 as picture 34, from the town lane's own copy and said to be so: the plus at the head of a town's crises and
+    the page it opens with a crisis forced; the faults said with it: "Edit" in the bookmark and the full stop of a
+    section's name there, both ordered away (Z-19 points 6 and 8 (d)) and arriving after merge 16. THE TRADE GOODS'
+    PAGE, RULED at 09:27: one plus at the top of the Economics page's trade section, never in its heading, for the
+    maker alone; one page with an Exports section and an Imports section, the bookmark naming them alone; where a town
+    holds no goods the section is drawn for the maker alone, holding the plus; BUILT at
+    `592eb5d078a471a6b4ac62d2d6ff00273ca57d8a` and READ WHOLE BY THE CHAIR at 10:19: it stands (the plus first in the
+    trade section, for the maker alone; where a town has no trade the section drawn for the maker alone, holding the
+    plus; a reader's page, the shared page, the preview and the maker out of Edit mode as today, held by
+    `tests/ui/townPagesTradeMark.test.jsx`, 12 cases, red first, plants). ITS WORDS PASSED at 10:17: "Add a trade
+    good"; "Exports" and "Imports"; "{town} already has this trade good."; "{town} does not have this trade good.";
+    "This trade good is not in the Compendium.". Its choices for striking stand (no picture of the plus where a town
+    has no goods; held imports not listed; a good's row gives the fit's facts alone; the need's label over its rows,
+    not in the bookmark). SHOWN TO THE OWNER at 10:19 as picture 35, from the town lane's own copy and said to be so,
+    with what is older in that copy named. THE MEASURE OF THE REMOVAL'S HELD LINES CAME by message, nothing of it
+    pushed; ITS CURE IS ORDERED ON BOTH SIDES by message: the town editor's side for TOWN PAGES 3 after the seam of
+    weight, the server's side as EDIT MODE 14's unit (5) under its law (point 7); merge 3's agreement case gains its
+    row. THE TOWN CHAIR'S ORDER OF WORK, by the chair's word of 09:52: the trade goods' page; the measure; the seam of
+    weight (point 6); the doubled "Infrastructure" link; a person's page.
+  - 6. THE RULE OF WEIGHT IS GIVEN. The owner deferred it to the chair at 00:11 UTC. THE CHAIR'S WORD (09:52): the
+    rule stands as TOWN WEIGHT 1 built it at `5781ffbb15d43b607d96ebc112ddd633a7c4f822` on
+    `lane/town-weight-2026-12-18` (the corrections of 21:05 UTC and A and C of 21:36 UTC on 2026-12-18), with the
+    defaults as ruled and nothing struck. THE LIST SHOWN TO THE OWNER at 09:50, from the chair's own dry run on that
+    tip with every moved row kept: 50 of the golden master's 525 rows move, every one on a road cut off from trade (48
+    the forest row in twelve cultures at four sizes, village to metropolis; two of the plains); the powers move in 50
+    (in no town by more than 8 points; the middle move 5), the incomes in 12 (the metropolises), the prosperity in
+    none; no thorp and no hamlet. DECIDED, told to the owner for striking: a builder puts the rule into the
+    simulator's own run once the look is merged, and those 50 stored rows are re-recorded then, nothing else stored.
+    THE TOWN EDITOR'S SEAM (that lane's RESUME PLAN point 4 (a)) is the town chair's to have built, its lane taking in
+    the weight lane at `5781ffbb15d4` exactly. TOWN WEIGHT 2 IS SEATED WHEN MERGE 16 LANDS, from the weight lane's tip
+    `5781ffbb15d4`: the combined copy taken at merge 16; the dry run again with every moved row kept (it stops if the
+    moved rows are not the 50, or if one is not on a road cut off from trade); one pass after
+    `powerEconomyReconcilePass` writing the powers, the incomes and the prosperity from `weighTown`, and nothing else
+    under `src/generators` or `src/data`; exactly the 50 golden rows re-recorded and no other stored figure; pictures
+    of a moved forest city's Power page.
+  - 7. EDIT MODE 13 CLOSED at `842f42ac159adce5232ed2950cb115d781890c50` at its line. Its one built push, at
+    `d87a7bf19a96a0e61617ef6bef887b2bd5a46547` (one more consequence the server matches, the chronicle), READ WHOLE BY
+    THE CHAIR, stands as a first step. The census's cure and the plain read's cost were measured by message and not
+    built; the held set was not built; its STATE holds labels alone. EDIT MODE 14 SEATED at 10:17 UTC on
+    `lane/edit-mode-2026-12-17` from `842f42ac159a` (its seating message filed with this entry; its order whole went
+    by message alone, in the same sending): FIVE UNITS, EACH PUSHED ALONE, IN THIS ORDER: (1) THE CHRONICLE WIDENED:
+    on every road the server drops at least every line of the chronicle the page drops; (2) THE CENSUS OF SERVER-OWNED
+    COLUMNS (point 3's first red case): each column classed by what the server enforces; (3) THE COST OF A PLAIN READ
+    (point 3's second): a measure only, by message, the bound never raised; (4) THE SERVER'S HELD UNIT (B), under its
+    law: WHAT A SHARE HOLDS BACK TO START WITH IS NOT SENT BY THE SERVER, ON ANY ROAD, EXACTLY AS WHAT THE PAGE HOLDS
+    BACK IS NOT DRAWN; (5) THE SERVER'S SIDE OF THE REMOVAL'S HELD LINES, under its law: REMOVING A HOUSE FROM A TOWN
+    FREES NOTHING THAT WAS HELD BACK WHILE IT STOOD. Everything of them goes by message alone; the chair reads each
+    push whole before anything of it merges, and the site claims nothing of (4) or (5) before it is built and
+    deployed.
+  - 8. THE PAPER. PAPER 3 (seated at 09:14 UTC, its seating message filed with this entry) on `lane/paper-2026-12-19`:
+    unit (2) the combined copy at `8b5130350a1a` taken by a fast-forward; unit (3) a settlement's page measured for a
+    paper layer of its own, its scroll equal to the base's, to be built after merge 16; unit (4) at
+    `f358372465ff3b782cd49a0fa35f6818f1861c3a`, read by the chair and standing: the papers inside pages counted (the
+    forging sheet's straight run of 153 px, under the 200 px line, left as it is; no card lying on a painting on 22
+    routes at 1440 and 12 at 390), and an edge of its own for the Gallery's gone page and for three pop-ups ("Go to",
+    "Feedback & support", "How it was made"): each keeps its box, its ground and its words; its line goes transparent
+    and its paper runs on past the box as a layer of its own, fading 80 px out, cut by the pages' four strips shifted
+    by its own number; the Feedback form's sending is untouched. FOR THE OWNER'S SIGNING: the entry chunk +39 raw
+    bytes. ITS CHOICES FOR STRIKING: the 80 px bands; no parchment on these papers; the drawer's shadow removed; a
+    faint step of tone inside the palette's and the drawer's head rows. THE SIGN-IN DIALOG, the chair's word of 09:56:
+    its paper takes an edge of its own the same way, drawing only, every word, field, button, order, focus and
+    behaviour letter for letter, no file of the sign-in's logic touched; the chair reads its diff whole before it
+    merges. THE FORGE'S HEAD, the chair's word of 09:30, BUILT at `35e813abdff4b32030fdb7f820695923120c88e7` and read
+    by the chair with its contact sheet: it stands (at the desk the wide Create sheet's head is drawn over a band 40
+    px deeper, outward; no box moved; the phone unchanged; a browser case red first). ITS CHOICES FOR STRIKING: the 40
+    px; the rule reaching the wizard's steps. The sign-in dialog next; unit (5) after merge 16.
+  - 9. TOLD TO THE OWNER SINCE Z-19, in plain words in the chat: the allowance at each step; the Library card's menu
+    fix and the phone's bottom bar; the crises' page built and holding, and its pictures retaken; the fix list's
+    builder closing and its successor seated; one more consequence the server must match, in work not yet live,
+    ordered built first; the trade goods' plus approved; a measure in the new town editor, not live, ordered first;
+    merge 15 landed and looked at (picture 33); the weight rule's list and the decision (point 6); the crises' page as
+    built (picture 34); the pop-ups' papers; merge 16's stop and its cure, about half an hour more; the server
+    builder's close and its successor; a fault found in the new town editor, not live, its cure ordered on both sides;
+    the forge page's head; the trade goods' page as built (picture 35); merge 16 given whole to the merger. NOT SAID
+    AGAIN, already said: the owner's word that faults 3 and 5 are not errors.
+  - 10. THE SEATS AT WORK at this entry: EDIT TABS 5, EDIT MODE 14, FIFTH JOIN 17, CURES AFTER 14, PAPER 3, TOWN CHAIR
+    2 and its builder TOWN PAGES 3, seven inside the ten; TOWN WEIGHT 2 follows merge 16 as the eighth.
+  - 11. THE LINE, as Z-19 point 17: at the line the chair stops every builder and the second town chair with its
+    builders, each pushing its STATE with its RESUME PLAN, writes the last entry and prepares the take-over. Until
+    then: the look first (merge 16 with the Sharing form, then the bookmark's orders of Z-19 point 8 and the papers),
+    the fix list after it, then the wording, then the rest of N-145, the town editor and the weight rule running
+    beside them.
+  - 12. THE TIPS at 10:22 UTC: the record `4ca23689c6ca` before this entry; the combined copy `b2a7eba2b900`;
+    edit-mode `842f42ac159a` (EDIT MODE 14 at work); edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9`
+    (closed); edit-tabs `0c83870d1682` (EDIT TABS 5 at work); cures-after `10d97efb46a4` (CURES AFTER 14 at work);
+    paper `d9cd16ef0a33` (PAPER 3 at work); blot-each `41e7e358c532` (done; merged in merge 15); town-house
+    `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages `c932bc0665d8` (TOWN PAGES 3 at
+    work); town-chair `7c087197b263` (TOWN CHAIR 2); town-weight `5781ffbb15d4` (TOWN WEIGHT 2 to follow merge 16);
+    master `813e14228b42`.
+  - 13. IF THE TAKE-OVER COMES BEFORE ANOTHER ENTRY, FOR THE TWENTY-FOURTH CHAIR, IN ORDER. (a) Read PICK-UP-HERE from
+    its top, then this entry, Z-19 and Z-18. (b) Merge 16 by the merger's STATE: if it has not landed, its source is
+    EDIT TABS 5's (M3) with the re-aim (point 3), one security run before its push. (c) EDIT TABS 5 after merge 16:
+    merge it in, then (a) to (d) of Z-19 point 8. (d) EDIT MODE 14: its five units in order (point 7); the chair reads
+    each push whole; its order goes by message alone, and a successor of it gets that order from the chair by message.
+    (e) The fix list with CURES AFTER 14 (point 4). (f) The town editor with TOWN CHAIR 2 (point 5) and the seam of
+    weight. (g) The weight rule's builder (point 6). (h) The paper with PAPER 3 (point 8). (i) Stage two (the wording
+    and the consistency pass); N-145. (j) What is owed to the owner: the pictures of merge 16 (the "Pages" link, the
+    bookmark's actions, the Library card's menu); the line that names a plan and the Gallery switch's +94 bytes (Z-19
+    point 16); the entry +39 bytes (point 8).

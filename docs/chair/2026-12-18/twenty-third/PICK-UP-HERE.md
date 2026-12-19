@@ -128,3 +128,11 @@ by itself; the next chair rules on each step.
    second chair is seated with its first builder (points 11 and 12). The chair's reading of Edit mode's lines about
    money, legal text, sign-in and consent (point 14). The landing's two red cases ruled (point 15). Two corrections of
    the chair's own (point 16). What the next chair does first if the take-over comes before another entry (point 19).
+20. SINCE Z-20 (2026-12-19): READ Z-20 FIRST, THEN Z-19 AND Z-18. Z-20 IS A CHECKPOINT. Merge 15 (the blots) landed
+   and was looked at (point 2). Merge 16 was stopped by the rule before any push and is given whole to the merger with
+   a re-aim of nine cases (point 3). The fix list handed on, with a lesson on how a message reaches a builder (point
+   4). The crises' page and the trade goods' page read whole and shown; the removal's held lines and their cure; the
+   town chair's order of work (point 5). The rule of weight given, its list shown, its builder to follow merge 16
+   (point 6). EDIT MODE 13 closed; EDIT MODE 14 seated with five units (point 7). The papers inside pages, the forge's
+   head and the sign-in dialog's paper (point 8). What the next chair does first if the take-over comes before another
+   entry (point 13).
