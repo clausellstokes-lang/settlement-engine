@@ -95,12 +95,12 @@ export function personAttributeOptions(settlement, id, attribute) {
  */
 function apply(settlement, change) {
   const listed = personAttributeOptions(settlement, change.id, change.attribute);
-  if (!listed.ok) return listed;
+  if ('code' in listed) return { ok: false, code: listed.code };
   const seed = settlement._seed ?? settlement.id;
   if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
   const attribute = String(change.attribute);
   const id = String(change.id);
-  const { options } = listed;
+  const options = 'options' in listed ? listed.options : [];
   let value;
   if (change.value !== undefined) {
     value = text(change.value);
