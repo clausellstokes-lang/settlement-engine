@@ -110,3 +110,12 @@ by itself; the next chair rules on each step.
    town house is cured at a new sha that replaces the one Z-16 names (point 11). What the owner has been told and what
    is owed in one line each (point 12); what is not read whole (point 13); the tips (point 14); what is owed in order,
    the live sessions, and a correction of the chair's own (point 15).
+18. SINCE Z-18 (2026-12-19): READ Z-18 FIRST, THEN Z-17. ROUND FIVE (the unique blots) WAS STOPPED by the merger and
+   its tree is pushed nowhere; the blots are back with their builder under one rule (points 1 and 2). ROUND SIX, the
+   look pieces alone, is named (points 3 to 5). L4 is built, read whole and stands; the server's builder is done
+   (point 6). EDIT TABS 4 closed at its line before READY; EDIT TABS 5 is seated to bring Edit mode's one branch to
+   READY, and what its merger will meet is measured (points 7 to 9). The fix list's builder is closed with a list for
+   its successor (point 10). The town editor: the first adding page shown to the owner, the rulings, the domain's new
+   sha, a walker's row (point 11). THE OWNER'S ORDER ON THE BOOKMARK'S ACTIONS, the chair's rule and refinements, and
+   what is ordered where (points 12 and 13). What the owner has been told and what is owed (point 14); the tips (point
+   15); what is owed in order, the live sessions, the stop, and a correction of the chair's own (point 16).

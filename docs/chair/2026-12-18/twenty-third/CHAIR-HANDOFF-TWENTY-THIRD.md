@@ -2200,3 +2200,218 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     1. CLOSED SINCE Z-16: EDIT PAGE 6, EDIT MODE 11, PAPER 1. A CORRECTION OF THE CHAIR'S OWN (rule 29): six of the
     chair's messages to builders in this stretch carry a time written one to five minutes ahead of the clock; the
     builders' work is not touched by it; the clock is read right before a message is composed.
+- **Z-18 ROUND FIVE STOPPED BY THE MERGER (THE BLOTS RED FIVE SECURITY FILES) AND SENT BACK; ROUND SIX NAMED (THE LOOK
+  PIECES ALONE: SECTIONS DO NOT FOLD, PRICING FILLS, THE READING PAGES' LONG FADE, THE PARCHMENT ON EVERY PAPER); L4
+  BUILT, READ WHOLE AND STANDS; EDIT TABS 4 CLOSED AT ITS LINE AND EDIT TABS 5 SEATED TO BRING EDIT MODE TO READY; THE
+  FIX LIST'S BUILDER CLOSED; THE FIRST ADDING PAGE SHOWN; THE OWNER'S ORDER ON THE BOOKMARK'S ACTIONS (written 07:40
+  UTC on 2026-12-19).**
+  - 1. ROUND FIVE IS STOPPED AND ITS TREE IS PUSHED NOWHERE. The merger's report of 07:15 UTC: the blots at
+    `7c4345f786a9214536b950dd041674f0ca951d4b` merged upon the combined copy `3c42b4742b95` with no file meeting (a
+    local merge only); nothing changed under `tests/security`, `supabase` or the sign-in; the generator's output
+    equals what is committed. THE SECURITY RUN ON THE MERGED COPY, three shards, 239 files: 7 red. Besides the join's
+    own two census pins, FIVE FILES ARE RED THAT WERE GREEN IN ROUND FOUR, each still red run alone with one worker:
+    `dailyLifeReadsThePage` (3 of 4), `sessionNoticesReadThePage` (2 of 3), `cardFocusReadsThePage` (3 of 7),
+    `campaignPartsReadThePage` (3 of 5), `openingPanelsReadThePage` (3 of 8). Two of the five are red on the blots'
+    own tip run alone, so the reds come with B2 to B4 and not from the merge. The cases are the shared page's full
+    face, the players' face and the players' link: what prints in every state of the store is what an empty store
+    prints. BY LABEL: a blot's outline depended on the store's state on five guarded pages; the particulars went by
+    message. The merger's lane stands at `6a7793ef9fbcfce304557d4b609a02ebd803b025` (round four's tree with STATE
+    alone: the stop by label and a RESUME PLAN). THE STOP WAS RIGHT (the rule of Z-1: a security case green in the
+    join and red on the merged tree stops the merge).
+  - 2. THE BLOTS SENT BACK at 07:23 UTC to BLOT EACH 1, with THE CHAIR'S RULE: A BLOT'S OUTLINE IS A FUNCTION OF THE
+    CONTROL'S OWN STABLE NAME AND NOTHING ELSE: never of how many controls were drawn before it, of what the store
+    holds, of a measured size, of a label's live text where that text carries a count or a name from the store, or of
+    time; on every page the markup with a filled store equals the markup with an empty store, letter for letter. ITS
+    ORDER: measure first and say which input moves; cure it at its root, in the one place the number is made, with no
+    special case for the five pages and no guard touched; the five files by name red first on its tip, green after;
+    one case of its own that holds the two markups equal, red with a plant; its own cases and the generator's check
+    green; STATE by label only; its push's message ends its turn. NOTED FOR LATER, NOT ORDERED: where two buttons
+    stand close their inked patches run together. THE BLOTS JOIN IN A LATER ROUND, by a successor merger if this
+    account's week ends first. The chair holds the OLD pictures (round four, five scenes) for the old beside new.
+  - 3. ROUND SIX NAMED at 07:22 UTC, THE LOOK PIECES ALONE, upon `3c42b4742b95`, in this order: (1) the fix list,
+    `lane/cures-after-2026-12-17` at `b197c29c93e4d39748ad13efdba4cba861b0c50c`: C7 (a section on a settlement's page
+    stands open and does not fold, Z-17 point 10), C4 part two (Pricing fills its paper), C3 part one (a measure
+    only); the commits after `49fea46d7148` change STATE alone. (2) The paper, `lane/paper-2026-12-19` at
+    `0a1e7077147937637b68038c9ba41d4cf3b1ded5`: P5 (the reading pages' long fade), unit (3), P6 (the parchment on
+    every paper). THE CHAIR'S TRIAL IN MEMORY: both merge with no file meeting (trees `669dcacd56e0`, then
+    `1174edf412ba`). THE RULES AS BEFORE (X-7): look-only; ONE security run on the merged copy before its push; a
+    security case green on `3c42b4742b95` and red on the merged tree stops the merge and that tree is pushed nowhere.
+    KNOWN REDS NAMED TO THE MERGER, none its to cure: the join's two census pins; item (26) of `oneList`;
+    `aiMediaProvenance`; the `neighbourMirrorLine` dark golden that C7 moves (for the owner's signing); and, by the
+    paper builder's word, two cases of `homeLanding.test.jsx` on the blot fill since round four, of which the merger
+    says whether they are red on `3c42b4742b95` itself. EDIT MODE IS NOT IN ROUND SIX: its joining builder closed at
+    its line before READY (point 7). By its own word the merger holds context for one more round of this size: EDIT
+    MODE'S ROUND AND THE BLOTS' GO TO A SUCCESSOR MERGER.
+  - 4. WHAT THE CHAIR LOOKED AT AND READ BEFORE NAMING ROUND SIX. C7's and P5's pictures (Z-17 points 6 and 10). P6:
+    its contact sheet in two parts and the enlarged crop of the Gallery, old beside new: a fine grain under the words,
+    no stain, no band, the words easy to read: IT STANDS BY LOOK. C4 PART TWO READ WHOLE under `src/`
+    (`bc20ce6939a9..3b03fd31a835`): one CSS rule in `src/styles/pricingPage.css` (the three tables `pr-plans`,
+    `pr-packs` and `pr-tasks` take the paper's width); a comment beside every row of `VIEW_GROUNDS` and the rule's
+    text beside `WASH_WIDTHS` in `src/config/pageBackgrounds.js`, no row moved; a new `e2e/page-widths-rule.spec.js`.
+    NO WORD, FIGURE, PRICE, PROMISE OR ORDER OF PLANS CHANGES. Its picture at 1440, old beside new, looked at: the
+    three tables fill the paper and the prose keeps its measure. THE RULE FOR NARROW AND WIDE PAGES as the builder
+    wrote it beside `WASH_WIDTHS`: narrow is a page that is read; wide is a page worked on or looked across; the test
+    is whether anything on the page needs to stand side by side at desk width; a wide paper is filled side to side;
+    one page, one width; all pages of one kind take one width; a settlement's page keeps its own. NOT READ: the source
+    of C7 and of the paper (look work, the fast track; looked at built).
+  - 5. P6 AS BUILT (PAPER 2, `0a1e70771479`, 07:09 UTC): the trial's name is gone (`PARCHMENT_TRIAL` and
+    `data-parchment` removed; the rules key on `data-paper`); each paper its own clouds by its number; the landing's
+    four sheets by `paperOffsets('/home#<scene>')`; the grain less even (3,989 bytes, at most 14 of 255). CONTRAST by
+    the builder's measure, three inks: plain paper 14.37, 9.95, 6.57; under words at worst 12.50, 8.65, 5.72; the
+    darkest margin 10.80, 7.48, 4.94. CASES: `paperEdge` 16; "no two papers carry the same clouds" and "no trial
+    left", red first then green; the straightness spec 5 of 5. UNIT (3) at `9e02bd5a1fb9`: every page's longest
+    straight run is 126 to 198 px against 276 to 841 before, but `/forge` keeps a 221 px run across its head (for the
+    fix list); `/signin` draws no wash sheet; `/account` redirects. PAPER 2 is near its line and idle; a settlement's
+    own paper edge (unit 4) and (P4) are not built.
+  - 6. L4 IS BUILT, READ WHOLE BY THE CHAIR AND STANDS: `fd678155438ff9b95fbcf72e715b7a254270f8eb` on
+    `lane/edit-mode-2026-12-17` (07:13 UTC). THE BUILD, in migration 225 and `head225.sql`, in `_edit_part_at` and
+    `_edit_part_fields` alone: a person (`card:npc:`, list `npcs`, field `activeConstraint`); a tie
+    (`card:relationship:`, list `relationships`, fields `description` and `tension`); the arrival
+    (`part:overview.arrival`, home the record itself, field `arrivalScene`); the origin (`part:overview.origin`, home
+    the record itself, field `settlementReason`). `_served_edits`, `save_dossier_part`, `set_dossier_eye` and the
+    shape of every read's answer are unchanged. THE CHAIR'S READING: `_served_edits` serves an entry only where the
+    served record holds, at that entry's own address, the words the entry replaces, unchanged; so THE GUARANTEE (a
+    part written by the maker is held back from readers exactly as the forged words at the same place are held back;
+    writing a part opens nothing) holds for the four kinds by the same construction as for the three. THE CASES (a) to
+    (h), describe "L4 (EDIT MODE 12)" in `editModeSharedCopy`, as re-aimed by the chair's ruling of 07:02 (Z-17 point
+    8), each with a positive control; by the builder's word five plants each red where it should be, 225's sha256
+    equal after every plant, `editModeSharedCopy` 129 of 129, `servedVeilWhole` 73 of 73. NAMED BY THE BUILDER AND
+    ACCEPTED: (1) the import read carries no list of the maker's edits, for the three kinds as for the four: an
+    imported copy takes the forged words and none of the written words; kept as it stands, since giving that read a
+    list changes its answer's shape. (2) ONE OLDER CASE RE-AIMED ("E1 E3 E7"): a person is now a kind, its kind lists
+    one field, so an entry on any other field of a person is refused at the write; the case asserts the refusal. (3)
+    Case (f) sets the listed read's `updated_at` aside, which moves at any save. THE TEXT CASE (`editTabsServerKinds`)
+    is green with one line of its own changed (an empty home read as an empty list): RULED YES. EDIT MODE 12 IS DONE:
+    both of its units are pushed and read; nothing more is ordered. STILL HELD ON THAT LANE: K6-S (4), and the
+    server's held unit (B).
+  - 7. EDIT TABS 4 CLOSED AT ITS LINE, at `a5ca24391bda6818182b98a2696cbf0d239ee666`, then by one STATE-only commit
+    `729742ded6bef519591c1d4622b7830856b60bda`. THE CHAIR'S MESSAGES OF 05:33, 06:33, 06:55 AND 07:04 REACHED IT ONLY
+    AFTER ITS CLOSE (a message reaches a builder when its turn ends): nothing of the 07:04 order was built, and all of
+    it stands in its RESUME PLAN. PUSHED BEFORE THE CLOSE, UNIT P at `2c7260fcc609`, READ WHOLE BY THE CHAIR AND
+    STANDS: in `src/components/new/tabs/PowerTab.jsx`, under one condition (a reader's page whose roster holds no
+    power with a share): the roster stands in the order sent; the seat lists the ruler alone; not drawn: the seat's
+    coup word, a row's word that it contests the seat, and the ladder. It takes things away in that one state and adds
+    none; where shares are carried the markup is equal letter for letter by the builder's nine renders; case
+    `editTabsPowerNoShare`, red first, with a plant. Its pictures are not taken. THE LESSON, for every seat that
+    closes at a line: an order sent near a builder's line is written to be done by its successor.
+  - 8. EDIT TABS 5 SEATED at 07:27 UTC, a successor on `lane/edit-tabs-2026-12-18` (its seating message is filed with
+    this entry, `seats/SEAT-EDIT-TABS-5.txt`; sent letter for letter, checked). ONE AIM: BRING THE ONE BRANCH OF EDIT
+    MODE TO READY. ITS UNITS: (M2) one plain merge of the server's lane at `fd678155438f` (E-R and L4), with the text
+    case (its one line changed) and the parity import pushed green; (C) the census line: THE BOOKMARK'S JUMP FIELD IS
+    A SECTION LINK, and the section links stay in the preview (the chair's ruling of 07:04): one line of `kindOf` in
+    `tests/security/editPagePreview.test.jsx`, the case's own plant run; (R) three reds of the tree, each cured at its
+    line and no case re-aimed: (R1) the jump field's id made stable (`servedVeilAddresses` (h), `servedStaleAddresses`
+    (p)); (R2) `printedFiguresOnPlayersPage`, "a hidden power has one writer and one category": THE CHAIR'S WORD under
+    kept stop (5): YES to one row in `NOT_A_POWER` for the one line of `src/components/editKit/editKitState.js` that
+    writes an eye (read in place by the chair: a veil delta of a card's address; it mints no power and writes no
+    stored record of one); (R3) one case of `shareToGalleryReloadSeed`; (READY) by name, STATE whole, and the note FOR
+    THE MERGER of point 9. AFTER READY, ONLY ON THE CHAIR'S WORD: (M3) a plain merge of the combined copy into the
+    branch; unit P's pictures; one more row of the agreement case (THE PREVIEW SHOWS WHAT THE NEXT UPDATE SENDS). At
+    07:29 it reported that it holds the message, that its start file matched, and that it stands at `729742ded6be`. At
+    07:34 it pushed (M2) with the text case, green, at `507232cf6acec67a42c168501c0c09fb8f7b97e8`.
+  - 9. WHAT THE MERGER OF EDIT MODE WILL MEET, MEASURED AGAIN at 07:29 UTC on a trial tree in memory (round six as
+    named, then Edit mode's branch at `a5ca24391bda`): ONE FILE MEETS, `src/components/SettlementDetail.jsx`, in two
+    places, both import lines: the fix list's `import {Share2} from 'lucide-react';` with `import ShareToGallery from
+    './ShareToGallery.jsx';` against Edit mode's `import Button from './primitives/Button.jsx';`, and the fix list's
+    `import { MUTED, FS } from './theme';` against Edit mode's `import { SECOND, BORDER, CARD, FS } from './theme';`.
+    The merged body uses none of the eight names, so NEITHER SIDE'S LINES ARE KEPT IN EITHER PLACE; the merger
+    measures it again on the shas it merges, and lint with no error on that file is the check.
+  - 10. THE FIX LIST'S BUILDER IS CLOSED: CURES AFTER 12 at `49fea46d7148b9adbd50207ca724cc4ff212158e` past two thirds
+    of its context, then STATE alone at `b197c29c93e4` (the chair's C8, received after the close, written into its
+    RESUME PLAN letter for letter). BUILT: C7 and C4 part two. MEASURED, C3 PART ONE (the Compendium's section pages,
+    one order on every page), its table in STATE: the italic line sits in the head on Economy and Institutions; the
+    filter stands before the categories on Institutions and Living world; the categories are a plain div on Stress, A
+    to Z and Neighbors; `h2.cx-sec` on Size and region only; no page draws "the rule" after the search (the chair's to
+    rule before part two). NOT BUILT: C8 ((a) a card's menu that would hold no line draws no control; (b) the Library
+    card's menu clipped by the scrolling list at 1440), C3 part two, item (26). NO SUCCESSOR IS SEATED ON THIS ACCOUNT
+    (its work could not be merged within the week). FOR THE SUCCESSOR'S LIST BESIDES: the Institutions page's section
+    links name "Infrastructure" twice; `/screen` is sent to `/settlements` for everyone by the routes and cannot be
+    reached; the `/forge` head's 221 px straight run; the neighbours' blots that run together.
+  - 11. THE TOWN EDITOR. THE FIRST ADDING PAGE (adding an institution) is pushed on `lane/town-pages-2026-12-19`: the
+    page at `80752bf431b8`, its pictures at `b475ef98c6ff`, the wording pass at `2a4aa07d66` (an institution is never
+    a "house" on a page). SHOWN TO THE OWNER as picture 23 at about 07:13 UTC, from that lane's own copy and said so,
+    WITH FIVE FAULTS NAMED. THE CHAIR'S RULINGS TO THE TOWN CHAIR at 07:13: (a) the bookmark's class links stay (they
+    are the section links the owner ordered); (b) no picture is framed on the criminal class's rows; (c) the
+    developer's control is taken out of every picture; (d) the page's width is the dossier's own; (e) every line under
+    "Left as it was" names a thing that still stands, said with "still" or "stays", and a line that reports a change
+    moves under Changed or Removed; (f) "Changed" names only what a maker can open, by the name on its tab ("Settings"
+    goes, "Viability" becomes "Outlook"); (g) the picture after Save is framed on the new institution's row; (h) the
+    doubled "Infrastructure" link is on the fix list; (i) a plural name in "{inst} is for a {size}" goes to the
+    wording pass. One fix push with the apple pass, then the crises' page. THE FIX PUSH came at `23d11911ff56`, read
+    by the town chair: 14 pictures retaken at 1440 and at 390; "Changed" names only pages a maker can open; the lines
+    under "Left as it was" re-worded, PASSED AS DRAFTS by the chair at 07:38 with one change ("{person} is still
+    listed with an institution that is gone."). TOWN PAGES 1 THEN CLOSED AT ITS LINE at
+    `bf02adacafcf731b4cfd30998274e10927804077` (07:29; the crises' page designed in its STATE, not built), and the
+    town chair SEATED TOWN PAGES 2 on that tip at 07:35. A CHOICE OF THE TOWN CHAIR'S, NOT STRUCK BY THE CHAIR, to be
+    told to the owner when that page is shown: on the maker's own page with Edit mode on, and nowhere else, the Crisis
+    page is listed also where the town holds no crisis, its head with the plus and nothing else new. THE DOMAIN:
+    `lane/town-house-2026-12-18` at `627ea8a07a6067ba35361caa186b4ce2ca1d5cd8` REPLACES `54f21f6507e5` (the working
+    copy arms the simulator's lazy payloads before a change). A WALKER RED ALL ALONG ON THAT LANE
+    (`tests/lint/densityCreateBoundary.walker.test.js`): RULED at 07:28: yes to one row in `PIPELINE_REACHERS` for
+    `src/domain/townEdit/houseWorking.js`, class DERIVED, named FOR THE MERGER; and because the hook runs no test on a
+    lane, each town builder runs by name every file under `tests/lint/` and `tests/security/` that names a town file
+    or a file its lane changed, one table a lane in STATE. THE CHAIR HAS NOT READ THE ONE DOOR OR THE FIRST PAGE
+    WHOLE, and told the owner so; NOTHING OF THE TOWN EDITOR JOINS THE COMBINED COPY BEFORE THAT READING.
+  - 12. THE OWNER'S ORDER OF ABOUT 07:30 UTC ON THE BOOKMARK'S ACTIONS, said on picture 23's forced pick: "all major
+    actions in edit mode or the dossier should exist in the actions of the bookmark"; on an adding page "save and
+    cancel should be in the action of the bookmark and removed from the page", and "Edit should be removed because it
+    has no purpose on this page"; on the Sharing page the update, the share and the preview move to the bookmark's
+    actions and the bookmark shows no Edit there; "Choosing options like ink blots for sharing configurations remain
+    on the page but the major actions move to the bookmark." The owner asked the chair's thoughts and how it would
+    refine it. THE CHAIR'S RULE, told to the owner, the owner's to strike: THE PAGE HOLDS CHOICES; THE BOOKMARK HOLDS
+    THE PAGE'S ACTIONS. (1) An action that belongs to one row stays on that row ("Add", "Add anyway", an eye, a quill,
+    "Copy link", "New link"). (2) The bookmark lists only what works on this page; "Edit" shows only on a settlement's
+    own reading pages. (3) One order everywhere: the action that commits first, the one that leaves last. WHAT MOVES:
+    on an adding page and on the quill's editing page, Save and Cancel; on Sharing, "Share" or "Update shared page",
+    "Preview as reader" and "Stop sharing"; the preview holds "Exit preview" already. The ways of sharing, "Hide all
+    secrets" and the Description stay on the page. THE CHAIR'S REFINEMENTS AS FIRST TOLD, five: the committing action
+    keeps its gold blot inside the bookmark; the actions never fall below the window's edge (on a short screen the
+    section links scroll inside the bookmark); on a phone the bookmark's row draws the committing action by name;
+    questions and failure lines are drawn on the page, at its head; an action keeps its words and its states. THE
+    OWNER STRUCK TWO WITHIN MINUTES: the gold blot, at about 07:38 UTC ("No, everything is consistent"), and the short
+    screen's scrolling, at about 07:39 UTC ("this is why we made the bookmark sections collapsible"). BY THE FIRST OF
+    THOSE WORDS THE CHAIR DROPPED THE PHONE'S ONE TOO, AND TOLD THE OWNER SO. WHAT STANDS: IN THE BOOKMARK EVERY
+    ACTION IS DRAWN ALIKE; nothing is built for a short window or for the phone's row; the bookmark's two folds stay
+    as they are and are the answer to a short window; questions and failure lines are drawn on the page, at its head;
+    an action keeps its words and its states. NAMED TO THE OWNER AS NOT BUILT, FOR THE OWNER'S WORD: "Update shared
+    page" in the bookmark on every page of a shared settlement while changes wait.
+  - 13. WHAT IS ORDERED OF POINT 12, AND WHERE. NOW, through the town chair at 07:33, as the first unit of TOWN PAGES
+    2, for the adding page (B1 to B7): the bookmark's actions there are exactly "Save" then "Cancel" and no "Edit";
+    the page's own row is removed; a page of the dossier hands the bookmark its own actions by ONE general way in
+    `src/components/organic/DossierRail.jsx` (as a made draft's page hands its controls), named FOR THE MERGER, with
+    nothing changed in `SectionList.jsx`; every action in the bookmark drawn alike, Save keeping its words, its states
+    and its handler; failure lines on the page; cases red first; pictures retaken. (The order's first form carried a
+    gold blot on Save and a part for the phone and the short window: both were struck by the two changes the chair
+    sent at 07:39, after the owner's words of point 12.) Also, from the owner's picture: where two reasons of a forced
+    pick state the same fact, one line is drawn. NOT ORDERED ON THIS ACCOUNT: the Sharing form and the quill's editing
+    page, which stand on Edit mode's branch while it is brought to READY; THEY ARE THE FIRST CHANGE AFTER EDIT MODE
+    MERGES, by the same general way, their cases re-aimed and none weakened, the Sharing form's guarantees as they
+    stand.
+  - 14. TOLD TO THE OWNER SINCE Z-17, in plain words in the chat: at about 07:13 picture 23 with its five faults; at
+    07:21 the progress (the blots did not merge and why, in plain words; both server gaps built; the joining builder
+    closed and a successor is seated; the look merge; the forecast that the look pieces land on this account and that
+    Edit mode most likely does not, being left as one finished branch for the next account with the blots); at 07:28
+    that L4 stands, that the look merge is named, and that on Pricing only the tables widen; at 07:33 the bookmark's
+    rule of point 12 with what is ordered now and what waits; at 07:39, twice, that the owner's two strikes are taken
+    and what stands. STILL OWED, one line each and no question in any: the list of Z-17 point 12, less what is said
+    since; the pictures of round six from the combined copy; the adding page with its actions in the bookmark, old
+    beside new; that an imported copy takes the forged words and not the maker's written words (point 6).
+  - 15. THE TIPS at 07:38 UTC: the record `6e1819c19e2c` before this entry; the combined copy `6a7793ef9fbc`;
+    edit-mode `fd678155438f` (done); edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs
+    `507232cf6ace`; cures-after `b197c29c93e4` (closed); paper `0a1e70771479`; blot-each `7c4345f786a9` (curing);
+    town-house `627ea8a07a60`; town-people `12cd8b0fd8cd` (taken into the house's); town-pages `bf02adacafcf`;
+    town-chair `d83c8e8587c3`; master `813e14228b42`.
+  - 16. WHAT IS OWED, IN ORDER, AND THE STATE FOR A TAKEOVER. (a) ROUND SIX: when the merger pushes it, the chair
+    rebuilds its own copy at that tip and shows the owner old beside new from the combined copy (the OLD pictures are
+    taken). (b) EDIT MODE: EDIT TABS 5 to READY; then it is ONE READY BRANCH. A successor merger takes it first: Edit
+    mode's branch at its READY sha upon the combined copy, with the resolution of point 9, ONE security run on the
+    merged copy before its push; then the blots at their cured sha. (c) The bookmark's actions (points 12 and 13). (d)
+    The server's held unit (B), first among the server's units. (e) The fix list's successor (point 10). (f) The town
+    editor read whole by the chair, then its merge. (g) The weight rule's builder; stage two (the wording and the
+    consistency pass); N-145. THE LIVE SESSIONS AT THIS ENTRY: the merger (round six); EDIT TABS 5; BLOT EACH 1
+    (curing); the town chair with TOWN HOUSE 5 and TOWN PAGES 2. IDLE AND DONE: EDIT MODE 12, PAPER 2. CLOSED SINCE
+    Z-17: EDIT TABS 4, CURES AFTER 12, TOWN PAGES 1. THE STOP: at the line of this account's weekly allowance, by the
+    owner's order, the chair sends STOP to every builder and to the town chair; each pushes STATE with its RESUME PLAN
+    and closes; the chair writes its last entry and the next item of PICK-UP-HERE then. A CORRECTION OF THE CHAIR'S
+    OWN: Z-17 point 15 (b) planned the next round as one round with Edit mode in it; Edit mode was not ready, so by
+    that point's own fallback the look pieces go alone, and Edit mode's merge is no longer forecast for this account.
