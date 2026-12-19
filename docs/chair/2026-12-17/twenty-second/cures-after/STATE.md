@@ -73,6 +73,11 @@ checkout equal), then by the chair's word of 09:35 UTC fast-forwarded to `126339
 predecessor's; this seat's own (8) work thrown away unpushed). Its pushes continue the table below from 68; its work is in the
 section CURES AFTER 14 below.
 
+CURES AFTER 15 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 10:57 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `714cc30b969d`, sha256 `53f5e946...6647f2`, matched) took the lane at `d42104eefd765370f18385717e1080f5a7d24625` (read by name;
+checkout equal). Its pushes continue the table below from 76; its work is in the section CURES AFTER 15 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -84,6 +89,20 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 15'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 10:57 UTC ON
+2026-12-19 (the seating message): pushes 68 to 74 received and standing; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are
+adding things that were not requested"): build what is written and nothing beside it, a gap closed by the smallest thing and named FOR
+STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST TRACK: (2) (5b) as worded below; (3) (7) C8 (a) after merge 16 (the chair sends its
+sha; merge that tip by one plain merge, a conflict STOPS); (4) (9) last, as CURES AFTER 14'S PLACE words it. If merge 16's sha has not
+come when (2) is pushed, go on with (4) and take (3) when the sha comes. (5b) IS STOPPED AND SENT TO THE CHAIR (push 76, the section
+CURES AFTER 15): THE MEASURE REFUTES "27 px holds the blots apart": with an option other than the first chosen, neighbours at 27 px
+share pixels ON THE LANE'S TIP ALREADY (Institutions "Village" chosen, the pointer on "Town": 68; Powers "Magic"/"Criminal": 73;
+Operations "Macro"/"Mechanical": 41); push 73's measure had tried the pointer beside the FIRST option chosen alone. THE ORDER'S ONE-LINE
+CURE WAS BUILT IN THE TREE AND NOT PUSHED (it puts both rows on one line at 1440 but leaves pairs meeting: up to 38, two of them new:
+"Thorpe"/"Hamlet" 7, "Hamlet"/"Village" 1). THE CANDIDATE SENT: the column gap 30 px, Institutions' options 1 px a side, Powers' 0 px,
+the row gap 18 px: every row on one line at 1440, no option alone at 390, NOTHING MEETS at 1440 or 390 with ANY option chosen. A
+SUCCESSOR: read the record for the chair's ruling on (5b) (a Z entry, or the chair's message), build exactly that, then (3)/(4).
 
 CURES AFTER 14 CLOSED AT ITS LINE after push 73 (built: (6) C3 part two, (26), merge 15 with (4) (27), (5) as ruled (B); NOT BUILT,
 FOR A SUCCESSOR, IN THIS ORDER: FIRST (5b), THE CHAIR'S WORD OF 10:47 UTC (received after the close), pushed alone: push 73's blots
@@ -591,7 +610,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 75 | (this commit) | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
+| 76 | (this commit) | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
+| 75 | `d42104eefd76` | CURES AFTER 14: STATE alone: the chair's (5b) (10:47 UTC, after the close) into the RESUME PLAN |
 | 74 | `6fe9cc4b163b` | CURES AFTER 14: STATE alone: CURES AFTER 14 CLOSED |
 | 73 | `bcc5ad2bf` | CURES AFTER 14: (5) built as ruled (B): a Compendium row of options (`.cx-filters`) leaves 27 px between options, the smallest gap at which no two blots share a pixel; the new case red first, a plant; the whole measure again, nothing meets; pictures; STATE |
 | 72 | `23c0aac44481` | CURES AFTER 14: STATE alone: the chair's (9) (09:54 UTC) and its words of 09:59 and 10:25 into the RESUME PLAN |
@@ -1246,6 +1266,57 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 15
+
+PUSH 76, (5b) MEASURED; THE CURE STOPPED BY THE MEASURE (kept stop (8): a measure that refutes the order). The chair's word of 10:47 UTC,
+word for word in the RESUME PLAN above (CURES AFTER 14 CLOSED ...). ALL ON THE BUILT SITE (`vite build --mode e2e`; OLD = the lane's
+tip `d42104eefd76` on 4320, NEW = the tree with the order's cure on 4321; tools beside STATE: `tools/n5Rows.measure.mjs` (each row's
+options, lines, padding, room), `tools/n5Pairs.measure.mjs` (every ordered pair of neighbours, A pressed and the pointer on B, pixels
+painted by both, captured in the viewport twice, the larger kept), `tools/n5Reach.measure.mjs` (each option's painted pixels' box
+beside its hit layer's box), `tools/n5RowGap.measure.mjs` (pairs on neighbouring lines at a set row gap); every value below from them).
+A NOTE ON `tools/n5Blots.measure.mjs`: run three times on one build it gave the pair "Thorpe"/"All sizes" 550, 72 and 0 pixels (its
+full-page capture); the new pair tool captures in the viewport and gives the same counts run to run.
+
+(1) THE ROOM AT 1440 (the row is 554 px wide; the shared Button's side padding 8 px; the column gap 27): Institutions' seven sizes need
+623.2 px (wrap 6 + "Metropolis" alone); Powers' seven need 639.8 (wrap 6 + "Balanced" alone); Operations' four 329.6 (one line); "Show
+keys" alone in its row (Operations, Living world). At 390 (350 px): Institutions 3 + 4, Powers 4 + 3, none alone. THE FEWEST PIXELS OFF
+THE SIDE PADDING for one line at 27 px: Institutions 5 a side (3 px left, 553.2 px); Powers 7 a side (1 px left, 541.9 px).
+
+(2) THE PADDING CANNOT BE OVERRIDDEN IN `compendiumPage.css`: the shared Button (`src/components/primitives/Button.jsx`, not this lane's)
+sets its padding INLINE, and a sheet beats an inline style only with `!important`, which the grammar's law forbids in that sheet
+(`tests/design/siteGrammarSheet.test.js`). The smallest way found: the row's caller passes `style={{ paddingLeft, paddingRight }}` to its
+options (`src/components/compendium/CatalogTabs.jsx`; neither key is a ground or an edge, so the blot and the words' mark are unchanged,
+`ownLook`/`boxedBy`). FOR STRIKING if built.
+
+(3) THE ROW GAP, FOUND BY MEASURE (pairs on neighbouring lines, every option pressed in turn and the pointer on each neighbour of the
+other line; at 1440 on the old two-line rows and on rows forced to 330 px): at 17 px one pair shares 5 pixels ("All sizes"/"Metropolis"),
+at 18 px none, at any row gap above none. At 390 nothing paints under a finger (`blot.css` draws the pointer's blot only under `(hover:
+hover)`), so no pair can meet there at any row gap. FLOOR: 18 px.
+
+(4) THE FINDING THAT STOPS THE CURE: `tools/n5Pairs.measure.mjs`, pixels painted by both, A pressed and the pointer on B (files
+`pictures/n5b-rows/pairs-tip.txt`, `pairs-as-ordered.txt`):
+
+| row at 1440 | OLD (tip, 27 px, padding 8) | AS ORDERED (27 px, padding 3 / 1, row gap 18) | CANDIDATE (30 px, padding 1 / 0, row gap 18) |
+|---|---|---|---|
+| Institutions | "Village"/"Town" 68 (two lines) | "Village"/"Town" 32, "Thorpe"/"Hamlet" 7, "Hamlet"/"Village" 1 (one line) | 0 (one line) |
+| Powers | "Magic"/"Criminal" 73 (two lines) | "Magic"/"Criminal" 38 (one line) | 0 (one line) |
+| Operations | "Macro"/"Mechanical" 41 | the same 41 (unchanged) | 0 |
+| at 390, every row | 0 | 0 | 0 |
+
+Push 73's measure tried the pointer on each option beside the row's FIRST option, chosen at rest; with any other option chosen the
+blots meet at 27 px on the tip already. The column gap that holds every pair apart, the pads as ordered: 29 px leaves Powers 5 and
+Operations 7; 30 px: 0 on every row (Institutions then wraps at padding 3, so the candidate takes Institutions to 1 px a side and Powers
+to 0 to keep one line: Institutions 543.2 px, Powers 547.9 px of 554). In the candidate each option's hit layer still meets its paint
+(the hit layer's edge within 1.3 px of the paint's on every side at Powers' 0 px; at the tip within 2 px). At 390 the candidate's rows
+wrap Institutions 4 + 3, Powers 4 + 3: none alone. (The candidate was measured by a test sheet injected into the built page, not built.)
+
+(5) WHAT STANDS IN THE TREE, NOT PUSHED (the order's cure as written, for the chair's ruling; a successor rebuilds it in minutes):
+`src/styles/compendiumPage.css` the row's rule `gap: 18px 27px` (its comment naming the row gap's measure); `src/components/compendium/
+CatalogTabs.jsx` two constants `POWER_OPTION_SIDES = { paddingLeft: 1, paddingRight: 1 }` and `SIZE_OPTION_SIDES = { paddingLeft: 3,
+paddingRight: 3 }` passed as `style` to the two rows' options; the case `tests/ui/compendiumFiltersOneLine.test.jsx` (the two rows' side
+padding; 2 cases) and `tests/design/compendiumFiltersGap.test.js` re-aimed (row 18, column 27, a RE-AIMED note): RED FIRST on the tip, 3
+of 3; green after, 3 of 3. No plant, no pictures, no push: stopped before them.
 
 ## CURES AFTER 14
 

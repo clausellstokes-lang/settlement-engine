@@ -1,0 +1,10 @@
+/compendium/institutions @1440 row 0 [All sizes, Thorpe, Hamlet, Village, Town, City, Metropolis] lines 1 pairs 12 worst 32 Thorpe(chosen)/Hamlet(pointer):7 Hamlet(chosen)/Thorpe(pointer):7 Hamlet(chosen)/Village(pointer):1 Village(chosen)/Hamlet(pointer):1 Village(chosen)/Town(pointer):32 Town(chosen)/Village(pointer):32
+/compendium/powers @1440 row 0 [All, Economic, Military, Religious, Magic, Criminal, Balanced] lines 1 pairs 12 worst 38 Magic(chosen)/Criminal(pointer):35 Criminal(chosen)/Magic(pointer):38
+/compendium/operations @1440 row 0 [All, Canon, Macro, Mechanical] lines 1 pairs 6 worst 41 Macro(chosen)/Mechanical(pointer):41 Mechanical(chosen)/Macro(pointer):33
+/compendium/operations @1440 row 1 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/living-world @1440 row 0 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/institutions @390 row 0 [All sizes, Thorpe, Hamlet, Village, Town, City, Metropolis] lines 2 pairs 20 worst 0 
+/compendium/powers @390 row 0 [All, Economic, Military, Religious, Magic, Criminal, Balanced] lines 2 pairs 24 worst 0 
+/compendium/operations @390 row 0 [All, Canon, Macro, Mechanical] lines 1 pairs 6 worst 0 
+/compendium/operations @390 row 1 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/living-world @390 row 0 [Show keys] lines 1 pairs 0 worst 0 
