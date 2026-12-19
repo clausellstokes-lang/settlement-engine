@@ -8,6 +8,31 @@ session_01FE9mEwnL9RGzPmHt6tzdoK. Seated 2026-12-19 at 15:45 UTC at the lane's t
 `prompts/START-SUCCESSOR.txt` on the record at `371ab33a8da6`, sha256 `53f5e946...47f2`, matched. Under X-7 (the fast
 track) and Z-1 to Z-33. This seat merges and reads; it writes no cure, takes no picture and moves no word.
 
+## THE TWENTY-FIRST MERGE: STOPPED BY THE OWNER'S ORDER, NOTHING OF IT PUSHED (the chair's order of 19:41 UTC and its STOP of 19:45 UTC on 2026-12-19)
+
+NAMED at 19:41 UTC upon `2c3cd4a4ba7e230d6a3d69bb8c6d29c314ed4281` (merge 20), six lanes in this order, each named sha
+merged by a plain merge, never a tip:
+1. `lane/edit-mode-2026-12-17` at `d42f91851b3c8c027862cbe4540d9159d66ca3f0` (EDIT MODE 17's (7b));
+2. `lane/edit-tabs-2026-12-18` at `850f548f0e78cbef43a2d567f19f2dea3e3d03e0` (EDIT TABS 8's (TW));
+3. `lane/cures-after-2026-12-17` at `45843f8d73d804b0c1ae86ec24a97051665daa62` (CURES AFTER 18's (GT) and push 98);
+4. `lane/paper-2026-12-19` at `d3bcc87b780cc90f3e45ae0ac142bd83d26c2c53` (PAPER 7's (3b), (3c), (4));
+5. `lane/fixes-2026-12-19` at `be16a742e3a2372df140d30be7e12627c922354d` (FIXES 4's (LD) and (BK3); FIXES 5's (SG));
+6. `lane/fixes-2-2026-12-19` at `1d0eef4b7eea580c6fb43c985698b3481c715519` (SPELLING 1's STATE).
+
+WHERE IT STOOD AT THE STOP (19:45 UTC):
+- MADE LOCALLY, NOT PUSHED: the six merges, each named sha equal to its lane's tip at reading, NO MEETING. The merged tree
+  `459441d5fcc35fae50308738ef5f72b70867ceaf`, EQUAL to the chair's trial tree. The merge commits were dropped at the stop
+  (this STATE stands upon merge 20 alone); a successor makes them again.
+- THE GUARDED PATHS, `git diff --stat` against merge 20, as the chair's order names them: `src/components/AuthModal.jsx`
+  and `src/components/auth/sheetControls.jsx` (the fixes lane's, (SG)); `supabase/migrations/225_edit_mode_shared_copy.sql`
+  (the edit-mode lane's, (7b)); under `tests/security`, `editModeSharedCopy` (the edit-mode lane's) and the new
+  `editTabsPageTwin` (the edit-tabs lane's, (TW)). Nothing else.
+- BY NAME on the merged tree: `editModeSharedCopy`, `editTabsPageTwin`, `closeHead214`: 3 files, 177 of 177.
+- THE ONE SECURITY RUN: NOT BEGUN. No shard ran. Nothing read of any run.
+- NOT RUN: lint, the build, the first paint, `e2e/signin-boxes`, `e2e/signin-one-container`, the four look cases on both
+  trees (sheet-head (d1) made and saved at 1440 and 1920; ground "one paper"; bookmarks-box "a made draft on Create";
+  sheet-head saved at 390 (d)), the walkers and the lanes' own cases.
+
 ## THE TWENTIETH MERGE, SIX LANES (the chair's message of 17:45 UTC on 2026-12-19; Z-33 point 5): made upon `50766d2305f39dc80220a2dde8e16ba398fc9975` (merge 19)
 
 Each lane read by name first (17:45 UTC); each named sha merged, never a tip. Every named sha equals its lane's tip at
@@ -165,7 +190,11 @@ BY NAME AFTER THE MERGE:
    security run read (two of merge 18's four known reds alone).
    PUSHED: THE TWENTIETH MERGE (six lanes, above), its security run read (the two known reds alone), the known reds
    run on both trees.
-3. NEXT: whatever merge the chair names by message, with its shas; until then nothing of any lane is the merger's. The
+3. THE OWNER STOPPED THE PROGRAM at 19:45 UTC on 2026-12-19; another account takes over. NEXT, at the new chair's word:
+   MERGE 21 as named above (the six shas in their order upon `2c3cd4a4ba7e`), made again from the start; its merged tree
+   should be `459441d5fcc3`; then its one security run (a shard at a time if memory is short: on merge 20 one worker was
+   killed for memory with three shards side by side), and the checks the section above lists as NOT RUN. Otherwise
+   whatever merge the new chair names by message, with its shas; until then nothing of any lane is the merger's. The
    method: each lane read by name, each sha named merged by a plain merge, never a tip; any meeting a STOP to the chair
    with both sides; the merged tree compared with the chair's trial tree; the guarded paths (`tests/security`,
    `supabase`, `src/components/auth`) checked by `git diff --stat` against the order; the changed security files by
