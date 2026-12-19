@@ -47,7 +47,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 18. TOWN HOUSE 3 CLOSED (the town chair's word of 02:47 UTC): `d603f9cbcd41`, STATE alone: the facts (i) to (iii) above
     for TOWN HOUSE 4.
 19. TOWN HOUSE 4, (A1) AND (A2) MEASURED BY RUN, by message (below, THE ROW'S HOMES BY RUN).
-20. TOWN HOUSE 4, THE GOODS KINDS (the town chair's word of 02:59 UTC): this push.
+20. TOWN HOUSE 4, THE GOODS KINDS (the town chair's word of 02:59 UTC): `f001e5bb816c`.
+21. TOWN HOUSE 4, THE GOODS KINDS NARROWED by the owner's word of 03:02 UTC (no line about the tick): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -377,8 +378,10 @@ THE KINDS, for the pages' builder (codes, never sentences), `src/domain/townEdit
 - LEFT: add-export: export `not_in_income`; an add whose good the working's list does not hold: `folded_under` (a
   label of the same catalogue good stands) or `beyond_cap`; remove-export: part `economicState` `income_still_names`
   (where: the label); a removal whose label the stored history names: part `history` `history_names_removed` (where:
-  the label); EVERY goods change: the good `not_held_at_tick` (the tick reads the row's own `config`, which the editor's
-  Save does not write yet; the line goes when the row's homes are written).
+  the label). NO LINE ABOUT THE TICK: the owner's word of about 03:02 UTC on 2026-12-19, by the town chair ("First we
+  do not require canon. We are not working on the simulator. Free version is editing only the settlement without
+  advancing time."): nothing is measured or built for the tick after canon or any path that advances time; the
+  `not_held_at_tick` line pushed in `f001e5bb` is taken out.
 HOW: the settings' `customTradeGoods` (`{ exports, imports, transit, removed }`) is written in `config` and `_config`
 as the toggles are: an add first takes the label out of `removed`, else writes it into its list; a removal first takes
 it out of its list, else writes it into `removed`; an emptied object is taken out, so an add and its removal leave the
@@ -820,7 +823,8 @@ None.
 ## RESUME PLAN
 
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
-(push 20). NEXT, ON THE TOWN CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
+(push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). NEXT, ON THE TOWN
+CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
 maker's toggle (the town chair's proposal is with the twenty-third chair; build none of it unasked). Cases to run
 first, by name: the six of step 3 below with `houseToggles.test.js` and `houseGoods.test.js`.
 

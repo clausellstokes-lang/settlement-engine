@@ -29,9 +29,7 @@
  * and, where the working's list does not hold it, export `folded_under` (a label of the same catalogue good stands
  * in its place) or `beyond_cap`; add-import: import `folded_under` or `beyond_cap` the same way; remove-export:
  * part `economicState` `income_still_names` (where: the label) where an income row's words still name it; both
- * removals: part `history` `history_names_removed` (where: the label) where the stored history names it. Every
- * change: the good's thing `not_held_at_tick` (the tick after canon reads the saved row's own settings, which the
- * town editor's Save does not write yet; this line goes when it does).
+ * removals: part `history` `history_names_removed` (where: the label) where the stored history names it.
  * No id is minted. Nothing here reads the store, the browser, the network or a clock.
  */
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent } from './houseWorking.js';
@@ -154,7 +152,6 @@ function applyGood(spec, settlement, change) {
     left.push({ thing: { kind: 'part', name: 'economicState' }, cause: 'income_still_names', where: label });
   }
   if (!spec.add && namesIt(settlement.history, key)) left.push({ thing: { kind: 'part', name: 'history' }, cause: 'history_names_removed', where: label });
-  left.push({ thing, cause: 'not_held_at_tick' });
   return { ok: true, settlement, delta, left };
 }
 

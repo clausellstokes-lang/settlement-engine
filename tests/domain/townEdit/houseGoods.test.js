@@ -37,7 +37,7 @@ describe('the goods kinds', () => {
       expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'part', name: home }, field: 'customTradeGoods', cause: 'maker_good' });
     }
     expect(r.left).toContainEqual({ thing: { kind: 'export', label: 'Wool cloth' }, cause: 'not_in_income' });
-    expect(r.left).toContainEqual({ thing: { kind: 'export', label: 'Wool cloth' }, cause: 'not_held_at_tick' });
+    expect(r.left.map((l) => l.cause)).toEqual(['not_in_income']);
     expect(r.town.settlement.history).toEqual(s.history);
     expect(r.town.settlement.npcs).toEqual(s.npcs);
   });
