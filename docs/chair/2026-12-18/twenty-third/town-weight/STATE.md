@@ -191,11 +191,52 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 |---|---|
 | (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
-| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | STOPPED before any code, sent to the chair (below); nothing of it written |
-| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | BUILT (this push) by the chair's ruling (B); then STOPPED on point 4 (words), below |
+| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built; waits for the chair's word on the stop below |
 | (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
 
-FOR STRIKING (the smallest thing where the order left a gap): none yet.
+FOR STRIKING (the smallest thing where the order left a gap):
+- (b2) a held power structure (a re-derive under pins that hold `powerStructure`) keeps its powers as held; only the
+  incomes and the prosperity are weighed, so weight never counts twice (accepted by the chair at 11:49, for striking).
+- (b2) the powers are written in the record's own order with a power of an institution's own after them (as the town
+  editor's seam writes them, `weightSeam.js` on the town lanes), not in `weighTown`'s order by share.
+- (b2) "forced" is an institution the record marks `forcedByToggle`; the town without them is the same config with every
+  toggle's `require` set false (its other settings kept), forged on the same seed and the same custom content.
+- (b2) the pass runs before `keepOneDominant`, so the label of the dominant power reads the weighed shares.
+
+(b2) AS BUILT, by the chair's ruling (B) of 11:49 UTC:
+- `src/generators/weightPass.js` (new): `weighFinalRecord(settlement, forgeWithoutForced, pins)` and
+  `withoutForcedToggles(config)`; its only imports `../domain/townEdit/townWeight.js` and `./pipeline.js`
+  (`chooseOrPin`, for the held power structure). Where the rule moves nothing, nothing is written.
+- `src/generators/generateSettlementPipeline.js`: two lines, its import and its one call beside `keepOneDominant`, both
+  marked "TOWN WEIGHT 2". No registered step: no rail row, no fork-register row.
+- THE SECOND RUN only where a forced institution weighs, once (the town it forges holds no forced institution, so the
+  pass inside it never runs one again); its record gives the prosperity figure alone. TIME on one forced town (a
+  village forced with a banking district, seed `golden-master-v3`), five runs each after two warm runs: before the step
+  46.6, 46.7, 49.1, 49.7, 55.8 ms (median 49.1); after 72.8, 74.9, 78.7, 82.4, 88.5 ms (median 78.7).
+- Q1 AMENDED BY NAME (`scripts/q1-forging-untouched.sh`): only the pass's file and the two marked lines of the call
+  file differ under `src/generators/` and `src/data/`; holds (exit 0); planted by a line in `src/data/economicData.js`
+  (exit 1) and by a third marked line in the call file (exit 1), each taken out, sha256 equal.
+- CASES `tests/generators/weightPass.test.js`, 8: (i) a cut-off forest metropolis carries `weighTown`'s powers, incomes
+  and prosperity on the same record; (ii) an open-road town letter for letter as before; (iii) a village forced with a
+  banking district carries the power named for it with its person, the powers to 100; (iii) the prosperity step from
+  the town without its forced institutions (an opera house in a town) and from the second run's figure alone; (iv) no
+  clock, store, browser or network, imports exactly two; (iv) two runs of one seed equal; (iv) the second run once and
+  never from inside itself, and never on a cut-off town with nothing forced; the held power structure. The pass is
+  switched off in the file by a wrapper of its own module, so one file forges the same town before and after.
+  RED FIRST: on a stub that hands the record back, 6 of 8 red ((ii) and two runs equal hold before, as guards).
+  PLANTS (each file's sha256 equal after, `c02e9dd8...3529`): P31 incomes not written (1 red: (i)); P32 powers written
+  on every road (2: (ii), held); P33 own powers dropped (1: (iii)); P34 the prosperity not counted from the town
+  without (2); P35 a clock read (1: (iv) source); P36 forced toggles kept (4); P37 held ignored (1); P38 a count across
+  calls (3: (i), (iii), two runs equal). `townWeight.test.js` 44 and this file 8: 52 green. Lint clean; the type
+  ratchet 167 of 167.
+
+THE STOP ON POINT 4 (words), after (b2) was built: in a forced town the rule writes AN INCOME LINE NAMED FOR ITS
+INSTITUTION where the town has no line of that kind (the rule as built: "else takes a line of its own"): measured over
+262 towns (a village and a town on the plains, each forced with one row of the metropolis's catalogue, the criminal
+shelf left out), 89 carry such a line. A word on the Economy page beside the power named for its institution. The 50
+golden rows carry none (their 12 moved incomes keep their lines' names). The prosperity word of a forced town moves by
+the order itself. Sent to the chair; (b3) waits for its word.
 
 THE STOP AT (b2), measured on the merged tree before any code, sent to the chair; the step waits for its word:
 1. A NEW REGISTERED STEP NEEDS A ROW OUTSIDE THE TWO ALLOWED CHANGES. `tests/generators/stepMetadataSync.test.js`
