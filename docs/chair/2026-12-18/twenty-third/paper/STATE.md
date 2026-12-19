@@ -16,6 +16,10 @@ PAPER 5 seated on 2026-12-19 at about 12:20 UTC at `51232a5df6ae` (its seating m
 UTC, is its order: units (2) to (6), see RESUME PLAN point 000). PAPER 5 CLOSED AT ITS LINE (14:07 UTC): (2), (3) sent; (4) cure 1 `4f8fb9fda0b7`, cure 1b `2ada639a9613`, cure 2
 `fc34b69964d1`; the joint MEASURED, NOT CURED; (5) and (6) NOT BEGUN: RESUME PLAN point 000.
 
+PAPER 6 seated on 2026-12-19 at about 14:20 UTC at `8f0beaee69e4` (its seating message's point 5, the chair's word of 14:18
+UTC, is its order: units (2) the joint, (3) the grain under a settlement's page and the box, (4) the last contact sheet; see
+RESUME PLAN point 0000). Unit (2), THE JOINT, pushed (see PAPER 6, (2) below).
+
 PAPER 4 CLOSED AT ITS LINE (about 12:40 UTC on 2026-12-19): units (2), (3) the sign-in band, (4) a settlement's page and the
 box pushed; (5) the last contact sheet NOT BUILT: RESUME PLAN point 00 (5).
 PAPER 4 seated on 2026-12-19 at about 11:26 UTC at `bfa8f0d0aa83` (its seating message's point 5, the chair's word of
@@ -664,6 +668,40 @@ BUILT:
   short runs (the old ring's noise had a period of about 25 to 30 px), or the box's top band deeper on its inner side only.
   The case is red on the tip in 4 of 8 faces, varying with the saved page's number; on the base `f3ae7b029160` 8 of 8 green.
 
+### PAPER 6, (2): THE JOINT OF THE BAR AND THE BOX (`e2e/dossier-bar-box-joint.spec.js`, by name, the scratch config, e2e builds)
+
+| tree | faces green | the reds |
+|---|---|---|
+| `2ada639a9613` (what merge 18 holds) | 3 of 8 (5 red) | (v) straight rows: at the bar's top (rows 121, 122) on made 1440 both sides, saved 1920 right; on the box's side at the bar's foot (206, 207) saved 1920 left; 122 saved 1440 left |
+| the tip `8f0beaee69e4` (cure 2) | 5 of 8 (3 red) | (v) rows 121, 122 at the bar's top, made 1440 both sides, saved 1440 left |
+| THE CURE | 8 of 8, twice | none |
+
+- WHAT THE ROWS ARE (measured on one load, the page's number forced by `--paper-ot`, the box's layer, the bar's layer and the page's
+  layer hidden in turn; `tools/prof.cjs`): (A) the end of the page layer's 12 px head fade, as PAPER 5 found. (B) the dark bar's foot
+  turning to paper over the box's inner 38 columns is one even ramp across them (the page's layer lies full paper under it there);
+  the box's top fade, which lies under that ramp, adds its own even step, and the read's 80 per cent is passed. With the box's layer
+  hidden: 14 of 14 numbers green.
+- THE WAY THE ORDER NAMED, MEASURED ALONE: the box's top strip drawn shorter (its tear wandering faster), on made 1440 left over 14
+  numbers: 768 px (as built) 9 red; 128 px 2 red; 64 px 3 red; 32 px 5 red. IT DOES NOT CLEAR ALONE. THE GAP CLOSED BY THE SMALLEST
+  THING FOUND (FOR STRIKING): the box's top band lies 20 px higher (its depth, its strip and every box unchanged), so it has ended
+  before the dark's ramp; 12 px left one red at 1920. Raised alone it broke (iv) (the box's own top edge straight, 175 to 178 px,
+  on a stretch of slow wander): with the faster tear (256 px) beside it, (iv) holds. (A): the head strip at 256 px left one red at
+  made 1920 (number 600); at 128 px none.
+- THE CURE (`src/styles/siteWash.css`, PAPER 4's block): the page layer's head strip `128px 12px` (desk and phone rules); the box's
+  layer `top: calc(0px - var(--wash-box-dt) - 20px)`; the box's top strip `256px var(--wash-box-dt)` (left and right rules); one
+  comment. Swept on the built cure (`tools/vrows.cjs`, (v) and (iv)): made 1440 left 8 numbers, made 1920 left, saved 1440 right,
+  saved 1920 left, made 1440 right 8 each: 40 of 40 green.
+- CASES, RED FIRST: `tests/build/paperEdge.test.js` one case (the head strip 128 at desk and phone; the box's top 20 px higher, its
+  top strip 256 on both sides): red on the tip's sheet, green on the cure. PLANT: the left box's top strip set back to `var(--box-len)`:
+  red; taken out, `src/styles/siteWash.css` sha256 `8575caf3...caadc4` equal. The joint spec red on the tip (3 of 8), green on the
+  cure's build 8 of 8 in two runs. Green on the cure's build also: `dossier-bookmarks-box`, `footer-strip-fade`,
+  `paper-edge-straightness` (23). By name: `paperEdge`, `paperEdgeLaw`, `styleLaw.walker`, `siteGrammarSheet`, `organicMaterial`,
+  `washOutlines`, `dossierBookmarks`, `dossierBookmarksSide` (165, 2 skipped). Every file of `tests/design/` by name (58): 12 red,
+  THE SAME 12 with the tip's sheet put back (not mine: `deepCraftKillList` 3, `foundersHallGrammar` 3, `organicHousesTowns` 2,
+  `organicPeopleTowns` 2, `organicSamples` 1, `routeSheetFloors` 1).
+- Pictures: `pictures/paper6-joint/CONTACT-SHEET-JOINT.jpg` (the site's own paintings) and `-DARK.jpg`: the tip beside the cure,
+  made and saved at 1440 and 390 (each load forges its own town). Seen: the box's paper now rises beside the dark bar's lower part.
+
 ## RED ON THE BASE, NOT MINE
 
 - `tests/build/blotOutlines.test.js` "the generator's --check passes on the tree": `node
@@ -674,6 +712,9 @@ BUILT:
   (`public/brand/arrow/arrow-strip.webp`), both red on the base in the same worktree. Not mine.
 
 ## CHOICES MADE, FOR STRIKING
+
+14. PAPER 6, (2): the box's top band 20 px higher (beyond the order's named way, which alone does not clear the joint; measured
+   above); the box's top strip 256 px; the page's head strip 128 px where the order's measure said 256 (256 left one red).
 
 1. THE RECIPE'S PLACE, FOR STRIKING (the chair's ruling of 05:04 UTC: it stands on the condition that the law is held by a
    case). The case: `tests/design/paperEdgeLaw.test.js` (3): (a) the recipe is read by the generator alone; (b) no sheet
@@ -708,6 +749,10 @@ BUILT:
    law bans a colour literal).
 
 ## FOR THE MERGER
+
+- PAPER 6, (2): `src/styles/siteWash.css` PAPER 4's block: one comment added after the layer's comment; the head strip's size in the
+  layer's desk and phone rules; the box's `top` and the top strip's size in its two `::before` rules; `tests/build/paperEdge.test.js`
+  one case at the block's end.
 
 - PAPER 5, cure 2: `src/styles/siteWash.css` PAPER 4's block: the layer's two selectors made one (`.dossier-ground::after`) with
   its comment, the print line likewise, and one rule added in the phone's block; `tests/build/paperEdge.test.js` one case and
@@ -754,6 +799,24 @@ BUILT:
 Nothing.
 
 ## RESUME PLAN (for a builder on another account, holding none of this account's messages)
+
+0000. PAPER 6'S ORDER (the chair's word of 14:18 UTC on 2026-12-19, newer than point 000; the owner's words and rule as point 00
+   gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed, pictures
+   old beside new at 1440 and 390 from the built site; the sheet's law and every file of `tests/design/` by name before every
+   push). The combined copy to compare with: merge 17, `e194d5ee4a664675130be0dfd1dfc492131a8cfe`.
+   (2) DONE: the joint (PAPER 6, (2) above).
+   (3) NEXT: THE GRAIN under a settlement's page (`.dossier-ground::after`) and under the bookmark's box (`.lk-dr::before`), by
+   the script's own grain as on every other paper (P6's tiles, placed by the page's number); the two inline grounds of
+   `src/components/OutputContainer.jsx` (the card's, about line 886, and the tab area's, about line 944, both
+   `var(--sem-page-bg)` opaque) give way only as far as the grain needs to show; contrast floors written beside the old; no box
+   moves; the scroll measured again (PAPER 4's measure): p95 or frames over 33 ms past the base's by more than a tenth: push
+   nothing, send the measure. Every moved line of `OutputContainer.jsx` FOR THE MERGER. Pictures: a saved page and a made draft
+   at `/forge`, 1440 and 390.
+   (4) LAST: (0) of the RESUME PLAN on the final tree, old being `e194d5ee4a66`, one contact sheet with each longest run.
+   PAPER 6's TOOLS (scratch; rebuild): `pw.scratch.config.cjs` as PAPER 5's; `tools/vrows.cjs` (one load, the joint's (v) and
+   (iv) read for several page numbers forced by `--paper-ot:<n>px!important` on `.page-wash[data-paper]`, a candidate sheet
+   injected); `tools/prof.cjs` (per row, the count of stepping columns with the bar's, the box's or the page's layer hidden);
+   `tools/pics.cjs` (old beside new, made and saved, 1440 and 390).
 
 000. PAPER 5'S ORDER (the chair's word of 12:20 UTC on 2026-12-19, newer than point 00; the owner's words and rule as point 00
    gives them; each unit pushed alone, fast track, red first, plants, no ceiling raised, no box moved, no word changed,

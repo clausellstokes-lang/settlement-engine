@@ -372,7 +372,11 @@
 .page-wash[data-sheet="dossier"][data-paper] :has(> .dossier-ground):not(.lk-sheet-place *) { position: relative; isolation: isolate; }
 /* THE LAYER IS THE CARD'S OWN (PAPER 5): drawn by the card, so it is shown and hidden with the card
    (e2e/dossier-sheet-head.spec.js reads the sheet alone: the card and the bar shown, all else hidden); placed by the card's
-   place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip */
+   place, its nearest placed ancestor, so it lies where it lay, and clipped by none of the card's own clip.
+   THE JOINT OF THE BAR AND THE BOX (PAPER 6; e2e/dossier-bar-box-joint.spec.js (v)): the head strip is drawn 128 px long, so
+   the end of its 12 px fade wanders within a few columns and ends on no one row at the bar's top; the box's top strip is drawn
+   256 px long (its tear wanders faster) and its top band lies 20 px higher, so the band has ended before the dark bar's foot
+   turns to paper over it and the two fades end on no one row beside the sheet. */
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
   content: '';
   position: absolute;
@@ -385,7 +389,7 @@
   background-color: var(--sem-page-bg);
   mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
   mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
-    var(--paper-strip-len) 12px, var(--paper-strip-len) var(--wash-db);
+    128px 12px, var(--paper-strip-len) var(--wash-db);
   mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
     left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
   mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
@@ -399,7 +403,7 @@
      e2e/dossier-sheet-head.spec.js, the phone's read): the head and the foot keep their tear */
   .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-t), var(--paper-strip-b);
-    mask-size: 100% 100%, var(--paper-strip-len) 12px, var(--paper-strip-len) var(--wash-db);
+    mask-size: 100% 100%, 128px 12px, var(--paper-strip-len) var(--wash-db);
     mask-position: 0 0, left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
     mask-repeat: no-repeat, repeat-x, repeat-x;
     mask-composite: subtract, add;
@@ -412,7 +416,7 @@
     position: absolute;
     z-index: -1;
     pointer-events: none;
-    top: calc(0px - var(--wash-box-dt));
+    top: calc(0px - var(--wash-box-dt) - 20px);
     /* THE FOOT BY THE LAYER'S OWN BORDER IMAGE (PAPER 5): a layer reaching past the box's foot made the box overflow
        itself (a second scroll inside it, e2e/bookmarks-one-spot.spec.js); the layer ends at the box's foot, its own border
        image (the page tone, outset by the foot's band) paints the band, which adds no scroll, and the mask reaches past the
@@ -424,7 +428,7 @@
     background-color: var(--sem-page-bg);
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-t), var(--paper-strip-b);
     mask-clip: no-clip;
-    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dl) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, left 0 top calc(1024px - var(--paper-ol)), left calc(1024px - var(--paper-ot)) top 0,
       left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
     mask-repeat: no-repeat, repeat-y, repeat-x, repeat-x;
@@ -434,7 +438,7 @@
     left: 0;
     right: calc(0px - var(--wash-box-dr));
     mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
-    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), var(--box-len) var(--wash-box-dt), var(--box-len) var(--wash-box-db);
+    mask-size: 100% calc(100% + var(--wash-box-db)), var(--wash-box-dr) var(--box-len), 256px var(--wash-box-dt), var(--box-len) var(--wash-box-db);
     mask-position: 0 0, right 0 top calc(1024px - var(--paper-or)), left calc(1024px - var(--paper-ot)) top 0,
       left calc(1024px - var(--paper-ob)) bottom calc(0px - var(--wash-box-db));
   }
