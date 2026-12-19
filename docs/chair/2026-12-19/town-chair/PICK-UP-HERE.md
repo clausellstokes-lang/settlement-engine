@@ -78,6 +78,14 @@ TC-8 point 1 and TC-9 point 1 (the Library's "Apply Saved Configuration & Regene
   the settings (the Library's control goes; TC-9); the maker's former choice inside a toggle (refused by THE CHAIR).
   (T), the settings' row an institution's add or removal writes, STANDS as built.
 
+## 5a. The domain's known reds, for the merger and for you (TC-17 point 2)
+
+Six lint and security files are red on the domain's tip by a builder's run by name. TWO ARE THE TOWN LANE'S OWN and
+are cured only in a walker's own test file, which no town builder may change: the density boundary's walker (its
+ordering half: a consumer entry for the door's call, or a declared awaiter row) and the bound card lines' readers'
+walker (the path of personAttribute.js added to its HELD list). FOUR ARE NOT A TOWN LANE'S (named in TC-17 point 2
+(c)). THE CHAIR ruled that nothing is changed in a walker's file on the first account.
+
 ## 6. What a green means here (TC-14 point 5)
 
 THE PUSH HOOK RUNS NO TEST FILE ON A LANE PUSH: the two type checks and lint only. Every "cases green" in this record
@@ -91,7 +99,10 @@ two equal but for the app's stamp (TC-12).
   as source_url, the lane's tip (the FULL sha) as source_revision, the lane as outcome_branch; a successor is seated
   on the same branch from its predecessor's STATE and RESUME PLAN; the model for a seating message is
   seats/SEAT-TOWN-PAGES-1.txt beside this file and THE CHAIR's seats/SEAT-TOWN-HOUSE-3.txt on its record.
-- A message of yours reaches a builder only when its turn ends. A builder that says it is closed is told at once to
+- A message of yours reaches a builder only when its turn ends, or when you send it as an interrupt. THE PRIORITY
+  THAT JOINS A RUNNING TURN WAS SEEN NOT TO ARRIVE (TC-17 point 4): never rely on it; ask a builder in work to say
+  an order back in one line.
+- A builder that says it is closed is told at once to
   write nothing more, and NO ORDER IS SENT TO A CLOSED BUILDER (TC-9 point 4: one woke and pushed over its successor).
 - Read every push's source diff before you rule on it; say plainly what you read whole, what by diff, what not at
   all, and that you ran nothing if you ran nothing.

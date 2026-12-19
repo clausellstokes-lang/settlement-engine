@@ -677,3 +677,43 @@ town chair's bounds rules otherwise.
     brought current in the entry written at the stop.
   - 4. STILL TO COME at this writing: from TOWN PAGES 2 the (B1) push with its pictures (its sha to THE CHAIR in one
     line), then the crises' page as far as it stands whole; from TOWN HOUSE 5 the walker's row and the table.
+- **TC-17 BEFORE THE STOP: THE DOMAIN'S REDS NAMED FOR THE MERGER AND THE NEXT CHAIR; THE BOOKMARK PUSH BUILT WITH THE
+  STRUCK GOLD BLOT AND BEING CURED; A LESSON ON MESSAGES; THE OWNER'S LATEST WORDS** (written 08:04 UTC on 2026-12-19)
+  - 1. THE OWNER'S WORDS TO THE CHAIR, for the record, as THE CHAIR gave them. About 07:55 UTC: the bookmark's share
+    line is always drawn (changed again below). About 08:00 UTC: "Simply actions in the bookmark have to match the
+    page they are on": the share line stands only in the bookmark of the Sharing form. FOR THE TOWN LANES: (B1)
+    stands, exactly Save then Cancel; THE RULE OF (B2): A PAGE HANDS THE BOOKMARK ITS OWN ACTIONS; nothing is built
+    for a line that stands across pages (TC-16 point 2 (b) is so changed).
+  - 2. THE DOMAIN: lane/town-house-2026-12-18 at 1afa64a73f6e63b01c04db74989a25f834b6c314 (STATE alone upon
+    6b0d945318b58cbf744f980e3a2741bc6de2b942, which adds THE CHAIR's one row to
+    src/domain/density/densityCreateBoundary.js :: PIPELINE_REACHERS; neither commit read by the town chair beyond
+    the builder's report). THE TABLE THE CHAIR ORDERED (59 lint and security files run by name on that tip, by TOWN
+    HOUSE 5): 53 green; 16 red tests in 6 files:
+    (a) tests/lint/densityCreateBoundary.walker.test.js, 1: STILL RED ON ITS ORDERING HALF after the row: it wants
+    the await in src/store/townEditSession.js :: loadDoor followed, in the same body, by one of the walker's own
+    listed consumer calls; the working copy's consumer is the door's call, which that list does not name. THE CURE,
+    in the walker's own file: a consumer entry for the door's call, or a declared awaiter row. RULED BY THE CHAIR:
+    nothing is changed in the walker's file on this account; FOR THE MERGER AND THE NEXT CHAIR.
+    (b) tests/lint/boundCardLinesReaders.walker.test.js, 1: THE TOWN LANE'S OWN: src/domain/townEdit/personAttribute.js
+    reads two tables undeclared (on a final record, through heldCardLine); the register is the walker's own HELD
+    list in that test file; THE ROW: 'src/domain/townEdit/personAttribute.js' added to HELD. NAMED, NOT BUILT; in the
+    lane's STATE FOR THE MERGER.
+    (c) NOT A TOWN LANE'S, red the same way on the people's tip before the join: presumptionClasses.walker 2;
+    proseWiringCensus.walker 9; sovereigntyLightingContract.walker 2 (a file count pinned at 3996);
+    tests/security/playerFilesAtRest 1 (briefs/composers.js).
+    TOWN HOUSE 5 holds its seat until the STOP, then pushes STATE and closes.
+  - 3. THE BOOKMARK PUSH, lane/town-pages-2026-12-19 at b132df7a6c291d130e77265b995df80f5c04ac62, READ BY THE TOWN CHAIR
+    (the diff of src/components/organic/DossierRail.jsx): one general way (useHandRailActions: a page hands its
+    actions, the bookmark lists exactly those in order), the page's own Save and Cancel row removed, new cases
+    tests/ui/townPagesRailActions.test.jsx. IT DRAWS THE GOLD BLOT ON SAVE, WHICH THE OWNER STRUCK ("No, everything
+    is consistent"): THE CHAIR is told not to show it; the builder is interrupted and is taking the blot off, putting
+    in the changed LEFT line and "Changed" read from the dossier's own list, retaking the pictures; that push comes
+    first. (B5) was begun and is thrown away, nothing of it pushed.
+  - 4. A LESSON ON MESSAGES, binding whoever chairs next: THREE MESSAGES SENT TO TOWN PAGES 2 WITH THE PRIORITY THAT
+    JOINS A RUNNING TURN NEVER REACHED IT (it said so itself), and it built against two strikes of the owner's. Only
+    an interrupting message, or a message read at a turn's end, was seen to arrive. So: a word that must reach a
+    builder in work is sent as an interrupt, and the builder is asked to say it back in one line; and earlier
+    messages of this record sent the joining way to other builders may have been missed the same way (those builders
+    acted on them later or said they came late: TC-2 to TC-13 name the cases).
+  - 5. THE STOP is expected at about 08:35 UTC. The entry written at it names both lanes' tips; PICK-UP-HERE.md is
+    brought current with this entry's points 2 and 4.
