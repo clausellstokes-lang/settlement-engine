@@ -1,8 +1,10 @@
-# EDIT MODE: STATE (EDIT MODE 9, at work; succeeding EDIT MODE 8, 7, 6, 5, 4, 3, 2 and 1)
+# EDIT MODE: STATE (EDIT MODE 9, closed at its line; succeeding EDIT MODE 8, 7, 6, 5, 4, 3, 2 and 1)
 
 Seat: EDIT MODE 9, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 22:30 UTC by pointer at `bb776621be4a1f5868502330ef6fadfeab8f3166`, where EDIT MODE 8 closed; its start
 file's sha256 matched. It builds the server half alone, in the order of its seating message and the chair's message of 22:33 UTC.
+It closed at its context line at about 00:45 UTC on 2026-12-19 after its sixth push (A4), every commit pushed; K6-S (4), the smaller
+rule, is the next unit and is not begun.
 
 Seat: EDIT MODE 8, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 20:20 UTC by pointer at `c1f86296884c4db2a5a001dcc2e538e08fea0ec5`, where EDIT MODE 7 closed; its start
@@ -710,7 +712,7 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 9 is at work (its context past two thirds at 00:20 UTC on 2026-12-19); read the lane by name. DONE BY EDIT MODE 9: the
+EDIT MODE 9 closed at its line; its last push is the lane's tip; read the lane by name. (1) and (2) below are DONE; START AT (3). DONE BY EDIT MODE 9: the
 chains (6j, `fc3a9814`), S3 with K6-S (3) (6k, `90b19854`), the stamped join (6j2, `9ab56e5b`); the plan of K6-S (4) by message,
 ruled at 00:19 UTC (the smaller rule). WHAT IS NEXT, IN THE CHAIR'S ORDER OF 00:19 UTC (particulars by message; the chair sends them
 again), each push's sha to the chair, none ending the turn: (1) ONE SECURITY UNIT: A1 a case that a share beginning in the write that
