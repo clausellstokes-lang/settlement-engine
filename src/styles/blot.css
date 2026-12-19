@@ -13,7 +13,7 @@
  * G4: where masks are not supported, or in forced colours, none of this applies and the plain box stays.
  * The focus ring is the house ring on the button's own box (a11y.css), unmasked: the patch is a layer beneath it. */
 @import './blot/blot-outlines.css';
-@import './blot/blot-inks.css';
+@import './blot-inks.css';
 
 /* EVERY BLOT ITS OWN OUTLINE (BLOT EACH 1, (B2)): lib/blotDeal.js writes each control's own two outlines on the control itself
    (`--blot-own-calm`, `--blot-own-tight`), read here and by the control's patch before the generated set. Every control that

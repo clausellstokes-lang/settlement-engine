@@ -28,7 +28,7 @@ export function varsFileContent() {
 
 // THE LATE INKS (BLOT 1): the names only the late blot sheet reads (styles/blot.css imports this file), so the first
 // paint carries none of them. Same source, same drift guard.
-export const LATE_VARS_FILE = resolve(ROOT, 'src', 'styles', 'blot', 'blot-inks.css');
+export const LATE_VARS_FILE = resolve(ROOT, 'src', 'styles', 'blot-inks.css');
 export const LATE_HEADER = `/* GENERATED, do not hand-edit. The late inks, projected from
    src/design/organic/index.js#organicLateCssRootBlock (LATE_INSTRUMENT in instruments.js).
    Regenerate: node scripts/gen-organic-vars.mjs

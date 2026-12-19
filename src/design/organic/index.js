@@ -52,7 +52,7 @@ export function organicCssVars() {
 
 /**
  * THE LATE INKS (BLOT 1): the names only the late blot sheet reads, as a `:root{…}` block for
- * src/styles/blot/blot-inks.css. Kept out of organicCssVars, so the eager sheet and the inlined
+ * src/styles/blot-inks.css. Kept out of organicCssVars, so the eager sheet and the inlined
  * fixtures stay byte-identical.
  * @returns {string}
  */
