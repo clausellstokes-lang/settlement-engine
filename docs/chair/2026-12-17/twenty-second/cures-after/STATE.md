@@ -78,6 +78,11 @@ message, its point 5 naming this chain and THE CHAIR'S WORD OF 10:57 UTC ON 2026
 record's `714cc30b969d`, sha256 `53f5e946...6647f2`, matched) took the lane at `d42104eefd765370f18385717e1080f5a7d24625` (read by name;
 checkout equal). Its pushes continue the table below from 76; its work is in the section CURES AFTER 15 below.
 
+CURES AFTER 16 (successor, seated 2026-12-19 by the TWENTY-THIRD chair, session_01FE9mEubYxA8vXKc7fexbKy; seating message by
+message, its point 5 naming this chain and THE CHAIR'S WORD OF 13:02 UTC ON 2026-12-19; start file `START-SUCCESSOR.txt` at the
+record's `85f62dc2f1cb`, sha256 `53f5e946...6647f2`, matched) took the lane at `16679644d98d650a31f6d38a2e9605e358473de1` (read by name;
+checkout equal). Its pushes continue the table below from 80; its work is in the section CURES AFTER 16 below.
+
 CURES AFTER 11 CLOSED AT ITS LINE after push 55 (C2, C6, C5 built; C4's measure pushed; C4 part two, C3, (26) for a successor, by the
 RESUME PLAN's CURES AFTER 11'S PLACE).
 
@@ -89,6 +94,33 @@ checkout equal). Its pushes continue the table below from 52; its work is in the
 ## RESUME PLAN (kept current at every push)
 
 A successor on another account starts here alone.
+
+CURES AFTER 16'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 13:02 UTC ON
+2026-12-19 (the seating message): pushes 76 to 79 received and standing; merge 17 takes the lane at `40e84d21b212` (push 78), push 79
+joins the next merge; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are adding things that were not requested"): build what
+is written and nothing beside it, a gap closed by the smallest thing and named FOR STRIKING. UNITS IN ORDER, EACH PUSHED ALONE, FAST
+TRACK (one message with each push's full sha and the context used, asking nothing, then go on), cases red first, plants (sha256 equal
+after), pictures old beside new at 1440 and 390 from the BUILT site where a page's drawing changes (OLD the lane's tip before the unit,
+NEW after; say under each that the lane does not hold everything of the combined copy):
+(2) (5c), as the chair's words of 12:15 and 12:32 UTC below give it; the chair's word on the plan's question: if Powers cannot stay on
+one line at 30 px with every letter on dark ink, THE LETTERS WIN: Powers wraps evenly, no option alone on a line, as Institutions does;
+named FOR STRIKING, no stop. Change only `compendiumPage.css`; cases `tests/ui/compendiumFiltersOneLine.test.jsx` (and the title of a row
+that wraps) held at the measured floor. DONE, push 80 (the section CURES AFTER 16).
+(3) (32) THE COMPENDIUM'S OPERATIONS, HIDDEN (the chair's word closing a gap; FOR STRIKING): the Compendium's Operations section and its
+A to Z entries print the store's operation manifest (`OPERATIONS` in `src/store/operationRegistry.js`) under the store's own names. Hide
+them by ONE switch, as the Gallery's Maps and Campaigns tabs are hidden (`galleryMapsCampaignsShown`): no tile, no section page, no A to
+Z entry, no search hit; the section's address draws what the Compendium draws for a section it does not have. DRAWN ONLY: the manifest,
+its generator (`scripts/generate-compendium-data.mjs`), the generated data and the store's completeness test stay unchanged. Red first;
+a plant; pictures old beside new of the Compendium's front page and its A to Z. NEXT.
+(4) (31), SECURITY CLASS, MEASURE FIRST, BY MESSAGE: a settlement saved during this visit shows no Sharing page until the Library's list
+is read. Measure on the built site and by the code: what the Sharing page draws for such a save before and after the Library is read,
+and whether "Hide all secrets" then starts on Yes; the file and the line that decide it. The smallest cure to name, not to build: after
+a save, the store's list holds the row as a Library read would. SEND THE MEASURE AND THE CURE BY MESSAGE; THAT MESSAGE ENDS THE TURN.
+Build nothing of (31) before the chair's word.
+HELD FOR THE OWNER, BUILD NOTHING OF THEM: THE LEGITIMACY WORD and (22); the `neighbourMirrorLine` golden (stays red); the Gallery switch's
+first paint (+94 bytes). LEFT AS THEY ARE BY THE CHAIR'S WORD: the unreachable `onLoad`, `setLoadedFromSave` and the "Choices loaded"
+banner (C5); the Guide's line naming Custom content under a plan; Mossgate's painting and the "Narrate" colour. vitest with
+`--maxWorkers=3`, one heavy run at a time.
 
 CURES AFTER 15'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 10:57 UTC ON
 2026-12-19 (the seating message): pushes 68 to 74 received and standing; DO NOT REBASE OR REWRITE THE LANE; THE OWNER'S RULE ("You are
@@ -637,7 +669,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 79 | (this commit) | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
+| 80 | (this commit) | CURES AFTER 16: (5c): the pointer mode's ground capture made right (0 on the tip's 8 px rows); every letter of a pressed, greyed or pointed option on dark ink at 1440 and 390: Institutions' options 2 px left 4 px right, Powers' 4 px a side; both rows wrap evenly 4 + 3 (a row of seven held to 340 px); cases red first, plants; pictures old above new |
+| 79 | `3ce4ae7e5c59` | CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer (`blot.css`, the bookmark's list alone); its case red first, a plant; one case re-aimed; pictures; CURES AFTER 15 CLOSED |
 | 78 | `3574aa340` (merge 16), `40e84d21b212` | CURES AFTER 15: (7): merge 16 taken clean; C8 (a): a Library card's "Actions" control drawn only when one of its lines would draw; its case red first, a plant; four cases re-aimed; pictures |
 | 77 | `fc5e5781fd4e` | CURES AFTER 15: (5b) BUILT AS RULED (11:49 UTC): the rows' gap 18 px by 30 px; Institutions' options 1 px a side, Powers' 0 px, from `CatalogTabs.jsx`; cases red first, plants; the pair tool 0 everywhere; pictures |
 | 76 | `288fdb188e20` | CURES AFTER 15: (5b) MEASURED AND STOPPED: 27 px does not hold the blots apart with another option chosen (on the tip already); the one-line cure built in the tree, not pushed; the measure tools and the pair tables; STATE |
@@ -1296,6 +1329,60 @@ server centres them on the base too (its style order differs), so no browser cas
   the sheet arm 4 of 4. The old and new of every row stand in the commit's diff.
 - THE CHAIR'S RULINGS THAT REACHED THIS SEAT, BY TIME: 18:02 UTC (read 18:02 UTC): (b) RULED YES, points 1 to 8 as in the RESUME
   PLAN above.
+
+## CURES AFTER 16
+
+PUSH 80, (5c), EVERY LETTER ON THE INK (the chair's words of 12:15, 12:32 and 13:02 UTC, word for word in the RESUME PLAN). ALL ON THE
+BUILT SITE (`vite build --mode e2e`, `vite preview`; OLD the lane's tip `16679644d98d` on 4320, NEW the tree after on 4321).
+(1) THE GROUND CAPTURE MADE RIGHT FIRST (`tools/n5bLegible.measure.mjs`). The cause of the pointer mode's false counts: the words wear a
+stroke (`-webkit-text-stroke` 0.35 px of their own light colour) and an underline, both set `!important` by the a11y sheet; the old
+ground capture hid only the fill (by a sheet, which lost to those rules), so the stroke and the underline stood in the ground and counted
+as letters off the ink; it also moved the pointer away and back between its two captures. Now the ground hides fill, stroke, underline
+and shadow inline with `!important` on the option alone, the pointer stays put, and the row is scrolled to the viewport's middle (a
+wrapped row's second line stood under the dark band at the foot of a 900 px viewport). A third mode, `MODE=grey`: the option pressed and
+the pointer on its neighbour (the pressed one thins to the grey, `blot.css` (b), `#706A5C`, darker than mid grey). The underline counts
+with the letters (stricter). CHECK, 0 ON THE TIP'S 8 px ROWS (the rows forced to 8 px a side by a test sheet on the built tip, every
+mode at 1440): 0 on every option of Institutions and Powers; Operations (8 px on the tip) 0 in every mode.
+(2) THE SEARCH, ROW BY ROW, EACH SIDE APART (LT 384, mid grey; files `pictures/n5c-letters/legible-old-new.txt`):
+
+| floor found | 1440 pressed | 1440 grey | 1440 pointer | 390 pressed |
+|---|---|---|---|---|
+| Institutions (no grey: its row is no blot set) | 1 left, 2 right (1/1: "Village" 2; 0/2: "Thorpe" 1 under the pointer) | as pressed | 1 / 2 | 2 left, 4 right (2/3: "Metropolis" 1; 1/5: "Thorpe" 1) |
+| Powers | 1 / 2 (1/1: "Magic" 2) | 4 / 4 (4/3: "Magic" 2; 5/2: "Magic" 6) | 1 / 2 (0/2: "Balanced" 1) | 4 left, 2 right (4/1: "Military" 3; 3/4: "Magic" 8) |
+
+The padding is one for both widths (the Button's inline style cannot change by width), so each row takes the larger of its floors per
+side: INSTITUTIONS 2 px LEFT, 4 px RIGHT; POWERS 4 px A SIDE. OLD BESIDE NEW, every option, the count of the word's pixels on ground lighter
+than mid grey:
+
+| row | OLD 1440 pressed / grey / pointer | NEW 1440 pressed / grey / pointer | OLD 390 | NEW 390 |
+|---|---|---|---|---|
+| Institutions | "Village" 2 / 2 / 3 | 0 / 0 / 0 | "Thorpe" 1, "Metropolis" 8 | 0 |
+| Powers | "Magic" 4 / 13 / 9, "Religious" - / 3 / -, "Balanced" - / 9 / 1 | 0 / 0 / 0 | "Economic" 10, "Magic" 22 | 0 |
+| Operations (8 px, unchanged) | 0 / 0 / 0 | 0 / 0 / 0 | 0 | 0 |
+
+(3) ONE LINE CANNOT HOLD: Powers at 4 px a side needs 404.6 px for five options and far more than the row's 554 px for seven (at 0 px it
+needed 547.9); Institutions likewise. THE LETTERS WIN, as the chair ruled: both rows wrap EVENLY, four options above three, none alone.
+Flex wraps greedily (six above one), so a row of seven options is held to 340 px (`compendiumPage.css`, `.sg .cx-filters:has(> :nth-child(7):last-child)`):
+four need 322.9 px (Institutions) and 325.5 px (Powers), five 397.1 and 404.6; at 390 the row is 350 px and wraps the same 4 + 3.
+`tools/n5Rows.measure.mjs`, NEW: Institutions 2/4 px and Powers 4/4 px, 4 + 3 at 1440 and at 390; Operations 4 on one line; "Show keys"
+alone in its row as before; the gap 30 by 18 everywhere.
+(4) NO TWO BLOTS SHARE A PIXEL (`tools/n5Pairs.measure.mjs`, NEW, `pictures/n5c-letters/pairs-new.txt`): Institutions 20 pairs, Powers 22
+(side by side and on neighbouring lines), Operations 6: worst 0 at 1440 and at 390. EACH REACTING AREA MEETS ITS PAINT
+(`tools/n5Reach.measure.mjs`, env H=1400 added so the second line stands clear of the viewport's foot; `reach-new-1440.txt`): the hit
+layer's edge within 1.4 px inside the paint's or beyond it on every side of every option at 1440 (at 390 nothing paints under a finger).
+FILES: `src/styles/compendiumPage.css` (the one rule above and its comment); `src/components/compendium/CatalogTabs.jsx` (the two
+constants' numbers, `SIZE_OPTION_SIDES` 2/4, `POWER_OPTION_SIDES` 4/4, and their comment: THE PADDING LIVES THERE since push 77, the
+Button setting it inline, so "change only `compendiumPage.css`" could not move it: FOR STRIKING). CASES: `tests/ui/compendiumFiltersOneLine.test.jsx`
+re-aimed (its title "keep every letter on the ink and wrap evenly at 1440"; the two rows' pads; one case added: the row of seven held to
+340 px; a RE-AIMED note): RED FIRST on the tip (a worktree of `16679644d98d` with the case file copied in), 3 of 3; green after with
+`tests/design/compendiumFiltersGap.test.js` (unchanged), 4 of 4. PLANTS (one run): the cap 360 px and Powers' right side 3 px: 2 red
+(those two cases); both taken out, sha256 equal after (`compendiumPage.css` `d5ea6c14715f...`, `CatalogTabs.jsx` `4038d26a6e2e...`).
+THE 32 TEST FILES THAT NAME `CatalogTabs`, `.cx-filters` OR `compendiumPage.css`, by name on the tip (worktree) and after: the same 4 red on
+both, none this unit's (`houseNameCallers.scan`, `finalLinesPrintGate.walker` ARM 4, `institutionLabelSeam.census`, `houseDescReadCensus`,
+as named at pushes 68 and 77). Lint clean. PICTURES `pictures/n5c-letters/n5c-{institutions,powers}-{1440,390}.png` (OLD above the rule,
+the lane's tip built; NEW below, after, built; at 1440 the tip's worst option pressed, "Village" or "Magic", and the pointer on its right
+neighbour; at 390 at rest with the tip's worst pressed, "Metropolis" or "Magic"; tool `tools/n5cLegible.pictures.mjs`). THIS LANE DOES
+NOT HOLD EVERYTHING OF THE COMBINED COPY: the chair takes the owner's pictures there.
 
 ## CURES AFTER 15
 
@@ -2418,6 +2505,12 @@ L27, L37, L38 done by CURES AFTER 1) and the reds of the three tables not on the
 browser config and the probes are described in the RESUME PLAN (point 3) and in each row, so a successor remakes them.
 
 ## CHOICES MADE, FOR STRIKING
+
+- ((5c), CURES AFTER 16) THE LETTERS WIN: Powers and Institutions no longer stand on one line at 1440; both wrap 4 + 3, a row of seven
+  options held to 340 px (`compendiumPage.css`). The padding's two numbers changed in `CatalogTabs.jsx` (where push 77 put them), not in
+  `compendiumPage.css` as the order named: a sheet cannot beat the Button's inline padding without `!important`. A pressed option turned
+  grey by the pointer on another of its set counted as a pressed option (Powers 4 px a side rather than 4 left, 2 right). One padding per
+  row for both widths, the larger floor per side (the phone's floor is higher). The underline counted with the letters.
 
 - (C8 (b), CURES AFTER 13) The menu is a fixed box kept in its place in the document, not a portal to the body, so its lines keep their
   order after the button; it closes on any scroll or resize.

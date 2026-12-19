@@ -1,10 +1,11 @@
 // CURES AFTER 15, unit (5b), measure only (built site, `vite build --mode e2e`, `vite preview`; the browser at /opt/pw-browsers/chromium).
 // reach.mjs <base> <path> <W> [css]: each option of each .cx-filters row, under the pointer: the painted pixels' box (the
 // option's ::before shown against hidden) beside its hit layer's box (::after); and the pixels shared with the row's chosen option.
+// CURES AFTER 16, (5c): env H sets the viewport's height (a wrapped row's second line stood under the dark band at the foot of a 900 px viewport).
 import { chromium } from '/home/user/settlement-engine/node_modules/playwright/index.mjs';
 const [BASE, PATH, Ws, CSS = ''] = process.argv.slice(2); const W = +Ws; const phone = W < 600;
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-const ctx = await b.newContext({ deviceScaleFactor: 1, viewport: { width: W, height: 900 }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' });
+const ctx = await b.newContext({ deviceScaleFactor: 1, viewport: { width: W, height: +(process.env.H || 900) }, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce' });
 const p = await ctx.newPage(); await p.goto(BASE + PATH); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(2500);
 if (CSS) { await p.addStyleTag({ content: CSS }); await p.waitForTimeout(600); }
 const helper = await (await b.newContext()).newPage();

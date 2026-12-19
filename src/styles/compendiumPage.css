@@ -105,6 +105,11 @@
    any option chosen and the pointer on its neighbour; 18 px between wrapped lines, the smallest at which no pixel is shared
    above and below (CURES AFTER 15, unit (5b), measured on the built site; the chair's ruling of 11:49 UTC on 2026-12-19) */
 .sg .cx-filters { display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 0 0 var(--space-4); }
+/* a row of seven options (the Institutions page's sizes, the Powers page's categories) cannot hold one line at 1440 once every letter
+   stands on the ink (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC on 2026-12-19: the letters win): it
+   wraps evenly, four options above three, no option alone on a line. 340 px holds four of either row and not five (measured on the
+   built site: four need 322.9 and 325.5 px, five 397.1 and 404.6); at 390 the row is 350 px and wraps the same. */
+.sg .cx-filters:has(> :nth-child(7):last-child) { max-width: 340px; }
 .sg .cx-plain { display: block; padding: var(--space-2) 0; }
 .sg .cx-anchor { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-facts { margin: 0; }

@@ -1,0 +1,11 @@
+/compendium/institutions @1440 row 0 [All sizes, Thorpe, Hamlet, Village, Town, City, Metropolis] lines 2 pairs 20 worst 0 
+/compendium/powers @1440 row 0 [All, Economic, Military, Religious, Magic, Criminal, Balanced] lines 2 pairs 22 worst 0 
+/compendium/operations @1440 row 0 [All, Canon, Macro, Mechanical] lines 1 pairs 6 worst 0 
+/compendium/operations @1440 row 1 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/living-world @1440 row 0 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/institutions @390 row 0 [All sizes, Thorpe, Hamlet, Village, Town, City, Metropolis] lines 2 pairs 20 worst 0 
+/compendium/powers @390 row 0 [All, Economic, Military, Religious, Magic, Criminal, Balanced] lines 2 pairs 22 worst 0 
+/compendium/operations @390 row 0 [All, Canon, Macro, Mechanical] lines 1 pairs 6 worst 0 
+/compendium/operations @390 row 1 [Show keys] lines 1 pairs 0 worst 0 
+/compendium/living-world @390 row 0 [Show keys] lines 1 pairs 0 worst 0 
+EXIT 0

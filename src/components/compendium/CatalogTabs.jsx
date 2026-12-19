@@ -133,9 +133,13 @@ const ladderText = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}
 // stands on one line with 30 px between its options (`compendiumPage.css`), the shared Button's side padding (8 px) cut, found by
 // measure on the built site: the Powers row to 0 px a side, the Institutions page's sizes to 1 px a side (the chair's ruling of
 // 11:49 UTC). The Button sets its padding inline, so the row passes it (a sheet cannot override it without `!important`, which the
-// grammar's law forbids).
-const POWER_OPTION_SIDES = { paddingLeft: 0, paddingRight: 0 };
-const SIZE_OPTION_SIDES = { paddingLeft: 1, paddingRight: 1 };
+// grammar's law forbids). THE LETTERS WIN (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC): each side's
+// padding the smallest that puts every letter of a pressed option, and of an option under the pointer, on ink darker than mid
+// grey, at 1440 and at 390, measured on the built site: the Powers row 4 px a side (a pressed option turns grey while the pointer is
+// on another of the set: at 4 and 3 "Magic" 2), the Institutions page's sizes 2 px on the left and 4 px on the right (the phone's
+// floor; 1440's alone is 1 and 2); both rows then wrap evenly at 1440 (`compendiumPage.css`).
+const POWER_OPTION_SIDES = { paddingLeft: 4, paddingRight: 4 };
+const SIZE_OPTION_SIDES = { paddingLeft: 2, paddingRight: 4 };
 export function PowerTab_({ search='' }) {
   const cats = ['All', ...CD.archetypes.categories];
   const [cat, setCat] = useState('All');
