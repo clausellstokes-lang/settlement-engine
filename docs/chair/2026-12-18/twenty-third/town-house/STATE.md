@@ -969,6 +969,13 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 
 ## FOR THE MERGER
 
+- TOWN HOUSE 5, A RED WALKER (the town chair, 07:11 UTC; with the twenty-third chair, ADD NO ROW until its yes):
+  `tests/lint/densityCreateBoundary.walker.test.js` > "every module that reaches the pipeline is classified" names
+  `src/domain/townEdit/houseWorking.js`. The row it asks for, in `src/domain/density/densityCreateBoundary.js ::
+  PIPELINE_REACHERS`: `'src/domain/townEdit/houseWorking.js'`, class `DERIVED` (it re-works an existing town from its
+  own record and mints no law), `payloadAwaitedBy: ['src/store/townEditSession.js']`. It has been red on this lane
+  since houseWorking.js first imported the pipeline (TOWN HOUSE 1); the lane push's hook runs no test file
+  (`.husky/pre-push`: typecheck:ratchet, typecheck:domain:strict and lint alone on `refs/heads/lane/*`).
 - TOWN HOUSE 5, THE APP'S TOWNS: `houseWorking.js :: holdsCustomContent` reads `customContentProvenance` as custom
   content only where its `materializedDefinitions` is not empty (the app stamps every town, a plain one with the vanilla
   environment and none); the combined copy must carry this line with every kind that asks it. New test files of this
