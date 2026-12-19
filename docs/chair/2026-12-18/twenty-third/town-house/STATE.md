@@ -52,7 +52,8 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 22. TOWN HOUSE 4, THE SIMULATOR'S OWN WORDS ONLY (the town chair's ruling of 03:26 UTC on the stop): `dd51fe35daaf`.
     READ BY THE TOWN CHAIR: STANDS, choice 24 stands.
 23. TOWN HOUSE 4, a catalogue import written by the catalogue's own label (the town chair's word of 03:32 UTC), and
-    the crisis kinds' first measure (STOPPED, below): this push. THE GOODS UNIT IS WHOLE on the record.
+    the crisis kinds' first measure (STOPPED, below): `840b18b819a1`. THE GOODS UNIT IS WHOLE on the record.
+24. TOWN HOUSE 4, THE CRISIS KINDS (the town chair's way (a) of 03:33 UTC): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -365,7 +366,44 @@ carrying extra fields (`townEdit`, `was`) is kept by the forge (both homes, and 
 the loader, the page's Regenerate and the tick; the grid's own click on that key writes its three fields whole and
 drops them. Such fields would be a new stored shape: the owner's to grant (sent to the town chair; nothing built).
 
-## THE CRISIS KINDS' FIRST MEASURE (TOWN HOUSE 4; STOPPED, sent to the town chair; nothing built)
+## THE CRISIS KINDS (TOWN HOUSE 4; TC-1 point 6 (d), the town chair's way (a) of 03:33 UTC), as built
+
+THE KINDS, for the pages' builder (codes), `src/domain/townEdit/houseCrisis.js`, ONE line in `kindTable.js`:
+- `{ kind: 'add-crisis' | 'remove-crisis', type }`, `type` a key of the simulator's `STRESS_TYPE_MAP`.
+- REFUSALS: `unknown_crisis`, `crisis_held`, `crisis_not_held`, `no_seed`, `custom_content_held`, the door's own.
+- DELTA: `add` / `remove` of thing `{ kind: 'crisis', type }`, cause `crisis_added` / `crisis_removed`; where the
+  container is not a list on both sides, `change` part `stress` and part `stressors`; on two lists a crisis's changed
+  field (cause `cast_drawn`) and the order; every worked unit (cause `crisis_worked`): the economy, the powers by power
+  (raised, dropped, changed: the whole unit as the simulator re-weighs it to 100), the defence, the services, the
+  viability, the quarrels (by their limit), the reason, the pressure sentence, the arrival scene, the prominent tie,
+  the conditions (keyed by id); an institution's `desc` (cause `desc_under_crisis`); the settings' fields of `config`
+  and `_config` that move (`stressorEdits`, `stressTypes`, `stressType`; cause `crisis_listed`).
+- LEFT: part `history` `history_held`; part `npcs` `not_redealt`; a power the change adds `power_faces_not_made`;
+  `power_without_member`; `membership_power_gone` (where: the power); `seat_empty`; person `stand_in_left`; person or
+  tie `words_name_removed`; crisis `role_empty` (where: the role). `power_not_raised` is DROPPED (the power is raised).
+HOW: the town is worked twice over the same roster and people; the second over a copy whose worked settings hold the
+change (`stressTypes`), with `workTown`'s new options: `crisisAdd` (the crises held as the record holds them, and the
+entry the simulator's own `resolveStress` writes for the type joins them at each crisis step; its cast is the
+simulator's own `resolveCrisisCast`, draw-free) or `crisisDrop` (the type taken out). The record's settings are
+written by the kind (`stressorEdits` in both homes as the goods are; `stressTypes` and `stressType`, the first of them,
+in `config`), never taken from a working (K-1). The container keeps the simulator's shape (none, one, a list), with
+`stressors` beside it. History, the people and the ties are held. A power the change adds is a whole-unit move, so
+`power_faces_not_made` is listed for EVERY power the change adds, the crisis's own and a knock-on alike (choice 25).
+COUNTS over the fourteen towns (14 adds, 4 removals): adds: powers raised 15, dropped 4, `power_without_member` 15,
+`membership_power_gone` 8, `seat_empty` 0, `role_empty` 4, `history_held` 14; removals: powers dropped 5, raised 1,
+`power_without_member` 1, `membership_power_gone` 15, `seat_empty` 0, `stand_in_left` 1, `words_name_removed` 5,
+`history_held` 4.
+CASES, `tests/domain/townEdit/houseCrisis.test.js`, 5, through the door, R1 by the proof: add-crisis on each of the
+fourteen towns; remove-crisis on each town that holds one; a siege raises its War Council (powers sum to 100, its add
+line, `power_without_member`); an add and its removal, a removal and its add back (the settings letter for letter);
+the refusals. RED FIRST on `840b18b8`: 5 of 5. PLANTS, sha256 equal after: the new entry not joined in the working: 3
+red; `writeCrisisSettings` returns at once: 4 red; the powers' left lines dropped: 1 red. The proof's two `stress` /
+`stressors` rows bite only where the container is a list both before and after, which no change of the fourteen towns
+makes (planted out: 0 red); the part lines cover the rest.
+THE SECOND UNIT, on a later word: the raised power's faces by the people's own add, and what becomes of a dropped
+power's members.
+
+## THE CRISIS KINDS' FIRST MEASURE (TOWN HOUSE 4; STOPPED, sent to the town chair; RULED way (a))
 
 By run on the fourteen towns: `workTown` over the record and over a copy carrying the crisis (its type in
 `config.stressTypes` and `stressorEdits`), the people held. ADD `under_siege` (13 towns): the War Council is raised at
@@ -756,6 +794,12 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
 21. (TOWN HOUSE 4) A label is held case aside, as the forge's own re-apply matches; the longest label is 80 characters.
 22. (TOWN HOUSE 4) A removal of a good the working cannot see takes it out of the list itself, listed as any removal.
 23. (TOWN HOUSE 4) The arrival scene is taken by units as a worked part of the goods kinds alone (`GOODS_PARTS`).
+25. (TOWN HOUSE 4) `power_faces_not_made` is listed for every power a crisis change adds (the crisis's own and a
+    knock-on alike): the powers are one unit and the crisis's own is not marked as such by the simulator.
+26. (TOWN HOUSE 4) `stressType` is written as the first of `stressTypes` (null when none), as the simulator's confirm
+    pass leaves it.
+27. (TOWN HOUSE 4) `not_redealt` is one line on part `npcs` (the people are held), not a line a person: naming each
+    person a forge would deal again needs a third working with the people unheld.
 24. (TOWN HOUSE 4) An add that puts back a good the settings' `removed` holds is taken whatever its words (the
     simulator gave them), so a removal and its add back still leave the settings letter for letter.
 
@@ -796,6 +840,11 @@ desc's variant (choice 3). No fault of the seat; nothing cured.
    (`forcedByToggle`); a full forge from the settings alone, which reads no record, would not hold it.
 
 ## FOR THE MERGER
+
+- TOWN HOUSE 4, THE CRISIS KINDS: `delta.js` (the people's): `THING_KINDS` row `crisis: 'type'`, the type's `'type'`,
+  `DeltaThing.type`, one comment line; `tests/helpers/townEditProof.js` (the people's): `COLLECTIONS` rows `stress` and
+  `stressors`, kind `crisis`, key `type`; `kindTable.js`: ONE line, `export { addCrisis, removeCrisis } from
+  './houseCrisis.js';`.
 
 - TOWN HOUSE 4, `src/domain/townEdit/delta.js` (the people's): `THING_KINDS` two rows, `export: 'label'` and
   `import: 'label'`; the `DeltaThing` type's `label` and the table's type `'id'|'name'|'label'`; two comment lines.
@@ -854,9 +903,20 @@ None.
 
 TOWN HOUSE 4 (newest first; it governs the older steps below): DONE: (A1) and (A2) by message; THE GOODS KINDS
 (push 20). NOTHING FOR THE TICK AFTER CANON OR ANY PATH THAT ADVANCES TIME (the owner's word of 03:02 UTC). FOR LATER, NOTHING
-BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). THE CRISIS KINDS
-WAIT ON THE TOWN CHAIR'S RULING ON THE POWERS (the measure above); scratch scripts were not kept: rebuild from the
-method there. NEXT, ON THE TOWN
+BUILT: the import writer's own vocabulary gathered as one list (then `importChoices` may take it). THE CRISIS KINDS ARE
+BUILT (push 24). NEXT, IN THIS ORDER: (1) UNIT (T2), the twenty-third chair's ruling of 03:36 UTC, by the town chair's
+message (one push, its message ends the turn): `houseAdd.js :: writeToggles` writes exactly the forge page's three
+fields (`toggleSlice.js :: toggleInstitution`: an add `{ allow: true, require: true, forceExclude: false }`, a removal
+`{ allow: false, require: false, forceExclude: true }`) under the forge's own key; THE LAST HAND WINS (no taking out
+of the other's row, no mark, no former value), so an add then its removal leaves the row EXCLUDED: re-aim the "letter
+for letter" case of `houseToggles.test.js` to that (a forge-forced town removed by the editor reads excluded; an add
+brings it back required); the absorbed form's removal writes as a removal; confirm by the forge page's writer, by
+symbol in STATE, the shapes key for key; LEFT `forge_face_at_regenerate`, `larger_form_lost_at_regenerate` and the
+handed-save case stand; NOT YOURS: the row's `institutionToggles` mirror (the people's), the Save's write, the tick,
+the store's toggles at Regenerate; in STATE for the people's builder: the exact shape of `row.institutionToggles` as
+the store holds it beside `_config._institutionToggles`, by symbol (`lib/saves.js :: spreadToggles`: the row holds
+`institutionToggles` as the SAME map shape, key `<size>::<shelf>::<name>`, beside three other bags; the database holds
+the four bundled in one `toggles` column). (2) The crisis kinds' second unit, on a later word. THEN, ON THE TOWN
 CHAIR'S WORD AND NOT BEFORE: the crisis kinds (TC-1 point 6 (d)); the row's homes and the
 maker's toggle (the town chair's proposal is with the twenty-third chair; build none of it unasked). Cases to run
 first, by name: the six of step 3 below with `houseToggles.test.js` and `houseGoods.test.js`.

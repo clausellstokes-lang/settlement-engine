@@ -36,6 +36,8 @@ export const COLLECTIONS = Object.freeze([
   { path: ['powerStructure', 'factions'], kind: 'power', key: 'faction' },
   { path: ['economicState', 'primaryExports'], kind: 'export', key: '' },
   { path: ['economicState', 'primaryImports'], kind: 'import', key: '' },
+  { path: ['stress'], kind: 'crisis', key: 'type' },
+  { path: ['stressors'], kind: 'crisis', key: 'type' },
 ]);
 
 const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

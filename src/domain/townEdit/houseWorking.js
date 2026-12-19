@@ -117,7 +117,10 @@ function streamRoot(settlement) {
  * put back by a later writer of the forge (the narratives step puts imports back after the last re-apply).
  * @param {Rec} settlement the stored record (read, never changed)
  * @param {unknown[]} roster the roster to hold
- * @param {{ holdTradeLists?: boolean }} [opts]
+ * THE CRISES OF A CRISIS CHANGE (TOWN HOUSE 4): with `crisisAdd`, the crises are held as the record holds them and the
+ * entry the simulator's own crisis step writes for the named type joins them; with `crisisDrop`, the named type is
+ * taken out of the held crises.
+ * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string }} [opts]
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
  */
 export function workTown(settlement, roster, opts = {}) {
@@ -126,6 +129,8 @@ export function workTown(settlement, roster, opts = {}) {
   const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
   /** @type {Rec | null} */
   let tradeLists = null;
+  /** @type {unknown} */
+  let crisisMade = null;
   /** @param {string} name @param {Rec} ctx */
   const hold = (name, ctx) => {
     if (opts.holdTradeLists && isPlain(ctx.economicState)) {
@@ -134,7 +139,20 @@ export function workTown(settlement, roster, opts = {}) {
       else tradeLists = { primaryExports: copy(eco.primaryExports), primaryImports: copy(eco.primaryImports) };
     }
     if (name === 'resolveResources') for (const [key, from] of LAND) if (config[from] !== undefined) ctx[key] = copy(config[from]);
-    if (CRISIS_STEPS.includes(name) && settlement.stress !== undefined) ctx.stress = copy(settlement.stress);
+    if (CRISIS_STEPS.includes(name) && (opts.crisisAdd || opts.crisisDrop)) {
+      const base = Array.isArray(settlement.stress) ? settlement.stress : settlement.stress ? [settlement.stress] : [];
+      const type = opts.crisisAdd || opts.crisisDrop;
+      /** @type {unknown[]} */
+      let held = copy(base).filter((/** @type {any} */ e) => e?.type !== type);
+      if (opts.crisisAdd) {
+        if (name === 'resolveStress') {
+          const made = (Array.isArray(ctx.stress) ? ctx.stress : ctx.stress ? [ctx.stress] : []).find((/** @type {any} */ e) => e?.type === type);
+          crisisMade = made ? copy(made) : null;
+        }
+        if (crisisMade) held = [...held, copy(crisisMade)];
+      }
+      ctx.stress = held.length === 0 ? null : held.length === 1 ? held[0] : held;
+    } else if (CRISIS_STEPS.includes(name) && settlement.stress !== undefined) ctx.stress = copy(settlement.stress);
     // the crises as the record holds them (the chair, 00:39 UTC on 2026-12-19): the types read from the record's own
     // settings, so that a crisis the forge drew and its confirm pass dropped is not drawn again into the working
     if (CRISIS_STEPS.includes(name)) {
@@ -203,6 +221,7 @@ export const UNIT_RULES = Object.freeze({
   'defenseProfile.institutions.*': (item) => String(item.name ?? ''),
   'economicState.tradeDependencies': (item) => `${String(item.institution ?? '')}|${String(item.good ?? item.resource ?? item.name ?? '')}`,
   'resourceAnalysis.gaps': (item) => `${String(item.institution ?? '')}|${String(item.resource ?? item.name ?? '')}`,
+  activeConditions: (item) => String(item.id ?? ''),
   'economicState.primaryExports': labelKey,
   'economicState.primaryImports': labelKey,
 });

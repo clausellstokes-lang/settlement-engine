@@ -11,7 +11,7 @@
  *   - `thing`: the thing, never by its position in a list. A person and a tie are named by
  *     their id; an institution, a power and a part of the record by their name (D2: no id is
  *     minted on an institution or a power); an export and an import by their label (TOWN HOUSE 4, the
- *     goods kinds), so one label in both lists is two things. The kinds are THING_KINDS below.
+ *     goods kinds), so one label in both lists is two things; a crisis by its type key. The kinds are THING_KINDS below.
  *   - `field`: on a 'change' line, the one key of the thing that changed (a person's `goal`, an
  *     institution's `desc`). Absent, the line covers the whole thing.
  *   - `cause`: a short code saying why the line is there, never a sentence (the sentences are
@@ -28,6 +28,7 @@
  * @property {string} [id] for a kind named by id
  * @property {string} [name] for a kind named by name
  * @property {string} [label] for a kind named by label (an export, an import)
+ * @property {string} [type] for a kind named by its type key (a crisis)
  */
 
 /**
@@ -44,7 +45,7 @@ export const DELTA_OPS = Object.freeze(['add', 'change', 'remove']);
  * The kinds of thing a line may name, and whether each is named by `id` or by `name`.
  * `part` is any other top-level part of the record (its key is the name), for a line that
  * changes a part no list holds, such as `pressureSentence`.
- * @type {Readonly<Record<string, 'id'|'name'|'label'>>}
+ * @type {Readonly<Record<string, 'id'|'name'|'label'|'type'>>}
  */
 export const THING_KINDS = Object.freeze({
   person: 'id',
@@ -54,6 +55,7 @@ export const THING_KINDS = Object.freeze({
   part: 'name',
   export: 'label',
   import: 'label',
+  crisis: 'type',
 });
 
 /**
