@@ -23,3 +23,8 @@ container's own browser. "old" is the base, the combined copy at `5c76a110ed2d`;
 - `CONTACT-SHEET-P3.jpg`: look here first. The Compendium's Economy page and the landing's first scene, old and new,
   then four enlargements at four times (old left, new right): under words and in a margin, on each page.
 - `<page>-old-1440.jpg`, `<page>-new-1440.jpg`, `<page>-<words|margin>-x4-old-new.png`.
+
+## paper3-u3/ : a settlement's page, a paper layer of its own, measured only (PAPER 3, unit (3))
+
+- `forge-1440-ring-beside-layer.jpg`: a made draft at `/forge`, 1440 by 900; left the page as it stands (the card's
+  ring), right the candidate injected in the browser (a layer of its own under the card). Nothing of it is built.

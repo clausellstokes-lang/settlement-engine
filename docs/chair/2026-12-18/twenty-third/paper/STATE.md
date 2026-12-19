@@ -331,6 +331,36 @@ page's size. CHOSEN: (b).
   upon that copy, by the paper's builder then; the mask on the card is refused by the measure above. Every made draft at
   `/forge` shares one edge; a saved town has its number by its id (`/settlements/<id>`).
 
+### PAPER 3, UNIT (3): A SETTLEMENT'S PAGE, A PAPER LAYER OF ITS OWN: MEASURED, NOTHING BUILT (09:24 UTC)
+
+- THE CANDIDATE (an injected sheet and one injected element; nothing committed): the card's ring laid aside
+  (`border-image: none`); a positioned layer of its own under the card and outside its clip, in the card's place box
+  (`.lk-sheet-place`, made `position: relative; isolation: isolate`), first child, `z-index: -1`, reaching past the box by
+  the ring's own bands (12 px at the head, `--wash-dl`, `--wash-dr`, `--wash-db`), painted in the page tone and masked by
+  the solid paper less the four strips of P2 shifted by the page's number (the pages' own rule, no new image). Nothing in
+  it changes while the page scrolls. Tried also with `will-change: transform` (its own composited layer).
+- THE MEASURE, PAPER 2's (same page, same way): a made draft's page at `/forge`, 1440 by 900, the e2e build of
+  `8b5130350a1a` served by `vite preview`, the container's Chromium; the wheel 15 notches down and 15 up (100 px a notch,
+  100 ms apart), frames timed by requestAnimationFrame, three runs each.
+
+| | mean frame | p95 | max | frames over 33 ms |
+|---|---|---|---|---|
+| base (the card's ring) | 16.8 to 17.1 ms | 16.8, 16.8, 16.8 | 33.3 to 50.0 | 6, 2, 3 |
+| layer of its own | 16.7, 16.7, 16.7 ms | 16.7, 16.8, 16.7 | 16.8 to 33.3 | 1, 0, 0 |
+| layer of its own, promoted | 16.7 to 16.8 ms | 16.7, 16.8, 16.8 | 16.8 to 50.0 | 1, 0, 0 |
+| (PAPER 2's mask on the card, for comparison) | 25.7 to 27.4 ms | 150 to 167 | 217 to 283 | 10, 24, 30 |
+
+- VERDICT BY THE CHAIR'S BAR (the candidate's p95 or its frames over 33 ms passing the base's by more than a tenth: build
+  nothing): THE LAYER OF ITS OWN PASSES; its p95 equals the base's and its slow frames are fewer. The base matches PAPER 2's
+  own base (16.9 to 17.1, p95 16.7 to 16.8), so the measure is the same measure. The plain layer (not promoted) is the
+  candidate for unit (5).
+- Seen: the layer draws the same paper where the ring drew it (picture beside the base, the first screen at 1440; the
+  draft's bookmark at the card's left lies on it as before).
+- FOR UNIT (5): `.lk-sheet-place` stands only on a made draft (`src/components/GenerateWizard.jsx`); a saved town's card
+  has no such box, so there the layer needs a place of its own (the smallest line in `OutputContainer.jsx` or
+  `organic/dossierRail.css`, FOR THE MERGER). The tool: `tools/scroll.cjs` in scratch (not committed), its candidate
+  sheet as written above.
+
 ### (5) THE BROWSER'S CASE OF STRAIGHTNESS, WITH THE RELOAD CASE (PAPER 2)
 
 - `e2e/paper-edge-straightness.spec.js` (5 cases): at 1440 in a window 2,000 px tall, Terms, Privacy and two Compendium
@@ -421,7 +451,7 @@ Nothing.
    `seats/` on its record). Build what is written and nothing beside it; a gap is closed by the smallest thing, named
    FOR STRIKING. Each unit pushed alone, fast track, pictures from the BUILT site at 1440 and 390, old beside new.
    (2) DONE: one plain merge of the combined copy at `8b5130350a1a` (a fast-forward).
-   (3) MEASURE ONLY: a settlement's page its own edge by a paper layer of its own outside the card's clip, painted once;
+   (3) DONE, MEASURED, THE LAYER PASSES (see PAPER 3, UNIT (3) above): a settlement's page its own edge by a paper layer of its own outside the card's clip, painted once;
    scroll measure as in (4) below, base beside candidate as an injected sheet; if the candidate's p95 or its frames over
    33 ms pass the base's by more than a tenth, build nothing of it.
    (4) MEASURE, THEN BUILD: P4, the papers inside pages (the forging screen, the Gallery's gone page, pop-ups, cards on
