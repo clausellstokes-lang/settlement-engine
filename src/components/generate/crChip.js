@@ -39,11 +39,13 @@ export function crInkChip(chosen, { weight } = {}) {
       className: 'sf-blot',
       style: {
         ...INK_FACE,
-        border: `1px solid var(--blot-line, ${CHOSEN_INK})`,
+        // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+        border: '1px solid var(--blot-line, transparent)',
         '--sf-btn-bg': CHOSEN_INK,
-        backgroundColor: 'var(--blot-fill, var(--sf-btn-bg))',
+        backgroundColor: 'var(--blot-fill, transparent)',
         '--blot-ink': CHOSEN_INK,
-        color: CHOSEN_WORDS,
+        '--blot-words': CHOSEN_WORDS,
+        color: 'var(--blot-on, var(--oc-ink-body))',
         fontWeight: weight ?? 800,
       },
     };

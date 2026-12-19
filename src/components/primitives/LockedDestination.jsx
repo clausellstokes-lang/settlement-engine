@@ -176,7 +176,8 @@ export default function LockedDestination({
             padding: '10px 18px',
             // THE INK BLOTS (LOOK BUTTONS 1, U7): the AI colour kept, a blot once the late sheet arrives
             '--blot-ink': SLATE,
-            background: `var(--blot-fill, ${SLATE})`, color: swatch.white,
+            // BLOT EACH 1 (B3): no fill until the late sheet; the words in the body's ink until then
+            background: 'var(--blot-fill, transparent)', '--blot-words': swatch.white, color: 'var(--blot-on, var(--oc-ink-body))',
             border: 'none',
             fontSize: FS.md, fontWeight: 700, fontFamily: sans,
             cursor: 'pointer',

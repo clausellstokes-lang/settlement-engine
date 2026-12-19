@@ -79,8 +79,9 @@
 /* CURES LOOK B 2, unit (36)'s add: the key follows the chips, off plain and light, an included state on the kit's chosen
    blot (the late sheet styles/blot.css draws its patch; until it arrives, a plain box of the same ink) */
 .sg .cr-key-off { font-weight: 400; color: var(--oc-ink-body); }
-.sg .cr-key-on { display: inline-block; padding: 2px 8px; font-weight: 700; color: var(--oc-btn-blotchosenink);
-  --blot-ink: var(--oc-btn-blotchosen); background-color: var(--blot-fill, var(--oc-btn-blotchosen)); }
+.sg .cr-key-on { display: inline-block; padding: 2px 8px; font-weight: 700; color: var(--blot-on, var(--oc-ink-body));
+  --blot-words: var(--oc-btn-blotchosenink); /* BLOT EACH 1 (B3): no fill until the late sheet, the words in the body's ink */
+  --blot-ink: var(--oc-btn-blotchosen); background-color: var(--blot-fill, transparent); }
 
 /* THE FOLDED SECTION (SITE-PAGE CREATE H, 2026-12-09), from the sample's extra.css D: the shared Disclosure's opt-in
    `sheet` (src/components/primitives/Disclosure.jsx) draws by these classes alone. A hairline top rule (and one under

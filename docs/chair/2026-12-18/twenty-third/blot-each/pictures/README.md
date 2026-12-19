@@ -31,3 +31,9 @@ Look at `CONTACT-SHEET-B2.jpg` first.
   The two drafts are two different forged towns, so their tabs differ ("Crisis" shows in the old one only).
 - `b2-landing-first-button-*` and `b2-pricing-buttons-*`: two pages side by side, with their lone buttons. Old: every lone
   button wears the same first outline of its family. New: each wears its own.
+
+## (B3): the hand-written buttons
+
+- `b3-before-sheet-create-new-390.png`: Create at 390 before the late sheet arrives, after (B3). The chosen size "Town" no
+  longer shows a black box: its words stand alone (bold, as the chosen one), as the rest do. Compare
+  `b1-before-sheet-create-new-390.png`, taken after (B1) and before (B3).

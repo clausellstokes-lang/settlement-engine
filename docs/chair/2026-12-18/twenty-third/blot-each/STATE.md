@@ -11,6 +11,7 @@ ee7fc9ed...9357, matched). Base: the combined copy `lane/fifth-join-2026-12-13` 
 |---|---|---|
 | (B0) measure | sent to the chair by message | n/a |
 | (B1) the area that reacts, and no box | BUILT, pushed | see the push message (this commit) |
+| (B3) the hand-written buttons draw no box before the late sheet (the chair's word of 05:48 UTC) | BUILT, pushed | the commit after 1ab8a63aafaf |
 | (B2) every blot its own outline | BUILT, pushed | see the push message (the commit after 7fa4b9305c9d) |
 
 ## (B0) THE CENSUSES (built base, 1440 and 390)
@@ -138,6 +139,31 @@ The dealing rides the late chunk. Not measured: the browser's raster time per ma
 
 RE-AIMED for (B2): none. `blotOutlines.test.js` still holds the set and its place-dealing, which are now the fallback.
 
+## (B3) WHAT IS BUILT (the chair's word of 05:48 UTC: "a box drawn until the late sheet arrives is a box shown")
+
+Each of the census's hand-written places got the same three properties as the shared Button, and nothing else changed
+there: the line `var(--blot-line, transparent)`, the fill `var(--blot-fill, transparent)`, and the words
+`color: var(--blot-on, var(--oc-ink-body))`, with `--blot-words` carrying their old colour. No box moves, no word changes,
+the keyboard's ring stays, and forced colours keep the plain box (G4, blot.css).
+FILES: `src/components/HomeHero.jsx` (the chosen station), `src/components/generate/crChip.js`,
+`src/components/StaleNarrativeModal.jsx` (both cards; the unused import `GOLD_DEEP` dropped),
+`src/components/primitives/LockedDestination.jsx` (fill and words; it had no line),
+`src/components/primitives/ActionRail.jsx` (the blot branch only; the launch teaser untouched),
+`src/components/primitives/EditableText.jsx` (the revert mark), `src/components/primitives/CategorySelect.jsx` (Add, Cancel),
+`src/components/primitives/AiOverlayViolations.jsx` (dismiss), `src/components/gallery/GalleryReactionChips.jsx`,
+`src/styles/createForms.css` (`.cr-key-on`).
+NOT CHANGED, NAMED: `src/components/generate/pipelineReveal.css`, the forging screen's step. It is no button, and its words
+turn colour at the brush's line, so a transparent fill would leave paper-coloured words on the paper. Also not changed: the
+launch skin's line in `Button.jsx` (a purchase control, hidden until launch, drawn as today).
+CASES: `tests/design/blotNoBoxBeforeSheet.test.js` walks every `var(--blot-line|fill, ...)` in src/ and each place by name.
+It was red on the (B2) tip (11 of 14) and is green at the cure. `e2e/blot-reach.spec.js` (4) before the sheet now also holds
+the chosen station. At the tip, 33 browser cases are green by name: blot-reach, blot-each, look-buttons-guarantees (G4
+included) and look-buttons-swap.
+Unit files of the touched components: 385 green, and 3 red that are red on the (B2) tip too
+(`editorHalo.test.jsx` A2a and A2b; `launchLock.upsells.test.jsx` GalleryDetail import). Not mine.
+FIRST PAINT, before and after (B3): html 7,257 / 7,257; blocking CSS 22,907 / 22,907; entry and preload JS 1,323,125 /
+1,323,125. No ceiling raised.
+
 ## THE CHAIR'S BOUNDS OF 05:04 UTC ON (B1)'s SCRIPT (they reached this lane after (B2) was pushed)
 
 - (c) PLANT RUN: in `lib/blotReach.js` the halfway cut was switched off (areas left at their full patch). Both "(1)(2)" cases
@@ -172,11 +198,14 @@ RE-AIMED for (B2): none. `blotOutlines.test.js` still holds the set and its plac
 
 ## FOR THE CHAIR
 
-- The hand-written boxes before the late sheet (census (7)) are in other builders' components. They need the same three
-  properties as `Button.jsx` (`var(--blot-line, transparent)`, `var(--blot-fill, transparent)`, and words through
-  `var(--blot-on, <dark>)`). Not built here.
+- The hand-written boxes: ruled at 05:48 UTC and built as (B3).
 
 ## FOR THE MERGER
+
+(B3): `src/components/primitives/EditableText.jsx` (the revert mark's style: background, border, words) and
+`src/components/primitives/ActionRail.jsx` (the blot branch's background, border and words, and `color`). Both are worked
+in by the Edit mode builders; only those lines changed.
+
 
 `src/styles/siteGrammar.css` (section 7, the two button rules), `src/styles/organicDevices.css` (`.lk-tabs__sub.is-on` in
 its mask block), `src/styles/organicEditStack.css` (`.lk-edit-tab[aria-selected="true"]` in its mask block),
