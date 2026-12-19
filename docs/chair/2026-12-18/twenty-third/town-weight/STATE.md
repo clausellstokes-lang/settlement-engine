@@ -181,9 +181,25 @@ None.
 - "weight undefined" was the print (a renamed field), cured in `w2-tables.mjs`.
 - OWNER.md: 82 lines and the list of the 22 houses of defence and order after them, one a line, as the chair asked.
 
+## TOWN WEIGHT 2 (seated 2026-12-19 by the twenty-third chair, from `5781ffbb15d4`)
+
+The chair's word of 11:26 UTC on 2026-12-19 (in the seating message): the rule stands as built at `5781ffbb15d4`,
+defaults as ruled, nothing struck; the 50 moved golden rows are re-recorded with the build and nothing else stored.
+The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
+
+| Step | State |
+|---|---|
+| (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE (this push): no conflict; 44 cases green by name; Q1 holds |
+| (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | next |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | not built |
+| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built |
+| (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
+
+FOR STRIKING (the smallest thing where the order left a gap): none yet.
+
 ## RESUME PLAN
 
-A successor on another account starts from this file alone; it is seated when the owner has ruled on the tables.
+A successor on another account starts from this file alone. TOWN WEIGHT 2 IS AT WORK ON POINT 4 (b): a successor of it starts at the first step of the table under "TOWN WEIGHT 2" above not marked DONE, and takes that table's order before points 1 to 5 below (point 3 is done: nothing struck; point 4 (a) is not this lane's).
 
 1. Read COMMON-TWENTIETH, -TWENTY-FIRST, -TWENTY-SECOND, -TWENTY-THIRD and this seat's start file on the record
    (`lane/chair-2026-11-08`), then every Z entry of `CHAIR-HANDOFF-TWENTY-THIRD.md` newer than Z-9 that names TOWN
