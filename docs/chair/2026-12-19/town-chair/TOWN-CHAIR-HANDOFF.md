@@ -1362,3 +1362,9 @@ town chair's bounds rules otherwise.
     16 (a), which releases a register's row for a FILE a unit adds or moves. The row is a verdict on a new SITE in an
     existing readers' file, so TC-17 governs, as the town chair read it. THE CHAIR SIGNS THE ROW AS IT STANDS, FOR THE
     MERGER; only its comment changes as already ordered. Nothing new for the builder.
+- **TC-75 THE CYCLE BROKEN** (written 18:53 UTC on 2026-12-19)
+  - 1. lane/town-pages-2026-12-19 at 7ff00f42776d6b538eeef8226625cbfe3817e670 (TOWN PAGES 6, push 4), read by the town
+    chair (the diff; nothing run): a new src/domain/townEdit/typedWords.js holds the shared names, moved unchanged;
+    addPerson.js and personAttribute.js import it and not each other; the walker row's comment names THE CHAIR's 18:45
+    signing. The layerBoundaries walker's other cycles, houseAdd|houseRemove among them, are red alike on d19a5c95
+    (FOR THE MERGER). Stands on the town chair's read; told to THE CHAIR.
