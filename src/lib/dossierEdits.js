@@ -38,3 +38,15 @@ export async function setDossierEye(townId, address, closed) {
   if (error) throw error;
   return data ?? null;
 }
+
+/**
+ * THE SWITCH WRITTEN TO THE SERVER'S ROW (EDIT KIT 3, the chair's ruling of 01:41 UTC on 2026-12-19): "Hide all secrets" set on
+ * the saved row, and nothing else (no hide: the kit's hides go through `set_dossier_eye` alone), by the path the Sharing form's
+ * switch takes (`updateGalleryMetadata` of lib/gallery.js, imported when first asked, so the page's first
+ * paint carries none of it). `hideAll` true is Yes.
+ * @param {string} saveId @param {boolean} hideAll @returns {Promise<unknown>}
+ */
+export async function writeSwitchToRow(saveId, hideAll) {
+  const { updateGalleryMetadata } = await import('./gallery.js');
+  return updateGalleryMetadata(saveId, { shareDm: hideAll !== true });
+}

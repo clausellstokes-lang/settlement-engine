@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import { readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress } from '../../domain/display/galleryVeil.js';
+import { CARD_KINDS, defaultVeilFor, resolveVeil, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress, VEIL_OVERRIDE_KEY } from '../../domain/display/galleryVeil.js';
+import { galleryMemberKey } from '../../domain/display/publicSafe.js';
+import { veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
 import { partAt } from '../../domain/editKit/partFields.js';
-import { saveDossierPart, setDossierEye } from '../../lib/dossierEdits.js';
+import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
 import { isSaveActive } from '../../lib/saveAccess.js';
 
 /**
@@ -25,20 +27,44 @@ import { isSaveActive } from '../../lib/saveAccess.js';
 /** The last writing of each card address in a row's overrides, read as the server reads it: true where it hides. */
 export function closedCardAddresses(overrides) {
   const out = new Set();
-  for (const d of readShareVeil(overrides).deltas) {
+  const veil = readShareVeil(overrides);
+  for (const d of veil.deltas) {
     const p = parseVeilAddress(d.address);
     if (p && p.type === 'card') { if (d.hidden) out.add(d.address); else out.delete(d.address); }
+  }
+  // A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON EVERY ROW (the chair's ruling of 23:49 UTC on 2026-12-18): on a row the
+  // veil never marked, the reader above reads no entry, so the entries are read here; the server enforces them on both
+  if (!veil.marked && overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    for (const [key, entry] of Object.entries(overrides)) {
+      if (entry && typeof entry === 'object' && /** @type {any} */ (entry).revealDm === false) out.add(`card:npc:${key}`);
+    }
   }
   return out;
 }
 
 /**
  * THE EYES' STATE, FOR "HIDE ALL SECRETS" (U4, EDIT PAGE 1's): the set of every part whose eye is closed on this row.
+ * A COUNT OF HIDDEN THINGS COUNTS THINGS THAT ARE THERE (EDIT KIT 3, K6.1 point 4): handed the saved record, the set holds only
+ * the parts the record holds; a hide whose thing is gone stays stored on the row (it hides again if the thing returns) and is
+ * in no number a page shows. Handed no record, the set is the row's stored hides, as before.
  * @param {unknown} overrides  the row's `gallery_member_overrides`
+ * @param {unknown} [record]  the saved record (the settlement)
  * @returns {Set<string>}
  */
-export function kitHiddenAddresses(overrides) {
-  return closedCardAddresses(overrides);
+export function kitHiddenAddresses(overrides, record) {
+  const closed = closedCardAddresses(overrides);
+  if (record === undefined) return closed;
+  /** @type {Map<string, Set<string>>} */
+  const ids = new Map();
+  const there = (/** @type {string} */ kind, /** @type {string} */ id) => {
+    if (!CARD_KINDS[kind]) return false;
+    if (!ids.has(kind)) ids.set(kind, new Set(veilCardsOf(record, kind).map((c) => CARD_KINDS[kind].idOf(c)).filter(Boolean)));
+    return /** @type {Set<string>} */ (ids.get(kind)).has(id);
+  };
+  return new Set([...closed].filter((address) => {
+    const p = parseVeilAddress(address);
+    return !!p && p.type === 'card' && there(p.kind, String(p.id));
+  }));
 }
 
 /**
@@ -119,6 +145,79 @@ export function secretEyeState({ overrides, address, hideAll, way }) {
   return { closed: hideAll !== false, inert: false, why: null };
 }
 
+/** @param {unknown} v @returns {v is Record<string, any>} */
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/** The keys of every person the record holds that has a secret. @param {unknown} record @returns {string[]} */
+function secretKeysOf(record) {
+  const npcs = isObj(record) && Array.isArray(record.npcs) ? record.npcs : [];
+  return npcs.filter((n) => isObj(n) && n.secret != null && n.secret !== '').map((n) => galleryMemberKey(n));
+}
+
+/** Whether any secret's own eye of the record reads open (as `secretEyeState` reads it, the eyes following the stored switch). */
+function anySecretOpen(/** @type {unknown} */ overrides, /** @type {unknown} */ record, /** @type {boolean|null} */ hideAll, /** @type {string} */ way) {
+  return secretKeysOf(record).some((k) => !secretEyeState({ overrides, address: `field:npc:${k}:secret`, hideAll, way }).closed);
+}
+
+/**
+ * THE SWITCH AS DRAWN (EDIT KIT 3, the chair's ruling of 01:13 UTC on 2026-12-19): what "Hide all secrets" draws as chosen. On
+ * the listed way: Yes exactly where the stored switch is Yes and no secret's own eye of the record reads open; No otherwise; not
+ * known (null) where the stored switch is not known, never drawn on a guess. On a private link: Yes. With no share: the stored
+ * switch alone. The eyes keep reading the stored switch (`secretsSwitchOf`), never what the form draws.
+ * @param {{ save: any, overrides: unknown, record: unknown, way: string }} p @returns {boolean|null}
+ */
+export function switchDrawn({ save, overrides, record, way }) {
+  const stored = secretsSwitchOf(save);
+  if (way === 'private') return true;
+  if (way !== 'public') return stored;
+  if (stored === null) return null;
+  if (stored === false) return false;
+  return !anySecretOpen(overrides, record, stored, 'public');
+}
+
+/**
+ * THE OVERRIDES AFTER A PRESS OF THE SWITCH (the same ruling, as changed at 01:41 UTC): Yes takes out every secret's own
+ * writing that reads shown, and every entry's old true; every hide stays, a secret's own included. No takes out only the
+ * secrets' own writings that read hidden; every shown writing and every old true stay until the next update. Nothing else of
+ * the overrides changes; a row that holds nothing to take out comes back as it was (unmarked where it was unmarked). The form writes the switch and these overrides in one update of the row.
+ * @param {unknown} overrides @param {boolean} hideAll @returns {unknown}
+ */
+export function overridesAfterSwitch(overrides, hideAll) {
+  if (!isObj(overrides)) return overrides;
+  const veil = readShareVeil(overrides);
+  // HIDING ACTS AT ONCE, SHOWING WAITS FOR THE UPDATE (the chair's ruling of 01:41 UTC): Yes takes the shown writings and the old
+  // trues out; No takes out only the hidden writings, so nothing leaves readers' pages before the next update
+  const goes = (/** @type {{ address: string, hidden: boolean }} */ d) => isSecretAddress(d.address) && (hideAll ? !d.hidden : d.hidden);
+  const raw = veil.marked && Array.isArray(/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) ? /** @type {any[]} */ (/** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]).deltas) : [];
+  const stored = raw.filter((d) => isObj(d) && typeof d.address === 'string' && typeof d.hidden === 'boolean');
+  const dropDeltas = stored.some(goes);
+  const trueKeys = hideAll ? Object.keys(overrides).filter((k) => k !== VEIL_OVERRIDE_KEY && isObj(overrides[k]) && overrides[k].revealDm === true) : [];
+  if (!dropDeltas && !trueKeys.length) return overrides;
+  /** @type {Record<string, unknown>} */
+  const out = { ...overrides };
+  for (const k of trueKeys) {
+    const { revealDm: _gone, ...rest } = /** @type {Record<string, unknown>} */ (out[k]);
+    if (Object.keys(rest).length) out[k] = rest; else delete out[k];
+  }
+  if (dropDeltas) out[VEIL_OVERRIDE_KEY] = { .../** @type {any} */ (overrides[VEIL_OVERRIDE_KEY]), deltas: raw.filter((d) => !(stored.includes(d) && goes(d))) };
+  return out;
+}
+
+/**
+ * A CARD'S EYE (the same ruling, point 4), beside `secretEyeState`: where the veil's own default set, resolved with the row's
+ * writings by the veil's own resolver, hides the card and no writing shows it, the eye reads closed and inert, why 'default' (a
+ * written hide on such a card reads the same); every other card's eye reads its last writing.
+ * @param {{ overrides: unknown, record: unknown, address: string }} p
+ * @returns {{ closed: boolean, inert: boolean, why: 'default'|null }}
+ */
+export function cardEyeState({ overrides, record, address }) {
+  const defaults = defaultVeilFor(record);
+  if (defaults.some((d) => d.address === address) && resolveVeil(defaults, readShareVeil(overrides).deltas).has(address)) {
+    return { closed: true, inert: true, why: 'default' };
+  }
+  return { closed: closedCardAddresses(overrides).has(address), inert: false, why: null };
+}
+
 /**
  * WHO THE KIT IS ON FOR: the signed-in maker of this saved row, on a town the plan has not locked (its access state active;
  * the server's writes refuse a locked town as every other write does, and Edit mode's door stays shut on it).
@@ -137,7 +236,7 @@ export function editKitOwnerOf({ saveId, entry, authId, libraryOwnerId }) {
  *   `record`: the saved record, in which a part is found by its address (an edit whose part is not in it is drawn nowhere).
  */
 export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sharing = null, saveId, overrides, edits, record = null,
-  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart }) {
+  updateSavedSettlement, setEye = setDossierEye, saveEdits = saveDossierPart, setSwitch = writeSwitchToRow }) {
   // THE SIGNED-OUT MAKER (the chair's word of 20:22 UTC): the maker of this page whose account signs out under it stays its
   // maker to the kit, so the page and every word typed stand; a press that would write opens the sign-in pop-up instead and
   // makes no call. Another account signed in is no maker.
@@ -157,6 +256,16 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   const openAddress = open && open.key === key ? open.address : null;
   const shown = held && held.base === overrides ? held.value : overrides;
   const closed = useMemo(() => closedCardAddresses(shown), [shown]);
+  // A CARD THE SHARE HOLDS BACK TO START WITH (the chair's ruling of 01:13 UTC): the veil's own defaults for this record, resolved
+  // with the row's writings, once a row
+  const heldBack = useMemo(() => {
+    const defaults = defaultVeilFor(record);
+    const hidden = resolveVeil(defaults, readShareVeil(shown).deltas);
+    return new Set(defaults.map((d) => d.address).filter((a) => a.startsWith('card:') && hidden.has(a)));
+  }, [record, shown]);
+  const cardEye = useCallback((/** @type {string} */ address) => (heldBack.has(address)
+    ? { closed: true, inert: true, why: /** @type {'default'} */ ('default') }
+    : { closed: closed.has(address), inert: false, why: null }), [heldBack, closed]);
   const list = useMemo(() => readEdits(edits), [edits]);
   const parts = useCallback((/** @type {string} */ address) => partAt(record, address) !== null, [record]);
 
@@ -165,6 +274,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!owner || !saveId || !parseVeilAddress(address)) return;
     const secret = isSecretAddress(address) ? secretEyeState({ overrides: shown, address, hideAll: sharing?.hideAll, way: sharing?.way }) : null;
     if (secret?.inert) return; // a private link, or a closed card: nothing to ask
+    if (!secret && cardEye(address).inert) return; // a card the share holds back to start with: nothing to ask
     if (!signedIn) { onSignIn?.(); return; }
     const act = secret ? (secret.closed ? 'show' : 'hide') : (closedCardAddresses(shown).has(address) ? 'show' : 'hide');
     // THE EYE'S ONE DOOR (G-P11): shown at once, then the server moves that one eye on the row as it stands, asked for the
@@ -174,11 +284,21 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
       const answer = await setEye(saveId, address, act === 'hide');
       setHeld({ base: overrides, value: /** @type {object} */ (answer) });
       updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
+      // THE LAST CLOSE (the chair's ruling of 01:13 UTC): a secret's own eye closed while the stored switch is No, and no secret's
+      // own eye of the record open any more: the stored switch is written Yes, the hides untouched; a failure undoes nothing
+      // the server's row first, by the Sharing form's own path; the store is laid only once the server has answered, so the page
+      // never says Yes while the server says No; a refusal lays nothing, undoes nothing and draws nothing
+      if (secret && act === 'hide' && sharing?.hideAll === false && !anySecretOpen(answer, record, false, String(sharing?.way))) {
+        try {
+          await setSwitch(saveId, true);
+          updateSavedSettlement?.(saveId, { gallery_share_dm: false });
+        } catch { /* the row reads No with every secret hidden, which is true */ }
+      }
     } catch {
       setHeld(null);
       setFailed({ address, act });
     }
-  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, updateSavedSettlement]);
+  }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, setSwitch, updateSavedSettlement, cardEye, record]);
 
   // SAVE'S ONE DOOR (G-P11): one part's entries through the server's function alone; the row's whole list it returns is laid
   // into the store, never the page's own memory. A failure is thrown to the page, which keeps every word.
@@ -194,7 +314,8 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   return useMemo(() => ({
     owner: !!owner,
     editing: !!owner && editing,
-    isHidden: (address) => closed.has(address),
+    isHidden: (address) => cardEye(address).closed,
+    cardEye,
     hasPart: parts,
     editOf: (part, field) => list.find((e) => e.part === part && sameField(e.field, field)) || null,
     isEdited: (part) => list.some((e) => e.part === part),
@@ -207,5 +328,5 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     closePart: () => setOpen(null),
     savePart,
     toggleEditing: () => { setFailed(null); setOpen(null); setMode((m) => ({ key, on: !(m.key === key && m.on) })); },
-  }), [owner, editing, key, closed, parts, list, failed, toggleHide, record, openAddress, savePart, shown, sharing]);
+  }), [owner, editing, key, cardEye, parts, list, failed, toggleHide, record, openAddress, savePart, shown, sharing]);
 }

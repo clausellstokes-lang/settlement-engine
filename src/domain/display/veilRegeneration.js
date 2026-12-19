@@ -86,9 +86,25 @@ export function carryVeilAcrossRegeneration(memberOverrides, _before, _after, re
   }
   const base = withoutTrues(memberOverrides, samePerson);
   if (base !== memberOverrides) changed = true;
-  if (!changed && !added.length) return memberOverrides;
-  // a row never marked by the veil is not marked by a regeneration (marking imposes the share's defaults): its trues are taken
-  // out and nothing is added there, which fails closed
-  if (!veil.marked) return base;
+  if (!changed && !added.length && veil.marked) return memberOverrides;
+  // a row never marked by the veil is not marked by a regeneration (no defaults are laid on a page already published): its trues
+  // are taken out and no showing is added there, which fails closed; and A MEMBER'S ENTRY THAT HIDES THE PERSON IS A HIDE ON
+  // EVERY ROW (the chair's ruling of 23:49 UTC): a kept person who moved takes it to their new key in the entry's own spelling,
+  // added to what the entry there holds, the old key kept
+  if (!veil.marked) {
+    if (!isRec(base)) return base;
+    /** @type {Record<string, unknown> | null} */
+    let out = null;
+    for (const [key, entry] of Object.entries(base)) {
+      if (key === VEIL_OVERRIDE_KEY || !isRec(entry) || entry.revealDm !== false) continue;
+      const next = keptTo.get(key);
+      if (!next || next === key) continue;
+      const there = (out || base)[next];
+      if (isRec(there) && there.revealDm === false) continue;
+      out = out || { ...base };
+      out[next] = { ...(isRec(there) ? there : {}), revealDm: false };
+    }
+    return out || base;
+  }
   return writeShareVeil(base, [...kept, ...added]);
 }

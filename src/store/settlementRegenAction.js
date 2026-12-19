@@ -159,6 +159,13 @@ async function remoteRegenPartsSaid(set, get, section, settlement, cfg, locks, r
   }
 }
 
+/** The active save's row in the library, or null. @param {() => any} get */
+function savedRowOf(get) {
+  const saveId = get().activeSaveId;
+  if (!saveId) return null;
+  return (get().savedSettlements || []).find((/** @type {any} */ e) => String(e.id) === String(saveId)) || null;
+}
+
 /**
  * THE SECTION REGENERATION, the slice's `regenSection` body.
  *
@@ -226,6 +233,11 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
   // Capture the pre-regen snapshot before mutation so the delta
   // composer has a clean `before` reference.
   const before = cloneJson(settlement);
+  // K6.1 point 3 (EDIT KIT 3): the maker's hides as they stood, for the report of what they stand on after
+  const rowBefore = savedRowOf(get);
+  const overridesBefore = rowBefore?.gallery_member_overrides;
+  /** @type {unknown} */
+  let preservation = null;
 
   if (section === 'npcs') {
     // `_preservation` is the pipeline's report, carried OUT OF BAND of the parts
@@ -242,6 +254,7 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     /** @type {Record<string, unknown>} */
     const result = eng ? eng.regenNPCsPipeline(settlement, cfg, { locks }) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { _preservation, ...parts } = result;
+    preservation = _preservation;
     await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation));
   } else if (section === 'history') {
     // This branch still assigns the whole history object, but the pipeline now
@@ -292,6 +305,14 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     const { deriveRegenerationDelta } = await import('../domain/regenerationDelta.js');
     const after = get().settlement;
     const delta = deriveRegenerationDelta(before, after);
+    // K6.1 point 3 (EDIT KIT 3): what the maker's hand stands on now, on the maker's own saved town alone; read by the card,
+    // which prints nothing of it until the owner has read its lines
+    const row = savedRowOf(get);
+    if (row && (section === 'npcs' || section === 'history')) {
+      const { regenerationHandReport } = await import('../domain/editKit/regenerationReport.js');
+      delta.hand = regenerationHandReport({ section, before, after, overridesBefore, overridesAfter: row.gallery_member_overrides,
+        edits: row.dossier_edits, report: /** @type {any} */ (preservation) });
+    }
     set((s) => { s.lastRegenerationDelta = delta; });
   } catch (e) {
     // Delta is a defensive surface — never block the regenerate
