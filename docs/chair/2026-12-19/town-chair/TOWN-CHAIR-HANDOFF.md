@@ -884,3 +884,9 @@ town chair's bounds rules otherwise.
     full stop ("Under Siege.") goes to THE CHAIR's fix list.
   - 2. Sent to TOWN PAGES 3 to reach it at its turn's end, after the "Changed" push (TC-23 point 2): build the trade
     goods' page so, pictures as the crises', no criminal class's rows and no rows about slavery; its push ends its turn.
+- **TC-25 A FIND FOR THE PAGES' LANE: THE DOUBLED "Infrastructure" LINK** (written 09:27 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 09:30 UTC: its fix-list builder measured on the combined copy that the Compendium's
+    Institutions page names "Infrastructure" ONCE in its section links; the doubled link (Z-18 point 11 (h)) is on the
+    institutions' adding page, on the pages' lane alone. ORDERED: TOWN PAGES 3 measures it on its lane AFTER the trade
+    goods' build and cures it by the smallest thing, one case red first. TO BE SENT to TOWN PAGES 3 with the town
+    chair's read of the trade goods' push (held until then, so the builder's queue holds one unit at a time).
