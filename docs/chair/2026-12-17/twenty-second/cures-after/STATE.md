@@ -118,9 +118,18 @@ WORDS: push 91 STANDS (16:37 UTC); push 92 STANDS (16:44 UTC); push 93 STANDS (1
 lines: push 90 against EDIT TABS 7's (c2)): a STOP, aborted; RULED at 17:19 UTC: the lane's side in all four places, merge 19's comment
 over 'Share' kept, a note in `doorsGuideHowToUse`. MERGED, push 94 `b8242f6aae52` (the merge alone). THE M19 TABLE, MEASURED (push 95,
 the section CURES AFTER 18): NO CASE IS RED ON THE MERGED TIP THAT WAS GREEN ON THE LANE BEFORE IT; sent to the chair. NOTHING TO CURE; A
-SUCCESSOR WAITS FOR THE CHAIR'S NEXT WORD. HELD, NOT THIS LANE'S, besides the four below: `playerFilesAtRest` and
-`houseDescReadCensus` (for the owner's signing). THE OWNER'S WORD OF ABOUT 17:00 UTC: American spelling everywhere; SPELLING 1 on FIXES 2's
-lane moves the words; this lane moves no word for spelling.
+SUCCESSOR WAITS FOR THE CHAIR'S NEXT WORD. THE CHAIR'S WORDS: push 94 STANDS (17:29 UTC); push 95 STANDS (18:06 UTC).
+TWO UNITS MOVED TO THIS LANE FROM FIXES 4 (the chair, 18:06 UTC), each its own push, red first, a plant, pictures old (merge 19) beside
+new: (LD) THE LIBRARY'S DATE on one line at 390 with the floor kept (if it cannot, the time and its "PM" never part, and the measure
+goes to the chair first); no word and no date format changes: DONE, push 96 (the section CURES AFTER 18). (GT) THE GALLERY'S LONE TAB:
+the owner's word, verbatim, "And in the gallery you can hide the settlements label at the top as it is redundant with the rest of the
+page"; RULED: while the one switch hides the Gallery's Maps and Campaigns tabs, the Gallery draws no tab row (the lone "Settlements"
+label not drawn); when the switch shows the other tabs, the row comes back as it was; drawn only, no route, no word, no other control
+moves; the cases pinning the lone tab move with a note naming the ruling; pictures at 1440 and 390: NEXT. If FIXES 4 had built either,
+the chair stops this copy by message. After both, close at the line with STATE and the RESUME PLAN current, unless the chair sends more. HELD, NOT THIS LANE'S, besides the four below: `playerFilesAtRest` and
+`houseDescReadCensus` (for the owner's signing). THE OWNER'S WORD OF ABOUT 17:00 UTC, verbatim: "Do British spelling everywhere: American
+spelling everywhere." BY THE CHAIR'S CORRECTION OF 18:06 UTC it STRIKES "American spelling everywhere": BRITISH SPELLING EVERYWHERE (the
+-ize ending kept); SPELLING 1 moves the words; this lane moves no word for spelling.
 The unit as the seating message gave it:
 (R18) the three files red on merge 18 that are no lane's own:
 `settlementQuickGuide` (1), `evictedSaveRenewalOrder` (5), `foundingWorlds` (2). MEASURE FIRST, by name, on `2836fee819a9` and on merge
@@ -788,7 +797,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 95 | (this commit) | CURES AFTER 18: STATE: push 94 recorded; the M19 table: no case red on merge 19 that was green before it |
+| 96 | (this commit) | CURES AFTER 18: (LD) the Library's date on one line at 390, the 14 px floor kept (red first, a plant, pictures old beside new); STATE (the spelling line corrected) |
+| 95 | `c04138678743` | CURES AFTER 18: STATE: push 94 recorded; the M19 table: no case red on merge 19 that was green before it |
 | 94 | `b8242f6aae52` | CURES AFTER 18: (M19) merge 19 `50766d2305f3` taken by one plain merge; the Guide's two meetings resolved to the lane's side by the chair's ruling of 17:19 UTC |
 | 93 | `fcc9fa93c485` | CURES AFTER 18: (R18) `evictedSaveRenewalOrder`: the notice read by its ruled start, "You were signed out", in its two probes, as the chair ruled at 16:44 UTC (test file alone, red first, a plant); STATE |
 | 92 | `818ed0524e11` | CURES AFTER 18: (R18) the measure of the three files red on merge 18; `settlementQuickGuide` and `foundingWorlds` re-aimed to their ruled commits (test files alone, plants); `evictedSaveRenewalOrder` sent to the chair, not built; STATE |
@@ -1509,6 +1519,22 @@ failed to load. The lane's own list's files not in that set, run by name on the 
 both: `vendorPdfLazy` 1, `viewPages` 1, `foundersHallGrammar` 3, `organicSamples` 1, `routeSheetFloors` 1, `architectureFreshness` 2,
 `enforcement-claims` 2, `phoneChromeFloor.census` 2 (held), `finalLinesPrintGate` 1, `institutionLabelSeam.census` 1, `proseCorpusBytes`
 2, `compendiumSearch` 1, `sectionListLive` 2, `houseNameCallers.scan` 1. Not this unit's to cure (none came with merge 19).
+
+PUSH 96, (LD), THE LIBRARY'S DATE (moved from FIXES 4 by the chair at 18:06 UTC). MEASURED in Chromium on the dev server (`--mode e2e`,
+a signed-in maker, three saves dated Dec 1, 2026, 12:00 PM) at 390 by 844 and 1440 by 900. Merge 18 (`fcc9fa93c485`): the date at 12 px,
+one line, its box 125 px in a 151 px cell, rows 109 px. Merge 19 (the lane at `c04138678743`): the date at 14 px, the same 125 px box, TWO
+lines ("PM" alone), rows 109 px (the date's two lines inside the row's two-control height) and 149 px for a name that wraps (124 on merge
+18). WHAT MOVED IT: FIXES 1, row i-41 (the census's floors, ruled at 12:59 UTC), the line from `chromeFontSize(FS.xs)` to `FS['14']` in
+`src/components/settlements/SettlementCard.jsx`. THE CURE: `whiteSpace:'nowrap'` on the date's line, the floor kept, no word and no format
+moved; the name cell widens from 151 to 172 px and takes the room from the Health column, at 390 nothing scrolls sideways (scroll width
+390). The widest date tried, "Dec 22, 2026, 12:59 PM": one line, a 179 px cell, scroll width 390. At 1440 the picture is byte-equal before
+and after. `e2e/library-phone-controls.spec.js` and `e2e/phone-horizontal-overflow.spec.js` (a scratch config on the container's browser,
+traces off, never committed): 53 of 53. CASE: `tests/components/libraryRowDateAndDelete.test.jsx`, "its saved-on line keeps the 14 px
+floor and stands on one line": red on the uncured tree (1 of 4), green after (4 of 4); plant `whiteSpace:'normal'`, red; sha256 equal
+after. The Library's other unit files run by name: green but `libraryLivingSurface` (1, BulkActionBar), red on the uncured tree alike.
+Pictures, old above new, at 390: `pictures/ld/library-date-390-old-merge19.png`, `pictures/ld/library-date-390-new.png`, and merge 18's
+for reference `pictures/ld/library-date-390-merge18.png` (the dev server's "flags" box is the dev build's own, not the site's).
+FOR STRIKING: the Health column stands about 21 px further right at 390 (the date's room).
 
 ## CURES AFTER 17
 
@@ -2834,6 +2860,7 @@ browser config and the probes are described in the RESUME PLAN (point 3) and in 
 
 ## CHOICES MADE, FOR STRIKING
 
+- ((LD), CURES AFTER 18) the date kept whole by `nowrap` on its line; at 390 the Health column moves about 21 px right to give it room.
 - ((31), CURES AFTER 17) The lazy file's home and name, `src/store/freshSaveListRead.js` (beside the store's hydration helpers). A failed
   read is silent (no new line, no console line), as the order's "no new line". No guard for a signed-out reader (no fresh save is
   stamped signed out). The fourth case pins, by the source, that each of the three places calls the read right after its stamp (the two
