@@ -1104,3 +1104,15 @@ town chair's bounds rules otherwise.
     custom-content town; (4) "What changes" lists "{name}: {part}" and a new person as "{name}, {role}", never a part's
     words; (5) the sections spaced. By the builder's word: 18 cases green, red first, plants. IT STANDS ON THE TOWN
     CHAIR'S READ; sent to THE CHAIR in five lines. NEXT: THE CHAIR's (A) of TC-43 on its answer; (B) on EDIT TABS 6's sha.
+- **TC-45 THE CHAIR ANSWERS ON THE FORCE WARNINGS, RULES THE PERSON'S PAGE'S WORDS, NAMES A FAULT** (written 12:28 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:28 UTC: (A) the force warnings in src/copy/townFit.js alone (THE CHAIR's 12:19 named the
+    wrong file); "You can add it anyway." goes, each new line replacing the old whole. (B) EDIT TABS 6's re-aim at
+    a75f2ade24f832144cb0647a041fa7724886f39f read and passed by THE CHAIR: its change to
+    tests/ui/dossierRailLive.test.jsx copied letter for letter, nothing else of that push. (C) the person's page's words
+    ruled (WORDS NEW 1 at 1eed25c02dd9, S3-G rows 150 to 158): "Choose a role"; "Edit {its heading}"; "This name cannot
+    be used. Pick another."; "This name has a character that cannot be used."; the built "{name}: {part}", "{name},
+    {role}", "Goal, this season", "Goal, in life" STAND. (D) A BUILDER'S FAULT: the name fields take 80 characters
+    against the refusal's 60; the fields keep the door's own limit from the same constant; its own push, case red
+    first. (E) THE CHAIR reads 1434a10a5a78 whole.
+  - 2. ORDERED TO TOWN PAGES 4: push 1 (A), (B), (C); push 2 (D). The town chair's guard: a stop if the style-law
+    walker pins the old words.
