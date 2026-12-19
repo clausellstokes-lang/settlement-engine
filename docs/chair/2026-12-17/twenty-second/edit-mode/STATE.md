@@ -35,6 +35,14 @@ line rule's guarantee; (5b) a finding sent by message, cured under the guarantee
 WEIGHT WRITES IS HELD BACK AS THE HOUSE IS. The particulars came by message only; a successor asks the chair. STATUS: see the RESUME
 PLAN at the foot.
 
+## (7b): A SMALL WIDENING OF (7), BY MESSAGE (EDIT MODE 17; the chair's word of 17:45 UTC)
+
+(7)'s guarantee, reached by every form the line rule holds a house by. Built in 225 through the generator: `_closed_cards_cut` (3
+arguments) changed; nothing new. Cases (`editModeSharedCopy`, "(7b) (EDIT MODE 17)"): the held row and the open row. Red first on
+`66c0e71f`: the held row red, the open row green. Plants, 225's sha256 equal after each (`f1a01e02968e...`; `579566442cfa...`
+before): (i) out: the held row red; (ii) out: the held row red; the open row green throughout. Run by name on the unit's tree:
+editModeSharedCopy 163 of 163; closeHead214 12 of 12.
+
 ## (7) WHAT THE RULE OF WEIGHT WRITES IS HELD BACK AS THE HOUSE IS (EDIT MODE 17; the chair's ruling by message of 11:41 UTC)
 
 THE GUARANTEE: for a house held back from readers, what the rule of weight writes for it is held back as the house is: its own power
@@ -1159,10 +1167,11 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 EDIT MODE 17 (seated at `5a0e201038436c6366287fa2c8e2d7840db80d53`). DONE AND PUSHED: (c1), a finding sent by message, cured under
 the line rule's guarantee, at `19cb25f6f5de832390cff6f1af3d1cac7925a0c7`. (5b) PUSHED by the chair's word of 17:19 UTC at
-`5d08a778165e7083e6467dd660174211db38a58e`, the tenth case re-aimed as ruled. (7) PUSHED (this commit). ALL THREE UNITS OF THE
-ORDER ARE BUILT; nothing more is ordered for this seat; a successor asks the chair. The chair reads (5b) and (7) whole before any
-merge. Base figures on this tip (run by name): editModeSharedCopy 161 of 161; closeHead214 12 of 12; galleryMapMemberCount 11 of 11;
-servedVeilWhole 73 of 73; hostedDefaultGrants 53 of 53 (at (5b)). AS IT STOOD BEFORE, NEXT, IN THE CHAIR'S ORDER (16:12 UTC; its particulars by message only, a successor asks the chair):
+`5d08a778165e7083e6467dd660174211db38a58e`, the tenth case re-aimed as ruled. (7) PUSHED at `66c0e71f899741fb335a38e3bc77f26ed68a68d2`, read
+whole by the chair and standing (merge 20). (7b), a small widening of (7), by message: PUSHED (this commit); it joins the merge
+after merge 20. ALL UNITS OF THE ORDER ARE BUILT; nothing more is ordered for this seat; a successor asks the chair. The chair reads (5b) and (7) whole before any
+merge. Base figures on this tip (run by name): editModeSharedCopy 163 of 163; closeHead214 12 of 12; galleryMapMemberCount 11 of 11 and
+servedVeilWhole 73 of 73 (at (7)); hostedDefaultGrants 53 of 53 (at (5b)). AS IT STOOD BEFORE, NEXT, IN THE CHAIR'S ORDER (16:12 UTC; its particulars by message only, a successor asks the chair):
 (5b) a finding sent by message, cured under the guarantee of the server's held unit (B): the chair RULED on the nine earlier cases
 EDIT MODE 16 stopped on (each re-aimed, every other assertion kept, each note naming the ruling by its label) and on the helper it
 names (dropped from 225, `head225.sql`, the generator, the grants' classes and the wave list); red first, a plant, 225's sha256 equal
