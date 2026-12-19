@@ -23,7 +23,9 @@ re-states keep their rows. Red first: `hostedDefaultGrants` 31 of 53 red at `afe
 granted to anon in 225: 31 red; taken out, 225's sha256 equal. `migration213AccessClosures` 19 of 19 and `galleryMakerIdentity` 51 of
 51, before and after.
 SIGNED BY THE SEAT (N-96): `hostedDefaultGrants.pglite.test.js`: the SIGNED_IN_ONLY pin moves from 4 to 9 rows, each named (the five
-above); the chain to 212's list names the three staff functions of 213 by name, since 225's five are not on that chain.
+above); the chain to 212's list: old `...Object.keys(SIGNED_IN_ONLY).filter((k) => !k.startsWith('_')).sort()`, new the three staff
+functions of 213 by name (`set_curated`, `set_featured`, `set_featured_map`), since 225's five are not on that chain; on that chain the old
+expression gave the same three (stands, the chair's word of 02:21 UTC). A unit read whole and standing at `8ef0265d1dc553623b3ebb900605e5122a74c4ed`.
 
 Seat: EDIT MODE 9, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 22:30 UTC by pointer at `bb776621be4a1f5868502330ef6fadfeab8f3166`, where EDIT MODE 8 closed; its start
