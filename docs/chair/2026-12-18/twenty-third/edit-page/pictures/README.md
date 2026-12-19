@@ -96,3 +96,17 @@ RETAKEN AFTER U4-W (EDIT PAGE 4, 19 December 2026), STAGED as above: `u4p-desk-s
 `u4p-phone-switch-private-chosen-staged.jpg` show Private chosen with the new line "A private link shows no secrets, even one
 whose eye is open." above the sentence on what the link withholds; the phone's is scrolled so the Public and Private row is in
 view (fault 1 above no longer applies to (iii)). Both contact sheets are rebuilt with them.
+
+## The Sharing page's section links in the bookmark (EDIT PAGE 4, U4-B; 19 December 2026): STAGED
+
+WHERE THESE ARE NOT THE PRODUCT (faults first):
+1. On the phone, after a pick, the part that takes the focus (the whole Description part, its label, note, tools and area) shows
+   the site's focus ring round it; the list moves focus to the part as it does on a tab, and the ring is the site's own.
+2. Staged as above (a local-data build, a test maker, the saved town's sharing fields set in the browser's own saves).
+
+`u4b-<desk|phone>-<public|private|pick-description>-staged.jpg`, window captures from the BUILT site at 1440 by 900 and 390 by
+844: the bookmark's "Jump to" list beside the form on Public (Top, Who can see this, Hide all secrets, Gallery title, Summary,
+Description, Cover image) and on Private (Top, Who can see this, Hide all secrets, Title); on the phone the docked "Jump to" row;
+and the page after a pick of "Description". Measured in the same run after the pick: the label's top 53 px against the site's
+header foot 41 px at 1440; the label's top 88 px against the docked row's foot 75 px at 390; the focus on the Description part
+both times. Both contact sheets are rebuilt with these three.

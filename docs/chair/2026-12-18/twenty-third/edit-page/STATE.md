@@ -247,6 +247,17 @@ never changed here. The server's builder, EDIT MODE 6, works beside this lane on
   Public, no control and no write changes. Case in EPS (25 of 25), pinning the line word for word, RED FIRST on `74fb349a`; four
   plants (the line out; the line on Public too; the line below the sentence; a word of it changed in the copy file), each red,
   the files' sha256 equal after. Pictures of the Private state retaken (staged), the contact sheets rebuilt.
+- THE CHAIR'S READING OF 03:12 UTC: U4-W READ WHOLE AND STANDS.
+- U4-B, THE SHARING PAGE'S SECTION LINKS IN THE BOOKMARK (EDIT PAGE 4; the owner's word of about 03:00 UTC on 2026-12-19, "Also
+  this is missing the section links bookmarks:"), BUILT: each part the form draws under a label of its own carries an address and
+  names itself to the list (`id="ms-part-<key>"` and `data-lk-mark`, its label's own words), which the list already reads on a
+  Community tab's page (`SectionList.jsx :: partsIn`, under the list's own allowance for a short page, `few`, which the dossier
+  hands every Community tab). Public: Who can see this, Hide all secrets, the narrated switch where drawn, Gallery title, Summary,
+  Description, Cover image; Private: Who can see this, Hide all secrets, Title (the parts folded away carry no address). NO LAW OF
+  THE LIST CHANGED, no look of a label, no word, no control, write or read. Cases `tests/ui/makerSharingBookmark.test.jsx` (5 of
+  5), all RED FIRST on `e3a5be18`; five plants, each red, the form's sha256 equal after. Neighbours by name green (EPS 25, MSL,
+  editPageSwitch, makerCommunity, makerDescriptionPaper, editPageLockedShare, galleryVisitorGuarantee). Pictures `pictures/u4b-*`,
+  measured (README).
 - (was) THE READERS' SIDE: not begun. It waits on the server's two reads (Z-3 points 2 and 3), which EDIT MODE 6 names in its
   STATE's stored shapes when they stand.
 - U4 THE SWITCH IN STEP WITH THE EYES: not begun (U2 keeps the switch on the row, applied at the press).
@@ -425,6 +436,8 @@ DRAFTED, for the chair:
     the file's end.
 - `src/components/gallery/MakerSharing.jsx` (U4-P): the form reads the kit's `switchDrawn` and `overridesAfterSwitch` (the kit's
   lane at `72840eba` or later); this lane holds the kit's lane at `72840eba` by a plain merge.
+- `src/components/gallery/MakerSharing.jsx` (U4-B): an `id` and a `data-lk-mark` on each labelled part (seven attributes and one
+  helper line); the list's file is not changed.
 - `tests/security/editPageNameOnly.test.jsx`, its G-P1 cases: A CASE THAT MUST RUN ON THE MERGED TREE (where the kit's marks hang
   on the tabs): green in the join and red on the merged tree stops the merge.
 
@@ -576,7 +589,9 @@ Nothing.
 
 EDIT PAGE 4 AT WORK. Built and pushed by EDIT PAGE 4: UNIT M2 (the kit's lane merged at `72840eba`) and U4-P, in one push
 (`56336a0c`, read whole by the chair and standing); then UNIT A (the annals, `4dfeb87c`) and the pictures, in a second push
-(`74fb349a`, read and standing); then U4-W (the line on Private) with its pictures, in a third push. Every
+(`74fb349a`, read and standing); then U4-W (the line on Private) with its pictures, in a third push (`e3a5be18`, read and
+standing); then U4-B (the Sharing page's section links in the bookmark) with its pictures, in a fourth push. EDIT PAGE 4 IS PAST
+FOUR FIFTHS OF ITS LINE AT THIS PUSH: a successor takes the next unit. Every
 unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D and its cures, U5 (A) and (B) (`bcbbbcfb`); EDIT PAGE
 2 U2h to U2k and its cures (`385828f2`); EDIT PAGE 1 through U2g.
 
@@ -584,14 +599,14 @@ unit is with the chair for reading. Before it: EDIT PAGE 3 U3r, UNIT M, UNIT D a
    `START-SUCCESSOR.txt`), the seats in `seats/` on the record, the chair's file (Z entries naming EDIT PAGE) and this STATE.
    `npm ci`. By name: `tests/security/editPageSharing.test.jsx` 25, `tests/security/editPageLockedShare.test.jsx` 8,
    `tests/security/editPageNameOnly.test.jsx` 29, `tests/security/editPageSwitch.test.jsx` 15, `tests/ui/makerSharingLive.test.jsx`
-   30, `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js`
+   30, `tests/ui/makerSharingBookmark.test.jsx` 5, `tests/ui/makerDescriptionPaper.test.jsx` 9, `tests/ui/galleryImportHidden.test.jsx` 3, `tests/ui/shareArrivalFirstRead.test.js`
    4, `tests/components/shareSettingsWords.test.js`, `tests/ui/makerCommunity.test.jsx`, and the kit's case files its STATE lists (on
    this lane since UNIT M and M2). Browser specs through a scratch config outside the tree (the repository's config,
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, traces off, one worker): `e2e/draft-share-line.spec.js` (3),
    `e2e/edit-mode-verbs-in-the-box.spec.js` (2).
 2. NEXT, ON THE CHAIR'S WORD AND NOT BEFORE: the lines of `src/lib/gallery.js` for the readers' pages, as the server's builder
-   names them through the chair; build nothing toward them before that word. U4-W and its pictures are with the chair for
-   reading. The words of U5 (B) are the owner's:
+   names them through the chair; build nothing toward them before that word. U4-B and its pictures are with the chair for
+   reading. The picture scripts were scratch files outside the tree (lost with this container); the README says how to stage. The words of U5 (B) are the owner's:
    none is built. Pictures: the README in `pictures/` says how each was staged (local-data build, `settlement_mock_auth`, a town
    forged and saved, fields staged in `dnd_settlement_saves`, the plan's lock as both `accessState` and `access_state`, a narration
    as `aiData.narrativeMode = 'narrated'`; the readers' pages from a build configured with the mock backend's address and its reads
