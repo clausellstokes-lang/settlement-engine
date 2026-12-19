@@ -13,11 +13,13 @@
  *   - `ask`: the count of asks the page has made for this person and attribute (0 when absent): the draw is on a stream
  *     keyed by the town's seed, the person, the attribute and that count, so the same ask gives the same option.
  *
- * BUILT SO FAR: `hook` (the person's one plot hook). The other attributes of the order answer `not_built` until they
- * are built, each by its own step here.
+ * BUILT SO FAR: `hook` (the person's one plot hook) and `goal` (TOWN PEOPLE 5: its two parts, the season's and the
+ * life's, each chosen alone by the change's `part`, 'short' when absent; the lister takes `{ part }` as a fourth
+ * argument). The other attributes of the order answer `not_built` until they are built, each by its own step here.
  *
- * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `not_an_option` (a value the lister
- * does not give), `no_option` (no other option fits; the maker is left with typed words), `no_seed`.
+ * REFUSALS: `unknown_person`, `unknown_attribute`, `never_offered`, `not_built`, `unknown_part` (a goal's part that is
+ * neither 'short' nor 'long'), `not_an_option` (a value the lister does not give), `no_option` (no other option fits;
+ * the maker is left with typed words), `no_seed`.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { familyOfInstitution } from '../../data/institutionalCatalog.js';
@@ -25,6 +27,9 @@ import { hookPoolFor } from '../../generators/people/poolMap.js';
 import { spareHookLine } from '../../generators/people/representatives.js';
 import { rareRowOf, rareRowsStandingFor } from '../../generators/people/rareSecrets.js';
 import { resolveGenerationWorldLaw } from '../../generators/generationContext.js';
+import { DRAWN_FAMILIES, familyCandidates, goalContextOf, intentKeyOf, isLawFace, pursuitTargetsOf, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
+import { GOAL_SECRET_REFUSED_CLUSTERS } from '../../data/people/goalSecretRefusals.js';
+import { reflexiveOf } from '../../data/people/personMention.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -69,15 +74,83 @@ function hookOptions(settlement, card) {
   return out;
 }
 
-/** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec) => string[]>} */
-const LISTERS = { hook: hookOptions };
+/** A goal's two parts, in the order a card holds them. */
+const GOAL_PARTS = Object.freeze(['short', 'long']);
+/** A want in the form the deal holds and compares (`goals.js :: heldText`). @param {unknown} t */
+const heldGoal = (t) => String(t ?? '').replace(/\b(?:him|her)self\b/g, 'themselves').trim();
+
+/**
+ * The law face's long pursuit, draw-free, as the deal reads it (`goals.js :: lawLongPursuit`): the heaviest target of the
+ * warrant pool, else of the suspicion pool. @param {Rec} card @param {Rec[]} cards @param {ReturnType<typeof goalContextOf>} ctx
+ */
+function longPursuitOf(card, cards, ctx) {
+  if (!isLawFace(card, ctx)) return null;
+  for (const kind of /** @type {const} */ (['warrant', 'suspicion'])) {
+    const pool = pursuitTargetsOf(card, cards, ctx, kind);
+    if (pool.length) return { kind, target: pool.reduce((best, t) => (t.weight > best.weight ? t : best)).card };
+  }
+  return null;
+}
+
+/**
+ * THE GOAL'S CANDIDATES for one part: the lines the deal draws from (`goals.js :: familyCandidates`, the drawn families
+ * alone, a refused line left out), filtered as the deal filters: no line any other person prints (either part, in the held
+ * form) nor the person's own; the long never of the short's family (two goals, two families); a want of a refused cluster
+ * only where the simulator's own post-pass (`refuseWantsBesideSecrets`, every other person kept) would not refuse it beside
+ * the person's secret. Each candidate with its written text (the reflexive slot filled by the person's own form).
+ * @param {Rec} settlement @param {Rec} card @param {'short' | 'long'} part @param {string | null} [shortFamily] the family
+ * the long must not share (the short's, unless handed)
+ * @returns {{ text: string, intent: Rec, crisisNote: string | null }[]}
+ */
+function goalCandidates(settlement, card, part, shortFamily) {
+  const cards = list(settlement.npcs);
+  const ties = list(settlement.relationships);
+  const ctx = goalContextOf(settlement, cards, ties);
+  const goal = rec(card.goal);
+  const held = new Set(cards.filter((p) => p.id !== card.id).flatMap((p) => GOAL_PARTS.map((v) => heldGoal(rec(p.goal)[v]))).filter(Boolean));
+  for (const v of GOAL_PARTS) if (goal[v]) held.add(heldGoal(goal[v]));
+  const notFamily = part === 'long' ? (shortFamily === undefined ? text(rec(rec(goal.intent).short).family) : shortFamily || '') : '';
+  const by = familyCandidates(card, cards, ctx, part, held, { pursuit: part === 'long' ? longPursuitOf(card, cards, ctx) : null });
+  const keep = new Set(cards.filter((p) => p.id !== card.id).map((p) => String(p.id)));
+  /** @type {{ text: string, intent: Rec, crisisNote: string | null }[]} */
+  const out = [];
+  for (const family of DRAWN_FAMILIES) {
+    if (family === notFamily) continue;
+    for (const c of by[family] || []) {
+      if (c.refused) continue;
+      const written = c.selfText ? c.selfText(reflexiveOf(card)) : c.text;
+      if (!written || held.has(heldGoal(written)) || out.some((o) => o.text === written)) continue;
+      const intent = { family: c.family, kind: c.kind, key: intentKeyOf(c.family, c.kind), target: c.target };
+      if (c.family === 'PERSONALITY' && GOAL_SECRET_REFUSED_CLUSTERS.includes(c.kind)) {
+        const trial = cards.map((p) => (p.id === card.id ? { ...p, goal: { ...goal, [part]: written, intent: { ...rec(goal.intent), [part]: intent } } } : p));
+        if (refuseWantsBesideSecrets(settlement, trial, ties, { keep }) !== trial) continue;
+      }
+      out.push({ text: written, intent, crisisNote: c.crisisNote ? String(c.crisisNote) : null });
+    }
+  }
+  return out;
+}
+
+/** @param {Rec} settlement @param {Rec} card @param {Rec} [opts] */
+const goalOptions = (settlement, card, opts = {}) => goalCandidates(settlement, card, /** @type {'short' | 'long'} */ (opts.part)).map((c) => c.text);
+
+/** The listers built so far, by attribute. @type {Record<string, (settlement: Rec, card: Rec, opts?: Rec) => string[]>} */
+const LISTERS = { hook: hookOptions, goal: goalOptions };
+
+/** The person's current value of an attribute. @param {string} attribute @param {Rec} card @param {Rec} opts @returns {string | null} */
+function currentOf(attribute, card, opts) {
+  if (attribute === 'hook') return (Array.isArray(card.plotHooks) && text(card.plotHooks[0])) || null;
+  if (attribute === 'goal') return text(rec(card.goal)[String(opts.part)]) || null;
+  return null;
+}
 
 /**
  * The options for one attribute of one person, drawing nothing.
  * @param {Rec} settlement the town's record @param {unknown} id @param {unknown} attribute
+ * @param {{ part?: unknown }} [opts] for the goal, its part ('short' when absent, or 'long')
  * @returns {{ ok: true, options: string[], current: string | null } | { ok: false, code: string }}
  */
-export function personAttributeOptions(settlement, id, attribute) {
+export function personAttributeOptions(settlement, id, attribute, opts = {}) {
   const word = typeof attribute === 'string' ? attribute : '';
   if (NEVER_OFFERED.includes(word)) return { ok: false, code: 'never_offered' };
   if (!PERSON_ATTRIBUTES.includes(word)) return { ok: false, code: 'unknown_attribute' };
@@ -85,8 +158,10 @@ export function personAttributeOptions(settlement, id, attribute) {
   if (!card) return { ok: false, code: 'unknown_person' };
   const lister = LISTERS[word];
   if (!lister) return { ok: false, code: 'not_built' };
-  const current = word === 'hook' ? (Array.isArray(card.plotHooks) && text(card.plotHooks[0])) || null : null;
-  return { ok: true, options: lister(rec(settlement), card), current };
+  const part = opts?.part === undefined ? 'short' : opts.part;
+  if (word === 'goal' && !GOAL_PARTS.includes(/** @type {string} */ (part))) return { ok: false, code: 'unknown_part' };
+  const o = word === 'goal' ? { part } : {};
+  return { ok: true, options: lister(rec(settlement), card, o), current: currentOf(word, card, o) };
 }
 
 /**
@@ -94,21 +169,22 @@ export function personAttributeOptions(settlement, id, attribute) {
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
  */
 function apply(settlement, change) {
-  const listed = personAttributeOptions(settlement, change.id, change.attribute);
+  const listed = personAttributeOptions(settlement, change.id, change.attribute, { part: change.part });
   if ('code' in listed) return { ok: false, code: listed.code };
   const seed = settlement._seed ?? settlement.id;
   if (seed == null || seed === '') return { ok: false, code: 'no_seed' };
   const attribute = String(change.attribute);
   const id = String(change.id);
   const options = 'options' in listed ? listed.options : [];
+  const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
+  const base = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id);
   let value;
   if (change.value !== undefined) {
     value = text(change.value);
     if (!options.includes(value)) return { ok: false, code: 'not_an_option' };
   } else {
     if (!options.length) return { ok: false, code: 'no_option' };
-    const ask = Number.isInteger(change.ask) && Number(change.ask) >= 0 ? Number(change.ask) : 0;
-    const stream = createPRNG(String(seed)).fork('town-edit').fork('attribute').fork(attribute).fork(id).fork(`ask-${ask}`);
+    const stream = base.fork(`ask-${ask}`);
     value = options[Math.floor(stream.random() * options.length)];
   }
   const people = list(settlement.npcs);
@@ -117,16 +193,46 @@ function apply(settlement, change) {
   const delta = [];
   /** @type {LeftLine[]} */
   const left = [];
+  // a very rare secret is read beside the hook and the wants (rareSecrets.js): asked again after the change
+  const rare = rareRowOf(card.secret);
   if (attribute === 'hook') {
-    // what is below the hook: a very rare secret whose holder's words read the hook (rareSecrets.js, `notHookWords`),
-    // asked again by the writer's own reading, draw-free; one that no longer stands is listed, not dealt again
-    const rare = rareRowOf(card.secret);
     card.plotHooks = [value];
     delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'plotHooks', cause: 'attribute_set' });
-    if (rare) {
-      const standing = rareRowsStandingFor(settlement, people, list(settlement.relationships), id, { seed: String(seed), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
-      if (!standing[rare.family].some((r) => r.key === rare.row.key)) left.push({ thing: { kind: 'person', id }, cause: 'secret_unfit' });
+  }
+  if (attribute === 'goal') {
+    const part = change.part === 'long' ? 'long' : 'short';
+    const chosen = /** @type {{ text: string, intent: Rec, crisisNote: string | null }} */ (goalCandidates(settlement, card, part).find((c) => c.text === value));
+    /** @type {Rec} */
+    const intent = { ...rec(rec(card.goal).intent) };
+    /** @type {Rec} */
+    const goal = { ...rec(card.goal), intent };
+    goal[part] = chosen.text;
+    intent[part] = chosen.intent;
+    card.goal = goal;
+    delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'attribute_set' });
+    if (part === 'short') {
+      // the crisis note the deal writes beside a crisis short, and takes away beside any other
+      const note = chosen.intent.family === 'CRISIS' ? chosen.crisisNote : null;
+      if (note && card.stressNote !== note) { card.stressNote = note; delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'attribute_set' }); }
+      else if (!note && 'stressNote' in card) { delete card.stressNote; delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'stressNote', cause: 'attribute_set' }); }
+      // below the short: the long, of another family; one that no longer fits is dealt again from the deal's own lines
+      // for the long, fitting the new short, on the change's own stream; none fitting: kept and listed
+      if (text(rec(intent.long).family) === chosen.intent.family) {
+        const longs = goalCandidates(settlement, card, 'long', chosen.intent.family);
+        if (longs.length) {
+          const stream = base.fork(change.value !== undefined ? `value-${value}` : `ask-${ask}`).fork('long');
+          const took = longs[Math.floor(stream.random() * longs.length)];
+          goal.long = took.text;
+          intent.long = took.intent;
+          delta.push({ op: 'change', thing: { kind: 'person', id }, field: 'goal', cause: 'goal_long_redealt' });
+        } else left.push({ thing: { kind: 'person', id }, cause: 'goal_unfit' });
+      }
     }
+  }
+  // one that no longer stands is listed, not dealt again (no writer deals one card's rare secret alone)
+  if (rare) {
+    const standing = rareRowsStandingFor(settlement, people, list(settlement.relationships), id, { seed: String(seed), worldLaw: resolveGenerationWorldLaw(null, rec(settlement.config)) });
+    if (!standing[rare.family].some((r) => r.key === rare.row.key)) left.push({ thing: { kind: 'person', id }, cause: 'secret_unfit' });
   }
   return { ok: true, settlement, delta, left };
 }

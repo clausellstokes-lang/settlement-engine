@@ -1,4 +1,4 @@
-# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below)
+# TOWN PEOPLE: STATE (TOWN PEOPLE 1, closed at `a6a31880bb68`; TOWN PEOPLE 2, closed at `6088c08e74be`; TOWN PEOPLE 3, closed at its line at `2ec480bfdc5d`; TOWN PEOPLE 4, closed near its line on push 24 below; TOWN PEOPLE 5 from push 26)
 
 A builder of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy). Branch `lane/town-people-2026-12-18`, made at
 `6a69553748aaf114db7a1b3745195acfa27b1fc9` (the tip of `lane/amend-2026-12-18`: the twelfth merge with AMEND 1's
@@ -24,6 +24,19 @@ political overlay, a measure first; (b) the security case), the goods roster's r
 push; then (P3), whose push ends the turn. Choice 22 (the very rare secret) is the town chair's to rule: until then the
 pass stays as built, and nothing is built on it or changed in it. Nothing of this lane changes what a newly forged town
 looks like.
+
+TOWN PEOPLE 5 (seated 2026-12-19 by the town chair's seating message, the same start file, sha256 matched) took the lane
+at `f294b11e82ed81644e9c4c5a50df1ca750fdb1c9`, read by name and equal, then fast-forwarded to its predecessor's STATE-only
+commit `92ffe27f3ecd` (push 25). THE TOWN CHAIR'S ORDER, newer than this STATE:
+(A) CHOICES 23, 25, 26, 27, 28 AND 29 STAND; CHOICE 24 (the security case) IS THE TWENTY-THIRD CHAIR'S TO READ, and
+`tests/domain/townEdit/addPersonReader.test.js` is changed by no one. (B) (P3)'s other eight attributes in the order
+goal, presentation, tie, secret, standing, temperament, title, name, each pushed alone, its full sha to the town chair;
+every key of the personality the site prints (the flaw among them) an attribute of its own or named here as carried
+under one; each option filtered by what stands above it; what stands below and no longer fits dealt again by the
+simulator's writer where it has one, on a stream keyed by the change, else listed in `left`; the name measured first
+(the stored lines that name a person, by kind of field, on the fourteen towns), the count sent before it is built.
+(C) a kind's hook on the saved row for the settings is not this lane's. (D) no line of the simulator's own writers,
+tables or draws changes; codes, never sentences.
 
 ## Pushes
 
@@ -61,7 +74,8 @@ looks like.
 23. (P3), FIRST PART: the framework of a person's attributes and THE HOOK: `1e8d423a41208d38a471186b4c4f92c0505c035f`,
     sent. The town chair read push 22 whole (02:39 UTC): IT STANDS; A1 IS CLOSED.
 24. THE CLOSE OF TOWN PEOPLE 4, near its line: STATE only, `f294b11e82ed`.
-25. The town chair's word of 02:52 UTC written into the RESUME PLAN (5b): STATE only, this push.
+25. The town chair's word of 02:52 UTC written into the RESUME PLAN (5b): STATE only, `92ffe27f3ecd`.
+26. TOWN PEOPLE 5: (A) written; (P3) THE GOAL: this push, its full sha sent to the town chair.
 
 ## THE DOOR AND THE DELTA, IN PLAIN WORDS (enough to add a kind of change from this file alone)
 
@@ -184,6 +198,22 @@ person's own left out. The delta: the person's `plotHooks` changed, `attribute_s
 whose holder's words read the hook (`notHookWords`), asked again by the writer's own reading (`rareRowsStandingFor`);
 one that no longer stands is listed in `left` as `secret_unfit`, not dealt again. NOT YET BUILT (`not_built`): the
 other eight, in the order above.
+
+BUILT (TOWN PEOPLE 5): THE GOAL. A goal has two parts, the season's (`short`) and the life's (`long`); the change and the
+lister take the part (`{ ..., attribute: 'goal', part }`, `personAttributeOptions(s, id, 'goal', { part })`; 'short'
+when absent; any other word `unknown_part`); `current` is that part's text. ITS OPTIONS: the lines the deal draws from
+(`goals.js :: familyCandidates` for that part, the drawn families alone, a line the deal marks refused left out, the law
+face's long pursuit read as the deal reads it), filtered as the deal filters: no goal any other person prints (either
+part, held form) nor the person's own two; THE LONG NEVER OF THE SHORT'S FAMILY (two goals, two families); a want of a
+refused cluster (`conviction`, `duty`) only where the simulator's own post-pass (`refuseWantsBesideSecrets`, every other
+person kept) would not refuse it beside the person's secret. Each option is the written text (the reflexive slot filled
+by the person's form). The intent follows the text (`intentKeyOf`). The law's pursuit roll and the uncanny roll are the
+deal's rolls, not its pools: never offered. BELOW THE SHORT: the crisis note (`stressNote`), written beside a crisis
+short as the deal writes it and taken away beside any other; THE LONG, where it shares the new short's family, DEALT
+AGAIN from the long's own options under the new short, on the change's stream (the attribute's stream forked
+`value-<text>` or `ask-<n>`, then `long`), a second delta line `goal_long_redealt`; none fitting, the long kept and
+`goal_unfit` in `left`. Below either part: a very rare secret asked again as after the hook (`secret_unfit`). The delta:
+`change` of the person's `goal` (`attribute_set`), and `stressNote` where it moves.
 
 HOW ANOTHER KIND CALLS THE ADD AND THE REMOVAL (the chair's word of 21:56 UTC): import the default export of
 `addPerson.js` or `removePerson.js` and call its `apply(settlement, change)` on the copy of the record the door handed
@@ -324,6 +354,7 @@ receipt's page prints its checks and counts, never a finding's evidence.
 | A1's REST, THE POLITICAL OVERLAY (TOWN PEOPLE 4): 24 chained adds on each of the fourteen towns: R1 at every add; some newcomer carries the overlay's secret, its frame naming a person of the town; some its presentation; no newcomer's secret one another holds | `tests/domain/townEdit/addPersonOverlay.test.js` (about 6 s) | RED at `2ec480bfdc5d` (no newcomer carries the frame) | the secret not written: red; the presentation not written: red; the held secrets emptied: red (a repeated secret on the thorp); sha `65c08ebbda6b8341` before and after |
 | THE MERGE'S SECRET LINES AND THE MISFIT SETTLE, for the newcomer: over the same 336 adds, each asked again of the newcomer moves nothing; `secret_repeated` listed once, pinned | `tests/domain/townEdit/addPersonOverlay.test.js` (its second case, and the pin in its first) | RED at push 20's tree (`86d2c87b5a4b`): 2 moved (the misfit settle, the hills village; the merge, the riverside town) | the merge's secret not kept: red (the pin); the settle not run: red; `secret_repeated` not listed: red (a repeated secret); sha `c922e87db92a2974` before and after |
 | (P3) THE HOOK: on the fourteen towns, every fifth person: listed drawing nothing (twice the same, the town frozen), none another holds, none the person's own; a chosen option and an ask through the door change only the hook (R1), the delta one line; the same ask twice the same, one the lister gives; X-48 (each of the looks, the tell, the speech: `never_offered`, from the lister and the kind); refusals; canon | `tests/domain/townEdit/personAttribute.test.js` (about 10 s) | the file does not load at `48b8ecf36a1e` (no module) | the others' hooks not held: red; the person's own not left out: red; no delta line: red; sha `f1524d68aa312e01` before and after |
+| (P3) THE GOAL: on the fourteen towns, every fifth person, both parts: listed drawing nothing (twice the same, the town frozen), the current the part's text, none another prints, neither of the person's own; a chosen option and an ask through the door: R1, the first delta line `attribute_set`, every line on the person, the intent's family set, two families after; a long dealt again only with `goal_long_redealt` (some are), else the other part kept; the simulator's post-pass refuses nothing beside the secret; the same ask twice the same; `unknown_part`; the default part the short | `tests/domain/townEdit/personAttributeGoal.test.js` (about 13 s) | RED at `f294b11e82ed` (`not_built`) | the others' goals not held: red; the long's family not excluded: red; the long not dealt again: red; the post-pass trial taken out: red; sha `f140f65e12a3194c` before and after (taken before the one type of a local the strict gate asked; no behaviour) |
 | A1's SECURITY CASE: a reader's projection of a newcomer shows no field a born card of its veil class does not, as written above | `tests/domain/townEdit/addPersonReader.test.js` (about 4 s) | a case of a built kind: no red on the base, its red is the plant's | the newcomer's house's veil bit written false: red (the city's newcomer of a veiled house shown public); sha `65c08ebbda6b8341` before and after. NOT REACHED: a membership's own veil bit written false reds nothing (no public house of the fourteen towns backs a veiled power) |
 
 NOT REACHED ON THE FOURTEEN TOWNS, each now held by a case on a record made for it: the handler rule moving no other
@@ -689,6 +720,15 @@ battery already found at birth) and nothing else. Told to the chair.
 29. (TOWN PEOPLE 4, P3) The attributes are built one by one, not in the order of the list: the hook first (the
     shortest reach below it; N-96 (b), a choice of order).
 
+30. (TOWN PEOPLE 5, P3) The goal is ONE attribute with two parts chosen by `part`, not two attributes: `PERSON_ATTRIBUTES`
+    keeps the site's order unchanged.
+31. (TOWN PEOPLE 5, P3) A long that no longer fits under a new short is dealt again by an even draw among the long's
+    options (the deal's own candidates, filtered as it filters), not by the deal's family weighting: the weighted draw
+    (`drawVantage`) is not exported, and exporting it is a line of the simulator's file (the town chair's (D)). The
+    deal's floor is not exported either: none fitting is `goal_unfit` in `left`.
+32. (TOWN PEOPLE 5, P3) The GR1 rungs that let a WORDING held once by someone apart stand are not read: an option is any
+    candidate whose TEXT nobody else prints (the stored goals carry no wording to compare).
+
 THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19): CHOICES 15, 16, 17, 18, 19, 20, 21 AND
 22 ALL STAND (22 as TC-1 point 2 amended it; that amendment WITHDRAWN at 02:26 UTC, so 22 stands as written).
 
@@ -731,6 +771,11 @@ THE TOWN CHAIR'S RULINGS OF THE CHOICES (TC-1 point 3, 02:02 UTC on 2026-12-19):
   49 -> 50 whole-src, one site: `src/domain/townEdit/personAttribute.js`, the root of an ask for another option; the
   title moved with them.
 
+## SIGNED BY THE SEAT (N-96), TOWN PEOPLE 5
+
+- `tests/domain/townEdit/personAttribute.test.js`, the `not_built` sweep: old, every attribute but `hook`; new, every
+  attribute but `hook` and `goal`; cause, the goal built.
+
 ## NEW STORED KEY (D2, ruled by the chair; the owner's to strike)
 
 - `townEditCounters` on the town's record: `{ person: <the next number> }`, the counter of D2. Nothing else is
@@ -756,15 +801,15 @@ None.
 
 ## RESUME PLAN
 
-TOWN PEOPLE 4 CLOSED near its line on push 24. A successor on another account starts here alone.
+TOWN PEOPLE 4 CLOSED near its line on push 24; TOWN PEOPLE 5 holds the lane. A successor on another account starts here alone.
 1. `git fetch origin lane/town-people-2026-12-18` and stand at its tip; `npm ci`.
 2. Run the cases by name: `sh scripts/gate-tail.sh npx vitest run tests/domain/townEdit/door.test.js
    tests/domain/townEdit/proof.test.js tests/domain/townEdit/addPerson.test.js tests/domain/townEdit/removePerson.test.js
    tests/domain/townEdit/addPersonRebirth.test.js tests/domain/townEdit/addPersonAllegiance.test.js
    tests/domain/townEdit/addPersonPasses.test.js tests/domain/townEdit/addPersonOverlay.test.js
    tests/domain/townEdit/addPersonReader.test.js tests/store/townEditSession.test.js
-   tests/build/townEditSessionLazy.test.js tests/components/townEditRemoveRender.test.jsx` (12 files, 74 green, about
-   two minutes).
+   tests/build/townEditSessionLazy.test.js tests/components/townEditRemoveRender.test.jsx
+   tests/domain/townEdit/personAttribute.test.js tests/domain/townEdit/personAttributeGoal.test.js` (14 files).
 3. Read the twenty-third chair's file (`docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md` on
    `lane/chair-2026-11-08`) for entries after Z-11 naming TOWN PEOPLE, and the town chair's record
    (`lane/town-chair-2026-12-19`). Messages go to the town chair's session, named in the seat's seating message; the
@@ -773,7 +818,7 @@ TOWN PEOPLE 4 CLOSED near its line on push 24. A successor on another account st
 4. DONE: the door (P0, D-1, D-2); the add (P1) with A2, A4 and 5c; THE REMOVAL (R-1 to R-10 and its cases); the
    measure 5d and the quarrels' pin; (P2) THE WORKING COPY; choice 14's two bounds; A1 WHOLE (the table; the hidden
    allegiance; the passes after the goals; THE POLITICAL OVERLAY; THE SECURITY CASE); A3; the goods roster's row.
-4a. DONE since: (P3)'s FIRST PART (the framework and the hook); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
+4a. DONE since: (P3)'s FIRST PART (the framework and the hook); THE GOAL (TOWN PEOPLE 5); TC-1 point 2 ruled, nothing built; the overlay's two things owed (the rate; the merge's secret lines
    and the misfit settle, built).
 5. NEXT, (P3)'s REST, in `personAttribute.js` (read its head and the (P3) paragraph above): for each attribute still
    `not_built`, one lister (drawing nothing, from the pool the simulator draws from, filtered as it filters; the
@@ -781,8 +826,8 @@ TOWN PEOPLE 4 CLOSED near its line on push 24. A successor on another account st
    `factionLeaderSecret.js`, `goals.js`, `ties.js`) added to `LISTERS`, and its step in `apply`; what is below kept
    where it still fits and dealt again by the simulator's own writer where it does not, each in the delta; where the
    simulator has no writer for one line alone, listed in `left`; NEVER the looks, the tell or the speech; a re-birth
-   never draws again what the maker chose (choice 14's bound (a)). SUGGESTED ORDER by reach below: `goal` (nothing
-   below), `presentation` (below: the very rare secret's exclusion, the pairs' pass), `tie` (below: the goal; the
+   never draws again what the maker chose (choice 14's bound (a)). THE TOWN CHAIR'S ORDER (binding): `goal` (DONE),
+   `presentation` (below: the very rare secret's exclusion, the pairs' pass), `tie` (below: the goal; the
    prominent tie), `secret` (below: the presentation drawn from it, the want refusal, the rare pass), `standing`,
    `temperament` (below: the secret's fit, the presentation's line), `title`, `name` (every line naming the person:
    the removal's own walk of names shows the reach). Each attribute pushed alone with its case (red first: the
