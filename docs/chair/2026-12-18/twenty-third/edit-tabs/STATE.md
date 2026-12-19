@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 2, closed at its line after J4a)
+# EDIT TABS: STATE (EDIT TABS 3, after J4b part one)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -10,6 +10,10 @@ EDIT TABS 2, the successor (security class by guarantee), seated 2026-12-18 at a
 (read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `bb9f9209` (sha256 `53f5e946...47f2`, matched), with
 EDIT TABS 1's start file, Z-1 to Z-10 and the chair's word of 23:21 UTC in its seating message (six things newer than this STATE,
 written into the sections below where they bind).
+
+EDIT TABS 3, the successor (security class by guarantee), seated 2026-12-19 at about 02:40 UTC from `dd71474ad11adb67056b3e9b3a71394204f963ad`
+(read by name, equal), by `START-SUCCESSOR.txt` on the chair's record at `ddc9a098` (sha256 `53f5e946...47f2`, matched), with EDIT
+TABS 1's start file, the two seating messages before its own, Z-1 to Z-12 and the chair's word of 02:38 UTC in its seating message.
 
 ## Where the lane stands
 
@@ -43,6 +47,13 @@ written into the sections below where they bind).
   (`src/components/editKit/editKitState.js` reads which people hold a secret to draw "Hide all secrets"; it prints nothing); the
   file is classed by one row (SIGNED BY THE SEAT below, named to the chair). Then by name green: every case of these tabs,
   `editPageNameOnly`, every kit case file (`editKitSwitch` 14 and `editKitSwitchWriter` 2 among them): 38 files, 301 cases; lint clean.
+- UNIT J4b PART ONE (the chair, 02:38 UTC on 2026-12-19; EDIT TABS 3): the page's lane `lane/edit-page-2026-12-18` at
+  `56336a0c0b40` (the Sharing form's unit U4-P; by label: the Sharing form draws the switch by the kit's one reading, and a press
+  of it is one update of the row) taken by a plain merge, no file met by hand, no file of the page's or the kit's changed. By name
+  green: every case of these tabs, `editPageNameOnly` with its G-P1 cases (run, none skipped), `editPageSwitch` (15), every
+  `editPage*` security file, the page's case files the merge brings or changes, every kit case file: 45 files, 392 cases; lint
+  clean on the merge's files. EDIT TABS 2's census row of J4a READ BY THE CHAIR AND STANDS (02:38 UTC); the other choices
+  for striking stand as built until its word.
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -541,24 +552,26 @@ Nothing.
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT TABS 2 CLOSED AT ITS LINE (its context past two thirds; the chair's word of 02:21 UTC: J4a alone, then close, the chair seating
-a successor for J4b). DONE AND PUSHED: every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
-`20779f458d80` and its closing tip by J4a; the page at `71682996059e` (J1). J2 and J3, measures by message only: sent; nothing of them
-is in any pushed file and none goes into one.
+EDIT TABS 3 at work. DONE AND PUSHED: every tab of the start file's list ((1) to (6)); the kit merged at `5a6caddf`, `13461adbe3b4`,
+`20779f458d80` and its closing tip by J4a; the page at `71682996059e` (J1) and at `56336a0c0b40` (J4b part one). J2 and J3, measures
+by message only: sent; nothing of them is in any pushed file and none goes into one.
 
-1. `npm ci`. By name, all green (38 files, 301 cases): every `tests/security/editTabs*.test.jsx`, `tests/security/editPageNameOnly.test.jsx`,
-   every `tests/security/editKit*` and `tests/components/editKit*` file.
-2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-10 that name EDIT TABS, in
+1. `npm ci`. By name, all green (45 files, 392 cases): every `tests/security/editTabs*.test.jsx`, every `tests/security/editPage*`
+   file (`editPageNameOnly` with its G-P1 cases, `editPageSwitch` 15), every `tests/security/editKit*` and `tests/components/editKit*`
+   file, and the page's files `tests/ui/galleryImportHidden`, `galleryVisitorGuarantee`, `makerDescriptionPaper`,
+   `tests/lint/launchPillHostWrap.walker`.
+2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the Z entries newer than Z-12 that name EDIT TABS, in
    `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`. Binding so far, recorded above: rule (m); G-T7; no section or
    tab eye; held-back cards keep their eyes as built; the War and Faith tabs stay as they are; names held for the owner.
-3. J4b, ON THE CHAIR'S WORD ONLY (its message names two shas): one plain merge of the page's commit (the Sharing form's last piece)
-   and one of the server's commit (the readers' page following the server) into this lane, each a merge commit of its own. A file
-   of the server's lane met by hand: STOP, name it to the chair, change nothing. A file of the page met by hand: settled so both
-   sides' lines stand, as J1 did, named FOR THE MERGER. Then ONE AGREEMENT CASE over the three layers (the maker's eye, the read,
-   the readers' page), by the table the chair sends by message with the two shas, red first with a plant; nothing of J2 or J3 goes
-   into a pushed file (security class by guarantee: a pushed file says WHAT is guaranteed, never HOW). By name green as in point 1,
-   with the two lanes' own cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the
-   chair the full sha pasted from the command's output.
-4. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
+3. J4b PART TWO, ON THE CHAIR'S WORD ONLY (its message names the server's sha and sends the table): one plain merge of the server's
+   lane (`lane/edit-mode-2026-12-17`) at that sha. A file of the server's lane met by hand: STOP, name it to the chair, change
+   nothing. Then ONE AGREEMENT CASE over the three layers (the maker's eye, the read, the readers' page), by the table the chair sends
+   by message, red first with a plant; nothing of J2, J3 or the table beyond the case itself goes into a pushed file (security
+   class by guarantee: a pushed file says WHAT is guaranteed, never HOW). By name green as in point 1, with the server's lane's own
+   cases; lint clean; push alone (`git push origin HEAD:refs/heads/lane/edit-tabs-2026-12-18`); send the chair the full sha pasted
+   from the command's output.
+4. THE PAGE'S NEXT UNIT (a small change of the History tab's annals, with pictures): taken by a plain merge only when the chair
+   names its sha.
+5. Pictures, if a later unit asks for them: the road of the README in `pictures/` (a paid mock sign-in in `settlement_mock_auth`;
    forge; "Save to Library"; the town's page; the tab's group then the tab; the bookmark's "Edit" by a dispatched click, inside
    `.lk-dr-row__more` where that menu shows; a hide STAGED in the saved entry's `gallery_member_overrides`), from the built site.
