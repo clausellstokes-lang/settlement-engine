@@ -951,9 +951,35 @@ EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below wh
   (C) `editPagePreview`'s census line (the jump field a section link), signed. (R) R1 the jump id by the list's place (corrected
   once, see UNIT R1), R2 the `NOT_A_POWER` row (signed), R3 named (red by the page's ruling). (READY) the runs above (UNIT READY).
   THE LANE IS READY FOR THE MERGER: it merges this lane at its tip with FOR THE MERGER in hand.
-  OPEN, ONLY ON THE CHAIR'S WORD AFTER READY: (M3) a plain merge of the combined copy at a sha the chair names; unit P's pictures;
+  (M3) ORDERED by the chair's message of 08:19 UTC: one plain merge of `lane/fifth-join-2026-12-13` at `8b5130350a1a` (round six);
+      SettlementDetail.jsx met in two import lines, neither side taken; tests/security whole in three shards. IN HAND (see UNIT M3).
+  OPEN, ONLY ON THE CHAIR'S WORD: unit P's pictures;
       one row of the agreement case (the preview's answer, both ways, equals the readers' answer right after an update).
   HELD, NOT THIS LANE'S: one row held for the server's unit (B), by message only.
+
+FIRST AFTER THE MERGE (the owner's orders of 2026-12-19, by the chair's messages of 07:52, 07:57, 08:01 and 08:16 UTC; BUILD NONE OF IT
+until the chair's word; built after the merge by this seat or its successor):
+  (a) THE BOOKMARK HOLDS A PAGE'S ACTIONS. On the Sharing form "Share" / "Update shared page", "Preview as reader" and "Stop sharing"
+      move into the bookmark's Actions and leave the form. On the quill's editing page "Save" and "Cancel" likewise. The ways of
+      sharing, "Hide all secrets" and the Description stay on the page. Every action in the bookmark is drawn alike (no gold blot).
+      Questions and failure lines show on the page, at its head. An action keeps its words and its states. One order: the action that
+      commits first, the one that leaves last. Built by the one general way in DossierRail.jsx that the adding pages' builder builds
+      first (lane/town-pages-2026-12-19, its unit (B2)).
+  (b) "Edit" LEAVES THE BOOKMARK EVERYWHERE. On the maker's own saved page the eye, the quill and the plus are drawn always, exactly as
+      Edit mode draws them today; nothing new is drawn.
+  (c) THE OWNER'S RULE (08:00 UTC, in place of both earlier forms): THE ACTIONS IN THE BOOKMARK MATCH THE PAGE THEY ARE ON. The share
+      line stands ONLY in the bookmark of the Sharing form (the Community tab's Sharing): there it reads "Share" until the settlement is
+      shared and "Update shared page" after; always drawn there; pressable also when nothing changed; with "Preview as reader" and
+      "Stop sharing" as in (a). On every other page the bookmark holds no "Share" and no "Update shared page": the reading pages' line
+      "Share" of today is removed, and a maker reaches Sharing through the Community tab. An action of the whole settlement that has
+      no page of its own stays where it stands today.
+  (d) IN THE BOOKMARK A SECTION LINK SHOWS THE SECTION'S NAME AND NOTHING ELSE. A count or a note that the page's head carries after
+      its name ("Economic flows (3 active)", "Current tensions (2)") is not drawn in the bookmark's "Jump to", on the desk's list and in
+      the phone's field alike. The head on the page itself keeps its words. MEASURE FIRST: one table, by page of the dossier, of every
+      section link whose words differ from its head's name; then the smallest change in src/components/organic/SectionList.jsx, where
+      the link's words are read; a case red first; the cases that pin a link's words re-aimed by name, none weakened.
+  (a) and (c) are SECURITY CLASS: the chair reads them before they merge; the Sharing form's guarantees stand as they are, its cases
+  are re-aimed and none is weakened.
 
 
 (HISTORY BELOW: EDIT TABS 4's plan. Its (a), (b), (c) and (e) are DONE by EDIT TABS 5 as above (L4 pushed green, the server's kinds
