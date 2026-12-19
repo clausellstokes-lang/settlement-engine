@@ -45,6 +45,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
+import { TYPED_NAME_MAX } from '../../src/domain/townEdit/addPerson.js';
 
 beforeAll(() => {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -98,6 +99,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     const { container, onClose } = drawPage(settlement, `person:${galleryMemberKey(person)}`, kit);
 
     const hooks = await waitOptions(container, 'hook');
+    expect(container.querySelector('[data-town-part="name"] input').maxLength, 'the name field keeps the door\'s limit').toBe(TYPED_NAME_MAX);
     expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title', 'Constraint']);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
     expect(container.querySelector('[data-town-constraint]'), 'the link stands while no step waits').not.toBeNull();
@@ -168,6 +170,8 @@ describe('a new person is the same page', () => {
     expect(sectionsOf(container)).toEqual(['Role', 'Institution', 'Name']);
     const role = container.querySelector('select[aria-label="Role"]');
     await waitFor(() => expect(role.disabled).toBe(false), { timeout: 60_000 });
+    // (D) the name field keeps the limit the door refuses at (the twenty-third chair, 12:28 UTC)
+    expect(container.querySelector('input[aria-label="Name"]').maxLength).toBe(TYPED_NAME_MAX);
     fireEvent.change(role, { target: { value: 'the innkeeper' } });
     fireEvent.change(container.querySelector('input[aria-label="Name"]'), { target: { value: 'Wenna Hartley' } });
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));

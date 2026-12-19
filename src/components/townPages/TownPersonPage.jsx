@@ -79,7 +79,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const held = useStore((s) => s[TOWN_EDIT_KEY] || null);
   const fresh = kind === 'person';
   const [personKey, setPersonKey] = useState(/** @type {string | null} */ (fresh ? null : String(kind).slice('person:'.length)));
-  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[] }} */ (null));
+  const [domain, setDomain] = useState(/** @type {null | { options: Function, roles: string[], nameMax: number }} */ (null));
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (null));
@@ -114,7 +114,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     import('../../domain/density/densityCreateBoundary.js')
       .then((boundary) => boundary.loadGenerationLawPayloads())
       .then(() => Promise.all([import('../../domain/townEdit/personAttribute.js'), import('../../domain/townEdit/addPerson.js')]))
-      .then(([attributes, adding]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles() }); })
+      .then(([attributes, adding]) => { if (live) setDomain({ options: attributes.personAttributeOptions, roles: adding.addablePersonRoles(), nameMax: adding.TYPED_NAME_MAX }); })
       .catch(() => { if (live) setOpenFault('door_unavailable'); });
     return () => { live = false; };
   }, []);
@@ -248,7 +248,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
         {current && <p className="tp-name tp-current">{words(current)}</p>}
         {key === 'name' ? (
           <p className="tp-act tp-typed">
-            <input className="lk-search" value={typed} maxLength={80} aria-label={W.name} onChange={(e) => setTyped(e.target.value)} />
+            <input className="lk-search" value={typed} maxLength={domain?.nameMax} aria-label={W.name} onChange={(e) => setTyped(e.target.value)} />
             <Button variant="secondary" size="sm" disabled={working || !typed.trim()} onClick={() => pick('name', typed)}>{W.rename}</Button>
           </p>
         ) : listed && listed.options.length > 0 && (
@@ -314,7 +314,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
             ))}
             {fresh && !card && section('name', W.name, (
               <>
-                <p className="tp-act tp-typed"><input className="lk-search" value={typed} maxLength={80} aria-label={W.name} onChange={(e) => setTyped(e.target.value)} /></p>
+                <p className="tp-act tp-typed"><input className="lk-search" value={typed} maxLength={domain?.nameMax} aria-label={W.name} onChange={(e) => setTyped(e.target.value)} /></p>
                 <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !role || !domain} onClick={add}>{W.add}</Button></p>
               </>
             ))}
