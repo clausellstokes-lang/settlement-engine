@@ -1357,3 +1357,8 @@ town chair's bounds rules otherwise.
     AS THE CHAIR'S SIGNING UNDER TC-17 (N-96 (a) gives a seat no signing power); its comment to read "signed by the
     twenty-third chair at 18:45 UTC on 2026-12-19 (TC-17)" in the builder's next push; no other line. (PC) joins the town
     merge with the rest of the pages' lane. Sent to TOWN PAGES 6 as an interrupt.
+- **TC-74 THE CHAIR CORRECTS ITS REASON; THE ROW'S RULING STANDS** (written 18:51 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 18:51 UTC: its 18:45 reason misnamed N-96 (a); the builder's citation is COMMON-TWENTIETH point
+    16 (a), which releases a register's row for a FILE a unit adds or moves. The row is a verdict on a new SITE in an
+    existing readers' file, so TC-17 governs, as the town chair read it. THE CHAIR SIGNS THE ROW AS IT STANDS, FOR THE
+    MERGER; only its comment changes as already ordered. Nothing new for the builder.
