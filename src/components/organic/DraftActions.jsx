@@ -130,6 +130,13 @@ export default function DraftActions({ draft, reveal }) {
       <li className="lk-dr__act lk-dr__act--draft lk-dr__act--save" data-draft-action="save">
         <SaveToLibraryButton settlement={settlement} canSave={canSave} isMobile={isMobile} onSignIn={onSignIn} as={BoxSave} />
       </li>
+      {/* EDIT MODE'S LINE, SIGNED OUT (EDIT KIT 1, unit K1; the design's point (1)): "Edit" opens the sign-in pop-up as the save
+          does; signed in, a town not yet saved has no Edit line (Edit mode keeps its words on the saved row). */}
+      {anon && (
+        <li className="lk-dr__act lk-dr__act--draft" data-draft-action="edit">
+          <ActionLine words="Edit" onClick={() => onSignIn?.()} />
+        </li>
+      )}
       {shareId && (
         <li className="lk-dr__act lk-dr__act--draft" data-draft-action="share">
           <ActionLine words={SHARE} hint={SHARE_HINT} onClick={() => navigate('settlements', { params: { id: shareId }, search: SHARE_ON_ARRIVAL })} />

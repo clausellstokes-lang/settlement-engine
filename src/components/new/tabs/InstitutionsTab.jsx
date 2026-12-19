@@ -129,6 +129,11 @@ function House({ entry, ctx, kind, runAddress }) {
   const applyUserEditAction = useStore((s) => s.applyUserEditAction);
   const revertUserEditAction = useStore((s) => s.revertUserEditAction);
   const [editingBacks, setEditingBacks] = useState(false);
+  // EDIT TABS 2, unit (6): the house's eye by the veil's own address, first in its lead line in Edit mode, last out of it; no
+  // quill (what is in an institution is never edited, Z-5 point 7); inert on every page but the maker's own
+  const { editing } = useEditKit();
+  const houseAddress = cardPartAddress('institution', inst);
+  const houseMarks = houseAddress ? <PartMarks address={houseAddress} label={label} eye /> : null;
   const index = fabric ? -1 : roster.indexOf(inst);
   const mayEditBacks = !fabric && canAuthor && editMode && index >= 0 && powers.length > 0;
   const title = card.isCustom ? 'Your custom content' : card.badge.title;
@@ -164,9 +169,9 @@ function House({ entry, ctx, kind, runAddress }) {
   return (
     <div ref={focusRef} className="lk-houses-at">
       <Entry id={entityAnchor('institution', inst)} testId="institution-card" className="lk-houses-entry"
-        name={<><span title={title}>{label}</span>{card.isCustom
+        name={<>{editing && houseMarks}<span title={title}>{label}</span>{card.isCustom
           ? <span className="lk-houses-mark">✦</span>
-          : (card.badge.label && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}</>}
+          : (card.badge.label && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
         kind={runAddress ? <span id={runAddress}>{kind}</span> : kind}
         todayStripe={card.isCustom ? GOLD_DEEP : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
@@ -370,3 +375,4 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
 }
 
 export default React.memo(InstitutionsTab);
+import PartMarks from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; // EDIT TABS 2, unit (6): each house's eye through the kit; at the end of the file, so no cited line moves

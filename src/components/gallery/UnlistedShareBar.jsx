@@ -49,7 +49,7 @@ export default function UnlistedShareBar({
         </span>
       )}
       <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic' }}>
-        It stays the same until you make a new link, and it shows the settlement as it changes.
+        It stays the same until you make a new link, and it shows the settlement as of your last update.
         Players who open this link do not see what the settlement hides by default, such as criminal institutions.
       </span>
       {onLive && (

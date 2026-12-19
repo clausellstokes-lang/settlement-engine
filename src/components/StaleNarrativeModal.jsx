@@ -22,7 +22,7 @@ import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { CREDIT_COSTS } from '../store/creditsSlice.js';
 import { t } from '../copy/index.js';
-import { INK, MUTED, SECOND, BORDER, CARD, CARD_HDR, GOLD, GOLD_DEEP, sans, FS } from './theme.js';
+import { INK, MUTED, SECOND, BORDER, CARD, CARD_HDR, GOLD, sans, FS } from './theme.js';
 import IconButton from './primitives/IconButton.jsx';
 import useDialogFocusTrap from './primitives/useDialogFocusTrap.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -125,9 +125,10 @@ export default function StaleNarrativeModal({
               padding: '10px 12px',
               // THE INK BLOTS (LOOK BUTTONS 1, U7): the main action's gold, a blot once the late sheet arrives
               '--blot-ink': GOLD,
-              background: `var(--blot-fill, ${GOLD})`,
-              border: `1px solid var(--blot-line, ${GOLD_DEEP})`,
-              color: INK, fontFamily: sans,
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              background: 'var(--blot-fill, transparent)',
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': INK, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
           >
@@ -151,9 +152,10 @@ export default function StaleNarrativeModal({
               padding: '10px 12px',
               // THE INK BLOTS (LOOK BUTTONS 1, U7): an ordinary action, the sepia ink and its words
               '--blot-ink': 'var(--oc-btn-blotsepia)',
-              background: 'var(--blot-fill, var(--oc-btn-blotsepia))',
-              border: '1px solid var(--blot-line, var(--oc-btn-blotsepia))',
-              color: 'var(--oc-btn-blotsepiaink)', fontFamily: sans,
+              // BLOT EACH 1 (B3): no line and no fill until the late sheet; the words in the body's ink until then
+              background: 'var(--blot-fill, transparent)',
+              border: '1px solid var(--blot-line, transparent)',
+              '--blot-words': 'var(--oc-btn-blotsepiaink)', color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans,
               cursor: 'pointer', textAlign: 'left',
             }}
           >

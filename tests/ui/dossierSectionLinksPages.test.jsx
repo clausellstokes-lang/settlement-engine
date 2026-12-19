@@ -1,0 +1,114 @@
+/** @vitest-environment jsdom */
+/**
+ * J6, THE SECTION LINKS ON EVERY DOSSIER PAGE (EDIT TABS 3; the chair's order of 04:19 UTC on 2026-12-19, by the owner's words of that
+ * night: "So every dossier page should have the section links in the bookmark as well", "And a common section link called Tabs which
+ * shoots it to the very top", "Tabs should be renamed to pages"). On the real dossier of two stored test towns, as the maker's page,
+ * a private link's reader's page and a Gallery settlement's page: Institutions lists one entry a category run, by the word the page
+ * prints on the run's first card; NPCs one entry a group, by its printed label and count; a page that draws no heading (Outlook)
+ * lists "Pages" alone. The list names nothing the page does not draw: every entry is a run or a group that very page draws, and a
+ * group the page stops drawing (the filter) takes its entry with it.
+ */
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { act } from 'react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(mocks.store);
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => mocks.store;
+  return { useStore };
+});
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import OutputContainer from '../../src/components/OutputContainer.jsx';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { TOP_LABEL } from '../../src/components/organic/SectionList.jsx';
+import TOWNS from '../fixtures/surveyFinalTowns.json';
+
+function store(town) {
+  return { settlement: town, aiSettlement: null, setAiSettlement: vi.fn(), clearAiSettlement: vi.fn(), regenSection: vi.fn(), requestNarrative: vi.fn(), getCost: vi.fn(() => 0), creditBalance: 0, aiLoading: false, aiRegenerating: false, aiError: null, aiProgress: '', aiPartialFailure: null, aiViolations: null, clearAiViolations: vi.fn(), lastRegenerationDelta: null, clearLastRegenerationDelta: vi.fn(), showNarrative: false, setShowNarrative: vi.fn(), savedSettlements: [{ id: 's1', settlement: town }], campaigns: [], eventLog: [], systemState: null, pinNpc: vi.fn(), unpinNpc: vi.fn(), queueEdit: vi.fn(), applyUserEditAction: vi.fn(), revertUserEditAction: vi.fn(), focusEntity: vi.fn(), editMode: false, phase: 'draft', auth: { tier: 'premium' }, isElevated: () => false, isSettlementClockBound: () => false, userPrefs: { tableViewOpen: false }, setUserPref: vi.fn() };
+}
+
+beforeAll(() => {
+  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  if (!window.requestAnimationFrame) window.requestAnimationFrame = (f) => setTimeout(() => f(Date.now()), 0);
+  if (!window.cancelAnimationFrame) window.cancelAnimationFrame = (id) => clearTimeout(id);
+});
+afterEach(cleanup);
+
+const towns = {};
+function town(seed, reader) {
+  const key = `${seed}:${reader}`;
+  if (!towns[key]) {
+    const row = TOWNS.find((t) => t.seed === seed);
+    const t = generateSettlementPipeline(row.config, null, { seed, customContent: {} });
+    towns[key] = reader ? withPublicProse(t, composePublicProse(t)) : t;
+  }
+  return towns[key];
+}
+const FACES = {
+  maker: (t) => <OutputContainer settlement={t} readOnly saveId="s1" rail={{ save: { id: 's1', name: t.name, aiData: {} }, handlers: { onExport: vi.fn(), onEdit: vi.fn(), onShare: vi.fn() } }} />,
+  link: (t) => <OutputContainer settlement={t} readOnly playerView />,
+  gallery: (t) => <OutputContainer settlement={t} readOnly playerView rail={{ visit: { acts: [] } }} />,
+};
+async function open(seed, face, group, tab) {
+  const t = town(seed, face !== 'maker');
+  mocks.store = store(t);
+  const { container } = render(FACES[face](t));
+  await waitFor(() => { if (!container.querySelector(`#sf-group-${group}`)) throw new Error('no group'); });
+  fireEvent.click(container.querySelector(`#sf-group-${group}`));
+  await waitFor(() => { if (!container.querySelector(`#sf-tab-${tab}`)) throw new Error('no tab'); });
+  fireEvent.click(container.querySelector(`#sf-tab-${tab}`));
+  await waitFor(() => { const p = container.querySelector(`#sf-panel-${tab}`); if (!p || (p.textContent || '').length < 20) throw new Error('wait'); }, { timeout: 15000 });
+  await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+  return container;
+}
+const listOf = (c) => [...c.querySelectorAll('.lk-sl-list a')].map((a) => [a.getAttribute('href'), a.textContent]);
+const column = (c) => c.querySelector('.lk-sl-column');
+
+describe('J6: THE LIST ON THE PAGES THAT HAD NONE', () => {
+  for (const seed of ['dp-metropolis-4', 'dp-thorp-2']) {
+    for (const face of ['maker', 'link', 'gallery']) {
+      test(`${seed}, ${face}: Institutions lists each category run the page draws, by the word it prints, and nothing else`, async () => {
+        const c = await open(seed, face, 'systems', 'institutions');
+        // each run the page draws: a card that prints its category's word, or the fabric's roll under its own label
+        const drawn = [...column(c).querySelectorAll('section.lk-entry[id^="dossier-institution-"], section.lk-entry[id^="institutions-run-"]')]
+          .map((card) => [`#${card.id}`, card.id.startsWith('institutions-run-')
+            ? card.parentElement.previousElementSibling.querySelector('.lk-group__text').textContent
+            : (card.querySelector(':scope > .lk-entry__key')?.textContent || '').trim()]).filter(([, w]) => w);
+        expect(drawn.length, 'the page draws its runs').toBeGreaterThan(3);
+        expect(listOf(c)).toEqual([['#top', TOP_LABEL], ...drawn]);
+      }, 120000);
+      test(`${seed}, ${face}: NPCs lists each group the page draws, by its printed label and count`, async () => {
+        const c = await open(seed, face, 'world', 'npcs');
+        const drawn = [...column(c).querySelectorAll('h3.lk-group')].map((g) => {
+          const label = g.querySelector('.lk-group__text [id]');
+          return [`#${label.id}`, `${label.textContent} ${g.querySelector('.lk-group__count').textContent}`];
+        });
+        expect(drawn.length, 'the page draws its groups').toBeGreaterThan(0);
+        expect(listOf(c)).toEqual([['#top', TOP_LABEL], ...drawn]);
+      }, 120000);
+    }
+  }
+  test('a group the page stops drawing takes its entry with it (the filter)', async () => {
+    const c = await open('dp-metropolis-4', 'link', 'world', 'npcs');
+    const before = listOf(c);
+    expect(before.length).toBeGreaterThan(3);
+    const first = column(c).querySelector('h3.lk-group').closest('.lk-people-group').querySelector('.lk-entry, section, [id]');
+    expect(first).toBeTruthy();
+    fireEvent.change(c.querySelector('.lk-people-search input'), { target: { value: 'zzqx-no-one' } });
+    await act(async () => { await new Promise((r) => setTimeout(r, 30)); });
+    expect(column(c).querySelectorAll('h3.lk-group')).toHaveLength(0);
+    expect(listOf(c)).toEqual([['#top', TOP_LABEL]]);
+  }, 120000);
+  test('Outlook, a page that draws no heading, lists "Pages" alone, on the maker\'s page and a reader\'s', async () => {
+    for (const face of ['maker', 'link']) {
+      const c = await open('dp-thorp-2', face, 'systems', 'viability');
+      expect(listOf(c), face).toEqual([['#top', TOP_LABEL]]);
+      cleanup();
+    }
+  }, 120000);
+});

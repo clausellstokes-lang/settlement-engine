@@ -187,6 +187,8 @@ test.describe('no button shows its box', () => {
     await signedIn(page, '/create');
     await page.getByRole('button', { name: /^Forge a town/ }).waitFor();
     expect(await boxed(page, SHARED), 'Create before the late sheet').toEqual([]);
+    // (B3) the hand-written blots too: the chosen station of the gauge (HomeHero.jsx)
+    expect(await boxed(page, '.sf-gauge-station.sf-blot'), 'the chosen station before the late sheet').toEqual([]);
     // the words stand in the body's ink, readable: never the paper's colour on the paper
     const words = await page.getByRole('button', { name: /^Forge a town/ }).evaluate((el) => getComputedStyle(el).color);
     expect(words).not.toBe('rgb(251, 245, 230)');

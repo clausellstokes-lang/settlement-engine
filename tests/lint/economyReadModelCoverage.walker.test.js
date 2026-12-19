@@ -72,6 +72,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
 const SCAN_ROOTS = ['src/components', 'src/pdf'];
+// GRANTED by the chair (19:09 UTC on 2026-12-18, EDIT PAGE 1's item 8), additive: the live Sharing form's listing helper, which
+// took the old share panel's facet read out of src/components.
+const SCAN_FILES = ['src/lib/galleryListingFacts.js'];
 
 const NOTE_LEAF = 'src/components/new/EconomyFreshnessNote.jsx';
 const DETECTOR = 'src/domain/display/economyFreshness.js';
@@ -194,6 +197,8 @@ const FROZEN_DEFERRED = {
     'The general desk\'s ONE CALLER (the mount registry\'s ARM 2). It RENDERS NOTHING: it reads economicState / prosperity / economicViability only to assemble pool keys and hands back drawn corpus SENTENCES, which the owning tabs place. A freshness note is a rendered claim and this module has no surface to place one on; the tabs that render its lines carry their own standing. Same routing-only standing as OutputContainer.jsx above, one layer down.',
   'src/components/ShareToGallery.jsx':
     'Writes a gallery FACET (facetProsperity) onto a published record. Not a reader-facing economy display, and the published snapshot is a snapshot by definition.',
+  'src/lib/galleryListingFacts.js':
+    'Writes a gallery FACET (facetProsperity) onto a published record. Not a reader-facing economy display, and the published snapshot is a snapshot by definition.',
   'src/components/dossier/EngineSections.jsx':
     'Dead code: zero importers in src (verified by import census). Classified rather than cured; retire-vs-wire is the owner queue.',
   'src/components/dossier/proseFieldLabels.js':
@@ -226,8 +231,8 @@ function walk(dir, out = []) {
 /** @returns {Map<string, string[]>} rel path → which read-model patterns hit */
 function censusEconomyReaders() {
   const found = new Map();
-  for (const root of SCAN_ROOTS) {
-    for (const abs of walk(join(ROOT, root))) {
+  for (const abs of [...SCAN_ROOTS.flatMap((root) => walk(join(ROOT, root))), ...SCAN_FILES.map((f) => join(ROOT, f))]) {
+    {
       const src = readFileSync(abs, 'utf8');
       const hits = READ_PATTERNS.filter(([, re]) => re.test(src)).map(([name]) => name);
       if (hits.length) found.set(relative(ROOT, abs).replace(/\\/g, '/'), hits);

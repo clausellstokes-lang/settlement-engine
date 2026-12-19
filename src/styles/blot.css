@@ -13,7 +13,11 @@
  * G4: where masks are not supported, or in forced colours, none of this applies and the plain box stays.
  * The focus ring is the house ring on the button's own box (a11y.css), unmasked: the patch is a layer beneath it. */
 @import './blot/blot-outlines.css';
-@import './blot/blot-inks.css';
+@import './blot-inks.css';
+
+/* EVERY BLOT ITS OWN OUTLINE (BLOT EACH 1, (B2)): lib/blotDeal.js writes each control's own two outlines on the control itself
+   (`--blot-own-calm`, `--blot-own-tight`), read here and by the control's patch before the generated set. Every control that
+   wears a patch is dealt its own, so none wears an outline it inherits. */
 
 @supports ((mask-image: none) or (-webkit-mask-image: none)) {
   @media not (forced-colors: active) {
@@ -28,7 +32,7 @@
     /* a chosen tab's words take the paper's colour with its patch; until then they stand in the chosen ink (BLOT EACH 1) */
     :root { --blot-chosen-on: var(--oc-btn-blotchosenink); }
     /* the family, at one class's weight, so the tight and the phone's rules below outrank it */
-    :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-calm-rx); --blot-ry: var(--blot-calm-ry); --blot-shape: var(--blot-calm); }
+    :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-calm-rx); --blot-ry: var(--blot-calm-ry); --blot-shape: var(--blot-own-calm, var(--blot-calm)); }
     .sf-blot.sf-btn, .sf-blot.sf-btn:hover:not(:disabled),
     .sg .sg-btn.sg-btn--main, .sg .sg-btn.sg-btn--plain { background-color: transparent; }
     :is(.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain)::before {
@@ -60,13 +64,13 @@
        container reaches nothing past it at its sides (the kit's row stacks its buttons full width there) */
     /* two rules, so that a browser without :has() still tightens the second of two neighbours */
     :is(.sf-blot, .sg-btn) + :is(.sf-blot, .sg-btn) {
-      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
+      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-own-tight, var(--blot-tight));
     }
     :is(.sf-blot, .sg-btn):has(+ :is(.sf-blot, .sg-btn)) {
-      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight);
+      --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-own-tight, var(--blot-tight));
     }
     @media (max-width: 600px) {
-      :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-tight); }
+      :is(.sf-blot, .sg-btn) { --blot-rx: var(--blot-tight-rx); --blot-ry: var(--blot-tight-ry); --blot-shape: var(--blot-own-tight, var(--blot-tight)); }
       .sf-blot--full, .sg .sg-actions > .sg-btn { --blot-rx: 0px; }
     }
   }
@@ -131,8 +135,8 @@
       pointer-events: none;
       inset: calc(0px - var(--blot-tight-ry)) calc(0px - 2 * var(--blot-tight-rx));
       background-color: var(--blot-hover-ink);
-      -webkit-mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
-      mask: var(--blot-tight-2) 0 0 / 100% 100% no-repeat;
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2)) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2)) 0 0 / 100% 100% no-repeat;
     }
     /* the patch's reach: a line of words (no room of its own round its words) takes the tight outline past its box above and
        below by the outline's fade and at its sides by twice its reach, so the words stand on the full ink; a tab wears the
@@ -145,8 +149,8 @@
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
       .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):is(.sf-btn[data-sf-words]:is([aria-pressed], [aria-checked], [aria-selected]), .sf-gauge-station)::before {
       inset: calc(-1px - var(--blot-calm-ry)) calc(-1px - var(--blot-calm-rx));
-      -webkit-mask-image: var(--blot-calm-17);
-      mask-image: var(--blot-calm-17);
+      -webkit-mask-image: var(--blot-own-calm, var(--blot-calm-17));
+      mask-image: var(--blot-own-calm, var(--blot-calm-17));
     }
     :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
       .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):hover {

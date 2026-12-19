@@ -25,7 +25,7 @@
  * out, opens the sign-in pop-up that exists.
  */
 import React, { act } from 'react';
-import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, onTestFinished, test, vi } from 'vitest';
 import { cleanup, render, fireEvent, screen, within } from '@testing-library/react';
 
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
@@ -230,8 +230,9 @@ describe('each control the ruling moves or renames', () => {
   test('(53) no lower sheet and no "Comments" tail: the Community tab\'s pages are handed to the dossier, in order', async () => {
     const c = await page(SIGNED_IN, { ...FIXTURE, moreByCreator: [{ slug: 'zq-other', name: 'Zqother Town', tier: 'village' }] });
     const links = [...box(c).querySelectorAll('.lk-sl-list a')].map((a) => [a.textContent, a.getAttribute('href')]);
-    expect(links[0][0]).toBe('Top');
-    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Top" is asserted on the line above
+    // RE-AIMED BY EDIT TABS 3, unit J5 (the owner's word of 2026-12-19, "Tabs should be renamed to pages"): the first entry reads "Pages" (was 'Top')
+    expect(links[0][0]).toBe('Pages');
+    expect(links.map(([w]) => w)).not.toContain('Comments'); // anchored: the list is live: its first entry "Pages" is asserted on the line above
     expect(c.container.querySelector('.gv-sheet')).toBeNull();
     const visit = handed.at(-1).rail.visit;
     expect(visit.tail ?? null).toBeNull();
@@ -266,6 +267,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('signed in on a plan, the actions in order: Import, Vote, Copy link, How it was made, Report apart', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     const c = await page(SIGNED_IN);
     expect(actionWords(c)).toEqual(['Import', 'Like', 'Copy link', 'How it was made', 'Report']);
     // the like's mark (the owner's word of 2026-12-16: a thumbs-up outline, the up arrow being the fold's): the shared ink mark, unspoken
@@ -295,6 +298,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('signed out, Import, Vote and Report open the sign-in pop-up that exists', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     for (const words of ['Import', 'Like', 'Report']) {
       const c = await page(SIGNED_OUT);
       const press = [...box(c).querySelectorAll('.lk-act__press')].find((b) => b.textContent === words);
@@ -319,6 +324,8 @@ describe('each control the ruling moves or renames', () => {
   });
 
   test('V4 STRUCK BY THE OWNER (the chair\'s message of 03:49 UTC on 2026-12-16): no button at the settlement sheet\'s foot; the first Actions line carries its control in all four cases', async () => {
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // RE-AIMED (EDIT PAGE 3, U5 (A)): the Import line stands only while purchases are open
+    onTestFinished(() => vi.unstubAllEnvs());
     // nothing stands between the settlement's page and the lower sheet (RE-AIMED (50): both in the box's column, the sheet right
     // after the tab's page; was: the two sheets as siblings in the page's body)
     let c = await page(SIGNED_IN);

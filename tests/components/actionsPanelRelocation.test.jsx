@@ -85,7 +85,7 @@ describe('NextActionRail — the "Actions" panel census', () => {
     expect(screen.getByText('Actions')).toBeTruthy();
     // Session mode + the premium-gated Edit rung are present (one name for the act, whoever looks: FRAME WORDS 1, W5).
     expect(screen.getByRole('button', { name: 'Session mode' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Edit dossier' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Full editor' })).toBeTruthy();
     // Share may sit under "Show more" (5-item cap) — reveal it.
     const more = screen.queryByRole('button', { name: /show \d+ more/i });
     if (more) fireEvent.click(more);
@@ -99,7 +99,7 @@ describe('NextActionRail — the "Actions" panel census', () => {
     storeRef.current = { phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, auth: { tier: 'wanderer' } };
     const rail = { onEdit: vi.fn(), onExport: vi.fn() };
     render(<NextActionRail settlement={{ name: 'X' }} save={{ id: 'save-1' }} handlers={rail} canEdit={false} />);
-    const edit = screen.getByRole('button', { name: 'Edit dossier' });
+    const edit = screen.getByRole('button', { name: 'Full editor' });
     const exportRung = screen.getByRole('button', { name: 'Export dossier' });
     for (const rung of [edit, exportRung]) {
       expect(rung.disabled).toBe(false);

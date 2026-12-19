@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { FS, SP, swatch } from '../theme.js';
-import ShareToGallery from '../ShareToGallery.jsx';
+import SharingPress from '../gallery/SharingPress.jsx';
+import { useStore } from '../../store/index.js';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -21,7 +22,7 @@ export default function DossierActionBand({
   narrativeButtons,
   settlement,
   saveId,
-  liveSaveEntry,
+  liveSaveEntry: _liveSaveEntry, // the old share panel's props; the press below reads the save id alone
   // When the first-save WelcomeCreditCard is showing it owns the single violet
   // Narrate pitch in this region; the band then collapses to its plain
   // owner-actions utility row so only one pitch competes for the focal point.
@@ -35,6 +36,7 @@ export default function DossierActionBand({
   // surface is already carrying the pitch (the welcome card).
   // narrativeLayerStrip is GA (the labeled narrative strip is the only surface now).
   const mobile = useIsMobile();
+  const signedIn = useStore((st) => !!st.auth?.user);
   const showNarrativePitch = narrativeEnabled && !suppressNarrativePitch;
   // In the embedded flow the only possible content is the narrative pitch — no
   // saveId means ShareToGallery self-gates to null, and Buy/How moved out — so
@@ -76,25 +78,8 @@ export default function DossierActionBand({
           BELOW the narrative primary (last flex item with marginLeft:auto). */}
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: SP.sm, flexWrap: 'wrap', marginLeft: 'auto' }}>
         {!embedded && <BuyThisDossier settlement={settlement} saveId={saveId} />}
-        <ShareToGallery
-          saveId={saveId}
-          isPublic={liveSaveEntry?.is_public}
-          publicSlug={liveSaveEntry?.public_slug}
-          visibility={liveSaveEntry?.visibility}
-          unlistedSlug={liveSaveEntry?.unlisted_slug}
-          settlement={settlement}
-          galleryDescription={liveSaveEntry?.gallery_description}
-          gallerySummary={liveSaveEntry?.gallery_summary}
-          galleryTitle={liveSaveEntry?.gallery_title}
-          galleryImageUrl={liveSaveEntry?.gallery_image_url}
-          galleryImageAlt={liveSaveEntry?.gallery_image_alt}
-          galleryTags={liveSaveEntry?.gallery_tags}
-          campaignState={liveSaveEntry?.campaignState}
-          galleryShareNarrated={liveSaveEntry?.gallery_share_narrated}
-          galleryShareDm={liveSaveEntry?.gallery_share_dm}
-          galleryImportable={liveSaveEntry?.gallery_importable}
-          galleryMemberOverrides={liveSaveEntry?.gallery_member_overrides}
-        />
+        {/* EDIT PAGE 1 (U2b): the old share panel goes; one press leads to the town's own page with Sharing open */}
+        {signedIn && <SharingPress saveId={saveId} />}
         {/* "How this was simulated" trigger — a "more info" affordance. In the
             embedded generate flow it lives in the wizard toolbar instead. */}
         {!embedded && (

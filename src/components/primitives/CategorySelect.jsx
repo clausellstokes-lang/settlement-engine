@@ -60,8 +60,8 @@ export default function CategorySelect({
           placeholder="New category name…"
           style={{ ...style, flex: 1 }}
         />
-        <button type="button" onClick={commit} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: `1px solid var(--blot-line, ${SEPIA_INK})`, background: `var(--blot-fill, ${SEPIA_INK})`, color: SEPIA_WORDS, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, cursor: 'pointer' }}>Add</button>
-        <button type="button" onClick={() => { setAdding(false); setText(''); }} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: `1px solid var(--blot-line, ${SEPIA_INK})`, background: `var(--blot-fill, ${SEPIA_INK})`, color: SEPIA_WORDS, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), cursor: 'pointer' }}>Cancel</button>
+        <button type="button" onClick={commit} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: '1px solid var(--blot-line, transparent)', background: 'var(--blot-fill, transparent)', '--blot-words': SEPIA_WORDS, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, cursor: 'pointer' }}>Add</button>
+        <button type="button" onClick={() => { setAdding(false); setText(''); }} className="sf-blot" style={{ padding: '4px 9px', '--blot-ink': SEPIA_INK, border: '1px solid var(--blot-line, transparent)', background: 'var(--blot-fill, transparent)', '--blot-words': SEPIA_WORDS, color: 'var(--blot-on, var(--oc-ink-body))', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), cursor: 'pointer' }}>Cancel</button>
       </div>
     );
   }

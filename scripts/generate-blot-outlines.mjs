@@ -6,11 +6,13 @@
 //   node scripts/generate-blot-outlines.mjs --check   writes nothing; exits 1 when the file is missing, is not what
 //                                                      this script writes, or the folder holds a file it did not write
 //
-// THE RECIPE IS THE PAPER'S OWN: `svg`, `fnv` and `ease` are imported from scripts/generate-wash-outlines.mjs (that
-// script is not edited here, and its folder src/styles/wash/ is not written). The image is the recipe's `svg(p)` with
-// no box: an image sized 100% whose bands are in the drawn size's own px, so one image serves a button of any size and
-// nothing is stretched. Its alpha is 1 over the core and falls to nothing across a noisy band at each side, the head
-// and the foot, eased after the clamp; the blot's ink is painted through it as a mask (src/styles/blot.css).
+// THE RECIPE IS ONE MODULE FOR THE GENERATOR AND THE PAGE (BLOT EACH 1, (B2)): src/lib/blotRecipe.js holds the two families,
+// the drawing of a number's bands, the words' cover and the image, which is the paper's own `svg(p)` with no box
+// (scripts/generate-wash-outlines.mjs, not edited here; tests/build/blotOutlines.test.js holds the two equal). This script
+// writes THE GENERATED SET, the fallback a blot wears until the page has dealt it its own outline (lib/blotDeal.js) and
+// wherever no script runs: an image sized 100% whose bands are in the drawn size's own px, so one image serves a button of
+// any size and nothing is stretched. Its alpha is 1 over the core and falls to nothing across a noisy band at each side, the
+// head and the foot, eased after the clamp; the blot's ink is painted through it as a mask (src/styles/blot.css).
 //
 // TWO FAMILIES (the chair's B5, the values of the sketch the owner saw):
 //   calm   side 24..30, head 15..18, foot 16..19, slope 0.7, amplitude 1, base frequency 0.024, two octaves; it reaches
@@ -23,48 +25,22 @@
 // top and above its foot; the mask is full only where both profiles are full, which is the band less the reach inside
 // the box. So the six seeds of a family are the first k = 0, 1, 2, ... whose drawn bands keep that full part over the
 // words' box: band - reach <= 9 at each side, <= 8 at the head and the foot. Every band stays inside its ruled range.
-// A BUTTON'S SHAPE IS STABLE: the sheet picks the image by the button's place among its siblings (nth-of-type), never
-// by chance at render and never by the clock.
+// THE FALLBACK IS STABLE: the sheet picks the set's image by the button's place among its siblings (nth-of-type), never
+// by chance at render and never by the clock; the page then gives each blot its own (lib/blotDeal.js, BLOT EACH 1).
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { svg, fnv, ease } from './generate-wash-outlines.mjs';
+import { FAMILIES, WORDS_INSET, coversWords, paramsOf, svg, urlOf, fnv, ease } from '../src/lib/blotRecipe.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/blot');
 export const OUT_FILE = join(OUT_DIR, 'blot-outlines.css');
 export const SEEDS = 6;
-/** The words' box of the small button, inside its border box (1 px line + 8 px padding at the sides; at least 8 px
- *  from its top and its foot at the 32 px floor). */
-export const WORDS_INSET = Object.freeze({ x: 9, y: 8 });
+export { FAMILIES, WORDS_INSET, coversWords, urlOf };
 
-const BASE = { slope: 0.7, amp: 1, oct: 2 };
-export const FAMILIES = Object.freeze({
-  calm: Object.freeze({ ...BASE, side: [24, 30], head: [15, 18], foot: [16, 19], f: 0.024, reach: Object.freeze({ x: 17, y: 10 }) }),
-  tight: Object.freeze({ ...BASE, side: [15, 19], head: [13, 16], foot: [14, 17], f: 0.030, reach: Object.freeze({ x: 8, y: 9 }) }),
-});
-
-function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
-
-/** The parameters of seed k of a family, drawn as the paper draws its own (the recipe's `svg` reads these names). */
+/** The parameters of seed k of a family: the number FNV-1a of "<family>:<k>:blot", drawn by the recipe. */
 export function params(family, k) {
-  const c = FAMILIES[family];
-  const seed = fnv(`${family}:${k}:blot`);
-  const r = rng(seed);
-  const pick = ([a, b]) => Math.round(a + (b - a) * r());
-  return {
-    k, seed: seed % 100000,
-    dl: pick(c.side), dr: pick(c.side), dt: pick(c.head), db: pick(c.foot),
-    fx: +(c.f * (0.85 + 0.3 * r())).toFixed(5), fy: +(c.f * (0.85 + 0.3 * r())).toFixed(5),
-    slope: c.slope, amp: c.amp, oct: c.oct,
-  };
-}
-
-/** True when the mask is full over the small button's words: the band less the reach is within the words' inset. */
-export function coversWords(family, p) {
-  const { reach } = FAMILIES[family];
-  return p.dl - reach.x <= WORDS_INSET.x && p.dr - reach.x <= WORDS_INSET.x
-    && p.dt - reach.y <= WORDS_INSET.y && p.db - reach.y <= WORDS_INSET.y;
+  return { k, ...paramsOf(family, fnv(`${family}:${k}:blot`)) };
 }
 
 /** The six seeds of a family: the first whose bands cover the words (bounded search). */
@@ -74,10 +50,6 @@ export function seedsOf(family) {
   if (out.length < SEEDS) throw new Error(`blot outlines: only ${out.length} seeds of ${family} cover the words`);
   return out;
 }
-
-/** The image as a CSS url: the recipe's SVG, its quotes turned single and the few characters a url() cannot hold
- *  escaped (shorter than encodeURIComponent; the bytes are first paint's). */
-export const urlOf = (s) => `url("data:image/svg+xml,${s.replace(/"/g, '\'').replace(/[<>#%{}]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())}")`;
 
 export function sheet() {
   const lines = [];
