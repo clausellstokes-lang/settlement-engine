@@ -7,7 +7,22 @@ measure of the page's twin for S3; (2) on the chair's word, the classes, then th
 of the defaults' cut, by message; (5) the rest of point 7. RULINGS THAT REACHED EDIT MODE 10 BY MESSAGE, in labels, by time: 01:14
 UTC, A the grants' classes; B the twin follows the server (measure and proposal only, nothing built); C K6-S (4) by name; D the
 defaults' cut (a plan only); the order. Never pushed; a successor asks the chair for them.
-STATUS: (1) MEASURED AND SENT TO THE CHAIR BY MESSAGE (security class); nothing built; the chair's word awaited.
+RULINGS, CONTINUED: 01:46 UTC, A the classes built as proposed; B the twin ruled (B1 the read says which rules its copy was
+pressed under; B2 the twin by that signal; B3 struck from the proposal; B4 the crossing of a marked row, a measure only; B5 the two
+older cases, their assertions to the chair before any change); the order.
+STATUS: (1) MEASURED AND SENT (01:30 UTC). (2) A, THE GRANTS' CLASSES: BUILT (below, "The grants' classes"). B1 to B3: next.
+
+## The grants' classes (EDIT MODE 10; the chair's word of 01:46 UTC)
+
+Every function of 225 has its row in `tests/security/functionGrantClasses.js`, by the grants 225 states: the press, the preview,
+the status, the save of one part and the eye are USER (granted to signed-in accounts by name, revoked from public and anon) and each
+is also in SIGNED_IN_ONLY, so the standing check returns a row the day a visitor is granted one; its 34 helpers are NOBODY; its
+three trigger functions (`_dossier_edits_guard`, `_dossier_edits_check`, `_dossier_people_kept`) are TRIGGER; the eleven functions it
+re-states keep their rows. Red first: `hostedDefaultGrants` 31 of 53 red at `afec966d`; after: 53 of 53. Plant: `update_shared_page`
+granted to anon in 225: 31 red; taken out, 225's sha256 equal. `migration213AccessClosures` 19 of 19 and `galleryMakerIdentity` 51 of
+51, before and after.
+SIGNED BY THE SEAT (N-96): `hostedDefaultGrants.pglite.test.js`: the SIGNED_IN_ONLY pin moves from 4 to 9 rows, each named (the five
+above); the chain to 212's list names the three staff functions of 213 by name, since 225's five are not on that chain.
 
 Seat: EDIT MODE 9, a builder (security class) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 22:30 UTC by pointer at `bb776621be4a1f5868502330ef6fadfeab8f3166`, where EDIT MODE 8 closed; its start
