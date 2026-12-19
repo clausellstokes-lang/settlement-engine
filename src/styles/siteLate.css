@@ -301,8 +301,8 @@
   pointer-events: none;
   inset: calc(0px - var(--wash-dt)) calc(0px - var(--wash-dr)) calc(0px - var(--wash-db)) calc(0px - var(--wash-dl));
   background: var(--sem-page-bg);
-  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
-          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: var(--sheet-mask, var(--wash-mask)) 0 0 / 100% 100% no-repeat;
+          mask: var(--sheet-mask, var(--wash-mask)) 0 0 / 100% 100% no-repeat;
 }
 @media print {
   .sf-home-sheet::before { content: none; }
@@ -515,13 +515,21 @@
    the tail; with that mask gone the same fade is carried on the paper itself (the chair's word of 01:20 UTC), so the
    sheet reads exactly as it did. */
 .page-wash[data-wash="home"] .sf-landing-scene-cream .sf-home-sheet::before {
-  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat,
+  -webkit-mask: var(--sheet-mask, var(--wash-mask)) 0 0 / 100% 100% no-repeat,
     linear-gradient(#000 calc(100% - var(--wash-db)), transparent calc(100% - var(--wash-db) + var(--sf-tail, 84px))) 0 0 / 100% 100% no-repeat;
   -webkit-mask-composite: source-in;
-          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat,
+          mask: var(--sheet-mask, var(--wash-mask)) 0 0 / 100% 100% no-repeat,
     linear-gradient(#000 calc(100% - var(--wash-db)), transparent calc(100% - var(--wash-db) + var(--sf-tail, 84px))) 0 0 / 100% 100% no-repeat;
           mask-composite: intersect;
 }
+/* EACH SHEET ITS OWN EDGE (PAPER 1, unit P1; the owner's orders of 2026-12-19: "no straight edges in the paper", "no paper's
+   fade or tear should look the same as another's"): each scene's sheet wears the outline the generator wrote for it into
+   Home's file (`--paper-<scene>`, src/styles/wash/wash-home.css, from the one recipe src/design/paperEdge.js), in
+   place of Home's one outline; its box and everything in it stand where they stood. */
+.page-wash[data-wash="home"] #forge { --sheet-mask: var(--paper-forge); }
+.page-wash[data-wash="home"] #voice { --sheet-mask: var(--paper-voice); }
+.page-wash[data-wash="home"] #realm { --sheet-mask: var(--paper-realm); }
+.page-wash[data-wash="home"] #commons { --sheet-mask: var(--paper-commons); }
 @media print {
   .page-wash[data-wash="home"] .sf-landing-scene-cream { background-color: rgba(247, 240, 228, 0.9); }
   .page-wash[data-wash="home"] .sf-landing-scene-cream::before,

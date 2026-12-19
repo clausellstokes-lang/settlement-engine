@@ -269,3 +269,24 @@
 @media (max-width: 600px) {
   .page-wash:not([data-sheet="dossier"]) main#main-content { --wash-band: var(--sf-page-room, 26px); }
 }
+
+/* ── PAPER 1, unit P2 ───────────────────────────────────────────────────────────────────────────────────────────────
+   EVERY PAGE'S SHEET ITS OWN EDGE (the owner's orders of 2026-12-19, "no paper's fade or tear should look the same as
+   another's"; the twenty-third chair's Z-14 point 3). Where App.jsx hands the wrapper its page's number (`data-paper`, and
+   `--paper-ol`, `--paper-or`, `--paper-ot`, `--paper-ob`, px along each strip, from the page's address), the sheet's paper is
+   cut by the four strips of edge its file carries (`--paper-strip-l` and the rest, generated from the one recipe,
+   src/design/paperEdge.js), each shifted along its side by the page's own offset and drawn as deep as the page's own band:
+   the solid paper less the four strips, which is the product of the four sides' strengths. Each strip is a fixed image,
+   rastered once; no box moves (the bands are the page's own). Without the number, the page's own outline as before. */
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content::before,
+.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {
+  -webkit-mask: none;
+          mask: none;
+  mask-image: linear-gradient(var(--sem-page-bg), var(--sem-page-bg)), var(--paper-strip-l), var(--paper-strip-r), var(--paper-strip-t), var(--paper-strip-b);
+  mask-size: 100% 100%, var(--wash-dl) var(--paper-strip-len), var(--wash-dr) var(--paper-strip-len),
+    var(--paper-strip-len) var(--wash-dt), var(--paper-strip-len) var(--wash-db);
+  mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+    left calc(0px - var(--paper-ot)) top 0, left calc(0px - var(--paper-ob)) bottom 0;
+  mask-repeat: no-repeat, repeat-y, repeat-y, repeat-x, repeat-x;
+  mask-composite: subtract, add, add, add, add;
+}
