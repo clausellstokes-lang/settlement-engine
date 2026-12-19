@@ -80,7 +80,12 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   other tabs' kinds are not yet the server's (the three kinds both hold agree key for key); NOT PUSHED; the names that differ sent to
   the chair; the case's text stands below under FOR THE SERVER'S NEXT UNIT. (ii) THE PARITY CASE READING THE KIT'S OWN FUNCTIONS:
   BUILT AND RUN: red on one row of its table; NOT PUSHED (the server's case file stands as it was, its sha256 equal); the row sent to
-  the chair by message. THE AGREEMENT CASE OVER THREE LAYERS: NOT BUILT; the chair's table had not reached this seat.
+  the chair by message. THE AGREEMENT CASE OVER THREE LAYERS: BUILT AND PUSHED from the chair's table (by message only; nothing of it here beyond the
+  case), `tests/security/editTabsAgreement.pglite.test.jsx`: eight cases, rows A1 to A10 and A12, each by label; every row green on
+  the merged tree and red under a plant (plant K in `src/components/editKit/editKitState.js`, the kit's eye, its writer and the
+  switch as drawn, reds A1 to A4, A6, A7 to A10; plant F in `src/domain/display/printedFigures.js`, the page's figures, reds A5
+  and A12), both files' sha256 equal after. ONE ROW NOT PUSHED and one road of another row left out, where the layers disagree:
+  sent to the chair by message; a finding was sent.
 - UNIT M1b (EDIT TABS 4; the chair's message of 06:18 UTC): TWO MORE PLAIN MERGES, by name, in order: the server's lane at
   `63dfe94199d2` (its last unit: the standing word leaves with the share; that lane is final for this join), `d5403bded7`; then the
   page's lane at `c6a8740e11d9` (the combined copy at `5c76a110ed2d`, the bookmark's two hidden lines, the Library card's hidden
@@ -868,7 +873,7 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
 3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`). (M1b) DONE: `d5403bded7` (server at
    `63dfe94199d2`), `6c7bac6649` (page at `c6a8740e11d9`). THE PAGE'S LANE FINAL at `074ab3f8402e` (merged; the chair's message of 06:45 UTC). Nothing more is merged.
 4. (J4b-2) PART (iii) PUSHED (the carry's agreement case); (i) red, its text under FOR THE SERVER'S NEXT UNIT, not pushed; (ii) red
-   on one row, not pushed, sent to the chair; (a) NOT BUILT, waiting for the chair's table by message. The order as given: (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
+   on one row, not pushed, sent to the chair; (a) PUSHED with the rows that hold; one row and one road sent to the chair, not pushed. The order as given: (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
    which comes BY MESSAGE ONLY and goes into no pushed file beyond the case; a row where the built site disagrees: change nothing of
    the kit, the page or the server, send the chair the row with what each layer does, file and line; push the rows that hold, red
    first, a plant each; its file under `tests/security/` named `editTabs...`. (b) Under `tests/security/`: (i) L4: the server's kinds
