@@ -168,9 +168,28 @@ the Institutions page's head), `2-at-rest`, `3-pick-fits` (a Crafts row opened, 
 `5-forced-warning` (Great temple in a town: its reasons, the warning, "Add anyway"), `6-before-save-forced`,
 `7-after-save` (the Institutions page framed on the new institution's entry).
 
+## THE CRISES' PAGE: NOT BEGUN (TOWN PAGES 1 closed at its line before starting it; the town chair's word of 07:13 UTC
+let it start)
+
+THE DESIGN FOR THE SUCCESSOR, the smallest thing on the same frame: in `TownAddingPage.jsx`, a `kind === 'crisis'` branch:
+the heading "Add a crisis" (new line in townPages.js, beside "Add an institution"); the list `crisisChoices(base).rows`
+(one flat list in the Compendium's order; each row `{ type, label, note, hook, fit }`): one section with its address and
+mark (so the bookmark reads "Pages" and the list), rows as the institutions' rows (name `label`; the fold prints `note` and
+`hook`), no size filter (the owner asked one for institutions alone); a pick that fits "Add", else every reason by
+`crisisReasonSentence(reason, { townName, townSize, population, crisis: type })`, the warning `crisisForceWarning(town)` and
+"Add anyway"; the change `{ kind: 'add-crisis', type }` through `take` (generalise `take` to build the change by kind);
+"What changes" as it stands (a crisis line is `thing.kind === 'crisis'`, named by `label` from `STRESS_TYPE_MAP`; add a
+`case 'crisis'` to `summary`'s `named`). THE PLUS: on the Crisis page's head (`src/components/new/tabs/CrisisTab.jsx`, one
+`<AddMark kind="crisis" label={TOWN_PAGE_WORDS.addCrisis} />` line beside its head, the import at the end of the file;
+name both lines FOR THE MERGER). NOTE: the Crisis page is drawn only where the town has a crisis (`hasCrisisTab` in
+OutputContainer.jsx line 570): a town with none has no Crisis page to hold the plus; bring that to the town chair before
+building anything for it. CASES: the security file takes a crisis arm (the change through the door, one write); the plus
+file a crisis arm. PICTURES as for the institutions. Every refusal code of houseCrisis.js needs a line in `refusalLine`
+(read its head comment for the codes).
+
 ## RESUME PLAN
 
-FOR A BUILDER ON ANOTHER ACCOUNT, starting alone:
+FOR A BUILDER ON ANOTHER ACCOUNT, starting alone (TOWN PAGES 1 IS CLOSED at its line, at this push):
 1. Read the seating message of TOWN PAGES 1 (the town chair's, session in the record; it governs), then COMMON (the four
    files on `lane/chair-2026-11-08`: twentieth, twenty-first, twenty-second, twenty-third), the town chair's file on
    `lane/town-chair-2026-12-19` (TC entries, newest last), and this STATE whole.
