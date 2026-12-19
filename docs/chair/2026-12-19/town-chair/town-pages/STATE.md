@@ -304,6 +304,18 @@ not gold; nothing changed. THE TWENTY-THIRD CHAIR (through the town chair) has r
 the delta, the kinds' table, the working copy, AddMark.jsx, townPagesOpen.js, TownAddingPage.jsx, the copy file and the B1
 diffs; the words stay drafts; AddMark's reading (`kit.editing`) stays the one reading.
 
+### THE DOUBLED "Infrastructure" LINK: MEASURED, NOT CURED; STOPPED (unit 7; the twenty-third chair's order of 09:30 UTC)
+
+THE MEASURE (my own dev copy of `de0e90ee`, 1440, Tulumtepec, the maker in Edit mode; the bookmark's section links read from the
+page): ON THE INSTITUTIONS' ADDING PAGE "Infrastructure" stands ONCE (one section `tp-class-infrastructure`, one link; the
+choices' groups hold each class once). THE DOUBLE IS ON THE DOSSIER'S OWN INSTITUTIONS PAGE (Edit mode): its links read Adventuring,
+Crafts, Defense, Economy, Government, Infrastructure (to the Town hall's entry), Religious, Infrastructure (to the first entry of
+"The fabric of the settlement", Housing). The section list takes each house card's margin word (`.lk-entry__key`), and the fabric
+group's roll prints its first card's class word again. Both places are files no town lane may change
+(`src/components/new/tabs/InstitutionsTab.jsx`, a readers' file opened to me for the plus's one line alone; and
+`src/components/organic/SectionList.jsx`, Edit mode's builder's). Nothing changed; the finding sent to the town chair, marked for
+the twenty-third chair.
+
 ### BUILT: THE REMOVAL'S HELD LINES: THE CURE, THE TOWN EDITOR'S SIDE (unit 6; the twenty-third chair's word of 10:17 UTC)
 
 - `src/domain/townEdit/houseRemove.js :: apply`: line 213 (the institution's record copied as it stood), line 226 (appended to the
@@ -514,7 +526,7 @@ anyway"), `5-before-save` (the pick standing, What changes), `6-after-save` (the
 
 TOWN PAGES 3 (current at its seam of weight push, about 10:20 UTC on 2026-12-19): DONE: the crises' page (stands), "Changed"
 naming pages, the trade goods' page, a measure of the removal's held lines (by message only), the seam of weight, the removal's held lines: the cure, the town
-editor's side (above). NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
+editor's side (above). STOPPED: the doubled "Infrastructure" link (above): not on the adding page; the town chair rules. NEXT, ON THE TOWN CHAIR'S WORD: (c) a new person and a person's one page with its bookmark. NEXT, ON THE TOWN CHAIR'S WORD: (b) THE TRADE GOODS' PAGE:
 first MEASURE where its plus stands (where the goods are listed: the Economics page's exports and imports) and send that to the
 town chair BEFORE building; the same conditions as the crises' plus (AddMark's one reading, `useAddMarkShown`; readers' and the
 preview's case red first); `goodChoices`, `importChoices`, `importFit`, the changes add-export / add-import `{ label }`. Then (c)
