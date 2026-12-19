@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 4, at work: M1 and J4b-2 part (iii) pushed)
+# EDIT TABS: STATE (EDIT TABS 4, at work: M1, J4b-2 (iii) and M1b pushed)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -81,6 +81,14 @@ power carries a share; (R) two reds of the merged tree. A fifth, (M2), only on t
   the chair; the case's text stands below under FOR THE SERVER'S NEXT UNIT. (ii) THE PARITY CASE READING THE KIT'S OWN FUNCTIONS:
   BUILT AND RUN: red on one row of its table; NOT PUSHED (the server's case file stands as it was, its sha256 equal); the row sent to
   the chair by message. THE AGREEMENT CASE OVER THREE LAYERS: NOT BUILT; the chair's table had not reached this seat.
+- UNIT M1b (EDIT TABS 4; the chair's message of 06:18 UTC): TWO MORE PLAIN MERGES, by name, in order: the server's lane at
+  `63dfe94199d2` (its last unit: the standing word leaves with the share; that lane is final for this join), `d5403bded7`; then the
+  page's lane at `c6a8740e11d9` (the combined copy at `5c76a110ed2d`, the bookmark's two hidden lines, the Library card's hidden
+  line), `6c7bac6649`. No file met by hand. By name after both: point 1's files (now 65: `voiceMechanics` and `bookmarkLinesSwitch`
+  join the grep), 852 of 859; red: `powerTabSwitch` three and `sectionListLive` "mounted by" (as on the base), and three red on the
+  page's lane at `c6a8740e11d9` itself (run by name there): `wordsBuildC.pins` "after-base: site-library-2026-12" and
+  `dossierFrameSwitch` two (the owner's verbs counted on a page whose bookmark now hides two lines); `dossierRailLive` now green.
+  The server's files with the carry's case: 540 of 543, the same three red as at M1 (unit R).
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -850,7 +858,8 @@ DONE AND PUSHED BEFORE IT: every tab of EDIT TABS 1's start file; J1, J4a, J4b p
    `servedVeilAddresses` (h), `servedStaleAddresses` (p) (both red on `a9a4f612` before M1; named to the chair).
 2. Fetch the chair's record (`lane/chair-2026-11-08`) and read the entries newer than Z-15 that name EDIT TABS, the section links or
    the Power page, in `docs/chair/2026-12-18/twenty-third/CHAIR-HANDOFF-TWENTY-THIRD.md`.
-3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`).
+3. (M1) DONE: `6a4cd4f20` (page at `6e73d5e83434`), `2ad7a14f9` (server at `64798db5c118`). (M1b) DONE: `d5403bded7` (server at
+   `63dfe94199d2`), `6c7bac6649` (page at `c6a8740e11d9`). THE PAGE'S LANE COMES ONCE MORE, on the chair's message, with the preview.
 4. (J4b-2) PART (iii) PUSHED (the carry's agreement case); (i) red, its text under FOR THE SERVER'S NEXT UNIT, not pushed; (ii) red
    on one row, not pushed, sent to the chair; (a) NOT BUILT, waiting for the chair's table by message. The order as given: (a) THE AGREEMENT CASE over three layers (the maker's eye, the read, the readers' page), from the chair's table,
    which comes BY MESSAGE ONLY and goes into no pushed file beyond the case; a row where the built site disagrees: change nothing of
