@@ -473,7 +473,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 481, ruled: 3, bare: 0 },
+  '/settlements':           { roots: 1, files: 206, floored: 480, ruled: 3, bare: 0 }, // 481 -> 480: the Library detail's line under "Apply Saved Configuration & Regenerate" left with its button (CURES AFTER 11, C5; the owner, 2026-12-19)
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -651,7 +651,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       CENSUS.chrome.length + CENSUS.prose.length + CENSUS.bare.length + CENSUS.ruled.length,
       'the walk judged almost no sub-floor sizes — the `fontSize` shape it looks for has changed',
-    ).toBeGreaterThanOrEqual(1341); // 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js
+    ).toBeGreaterThanOrEqual(1340); // 2000 -> 1341, the live count (CURES AFTER 6, Z-7 point 5 (g); Y-17 point 2 (d)): the inline sizes that left for style sheets are judged by tests/design/routeSheetFloors.test.js. 1341 -> 1340: the Library detail's one sized line left with its button (CURES AFTER 11, C5)
   });
 
   test('every route the router declares carries a registry row, by path', () => {

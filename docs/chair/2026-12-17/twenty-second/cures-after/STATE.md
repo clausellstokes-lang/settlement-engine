@@ -113,7 +113,7 @@ plants (sha256 equal after) and its pictures old beside new at 1440 and 390 from
 Then (c) and (d) of the older plan wait for the chair's word. THE LEGITIMACY WORD stays HELD FOR THE OWNER. (22) stays held. A find
 about what a reader's page could give away goes to the chair BY MESSAGE ONLY. No word on a screen is the seat's until the chair rules
 it. Keep STATE and this plan current at every push; prove a unit by its cases run by name; no whole gate of the seat's own where the
-hook runs it. C2 DONE (push 52), C6 DONE (push 53). NEXT: C5, then C4, C3, (26).
+hook runs it. C2 DONE (push 52), C6 DONE (push 53), C5 DONE (push 54). NEXT: C4, then C3, (26).
 
 CURES AFTER 10'S PLACE, NEWEST (read first; it supersedes everything below where they differ). THE CHAIR'S WORD OF 03:33 UTC ON
 2026-12-19 (by message). (0) Pushes 46 to 49 received; 47 stands and is in the combined copy since round three:
@@ -397,7 +397,8 @@ point 5.
 | 34 | `0d921d3ef`, `e3abc4e14`, `3c77ab1c3`, `6d51cefe8`, `cfb66c6cd` | CURES AFTER 7: L31; L32 in part; L34; L36 with L11; L33 and L35 named; STATE |
 | 35 | `2eb022f06`, `0c64fb1f3`, `d12eb823c`, `1607a5e41` | CURES AFTER 7: L43 (`lookSiteFiveSteps`, `rawColorLiteral`; the rest closed or named); L40 to L42 named; (2) the rail's MOUNTED BY THE PAGE ALONE; STATE |
 | 36 | `365767d6a`, `70810ec92`, (this commit) | CURES AFTER 7: (3) five reds cured (four pins of Forge's address and the visitor's button; the messages page's empty state); the unit table re-run filed; the design table named; STATE whole; CURES AFTER 7 closed |
-| 53 | (this commit) | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
+| 54 | (this commit) | CURES AFTER 11: C5, "Apply Saved Configuration & Regenerate" and its line off the Library detail; the case; the census's two counts by one; the measure after; pictures; STATE |
+| 53 | `e096ecb25ef3` | CURES AFTER 11: C6, the "Ask the Surveyor" tab hidden behind its own switch (`surveyorButtonShown`); the door's case holds both branches; six browser cases on the shown branch, one on the hidden; pictures; STATE |
 | 52 | `858b0d406a5d` | CURES AFTER 11: C2, the custom content tile and page hidden behind one switch (`customContentShown`), its addresses to the front page, the event composer's "Author a deity" with it; two cases, nine files held on the shown branch, one browser case on both branches; pictures; STATE |
 | 51 | `a0c57290fb` (merge of `5c76a110ed2d`), (this commit) | CURES AFTER 10: C1, the Compendium's section and entry pages on the narrow sheet; an unknown entry's address replaced; the case; pictures; STATE |
 | 50 | `9870b1013e2e` | CURES AFTER 10: the chair's word of 03:33 UTC written into the RESUME PLAN (C1, C2, C3, (26)); the two frozen figures FOR THE OWNER'S SIGNING; STATE |
@@ -1033,6 +1034,47 @@ server centres them on the base too (its style order differs), so no browser cas
 
 ## CURES AFTER 11
 
+PUSH 54, C5, ONE CONTROL TAKEN OFF THE LIBRARY'S DETAIL (the owner, about 03:48 UTC: "Remove the regenerate button. Because now they
+have access to direct edit abd can go back to the create page"; about 04:07 UTC: "Yes, remove the Apply Saved Configuration &
+Regenerate button"; Z-14 point 6).
+- BUILT: `src/components/SettlementDetail.jsx`: the row at the head of the edit block (the button "↩ Apply Saved Configuration &
+  Regenerate" and the line "Restores settings & runs a fresh generation. The new settlement will differ from the saved one.") is
+  gone; the row held nothing else, so it closes up and the block opens on the state bar; a comment marks the place. Nothing else of
+  the block moved. The imports and the prop the row alone used left with it (`Button`, `SECOND`, `BORDER`, `CARD`, the `onLoad`
+  prop's name), lint clean.
+- CASE `tests/components/libraryDetailNoApplyRegenerate.test.js` (2): the words, the line and the call gone, the block opening on the
+  state bar (red on push 53's tree, green after; PLANT the line put back: red; out, sha256 equal); THESE STAY, each held printed by
+  its file: the History tab's `<Verb onAction={onReroll}>Regenerate</Verb>`, the people's `<Verb onAction={onRerollNPCs}>Reroll</Verb>`,
+  the create page's "Forge again" (`WizardOutputToolbar.jsx`), the narrative's three confirms "Regenerate" (`DossierAiConfirms.jsx`,
+  `NextActionRail.jsx`, `DossierRail.jsx`), the Realm map's "Regenerate" (`WorldMapOverlays.jsx`).
+- SIGNED BY THE SEAT (N-96 (a)): `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored 481 to 480 and the walk's
+  floor 1341 to 1340, each by the one sized line that left (the removed line's `chromeFontSize(FS.xxs)`).
+- NEIGHBOURS by name (97 files that read the detail or the Library panel, with the guards): every red left is red on the base alike,
+  case for case (`vendorPdfLazy`, `npcAuthoringScope`, `wordsBuildC.pins`, `finalLinesPrintGate`, `guideControls.guard`, `oneList`,
+  `dossierBarLive`, `evictedSaveRenewalOrder` (5)).
+- THE MEASURE AFTER (by grep and by reading every caller):
+
+  | thing | callers left | reachable? |
+  |---|---|---|
+  | `SettlementsPanel.jsx :: onLoad` (loads a saved town's settings and its four bags into the create page, marks the draft, goes there) | passed as `onLoad={onLoad}` to `SettlementDetail` (line 763), which no longer reads it | NO. LEFT AND LISTED, not removed: `tests/store/renameSurvivesRegeneration.test.js` (h) reads the function's source by name, so its removal would take that guard's case with it; no guard asks it gone |
+  | the store's mark `setLoadedFromSave` (`configSlice.js`) | `SettlementsPanel.jsx :: onLoad` only | NO (only through the unreachable `onLoad`); left, listed; the store's shape unchanged |
+  | `clearLoadedFromSave` | the sample's fork (`SettlementsPanel.jsx :: forkSample`), the create page after a forge (`GenerateWizard.jsx` 236), the banner's clear | yes, harmless: it clears a mark nothing sets now |
+  | the create page's banner that reads the mark (`generate/WizardLoadedBanners.jsx`, "Choices loaded") | `GenerateWizard.jsx` 395 | drawn only while the mark is set: NEVER now; left, listed |
+
+  THE PLAIN ANSWER: AFTER THE REMOVAL NO CONTROL ON THE SITE LOADS A SAVED TOWN'S SETTINGS INTO THE CREATE PAGE. Read: every writer of
+  the create page's settings is `updateConfig` (`configSlice.js`), and its callers are the create page's own fields
+  (`ConfigurationPanel.jsx`), Home's size pick (`HomeHero.jsx`), the two landing and About demos (a fixture's config), the sample's
+  fork (`forkSample`: a curated SAMPLE's config, not a saved town's, then a forge and a save of its own), and `onLoad` (now
+  unreachable). The four bags of switches are written only by `onLoad` and by the two panels' own trims. An import (the Gallery's,
+  the account's) writes a library row, not the create page; the town editor's working copy (`townEditSession`) is not in this
+  lane's tree and writes no create page setting here. THE TOWN EDITOR'S TWO CODES that speak of regenerating are not in this lane's
+  tree (they stand on the town lanes): nothing here draws them, not touched.
+- PICTURES `pictures/c5-no-apply-regenerate/c5-library-detail-edit-<w>-<before|after>.png`: a saved village's Library detail, signed
+  in as a paid mock account, "Edit dossier" pressed, the whole page; before the row heads the edit block, after the block opens on
+  "Settlement state" (the page 44 px shorter at 1440).
+- WORDS CUT (a layout seat's change by the owner's order; old beside new): "↩ Apply Saved Configuration & Regenerate" and "Restores
+  settings & runs a fresh generation. The new settlement will differ from the saved one." to nothing. No word added or changed.
+
 PUSH 53, C6, THE SURVEYOR'S BUTTON HIDDEN (Z-14 point 8; the owner, about 04:22 UTC on 2026-12-19: "Hide the ask the surveyor button
 for now").
 - THE SWITCH AND WHERE THE OWNER FLIPS IT: `src/lib/launchGate.js :: surveyorButtonShown(env)`, true only when the build carries
@@ -1580,6 +1622,9 @@ OPTIONAL FOLLOW-UP, NOT BUILT: `src/config/pageBackgrounds.js` lines 216 to 217 
 ground"; the row beside them is the dossier's since T-30 point 3 (a). A stale comment, beside L35's kind.
 
 ## SIGNED BY THE SEAT (N-96)
+
+- (CURES AFTER 11, C5) `tests/components/phoneChromeFloor.census.test.js`: `/settlements` floored OLD 481, NEW 480; the walk's floor
+  OLD 1341, NEW 1340: the Library detail's one sized line left with its button.
 
 - (CURES AFTER 8) L32: twelve sites took a positive line beside the reason (listed in the section CURES AFTER 8): the cheaper of
   two honest cures where no line above could truthfully say why the subject cannot vanish. `galleryDetailRestore`'s stub keeps the

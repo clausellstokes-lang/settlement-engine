@@ -3,7 +3,6 @@ import { useState, useEffect, lazy, Suspense } from 'react';
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
 import {Share2} from 'lucide-react';
 import ShareToGallery from './ShareToGallery.jsx';
-import Button from './primitives/Button.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
 // detail view doesn't pay for export machinery up front.
@@ -72,7 +71,7 @@ import { ConfirmDialog } from './primitives/Dialog.jsx';
 import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffectsPanel.jsx';
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
-import { MUTED, SECOND, BORDER, CARD, FS } from './theme';
+import { MUTED, FS } from './theme';
 import { REL_HEX } from '../domain/display/relationshipColors.js';
 import '../styles/organicDevices.css';
 import '../styles/organicEditStack.css';
@@ -180,7 +179,6 @@ export default function SettlementDetail({
   linking, setLinking,
   editNamesOpen, setEditNamesOpen,
   handleLink, removeNeighbour, applyRename,
-  onLoad,
 }) {
   const mobile = useIsMobile();
   const [editingName, setEditingName] = useState(null);  // {type,id,oldName}
@@ -535,14 +533,9 @@ export default function SettlementDetail({
           effects, and the chronicle live behind this gate so View opens to a
           clean dossier. */}
       {editMode && (<>
-      <div style={{display:'flex',gap:8,marginBottom:12,alignItems:'center',flexWrap:'wrap'}}>
-        <Button variant="info" size="sm" onClick={()=>{onLoad({settlement:currentSettlement,config:detail.config,institutionToggles:detail.institutionToggles,categoryToggles:detail.categoryToggles,goodsToggles:detail.goodsToggles||{},servicesToggles:detail.servicesToggles||{},});setDetail(null);}}>
-          ↩ Apply Saved Configuration &amp; Regenerate
-        </Button>
-        <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:SECOND,lineHeight:1.4,flex:1,background:CARD,padding:'4px 8px',border:`1px solid ${BORDER}`}}>
-          Restores settings &amp; runs a fresh generation. The new settlement will differ from the saved one.
-        </span>
-      </div>
+      {/* THE OWNER (2026-12-19): "Remove the regenerate button. Because now they have access to direct edit abd can go back
+          to the create page". The button that loaded the saved settings into the create page, and its line, stood here (CURES
+          AFTER 11, C5). */}
 
       {/* ── Campaign-state engine ─────────────────────────────────────────
             SystemStateBar shows the four-dimension health snapshot,
