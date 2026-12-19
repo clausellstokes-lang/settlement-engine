@@ -155,7 +155,7 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(li.hasAttribute('data-filter-entry'), li.id).toBe(true);
       expect(li.querySelector(':scope > details.cx-fold > summary .cx-name')?.textContent.length, li.id).toBeGreaterThan(0);
       for (const dt of li.querySelectorAll('.cx-body dl.cx-facts dt')) {
-        expect(['People', 'Size', 'Priority slider', 'Backing', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
+        expect(['People', 'Size', 'Priority', 'Backing', 'Services', 'Flows into'], li.id).toContain(dt.textContent); // RE-AIMED: row 104 of the apple pass (12:18 UTC on 2026-12-19) // TOWN FIT 1 (F4): "People", ruled by the chair at 20:19 UTC on 2026-12-18
       }
     }
     expect(c.querySelectorAll('ul.cx-roll .cx-core')).toHaveLength(c.querySelectorAll('ul.cx-roll [title^="Always appears"]').length);
@@ -247,11 +247,12 @@ describe('the Institutions section in the sample\'s form', () => {
       expect(fact.querySelector('.sr-only')?.textContent, li.id).toBe('Size ');
       expect(fact.textContent.length, li.id).toBeGreaterThan('Size '.length);
       // printed ONCE: no "Size" inside the fold
-      // anchored: the fold's labels are reached by this selector (the section's "Priority slider" asserted below)
+      // anchored: the fold's labels are reached by this selector (the section's "Priority" asserted below)
       expect([...li.querySelectorAll('.cx-body dt')].map((d) => d.textContent), li.id).not.toContain('Size');
     }
     expect(c.querySelectorAll('.cx-body dt').length).toBeGreaterThan(282);
-    expect([...c.querySelectorAll('.cx-body dt')].map((d) => d.textContent)).toContain('Priority slider');
+    // RE-AIMED to the ruled label (row 104 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): "Priority slider" is now "Priority"
+    expect([...c.querySelectorAll('.cx-body dt')].map((d) => d.textContent)).toContain('Priority');
   });
 });
 

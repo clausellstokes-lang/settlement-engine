@@ -12,9 +12,9 @@ export const SHARING = Object.freeze({
   private: 'Private',
   publicHint: SHARE_SETTINGS.choicePublicNote,
   privateHint: SHARE_SETTINGS.choiceLinkNote,
-  /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): the old panel's note,
-   *  whole and letter for letter, a line of privacy. FOR THE OWNER with the rest of Sharing. */
-  chronicleLine: 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.',
+  /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): a line of privacy,
+   *  worded as the chair ruled row 35 of the apple pass at 12:18 UTC on 2026-12-19. FOR THE OWNER with the rest of Sharing. */
+  chronicleLine: 'Your email stays private. The Gallery page shows your settlement’s chronicle: each event’s title and summary.',
   /** The notes where the way changes (the old panel's, letter for letter): Public chosen on a town shared by link; Private
    *  chosen on a listed town. */
   toPublicNote: SHARE_SETTINGS.toPublicNote,
@@ -22,17 +22,17 @@ export const SHARING = Object.freeze({
   /** Once shared by link: "New link" beside the copy mark, its error, and the caption's first sentence (ruled 2026-12-16). */
   newLink: SHARE_SETTINGS.newLink,
   newLinkFailed: SHARE_SETTINGS.newLinkFailed,
-  linkCaption: 'It stays the same until you make a new link, and it shows the settlement as of your last update.',
+  linkCaption: 'It stays the same until you make a new link. It shows the settlement as of your last update.',
   /** On Private, above the sentence below it (U4-W, the chair's words of 02:55 UTC on 2026-12-19). */
   privateNoSecrets: 'A private link shows no secrets, even one whose eye is open.',
   /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
   privateWithholds: 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.',
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
-  narrated: 'Share the AI-narrated version',
-  narratedOnWithheld: 'The page will show your AI-narrated dossier. Readers see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.',
-  narratedOnOpen: 'The page will show your AI-narrated dossier. Readers see the narrated prose.',
+  narrated: 'Share the AI-narrated dossier',
+  narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
+  narratedOnOpen: 'The page will show your AI-narrated dossier.',
   /** @param {string} kinds "narrative", "daily-life" or "narrative and daily-life" */
-  narratedOff: (kinds) => `The page shows the settlement as simulated. Your AI ${kinds} prose stays private and is not included.`,
+  narratedOff: (kinds) => `The page shows the settlement as forged. Your AI ${kinds} prose stays private.`,
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
   hideAll: 'Hide all secrets',
@@ -45,7 +45,7 @@ export const SHARING = Object.freeze({
   description: SHARE_SETTINGS.description,
   cover: 'Cover image',
   upToDate: 'Your shared page is up to date.',
-  changes: 'You have changes your shared page doesn’t show yet.',
+  changes: 'Your shared page does not show your latest changes.',
   /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
    *  approved under the owner's deferral; the owner's to strike), on the way chosen. */
   fromBeforePublic: 'This page was shared before the sharing rules changed. It shows what it showed then, until you update it. Your next update hides every secret. To keep one showing, open its eye first. To keep them all, set Hide all secrets to No.',

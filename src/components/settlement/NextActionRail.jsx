@@ -30,7 +30,7 @@
 
 import { useState } from 'react';
 import {
-  Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Share2, Lock,
+  Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Lock,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 import { getAiCost, getTierDisplayName } from '../../config/pricing.js';
@@ -273,16 +273,9 @@ export function computeItems({
   // Export Image — WITHHELD (the owner, 2026-09-19): the share card belongs to the map it
   // was drawn for, and that map is still being made. The handler plumbing stays so the
   // rung returns by restoring this block; nothing renders until then.
-  // Share to Gallery — publish / manage the public listing (relocated from the
-  // header). Label mirrors the old button (published → manage the listing).
-  if (handlers.onShare) {
-    items.push({
-      id: 'share', Icon: Share2,
-      label: 'Share',
-      hint:  'List it in the Gallery, or make a link for your players.',
-      onClick: handlers.onShare,
-    });
-  }
+  // "Share" LEFT THE READING PAGES (EDIT TABS 6, unit (c); the owner's standard (viii) of 2026-12-19): the share line stands only
+  // in the bookmark of the Community tab's Sharing page (gallery/MakerSharing.jsx); a maker reaches Sharing through the Community
+  // tab. The handler plumbing (`onShare`) stays.
   // Once the settlement is in the Realm, the gold primary above is no longer the
   // realm rung, so offer "Open the Realm" as an anytime secondary to return to it.
   if (phase === 'canon' && simulated && realmOpen && handlers.onPlaceOnMap) {

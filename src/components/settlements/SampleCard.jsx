@@ -1,4 +1,4 @@
-import { INK, MUTED, SECOND, BORDER, sans, serif_, FS, BODY } from '../theme.js';
+import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -49,7 +49,8 @@ export function SampleCard({ sample, onFork, forking }) {
         {/* The sample's mark is a word in the kit's capitals label (the form of .lk-entry__label:
             sans, 700, spaced capitals, the secondary ink), never a pill (LOOK SITE 1, unit 2). */}
         <span style={{
-          marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED,
+          // THE LIBRARY'S LETTERS (the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): a sample's facts in the samples' ink.
+          marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#6B5340'],
           textTransform: 'capitalize',
         }}>
           {sample.tier} · {sample.terrain}

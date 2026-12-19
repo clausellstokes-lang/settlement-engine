@@ -198,7 +198,7 @@ export const en = Object.freeze({
       // Safe, non-leaky fallback when an OAuth sign-in fails for an unknown
       // reason. The account-linking conflict message is generated in
       // lib/auth.js (describeOAuthError) so it can stay close to the error.
-      failed:   'Sign-in failed. Please try again.',
+      failed:   'Sign-in did not complete. Try again.',
     },
     email: {
       label:       'Send a magic link',
@@ -213,6 +213,9 @@ export const en = Object.freeze({
     },
     button: {
       working:        'Working...',
+      // Row 140 of the apple pass (the chair's ruling of 12:18 UTC on 2026-12-19): each press's wait names its step.
+      signingIn:      'Signing in...',
+      creatingAcct:   'Creating account...',
       sending:        'Sending…',
       emailLink:      'Email me a sign-in link',
       createAcct:     'Create account',
@@ -229,7 +232,7 @@ export const en = Object.freeze({
     recovery: {
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
-      noQuestion:    'This account has no security question, so it cannot be reset this way. Sign in with an email link instead.',
+      noQuestion:    'This account has no security question, so it cannot be reset this way. Ask for a sign-in link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
@@ -327,7 +330,7 @@ export const en = Object.freeze({
       password:        'Password',
       confirmPassword: 'Confirm password',
     },
-    rememberMe: 'Remember me on this device',
+    rememberMe: 'Stay signed in on this device',
     localMode:  'Sign-in is off here.',
     error: {
       generic:    'Something went wrong. Try again.',
@@ -335,21 +338,21 @@ export const en = Object.freeze({
       rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
-      emailNotConfirmed: 'Your email address is not confirmed yet. Check your inbox for the confirmation link.',
+      emailNotConfirmed: 'Your email is not confirmed. Check your inbox for the confirmation link.',
       // Bare fallbacks for the auth handlers. Each states what went wrong and
       // what to do, with no blame. Formal register, no contractions (auth copy).
       // The catch sites keep `e.message || t(...)` so an upstream lib message
       // still wins; only these literals moved off the handler.
       passwordTooShort: 'Your password must be at least six characters.',
-      emailMayExist:    'That email may already have an account. Try signing in, or reset your password.',
+      emailMayExist:    'That email may already have an account. Sign in, or reset your password.',
       passwordMismatch: 'Those passwords do not match.',
-      passwordRequired: 'Enter a new password to continue.',
-      emailRequired:    'Enter your email address to continue.',
+      passwordRequired: 'Enter a new password.',
+      emailRequired:    'Enter your email.',
       signInFailed:     'Sign-in did not complete. Try again.',
       signUpFailed:     'The account was not created. Try again.',
-      resetFailed:      'Sending the reset link failed. Try again.',
+      resetFailed:      'The reset link was not sent. Try again.',
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
-      oauthFailed:      'The sign-in did not complete. Try again.',
+      oauthFailed:      'Sign-in did not complete. Try again.',
     },
     legal: 'By continuing you agree to the Terms and Privacy Policy.',
   },
@@ -1501,16 +1504,17 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveResources:       'Reading the land…',
-    resolveStress:          'Reading the pressure…',
-    resolveNeighbour:       'Binding neighbors…',
-    assembleInstitutions:   'Founding the institutions…',
-    generateEconomy:        'Building the market…',
-    generatePower:          'Naming the powers…',
-    factionCorrelationPass: 'Finding alliances…',
-    generatePopulation:     'Casting the people…',
-    generateNarratives:     'Knotting hooks…',
-    assembleSettlement:     'Assembling the dossier…',
+    // WORDS NEW 1, ruled by the twenty-third chair at 11:58 UTC on 2026-12-19: no trailing ellipsis (the title's dots carry
+    // the wait), and no label for resolveNeighbour, which runs on every forge and binds a neighbor only where one is linked.
+    resolveResources:       'Reading the land',
+    resolveStress:          'Reading the pressure',
+    assembleInstitutions:   'Founding the institutions',
+    generateEconomy:        'Building the market',
+    generatePower:          'Naming the powers',
+    factionCorrelationPass: 'Finding alliances',
+    generatePopulation:     'Casting the people',
+    generateNarratives:     'Knotting hooks',
+    assembleSettlement:     'Assembling the dossier',
   },
 
   // ── Dossier surfaces (P102 / D-1, D-3) ───────────────────────────────────

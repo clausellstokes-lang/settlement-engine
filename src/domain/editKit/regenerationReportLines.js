@@ -21,10 +21,10 @@ export function handLines(hand) {
   return [
     ...(hand.hidden || []).filter((x) => still[x.kind]).map((x) => still[x.kind](x.name)),
     ...(hand.showingsTaken || []).map((x) => `No longer shown: ${x.name}'s secret`),
-    ...(hand.wordsStand || []).map((x) => `Your words kept: ${x.name}`),
-    ...(hand.wordsGone || []).map((x) => `Your words wait: ${x.name} is gone. They return if it does.`),
+    ...(hand.wordsStand || []).map((x) => `Your edit kept: ${x.name}`),
+    ...(hand.wordsGone || []).map((x) => `Your edit waits: ${x.name} is gone. It returns if it does.`),
   ];
 }
 
 /** The block's label, as the card's other labels. */
-export const HAND_LABEL = 'Your hides and words';
+export const HAND_LABEL = 'Your hidden parts and edits';

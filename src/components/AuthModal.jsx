@@ -14,7 +14,7 @@
  * This file is now just modal chrome.
  */
 import { useEffect, useState } from 'react';
-import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
+import { GOLD, INK, INK_DEEP, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
 import Button from './primitives/Button.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
@@ -29,6 +29,8 @@ import { useStore } from '../store/index.js';
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
 import '../styles/siteGrammar.css';
 import '../styles/signinSheet.css';
+// its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4b); drawing only)
+import '../styles/paperPop.css';
 
 // The band's heading follows the form the panel shows (SITE-PAGE SIGNIN 11, step 2; the chair's ruling): sign in keeps
 // the copy's "Welcome back"; create account and forgot password take their route's own title, the words their pages
@@ -105,12 +107,13 @@ function AuthModalShowing({ onClose: close, initialMode: asked, onAuthed: authed
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
+        className="paper-pop" data-paper-pop="sign-in"
         style={{
           // The auth plate on the warm-dim ground: hairline frame, square-cut,
           // no elevation shadow (depth is the dim room, not a z-axis lift).
           background: CARD,
-          border: `1px solid ${BORDER}`,
-          width: '90%', maxWidth: 420, overflow: 'hidden',
+          border: '1px solid transparent',
+          width: '90%', maxWidth: 420, overflow: 'visible',
           // The tall forms can overrun a short window, a phone's or a desk's (SITE-PAGE SIGNIN 10, step 1: at 1440 x 600
           // the unbounded card hid its lowest controls). Bound the dialog to the visible height at every width and let
           // the body scroll within it; a card shorter than the bound draws at its natural height, as before.

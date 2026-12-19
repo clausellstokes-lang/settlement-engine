@@ -20,7 +20,7 @@
  */
 import React, { act } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, fireEvent, screen } from '@testing-library/react';
+import { cleanup, render, fireEvent, screen, within } from '@testing-library/react';
 
 const sent = [];
 // U2i: an answer held for the next call (a promise the case settles), or null for the plain answer
@@ -57,6 +57,10 @@ import { join } from 'node:path';
 import { SHARING } from '../../src/copy/sharing.js';
 import { SHARE_SETTINGS, SUMMARY_LIMIT } from '../../src/copy/shareSettings.js';
 import * as consistency from '../../src/domain/validation/consistency.js';
+import { InRail, pressOf, boxPresses } from '../security/editTabsInRail.jsx';
+// RE-AIMED (EDIT TABS 6, unit (a); the chair's word of 11:44 UTC on 2026-12-19): the page's presses are the bookmark's lines
+// now; the page is mounted inside the bookmark (InRail) and each press found by its words there first (pressOf); every
+// assertion letter for letter but where a line below says otherwise.
 
 const TOWN = { name: 'Zq Town', tier: 'town', config: { culture: 'east_asian' } };
 const NEW = { id: 'zq-save', gallery_share_dm: false };
@@ -67,9 +71,9 @@ beforeEach(() => { sent.length = 0; gate.blocking = []; held.next = null; });
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); vi.clearAllMocks(); });
 
 async function mount(save, auth = { user: { id: 'zq-maker' }, tier: 'premium' }) {
-  await act(async () => { render(<MakerSharing saveId="zq-save" save={save} settlement={TOWN} auth={auth} />); });
+  await act(async () => { render(<InRail><MakerSharing saveId="zq-save" save={save} settlement={TOWN} auth={auth} /></InRail>); });
 }
-const press = async (name) => { await act(async () => { fireEvent.click(screen.getByRole('button', { name })); }); };
+const press = async (name) => { await act(async () => { fireEvent.click(pressOf(name)); }); };
 
 describe('the publish gate, before the press lists a town', () => {
   test('a blocking issue: nothing written, shared or pressed, and the page says why; either road to Public', async () => {
@@ -105,7 +109,7 @@ describe('posting is free', () => {
     vi.stubEnv('VITE_PURCHASES_OPEN', 'false');
     for (const tier of ['free', 'premium']) {
       await mount(NEW, { user: { id: 'zq-maker' }, tier });
-      const share = screen.getByRole('button', { name: SHARING.share });
+      const share = pressOf(SHARING.share);
       expect(share.disabled, tier).toBe(false);
       expect(share.getAttribute('data-skin'), tier).not.toBe('launch');
       expect(document.body.textContent, tier).not.toMatch(/at launch|available at launch|cartographer/i);
@@ -120,10 +124,12 @@ describe('the fields', () => {
   test('on Private the Summary, Description and cover fold away, nothing typed lost; the title reads "Title"', async () => {
     await mount(NEW);
     fireEvent.change(document.getElementById('ms-summary'), { target: { value: 'Zq summary typed' } });
-    expect(screen.getByText(SHARING.galleryTitle)).toBeTruthy();
+    // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
+    expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.galleryTitle)).toBeTruthy();
     await press(SHARING.private);
     expect(document.querySelector('.ms-public').hidden).toBe(true);
-    expect(screen.getByText(SHARING.title)).toBeTruthy();
+    // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
+    expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.title)).toBeTruthy();
     expect(screen.queryByText(SHARING.galleryTitle)).toBeNull();
     await press(SHARING.public);
     expect(document.querySelector('.ms-public').hidden).toBe(false);
@@ -210,7 +216,8 @@ describe('U2e: the lines and controls returned', () => {
     useStore.setState({ savedSettlements: [{ id: 'zq-save', aiData: { aiSettlement: { name: 'Zq' } } }] });
     try {
       await mount({ ...NEW, gallery_share_narrated: false });
-      expect(screen.getByText(SHARING.narrated)).toBeTruthy();
+      // RE-AIMED (the chair's word of 11:44 UTC): the label read on the form; the bookmark's list beside it names it too
+      expect(within(document.querySelector('[data-sharing-form]')).getByText(SHARING.narrated)).toBeTruthy();
       expect(screen.getByText(SHARING.narratedOff('narrative'))).toBeTruthy();
       const yesNarrated = screen.getAllByRole('button', { name: SHARING.yes })[1];
       await act(async () => { fireEvent.click(yesNarrated); });
@@ -229,7 +236,7 @@ describe('U2e: the lines and controls returned', () => {
   });
 
   test('a first public share with no record fails closed: nothing written, shared or pressed; the share\'s own error', async () => {
-    await act(async () => { render(<MakerSharing saveId="zq-save" save={NEW} settlement={null} auth={{ user: { id: 'zq-maker' } }} />); });
+    await act(async () => { render(<InRail><MakerSharing saveId="zq-save" save={NEW} settlement={null} auth={{ user: { id: 'zq-maker' } }} /></InRail>); });
     await press(SHARING.share);
     expect(sent).toEqual([]);
     expect(screen.getByRole('alert').textContent).toBe('Could not share it. Try again.');
@@ -257,8 +264,9 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
 
   test('under "Gallery title" on Public, and under "Title" on Private: the note, letter for letter', async () => {
     await mount(NEW);
-    expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Blank uses the settlement name.');
-    expect(SHARE_SETTINGS.galleryTitleNote).toBe('Blank uses the settlement name.');
+    // RE-AIMED to the ruled line (row 49 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+    expect(under(SHARE_SETTINGS.galleryTitle).textContent).toBe('Left blank, it takes the settlement’s name.');
+    expect(SHARE_SETTINGS.galleryTitleNote).toBe('Left blank, it takes the settlement’s name.');
     await press(SHARING.private);
     expect(under(SHARING.title).textContent).toBe(SHARE_SETTINGS.galleryTitleNote);
   });
@@ -302,7 +310,7 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
 
 describe('U2i: "Stop sharing" and "New link" each ask their own question, in place (the chair\'s ruling in EDIT PAGE 2\'s seating)', () => {
   const ask = () => document.querySelectorAll('[data-sharing-ask]');
-  const button = (name) => screen.getByRole('button', { name });
+  const button = (name) => pressOf(name);
   const rpcs = () => sent.filter((c) => c.rpc).map((c) => c.rpc);
   const QUESTIONS = [
     { at: SHARING.stop, kind: 'stop', call: 'stop_sharing_settlement', question: 'Stop sharing this settlement?',
@@ -329,7 +337,10 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
       expect(ask()).toHaveLength(1);
       const box = ask()[0];
       expect(box.getAttribute('data-sharing-ask')).toBe(q.kind);
-      expect(place.contains(box), 'in place: where the at-rest press stood').toBe(true);
+      // RE-AIMED (the chair's word of 11:44 UTC, (vi)): "Stop sharing" is the bookmark's line; its question stands at the form's
+      // head, before the form's first choice; "New link" keeps its own row, so its question still stands where its press stood
+      if (q.kind === 'stop') expect(box.compareDocumentPosition(document.querySelector('[data-sharing-form] .ms-group')) & Node.DOCUMENT_POSITION_FOLLOWING, 'at the form\'s head').toBeTruthy();
+      else expect(place.contains(box), 'in place: where the at-rest press stood').toBe(true);
       expect(box.querySelector('[data-sharing-ask-question]').textContent).toBe(q.question);
       expect(box.querySelector('[data-sharing-ask-note]').textContent).toBe(q.note);
       expect(box.querySelector('[data-sharing-ask-more]'), 'the locked card\'s line is not the form\'s').toBeNull();
@@ -394,7 +405,8 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
     expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['stop']);
     await press(SHARING.newLink);
     expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['newLink']);
-    expect(screen.getAllByRole('button', { name: SHARING.stop }), 'Stop sharing back at rest').toHaveLength(1);
+    // RE-AIMED (the chair's word of 11:44 UTC): back at rest in the bookmark's box (the bookmark draws its row's copy too)
+    expect(boxPresses(SHARING.stop), 'Stop sharing back at rest').toHaveLength(1);
     await press(SHARING.stop);
     expect([...ask()].map((n) => n.getAttribute('data-sharing-ask'))).toEqual(['stop']);
     expect(sent).toEqual([]);

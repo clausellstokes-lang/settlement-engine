@@ -53,11 +53,14 @@ describe('the bookmark\'s two switches', () => {
 
   it('(A1) "Canonize for Campaign": closed, drawn in neither the box nor the docked row; opened, drawn first in both, as before', () => {
     for (const canEdit of [true]) {
+      // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere; the paid editor's line is opened in this
+      // case so that the bookmark holds a line to read (it stood beside "Edit" before)
+      BL.fullEditor = true;
       const closed = rail({ canEdit });
       for (const p of PLACES) {
         expect(closed[p].length, `${p}: anchored, the lines are read`).toBeGreaterThan(0);
         expect(closed[p], `${p}: closed`).not.toContain(CANONIZE);
-        expect(closed[p], `${p}: "Edit" stands`).toContain('Edit');
+        expect(closed[p], `${p}: "Edit" gone (RE-AIMED, unit (b))`).not.toContain('Edit');
       }
       cleanup();
       BL.canonize = true;
@@ -77,15 +80,16 @@ describe('the bookmark\'s two switches', () => {
       BL.fullEditor = false;
       const closed = rail({ canEdit });
       for (const p of PLACES) {
-        expect(closed[p], `${p}: "Edit" stands, may edit ${canEdit}`).toContain('Edit');
+        // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere
+        expect(closed[p], `${p}: "Edit" gone, may edit ${canEdit}`).not.toContain('Edit');
         expect(closed[p], `${p}: closed, may edit ${canEdit}, purchases ${purchases}`).not.toContain('Full editor');
       }
       cleanup();
       BL.fullEditor = true;
       const opened = rail({ canEdit });
       for (const p of PLACES) {
-        const at = opened[p].indexOf('Edit');
-        expect(opened[p][at + 1] === 'Full editor', `${p}: opened, after "Edit" as today, may edit ${canEdit}, purchases ${purchases}`).toBe(today);
+        // RE-AIMED (EDIT TABS 6, unit (b); the chair's word of 11:44 UTC on 2026-12-19, (vii)): "Edit" left the bookmark everywhere: "Full editor" drawn where it is drawn, as before
+        expect(opened[p].includes('Full editor'), `${p}: opened, as today, may edit ${canEdit}, purchases ${purchases}`).toBe(today);
         expect(opened[p].filter((w) => w !== 'Full editor'), `${p}: nothing else moves`).toEqual(closed[p]);
       }
       cleanup();
@@ -133,7 +137,8 @@ describe('the bookmark\'s two switches', () => {
       if (open) { fireEvent.click(screen.getByText('Canonize', { selector: 'button' })); expect(onCanonize).toHaveBeenCalledTimes(1); }
       cleanup();
       const canon = menu(save('canon'), vi.fn());
-      expect(canon.some((w) => /Canon\. Names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
+      // RE-AIMED to the ruled line (row 118 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
+      expect(canon.some((w) => /Canon: names locked/.test(w)), `a canon town keeps its mark, switch ${open}`).toBe(true);
       expect(canon.includes('Canonize')).toBe(false);
       cleanup();
     }

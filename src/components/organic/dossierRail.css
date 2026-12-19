@@ -180,6 +180,19 @@
   .lk-sheet-place .lk-dossier-card { width: auto; margin-left: 0; }
   .lk-dossier-card:has(.lk-sl-sheet > .lk-dr-pin) { overflow-x: visible; overflow-y: clip; }
 }
+/* A SAVED OR SHARED PAGE'S CARD, ITS PLACE (PAPER 4, unit (5)): the card's own parent takes the card's place and width by the
+   rules above, the card filling it, so the page's paper can lie under the card outside its clip (styles/siteWash.css). */
+:has(> .lk-dossier-card):not(.lk-sheet-place *) { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); }
+@media (min-width: 80rem) {
+  :has(> .lk-dossier-card):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
+    box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  :has(> .lk-dossier-card .lk-dr-frame--box):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - 2 * var(--lk-bm-room));
+  }
+}
 
 /* THE DOSSIER'S CARD (OutputContainer.jsx, `.lk-dossier-card`; FIRST SCREEN 2). ITS CLIP (T-24 point 2 (c)): it clips what stands
    outside it, by the word that makes it no scroll container (so the frame's pins dock under the site's header), and a browser
