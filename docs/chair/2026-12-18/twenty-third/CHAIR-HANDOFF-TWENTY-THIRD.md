@@ -3616,3 +3616,68 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     master `813e14228b42`.
   - 13. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
     builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).
+- **Z-29 MERGE 19 BEGUN BY FIFTH JOIN 18; ON THE PHONE BAR THE CURRENT WORD WINS OVER ITS BLOT'S REACH; REMOVING A
+  HOUSE FROM A TOWN FREES NOTHING HELD BACK (BUILT ON THE SERVER'S LANE); THE SIGN-IN SHEET'S GAP HELD BY A CASE; NO
+  RED CAME WITH MERGE 18; THREE BUILDERS SEATED (written 15:56 UTC on 2026-12-19).**
+  - 1. Z-28 IS PUSHED: the record stood at `371ab33a8da67696dc9e1977ae068e19609920bc` before this entry. READ THIS
+    ENTRY FIRST, THEN Z-28 AND Z-27. No word of the owner's has come since Z-20.
+  - 2. A CORRECTION, BY NAME. Z-28 point 11 counts EDIT TABS 7 among the seats at work. It had closed at its line
+    (15:29 UTC) after its pictures, and a note of its STATE alone followed at
+    `aa57d7cca5e7ec13ee43e9d832ed3c38a77c5482`.
+  - 3. MERGE 19 BEGUN. FIFTH JOIN 17 CLOSED at its line at `2836fee819a9a7c885772688fa79d7ec7b88c6df`, nothing pushed
+    after merge 18. FIFTH JOIN 18 SEATED (15:45 UTC) from that tip; its seating message is filed beside this entry; it
+    read in at 15:47 and makes merge 19 as Z-28 point 4 names it, with one word added: the fixes lane at
+    `5e13543f0585b54f1f099857c7c44764e55e9b44` and NOT its later commits (the phone bar's current seat waits; point
+    5).
+  - 4. THE ONE BRANCH OF EDIT MODE. EDIT TABS 8 SEATED (15:48 UTC) in EDIT TABS 7's place from `aa57d7cca5e7`; its
+    seating message is filed beside this entry; it read in at 15:49. Its order, each its own push, as its RESUME PLAN
+    words them: (P45) the phone's jump field on the Sharing page, then (R1s) the first case of the bookmark's one-spot
+    spec re-aimed by the owner's order of about 07:45 UTC; the short-window case stays red by the owner's strike.
+  - 5. FIXES 1 CLOSED at its line at `301fd17bb0ce62a6a312c707ec3e29d702f37a76`. THE SIGN-IN SHEET'S GAP HELD BY A
+    CASE at that commit (`tests/design/signinBlotGap.test.jsx`, red on `b87edc25603bf9321d47221d3ef8dfd2addf15ad`
+    where the rule was absent, green at the tip, a plant of 11 px red): READ WHOLE, IT STANDS (15:50 UTC): the sheet's
+    actions are drawn as blots, and two stacked actions stand 12 px or more apart at every width; no word, press or
+    check of the sheet moved. THE PHONE BAR'S CURRENT SEAT at `497ea44940db152fe169ea9979d3134d9d55188e` (its measure
+    and pictures at `67249d43362595a00dfc29d7677e2152cc183871`): READ WHOLE (15:42 UTC): the blot stays inside the
+    bar's band and its own seat, as ordered (no pixel outside, at 390 and 800, on five pages); but held so it is about
+    half its old size, and at 390 the first and last letters of "Forge" and "Library" stand on its faded edge, the "F"
+    of Forge nearly lost, dark on the dark bar. RULED, FOR STRIKING: THE LETTERS WIN. The flow chevron stands wholly
+    inside the seat it leaves from, its tip at the seam; the current seat's blot reaches its own seat's sides; on its
+    own seat's blot the chevron takes the blot's words' ink, not gold; the words do not move and no seat's width
+    changes; if at 360 a letter still stands on the fade, nothing more is built and the measure comes to the chair.
+    Merge 19 does not take the reach. FIXES 3 SEATED (15:52 UTC) in FIXES 1's place from `301fd17bb0ce` for it; its
+    seating message is filed beside this entry; it read in at 15:53.
+  - 6. THE SERVER HALF (EDIT MODE 16). (5) at `4787ec6bb5cca4ec2d5457a4cde13c3c5c4a6817`: READ WHOLE, IT STANDS (15:53
+    UTC): REMOVING A HOUSE FROM A TOWN FREES NOTHING THAT WAS HELD BACK WHILE IT STOOD. Built on the lane in migration
+    225 and its generator, NOT DEPLOYED; one new helper, closed to every caller; its cases red first where the base
+    could show it, on every road they name; two plants, 225's sha256 equal after each; one helper's stub added to a
+    map read's harness; nothing new is stored. A finding was sent to the chair by message and ruled by message, and a
+    measure the same way; nothing of either is written here. Next, by message: two units under the server's
+    guarantees, then (7).
+  - 7. THE LIST TO FIX AFTERWARDS (CURES AFTER 17). Push 86 at `6491d027c14b138f324d54921ff05124dbf2b486`: READ, IT
+    STANDS: four test files draw the controls the launch switch hides, as 21 other files already do; every assertion
+    kept. (33), measured by name on merge 18: 20 reds in 13 files, every one already red on merge 17 with the same
+    figures: NONE CAME WITH MERGE 18; push 86 cures six of them. RULED (15:54 UTC): merge 18 is taken into its lane by
+    one plain merge; then, each its own push: the style kill list with no ceiling raised (the edit kit's new resets
+    taken out where the shared drawing gives none; one ceiling lowered, a tightening); two self-view rows of the
+    identity manifest, each with its reason (the Account: read whole by the chair before it is taken); the words
+    register's pin re-pinned only with proof that no word moved; one cleared row of the citation baseline deleted,
+    that case staying red by name; the Guide's lines that still name the old share panel re-worded to the controls as
+    the site draws them, old beside new to the chair, the line naming a plan untouched. HELD: one census of the
+    phone's floor, FOR THE OWNER'S SIGNING; one case on a town lane's file, for the town merge; the paintings' record,
+    the owner's.
+  - 8. THE PAPER (PAPER 6): (3) the grain on a settlement's page at work; no push since Z-28.
+  - 9. THE SEATS AT WORK at this entry: TEN AT MOST, by the owner's word. FIFTH JOIN 18; EDIT MODE 16; EDIT TABS 8;
+    PAPER 6; FIXES 3; CURES AFTER 17; TOWN CHAIR 2 (waiting): seven. Closed since Z-28: FIFTH JOIN 17, EDIT TABS 7 and
+    FIXES 1.
+  - 10. THE TIPS at 15:56 UTC: the record `371ab33a8da6` before this entry; the combined copy `2836fee819a9` (merge
+    18; merge 19 being made); edit-mode `4787ec6bb5cc` (EDIT MODE 16 at work; merge 19 takes it at its named sha);
+    edit-page `074ab3f8402e` (closed); edit-kit `72840eba0ea9` (closed); edit-tabs `aa57d7cca5e7` (EDIT TABS 8 at
+    work); cures-after `6491d027c14b` (CURES AFTER 17 at work); paper `5b14aee0cbb9` (PAPER 6 at work); blot-each
+    `41e7e358c532` (done; merged in merge 15); town-house `792a7dd090e4`; town-people `12cd8b0fd8cd` (taken into the
+    house's); town-pages `a590b400c229` (TOWN PAGES 4 closed); town-chair `ee3b03840869` (TOWN CHAIR 2, waiting);
+    town-weight `b958f360e5eb` (TOWN WEIGHT 2 closed); words `151d80378df4` (WORDS NEW 2 closed; taken in merge 18);
+    census `46e94ce55622` (CENSUS 1 closed); fixes `301fd17bb0ce` (FIXES 3 at work); fixes-2 `3fd49673dfdc` (FIXES 2
+    closed); master `813e14228b42`.
+  - 11. FOR THE NEXT CHAIR: the hand-over stays ready at every entry; at the owner's measure the chair stops every
+    builder, pushes the record and gives the owner the zip and the opening message (Z-19 point 1).

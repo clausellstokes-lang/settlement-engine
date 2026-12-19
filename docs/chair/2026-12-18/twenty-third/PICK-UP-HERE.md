@@ -180,3 +180,7 @@ by itself; the next chair rules on each step.
    to FIFTH JOIN 18, the edit-mode lane first, its case that stopped merge 18 now following the server's rule (points
    4 and 7). The sign-in sheet's actions stand as blots with their gap (point 6); a fresh save reaches its own page at
    once (point 8); the joint of the bar and the box stands (point 9).
+29. SINCE Z-29 (2026-12-19): READ Z-29 FIRST, THEN Z-28 AND Z-27. Merge 19 is being made by FIFTH JOIN 18 (point 3).
+   On the phone bar the current word wins over its blot's reach: the chevron moves wholly into its own seat (point 5,
+   FIXES 3). Removing a house from a town frees nothing held back, built on the server's lane (point 6). No red came
+   with merge 18 (point 7).
