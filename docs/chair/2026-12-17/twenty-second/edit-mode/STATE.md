@@ -7,7 +7,7 @@ LAW: what a share holds back to start with is not sent by the server, on any roa
 The particulars came by message only; a successor asks the chair. RULINGS THAT REACHED EDIT MODE 13 BY MESSAGE, in labels: 09:26 UTC,
 (B)'s measure read and its STOP answered: (1) the chronicle, built first and pushed alone; (2) a finding sent by EDIT MODE 13 is cured
 by (1); (3) then the default set in a second push alone; (4) the re-aims, named; (5), (6), (7). Never pushed; a successor asks the chair.
-STATUS: (1) THE CHRONICLE pushed (this STATE's commit). Next: (B)'s default set, the RESUME PLAN at the foot.
+STATUS: (1) THE CHRONICLE pushed at `d87a7bf19a96`. EDIT MODE 13 CLOSED at its line (this STATE's commit). Next: the RESUME PLAN at the foot.
 
 ## THE CHRONICLE (EDIT MODE 13; the chair's ruling by message of 09:26 UTC, its point 1)
 
@@ -964,8 +964,13 @@ root: `python3 -I docs/chair/2026-12-17/twenty-second/edit-mode/gen225.py`); eac
 
 ## RESUME PLAN (for a successor on another account, holding none of this account's sessions)
 
-EDIT MODE 13 (seated at `fd678155438f`). DONE: (1) THE CHRONICLE (this STATE's commit; the chair reads it whole before the merge).
-NOT BUILT, NEXT: (B), THE DEFAULT SET, ONE SECURITY UNIT IN A PUSH OF ITS OWN, by THE LAW of the seating head above. EDIT MODE 13
+EDIT MODE 13 (seated at `fd678155438f`), CLOSED at its line. DONE: (1) THE CHRONICLE at `d87a7bf19a96` (the chair reads it whole before the merge).
+NEXT, BEFORE (B) (the chair's order by message of 09:58 UTC), ONE PUSH OF ITS OWN: two cases red on `fd678155438f`, red the same at this
+tip: `tests/security/serverOwnedColumns.pglite.test.js` (225's three columns stand in no class of its census) and
+`tests/security/servedReadCost.pglite.test.js` (one case: the names helper's calls for an anonymous read, over its bound). NOT BUILT; what
+EDIT MODE 13 measured went to the chair by message; a successor asks the chair for it and for the ruling, then cures each with a plant
+and 225's sha256 equal after, the bound never raised.
+THEN, NOT BUILT: (B), THE DEFAULT SET, ONE SECURITY UNIT IN A PUSH OF ITS OWN, by THE LAW of the seating head above. EDIT MODE 13
 measured it, sent the measure and a STOP by message, and tried a build on a scratch tree that was never pushed; the chair answered at
 09:26 UTC with the build and the re-aims it names, by label (a) to (f). Their particulars, the order's cases (a) to (g) and their plants
 come by message only: a successor asks the chair, and builds nothing of (B) before it has them. Every re-aimed case carries the note
