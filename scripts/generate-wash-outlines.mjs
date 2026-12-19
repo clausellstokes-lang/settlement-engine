@@ -113,6 +113,26 @@ export const SETTINGS = Object.freeze({
   // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
   // dark bars' own noise and head band. It has no ends and no foot.
   strip: Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [0, 0], head: [34, 34], foot: [0, 0], strip: true, every: true }),
+  // THE LANDING'S FOG (LANDING FOG 1; the owner's order of 00:32 UTC on 2026-12-19, the twenty-third chair's Z-11 point 8):
+  // each scene of Home's lower part ends at its head and its foot in a fog bank and a layer of wisps ahead of it, never in a
+  // straight line. Written into Home's file (`of`), one image per scene, edge and layer, each seeded by the page's name, the
+  // scene, the edge and the layer, so no two edges are alike. An image is as wide as the window and as tall as its band
+  // (the late sheet sizes it, src/styles/siteLate.css), its field running from nothing at the band's outer end to full at its
+  // inner end over the image's whole height. `head`: the band above the scene (outer end up); `foot`: below it (outer end
+  // down); `under`: inside the dark scene's top, under its head's bank (outer end down), where the dark thins into the
+  // scene's own picture. The bank keeps the one profile (slope 0.7, amplitude 0.9); the wisps are patchier (a steeper
+  // slope, a larger amplitude, a finer and more octaved noise) and thin away over the inner `fade` of their band, so they
+  // lie ahead of the bank and never thicken it.
+  'home-fog': Object.freeze({
+    of: 'home',
+    fog: Object.freeze({
+      scenes: Object.freeze({
+        forge: ['head', 'foot'], voice: ['head', 'foot'], realm: ['head', 'foot'], commons: ['head', 'foot'], closer: ['head', 'under'],
+      }),
+      bank: Object.freeze({ slope: 0.7, amp: 0.9, f: [0.0032, 0.0065], oct: 2 }),
+      wisp: Object.freeze({ slope: 1, amp: 1.4, f: [0.0062, 0.013], oct: 3, fade: 0.45, on: ['head', 'foot'] }),
+    }),
+  }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -212,6 +232,46 @@ export function svg(p, flood = '#fff', box = null, dark = null) {
       : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
 
+/** One image of the landing's fog (`home-fog`): the outline's own recipe (the field, the noise under its envelope, the
+ *  clamp at the layer's slope and the ease after it) over a field that runs the image's whole height, from nothing at the
+ *  outer end (`up`: the top) to full at the inner end. `fade` (the wisps): the image thins to nothing over that inner share
+ *  of its height, so the layer stands ahead of the bank. Seeded by `key`; its frequencies drawn within 0.85 to 1.15 of the
+ *  layer's own. */
+export function fogSvg(key, layer, up, fade = 0) {
+  const r = rng(fnv(key));
+  const seed = fnv(key) % 100000;
+  const fx = +(layer.f[0] * (0.85 + 0.3 * r())).toFixed(5), fy = +(layer.f[1] * (0.85 + 0.3 * r())).toFixed(5);
+  const k2 = layer.slope, k3 = 2 * layer.amp * layer.slope, k4 = layer.slope * (-0.5 - layer.amp) + 0.5;
+  const [o, i] = up ? ['0', '1'] : ['1', '0'];
+  const thin = fade
+    ? `<linearGradient id="w" x1="0" y1="${o}" x2="0" y2="${i}"><stop offset="${(1 - fade).toFixed(2)}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>`
+      + `<mask id="m" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#w)"/></mask>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>`
+    + `<linearGradient id="v" x1="0" y1="${o}" x2="0" y2="${i}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>${thin}`
+    + `<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+    + `<feTurbulence type="fractalNoise" baseFrequency="${fx} ${fy}" numOctaves="${layer.oct}" seed="${seed}" result="n"/>`
+    + `<feComposite in="SourceGraphic" in2="SourceGraphic" operator="arithmetic" k1="-4" k2="4" k3="0" k4="0" result="e"/>`
+    + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
+    + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
+    + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(layer.slope)}"/></feComponentTransfer>`
+    + `<feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/></filter></defs>`
+    + `<g${fade ? ' mask="url(#m)"' : ''}><rect width="100%" height="100%" fill="url(#v)" filter="url(#f)"/></g></svg>`;
+}
+
+/** The fog's custom properties for Home's file: `--fog-<scene>-<edge>` (the bank) and `--fog-<scene>-<edge>-wisp`. */
+function fogVars(fog) {
+  const url = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  return Object.entries(fog.scenes).map(([scene, edges]) => edges.map((edge) => {
+    const up = edge === 'head';
+    const bank = `\n  --fog-${scene}-${edge}: ${url(fogSvg(`home:fog:${scene}:${edge}:bank`, fog.bank, up))};`;
+    const wisp = fog.wisp.on.includes(edge)
+      ? `\n  --fog-${scene}-${edge}-wisp: ${url(fogSvg(`home:fog:${scene}:${edge}:wisp`, fog.wisp, up, fog.wisp.fade))};`
+      : '';
+    return bank + wisp;
+  }).join('')).join('');
+}
+
 /** The fixed box of a paper outline (`cells`): the ring's corners around one middle slice across (`q`, from the left
  *  band's slice to the right's) and one down (`pp`, from the head band to the foot band's slice), each a whole number of
  *  the noise's periods at its own frequency. `l` and `r` are the side slices' bands (on a phone, the reach). */
@@ -271,6 +331,8 @@ export function outline(name) {
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
   const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name || c.every).map(([n, c]) => {
+    // the landing's fog: its images alone, no bands of a box
+    if (c.fog) return fogVars(c.fog);
     const b = params(n);
     // the footer's strip's mask: its head band alone
     if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
