@@ -190,11 +190,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const blocked = openFault || (custom ? 'custom_content_held' : null) || (!fresh && base && !card ? 'unknown_person' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page
   const saveOff = working || !count || !!blocked;
+  // a page the door refuses lists Cancel alone: the bookmark lists only what works on its page (the twenty-third chair, 12:31 UTC)
   const acts = useMemo(() => [
-    { id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff },
+    ...(blocked ? [] : [{ id: 'town-page-save', words: saving ? W.saving : W.save, onAction: onSave, disabled: saveOff }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [saving, saveOff, working, count, held]);
+  ], [saving, saveOff, working, count, held, blocked]);
   useHandRailActions(acts);
 
   // "WHAT CHANGES" (the twenty-third chair, 12:11 UTC, (4)): a new person by name and role, each step by the person's name and the

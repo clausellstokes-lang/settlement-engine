@@ -198,6 +198,8 @@ describe('(3) a town the door refuses: the constraint is still reached', () => {
     expect(link, 'the constraint\'s link stands under the refusal').not.toBeNull();
     expect(page.querySelector('#tp-person-constraint').getAttribute('data-lk-mark')).toBe('Constraint');
     expect(page.querySelector('[data-town-part]'), 'no part of the person is offered on a refused town').toBeNull();
+    // (F) the bookmark lists only what works on its page: a refused page's actions hold Cancel alone (the twenty-third chair, 12:31 UTC)
+    expect([...document.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Cancel']);
     fireEvent.click(link);
     expect(openPart).toHaveBeenCalledWith(address);
   }, 60_000);
