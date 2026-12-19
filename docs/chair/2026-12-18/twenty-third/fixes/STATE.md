@@ -194,8 +194,13 @@ No line is touched by both.
 1. `git fetch origin lane/fixes-2026-12-19` and check out its tip; read COMMON (twentieth to twenty-third), the start
    file, this STATE, then the chair's file from Z-26 on for entries naming FIXES 1. A ruling there on a STOP above
    comes before anything else.
-2. Classes (i) and (v) are pushed, every row not stopped. What is left is the chair's rulings on the STOPS above:
-   build a stopped row only where the chair's file or message rules it taken, as written, and nothing more.
+2. CLOSED AT THE TIP `67249d43` (15:36 UTC on 2026-12-19): classes (i) and (v), every row the chair took, the sign-in
+   form's gap and the current seat's reach, are pushed. ONE THING WAITS ON THE CHAIR: whether the current seat's word
+   must stand wholly on its blot's ink on the two narrowest seats (Forge, Library); build only on its word, as written.
+   Row i-3 (not built, the census misread the ground) and v-1 (the owner's hairline) wait on nothing unless ruled.
+   Classes (iii) and (iv) are FIXES 2's. The tools of the two blot measures stand in this STATE's sections; rebuild them
+   from there if needed (scratch, never committed): CURES AFTER 14's `n5Blots.measure.mjs` with this lane's pages, and
+   a seat measure that captures the seat's region with its patch hidden and shown.
 3. The measure: copy the census directory from `46e94ce5` into a scratch worktree of the base at the same path (it
    imports `src/lib/` by a relative path), `node <it>/census.mjs build --tree <worktree> --work <dir>`, then `take
    --only <pages>`; the same for a worktree of the lane's tip. A screenshot was taken after each page's walk by one
