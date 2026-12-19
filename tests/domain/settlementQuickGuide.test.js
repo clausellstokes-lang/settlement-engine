@@ -436,8 +436,10 @@ describe('composeSettlementQuickGuide', () => {
       .toBe('Palace/government complex');
     expect(governmentSeatName({ institutions: [{ name: 'Merchant oligarchy' }, { name: 'Town council' }] })).toBeNull();
     expect(governmentSeatName({})).toBeNull();
+    // RE-AIMED (CURES AFTER 18, unit (R18)): in a Norse-inspired town the seat is named by the ruled table's cell,
+    // "Town hall" -> "Assembly ground" (`105a2cb875`, NAMES ROWS BUILD 10, `src/data/houseNamesByCulture.js`).
     expect(cultureScopeLine({ ...norse, institutions: [{ name: 'Town hall' }] }))
-      .toBe('Norse-inspired, built around the Town hall and the water, on assembly and what the season allows.');
+      .toBe('Norse-inspired, built around the Assembly ground and the water, on assembly and what the season allows.');
     // no seat building: no hall stands, so the phrase names none (TAIL-CRISIS-2 batch 2, READ-ALL 15015; re-keyed by identity)
     expect(cultureScopeLine({ ...norse, institutions: [{ name: 'Town council' }] }))
       .toBe('Norse-inspired, built by the water, on assembly and what the season allows.');
@@ -446,7 +448,7 @@ describe('composeSettlementQuickGuide', () => {
       name: 'Testholm', tier: 'town', population: 1200, culturalIdentity: { key: 'norse', label: 'Norse-inspired' },
       institutions: [{ name: 'Town hall' }],
     }).identitySentence).toBe(
-      'Testholm is a Norse-inspired town of 1,200 people, built around the Town hall and the water, on assembly and what the season allows.',
+      'Testholm is a Norse-inspired town of 1,200 people, built around the Assembly ground and the water, on assembly and what the season allows.',
     );
     // a culture whose phrase never says "the hall" is untouched by a seat; STYLE-2 A·O2: a roster
     // with no guild prints no guild (the record is read before the line speaks)
