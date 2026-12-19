@@ -164,6 +164,16 @@ three reds, (READY). After READY only on the chair's word: (M3), unit P's pictur
   `shareToGalleryReloadSeed`'s mount census (the page's, red by ruling, R3). The server's files (its 23 of F2-B, with
   `rulingPowerWordFollowsShare`, `editTabsCarryAgreement`, `editTabsServerKinds`; 26 files) on `56e21d7880dd`: 557 of 557, green. Lint
   with no error on every file this seat changed and on `src/components/SettlementDetail.jsx`.
+- (M3) NOT BUILT (the chair's word of 09:09 UTC: merge 16 takes this lane at `22fca51922ae`; FIFTH JOIN 17 merges it upon the combined
+  copy). A trial merge made before that word reached the seat (never pushed, dropped) showed, for the merger: `SettlementDetail.jsx`
+  met in the two import lines only (neither side taken, lint clean), and on the merged tree two reds of the merge in `tests/security`:
+  `editPageNameOnly` (G-P2, the tension rows, 8 cases) and `editTabsOverview` (G-T5, 1 case), whose anchors read a section's fold
+  (`closest('details')`), which the combined copy's "a section folds no more" removes. Sent to the chair.
+- T2p (EDIT TABS 5; the chair's word of 09:09 UTC, (1)): MEASURED, NO ROW ADDED. The server's case
+  `tests/security/editModeSharedCopy.pglite.test.js`, describe "the chair's message of 16:16 UTC (S1, S2) ...", its case "S1: on each
+  way and either switch, the preview taken before a press equals the reader's read after it, times aside, over every kind of cut",
+  already holds the equality: on the gallery way and the link way, with the switch either way, the preview taken before the update
+  equals the readers' read right after it (with a positive control that the cuts change what is sent).
 - UNIT J3 (the chair, 01:13 UTC): a ruling received by message, and a measure sent by message; nothing of it pushed.
 - UNIT J2 (the chair, 00:20 UTC): a measure, by message only: SENT to the chair. Nothing of it is pushed; its scratch copy stood
   outside the tree and is thrown away.
@@ -951,9 +961,17 @@ EDIT TABS 5 READY (the chair's word of 07:26 UTC, newer than everything below wh
   (C) `editPagePreview`'s census line (the jump field a section link), signed. (R) R1 the jump id by the list's place (corrected
   once, see UNIT R1), R2 the `NOT_A_POWER` row (signed), R3 named (red by the page's ruling). (READY) the runs above (UNIT READY).
   THE LANE IS READY FOR THE MERGER: it merges this lane at its tip with FOR THE MERGER in hand.
-  (M3) ORDERED by the chair's message of 08:19 UTC: one plain merge of `lane/fifth-join-2026-12-13` at `8b5130350a1a` (round six);
-      SettlementDetail.jsx met in two import lines, neither side taken; tests/security whole in three shards. IN HAND (see UNIT M3).
-  OPEN, ONLY ON THE CHAIR'S WORD: unit P's pictures;
+  (M3) NOT BUILT (the chair's word of 09:09 UTC; merge 16 takes this lane at `22fca51922ae`). Unit P's pictures: the chair's, not this lane's.
+  T2p: DONE, no row (the server's S1 case holds it; see T2p above).
+  NEXT, ON THE CHAIR'S WORD OF 09:09 UTC: wait for merge 16's push on `lane/fifth-join-2026-12-13`; when it lands, ONE PLAIN MERGE of
+      that tip into this lane (a conflict STOPS: one line to the chair). Then FIRST AFTER THE MERGE (a) to (d) below, in order, each
+      pushed alone, red first. (a): the hook `useHandRailActions` taken letter for letter from `lane/town-pages-2026-12-19` at
+      `dc4f592dc2b0` (organic/DossierRail.jsx: the HandRailActs context, the hook, the handed state, the drafted guard, the provider),
+      the same lines in the same places; name the source in STATE. (b): the kit's reading `editing` stays the one reading, on always on
+      the maker's own saved page and nowhere else (the town editor's plus and its adding page read it). (d) with the chair's line of
+      09:29 UTC: a full stop or other closing mark of a section's name is not drawn in the link either; the measure's table lists every
+      link ending in a mark beside those carrying a count or a note. (a) and (c) security class: the chair reads each push.
+  FORMER OPEN ITEM, now settled: the agreement row (T2p);
       one row of the agreement case (the preview's answer, both ways, equals the readers' answer right after an update).
   HELD, NOT THIS LANE'S: one row held for the server's unit (B), by message only.
 
