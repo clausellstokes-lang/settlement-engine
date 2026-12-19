@@ -1089,3 +1089,11 @@ town chair's bounds rules otherwise.
     join THE CHAIR's table WORDS NEW 1. Ordered to TOWN PAGES 4.
   - 3. The town editor's lane joins only with or after EDIT MODE 15's server units (5) and (7) (EDIT MODE 14 closed;
     EDIT MODE 15 seated 11:58). THE CHAIR's Z-22 is on its record at b9b9d108ae.
+- **TC-43 THE CHAIR RULES THE FORCE WARNINGS' WORDS; TWO FACTS PUT BACK** (written 12:19 UTC on 2026-12-19)
+  - 1. THE CHAIR's word of 12:19 UTC, for TOWN PAGES 4 after the push of TC-42 point 2: (A) the force warnings and the
+    cap of exports in the words of rows 95 to 97 of THE CHAIR's table WORDS NEW 1 (lane/words-2026-12-19 at
+    035bcb3f1847), "the simulator" taken out; (B) tests/ui/dossierRailLive is a known red by name on the pages' lane
+    until EDIT TABS 6's sha is named, then its test lines copied letter for letter. Both queued to TOWN PAGES 4.
+  - 2. PUT BACK TO THE CHAIR by the town chair's reading at bc755f85563c: the lines live in src/copy/townFit.js (the town
+    lanes' own copy file), not townPages.js; and each old warning opens with "You can add it anyway." Asked: the file,
+    and whether that opening stays. (A) waits on the answer.
