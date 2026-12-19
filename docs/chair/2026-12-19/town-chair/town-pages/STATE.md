@@ -693,7 +693,24 @@ PUSHED in order at `ffc284e1`: (A)+(C) `b0beb8d0`, the style law `4c17f4d7`, (B)
   page's listers; was 80. Case red first (2), a plant reds it.
 Cases: the two person files 18 of 18; the moved copy cases green; files equal after each plant.
 
+## TOWN PAGES 5 (seated 2026-12-19 at 16:00 UTC by the second town chair; succeeds TOWN PAGES 4 at `a590b400c2299a4d539424e08bdd1a23613cb679`, read by name, equal; start file sha256 equal)
+
+ITS ONE UNIT, on the twenty-third chair's word of 16:00 UTC (the town chair's notes TC-55 and TC-56), built in one push:
+(a) `src/components/townPages/TownAddingPage.jsx`: the institution fold's label "Priority slider" is now "Priority", one word, as the
+Compendium's fold (rows 90 and 104 of the twenty-third chair's words table). NO CASE ON THIS LANE PINS THE ADDING PAGE'S WORD
+(searched: every case naming the town pages or the adding page; none reads the fold's labels), so none was re-aimed and none could
+be made red first. The Compendium's own files and cases (CatalogTabs.jsx, compendiumGrammar, compendiumInstitutionsPage) still say
+"Priority slider" on this lane and are left as they stand: not this seat's.
+(b) `src/copy/townFit.js`: the comment above FORCE_WARNING now reads "one sentence each" for "two sentences"; no string moved.
+CHOICE FOR STRIKING: no new case was written to pin "Priority" (the order re-aims cases; it orders none new).
+CASES RUN BY NAME (through `scripts/gate-tail.sh`, exit 0): every file of `tests/ui/townPages*`, `tests/security/townPages*`,
+`tests/domain/townEdit/*`, 45 files, 674 cases, all green.
+
 ## RESUME PLAN
+
+TOWN PAGES 5 IS CLOSED (on its one unit, above). NOTHING OF THIS LANE'S ORDER IS LEFT UNBUILT. A successor: read as point 1
+below, stand at the tip, `npm ci`; build only what a chair's word names. FOR THE MERGER: the Compendium's "Priority" comes by its
+own lane; this lane's Compendium files do not win over it.
 
 TOWN PAGES 4 IS CLOSED (about 13:10 UTC on 2026-12-19, on the chair's word of 12:59 UTC). Everything ordered of this seat is
 built, pushed and read by the twenty-third chair: the person's page and a new person ((A) to (D)), the three things of 12:11 UTC,

@@ -149,7 +149,7 @@ export function takesInSentence(names) {
 export const ADD_ANYWAY = 'Add anyway';
 
 /**
- * THE WARNING beside "Add anyway" (as drawn), two sentences, `{town}` filled with the town's name: `forceWarningNotPlaced` for an
+ * THE WARNING beside "Add anyway" (as drawn), one sentence each, `{town}` filled with the town's name: `forceWarningNotPlaced` for an
  * institution that does not fit; `forceWarningNeverPlaced` where a reason carries `forgeRefuses` (the forge's own force refuses
  * it). The warnings use no word of the machinery.
  */

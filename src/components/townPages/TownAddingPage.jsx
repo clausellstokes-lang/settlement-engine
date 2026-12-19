@@ -73,7 +73,7 @@ function factRows(choice) {
   const people = choice.sizes?.population;
   return /** @type {Array<[string, string]>} */ ([
     [PEOPLE_LABEL, typeof people === 'number' ? peopleValue(people) : ''],
-    ['Priority slider', f.priority ? cap(f.priority) : ''],
+    ['Priority', f.priority ? cap(f.priority) : ''],
     ['Backing', f.backing ? f.backing.map((b) => cap(b.archetype)).join(', ') : ''],
     ['Services', f.services ? f.services.join(', ') : ''],
     ['Flows into', f.flowsInto ? f.flowsInto.join(', ') : ''],
