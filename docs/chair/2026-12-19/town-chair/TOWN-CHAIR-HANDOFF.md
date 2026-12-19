@@ -929,3 +929,10 @@ town chair's bounds rules otherwise.
     FOR STRIKING: no picture of the plus without goods (none forged unstaged; the case holds it); held imports not
     listed; a good's row shows the fit's facts only; need labels over the rows, not bookmark sections.
   - 2. THE MEASURE OF TC-26 SENT TO TOWN PAGES 3, BY MESSAGE ONLY, with THE CHAIR's line of 09:34 UTC; nothing built.
+- **TC-29 THE MEASURE OF TC-26 RETURNED AND RELAYED TO THE CHAIR, BY MESSAGE ONLY; THE SEAM OF WEIGHT SENT**
+  (written 10:05 UTC on 2026-12-19)
+  - 1. "A measure of the removal's held lines": returned by TOWN PAGES 3 by message, nothing written to the tree;
+    relayed to THE CHAIR by message only. A finding was sent; its cure is THE CHAIR's to rule.
+  - 2. THE SEAM OF WEIGHT (TC-27 point 2) sent to TOWN PAGES 3: the plain merge of lane/town-weight-2026-12-18 at
+    5781ffbb15d43b607d96ebc112ddd633a7c4f822 exactly, that lane's STATE read first, measured first; the seam on the
+    working copy alone; the cases as THE CHAIR set them; no new words without THE CHAIR's pass. Its push ends its turn.
