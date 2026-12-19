@@ -35,6 +35,18 @@
  *     `keepApart: true`: then it is seated beside the larger, marked `townEditKeptApart: true` (its `forcedByToggle`
  *     is what keeps the forge's absorbing off it);
  *   - removing the larger form brings no smaller form back (houseRemove.js adds nothing).
+ *
+ * THE TOGGLES (unit T; the town chair's ruling on the measure of TC-1 point 7): a change is written also where the
+ * forge reads a maker's forced institution, the settings' `_institutionToggles` (`<size>::<shelf>::<name>`), in both
+ * homes the record holds (`config`, the settings worked out, and `_config`, the request a Regenerate and the tick read),
+ * so that every path that respects a forced institution respects the change: an add writes `{ require: true }`; a
+ * removal writes `{ allow: false }`, or `{ forceExclude: true }` for a required row; each first takes out the other's
+ * toggle for that name and then writes nothing, so that an add and its removal leave the settings letter for letter.
+ * The delta lists it (`change`, part `config` or `_config`, field `_institutionToggles`, cause `maker_toggle`). An add
+ * lists in `left` that at Regenerate the forge seats its own face for the institution (`forge_face_at_regenerate`).
+ * A kept-apart add that shares an exclusive group with a larger form the forge does not protect lists that at
+ * Regenerate the forge's forced seat takes that group and the larger form is not drawn (`larger_form_lost_at_regenerate`,
+ * thing: the larger form; where: the name added).
  * No id is minted on an institution or a power. Nothing here reads the store, the browser, the network or a clock.
  */
 import { institutionalCatalog, catalogIdForName, faceOfInstitution, INSTITUTION_TIERS } from '../../data/institutionalCatalog.js';
@@ -58,6 +70,10 @@ export const ADDED_MARK = 'townEditAdded';
 export const FACE_MARK = 'townEditFace';
 /** On an added institution seated beside the larger form of its ladder at the maker's word (`keepApart: true`). */
 export const KEPT_APART_MARK = 'townEditKeptApart';
+
+/** The settings' key of the forge's institution toggles, and the record's two homes of the settings. */
+export const TOGGLES = '_institutionToggles';
+const SETTINGS_HOMES = Object.freeze(['config', '_config']);
 
 /** @param {unknown} v @returns {Rec} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
@@ -189,6 +205,39 @@ export function powersLeft(settlement) {
 }
 
 /**
+ * THE TOGGLES of a change, written in both homes of the record's settings. `on` is the toggle this change writes; the
+ * toggles for the same name that `undo` reads as the other change's are taken out first, and where one was, nothing is
+ * written. An emptied toggle object is taken out. Changes the record in place.
+ * @param {Rec} settlement @param {string} name @param {string} shelf
+ * @param {Rec} on @param {(toggle: Rec) => boolean} undo
+ * @param {string} cause
+ * @returns {DeltaLine[]}
+ */
+export function writeToggles(settlement, name, shelf, on, undo, cause = 'maker_toggle') {
+  /** @type {DeltaLine[]} */
+  const lines = [];
+  for (const home of SETTINGS_HOMES) {
+    const settings = settlement[home];
+    if (!settings || typeof settings !== 'object' || Array.isArray(settings)) continue;
+    const s = /** @type {Rec} */ (settings);
+    const toggles = { ...rec(s[TOGGLES]) };
+    const others = Object.keys(toggles).filter((k) => k.split('::')[2] === name && undo(rec(toggles[k])));
+    if (others.length) for (const k of others) delete toggles[k];
+    else toggles[`${String(settlement.tier || 'town')}::${shelf}::${name}`] = { ...on };
+    settlement[home] = { ...s };
+    if (Object.keys(toggles).length) /** @type {Rec} */ (settlement[home])[TOGGLES] = toggles;
+    else delete /** @type {Rec} */ (settlement[home])[TOGGLES];
+    lines.push({ op: 'change', thing: { kind: 'part', name: home }, field: TOGGLES, cause });
+  }
+  return lines;
+}
+
+/** A toggle a removal writes (the other change's, for an add). @param {Rec} t */
+export const isRemovalToggle = (t) => t.allow === false || t.forceExclude === true;
+/** A toggle an add writes (the other change's, for a removal). @param {Rec} t */
+export const isAddToggle = (t) => t.require === true;
+
+/**
  * @param {Rec} settlement @param {Rec} change
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string, detail?: unknown }}
  */
@@ -256,6 +305,15 @@ function apply(settlement, change) {
   if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id && !left.some((l) => l.cause === 'seat_empty')) {
     const power = nameOf(governingFactionOf(settlement));
     if (power) left.push({ thing: { kind: 'power', name: power }, cause: 'seat_empty' });
+  }
+  // THE TOGGLES (unit T): where the forge reads a forced institution
+  delta.push(...writeToggles(settlement, name, String(seat.category ?? ''), { require: true }, isRemovalToggle));
+  left.push({ thing: { kind: 'institution', name }, cause: 'forge_face_at_regenerate' });
+  for (const larger of ladder.takenInBy) {
+    const held = list(settlement.institutions).find((i) => i.name === larger.name);
+    if (held && !larger.protected && seat.exclusiveGroup && held.exclusiveGroup === seat.exclusiveGroup) {
+      left.push({ thing: { kind: 'institution', name: larger.name }, cause: 'larger_form_lost_at_regenerate', where: name });
+    }
   }
   return { ok: true, settlement, delta, left };
 }

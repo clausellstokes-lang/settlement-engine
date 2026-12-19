@@ -23,11 +23,13 @@
  * change makes new is first met by the cure a kind already has (a goal whose words hold the finding is dealt again);
  * what is still new after that is LISTED as `words_name_gone`, `where` the battery's own code, its detail and the
  * address whose words hold it (`<path>:<detail>@<address>`). `seat_unfilled` is told by `seat_empty`, not here.
+ * THE TOGGLES (unit T, houseAdd.js :: writeToggles): the removal writes `{ allow: false }` (`{ forceExclude: true }` for
+ * a required row) where the forge reads a maker's toggle, or takes out the add's `{ require: true }` for the name.
  */
 import { createPRNG } from '../../kernel/prng.js';
 import { dealGoals } from '../../generators/people/goals.js';
 import { pairedWorking, lateInstitutions, sameJson, holdsCustomContent } from './houseWorking.js';
-import { unitLines, powersLeft, FACE_MARK } from './houseAdd.js';
+import { unitLines, powersLeft, FACE_MARK, writeToggles, isAddToggle } from './houseAdd.js';
 import { ADDED_PERSON_PREFIX } from './addPerson.js';
 import removePersonKind, { wholeNameTest } from './removePerson.js';
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../display/galleryVeil.js';
@@ -348,6 +350,8 @@ function apply(settlement, change) {
       left.push({ thing: at === 'unplaced' ? { kind: 'part', name: 'unplaced' } : thingAt(settlement, at), cause: 'words_name_gone', where: `${String(f.path)}:${String(f.detail)}@${at}` });
     }
   }
+  // THE TOGGLES (unit T): where the forge reads a maker's toggle
+  delta.push(...writeToggles(settlement, name, String(gone.category ?? ''), gone.required ? { forceExclude: true } : { allow: false }, isAddToggle));
   return { ok: true, settlement, delta, left };
 }
 

@@ -34,8 +34,10 @@ files changed), on the chair's word of the seating message point 5 (4). Start fi
 12. TOWN HOUSE 3, THE THREE THINGS THE TOWN CHAIR'S WORD OF 02:03 UTC BOUND TO (H3)'s PUSH (that word reached this
     seat only after push 11): `9015aa9fd5b3b2aad8879b773f2535e66e7d5a73`. (H3) READ WHOLE BY THE TOWN CHAIR: IT
     STANDS, choices 15 to 18 stand.
-13. TOWN HOUSE 3, (b) of the town chair's word of 02:20 UTC (the rows kept out, checked): this push, STATE alone.
-    NEXT: THE MEASURE OF TC-1 POINT 7, given, by message alone, nothing built; its message ends the turn.
+13. TOWN HOUSE 3, (b) of the town chair's word of 02:20 UTC (the rows kept out, checked): `10f9cdea32b3`.
+14. TOWN HOUSE 3, STATE: the measure of TC-1 point 7 sent by message: `09ed225d629d`.
+15. TOWN HOUSE 3, the goods roster's row for the fit's `src/copy/townFit.js`: `322f8213230c`.
+16. TOWN HOUSE 3, UNIT (T) THE TOGGLES (the town chair's ruling on the measure): this push.
 6. (iii) THE FIVE THINGS OWED ON (H1), THE SEAT PARITY, AND WHAT IS OWED ON (H2):
    `6d35c24104e42c06e6820e23482d5effa9cf3e18`, sent to the chair.
 7. (iv) THE MEASURES, each sent by message (scripts below); this push holds their scripts and this STATE.
@@ -237,6 +239,40 @@ WHAT A LATER KIND (A CRISIS, A TRADE GOOD) NEEDS OF THIS LANE'S FILES:
   `houseWorking.js` when a second kind needs it.
 - `delta.js :: THING_KINDS` and the proof's `COLLECTIONS` take one row each (crisis, export, import): the people's
   files, FOR THE MERGER.
+
+## UNIT (T) THE TOGGLES (TOWN HOUSE 3; the town chair's ruling on the measure of TC-1 point 7), as built
+
+THE MEASURE THAT RULED IT (by message; corrected here): an institution held in the roster alone is lost at Regenerate
+and at the tick after canon, and a removal returns there; written as the forge's toggle it stands. THE PATHS AS READ:
+the page's "Apply Saved Configuration & Regenerate" loads the save ROW's `config` and the row's own
+`institutionToggles` into the form; the tick reads `editSlice.js :: storedConfigFor` (the row's `config`, else the
+record's `_config`, the request) and runs `settlementRederiveAction.js :: regenerateWithLayer`. (The first run of the
+measure forged from the record's `config`; the cases below run the real readers.)
+MEASURED FIRST: with the toggle written as without, the working gives the same units: on the fifteen towns of the
+report (the fourteen and the floor town), the add's pick with `{ require: true }` and a middle institution's removal
+with `{ allow: false }` or `{ forceExclude: true }`: 0 of 15 moved any worked part.
+BUILT: `houseAdd.js :: writeToggles(settlement, name, shelf, on, undo, cause)`, used by both kinds, in the record's
+two homes of the settings, `config` and `_config`: `_institutionToggles[<size>::<shelf>::<name>]`. An add writes
+`{ require: true }` (a kept-apart add too); a removal writes `{ allow: false }`, `{ forceExclude: true }` for a
+required row; each FIRST takes out the other's toggle for that name and then writes nothing; an emptied toggle object
+is taken out, so an add then its removal, and a removal then its add back, leave the settings letter for letter. An
+absorbed form's removal writes as a removal does (it IS the removal). THE DELTA: `{ op: 'change', thing: { kind:
+'part', name: 'config' | '_config' }, field: '_institutionToggles', cause: 'maker_toggle' }`. LEFT, every add:
+`forge_face_at_regenerate` (thing: the institution): at Regenerate the forge seats its own face for it, not the
+editor's person. LEFT, a kept-apart add that shares an exclusive group with an unprotected larger form:
+`larger_form_lost_at_regenerate` (thing: the larger form; where: the name added): at Regenerate the forced seat takes
+the group and the larger form is not drawn (found: hamlet/forest/isolated, the reeve and the steward).
+FOR THE TOWN CHAIR, NOT THIS LANE'S FILES: the save ROW's own homes (`row.config`, `row.institutionToggles`), which the
+page's Regenerate and the tick read FIRST where they exist, are written by neither kind (a kind is handed the record
+alone); the door (`door.js`) or the working copy's Save (`townEditSession.js`), the people's files, would copy the
+record's `_config._institutionToggles` into them. Until then the toggles hold where the row carries no `config`.
+CASES, `tests/domain/townEdit/houseToggles.test.js`, 4, through the door with R1 by the proof on every change: an
+added institution stands after Regenerate (the forge from the record's `_config` on its `_seed`) and after the tick
+(`storedConfigFor`, then `regenerateWithLayer` local, as the tick calls them), the two toggle lines and the face's
+left line; a removed one does not return after either; add then remove, and remove then add back, leave `config` and
+`_config` equal; a kept-apart add stands after Regenerate, its larger form lost and listed. RED FIRST on `322f8213`:
+4 of 4 red. PLANT: `writeToggles` returns before writing: 4 of 4 red; sha256 of `houseAdd.js` equal after.
+NAMED TO THE CHAIR BY THE TOWN CHAIR: a toggle moves the forge's draws at Regenerate.
 
 ## THE CHAIR'S RULING OF 22:24 UTC (by message), as built
 
@@ -640,7 +676,23 @@ A successor on another account starts here alone.
    tests/domain/townEdit/houseAbsorb.test.js` (green).
 4. DONE: (i) THE JOIN; (ii) THE CAUSE (by message); (iii); (iv) the measures (by message); (vi)(a); BY TOWN HOUSE 3,
    the limit on quarrels with the unfilled seat (push 10); (H3) THE ABSORBING (push 11). NEXT, ON THE TOWN CHAIR'S
-   WORD AND NOT BEFORE (TC-1 point 9). THE MEASURE OF TC-1 POINT 7 WAS SENT BY MESSAGE (script
+   WORD AND NOT BEFORE (TC-1 point 9). UNIT (T) THE TOGGLES IS BUILT (push 16). THE TOWN CHAIR'S WORD OF 02:31 UTC
+   ORDERS, IN ONE TURN, AFTER (T): (1) THE PLAIN MERGE of `lane/town-fit-2026-12-18` at
+   `21c6c501ebfd8e7cc56c8da66868d01b0859cb00` (closed, nothing owed; if a file conflicts or a gate green on both sides
+   goes red, STOP and say so); (2) THE GOODS KINDS by TC-1 point 6 (a) to (c) on the town chair's record: kinds
+   `add-export`, `remove-export`, `add-import`, `remove-import`, each `{ label }`, in a file of this lane
+   (`src/domain/townEdit/houseGoods.js`, ONE line in `kindTable.js`), written through the settings' `customTradeGoods`
+   (both homes, as `writeToggles` writes the toggles; the forge's reader is `generateEconomy.js ::
+   applyCustomTradeGoodsConfig`, shape `{ exports, imports, transit, removed }` of labels) and worked by the working
+   over the SAME roster with the change's settings (call `workTown` twice and `takeUnits`, see WHAT A LATER KIND
+   NEEDS), the two lists (`economicState.primaryExports`, `primaryImports`) SET BACK after `generateNarratives` in
+   `workTown`'s hold; refusals `bad_good`, `good_held`, `good_not_held`; history HELD, a stored history line naming a
+   removed good listed `history_names_removed`; LEFT codes `not_in_income`, `beyond_cap`, `folded_under`,
+   `income_still_names`, `history_names_removed`; things `export` and `import` by label: ONE row each in
+   `delta.js :: THING_KINDS` and the proof's `COLLECTIONS` (the people's files: name them FOR THE MERGER); and the case
+   of point 6 (c): after `add-export`, `holdsCustomContent` must not read the town as custom (measure first; narrow the
+   read if it does). Read `MEASURE-KINDS.md` on the fit's lane (at that sha) first. The goods' push ENDS THE TURN.
+   THE MEASURE OF TC-1 POINT 7 WAS SENT BY MESSAGE (script
    `/tmp` scratch, not kept; its facts in short: an institution held in the roster alone is LOST at Regenerate and at
    the tick after canon and STANDS through Reroll and the narrative; written also into `config._institutionToggles`
    (`<size>::<shelf>::<name>`: `{ require: true }`) it stands through all four, its face the forge's own; a crisis in
