@@ -191,8 +191,8 @@ The unit is the RESUME PLAN's point 4 (b), in steps each pushed alone:
 |---|---|
 | (b0) plain merge of `lane/fifth-join-2026-12-13` at `f3ae7b029160` | DONE, pushed `5bf1541c618b8b01b15d717f8864a2483290f646`: no conflict; 44 cases green by name; Q1 holds |
 | (b1) the dry run again, every moved row kept: `tables/dry-run-all.md` | DONE, pushed `06fff8b1d89acda7a18c12afa2aa30fc1a8dbe47`: 50 of 525 move (powers 50, incomes 12, prosperity 0), all 50 on a road cut off from trade (village 12, town 14, city 12, metropolis 12); `node docs/chair/2026-12-18/twenty-third/town-weight/scripts/w2c-dry-run.mjs <out.json> tables/dry-run-all.md` (about 50 s; the second path is new) |
-| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | BUILT (this push) by the chair's ruling (B); then STOPPED on point 4 (words), below |
-| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | not built; waits for the chair's word on the stop below |
+| (b2) the step in the simulator, cases (i) to (iv) red first with plants; Q1 amended by name | DONE, pushed `bb7ef25bb3f6625599102b580306a9e33f9a4772`; the chair at 12:12: it stands, and the income line named for its institution is kept as built ((1)); the four choices for striking accepted |
+| (b3) exactly the 50 golden rows re-recorded; every other stored figure listed, not re-recorded | STOPPED at the golden (below); the other stored figures measured: none moves |
 | (b4) pictures, a forest city's settlement page and Power page, old beside new, 1440 and 390, from the built site | not built; ends the turn |
 
 FOR STRIKING (the smallest thing where the order left a gap):
@@ -259,6 +259,26 @@ THE CHOICES PUT TO THE CHAIR: (A) the registered step as ordered, after `resolve
 call in `src/generators/generateSettlementPipeline.js` beside `keepOneDominant` on the final record, the pass in its own
 file; no rail row, no register row, no word. In both: the second run for (3); under a held power structure (a DM's
 re-derive) powers are left as held and only incomes and prosperity weighed.
+
+THE STOP AT (b3), measured on `bb7ef25bb3f6` against (b1)'s tip `06fff8b1d89a` (the tree before the step), by
+`node docs/chair/2026-12-18/twenty-third/town-weight/scripts/b3-hash-all.mjs <root> <out.json>` (each corpus row forged and hashed as the golden test hashes it):
+- THE STEP MOVES EXACTLY THE 50 ROWS: the 525 hashes before and after the step differ in 50 rows, the same 50 keys as
+  `tables/dry-run-all.md`.
+- BUT THE STORED MANIFEST MATCHES NONE OF THE 525 ROWS ALREADY BEFORE THE STEP (on (b1)'s tip, the combined copy at
+  `f3ae7b029160` merged in; the manifest last written at `8a78c5af1`, fifth join 14). The recording command
+  (`UPDATE_GOLDEN=1 npx vitest run tests/property/generatorGoldenMaster.test.js`) writes the whole manifest, so it
+  would move all 525 rows, not 50.
+- THE SIGNED DOOR (`tests/helpers/goldenRecordDoor.js`): the command writes only with `GOLDEN_SHIFT_SIGNED` naming a
+  shift record under `docs/shift-records/` that carries the owner's words, the owner's date, an ODQ row (a `§` row), the
+  cause and the seat (action `re-record`, signed by the owner; `predictedRows` 525), with a shift-record row in the
+  test's header and an `Owner-Signed: §NNN` trailer on the commit. This seat holds no ODQ row and no owner's words.
+- OTHER STORED FIGURES, measured: the 64 test files that write through the door or read `viewPages.today.json`, the
+  soak receipt, the sample towns or the prose manifest, run on both trees (`--reporter=json`): 206 suites, 799 cases;
+  14 red, the same 14 red with the same messages on both trees (viewPages 1, organicHousesTowns 2, dossierProseManifest
+  3, generatorGoldenMaster 1, generatorGoldenMasterLit 3, heraldKnowledgeDeskGolden 1, townCartographyCalibration 2,
+  worldFactRederive 1); no case changes. So no other stored figure is found to move; re-recorded: nothing. Not measured
+  here: the built sizes (the build is made for (b4)'s pictures) and `e2e/fixtures/` (browser cases, not run).
+- Sent to the chair; (b3)'s golden and (b4) wait for its word.
 
 ## RESUME PLAN
 
