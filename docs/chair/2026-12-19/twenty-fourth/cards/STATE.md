@@ -732,7 +732,7 @@ the chronicle's entry does; its 14 px below kept. One import. Not one word, row 
   `pictures/15-spine-record-1440-old-beside-new.png`.
 - CHOICE, FOR STRIKING: the spine's words start at the rail's own edge (old: 15 px in, inside the box), as the chronicle's entry.
 
-NEXT (CARDS 4's order): `InterviewPanel.jsx` (2); then `WelcomeCreditCard.jsx`, the AI
+NEXT (CARDS 4's order): then `WelcomeCreditCard.jsx`, the AI
 error notice of `DossierSessionNotices.jsx`; then the six account files; then `surveyorPanelKit.jsx`'s refusal note.
 
 (1) THE ANALYST'S REPLY (`AiAnalystPanel.jsx`; of group (f): it prints the cost line in credits): the cited answer loses its slate
@@ -747,3 +747,15 @@ apart (the report plain, the musings quoted). One import name (`SLATE`) leaves, 
   forced in the unit case.
 - CHOICES, FOR STRIKING: the answer stays plain (not quoted), so only the musings wear the quotation's indent and italic; the
   musings' first letter moves from 10 px in to the quotation's 2rem.
+
+(1) THE INTERVIEW'S ANSWER (`InterviewPanel.jsx`; of group (f): it prints the cost in credits): a cited segment loses its slate side
+bar (its 2 px join its left padding); a conjecture loses its dashed side bar and stands in the kit's Quotation (`className` on the
+same `div`; its label "Conjecture · not on record" kept), as the analyst's musings. THE PANEL'S OWN FLOATING PLATE (a ground and a
+box, docked) IS A POP-UP'S AND IS NOT TOUCHED; nor its anchor chip or its field (listed, no side bar). Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/interviewAnswerOnPaper.test.jsx` (red first; the transport
+  mocked); green after. PLANT: the dashed bar put back reds both; taken out, sha256 equal. Cases by name (`surveyorDoor`,
+  `phoneChromeFloor.census`, `oneList.walker`, `lucideTotality`, `bottomAnchoredChrome.walker`, `notOnRecordOneSentence`,
+  `deepCraftKillList`, `contrast`): 198, the same 4 red on the base file and on the cure (`deepCraftKillList` borderRadius and
+  boxShadow; `phoneChromeFloor.census` "the walk is live" and "each surface matches its registry row").
+- NOT WALKED, NOT PICTURED: an answer needs the AI service ("Sign in to use the Interview." locally); forced in the unit case.
+- CHOICE, FOR STRIKING: as the analyst's: the cited words plain, the conjecture quoted (2rem in, italic).
