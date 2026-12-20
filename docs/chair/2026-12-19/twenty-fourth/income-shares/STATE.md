@@ -24,6 +24,9 @@ The golden master is NOT re-recorded on this lane (once, on the combined copy). 
   in `tests/generators/incomeSettlers.test.js` (red on the base, green with the settler, a plant red, the sha equal):
   (1) THE TITHES LINE (`settleTithesLine`): the church's tithes-and-rents row says it dominates only where it is the
   first final row, else its plain twin; only those two sentences are read and written.
+  (2) THE COMPLEXITY LABEL (`settleComplexityLabel`): `deriveEconomicComplexity` asked again with the final rows, its
+  other inputs read from the record (tier, the exports' count, a market house on the roster, the food record); written
+  only where those inputs with the rows the reckoner was handed give the stored label back (else left as made).
 
 
 Seat: INCOME SHARES 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Lane

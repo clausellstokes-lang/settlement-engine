@@ -25,6 +25,7 @@
 import { weighTown } from '../domain/townEdit/townWeight.js';
 import { reckonIncomeShares } from './economy/incomeShares.js';
 import { TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE } from './economy/incomeLineSiblings.js';
+import { deriveEconomicComplexity } from './economy/prosperity.js';
 import { chooseOrPin } from './pipeline.js';
 
 const NOT_HELD = Symbol('weightPass:not-held');
@@ -90,7 +91,10 @@ export function weighFinalRecord(settlement, forgeWithoutForced, pins = null) {
   }
   const entry = settlement.economicState.incomeSources;
   layIncomeShares(settlement);
-  if (settlement.economicState.incomeSources !== entry) settleTithesLine(settlement);
+  if (settlement.economicState.incomeSources !== entry) {
+    settleTithesLine(settlement);
+    settleComplexityLabel(settlement, entry);
+  }
   return settlement;
 }
 
@@ -113,6 +117,27 @@ export function settleTithesLine(settlement) {
     return { ...r, desc: want };
   });
   if (moved) settlement.economicState = { ...eco, incomeSources: next };
+  return settlement;
+}
+
+/**
+ * THE COMPLEXITY LABEL, SETTLED ON THE FINAL ROWS (INCOME SHARES, the second settler): `deriveEconomicComplexity` asked
+ * again with the final rows, its other inputs read from the record (the tier, the exports' count, a market house on the
+ * roster, the food record). It is written only where the same inputs with the rows the reckoner was handed give the
+ * stored label back: a label the record cannot reproduce is left as made. Draw-free; where nothing moves, nothing is
+ * written.
+ * @param {any} settlement @param {ReadonlyArray<any>} entryRows the rows the reckoner was handed
+ */
+export function settleComplexityLabel(settlement, entryRows) {
+  const eco = settlement?.economicState;
+  if (!eco || typeof eco.economicComplexity !== 'string') return settlement;
+  const names = /** @type {any[]} */ (settlement.institutions || []).map((i) => String(i?.name ?? '').toLowerCase());
+  const market = ['market', 'trading', 'merchant', 'guild'].some((k) => names.some((n) => n.includes(k)));
+  const exportsCount = Array.isArray(eco.primaryExports) ? eco.primaryExports.length : 0;
+  const label = (/** @type {ReadonlyArray<any>} */ rows) => deriveEconomicComplexity(String(settlement.tier ?? eco.tier ?? ''), rows.length, exportsCount, market, eco.foodSecurity?.foodRecord ?? null, rows);
+  if (label(entryRows) !== eco.economicComplexity) return settlement;
+  const now = label(eco.incomeSources || []);
+  if (now !== eco.economicComplexity) settlement.economicState = { ...eco, economicComplexity: now };
   return settlement;
 }
 
