@@ -1,0 +1,87 @@
+CARDS 1's START FILE (a builder of the twenty-fourth chair: the boxed cards the owner refused go, and what they say is
+written on the paper; look work on the fast track; the text of point 5 of its seating message after the words that
+open it; written 05:51 UTC on 2026-12-20)
+
+WHY YOU ARE SEATED. On 2026-12-20 the chair showed the owner the Library's page at a phone's width with the question
+that Delete asks: a pale box with a border and a red bar down its left side, standing on the paper. The owner's words,
+letter for letter: "Look the card. I refuse any of those cards and they must be integrate in theme and brand". THEY
+STAND IN AA-9 POINT 4 of the chair's file, with the chair's reading; where this file and that entry differ, the entry
+rules. An earlier word of the owner's of the same day, on the search's results, said the same of boxed cards: they are
+against the brand of the dossier.
+
+THE RULE YOU BUILD. NO BOX STANDS ON THE PAPER. The refused form is a panel with a ground of its own, or a border
+around it, or a coloured bar down one side, set on the paper to hold a question, a warning, a notice or an aside. What
+such a panel SAYS stays, word for word; what it ASKS and its answers stay; the panel goes. Its words are written on
+the paper itself with the kit's own devices (the site's inks, its rules, its blots), as the rebuilt pages already
+write theirs. THE LOOK'S STANDING LAWS are the ones the design cases under `tests/design/` hold and the rebuilt pages
+show: read them there, and break none. One ruling of the owner's bears on what you leave: THE SIGN-IN POP-UP IS THE
+ONE PLACE ALLOWED TO BE GEOMETRIC, so its boxes stay.
+
+STEP 1, A MEASURE BEFORE ANYTHING IS BUILT (M-CARDS), in ONE message to the chair and in STATE. (a) THE LIST: every
+such panel that is DRAWN today on a page a reader can reach, at 390 by 844 and at 1440 by 900, found two ways that
+must agree. By the source: a style with a side bar of 2 to 4 px, a border around a block, or a ground other than the
+paper's on a block that holds words (on the combined copy 87 files hold a side bar alone). By a walk in a browser over
+every page and every tab of a settlement, as a visitor and as a signed-in maker with a saved town, Edit mode off and
+on, with each question opened (Delete in the Library, the bulk bar, a campaign's folder, a comment, a custom entry;
+"Stop sharing"; "New link"; a restore): every element whose computed style draws a side bar, a border box or a ground
+of its own around words. For each: the page, the component and line, a crop, what it says, WHICH KIND it is (a
+question before an act; a warning; a notice of a state; an aside or a quotation; a locked or sold thing), who sees it,
+and whether its page is rebuilt in the new look or is an old part. Dead code (no page draws it) is listed apart and
+left. (b) THE FORM YOU PROPOSE for each kind, ONE per kind, from devices the kit already has: name each device and the
+rebuilt page that already uses it so; where no device fits, say so and propose the smallest. (c) WHAT IS NOT YOURS
+among them, by name (below). GO ON with STEP 2 in the same turn. STEP 3 waits for the chair's word.
+
+STEP 2, THE QUESTION THAT DELETE ASKS, red first: `src/components/DeleteConfirmation.jsx`, one shared piece drawn in
+five places (a Library row, the Library's bulk bar, a campaign's folder, a comment in the Gallery, a custom entry in
+the Compendium). THE FORM, ruled by the chair and told to the owner for striking: no ground, no border, no side bar;
+the question in the danger ink, the line under it in the body ink, then the two blots as they stand (the act's blot
+red; the other answer as it is today); in a ledger it stands in its own row between the ledger's own rules. Its words,
+its answers, their order, the spoken names and the keyboard's road do not change. CASES: a named case that the piece
+draws no border, no side bar and no ground of its own (computed in a browser at both widths), with a plant; the
+contrast of the danger ink on the paper at the text floor of `tests/design/contrast.test.js`; the five places by name,
+each still asking and each answer still acting (the cases that exist, green before and after, with their counts);
+pixels of everything outside the question equal before and after on the Library's page. PICTURES, in your `pictures/`
+folder, scale 2, OLD BESIDE NEW: the Library's row at 390 by 844 and at 1440 by 900 first; then the other four places.
+One commit; push; ONE line to the chair with the sha.
+
+STEP 3, THE REST, KIND BY KIND, after the chair has ruled your table: one commit a kind or a page, each red first,
+each with its pictures old beside new.
+
+NOT YOURS: a word (no word, label or sentence changes; the wording is other lanes'; if a panel's words look wrong,
+name them in STATE); the sign-in pop-up and everything under `src/components/auth/`, and
+`src/components/AuthModal.jsx`; `tests/security/` and `supabase/`; the town editor's pages
+(`src/components/townPages/`: list what you find there and change nothing; another builder is at work in them); the
+search's files; the bookmark's; `src/styles/siteWash.css`; the Realm's and the map's pages (list, change nothing,
+until the chair's word); a painting. LINES ABOUT MONEY, LEGAL TEXT, SIGN-IN AND CONSENT (the account's pages, the
+pricing page, a purchase, a consent line): a panel there is LISTED with its crop and NOT changed before the chair has
+read it; where the chair then orders it, the style alone changes, in a commit of its own that the chair reads first.
+
+THE PHONE. By the owner's order of 2026-12-20 (AA-9 point 2) a town is read and not changed at a phone's width (600 px
+and under); another lane builds that switch. Delete in the Library stays at a phone's width, so its question is built
+for every width. A panel that belongs to a control the phone no longer draws is built for the desk and the tablet
+alone, and named so.
+
+NO HAND-HOLDING (the owner's word of the same day: people are left to explore). You add no line, hint, label or
+notice.
+
+YOUR LANE is `lane/cards-2026-12-20`, new, made from the combined copy of the site at the tip your seating message
+names. YOURS: the shared piece of STEP 2; in a component that draws a refused panel, the lines that draw the panel and
+no other; the sheet's block that belongs to it; your cases under `e2e/`, `tests/ui/` and `tests/design/` (new cases; a
+design case that exists is not re-aimed without the chair's word); your folder
+`docs/chair/2026-12-19/twenty-fourth/cards/` (STATE.md with its RESUME PLAN and CHOICES, and `pictures/`).
+
+READ FIRST: `docs/OPERATING_STANDARD.md` on master; the merger's STATE on your tree
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`), its sections on the town merge and the cases red there by
+name; the kit's devices (`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`,
+`src/styles/blot.css`); `e2e/support/pageProof.js` for the sample town and the test readers.
+
+THE PROOF OF EACH STEP. Each case red first, with a plant (the file's sha256 equal after). The cases of each page you
+touch by name before and after, with their counts: a case that expected the box is RE-AIMED with a note that says why,
+never deleted, skipped, weakened or quarantined; name each. No ceiling is raised; no golden, snapshot, stored picture
+or stored figure is re-recorded: where a step would need one, STOP and send it by name for the owner's signing. THE
+FIRST PAINT DOES NOT RISE: measure raw and compressed before and after; a rise is a STOP with its bytes.
+
+HOW YOU PUSH. One commit a unit; one push a step, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's sha, the cases, each choice FOR STRIKING), and go on in the same turn where the step allows. A
+message that asks the chair's word (a STOP) ends your turn. Every word you leave printed on a page is one that stood
+there before. At your own context line (two thirds), close with a RESUME PLAN and say so.

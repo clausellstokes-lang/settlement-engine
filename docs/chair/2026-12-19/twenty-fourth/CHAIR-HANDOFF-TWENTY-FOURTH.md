@@ -1231,3 +1231,353 @@ stands until an entry here rules otherwise. Entries are short; a ruling a builde
     - (j) THE ONE LIST of point 10 put before the owner, old beside new.
     - (k) THEN THE ONE PASS of look and language (Z-11 point 4); then N-145.
 
+- **AA-9 THE OWNER'S ORDERS OF THE MORNING OF 2026-12-20: AT A PHONE'S WIDTH A TOWN IS READ AND NOT CHANGED; EVERY
+  SEARCH FIELD SAYS WHAT IT SEARCHES AND AN EXAMPLE; THE BOXED CARDS ARE REFUSED; THE CRISIS PAGE OF A TOWN WITH NONE
+  SAYS SO; THE PLUS MARKS LEAVE AND THE ADDING ACTIONS STAND IN THE BOOKMARK; A DEAD SHARED LINK'S PAGE IS PROVED.
+  ALSO: THE OWNER SIGNED TWO THINGS OF THE ONE LIST; MIGRATION 225 IS FINAL; THE WEIGHT WAS COUNTED TWICE AND IS
+  CURED; THE BUILDERS' PUSHES READ (written 05:51 UTC on 2026-12-20)**
+  - 1. THE RECORD stood pushed at `60ba965fe3b48034759bd94a4c81369e5ccfc936` (AA-8) from 04:39 UTC on 2026-12-20 until
+    this entry. READ THIS ENTRY FIRST, THEN AA-8. The owner's orders are points 2 to 7; the owner's question that led
+    to them is point 8; the builders' work is points 9 to 16.
+  - 2. THE OWNER'S ORDER: AT A PHONE'S WIDTH A TOWN IS READ, NOT CHANGED (about 05:19 UTC on 2026-12-20, upon the
+    chair's answer of point 8).
+    - (a) THE OWNER'S WORDS, letter for letter: "So most of the issues are with the phone." Then: "Well here are my
+      thoughts, cut all the features of a phone so that it's mostly just view and not edit. Edit is on the desktop or
+      tablet. You can refine that right?" Then: "For the rest of the concerns, again consider [a company's] design
+      philosophy and that many websites simply leave it to the users to explore and find their own way. Too much
+      handholding is typically frowned upon." (Where the square brackets stand the owner named a company; a pushed
+      file repeats no company's name.)
+    - (b) THE CHAIR'S REFINEMENT, told to the owner at once, FOR STRIKING. THE RULE: on a phone a town is read,
+      searched, forged anew and kept; it is changed on a tablet or a desk; the tablet and the desk are not touched.
+      LEAVES THE PHONE: the quill and Edit mode; every adding control, the adding pages and the editing of a person;
+      the control that rolls a part again; the eye, and the switches of the Sharing page (what is chosen stays printed
+      as plain words); Designer mode's dials (the phone keeps the pick of a size and the one button); the restoring of
+      an older version. STAYS ON THE PHONE: every page of a town to read, with the search and "Jump to"; forging by
+      one press, "Save to Library", and Delete in the Library; the writing of DM notes; sign-in, the account's pages
+      and everything about buying, untouched at every width.
+    - (c) FOUR THINGS NAMED TO THE OWNER AS THE ONES TO STRIKE: notes stay writable on the phone; Delete stays on the
+      phone; Designer mode leaves the phone; with the eye gone, showing players a secret in mid-session needs a tablet
+      or a desk.
+    - (d) IT IS A MATTER OF WHAT IS DRAWN, NEVER OF WHAT IS ALLOWED: the door, the server and every check stay;
+      nothing says or implies that a phone protects anything.
+    - (e) THE STEER AGAINST HAND-HOLDING, as the chair holds it: no explaining line, hint, label or notice is added
+      that the owner did not order. The chair's six suggestions of point 8 (c) are DROPPED, all six, and went to no
+      builder. Two of them the owner has since ordered in the owner's own form: points 3 and 5.
+    - (f) WHO BUILDS: a new seat, PHONE VIEW 1, on a new lane `lane/phone-view-2026-12-20` made at the town merge's
+      tip (`9ba59548ee643c7d70ff034a61b32255bb25b89f`). Its start file is filed with this entry
+      (`prompts/START-PHONE-VIEW-1.txt`): a measure first (every changing control, page by page; the one switch); then
+      the switch, with the proof that the tablet and the desk do not change by one pixel; then pictures of every tab
+      at a phone's width, old beside new. A FACT FOR IT: the sheets turn at 600 px and under, and the script's own
+      hook says "under 640" unless it is handed a number; its measure settles the one width.
+  - 3. THE OWNER'S ORDER: EVERY SEARCH FIELD SHOWS TEMPORARY TEXT (about 05:29 UTC, and a further word at about 05:38
+    UTC).
+    - (a) THE OWNER'S WORDS, letter for letter. First, quoting the chair's own line that a bare search field shows no
+      sign of being one: "search field with no sign of being one" and then: "Should have the temporary text in there
+      in an appropriate font color, (I.e. for NPC names "(I.e. Eugene Glassglow)") or something". Then, added to the
+      chair's line that every search field shows example text: "Abd says "search this [whatever it is]: followed by an
+      example".
+    - (b) WHAT THE CHAIR FOUND: three fields are bare, a label above and an empty line: the Gallery's, the
+      Compendium's own, and a section's of the Compendium. The others already show words (a settlement's "Search this
+      dossier"; the Library's count).
+    - (c) THE CHAIR'S RULE, told to the owner FOR STRIKING. The temporary text of EVERY search field first says what
+      it searches, then gives an example: "Search <what it is>, e.g. <one or two things it finds>". It says "e.g."
+      where the owner wrote "i.e."; a comma and no colon; no brackets. The ink is the site's second ink, never the
+      typed ink and never under the text contrast floor. The label above a field STAYS printed (no field is labelled
+      by its temporary text alone); the spoken names do not change. SEARCH FIELDS ONLY: every other typing field stays
+      as it is. An example is FIXED WORDS, except in two places where it is drawn from what that very page already
+      prints (a section of the Compendium: its first entry; the Library: the first settlement its list prints). The
+      name in a settlement's field is fixed; it is not one of the town's own people.
+    - (d) THE WORDS. A settlement's, above a phone's width: "Search this dossier, e.g. forger, Eugene Glassglow"; at a
+      phone's width: "Search this dossier, e.g. forger" (the full line does not fit there). "Search the Gallery, e.g.
+      frontier, high magic". "Search the Compendium, e.g. blacksmith, plague". "Search this section, e.g. " and the
+      section's first entry. "Search your 4 settlements, e.g. Ashford" (the count stays in the words). The adding
+      pages: "Search institutions, e.g. blacksmith"; "Search trade goods, e.g. salt"; "Search services, e.g. healing".
+      The Realm's and the rest by the builder's table.
+    - (e) WHO BUILDS, each measure first and red first: FIXES 7 (every search field outside a settlement's page and
+      outside the adding pages; ordered 05:35 UTC, corrected 05:41 UTC); SEARCH 3 (a settlement's field; 05:35 UTC);
+      TOWN SECOND 1 (the adding pages' bars; 05:35 and 05:41 UTC). Each example is proved true of its field by a named
+      case where it can be.
+  - 4. THE OWNER'S ORDER: THE BOXED CARDS ARE REFUSED (about 05:36 UTC, upon the chair's picture of the Library at a
+    phone's width with the question that Delete asks).
+    - (a) THE OWNER'S WORDS, letter for letter: "Look the card. I refuse any of those cards and they must be integrate
+      in theme and brand".
+    - (b) WHAT THE CHAIR FOUND: the card is one shared piece, `src/components/DeleteConfirmation.jsx` (a pale ground,
+      a border, a red bar down its left side), drawn in five places: a Library row, the Library's bulk bar, a
+      campaign's folder, a comment in the Gallery, a custom entry in the Compendium. The wider family, a block with a
+      coloured side bar, stands in 87 files of the combined copy, many of them old parts not yet rebuilt. How many are
+      still drawn is NOT YET MEASURED.
+    - (c) THE CHAIR'S RULE, told to the owner FOR STRIKING: no box stands on the paper. What a card says and asks
+      stays word for word; the card goes; its words are written on the paper with the kit's own devices. For the
+      question that Delete asks: no ground, no border, no bar; the question in the danger ink, one line under it, then
+      the two blots.
+    - (d) WHO BUILDS: a new seat, CARDS 1, on a new lane `lane/cards-2026-12-20` made at the town merge's tip. Its
+      start file is filed with this entry (`prompts/START-CARDS-1.txt`): a measure first (every such panel still
+      drawn, by kind, found two ways that must agree); the question that Delete asks first, with pictures old beside
+      new; the rest kind by kind on the chair's ruling. A panel on lines about money, legal text, sign-in or consent
+      is listed and not changed before the chair has read it. The sign-in pop-up stays geometric, by the owner's
+      standing word.
+  - 5. THE OWNER'S ORDER: THE CRISIS PAGE OF A TOWN WITH NO CRISIS SAYS SO (about 05:37 UTC).
+    - (a) THE OWNER'S WORDS: the owner quotes the chair's finding of point 8 (c) ("Empty pages that say nothing. The
+      Crisis page of a town with no crisis is blank but for one small plus. A stranger reads blank as broken.") and
+      orders, letter for letter: "When there are no crises it should say that there are no crises in theme".
+    - (b) THE CHAIR'S RULE, told to the owner: ONE line on the paper, in the page's own type and ink, by the kit's own
+      devices and no new one: "No crisis at present." That page only: another page that can stand with no words is
+      named to the owner and not built.
+    - (c) THE GUARANTEE ORDERED WITH IT: a reader's page of a town whose only crisis is held back reads exactly as the
+      page of a town with none; the line never tells a reader that anything is held back. The builder measures first
+      what each reader's page holds, and stops if it cannot show that.
+    - (d) WHO BUILDS: TOWN SECOND 1 (05:41 UTC), in one commit with the plus's leaving of that page.
+  - 6. THE OWNER'S ORDER: THE PLUS MARKS LEAVE; THE ADDING ACTIONS STAND IN THE BOOKMARK (about 05:38 UTC).
+    - (a) THE OWNER'S WORDS, letter for letter: "I have an issue with the + buttons just sitting at the top of pages
+      in the dossier. It's out of place and they are not intuitive." Then: "So my compromise is to remove them and
+      then add in the bookmark in the appropriate tab abd subtabs actions "add NPC" "add institution". The quil means
+      to edit what is already there, the add actions more directly change more parts if the dossier abd their
+      interactions so I think it works."
+    - (b) THE CHAIR'S RULE, told to the owner FOR STRIKING. Every plus mark leaves the pages. The adding actions stand
+      in the bookmark (the "Jump to" box beside the sheet at desk width; the "Jump to" row's opened list at tablet
+      width), on the page each belongs to and on no other: "Add institution", "Add NPC", "Add crisis", "Add trade
+      good", and "Add service" where the adding of a service is built. Plain words in the bookmark's own type, at the
+      foot of its list, under its own fine rule; no ink blot (the owner's ruling: none in the bookmark), no plus, no
+      box. The page that "Add NPC" opens keeps its heading, "Add a person". Desk and tablet only (point 2).
+    - (c) WHEN AN ACTION IS DRAWN: wherever the adding pages' door would open for that reader (the maker's own saved
+      town, not canon), WITH OR WITHOUT Edit mode on: the owner separates the quill from adding. What is drawn
+      changes; what is allowed does not: the door and every check stay, and the builder stops if any refusal rests on
+      Edit mode being on. Each action keeps the mark `data-town-add`, so one rule finds every adding control, the
+      phone's switch among its users.
+    - (d) WHO BUILDS: TOWN SECOND 1 (05:41 UTC), before any step of its own that draws or tests a plus.
+  - 7. THE OWNER'S WORD ON A DEAD SHARED LINK (about 05:44 UTC).
+    - (a) THE OWNER'S WORDS, letter for letter: "Also we need a page to redirect when users click on a shared paged
+      that the owner either stopped sharing or switched from either private or public to the other or deleted the
+      settlement."
+    - (b) THE CHAIR'S ANSWER: THE PAGE EXISTS. It is the page of a settlement that does not open
+      (`src/components/gallery/GalleryDetail.jsx`): one page on every road, the title "This settlement isn't
+      available" (printed with the house's curly mark), two presses ("Browse the Gallery", "Try again"), and never a
+      word of the cause, so that nobody learns from it whether a settlement exists or was deleted. By the code a
+      switch between public and link-only makes a new address and the old one dies; so does a new link.
+    - (c) NOT YET PROVED BY THE CHAIR: each road walked end to end, and what the server leaves after each act. ORDERED
+      at 05:46 UTC to PAPER 9, a measure with named cases (M-GONE): each cause; the one page on each; no name and no
+      fact of the settlement left on the page or in the browser tab's title; the server's rows after each act read
+      from the SQL, read only, and SENT BY MESSAGE ALONE. A road that fails is a STOP with the smallest cure. No word
+      is added to that page.
+  - 8. THE OWNER'S QUESTION ON THE WHOLE SITE (about 04:56 UTC) AND THE CHAIR'S WALK.
+    - (a) THE OWNER'S WORDS, letter for letter: "So what are your comprehensive, exhaustive, holistic, objective, and
+      complete thoughts about the website designs as user experience as a whole as a human user with no expectations
+      (not as an engineer)?"
+    - (b) THE WALK: the combined copy as it stands (the chair's built trial of the town merge), as a stranger, at 390
+      by 844, at 820 by 1180 and at 1440 by 900; about ninety pictures; one town forged as a visitor (eight to nine
+      seconds in the chair's container, with a ceremony of nine lines inked one by one). STALE IN IT, and said to the
+      owner: the shorter dark bar, the new search, the phone's line under "Jump to", the last paper cures, the wording
+      and spelling fixes and the die were not in that copy.
+    - (c) THE ANSWER IN BRIEF (05:11 UTC). STRONG: the first minute; the wait; the town itself; the look; one language
+      of buttons; candour; the desk's front page; the sign-in boxes. WHERE A STRANGER STUMBLES, worst first: what can
+      be pressed (choices in plain words, the bare search fields, marks without a word); "Save to Library" inside
+      "Actions" on a phone after a first town; the top of a town on a phone; "Under development" in many places; empty
+      pages that say nothing; the phone's front page of one screen; house words before they are explained; size. SIX
+      SUGGESTIONS, none built (point 2 (e)).
+    - (d) ONE FAULT FOUND AND SENT (T8): at desk width, in the People page's list, the eye mark sits on the end of a
+      long line. TOWN SECOND 1 has it: the line ends before the marks from 768 px up; a browser case red first.
+    - (e) SEEN AND NOT FAULTS OF THE SITE: the Library's line that there is no room, and a town's prose naming another
+      town, were made by the chair's own test saves.
+    - (f) THE OWNER ASKED AT ABOUT 05:44 UTC what the chair meant by its line "It is good, and in places it is rare".
+      Answered in chat: rare are a whole town before any ask, a wait that teaches, facts that cause one another, a
+      look drawn by one hand, and its candour; not everywhere (the phone is plainer, old parts are ordinary, the paid
+      part reads as promised). The chair's limits, said with it: about ninety pictures and one forged town; no other
+      product set beside it; no real person watched.
+  - 9. THE OWNER SIGNED TWO THINGS OF THE ONE LIST (about 04:49 UTC, after an interrupt).
+    - (a) THE OWNER'S WORDS, letter for letter: "I sign:" and, under them, the chair's own line of its report of 04:46
+      UTC, quoted: "Your signing list grew: 146 bytes on the first paint and two word-count pins, on top of the
+      security pins above."
+    - (b) THE CHAIR'S READING, told to the owner at once, FOR STRIKING: THE SIGNATURE COVERS TWO THINGS AND NO MORE.
+      One: the first paint's rise at the town merge, 146 raw bytes (AA-8 point 2 (d)). Two: the two stored lists that
+      the wording builder's rows moved. NOT TAKEN AS SIGNED: the three security reds of AA-8 point 2 (b), and the
+      older rows of the one list. The quoted line names the security pins as what the list already held, not as what
+      was signed; a stored figure of a security case is not moved on a reading that the owner has not seen old beside
+      new.
+    - (c) THE CHAIR HAD CALLED THE TWO LISTS "word-count pins": THAT WAS LOOSE, and the owner was told what they are.
+      `tests/components/createBasicCensus.expected.json`, the Create page's stored list of its controls.
+      `tests/ui/compendiumEntryCensus.base.json`, the Compendium's stored list of its entries.
+    - (d) RE-RECORDED by FIXES 7 in ONE commit of its own, `061fedad5ec3041a0b48fbfd9516cf1852eb3508`, READ WHOLE BY
+      THE CHAIR: IT STANDS. The Compendium's list: four terms' names to sentence case ("Public legitimacy", "Criminal
+      capture", "Magic level", "Magic legality"). The Create page's list: one preset's name with the house's curly
+      mark (four lines) AND ONE MORE ROW, a checkbox's label gone to British spelling (labor to labour) by the
+      spelling work merged since. THAT ROW THE CHAIR COUNTS UNDER THE SIGNATURE, AND TOLD THE OWNER SO, FOR STRIKING.
+    - (e) A THIRD LIST IS NOT SIGNED: `tests/components/createAdvancedCensus.expected.json` holds the same preset's
+      name and goes red by the same mark. It stays red by name and joins the one list (point 17).
+  - 10. MIGRATION 225 IS FINAL (the edit-tabs lane; security class, by label alone).
+    - (a) EDIT TABS 10's UNIT 4, "a measure sent by message": measured on its merged tree, NOTHING FOUND, NOTHING
+      BUILT, no cure proposed. RULED at 04:48 UTC: ACCEPTED. On the merged tree, by its word, every case of its own is
+      green by name.
+    - (b) THE FILE: `supabase/migrations/225_edit_mode_shared_copy.sql` at the lane's tip, sha256
+      `8c5b1f7313cbaecc2f7610e120a86ed2adf5d039c08804d5b41fc2052c7b812e`, 245,606 bytes, unchanged since unit 1
+      (`19acc23dd622361e822d0bbf102b3d95effdcc7c`). No builder regenerates it without a new word of the chair's.
+    - (c) THE COMBINED COPY STILL HOLDS THE OLDER TEXT OF 225 until the later merge brings the lane in. THE OWNER IS
+      TOLD (about 04:53 UTC): it is final; it is applied nowhere; the chair says when it stands in the combined copy,
+      with that checksum; the order of applying stands (after 224, before the site that reads it).
+    - (d) EDIT TABS 10 CLOSED at `78b5ccc02365a9a1896357943adba4f442b33bc5` (04:51 UTC), a push of its STATE alone.
+      Nothing is owed on that lane; it joins the later merge at its tip.
+  - 11. THE TOWN EDITOR'S SECOND ROUND (TOWN SECOND 1).
+    - (a) SEATED at 04:43 UTC on the new lane `lane/town-second-2026-12-20`, made at the town merge's tip; the record
+      stood at the sha of point 1. Its seat is filed with this entry.
+    - (b) ITS STEP 0, the search's lane merged at the sha its start file names: pushed alone at
+      `09fb2dbda48368d2a6e9ca24c0b40dd6d49a06d9`. ITS TREE EQUALS THE CHAIR'S TRIAL.
+    - (c) ONE MORE PLAIN MERGE, ordered by message at about 04:45 UTC: the cures-after lane at
+      `372634f44d9ba6e7f030aee7baaba8a39245946e` (that lane had changed five of the town editor's files since the town
+      merge). Pushed at `79151423ee8986cf7a2d42178f8e40576eae1534`. ITS TREE EQUALS THE CHAIR'S TRIAL.
+    - (d) ITS MEASURE M-MARK: a case of the trade mark's page was red on the merged tree. The product is right; the
+      case was at fault (it looked for a fold's old element). Re-aimed with notes, every expectation unchanged; read
+      by the chair; STANDS.
+    - (e) ITS MEASURE M-SEAM: THE WEIGHT WAS COUNTED TWICE. The simulator's pass of weight ran inside the town
+      editor's working copy, and the seam of weight then weighed figures already weighed (20 where the rule asked once
+      gives 18). RULED at 05:25 UTC, its own way (1), narrowed: one guarded line in
+      `src/generators/generateSettlementPipeline.js` (an option, absent by default, so that every forge runs as
+      before), passed only where the seam weighs afterwards; the other kinds measured first. BUILT IN ONE COMMIT,
+      `75a13c415f5d9550a846ec2682ab1217fb92b8f2`, READ WHOLE BY THE CHAIR: IT STANDS. The seam's seven cases are green
+      and untouched. A new case file measures a crisis, an export, an import and a new person on a town that holds a
+      power of its own: each leaves the rule asked once. A scan case names every passer of the option, with a plant.
+      The golden master's 525 new values are equal row for row before and after. The weight's guard Q1 moved by one
+      line. FOR THE LIST TO FIX AFTERWARDS: Q1's first arm was already broken on the base by two generator files of an
+      earlier seat.
+    - (f) T9, GROUP TWO OF THE LIST TO FIX AFTERWARDS, IS ITS (point 12 (d)): after one plain merge of the cures-after
+      lane at `2055506c7b3c8162a816e8ead80253da4bed30d8`, the people's transactions hand the standing houses alone to
+      the two readers that count a ruined house (a ruined watch and a ruined seat house, by named cases, red first);
+      the pick of an affiliation offers standing houses alone.
+    - (g) ITS ORDER OF WORK NOW: that merge and T9 with its step 3; the owner's orders of points 5 and 6 before any
+      step that draws a plus; the search bars with their temporary text (point 3); T8 (point 8 (d)); the rest of its
+      steps; who an institution backs is its last step, a measure. Since point 2 it builds for the desk and the tablet
+      alone.
+  - 12. THE LIST TO FIX AFTERWARDS (CURES AFTER 20).
+    - (a) ITS STEP C pushed at `372634f44d9ba6e7f030aee7baaba8a39245946e` (04:40 UTC), six commits upon its merge of
+      the town merge. READ WHOLE BY THE CHAIR: IT STANDS. Row 4: one row in the final-lines gate for
+      `src/domain/townEdit/crisisChoices.js`. Row 5: `src/components/compendium/CatalogTabs.jsx` reads an entry's name
+      as an identity through one helper; no count rises. Row 8: `src/copy/townFit.js` prints a house's name through
+      the town's own door (a new case, `tests/copy/townFitDoor.test.js`, red first). R6, A RUINED HOUSE DOES NOT
+      COUNT: `goodFit.js`, `institutionFit.js` and `weightWorking.js` of `src/domain/townEdit/` read the standing
+      houses alone (a named case, `tests/domain/townEdit/ruinedHouseDoesNotCount.test.js`, red first); five rows
+      exempt with their reasons. The readers' count of the walker `tests/lint/ruinFilterRoster.walker.test.js` goes
+      from 122 to 139 for the seventeen files the town merge brought, SIGNED BY THE SEAT (N-96 (a)) and read by the
+      chair.
+    - (b) P17 (AA-8 point 5 (e)): THE FINDING HAD GONE BLIND. Since a commit of 2026-12-14 the Economics page prints
+      each good on a line of its own, and the finding read the first alone. CURED: it reads the roll to the next label
+      (`src/domain/coherence/pageCensusFindings.js`); red first on the plant made again; the walker's twelve cases
+      green.
+    - (c) ITS STEP D, ordered at about 04:45 UTC, pushed at `2055506c7b3c8162a816e8ead80253da4bed30d8`. THE GOLDEN
+      CHECK: the golden master is red on 525 of 525 rows on its tip and on the town merge's tree alike (the stored
+      manifest is stale for every row), and all 525 new values are equal row for row on both trees: R6 moved nothing.
+      THE THIRD KIND OF THE WALKER, HANDS ON, built as a checked kind and not a label (a row names each function the
+      roster is handed to, the walker proves each named file compliant or exempt, a plant proves the proof); skimmed
+      by the chair; stands.
+    - (d) GROUP TWO, MEASURED AND NOT BUILT: of the functions the people's transactions hand the roster to, two count
+      a ruined house (the flags read from every house's name; the seat's house); the rest leave it out; the lookup of
+      a held house is by name, an exempt row. MOVED to the town editor's lane (point 11 (f)), since its files are
+      being rewritten there.
+    - (e) THE SEAT RESTS until the later merge. Its walker's two cases stay red by name on its lane until T9 joins.
+  - 13. THE WORDING (FIXES 7, the census's rows; AA-7 point 9).
+    - (a) ITS TWO PUSHES: (A), the words, at `5f74c6f5ae5663eeed1437b3fc55616c795e3735`: 14 rows, 13 built and 1
+      already cured by the lane. (B), the floors, at `4f305083c1e2d315dc28f8451b0f784d5dd26f8d`: 33 rows, 18 built, 15
+      NOT AS MEASURED (closed in its STATE with the reason of each). READ BY THE CHAIR.
+    - (b) THE LINES THE CHAIR READS FIRST ITSELF (the owner's fast track). Row (iv)-37, its own commit
+      `722bcc47d52bb07ae7f65b7f874cf6a19969c7db`: the line that says what is sent with a feedback note; ONE MARK moved
+      (its apostrophe); no word. In the account's, the purchase's and the legal ribbon's files: a size or an ink moved
+      (the floors of 14 px; the plan's name in the house ink where it stood in a gold too pale); NO WORD OF A PLAN, A
+      PRICE OR THE LEGAL TEXT MOVED. THEY STAND.
+    - (c) ITS MERGE OF THE TOWN MERGE, pushed at `0ce0b4f3b0ef4e7feef337dc13d313377385bb64`. ONE MEETING, known since
+      AA-6: the head of the function of `src/components/OutputContainer.jsx`, settled by the chair's lines with both
+      sides kept. ITS TREE EQUALS THE CHAIR'S SETTLED TRIAL. Its cases on the merged tree: 137 files green; 19 files
+      with 30 cases red, THE SAME THIRTY, NAME FOR NAME, as on the town merge's own tree.
+    - (d) The re-record of the two signed lists: point 9 (d). At work now on point 3.
+  - 14. THE SPELLING. SPELLING 3 CLOSED AT ITS OWN CONTEXT LINE at `f51cc16c7082f90d62752a2052d88431c3650975`, with a
+    RESUME PLAN that holds the chair's settlements letter for letter.
+    - (a) IT DID NOT MERGE the town merge, nor the cures-after lane: the chair's messages reached it only at its close
+      (a builder's queued messages reach it when its turn ends).
+    - (b) BUILT AND STANDING: its groups B, J and K; and group (D), four printed names of services in British spelling
+      through the one map of printed names (`775b77dc66f68b6c5a498b36a0a31e2974763f55`, read by the chair).
+    - (c) ITS STOP ON (E), AND IT WAS RIGHT: the four seams the chair had named are not print-only (they feed births,
+      the world's pulse, the narration's grounding, a gallery listing and the search). RULED: the map of printed names
+      is called AT THE PRINT SITES ONLY, never inside a seam.
+    - (d) NOT DONE: the town editor's sweep; two rows of the census; (E).
+    - (e) NO SUCCESSOR NOW. The later merge takes the lane at that tip, and THE MERGER SETTLES THE THREE KNOWN FILES
+      BY THE CHAIR'S LINES: the Institutions page keeps both import lines; the reader of the finding NEW1 is the
+      cures-after lane's, and an import it leaves unused goes; NEW1's plant is one line in British spelling, with both
+      lanes' comment lines. SPELLING 4 is seated after that merge: it first takes the combined copy, then the sweep,
+      the two rows, and (E) by the ruling of (c).
+  - 15. THE PAPER (PAPER 9).
+    - (a) A CORRECTION OF THE CHAIR'S OWN: AA-8 point 7 (c) said that sixteen rows of the census's class (vi) are
+      grounds that fill the window. SEVENTEEN IS RIGHT. The builder corrected its own count; its measure stands at
+      `47b67dc418462230d5aef397d2ac5761053a2846`. Its messages reach the chair again; AA-8 point 7 (e) is closed.
+    - (b) UNIT (10), THE GALLERY VISIT'S PICTURE AT A PHONE'S WIDTH, RULED THREE TIMES, each time on a STOP of its own
+      that was right. FIRST: the box is not a fault of a builder's making; the gallery visitor's record gives the rule
+      it was built to (the picture set whole across the head of the page, at the screen's width, dissolving into the
+      paper): so NO MASK, and AA-8 point 7 (d) is withdrawn. SECOND: by its measure neither page met that rule: the
+      picture sat 12 px in from each side and under the header, as a card with straight edges. THIRD (05:23 UTC): its
+      own way, for BOTH pages, and on the page of a settlement that does not open the paper goes outward to the
+      window's edge.
+    - (c) BUILT: `570390dc6e2074d5e56d3bac804ced3875a1f132`, style in `src/components/gallery/galleryVisit.css` alone,
+      at 600 px and under. The page takes no box of its own, so the picture spans the window from the page's head. ONE
+      THING BEYOND THE RULING, read and accepted: the box of the page that does not open spans the window too (it had
+      clipped the paper 12 px in), its padding holding every word where it stood. Three browser cases, red first;
+      three plants; the first heading's top equal before and after on both pages; crops at 768, 1024 and 1440 equal
+      pixel for pixel; no sideways scroll at 360, 390 and 600. LEFT, under the measure's line of 24 px: on that page
+      straight runs of 4 px and 21 px at the picture's foot. READ BY THE CHAIR: IT STANDS.
+    - (d) SHOWN TO THE OWNER (about 05:43 UTC), both pages old beside new, said as the paper lane's own pictures with
+      the old dark bar in them. ONE THING NAMED TO STRIKE: on a shared settlement's page the strip of picture above
+      the dark bar is now strong where it was faint.
+    - (e) Its next unit: M-GONE (point 7 (c)).
+  - 16. THE SEARCH (SEARCH 3).
+    - (a) PUSHED at `d16266367f0ec7c0cf907153762133df492f4b76`: the powers' row in results without a box, and a lift
+      it needed. Then its merge of the town merge, pushed alone at `a637cd1a9cc3984d10e65ecbf94ea5cff8a96cef`; by its
+      word no file met. NONE OF IT IS READ BY THE CHAIR YET, AND ITS MERGE'S TREE IS NOT YET CHECKED AGAINST A TRIAL.
+      Both are owed before the later merge.
+    - (b) ITS STOP ONE: the Services page's own field is NOT removed. The top search finds fewer services than that
+      field found, for two causes it measured; both lie in the index's files, which it may not touch. THE CHAIR'S
+      RULING, to go with its reading: the field stays until the top search finds every row the field found; leave for
+      the index's files in a commit of its own, checked against the search's guarantee (a result prints, letter for
+      letter, what its page's own entry prints for that reader; where a page draws none for a reader, none is found).
+    - (c) ITS STOP TWO: the first paint, compressed, rose (by gzip 416,650 to 416,658; by Brotli 348,843 to 348,998;
+      raw 1,325,720 on both sides). A row for the owner's one signing (point 17).
+    - (d) FIVE CHOICES of its own for striking, to be read with its push. At work: the houses' and the people's rows,
+      the People page's filter, and its field of point 3.
+  - 17. THE ONE LIST FOR THE OWNER'S ONE SIGNING, as it now stands. SIGNED AND OFF IT: the first paint's rise at the
+    town merge; the two stored lists, re-recorded (point 9 (d)). ON IT, by AA-8 point 10: the weight's fifty keys; the
+    golden master's 525 rows (measured twice since: the stored manifest is stale for every row, and the new values are
+    equal on every tree measured); the Privacy page's pin; LL-12's stored figure; `organicSamples`;
+    `proseCorpusBytes`; the census's count of `tests/security/playerFilesAtRest.test.js`; the pinned total of
+    `tests/security/houseDescReadCensus.test.js`; and, when it is built, the retirement of the phone-floor walk's
+    stored counts. NEW ON IT: `tests/components/createAdvancedCensus.expected.json` (point 9 (e)); the first paint's
+    compressed rise on the search lane (point 16 (c)). `aiMediaProvenance` is the paintings' and stays the owner's
+    alone.
+  - 18. THE CHAIR'S OWN SLIPS, AND THE OWNER'S STOPS.
+    - (a) THE CLOCK: four messages of this stretch (to PAPER 9, TOWN SECOND 1, CURES AFTER 20 and FIXES 7) carry times
+      between 04:45 and 04:58 UTC that the chair wrote without reading the clock; all four were sent between about
+      04:43 and 04:46 UTC. One more, to TOWN SECOND 1, says 05:44 and was sent at about 05:42 UTC. The rule stands:
+      the clock is read before a time is written.
+    - (b) THE OWNER STOPS THE CHAIR TO TAKE THE FLOOR, AND THEN TYPES. Between 04:49 and 05:45 UTC the owner
+      interrupted more than ten times; several came with no words. ONCE (about 05:16 UTC) THE CHAIR HELD on a bare
+      stop, because its own line had offered "Stop me again if you meant it to stay stopped": no ruling went out until
+      the owner's next message. THE LESSON FOR A SUCCESSOR: do not make that offer; answer, say in one line what is
+      carried on, and send the costly things last so that a typed message can arrive first. At about 05:38 UTC the
+      owner wrote, letter for letter: "Carry on anything I stopped".
+  - 19. THE CHAIR'S OWN CHECKS in this stretch: four pushed merges against its trials (points 11 (b), 11 (c), 13 (c),
+    and EDIT TABS 10's in AA-8); a trial of the later merge, lane by lane, upon the town merge, which found the
+    meetings of points 13 (c) and 14 (e) and no other among the lanes as they stood (the search was not reached); read
+    whole: the commits of points 9 (d), 11 (d), 11 (e), 12 (a), 14 (b) and 15 (c); the migration's checksum at three
+    shas; the walk of point 8. THE CHAIR RAN NO WHOLE GATE AND NO SECURITY RUN ITSELF in this stretch.
+  - 20. SEATS at this writing, of the ten allowed: SEVEN, and two more as soon as this entry is pushed. At work: FIXES
+    7, PAPER 9, SEARCH 3, TOWN SECOND 1. Resting or waiting: CURES AFTER 20 and FIFTH JOIN 19 (for the later merge),
+    CENSUS 2 (for its sha). CLOSED in this stretch: EDIT TABS 10, SPELLING 3. TO BE SEATED ON THIS ENTRY'S PUSH: PHONE
+    VIEW 1 and CARDS 1. FILED with this entry: `seats/SEAT-TOWN-SECOND-1.txt`; `prompts/START-PHONE-VIEW-1.txt`;
+    `prompts/START-CARDS-1.txt`.
+  - 21. NEXT, in order.
+    - (a) PHONE VIEW 1 and CARDS 1 are seated; each one's measure is ruled on its message.
+    - (b) SEARCH 3's pushes READ WHOLE BY THE CHAIR; its merge checked; its two stops and five choices ruled.
+    - (c) THE LATER MERGE, IN TWO, so that the census's one take and the owner's pictures do not wait for the town
+      editor's second round. THE FIRST, upon the town merge, by FIFTH JOIN 19, as soon as (b) is done and the present
+      units of FIXES 7 and PAPER 9 are pushed and read: the agreement rows (final), the list to fix afterwards, the
+      paper, the fixes, the spelling at its closing tip (three files settled by the chair's lines), the search as
+      read. ONE security run before its push; the whole suite by name after, old beside new (thirty reds are known).
+      THE SECOND: the town editor's second round, the phone's switch, the cards, and what remains.
+    - (d) AFTER THE FIRST: migration 225 named to the owner with its checksum as standing in the combined copy; the
+      owner's pictures from the combined copy (the dark bar, the Overview's head, the search, the phone's row, the
+      search fields' words); the census's one take; SPELLING 4; then THE ONE PASS of look and language (Z-11 point 4).
+    - (e) THE ONE LIST of point 17 before the owner, old beside new, after the second.
+    - (f) Then N-145 in the owner's priority order.
+

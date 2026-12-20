@@ -90,3 +90,19 @@ by itself; the next chair rules on each step.
    not final. THE ONE LIST has grown (AA-8 point 10). Eight seats, a ninth to come (AA-8 point 12). NEXT is AA-8 point
    13.
 
+14. AT AA-9 (written 05:51 UTC on 2026-12-20): THE OWNER GAVE SIX ORDERS ON THE MORNING OF 2026-12-20, each letter for
+   letter in AA-9 with the chair's rule beside it. (1) AT A PHONE'S WIDTH A TOWN IS READ AND NOT CHANGED; the tablet
+   and the desk are not touched (AA-9 point 2); with it a steer: add no explaining line, hint or label that was not
+   ordered. (2) EVERY SEARCH FIELD says what it searches and then an example (point 3). (3) THE BOXED CARDS ARE
+   REFUSED: what a card says is written on the paper (point 4). (4) The Crisis page of a town with no crisis says "No
+   crisis at present." (point 5). (5) THE PLUS MARKS LEAVE; the adding actions stand in the bookmark as plain words
+   (point 6). (6) A dead shared link's page: it exists, and is being proved on every road (point 7). TWO NEW SEATS are
+   made on this entry's push, each with its start file under `prompts/`: PHONE VIEW 1 (`lane/phone-view-2026-12-20`)
+   and CARDS 1 (`lane/cards-2026-12-20`); if their seat files are not yet under `seats/`, look for those two lanes.
+   ALSO IN AA-9: the owner signed two things of the one list, and the two stored lists are re-recorded (point 9); a
+   third list is not signed. MIGRATION 225 IS FINAL (point 10); the combined copy holds its older text until the later
+   merge. The town editor's weight was counted twice and is cured (point 11 (e)). The spelling's seat closed at its
+   limit without merging: the merger settles its three files (point 14 (e)). OWED BY THE CHAIR ITSELF before the later
+   merge: SEARCH 3's pushes read whole and its merge checked (point 16). THE ONE LIST is point 17. HOW THE OWNER STOPS
+   AND TYPES is point 18 (b): read it before the first interrupt. NEXT is AA-9 point 21.
+

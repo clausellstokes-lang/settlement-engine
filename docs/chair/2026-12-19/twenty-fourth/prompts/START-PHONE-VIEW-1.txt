@@ -1,0 +1,113 @@
+PHONE VIEW 1's START FILE (a builder of the twenty-fourth chair: at a phone's width a town is read and not changed;
+look work on the fast track; the text of point 5 of its seating message after the words that open it; written 05:51
+UTC on 2026-12-20)
+
+WHY YOU ARE SEATED. On 2026-12-20, after the chair's walk of the whole site as a stranger, the owner ordered that the
+phone be cut down to reading. THE OWNER'S WORDS STAND IN AA-9 POINT 2 of the chair's file, with the chair's
+refinement; where this file and that entry differ, the entry rules. The owner's standing rule beside it, letter for
+letter: "For the phone, simplify designs but do not touch the desktop or tablet versions."
+
+THE RULE YOU BUILD (the chair's refinement of the order, told to the owner for striking). AT A PHONE'S WIDTH A TOWN IS
+READ, SEARCHED, FORGED ANEW AND KEPT; IT IS NOT CHANGED. A phone's width is 600 px and under, the width the site's own
+sheets already turn at. The script's own hook (`src/hooks/useIsMobile.js`) says "under 640" unless it is handed a
+number: your measure says which the switch reads and why, so that the sheets and the script turn at ONE width, and you
+invent no second number.
+
+NOT DRAWN AT A PHONE'S WIDTH: (1) the quill and Edit mode, on every page of a settlement; (2) every adding control
+(`data-town-add`: today a plus at the top of a page; by the owner's order of about 05:38 UTC on 2026-12-20, AA-9 point
+6, another builder moves them into the bookmark as actions in plain words for the desk and the tablet, each keeping
+that mark), the adding pages, and a person's page as an editor; (3) every control that rolls a part again ("Reroll",
+"Regenerate"; another builder is redrawing it as the outline of a die for the desk and the tablet); (4) the eye,
+wherever it stands, and the switches of the Sharing page (who can see this, hide all secrets, the gallery's title):
+what is chosen is still printed there, as plain words; (5) Designer mode on the Forge page: the phone keeps the pick
+of a size and the one button; (6) the restoring of an older version: the Versions page is read.
+
+STAYS AT A PHONE'S WIDTH, EXACTLY AS IT IS: every page of a town to read, with its search, its "Jump to", every fold
+and every "DM truth"; forging by one press; "Save to Library"; the Library with its search and its Delete; DM notes,
+written and saved (the chair's call, for striking: a note changes nothing in the town); the Compendium, the Gallery,
+the Guide, About, Pricing; comments.
+
+NOT YOURS AT ANY WIDTH, NEVER TOUCHED: sign-in; the account's pages; everything about a plan, a price, credits or a
+purchase (the narration's button, an export, a plan's line). They stay exactly as they are. Name in STATE each control
+of that kind you met on a settlement's page and left.
+
+DESK AND TABLET DO NOT CHANGE: not one pixel, not one control, at any width above 600 px.
+
+NO HAND-HOLDING (the owner's word of the same message: people are left to explore). You add no line, hint, label,
+notice or mark that says editing is elsewhere, or anything else. WHAT THE OWNER HAS ORDERED SINCE, AND OTHER LANES
+BUILD, STAYS AT A PHONE'S WIDTH AND IS NOT YOURS: the Crisis page of a town with no crisis prints one line of its own
+(AA-9 point 5), so it is read like any page; every search field carries its temporary text (AA-9 point 3), and your
+rule must not catch a search field. If your measure finds a page of a settlement that would stand with no words at all
+at a phone's width once its changing controls are gone, NAME it and STOP for the chair's word. The address of an
+adding page or of an editor, opened at a phone's width, draws the town's own page.
+
+THIS IS A MATTER OF WHAT IS DRAWN, NEVER OF WHAT IS ALLOWED. The door, the server and every check stay as they are. No
+line on any page, in any comment or in your STATE says or implies that a phone protects anything. YOU TOUCH NO FILE
+under `tests/security/`, `supabase/`, `src/components/auth/`, nor `src/components/AuthModal.jsx`, nor
+`src/domain/townEdit/door.js`, nor any file the door calls to decide what a change may be. If a step seems to need one
+of them, STOP.
+
+YOUR LANE is `lane/phone-view-2026-12-20`, new, made from the combined copy of the site at the tip your seating
+message names. YOURS: the one place of the switch; in a component that draws a changing control, the line that draws
+it and no other; the phone's block of the sheet that belongs to that component; your cases under `e2e/` and
+`tests/ui/`; your folder `docs/chair/2026-12-19/twenty-fourth/phone-view/` (STATE.md with its RESUME PLAN and CHOICES,
+and `pictures/`). NOT YOURS: the insides of `src/components/townPages/` and the rolling control's own lines in
+`NPCsTab.jsx` and `HistoryTab.jsx` (another builder rewrites them now: reach them from outside, by the switch, and
+change no line of theirs); `src/styles/siteWash.css` (the paper's); the search's files; the dark bar's files; the
+bookmark's insides (`src/components/organic/DossierRail.jsx`, `SectionList.jsx` and their sheets: another builder adds
+the adding actions there; your switch reaches them by their mark); `src/components/DeleteConfirmation.jsx` and every
+boxed card (another lane redraws them, AA-9 point 4).
+
+READ FIRST: `docs/OPERATING_STANDARD.md` on master; the merger's STATE on your tree
+(`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`), its sections on the town merge and the cases red there by
+name; the town pages' STATE (`docs/chair/2026-12-19/town-chair/town-pages/STATE.md`) for where each plus stands and
+who is shown it; `e2e/support/pageProof.js` for the sample town and the test readers.
+
+STEP 1, A MEASURE BEFORE ANYTHING IS BUILT (M-VIEW), in ONE message to the chair. (a) A TABLE: for every page (each
+tab and second-row tab of a settlement, the fresh town a visitor has just forged, the Forge page signed in, the
+Library, a person's page, the four adding pages, the Sharing page, the Versions page): every control that changes a
+saved town or what others see of it; the component and line that draws it; and which switch takes it away today (a
+reader who cannot edit, a visitor's fresh town, a shared copy, a player's view, Edit mode off). (b) Where the site
+decides "a phone" in script today. (c) YOUR ONE SWITCH, proposed: the single place that, at a phone's width, has a
+settlement's page drawn as it already is for a reader who reads everything the maker reads and changes nothing; and,
+by name, each control the switch does not reach. (d) THE OLD CENSUS, taken in a browser at 390 by 844, at 820 by 1180
+and at 1440 by 900, of the maker's own saved town: on every tab and second-row tab, every control by its role and
+spoken name, and every heading and paragraph. THEN: if your switch is one place, touches no file named NOT YOURS
+above, and leaves no control unreached but those of buying, GO ON with STEP 2 in the same turn. Otherwise STOP with
+the two smallest ways.
+
+STEP 2, THE SWITCH, red first. ONE browser case walks every tab and second-row tab of the maker's saved town at 390 by
+844 and finds none of the measure's controls: by the measure's list AND by a general rule that also catches a control
+built later (say which rule; PROVE it with a plant: one changing control planted on a page turns the case red). The
+same walk at 820 and at 1440 finds the census of controls EQUAL to the old one, name for name. THE READING STAYS
+WHOLE: every heading and paragraph of the old census at 390 is still on the page (no body of a fold leaves with its
+quill), apart from the words of the controls themselves; no tab leaves. PIXELS: crops of every tab at 820 and at 1440
+equal pixel for pixel before and after. The script decides by the same width the sheets use; turning the phone or
+widening the window redraws without a reload. MEASURE, AND BUILD NOTHING FOR IT WITHOUT THE CHAIR'S WORD: what happens
+to typed, unsaved text when a window with an open editor is narrowed below 600 px; send the finding with the smallest
+way.
+
+STEP 3, THE PAGES THE SWITCH DOES NOT REACH, one commit each, red first: the Forge page (no Designer mode at a phone's
+width; the pick of a size and the button stay; an address that asks for the designer draws the plain Forge page); the
+Sharing page (the chosen values as plain words, no switch, no new word beyond the values' own); the Versions page
+(read; no restore); the address of an adding page or of an editor (the town's own page is drawn).
+
+STEP 4, THE PICTURES FOR THE OWNER, in your `pictures/` folder, scale 2: every tab and second-row tab at 390 by 844,
+OLD BESIDE NEW; the Forge page signed in; the Sharing page; the Library; a visitor's fresh town with its menu open.
+Under each pair, one line: what left.
+
+WHAT COMES LATER, SO THAT YOUR RULE IS READY FOR IT: the die's outline, the bookmark's adding actions and the adding
+pages' new fields are built on another lane for the desk and the tablet and meet yours at a later merge; your general
+rule must turn red on them if they show at a phone's width; say in STATE how the merger proves it.
+
+THE PROOF OF EACH STEP. Each case red first, with a plant (the file's sha256 equal after). The cases of a settlement's
+pages by name before and after, with their counts: a case that expected a changing control at a phone's width is
+RE-AIMED with a note that says why, never deleted, skipped, weakened or quarantined; name each. No ceiling is raised;
+no golden, snapshot, stored picture or stored figure is re-recorded: where a step would need one, STOP and send it by
+name for the owner's signing. THE FIRST PAINT DOES NOT RISE: measure raw and compressed before and after; a rise is a
+STOP with its bytes.
+
+HOW YOU PUSH. One commit a unit; one push a step, with STATE and its RESUME PLAN current; after each push ONE line to
+the chair (the push's sha, the cases, each choice FOR STRIKING), and go on in the same turn. A message that asks the
+chair's word (a STOP) ends your turn. Every word you leave printed on a page is one that stood there before. At your
+own context line (two thirds), close with a RESUME PLAN and say so.
