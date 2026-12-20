@@ -29,7 +29,10 @@ import Button from './Button.jsx';
 import { launchControlsShown } from '../../lib/launchGate.js';
 import DialogClose from './DialogClose.jsx';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
+import { paperPlate } from './paperPlate.js';
 import { AVAILABLE_AT_LAUNCH } from './AvailableAtLaunchPill.jsx';
+
+const PAPER = paperPlate('available-at-launch', { width: 'min(100%, 400px)', maxHeight: 'none', background: CARD });
 
 /** The one sentence. The owner may rewrite it; it lives here and nowhere else. */
 export const AVAILABLE_AT_LAUNCH_SENTENCE = 'Exports open at launch. Your saved work stays in your Library.';
@@ -66,10 +69,9 @@ export default function AvailableAtLaunchDialog({ open, onClose, sentence = AVAI
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        style={{
-          width: 'min(100%, 400px)', border: `1px solid ${BORDER}`, borderRadius: 0,
-          background: CARD, fontFamily: sans,
-        }}
+        // ON THE PAPER (PAPER 10, unit (11)): the plate itself wears the mark (nothing on it clips); its line is laid aside
+        {...PAPER.wrap}
+        style={{ ...PAPER.wrap.style, display: 'block', fontFamily: sans }}
       >
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
