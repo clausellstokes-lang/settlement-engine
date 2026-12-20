@@ -44,6 +44,14 @@ lane's walker) meeting step C (1) (the search lane's table of common words):
 `src/domain/dossier/dossierSearchWords.js` with no row (travelers, traveling, theaters twice, center); and > "THE PLANT, run in
 memory": stored 3, measured 8. Nothing re-recorded, no row added.
 
+THE FOUR BROWSER FILES (f) on `423a5ad83139`, one at a time, one worker (17:13 to 17:26 UTC): `phone-reads-pages` 17 of 17;
+`search-results-as-page` 4 of 4; `phone-reads` 4 of 6, the same two as on part two ("a paid maker's fresh town" at 601, old
+on the phone lane's own sha, and at 1440, from part two's step B (3)); `town-adding-actions` 8 of 9, the same one as on part
+two ("at 390 by 844 no adding action is drawn on any of the four pages", from step B (3)). NO NEW BROWSER RED.
+
+THE WHOLE SUITE (e): NOT RUN. It cannot end before the chair's stop of about 18:15 UTC (part one's ran over 1 h 25 min on two
+workers and had not ended); it stands first in the RESUME PLAN.
+
 ## FOR THE LIST TO FIX AFTERWARDS (the day's last merge)
 
 - `tests/lint/oneSpelling.walker.test.js`, the two cases above (the search's common words against the one spelling).
@@ -305,7 +313,7 @@ FOR THE OWNER'S SIGNING: nothing new. The first paint falls by 4 bytes.
 3. OWED ON `423a5ad83139`, the chair's order of 15:08 UTC point 5: (e) THE WHOLE SUITE, in shards as the machine carries
    them, each red old (red on part two's tree, or named in a lane's STATE) or new with the step that brought it; then
    (f) the four browser files, one at a time, one worker (`e2e/phone-reads.spec.js`, `e2e/phone-reads-pages.spec.js`,
-   `e2e/town-adding-actions.spec.js`, `e2e/search-results-as-page.spec.js`). See the section above for what of (f) ran.
+   `e2e/town-adding-actions.spec.js`, `e2e/search-results-as-page.spec.js`): (f) IS DONE (above); (e) IS OWED, FIRST.
 4. WHAT IS PLACED: of part one's 68 files stopped red, those under `tests/lint`, `tests/design`, `tests/build` and
    `tests/copy` are placed (every red case there old but the seven new of part one); the files under `tests/components`,
    `tests/domain`, `tests/generators`, `tests/joins`, `tests/lib`, `tests/ops`, `tests/pdf`, `tests/property`,
