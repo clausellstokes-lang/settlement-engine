@@ -927,3 +927,13 @@ NOT CHANGED, AND WHY: Gallery Maps and Campaigns topbar ("Search maps", "Search 
 
 ### RED AND GREEN, BY NAME (container, `--maxWorkers=3`, one heavy run at a time)
 `tests/design` + `tests/lint` whole on the tip: 96 cases red. EVERY RED IS THE LANE'S OLD RED: the 43 files of `tests/lint` that are red are red name for name on the base `8dc5cf80a` (run again there; none new), and in `tests/design` the red files are the known ones (deepCraftKillList, foundersHallGrammar, legalLinkInk, organicHousesTowns, organicPeopleTowns, organicSamples, routeSheetFloors) plus `compendiumSearchWords` (red since FIXES 7's words; re-aimed above, green). The unit's and the related cases (Library, Compendium, palette, pickers, sectionSearch, contrast) green. NOTHING WAS CURED THAT IS NOT THIS UNIT'S.
+
+### PICTURES (old `8dc5cf80a` beside new, 390 by 844 and 1440 by 900, scale 2, from built copies of each: `vite build --mode e2e`, `vite preview`)
+`pictures/fixes8/`: `gallery-<w>-<old|new>.png`, `compendium-hub-...`, `compendium-section-...` (Powers), `library-4-...` (minimal face, four towns saved: Ashford first), `library-5-...` (full face, five). THE REALM'S FIELD HAS NO PICTURE: its door is closed, so no built copy draws it (its words are held by the case).
+
+### CHOICES FOR STRIKING (FIXES 8)
+1. Command palette keeps its "Go to" verb and takes ", e.g. Gallery" (it is a jump field, not a "Search" one).
+2. Map palette's example is drawn from data (the first card's name), as the Library's is.
+3. Custom content: no example for factions, none for the Gallery's Maps and Campaigns bars, none for the custom-content bar (no fixed word is true for a person's own items).
+4. The Library field gained its own ink rule (it had the browser's grey); the Designer field likewise.
+5. Make changes' pickers (actions "road", institutions "blacksmith", stressors "famine") took an example: strike if that tool is the town lane's.
