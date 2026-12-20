@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { createPortal } from 'react-dom';
 import { AlertTriangle, X } from 'lucide-react';
 import {
   BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, MUTED, R, SP,
@@ -38,10 +39,15 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
   if (!open) return null;
   const iconColor = tone === 'danger' ? RED : tone === 'warning' ? AMBER : GOLD;
 
-  return (
+  // OUTSIDE THE MAP the question is drawn through a portal to <body> (PAPER 9, (11); the chair's ruling of 10:57 UTC), as
+  // AvailableAtLaunchDialog.jsx is: a host that draws it inside a mask, a filter or a transform (the bookmark's Actions menu below 1280 px)
+  // can no longer cut its ground. Inside the icons' gate (the map) it is drawn in place, as it was.
+  const portal = !iconsOn;
+  const ground = (
     <div
       role="presentation"
       className="oc-m-warmdim"
+      {...(portal ? { 'data-dialog-portal': '' } : {})}
       style={{
         position: 'fixed',
         inset: 0,
@@ -54,10 +60,17 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
         // rgba is the token warm-dim value (58% ink-deepest, matching oc-m-warmdim);
         // the class supplies the fade-in, reduced-motion-safe.
         background: 'rgba(27,20,8,0.58)',
+        // Drawn on <body>, the question no longer inherits the page's reading face and ink from the host it was drawn in; it sets them
+        // itself, the values it had there (the `.sg` page's own, the root's body ink).
+        ...(portal ? { fontFamily: "Lora, 'Crimson Text', Georgia, serif", color: 'var(--oc-ink-body)' } : {}),
       }}
       onMouseDown={event => {
         if (event.target === event.currentTarget) onCancel?.();
+        // a portal's events still rise through the tree that drew it: the question's presses end here (keys are left alone:
+        // the trap reads Escape on the window), so a host's outside-press close or a row's own press never takes them
+        if (portal) event.stopPropagation();
       }}
+      {...(portal ? { onClick: (event) => event.stopPropagation() } : {})}
     >
       {/* OUTSIDE THE MAP the plate wears the paper (PAPER 9, (11) (a)): the wrapper carries the mark, the plate's box, ground and
           (transparent) line; the scrolling plate sits inside it, so nothing clips the paper's layer. The dialog's roles, name, focus
@@ -172,6 +185,9 @@ function Shell({ open, title, body, children, onCancel, tone = 'default' }) {
       </div>
     </div>
   );
+  if (!portal) return ground;
+  if (typeof document === 'undefined') return null;
+  return createPortal(ground, document.body);
 }
 
 export function ConfirmDialog({

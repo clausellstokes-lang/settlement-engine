@@ -1,3 +1,4 @@
+/** @vitest-environment jsdom */
 /**
  * tests/build/paperEdge.test.js: THE PAPER'S EDGE (PAPER 1, unit P1; the owner's orders of 2026-12-19, the twenty-third
  * chair's Z-14 point 3). The one recipe (src/design/paperEdge.js) is fed each paper's own key; the landing's four sheets
@@ -14,7 +15,8 @@ import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
 import { paperOffsets, STRIP_LENGTH } from '../../src/design/paperNumber.js';
 import { paperStripSvg } from '../../src/design/paperEdge.js';
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { createRoot } from 'react-dom/client';
+import { act } from 'react';
 import { ConfirmDialog } from '../../src/components/primitives/Dialog.jsx';
 import { IconsContext } from '../../src/components/primitives/IconsContext.js';
 
@@ -545,22 +547,33 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(src).toMatch(/import '\.\.\/\.\.\/styles\/paperPop\.css';/);
     expect(src).toMatch(/paperOffsets\(`pop:\$\{name\}`\)/);
     const TITLES = ['Mark settlement as canon?', 'Leave this draft?', 'Reset?', 'Revert to raw?', 'Reset to draft?', 'Regenerate this section?', 'Leave without saving?'];
+    // rendered in the DOM: outside the map the question is drawn through a portal to <body>, which static markup does not draw
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     const mark = (title, inMap) => {
+      const host = document.createElement('div'); document.body.appendChild(host);
+      const root = createRoot(host);
       const el = React.createElement(ConfirmDialog, { open: true, title, body: 'x', onConfirm() {}, onCancel() {} });
-      return renderToStaticMarkup(inMap ? React.createElement(IconsContext.Provider, { value: true }, el) : el);
+      act(() => { root.render(inMap ? React.createElement(IconsContext.Provider, { value: true }, el) : el); });
+      const html = (inMap ? host.innerHTML : document.body.innerHTML);
+      const ground = document.querySelector('[data-dialog-portal]');
+      const r = { html, portalChild: !!ground && ground.parentElement === document.body, inHost: host.innerHTML !== '' };
+      act(() => { root.unmount(); }); host.remove();
+      return r;
     };
     const numbers = new Set();
     for (const t of TITLES) {
-      const html = mark(t, false);
+      const { html, portalChild, inHost } = mark(t, false);
+      expect(portalChild, `${t}: the ground is a child of <body>`).toBe(true);
+      expect(inHost, `${t}: nothing is drawn in the host`).toBe(false);
       expect(html, t).toMatch(/class="paper-pop" data-paper-pop="[a-z0-9-]+"/);
-      const nums = ['ol', 'or', 'ot', 'ob'].map((k) => new RegExp(`--paper-${k}:(\\d+)px`).exec(html)?.[1]);
+      const nums = ['ol', 'or', 'ot', 'ob'].map((k) => new RegExp(`--paper-${k}: ?(\\d+)px`).exec(html)?.[1]);
       expect(nums.every(Boolean), `${t}: the four numbers are set`).toBe(true);
       const name = /data-paper-pop="([^"]+)"/.exec(html)[1];
       const want = paperOffsets(`pop:${name}`);
       expect(nums.map(Number), t).toEqual([want.l, want.r, want.t, want.b]);
       numbers.add(nums.join(','));
       // the line laid aside, its width kept; the scrolling plate inside it wears no line, no mark
-      expect(html).toMatch(/border:1px solid transparent/);
+      expect(html).toMatch(/border: ?1px solid transparent/);
       expect(html).toMatch(/<section[^>]*role="dialog"/);
     }
     // no two questions alike, and none like the three typed in paperPop.css
@@ -568,6 +581,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(numbers.size, 'no two pop-ups alike').toBe(TITLES.length + 3);
     // inside the map's gate: the old form, no mark, no wrapper
     const old = mark('Mark settlement as canon?', true);
-    expect(old).not.toMatch(/paper-pop|--paper-/);
+    expect(old.html).not.toMatch(/paper-pop|--paper-|data-dialog-portal/);
+    expect(old.inHost, 'the map\'s form is drawn in place').toBe(true);
   });
 });

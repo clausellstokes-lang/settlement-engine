@@ -172,7 +172,9 @@ describe('A+ design-a11y.6 — Dialog focus trap', () => {
     const utils = render(
       <ConfirmDialog open title="Confirm?" body="Body" onCancel={onCancel} onConfirm={onConfirm} />,
     );
-    const dialog = utils.container.querySelector('[role="dialog"]');
+    // RE-AIMED (PAPER 9, (11)): was `utils.container.querySelector('[role="dialog"]')`; outside the map the question is drawn through a portal
+    // to <body> (Dialog.jsx), so it is looked for in the document
+    const dialog = document.querySelector('[role="dialog"]');
     const buttons = Array.from(dialog.querySelectorAll('button'));
     return { ...utils, dialog, buttons };
   }
@@ -238,7 +240,8 @@ describe('A+ design-a11y.5 — icon-only buttons carry an accessible name', () =
     const { container } = render(
       <ConfirmDialog open title="Confirm?" body="Body" onCancel={() => {}} onConfirm={() => {}} />,
     );
-    const buttons = Array.from(container.querySelectorAll('button'));
+    // RE-AIMED (PAPER 9, (11)): was `container.querySelectorAll('button')`; the question is drawn through a portal to <body>
+    const buttons = Array.from(document.querySelectorAll('[role="dialog"] button'));
     expect(buttons.length).toBeGreaterThanOrEqual(3); // close (icon-only) + cancel + confirm
     for (const b of buttons) {
       expect(accName(b), `a button rendered with no accessible name: ${b.outerHTML.slice(0, 90)}`).not.toBe('');
