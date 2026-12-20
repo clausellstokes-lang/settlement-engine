@@ -77,12 +77,14 @@ function AnswerSegments({ segments }) {
     <div data-testid="interview-answer" style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
       {(Array.isArray(segments) ? segments : []).map((seg, i) => (
         seg.register === 'cited' ? (
-          <div key={i} style={{ borderLeft: `2px solid ${SLATE}`, paddingLeft: SP.sm }}>
+          // ON THE PAPER (CARDS 4, AA-9 point 4): no side bar; its 2 px join the left padding, so the words keep their place.
+          <div key={i} style={{ paddingLeft: SP.sm + 2 }}>
             <p style={{ margin: 0, fontSize: FS.sm, color: BODY, lineHeight: 1.45 }}>{seg.text}</p>
             <CitationChips citations={seg.citations} />
           </div>
         ) : (
-          <div key={i} data-testid="interview-conjecture" style={{ borderLeft: `2px dashed ${MUTED}`, paddingLeft: SP.sm }}>
+          // ON THE PAPER (CARDS 4; the aside's form, the chair's ruling of 06:56 UTC): the kit's Quotation, on the same element.
+          <div key={i} data-testid="interview-conjecture" className="lk-quote">
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Conjecture · not on record
             </span>

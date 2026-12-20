@@ -1,16 +1,4 @@
 {
- "components/AiAnalystPanel.jsx": {
-  "count": 2,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/InterviewPanel.jsx": {
-  "count": 2,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/PipelineRail.jsx": {
-  "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
  "components/PurchaseModal.jsx": {
   "count": 1,
   "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
@@ -18,30 +6,6 @@
  "components/TonightSheet.jsx": {
   "count": 2,
   "reason": "behind a closed door: SESSION_VIEW_SHOWN"
- },
- "components/account/AccountAiKeysSection.jsx": {
-  "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/account/AccountAutoReloadPanel.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/account/AccountDataPrivacySection.jsx": {
-  "count": 6,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/account/AccountRecoveryQuestionsSection.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/account/AccountSeatTransferPanel.jsx": {
-  "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
- },
- "components/account/AccountShareTakeDown.jsx": {
-  "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
  },
  "components/auth/authUI.jsx": {
   "count": 1,
@@ -97,11 +61,7 @@
  },
  "components/dossier/DossierActionBand.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/dossier/DossierSessionNotices.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+  "reason": "dead (CARDS 4: no page draws the band; the saved page mounts the dossier read-only, which skips it, and the Create page's embedded band returns null)"
  },
  "components/dossier/EngineSections.jsx": {
   "count": 1,
@@ -109,7 +69,7 @@
  },
  "components/dossier/WelcomeCreditCard.jsx": {
   "count": 1,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+  "reason": "dead (CARDS 4: the saved page mounts the dossier read-only, which skips the card, and the Create page hands the dossier no saveId prop, so the card's own gate stops it)"
  },
  "components/founders/ChairDrawer.jsx": {
   "count": 1,
@@ -257,7 +217,7 @@
  },
  "components/new/tabs/UnaffiliatesSection.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
+  "reason": "behind a closed door: REALM (CARDS 4: the card draws only for a campaign whose npcConsequencesEnabled is lit; every preset declares it false and only the map's rules dialog lights it)"
  },
  "components/new/tabs/WhoRunsThisTownPanel.jsx": {
   "count": 1,
@@ -281,11 +241,7 @@
  },
  "components/settlement/DeityAssignmentPanel.jsx": {
   "count": 1,
-  "reason": "live, to build: CARDS step 3 (c) to (e)"
- },
- "components/surveyor/surveyorPanelKit.jsx": {
-  "count": 2,
-  "reason": "to build last, style only, for the chair's reading (money, account): CARDS step 3 (f)"
+  "reason": "behind a closed door: CUSTOM_CONTENT (CARDS 4: with the door closed the panel draws only for a town that already carries a patron or a cult, which no open road sets; its other mount is the map's)"
  },
  "components/townPages/townPages.css": {
   "count": 1,

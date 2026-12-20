@@ -9,15 +9,19 @@ in theme and brand"). Seated 06:05 UTC on 2026-12-20; the first builder of this 
    `docs/chair/2026-12-19/twenty-fourth/prompts/START-CARDS-1.txt` on the record, and the chair's file
    `CHAIR-HANDOFF-TWENTY-FOURTH.md` from AA-9 on, for every entry that names CARDS. THE CHAIR'S RULING OF 06:56 UTC
    (by message; it governs STEP 3) is copied whole under "THE CHAIR'S RULING OF STEP 3" below.
-2. DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
+2. CARDS 4 (seated at `72d198f192e0`, GROUP (f) ALONE): SEE "CARDS 4" AT THE FOOT, ITS LAST LINE "NEXT" FIRST: it says which
+   file of the seating word's order is next. What follows in this point is the history before CARDS 4.
+   DONE: STEP 1 (M-CARDS); STEP 2 (`d90db1c769c6`); STEP 3 (a), the Library's three (`d6c9d39d2`); THE PIN (ruling
    point 5). CARDS 1 CLOSED AT ITS CONTEXT LINE at `44e2983b5`. CARDS 2 (seated 07:28 UTC on 2026-12-20, the chair's word
    of that time) built point 4's three small things, each its own commit, then (b), (c) and the first notice of (d) (see "CARDS 2"
    below), and the chair's word of 07:42 UTC (`9ae35a2f2`). CARDS 2 CLOSED AT ITS CONTEXT LINE. CARDS 3 (seated by the
    chair's word of 08:49 UTC on 2026-12-20; see "CARDS 3" at the foot) made the notice's padding correction first. NEXT is
    the rest of (d). CARDS 3 BUILT (d) and (e) and SENT THE EDIT-MODE WALK WITH THE POP-UPS' MEASURE (see "CARDS 3" at the foot,
    its last section "THE MEASURE"); IT ENDED ITS TURN FOR THE CHAIR'S RULING. NEXT, IN ORDER, FOR A SUCCESSOR ALONE:
-   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS: the ruling on the
-   measure binds first; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
+   (0) THE CHAIR'S RULING ON THE MEASURE (by message, 10:31 UTC; copied under "THE RULING OF 10:31" at the foot): the event
+   composer is DONE (`f0c550e2e`); the pop-ups are PAPER 9's, NOT OURS (the files named there are not touched); the purchase
+   pop-up's openers are left. CARDS 3 CLOSED AT ITS CONTEXT LINE (see "CARDS 3 CLOSE"). NEXT FOR A SUCCESSOR: GROUP (f) ALONE;
+   (1) read the chair's file (`CHAIR-HANDOFF-TWENTY-FOURTH.md`) for entries after AA-13 that name CARDS; (2) DONE: THE FIRST PART `a2c8ea8b7c1238f38389f27d1e4f0dbbf9ddc69c` IS MERGED (AA-13 point 3 (f);
    see "THE FIRST PART MERGED" at the foot): every word written from here is spelt the British way; (3) (f) LAST, each file its own commit, style only, no word, price, plan's
    name, condition or handler changed, each full sha said to the chair: the account's pages, `WelcomeCreditCard.jsx`, the AI
    error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, and the files read into (f) by CARDS 3:
@@ -631,3 +635,259 @@ THE CHAIR'S WORDS OF 08:55 AND 09:35 UTC (by message; read at 10:20 UTC, after t
 - `src/components/FeedbackWidget.jsx` after the merge: sha256 `1606c92ccc012b9866bc5eb20dbf07a5f32de3e8b656ed9b9ec275c4ac4c6d17`,
   equal to the chair's trial.
 - `tests/ui/pendingNoticeOnPaper.test.jsx`: its title and header now say the hairline stands at the foot (words of a test).
+
+## THE RULING OF 10:31 UTC (the chair, by message, on the measure; in short, letter for letter where quoted)
+
+All pushes to `4e17ffd06` stand. (1) The edit panels (`oc-surface lk-page lk-edit-panel`, `AIInlineCard` among them): PAPER,
+NOT CARDS; not built. (2) THE EVENT COMPOSER, "Make changes" (`EventComposer.jsx`): A CARD, BUILD IT NOW, FIRST: its own box
+and ground leave; it stands on the surface the edit panels beside it wear (their class; no new ink, no new device); not one
+word, field, label, order, spoken name or keyboard path changes; red first against the pin; old beside new at 1440 on one town
+and one state; a commit of its own; if the file prints a credit, a plan's name, a price of the site's or what a page
+withholds, it is of group (f): say so and name its full sha. The deity field's file is not touched. (3) THE POP-UPS: ruled,
+NOT OURS: every reachable pop-up outside the sign-in takes `.paper-pop`; PAPER 9 builds it from this lane's tip `4e17ffd06`.
+FROM NOW ON THIS LANE DOES NOT TOUCH: `src/components/primitives/Dialog.jsx`, `BottomSheet.jsx`, `PortablePopup.jsx`,
+`InstitutionCard.jsx`, `AvailableAtLaunchDialog.jsx`, `src/styles/paperPop.css`, `src/components/PurchaseModal.jsx`,
+`src/components/ChroniclePanel.jsx`, `src/components/dossier/CascadePreviewPanel.jsx`, `src/components/founders/ChairDrawer.jsx`,
+nor any other pop-up's own plate; a group (f) file that is itself a pop-up's plate is left and named to the chair. (4) THE
+PURCHASE POP-UP'S OPENERS: read by the chair; closed purchases stay closed at the handler and at the checkout call; the
+openers are left. (5) The three choices for striking stand until the owner strikes. (6) THEN GROUP (f): the account's
+pages, the welcome credit's panel, the AI error notice, the Surveyor's refusal note, `AiAnalystPanel`, `InterviewPanel`,
+`PipelineRail`, `UnaffiliatesSection` (and `DossierActionBand`, `DeityAssignmentPanel` by this lane's reading); each file a
+commit of its own, style only, not one word; each full sha named as pushed; go on without waiting. (7) THE LAST MERGE OF
+TODAY takes what is pushed and read by about 14:00 UTC.
+
+THE EVENT COMPOSER (done, this push; the ruling of 10:31, point 2): `EventComposer.jsx`'s wrapper loses its own box and
+ground (`CARD`, `BORDER`) and is drawn by the kit's `Surface` with the edit panels' class (`lk-page lk-edit-panel`), as
+`SettlementDetail.jsx` draws the panels beside it; its 8 px top margin kept; one import, on the theme import's line (the
+file's 600-line ceiling). Not one word, field, label, order, spoken name or keyboard path changed; the deity field's file not
+touched. READ FOR GROUP (f): the file prints no credit, plan's name, site price or withheld thing (it hands the purchase
+opener to the deity field, which prints the upsell; that file is untouched); NOT of group (f); its full sha is named to the
+chair all the same.
+- CASE: `e2e/event-composer-on-paper.spec.js` (1440; a paid maker's saved town, Edit mode by the store seam): the edit
+  panels' class, no box, the panels' own ground, its head. RED on the base (no class), GREEN after. PLANT: a 1 px box put back
+  reds it; taken out, sha256 equal. The pin does not see a box or a ground (side bars only): named. Places' cases
+  (`eventComposerApplyFlow`, `eventComposerAuthorDeityHidden`, `eventComposer.smoke`, `eventComposerDecomp.smoke`,
+  `deepCraftKillList`, `boxedPanels`): 32, red only `deepCraftKillList` borderRadius and boxShadow, as on the base.
+- WALKED on ONE town (Drumglen), hot swap: the head's first letter at x 33 old, 24 new (the panels' own edge, as "Want
+  table-ready prose?" above it). PICTURE: `pictures/14-event-composer-1440-old-beside-new.png`.
+- CHOICE, FOR STRIKING: the composer takes the panels' own padding (old: 8 px inside a box), so its words start at the
+  panels' edge.
+- NEXT: group (f), the RESUME PLAN's (0) and (3).
+
+## CARDS 3 CLOSE
+
+CARDS 3 CLOSED AT ITS CONTEXT LINE. BUILT, each pushed: the one-pixel correction `e6b7dc7b0`; (d) the chronicle's trigger
+line `c06bc0677`, the frozen line `e64a1c4f9` (group (f) by the rule; read whole by the chair), the unsaved notice's hairline
+at its foot `a7d637867`; (e) the narrative's aside `4956e37b6`, the crier's line `9a47fef33`, the chronicle's entry
+`452808900`; the measure `870df0136`; the first part merged `9ccd21dff`; pictures 8 to 10 retaken `161a50e84`; a test's title
+`4e17ffd06`; the event composer `f0c550e2e`. NOT BUILT: GROUP (f), the RESUME PLAN's point 2 (3), ten files, each a commit of
+its own, style only, not one word, each full sha named to the chair as pushed: the account's pages, `WelcomeCreditCard.jsx`,
+the AI error notice of `DossierSessionNotices.jsx`, the Surveyor's `RefusalNote`, `AiAnalystPanel.jsx` (2 side bars),
+`InterviewPanel.jsx` (2), `PipelineRail.jsx` (the spine), `UnaffiliatesSection.jsx` (the card), `DossierActionBand.jsx`,
+`DeityAssignmentPanel.jsx`. A group (f) file that is itself a pop-up's plate is left and named to the chair. THE LAST MERGE OF
+TODAY takes what is pushed and read by about 14:00 UTC.
+TOOLS (scratch, lost with the container; rebuilt in minutes): a Playwright config at `/opt/pw-browsers/chromium`, traces off,
+one worker, `actionTimeout` 5000; a second one whose testDir is the repository's `e2e/`; a dev server started detached
+(`setsid nohup npx vite --mode e2e --port 5173`); a one-town picture spec that loads the page with the OLD file in the tree,
+shoots, copies the NEW file in, waits for the page's hot swap and shoots the same clip (always copy the new file back and check
+its sha256 after); PIL to set OLD beside NEW. The clone is unshallowed.
+
+## CARDS 4 (seated by the chair's word of about 10:45 UTC on 2026-12-20, at `72d198f192e0`)
+
+THE SEATING WORD (it governs; filed on the record as the chair files it): GROUP (f) ALONE, in this order, one file a commit,
+style only, not one word: (1) `DossierActionBand.jsx`, `UnaffiliatesSection.jsx`, `DeityAssignmentPanel.jsx`,
+`PipelineRail.jsx`, `AiAnalystPanel.jsx` (2), `InterviewPanel.jsx` (2); (2) `WelcomeCreditCard.jsx`, then the AI error notice
+of `DossierSessionNotices.jsx` (2); (3) the six account files the pin names; (4) the Surveyor's refusal note
+(`surveyorPanelKit.jsx`). Each: red first against the pin, its own case, the file's cases by name, a picture old beside new at
+1440 by 900 (and 390 by 844 for the account's pages), one short message to the chair with the full sha; go on without waiting.
+A dead row, a closed door's row, another lane's row and a pop-up's plate are left. TODAY'S LAST MERGE takes what is pushed and
+read by about 14:00 UTC.
+
+READ WHOLE, AND WHY EACH IS OF GROUP (f) OR LEFT:
+- `DossierActionBand.jsx` (it holds the narrative's buttons, credits, and the buy press, a price): LEFT, DEAD. No page draws
+  the band: the saved page mounts the dossier read-only (`SettlementDossierHero.jsx`, `readOnly`), which skips it
+  (`OutputContainer.jsx`, `!readOnly &&`), and the Create page's band is embedded with its pitch suppressed (`hideHeader`), so
+  it returns null. The M-CARDS walk saw no side bar there. The pin's reason now says dead.
+- `UnaffiliatesSection.jsx` (it prints the covert half a reader's page withholds): LEFT, BEHIND THE REALM'S DOOR. The card draws
+  only for a campaign whose `npcConsequencesEnabled` is lit; every preset declares it false (`simulationRules.js`) and only the
+  map's rules dialog lights it. The pin's reason now says so.
+- `DeityAssignmentPanel.jsx` (it prints the upgrade line toward a purchase): LEFT, BEHIND THE CUSTOM_CONTENT DOOR. With the door
+  closed the panel returns null unless the town already carries a patron or a cult, which no open road sets; its mounts are the
+  Create page's draft and the map's. The pin's reason now says so.
+- `PipelineRail.jsx` (the spine reads the public dossier's served record and names only the exports that page prints): BUILT.
+
+(1) THE SPINE OF "HOW IT WAS MADE", A RECORD: `PipelineRail.jsx`'s `SimulationSpine` loses its white ground, its box and its gold
+side bar and takes the page's own entry form (the kit's hairline above, the kit's `.lk-entry` padding `0.7rem 0 0.75rem`), as
+the chronicle's entry does; its 14 px below kept. One import. Not one word, row or order changed. THE RAIL'S OWN PLATE (the
+`aside`, a ground and a box inside the pop-up) IS THE POP-UP'S AND IS NOT TOUCHED (PAPER 9's).
+- CASES: the pin (the file left the list, red first) and `tests/ui/spineRecordOnPaper.test.jsx` (red first: a side bar); green
+  after. PLANT: the side bar put back reds both; taken out, sha256 equal. The rail's cases by name (`pipelineRailNoTrace`,
+  `createWorkflowRail`, `pipelineRailSpineProse`, `pdfCureRoutes3`, `simulationDrawerPresentation`, `a11yNavigationWiring`,
+  `wizardOutputToolbar`, `deepCraftKillList`, `oneList.walker`, `stepPresentationEngineFence.walker`,
+  `bottomAnchoredChrome.walker`, `paperEdge`, `tests/security/simulationRailReadsThePage` (run only), `contrast`): 195, the same
+  3 red on the base file and on the cure (`deepCraftKillList` borderRadius and boxShadow; `pdfCureRoutes3` "the players'
+  surface is the one that hands the rail a record").
+- WALKED on ONE draft (the Create page, a premium maker by the dev server's mock sign-in, "How it was made" opened), hot swap.
+  The first label's first letter: x 994.1, y 178 old; x 956, y 179.2 new. PICTURE:
+  `pictures/15-spine-record-1440-old-beside-new.png`.
+- CHOICE, FOR STRIKING: the spine's words start at the rail's own edge (old: 15 px in, inside the box), as the chronicle's entry.
+
+(1) THE ANALYST'S REPLY (`AiAnalystPanel.jsx`; of group (f): it prints the cost line in credits): the cited answer loses its slate
+side bar (its 2 px join its left padding, so its words keep their place); the musings lose their gold side bar and stand in the
+kit's Quotation (`className="lk-quote"` on the same `div`: no element, role or `data-` attribute changes), so the two voices stay
+apart (the report plain, the musings quoted). One import name (`SLATE`) leaves, unused; a code comment made true. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/analystReplyOnPaper.test.jsx` (red first); green after. PLANT:
+  the gold bar put back reds both; taken out, sha256 equal. Cases by name (`aiAnalystPanelMusings`, `surveyorDoor`,
+  `oneList.walker`, `surveyorPanelsLazy`, `wordsBuildC.pins`, `notOnRecordOneSentence`, `deepCraftKillList`, `contrast`): 414, the
+  same 2 red and 2 skipped on the base file and on the cure (`deepCraftKillList` borderRadius and boxShadow).
+- NOT WALKED, NOT PICTURED: a reply needs the AI service (the local build answers "Sign in to use the analyst."); the state is
+  forced in the unit case.
+- CHOICES, FOR STRIKING: the answer stays plain (not quoted), so only the musings wear the quotation's indent and italic; the
+  musings' first letter moves from 10 px in to the quotation's 2rem.
+
+(1) THE INTERVIEW'S ANSWER (`InterviewPanel.jsx`; of group (f): it prints the cost in credits): a cited segment loses its slate side
+bar (its 2 px join its left padding); a conjecture loses its dashed side bar and stands in the kit's Quotation (`className` on the
+same `div`; its label "Conjecture · not on record" kept), as the analyst's musings. THE PANEL'S OWN FLOATING PLATE (a ground and a
+box, docked) IS A POP-UP'S AND IS NOT TOUCHED; nor its anchor chip or its field (listed, no side bar). Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/interviewAnswerOnPaper.test.jsx` (red first; the transport
+  mocked); green after. PLANT: the dashed bar put back reds both; taken out, sha256 equal. Cases by name (`surveyorDoor`,
+  `phoneChromeFloor.census`, `oneList.walker`, `lucideTotality`, `bottomAnchoredChrome.walker`, `notOnRecordOneSentence`,
+  `deepCraftKillList`, `contrast`): 198, the same 4 red on the base file and on the cure (`deepCraftKillList` borderRadius and
+  boxShadow; `phoneChromeFloor.census` "the walk is live" and "each surface matches its registry row").
+- NOT WALKED, NOT PICTURED: an answer needs the AI service ("Sign in to use the Interview." locally); forced in the unit case.
+- CHOICE, FOR STRIKING: as the analyst's: the cited words plain, the conjecture quoted (2rem in, italic).
+
+(2) `WelcomeCreditCard.jsx` (it prints a price, "Cost: 5 credits", and "This one: free"): LEFT, DEAD. The saved page mounts the
+dossier read-only, which skips the card; the Create page hands the dossier its save id inside `draft`, never as the `saveId` prop,
+so the card's own gate (`!saveId`) stops it. A walk (a premium maker, the Create page, a first save) drew no card. A cure was built
+and taken back before any commit; the pin's reason now says dead (`a326e8d34`, a reason only).
+
+(2) THE DOSSIER'S SESSION NOTICES (`DossierSessionNotices.jsx`; of group (f): the AI error carries "View plans", the plans'
+opener, disabled while purchases are closed and, with the launch controls hidden, not drawn, by `Button.jsx`'s own rule): the AI
+error takes the warning's form (its danger ground and its side bar go; the bar's 3 px join its left padding; its ink, role,
+live region, words, opener and condition unchanged); the partial refinement, the file's other side bar, takes the notice's form
+(its amber wash and side bar go; the kit's hairline above; the bar's 3 px join its left padding and the hairline's 1 px comes out
+of its top). One import. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/sessionNoticesOnPaper.test.jsx` (red first on the base file,
+  2 of 2); green after. PLANT: the danger bar put back reds the pin and the case; taken out, sha256 equal. Cases by name
+  (`launchLock.dossier`, `launchPillHostWrap.walker`, `deepCraftKillList`, `contrast`): 126, red only `deepCraftKillList`
+  borderRadius and boxShadow, as on the base.
+- SIGNED BY THE SEAT (N-96): `deepCraftKillList` `rgbaLiterals` 113 -> 111 (the partial refinement's wash and bar, two lines),
+  `tintedCallouts` 126 -> 125 (the AI error's danger ground, one line); the ratchet demands the lower ceilings.
+- NOT WALKED, NOT PICTURED: locally the narrative runs from the template and does not fail, and a partial refinement needs the AI
+  service; both states are forced in the unit case.
+- CHOICES, FOR STRIKING: the AI error keeps its dark red ink (no hairline: a warning); the partial refinement keeps its amber ink
+  under the hairline (the notice's form, its own ink kept, as CARDS 2's warnings kept theirs).
+
+(3) THE ACCOUNT'S PAGES, ONE FILE A COMMIT, ONE SHAPE: each side bar (3 px) and each pale ground (`#FAF8F4`) of a notice, warning
+or question leaves; the bar's 3 px join the left padding, so the words keep their place; inks, roles, live regions, words,
+answers, conditions and handlers unchanged. THE CASE: `tests/design/accountPagesOnPaper.test.js` (a row per file, added as the
+file is built; a side bar or the pale ground put back reds it) with the pin. Each file: red first (the row added and the pin
+lowered: 2 red), green after, PLANT (the base file put back: 2 red), sha256 equal after; its own cases by name on the base file
+and on the cure. A WALK of the account's pages (a premium maker and a founder by the mock sign-in, 1440 by 900; the sections
+security, subscription, data, ai) DREW NO SIDE BAR: every one is an error, a server's reply or an opened question; the only one a
+browser opens without the server is the question before an account's deletion (Data), walked and pictured.
+- `AccountAiKeysSection.jsx` (it prints the tier's label, a plan's name, and the credits): the key error's alert (one line).
+  Cases by name (`accountAiKeysSection`, `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 352, red only `deepCraftKillList`
+  borderRadius and boxShadow, as on the base file. NOT WALKED (a server's refusal). LISTED, NOT BUILT (no side bar): the key's
+  status row, a 1 px box and a ground (`CARD_ALT`) around its health pill and the tier's label; the fields' boxes (not inside a
+  question).
+- `AccountAutoReloadPanel.jsx` (it prints credits and dollar figures, the founder's auto-reload): the open reload's line and the
+  save error's alert (two lines); one import name (`SECOND`, unused once the bar left) taken out. Cases by name
+  (`launchLock.account`, `launchControlsHidden.account`, `accountSeatTransferPanelNote`, `accountAutoReload`,
+  `accountRuled8Reads`, `launchPillHostWrap.walker`, `guidanceRegistry.walker`, `wordsBuildC.pins`, `deepCraftKillList`,
+  `contrast`): 405, red only `deepCraftKillList` borderRadius and boxShadow, as on the base file. NOT WALKED (a server's state).
+  CHOICE, FOR STRIKING: the open reload's bar was red when the card needs confirming and grey otherwise; with the bar gone its
+  words alone say which (they did already).
+- `AccountDataPrivacySection.jsx` (what the account holds; its deletion and its content's deletion): six lines, the import
+  preview, the import's error and its reply, the question before every settlement or campaign is deleted, the deletion's reply,
+  and the question before the account's deletion; THE FIELD inside that last question ("Type DELETE to confirm", a white box)
+  takes the house's ruled line by the chair's word of 07:21 UTC, point (ii) (no ground, no box, one `BORDER` rule beneath; 9 px
+  above and the rule keep the old box's height; the text 2 px in). The questions' words and answers ("Delete my account",
+  "Cancel"; the wipe's own) letter for letter. Cases by name (`customContent` door sites, `doorsCuresImportIntro`,
+  `accountShareTakeDown`, `accountPage.deleteAllScrub`, `accountPage.deleteAllSettlements`, `accountPage.deleteAllCampaigns`,
+  `accountW4d`, `accountDataPrivacySection`, `premiumGateSingleSource`, `phantomQuota`, `customContentReaders.walker`,
+  `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 399, red only `deepCraftKillList` borderRadius and boxShadow, as on the
+  base file. BROWSER: `e2e/account-questions-on-paper.spec.js` (390, 1440; the question opened by "Request account deletion"):
+  RED 2 of 2 on the base file ("no side bar, no box"), GREEN 2 of 2 after. WALKED, ONE PAGE BY HOT SWAP: "Type DELETE to
+  confirm" at x 519, y 470.1 at 1440 and x 35, y 258.4 at 390, OLD AND NEW ALIKE: NOTHING MOVED AT 390. PICTURES:
+  `pictures/16-account-deletion-question-1440-old-beside-new.png`, `pictures/16-account-deletion-question-390-old-beside-new.png`.
+  CHOICE, FOR STRIKING: the field's typed text starts 2 px in (old: 12 px inside a box), as the Library's destruction fields.
+- `AccountRecoveryQuestionsSection.jsx` (the sign-in's recovery questions, the account's own): its error's alert and its saved
+  reply (two lines, each a pale ground and a side bar). Cases by name (`recoveryQuestionsLoadFailed`,
+  `accountRecoveryQuestionsSection`, `deepCraftKillList`, `contrast`): 108, red only `deepCraftKillList` borderRadius and
+  boxShadow, as on the base file. NOT WALKED (a server's reply).
+- `AccountSeatTransferPanel.jsx` (a founder's seat, its price and credits): its note (the one piece that draws the transfer's
+  error and its reply; a side bar of the tone's colour). The bar's colour was its own (`accent`), now unused and taken out with
+  its import name (`SECOND`); the note's ink (`color`), role and live region unchanged. Cases by name (the files that name it:
+  `accountSeatTransferPanelSilent`, `launchLock.account`, `launchControlsHidden.account`, `accountSeatTransferPanelNote`, and the
+  rest): 305 with the pin, all green after; the full set beside the kill list and contrast, 397, red only `deepCraftKillList`
+  borderRadius and boxShadow. ONE FLAKE SEEN ON THE BASE FILE: `accountSeatTransferPanelSilent` "both switches off" red once,
+  green twice on re-run, not this file's change. NOT WALKED (a server's reply).
+- `AccountShareTakeDown.jsx` (what the person has shared and its taking down): the question before a listing is removed or a
+  party link is ended (a side bar in the danger ink). Its question, its note and its two answers letter for letter. Cases by name
+  (`accountShareTakeDown`, `accountShareTakeDownImport`, `accountGalleryLazy`, `tests/security/editPageLockedShare` and the
+  security file beside it (run only), `deepCraftKillList`, `contrast`): 133, red only `deepCraftKillList` borderRadius and
+  boxShadow, one skip, as on the base file. NOT WALKED: the section draws only for a person with a share on the server.
+- THE ACCOUNT'S PAGES AT 390 BY 844: the one state a browser reaches (the deletion question) was measured at 390: nothing moved.
+  The others are not walked at any width; their words keep their place by the padding at every width.
+
+(4) THE SURVEYOR'S KIT (`surveyorPanelKit.jsx`; of group (f): its refusal note says what a refused request was charged): the pin
+counted two side bars there, both built. The refusal note takes the warning's form (its red bar goes, its 2 px join its left
+padding; its role, ink and words kept); the musings stand in the kit's Quotation (a class on the same `div`), as the analyst's.
+A code comment made true. Not one word.
+- CASES: the pin (the file left the list, red first) and `tests/ui/surveyorKitOnPaper.test.jsx` (red first, 2 of 2); green after.
+  PLANT: the base file put back reds all three; sha256 equal after. Cases by name (`surveyorProposalCard`, `surveyorAutonomyPanel`,
+  `surveyorCustomContentPanel`, `surveyorConstructionPanel`, `surveyorInterpretApplyPanel`, `wordsBuildC.pins`,
+  `deepCraftKillList`, `contrast`): 389; on the cure red `deepCraftKillList` borderRadius and boxShadow and two time-outs of about
+  one second (`surveyorInterpretApplyPanel` "lists comparator deviations ...", "a revise pass is DELTA-ONLY ..."); on the base file
+  the same four and a third time-out ("commits a settlement through the existing save path"): load, not this change.
+- NOT WALKED: both states need the AI service.
+
+THE CHAIR'S WORD OF 11:42 UTC (by message; it interrupted the turn): (1) every push to `8c4574cec` read whole and standing; (2) the
+auto-reload's open reload line: the bar was the only sign a person must act, so ITS MEANING MOVES TO THE INK; (3) every bar taken
+out on this lane whose colour alone told one state from another, by message, no cure without the chair's word; (4) the analyst's
+and the interview's pictures by a network mock, only if under half an hour; (5) then `surveyorPanelKit.jsx` (done, `dc023c2d8`).
+- (2) DONE (this push): `AccountAutoReloadPanel.jsx`, the open reload's line takes `swatch.danger` in the "requires_action" state
+  and keeps the paragraph's ink otherwise; one style spread, no word, condition or handler. CASE
+  `tests/ui/autoReloadAttemptInk.test.jsx` (the client mocked; the state forced, not walked): RED on the old file (the line in
+  the paragraph's grey), GREEN after; PLANT: the old file put back reds it; sha256 equal after. Cases by name (with the account
+  panel's own, `accountPagesOnPaper`, the pin, `contrast`, `wordsBuildC.pins`): 377 green. The danger ink on the paper is
+  already pinned at 4.5 to 1 by `contrast.test.js`.
+- (3) SENT: of the bars this lane took out whose colour changed with state, only that line's colour stood alone; the seat
+  transfer's note, the admin errors' line, the cascade's rows, the chronicle's entry and the interview's conjecture carry their
+  tone in their ink, a chip or a label.
+- (4) NOT DONE, SAID TO THE CHAIR: the local build is not configured, so both transports return their sign-in refusal before any
+  network call; a network mock cannot reach them without a configured build (more than half an hour).
+
+THE CHAIR'S WORD OF 11:55 UTC (by message): (1) the auto-reload's ink (done, `238063db9`); (2) the AI keys' status row, listed
+and not built, IS BUILT; (3) the analyst's and the interview's pictures only if under half an hour; (4) close, with what is still
+boxed, as the pin lists it, in one table.
+- (2) DONE (this push): `AccountAiKeysSection.jsx`'s key-health row loses its 1 px box and its ground (`CARD_ALT`); the box's 1 px
+  join its padding (`SP.sm + 1`, `SP.md + 1`), so its words keep their place. THE BOX CARRIED NO STATE: it was the same neutral box
+  in every state; the key's health is carried by its pill (its own ink, ground and label), which is a chip and is left. Not one
+  word; role and ink unchanged. CASE: a row of `tests/design/accountPagesOnPaper.test.js` reading the status row's style (no box,
+  no ground): RED on the old file, GREEN after; PLANT: the old file put back reds it; sha256 equal after. Cases by name
+  (`accountPagesOnPaper`, the pin, `accountAiKeysSection`, `wordsBuildC.pins`, `deepCraftKillList`, `contrast`): 363, red only
+  `deepCraftKillList` borderRadius and boxShadow, as on the base. NOT WALKED: the row draws only for a saved key on the server.
+  LISTED, NOT BUILT: the key's health pill and the tier's label (chips: a 1 px ring round one word).
+- (3) NOT DONE: as at 11:42, the local build refuses before any network call; more than half an hour.
+
+## CARDS 4 CLOSE
+
+GROUP (f) IS DONE. BUILT, each its own commit, each pushed and its full sha sent to the chair: `PipelineRail.jsx`
+`06ac4ce45`, `AiAnalystPanel.jsx` `5e960d876`, `InterviewPanel.jsx` `039833a89`, `DossierSessionNotices.jsx` `287085ad6`, the six
+account files (`7b2938f69`, `88a3d42a8`, `29f06797b`, `34f793e02`, `9f9e33d2d`, `8c4574cec`), `surveyorPanelKit.jsx` (this push).
+LEFT, NOT DRAWN, the pin's reason re-read (`1d9b27d2a`, `1c894e9b7`): `DossierActionBand.jsx` (dead), `UnaffiliatesSection.jsx`
+(REALM), `DeityAssignmentPanel.jsx` (CUSTOM_CONTENT), `WelcomeCreditCard.jsx` (dead).
+THE PIN AT THE CLOSE: 93 lines in 63 files (the sign-in's 1; REALM 29; CUSTOM_CONTENT 23; SHARE_CAMPAIGN 2; SESSION_VIEW_SHOWN 2; dead 22; the search's old cards 10; the town editor's 1; the pop-ups' `PurchaseModal.jsx` 1; `ChairDrawer.jsx` 1 and `ChairPlate.jsx` 1). No row reads "live, to build" or "to build last" but `PurchaseModal.jsx` (the pop-ups', PAPER 9's), `ChairDrawer.jsx`
+(the pop-ups') and `ChairPlate.jsx` (a mark on a row, left by the chair's word).
+SIGNED BY THE SEAT (N-96), CARDS 4: `deepCraftKillList` `rgbaLiterals` 113 -> 111 and `tintedCallouts` 126 -> 125
+(`DossierSessionNotices.jsx`).
+FOR THE MERGER: `tests/design/deepCraftKillList.test.js` (two ceiling lines); `tests/design/boxedPanels.base.json` (rows out, four
+reasons re-read). No other lane's file changed.
+RESUME PLAN FOR A SUCCESSOR: nothing of group (f) is left, and the chair's words of 11:42 and 11:55 UTC are done but their pictures (point 3/4: the analyst's and the interview's answers need a configured build). A successor reads the chair's file for entries after AA-13 that name
+CARDS and takes the next unit from there; until then the lane rests at its tip.
+TOOLS (scratch, lost with the container): as CARDS 3's; and a script that, for an account file, adds its row to
+`accountPagesOnPaper`, lowers the pin, runs red, copies the cure in, runs green, puts the base file back as the plant and checks the
+sha256.

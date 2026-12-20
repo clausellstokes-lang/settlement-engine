@@ -29,7 +29,7 @@ import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS['14'], color: swatch.danger }}>
+    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -37,7 +37,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.success}`, fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.success }}>
       {children}
     </div>
   );

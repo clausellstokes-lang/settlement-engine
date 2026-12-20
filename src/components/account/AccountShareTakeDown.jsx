@@ -179,7 +179,7 @@ export default function AccountShareTakeDown({ userId }) {
                 return (
                   <div key={act} data-share={act} style={{ marginTop: SP.xs }}>
                     {asking ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md + 3 }}>
                         <div style={{ fontSize: FS['14'], color: swatch.danger, fontWeight: 700 }}>
                           {a.question(row.name)}
                         </div>
