@@ -24,11 +24,14 @@ import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
-import { BODY, BORDER, CARD, CARD_ALT, ELEV, FS, GOLD, INK, SP, sans, swatch } from '../theme.js';
+import { paperPlate } from '../primitives/paperPlate.js';
+import { BODY, BORDER, CARD, CARD_ALT, FS, GOLD, INK, SP, sans, swatch } from '../theme.js';
 import { glossaryEntryFor } from '../../domain/display/glossary.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
+
+const PAPER = paperPlate('glossary', { width: 'min(100%, 380px)', maxHeight: 'min(90vh, 520px)', background: CARD });
 
 /** The in-place glossary card (InstitutionCard grammar; neutral ✦ glyph header). */
 function GlossaryCard({ open, entry, onClose }) {
@@ -58,16 +61,15 @@ function GlossaryCard({ open, entry, onClose }) {
       }}
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose?.(); }}
     >
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper carries the mark and the plate's box and ground; its line and its shadow are laid aside */}
+      <div {...PAPER.wrap}>
       <section
         ref={cardRef}
         role="dialog"
         aria-modal="true"
         aria-label={`${entry.term} (glossary)`}
         tabIndex={-1}
-        style={{
-          width: 'min(100%, 380px)', maxHeight: 'min(90vh, 520px)', overflow: 'auto',
-          border: `1px solid ${BORDER}`, background: CARD, boxShadow: ELEV[3],
-        }}
+        style={PAPER.plate}
       >
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
@@ -96,6 +98,7 @@ function GlossaryCard({ open, entry, onClose }) {
           </a>
         </div>
       </section>
+      </div>
     </div>
   );
 }
