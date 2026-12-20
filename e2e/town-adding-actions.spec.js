@@ -247,3 +247,32 @@ test('T8: on the maker\'s saved town every People row\'s words end before the ma
   expect([...new Set(pads)]).toEqual(['0px']);
   await ctx.close();
 });
+
+// THE DIE STANDS AT THE EDGE WHERE THE OLD WORD STOOD (the twenty-fourth chair's word of 09:47 UTC on 2026-12-20, point 4): on a made
+// draft at 1440 by 900 (where the roll is drawn), the die's drawn outline (its stroke's outer edge) stands within 1 px of the History
+// head's text edge (the town's name, left) and of the People head row's end (right). The target keeps its size.
+/** The die's outline in the page: the rectangle's box grown by half its stroke. */
+const dieInk = (loc) => loc.evaluate((btn) => {
+  const rect = btn.querySelector('svg rect'); const svg = rect.ownerSVGElement; const b = rect.getBoundingClientRect();
+  const half = (parseFloat(getComputedStyle(svg).strokeWidth) || 2) * (svg.getBoundingClientRect().width / 24) / 2;
+  const t = btn.getBoundingClientRect();
+  return { left: b.left - half, right: b.right + half, target: [Math.round(t.width), Math.round(t.height)] };
+});
+test('at 1440 by 900 the die\'s outline stands at the edge where the old word stood (History: the text\'s left edge; People: the row\'s end)', async ({ page }) => {
+  test.setTimeout(240_000);
+  await forge(page, DESK);
+  expect(await openTab(page, 'World', 'history')).toBe(true);
+  const hDie = page.getByRole('button', { name: 'Regenerate history' });
+  await expect(hDie, 'positive control: the die is drawn').toBeVisible();
+  const h = await dieInk(hDie);
+  const nameLeft = await page.locator('#sf-panel-history .lk-head__name').evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().left; });
+  expect(Math.abs(h.left - nameLeft), `History: the outline's left ${h.left} against the name's ${nameLeft}`).toBeLessThanOrEqual(1);
+  expect(h.target, 'the target keeps its size').toEqual([44, 44]);
+  expect(await openTab(page, 'World', 'npcs')).toBe(true);
+  const pDie = page.getByRole('button', { name: 'Regenerate NPCs' });
+  await expect(pDie).toBeVisible();
+  const p = await dieInk(pDie);
+  const rowEnd = await page.locator('#sf-panel-npcs .lk-people-head').evaluate((e) => { const r = e.getBoundingClientRect(); return r.right - parseFloat(getComputedStyle(e).paddingRight); });
+  expect(Math.abs(p.right - rowEnd), `People: the outline's right ${p.right} against the row's end ${rowEnd}`).toBeLessThanOrEqual(1);
+  expect(p.target).toEqual([44, 44]);
+});

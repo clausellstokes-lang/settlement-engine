@@ -1,0 +1,6 @@
+/* townPages/dieMark.css: THE DIE STANDS AT THE EDGE WHERE THE OLD WORD STOOD (the twenty-fourth chair's word of 09:47 UTC on
+   2026-12-20, point 4, FOR THE OWNER'S STRIKING). The die's outline is drawn inside the kit's 2.75rem target, its 1.25rem drawing
+   centred (0.75rem in) and its outline's ink 2.5 of the drawing's 24 units further in. One rule for each place: the target keeps its
+   size and overhangs by that inset, so the outline meets the edge. */
+.lk-history-page .lk-head__controls > .ek-mark--die { margin-left: calc(-0.75rem - 1.25rem * 2.5 / 24); }
+.lk-people-page .lk-people-head > .ek-mark--die { margin-right: calc(-0.75rem - 1.25rem * 2.5 / 24); }

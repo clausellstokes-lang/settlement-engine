@@ -1,5 +1,6 @@
 import Button from '../primitives/Button.jsx';
 import '../../styles/editKit.css';
+import './dieMark.css';
 
 /** The button's own look cleared, so the kit's mark sheet draws it, as the kit's own marks are drawn (PartMarks.jsx). */
 const MARK_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
