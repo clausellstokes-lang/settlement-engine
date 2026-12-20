@@ -1,4 +1,7 @@
-# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6)
+# TOWN SECOND: STATE (TOWN SECOND 1, 2 and 3, then TOWN SECOND 4, then TOWN SECOND 5, then TOWN SECOND 6, then TOWN SECOND 7)
+
+TOWN SECOND 7 SEATED at about 18:40 UTC on 2026-12-20 on the tip `4d4b452627ba3150dd5e4062d51c795927a5fee7` (equal, read by name), by the
+chair's seating message; the record at `b17e8460`; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 6 closed with unit 5 whole.
 
 TOWN SECOND 6 SEATED at about 17:30 UTC on 2026-12-20 on the tip `cdd1776885089afb42a08d44ecc774130eed973a` (equal, read by name), by the
 chair's seating message; `START-SUCCESSOR.txt` sha256 `53f5e946...47f2`, equal. TOWN SECOND 5 closed at its context line at that tip.
@@ -567,6 +570,28 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   through a scratch config outside the tree (`/opt/pw-browsers/chromium` by the installed Playwright, traces off, one dev server on
   5173, `--mode e2e`): 2 passed. PLANT: the drawing taken out (`false &&`): 2 red; sha256 equal.
 
+## TOWN SECOND 7: UNIT 6, RENAMING A TOWN'S POWERS (the owner's words of 2026-12-20, about 18:41 and 18:44 UTC, in the seating message)
+
+- THE MEASURE, NO BUILD, sent to the chair by one message (about 18:55 UTC). Where it touches what a shared copy or a player's page is
+  sent: MEASURED, BY MESSAGE. The rest, on the record:
+- (a) THE KEYS. The site's own cascade (`src/domain/factionRename.js :: applyFactionRenameToSettlement`, the maker's form with the
+  stored kind and the former name, as the store's rename calls it) moves every stored key of a power's name in the one record: its
+  declared list `FACTION_RENAME_SURFACES` (56 rows, 35 of them keys; pinned by `tests/domain/factionRename.test.js`), the maker's cast
+  edits, and the backs pushes (the line re-keyed, its points kept). Read afresh and following by themselves: the search, the printed
+  dossier, the Power page, the projection, the feed's joins. A power's KIND: the cascade stores the kind its old name read as before
+  the name moves; `powerKindNameReads` lists no unrouted classifier. Outside the one record: the neighbour saves and the save's narrative
+  copy (the door lists them, as the person's rename does).
+- THE PROBE (scratch, not kept): 18 made towns (`ts5-<size>-<n>`, six sizes, three each), each plain and with one house pushed, every
+  power renamed so that the A to Z order reverses, then the step's end: NO SHARE, WORD OR CARRIED SHIFT MOVED on any of 36.
+- A FAULT OF THIS LANE'S OWN FILE, FOR THE CHAIR'S RULING: `backsFeed.js :: powerMoved` compares the rows by name, so a rename alone
+  makes the step's end lay the ruler's place: on 4 of the 18 plain towns legitimacy fell (37 to 31, 9 to 3, 26 to 16, 37 to 34). The
+  smallest cure proposed: compare by position, the governing row with its name fields set aside.
+- (b) THE OLD EDITOR'S RENAMES (read at `918bfb8d`, not merged): its "Edit Names" row and the Workbench's field (behind its off flag)
+  leave with it; the cascade, the guard `src/domain/powerNameHeld.js` and the store's rename stay.
+- (c) THE CASES THAT PIN THE ABSENCE: named to the chair; NONE CHANGED.
+- (d) THE DESIGN PROPOSED (by message): one kind through the one door carrying the page's renames together; the cascade on the door's
+  copy; the guard and the typed name's refusals; the page and the quill as the seating message says. Awaiting the chair's ruling.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -672,6 +697,13 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 - none yet.
 
 ## RESUME PLAN
+
+TOWN SECOND 7 (18:40 UTC on 2026-12-20): UNIT 6, RENAMING A TOWN'S POWERS (seating message point 5 (3) and (4); section TOWN SECOND 7).
+THE MEASURE IS SENT AND AWAITS THE CHAIR'S RULING; NOTHING IS BUILT. A successor reads the chair's file for an AA entry newer than AA-17
+that names TOWN SECOND; the ruling may reach it by message alone. THEN, AS RULED: the step kind through the one door
+(`src/domain/townEdit/door.js`), pushed alone first with its cases, red on the tip and green after, with plants; then the page and the
+one quill (desk and tablet); then the browser case at 1440 and 820 through a scratch config outside the tree. STOP if the rename needs
+any change under `src/generators/`, `src/domain/factions/`, `supabase/` or `tests/security/`, or in `galleryVeil.js` or `publicSafe.js`.
 
 TOWN SECOND 6 (17:30 UTC on 2026-12-20): UNIT 5 PART (a) BUILT, PUSHED (`9224b12b`) AND READ WHOLE BY THE CHAIR. PART (b) BUILT AND
 PUSHED with the chair's re-aim of 17:52 UTC (section TOWN SECOND 6); (d) run; part (c), the browser case, BUILT AND PUSHED. UNIT 5 IS WHOLE. NEXT: nothing of unit 5; the
