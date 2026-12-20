@@ -22,9 +22,12 @@ import {
 import IconButton from './IconButton.jsx';
 import { useIconsOn } from './IconsContext.js';
 import { useDialogFocusTrap } from './useDialogFocusTrap.js';
+import { paperPlate } from './paperPlate.js';
 import { deriveInstitutionProfile } from '../../domain/display/institutionProfile.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+
+const PAPER = paperPlate('institution-card', { width: 'min(100%, 420px)', maxHeight: 'min(90vh, 620px)', background: CARD });
 
 // Per-domain accent for a contribution row's tag chip.
 const DOMAIN_STYLE = {
@@ -89,6 +92,8 @@ export default function InstitutionCard({ open, institution, settlement, audienc
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') event.stopPropagation(); }}
     >
+      {/* ON THE PAPER (PAPER 10, unit (11)): the wrapper carries the mark and the plate's box and ground; the plate's line is laid aside */}
+      <div {...PAPER.wrap}>
       <section
         ref={cardRef}
         role="dialog"
@@ -102,10 +107,7 @@ export default function InstitutionCard({ open, institution, settlement, audienc
         // the zero radius stays DECLARED so the flatness is enforced rather than
         // merely absent. (Naming the property longhand here would spend a unit of
         // the kill-list ratchet — its detector is a source match, LANE PW.)
-        style={{
-          width: 'min(100%, 420px)', maxHeight: 'min(90vh, 620px)', overflow: 'auto',
-          border: `1px solid ${BORDER}`, borderRadius: 0, background: CARD,
-        }}
+        style={PAPER.plate}
       >
         <header style={{
           display: 'flex', alignItems: 'flex-start', gap: SP.md,
@@ -169,6 +171,7 @@ export default function InstitutionCard({ open, institution, settlement, audienc
           )}
         </div>
       </section>
+      </div>
     </div>
   );
 }
