@@ -572,7 +572,7 @@ tree, never committed), at 1440 and 390, on this lane's tree BEFORE the rows (wi
 read by one script that matches each element by its state, kind, component chain and words. Container short of memory: one heavy run at
 a time, vitest `--maxWorkers=3`.
 
-### (A) THE WORDS: 14 rows: 12 built, 1 cured by the lane, 1 not as measured
+### (A) THE WORDS: 14 rows: 13 built, 1 cured by the lane, 0 not as measured
 
 | row | disposition | what stands |
 |---|---|---|
@@ -604,6 +604,68 @@ PICTURES, one of each changed word in place (1440, device scale 1; a crop of the
 `iii-1` (the map's button, in its own page; the pane is shown by a one-line script, since the button stands only in the map's heightmap
 edit mode), `iii-2`, `iii-6-9-powers`, `iii-9`, `iii-7`, `iii-8`, `iii-10`, `iv-31`, `iv-34`, `iv-37`). A spoken name (iii-41) and a hover note
 (iv-38) are not drawn: no picture.
+
+### (B) THE FLOORS: 33 rows (i-1 to 21, i-25 to 36): 18 built, 0 cured by the lane, 15 not as measured
+
+THE MEASURE TABLE (one table; the census's reader, this lane's tree before and after, at 1440 and 390; "elements" counts the elements the row
+answers; the contrast is the census's). i-1 stands at 14 px at 390 already (the phone's floor); i-5, i-14... read as printed.
+
+| row | width | elements | old size, ink (contrast) | new size, ink (contrast) |
+|---|---|---|---|---|
+| i-1 | 1440 | 6 | 12.5 px #4a3b22 (9.95 to 1) | 14 px #4a3b22 (9.95 to 1) |
+| i-4 | 1440 | 1 | 22 px #c9a24c (2.2 to 1) | 22 px #6b5340 (6.57 to 1) |
+| i-4 | 390 | 1 | 22 px #c9a24c (2.2 to 1) | 22 px #6b5340 (6.57 to 1) |
+| i-5 | 1440 | 1 | 14 px #9c8068 (3.39 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-5 | 390 | 1 | 14 px #9c8068 (3.39 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-6 | 390 | 1 | 13 px #4a3b22 (9.95 to 1) | 16 px #4a3b22 (9.95 to 1) |
+| i-6 | 1440 | 1 | 13 px #4a3b22 (9.95 to 1) | 16 px #4a3b22 (9.95 to 1) |
+| i-14 | 390 | 6 | 12 px #6b5340 (6.57 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-14 | 1440 | 6 | 12 px #6b5340 (6.57 to 1) | 14 px #6b5340 (6.57 to 1) |
+| i-15 | 390 | 5 | 12 px #1b1408 (16.78 to 1) | 14 px #1b1408 (16.78 to 1) |
+| i-15 | 1440 | 5 | 12 px #1b1408 (16.78 to 1) | 14 px #1b1408 (16.78 to 1) |
+| i-21 (and i-35 at 390: the same line) | 390 | 1 | 14 px #9c8068 (3.57 to 1) | 14 px #6b5340 (6.94 to 1) |
+| i-20 (and i-35: the same widget, "This note includes..." 14 px #6b5340 6.94 to 1; its old take, 11 px #9c8068 3.57, is the census table's: that pop-up state is not in this tree's old take) | 1440 | 1 | 11 px #9c8068 (3.57 to 1) | 14 px #6b5340 (6.94 to 1) |
+| i-25 | 1440 | 595 | 12 px #f4ead0 (None to 1) | 14 px #f4ead0 (None to 1) |
+| i-26 | 390 | 10 | 12.0167 px #6b5340 (6.31 to 1) | 14.03 px #6b5340 (6.31 to 1) |
+| i-27 | 390 | 2 | 12 px #9c8068 (3.25 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-27 | 1440 | 2 | 12 px #9c8068 (3.25 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-28 | 390 | 3 | 12.0167 px #435463 (6.9 to 1) | 14 px #435463 (6.9 to 1) |
+| i-29 | 390 | 3 | 13.6 px #6b5340 (6.31 to 1) | 14 px #6b5340 (6.31 to 1) |
+| i-30 | 1440 | 4 | 11 px #1c1409 (17.17 to 1) | 12 px #1c1409 (17.17 to 1) |
+| i-31 | 1440 | 4 | 11 px #1c1409 (17.17 to 1) | 12 px #1c1409 (17.17 to 1) |
+| i-32 | 1440 | 4 | 11 px #6b5340 (6.74 to 1) | 12 px #6b5340 (6.74 to 1) |
+| i-33 | 390 | 2 | 12.0167 px #6b5340 (6.31 to 1) | 14 px #6b5340 (6.31 to 1) |
+
+WHY THE "STILL THERE" ROWS HELD (point 4): the earlier take (FIXES 1, a table with other ids) lifted these elements for a phone alone
+(`proseFontSize`/`chromeFontSize` lift 12.5 and 12 to 14 at a phone only: the Library's samples teaser and facts), left the plan's name in the
+gold (`GOLD`), left "No purchases." as a money page ("Not moved: ... OUT", FIXES 1's list; the chair now rules a money page's LOOK in:
+ink alone), and never touched the checkout page's 13 px line (`FS.md`).
+
+BUILT, by the row's "new" cell and nothing more (true sources found; the table's candidate files were often not them):
+- i-1, i-14: `settlements/SampleCard.jsx` the teaser and the facts at `FS['14']` at every width (the tags line beside them already was).
+- i-4: `account/AccountSubscriptionSection.jsx` the plan's name (free tier) in `#6B5340`; the two other tiers' inks unchanged.
+- i-5: `account/AccountPurchaseHistoryPanel.jsx` the two lines of one style ("Loading your purchases…", "No purchases.") in `#6B5340`; words held.
+- i-6: `SingleDossierSuccessPage.jsx` the support line at 16 px.
+- i-15: `settlements/SaveQuotaMeter.jsx` the room line and the premium line (one `data-testid=quota-label` element) at 14 px.
+- i-20, i-21, i-35: `FeedbackWidget.jsx` its two small lines (one style) at 14 px, `#6B5340` (the census named other files; this is the widget).
+- i-25: `footer/LegalRibbonRow.jsx` the separator mark between two links at the links' 14 px. FIXES 1 had kept it at 12 as "a mark"; the table proposes 14 (PROPOSED again), built so. It stands wherever the separator does (640 and wider), so 768 moves too: that band is the only pixel that moves there.
+- i-26: `organicDevices.css` `.lk-timeline .lk-comma` in the sheet's phone block (`max-width: 39.99rem`) at `--lk-t4` (14.03 px at 390); the sheet's own guard allows only the five sizes.
+- i-27: `gallery/GalleryComments.jsx` the "n/2000" counter at 14 px, `#6B5340`.
+- i-28: `organicNotes.css`, i-33: `organicVersions.css`: `font-size: max(var(--lk-t5), 0.875rem)`: 14 px at a phone; the token is 14 px from 640, so wider widths read the same value.
+- i-29: `galleryVisit.css` `.gv-comments__count` 0.875rem (14 px) from the base rule (it was 13.6 at a phone; 14 from 640 already).
+- i-30, i-31, i-32: `primitives/EntityLink.jsx` `fontSize: max(1em, 12px)`: a door inside a line smaller than 12 stands at 12; where the line is 12 or more it is as it was.
+Phone's-alone proof (i-26, 28, 29, 33): a full-page picture of every state of a draft, an edited, a saved and a reader's page, at 768 and 1440, before and after, compared pixel by pixel: no pixel of these rows' places differs; the one band that differs at both widths is the ribbon's separator (i-25's own); a few 1440 states differ over the whole page (the same states at 768 do not): capture noise (a state caught mid-animation), not these rows'.
+
+NOT AS MEASURED, NOT TOUCHED (what stands there):
+- i-2, i-3, i-7, i-16, i-17, i-19 (the "screen" page): `/screen` is redirected to `/settlements` (`redirectForView`, `src/lib/routes.js`); the page the census read as "The DM Screen" is titled "Library · SettlementForge": the Library itself, the same elements as library-anon's, classed "narrow" (a read page: 16) by the census. The Library's rows (i-1, i-14, i-15) give the same elements 14, the floor the chair ruled for them (the tags line's own comment: "a plain line, at 14 px at every width"); one element cannot hold both. Left at 14.
+- i-8 to i-13 (the map's loader: "SettlementForge", "Map", "LOADING"): `public/map/index.html`, drawn on the sea (`#466eab` under a compass rose), not on `#ffffff` as read; `#6B5340` on that blue is 1.4 to 1, worse than the gold's 2.2. Not the row's cell; for the chair to rule (a light ink on the sea).
+- i-18: the Privacy switch "AI-prose research" (`PrivacySettings.jsx` Toggle): a track and a knob with no printed words, disabled at half opacity; there is no text ink to change (the 1.94 is the disabled opacity).
+- i-34: the button the census sets in `party-link-view` is in the dark bar (`#1B1408`), not on `#faf8f4`; `PartyLinkView.jsx` draws no such button; `#6B5340` on the dark bar is dark on dark. Its fellow rows are held by FIXES 6's own files.
+- i-36: the element is the "?" mark inside the help circle (`.lk-pill__q`, a 1.25 rem circle): a mark, not a sentence; a 14 px "?" would not fit the circle. Built in scratch, no pixel changed, taken out.
+
+Choices for the chair: (1) iii-41 is applied whole, so a pronoun door's spoken name is "Go to they"; the chair may carve pronouns out. (2) EntityLink's 12 px floor reaches every door in a line under 12 (only the institution cards measure so). (3) the premium quota line and the second FeedbackWidget line took their fellow's size and ink (one style each).
+
+Reds, run by name on the tip before and after, are the same files: `vendorPdfLazy`, `launchLock.upsells`, `organicSamples`, `terrainReaderRouting` (2), `proseNumerics`, `dossierBarLive` (2), `galleryCommentsTombstone`, `libraryLivingSurface`, `partyLinkView`, `peopleRollProves`, `verbLineTarget`, and the same 11 of `tests/design/`; plus the two stored pins above. 94 files of the touched components and sheets; the design directory 62 files.
 
 ## CHOICES MADE, FOR STRIKING (FIXES 4)
 

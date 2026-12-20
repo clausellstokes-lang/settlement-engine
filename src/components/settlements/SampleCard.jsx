@@ -1,7 +1,5 @@
 import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
@@ -18,7 +16,6 @@ const SAMPLE_CARD_IMAGE_H = 96;
 // loads the sample's config into the wizard with a user-suffixed seed.
 
 export function SampleCard({ sample, onFork, forking }) {
-  const mobile = useIsMobile();
   return (
     <article style={{
       // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
@@ -50,7 +47,7 @@ export function SampleCard({ sample, onFork, forking }) {
             sans, 700, spaced capitals, the secondary ink), never a pill (LOOK SITE 1, unit 2). */}
         <span style={{
           // THE LIBRARY'S LETTERS (the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): a sample's facts in the samples' ink.
-          marginLeft: 'auto', fontSize: chromeFontSize(FS.xs, mobile), color: swatch['#6B5340'],
+          marginLeft: 'auto', fontSize: FS['14'], color: swatch['#6B5340'], // FIXES 7, i-14: 14 px at every width (it was 12 on a desk)
           textTransform: 'capitalize',
         }}>
           {sample.tier} · {sample.terrain}
@@ -58,7 +55,7 @@ export function SampleCard({ sample, onFork, forking }) {
       </div>
       <p style={{
         // THE READING FLOOR AT A PHONE (CURES LOOK B 3, the consistency pass): 14 px there, size only.
-        margin: 0, fontSize: proseFontSize(FS['12.5'], mobile), color: BODY,
+        margin: 0, fontSize: FS['14'], color: BODY, // FIXES 7, i-1: 14 px at every width (a phone had it already; a desk had 12.5)
         fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
       }}>
         {sample.teaser}

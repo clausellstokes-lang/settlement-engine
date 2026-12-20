@@ -29,16 +29,14 @@ import { useStore } from '../store/index.js';
 import { supabase, isConfigured } from '../lib/supabase.js';
 import { deriveGenerationId } from '../lib/generationTelemetry.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { INK, BODY, MUTED, BORDER, CARD, sans, SP, FS, swatch, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from './theme.js';
+import { INK, BODY, BORDER, CARD, sans, SP, FS, swatch, CHROME, bottomClearance, aboveFooter, aboveBottomNav } from './theme.js';
 import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
-import { proseFontSize } from '../design/proseScale.js';
 // its paper runs on past its box, torn and faded by its own number (PAPER 3, unit (4))
 import '../styles/paperPop.css';
 
 export default function FeedbackWidget({ visible = true }) {
-  const mobile = useIsMobile();
   const auth = useStore(s => s.auth);
   const generationId = useStore(s => s.generationId);
   const lastSeed = useStore(s => s.lastSeed);
@@ -213,7 +211,7 @@ export default function FeedbackWidget({ visible = true }) {
           </label>
 
           {generationRef && (
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
+            <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
               This note includes a reference to the settlement you are viewing, so we can find it.
             </div>
           )}
@@ -223,7 +221,7 @@ export default function FeedbackWidget({ visible = true }) {
               on the payload above), disclosed in the same microcopy voice. Anonymous
               submitters send with just their email and no account id. */}
           {signedIn && (
-            <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
+            <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
               Sent with your account’s ID and email address.
             </div>
           )}

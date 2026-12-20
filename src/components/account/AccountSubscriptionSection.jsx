@@ -85,7 +85,7 @@ export default function AccountSubscriptionSection({
             <div className="acct-list__label">{t('account.cardCurrentTier')}</div>
             <div className="acct-list__value" style={{
               fontFamily: serif_,
-              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : GOLD,
+              color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
               textTransform: 'uppercase',
             }}>
               {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}

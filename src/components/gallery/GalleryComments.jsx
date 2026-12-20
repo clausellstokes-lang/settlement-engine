@@ -8,7 +8,7 @@ import {
 } from '../../lib/galleryCommentReplies.js';
 import GalleryCommentLine from './GalleryCommentLine.jsx';
 import {
-  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans } from '../theme.js';
+  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
@@ -464,7 +464,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
             >
               {busy ? 'Posting...' : 'Post comment'}
             </Button>
-            <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 750 }}>
+            <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
               {commentText.length}/2000
             </span>
           </div>

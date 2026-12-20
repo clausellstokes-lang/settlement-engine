@@ -118,7 +118,8 @@ const linkStyle = (isMobile) => ({
   letterSpacing: '0.04em', minHeight: isMobile ? 44 : undefined,
 });
 
-const Sep = () => <span aria-hidden="true" style={{ color: SEP }}>|</span>;
+// FIXES 7, i-25: the mark between two links at the links' own 14 px (it stood at the page's 12).
+const Sep = () => <span aria-hidden="true" style={{ color: SEP, fontSize: PRESSED_FLOOR }}>|</span>;
 
 /**
  * ⭐ A PAGE IS A LINK (site defects B, P13, 2026-12-06). The items that open a page were
