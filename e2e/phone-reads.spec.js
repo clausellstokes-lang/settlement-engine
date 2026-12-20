@@ -28,6 +28,13 @@ const DESK = { width: 1440, height: 900 };
 
 /** The words a changing control's spoken name starts with. */
 export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Regenerate|Pin|Pinned|Unpin|Rename|Remove|Delete|Mark Canon|Canonize|Reset|Revert|Stop Editing|Apply|Take a snapshot|Move|Record|Import|Discard|Commit)\b/;
+/**
+ * THE TABS LET OFF AT 390 (the chair's ruling of 06:52 UTC on 2026-12-20): on this base the Crisis page of a town with no crisis
+ * holds the plus alone, its tab listed by the plus's own reading, so with Edit mode drawn off the tab leaves. Each tab named here
+ * must print no word a person reads at 601 AND be absent at 390; the list equals exactly what is absent. FOR THE MERGER: when the
+ * town lane lists the Crisis page for the maker at every width with its one line, this list becomes empty (signed by the chair).
+ */
+export const LET_OFF_AT_390 = ['Summary / Crisis'];
 const CONTROL = /^\s*- (button|link|menuitem|switch|checkbox|radio)\s+"([^"]*)"/;
 
 async function savedTown(page, vp) {
@@ -75,24 +82,29 @@ test.describe('at a phone\'s width a saved town is read and not changed', () => 
   test('at 390 no tab draws a changing control, and the reading equals 601\'s', async ({ page }) => {
     await savedTown(page, TABLET_EDGE);
     const wide = new Map();
+    const wordless = new Set();
     const names = new Set();
     await walk(page, async (tab, snap, read) => {
       wide.set(tab, read);
+      const said = await page.locator('[role="tabpanel"]').first().innerText().catch(() => '');
+      if (!/[A-Za-z]/.test(said)) wordless.add(tab);
       for (const n of await changing(page, snap)) names.add(n);
     });
     expect(names.size, 'positive control: the tablet draws changing controls').toBeGreaterThan(10);
     await page.setViewportSize(PHONE); // turned without a reload: the page redraws
     await settle(page);
     const found = [];
-    let tabs = 0;
+    const listed = new Set();
     await walk(page, async (tab, snap, read) => {
-      tabs += 1;
+      listed.add(tab);
       for (const n of await changing(page, snap)) found.push(`${tab}: ${n}`);
       const at601 = wide.get(tab);
       expect(at601, `${tab} is a tab at 601 too`).toBeTruthy();
       expect(read, `${tab}: the headings and paragraphs, the controls' words apart`).toEqual(at601);
     });
-    expect(tabs, 'no tab leaves').toBe(wide.size);
+    const absent = [...wide.keys()].filter((t) => !listed.has(t));
+    expect(absent, 'no tab leaves but those let off').toEqual(LET_OFF_AT_390);
+    for (const t of LET_OFF_AT_390) expect(wordless.has(t), `${t} prints no word at 601`).toBe(true);
     expect(found, 'changing controls at 390').toEqual([]);
   });
 
