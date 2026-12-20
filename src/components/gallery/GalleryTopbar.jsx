@@ -33,12 +33,16 @@ export function searchOffWords() {
  * input (id `gallery-search`, its spoken name, placeholder, disabled state and the line it is described by) and the
  * same select, without a style of their own. The Maps and Campaigns tabs keep `GalleryTopbar` below, unchanged.
  */
+/** The Settlements search's temporary text: what it searches, then ONE example that, typed as it stands, finds a town by the
+ *  search's own rule (the phrase, whole, against name, description or a tag: every town carries its size as a tag by default). */
+export const GALLERY_SEARCH_EXAMPLE = 'Search the Gallery, e.g. village';
+
 export function GalleryFindFields({ search, setSearch, sort, setSort, disabled = false, sortOptions = GALLERY_SORT_OPTIONS, noun = 'settlement' }) {
   const nounPlural = `${noun}s`;
   return (
     <>
       {/* Each field's label stays printed while it is typed in (T-49 3 (g); STRICT D, D12 and D15): the grammar's own
-          field label; the spoken names begin with the printed words. No placeholder: it would say the label again. */}
+          field label; the spoken names begin with the printed words. The placeholder is the temporary text: what it searches and an example. */}
       <div className="sg-field">
         <label htmlFor="gallery-search">
           <span className="sg-field-label">Search</span>
@@ -48,6 +52,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, disabled =
             type="search"
             aria-label={`Search ${nounPlural}`}
             aria-describedby={disabled ? 'gallery-search-off' : undefined}
+            placeholder={noun === 'settlement' ? GALLERY_SEARCH_EXAMPLE : undefined}
             value={search}
             onChange={event => setSearch(event.target.value)}
             disabled={disabled}
