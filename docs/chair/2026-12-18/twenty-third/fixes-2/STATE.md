@@ -74,9 +74,33 @@ record at `f69e97a9757f` (AA-1 to AA-5, nothing newer naming this seat). THE ORD
    point 2 and the chair's message), alone, pushed alone. ONE MEETING is known and RULED (AA-8 point 3 (c)): in
    `src/components/new/tabs/InstitutionsTab.jsx` both sides added import lines at the file's end; KEEP BOTH, THE TOWN
    MERGE'S LINES FIRST. Any other meeting: STOP and send the files by name. The chair checks the tree.
+   BEFORE IT: `git merge-base --all HEAD 9ba59548ee643c7d70ff034a61b32255bb25b89f` prints exactly
+   `c8a56b8eba371f1ec128360069815f864297a644`, else `git fetch --unshallow origin` and begin again (the chair's message
+   of 04:20 UTC). After the push, send the chair the merge's sha and `git rev-parse HEAD^{tree}`.
+   (a2) THEN, BEFORE THE SWEEP, ONE MORE PLAIN MERGE, pushed alone (the chair's message of 04:53 UTC):
+   `lane/cures-after-2026-12-17` AT THE SHA `372634f44d9ba6e7f030aee7baaba8a39245946e`, never its tip by name. BEFORE IT:
+   `git merge-base --all HEAD 372634f44d9ba6e7f030aee7baaba8a39245946e` prints exactly
+   `9ba59548ee643c7d70ff034a61b32255bb25b89f`. TWO FILES MEET, ONE PLACE EACH, SETTLED BY THE CHAIR: (1)
+   `src/domain/coherence/pageCensusFindings.js`: take the other side whole at the meeting (its comment line "the status
+   row is ONE rendered line ..." and its line reading the verdict by `/^Defen[cs]e:\s*(.+)$/`); then remove the one
+   import line of `printedGroupingOf` at the file's end, used by nothing after it; nothing else. (2)
+   `tests/domain/coherence/pageCensusFindings.test.js`, NEW1's plant, four lines in this order: the other side's
+   comment line with its example spelled British (... the verdict: "Defence:Fortress"); SPELLING 2's two comment lines
+   as they are ("MOVED (SPELLING 2, unit (ii) ..." and the line under it); the plant as ONE line:
+   `NEW1: { views: { 'Summary/Overview': ['Brindle', 'Town · Council · underdefended', 'Defence:Fortress'] } },`.
+   Any other meeting, or a second place in these two: STOP and send it. AFTER IT, before any other commit: send the
+   chair the sha and the tree of BOTH merges; then, by name, the cases of `pageCensusFindings.test.js` and of
+   `tests/components/pageCensus.walker.test.jsx` with their counts (12 of 12 green on the other lane for the walker).
    (b) THE SWEEP of the town editor's words (its pages joined by that merge), "Defense" on "Add an institution" among
-   them (a stored category: through `printedGroupingOf`); and the census's rows (iv)-40 and (iv)-41, two American
-   spellings on the About page (AA-7 point 7 (c); the rows stand in the census's table on `lane/census-2026-12-19`).
+   them (a stored category: through `printedGroupingOf`), its words in `src/copy/townPages.js` and `src/copy/townFit.js`,
+   its adding pages and a person's page; one commit, cases by name, one line to the chair with the sha. The town
+   editor's "Add an institution" page also prints a catalogue's description without the one reader: it goes to the
+   (S3) list (the chair's message of 03:41 UTC). The merged copy's reds are not this lane's: `weightSeam` (2),
+   `townPagesTradeMark` (2), the security reds held for the owner. And the census's rows (iv)-40 and (iv)-41, two American
+   spellings on the About page (AA-7 point 7 (c); `docs/chair/2026-12-18/twenty-third/census/FIXES.md` on
+   `lane/census-2026-12-19` at `965b3c18c58f83b4c6162944ccffd8a3fae323b0`): one in the sentence beginning "The five
+   priorities make an institution more or less likely", and "neighbors" in the sentence beginning "Your priorities,
+   trade route, terrain, stresses". Find each at its true source; name both in the push's line.
    (c) THEN (E) as the chair rules the STOP. THEN STATE whole, this plan current for (C) (F) (G) (L) (Z), (iv) with
    (S3) and (S4) and the pictures, and one message to the chair.
 
