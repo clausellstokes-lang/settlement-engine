@@ -181,7 +181,13 @@ describe('the custom content pickers', () => {
       const input = container.querySelector('input');
       expect(input.getAttribute('placeholder')).toBe(`Search ${bucket}, e.g. ${example}`);
       expect(input.getAttribute('aria-label')).toBe(`Search ${bucket}…`);
+      expect(example, 'a common noun reads in lower case').toBe(example.toLowerCase());
       fireEvent.focus(input);
+      fireEvent.change(input, { target: { value: example } });
+      // the filter is case-blind: the same text in capitals finds the same rows
+      const lower = container.querySelectorAll('[role="option"]').length;
+      fireEvent.change(input, { target: { value: example.toUpperCase() } });
+      expect(container.querySelectorAll('[role="option"]').length).toBe(lower);
       fireEvent.change(input, { target: { value: example } });
       expect(container.querySelectorAll('[role="option"]').length).toBeGreaterThan(0);
       fireEvent.change(input, { target: { value: 'zzqxvkj' } });
