@@ -128,7 +128,12 @@ export function runTownChange(kinds, save, change) {
   }
   const leftWrong = leftFault(left);
   if (leftWrong) return { ok: false, code: 'bad_left', detail: leftWrong };
-  return { ok: true, town: { ...row, settlement: result.settlement }, delta: result.delta, left };
+  // THE STEP'S END (TOWN SECOND 5; the chair's ruling of 16:27 UTC on 2026-12-20): the feed, the pass where power moved, the income's place
+  const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (result.settlement));
+  const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
+  const listedKeys = new Set(result.delta.map(lineKey));
+  const more = stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (result.settlement), settled).filter((l) => !listedKeys.has(lineKey(l)));
+  return { ok: true, town: { ...row, settlement: settled }, delta: more.length ? [...result.delta, ...more] : result.delta, left };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -144,3 +149,4 @@ export function applyTownChange(save, change) {
   if (!realKinds) realKinds = kindsByWord(/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (KIND_TABLE)));
   return runTownChange(realKinds, save, change);
 }
+import { stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves

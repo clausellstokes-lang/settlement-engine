@@ -468,6 +468,39 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   UTC messages reached this seat only after it; held. The step's end has one order at one call site (the door's run of a change, after a
   kind succeeds): the seam of weight (inside its kinds), the feed, the pass (`withRulerPlaceCut`, POWER LAW 1's), then INCOME SHARES 1's
   reckoner, its place a comment and no call. No second figure of legitimacy is stored: the pass's `place` row is it.
+- MESSAGE TWO RULED by the chair at 16:27 UTC. UNIT 4, THE FEED: BUILT. `src/domain/townEdit/backsFeed.js`: `BACKS_COUPLING` (one whole);
+  `backsParts` (the two sums: a house with no push read the same in both; a pushed house at its base points in the sum without and at
+  its split in the sum with, over the same part of the house, its weight times the share of it landing on the listed powers, so a lapsed
+  share does not come back by a push; each weight scaled by `houseStateFactor` in both sums and nowhere else; the base and the pushes read
+  once for the town); `feedBacks` (the shift is the difference of parts times the coupling; each listed share is its share less the shift
+  it carries, plus the shift, held at nought, brought to the listed total by the largest remainder; the shift carried on the row as
+  `backsShift`, whole, absent at nought; the word by `powerLabelOf` and the one Dominant by `keepOneDominant`, as the transfer ends; the
+  feed reads the powers the page lists alone); `stepEnd`, the one call site's order, called once by `door.js` after a kind succeeds:
+  the kind (the seam of weight inside its kinds), THE FEED, THE PASS (`withRulerPlaceCut`) where and only where the step moved a listed
+  share, the governing row or public legitimacy, then the place of INCOME SHARES 1's reckoner (a comment, no call). Two rules of the
+  step's end, each with its case: a kind that writes a listed share writes the roster afresh, so no row keeps the shift it carried (the
+  seam of weight keeps a row's other fields); a kind that changes the score lays it afresh, so the `place` row it carried over is taken
+  out before the pass (the crisis and institution steps lay legitimacy from the simulator's working by its parts).
+  CASES: `tests/domain/townEdit/backsFeed.test.js` (12, new), red on the previous tip `321f3e54` (the module absent); PLANTS, each red,
+  sha256 equal: the crisis's carried place row kept (1 red); the re-lay's carried shifts kept (1 red); the pass on every step (1 red);
+  the hidden rows read (1 red); a pushed house weighed whole (1 red); the shift not carried (3 red); the state factor dropped (1 red).
+  RE-AIMED: `tests/domain/townEdit/houseBacks.test.js` "a split is stored as the push": the powers' figures no longer stand still, by the
+  owner's word; the listed total holds, the share moves toward the pushed power, the seat and the hidden row stand.
+  THE RECEIPT (the town editor's R1): `stepEndLines` lists what the step's end changed (each power's row by its field, cause `maker_backs`;
+  public legitimacy as a part of `powerStructure`, cause `ruler_place`); the door appends the lines the kind did not list. The same case's
+  delta assertion RE-AIMED: the house's line first, then the powers the feed moved. A PLANT of the receipt reds `houseAbsorb`'s "removing
+  the larger form" (1 red). The feed passes a house through `isLiveInstitution` (the ruin filter's walker); a house that is not live
+  weighs nought by `houseStateFactor` besides, so no behaviour case reds without the check (named, not planted further).
+  THE RUNS: the town editor's and the town pages' cases, their four security cases, `houseBacksHiddenTie`, the place pass's cases and the
+  ruin filter's walker (67 files, 827): green. The 143 files of the set by name: red only where the tip is red, file for file, after the
+  two signed rows below. The 18 towns' hashes of the reading: equal. THE FIRST PAINT: 1,349,656 beside 1,349,656 (the entry 513,561, the
+  first style sheet 22,963), the page 7,257: NO RISE. No golden, snapshot or stored figure moves (no birth holds a push).
+- FOR THE LIST TO FIX AFTERWARDS (the chair's ruling of 16:27 UTC, points 6 and 8), NOT BUILT: (1) the stored lines a moved share or a moved
+  word of legitimacy can contradict stay as made: on the 18 made towns, 6 stored lines name a power beside a band's word (5 in
+  `powerStructure.factionRelationships[].narrative`, 1 a person's long goal), and the clergy's lines (`factions/clergyLines.js`), which
+  the making writes from the word, are not set again by the feed. (2) The rule of weight still reads the catalogue's rows where a maker
+  has pushed a house (`townWeight.js`; 0 of 18 made towns, after an edit only); nothing is changed in `townWeight.js`, `weightWorking.js`,
+  `weightSizes.js` or `weightSeam.js`. (3) The living world's passes re-lay neither the feed nor the cut.
 - THE RE-AIMS OF UNIT 3 (the owner's words: the blots became sliders, the list became a push; none dropped, none weakened):
   `townBacksPage.test.jsx` case 1: the offered powers read from the sliders' spoken names; the press is a move, nothing is written before
   Save, and the step at Save carries the split. `institutionsInverted.test.jsx` section 7 case 2: the chips' pressed states became the
@@ -558,6 +591,10 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
 
 ## SIGNED BY THE SEAT (N-96)
 
+- TOWN SECOND 5, unit 4: `tests/lint/ruinFilterRoster.walker.test.js`, the pin of the raw roster's readers 139 to 140; cause: the feed's new
+  file, compliant (`isLiveInstitution`). `tests/architecture/powerKindNameReads.test.js`, a row for `src/domain/townEdit/backsFeed.js` (7
+  identity reads, the feed's join of the roster's rows to the listed powers and the two sums); cause: the feed's new file.
+
 - TOWN SECOND 5: `tests/architecture/powerKindNameReads.test.js`, the row of `src/domain/dossier/powerSupport.js`: count 6 to 7, its reason
   extended; cause: the base's tie to a hidden power kept beside a maker's push is one more identity read of the hidden set.
 
@@ -621,7 +658,8 @@ TOWN SECOND 3 (seated about 08:52 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    others give way in proportion by the largest remainder, a power at nought never moves by itself, the lone backer cannot be lowered
    by itself, nothing written until a move and Save); then MESSAGE TWO ((e) to (l) of the start file, with the chair's B3 and B5 asks)
    and END THE TURN; units 4 (the feed, with E5 and the state factor in its two sums) and 5 (the projection) only on the chair's ruling.
-   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent and awaiting the chair's ruling. NEXT, ON THAT RULING: unit 4,
+   AT 16:20 UTC: units 1 to 3 and the look's cure pushed; message two sent; RULED 16:27 UTC; unit 4 BUILT (above), pushed alone, its sha to
+   the chair in one line; NEXT unit 5, the projection (below). NEXT, ON THAT RULING: unit 4,
    the feed (one new file under `src/domain/townEdit/`, its call in `door.js` after a kind succeeds, in the ruled order; the base read
    once for the town; `houseStateFactor` in the two sums alone; the transfer's word ladder, `rulingPower.js` 645 to 656; the pass called,
    never re-spelt); then unit 5, the projection. The sliders' build joins a merge only at a sha the chair names.

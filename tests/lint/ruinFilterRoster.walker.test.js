@@ -717,7 +717,9 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // (9ba59548ee64) brought under src/domain/townEdit (each a reader of the raw roster): addPerson, goodFit, houseAdd, houseCrisis,
     // houseGoods, houseRemove, houseWorking, importFit, institutionAbsorbs, institutionChoices, institutionFit, personAttribute,
     // removePerson, townWeight, tradeGoodsHeld, weightSeam, weightWorking. Read from this arm's own failure ("expected 139 to be 122").
-    expect(readers.length).toBe(139);
+    // TOWN SECOND 5, unit 4 (2026-12-20, N-96 (a), SIGNED BY THE SEAT): 139 -> 140, src/domain/townEdit/backsFeed.js (the feed),
+    // COMPLIANT (isLiveInstitution for every house it weighs). Read from this arm's own failure ("expected 140 to be 139").
+    expect(readers.length).toBe(140);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

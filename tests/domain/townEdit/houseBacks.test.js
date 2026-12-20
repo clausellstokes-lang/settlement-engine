@@ -91,10 +91,21 @@ describe('set-backs with a split: the push is stored, never the base', () => {
     const result = applyTownChange(ROW(), SPLIT([['Merchant Council', 60], ['Town Council', 40]]));
     expect(result.ok).toBe(true);
     expect(result.town.settlement.institutions[0]._userEdits.backs.value).toBe('Merchant Council -40 · Town Council +40');
-    expect(result.delta).toEqual([{ op: 'change', thing: { kind: 'institution', name: 'Granary' }, field: 'backs', cause: 'maker_backs' }]);
+    // RE-AIMED (TOWN SECOND 5, unit 4): the house's line first, then the powers the feed moved, each by its field (the receipt, R1)
+    expect(result.delta[0]).toEqual({ op: 'change', thing: { kind: 'institution', name: 'Granary' }, field: 'backs', cause: 'maker_backs' });
+    expect(result.delta.slice(1).every((l) => l.op === 'change' && l.thing.kind === 'power' && l.cause === 'maker_backs')).toBe(true);
+    expect(result.delta.slice(1).map((l) => l.thing.name)).toContain('Town Council');
     expect(houseBacksShownOf(result.town.settlement).get('Granary').map((b) => [b.faction, b.share]))
       .toEqual([['Merchant Council', 0.6], ['Town Council', 0.4]]);
-    expect(result.town.settlement.powerStructure).toEqual(TOWN().powerStructure);
+    // RE-AIMED (TOWN SECOND 5, unit 4; the owner's words of 13:24 and 13:28 UTC, the chair's ruling of 16:27 UTC): a push now feeds
+    // influence; the listed powers' total holds, the share moves toward the pushed power, the seat and the hidden row do not move
+    const [merchants, council, hidden] = result.town.settlement.powerStructure.factions;
+    const [m0, c0, h0] = TOWN().powerStructure.factions;
+    expect(merchants.power + council.power).toBe(m0.power + c0.power);
+    expect(council.power).toBeGreaterThan(c0.power);
+    expect(merchants.power).toBeLessThan(m0.power);
+    expect(council.isGoverning).toBe(true);
+    expect(hidden).toEqual(h0);
   });
 
   test('a split equal to the base stores no push: the house reads as one no maker touched', () => {

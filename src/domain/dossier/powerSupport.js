@@ -264,7 +264,7 @@ export function listedPowersOf(settlement) {
  * answers to the ruling power at no weight has that power at a hundred.
  * @param {HouseBack[]} baseList @param {string[]} listed @returns {number[]}
  */
-function basePointsFrom(baseList, listed) {
+export function basePointsFrom(baseList, listed) {
   const shares = listed.map((n) => baseList.filter((b) => b.faction === n).reduce((acc, b) => acc + b.share, 0));
   if (shares.some((v) => v > 0)) return wholePoints(shares);
   const owed = baseList.find((b) => b.basis === 'default');
@@ -295,13 +295,25 @@ export function houseBackPointsOf(settlement, house) {
  * @param {SupportSettlement} settlement @param {number} index
  */
 function pushOfHouse(settlement, index) {
+  return housePushesOf(settlement).get(index) || null;
+}
+
+/**
+ * EVERY HOUSE'S PUSH, read once for the town (TOWN SECOND 5): by the house's index on the roster, each push keyed by the power's
+ * name folded to lower case. Empty where no house holds one.
+ * @param {SupportSettlement} settlement @returns {Map<number, Map<string, number>>}
+ */
+export function housePushesOf(settlement) {
+  /** @type {Map<number, Map<string, number>>} */
+  const out = new Map();
+  if (!Array.isArray(settlement?.institutions)) return out;
+  const { roster } = powerIndex(settlement);
   for (const edit of walkUserEdits(/** @type {import('../userEdits.js').EditableEntity} */ (settlement))) {
-    if (edit.kind !== 'institution' || edit.path !== 'backs' || !edit.record || edit.entityIndex !== index) continue;
-    const { roster } = powerIndex(settlement);
+    if (edit.kind !== 'institution' || edit.path !== 'backs' || !edit.record) continue;
     const push = parseBacksPush(editedValueOf(edit.entity, edit.path), (n) => roster.has(n.toLowerCase()));
-    return push ? new Map([...push].map(([n, v]) => [n.toLowerCase(), v])) : null;
+    if (push) out.set(edit.entityIndex, new Map([...push].map(([n, v]) => [n.toLowerCase(), v])));
   }
-  return null;
+  return out;
 }
 
 /**
