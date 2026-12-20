@@ -28,6 +28,11 @@
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
 .lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
 .lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
+/* A found thing drawn by its page's own entry (the results without boxes, the owner's word of about 02:08 UTC on
+   2026-12-20) stands in a holder of its own, so the page's rule that leaves the first entry of a list unruled would leave
+   every result unruled: the page's own hairline is drawn between results as the page draws it between entries. */
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-entry:not(.lk-entry--crisis),
+.lk-chrome-results .lk-chrome-found > [data-search-object] + [data-search-object] > .lk-services-at > .lk-entry { border-top: 1px solid var(--_hairline); }
 .lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
 .lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }
 .lk-chrome-results .lk-chrome-prose { color: var(--_ink-body); }

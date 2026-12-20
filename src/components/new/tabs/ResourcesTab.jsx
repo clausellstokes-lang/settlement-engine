@@ -192,7 +192,7 @@ function FlowLine({ goods }) {
 }
 
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
-function LedgerCard({ chain, stage, settlement = null, moved = false }) {
+export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   const name = plainGoodName(resourceDisplayName(chain.rawResource));
   const value = stage === 'failed' ? null : `${chain.exportValue} value`;
   if (stage === 'unexploited') {
@@ -223,6 +223,23 @@ function LedgerCard({ chain, stage, settlement = null, moved = false }) {
 const groundItem = (g, rk) => ({ name: g.fmtKey(rk), mark: g.custom.has(rk) ? '✦' : null });
 
 /**
+ * WHAT THE PAGE HANDS ITS WORKED CHAINS' ENTRIES, for one record, stage by stage as the page draws them (unexploited,
+ * partial, full, failed): each card's props as the page hands them, its key, and the stage it is filed under. The one function the page and the
+ * dossier search's results both call, so that a chain found by the search is drawn exactly as this page draws it (the
+ * owner's word of about 02:08 UTC on 2026-12-20).
+ * @param {any} r
+ */
+export function ledgerEntriesOf(r) {
+  const groups = exploitationOf(r);
+  return {
+    unexploited: groups.unexploited.map((x, i) => ({ key: `u${i}`, filed: x.filed, props: { chain: x.card, stage: 'unexploited', settlement: r, moved: x.moved } })),
+    partial: groups.partial.map((x, i) => ({ key: `p${i}`, filed: x.filed, props: { chain: x.card, stage: 'partial', moved: x.moved } })),
+    full: groups.full.map((x, i) => ({ key: `f${i}`, filed: x.filed, props: { chain: x.card, stage: 'full', settlement: r } })),
+    failed: groups.failed.map((x, i) => ({ key: `x${i}`, filed: x.filed, props: { chain: x.card, stage: 'failed' } })),
+  };
+}
+
+/**
  * The page. The old tab's props, and the old tab's reads in its order.
  * @param {{ settlement: any, narrativeNote?: string|null, publicDossier?: boolean, playerView?: boolean }} props
  */
@@ -231,7 +248,7 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
   if (!res) return <Surface as="article" className="lk-page lk-ledger-page"><p className="lk-ledger-line lk-i">No resource data available.</p></Surface>;
   const deskProse = economyDeskRead(r, { publicDossier, playerView, publicSite: 'economy:resources', tier: r?.tier });
   const gapLines = resourceGapLines(r);
-  const groups = exploitationOf(r);
+  const groups = ledgerEntriesOf(r);
   const strengths = strengthsOf(res);
   const g = groundsOf(r);
   const exportsShown = exportsOf(res);
@@ -248,10 +265,10 @@ export function ResourcesTab({ settlement: r, narrativeNote, publicDossier = fal
 
       {any && (
         <SectionFold head={RESOURCES_HEADS['resources-exploitation']} id="resources-exploitation">
-          {groups.unexploited.map((x, i) => <LedgerCard key={`u${i}`} chain={x.card} stage="unexploited" settlement={r} moved={x.moved} />)}
-          {groups.partial.map((x, i) => <LedgerCard key={`p${i}`} chain={x.card} stage="partial" moved={x.moved} />)}
-          {groups.full.map((x, i) => <LedgerCard key={`f${i}`} chain={x.card} stage="full" settlement={r} />)}
-          {groups.failed.map((x, i) => <LedgerCard key={`x${i}`} chain={x.card} stage="failed" />)}
+          {groups.unexploited.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.partial.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.full.map((e) => <LedgerCard key={e.key} {...e.props} />)}
+          {groups.failed.map((e) => <LedgerCard key={e.key} {...e.props} />)}
         </SectionFold>
       )}
 

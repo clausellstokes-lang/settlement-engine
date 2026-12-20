@@ -34,18 +34,16 @@ import { derivePowerStrata } from '../../domain/dossier/powerStrata.js';
 import { factionIdFromName } from '../../lib/entities.js';
 import { computeChainSets } from '../new/tabHelpers.js';
 import { Ts } from '../new/tabConstants.js';
-import { NPCInlineCard, NPCRelCard2, ConflictCard } from '../new/npcComponents.jsx';
-import { NeighbourLinkCard } from '../new/neighbourComponents.jsx';
-import { ServiceItem } from '../new/serviceComponents.jsx';
+import { NPCInlineCard } from '../new/npcComponents.jsx';
 import { InstitutionCard, institutionsWithServices } from '../new/tabs/InstitutionsTab.jsx';
-import { serviceChainDepthMap } from '../new/tabs/ServicesTab.jsx';
+import { serviceChainDepthMap, Service, serviceEntriesOf } from '../new/tabs/ServicesTab.jsx';
 import { FactionRow } from '../new/tabs/power/PowerStrata.jsx';
-import { relationshipTypeStyle } from '../new/tabs/RelationshipsTab.jsx';
+import { NeighbourEntry, TieEntry, ConflictEntry, relationshipsEntriesOf } from '../new/tabs/RelationshipsTab.jsx';
 import { HistoryEventCard, TensionRow } from '../new/tabs/HistoryTab.jsx';
 import { TraditionRow } from '../new/tabs/TraditionsTab.jsx';
 import { PlotHookCard } from '../new/tabs/PlotHooksTab.jsx';
-import { ResourceChainCard } from '../new/tabs/ResourcesTab.jsx';
-import { exploitationCardShown } from '../../domain/display/validationOnPage.js';
+import { LedgerCard, ledgerEntriesOf } from '../new/tabs/ResourcesTab.jsx';
+import { neighbourIdFor } from '../../domain/dossier/entityLinks.js';
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
@@ -69,6 +67,36 @@ function renderContext(settlement) {
 }
 
 /**
+ * WHAT EACH PAGE HANDS ITS ENTRIES, for the record the page itself is handed and this reader (THE RESULTS WITHOUT BOXES, the
+ * owner's word of about 02:08 UTC on 2026-12-20: a result is drawn exactly as its own page draws that thing). Each is the
+ * page's own exported function, called with what the page calls it with; nothing is derived here.
+ * @param {Record<string, any>} record  the record the dossier's pages are handed
+ * @param {{ publicDossier: boolean, playerView: boolean }} viewer
+ */
+function pageContext(record, { publicDossier, playerView }) {
+  return {
+    record,
+    services: serviceEntriesOf(record, publicDossier || playerView ? 'player' : 'owner'),
+    serviceAudience: publicDossier ? 'reader' : 'owner',
+    relationships: relationshipsEntriesOf(record),
+    reader: publicDossier || playerView,
+    ledger: ledgerEntriesOf(record),
+  };
+}
+
+/** The page's own row of a found service: its category, its name and its house (a string row by its words). */
+const sameService = (a, b) => (typeof a === 'string' || typeof b === 'string' ? a === b
+  : a?.name === b?.name && (a?.institution || '') === (b?.institution || ''));
+/** The page's own tie of a found tie: its two people and its kind, the one whose words match first where two do. */
+function pageTieOf(rels, found) {
+  const same = (rels || []).filter((rel) => rel.npc1Name === found.npc1Name && rel.npc2Name === found.npc2Name && rel.type === found.type);
+  return same.find((rel) => rel.description === found.description) || same[0] || null;
+}
+/** The page's own conflict of a found conflict: its parties and its issue. */
+const pageConflictOf = (conflicts, found) => (conflicts || []).find((c) =>
+  String(c.parties?.[0]) === String(found.parties?.[0]) && String(c.parties?.[1]) === String(found.parties?.[1]) && (c.issue || '') === (found.issue || '')) || null;
+
+/**
  * THE RENDERER REGISTRY: object family -> the tab's own component and a props builder.
  * A builder answers null when the page has nothing to mount (a faction absent from the roster),
  * and the object is then left out rather than drawn in some other shape.
@@ -86,18 +114,15 @@ const RENDERERS = Object.freeze({
       return house ? { ...house, sets: ctx.sets, settlement: ctx.settlement, audience: ctx.audience } : null; // SURVEY S-A-4: the page's audience, as the Institutions tab states it
     },
   },
+  // THE RESULTS WITHOUT BOXES: the Services page's own entry, handed what that page hands a row its own search finds
+  // (ServicesTab.jsx :: Service; the page's category word beside it), under the page's own class.
   service: {
-    Component: ServiceItem,
+    Component: Service, page: 'lk-services-page',
     props: (o, ctx) => {
-      const svc = o.raw;
-      const host = o.meta.host;
-      return {
-        svc, accent: Ts[o.meta.category]?.accent, isCriminal: o.meta.category === 'criminal',
-        tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
-        vulnerable: ctx.sets.vulnerable, vulnerableNeeds: ctx.sets.vulnerableNeeds, depReasons: ctx.sets.depReasons, // W2: the row's mark in its needs' word
-        settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
-        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
-      };
+      const { b, sets } = ctx.page.services;
+      const row = b ? b.allServices.find((x) => x.cat === o.meta.category && sameService(x.svc, o.raw)) : null;
+      if (!row) return null;
+      return { svc: b.shown(row.svc), isCriminal: row.cat === 'criminal', sets, settlement: ctx.page.record, impactShown: false, audience: ctx.page.serviceAudience, kind: Ts[row.cat]?.label };
     },
   },
   faction: {
@@ -114,15 +139,30 @@ const RENDERERS = Object.freeze({
       };
     },
   },
+  // THE RESULTS WITHOUT BOXES: the Relationships page's own entries (RelationshipsTab.jsx :: NeighbourEntry, TieEntry,
+  // ConflictEntry), each handed what that page hands it, under the page's own class.
   neighbour: {
-    Component: NeighbourLinkCard,
-    props: (o, ctx) => ({ link: o.raw, settlement: ctx.settlement, styleFor: relationshipTypeStyle }),
+    Component: NeighbourEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const name = (x) => x?.neighbourName || x?.name;
+      const link = ctx.page.relationships.lists.neighbours.find((l) => (o.id ? neighbourIdFor(l) === o.id : name(l) === name(o.raw)));
+      return link ? { link, settlement: ctx.page.record } : null;
+    },
   },
   tie: {
-    Component: NPCRelCard2,
-    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement, reader: !!ctx.reader }), // 127-33: the tie's people, for the print door; N-16: a reader's page
+    Component: TieEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const rel = pageTieOf(ctx.page.relationships.page?.rels, o.raw);
+      return rel ? { rel, settlement: ctx.page.record, reader: ctx.page.reader } : null;
+    },
   },
-  conflict: { Component: ConflictCard, props: (o) => ({ conflict: o.raw }) },
+  conflict: {
+    Component: ConflictEntry, page: 'lk-relationships-page',
+    props: (o, ctx) => {
+      const conflict = pageConflictOf(ctx.page.relationships.page?.conflicts, o.raw);
+      return conflict ? { conflict } : null;
+    },
+  },
   event: {
     Component: HistoryEventCard,
     props: (o, ctx, ui) => ({ evt: o.raw, h: ctx.history, isExp: ui.open, onToggle: ui.toggle }),
@@ -139,12 +179,13 @@ const RENDERERS = Object.freeze({
     }),
   },
   hook: { Component: PlotHookCard, props: (o) => ({ hook: o.raw }) },
+  // THE RESULTS WITHOUT BOXES: the Resources page's own entry (ResourcesTab.jsx :: LedgerCard), handed what that page hands
+  // it (the grade the page prints, not the filing), under the page's own class.
   resource: {
-    Component: ResourceChainCard,
-    // P1: the grade the card prints is the Resources tab's (validationOnPage.js :: exploitationCardShown), not the filing.
+    Component: LedgerCard, page: 'lk-ledger-page',
     props: (o, ctx) => {
-      const shown = exploitationCardShown(ctx.settlement, o.raw, o.meta.stage);
-      return { chain: o.raw, stage: shown.stage, settlement: ctx.settlement, moved: shown.moved };
+      const entry = Object.values(ctx.page.ledger).flat().find((e) => e.filed === o.meta.stage && e.props.chain?.rawResource === o.raw.rawResource);
+      return entry ? entry.props : null;
     },
   },
   // SW-B7b item 3: one shipped site's carried text, verbatim — no new words; the group's header
@@ -178,7 +219,7 @@ function FoundObject({ object, ctx }) {
   const { Component } = entry;
   return (
     <EntityFocusOverride.Provider value={exact && object.id ? String(object.id) : null}>
-      <div data-search-object={object.type}><Component {...props} /></div>
+      <div data-search-object={object.type} className={entry.page}><Component {...props} /></div>
     </EntityFocusOverride.Provider>
   );
 }
@@ -209,7 +250,8 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     [enumeration, query, tabSignature],
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
-  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
+  const page = useMemo(() => pageContext(settlement, { publicDossier, playerView }), [settlement, publicDossier, playerView]);
+  const ctx = { ...baseCtx, page, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;

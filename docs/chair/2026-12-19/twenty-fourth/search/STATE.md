@@ -6,7 +6,169 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
-## WHERE IT STANDS (push 4, written 01:27 UTC on 2026-12-20)
+## SEARCH 2: WHERE IT STANDS (written 03:50 UTC on 2026-12-20)
+
+SEARCH 2 succeeds SEARCH 1 on this lane, seated by the twenty-fourth chair's word of 02:20 UTC on 2026-12-20 (SECURITY
+CLASS by its guarantee; look work, on the fast track). Its seating message is the brief: (M21), then (SF), then (SB) in two
+parts. The lane's tip at seating was `ba2faefb76ac71fef9d89ffe3931c704ea05ce0e`.
+
+- (M21) PUSHED ALONE at `a5c2d6c9e7615c9870a6e068f48e23f8734a8249`: one plain merge of the combined copy at
+  `c8a56b8eba371f1ec128360069815f864297a644` (merge 21, with its STATE above it); `git merge-base --all` printed
+  `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` alone; no file met.
+- (SF) COMMITTED at `efc743596`, (SB1) committed above it with this STATE, ONE PUSH for both (its sha is the lane's tip).
+- (SB2), houses and people: NOT BUILT; it waits for the town merge's sha from the chair (one plain merge of it first,
+  pushed alone, after the ancestor check the chair names).
+- THE POWERS' ROW: NOT BUILT, A STOP SENT TO THE CHAIR (below, (SB) point (h)).
+- (SO), THE ONE SEARCH FIELD (the owner's word of about 02:22 UTC, AA-6 point 6 of the chair's file, read on the record
+  at 03:55 UTC; the chair's message of about 02:23 UTC had not reached this seat, a message arriving only at a turn's
+  end): NOT BUILT. This seat's context passed two thirds of its line, so it pushed (SF) and (SB1) as built and handed
+  (SO) on, first in the RESUME PLAN. NOTE FOR (SO): (SB1) draws a found service as the Services page draws a row its own
+  search finds (its category word beside it), and `tests/security/searchResultsAsPage.test.jsx` reads that page's own
+  field for its reference; when the field goes, both are re-aimed to the page's rows in their folds, not weakened.
+
+### (SF) THE TABS FADE WHILE RESULTS SHOW, BUILT (the owner's word of about 01:53 UTC; the chair's ten points, point 6 as corrected at 02:00 UTC)
+
+ONE RULE OF THE SHEET, in the search's own part of `src/styles/organicChrome.css` (after `.lk-chrome-search`'s rules,
+before the results' head): `.lk-page.lk-chrome-index:has(~ * .lk-chrome-results)`, the index of tabs (one root, the
+Surface `DossierTabStrip` draws, read on the built page at 390 and 1440) where a later sibling holds the results' region.
+It sets the index unseen (`visibility: hidden`, so out of the focus order and out of reading), its room closed
+(`height: 0; overflow: hidden`), faded (`opacity: 0`), over 0.2 s (`interpolate-size: allow-keywords` lets the height go
+with it where the browser can), at once under reduced motion. Back at once when the results leave (no transition on the way
+back): every road that ends a search empties the field (the clear control, Escape, a group's heading, Enter, a card's link,
+by `setActiveTab`), and a query too short draws no results' region. NO SCRIPT OF THE PRODUCT IS TOUCHED. WHAT A SCREEN
+READER HEARS while results show: the search field, its clear control, then the results' region ("Search results for ..."),
+its group headings and the found things; the two rows of tabs are not read; the tab panel keeps its name from its tab (a
+name read through `aria-labelledby` reads a hidden element too).
+
+CASES, red first, a plant each, sha256 equal after:
+- `tests/ui/searchTabsFade.test.jsx` (new, 10 cases): the sheet's rule (keyed, unseen, room closed, the fade, reduced
+  motion, its place in the sheet); on the three faces of `lookChromeSearch.test.jsx`, the rows present with no query and a
+  short one, away with results with the tab untouched, back with the same tab on the clear control and on Escape, back with
+  the pressed tab on a group's heading (the sheet injected; jsdom reads `:has()`). RED on the base 10 of 10; cure 10 of 10.
+- `e2e/search-tabs-fade.spec.js` (new, 4 cases): at 1440 and 390, each with and without reduced motion, on the proof save:
+  the index unseen and of no height, nothing of the tabs between the field's foot and the results' top, six presses of Tab
+  from the field never inside the index, back with its room and the same tab on clear; at once under reduced motion. RED on
+  the base 4 of 4; cure 4 of 4.
+- THE PLANT: the rule's `visibility: hidden; ... overflow: hidden;` taken out: unit 10 of 10 red, browser 4 of 4 red;
+  reverted, `organicChrome.css` sha256 equal (`1e48e0951d42...`).
+- `tests/ui/dossier.smoke.test.jsx` and `tests/ui/lookChromeSearch.test.jsx` green and untouched (25 of 25): no case there
+  asserts the rows drawn while searching by their look (jsdom applies no sheet), so none was re-aimed.
+
+### (SB) THE RESULTS WITHOUT BOXES (the owner's word of about 02:08 UTC: "Also it's showing boxed cards for search results which is against the brand of the dossier")
+
+(a) THE MEASURE, the twelve kinds of `RENDERERS` (`src/components/dossier/DossierSearchResults.jsx`) against the tree:
+
+| kind | the search mounted | its page mounts | differ | what the page hands that the search did not hold |
+|---|---|---|---|---|
+| person | `NPCInlineCard` (old card) | `Person`, `NPCsTab.jsx` (not exported) | yes | `town`, `placeNames`, the page's record (SB2) |
+| house | `InstitutionCard` (old card) | `House`, `InstitutionsTab.jsx` (not exported) | yes | the page's `entry`, `ctx`, `kind`, `runAddress` (SB2) |
+| service | `ServiceItem` (old card) | `Service`, `ServicesTab.jsx` (not exported) | yes | the rows for the audience and the bill (`shown`, the sets), built in the page's body |
+| power | `FactionRow` (old card, `power/PowerStrata.jsx`) | NO FUNCTION: the row is written inline in `TheFactions`'s map, `PowerTab.jsx` | yes | the shown roster row, members, the jump verb, the eye: a STOP (point (h)) |
+| neighbour | `NeighbourLinkCard` (old card) | `NeighbourEntry`, `RelationshipsTab.jsx` (not exported) | yes | the desk list's own row |
+| tie | `NPCRelCard2` (old card) | `TieEntry` (not exported) | yes | the page's own row and `reader` |
+| conflict | `ConflictCard` (old card) | `ConflictEntry` (not exported) | yes (the same words, in a box) | the page's own row |
+| resource chain | `ResourceChainCard` (old card) | `LedgerCard`, `ResourcesTab.jsx` (not exported) | yes | the page's stage groups, `settlement` and `moved` by stage |
+| event | `HistoryEventCard` | the same | no | the page hands its record's history, the search the print record's |
+| tension | `TensionRow` | the same | no | the page hands its record, the search the print record |
+| tradition | `TraditionRow` | the same | no | none |
+| hook | `PlotHookCard` | the same | no | none |
+
+The chair's list stands against the tree but for the powers: their page has no entry function to import.
+
+(b) BUILT FOR (SB1), imported, never copied. EXPORTED, one word each: `Service` (`ServicesTab.jsx`); `NeighbourEntry`,
+`TieEntry`, `ConflictEntry` (`RelationshipsTab.jsx`); `LedgerCard` (`ResourcesTab.jsx`). LIFTED, one exported function
+each, called by the page and by the search: `serviceEntriesOf(settlement, audience, storedServices =
+settlement.availableServices)` (the rows for the audience, `billOf`, the sets; the page now calls it in its memo, so the
+bill is read once per record); `relationshipsEntriesOf(r)` (the desk's lists and `relationshipsPageOf` over them);
+`ledgerEntriesOf(r)` (each stage's cards with the props the page hands them, its key and its filing; the page keeps its
+four lists by name). In the search: `pageContext` calls the three with the record the pages are handed (the search's own
+`settlement`, the container's `activeSettlement`) and the reader's flags as the pages read them; each renderer finds the
+page's own row of the found thing (a service by its category, name and house; a neighbour by its index id, else its name;
+a tie by its two people and kind, its words breaking a tie; a conflict by its parties and issue; a chain by its filing and
+resource) and hands it what the page hands; a thing with no row on its page is left out (as before). A service is drawn as
+the Services page draws a row its own search finds: its category word beside its name, no impact sentence. Each result's
+holder carries its page's class (`lk-services-page`, `lk-relationships-page`, `lk-ledger-page`), whose sheets scope the
+entries' look. ONE RULE in the results' part of `organicChrome.css`: the page's own hairline between found things (each
+stands in a holder of its own, so the page's rule that leaves a list's first entry unruled would leave every result
+unruled); a first result under its group's heading carries none, as the page's first entry under a heading.
+`renderContext` still computes `chainDepth`, now read by no renderer: left (optional follow-up, not built).
+
+(c) THE READERS' GUARANTEE: `tests/security/searchResultsAsPage.test.jsx` (new, 15 cases: five kinds by three readers,
+the maker, a gallery visitor through `galleryPayloadFor`, the maker's player view through
+`recordWithRoleTitlesFollowed`), on three born towns each linked to a second born town by the app's own back-link (so a
+neighbour stands), and the first with its seat empty and a tie on the keeper (as `liveCardReadsItsPage.test.jsx` makes
+one): every result prints, letter for letter, what one of its page's own entries prints for that reader (a service against
+the row the Services page's own search draws for the found service's own name); where a page draws a kind for a reader the
+search finds it, and where it draws none none is found; the maker's page draws every kind. RED FIRST on the base: 12 of 15
+(the conflicts green there: the old card printed the same words; the look case reds them). CURE 15 of 15. THE PLANT (a
+reader's result handed the maker's audience: `pageContext(settlement, { publicDossier: false, playerView: false })`): 2
+red (the tie, for a gallery visitor and for the player view, on the empty seat), reverted, sha256 equal. `dossierSearch.js`,
+`dossierSearchWords.js` and the two search case files are not touched.
+
+(d) EDIT MODE'S MARKS: a tie's eye and quill and a conflict's eye are carried by the result as the page's entry carries
+them (the kit's context is the dossier's, so they work unchanged there). No control was left out in (SB1). The powers'
+"Holds power" jump (a scroll to the power's card on its own page) would not work in a result: named in the STOP.
+
+(e) THE LOOK: `e2e/search-results-as-page.spec.js` (new, 2 cases, 1440 and 390, a town born on the landing road's seed
+`search-look-8` and linked to the proof village): for a service, a neighbour, a tie, a conflict and a resource chain, the
+found thing and the same thing on its own page (opened by the group's heading) carry the same ground (and the holder's),
+the same right, bottom and left borders, the same name and body size and face; the top border (the hairline between
+entries) where a result follows another, against an entry of the page that follows another; read so for two kinds at
+least. No figure of its own. RED on the base (the old cards hold no entry). CURE 2 of 2. THE PLANT (the old `ConflictCard`
+mounted for conflicts again): 2 of 2 red; reverted, `DossierSearchResults.jsx` sha256 equal.
+
+(f) THE FIRST PAINT, by the build's own guards (`VERIFY_DIST=1`, `tests/build/vendorPdfLazy.test.js` and
+`tests/build/firstPaintNonJs.test.js`, after `npm run build`): BEFORE (SB) the closure 1,325,720 raw, 416,675 gzip,
+348,936 Brotli; render-blocking CSS 22,963. AFTER (SB) 1,325,720 raw, 416,650 gzip, 348,843 Brotli; CSS 22,963. IT DOES
+NOT RISE. The results' lazy part: 15,371 bytes before, 11,102 after. (Six of those guards are red on both trees, the
+base's: the closure's three budgets, the CSS budget, the engine chunk and the goods roster; no ceiling was touched.)
+
+(g) THE OLD CARDS ARE NOT DELETED. After (SB1) five are mounted by nothing: `ServiceItem`, `NeighbourLinkCard`,
+`NPCRelCard2`, `ConflictCard`, `ResourceChainCard`. Still mounted by the search: `NPCInlineCard`, `InstitutionCard` (SB2)
+and `FactionRow` (the STOP); `InstitutionCard` and `FactionRow` are mounted elsewhere too.
+
+(h) THE STOP (sent to the chair with the push's sha): the powers' row on the Power page is not a function; it is JSX
+written inside `TheFactions`'s map (`PowerTab.jsx`), with the roster's one-row-open ref, the jump to the power's card, the
+edit eye and the share's rule. To import it the row must be lifted into an exported component of the page's file, which
+the order does not allow ("export it (one word) and change nothing else"). Nothing of it was built; the old `FactionRow`
+stands.
+
+(i) PICTURES, under `pictures/`, device scale 1, on the lane's tree served by `npx vite --mode e2e`, Langturm (seed
+`search-forger-12`, as SEARCH 1's): `sf-forger-old-*` (merge 21 on this lane, before (SF)) beside `sf-forger-new-*`
+(after); `sb-forger-old-*` (after (SF), before (SB)) beside `sb-forger-new-*`; `sb-elder-council-old-*` beside
+`sb-elder-council-new-*` ("Elder Council" finds a power, a conflict and five people; the powers and the people keep their
+old cards until the STOP and (SB2)). WHAT IN THEM IS NOT YET ON THE COMBINED COPY: SEARCH 1's common words, the fade and
+the results drawn as their pages draw them.
+
+### THE REDS SEEN, NONE THIS LANE'S
+
+The 90 case files that name the three pages or the results, run by name on the cure: 76 green, 14 red; the 12 red files
+other than this lane's own two (fixed before the push: the name-list census keyed the Resources page's four lists, kept;
+the economy census counted the results file as a reader of `availableServices`, which it now reaches through the Services
+page's own function, as it reached it through the domain before) are red the same, case for case (23 cases), on the
+lane's tree without (SB): `bar2ServicesRows`, `crisisStoppedRows`, `phoneChromeFloor.census`, `silentFamilyRenders`,
+`organicHousesTowns`, `supplyStoryLaw`, `upkeepVocation`, `finalLinesPrintGate.walker`, `proseWiringCensus.walker`
+(9), `styleShorthandLonghand.walker`, `dossierWordsHold`, `neighbourMirrorLine`. They are merge 21's.
+
+### SEARCH 2's CHOICES, FOR STRIKING
+
+- (SF) The room closes with the fade (the height goes over 0.2 s where the browser can, else at once); the rows come back at
+  once, with no fade.
+- (SB) A found service is drawn as the Services page draws a row its own search finds: its category word beside its name.
+- (SB) The gap between found things stays as it was (0.4 rem); the page's hairline is drawn between them; the first under
+  its group's heading carries none.
+- (SB) A found service carries no freshness note, as before (the page prints one at its foot).
+- (SB) The three pages now read their lifted function once per record (in a memo), where they read it at each drawing.
+
+### FOR THE OWNER'S SIGNING (SEARCH 2)
+
+Nothing. The first paint does not rise; no ceiling, golden or picture baseline is touched.
+
+### SIGNED BY THE SEAT (N-96), SEARCH 2
+
+Nothing.
+
+## SEARCH 1: WHERE IT STANDS (push 4, written 01:27 UTC on 2026-12-20)
 
 PUSH 1 (`ccba81ccc9a83cc6728e9bcf991e9fe5a149a515`): (W2) the match, (W3) the order, (W4) either spelling, and the
 first ten rows. PUSH 2: (W1) THE TABLE WHOLE, 113 rows and 314 common words, with its counting case; the first paint
@@ -149,7 +311,7 @@ matches". `search-forger-new-1440.png`, `search-forger-new-390.png`: this lane: 
 services, the scribe and the ties. WHAT IN THEM IS NOT YET ON THE COMBINED COPY: the results alone. Everything else is
 the combined copy at merge 20, as stale as that merge is (the dark bar of AA-2 point 8 (c) is not in it).
 
-## THE NEXT UNIT, NOT BUILT: (SF) THE TABS FADE WHILE RESULTS SHOW (written 01:58 UTC on 2026-12-20)
+## (SF) AS SEARCH 1 HANDED IT ON (written 01:58 UTC on 2026-12-20; BUILT BY SEARCH 2, above)
 
 Ruled by the chair at 01:55 UTC on 2026-12-20 on the owner's word of about 01:53 ("...it remains for the entire
 dossier and while search is in order for the entire dossier, the tabs and subtab need to fade away"), FOR STRIKING:
@@ -192,18 +354,37 @@ context passed two thirds of its line, and the unit is handed on whole. The chai
    dossier").
 10. One commit, one push; its full sha to the chair in one line with the choices FOR STRIKING; then "SEARCH 1: DONE".
 
-## RESUME PLAN (for a builder on another account, cold)
+## RESUME PLAN (for a builder on another account, cold; written 03:50 UTC on 2026-12-20 by SEARCH 2)
 
-0. Read COMMON (the twentieth's file and its four companions on the chair's record), the start file, AA-2 point 8 (i)
-   and AA-3 of the chair's file whole, every later entry naming SEARCH, and this STATE. The two held criminal-class
-   house names stand in the held rows' case (`tests/security/dossierSearchWords.test.js`, `HELD_HOUSE_NAMES`); do not
-   repeat them elsewhere.
-1. `git fetch origin lane/search-words-2026-12-19` and stand at its tip; `npm ci`. Run the two case files by name:
-   19 of 19 and 7 of 7 (about 100 s together).
-2. THE ORDER IS BUILT: pushes 1 to 4. THE NEXT UNIT IS (SF), above: build it first. What remains is what the chair rules on reading the match and the table:
-   a word struck or added is a change to `dossierSearchWords.js`, then the two case files (the counting case's pin
-   moves by the rows changed: a mechanical move, listed under SIGNED BY THE SEAT), then `TABLE-COVERAGE.md` again
-   (the builder's script read `count.mjs`: the catalogue's names against the rows' own words by `wholeWordsTier`).
-3. A merge into this lane only at a sha the chair names: one plain merge, pushed alone; a file that meets is a STOP.
-4. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19` (hook: the three lane gates), the sha sent to
-   the chair at once.
+0. Read COMMON (the twentieth's file and its four companions on the chair's record `lane/chair-2026-11-08`), the start
+   files (`docs/chair/2026-12-14/twentieth/prompts/START-SUCCESSOR.txt`,
+   `docs/chair/2026-12-19/twenty-fourth/prompts/START-SEARCH-1.txt`), the chair's file
+   `docs/chair/2026-12-19/twenty-fourth/CHAIR-HANDOFF-TWENTY-FOURTH.md` whole (every entry naming SEARCH), SEARCH 2's
+   seating message (filed by the chair under `docs/chair/2026-12-19/twenty-fourth/seats/`) and this STATE. THE GUARANTEE
+   of SEARCH 1 binds every change.
+1. `git fetch origin lane/search-words-2026-12-19` and stand at its tip; `npm ci`. Before work, fetch the record and read
+   the chair's entries newer than this STATE.
+2. WHAT IS BUILT: SEARCH 1's pushes 1 to 4; (M21); (SF); (SB1) for services, neighbours, ties, conflicts and resource
+   chains. Their cases, by name, with `--maxWorkers=3`: `tests/ui/searchTabsFade.test.jsx` (10),
+   `tests/security/searchResultsAsPage.test.jsx` (15, about 60 s), the two search files (19 and 7); browser,
+   one at a time, traces off, through a scratch config never committed (the repository's config with `webServer`
+   undefined, `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, a dev server already up by `npm run dev --
+   --mode e2e`): `e2e/search-tabs-fade.spec.js` (4), `e2e/search-results-as-page.spec.js` (2).
+3. NEXT, IN ORDER. FIRST (SO), the one search field, as AA-6 point 6 of the chair's file and the chair's message of
+   about 02:23 UTC give it (ask the chair for that message's text if it is not filed under `seats/`): the list of fields
+   checked again first; a case that the search at the top finds what each field found (fewer is a STOP with the count);
+   the Services page's field "Search services" out in its own commit, with what goes with it named (its clear control,
+   its "Not available" and count lines, the `kind` word of `Service`, which then reads the page's folds), the found
+   service then drawn as the page's folds draw it, and `searchResultsAsPage.test.jsx`'s service reference re-aimed to the
+   folds' rows; cases re-aimed, not weakened (one searchbox on each page for each reader, at 390 and 1440). The People
+   filter goes with (SB2). THEN, each only on the chair's word: (i) THE POWERS' ROW, as the chair rules the STOP of (SB)
+   point (h); (ii) (SB2), houses and people: ONLY AFTER the chair sends the town merge's sha: one plain merge of it, pushed alone,
+   after the ancestor check the chair names; then `House` (`InstitutionsTab.jsx`) and `Person` (`NPCsTab.jsx`) exported by
+   one word each, nothing else moved inside those functions (FIXES 6 changed lines inside `Person`), what the pages build in
+   their bodies for their entries lifted into one exported function each, the renderers of `institution` and `npc`
+   re-aimed as (SB1)'s were; extend `searchResultsAsPage.test.jsx` and `search-results-as-page.spec.js` by the two kinds,
+   red first, a plant each; measure the first paint before and after (`npm run build`, then `VERIFY_DIST=1` on the two
+   guards by name); pictures old beside new.
+4. A merge into this lane only at a sha the chair names: one plain merge, pushed alone; a file that meets is a STOP.
+5. Push by `git push origin HEAD:refs/heads/lane/search-words-2026-12-19` (the hook runs the lane gates, about four minutes;
+   write no file in the tree while it runs), the sha sent to the chair. NO PULL REQUEST, EVER.
