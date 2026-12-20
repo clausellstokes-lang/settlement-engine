@@ -7,8 +7,6 @@ import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { tokenCase } from '../labelLadder.js';
 import { Ts } from '../tabConstants';
 import { useStore } from '../../../store/index.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
-import Button from '../../primitives/Button.jsx';
 import InstitutionLink from '../../primitives/InstitutionLink.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
@@ -36,8 +34,9 @@ import { computeChainDepthMap } from '../tabHelpers';
  * NOTHING OF THIS TAB WAS SHOWN TO THE OWNER, so no form is invented: each category is a fold as the Economics twin carries
  * one (SectionFold, open on first paint as the live category opens); each service an entry as the Institutions twin draws a
  * house (its name the lead-in, its status the clerk's word, its description, its provider's live link and its need
- * beneath). The search keeps the live field in the kit's ruled slip. Every part is handed what the live tab hands the same
- * part, field by field (the chair's E-27 (P1)).
+ * beneath). The page draws no field of its own: the dossier's one search finds its rows (the owner's word of 02:22 UTC on
+ * 2026-12-20, AA-8 point 6). Every part is handed what the live tab hands the same part, field by field (the chair's E-27
+ * (P1)).
  */
 
 /**
@@ -62,10 +61,6 @@ export function serviceChainDepthMap(settlement) {
   });
   return serviceChainDepth;
 }
-
-/** A control as plain marks (the proving Economics tab's AS_WORDS): a box round a mark is a pill. */
-const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
-  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined });
 
 /** DS-SUP-3's position, bound once and spelled once, as the live tab binds it (drawn at two places). */
 const CATALOG_MOUNT = 'services.catalogStanding';
@@ -142,9 +137,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const audience = publicDossier || playerView ? 'player' : 'owner';
   const entries = useMemo(() => serviceEntriesOf(settlement, audience, storedServices), [storedServices, settlement, audience]);
   const services = entries.services;
-  const [search, setSearch] = useState('');
   const [closed, setClosed] = useState(() => new Set());
-  const mobile = useIsMobile(); // the field's placeholder only, as the live tab words it by width
   const root = useRef(null);
   const { hasServices } = entries;
   // A FOLD'S STATE, READ FROM THE PAGE: each category is a <details>; its toggle (which does not bubble) is caught on the
@@ -178,8 +171,6 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Forge a settlement to see available services.</p></Surface>;
 
   const { b, sets } = entries;
-  const query = search.trim().toLowerCase();
-  const results = query ? b.allServices.filter((s) => s.text.includes(query)) : null;
   const rowAudience = publicDossier ? 'reader' : 'owner';
   const deskProse = economyDeskRead(settlement, { publicDossier, playerView, publicSite: 'economy:services', tier: settlement?.tier, impairedInstitution: b.impairedInstitution });
   const plan = impactPlanOf(services, b.catOrder, (cat) => !closed.has(cat), sets, b.cmp);
@@ -194,22 +185,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
           {b.hasCustom && <span className="lk-services-hint">custom content</span>}
         </div>
         {b.ordinaryLine && <p className="lk-services-line lk-i" data-testid="services-ordinary-times">{b.ordinaryLine}</p>}
-        <div className="lk-services-search">
-          <input className="lk-search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search services"
-            placeholder={mobile ? 'Search services, "healing", "horse"…' : 'Search services, "healing", "horse", "fence", "wizard"…'} />
-          {/* The live clear control draws lucide's X as a picture (no character); a new direct import is refused
-              (lucideTotality), so the bill's sheet draws the mark, as a fold's marker is drawn and never printed. */}
-          {search && <Button type="button" variant="ghost" className="lk-services-clear" style={AS_WORDS} aria-label="Clear search" title="Clear search" onClick={() => setSearch('')} />}
-        </div>
-        {results !== null && (results.length === 0
-          ? <p className="lk-services-line"><strong>Not available.</strong>{b.missing.length > 0 && <span> Missing categories: {missingWords}.</span>}</p>
-          : <>
-              <p className="lk-services-line">✓ {results.length} result{results.length !== 1 ? 's' : ''} found</p>
-              {results.map((r, i) => (
-                <Service key={i} svc={b.shown(r.svc)} isCriminal={r.cat === 'criminal'} sets={sets} settlement={settlement} impactShown={false} audience={rowAudience} kind={Ts[r.cat]?.label} />
-              ))}
-            </>)}
-        {!query && <>
+        <>
           {b.missing.length > 0 && <p className="lk-services-line"><strong>Not available for a {b.tier}:</strong> {missingWords}.</p>}
           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.catalogStanding]} />
           {b.catOrder.map((cat) => {
@@ -236,7 +212,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
               </div>
             );
           })}
-        </>}
+        </>
         <EconomyFreshnessNote settlement={settlement} variant="catalog" />
       </div>
     </Surface>

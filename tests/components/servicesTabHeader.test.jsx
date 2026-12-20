@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * servicesTabHeader.test.jsx — the Services tab's counts strip and its search
- * field, at both widths.
+ * servicesTabHeader.test.jsx — the Services tab's counts strip, and (since the
+ * owner's word of 02:22 UTC on 2026-12-20) the absence of a field of its own, at
+ * both widths.
  *
  * Two phone-legibility repairs (2026-09-18):
  *   • the counts strip's two spans were separated by MARGIN ALONE, so the strip
@@ -70,22 +71,22 @@ describe('ServicesTab — the header strip', () => {
   });
 });
 
-describe('ServicesTab — the search placeholder', () => {
-  it('names four examples on a desktop field', async () => {
-    installMatchMedia(false);
-    await renderServices();
-    const field = screen.getByLabelText('Search services');
-    expect(field.getAttribute('placeholder')).toBe(
-      'Search services, "healing", "horse", "fence", "wizard"…',
-    );
-  });
-
-  it('names two on a phone field, where four are clipped mid-word', async () => {
-    installMatchMedia(true);
-    await renderServices();
-    const field = screen.getByLabelText('Search services');
-    expect(field.getAttribute('placeholder')).toBe('Search services, "healing", "horse"…');
-    // The accessible name is the same at both widths, so nothing is lost.
-    expect(field.getAttribute('aria-label')).toBe('Search services');
-  });
+// THE PAGE'S OWN FIELD LEFT (the owner's word of 02:22 UTC on 2026-12-20, AA-8 point 6: "the search bar at the top should
+// now be the only search bar in the entire dossier"). The two cases that pinned its placeholder at each width are re-aimed
+// to its absence at each width, and to the page printing every row there, which the field no longer narrows.
+describe('ServicesTab — no field of its own, at either width', () => {
+  for (const [width, phone] of [['a desktop', false], ['a phone', true]]) {
+    it(`draws no field and prints every row, on ${width}`, async () => {
+      installMatchMedia(phone);
+      const { container } = await renderServices();
+      expect(container.querySelector('input'), 'a field on the Services page').toBeNull();
+      expect(screen.queryByLabelText('Search services')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
+      const rows = [...container.querySelectorAll('[data-testid="service-row"]')].map((el) => el.textContent);
+      for (const name of ['Herbalist', 'Bonesetter', 'Farrier', 'Common room']) {
+        expect(rows.some((t) => t.includes(name)), `the row "${name}" is printed`).toBe(true);
+      }
+      expect(rows).toHaveLength(4);
+    });
+  }
 });

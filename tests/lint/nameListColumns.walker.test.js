@@ -135,9 +135,6 @@ const RULED = Object.freeze({
     + 'heard-how-long-ago tail.',
   'src/components/new/tabs/WarTab.jsx :: doc.successionLines':
     'prose — the treaty\'s open-question line, a full sentence inside the document card.',
-  'src/components/new/tabs/ServicesTab.jsx :: results':
-    'prose — a service entry (its own description sentence and impairment reason) with the '
-    + 'category word beside it (the search\'s hits; the old tab\'s `searchResults`, renamed at the switch, T-19).',
   'src/components/new/tabs/ServicesTab.jsx :: segments':
     'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 

@@ -6,7 +6,6 @@ import { ClerksWord, Fold, GroupLabel, SectionHead, Verb, labelWords } from '../
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
-import Button from '../../primitives/Button.jsx';
 import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { EditableText } from '../../primitives/EditableText.jsx';
@@ -22,7 +21,7 @@ import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { slugify } from '../../../kernel/slugify.js';
-import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
+import { durableIdOf, groupsOf, personOf, pinKeyOf, uniqueIndexOf } from './peopleView.js';
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT TABS 1, unit (1), by the kit's recipe): each person's marks and each of its fields'
 // words through the kit; inert on every other page (editKit/EditKitContext.jsx).
 import PartMarks, { FieldWords, SecretEye, useFieldStands } from '../../editKit/PartMarks.jsx';
@@ -43,7 +42,7 @@ const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
  * the page is handed, and printed on the owner's page alone; on a players' page a card prints no ties (E-70 point 7 (f)).
  *
  * THE FORMS: the head is the kit's section head with the "?" and the live help, the pinned tally a clerk's word, Reroll the
- * kit's verb; the search the live field in the kit's ruled slip; a group the kit's group label with its count, never a fold,
+ * kit's verb; no field of its own (the dossier's one search finds its people, the owner's word of 02:22 UTC on 2026-12-20); a group the kit's group label with its count, never a fold,
  * its address `groupAddressOf(label)`; a card one entry in the kit's small fold, shut at first paint, its lead "Name, role ·
  * house · standing" with the pin the kit's verb at its end, the house's mark and the person's own quote beneath (no byline
  * on a person's own card: E-83 ruling 1); opened, run-in lines whose labels end in the owner's one colon where their value
@@ -54,10 +53,6 @@ const PARTS_DOT = <><span className="lk-people-dot">{' ·'}</span>{' '}</>;
 
 /** A group's own address, built from the label the page prints. @param {string} label */
 export const groupAddressOf = (label) => `people-group-${slugify(label)}`;
-
-/** A control as plain marks (the proving Services tab's AS_WORDS): a box round a mark is a pill. */
-const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
-  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined });
 
 /** The live tally's title and the pin's two titles, word for word. */
 const TALLY_TITLE = 'Pinned NPCs are protected from AI rewrites. Their goal and secret won\'t be rewritten.';
@@ -242,7 +237,6 @@ export function peoplePageOf(npcs, settlement, { publicDossier = false, playerVi
 
 export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedIds, onTogglePin, canAuthorNpc = false,
   saveId = null, playerView = false, publicDossier = false, placeNames = null }) {
-  const [search, setSearch] = useState('');
   const root = useRef(null);
   const { reader, town, names, groups } = useMemo(() => peoplePageOf(npcs, settlement, { publicDossier, playerView, placeNames }), [npcs, settlement, publicDossier, playerView, placeNames]);
   const pinnedCount = pinnedIds instanceof Set ? pinnedIds.size : 0;
@@ -256,7 +250,6 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
       </Surface>
     );
   }
-  const q = search.trim().toLowerCase();
   return (
     <Surface as="article" className="lk-page lk-people-page">
       <div ref={root}>
@@ -266,13 +259,8 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
           {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
           {onRerollNPCs && <DieMark label="Regenerate NPCs" onPress={onRerollNPCs} />}
         </div>
-        <div className="lk-people-search">
-          <input className="lk-search" value={search} onChange={(e) => setSearch(e.target.value)}
-            aria-label="Filter by name, role, or power" placeholder="Filter by name, role, or power…" />
-          {search && <Button type="button" variant="ghost" className="lk-people-clear" style={{ ...AS_WORDS, borderRadius: 0 }} aria-label="Clear filter" title="Clear filter" onClick={() => setSearch('')}>Clear</Button>}
-        </div>
         {groups.map(({ label, members }) => {
-          const shown = members.filter((npc) => matchesSearch(npc, q));
+          const shown = members;
           if (!shown.length) return null;
           return (
             <div key={label} className="lk-people-group">
@@ -284,7 +272,7 @@ export function NPCsTab({ npcs, onRerollNPCs, settlement, narrativeNote, pinnedI
             </div>
           );
         })}
-        <NameOnlyCards kind="npc" cards={npcs} keep={(npc) => matchesSearch(npc, q)} className="lk-people-person" />
+        <NameOnlyCards kind="npc" cards={npcs} className="lk-people-person" />
         {unaffiliates}
       </div>
     </Surface>
