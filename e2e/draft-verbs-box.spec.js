@@ -8,6 +8,9 @@
  * (2) EACH DOES FROM THE BOX WHAT IT DID IN THE BAR: the drawer opens over the page; a new roll is forged; New asks before an unsaved
  *     draft is discarded, then starts afresh;
  * (3) THE BAR DRAWS NO CONTROL (DRAFT ACTIONS 8, S4, replacing "the bar keeps 'Back' alone", a quiet verb): the name and its line alone.
+ * RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 and 19:48 UTC on 2026-12-20; the chair's M-ACT (1)): the three verbs leave a made
+ * town's Actions, and nothing stands in their place. (1) reaches the save and finds none of the three; (2) finds none of them and no
+ * drawer; its forge and its question come back pressing the top bar's Forge with M-ACT (3), where that road is built.
  */
 import { test, expect } from '@playwright/test';
 
@@ -15,7 +18,8 @@ const FREE = {
   user: { id: 'mock-draft-verbs', email: 'maker@example.test', user_metadata: {} }, session: { access_token: 'mock-token' },
   tier: 'free', role: 'user', displayName: 'Maker', isFounder: false, needsVerification: false, emailNotifications: true,
 };
-const ACTIONS = ['Save to Library', 'How it was made', 'Forge again', 'Start over'];
+const ACTIONS = ['Save to Library'];
+const GONE = ['How it was made', 'Forge again', 'Start over', 'Change settings', 'Edit', 'Sign in to forge again'];
 
 async function madeDraft(page, viewport, auth = FREE) {
   await page.setViewportSize(viewport);
@@ -37,6 +41,7 @@ async function eachReached(page, holder, label) {
     await c.scrollIntoViewIfNeeded();
     expect(await topmost(c), `${label}: "${words}" is topmost at its centre`).toBe(true);
   }
+  for (const words of GONE) await expect(page.locator(holder).getByRole('button', { name: words, exact: true }), `${label}: no "${words}"`).toHaveCount(0);
 }
 test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
   test.beforeEach(async ({}, testInfo) => {
@@ -74,29 +79,12 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     });
   }
 
-  test('(2) at 1,440 each verb does from the box what it did in the bar', async ({ page }) => {
+  test('(2) at 1,440 none of the three verbs stands in the box, and no drawer opens', async ({ page }) => {
     await madeDraft(page, { width: 1440, height: 900 });
     const actions = page.locator('aside.lk-dr .lk-dr__actions');
-    // the drawer: it opens over the page, whole inside the window, the topmost element at its centre
-    await actions.getByRole('button', { name: 'How it was made', exact: true }).click();
-    const drawer = page.getByRole('dialog', { name: 'How it was made' });
-    await expect(drawer).toBeVisible();
-    // the drawer slides in from the window's edge, as it did from the bar: measured once it has come to rest
-    await expect.poll(() => drawer.evaluate((el) => getComputedStyle(el).transform === 'none' || /^matrix\(1, 0, 0, 1, 0, 0\)$/.test(getComputedStyle(el).transform))).toBe(true);
-    expect(await topmost(drawer), 'the drawer is topmost at its centre').toBe(true);
-    const r = await drawer.evaluate((el) => { const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: innerWidth, h: innerHeight }; });
-    expect(r.l >= -1 && r.t >= -1 && r.r <= r.w + 1 && r.b <= r.h + 1, `the drawer whole inside the window: ${JSON.stringify(r)}`).toBe(true);
-    await page.keyboard.press('Escape');
-    await expect(drawer).toBeHidden();
-    // a new roll: the town on the page is replaced
-    const before = await page.locator('[role="tabpanel"]').innerText();
-    await actions.getByRole('button', { name: 'Forge again', exact: true }).click();
-    await expect.poll(async () => (await page.locator('[role="tabpanel"]').innerText()) !== before, { timeout: 40_000 }).toBe(true);
-    // New: an unsaved draft of a signed-in maker asks first; confirmed, Create starts afresh
-    await actions.getByRole('button', { name: 'Start over', exact: true }).click();
-    await expect(page.getByText('Leave this draft?')).toBeVisible();
-    await page.getByRole('button', { name: 'Discard and start new' }).click();
-    await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 20_000 });
+    await expect(actions.getByRole('button', { name: 'Save to Library', exact: true }), 'positive control: the actions are drawn').toBeVisible();
+    for (const words of GONE) await expect(page.getByRole('button', { name: words, exact: true }), `no "${words}" on the page`).toHaveCount(0);
+    await expect(page.getByRole('dialog', { name: 'How it was made' })).toHaveCount(0);
   });
 
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {

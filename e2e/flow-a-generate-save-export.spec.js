@@ -32,7 +32,8 @@ async function waitForDossier(page) {
   // the supported skip affordance, then the dossier chrome gives us a stable
   // signal that generation has completed and the lazy view has mounted.
   await page.keyboard.press('Escape').catch(() => {});
-  await expect(page.getByRole('button', { name: /^\s*Start over\s*$/ }).first()).toBeVisible({ timeout: 30_000 });
+  // RE-AIMED BY POP-UPS 2 (the chair's M-ACT (1)): "Start over" leaves a made town's Actions; the save's line is the signal.
+  await expect(page.locator('[data-draft-action="save"]').first()).toBeAttached({ timeout: 30_000 });
   await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
 }
@@ -154,50 +155,25 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     expect(parsed.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  test('pipeline rail is visible after generation (How it was made)', async ({ page }) => {
+  // RE-AIMED BY POP-UPS 2 (the owner's word of 19:48 UTC on 2026-12-20; the chair's M-ACT (2)): "How it was made" leaves every page.
+  test('after generation no "How it was made" is drawn', async ({ page }) => {
     await waitForHero(page);
     await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
-    // The drawer's trigger names it: "How it was made" (the nineteenth chair's row D1).
-    const railSignal = page.locator('text=/how it was made/i').first();
-    await expect(railSignal).toBeVisible({ timeout: 15_000 });
+    await expect(dossierMeta(page), 'positive control: the dossier stands').toBeVisible();
+    await expect(page.getByRole('button', { name: /how it was made/i })).toHaveCount(0);
   });
 
-  test('"New" button after generation returns to a fresh state', async ({ page }) => {
+  test('after generation no "Start over"; the top bar\'s Forge stands', async ({ page }) => {
     await waitForHero(page);
     await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
-    // The wizard's "Start over" button (once "New Draft") (the toolbar utility control). Be
-    // tolerant of leading/trailing whitespace.
-    const newBtn = page.getByRole('button', { name: /^\s*Start over\s*$/ }).first();
-    // If the wizard variant doesn't render the inline New button (rare —
-    // it should always render post-generation for the anon path), fall
-    // back to the wizard's chrome "New" entry. Either way, we just want
-    // to confirm a path back to a fresh state exists.
-    if (await newBtn.isVisible().catch(() => false)) {
-      await newBtn.click();
-      await page.waitForTimeout(500);
-      // Fresh state: either hero re-mounts OR wizard mode picker shows.
-      await expect.poll(async () => {
-        const heroVisible = await page
-          .getByLabel('Make a settlement')
-          .isVisible()
-          .catch(() => false);
-        const configVisible = await page
-          .getByText(/^Basic$|^Advanced$|General Configuration|New settlement/i)
-          .first()
-          .isVisible()
-          .catch(() => false);
-        return heroVisible || configVisible;
-      }, { timeout: 10_000 }).toBe(true);
-    } else {
-      // No inline New button. The "Back to configuration" button (Back
-      // arrow) should still work as the path home.
-      const backBtn = page.getByRole('button', { name: /Back/i }).first();
-      await expect(backBtn).toBeVisible();
-    }
+    // RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 UTC on 2026-12-20; the chair's M-ACT (1)): "Start over" leaves a made
+    // town's Actions; the way back is the top bar's Forge, pressed here once M-ACT (3) builds its road.
+    await expect(page.getByRole('button', { name: /^\s*Start over\s*$/ })).toHaveCount(0);
+    await expect(page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge' }).first(), 'the top bar\'s Forge stands').toBeVisible();
   });
 
   test('anonymous user does NOT see the inline Save button (auth-gated)', async ({ page }) => {

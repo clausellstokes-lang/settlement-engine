@@ -175,41 +175,42 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const { words, help, disabled, line } = lineOf(b);
     return { words, help, disabled, line };
   });
-  test('after the save, the purchase and the export, in the bar\'s order: each a plain line with the bar\'s words and titles', async () => {
+  // RE-AIMED BY POP-UPS 2 (the owner's words of 19:43 and 19:48 UTC on 2026-12-20; the chair's M-ACT (1)): the three verbs, with
+  // "Change settings", "Edit" and "Sign in to forge again", are drawn in a made town's Actions no more, and nothing stands in
+  // their place.
+  const GONE = ['How it was made', 'Forge again', 'Start over', 'Change settings', 'Edit', 'Sign in to forge again'];
+  test('after the save, the purchase and the export: none of the bar\'s three verbs is drawn, nor anything in their place', async () => {
     const k = { tier: 'free', canSave: true, saveId: 'save-1' };
     setStore(k);
-    const { container, findByRole } = await mount(railOf(k, draftOf(k, { handleGenerate: vi.fn(), generating: false, handleNewSettlement: vi.fn() })));
-    await findByRole('button', { name: 'How it was made' });
+    const { container } = await mount(railOf(k, draftOf(k, { handleGenerate: vi.fn(), generating: false, handleNewSettlement: vi.fn(), handleBack: vi.fn() })));
     const drawn = verbsOf(container);
-    expect(drawn.slice(-3)).toEqual([
-      { words: 'How it was made', help: null, disabled: false, line: true },
-      { words: 'Forge again', help: 'The same settings, a new draft. The current draft is discarded.', disabled: false, line: true },
-      { words: 'Start over', help: 'Back to the start of Forge. The current draft is discarded.', disabled: false, line: true },
-    ]);
+    expect(drawn.map((d) => d.words).filter((w) => GONE.includes(w))).toEqual([]);
+    expect([...container.querySelectorAll('.lk-dr__actions [data-draft-action]')].map((li) => li.getAttribute('data-draft-action'))
+      .filter((id) => ['made', 'forge', 'new', 'settings', 'edit'].includes(id))).toEqual([]);
     // the draft is the active saved settlement (`activeSaveId` 'save-1'): its save is not offered again (the chair's message of 17:09)
     expect(drawn[0].words, 'the save stays first').toBe('Saved to Library');
     expect(drawn[0].disabled).toBe(true);
-    // anchored: the same box's lines are asserted above, word by word, on this render
+    // anchored: the same box's lines are read above, on this render
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
   });
-  test('each does what it did in the bar: the drawer opens; forging calls the roll and reads busy; New calls the exit', async () => {
+  test('nothing in the Actions forges, starts over or opens "How it was made"', async () => {
     const k = { tier: 'free', canSave: true };
     const roll = vi.fn(); const exit = vi.fn();
     setStore(k);
     const first = await mount(railOf(k, draftOf(k, { handleGenerate: roll, generating: false, handleNewSettlement: exit })));
-    const forge = first.getByRole('button', { name: 'Forge again' });
-    await act(async () => { fireEvent.click(forge); });
-    expect(roll).toHaveBeenCalledTimes(1);
-    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'Start over' })); });
-    expect(exit).toHaveBeenCalledTimes(1);
-    await act(async () => { fireEvent.click(await first.findByRole('button', { name: 'How it was made' })); });
-    expect(first.getByRole('dialog', { name: 'How it was made' })).toBeTruthy();
+    for (const name of GONE) expect(first.queryByRole('button', { name }), name).toBeNull();
+    expect(first.queryByRole('dialog', { name: 'How it was made' })).toBeNull();
+    for (const b of first.container.querySelectorAll('.lk-dr__actions [data-draft-action] .lk-act__press')) {
+      if (b.textContent.includes('Save') || b.textContent.includes('Saved')) continue;
+      await act(async () => { fireEvent.click(b); });
+    }
+    expect(roll).not.toHaveBeenCalled();
+    expect(exit).not.toHaveBeenCalled();
     cleanup();
     setStore(k);
     const busy = await mount(railOf(k, draftOf(k, { handleGenerate: roll, generating: true, handleNewSettlement: exit })));
-    const b = busy.getByRole('button', { name: 'Forge again' });
-    expect(textOf(b)).toBe('Forging\u2026');
-    expect(b.disabled).toBe(true);
+    expect(busy.queryByRole('button', { name: 'Forge again' })).toBeNull();
+    expect(busy.queryByRole('button', { name: 'Forging\u2026' })).toBeNull();
   });
 });
 

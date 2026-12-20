@@ -1,10 +1,17 @@
 # POP-UPS lane STATE (`lane/pop-ups-2026-12-20`)
 
-Seat: POP-UPS 1, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL). Seating message: point 5
-of it is the start file (filed by the chair as `seats/SEAT-POP-UPS-1.txt`). Base:
-`423a5ad83139913a15e21a9d7e52449c5321759e` (the combined copy), checked clean at seating.
+Seat: POP-UPS 2, a builder of the twenty-fourth chair (session_01ACmDYWor3EuP2bx3xG75fL), the successor of POP-UPS 1 on this
+lane, seated at `62b846923952d211b7450f559c3425acc9249d5b` (checked letter for letter). Its seating message's point 5 is its order
+(filed by the chair as `seats/SEAT-POP-UPS-2.txt` when it files it). Base: `423a5ad83139913a15e21a9d7e52449c5321759e` (the
+combined copy).
 
-## WHERE IT STANDS (written 20:14 UTC on 2026-12-20)
+## WHERE IT STANDS (POP-UPS 2, written 20:46 UTC on 2026-12-20)
+
+M-ACT (1) AND (2)'S GALLERY LINE BUILT, in one commit pushed alone (below, "M-ACT (1) AND (2) GALLERY: WHAT WAS BUILT"). NEXT: wait
+for the chair to name the combined copy's next tip (FIFTH JOIN 20's merge of `918bfb8d` and `9c717e32`), then the order of the
+RESUME PLAN from "THEN" on.
+
+## WHERE IT STOOD AT POP-UPS 1'S CLOSE (written 20:14 UTC on 2026-12-20)
 
 POP-UPS 1 CLOSES HERE at its context line (COMMON point 11): M-ACT is read and recorded in the RESUME PLAN, nothing of it
 built; the next seat starts there.
@@ -63,7 +70,7 @@ to the form (signed out: after the question). No pictures from the seat. (7) One
 stays LAST. ALSO (20:09): `tests/components/libraryDetailNoApplyRegenerate.test.js` is changed by `918bfb8d` too: settle it
 at the merge, every assertion of both kept.
 
-ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now); then at the chair's merge sha: the plain merge, Q1, M-ACT (2
+ORDER FOR A SUCCESSOR: M-ACT (1)+(2 Gallery) first (free now): BUILT AND PUSHED BY POP-UPS 2; then at the chair's merge sha: the plain merge, Q1, M-ACT (2
 shared mount)+(3), N2, N3; then N4, N6; then units (7), (5), (4), (6), (8) by the ruling of 19:43.
 
 NOW: unit (2)'s first part is pushed (`5125390a`: Q14, Q15); unit (3)'s N1 is pushed after it. OPEN IN UNIT (3), each read in
@@ -81,13 +88,66 @@ plainly; then Q1 (`src/components/GenerateWizard.jsx:635`, "Leave this draft?") 
 `e2e/questions-in-place.spec.js`; then units (3), (7), (5), (4), (6), (8) by the ruling above.
 
 1. Fetch `lane/pop-ups-2026-12-20`; its tip must be the commit that carries this file. Read COMMON (twentieth, then
-   twenty-first to twenty-fourth), the seat file `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-POP-UPS-1.txt` on the
-   record, then the chair's file `CHAIR-HANDOFF-TWENTY-FOURTH.md` for entries newer than AA-18 that name POP-UPS.
+   twenty-first to twenty-fourth), the seat files `docs/chair/2026-12-19/twenty-fourth/seats/SEAT-POP-UPS-1.txt` and
+   `SEAT-POP-UPS-2.txt` on the record (where not yet filed, your own seating message), then the chair's file
+   `CHAIR-HANDOFF-TWENTY-FOURTH.md` for entries newer than AA-18 that name POP-UPS (none stood at 20:20 UTC).
+   M-ACT (3)'S COMMIT OWES THE FLOW HALVES set down under "M-ACT (1) AND (2) GALLERY" below: each case that pressed "Start over",
+   "Forge again" or "Change settings" and was re-aimed to their absence gets its flow back pressing the top bar's Forge.
 2. If no ruling on M-POP stands there: wait for it (build nothing).
 3. If it stands: plain merge of the combined copy at the sha the ruling names, then the units in the ruling's order
    (the plan's order otherwise: (2), (3), (7), (5), (4), (6), (8) last), each red first, browser case at 1440x900 and
    820x1180 finding no layer above the page, `tests/ui/dossier.smoke.test.jsx` run by name before each push that
    changes the dossier, each pushed alone with its sha told to the chair in one line.
+
+## M-ACT (1) AND (2) GALLERY: WHAT WAS BUILT (POP-UPS 2)
+
+- `src/components/organic/DraftActions.jsx`: a made town's Actions draw the save, Share (a just-saved draft a signed-in maker can
+  share), the purchase (switched off) and the export, and nothing else: "Edit" (signed out), "How it was made", "Forge again" and
+  "Sign in to forge again", "Change settings" and "Start over" are drawn no more, for every visitor and tier, at every width, and
+  nothing stands in their place. The imports they alone used are dropped (`ForgeAgain`, `NewDraft`, `anonAtCap`, the lazy drawer);
+  the head comment says so. Create still hands `handleGenerate`, `handleNewSettlement`, `handleBack` and `generating`
+  (`GenerateWizard.jsx`, changed by `9c717e32`, untouched): they are read no more here.
+- `src/components/gallery/GalleryDetail.jsx`: the visitor's line is Import (where allowed), Like, Copy link, Report apart; the
+  "How it was made" line and its lazy drawer and `SimLine` are gone from the file.
+- WORDS: none changed; six lines cut from a made town's Actions and one from the Gallery visitor's line, old beside new:
+  OLD (signed in, from the form) "Save to Library, Export, How it was made, Forge again, Change settings, Start over"; NEW "Save to
+  Library, Export" (Share after a save). OLD (signed out) "Save to Library, Edit, How it was made, Sign in to forge again / Forge
+  again, Start over"; NEW "Save to Library". OLD (Gallery) "Import, Like, Copy link, How it was made, Report"; NEW "Import, Like,
+  Copy link, Report".
+- RED FIRST: the re-aimed unit cases below, run on a clean worktree of `62b84692`: 9 of 9 red. PLANT: a "Forge again" line put back
+  in the Actions and a "How it was made" line in the Gallery's: 7 of 7 red; taken out, sha256 of both files equal.
+- BROWSER (scratch config outside the tree, the container's browser, traces off): NEW `e2e/made-town-actions.spec.js`, 9 of 9
+  green at 1440x900, 820x1180 and 390x844 (a made town's Actions, signed out and signed in, hold none of the six lines, the save
+  among them; the Gallery visitor's page draws no "How it was made"); with the base's two files under the same server, 9 of 9 red.
+- RUN BY NAME, green: `tests/ui/dossier.smoke.test.jsx` and every unit reader of the chair's list (createWorkflowRail,
+  dossierRegenerateRefusal, draftActionsInTheBox, libraryDetailNoApplyRegenerate, simulationDrawerPresentation, wordsBuildC.pins,
+  anonGenCounter, refusalNoticeCoverage.walker, security/editPagePreview, anonOneForgeADay, createModeAsksBeforeDiscard,
+  draftForgeAgainSignedOut, galleryVisitorGuarantee, wizardBackOrigin, wizardOutputToolbar, bottomAnchoredChrome.walker,
+  a11yNavigationWiring, paperEdge) and the readers of either file's source (galleryPageErrorBoundary, tierWord.census,
+  galleryCountWords, partyLivePrintedOnly, launchPillHostWrap.walker, premiumGateSingleSource, dossierBarOneRow,
+  galleryDetailRestore, galleryGoneRoads, galleryImportHidden, galleryNotOpenPage, makerCommunity, partyLiveInPlace).
+- RED ON THE BASE TOO, NOT THIS UNIT'S (the same cases and the same errors on a clean worktree of `62b84692`):
+  `tests/design/deepCraftKillList.test.js` (borderRadius 45 > 44, rgbaLiterals), `tests/components/pdfCureRoutes3.test.jsx` (its
+  `OutputContainer.jsx` line), `tests/components/launchLock.upsells.test.jsx` (GalleryDetail's Import (premium) step),
+  `tests/lib/terrainReaderRouting.test.jsx` (2), `tests/lint/terrainReadSingleSource.test.js` (GalleryDetail's terrain receivers),
+  `tests/ui/partyLinkView.test.jsx` (the listed page's chrome).
+- BROWSER, the re-aimed specs (the scratch config): `e2e/draft-verbs-box.spec.js`, `e2e/change-settings-line.spec.js`,
+  `e2e/flow-a-generate-save-export.spec.js`, `e2e/draft-bar-name-first.spec.js` whole, green; `e2e/draft-actions-box.spec.js`
+  green but (5); `e2e/box-action-lines.spec.js` (R2) and both (R5) green; `e2e/phone-horizontal-overflow.spec.js` SIM-FOCUS green.
+  RED ON THE BASE TOO, NOT THIS UNIT'S (run with the base's files under the same server): `e2e/box-action-lines.spec.js` at 1440
+  and at 1920 (the saved page's actions not found) and (R3); `e2e/draft-actions-box.spec.js` (5) (the site's header over the
+  export's sheet at 10 and 40 px; red twice on the base, once green there in a mixed run); `e2e/draft-share-line.spec.js` (2, the
+  saved page); `e2e/sharing-jump-field-phone.spec.js` (Edit mode not on for the maker).
+- THE FLOW HALVES OWED TO M-ACT (3) (a choice, for striking): the top bar's Forge on a made town does nothing today (`App.jsx`
+  `handleNavClick` sets the view it is already on), so a flow that pressed "Start over", "Forge again" or "Change settings" cannot
+  yet be re-aimed to press it. In this commit those flows find the lines absent; M-ACT (3)'s commit re-aims them to the top bar's
+  Forge: `e2e/draft-verbs-box.spec.js` (2) (the question "Leave this draft?" and a fresh start), `e2e/change-settings-line.spec.js`
+  (the form back with its settings kept: the measure (3) names), `e2e/flow-a-generate-save-export.spec.js` (a fresh state),
+  `tests/components/draftActionsInTheBox.test.jsx` "nothing in the Actions forges".
+- FOR THE CLEANUP LIST (undrawn, no file deleted): `generate/WizardOutputToolbar.jsx` `ForgeAgain` and `NewDraft`; in
+  `organic/DraftActions.jsx` `CHANGE_SETTINGS`, `CHANGE_SETTINGS_HINT`, `SIGN_IN_TO_FORGE`, `SIGN_IN_TO_FORGE_HINT`;
+  `dossier/SimulationDrawer.jsx` (still mounted by `dossier/PublicSimulationBand.jsx` on the shared pages until M-ACT (2)'s
+  shared-page commit, and by `DossierActionBand.jsx`, drawn on no live page).
 
 ## M-POP: THE MEASURE
 
@@ -303,9 +363,42 @@ NOT POP-UPS, counted out: `App.jsx:861` (the corner's Back to top and Jump to bo
   `/confirmLabel="Regenerate"/`. NEW, it matches `/confirmLabel: 'Regenerate'/` (the answer handed as the question's
   prop). KEPT: the bookmark's answer is "Regenerate".
 
+- M-ACT (1) AND (2) GALLERY (POP-UPS 2), each a line's presence re-aimed to its absence, every other assertion kept in meaning:
+  - `tests/ui/draftForgeAgainSignedOut.test.jsx` (3): OLD "Sign in to forge again" with its note opens the sign-in; "Forge again"
+    before the day is spent and signed in. NEW neither line and no note, in every state; KEPT: nothing in the Actions forges.
+  - `tests/components/draftActionsInTheBox.test.jsx` THE DARK BAR'S THREE VERBS (2): OLD the three verbs after the export with their
+    words and hints; each forges, starts over, opens the drawer; busy reads "Forging...". NEW none of the six lines nor their
+    `data-draft-action`; no press in the Actions forges or starts over; no drawer; no busy forge line. KEPT: the save first and
+    inert once saved; no drawn mark before a verb.
+  - `tests/ui/galleryVisitorGuarantee.test.jsx` (2): OLD the visitor's actions end "Copy link, How it was made, Report"; NEW "Copy
+    link, Report". KEPT: the order, the like's mark, Report apart, the count.
+  - `tests/components/pdfCureRoutes3.test.jsx` the players' surface: OLD DraftActions mounts the drawer as a box verb; NEW it mounts
+    no drawer. KEPT: every other line (the case is red on the base by its `OutputContainer.jsx` line, not this unit's).
+  - `e2e/draft-verbs-box.spec.js`: OLD each of the save and the three verbs reached, topmost, folded and open; (2) the drawer, a new
+    roll, the question then a fresh start. NEW the save reached the same way and the six lines absent; (2) none of them and no
+    drawer (its flow owed to M-ACT (3)).
+  - `e2e/draft-actions-box.spec.js`: OLD the save (and the staff's export) then the three verbs, at the phone and in the column
+    measure; NEW the save (and export) alone, the three absent. KEPT: order, topmost, inside the column, nothing cut.
+  - `e2e/change-settings-line.spec.js` (2): OLD "Change settings" between "Forge again" and "Start over", its hint, its question and
+    the form back with its settings; on the instant forge's draft "Start over" last with its hint. NEW on both roads none of the
+    three lines nor their hints, the save drawn (the settings-kept road owed to M-ACT (3)).
+  - `e2e/box-action-lines.spec.js` (4) and (R5) at 1,440 and at 390: OLD the acting line read was "Forge again" (its hint under the
+    pointer; its underline at rest, under the pointer, on the keyboard's focus, unavailable, disabled). NEW the acting line read is
+    the saved draft's "Share" (its hint "List it in the Gallery, or make a link for your players."), "Forge again" found absent; at
+    390 the save is pressed first so the menu holds "Share", and the menu's positive control counts more than one line (was more
+    than two: the menu holds the saved line and "Share" now). (R2): OLD the measure copied the first line with a help mark of the
+    unsaved draft's box; NEW the draft is saved first, so the line copied is "Share"'s. KEPT: every reading of the line's look.
+  - `e2e/flow-a-generate-save-export.spec.js`: OLD the dossier's signal was "Start over" seen; "How it was made" seen; "Start over"
+    pressed back to a fresh state. NEW the signal is the save's line; no "How it was made"; no "Start over" and the top bar's Forge
+    stands (its press owed to M-ACT (3)).
+  - `e2e/phone-horizontal-overflow.spec.js` SIM-FOCUS: OLD at 390 the keyboard reaches "How it was made" in the docked row's menu,
+    opens its panel, and the focus comes back on Escape and on its close. NEW the menu's lines stand and no such control nor panel.
+
 ## SIGNED BY THE SEAT (N-96)
 
-None.
+- `tests/lint/refusalNoticeCoverage.walker.test.js` CAP_READERS_ADMITTED: OLD, a row for `src/components/organic/DraftActions.jsx`
+  (it read the visitor counter for "Sign in to forge again"); NEW, no row. CAUSE: the file reads the counter no more (M-ACT (1)), and
+  the walker's case 4 demands a stale row be deleted. The guard is tightened, not loosened.
 
 ## CHOICES MADE, FOR STRIKING
 

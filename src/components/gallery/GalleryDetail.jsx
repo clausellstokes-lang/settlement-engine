@@ -36,10 +36,6 @@ const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
 // social chrome below.
 const PartyLinkView = React.lazy(() => import('../PartyLinkView.jsx'));
-// "How it was made" (the drawer the strip over the dossier opened) is a line of the box's actions on a visitor's page.
-const SimulationDrawer = React.lazy(() => import('../dossier/SimulationDrawer.jsx'));
-/** The drawer's own press, drawn as an action line (the drawer hands its press `onClick` and its words). */
-function SimLine({ onClick, children }) { return <ActionLine words={children} onClick={onClick} />; }
 /** A word in the sheet's case: its first letter up. */
 const sheetCase = (w) => (w ? String(w)[0].toUpperCase() + String(w).slice(1) : w);
 /** The comments' address (in the Community tab's "Comments" page). */
@@ -211,7 +207,8 @@ export default function GalleryDetail({
   const signIn = () => setAuthModalOpen?.(true);
 
   // THE BOX'S ACTIONS (X-5 point 2 (b), points 5 to 7, and its two decisions), in this order: Import (where the maker allows a
-  // copy), Like with its mark and count, Copy link, How it was made, and Report a little apart.
+  // copy), Like with its mark and count, Copy link, and Report a little apart. "How it was made" leaves every page (the owner's word
+  // of 19:48 UTC on 2026-12-20; the chair's M-ACT (2)).
   // IMPORT HIDDEN WHILE PURCHASES ARE CLOSED (EDIT PAGE 3, U5 (A); EDIT PAGE 1's start file, P4): the Import line, in every form,
   // is not drawn until purchases open, and comes back by itself when they do (read from purchasesOpen() alone).
   const first = !purchasesAreOpen ? null : importEligible && isPremium
@@ -234,11 +231,6 @@ export default function GalleryDetail({
       { id: 'gv-vote', words: <>Like<InkMark kind="thumb" className="gv-vote" /></>, state: String(votes), pressed: voted,
         disabled: !!voteBusy, label: `${voteName} (${voteCountLabel(votes)})`, onAction: signedIn ? () => onVote?.(dossier) : signIn },
       { id: 'gv-copy', words: 'Copy link', state: shared ? 'Link copied' : null, onAction: onShare },
-      { id: 'gv-made', node: (
-        <React.Suspense fallback={<ActionLine words="How it was made" disabled />}>
-          <SimulationDrawer settlement={dossier.settlement} as={SimLine} />
-        </React.Suspense>
-      ) },
       { id: 'gv-report', apart: true, node: signedIn ? (
         <GalleryReportDialog dossier={dossier} auth={auth} disabled={reportBusy} onReport={onReport}
           trigger={({ onClick, disabled }) => <ActionLine words="Report" onClick={onClick} disabled={!!disabled} />} />
