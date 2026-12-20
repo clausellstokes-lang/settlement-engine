@@ -5,8 +5,8 @@
  * so what a query finds lies inside what the typed word finds today together with what each named group's own words
  * find today, over the same enumeration for the same reader.
  *
- * Proved over every group of the table, every common word whole and with a plural's s, its beginnings (which name no
- * group, by the chair's ruling of 00:58 UTC), and the three audiences (the maker; a
+ * Proved over every group of the table, every common word whole and with an "s" added, its beginnings (which name no
+ * group, by the chair's rulings of about 00:56 and 01:14 UTC), and the three audiences (the maker; a
  * shared page, as the party link serves it; the player view) on born towns the security cases already use. Either
  * spelling of a word is the word itself: a twin finds only what the twin, typed, finds there. THE HELD ROWS take no
  * common word (the chair's ruling of 00:16 UTC on 2026-12-20, point 1).
@@ -55,7 +55,7 @@ const todayTyped = (enumeration, q) => new Set(searchQueryTwins(q).flatMap((v) =
 
 /** Every common word typed whole, folded. */
 const WHOLE = [...new Set(SEARCH_WORD_GROUPS.flatMap((g) => g.common.map(foldSearchText)))];
-/** Every query the guarantee is held for: each common word whole and with a plural's s, and its beginnings of two,
+/** Every query the guarantee is held for: each common word whole and with an "s" added, and its beginnings of two,
  *  three and four letters, which name no group. */
 const QUERIES = [...new Set(WHOLE.flatMap((f) => [f, `${f}s`, f.slice(0, 2), f.slice(0, 3), f.slice(0, 4)].map(foldSearchText)))]; // folded as the search folds a query
 
@@ -69,7 +69,7 @@ describe('SEARCH 1: a common word finds nothing its group\'s own words would not
     for (const q of WHOLE) expect(searchOwnWordsFor(q).length, q).toBeGreaterThan(0);
   });
 
-  it('every group, every common word whole, with a plural\'s s and its beginnings, three readers, four towns: what is found lies inside what the typed word and the named groups\' own words find today', () => {
+  it('every group, every common word whole, with an "s" added and its beginnings, three readers, four towns: what is found lies inside what the typed word and the named groups\' own words find today', () => {
     const leaks = [];
     let widened = 0;
     for (const t of TOWNS) {
@@ -90,9 +90,9 @@ describe('SEARCH 1: a common word finds nothing its group\'s own words would not
     expect(widened).toBeGreaterThan(0);
   }, 240000);
 
-  it('the named groups are exactly the groups of which the query is a common word, whole, a plural\'s s allowed either way', () => {
+  it('the named groups are exactly the groups of which the query is a common word, whole, or one with an "s" added', () => {
     for (const q of QUERIES) {
-      const names = (c) => c === q || `${c}s` === q || c === `${q}s`;
+      const names = (c) => c === q || `${c}s` === q;
       const own = new Set(SEARCH_WORD_GROUPS.filter((g) => g.common.some((c) => names(foldSearchText(c)))).flatMap((g) => g.own.map(foldSearchText)));
       own.delete(q);
       expect(new Set(searchOwnWordsFor(q)), q).toEqual(own);

@@ -2,7 +2,7 @@
  * SEARCH 1 (the owner's order of 2026-12-19; the chair's AA-2 point 8 (i) and its ruling of 00:16 UTC on 2026-12-20):
  * THE DOSSIER'S SEARCH FINDS A THING ALSO BY THE COMMON WORDS A PERSON AT THE TABLE TYPES FOR IT, AND STANDS WHAT IT
  * FINDS IN ORDER OF RELEVANCE.
- *   (W2) a common word typed whole (a plural's s allowed) also searches its group's own words through the one
+ *   (W2) a common word typed whole (or with an "s" added) also searches its group's own words through the one
  *        matcher, an own word counting only as whole words;
  *   (W3) from the top: the typed word in a NAME (today's four steps); an own word in a NAME or a person's role, title
  *        or office; the typed word in the text; an own word in the text. What the typed word finds today keeps its order;
@@ -107,12 +107,15 @@ describe('SEARCH 1 (W3): the order of relevance, step for step, on a town where 
     expect(found(searchDossier(town, 'forger'))).toContain('npc:Tullia Pen@1.4');
   });
 
-  it('A QUERY NAMES A GROUP ONLY AS A WHOLE COMMON WORD, a plural\'s s allowed either way (the chair\'s ruling of 00:58 UTC); a beginning names none, at any length', () => {
+  it('A QUERY NAMES A GROUP ONLY AS A WHOLE COMMON WORD, OR ONE WITH AN "s" ADDED (the chair\'s rulings of about 00:56 and 01:14 UTC); a beginning names none, at any length, nor a common word with its last "s" taken off', () => {
     const names = (q) => searchDossier(town, q).groups.flatMap((g) => g.objects.map((o) => o.names[0]));
     expect(names('forger')).toContain('Village scribe');
-    expect(names('forgers')).toContain('Village scribe'); // the query a plural of the common word
-    expect(searchOwnWordsFor('lodging')).toEqual(searchOwnWordsFor('lodgings'));
-    for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer']) expect(searchOwnWordsFor(q), q).toEqual([]);
+    expect(names('forgers')).toContain('Village scribe'); // a typed plural of a listed word
+    expect(searchOwnWordsFor('doctors')).toEqual(searchOwnWordsFor('doctor'));
+    expect(searchOwnWordsFor('doctor').length).toBeGreaterThan(0);
+    for (const q of ['fo', 'for', 'forg', 'pu', 'lodg', 'sorcer', 'new', 'pres']) expect(searchOwnWordsFor(q), q).toEqual([]);
+    expect(searchOwnWordsFor('news').length).toBeGreaterThan(0);
+    expect(searchOwnWordsFor('press').length).toBeGreaterThan(0);
     expect(searchOwnWordsFor('pub').length).toBeGreaterThan(0);
   });
 

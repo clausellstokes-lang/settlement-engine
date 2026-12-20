@@ -6,14 +6,17 @@ it finds in order of relevance. Ordered by the owner on 2026-12-19 (AA-2 point 8
 00:16 UTC on 2026-12-20 are AA-3 point 3 there. SECURITY CLASS by its guarantee. The base is the combined copy at
 `e0eddeb6f8271b5b2ffc0749d9232a018b2526d4` (merge 20, with its STATE above it). Nothing is merged into this lane.
 
-## WHERE IT STANDS (push 3, written 01:13 UTC on 2026-12-20)
+## WHERE IT STANDS (push 4, written 01:27 UTC on 2026-12-20)
 
 PUSH 1 (`ccba81ccc9a83cc6728e9bcf991e9fe5a149a515`): (W2) the match, (W3) the order, (W4) either spelling, and the
-first ten rows. PUSH 2 (this one): (W1) THE TABLE WHOLE, 113 rows and 314 common words, with its counting case; the
-first paint measured after, unchanged (`fbd563a0e3a226ba4030c544d63a51fb7285d23b`). PUSH 3 (this one): the chair's
-ruling of 00:58 UTC, which reached this seat after push 2 was pushed and so follows it: (1) a query names a group ONLY
-AS A WHOLE COMMON WORD, a plural's s allowed on either side, never by a beginning; (2) a query's mixes of twins are at
-most sixteen. THE ORDER IS BUILT WHOLE. What is left is the chair's reading and what it
+first ten rows. PUSH 2: (W1) THE TABLE WHOLE, 113 rows and 314 common words, with its counting case; the first paint
+measured after, unchanged (`fbd563a0e3a226ba4030c544d63a51fb7285d23b`). PUSH 3: the chair's ruling of about 00:56 UTC
+(its own text reads 00:58), which reached this seat after push 2 was pushed and so follows it: a query names a group
+only as a whole common word, never by a beginning; a query's mixes of twins are at most sixteen
+(`22798c2166830348aaa7167a1f6b9dddef2675fe`). PUSH 4 (this one): the chair's correction of 01:14 UTC: THE PLURAL'S S
+GOES ONE WAY ONLY (a query names a group when it is a common word, or one with an "s" added at its end; never a common
+word with its last "s" taken off, so "new" and "pres" name nothing), and the table lists the singular a person types
+(113 rows, 300 common words). THE ORDER IS BUILT WHOLE. What is left is the chair's reading and what it
 rules.
 
 ### The files (all of them this lane's own)
@@ -33,8 +36,8 @@ rules.
 1. TYPED: the folded query, and each mix of its words with their spelling twins (`searchQueryTwins`), each matched by
    the one matcher `matchScore`, the best taken. Its score is today's (5 the whole name, 4 its beginning, 3 a word of
    it, 2 anywhere in it, 1 the text).
-2. NAMED GROUPS: every row of which the query (or a twin) is a common word, whole, a plural's s allowed on either
-   side ("forgers" names the row of "forger"). A query that is only part of a common word names no group ("forge"
+2. NAMED GROUPS: every row of which the query (or a twin) is a common word, whole, or one with an "s" added at its
+   end ("forgers" names the row of "forger"; "new" names no row of "news"). A query that is only part of a common word names no group ("forge"
    brings up no scribe). A query's twins: its first four words that have a twin, every mix, sixteen at most.
 3. A thing the typed word does not find is tried with the named groups' own words: through `matchScore` first (the
    guarantee stands on it), then kept only where the own word stands as whole words (`wholeWordsTier`, a plural's s
@@ -67,8 +70,19 @@ THE PLANTS, each in `dossierSearch.js` or the table, each reverted, the file's s
 | push 3: a beginning of three letters names a group again | 2 cases, the whole word and "forge" |
 | push 3: the twins unbounded | 1 case, the bound |
 
-PUSH 3 RED FIRST: the four cases of the ruling of 00:58 (the whole word, "forge", the bound, and the security case's
-named groups) red on push 2's tree, 22 of 26 green; 26 of 26 on the cure.
+PUSH 3 RED FIRST: the four cases of the ruling of about 00:56 (the whole word, "forge", the bound, and the security
+case's named groups) red on push 2's tree, 22 of 26 green; 26 of 26 on the cure. PUSH 4 RED FIRST: two cases (the
+one-way s, and the security case's named groups) red on push 3's tree, 24 of 26; 26 of 26 on the cure. Plant: the s
+taken off again (1 red), reverted, sha256 equal (`52ccd79e205c...`).
+
+PUSH 4's TABLE: each plural whose singular a person types and the row's own words do not hold became the singular,
+the plural dropped as needless (the table plainer): monk, nun, historian, scholar, builder, farmer, crop, sellsword,
+portal, smuggler, miner, actor, wedding, sewer, well, lodging, orphan, shoe, song, shop, stall, home, cottage,
+residence, trader, artisan (craftsman added beside craftsmen), election, brigand, thug, cow, pig, goat, log, sword,
+spear, soldier, troop, steed, mount, quest, secret, ration, foodstuff, magic item. KEPT AS PLURALS, the singular held
+by the row's own words (found directly): bees, windows, stables, passengers, coins, drains, baths, weapons, druids.
+Kept, an irregular plural: taxes, craftsmen, fishermen, groceries. THE COUNT re-pinned from the run: rows 113, kinds of
+house 251 of 282, services 219 of 854: old and new equal (the own words did not change).
 
 THE SEARCH'S OLDER CASES, run by name on the cure: `dossier.smoke`, `dossierSearchTraditions`, `entityIndex`,
 `houseNamesDossierBatch`, `officeOneWord127`, `playersCardCategoryWithheld`, `personRenameGuardWide`,
@@ -82,7 +96,7 @@ red the same on the base (run there with the search's three files put back as th
 ON EVERY PAGE AND FOR EVERY READER, A COMMON WORD FINDS NOTHING THAT ITS GROUP'S OWN WORDS, TYPED IN FULL, WOULD NOT
 FIND THERE; A TWIN FINDS ONLY WHAT THE TWIN, TYPED, FINDS THERE. No new field is read; nothing is listed that is not
 listed today; nothing under `supabase/`, `publicSafe.js` or anything served changes. The case: every common word and
-with a plural's s, its beginnings of two, three and four letters (which name no group), the maker, a shared page (the party link's served document) and the
+with an "s" added, its beginnings of two, three and four letters (which name no group), the maker, a shared page (the party link's served document) and the
 player view, four born towns. THE HELD ROWS (the three slavery rows by catalogue id and two more rows of the criminal
 class) take no common word: (a) no own word holds or finds a held name; (b) no common word is, as whole words, a word
 of any; (c) on a town that holds them, for every common word and every reader, what a row adds holds none of them.
