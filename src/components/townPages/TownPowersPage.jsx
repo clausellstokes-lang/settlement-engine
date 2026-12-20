@@ -10,7 +10,8 @@ import { orderByName } from '../../design/organic/lookOrder.js';
 import { TYPED_NAME_MAX } from '../../domain/townEdit/typedWords.js';
 import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { setDossierEye } from '../../lib/dossierEdits.js';
-import { hidesToCarry } from './renameHides.js';
+import { hidesToCarry, hideLeftBehind } from './renameHides.js';
+import { applyTownChange } from '../../domain/townEdit/door.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -92,6 +93,13 @@ export default function TownPowersPage({ saveId, onClose }) {
         const hold = powerNameHeldBy(town, from, settled(to), row?.aiData);
         if (hold) { stop({ code: `name_held_${String(hold.kind || 'text')}` }); return; }
       }
+      // NO HIDE LEFT BEHIND (the chair's ruling of 20:55 UTC): the renames asked of the pure door first, nothing stored; a hide on the row
+      // that names a renamed power's old id and that the carry would not close again under its new address refuses the Save in place
+      const preview = applyTownChange({ ...row, settlement: town }, { kind: 'rename-powers', renames });
+      if (!preview.ok) { stop({ code: preview.code, detail: preview.detail }); return; }
+      const nowRow = (get().savedSettlements || []).find((r) => r && String(r.id) === String(saveId)) || null;
+      const behind = hideLeftBehind(nowRow?.gallery_member_overrides, town, preview.town.settlement, renames);
+      if (behind) { stop({ code: 'hidden_details', detail: behind }); return; }
       const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
       if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
       setTyped({});
