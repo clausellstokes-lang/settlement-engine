@@ -7,3 +7,4 @@
  * catalogue pickers) and held by tests/ui/searchFieldExamples.test.jsx.
  */
 .sf-temp-text::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sf-temp-text:placeholder-shown { text-overflow: ellipsis; }

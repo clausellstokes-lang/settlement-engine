@@ -15,3 +15,4 @@
 /* THE SEARCH'S TEMPORARY TEXT (FIXES 8, (L)): what the field searches and one example, in the house's second ink at full
    strength (the browser's own grey is not the house's and sits under the text floor on this paper). */
 .sf-library-search::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sf-library-search:placeholder-shown { text-overflow: ellipsis; }
