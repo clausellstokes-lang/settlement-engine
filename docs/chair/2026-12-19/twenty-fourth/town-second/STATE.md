@@ -22,7 +22,7 @@ twenty-fourth chair's seating message of 06:05 UTC (the chair's rulings R1 to R7
 | STEP 3 (TP-P) | none | STOPPED by TOWN SECOND 1; RULED (R3: way (a)); built again by TOWN SECOND 2 after R1 and R2 |
 | TOWN SECOND 2, R1 and R2: the adding actions in the bookmark; every plus leaves; the Crisis page with no crisis | `6c8999da271513a3381a80c7915933708190d378`, STATE `02c5f675495c7f8657c321fdf7936db87b887514` | PUSHED; sent to the chair |
 | TOWN SECOND 2, STEP 3 by R3 and R4: the page; then the security file's own commit | page `7e0c78b1aea7be04638ffb8c126d4c13e51e6db4`, security `fb92b5463cc5ab67f6572afb1d3c4e28b230d2b4` | PUSHED; sent to the chair |
-| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | see the STEP 2 section | PUSHED (this push) |
+| TOWN SECOND 2, STEP 2 by R5: the adding pages' search fields | `3b3d04374` | PUSHED |
 
 ## STEP 1, THE TWO MEASURES
 
@@ -315,11 +315,21 @@ TOWN SECOND 2 (seated about 06:08 UTC on 2026-12-20). FOR A BUILDER ON ANOTHER A
    config outside the tree (`/opt/pw-browsers/chromium`, traces off, `outputDir` in scratch, one server on 5173).
 3. DONE AND PUSHED: everything of TOWN SECOND 1 (STEP 0, STEP 1, T9); R1 and R2; STEP 3 by R3 and R4; STEP 2 by R5 (this STATE's
    sections).
-4. NEXT, IN THE CHAIR'S ORDER (R7): (4)
-   STEP 4 (the die wherever "Reroll" or "Regenerate" rolls today; in `NPCsTab.jsx` and `HistoryTab.jsx` the control's own lines
-   alone, a commit of their own) with T8 (at desk width the People page's eye mark on the end of a long line: the line ends
-   before the marks from 768 px up; a browser case red first); (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on
-   a page the phone no longer draws is DROPPED and named); (6) STEP 6 by message alone. Desk and tablet only.
+4. NEXT, IN THE CHAIR'S ORDER (R7): (4) STEP 4 WITH T8, NOT STARTED. THE MEASURE (TOWN SECOND 2, at 07:50 UTC): the rolling
+   control stands in THREE places on a settlement's pages: (i) `src/components/townPages/TownPersonPage.jsx` line 342, inside
+   `roll(...)`: a "Reroll" button (`W.reroll`) under each part with options (name, temperament, flaw, goal-short, goal-long,
+   secret, presentation, hook, tie): it becomes `DieMark` (`src/components/townPages/DieMark.jsx`, built in STEP 3) standing in
+   the same row as that part's line, spoken "Regenerate <the part's heading in lower case>" (e.g. "Regenerate temperament"; the
+   name's is "Regenerate name"), its press `reroll(key)` as today; then `W.reroll` and its copy entry go. (ii)
+   `src/components/new/tabs/NPCsTab.jsx` line 255: `{onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}` in the People
+   page's head row. (iii) `src/components/new/tabs/HistoryTab.jsx` line 234: `controls={onReroll && <Verb onAction={onReroll}>
+   Regenerate</Verb>}` in the sheet head. In (ii) and (iii) ONLY those lines (and one import line each, at the file's end) change,
+   IN A COMMIT OF THEIR OWN; the die there is spoken "Regenerate NPCs" and "Regenerate history" (FOR STRIKING); their cases that
+   look for the word "Reroll"/"Regenerate" by text are re-aimed to the spoken name with a note. "Reroll" is then printed nowhere.
+   T8: at desk width, in the People page's list, the eye mark sits on the end of a long line; the line ends before the marks from
+   768 px up; a browser case red first (cure in the People page's sheet, whose owner is another lane: if the cure needs a file not
+   mine, STOP and say which). (5) STEP 5 (T1, T2, T3, T6; a fault only at a phone's width on a page the phone no longer draws is
+   DROPPED and named); (6) STEP 6 by message alone. Desk and tablet only.
 5. STEP 3 is built and pushed (its section above); TOWN SECOND 1's unpushed build is superseded.
 6. Cases to run by name: `tests/ui/townPages*`, `tests/security/townPages*` (the four of STEP 3), `tests/domain/townEdit/*`,
    `tests/lint/ruinFilterRoster.walker.test.js`, `e2e/town-adding-actions.spec.js`.
