@@ -731,6 +731,21 @@ A maker's list of whom a house backs never holds a power the town keeps hidden; 
   the public projection (1, the hidden power). With the cases that read the page, the quill, the carry or the copy (20 files, 140): green.
 - NAMED FOR A SEAT OF THE SECURITY CLASS, LATER: what the chair holds by message.
 
+- UNIT 7 (a): RULED, BY MESSAGE (the chair's 22:23 UTC, after the second reading of `0e8964fa`), BUILT. THE GUARANTEE: A HIDE CARRIED BY
+  ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP. `renameSaveCheck` keeps each card hide a step carries as a writing at its new
+  id for the steps after it, added after that step's moves (a step sees the writings that stood before it). With it, the page lays an
+  eye's answer on the store's row only where the answer shows that address closed; any other answer refuses the Save
+  (`hides_not_carried`), the working copy kept. CASES: `tests/ui/renameHidesChain.test.js` (6, new: a power's card and a quarrel's card
+  through A to B to C; A to B to C to D closes B, C and D; A to B to A still saves; one step holding B to C and A to B with A alone
+  hidden closes B alone; two renames in one step save) and `tests/ui/townPowersHides.test.jsx` (4 more, 27: the power's and the
+  quarrel's chain at the page, the first eye write failing by a throw and by an answer that does not show it closed). RED FIRST on
+  `ef618a41`: 4 of the 6 and the 4 at the page. PLANTS, each red, sha256 equal: the carried writings added inside the move loop (1 red,
+  the same-step case); the carry not kept for later steps (8 red); the answer laid unchecked (2 red).
+  With the cases that read the page, the quill, the carry or the copy, and the players' page's source scan (22 files, 175): green but one
+  case of `townPagesPersonQuill` (the person page's "Add NPC"), red once under the three-worker run after the window was torn down and
+  green alone twice; that file reads nothing this unit changed.
+- UNIT 7 (b) AND (c): HELD BY THE CHAIR, for the next account.
+
 ## FOR THE MERGER (the chair's note of about 06:53 UTC, AA-11 point 4 (e))
 
 - THE CRISIS PAGE'S LISTING, EXACTLY (`src/components/OutputContainer.jsx` line 568, unchanged by this lane): `hasCrisisTab =
@@ -842,7 +857,9 @@ RULED 19:03, 19:24, 19:41, 20:55, 21:02 AND 21:13 UTC (section TOWN SECOND 7). T
 PAGE WITH ITS SAVE (`c3c01c0f`), NO HIDE LEFT BEHIND (`808a10f4`, superseded), THE AMENDED RULE'S RED CASES (`e3289726`) AND ITS CURE (the
 commit after it) ARE PUSHED. UNIT 6 IS WHOLE. NEXT: nothing of unit 6 but the chair's reading. Named, not built: a fresh read of the
 server's row at Save; the server's part of a rename (a seat of the security class, by message); (f) the base names.
-THE NEXT UNIT (the chair's word of 21:35 UTC): AFTER THE SECOND READER'S VERDICT ON `0e8964fa`, a PLAIN MERGE of the next combined tip,
+UNIT 7 (a) BUILT AND PUSHED (the commit after `ef618a41`). UNIT 7 (b) AND (c): HELD BY THE CHAIR, for the next account; the chair
+gives them by message. THE PAGE'S SAVE JOINS THE COMBINED COPY ONLY WITH UNIT 7 (a) TO (c) BUILT and read by the chair and a second
+reader. THE NEXT UNIT AFTER THAT (the chair's word of 21:35 UTC): AFTER THE SECOND READER'S VERDICT ON `0e8964fa`, a PLAIN MERGE of the next combined tip,
 `2f669b080f5314cfabc5b0c053f389409bec07a0` on `lane/fifth-join-2026-12-13` (merge 21: the old paid editor's removal and the spelling lane),
 not taken before that verdict. The page's Save joins the combined copy only with all three rulings built and read (19:24 as amended at
 19:41; 20:55 as amended at 21:02 and 21:13; and the feed's cure).

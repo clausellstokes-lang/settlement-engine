@@ -7,7 +7,8 @@
  * SAVE MOVES NO KEY THAT HOLDS A WRITING IT CANNOT MOVE WHOLE, AND LANDS ON NO WRITING THAT SHOWS.
  *   - THE MOVED KEYS are read from the RAW record (never a public projection), every card kind, each list the veil reads matched by
  *     position (a rename renames in place), over EVERY rename step of the working copy, each with its own town before and after.
- *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door.
+ *   - A CARD HIDE at a moved key's old id is carried: its new address is closed through the eye's one door; a hide carried by one rename
+ *     step stays carried through every later step.
  *   - REFUSED: any other writing at an old id (a field writing in any state; a shown card writing); a SHOWN writing (card or field) at a
  *     moved key's new id. A hide at the new id is no reason to refuse: landing on a hide shows nothing more.
  */
@@ -89,16 +90,25 @@ export function renameSaveCheck(overrides, baseTown, steps) {
     if (step?.change?.kind === RENAME_STEP) {
       const pairs = Array.isArray(step.change.renames) ? step.change.renames : [];
       const power = String(pairs[0]?.[0] ?? '');
+      // A HIDE CARRIED BY ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP (unit 7 (a), the chair's ruling of 22:23 UTC): each
+      // card hide this step carries stands at its new id for the steps after it, and only after this step's moves (a step sees the
+      // writings that stood before it)
+      /** @type {Writing[]} */
+      const carried = [];
       for (const m of movedKeys(before, after)) {
         const named = m.kind === 'faction' ? String(nameOf(listAt(before, ['powerStructure', 'factions']).find((f) => CARD_KINDS.faction.idOf(f) === m.oldId)) || power) : power;
         for (const w of writings) {
           if (w.kind !== m.kind) continue;
           if (w.id === m.oldId) {
-            if (w.type === 'card' && w.hidden) close.push(`card:${m.kind}:${m.newId}`);
-            else return { refuse: named };
+            if (w.type === 'card' && w.hidden) {
+              const address = `card:${m.kind}:${m.newId}`;
+              close.push(address);
+              carried.push({ ...w, address, id: m.newId });
+            } else return { refuse: named };
           } else if (w.id === m.newId && !w.hidden) return { refuse: named };
         }
       }
+      writings.push(...carried);
     }
     before = after;
   }

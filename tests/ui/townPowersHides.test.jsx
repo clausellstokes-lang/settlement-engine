@@ -13,7 +13,7 @@ import React from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, waitFor, within } from '@testing-library/react';
 
-const order = vi.hoisted(() => ({ calls: [], failEye: false }));
+const order = vi.hoisted(() => ({ calls: [], failEye: false, emptyEye: false }));
 vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
 vi.mock('../../src/store/campaignSliceShared.js', async (importOriginal) => ({ ...(await importOriginal()),
   persistSaveUpdate: async () => { order.calls.push(['record']); return true; } }));
@@ -24,6 +24,7 @@ vi.mock('../../src/lib/dossierEdits.js', async (importOriginal) => {
   return { ...real, setDossierEye: async (id, address, closed) => {
     order.calls.push(['eye', address, closed]);
     if (order.failEye) throw new Error('refused');
+    if (order.emptyEye) return {}; // an answer that does not show the address closed
     const row = useStore.getState().savedSettlements.find((r) => String(r.id) === String(id));
     const ov = row?.gallery_member_overrides ?? null;
     return writeShareVeil(ov, [...readShareVeil(ov).deltas.filter((d) => d.address !== address), { address, hidden: closed === true }]);
@@ -81,7 +82,7 @@ async function renameAndSave(container, pairs) {
   fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
 }
 
-beforeEach(() => { order.calls.length = 0; order.failEye = false; });
+beforeEach(() => { order.calls.length = 0; order.failEye = false; order.emptyEye = false; });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, [TOWN_EDIT_KEY]: null }); }); });
 
 describe('the town\'s powers page carries the eye\'s hides across a rename', () => {
@@ -279,4 +280,29 @@ describe('the town\'s powers page carries the eye\'s hides across a rename', () 
     expect(shut.has(`card:faction:${idOf('Qb Bloc')}`)).toBe(true);
     expect(row().settlement.powerStructure.factions.some((f) => nameOf(f) === A)).toBe(true);
   });
+
+  test.each([['a power\'s card', 'throw'], ['a power\'s card', 'empty'], ['a quarrel\'s card', 'throw'], ['a quarrel\'s card', 'empty']])(
+    'A HIDE CARRIED BY ONE RENAME STEP STAYS CARRIED THROUGH EVERY LATER STEP: %s, the first eye write failing by %s', async (what, how) => {
+      const town = clone(MADE);
+      const [power, other] = rivals(town);
+      const A = nameOf(power);
+      const quarrel = what !== 'a power\'s card';
+      if (quarrel) town.conflicts = [{ parties: [A, nameOf(other)], issue: 'the weir', description: 'A quarrel over the weir and its mill.' }];
+      const hide = quarrel ? `card:conflict:${CARD_KINDS.conflict.idOf(town.conflicts[0])}` : cardOf(power);
+      seat(town, writeShareVeil(null, [{ address: hide, hidden: true }]));
+      const container = draw();
+      if (how === 'throw') order.failEye = true; else order.emptyEye = true;
+      await renameAndSave(container, [[A, 'Qb Bloc']]);
+      const page = container.querySelector('[data-town-page="powers"]');
+      await waitFor(() => expect(page.querySelector('[data-town-refusal="hides_not_carried"]')).not.toBeNull());
+      order.failEye = false;
+      order.emptyEye = false;
+      order.calls.length = 0;
+      await renameAndSave(container, [['Qb Bloc', 'Qc Bloc']]);
+      await waitFor(() => expect(order.calls.some(([k]) => k === 'record')).toBe(true));
+      const after = row().settlement;
+      const shut = closedCardAddresses(row().gallery_member_overrides);
+      const now = quarrel ? `card:conflict:${CARD_KINDS.conflict.idOf(after.conflicts[0])}` : cardOf(after.powerStructure.factions.find((f) => nameOf(f) === 'Qc Bloc'));
+      expect(shut.has(now), `${now} closed`).toBe(true);
+    });
 });

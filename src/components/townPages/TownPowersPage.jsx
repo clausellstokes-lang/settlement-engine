@@ -112,7 +112,8 @@ export default function TownPowersPage({ saveId, onClose }) {
       for (const address of check.close) {
         if (closedCardAddresses(held).has(address)) continue;
         const answer = await setDossierEye(String(saveId), address, true);
-        if (!answer || typeof answer !== 'object') throw new Error('no row');
+        // an answer that is no row, or does not show this address closed, is not laid on the store's row: the Save is refused
+        if (!answer || typeof answer !== 'object' || !closedCardAddresses(answer).has(address)) throw new Error('not carried');
         held = answer;
         get().updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
       }
