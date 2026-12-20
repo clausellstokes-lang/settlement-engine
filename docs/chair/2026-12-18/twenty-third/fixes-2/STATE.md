@@ -53,6 +53,22 @@ seating's C measure, and holds it unpushed until the ruling.
   name, "armor" to "armour", "jewelry" to "jewellery"; nothing re-recorded. The PDF's work is in the tree as well.
   Both are saved only in the container: a successor rebuilds them from this STATE.
 
+## SPELLING 5: FOR THE OWNER'S SIGNING (the chair's ruling of 14:49 UTC: named, NOT re-recorded)
+
+`tests/components/createAdvancedCensus.expected.json`, its REQUEST arm (opt-in: CREATE_ADVANCED_REQUESTS=1; red on the
+base by other rows already; its red GROWS BY EIGHT ROWS with Create's commit). Each row is in both tiers (free,
+premium), so four rows a tier; the 24 goodsToggles keys stay. Old, then new (the act's text is cut at a fixed length,
+so the last word loses a letter where the name grows):
+
+| side | old | new |
+|---|---|---|
+| Exports | `... Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed` | `... Advanced weapons and armourManufacturedneeds Specialized metalworkersProfessiona pressed` |
+| Exports | `... Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed` | `... Fine metalwork and jewelleryLuxuryneeds Specialized metalworkersPrecious metal g pressed` |
+| Imports | `... Advanced weapons and armorManufacturedneeds Specialized metalworkersProfessional pressed` | `... Advanced weapons and armourManufacturedneeds Specialized metalworkersProfessiona pressed` |
+| Imports | `... Fine metalwork and jewelryLuxuryneeds Specialized metalworkersPrecious metal goo pressed` | `... Fine metalwork and jewelleryLuxuryneeds Specialized metalworkersPrecious metal g pressed` |
+
+(each row begins `button Exports57 allowed▴ > div[role=button]` or `button Imports57 allowed▴ > div[role=button]`).
+
 ## SPELLING 5: FOR STRIKING
 
 - (1) The lower-case key is stored only as a key of the price list's table (`priceListNames.js`), named among the seven files.

@@ -8,10 +8,10 @@
  * stores goods' names (the files below); a key the data no longer stores turns it red; (b) no key equals its value;
  * (c) each value differs from its key by these word pairs alone: armor and armour, jewelry and jewellery, draft and
  * draught, sulfur and sulphur, woolen and woollen; (d) the function gives the table's word for an exact key and every
- * other value as given.
+ * other value as given; (e) the closed list: the leaf is imported by print-site files and `tradePillWord.js` alone.
  */
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GOOD_NAMES_PRINTED, goodNamePrinted } from '../../../src/domain/display/goodNamesPrinted.js';
@@ -28,6 +28,29 @@ const STORING_FILES = [
   'src/generators/demandProfile.js',
   'src/domain/display/priceListNames.js',
 ];
+
+/** THE CLOSED LIST OF THE LEAF'S IMPORTERS (B 3 of the seating of SPELLING 5): print-site files and `tradePillWord.js`
+ * alone, never a seam. Each surface's commit adds its files; a seam that imports the leaf turns this red. */
+const IMPORTERS = [
+  'src/components/EntityPicker.jsx',
+  'src/components/TradeDynamicsPanel.jsx',
+];
+
+/** Every file under src/ that imports the leaf. */
+const importersFound = () => {
+  /** @type {string[]} */ const out = [];
+  /** @param {string} d */
+  const walk = (d) => {
+    for (const n of readdirSync(join(ROOT, d))) {
+      const rel = `${d}/${n}`;
+      if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
+      else if (/\.(js|jsx|mjs)$/.test(n) && rel !== 'src/domain/display/goodNamesPrinted.js'
+        && /from\s+['"][^'"]*goodNamesPrinted\.js['"]/.test(readFileSync(join(ROOT, rel), 'utf8'))) out.push(rel);
+    }
+  };
+  walk('src');
+  return out.sort();
+};
 
 /** The only word pairs a value may differ from its key by (American, British). */
 const PAIRS = [['armor', 'armour'], ['jewelry', 'jewellery'], ['draft', 'draught'], ['sulfur', 'sulphur'], ['woolen', 'woollen']];
@@ -55,6 +78,10 @@ describe('THE TABLE OF A GOOD\'S PRINTED NAME: stored names as keys, British spe
 
   it('(c) each value differs from its key by the five word pairs alone', () => {
     expect(entries.filter(([k, v]) => britishByPairs(k) !== v)).toEqual([]);
+  });
+
+  it('(e) the closed list: the leaf is imported by its print-site files alone', () => {
+    expect(importersFound()).toEqual([...IMPORTERS].sort());
   });
 
   it('(d) an exact key prints the table\'s word; every other value comes back as given', () => {

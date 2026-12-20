@@ -6,6 +6,7 @@ import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
+import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
 // Dynamics" fold, so it is drawn by Create's own stylesheet (src/styles/createForms.css, `cr-good*` and `cr-goods*`
@@ -53,7 +54,7 @@ function GoodCard({ good, state, onCycle }) {
     <div onClick={onCycle} role="button" tabIndex={0} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onCycle(); } }} className={cls}>
       <div className="cr-good-main">
         <div className="cr-good-line">
-          <span className="cr-good-name">{good.name}</span>
+          <span className="cr-good-name">{goodNamePrinted(good.name)}</span>
           {cat && <span className="cr-good-cat">{cat}</span>}
           {good.requiredInstitution && <span className="cr-good-needs">needs {good.requiredInstitution}</span>}
         </div>
@@ -99,7 +100,7 @@ export function goodsOfTier(tier) {
 export function goodsMatching(goods, search) {
   const words = wordsOf(search);
   return search
-    ? goods.filter(g => everyWord(words, [g.name, g.desc, g.category]))
+    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, g.category]))
     : goods;
 }
 

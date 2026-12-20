@@ -30,6 +30,11 @@ import { temporaryText } from './searchTempText.js';
 import '../styles/searchTempText.css';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js';
+
+/** SPELLING 5 (E): an entry's printed name. A catalogue good's stored name prints British; a maker's own words never
+ * re-spelt; the refId, the match and the stored name stay. @param {any} e */
+const shownName = (e) => (e?.source === 'custom' ? e?.name : goodNamePrinted(e?.name));
 
 const PURPLE = swatch['#7C3AED'];
 
@@ -99,6 +104,7 @@ export default function EntityPicker({
       if (!q) return true;
       return (
         (e.name || '').toLowerCase().includes(q) ||
+        (shownName(e) || '').toLowerCase().includes(q) ||
         (e.subcategory || '').toLowerCase().includes(q) ||
         (e.tags || []).some(t => (t || '').toLowerCase().includes(q))
       );
@@ -160,7 +166,7 @@ export default function EntityPicker({
             const missing = !entry;
             const isCustom = entry?.source === 'custom';
             const accent = missing ? '#8b1a1a' : (isCustom ? PURPLE : GOLD);
-            const label = entry?.name || missingReferenceLabel(refId);
+            const label = shownName(entry) || missingReferenceLabel(refId);
             return (
               <span
                 key={refId}
@@ -266,7 +272,7 @@ export default function EntityPicker({
               onMouseEnter={() => setActive(i)}
             >
               <span style={{ fontSize: FS.sm, fontWeight: 600, color: INK, flex: 1 }}>
-                {s.name}
+                {shownName(s)}
               </span>
               {s.subcategory && (
                 <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
