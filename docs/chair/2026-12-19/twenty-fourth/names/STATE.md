@@ -55,26 +55,40 @@ THE BRANCH: `lane/names-1-2026-12-20`, made at `744cf00b38d0739761c01f541b58da51
   Town names drawn on this lane with the seed `names1-towns` (scratch script, not committed). FOUND, FOR THE WIRING: an
   Arabic second word needs a space before it ("Khan al-Hayr"); halves of two blocks still meet in one town name
   ("Ekhuacan", "Crnatsy") until a town's name is read from its own block.
-- THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b, then in the units the chair names.
+- THE WIRING: HELD for the owner's word on OWNER-NAMES.md and on ROWS-1b; see the RESUME PLAN.
 
-## RESUME PLAN (for a successor on another account, which holds none of this account's sessions or messages)
+## RESUME PLAN (for the next account's names seat, which holds none of this account's sessions or messages)
 
-1. Read COMMON (`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` and the four after it, on the record), the seating
-   message (`seats/SEAT-NAMES-1.txt` on the record, once filed), AA-19 point 9 of the chair's file, then this file and
-   `ROWS-1.md` beside it.
-2. Fetch the record and read the chair's entries newer than AA-19 that name NAMES 1 or this lane: a ruling on ROWS-1 there
-   binds you.
-3. UNIT 3: if `ROWS-1b.md` is absent or marked NOT WHOLE for a block, research that block's entries afresh by the
-   rules above (the entry lists are the seat's reading of `namingData.js`, by block, as ROWS-1 (v) and (vi) tag them
-   and the chair's census of 21:09 UTC proposes), write ROWS-1b, push it alone, send the chair one message with the
-   counts and the sha, and end the turn.
-4. Research tables behind ROWS-1 were in this account's scratch and are lost to a successor; ROWS-1 itself carries
-   every name's address and admitting line. If ROWS-1.md is marked whole in every part and no ruling is found: the seat's turn ended at its message to the chair;
-   wait for the ruling. If a part is marked NOT WHOLE: finish that part first, by search (recall may propose, only search
-   admits; each name with what was fetched and the line that admits it), push ROWS-1.md alone, and send the chair one
-   message with the counts of each part and the sha.
-5. The wiring, once ruled: in the units the ruling names, each red first with plants, each pushed alone with its sha said
-   in one line. The golden master is never re-recorded on this lane.
+THE SEAT CLOSED AT ITS LINE by the chair's "now" of 22:07 UTC on 2026-12-20. DONE AND PUSHED, docs only, no code:
+ROWS-1.md (unit 1), OWNER-NAMES.md (units 2 and 4, sent to the owner by the chair), ROWS-1b.md (unit 3), with every
+ruling of the chair above. Nothing is wired. Start by reading COMMON (the five files, on the record), the seating
+message (`seats/SEAT-NAMES-1.txt` on the record), AA-19 point 9 and the chair's entries after it that name this lane,
+then this file, ROWS-1, ROWS-1b and OWNER-NAMES beside it. The research tables behind the rows were in this account's
+scratch and are lost; the rows carry every name's address and admitting line. Then, IN THIS ORDER:
+
+(a) AFTER THE OWNER'S WORD ON OWNER-NAMES.md (not before), wire the lists block by block, RED FIRST with plants, each
+    unit pushed alone with its sha said in one line, within `src/data/people/`, `src/data/namingData.js`,
+    `src/generators/people/` and the settlement-name maker (`src/generators/npcGenerator.js :: generateSettlementName`
+    and what it reads; any other file is a STOP to the chair):
+    - the CELTIC SPLIT into a Gaelic block and a Brittonic (Welsh) block, one people a town (read from what the town
+      already stores, its seed first, NOTHING NEW STORED, as the Slavic row's blocks are picked in `nameMaker.js`);
+    - A TOWN'S NAME DRAWN FROM ITS OWN BLOCK ONLY (no "Ekhuacan", no "Crnatsy"), from the same seed as its people;
+    - the ARABIC SECOND WORD AFTER A SPACE ("Khan al-Hayr");
+    - the IRISH SPELLING of the Gaelic halves (the anglicized form a note only);
+    - the STEPPE CLANS only with a SECOND, INDEPENDENT SOURCE each (its own fetch and quoted line); a clan without one
+      leaves and the block may be short;
+    - the Maya-inspired block (ROWS-1 (i), the chair's forms), the Nahuatl and Zapotec day names (ROWS-1 (ii)), the
+      bynames (ROWS-1 (iii); a block with no native form drops "the Younger"), the Greek "-idai" kindreds, and every
+      replacement of ROWS-1 (vi) and ROWS-1b;
+    - NOTHING INVENTED; the counts as found (a short list stays short).
+    A case that pins a person's or a town's name made from a seed is re-aimed under the owner's signing of 19:28:49 UTC
+    in the unit's own commit, its premise re-picked as NAME FORMS D 4 did, every assertion kept in meaning, each listed
+    under SIGNED BY THE SEAT.
+(b) EAST-ASIAN: search the Chinese women's names to the count (N-115 point 10 (c)), then wire the Chinese block; the
+    Japanese and the Korean only after a later search.
+(c) THE SIX RE-PICKS belong to the name forms lane's merge (made by a merger), NOT to this lane.
+(d) THE GOLDEN MASTER is re-recorded ONCE, after all the names work has joined, on the combined copy, NOT by this seat
+    or its successor on this lane.
 
 ## SIGNED BY THE SEAT (N-96)
 
