@@ -5,6 +5,7 @@
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../../../../src/data/dossierStateProse/defense.generated.js';
 import { TIER_ORDER } from '../../../../../src/data/constants.js';
 import { speakTierNoun } from '../../../../../src/domain/display/stateProse/stateProseKernel.js';
+import { HELD_KIND_FORMER_LINES } from '../../../../../src/domain/display/veilHeldHouseFormerLines.js';
 const KINDS = [
   ['FIXTURE: black market', ['black market', 'black market bazaar']],
   ["FIXTURE: thieves' guild", ["thieves' guild chapter", "thieves' guild (powerful)"]],
@@ -17,7 +18,7 @@ const rows = [];
 const spoken = new Set();
 const words = (t) => new Set(t.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
 for (const [key, patterns] of KINDS) {
-  const lines = (pools[key] || []).map((v) => v.text);
+  const lines = [...(pools[key] || []).map((v) => v.text), ...(HELD_KIND_FORMER_LINES[key] || [])];
   if (!lines.length) throw new Error(`no variant for ${key}`);
   for (const t of lines) {
     if (typeof t !== 'string') throw new Error(`a variant of ${key} has no text`);

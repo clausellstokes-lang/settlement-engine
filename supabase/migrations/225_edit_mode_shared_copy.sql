@@ -1430,6 +1430,16 @@ begin
                  ('black market bazaar', 'Nothing sold at {settlement}''s black market reaches the toll book, so the metropolis loses the dues on every load of contraband and stolen goods.'),
                  ('black market', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
                  ('black market bazaar', 'Anyone at {settlement} who knows whom to ask can buy contraband or stolen goods at the black market.'),
+                 ('black market', 'Nothing marks {settlement}''s black market to a stranger, yet the goods sold there are the kind no lawful stall would show.'),
+                 ('black market bazaar', 'Nothing marks {settlement}''s black market to a stranger, yet the goods sold there are the kind no lawful stall would show.'),
+                 ('black market', 'Nothing marks {settlement}''s black market to a visitor, yet the goods sold there are the kind no lawful stall would show.'),
+                 ('black market bazaar', 'Nothing marks {settlement}''s black market to a visitor, yet the goods sold there are the kind no lawful stall would show.'),
+                 ('black market', 'Whatever the place''s law forbids to be sold, {settlement}''s black market has not stopped selling.'),
+                 ('black market bazaar', 'Whatever the place''s law forbids to be sold, {settlement}''s black market has not stopped selling.'),
+                 ('black market', 'Contraband and stolen goods keep changing hands at {settlement}''s black market, out of sight of the place''s lawful trade.'),
+                 ('black market bazaar', 'Contraband and stolen goods keep changing hands at {settlement}''s black market, out of sight of the place''s lawful trade.'),
+                 ('black market', 'The black market at {settlement} sits just out of the law''s sight: a known thing in the place, and not quite an open one.'),
+                 ('black market bazaar', 'The black market at {settlement} sits just out of the law''s sight: a known thing in the place, and not quite an open one.'),
                  ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the thorp''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
                  ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the hamlet''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
                  ('thieves'' guild chapter', 'Few thefts at {settlement} are ever written into the village''s books: a thieves'' guild settles them first, and the losses go uncounted.'),
@@ -1481,7 +1491,19 @@ begin
                  ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the village is poorer by what they collect.'),
                  ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the town is poorer by what they collect.'),
                  ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the city is poorer by what they collect.'),
-                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the metropolis is poorer by what they collect.')) as f(pattern, line)
+                 ('street gang', 'Whatever {settlement}''s gangs take in never appears on the tax lists, and the metropolis is poorer by what they collect.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the thorp, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the hamlet, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the village, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the town, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the city, through the streets they hold or the businesses they front.'),
+                 ('multiple criminal', 'Criminal gangs at {settlement} keep a footing in the metropolis, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the thorp, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the hamlet, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the village, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the town, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the city, through the streets they hold or the businesses they front.'),
+                 ('street gang', 'Criminal gangs at {settlement} keep a footing in the metropolis, through the streets they hold or the businesses they front.')) as f(pattern, line)
      where exists (select 1
                      from jsonb_array_elements(case when jsonb_typeof(served -> 'institutions') = 'array' then served -> 'institutions' else '[]'::jsonb end
                                                || case when jsonb_typeof(served -> 'goneInstitutions') = 'array' then served -> 'goneInstitutions' else '[]'::jsonb end) as i(v)

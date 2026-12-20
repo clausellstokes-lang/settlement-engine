@@ -1,4 +1,4 @@
-# EDIT TABS: STATE (EDIT TABS 9: STEP 1 (the server's lane merged) DONE; A13, the agreement row of a finding sent by message, cured under the line rule's guarantee, BUILT with its cure; STEP 5 (M21) on the chair's word)
+# EDIT TABS: STATE (EDIT TABS 9: STEP 1 (the server's lane merged) DONE; A13 and A14 BUILT with their cures; no merge until the chair sends the town merge sha)
 
 Seat: EDIT TABS 1, a builder (security class by guarantee) of the twenty-third chair (session_01FE9mEubYxA8vXKc7fexbKy), seated
 2026-12-18 at about 19:25 UTC. Branch `lane/edit-tabs-2026-12-18`, made at `20e09e08c533efaf56854230e222b595a54f73e6` (the tip of
@@ -1258,10 +1258,24 @@ EDIT TABS 9 (the chair's word of 01:50 UTC on 2026-12-20 and its ruling of 02:17
       half's reading taken out, the row red; the guard's own plant (one form changed) red. By name before (base) and after:
       `closeHead214` 12 of 12, `editModeSharedCopy` 163 of 163.
       THE CHAIR'S POINTS 8 AND 9 (a) were measured and sent by message alone, with this push's sha.
-  NEXT: STEP 5 (M21), ONLY ON THE CHAIR'S WORD after it reads this push whole: one plain merge of the combined copy
-      (`lane/fifth-join-2026-12-13`) at `c8a56b8eba371f1ec128360069815f864297a644` (merge 21), pushed alone; a file that meets: STOP
-      and send it. Then by name on the merged tree: the agreement case whole, `editTabsPageTwin`, `editTabsCarryAgreement.pglite`,
-      `editModeSharedCopy.pglite`; then one line "EDIT TABS 9: DONE" with the tip.
+      READ WHOLE BY THE CHAIR, IT STANDS (03:08 UTC), the positive control as changed included.
+  A14 (the chair's ruling of 03:08 UTC, by message alone): "the second agreement row of a finding sent by message, cured under
+      the line rule's guarantee". THE GUARANTEE WIDENS: where a house is held back whole, no line of its kind is sent on any road or
+      kept by the page, whatever size word the settlement speaks AND WHENEVER ITS WORDS WERE STORED; the server and the page agree.
+      PLAN: one new product file beside `veilHeldHouseLines.js` holding each held kind's former texts (add, never replace), read by
+      the helper, by `kindLines.mjs` and by `tests/security/heldLineForms.js`; the guard's `HELD` grows and gains a derived arm;
+      A14 in the agreement case, red first, two plants (server half, page half); 225 by `gen225.py` alone; by name before and after
+      the agreement case, the twin, the guard, `closeHead214`, `editModeSharedCopy.pglite`; ONE commit, ONE push; then three
+      measures by message alone (their particulars are the chair's message's, asked of the chair by a successor).
+      A14 BUILT (this push): `src/domain/display/veilHeldHouseFormerLines.js` (NEW, the former texts, seeded by a repeatable
+      measure of the generated file's and its source's history since the leaf's birth, sent by message); the helper, the generator
+      and `heldLineForms.js` read it; 225 regenerated; the guard's `HELD` grows by the former forms and gains a derived arm (every
+      form of every present and former text is in the table). RED FIRST on `cdf4afcb672c` (scratch): A14 and A13 red at (R), the
+      guard red on both arms; GREEN after: the agreement case 13 of 13, the twin 2 of 2, the guard 2 of 2; PLANTS (scratch, no
+      trace): the server half's reading of the former list out, A14 red; the page half's, A14 red. By name before (`cdf4afcb672c`)
+      and after: `closeHead214` 12 of 12, `editModeSharedCopy` 163 of 163. THE THREE MEASURES (M1 to M3): by message alone.
+  NEXT AFTER A14: NO merge of merge 21 (struck by the chair at 03:08 UTC). One plain merge of the combined copy at the town merge's
+      sha, ONLY when the chair sends it with its ancestors named.
 
 EDIT TABS 8 (the chair's word of 15:46 UTC, newer than everything below where they differ). ORDER: (P45), then (R1s), each pushed
 alone, red first, a plant each; at each push one line to the chair (full sha, context used); then one line "DONE" with the tip.

@@ -8,6 +8,7 @@
  * named by label (A1 and after); each holds WHAT agrees, never how a reader could see a withheld thing.
  */
 // (EDIT TABS 9) A13: the agreement row of a finding sent by message, cured under the line rule's guarantee.
+// (EDIT TABS 9) A14: the second agreement row of a finding sent by message, cured under the line rule's guarantee.
 import React from 'react';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { render } from '@testing-library/react';
@@ -139,8 +140,8 @@ const KIND_HOUSES = [MARKET, GUILD, WHARF, CREW];
 const OPEN_HOUSES = KIND_HOUSES.map((h) => ({ ...h, category: 'economy' }));
 /** THE TABLE (a constructed block, so that every variant of every held kind stands in it under every size word at once, beside
  * words that must stay; the born witness below is not constructed). */
-const tableTown = (name, houses = KIND_HOUSES) => ({ ...TOWN, name, institutions: [...HOUSES.filter((h) => !KIND_HOUSES.includes(h)), ...houses],
-  publicProse: { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: { [SITE]: { structure: { glance: '', sentence: [SPINE(name), ...linesOf({ name })].join(' '), detail: [] }, capture: null, ringNote: NOTE } } } });
+const tableTown = (name, houses = KIND_HOUSES, only = null) => ({ ...TOWN, name, institutions: [...HOUSES.filter((h) => !KIND_HOUSES.includes(h)), ...houses],
+  publicProse: { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: { [SITE]: { structure: { glance: '', sentence: [SPINE(name), ...linesOf({ name }, only)].join(' '), detail: [] }, capture: null, ringNote: NOTE } } } });
 const blockOf = (v) => v?.publicProse?.blocks?.[SITE];
 async function shared(id, rec, houses, open) {
   await w.q(`insert into public.settlements(id, user_id, name, tier, data, gallery_importable) values ($1, $2, $3, $4, $5::jsonb, true)
@@ -167,20 +168,20 @@ const drawn = (record) => {
   return t;
 };
 /** (R), (P) and (=) for one settlement, its forms held back (`open` false) or kept (`open` true). */
-async function agreeOn(label, id, rec, houses, open, { closedName = false } = {}) {
+async function agreeOn(label, id, rec, houses, open, { closedName = false, only = null } = {}) {
   const r = await shared(id, rec, houses, open);
   for (const h of houses) {
     const eye = cardEyeState({ overrides: r.gallery_member_overrides, record: rec, address: card('institution', h) });
     expect(eye.closed, `${label} ${h.id} (E)`).toBe(!open);
   }
-  const forms = linesOf(rec);
+  const forms = linesOf(rec, only);
   expect(forms.length, `${label}: the forms are read`).toBeGreaterThan(0);
   const all = await reads({ id });
   const door = await doorBlocks(rec, r);
   for (const [road, x] of Object.entries(all)) {
     const sent = blockOf(dataOf(road, x));
     expect(sent, `${label} ${road} (=)`).toEqual(door[doorOf(road)]);
-    if (open) expect(said(sent, rec), `${label} ${road} (R) positive control: every form kept`).toEqual(forms);
+    if (open) expect(sends(sent, forms), `${label} ${road} (R) positive control: every form kept`).toEqual(forms);
     else expect(sends(dataOf(road, x), forms), `${label} ${road} (R)`).toEqual([]);
     if (!open && closedName) expect(sent, `${label} ${road} (R) read closed`).toBeUndefined();
     else if (!open && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) {
@@ -370,6 +371,13 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
   it('A13: the same for a second name, read closed where it must be by both, and the two agree', async () => {
     await agreeOn('A13 name held', '00000000-0000-0000-0000-0000000a9e15', tableTown('Under the town'), KIND_HOUSES, false, { closedName: true });
     await agreeOn('A13 name kept', '00000000-0000-0000-0000-0000000a9e16', tableTown('Under the town', OPEN_HOUSES), OPEN_HOUSES, true);
+  }, 300_000);
+
+  it('A14: where a house is held back whole, no line of its kind is sent or drawn whenever its words were stored; the server and the page agree', async () => {
+    // (EDIT TABS 9) the second agreement row of a finding sent by message, cured under the line rule's guarantee: a stored copy
+    // whose block holds every former text under every size word beside words that must stay, held and then kept
+    await agreeOn('A14 held', '00000000-0000-0000-0000-0000000a9e18', tableTown('Agree Ford', KIND_HOUSES, 'former'), KIND_HOUSES, false, { only: 'former' });
+    await agreeOn('A14 kept', '00000000-0000-0000-0000-0000000a9e19', tableTown('Agree Ford', OPEN_HOUSES, 'former'), OPEN_HOUSES, true, { only: 'former' });
   }, 300_000);
 
   it('A13: a born settlement, end to end', async () => {

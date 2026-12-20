@@ -8,6 +8,7 @@ import { expect } from 'vitest';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../src/data/dossierStateProse/defense.generated.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { fillSlots, speakTierNoun } from '../../src/domain/display/stateProse/stateProseKernel.js';
+import { HELD_KIND_FORMER_LINES } from '../../src/domain/display/veilHeldHouseFormerLines.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -19,21 +20,25 @@ export const SITE = 'defense:criminal';
 export const BLOCK = 'block:defense.criminalStructure';
 export const SIZES = TIER_ORDER;
 
-/** Every variant's every form for one name: `{ kind, at, size, form }`. */
-export function formsFor(name) {
+/** Each held kind's texts, present and former: `[kind, [{ text, at }]]`, a former one at `former N`. */
+export const TEXTS = POOLED.map(([kind, vs]) => [kind, [...vs.map((v, at) => ({ text: v.text, at })),
+  ...(HELD_KIND_FORMER_LINES[kind] || []).map((text, i) => ({ text, at: `former ${i}` }))]]);
+/** Every variant's every form for one name, present and former: `{ kind, at, size, form }`; `former` alone, or `present` alone. */
+export function formsFor(name, { only = null } = {}) {
   const out = [];
-  for (const [kind, vs] of POOLED) {
+  for (const [kind, vs] of TEXTS) {
     vs.forEach((v, at) => {
+      if (only && (only === 'former') !== String(v.at).startsWith('former')) return;
       const slots = [...String(v.text).matchAll(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g)].map((m) => m[1]);
       expect(slots, `${kind} [${at}]: the name is its one slot`).toEqual(['settlement']);
       const filled = fillSlots(v.text, { settlement: String(name).trim() });
-      for (const size of SIZES) out.push({ kind, at, size, form: speakTierNoun(filled, size) });
+      for (const size of SIZES) out.push({ kind, at: v.at, size, form: speakTierNoun(filled, size) });
     });
   }
   return out;
 }
 /** Each distinct form of every variant, for a settlement. */
-export const linesOf = (s) => [...new Set(formsFor(s.name).map((f) => f.form))];
+export const linesOf = (s, only = null) => [...new Set(formsFor(s.name, { only }).map((f) => f.form))];
 /** The forms a value carries, as its text writes them. */
 export const said = (v, s) => linesOf(s).filter((t) => JSON.stringify(v ?? null).includes(JSON.stringify(t).slice(1, -1)));
 
@@ -47,7 +52,7 @@ export async function bornSpokenWitness() {
       if (!flag) continue;
       const rec = { ...s, publicProse: composePublicProse(s) };
       const block = JSON.stringify(rec.publicProse?.blocks?.[SITE] ?? null);
-      const spoken = formsFor(rec.name).filter((f) => f.form !== fillSlots(POOLED.find(([k]) => k === f.kind)[1][f.at].text, { settlement: rec.name.trim() }));
+      const spoken = formsFor(rec.name, { only: 'present' }).filter((f) => f.form !== fillSlots(POOLED.find(([k]) => k === f.kind)[1][f.at].text, { settlement: rec.name.trim() }));
       if (spoken.some((f) => block.includes(JSON.stringify(f.form).slice(1, -1)))) return { rec, flag };
     }
   }

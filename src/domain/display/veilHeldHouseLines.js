@@ -10,6 +10,7 @@
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../data/dossierStateProse/defense.generated.js';
 import { TIER_ORDER } from '../../data/constants.js';
 import { fillSlots, speakTierNoun } from './stateProse/stateProseKernel.js';
+import { HELD_KIND_FORMER_LINES } from './veilHeldHouseFormerLines.js';
 import { processorPatternIdSet } from '../institutions/processorMatch.js';
 import { isHideableHouse } from '../people/cardVeil.js';
 
@@ -26,10 +27,10 @@ const SITE = 'defense:criminal';
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 /** The twelve-letter rule of the server's `_runs_pattern`. @param {unknown} name @param {string} pattern */
 const runs = (name, pattern) => typeof name === 'string' && name.toLowerCase().includes(pattern.toLowerCase().slice(0, 12));
-/** Every variant's text of one held kind, slot or none. @param {string} key @returns {string[]} */
+/** Every text one held kind's variants hold or have held, slot or none. @param {string} key @returns {string[]} */
 const textsOf = (key) => {
   const pools = /** @type {Record<string, {text?: unknown}[]>} */ (/** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-4']).pools || {});
-  return (pools[key] || []).map((v) => v?.text).filter((t) => typeof t === 'string');
+  return [...(pools[key] || []).map((v) => v?.text), ...(HELD_KIND_FORMER_LINES[key] || [])].filter((t) => typeof t === 'string');
 };
 /** @type {string[]|null} */
 let SPOKEN = null;
