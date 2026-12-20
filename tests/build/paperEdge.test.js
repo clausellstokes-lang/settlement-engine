@@ -597,6 +597,7 @@ const OWN_PLATES = [
   { file: 'settlement/SuccessorPrompt.jsx', name: 'successor-prompt', helper: true },
   { file: 'settlements/CampaignImportPanel.jsx', name: 'import-notes', helper: true },
   { file: 'ChroniclePanel.jsx', name: 'chronicle-entry', helper: true },
+  { file: 'founders/ChairDrawer.jsx', name: 'founders-drawer', helper: true },
 ];
 describe('the pop-ups with a plate of their own, each its own edge (PAPER 10, unit (11))', () => {
   const comps = join(OUT_DIR, '..', '..', 'components');
@@ -629,5 +630,30 @@ describe('the pop-ups with a plate of their own, each its own edge (PAPER 10, un
   it('no two of them, and none of the typed three, share a placing', () => {
     const keys = [...OWN_PLATES.map((p) => p.name), 'feedback', 'go-to', 'how-it-was-made'].map((n) => { const o = paperOffsets(`pop:${n}`); return [o.l, o.r, o.t, o.b].join(':'); });
     expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+// THE FOUNDERS' HALL DRAWER, FORCED (PAPER 10, unit (11) (c)): no page reaches a chair without a real account's data, so the drawer is rendered
+// here with a chair forced. The wrapper is the drawer's box and carries the mark; its gold 2 px left edge is laid aside (transparent, the width
+// kept); the dialog, its name and its consent line sit inside it, the line's words unchanged.
+describe('the Founders\' Hall drawer, forced', () => {
+  it('wears the mark on a wrapper that holds the dialog; its gold edge is laid aside; the consent line stands', async () => {
+    const { default: ChairDrawer } = await import('../../src/components/founders/ChairDrawer.jsx');
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.createElement('div'); document.body.appendChild(host);
+    const root = createRoot(host);
+    act(() => { root.render(React.createElement(ChairDrawer, { chair: { chair: 1, displayName: 'A Founder', bio: 'A line.', seatedAt: '2026-01-01T00:00:00Z' }, onClose() {} })); });
+    const dialog = host.querySelector('[role="dialog"]');
+    expect(dialog).not.toBeNull();
+    const wrap = dialog.parentElement;
+    expect(wrap.className).toBe('paper-pop');
+    expect(wrap.getAttribute('data-paper-pop')).toBe('founders-drawer');
+    expect(wrap.style.borderLeft).toMatch(/2px solid transparent/);
+    expect(wrap.style.position).toBe('fixed');
+    const o = paperOffsets('pop:founders-drawer');
+    expect(wrap.style.getPropertyValue('--paper-ol')).toBe(`${o.l}px`);
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(host.textContent).toContain('Nothing on this plate is shown without its holder\u2019s consent.');
+    act(() => { root.unmount(); }); host.remove();
   });
 });
